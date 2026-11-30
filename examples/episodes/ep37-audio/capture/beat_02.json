@@ -1,87 +1,82 @@
 {
- "text": "First, there are four to eight cables, and any one could hold the car alone.",
+ "text": "There are four to eight cables, and any one could hold the car alone.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
- "rate": "model default",
+ "rate": "speed 0.92",
  "words": [
   {
-   "text": "First",
-   "start": 0.218562,
-   "end": 0.627
-  },
-  {
-   "text": "there",
-   "start": 0.778,
-   "end": 0.964
+   "text": "There",
+   "start": 1.466583,
+   "end": 1.625
   },
   {
    "text": "are",
-   "start": 0.998,
-   "end": 1.115
+   "start": 1.66,
+   "end": 1.765
   },
   {
    "text": "four",
-   "start": 1.161,
-   "end": 1.358
+   "start": 1.823,
+   "end": 2.055
   },
   {
    "text": "to",
-   "start": 1.405,
-   "end": 1.451
+   "start": 2.09,
+   "end": 2.148
   },
   {
    "text": "eight",
-   "start": 1.521,
-   "end": 1.695
+   "start": 2.206,
+   "end": 2.357
   },
   {
    "text": "cables",
-   "start": 1.73,
-   "end": 2.136
+   "start": 2.403,
+   "end": 2.891
   },
   {
    "text": "and",
-   "start": 2.252,
-   "end": 2.403
-  },
-  {
-   "text": "any",
-   "start": 2.461,
-   "end": 2.624
-  },
-  {
-   "text": "one",
-   "start": 2.682,
-   "end": 2.81
-  },
-  {
-   "text": "could",
-   "start": 2.844,
-   "end": 2.984
-  },
-  {
-   "text": "hold",
-   "start": 3.019,
-   "end": 3.17
-  },
-  {
-   "text": "the",
-   "start": 3.204,
+   "start": 3.1,
    "end": 3.274
   },
   {
+   "text": "any",
+   "start": 3.355,
+   "end": 3.518
+  },
+  {
+   "text": "one",
+   "start": 3.599,
+   "end": 3.738
+  },
+  {
+   "text": "could",
+   "start": 3.773,
+   "end": 3.913
+  },
+  {
+   "text": "hold",
+   "start": 3.959,
+   "end": 4.191
+  },
+  {
+   "text": "the",
+   "start": 4.238,
+   "end": 4.307
+  },
+  {
    "text": "car",
-   "start": 3.32,
-   "end": 3.541
+   "start": 4.354,
+   "end": 4.621
   },
   {
    "text": "alone",
-   "start": 3.599,
-   "end": 4.098
+   "start": 4.702,
+   "end": 5.178
   }
  ],
- "duration": 4.310204,
- "audio_onset_s": 0.249,
- "audio_sha256": "97d0845027261117d808793db8b3fbe62647f68c9bd190ae28aa8c9238fe463a",
+ "duration": 5.511837,
+ "audio_onset_s": 1.497,
+ "audio_sha256": "d72ca2608ad2a1c9a73e117a64958477dc7b131e6099dfe00fbd0a0001e1f21b",
  "available_seconds": 0.0,
  "fits": false
 }

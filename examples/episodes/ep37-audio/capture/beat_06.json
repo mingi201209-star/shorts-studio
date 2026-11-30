@@ -1,92 +1,87 @@
 {
- "text": "The car stops in about three and a half feet, a hard squeeze, not a crash.",
+ "text": "It stops in about three and a half feet: a hard squeeze, not a crash.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
- "rate": "model default",
+ "rate": "speed 0.92",
  "words": [
   {
-   "text": "The",
-   "start": 0.051562,
-   "end": 0.139
-  },
-  {
-   "text": "car",
-   "start": 0.186,
-   "end": 0.383
+   "text": "It",
+   "start": 0.136,
+   "end": 0.186
   },
   {
    "text": "stops",
-   "start": 0.453,
-   "end": 0.859
+   "start": 0.232,
+   "end": 0.604
   },
   {
    "text": "in",
-   "start": 0.906,
-   "end": 0.975
+   "start": 0.65,
+   "end": 0.72
   },
   {
    "text": "about",
-   "start": 1.01,
-   "end": 1.231
+   "start": 0.766,
+   "end": 0.998
   },
   {
    "text": "three",
-   "start": 1.265,
-   "end": 1.463
+   "start": 1.033,
+   "end": 1.207
   },
   {
    "text": "and",
-   "start": 1.498,
-   "end": 1.567
+   "start": 1.231,
+   "end": 1.3
   },
   {
    "text": "a",
-   "start": 1.602,
-   "end": 1.637
+   "start": 1.335,
+   "end": 1.358
   },
   {
    "text": "half",
-   "start": 1.707,
-   "end": 1.869
+   "start": 1.405,
+   "end": 1.556
   },
   {
    "text": "feet",
-   "start": 1.916,
-   "end": 2.148
+   "start": 1.602,
+   "end": 1.869
   },
   {
    "text": "a",
    "start": 2.264,
-   "end": 2.334
+   "end": 2.31
   },
   {
    "text": "hard",
-   "start": 2.426,
-   "end": 2.659
+   "start": 2.392,
+   "end": 2.589
   },
   {
    "text": "squeeze",
-   "start": 2.705,
-   "end": 3.146
+   "start": 2.624,
+   "end": 3.17
   },
   {
    "text": "not",
-   "start": 3.193,
-   "end": 3.344
+   "start": 3.39,
+   "end": 3.599
   },
   {
    "text": "a",
-   "start": 3.379,
-   "end": 3.413
+   "start": 3.634,
+   "end": 3.669
   },
   {
    "text": "crash",
-   "start": 3.448,
-   "end": 3.959
+   "start": 3.704,
+   "end": 4.214
   }
  ],
- "duration": 4.257959,
- "audio_onset_s": 0.082,
- "audio_sha256": "2094da0d82363d54123c74fa88eb30883bc22a99647c533e7d59e6d00c9edc42",
+ "duration": 4.545306,
+ "audio_onset_s": 0.33,
+ "audio_sha256": "7858dea79a42e5c1ddea63fce5d2530192e27381f1bd1765920b629c57ee3e41",
  "available_seconds": 0.0,
  "fits": false
 }

@@ -91,6 +91,13 @@ def main():
     marker = mp.drop_marker()
     otis = mp.otis_tower(mt)
     rope_glow = mp.glow("Rope glow", (1.0, 0.55, 0.12), 6.0)
+    bpy.ops.object.light_add(type="POINT", location=(0.45, -0.2, cp.CAB_H + 1.1))
+    car_top_light = bpy.context.object                                 # the car-top inspection light (lit after the frozen opening)
+    car_top_light.parent = car["root"]
+    car_top_light.data.energy = 0.0
+    car_top_light.data.color = (1.0, 0.92, 0.78)
+    car_top_light.data.shadow_soft_size = 0.2
+    shaft_top = area("Shaft top", (0.0, 0.0, cp.SHAFT_Z[1] - 0.3), (0.0, 0.0, 0.0), 1.5, 0.0, (0.85, 0.92, 1.0))
     bpy.ops.object.light_add(type="SUN", location=(0, 0, 50))
     day = bpy.context.object
     day.data.energy = 4.0
@@ -143,7 +150,12 @@ def main():
             cp.set_stub(ob, t, slack)
             ob.hide_render = t < 0                                       # before the break the ropes are whole
         mp.set_ropes(ropes, cz, t < 0)
+        for r in ropes:
+            r.scale.x = r.scale.y = 1.7
         thick = 1.0 if sh["segment"] in ("A1-caught", "A2-wedge") else 2.2          # the frozen opening as it was rendered
+        opening = sh["segment"] in ("A1-caught", "A2-wedge")
+        car_top_light.data.energy = 0.0 if opening else 450.0
+        shaft_top.data.energy = 0.0 if opening else 2500.0
         for g in gov_rope:
             g.scale = (thick, thick, 1.0)
         if sh.get("glow_rope"):
@@ -220,7 +232,7 @@ def main():
             piv.rotation_euler = (k * math.pi + 0.0, 0.0, 0.0)
             piv.children[0].rotation_euler = (0.0, 0.0, 0.0)
             piv.rotation_euler.y = 0.0
-            piv.children[0].location = (0.0, 0.0, 0.08 + 0.07 * g["fly"])
+            piv.children[0].location = (0.0, 0.0, 0.07 + 0.11 * g["fly"])
         ox, oy, oz = mp.GOV
         gov["pawl"].rotation_euler = (0.0, 0.0, 0.0) if g["locked"] else (0.0, -0.5, 0.0)
         gov["pawl"].location = (ox + 0.12, oy, oz + 1.15 + mp.GOV_R + (0.02 if g["locked"] else 0.12))

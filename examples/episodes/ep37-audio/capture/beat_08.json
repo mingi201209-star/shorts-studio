@@ -1,67 +1,67 @@
 {
  "text": "Elisha Otis proved it in 1854 by cutting his own rope.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
- "rate": "model default",
+ "rate": "speed 0.92",
  "words": [
   {
    "text": "Elisha",
-   "start": 0.006,
-   "end": 0.534
+   "start": 0.0,
+   "end": 0.615
   },
   {
    "text": "Otis",
-   "start": 0.627,
-   "end": 0.917
+   "start": 0.72,
+   "end": 1.033
   },
   {
    "text": "proved",
-   "start": 0.975,
-   "end": 1.254
+   "start": 1.091,
+   "end": 1.347
   },
   {
    "text": "it",
-   "start": 1.289,
-   "end": 1.358
+   "start": 1.382,
+   "end": 1.451
   },
   {
    "text": "in",
-   "start": 1.405,
-   "end": 1.463
+   "start": 1.498,
+   "end": 1.556
   },
   {
    "text": "1854",
-   "start": 1.486,
-   "end": 2.508
+   "start": 1.602,
+   "end": 2.485
   },
   {
    "text": "by",
-   "start": 2.577,
-   "end": 2.705
+   "start": 2.543,
+   "end": 2.647
   },
   {
    "text": "cutting",
-   "start": 2.775,
-   "end": 3.053
+   "start": 2.705,
+   "end": 2.972
   },
   {
    "text": "his",
-   "start": 3.088,
-   "end": 3.181
+   "start": 3.007,
+   "end": 3.088
   },
   {
    "text": "own",
-   "start": 3.228,
-   "end": 3.355
+   "start": 3.135,
+   "end": 3.262
   },
   {
    "text": "rope",
-   "start": 3.413,
-   "end": 3.657
+   "start": 3.309,
+   "end": 3.634
   }
  ],
  "duration": 3.94449,
- "audio_onset_s": 0.036,
- "audio_sha256": "ede09f793b97869e8b1833a769648fbcd4313ec9858869fd714d0641a54e56e0",
+ "audio_onset_s": 0.001,
+ "audio_sha256": "b0c657c4b3b60686a87d86332b04c1cc783b0ce80017ec97c6f833ae1b2f3a0e",
  "available_seconds": 0.0,
  "fits": false
 }

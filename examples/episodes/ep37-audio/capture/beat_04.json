@@ -1,117 +1,117 @@
 {
  "text": "It loops up to a wheel in the machine room. Spin it too fast, and weights fly out and lock it.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
- "rate": "model default",
+ "rate": "speed 0.92",
  "words": [
   {
    "text": "It",
-   "start": 1.292542,
-   "end": 1.428
+   "start": 0.0,
+   "end": 0.163
   },
   {
    "text": "loops",
-   "start": 1.509,
-   "end": 1.788
+   "start": 0.244,
+   "end": 0.604
   },
   {
    "text": "up",
-   "start": 1.846,
-   "end": 1.939
+   "start": 0.662,
+   "end": 0.766
   },
   {
    "text": "to",
-   "start": 1.985,
-   "end": 2.055
+   "start": 0.824,
+   "end": 0.917
   },
   {
    "text": "a",
-   "start": 2.148,
-   "end": 2.183
+   "start": 1.022,
+   "end": 1.057
   },
   {
    "text": "wheel",
-   "start": 2.229,
-   "end": 2.485
+   "start": 1.115,
+   "end": 1.44
   },
   {
    "text": "in",
-   "start": 2.543,
-   "end": 2.601
+   "start": 1.498,
+   "end": 1.567
   },
   {
    "text": "the",
-   "start": 2.647,
-   "end": 2.717
+   "start": 1.602,
+   "end": 1.672
   },
   {
    "text": "machine",
-   "start": 2.74,
-   "end": 3.065
+   "start": 1.707,
+   "end": 2.067
   },
   {
    "text": "room",
-   "start": 3.1,
-   "end": 3.332
+   "start": 2.113,
+   "end": 2.45
   },
   {
    "text": "Spin",
-   "start": 3.669,
-   "end": 3.924
+   "start": 3.274,
+   "end": 3.657
   },
   {
    "text": "it",
-   "start": 3.971,
-   "end": 4.04
+   "start": 3.715,
+   "end": 3.785
   },
   {
    "text": "too",
-   "start": 4.063,
-   "end": 4.214
+   "start": 3.82,
+   "end": 3.959
   },
   {
    "text": "fast",
-   "start": 4.284,
-   "end": 4.714
+   "start": 4.04,
+   "end": 4.551
   },
   {
    "text": "and",
-   "start": 4.807,
-   "end": 4.957
+   "start": 4.841,
+   "end": 5.016
   },
   {
    "text": "weights",
-   "start": 5.016,
-   "end": 5.236
+   "start": 5.097,
+   "end": 5.364
   },
   {
    "text": "fly",
-   "start": 5.283,
-   "end": 5.584
+   "start": 5.41,
+   "end": 5.677
   },
   {
    "text": "out",
-   "start": 5.666,
-   "end": 5.805
+   "start": 5.77,
+   "end": 5.886
   },
   {
    "text": "and",
-   "start": 5.84,
-   "end": 5.921
+   "start": 5.921,
+   "end": 5.991
   },
   {
    "text": "lock",
-   "start": 5.991,
-   "end": 6.223
+   "start": 6.037,
+   "end": 6.258
   },
   {
    "text": "it",
-   "start": 6.293,
-   "end": 6.409
+   "start": 6.316,
+   "end": 6.478
   }
  ],
- "duration": 6.687347,
- "audio_onset_s": 1.323,
- "audio_sha256": "cf5ac3c948f31a27fd4476a7426a420bc5846a5a707045f0d5b8a2929604c941",
+ "duration": 6.817959,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "b1fead7175ebff48cc15c6bec9b7b56af208687c880d11b8c8ce976a68f2c030",
  "available_seconds": 0.0,
  "fits": false
 }

@@ -149,14 +149,15 @@ def capture(plan: Path, variant: str, out: Path) -> None:
     beats = []
     for i, b in enumerate(v["beats"], 1):
         text = b["narration_en"]
+        settings = dict(voice["settings"], **({"speed": v["speed"]} if "speed" in v else {}))     # a plan may slow the delivery
         r = _post(f"/v1/text-to-speech/{voice['voice_id']}/with-timestamps",
-                  {"text": text, "model_id": voice["speech_model"], "voice_settings": voice["settings"]})
+                  {"text": text, "model_id": voice["speech_model"], "voice_settings": settings})
         mp3 = out / f"beat_{i:02}.mp3"
         mp3.write_bytes(base64.b64decode(r["audio_base64"]))
         onset = audio_onset(mp3)
         words = retime_first_word(words_from_alignment(text, r["alignment"]), onset)
         dur = _duration(mp3)
-        beats.append({"text": text, "voice": f"elevenlabs:{voice['name']}:{voice['voice_id']}", "rate": "model default", "words": words,
+        beats.append({"text": text, "voice": f"elevenlabs:{voice['name']}:{voice['voice_id']}", "rate": f"speed {v['speed']}" if "speed" in v else "model default", "words": words,
                       "duration": dur, "audio_onset_s": round(onset, 3), "audio_sha256": hashlib.sha256(mp3.read_bytes()).hexdigest(),
                       "available_seconds": b["end"] - b["start"], "fits": dur <= b["end"] - b["start"] - 0.1})
         (out / f"beat_{i:02}.json").write_text(json.dumps(beats[-1], indent=1))

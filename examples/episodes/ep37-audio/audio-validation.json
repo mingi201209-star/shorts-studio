@@ -2,7 +2,7 @@
   "status": "PASS",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
-  "seconds": 32.983,
+  "seconds": 35.658,
   "cues": [
     {
       "start": 0.06,
@@ -35,259 +35,255 @@
       "text": "cables snaps?"
     },
     {
-      "start": 4.7649578749999995,
-      "end": 5.661395874999999,
-      "text": "First, there are"
+      "start": 4.76489275,
+      "end": 5.353309750000001,
+      "text": "There are four"
     },
     {
-      "start": 5.707395875,
-      "end": 6.241395874999999,
-      "text": "four to eight"
+      "start": 5.3883097499999995,
+      "end": 6.18930975,
+      "text": "to eight cables,"
     },
     {
-      "start": 6.276395874999999,
-      "end": 7.170395874999999,
-      "text": "cables, and any"
+      "start": 6.398309750000001,
+      "end": 7.036309750000001,
+      "text": "and any one"
     },
     {
-      "start": 7.228395874999999,
-      "end": 7.716395874999999,
-      "text": "one could hold"
+      "start": 7.071309750000001,
+      "end": 7.605309750000002,
+      "text": "could hold the"
     },
     {
-      "start": 7.750395874999999,
-      "end": 8.644395874999999,
-      "text": "the car alone."
+      "start": 7.652309750000001,
+      "end": 8.47630975,
+      "text": "car alone."
     },
     {
-      "start": 8.93252075,
-      "end": 9.508416749999999,
+      "start": 8.764369500000003,
+      "end": 9.340265500000001,
       "text": "If they all"
     },
     {
-      "start": 9.57741675,
-      "end": 10.54141675,
+      "start": 9.409265500000002,
+      "end": 10.373265500000002,
       "text": "broke, a second"
     },
     {
-      "start": 10.58741675,
-      "end": 11.156416749999998,
+      "start": 10.419265500000002,
+      "end": 10.9882655,
       "text": "rope would catch"
     },
     {
-      "start": 11.191416749999998,
-      "end": 11.40041675,
+      "start": 11.0232655,
+      "end": 11.232265500000002,
       "text": "you, the"
     },
     {
-      "start": 11.45841675,
-      "end": 12.07441675,
+      "start": 11.290265500000002,
+      "end": 11.906265500000002,
       "text": "governor rope."
     },
     {
-      "start": 12.394437625,
-      "end": 13.040895625,
+      "start": 12.166221250000003,
+      "end": 12.932221250000003,
       "text": "It loops up"
     },
     {
-      "start": 13.086895624999999,
-      "end": 13.586895624999999,
+      "start": 12.990221250000003,
+      "end": 13.606221250000003,
       "text": "to a wheel"
     },
     {
-      "start": 13.644895624999998,
-      "end": 13.818895625,
+      "start": 13.664221250000002,
+      "end": 13.838221250000004,
       "text": "in the"
     },
     {
-      "start": 13.841895625,
-      "end": 14.433895625,
+      "start": 13.873221250000004,
+      "end": 14.616221250000002,
       "text": "machine room."
     },
     {
-      "start": 14.770895625,
-      "end": 15.315895624999998,
+      "start": 15.440221250000004,
+      "end": 16.125221250000003,
       "text": "Spin it too"
     },
     {
-      "start": 15.385895624999998,
-      "end": 16.337895625,
+      "start": 16.206221250000002,
+      "end": 17.530221250000004,
       "text": "fast, and weights"
     },
     {
-      "start": 16.384895625000002,
-      "end": 17.022895625,
+      "start": 17.576221250000003,
+      "end": 18.157221250000003,
       "text": "fly out and"
     },
     {
-      "start": 17.092895625,
-      "end": 17.510895625,
+      "start": 18.203221250000002,
+      "end": 18.64422125,
       "text": "lock it."
     },
     {
-      "start": 17.830916499999997,
-      "end": 18.532916499999995,
+      "start": 18.904177000000004,
+      "end": 19.833177000000003,
       "text": "The locked rope"
     },
     {
-      "start": 18.660916499999995,
-      "end": 19.357916499999998,
+      "start": 19.914177000000006,
+      "end": 20.773177000000004,
       "text": "yanks a lever"
     },
     {
-      "start": 19.415916499999998,
-      "end": 19.925916499999996,
+      "start": 20.831177000000004,
+      "end": 21.389177000000004,
       "text": "on the car,"
     },
     {
-      "start": 20.076916499999996,
-      "end": 21.040916499999998,
+      "start": 21.644177000000006,
+      "end": 22.735177000000004,
       "text": "and steel wedges"
     },
     {
-      "start": 21.121916499999998,
-      "end": 21.864916499999996,
+      "start": 22.840177000000004,
+      "end": 23.664177000000002,
       "text": "jam against the"
     },
     {
-      "start": 21.911916499999997,
-      "end": 22.5619165,
+      "start": 23.722177000000002,
+      "end": 24.512177000000005,
       "text": "guide rails."
     },
     {
-      "start": 22.873499374999998,
-      "end": 23.680937375,
-      "text": "The car stops"
+      "start": 24.832132750000003,
+      "end": 25.416132750000003,
+      "text": "It stops in"
     },
     {
-      "start": 23.727937374999996,
-      "end": 24.284937375,
-      "text": "in about three"
+      "start": 25.462132750000002,
+      "end": 25.996132750000005,
+      "text": "about three and"
     },
     {
-      "start": 24.319937375,
-      "end": 24.690937374999997,
-      "text": "and a half"
+      "start": 26.031132750000005,
+      "end": 26.565132750000004,
+      "text": "a half feet:"
     },
     {
-      "start": 24.737937374999998,
-      "end": 25.480937374999996,
-      "text": "feet, a hard"
+      "start": 26.960132750000003,
+      "end": 27.866132750000006,
+      "text": "a hard squeeze,"
     },
     {
-      "start": 25.526937374999996,
-      "end": 26.165937375,
-      "text": "squeeze, not"
+      "start": 28.086132750000004,
+      "end": 28.910132750000002,
+      "text": "not a crash."
     },
     {
-      "start": 26.200937375,
-      "end": 26.780937374999997,
-      "text": "a crash."
-    },
-    {
-      "start": 27.086875249999995,
-      "end": 27.946958249999994,
+      "start": 29.170088500000006,
+      "end": 30.772088500000006,
       "text": "Yes, that's me"
     },
     {
-      "start": 28.004958249999994,
-      "end": 28.805958249999996,
+      "start": 30.819088500000007,
+      "end": 31.504088500000005,
       "text": "in there, again."
     },
     {
-      "start": 29.071979124999995,
-      "end": 30.319979124999996,
+      "start": 31.764044250000005,
+      "end": 33.111044250000006,
       "text": "Elisha Otis proved"
     },
     {
-      "start": 30.354979124999996,
-      "end": 31.573979124999994,
+      "start": 33.14604425,
+      "end": 34.249044250000004,
       "text": "it in 1854"
     },
     {
-      "start": 31.642979124999997,
-      "end": 32.246979124999996,
+      "start": 34.307044250000004,
+      "end": 34.852044250000006,
       "text": "by cutting his"
     },
     {
-      "start": 32.29397912499999,
-      "end": 32.722979124999995,
+      "start": 34.89904425,
+      "end": 35.398044250000005,
       "text": "own rope."
     }
   ],
   "beats": [
     {
       "start": 0,
-      "end": 4.704957874999999,
+      "end": 4.70489275,
       "narration_en": "What stops an elevator full of people from falling if every one of its cables snaps?",
-      "source_audio_sha256": "982e0ac0d1dd74b49743821b4a5ed7a18342e25f18063ebeeb90f59060bf28a6"
+      "source_audio_sha256": "2089200e793b15599ffe295a4dfa2118a46e8866b3866099aee31339bd0f66a6"
     },
     {
-      "start": 4.704957874999999,
-      "end": 8.90441675,
-      "narration_en": "First, there are four to eight cables, and any one could hold the car alone.",
-      "source_audio_sha256": "cfc3f71079be4fa8dd23f8b76c165719b5d8481ddbd87590f358408b27e7d338"
+      "start": 4.70489275,
+      "end": 8.736265500000002,
+      "narration_en": "There are four to eight cables, and any one could hold the car alone.",
+      "source_audio_sha256": "d324b64041121299a93d2fb4e1f0d49a4b0e614353effd3a284471db8263ac2e"
     },
     {
-      "start": 8.90441675,
-      "end": 12.334437625,
+      "start": 8.736265500000002,
+      "end": 12.166221250000003,
       "narration_en": "If they all broke, a second rope would catch you, the governor rope.",
       "source_audio_sha256": "787792de8dfeaa18cf400f6bdbea000351e5060272a065d5b64b077ea625bfc6"
     },
     {
-      "start": 12.334437625,
-      "end": 17.7709165,
+      "start": 12.166221250000003,
+      "end": 18.904177000000004,
       "narration_en": "It loops up to a wheel in the machine room. Spin it too fast, and weights fly out and lock it.",
-      "source_audio_sha256": "735b164ce5cf84170d4f88cf5ea96d63b07957eda32c29d4858ee7a65bf8b315"
+      "source_audio_sha256": "ae4e90eb8a18294f44b220a25320b05895db6e7dfbcc466b5c29bb3a98792585"
     },
     {
-      "start": 17.7709165,
-      "end": 22.821937374999997,
+      "start": 18.904177000000004,
+      "end": 24.772132750000004,
       "narration_en": "The locked rope yanks a lever on the car, and steel wedges jam against the guide rails.",
-      "source_audio_sha256": "3d818910b8df860d61c1ea74cca1838aeac2a1298e64cb9aef2c48b6696e16b6"
+      "source_audio_sha256": "4de02b8d3883015a84bd56d052dd5f69aa39948e18e0ba73b5806fcd80916bd7"
     },
     {
-      "start": 22.821937374999997,
-      "end": 27.040958249999996,
-      "narration_en": "The car stops in about three and a half feet, a hard squeeze, not a crash.",
-      "source_audio_sha256": "c5aa11034521b13313e18dc38706b7ca215ca0fb9274e960993087da1860566f"
+      "start": 24.772132750000004,
+      "end": 29.170088500000006,
+      "narration_en": "It stops in about three and a half feet: a hard squeeze, not a crash.",
+      "source_audio_sha256": "4600495d106d2b54e5a00e3507dfe4e7abfd1b4f9e33029a7abe6323f0cc4b6a"
     },
     {
-      "start": 27.040958249999996,
-      "end": 29.065979124999995,
+      "start": 29.170088500000006,
+      "end": 31.764044250000005,
       "narration_en": "Yes, that's me in there, again.",
-      "source_audio_sha256": "2f56031db9ce32d8089efa1adcb153d9f44c240e811089eff877b82132b47fff"
+      "source_audio_sha256": "68bf310c9281ba99ea70190a0c511ebe1c7f4115b4f606b58f602b633fd62a8f"
     },
     {
-      "start": 29.065979124999995,
-      "end": 32.983,
+      "start": 31.764044250000005,
+      "end": 35.658,
       "narration_en": "Elisha Otis proved it in 1854 by cutting his own rope.",
-      "source_audio_sha256": "f3d0d7c058d78dbd53e36ea9c0d36971e1fd4b46e2d34932f78d9d7d349d6dec"
+      "source_audio_sha256": "f408f78f143230596bccade7912e051460c13090b0895ac59b8182f5422fab1b"
     }
   ],
   "silence_gaps": [
-    0.325937,
-    0.466021,
-    0.366812,
-    0.332083,
-    0.432208,
-    0.303104,
-    0.350604,
-    0.363271
+    0.473667,
+    0.730854,
+    0.438937,
+    0.467687,
+    0.304833,
+    0.337354,
+    0.628771,
+    0.33125
   ],
   "loudness": {
     "integrated_lufs": -16.2,
-    "loudness_range_lu": 2.1,
-    "true_peak_dbfs": -1.5,
+    "loudness_range_lu": 2.5,
+    "true_peak_dbfs": -1.4,
     "shot_integrated_lufs": [
-      -16.3,
-      -15.9,
-      -16.7,
-      -15.2,
-      -18.0,
-      -15.7
+      -16.4,
+      -15.8,
+      -17.7,
+      -15.3,
+      -16.4,
+      -16.1,
+      -15.9
     ]
   },
   "production_approved": false,
-  "narration_sha256": "994cfcf1b974956484cb375c21484c490afa15312445f14ac935e3520705c2a3"
+  "narration_sha256": "0c1a577db99cadfd719aeb0c454a689de63bbda3af4a8f50d5072c525a6f27d3"
 }

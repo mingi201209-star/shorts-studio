@@ -4,7 +4,7 @@
    "id": "elevator_rest",
    "beats": [
     {
-     "narration_en": "First, there are four to eight cables, and any one could hold the car alone.",
+     "narration_en": "There are four to eight cables, and any one could hold the car alone.",
      "start": 0.0,
      "end": 0.0
     },
@@ -24,7 +24,7 @@
      "end": 0.0
     },
     {
-     "narration_en": "The car stops in about three and a half feet, a hard squeeze, not a crash.",
+     "narration_en": "It stops in about three and a half feet: a hard squeeze, not a crash.",
      "start": 0.0,
      "end": 0.0
     },
@@ -38,7 +38,8 @@
      "start": 0.0,
      "end": 0.0
     }
-   ]
+   ],
+   "speed": 0.92
   }
  ]
 }

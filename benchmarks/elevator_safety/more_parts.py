@@ -74,7 +74,9 @@ def machine_room(m):
     root = bpy.data.objects.new("Gov sheave", None)
     bpy.context.collection.objects.link(root)
     root.location = (ox, oy, oz + 1.15)
+    red = material("Governor red", (0.62, 0.05, 0.04), metal=0.3, rough=0.35)
     parts = [_cyl("Gov rim", GOV_R, 0.06, (0, 0, 0), m["steel"], rot=(0, math.pi / 2, 0), verts=48),
+             _cyl("Gov face", GOV_R - 0.03, 0.02, (0.035, 0, 0), red, rot=(0, math.pi / 2, 0), verts=48),
              _cyl("Gov groove", GOV_R + 0.005, 0.02, (0, 0, 0), m["rope"], rot=(0, math.pi / 2, 0), verts=48),
              _cyl("Gov hub", 0.06, 0.12, (0, 0, 0), m["handrail"], rot=(0, math.pi / 2, 0), verts=24)]
     for k in range(6):
@@ -82,9 +84,9 @@ def machine_room(m):
         sp_ = cube(f"Gov spoke {k}", (0, 0.5 * GOV_R * math.cos(a), 0.5 * GOV_R * math.sin(a)), (0.03, GOV_R, 0.03), m["steel"])
         sp_.rotation_euler = (a - math.pi / 2, 0, 0)
         parts.append(sp_)
-    for k in range(10):                                      # the ratchet teeth on the sheave's face
-        a = k * 2 * math.pi / 10
-        t = cube(f"Gov tooth {k}", (0.05, (GOV_R - 0.03) * math.cos(a), (GOV_R - 0.03) * math.sin(a)), (0.03, 0.05, 0.035), m["gear"])
+    for k in range(16):                                      # the ratchet teeth round the rim
+        a = k * 2 * math.pi / 16
+        t = cube(f"Gov tooth {k}", (0.0, (GOV_R + 0.015) * math.cos(a), (GOV_R + 0.015) * math.sin(a)), (0.05, 0.035, 0.03), m["steel"])
         t.rotation_euler = (a, 0, 0)
         parts.append(t)
     flyweights = []
@@ -92,13 +94,35 @@ def machine_room(m):
         piv = bpy.data.objects.new(f"Flyweight pivot {k}", None)
         bpy.context.collection.objects.link(piv)
         piv.parent = root
-        piv.location = (0.07, 0.12 * math.cos(a), 0.12 * math.sin(a))
+        piv.location = (0.07, 0.0, 0.0)
         piv.rotation_euler = (a, 0, 0)
-        w = _rbox(f"Flyweight {k}", (0.0, 0.0, 0.08), (0.04, 0.07, 0.17), m["gear"], 0.01)
+        w = _rbox(f"Flyweight {k}", (0.0, 0.0, 0.08), (0.05, 0.26, 0.07), m["gear"], 0.03)
         w.parent = piv
         flyweights.append(piv)
     for ob in parts:
         ob.parent = root
+    bpy.ops.mesh.primitive_torus_add(major_radius=GOV_R + 0.008, minor_radius=0.011, major_segments=64, minor_segments=8,
+                                     location=(0, 0, 0), rotation=(0, math.pi / 2, 0))
+    wrap = bpy.context.object
+    wrap.name = "Gov rope wrap"
+    wrap.data.materials.append(m["rope"])
+    parts.append(wrap)
+    # the traction machine: motor, brake drum with its shoes, the drive sheave with five ropes going down through the floor
+    mx, my = ox - 1.4, oy + 1.2
+    room += [_cyl("Machine motor", 0.42, 0.9, (mx - 0.75, my, oz + 0.75), sp_mat(m, "machine"), rot=(0, math.pi / 2, 0), verts=40),
+             _cyl("Machine motor fins", 0.45, 0.6, (mx - 0.75, my, oz + 0.75), m["steel"], rot=(0, math.pi / 2, 0), verts=24),
+             _cyl("Machine brake drum", 0.3, 0.2, (mx - 0.15, my, oz + 0.75), m["handrail"], rot=(0, math.pi / 2, 0), verts=40),
+             _rbox("Machine gearbox", (mx + 0.35, my, oz + 0.6), (0.6, 0.8, 1.0), sp_mat(m, "machine"), 0.04),
+             _cyl("Machine drive sheave", 0.38, 0.32, (mx + 0.85, my, oz + 0.75), m["steel"], rot=(0, math.pi / 2, 0), verts=48),
+             _rbox("Machine bedplate", (mx, my, oz + 0.12), (2.6, 1.0, 0.24), m["steel"], 0.02)]
+    for sx in (-1, 1):
+        shoe = _rbox(f"Machine brake shoe {sx}", (mx - 0.15, my + sx * 0.33, oz + 0.75), (0.16, 0.08, 0.36), m["gear"], 0.01)
+        room.append(shoe)
+    for k in range(5):
+        room.append(cube(f"Machine rope {k}", (mx + 0.75 + 0.05 * k, my - 0.38, oz + 0.35), (0.026, 0.026, 0.8), m["rope"]))
+    room.append(cube("Machine rope hole", (mx + 0.85, my - 0.38, oz + 0.005), (0.4, 0.2, 0.01), m["steel"]))
+    room.append(cube("MR light fitting", (ox, oy - 0.5, oz + 3.15), (0.25, 1.4, 0.08), m["steel"]))
+    room.append(cube("MR light tube", (ox, oy - 0.5, oz + 3.1), (0.12, 1.3, 0.03), emissive("MR tube", (0.9, 0.95, 1.0), 25.0)))
     pawl = cube("Gov pawl", (ox + 0.12, oy - 0.0, oz + 1.15 + GOV_R + 0.12), (0.05, 0.05, 0.22), m["gear"])
     rope = [cube(f"Gov rope run {k}", (ox + 0.03, oy + sy * GOV_R, oz + 0.5), (0.02, 0.02, 1.3), m["rope"]) for k, sy in enumerate((-1, 1))]
     return {"room": room, "sheave": root, "parts": parts, "flyweights": flyweights, "pawl": pawl, "rope": rope}
