@@ -73,3 +73,12 @@ takes an optional speed in the plan), and two words were trimmed ("First," and "
   the last drop as the park's lamps go out, then a copper fin slides between the magnets.
 - The line: "Subscribe for part seven: what stops a roller coaster with no power?" (3.80 s), frozen in
   examples/episodes/ep37-audio/tail. The tail is EP.38's frames 0-101 (4.25 s); the film with it is 39.9 s.
+- Built from CI run 46512625234 (EP.38's opening shards) on the CI final of run 46516747795: the tail gates all PASS (film part
+  unchanged at 53.6 dB PSNR, tail frames hash-matched to EP.38's frame records, captions say the line, no frozen frame, the mix
+  at -15.2 LUFS, true peak -1.7 dBFS, the line 8.6 dB over the effects). 958 frames, 39.92 s.
+
+## CI result (run 46516747795, 1080x1920, 16 samples)
+- Every gate PASS: physics, pace (190 wpm, 21.9 cuts a minute), opening hook (subject 100 % in frame, 44 % of the width),
+  scene alignment, telemetry, visible action, no scene text, smoothness, black opening, captions (widest 683 px), audio
+  (-15.1 LUFS, true peak -1.7 dBFS, the lines 9.3 dB over the effects). 856 frames, 35.67 s.
+- Delivered: ep05-review/EP37-elevator-safety-gear.mp4 (sha256 06d93265...), with part seven's teaser.

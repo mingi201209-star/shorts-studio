@@ -71,7 +71,10 @@
  "next_episode": {
   "episode": "EP.38",
   "film": "What stops a roller coaster at sixty miles an hour when the power goes out?",
-  "frames": "pending",
-  "ci_run": "pending"
+  "frames": [
+   0,
+   101
+  ],
+  "ci_run": 46512625234
  }
 }
