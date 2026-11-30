@@ -1,0 +1,62 @@
+{
+ "text": "And no, they won't let me ride it. I asked.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.025354,
+   "end": 0.128
+  },
+  {
+   "text": "no",
+   "start": 0.174,
+   "end": 0.453
+  },
+  {
+   "text": "they",
+   "start": 0.522,
+   "end": 0.662
+  },
+  {
+   "text": "won't",
+   "start": 0.708,
+   "end": 0.894
+  },
+  {
+   "text": "let",
+   "start": 0.929,
+   "end": 1.033
+  },
+  {
+   "text": "me",
+   "start": 1.068,
+   "end": 1.138
+  },
+  {
+   "text": "ride",
+   "start": 1.196,
+   "end": 1.451
+  },
+  {
+   "text": "it",
+   "start": 1.498,
+   "end": 1.614
+  },
+  {
+   "text": "I",
+   "start": 1.869,
+   "end": 1.927
+  },
+  {
+   "text": "asked",
+   "start": 2.032,
+   "end": 2.392
+  }
+ ],
+ "duration": 2.742857,
+ "audio_onset_s": 0.055,
+ "audio_sha256": "7b770dbf49cce7c49295affb8b2ea7755d79e97d984fe2ad005a300390d368c3",
+ "available_seconds": 6,
+ "fits": true
+}

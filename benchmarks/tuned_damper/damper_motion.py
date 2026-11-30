@@ -24,6 +24,8 @@ ZETA_D = math.sqrt(3 * MU / (8 * (1 + MU) ** 3))
 BALL_SWING = 1.0                   # m, the ball's swing in the storm shown (a record typhoon moved Taipei 101's about 1 m)
 BALL_R = 2.75                      # m (5.5 m across)
 CABLE_L = G * (T_B / F_OPT / (2 * math.pi)) ** 2      # pendulum length that swings at the tuned period
+CAR_KG = 1900.0                    # a typical American car (about 4,200 lb)
+CARS_SHOWN = 300                   # "heavier than three hundred cars"
 
 
 @lru_cache(maxsize=4096)
@@ -76,6 +78,47 @@ def state(t: float) -> dict:
     return {"t": t, "tower": xb, "ball": xd, "ball_rel": xd - xb, "tower_no_tmd": (f * response(False)["xb"] * e).real}
 
 
+def force_frac(t: float) -> float:
+    """The gusts' push on the tower at time t, as a share of its peak (+ = toward +x)."""
+    return math.cos(2 * math.pi * t / T_B)
+
+
+def ghost_x(t: float) -> float:
+    """The top's sway the same storm would give without the ball, for real (broadband) gusts: the tower's own sway over (1 - cut)."""
+    return state(t)["tower"] / (1.0 - reduction_broadband())
+
+
+def cable_pull_kn(t: float) -> float:
+    """The cables' sideways pull on the tower (kN, + = toward +x): the ball's weight times the cables' angle."""
+    return TMD_KG * G * state(t)["ball_rel"] / CABLE_L / 1000.0
+
+
+def damper_heat_j(t0: float, t1: float, n: int = 400) -> float:
+    """Heat the eight dampers make between t0 and t1 (J): their damping times the ball's speed relative to the tower, squared."""
+    wd = F_OPT * 2 * math.pi / T_B
+    cd = 2 * ZETA_D * TMD_KG * wd
+    dt = (t1 - t0) / n
+    e = 0.0
+    for k in range(n):
+        a, b = t0 + k * dt, t0 + (k + 1) * dt
+        v = (state(b)["ball_rel"] - state(a)["ball_rel"]) / dt
+        e += cd * v * v * dt
+    return e
+
+
+def heat_shown(t0: float, t: float) -> float:
+    """The thermal shot's heat, 0..1: warm from the storm so far (0.25), plus what the dampers make from the cut on, over half a
+    cycle's worth."""
+    half = damper_heat_j(0.0, T_B / 2)
+    return min(1.0, 0.25 + 0.75 * damper_heat_j(t0, t) / half) if t > t0 else 0.25
+
+
+def lamp_tilt(t: float) -> float:
+    """A pendant lamp's lean in the office (radians): the floor's sideways acceleration over g."""
+    wb = 2 * math.pi / T_B
+    return -wb * wb * state(t)["tower"] / G
+
+
 def damper_physics() -> dict:
     problems = []
     red = reduction_broadband()
@@ -83,8 +126,11 @@ def damper_physics() -> dict:
         problems.append(f"sway cut {red:.0%} in a real (broadband) storm, outside the 30-50 % reported for such dampers")
     lag = cmath.phase(response(True)["xd"] - response(True)["xb"]) - cmath.phase(response(True)["xb"])
     lag = (math.degrees(lag) + 360) % 360
+    if CARS_SHOWN * CAR_KG >= TMD_KG:
+        problems.append(f"{CARS_SHOWN} cars at {CAR_KG:.0f} kg weigh {CARS_SHOWN * CAR_KG / 1e3:.0f} t, not less than the ball")
     if not 60 <= lag <= 120 and not 240 <= lag <= 300:
         problems.append(f"the ball is {lag:.0f} degrees out of step with the tower, not about a quarter cycle")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "mass_ratio": round(MU, 5), "sway_cut_broadband": round(red, 3), "sway_cut_at_resonance": round(reduction(), 3),
             "tower_amp_m": round(force_amp() * abs(response(True)["xb"]), 3), "tower_amp_no_tmd_m": round(force_amp() * abs(response(False)["xb"]), 3),
-            "ball_swing_m": BALL_SWING, "cable_m": round(CABLE_L, 2), "lag_deg": round(lag)}
+            "ball_swing_m": BALL_SWING, "cable_m": round(CABLE_L, 2), "lag_deg": round(lag),
+            "cars_equal": round(TMD_KG / CAR_KG), "office_lamp_tilt_deg": round(math.degrees(abs(lamp_tilt(T_B / 4))), 3)}

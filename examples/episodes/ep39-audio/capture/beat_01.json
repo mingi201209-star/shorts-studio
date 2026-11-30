@@ -1,0 +1,57 @@
+{
+ "text": "What stops a skyscraper from swaying in a typhoon?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.185,
+   "end": 0.348
+  },
+  {
+   "text": "stops",
+   "start": 0.406,
+   "end": 0.731
+  },
+  {
+   "text": "a",
+   "start": 0.766,
+   "end": 0.801
+  },
+  {
+   "text": "skyscraper",
+   "start": 0.848,
+   "end": 1.509
+  },
+  {
+   "text": "from",
+   "start": 1.556,
+   "end": 1.683
+  },
+  {
+   "text": "swaying",
+   "start": 1.73,
+   "end": 2.055
+  },
+  {
+   "text": "in",
+   "start": 2.09,
+   "end": 2.148
+  },
+  {
+   "text": "a",
+   "start": 2.194,
+   "end": 2.218
+  },
+  {
+   "text": "typhoon",
+   "start": 2.264,
+   "end": 2.833
+  }
+ ],
+ "duration": 3.108571,
+ "audio_onset_s": 0.215,
+ "audio_sha256": "bd85a2f1023101a52ebf60828cf34782d05cb13f402b47355e788eb7d0e74d57",
+ "available_seconds": 0,
+ "fits": false
+}

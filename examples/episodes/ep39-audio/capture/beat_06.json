@@ -1,0 +1,82 @@
+{
+ "text": "That cuts the sway by about a third, so people upstairs don't get seasick.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "That",
+   "start": 0.387771,
+   "end": 0.557
+  },
+  {
+   "text": "cuts",
+   "start": 0.639,
+   "end": 0.871
+  },
+  {
+   "text": "the",
+   "start": 0.917,
+   "end": 0.998
+  },
+  {
+   "text": "sway",
+   "start": 1.045,
+   "end": 1.3
+  },
+  {
+   "text": "by",
+   "start": 1.358,
+   "end": 1.486
+  },
+  {
+   "text": "about",
+   "start": 1.544,
+   "end": 1.753
+  },
+  {
+   "text": "a",
+   "start": 1.8,
+   "end": 1.823
+  },
+  {
+   "text": "third",
+   "start": 1.881,
+   "end": 2.31
+  },
+  {
+   "text": "so",
+   "start": 2.705,
+   "end": 2.868
+  },
+  {
+   "text": "people",
+   "start": 2.949,
+   "end": 3.204
+  },
+  {
+   "text": "upstairs",
+   "start": 3.228,
+   "end": 3.669
+  },
+  {
+   "text": "don't",
+   "start": 3.715,
+   "end": 3.901
+  },
+  {
+   "text": "get",
+   "start": 3.936,
+   "end": 4.063
+  },
+  {
+   "text": "seasick",
+   "start": 4.122,
+   "end": 4.644
+  }
+ ],
+ "duration": 5.01551,
+ "audio_onset_s": 0.418,
+ "audio_sha256": "7ddd71fd12aedcbfc87b06e18cf01680f7d9279772077c2fcc401987f3ec1a19",
+ "available_seconds": 6,
+ "fits": true
+}

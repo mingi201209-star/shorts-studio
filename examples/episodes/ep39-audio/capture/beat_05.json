@@ -1,0 +1,67 @@
+{
+ "text": "Eight giant shock absorbers under it turn that swinging into heat.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Eight",
+   "start": 0.147021,
+   "end": 0.406
+  },
+  {
+   "text": "giant",
+   "start": 0.464,
+   "end": 0.813
+  },
+  {
+   "text": "shock",
+   "start": 0.871,
+   "end": 1.161
+  },
+  {
+   "text": "absorbers",
+   "start": 1.219,
+   "end": 1.707
+  },
+  {
+   "text": "under",
+   "start": 1.788,
+   "end": 1.962
+  },
+  {
+   "text": "it",
+   "start": 2.02,
+   "end": 2.113
+  },
+  {
+   "text": "turn",
+   "start": 2.171,
+   "end": 2.461
+  },
+  {
+   "text": "that",
+   "start": 2.543,
+   "end": 2.705
+  },
+  {
+   "text": "swinging",
+   "start": 2.763,
+   "end": 3.135
+  },
+  {
+   "text": "into",
+   "start": 3.193,
+   "end": 3.355
+  },
+  {
+   "text": "heat",
+   "start": 3.437,
+   "end": 3.75
+  }
+ ],
+ "duration": 4.075102,
+ "audio_onset_s": 0.177,
+ "audio_sha256": "95f39b246b43497c91147205226b75eb44e91a4e11e334de21d5315e5bd2a6e4",
+ "available_seconds": 6,
+ "fits": true
+}

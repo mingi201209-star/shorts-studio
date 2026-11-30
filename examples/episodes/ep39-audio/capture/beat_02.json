@@ -1,0 +1,72 @@
+{
+ "text": "Near the top hangs a steel ball heavier than three hundred cars.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Near",
+   "start": 0.175708,
+   "end": 0.383
+  },
+  {
+   "text": "the",
+   "start": 0.441,
+   "end": 0.511
+  },
+  {
+   "text": "top",
+   "start": 0.557,
+   "end": 0.813
+  },
+  {
+   "text": "hangs",
+   "start": 0.859,
+   "end": 1.08
+  },
+  {
+   "text": "a",
+   "start": 1.115,
+   "end": 1.149
+  },
+  {
+   "text": "steel",
+   "start": 1.196,
+   "end": 1.509
+  },
+  {
+   "text": "ball",
+   "start": 1.567,
+   "end": 1.834
+  },
+  {
+   "text": "heavier",
+   "start": 1.916,
+   "end": 2.218
+  },
+  {
+   "text": "than",
+   "start": 2.252,
+   "end": 2.38
+  },
+  {
+   "text": "three",
+   "start": 2.426,
+   "end": 2.659
+  },
+  {
+   "text": "hundred",
+   "start": 2.705,
+   "end": 2.949
+  },
+  {
+   "text": "cars",
+   "start": 2.995,
+   "end": 3.529
+  }
+ ],
+ "duration": 3.892245,
+ "audio_onset_s": 0.206,
+ "audio_sha256": "f582c9f7468da6b60c4e3c39dd599385f7b3f7b71de3258630f46b7f4622fb70",
+ "available_seconds": 6,
+ "fits": true
+}

@@ -1,0 +1,265 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 34.637,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 0.676,
+      "text": "What stops a"
+    },
+    {
+      "start": 0.723,
+      "end": 1.9300000000000002,
+      "text": "skyscraper from swaying"
+    },
+    {
+      "start": 1.9649999999999999,
+      "end": 2.708,
+      "text": "in a typhoon?"
+    },
+    {
+      "start": 3.1580365000000006,
+      "end": 3.7953285000000005,
+      "text": "Near the top"
+    },
+    {
+      "start": 3.8413285000000004,
+      "end": 4.491328500000001,
+      "text": "hangs a steel"
+    },
+    {
+      "start": 4.5493285000000006,
+      "end": 5.3623285,
+      "text": "ball heavier than"
+    },
+    {
+      "start": 5.408328500000001,
+      "end": 6.511328500000001,
+      "text": "three hundred cars."
+    },
+    {
+      "start": 6.901365,
+      "end": 7.923365,
+      "text": "Its cables are"
+    },
+    {
+      "start": 8.004365,
+      "end": 8.735365,
+      "text": "just the right"
+    },
+    {
+      "start": 8.793365,
+      "end": 9.745365,
+      "text": "length, so it"
+    },
+    {
+      "start": 9.792365,
+      "end": 10.721365,
+      "text": "swings in time"
+    },
+    {
+      "start": 10.744365,
+      "end": 11.487365,
+      "text": "with the tower."
+    },
+    {
+      "start": 11.9374015,
+      "end": 12.4126095,
+      "text": "When the wind"
+    },
+    {
+      "start": 12.458609500000001,
+      "end": 13.2946095,
+      "text": "shoves the tower,"
+    },
+    {
+      "start": 13.5506095,
+      "end": 14.2936095,
+      "text": "the ball lags"
+    },
+    {
+      "start": 14.3516095,
+      "end": 15.3726095,
+      "text": "behind, and its"
+    },
+    {
+      "start": 15.4306095,
+      "end": 16.3366095,
+      "text": "cables tug the"
+    },
+    {
+      "start": 16.3716095,
+      "end": 17.1376095,
+      "text": "tower back."
+    },
+    {
+      "start": 17.587646,
+      "end": 18.601625000000002,
+      "text": "Eight giant shock"
+    },
+    {
+      "start": 18.659625000000002,
+      "end": 19.553625,
+      "text": "absorbers under it"
+    },
+    {
+      "start": 19.611625,
+      "end": 20.575625000000002,
+      "text": "turn that swinging"
+    },
+    {
+      "start": 20.633625000000002,
+      "end": 21.190625,
+      "text": "into heat."
+    },
+    {
+      "start": 21.640661500000004,
+      "end": 22.250890500000004,
+      "text": "That cuts the"
+    },
+    {
+      "start": 22.2978905,
+      "end": 23.005890500000003,
+      "text": "sway by about"
+    },
+    {
+      "start": 23.052890500000004,
+      "end": 24.1208905,
+      "text": "a third, so"
+    },
+    {
+      "start": 24.201890500000005,
+      "end": 25.153890500000003,
+      "text": "people upstairs don't"
+    },
+    {
+      "start": 25.188890500000003,
+      "end": 25.896890500000005,
+      "text": "get seasick."
+    },
+    {
+      "start": 26.286927000000002,
+      "end": 28.016927000000003,
+      "text": "In 2015, a"
+    },
+    {
+      "start": 28.144927000000003,
+      "end": 29.235927000000004,
+      "text": "typhoon swung the"
+    },
+    {
+      "start": 29.293927000000004,
+      "end": 29.757927000000002,
+      "text": "real one in"
+    },
+    {
+      "start": 29.839927000000003,
+      "end": 30.860927000000004,
+      "text": "Taipei more than"
+    },
+    {
+      "start": 30.907927,
+      "end": 31.464927000000003,
+      "text": "three feet."
+    },
+    {
+      "start": 31.880317500000004,
+      "end": 32.5169635,
+      "text": "And no, they"
+    },
+    {
+      "start": 32.5629635,
+      "end": 32.9929635,
+      "text": "won't let me"
+    },
+    {
+      "start": 33.0509635,
+      "end": 33.4689635,
+      "text": "ride it."
+    },
+    {
+      "start": 33.7239635,
+      "end": 34.24696350000001,
+      "text": "I asked."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.0980365000000005,
+      "narration_en": "What stops a skyscraper from swaying in a typhoon?",
+      "source_audio_sha256": "38f3a140d3e8241d9d09ec377fe0b5cbc614cba4e260201eed10d6df5bcc2c4d"
+    },
+    {
+      "start": 3.0980365000000005,
+      "end": 6.901365,
+      "narration_en": "Near the top hangs a steel ball heavier than three hundred cars.",
+      "source_audio_sha256": "89db601718f736d414e506e89cdeea2b97346ac692cbca4ac8120edbf184eea8"
+    },
+    {
+      "start": 6.901365,
+      "end": 11.877401500000001,
+      "narration_en": "Its cables are just the right length, so it swings in time with the tower.",
+      "source_audio_sha256": "9ba0986cb2a1ac46b4d89672551d55413987a6f19c329f4f375e8519b5831ff0"
+    },
+    {
+      "start": 11.877401500000001,
+      "end": 17.527646,
+      "narration_en": "When the wind shoves the tower, the ball lags behind, and its cables tug the tower back.",
+      "source_audio_sha256": "12f0d9ff7aa81d35dd82cab75087d754e35a1790de203e4893f38e68c5680181"
+    },
+    {
+      "start": 17.527646,
+      "end": 21.5806615,
+      "narration_en": "Eight giant shock absorbers under it turn that swinging into heat.",
+      "source_audio_sha256": "3da3c8bd11a6c96f1ffd071450adc52f2d06187e6da1fc2532236991c3f189de"
+    },
+    {
+      "start": 21.5806615,
+      "end": 26.286927000000002,
+      "narration_en": "That cuts the sway by about a third, so people upstairs don't get seasick.",
+      "source_audio_sha256": "2339cf00ab5cbf50673ff801bcf0be01b19530335f4763de58b9631792295423"
+    },
+    {
+      "start": 26.286927000000002,
+      "end": 31.854963500000004,
+      "narration_en": "In 2015, a typhoon swung the real one in Taipei more than three feet.",
+      "source_audio_sha256": "55d88500d7010a08f0b24f5e9566acfd24059cc9d7a3470d6eeb1d0e607561d4"
+    },
+    {
+      "start": 31.854963500000004,
+      "end": 34.637,
+      "narration_en": "And no, they won't let me ride it. I asked.",
+      "source_audio_sha256": "93b916a704b75cea6a4d4df11eb10d3b200eadb1b1e8e93526404c6ed1a95f1d"
+    }
+  ],
+  "silence_gaps": [
+    0.431875,
+    0.332292,
+    0.491937,
+    0.339417,
+    0.579271,
+    0.417063,
+    0.46975,
+    0.327604,
+    0.513917,
+    0.379625
+  ],
+  "loudness": {
+    "integrated_lufs": -16.2,
+    "loudness_range_lu": 1.9,
+    "true_peak_dbfs": -1.4,
+    "shot_integrated_lufs": [
+      -15.6,
+      -16.9,
+      -16.4,
+      -16.1,
+      -16.0,
+      -16.4
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "892e42c1fd1d94c50f90ae0455a11c7fe64f9f4966cd7e7897f53a99f2d8582e"
+}

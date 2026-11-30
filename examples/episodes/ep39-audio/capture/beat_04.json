@@ -1,0 +1,97 @@
+{
+ "text": "When the wind shoves the tower, the ball lags behind, and its cables tug the tower back.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "When",
+   "start": 0.929792,
+   "end": 1.068
+  },
+  {
+   "text": "the",
+   "start": 1.103,
+   "end": 1.173
+  },
+  {
+   "text": "wind",
+   "start": 1.207,
+   "end": 1.405
+  },
+  {
+   "text": "shoves",
+   "start": 1.451,
+   "end": 1.741
+  },
+  {
+   "text": "the",
+   "start": 1.788,
+   "end": 1.858
+  },
+  {
+   "text": "tower",
+   "start": 1.904,
+   "end": 2.287
+  },
+  {
+   "text": "the",
+   "start": 2.543,
+   "end": 2.635
+  },
+  {
+   "text": "ball",
+   "start": 2.682,
+   "end": 2.914
+  },
+  {
+   "text": "lags",
+   "start": 2.972,
+   "end": 3.286
+  },
+  {
+   "text": "behind",
+   "start": 3.344,
+   "end": 3.913
+  },
+  {
+   "text": "and",
+   "start": 4.029,
+   "end": 4.191
+  },
+  {
+   "text": "its",
+   "start": 4.249,
+   "end": 4.365
+  },
+  {
+   "text": "cables",
+   "start": 4.423,
+   "end": 4.841
+  },
+  {
+   "text": "tug",
+   "start": 4.923,
+   "end": 5.201
+  },
+  {
+   "text": "the",
+   "start": 5.259,
+   "end": 5.329
+  },
+  {
+   "text": "tower",
+   "start": 5.364,
+   "end": 5.677
+  },
+  {
+   "text": "back",
+   "start": 5.759,
+   "end": 6.13
+  }
+ ],
+ "duration": 6.452245,
+ "audio_onset_s": 0.96,
+ "audio_sha256": "6b3e326f141f1865b404463b468a60767454d52578d4f0d42cf43f0598bb4836",
+ "available_seconds": 6,
+ "fits": false
+}

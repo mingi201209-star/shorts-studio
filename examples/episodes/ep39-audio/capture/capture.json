@@ -1,0 +1,612 @@
+{
+  "variant": "ep39",
+  "note": "line 1 frozen (line1/); lines 2-8 at speed 0.92, the shorter of two takes each",
+  "beats": [
+    {
+      "text": "What stops a skyscraper from swaying in a typhoon?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.185,
+          "end": 0.348
+        },
+        {
+          "text": "stops",
+          "start": 0.406,
+          "end": 0.731
+        },
+        {
+          "text": "a",
+          "start": 0.766,
+          "end": 0.801
+        },
+        {
+          "text": "skyscraper",
+          "start": 0.848,
+          "end": 1.509
+        },
+        {
+          "text": "from",
+          "start": 1.556,
+          "end": 1.683
+        },
+        {
+          "text": "swaying",
+          "start": 1.73,
+          "end": 2.055
+        },
+        {
+          "text": "in",
+          "start": 2.09,
+          "end": 2.148
+        },
+        {
+          "text": "a",
+          "start": 2.194,
+          "end": 2.218
+        },
+        {
+          "text": "typhoon",
+          "start": 2.264,
+          "end": 2.833
+        }
+      ],
+      "duration": 3.108571,
+      "audio_onset_s": 0.215,
+      "audio_sha256": "38f3a140d3e8241d9d09ec377fe0b5cbc614cba4e260201eed10d6df5bcc2c4d",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "Near the top hangs a steel ball heavier than three hundred cars.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Near",
+          "start": 0.175708,
+          "end": 0.383
+        },
+        {
+          "text": "the",
+          "start": 0.441,
+          "end": 0.511
+        },
+        {
+          "text": "top",
+          "start": 0.557,
+          "end": 0.813
+        },
+        {
+          "text": "hangs",
+          "start": 0.859,
+          "end": 1.08
+        },
+        {
+          "text": "a",
+          "start": 1.115,
+          "end": 1.149
+        },
+        {
+          "text": "steel",
+          "start": 1.196,
+          "end": 1.509
+        },
+        {
+          "text": "ball",
+          "start": 1.567,
+          "end": 1.834
+        },
+        {
+          "text": "heavier",
+          "start": 1.916,
+          "end": 2.218
+        },
+        {
+          "text": "than",
+          "start": 2.252,
+          "end": 2.38
+        },
+        {
+          "text": "three",
+          "start": 2.426,
+          "end": 2.659
+        },
+        {
+          "text": "hundred",
+          "start": 2.705,
+          "end": 2.949
+        },
+        {
+          "text": "cars",
+          "start": 2.995,
+          "end": 3.529
+        }
+      ],
+      "duration": 3.892245,
+      "audio_onset_s": 0.206,
+      "audio_sha256": "89db601718f736d414e506e89cdeea2b97346ac692cbca4ac8120edbf184eea8",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "Its cables are just the right length, so it swings in time with the tower.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Its",
+          "start": 0.0,
+          "end": 0.255
+        },
+        {
+          "text": "cables",
+          "start": 0.348,
+          "end": 0.859
+        },
+        {
+          "text": "are",
+          "start": 0.906,
+          "end": 1.022
+        },
+        {
+          "text": "just",
+          "start": 1.103,
+          "end": 1.382
+        },
+        {
+          "text": "the",
+          "start": 1.416,
+          "end": 1.509
+        },
+        {
+          "text": "right",
+          "start": 1.591,
+          "end": 1.834
+        },
+        {
+          "text": "length",
+          "start": 1.892,
+          "end": 2.264
+        },
+        {
+          "text": "so",
+          "start": 2.519,
+          "end": 2.694
+        },
+        {
+          "text": "it",
+          "start": 2.775,
+          "end": 2.844
+        },
+        {
+          "text": "swings",
+          "start": 2.891,
+          "end": 3.344
+        },
+        {
+          "text": "in",
+          "start": 3.39,
+          "end": 3.471
+        },
+        {
+          "text": "time",
+          "start": 3.553,
+          "end": 3.82
+        },
+        {
+          "text": "with",
+          "start": 3.843,
+          "end": 3.971
+        },
+        {
+          "text": "the",
+          "start": 4.005,
+          "end": 4.075
+        },
+        {
+          "text": "tower",
+          "start": 4.122,
+          "end": 4.586
+        }
+      ],
+      "duration": 4.91102,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "9ba0986cb2a1ac46b4d89672551d55413987a6f19c329f4f375e8519b5831ff0",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "When the wind shoves the tower, the ball lags behind, and its cables tug the tower back.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "When",
+          "start": 0.929792,
+          "end": 1.068
+        },
+        {
+          "text": "the",
+          "start": 1.103,
+          "end": 1.173
+        },
+        {
+          "text": "wind",
+          "start": 1.207,
+          "end": 1.405
+        },
+        {
+          "text": "shoves",
+          "start": 1.451,
+          "end": 1.741
+        },
+        {
+          "text": "the",
+          "start": 1.788,
+          "end": 1.858
+        },
+        {
+          "text": "tower",
+          "start": 1.904,
+          "end": 2.287
+        },
+        {
+          "text": "the",
+          "start": 2.543,
+          "end": 2.635
+        },
+        {
+          "text": "ball",
+          "start": 2.682,
+          "end": 2.914
+        },
+        {
+          "text": "lags",
+          "start": 2.972,
+          "end": 3.286
+        },
+        {
+          "text": "behind",
+          "start": 3.344,
+          "end": 3.913
+        },
+        {
+          "text": "and",
+          "start": 4.029,
+          "end": 4.191
+        },
+        {
+          "text": "its",
+          "start": 4.249,
+          "end": 4.365
+        },
+        {
+          "text": "cables",
+          "start": 4.423,
+          "end": 4.841
+        },
+        {
+          "text": "tug",
+          "start": 4.923,
+          "end": 5.201
+        },
+        {
+          "text": "the",
+          "start": 5.259,
+          "end": 5.329
+        },
+        {
+          "text": "tower",
+          "start": 5.364,
+          "end": 5.677
+        },
+        {
+          "text": "back",
+          "start": 5.759,
+          "end": 6.13
+        }
+      ],
+      "duration": 6.452245,
+      "audio_onset_s": 0.96,
+      "audio_sha256": "12f0d9ff7aa81d35dd82cab75087d754e35a1790de203e4893f38e68c5680181",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "Eight giant shock absorbers under it turn that swinging into heat.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Eight",
+          "start": 0.147021,
+          "end": 0.406
+        },
+        {
+          "text": "giant",
+          "start": 0.464,
+          "end": 0.813
+        },
+        {
+          "text": "shock",
+          "start": 0.871,
+          "end": 1.161
+        },
+        {
+          "text": "absorbers",
+          "start": 1.219,
+          "end": 1.707
+        },
+        {
+          "text": "under",
+          "start": 1.788,
+          "end": 1.962
+        },
+        {
+          "text": "it",
+          "start": 2.02,
+          "end": 2.113
+        },
+        {
+          "text": "turn",
+          "start": 2.171,
+          "end": 2.461
+        },
+        {
+          "text": "that",
+          "start": 2.543,
+          "end": 2.705
+        },
+        {
+          "text": "swinging",
+          "start": 2.763,
+          "end": 3.135
+        },
+        {
+          "text": "into",
+          "start": 3.193,
+          "end": 3.355
+        },
+        {
+          "text": "heat",
+          "start": 3.437,
+          "end": 3.75
+        }
+      ],
+      "duration": 4.075102,
+      "audio_onset_s": 0.177,
+      "audio_sha256": "3da3c8bd11a6c96f1ffd071450adc52f2d06187e6da1fc2532236991c3f189de",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "That cuts the sway by about a third, so people upstairs don't get seasick.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "That",
+          "start": 0.387771,
+          "end": 0.557
+        },
+        {
+          "text": "cuts",
+          "start": 0.639,
+          "end": 0.871
+        },
+        {
+          "text": "the",
+          "start": 0.917,
+          "end": 0.998
+        },
+        {
+          "text": "sway",
+          "start": 1.045,
+          "end": 1.3
+        },
+        {
+          "text": "by",
+          "start": 1.358,
+          "end": 1.486
+        },
+        {
+          "text": "about",
+          "start": 1.544,
+          "end": 1.753
+        },
+        {
+          "text": "a",
+          "start": 1.8,
+          "end": 1.823
+        },
+        {
+          "text": "third",
+          "start": 1.881,
+          "end": 2.31
+        },
+        {
+          "text": "so",
+          "start": 2.705,
+          "end": 2.868
+        },
+        {
+          "text": "people",
+          "start": 2.949,
+          "end": 3.204
+        },
+        {
+          "text": "upstairs",
+          "start": 3.228,
+          "end": 3.669
+        },
+        {
+          "text": "don't",
+          "start": 3.715,
+          "end": 3.901
+        },
+        {
+          "text": "get",
+          "start": 3.936,
+          "end": 4.063
+        },
+        {
+          "text": "seasick",
+          "start": 4.122,
+          "end": 4.644
+        }
+      ],
+      "duration": 5.01551,
+      "audio_onset_s": 0.418,
+      "audio_sha256": "2339cf00ab5cbf50673ff801bcf0be01b19530335f4763de58b9631792295423",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "In 2015, a typhoon swung the real one in Taipei more than three feet.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "In",
+          "start": 0.0,
+          "end": 0.221
+        },
+        {
+          "text": "2015",
+          "start": 0.325,
+          "end": 1.231
+        },
+        {
+          "text": "a",
+          "start": 1.649,
+          "end": 1.73
+        },
+        {
+          "text": "typhoon",
+          "start": 1.858,
+          "end": 2.496
+        },
+        {
+          "text": "swung",
+          "start": 2.577,
+          "end": 2.821
+        },
+        {
+          "text": "the",
+          "start": 2.879,
+          "end": 2.949
+        },
+        {
+          "text": "real",
+          "start": 3.007,
+          "end": 3.193
+        },
+        {
+          "text": "one",
+          "start": 3.251,
+          "end": 3.379
+        },
+        {
+          "text": "in",
+          "start": 3.413,
+          "end": 3.471
+        },
+        {
+          "text": "Taipei",
+          "start": 3.553,
+          "end": 4.11
+        },
+        {
+          "text": "more",
+          "start": 4.203,
+          "end": 4.389
+        },
+        {
+          "text": "than",
+          "start": 4.423,
+          "end": 4.574
+        },
+        {
+          "text": "three",
+          "start": 4.621,
+          "end": 4.865
+        },
+        {
+          "text": "feet",
+          "start": 4.911,
+          "end": 5.178
+        }
+      ],
+      "duration": 5.511837,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "55d88500d7010a08f0b24f5e9566acfd24059cc9d7a3470d6eeb1d0e607561d4",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "And no, they won't let me ride it. I asked.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.025354,
+          "end": 0.128
+        },
+        {
+          "text": "no",
+          "start": 0.174,
+          "end": 0.453
+        },
+        {
+          "text": "they",
+          "start": 0.522,
+          "end": 0.662
+        },
+        {
+          "text": "won't",
+          "start": 0.708,
+          "end": 0.894
+        },
+        {
+          "text": "let",
+          "start": 0.929,
+          "end": 1.033
+        },
+        {
+          "text": "me",
+          "start": 1.068,
+          "end": 1.138
+        },
+        {
+          "text": "ride",
+          "start": 1.196,
+          "end": 1.451
+        },
+        {
+          "text": "it",
+          "start": 1.498,
+          "end": 1.614
+        },
+        {
+          "text": "I",
+          "start": 1.869,
+          "end": 1.927
+        },
+        {
+          "text": "asked",
+          "start": 2.032,
+          "end": 2.392
+        }
+      ],
+      "duration": 2.742857,
+      "audio_onset_s": 0.055,
+      "audio_sha256": "93b916a704b75cea6a4d4df11eb10d3b200eadb1b1e8e93526404c6ed1a95f1d",
+      "available_seconds": 6,
+      "fits": true
+    }
+  ]
+}

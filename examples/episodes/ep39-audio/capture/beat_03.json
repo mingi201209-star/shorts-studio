@@ -1,0 +1,87 @@
+{
+ "text": "Its cables are just the right length, so it swings in time with the tower.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Its",
+   "start": 0.0,
+   "end": 0.255
+  },
+  {
+   "text": "cables",
+   "start": 0.348,
+   "end": 0.859
+  },
+  {
+   "text": "are",
+   "start": 0.906,
+   "end": 1.022
+  },
+  {
+   "text": "just",
+   "start": 1.103,
+   "end": 1.382
+  },
+  {
+   "text": "the",
+   "start": 1.416,
+   "end": 1.509
+  },
+  {
+   "text": "right",
+   "start": 1.591,
+   "end": 1.834
+  },
+  {
+   "text": "length",
+   "start": 1.892,
+   "end": 2.264
+  },
+  {
+   "text": "so",
+   "start": 2.519,
+   "end": 2.694
+  },
+  {
+   "text": "it",
+   "start": 2.775,
+   "end": 2.844
+  },
+  {
+   "text": "swings",
+   "start": 2.891,
+   "end": 3.344
+  },
+  {
+   "text": "in",
+   "start": 3.39,
+   "end": 3.471
+  },
+  {
+   "text": "time",
+   "start": 3.553,
+   "end": 3.82
+  },
+  {
+   "text": "with",
+   "start": 3.843,
+   "end": 3.971
+  },
+  {
+   "text": "the",
+   "start": 4.005,
+   "end": 4.075
+  },
+  {
+   "text": "tower",
+   "start": 4.122,
+   "end": 4.586
+  }
+ ],
+ "duration": 4.91102,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "870780158765196246cb12123d4f2b87bc1aafb51d925f93ca1a8a52f5d702b7",
+ "available_seconds": 6,
+ "fits": true
+}

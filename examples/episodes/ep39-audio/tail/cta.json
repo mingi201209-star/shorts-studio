@@ -1,0 +1,82 @@
+{
+ "text": "Subscribe for part nine: what happens when a bird hits a jet engine?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.337479,
+   "end": 0.813
+  },
+  {
+   "text": "for",
+   "start": 0.848,
+   "end": 0.952
+  },
+  {
+   "text": "part",
+   "start": 0.998,
+   "end": 1.184
+  },
+  {
+   "text": "nine",
+   "start": 1.242,
+   "end": 1.707
+  },
+  {
+   "text": "what",
+   "start": 2.032,
+   "end": 2.276
+  },
+  {
+   "text": "happens",
+   "start": 2.357,
+   "end": 2.798
+  },
+  {
+   "text": "when",
+   "start": 2.833,
+   "end": 2.995
+  },
+  {
+   "text": "a",
+   "start": 3.042,
+   "end": 3.077
+  },
+  {
+   "text": "bird",
+   "start": 3.146,
+   "end": 3.425
+  },
+  {
+   "text": "hits",
+   "start": 3.471,
+   "end": 3.68
+  },
+  {
+   "text": "a",
+   "start": 3.715,
+   "end": 3.75
+  },
+  {
+   "text": "jet",
+   "start": 3.831,
+   "end": 4.04
+  },
+  {
+   "text": "engine",
+   "start": 4.11,
+   "end": 4.47
+  }
+ ],
+ "audio_onset_s": 0.367,
+ "source_mp3_sha256": "e09fce66425db4dbe8b78034c5bd5ef404b5388224cf935f3cce50515664535c",
+ "wav_sha256": "c313b559355d8b22d971ecc34452b5d4c0a31c53f5374503fb98538ece63bd49",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the cleanest of three takes (one ran long, one paused 0.9 s)",
+ "next_episode": {
+  "episode": "EP.40",
+  "film": "What happens when a bird hits a jet engine at full power?",
+  "frames": "pending",
+  "ci_run": "pending"
+ }
+}
