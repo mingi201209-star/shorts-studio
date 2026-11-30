@@ -1,0 +1,87 @@
+{
+ "text": "A metal fin moving past a magnet gets swirling eddy currents, and they push back.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.02,
+   "end": 0.07
+  },
+  {
+   "text": "metal",
+   "start": 0.151,
+   "end": 0.395
+  },
+  {
+   "text": "fin",
+   "start": 0.453,
+   "end": 0.685
+  },
+  {
+   "text": "moving",
+   "start": 0.766,
+   "end": 1.022
+  },
+  {
+   "text": "past",
+   "start": 1.068,
+   "end": 1.324
+  },
+  {
+   "text": "a",
+   "start": 1.37,
+   "end": 1.393
+  },
+  {
+   "text": "magnet",
+   "start": 1.451,
+   "end": 1.811
+  },
+  {
+   "text": "gets",
+   "start": 1.869,
+   "end": 2.043
+  },
+  {
+   "text": "swirling",
+   "start": 2.078,
+   "end": 2.566
+  },
+  {
+   "text": "eddy",
+   "start": 2.624,
+   "end": 2.798
+  },
+  {
+   "text": "currents",
+   "start": 2.856,
+   "end": 3.309
+  },
+  {
+   "text": "and",
+   "start": 3.425,
+   "end": 3.587
+  },
+  {
+   "text": "they",
+   "start": 3.634,
+   "end": 3.75
+  },
+  {
+   "text": "push",
+   "start": 3.808,
+   "end": 4.005
+  },
+  {
+   "text": "back",
+   "start": 4.063,
+   "end": 4.412
+  }
+ ],
+ "duration": 4.780408,
+ "audio_onset_s": 0.058,
+ "audio_sha256": "4c3e1140d8550553489029187b9bb1564e5cb4fd8fc6d4414703f64086a07781",
+ "available_seconds": 0,
+ "fits": false
+}

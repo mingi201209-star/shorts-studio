@@ -1,0 +1,107 @@
+{
+ "text": "But magnets alone never quite stop it, so tires at the station take the last few miles an hour.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "But",
+   "start": 0.058104,
+   "end": 0.186
+  },
+  {
+   "text": "magnets",
+   "start": 0.244,
+   "end": 0.685
+  },
+  {
+   "text": "alone",
+   "start": 0.731,
+   "end": 1.103
+  },
+  {
+   "text": "never",
+   "start": 1.138,
+   "end": 1.37
+  },
+  {
+   "text": "quite",
+   "start": 1.451,
+   "end": 1.683
+  },
+  {
+   "text": "stop",
+   "start": 1.718,
+   "end": 2.055
+  },
+  {
+   "text": "it",
+   "start": 2.113,
+   "end": 2.241
+  },
+  {
+   "text": "so",
+   "start": 2.566,
+   "end": 2.775
+  },
+  {
+   "text": "tires",
+   "start": 2.868,
+   "end": 3.367
+  },
+  {
+   "text": "at",
+   "start": 3.413,
+   "end": 3.483
+  },
+  {
+   "text": "the",
+   "start": 3.518,
+   "end": 3.587
+  },
+  {
+   "text": "station",
+   "start": 3.622,
+   "end": 4.04
+  },
+  {
+   "text": "take",
+   "start": 4.087,
+   "end": 4.284
+  },
+  {
+   "text": "the",
+   "start": 4.319,
+   "end": 4.389
+  },
+  {
+   "text": "last",
+   "start": 4.447,
+   "end": 4.702
+  },
+  {
+   "text": "few",
+   "start": 4.76,
+   "end": 4.946
+  },
+  {
+   "text": "miles",
+   "start": 5.004,
+   "end": 5.387
+  },
+  {
+   "text": "an",
+   "start": 5.433,
+   "end": 5.503
+  },
+  {
+   "text": "hour",
+   "start": 5.561,
+   "end": 5.886
+  }
+ ],
+ "duration": 6.217143,
+ "audio_onset_s": 0.088,
+ "audio_sha256": "4712fff25cd75bfa904466b16dc2d405a376e19f8792da167854af62f971adcb",
+ "available_seconds": 0,
+ "fits": false
+}

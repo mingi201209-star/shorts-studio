@@ -19,6 +19,62 @@
      "end": 0
     }
    ]
+  },
+  {
+   "id": "rest",
+   "speed": 0.92,
+   "beats": [
+    {
+     "narration_en": "Those copper fins under the train slide between rows of magnets.",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "A metal fin moving past a magnet gets swirling eddy currents, and they push back.",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "The faster you go, the harder they push, so the train slows down smoothly.",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "They need no power, no contact, and nothing that wears out.",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "From sixty, it loses about two and a half miles an hour every ten feet.",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "But magnets alone never quite stop it, so tires at the station take the last few miles an hour.",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "And yes, I'm in the front row. Again.",
+     "start": 0,
+     "end": 0
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "beats": [
+    {
+     "narration_en": "What stops a skyscraper from swaying in a typhoon?",
+     "start": 0,
+     "end": 0
+    },
+    {
+     "narration_en": "Subscribe for part eight: what stops a skyscraper from swaying?",
+     "start": 0,
+     "end": 0
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,82 @@
+{
+ "text": "The faster you go, the harder they push, so the train slows down smoothly.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.046792,
+   "end": 0.139
+  },
+  {
+   "text": "faster",
+   "start": 0.197,
+   "end": 0.627
+  },
+  {
+   "text": "you",
+   "start": 0.685,
+   "end": 0.766
+  },
+  {
+   "text": "go",
+   "start": 0.871,
+   "end": 1.091
+  },
+  {
+   "text": "the",
+   "start": 1.347,
+   "end": 1.451
+  },
+  {
+   "text": "harder",
+   "start": 1.498,
+   "end": 1.73
+  },
+  {
+   "text": "they",
+   "start": 1.776,
+   "end": 1.881
+  },
+  {
+   "text": "push",
+   "start": 1.927,
+   "end": 2.241
+  },
+  {
+   "text": "so",
+   "start": 2.461,
+   "end": 2.612
+  },
+  {
+   "text": "the",
+   "start": 2.67,
+   "end": 2.74
+  },
+  {
+   "text": "train",
+   "start": 2.786,
+   "end": 3.111
+  },
+  {
+   "text": "slows",
+   "start": 3.204,
+   "end": 3.599
+  },
+  {
+   "text": "down",
+   "start": 3.657,
+   "end": 3.982
+  },
+  {
+   "text": "smoothly",
+   "start": 4.04,
+   "end": 4.586
+  }
+ ],
+ "duration": 4.91102,
+ "audio_onset_s": 0.077,
+ "audio_sha256": "eda44a6637359bf7c7a01fdf7873bf011ee36606f3dcd50fa53295e8e486fee1",
+ "available_seconds": 0,
+ "fits": false
+}

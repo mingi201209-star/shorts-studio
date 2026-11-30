@@ -1,0 +1,87 @@
+{
+ "text": "From sixty, it loses about two and a half miles an hour every ten feet.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "From",
+   "start": 0.326771,
+   "end": 0.395
+  },
+  {
+   "text": "sixty",
+   "start": 0.476,
+   "end": 0.998
+  },
+  {
+   "text": "it",
+   "start": 1.347,
+   "end": 1.498
+  },
+  {
+   "text": "loses",
+   "start": 1.556,
+   "end": 1.916
+  },
+  {
+   "text": "about",
+   "start": 1.962,
+   "end": 2.183
+  },
+  {
+   "text": "two",
+   "start": 2.218,
+   "end": 2.345
+  },
+  {
+   "text": "and",
+   "start": 2.403,
+   "end": 2.473
+  },
+  {
+   "text": "a",
+   "start": 2.508,
+   "end": 2.543
+  },
+  {
+   "text": "half",
+   "start": 2.589,
+   "end": 2.763
+  },
+  {
+   "text": "miles",
+   "start": 2.821,
+   "end": 3.1
+  },
+  {
+   "text": "an",
+   "start": 3.146,
+   "end": 3.193
+  },
+  {
+   "text": "hour",
+   "start": 3.228,
+   "end": 3.471
+  },
+  {
+   "text": "every",
+   "start": 3.553,
+   "end": 3.75
+  },
+  {
+   "text": "ten",
+   "start": 3.796,
+   "end": 4.017
+  },
+  {
+   "text": "feet",
+   "start": 4.11,
+   "end": 4.458
+  }
+ ],
+ "duration": 4.728163,
+ "audio_onset_s": 0.357,
+ "audio_sha256": "9ee33a43795851f9a30d924a9c60821921136506c4004d8fd1952c6927ce9b7c",
+ "available_seconds": 0,
+ "fits": false
+}

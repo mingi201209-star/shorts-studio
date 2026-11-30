@@ -1,0 +1,642 @@
+{
+  "variant": "ep38",
+  "note": "line 1 frozen (line1/); lines 2-8 at speed 0.92, the cleanest of two takes each",
+  "beats": [
+    {
+      "text": "What stops a roller coaster at sixty miles an hour when the power goes out?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.094438,
+          "end": 0.267
+        },
+        {
+          "text": "stops",
+          "start": 0.325,
+          "end": 0.673
+        },
+        {
+          "text": "a",
+          "start": 0.72,
+          "end": 0.743
+        },
+        {
+          "text": "roller",
+          "start": 0.813,
+          "end": 1.091
+        },
+        {
+          "text": "coaster",
+          "start": 1.149,
+          "end": 1.474
+        },
+        {
+          "text": "at",
+          "start": 1.521,
+          "end": 1.591
+        },
+        {
+          "text": "sixty",
+          "start": 1.649,
+          "end": 1.927
+        },
+        {
+          "text": "miles",
+          "start": 1.985,
+          "end": 2.264
+        },
+        {
+          "text": "an",
+          "start": 2.31,
+          "end": 2.38
+        },
+        {
+          "text": "hour",
+          "start": 2.438,
+          "end": 2.682
+        },
+        {
+          "text": "when",
+          "start": 2.74,
+          "end": 2.856
+        },
+        {
+          "text": "the",
+          "start": 2.879,
+          "end": 2.949
+        },
+        {
+          "text": "power",
+          "start": 2.984,
+          "end": 3.251
+        },
+        {
+          "text": "goes",
+          "start": 3.309,
+          "end": 3.506
+        },
+        {
+          "text": "out",
+          "start": 3.576,
+          "end": 3.796
+        }
+      ],
+      "duration": 3.94449,
+      "audio_onset_s": 0.124,
+      "audio_sha256": "d199a754bcf544e026d5328a46e06282a3ddd42c81347b127969a334fb6408f1",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "Those copper fins under the train slide between rows of magnets.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Those",
+          "start": 0.0205,
+          "end": 0.302
+        },
+        {
+          "text": "copper",
+          "start": 0.36,
+          "end": 0.743
+        },
+        {
+          "text": "fins",
+          "start": 0.789,
+          "end": 1.103
+        },
+        {
+          "text": "under",
+          "start": 1.184,
+          "end": 1.358
+        },
+        {
+          "text": "the",
+          "start": 1.416,
+          "end": 1.486
+        },
+        {
+          "text": "train",
+          "start": 1.521,
+          "end": 1.858
+        },
+        {
+          "text": "slide",
+          "start": 2.043,
+          "end": 2.426
+        },
+        {
+          "text": "between",
+          "start": 2.461,
+          "end": 2.763
+        },
+        {
+          "text": "rows",
+          "start": 2.821,
+          "end": 3.065
+        },
+        {
+          "text": "of",
+          "start": 3.123,
+          "end": 3.17
+        },
+        {
+          "text": "magnets",
+          "start": 3.216,
+          "end": 3.75
+        }
+      ],
+      "duration": 4.075102,
+      "audio_onset_s": 0.051,
+      "audio_sha256": "a3aba1952b778b9a94b950dc7115fe7a5aba8c1a562f14d75870fd975a392edd",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "A metal fin moving past a magnet gets swirling eddy currents, and they push back.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.02,
+          "end": 0.07
+        },
+        {
+          "text": "metal",
+          "start": 0.151,
+          "end": 0.395
+        },
+        {
+          "text": "fin",
+          "start": 0.453,
+          "end": 0.685
+        },
+        {
+          "text": "moving",
+          "start": 0.766,
+          "end": 1.022
+        },
+        {
+          "text": "past",
+          "start": 1.068,
+          "end": 1.324
+        },
+        {
+          "text": "a",
+          "start": 1.37,
+          "end": 1.393
+        },
+        {
+          "text": "magnet",
+          "start": 1.451,
+          "end": 1.811
+        },
+        {
+          "text": "gets",
+          "start": 1.869,
+          "end": 2.043
+        },
+        {
+          "text": "swirling",
+          "start": 2.078,
+          "end": 2.566
+        },
+        {
+          "text": "eddy",
+          "start": 2.624,
+          "end": 2.798
+        },
+        {
+          "text": "currents",
+          "start": 2.856,
+          "end": 3.309
+        },
+        {
+          "text": "and",
+          "start": 3.425,
+          "end": 3.587
+        },
+        {
+          "text": "they",
+          "start": 3.634,
+          "end": 3.75
+        },
+        {
+          "text": "push",
+          "start": 3.808,
+          "end": 4.005
+        },
+        {
+          "text": "back",
+          "start": 4.063,
+          "end": 4.412
+        }
+      ],
+      "duration": 4.780408,
+      "audio_onset_s": 0.058,
+      "audio_sha256": "9a8d5b64051229dfcf06154c17575431d6c3791a4f3bb2ba5856b61991612737",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "The faster you go, the harder they push, so the train slows down smoothly.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.046792,
+          "end": 0.139
+        },
+        {
+          "text": "faster",
+          "start": 0.197,
+          "end": 0.627
+        },
+        {
+          "text": "you",
+          "start": 0.685,
+          "end": 0.766
+        },
+        {
+          "text": "go",
+          "start": 0.871,
+          "end": 1.091
+        },
+        {
+          "text": "the",
+          "start": 1.347,
+          "end": 1.451
+        },
+        {
+          "text": "harder",
+          "start": 1.498,
+          "end": 1.73
+        },
+        {
+          "text": "they",
+          "start": 1.776,
+          "end": 1.881
+        },
+        {
+          "text": "push",
+          "start": 1.927,
+          "end": 2.241
+        },
+        {
+          "text": "so",
+          "start": 2.461,
+          "end": 2.612
+        },
+        {
+          "text": "the",
+          "start": 2.67,
+          "end": 2.74
+        },
+        {
+          "text": "train",
+          "start": 2.786,
+          "end": 3.111
+        },
+        {
+          "text": "slows",
+          "start": 3.204,
+          "end": 3.599
+        },
+        {
+          "text": "down",
+          "start": 3.657,
+          "end": 3.982
+        },
+        {
+          "text": "smoothly",
+          "start": 4.04,
+          "end": 4.586
+        }
+      ],
+      "duration": 4.91102,
+      "audio_onset_s": 0.077,
+      "audio_sha256": "34c7d4fc832458d24e92af0cabc44f7fc1464b5b01227f3838bfbe411983f34b",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "They need no power, no contact, and nothing that wears out.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "They",
+          "start": 0.062646,
+          "end": 0.186
+        },
+        {
+          "text": "need",
+          "start": 0.221,
+          "end": 0.395
+        },
+        {
+          "text": "no",
+          "start": 0.441,
+          "end": 0.569
+        },
+        {
+          "text": "power",
+          "start": 0.662,
+          "end": 1.057
+        },
+        {
+          "text": "no",
+          "start": 1.591,
+          "end": 1.8
+        },
+        {
+          "text": "contact",
+          "start": 1.904,
+          "end": 2.485
+        },
+        {
+          "text": "and",
+          "start": 2.531,
+          "end": 2.601
+        },
+        {
+          "text": "nothing",
+          "start": 2.659,
+          "end": 2.961
+        },
+        {
+          "text": "that",
+          "start": 3.007,
+          "end": 3.135
+        },
+        {
+          "text": "wears",
+          "start": 3.181,
+          "end": 3.471
+        },
+        {
+          "text": "out",
+          "start": 3.529,
+          "end": 3.843
+        }
+      ],
+      "duration": 4.179592,
+      "audio_onset_s": 0.093,
+      "audio_sha256": "1ca5a6d7f9a10ee23227422c5e0db44c51a0937465cd09a7920bfb7c601babdc",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "From sixty, it loses about two and a half miles an hour every ten feet.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "From",
+          "start": 0.326771,
+          "end": 0.395
+        },
+        {
+          "text": "sixty",
+          "start": 0.476,
+          "end": 0.998
+        },
+        {
+          "text": "it",
+          "start": 1.347,
+          "end": 1.498
+        },
+        {
+          "text": "loses",
+          "start": 1.556,
+          "end": 1.916
+        },
+        {
+          "text": "about",
+          "start": 1.962,
+          "end": 2.183
+        },
+        {
+          "text": "two",
+          "start": 2.218,
+          "end": 2.345
+        },
+        {
+          "text": "and",
+          "start": 2.403,
+          "end": 2.473
+        },
+        {
+          "text": "a",
+          "start": 2.508,
+          "end": 2.543
+        },
+        {
+          "text": "half",
+          "start": 2.589,
+          "end": 2.763
+        },
+        {
+          "text": "miles",
+          "start": 2.821,
+          "end": 3.1
+        },
+        {
+          "text": "an",
+          "start": 3.146,
+          "end": 3.193
+        },
+        {
+          "text": "hour",
+          "start": 3.228,
+          "end": 3.471
+        },
+        {
+          "text": "every",
+          "start": 3.553,
+          "end": 3.75
+        },
+        {
+          "text": "ten",
+          "start": 3.796,
+          "end": 4.017
+        },
+        {
+          "text": "feet",
+          "start": 4.11,
+          "end": 4.458
+        }
+      ],
+      "duration": 4.728163,
+      "audio_onset_s": 0.357,
+      "audio_sha256": "5841aba9d847fa77142b5433ffdfbdf42030d515797b6f02c210c7f8c40b4295",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "But magnets alone never quite stop it, so tires at the station take the last few miles an hour.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.058104,
+          "end": 0.186
+        },
+        {
+          "text": "magnets",
+          "start": 0.244,
+          "end": 0.685
+        },
+        {
+          "text": "alone",
+          "start": 0.731,
+          "end": 1.103
+        },
+        {
+          "text": "never",
+          "start": 1.138,
+          "end": 1.37
+        },
+        {
+          "text": "quite",
+          "start": 1.451,
+          "end": 1.683
+        },
+        {
+          "text": "stop",
+          "start": 1.718,
+          "end": 2.055
+        },
+        {
+          "text": "it",
+          "start": 2.113,
+          "end": 2.241
+        },
+        {
+          "text": "so",
+          "start": 2.566,
+          "end": 2.775
+        },
+        {
+          "text": "tires",
+          "start": 2.868,
+          "end": 3.367
+        },
+        {
+          "text": "at",
+          "start": 3.413,
+          "end": 3.483
+        },
+        {
+          "text": "the",
+          "start": 3.518,
+          "end": 3.587
+        },
+        {
+          "text": "station",
+          "start": 3.622,
+          "end": 4.04
+        },
+        {
+          "text": "take",
+          "start": 4.087,
+          "end": 4.284
+        },
+        {
+          "text": "the",
+          "start": 4.319,
+          "end": 4.389
+        },
+        {
+          "text": "last",
+          "start": 4.447,
+          "end": 4.702
+        },
+        {
+          "text": "few",
+          "start": 4.76,
+          "end": 4.946
+        },
+        {
+          "text": "miles",
+          "start": 5.004,
+          "end": 5.387
+        },
+        {
+          "text": "an",
+          "start": 5.433,
+          "end": 5.503
+        },
+        {
+          "text": "hour",
+          "start": 5.561,
+          "end": 5.886
+        }
+      ],
+      "duration": 6.217143,
+      "audio_onset_s": 0.088,
+      "audio_sha256": "0f62f53099403a7fdd5a6df6a3c9ecd1c3e6a2db2782c801b062b0e41c3862f6",
+      "available_seconds": 0,
+      "fits": false
+    },
+    {
+      "text": "And yes, I'm in the front row. Again.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.026521,
+          "end": 0.128
+        },
+        {
+          "text": "yes",
+          "start": 0.174,
+          "end": 0.337
+        },
+        {
+          "text": "I'm",
+          "start": 0.383,
+          "end": 0.488
+        },
+        {
+          "text": "in",
+          "start": 0.534,
+          "end": 0.592
+        },
+        {
+          "text": "the",
+          "start": 0.627,
+          "end": 0.697
+        },
+        {
+          "text": "front",
+          "start": 0.731,
+          "end": 0.929
+        },
+        {
+          "text": "row",
+          "start": 0.975,
+          "end": 1.242
+        },
+        {
+          "text": "Again",
+          "start": 2.136,
+          "end": 2.566
+        }
+      ],
+      "duration": 2.925714,
+      "audio_onset_s": 0.057,
+      "audio_sha256": "eaeb5d3236c31895af61472c259908548e3b415c8d070e939351fef3ad3568d7",
+      "available_seconds": 0,
+      "fits": false
+    }
+  ]
+}

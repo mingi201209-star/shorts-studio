@@ -1,0 +1,67 @@
+{
+ "text": "They need no power, no contact, and nothing that wears out.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "They",
+   "start": 0.062646,
+   "end": 0.186
+  },
+  {
+   "text": "need",
+   "start": 0.221,
+   "end": 0.395
+  },
+  {
+   "text": "no",
+   "start": 0.441,
+   "end": 0.569
+  },
+  {
+   "text": "power",
+   "start": 0.662,
+   "end": 1.057
+  },
+  {
+   "text": "no",
+   "start": 1.591,
+   "end": 1.8
+  },
+  {
+   "text": "contact",
+   "start": 1.904,
+   "end": 2.485
+  },
+  {
+   "text": "and",
+   "start": 2.531,
+   "end": 2.601
+  },
+  {
+   "text": "nothing",
+   "start": 2.659,
+   "end": 2.961
+  },
+  {
+   "text": "that",
+   "start": 3.007,
+   "end": 3.135
+  },
+  {
+   "text": "wears",
+   "start": 3.181,
+   "end": 3.471
+  },
+  {
+   "text": "out",
+   "start": 3.529,
+   "end": 3.843
+  }
+ ],
+ "duration": 4.179592,
+ "audio_onset_s": 0.093,
+ "audio_sha256": "777c5fc514676941b3d47d33de38118711973a85f8af50bafdacfe3b52cf5207",
+ "available_seconds": 0,
+ "fits": false
+}

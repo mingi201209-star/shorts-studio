@@ -1,0 +1,67 @@
+{
+ "text": "Subscribe for part eight: what stops a skyscraper from swaying?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.377458,
+   "end": 0.929
+  },
+  {
+   "text": "for",
+   "start": 0.964,
+   "end": 1.08
+  },
+  {
+   "text": "part",
+   "start": 1.149,
+   "end": 1.37
+  },
+  {
+   "text": "eight",
+   "start": 1.416,
+   "end": 1.683
+  },
+  {
+   "text": "what",
+   "start": 2.09,
+   "end": 2.334
+  },
+  {
+   "text": "stops",
+   "start": 2.415,
+   "end": 2.81
+  },
+  {
+   "text": "a",
+   "start": 2.856,
+   "end": 2.891
+  },
+  {
+   "text": "skyscraper",
+   "start": 2.961,
+   "end": 3.773
+  },
+  {
+   "text": "from",
+   "start": 3.82,
+   "end": 3.982
+  },
+  {
+   "text": "swaying",
+   "start": 4.098,
+   "end": 4.667
+  }
+ ],
+ "audio_onset_s": 0.407,
+ "source_mp3_sha256": "ea87a03beacef3150db993e205000f3d695600db4b70d3819d8d6f8a547b5bc7",
+ "wav_sha256": "39124217b2be035ab49cf8c4263e764cb33e3d764e9fec1edb374da9c8b85a8b",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the cleaner of two takes",
+ "next_episode": {
+  "episode": "EP.39",
+  "film": "What stops a skyscraper from swaying in a typhoon?",
+  "frames": "pending",
+  "ci_run": "pending"
+ }
+}

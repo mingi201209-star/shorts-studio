@@ -1,0 +1,67 @@
+{
+ "text": "Those copper fins under the train slide between rows of magnets.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Those",
+   "start": 0.0205,
+   "end": 0.302
+  },
+  {
+   "text": "copper",
+   "start": 0.36,
+   "end": 0.743
+  },
+  {
+   "text": "fins",
+   "start": 0.789,
+   "end": 1.103
+  },
+  {
+   "text": "under",
+   "start": 1.184,
+   "end": 1.358
+  },
+  {
+   "text": "the",
+   "start": 1.416,
+   "end": 1.486
+  },
+  {
+   "text": "train",
+   "start": 1.521,
+   "end": 1.858
+  },
+  {
+   "text": "slide",
+   "start": 2.043,
+   "end": 2.426
+  },
+  {
+   "text": "between",
+   "start": 2.461,
+   "end": 2.763
+  },
+  {
+   "text": "rows",
+   "start": 2.821,
+   "end": 3.065
+  },
+  {
+   "text": "of",
+   "start": 3.123,
+   "end": 3.17
+  },
+  {
+   "text": "magnets",
+   "start": 3.216,
+   "end": 3.75
+  }
+ ],
+ "duration": 4.075102,
+ "audio_onset_s": 0.051,
+ "audio_sha256": "5c976d77ebaaa1077b155f1e5c99523106bc1c9251651c37bc6388c55805bb3b",
+ "available_seconds": 0,
+ "fits": false
+}

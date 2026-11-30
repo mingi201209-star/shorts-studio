@@ -1,0 +1,281 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 35.073,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 0.708562,
+      "text": "What stops a"
+    },
+    {
+      "start": 0.778562,
+      "end": 1.556562,
+      "text": "roller coaster at"
+    },
+    {
+      "start": 1.614562,
+      "end": 2.3455619999999997,
+      "text": "sixty miles an"
+    },
+    {
+      "start": 2.403562,
+      "end": 2.9145619999999997,
+      "text": "hour when the"
+    },
+    {
+      "start": 2.949562,
+      "end": 3.7615619999999996,
+      "text": "power goes out?"
+    },
+    {
+      "start": 4.042043875000001,
+      "end": 5.1245438750000005,
+      "text": "Those copper fins"
+    },
+    {
+      "start": 5.205543875000001,
+      "end": 5.879543875000001,
+      "text": "under the train"
+    },
+    {
+      "start": 6.064543875000001,
+      "end": 7.086543875,
+      "text": "slide between rows"
+    },
+    {
+      "start": 7.144543875000001,
+      "end": 7.771543875000001,
+      "text": "of magnets."
+    },
+    {
+      "start": 8.051525750000001,
+      "end": 8.716525750000002,
+      "text": "A metal fin"
+    },
+    {
+      "start": 8.797525750000002,
+      "end": 9.424525750000003,
+      "text": "moving past a"
+    },
+    {
+      "start": 9.482525750000002,
+      "end": 10.597525750000003,
+      "text": "magnet gets swirling"
+    },
+    {
+      "start": 10.655525750000002,
+      "end": 11.618525750000002,
+      "text": "eddy currents, and"
+    },
+    {
+      "start": 11.665525750000002,
+      "end": 12.443525750000003,
+      "text": "they push back."
+    },
+    {
+      "start": 12.750299625000002,
+      "end": 13.469507625000002,
+      "text": "The faster you"
+    },
+    {
+      "start": 13.574507625000003,
+      "end": 14.433507625000003,
+      "text": "go, the harder"
+    },
+    {
+      "start": 14.479507625000002,
+      "end": 15.315507625000002,
+      "text": "they push, so"
+    },
+    {
+      "start": 15.373507625000002,
+      "end": 16.302507625000004,
+      "text": "the train slows"
+    },
+    {
+      "start": 16.360507625000004,
+      "end": 17.289507625000002,
+      "text": "down smoothly."
+    },
+    {
+      "start": 17.609489500000006,
+      "end": 18.115843500000004,
+      "text": "They need no"
+    },
+    {
+      "start": 18.208843500000004,
+      "end": 20.031843500000004,
+      "text": "power, no contact,"
+    },
+    {
+      "start": 20.077843500000004,
+      "end": 20.681843500000006,
+      "text": "and nothing that"
+    },
+    {
+      "start": 20.727843500000006,
+      "end": 21.389843500000005,
+      "text": "wears out."
+    },
+    {
+      "start": 21.70982537500001,
+      "end": 22.88105437500001,
+      "text": "From sixty, it"
+    },
+    {
+      "start": 22.93905437500001,
+      "end": 23.728054375000006,
+      "text": "loses about two"
+    },
+    {
+      "start": 23.786054375000006,
+      "end": 24.146054375000006,
+      "text": "and a half"
+    },
+    {
+      "start": 24.20405437500001,
+      "end": 24.854054375000008,
+      "text": "miles an hour"
+    },
+    {
+      "start": 24.93605437500001,
+      "end": 25.841054375000006,
+      "text": "every ten feet."
+    },
+    {
+      "start": 26.159140250000007,
+      "end": 27.20403625000001,
+      "text": "But magnets alone"
+    },
+    {
+      "start": 27.239036250000005,
+      "end": 28.156036250000007,
+      "text": "never quite stop"
+    },
+    {
+      "start": 28.214036250000007,
+      "end": 29.468036250000008,
+      "text": "it, so tires"
+    },
+    {
+      "start": 29.514036250000007,
+      "end": 30.141036250000006,
+      "text": "at the station"
+    },
+    {
+      "start": 30.188036250000007,
+      "end": 30.803036250000005,
+      "text": "take the last"
+    },
+    {
+      "start": 30.861036250000005,
+      "end": 31.488036250000007,
+      "text": "few miles"
+    },
+    {
+      "start": 31.534036250000007,
+      "end": 31.987036250000006,
+      "text": "an hour."
+    },
+    {
+      "start": 32.27353912500001,
+      "end": 32.73501812500001,
+      "text": "And yes, I'm"
+    },
+    {
+      "start": 32.78101812500001,
+      "end": 32.944018125000014,
+      "text": "in the"
+    },
+    {
+      "start": 32.97801812500001,
+      "end": 33.48901812500001,
+      "text": "front row."
+    },
+    {
+      "start": 34.383018125000014,
+      "end": 34.81301812500001,
+      "text": "Again."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 4.021543875000001,
+      "narration_en": "What stops a roller coaster at sixty miles an hour when the power goes out?",
+      "source_audio_sha256": "d199a754bcf544e026d5328a46e06282a3ddd42c81347b127969a334fb6408f1"
+    },
+    {
+      "start": 4.021543875000001,
+      "end": 8.031525750000002,
+      "narration_en": "Those copper fins under the train slide between rows of magnets.",
+      "source_audio_sha256": "a3aba1952b778b9a94b950dc7115fe7a5aba8c1a562f14d75870fd975a392edd"
+    },
+    {
+      "start": 8.031525750000002,
+      "end": 12.703507625000002,
+      "narration_en": "A metal fin moving past a magnet gets swirling eddy currents, and they push back.",
+      "source_audio_sha256": "9a8d5b64051229dfcf06154c17575431d6c3791a4f3bb2ba5856b61991612737"
+    },
+    {
+      "start": 12.703507625000002,
+      "end": 17.549489500000004,
+      "narration_en": "The faster you go, the harder they push, so the train slows down smoothly.",
+      "source_audio_sha256": "34c7d4fc832458d24e92af0cabc44f7fc1464b5b01227f3838bfbe411983f34b"
+    },
+    {
+      "start": 17.549489500000004,
+      "end": 21.649825375000006,
+      "narration_en": "They need no power, no contact, and nothing that wears out.",
+      "source_audio_sha256": "1ca5a6d7f9a10ee23227422c5e0db44c51a0937465cd09a7920bfb7c601babdc"
+    },
+    {
+      "start": 21.649825375000006,
+      "end": 26.101036250000007,
+      "narration_en": "From sixty, it loses about two and a half miles an hour every ten feet.",
+      "source_audio_sha256": "5841aba9d847fa77142b5433ffdfbdf42030d515797b6f02c210c7f8c40b4295"
+    },
+    {
+      "start": 26.101036250000007,
+      "end": 32.24701812500001,
+      "narration_en": "But magnets alone never quite stop it, so tires at the station take the last few miles an hour.",
+      "source_audio_sha256": "0f62f53099403a7fdd5a6df6a3c9ecd1c3e6a2db2782c801b062b0e41c3862f6"
+    },
+    {
+      "start": 32.24701812500001,
+      "end": 35.073,
+      "narration_en": "And yes, I'm in the front row. Again.",
+      "source_audio_sha256": "eaeb5d3236c31895af61472c259908548e3b415c8d070e939351fef3ad3568d7"
+    }
+  ],
+  "silence_gaps": [
+    0.364479,
+    0.493062,
+    0.444042,
+    0.325625,
+    0.315979,
+    0.434937,
+    0.305896,
+    0.533958,
+    0.313271,
+    0.325187
+  ],
+  "loudness": {
+    "integrated_lufs": -16.1,
+    "loudness_range_lu": 2.2,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -15.7,
+      -16.6,
+      -15.5,
+      -16.6,
+      -16.1,
+      -16.4,
+      -15.5
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "22074128e749b6ef7ef388d64811d210f717eaf66378cba0664f51022f9dc5d6"
+}

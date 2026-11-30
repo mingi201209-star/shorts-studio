@@ -1,0 +1,52 @@
+{
+ "text": "And yes, I'm in the front row. Again.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.026521,
+   "end": 0.128
+  },
+  {
+   "text": "yes",
+   "start": 0.174,
+   "end": 0.337
+  },
+  {
+   "text": "I'm",
+   "start": 0.383,
+   "end": 0.488
+  },
+  {
+   "text": "in",
+   "start": 0.534,
+   "end": 0.592
+  },
+  {
+   "text": "the",
+   "start": 0.627,
+   "end": 0.697
+  },
+  {
+   "text": "front",
+   "start": 0.731,
+   "end": 0.929
+  },
+  {
+   "text": "row",
+   "start": 0.975,
+   "end": 1.242
+  },
+  {
+   "text": "Again",
+   "start": 2.136,
+   "end": 2.566
+  }
+ ],
+ "duration": 2.925714,
+ "audio_onset_s": 0.057,
+ "audio_sha256": "6fe4023c713f43984b2380551b5235b53862b2e8702b008bac37384fc0a07f69",
+ "available_seconds": 0,
+ "fits": false
+}
