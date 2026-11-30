@@ -1,0 +1,24 @@
+{
+ "variants": [
+  {
+   "id": "l1",
+   "beats": [
+    {
+     "narration_en": "What stops a roller coaster at sixty miles an hour when the power goes out?",
+     "start": 0,
+     "end": 0
+    }
+   ]
+  },
+  {
+   "id": "tail",
+   "beats": [
+    {
+     "narration_en": "Subscribe for part seven: what stops a roller coaster with no power?",
+     "start": 0,
+     "end": 0
+    }
+   ]
+  }
+ ]
+}

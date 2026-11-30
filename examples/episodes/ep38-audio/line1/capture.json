@@ -1,0 +1,93 @@
+{
+  "variant": "ep38_line1",
+  "beats": [
+    {
+      "text": "What stops a roller coaster at sixty miles an hour when the power goes out?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.094438,
+          "end": 0.267
+        },
+        {
+          "text": "stops",
+          "start": 0.325,
+          "end": 0.673
+        },
+        {
+          "text": "a",
+          "start": 0.72,
+          "end": 0.743
+        },
+        {
+          "text": "roller",
+          "start": 0.813,
+          "end": 1.091
+        },
+        {
+          "text": "coaster",
+          "start": 1.149,
+          "end": 1.474
+        },
+        {
+          "text": "at",
+          "start": 1.521,
+          "end": 1.591
+        },
+        {
+          "text": "sixty",
+          "start": 1.649,
+          "end": 1.927
+        },
+        {
+          "text": "miles",
+          "start": 1.985,
+          "end": 2.264
+        },
+        {
+          "text": "an",
+          "start": 2.31,
+          "end": 2.38
+        },
+        {
+          "text": "hour",
+          "start": 2.438,
+          "end": 2.682
+        },
+        {
+          "text": "when",
+          "start": 2.74,
+          "end": 2.856
+        },
+        {
+          "text": "the",
+          "start": 2.879,
+          "end": 2.949
+        },
+        {
+          "text": "power",
+          "start": 2.984,
+          "end": 3.251
+        },
+        {
+          "text": "goes",
+          "start": 3.309,
+          "end": 3.506
+        },
+        {
+          "text": "out",
+          "start": 3.576,
+          "end": 3.796
+        }
+      ],
+      "duration": 3.94449,
+      "audio_onset_s": 0.124,
+      "audio_sha256": "3867b580acd3d111591e5bf51bbb23276a5721431d6c657f8176d9c4472fad63",
+      "available_seconds": 0,
+      "fits": false
+    }
+  ],
+  "note": "EP.38's first line, recorded first and frozen so its opening can be EP.37's teaser; the shortest of three takes"
+}

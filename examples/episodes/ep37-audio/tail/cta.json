@@ -1,0 +1,77 @@
+{
+ "text": "Subscribe for part seven: what stops a roller coaster with no power?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.381563,
+   "end": 0.929
+  },
+  {
+   "text": "for",
+   "start": 0.964,
+   "end": 1.068
+  },
+  {
+   "text": "part",
+   "start": 1.126,
+   "end": 1.347
+  },
+  {
+   "text": "seven",
+   "start": 1.416,
+   "end": 1.753
+  },
+  {
+   "text": "what",
+   "start": 2.171,
+   "end": 2.368
+  },
+  {
+   "text": "stops",
+   "start": 2.415,
+   "end": 2.728
+  },
+  {
+   "text": "a",
+   "start": 2.763,
+   "end": 2.786
+  },
+  {
+   "text": "roller",
+   "start": 2.844,
+   "end": 3.1
+  },
+  {
+   "text": "coaster",
+   "start": 3.158,
+   "end": 3.448
+  },
+  {
+   "text": "with",
+   "start": 3.495,
+   "end": 3.611
+  },
+  {
+   "text": "no",
+   "start": 3.657,
+   "end": 3.762
+  },
+  {
+   "text": "power",
+   "start": 3.831,
+   "end": 4.18
+  }
+ ],
+ "audio_onset_s": 0.412,
+ "source_mp3_sha256": "17e3ff6c997952b35fe90e57b29674e283852d5d97f8cf926cadc9e38a1ba227",
+ "wav_sha256": "3a18df53a2045e53477bfb0dfd265c1286708c798d2917a1c2a68688fd5efa0d",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest clean of three takes",
+ "next_episode": {
+  "episode": "EP.38",
+  "film": "What stops a roller coaster at sixty miles an hour when the power goes out?",
+  "frames": "pending",
+  "ci_run": "pending"
+ }
+}
