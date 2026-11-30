@@ -61,7 +61,10 @@
  "next_episode": {
   "episode": "EP.39",
   "film": "What stops a skyscraper from swaying in a typhoon?",
-  "frames": "pending",
-  "ci_run": "pending"
+  "frames": [
+   0,
+   113
+  ],
+  "ci_run": 46519305517
  }
 }

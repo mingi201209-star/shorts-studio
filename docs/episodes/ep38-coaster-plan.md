@@ -63,3 +63,12 @@ it, and earlier episodes are not rebuilt (playbook section 10).
   - then inside its top floors, a 660-tonne golden ball swinging over red dampers, with Bumper at the rail.
 - The line: "Subscribe for part eight: what stops a skyscraper from swaying?" (4.29 s), frozen in examples/episodes/ep38-audio/tail.
   The tail is EP.39's frames 0-113 (4.75 s); the film with it is 39.8 s.
+- Built from CI run 46519305517 (EP.39's opening shards) on the CI final of run 46527732994: every tail gate PASS (film part
+  unchanged at 52.8 dB PSNR, tail frames hash-matched to EP.39's frame records, captions say the line, no frozen frame, the mix at
+  -15.2 LUFS, true peak -1.9 dBFS). 956 frames, 39.83 s.
+
+## CI result (run 46527732994, 1080x1920, 16 samples)
+- Every gate PASS: physics, pace (185 wpm, 22.2 cuts a minute), opening hook (subject 100 % in frame, 54 % of the width), scene
+  alignment, telemetry, visible action, no scene text, smoothness, black opening, captions (widest 766 px), audio (-15.2 LUFS,
+  true peak -1.9 dBFS, the lines 9.0 dB over the effects). 842 frames, 35.08 s.
+- Delivered: ep05-review/EP38-coaster-magnetic-brakes.mp4 (sha256 850d40bc...), with part eight's teaser.
