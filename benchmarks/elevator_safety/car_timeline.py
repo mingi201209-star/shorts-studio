@@ -49,8 +49,8 @@ F = cam((3.9, -1.9, 0.2), (0.6, 0.0, 0.2), 22.0, rel="world")           # the dr
 F_B = cam((3.7, -1.8, 0.15), (0.6, 0.0, 0.15), 22.0, rel="world")
 G = cam((2.1, 0.1, 1.55), (0.35, 0.25, 1.45), 30.0)                     # through the glass: Bumper waves
 G_B = cam((1.95, 0.12, 1.55), (0.35, 0.25, 1.48), 30.0)
-H = cam((3.0, -9.8, 1.9), (0.0, 0.0, 4.6), 24.0, rel="otis")            # 1854: from the crowd, the open platform on its tower
-H_B = cam((2.7, -9.2, 1.9), (0.0, 0.0, 4.4), 24.0, rel="otis")
+H = cam((1.9, -6.2, 2.6), (0.0, 0.0, 4.3), 26.0, rel="otis")            # 1854: from the crowd, the open platform on its tower
+H_B = cam((1.7, -5.6, 2.6), (0.0, 0.0, 4.1), 26.0, rel="otis")
 
 ROWS = [
     ("A1-caught", 0.0, [(0.0, 0.10), (3.6, 0.86)], A1, A1_B, "car", {}, (1,)),

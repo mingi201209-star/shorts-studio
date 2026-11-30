@@ -168,6 +168,7 @@ def main():
             marker.scale = (1.0, 1.0, max(0.01, m.SNAP_Z - z_stop))
         wave = min(1.0, max(0.0, (t - 1.2) / 0.4)) if sh.get("wave") else 0.0
         lean = 0.12 * st["decel_g"] / m.DECEL_G if st["gripping"] else 0.0
+        car["bumper"]["root"].rotation_euler = (0.0, 0.0, -math.pi / 2 if sh.get("wave") else math.pi / 2)   # turns to wave at us
         dummy.pose(car["bumper"], lean=-lean, seated=False, thumbs_up=wave)
         if wave > 0:
             car["bumper"]["elbow_R"].rotation_euler.x += 0.35 * math.sin(2 * math.pi * 1.6 * t) * wave
