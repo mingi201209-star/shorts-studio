@@ -20,7 +20,7 @@ from benchmarks import hook_gate  # noqa: E402
 from benchmarks.coaster_brakes import coaster_motion as m  # noqa: E402
 from benchmarks.coaster_brakes import coaster_parts as cp  # noqa: E402
 from benchmarks.coaster_brakes import coaster_timeline as tl  # noqa: E402
-from benchmarks.identity import dummy  # noqa: E402
+from benchmarks.identity import dummy, xray  # noqa: E402
 from benchmarks.road_safety import cinematic  # noqa: E402
 from benchmarks.road_safety import render_jersey_barrier as base  # noqa: E402
 
@@ -68,6 +68,18 @@ def main():
     cp.track(mt)
     cp.magnets(mt)
     tr = cp.train(mt)
+    # the rest of the film (after the frozen opening): eddy loops, the push arrow, ten-foot marks, the station's tyres, x-ray
+    loops = cp.eddies(mt)
+    arr = cp.arrow(mt)
+    marks = cp.ten_foot_marks(mt)
+    tyre_obs = cp.tyres(mt)
+    mech = [c["fin"] for c in tr["cars"]] + [o for o in bpy.context.scene.objects if o.name.startswith(("Magnet ", "Channel "))] + loops + \
+        [arr["shaft"], arr["head"]]
+    xr = xray.Xray(mechanism=mech, spared=loops + [arr["shaft"], arr["head"]])
+
+    def hide(obs, off):
+        for o in obs:
+            o.hide_render = off
     cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
     scene.collection.objects.link(cam)
     scene.camera = cam
@@ -81,7 +93,9 @@ def main():
             if n.type == "BSDF_PRINCIPLED":
                 n.inputs["Emission Strength"].default_value = 30.0 if on else 0.0
 
-    def place_train(s_front, t):
+    LEAN_PER_G = 0.35                                              # how far a rider tips forward per g of braking (rad)
+
+    def place_train(s_front, t, decel=0.0):
         boxes = []
         for k, c in enumerate(tr["cars"]):
             s_mid = s_front - (cp.CAR_LEN / 2 + 0.2) - k * m.CAR_PITCH
@@ -90,7 +104,7 @@ def main():
             c["root"].rotation_euler = (pitch, 0.0, 0.0)
             boxes.append((y, z))
             for j, d in enumerate(c["riders"]):
-                dummy.pose(d, seated=True, lean=-0.15)
+                dummy.pose(d, seated=True, lean=-0.15 + LEAN_PER_G * decel)
                 cp.arms_up(d, 1.0, 0.25 * math.sin(7.0 * t + 1.3 * j + k))
         return boxes
 
@@ -100,14 +114,38 @@ def main():
         st = m.state(t)
         lamps_on = t < tl.POWER_OFF_T
         set_lamps(lamps_on)
-        boxes = place_train(st["s"], sh["film_t"])
+        opening = sh["segment"] in ("A1-dive", "A2-fin")
+        boxes = place_train(st["s"], sh["film_t"], 0.0 if opening else st["decel_g"])   # the frozen opening as it was rendered
+        hide(marks, not sh.get("marker"))
+        hide(loops, not sh.get("eddy"))
+        hide([arr["shaft"], arr["head"]], not sh.get("arrow"))
+        hide(tyre_obs, opening)
+        xr.set(bool(sh.get("xray")), glow_strength=2.2)
+        lead = tr["cars"][0]["root"]
+        bpy.context.view_layer.update()
+        mw = lead.matrix_world.copy()
+        fin_c = mw @ Vector((0.0, 0.0, cp.FIN_Z))
+        for o in loops:
+            dy, dz = o["d"]
+            o.location = mw @ Vector((0.0, dy, cp.FIN_Z + dz))
+            o.rotation_euler = (o["spin"] * 9.0 * sh["film_t"], math.pi / 2, 0.0)
+        L = 0.4 + 1.6 * st["decel_g"]                               # the push grows with speed (F = C v)
+        side = Vector((0.22, 0.0, 0.05))                            # beside the fin, pointing back along the track
+        arr["shaft"].location = fin_c + side + Vector((0.0, 0.4 - L / 2, 0.0))
+        arr["shaft"].scale = (1.0, 1.0, L)
+        arr["head"].location = fin_c + side + Vector((0.0, 0.4 - L - 0.1, 0.0))
+        for k2, o in enumerate(tyre_obs):
+            if o.name.startswith("Tyre ") and not o.name.startswith("Tyre frame") and not o.name.startswith("Tyre hub"):
+                o.rotation_euler = (0.0, 0.0, (1 if " -1" in o.name else -1) * st["s"] / 0.2)
+        if sh.get("thumbs"):
+            dummy.pose(tr["bumper"], seated=True, thumbs_up=min(1.0, max(0.0, (t - 7.6) / 0.5)))
         c = sh["cam"]
         loc, tgt = Vector(c["loc"]), Vector(c["target"])
         if c["rel"] == "train":                                    # ride with the lead car
-            lead = tr["cars"][0]["root"]
-            bpy.context.view_layer.update()
-            mw = lead.matrix_world.copy()
             loc, tgt = mw @ loc, mw @ tgt
+        elif c["rel"] == "follow":                                 # keep pace with the lead car, level
+            off = Vector((0.0, lead.location.y, 0.0))
+            loc, tgt = loc + off, tgt + off
         dd = cam.data
         dd.sensor_fit, dd.sensor_width, dd.lens, dd.clip_start, dd.clip_end = "HORIZONTAL", 36.0, c["lens"], 0.03, 900.0
         dd.dof.use_dof = True
@@ -120,6 +158,8 @@ def main():
         fins_in = sum(1 for k in range(m.CARS) if 0.0 <= st["s"] - (cp.CAR_LEN / 2 + 0.2) - k * m.CAR_PITCH <= m.brake_length())
         info = {"variant": sh["variant"], "t": round(t, 6), "s": round(st["s"], 4), "speed": round(st["speed"], 4),
                 "decel_g": round(st["decel_g"], 4), "braking": st["braking"], "lamps_on": lamps_on, "fins_in_magnets": fins_in,
+                "xray": bool(sh.get("xray")), "eddy": bool(sh.get("eddy")), "arrow": bool(sh.get("arrow")), "marker": bool(sh.get("marker")),
+                "tyres": st["tyres"], "stopped": st["stopped"], "thumbs": bool(sh.get("thumbs")),
                 "subject_box": hook_gate.project_box(scene, cam, tr["cars"][0]["root"].matrix_world, (-0.8, -1.5, 0.35), (0.8, 1.4, 2.0))}
         scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)

@@ -200,11 +200,13 @@ def park(mt, seed=38):
         obs.append(_cyl(f"Trunk {k}", 0.2, h * 0.5, (x, yy, h * 0.25), mt["bark"], verts=10))
         obs.append(_sphere(f"Crown {k}", h * 0.33, (x, yy, h * 0.65), mt["leaf"], scale=(1.0, 1.0, 1.2)))
     # the station canopy at the end of the brake run
-    obs.append(cube("Station roof", (0.0, 74.0, m.TRACK_Z + 4.0), (9.0, 14.0, 0.3), mt["canopy"]))
+    obs.append(cube("Station roof", (0.0, 60.5, m.TRACK_Z + 4.0), (9.0, 15.0, 0.3), mt["canopy"]))
     for sx in (-1, 1):
-        for yy in (68.0, 80.0):
+        for yy in (54.0, 67.0):
             obs.append(cube(f"Station column {sx} {yy:.0f}", (sx * 4.2, yy, (m.TRACK_Z + 4.0) / 2), (0.3, 0.3, m.TRACK_Z + 4.0), mt["support"]))
-    obs.append(cube("Station platform", (-2.6, 74.0, m.TRACK_Z - 0.5), (3.0, 14.0, 0.3), mt["path"]))
+    obs.append(cube("Station platform", (-2.6, 60.5, m.TRACK_Z - 0.3), (3.0, 15.0, 0.3), mt["path"]))
+    for k in range(6):                                          # the station's gates and lamps
+        obs.append(cube(f"Station gate {k}", (-1.7, 54.5 + 2.4 * k, m.TRACK_Z + 0.25), (0.05, 1.2, 0.8), mt["support"]))
     # a Ferris wheel far off, and another ride's lift hill
     ring = bpy.data.curves.new("Ferris ring", "CURVE")
     ring.dimensions, ring.bevel_depth = "3D", 0.25
@@ -229,3 +231,57 @@ def park(mt, seed=38):
     lift = _curve("Other lift hill", [(40.0, 60.0 + i, min(30.0, 0.8 * i)) for i in range(0, 60, 2)], 0.3, mt["support"])
     obs.append(lift)
     return {"static": obs, "bulbs": bulbs}
+
+
+def eddies(mt):
+    """Eddy-current loops shown on the lead car's fin (cyan rings either side of a magnet pole, spun by the renderer)."""
+    glow = emissive("Eddy glow", (0.2, 0.85, 1.0), 9.0)
+    out = []
+    for k, (dy, dz) in enumerate(((-0.35, 0.0), (0.35, 0.0), (-0.95, 0.0), (0.95, 0.0))):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.13 if k < 2 else 0.09, minor_radius=0.012, major_segments=40, minor_segments=6,
+                                         location=(0, 0, 0), rotation=(0, math.pi / 2, 0))
+        t = bpy.context.object
+        t.name = f"Eddy loop {k}"
+        t.data.materials.append(glow)
+        t["d"] = (dy, dz)
+        t["spin"] = 1 if k % 2 == 0 else -1
+        out.append(t)
+    return out
+
+
+def arrow(mt):
+    """The magnets' push on the fin: a glowing orange arrow pointing back along the track (its length set by the renderer)."""
+    glow = emissive("Push arrow", (1.0, 0.08, 0.12), 12.0)
+    shaft = _cyl("Arrow shaft", 0.035, 1.0, (0, 0, 0), glow, rot=(math.pi / 2, 0, 0), verts=16)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.1, depth=0.22, location=(0, 0, 0), rotation=(-math.pi / 2, 0, 0))
+    head = bpy.context.object
+    head.name = "Arrow head"
+    head.data.materials.append(glow)
+    return {"shaft": shaft, "head": head}
+
+
+def ten_foot_marks(mt):
+    """Safety-yellow strips across the brake run every ten feet (the overhead shot)."""
+    y_mat = emissive("Ten-foot yellow", (1.0, 0.82, 0.05), 3.0)
+    out = []
+    y = 0.0
+    while y <= m.brake_length() + 0.01:
+        out.append(cube(f"Mark {y:.2f}", (0.0, y, m.TRACK_Z + 0.09), (3.2, 0.3, 0.03), y_mat))
+        y += 3.048
+    return out
+
+
+def tyres(mt):
+    """The station's drive tyres: pairs squeezing the fin, every 1.5 m along the station (they spin with the train)."""
+    out = []
+    zc = m.TRACK_Z + FIN_Z
+    y = m.brake_length() + 0.4
+    while y < m.stop_s() + 1.6:
+        for sx in (-1, 1):
+            t = _cyl(f"Tyre {y:.1f} {sx}", 0.2, 0.16, (sx * 0.21, y, zc), mt["wheel"], verts=28)
+            hub = _cyl(f"Tyre hub {y:.1f} {sx}", 0.07, 0.18, (sx * 0.21, y, zc), mt["channel"], verts=12)
+            out.append(t)
+            out.append(hub)
+        out.append(cube(f"Tyre frame {y:.1f}", (0.0, y, zc - 0.2), (0.7, 0.3, 0.08), mt["channel"]))
+        y += 1.2
+    return out

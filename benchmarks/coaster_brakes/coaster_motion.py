@@ -24,6 +24,7 @@ TRAIN_KG = CARS * (CAR_KG + RIDERS_PER_CAR * RIDER_KG)
 PEAK_G = 1.0                       # the magnets' set peak deceleration at the entry speed
 K = PEAK_G * G / V0                # C/m (1/s): dv/dt = -K v
 EXIT_V = 3.0                       # m/s, where the magnets hand over to the station's tyres
+TYRE_DECEL = 0.25 * G              # the station's drive tyres squeezing the fin bring the train to rest
 CAR_PITCH = 3.4                    # car length + gap (m)
 TRACK_Z = 3.0                      # brake run height above the ground (m)
 HILL_TOP = 25.0                    # the last drop's top (m above ground)
@@ -90,10 +91,18 @@ def state(t: float) -> dict:
         v = V0 * math.exp(-K * tt)
         s = (V0 - v) / K
         a = K * v if t <= brake_time() else 0.0
-        if t > brake_time():                       # rolling on to the station tyres at the exit speed
-            s += EXIT_V * (t - brake_time())
-            v = EXIT_V
-    return {"t": t, "s": s, "speed": v, "decel_g": a / G, "braking": 0 <= t <= brake_time()}
+        if t > brake_time():                       # the station's tyres take the last few mph
+            tau = min(t - brake_time(), EXIT_V / TYRE_DECEL)
+            s += EXIT_V * tau - 0.5 * TYRE_DECEL * tau * tau
+            v = EXIT_V - TYRE_DECEL * tau
+            a = TYRE_DECEL if v > 0 else 0.0
+    return {"t": t, "s": s, "speed": v, "decel_g": a / G, "braking": 0 <= t <= brake_time(),
+            "tyres": t > brake_time() and v > 0, "stopped": t > brake_time() and v <= 0}
+
+
+def stop_s() -> float:
+    """Where the train's front comes to rest (m along the track)."""
+    return brake_length() + EXIT_V ** 2 / (2 * TYRE_DECEL)
 
 
 def coaster_physics() -> dict:

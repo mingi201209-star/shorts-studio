@@ -20,7 +20,7 @@ from benchmarks.guardrail_end.terminal_sfx import SR, _band_noise, _env, _place,
 
 def render_opening(n_samples: int) -> tuple[np.ndarray, list]:
     rng = np.random.default_rng(3838)
-    segs = tl.segments()
+    segs = tl.segments(opening_only=True)
     t_film = np.arange(n_samples) / SR
     bed = np.zeros(n_samples)
     hits = np.zeros(n_samples)
@@ -92,3 +92,86 @@ def build_opening(out_dir: Path) -> dict:
 if __name__ == "__main__":
     import sys
     print(json.dumps(build_opening(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("sfx-out")), indent=1))
+
+
+# ---------------------------------------------------------------------------------------------------------------- the whole film
+import math  # noqa: E402
+
+from benchmarks.guardrail_end.terminal_sfx import limit, lufs, read_wav  # noqa: E402
+from benchmarks.signature_sting import RISE_S, reveal_sting  # noqa: E402
+
+
+def render_rest(n_samples: int) -> tuple[np.ndarray, list]:
+    """Effects after the frozen opening, from the model: the wheels and wind falling with the speed, the magnets' whir (fading as
+    the push fades), the reveal sting, the station's tyres squealing, the train's last clunk, the riders' cheer."""
+    rng = np.random.default_rng(3839)
+    t_film = np.arange(n_samples) / SR
+    bed = np.zeros(n_samples)
+    hits = np.zeros(n_samples)
+    events = []
+    for s in tl.segments()[tl.OPENING_ROWS:]:
+        i0, i1 = int(s["t0"] * SR), min(n_samples, int(s["t1"] * SR))
+        seg_t = t_film[i0:i1]
+        sim = s["sim0"] + (seg_t - s["t0"]) * s["time_scale"]
+        p = pitch_of(abs(s["time_scale"])) if s["time_scale"] else 1.0
+        st = [m.state(x) for x in sim[::400]]
+        idx = np.minimum(np.arange(i1 - i0) // 400, len(st) - 1)
+        v = np.array([q["speed"] for q in st])[idx]
+        brk = np.array([q["braking"] for q in st], dtype=float)[idx]
+        tyr = np.array([q["tyres"] for q in st], dtype=float)[idx]
+        u = np.clip(v / m.V0, 0, 1)
+        bed[i0:i1] += db(-17) * u * _band_noise(i1 - i0, 60 * p + 30, 900 * p + 120, rng)
+        whir_f = 60 + 120 * u
+        ph = np.cumsum(whir_f) / SR
+        bed[i0:i1] += db(-16) * brk * u * (np.sin(2 * np.pi * ph) + 0.5 * np.sin(4 * np.pi * ph + 0.3))
+        sq = np.sin(2 * np.pi * np.cumsum(900 + 300 * u) / SR) * (0.5 + 0.5 * _band_noise(i1 - i0, 800, 3000, rng))
+        bed[i0:i1] += db(-22) * tyr * sq
+        events.append({"film_s": round(s["t0"], 3), "sound": "wheels and wind fall with the speed; the magnets whir; the tyres squeal", "segment": s["label"]})
+        if s["flags"].get("reveal"):
+            _place(hits, s["t0"] - RISE_S, reveal_sting(SR), db(-8))
+            events.append({"film_s": round(s["t0"], 3), "sound": "signature reveal sting", "segment": s["label"]})
+        if s["sim0"] <= m.brake_time() + m.EXIT_V / m.TYRE_DECEL < s["sim1"]:
+            at = s["t0"] + (m.brake_time() + m.EXIT_V / m.TYRE_DECEL - s["sim0"]) / s["time_scale"]
+            _place(hits, at, impact(0.4, rng, heavy=0.8), db(-14))
+            events.append({"film_s": round(at, 3), "sound": "the train settles with a clunk", "segment": s["label"]})
+        if s["label"] == "H-front-row":
+            n = int(1.2 * SR)
+            cheer = _band_noise(n, 400, 3000, rng) * _env(n, 0.05, 0.5) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * np.arange(n) / SR))
+            _place(hits, s["t0"] + 0.15, cheer, db(-22))
+            events.append({"film_s": round(s["t0"] + 0.15, 3), "sound": "the riders cheer", "segment": s["label"]})
+    return bed + hits, events
+
+
+def build(narration_wav: Path, out_dir: Path, seconds: float, sfx_gain_db: float = -9.0, target_lufs: float = -15.0) -> dict:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    narr = read_wav(narration_wav)
+    n = int(round(seconds * SR))
+    narr = np.pad(narr, (0, max(0, n - len(narr))))[:n]
+    n_open = int(round(tl.opening_end() * SR))
+    fx = np.zeros(n)
+    head, ev0 = render_opening(n_open)
+    fx[:n_open] = head
+    rest, ev1 = render_rest(n)
+    fx += rest
+    peak = np.max(np.abs(fx)) + 1e-9
+    if peak > db(-3):
+        fx *= db(-3) / peak
+    mix = limit(narr + db(sfx_gain_db) * fx)
+    write_wav(out_dir / "mix.wav", mix)
+    for _ in range(3):
+        i_lufs, _tp = lufs(out_dir / "mix.wav")
+        if abs(i_lufs - target_lufs) < 0.3:
+            break
+        mix = limit(mix * db(target_lufs - i_lufs), ceiling_db=-2.0)
+        write_wav(out_dir / "mix.wav", mix)
+    i_lufs, tp = lufs(out_dir / "mix.wav")
+    write_wav(out_dir / "sfx.wav", fx)
+    (out_dir / "sfx-events.json").write_text(json.dumps(ev0 + ev1, indent=1))
+    worst = 99.0
+    for b in tl._audio()["beats"]:
+        i0, i1 = int(b["start"] * SR), int(b["end"] * SR)
+        r_n = np.sqrt(np.mean(narr[i0:i1] ** 2)) + 1e-9
+        r_s = np.sqrt(np.mean((db(sfx_gain_db) * fx[i0:i1]) ** 2)) + 1e-9
+        worst = min(worst, 20 * math.log10(r_n / r_s))
+    return {"events": len(ev0) + len(ev1), "speech_over_effects_db_min": round(worst, 1), "mix_lufs": i_lufs, "mix_true_peak_dbfs": tp,
+            "mix_peak_dbfs": round(20 * math.log10(np.max(np.abs(mix)) + 1e-9), 2)}
