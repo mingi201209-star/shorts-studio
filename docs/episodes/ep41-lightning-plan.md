@@ -54,3 +54,10 @@ topic for this film's teaser ("그대로 가").
   text, smoothness, black opening, captions (widest 739 px), audio (-15.2 LUFS, true peak -1.9 dBFS, the lines 10.9 dB over the
   effects). 749 frames, 31.2 s.
 - Delivered: ep05-review/EP41-lightning-hits-plane.mp4 (sha256 3b90b52a...), with part eleven's teaser.
+
+## Teaser rebuilt with EP.42's photoreal opening (2026-12-01, before upload)
+- The owner asked for EP.42 to be remade photoreal ("존나 사실성 있게"), and allowed EP.41's tail to be rebuilt from the new opening
+  (EP.41 had not been uploaded). The tail is now EP.42's photoreal frames 0-121 (CI run 46652886476: the whole station from NASA's
+  model, 420 km over the Earth from NASA imagery, the junk's glint, then the stuffed Whipple shield cut away) with EP.42's opening
+  sound; the line and the film part are unchanged. Every tail gate PASS.
+- Delivered: ep05-review/EP41-lightning-hits-plane.mp4 (sha256 4e958aae...), 36.29 s.
