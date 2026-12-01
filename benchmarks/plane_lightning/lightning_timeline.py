@@ -27,9 +27,64 @@ A1_B = cam((-25.0, -45.0, 13.5), (0.0, -6.0, 1.0), 26.0)
 A2 = cam((-4.2, 27.5, 2.6), (0.0, 22.0, 1.25), 35.0)                       # close on the nose, slow motion: where it attaches
 A2_B = cam((-4.0, 27.0, 2.5), (0.0, 22.0, 1.25), 35.0)
 
+# the rest of the film (added after the opening was frozen; it never changes frames 0-107)
+PANEL = (160.0, 60.0, 90.0)                           # lightning_more.PANEL_AT
+CUT = (-160.0, 60.0, 90.0)                            # lightning_more.CUT_AT
+LAB = (0.0, 900.0, 60.0)                              # lightning_more.LAB_AT
+LAB_TOP_Z = LAB[2] + 1.0 + 3.0 * (1 - 0.900447)       # the test panel's crown (cos 0.45)
+WINDOW_Y = 2.5                                        # EP.40's window seat (bird_timeline.WINDOW_Y)
+
+
+def _o(base, d):
+    return tuple(a + b for a, b in zip(base, d))
+
+
+B0 = cam((-7.0, 36.0, 0.2), (0.0, 22.0, 1.4), 30.0)                        # the nose from ahead and below: hit again, on "nose"
+B0_B = cam((-6.0, 33.0, 0.4), (0.0, 22.0, 1.4), 30.0)
+B1 = cam((-14.0, -40.0, 13.0), (-29.0, -13.0, 5.0), 30.0)                  # the left wing from behind: the bolt hits the winglet
+B1_B = cam((-16.0, -38.0, 12.0), (-29.0, -13.0, 5.0), 30.0)
+C1 = cam((-27.0, -4.0, 9.0), (0.0, -12.0, 1.6), 24.0)                       # the fuselage's side: the current races to the tail
+C1_B = cam((-26.0, -12.0, 8.6), (0.0, -18.0, 1.6), 24.0)
+C2 = cam((-15.0, -70.0, 8.0), (0.0, -52.0, 3.5), 28.0)                      # the tail: it leaves from here
+C2_B = cam((-14.0, -68.0, 7.5), (0.0, -52.0, 3.5), 28.0)
+D1 = cam((-13.0, 2.0, 9.0), (0.0, -9.0, 0.6), 22.0)                        # the skin as a cage, the cabin safe inside
+D1_B = cam((-12.0, -4.0, 8.0), (0.0, -12.0, 0.6), 22.0)
+D2 = cam((-6.2, 3.6, 2.3), (-2.95, WINDOW_Y, 1.75), 45.0)                   # Bumper at his window, the current all round it
+D2_B = cam((-5.6, 3.3, 2.15), (-2.95, WINDOW_Y, 1.75), 45.0)
+E1 = cam((-30.0, -28.0, 10.0), (0.0, -10.0, 1.0), 26.0)                     # a carbon-fibre airliner: black, woven
+E1_B = cam((-28.0, -24.0, 9.0), (0.0, -10.0, 1.0), 26.0)
+E2 = cam(_o(PANEL, (-1.6, -2.6, 1.9)), _o(PANEL, (0.35, 0.05, 0.0)), 30.0)  # the peeled ply, the copper mesh under it
+E2_B = cam(_o(PANEL, (-0.9, -1.9, 1.3)), _o(PANEL, (0.45, 0.1, 0.0)), 30.0)
+F1 = cam((-26.0, 4.0, 20.0), (-17.0, -6.0, 0.0), 28.0)                      # x-ray: the fuel tank inside the wing
+F1_B = cam((-25.0, 2.0, 18.0), (-17.0, -6.0, 0.0), 28.0)
+F2 = cam(_o(CUT, (0.6, -3.2, 0.5)), _o(CUT, (0.0, 0.0, -0.45)), 35.0)       # the cut-away: sparks outside, calm fuel inside
+F2_B = cam(_o(CUT, (0.4, -2.7, 0.35)), _o(CUT, (0.0, 0.0, -0.45)), 35.0)
+G1 = cam(_o(LAB, (-6.5, -10.0, 4.5)), _o(LAB, (0.0, 4.0, 2.4)), 22.0)       # the lab: panel, electrode, capacitor bank
+G1_B = cam(_o(LAB, (-5.5, -9.0, 4.0)), _o(LAB, (0.0, 4.0, 2.4)), 22.0)
+G2 = cam((LAB[0] - 1.3, LAB[1] - 2.6, LAB_TOP_Z + 1.0), (LAB[0], LAB[1], LAB_TOP_Z + 0.55), 35.0)   # the arc on the panel
+G2_B = cam((LAB[0] - 1.0, LAB[1] - 2.2, LAB_TOP_Z + 0.9), (LAB[0], LAB[1], LAB_TOP_Z + 0.55), 35.0)
+H1 = cam((-4.6, 3.1, 2.1), (-2.95, WINDOW_Y, 1.85), 60.0)                   # Bumper pats his head ("my hair stood up")
+H1_B = cam((-4.4, 3.0, 2.05), (-2.95, WINDOW_Y, 1.85), 60.0)
+H2 = cam((-3.9, 2.75, 2.15), (-2.95, WINDOW_Y, 1.98), 75.0)                 # close: the bald yellow head ("I don't have hair")
+H2_B = cam((-3.8, 2.7, 2.12), (-2.95, WINDOW_Y, 1.98), 75.0)
+
 ROWS = [
     ("A1-storm", 0.0, [(0.0, -STRIKE_FILM_S), (1.0, 1.0 - STRIKE_FILM_S)], A1, A1_B, "plane", {}, (1,)),
     ("A2-nose", None, [(0.0, 0.0), (1.61, 0.40)], A2, A2_B, "plane", {"slow": True}, (1, 2)),
+    ("B0-nose", FROZEN_FRAMES / FPS, [(0.0, -1.68), (2.33, 0.65)], B0, B0_B, "plane", {}, (2,)),
+    ("B1-wingtip", (2, "or"), [(0.0, -0.30), (1.0, 0.70)], B1, B1_B, "plane", {"wing_bolt": True}, (2,)),
+    ("C1-current", 3, [(0.0, 0.0), (1.5, 0.42)], C1, C1_B, "plane", {"slow": True, "beads": True}, (3,)),
+    ("C2-tail", (3, "skin"), [(0.0, 0.0), (1.56, 0.42)], C2, C2_B, "plane", {"slow": True, "beads": True}, (3,)),
+    ("D1-cage", 4, [(0.0, 0.0), (2.1, 0.42)], D1, D1_B, "plane", {"slow": True, "beads": True, "cage": True}, (4,)),
+    ("D2-people", (4, "so"), [(0.0, 0.0), (2.55, 0.42)], D2, D2_B, "plane", {"slow": True, "beads": True, "window": True}, (4,)),
+    ("E1-carbon", 5, [(0.0, -0.30), (1.32, 1.02)], E1, E1_B, "plane", {"carbon": True}, (5,)),
+    ("E2-mesh", (5, "hide"), [(0.0, 0.0), (3.26, 0.42)], E2, E2_B, "panel", {"slow": True}, (5,)),
+    ("F1-tank", 6, [(0.0, 0.0), (1.56, 0.42)], F1, F1_B, "plane", {"slow": True, "wing_bolt": True, "xray": True}, (6,)),
+    ("F2-sealed", (6, "not"), [(0.0, 0.0), (2.79, 0.42)], F2, F2_B, "cut", {"slow": True}, (6,)),
+    ("G1-lab", 7, [(0.0, -0.60), (1.8, 1.20)], G1, G1_B, "lab", {}, (7,)),
+    ("G2-arc", (7, "with"), [(0.0, 0.0), (2.4, 0.42)], G2, G2_B, "lab", {"slow": True}, (7,)),
+    ("H1-hair", 8, [(0.0, -0.20), (1.43, 1.23)], H1, H1_B, "plane", {"window": True, "hair": True}, (8,)),
+    ("H2-bald", (8, "i"), [(0.0, -0.10), (1.09, 0.99)], H2, H2_B, "plane", {"window": True, "bald": True}, (8,)),
 ]
 OPENING_ROWS = 2
 

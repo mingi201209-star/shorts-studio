@@ -16,6 +16,7 @@ STROKE_DECAY = 0.012              # s, each stroke's current falls off this fast
 PEAK_KA = 30.0                    # a typical stroke's peak current (kA)
 FLASH_END = 0.45                  # s, the channel stops glowing
 STRIKES_PER_YEAR = 1.0            # an airliner is hit about once a year
+TEST_KA = 200.0                   # the certification test's first stroke (SAE ARP5412 waveform A: 200,000 amps)
 NOSE = (0.0, 22.0, 1.2)           # the radome's tip (the plane's frame, as EP.40's airliner)
 TAIL = (0.0, -55.0, 2.0)          # the tail cone
 
@@ -44,7 +45,10 @@ def lightning_physics() -> dict:
     problems = []
     if not 20.0 <= PEAK_KA <= 40.0:
         problems.append(f"{PEAK_KA} kA is not a typical stroke")
+    if TEST_KA < 5 * PEAK_KA:
+        problems.append("the lab's test stroke must be far bigger than a typical one (200 kA)")
     if not FLASH_END < 1.0 or len(STROKES) < 3:
         problems.append("a flash is several strokes in under a second")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "peak_ka": PEAK_KA, "strokes": len(STROKES),
-            "flash_s": FLASH_END, "strikes_per_year": STRIKES_PER_YEAR}
+            "flash_s": FLASH_END, "strikes_per_year": STRIKES_PER_YEAR,
+            "test_ka": TEST_KA}
