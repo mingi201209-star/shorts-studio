@@ -1,0 +1,77 @@
+{
+ "text": "Smaller birds in a flock? It must keep three quarters of its thrust.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Smaller",
+   "start": 0.39825,
+   "end": 0.755
+  },
+  {
+   "text": "birds",
+   "start": 0.813,
+   "end": 1.173
+  },
+  {
+   "text": "in",
+   "start": 1.219,
+   "end": 1.289
+  },
+  {
+   "text": "a",
+   "start": 1.347,
+   "end": 1.382
+  },
+  {
+   "text": "flock",
+   "start": 1.474,
+   "end": 1.892
+  },
+  {
+   "text": "It",
+   "start": 2.299,
+   "end": 2.45
+  },
+  {
+   "text": "must",
+   "start": 2.496,
+   "end": 2.694
+  },
+  {
+   "text": "keep",
+   "start": 2.728,
+   "end": 2.914
+  },
+  {
+   "text": "three",
+   "start": 2.972,
+   "end": 3.239
+  },
+  {
+   "text": "quarters",
+   "start": 3.286,
+   "end": 3.634
+  },
+  {
+   "text": "of",
+   "start": 3.68,
+   "end": 3.738
+  },
+  {
+   "text": "its",
+   "start": 3.773,
+   "end": 3.878
+  },
+  {
+   "text": "thrust",
+   "start": 3.913,
+   "end": 4.423
+  }
+ ],
+ "duration": 4.545306,
+ "audio_onset_s": 0.428,
+ "audio_sha256": "a2bcb717cb201afb796de01a5f1f9476d54f0c138ff418c25b99f30ade14515b",
+ "available_seconds": 7,
+ "fits": true
+}

@@ -1,0 +1,62 @@
+{
+ "text": "And yes, I had the window seat. I saw everything.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.037854,
+   "end": 0.128
+  },
+  {
+   "text": "yes",
+   "start": 0.174,
+   "end": 0.395
+  },
+  {
+   "text": "I",
+   "start": 0.464,
+   "end": 0.488
+  },
+  {
+   "text": "had",
+   "start": 0.592,
+   "end": 0.72
+  },
+  {
+   "text": "the",
+   "start": 0.755,
+   "end": 0.824
+  },
+  {
+   "text": "window",
+   "start": 0.859,
+   "end": 1.138
+  },
+  {
+   "text": "seat",
+   "start": 1.219,
+   "end": 1.405
+  },
+  {
+   "text": "I",
+   "start": 1.451,
+   "end": 1.474
+  },
+  {
+   "text": "saw",
+   "start": 1.533,
+   "end": 1.695
+  },
+  {
+   "text": "everything",
+   "start": 1.776,
+   "end": 2.241
+  }
+ ],
+ "duration": 2.533878,
+ "audio_onset_s": 0.068,
+ "audio_sha256": "1526015f59ec27aae49ad13a748d12c91d380b108c5d1da7fbacc780031909c1",
+ "available_seconds": 7,
+ "fits": true
+}

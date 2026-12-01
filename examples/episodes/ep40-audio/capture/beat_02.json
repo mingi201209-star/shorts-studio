@@ -1,0 +1,117 @@
+{
+ "text": "Its fan tips move faster than sound, so about seven blades slice through it in under a hundredth of a second.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Its",
+   "start": 0.0,
+   "end": 0.197
+  },
+  {
+   "text": "fan",
+   "start": 0.279,
+   "end": 0.557
+  },
+  {
+   "text": "tips",
+   "start": 0.639,
+   "end": 0.929
+  },
+  {
+   "text": "move",
+   "start": 1.01,
+   "end": 1.231
+  },
+  {
+   "text": "faster",
+   "start": 1.265,
+   "end": 1.649
+  },
+  {
+   "text": "than",
+   "start": 1.695,
+   "end": 1.823
+  },
+  {
+   "text": "sound",
+   "start": 1.869,
+   "end": 2.31
+  },
+  {
+   "text": "so",
+   "start": 2.543,
+   "end": 2.705
+  },
+  {
+   "text": "about",
+   "start": 2.798,
+   "end": 3.077
+  },
+  {
+   "text": "seven",
+   "start": 3.158,
+   "end": 3.506
+  },
+  {
+   "text": "blades",
+   "start": 3.553,
+   "end": 3.901
+  },
+  {
+   "text": "slice",
+   "start": 3.947,
+   "end": 4.319
+  },
+  {
+   "text": "through",
+   "start": 4.342,
+   "end": 4.586
+  },
+  {
+   "text": "it",
+   "start": 4.621,
+   "end": 4.69
+  },
+  {
+   "text": "in",
+   "start": 4.725,
+   "end": 4.783
+  },
+  {
+   "text": "under",
+   "start": 4.865,
+   "end": 5.074
+  },
+  {
+   "text": "a",
+   "start": 5.166,
+   "end": 5.201
+  },
+  {
+   "text": "hundredth",
+   "start": 5.306,
+   "end": 5.677
+  },
+  {
+   "text": "of",
+   "start": 5.712,
+   "end": 5.77
+  },
+  {
+   "text": "a",
+   "start": 5.805,
+   "end": 5.84
+  },
+  {
+   "text": "second",
+   "start": 5.886,
+   "end": 6.246
+  }
+ ],
+ "duration": 6.530612,
+ "audio_onset_s": 0.001,
+ "audio_sha256": "c2736990cd6fba78dc409fcf9b89bd4ac7da300494e6bc82fcd83405b4adccc6",
+ "available_seconds": 7,
+ "fits": true
+}

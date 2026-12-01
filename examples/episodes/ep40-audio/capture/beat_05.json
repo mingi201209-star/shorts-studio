@@ -1,0 +1,87 @@
+{
+ "text": "To prove it, they fire dead birds into a running engine with an air cannon.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "To",
+   "start": 0.066,
+   "end": 0.116
+  },
+  {
+   "text": "prove",
+   "start": 0.174,
+   "end": 0.499
+  },
+  {
+   "text": "it",
+   "start": 0.534,
+   "end": 0.65
+  },
+  {
+   "text": "they",
+   "start": 0.871,
+   "end": 1.01
+  },
+  {
+   "text": "fire",
+   "start": 1.068,
+   "end": 1.37
+  },
+  {
+   "text": "dead",
+   "start": 1.451,
+   "end": 1.683
+  },
+  {
+   "text": "birds",
+   "start": 1.741,
+   "end": 2.02
+  },
+  {
+   "text": "into",
+   "start": 2.067,
+   "end": 2.241
+  },
+  {
+   "text": "a",
+   "start": 2.334,
+   "end": 2.368
+  },
+  {
+   "text": "running",
+   "start": 2.45,
+   "end": 2.717
+  },
+  {
+   "text": "engine",
+   "start": 2.775,
+   "end": 3.042
+  },
+  {
+   "text": "with",
+   "start": 3.065,
+   "end": 3.204
+  },
+  {
+   "text": "an",
+   "start": 3.251,
+   "end": 3.309
+  },
+  {
+   "text": "air",
+   "start": 3.355,
+   "end": 3.506
+  },
+  {
+   "text": "cannon",
+   "start": 3.564,
+   "end": 3.982
+  }
+ ],
+ "duration": 4.310204,
+ "audio_onset_s": 0.233,
+ "audio_sha256": "58bd88a808633306e891774b27b866e166a792b7b210d822492786d2583269c4",
+ "available_seconds": 7,
+ "fits": true
+}

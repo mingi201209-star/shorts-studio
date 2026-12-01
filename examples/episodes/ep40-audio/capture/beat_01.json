@@ -1,0 +1,72 @@
+{
+ "text": "What happens when a bird hits a jet engine at full power?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.223604,
+   "end": 0.395
+  },
+  {
+   "text": "happens",
+   "start": 0.453,
+   "end": 0.824
+  },
+  {
+   "text": "when",
+   "start": 0.859,
+   "end": 0.998
+  },
+  {
+   "text": "a",
+   "start": 1.045,
+   "end": 1.068
+  },
+  {
+   "text": "bird",
+   "start": 1.115,
+   "end": 1.358
+  },
+  {
+   "text": "hits",
+   "start": 1.416,
+   "end": 1.614
+  },
+  {
+   "text": "a",
+   "start": 1.66,
+   "end": 1.695
+  },
+  {
+   "text": "jet",
+   "start": 1.765,
+   "end": 1.997
+  },
+  {
+   "text": "engine",
+   "start": 2.067,
+   "end": 2.38
+  },
+  {
+   "text": "at",
+   "start": 2.415,
+   "end": 2.496
+  },
+  {
+   "text": "full",
+   "start": 2.554,
+   "end": 2.763
+  },
+  {
+   "text": "power",
+   "start": 2.821,
+   "end": 3.17
+  }
+ ],
+ "duration": 3.474286,
+ "audio_onset_s": 0.254,
+ "audio_sha256": "e86a2f547c84a92f5a89740ec0adfe4bed80eaa92f01a1a1f0a3b55fda62d8b2",
+ "available_seconds": 6,
+ "fits": true
+}

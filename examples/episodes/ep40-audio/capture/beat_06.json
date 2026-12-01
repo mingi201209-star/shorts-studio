@@ -1,0 +1,77 @@
+{
+ "text": "An eight-pound goose may wreck the engine, but it must not catch fire.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "An",
+   "start": 0.355396,
+   "end": 1.219
+  },
+  {
+   "text": "eight-pound",
+   "start": 1.265,
+   "end": 1.73
+  },
+  {
+   "text": "goose",
+   "start": 1.788,
+   "end": 2.067
+  },
+  {
+   "text": "may",
+   "start": 2.125,
+   "end": 2.287
+  },
+  {
+   "text": "wreck",
+   "start": 2.334,
+   "end": 2.519
+  },
+  {
+   "text": "the",
+   "start": 2.566,
+   "end": 2.635
+  },
+  {
+   "text": "engine",
+   "start": 2.728,
+   "end": 3.1
+  },
+  {
+   "text": "but",
+   "start": 3.402,
+   "end": 3.599
+  },
+  {
+   "text": "it",
+   "start": 3.646,
+   "end": 3.715
+  },
+  {
+   "text": "must",
+   "start": 3.796,
+   "end": 4.029
+  },
+  {
+   "text": "not",
+   "start": 4.11,
+   "end": 4.319
+  },
+  {
+   "text": "catch",
+   "start": 4.377,
+   "end": 4.632
+  },
+  {
+   "text": "fire",
+   "start": 4.69,
+   "end": 5.155
+  }
+ ],
+ "duration": 5.433469,
+ "audio_onset_s": 0.385,
+ "audio_sha256": "d8412bede985ea4d0b979db37f800b798a777e4824b63a73326e883b81bcbf54",
+ "available_seconds": 7,
+ "fits": true
+}

@@ -1,0 +1,62 @@
+{
+ "text": "A thick belt of Kevlar around the fan catches them.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "A",
+   "start": 1.088,
+   "end": 1.138
+  },
+  {
+   "text": "thick",
+   "start": 1.265,
+   "end": 1.474
+  },
+  {
+   "text": "belt",
+   "start": 1.556,
+   "end": 1.834
+  },
+  {
+   "text": "of",
+   "start": 1.892,
+   "end": 1.95
+  },
+  {
+   "text": "Kevlar",
+   "start": 2.032,
+   "end": 2.531
+  },
+  {
+   "text": "around",
+   "start": 2.577,
+   "end": 2.879
+  },
+  {
+   "text": "the",
+   "start": 2.914,
+   "end": 2.984
+  },
+  {
+   "text": "fan",
+   "start": 3.03,
+   "end": 3.32
+  },
+  {
+   "text": "catches",
+   "start": 3.413,
+   "end": 3.785
+  },
+  {
+   "text": "them",
+   "start": 3.831,
+   "end": 3.959
+  }
+ ],
+ "duration": 4.310204,
+ "audio_onset_s": 1.317,
+ "audio_sha256": "7c3ed5f0e7e64a06b8ceec8f379fa514382d3e2a9ef0c0671cf14acbb8c67b1c",
+ "available_seconds": 7,
+ "fits": true
+}

@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 33.122,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 0.834396,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.881396,
+      "end": 1.450396,
+      "text": "a bird hits"
+    },
+    {
+      "start": 1.4963959999999998,
+      "end": 2.216396,
+      "text": "a jet engine"
+    },
+    {
+      "start": 2.251396,
+      "end": 3.006396,
+      "text": "at full power?"
+    },
+    {
+      "start": 3.266389,
+      "end": 4.1953890000000005,
+      "text": "Its fan tips"
+    },
+    {
+      "start": 4.276389,
+      "end": 5.089389000000001,
+      "text": "move faster than"
+    },
+    {
+      "start": 5.135389,
+      "end": 6.343389,
+      "text": "sound, so about"
+    },
+    {
+      "start": 6.424389,
+      "end": 7.585389,
+      "text": "seven blades slice"
+    },
+    {
+      "start": 7.608389,
+      "end": 8.049389000000001,
+      "text": "through it in"
+    },
+    {
+      "start": 8.131389,
+      "end": 8.943389,
+      "text": "under a hundredth"
+    },
+    {
+      "start": 8.978389,
+      "end": 9.512389,
+      "text": "of a second."
+    },
+    {
+      "start": 9.821944,
+      "end": 10.620382000000001,
+      "text": "The blades can"
+    },
+    {
+      "start": 10.712382,
+      "end": 11.630382,
+      "text": "bend, but no"
+    },
+    {
+      "start": 11.711382,
+      "end": 12.303382000000001,
+      "text": "piece is allowed"
+    },
+    {
+      "start": 12.326382,
+      "end": 12.825382000000001,
+      "text": "to fly out"
+    },
+    {
+      "start": 12.860382000000001,
+      "end": 13.487382,
+      "text": "of the engine."
+    },
+    {
+      "start": 13.807374999999999,
+      "end": 14.553374999999999,
+      "text": "A thick belt"
+    },
+    {
+      "start": 14.611374999999999,
+      "end": 15.598374999999999,
+      "text": "of Kevlar around"
+    },
+    {
+      "start": 15.633375,
+      "end": 16.039375,
+      "text": "the fan"
+    },
+    {
+      "start": 16.132375,
+      "end": 16.678375000000003,
+      "text": "catches them."
+    },
+    {
+      "start": 16.998368,
+      "end": 17.582368,
+      "text": "To prove it,"
+    },
+    {
+      "start": 17.803368,
+      "end": 18.615368,
+      "text": "they fire dead"
+    },
+    {
+      "start": 18.673368,
+      "end": 19.300368,
+      "text": "birds into a"
+    },
+    {
+      "start": 19.382368,
+      "end": 20.136368,
+      "text": "running engine with"
+    },
+    {
+      "start": 20.183368,
+      "end": 20.914368,
+      "text": "an air cannon."
+    },
+    {
+      "start": 21.234361,
+      "end": 22.945965,
+      "text": "An eight-pound goose"
+    },
+    {
+      "start": 23.003965,
+      "end": 23.513965000000002,
+      "text": "may wreck the"
+    },
+    {
+      "start": 23.606965000000002,
+      "end": 24.593965,
+      "text": "engine, but it"
+    },
+    {
+      "start": 24.674965,
+      "end": 25.197965,
+      "text": "must not"
+    },
+    {
+      "start": 25.255965,
+      "end": 26.033965000000002,
+      "text": "catch fire."
+    },
+    {
+      "start": 26.353958000000002,
+      "end": 27.244708000000003,
+      "text": "Smaller birds in"
+    },
+    {
+      "start": 27.302708000000003,
+      "end": 27.847708,
+      "text": "a flock?"
+    },
+    {
+      "start": 28.254708,
+      "end": 28.869708000000003,
+      "text": "It must keep"
+    },
+    {
+      "start": 28.927708000000003,
+      "end": 29.693708,
+      "text": "three quarters of"
+    },
+    {
+      "start": 29.728708,
+      "end": 30.378708,
+      "text": "its thrust."
+    },
+    {
+      "start": 30.658860999999998,
+      "end": 31.109007,
+      "text": "And yes, I"
+    },
+    {
+      "start": 31.213006999999998,
+      "end": 31.445007,
+      "text": "had the"
+    },
+    {
+      "start": 31.480007,
+      "end": 32.026007,
+      "text": "window seat."
+    },
+    {
+      "start": 32.072007,
+      "end": 32.862007,
+      "text": "I saw everything."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.266389,
+      "narration_en": "What happens when a bird hits a jet engine at full power?",
+      "source_audio_sha256": "308949152ea5a60631fae08ee427cd82702df5646ffa66f4e69ba4999f81f545"
+    },
+    {
+      "start": 3.266389,
+      "end": 9.772382,
+      "narration_en": "Its fan tips move faster than sound, so about seven blades slice through it in under a hundredth of a second.",
+      "source_audio_sha256": "3474b039be58755cdb357b2e5f7befd86179955a6cb08f82d757dc8fdf9f56cb"
+    },
+    {
+      "start": 9.772382,
+      "end": 13.747375,
+      "narration_en": "The blades can bend, but no piece is allowed to fly out of the engine.",
+      "source_audio_sha256": "89b00acf0b425b6779cf10d39dac514ece4383797652f9d7fe4bf73882822d7c"
+    },
+    {
+      "start": 13.747375,
+      "end": 16.938368,
+      "narration_en": "A thick belt of Kevlar around the fan catches them.",
+      "source_audio_sha256": "2175716741c6d86f6bb9a6ef7856cd94e514e84208903f352529a81791eedd1e"
+    },
+    {
+      "start": 16.938368,
+      "end": 21.174361,
+      "narration_en": "To prove it, they fire dead birds into a running engine with an air cannon.",
+      "source_audio_sha256": "508259cc730019a9225f170bdd3ce9e96d431deaac0199718c717a75d85a3479"
+    },
+    {
+      "start": 21.174361,
+      "end": 26.293958,
+      "narration_en": "An eight-pound goose may wreck the engine, but it must not catch fire.",
+      "source_audio_sha256": "808890db9f4be0415eb7a4ecf9e10c72b7fc0b09b0cdca473b9682d586dece47"
+    },
+    {
+      "start": 26.293958,
+      "end": 30.621007,
+      "narration_en": "Smaller birds in a flock? It must keep three quarters of its thrust.",
+      "source_audio_sha256": "ad1c9a8e0774f233283bb71548cbede30b3d3449b121de58c18d1dce6d4369ad"
+    },
+    {
+      "start": 30.621007,
+      "end": 33.122,
+      "narration_en": "And yes, I had the window seat. I saw everything.",
+      "source_audio_sha256": "5c01084eced58cb289797f5b265d5daeec4ad86dc3d5bd4645332ccb83596d9e"
+    }
+  ],
+  "silence_gaps": [
+    0.420833,
+    0.376937,
+    0.659562,
+    0.43575,
+    0.413625,
+    0.44475,
+    0.368146,
+    0.371167,
+    0.303
+  ],
+  "loudness": {
+    "integrated_lufs": -16.0,
+    "loudness_range_lu": 2.2,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -16.5,
+      -15.2,
+      -16.0,
+      -16.2,
+      -16.2,
+      -15.7
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "0ad8e710aafa31ba575f1d2857efd384cde9fe837ad212c08004fb81f4621533"
+}

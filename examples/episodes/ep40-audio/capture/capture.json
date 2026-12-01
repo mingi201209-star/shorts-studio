@@ -1,0 +1,647 @@
+{
+  "variant": "ep40",
+  "note": "line 1 frozen (line1/); lines 2-8 at speed 0.92, the shortest clean take of each (lines 3, 4, 5 and 7 re-worded shorter and recorded again)",
+  "beats": [
+    {
+      "text": "What happens when a bird hits a jet engine at full power?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.223604,
+          "end": 0.395
+        },
+        {
+          "text": "happens",
+          "start": 0.453,
+          "end": 0.824
+        },
+        {
+          "text": "when",
+          "start": 0.859,
+          "end": 0.998
+        },
+        {
+          "text": "a",
+          "start": 1.045,
+          "end": 1.068
+        },
+        {
+          "text": "bird",
+          "start": 1.115,
+          "end": 1.358
+        },
+        {
+          "text": "hits",
+          "start": 1.416,
+          "end": 1.614
+        },
+        {
+          "text": "a",
+          "start": 1.66,
+          "end": 1.695
+        },
+        {
+          "text": "jet",
+          "start": 1.765,
+          "end": 1.997
+        },
+        {
+          "text": "engine",
+          "start": 2.067,
+          "end": 2.38
+        },
+        {
+          "text": "at",
+          "start": 2.415,
+          "end": 2.496
+        },
+        {
+          "text": "full",
+          "start": 2.554,
+          "end": 2.763
+        },
+        {
+          "text": "power",
+          "start": 2.821,
+          "end": 3.17
+        }
+      ],
+      "duration": 3.474286,
+      "audio_onset_s": 0.254,
+      "audio_sha256": "308949152ea5a60631fae08ee427cd82702df5646ffa66f4e69ba4999f81f545",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "Its fan tips move faster than sound, so about seven blades slice through it in under a hundredth of a second.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Its",
+          "start": 0.0,
+          "end": 0.197
+        },
+        {
+          "text": "fan",
+          "start": 0.279,
+          "end": 0.557
+        },
+        {
+          "text": "tips",
+          "start": 0.639,
+          "end": 0.929
+        },
+        {
+          "text": "move",
+          "start": 1.01,
+          "end": 1.231
+        },
+        {
+          "text": "faster",
+          "start": 1.265,
+          "end": 1.649
+        },
+        {
+          "text": "than",
+          "start": 1.695,
+          "end": 1.823
+        },
+        {
+          "text": "sound",
+          "start": 1.869,
+          "end": 2.31
+        },
+        {
+          "text": "so",
+          "start": 2.543,
+          "end": 2.705
+        },
+        {
+          "text": "about",
+          "start": 2.798,
+          "end": 3.077
+        },
+        {
+          "text": "seven",
+          "start": 3.158,
+          "end": 3.506
+        },
+        {
+          "text": "blades",
+          "start": 3.553,
+          "end": 3.901
+        },
+        {
+          "text": "slice",
+          "start": 3.947,
+          "end": 4.319
+        },
+        {
+          "text": "through",
+          "start": 4.342,
+          "end": 4.586
+        },
+        {
+          "text": "it",
+          "start": 4.621,
+          "end": 4.69
+        },
+        {
+          "text": "in",
+          "start": 4.725,
+          "end": 4.783
+        },
+        {
+          "text": "under",
+          "start": 4.865,
+          "end": 5.074
+        },
+        {
+          "text": "a",
+          "start": 5.166,
+          "end": 5.201
+        },
+        {
+          "text": "hundredth",
+          "start": 5.306,
+          "end": 5.677
+        },
+        {
+          "text": "of",
+          "start": 5.712,
+          "end": 5.77
+        },
+        {
+          "text": "a",
+          "start": 5.805,
+          "end": 5.84
+        },
+        {
+          "text": "second",
+          "start": 5.886,
+          "end": 6.246
+        }
+      ],
+      "duration": 6.530612,
+      "audio_onset_s": 0.001,
+      "audio_sha256": "3474b039be58755cdb357b2e5f7befd86179955a6cb08f82d757dc8fdf9f56cb",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "The blades can bend, but no piece is allowed to fly out of the engine.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.049562,
+          "end": 0.139
+        },
+        {
+          "text": "blades",
+          "start": 0.186,
+          "end": 0.557
+        },
+        {
+          "text": "can",
+          "start": 0.615,
+          "end": 0.848
+        },
+        {
+          "text": "bend",
+          "start": 0.94,
+          "end": 1.289
+        },
+        {
+          "text": "but",
+          "start": 1.556,
+          "end": 1.695
+        },
+        {
+          "text": "no",
+          "start": 1.741,
+          "end": 1.858
+        },
+        {
+          "text": "piece",
+          "start": 1.939,
+          "end": 2.148
+        },
+        {
+          "text": "is",
+          "start": 2.171,
+          "end": 2.241
+        },
+        {
+          "text": "allowed",
+          "start": 2.287,
+          "end": 2.531
+        },
+        {
+          "text": "to",
+          "start": 2.554,
+          "end": 2.601
+        },
+        {
+          "text": "fly",
+          "start": 2.635,
+          "end": 2.879
+        },
+        {
+          "text": "out",
+          "start": 2.961,
+          "end": 3.053
+        },
+        {
+          "text": "of",
+          "start": 3.088,
+          "end": 3.135
+        },
+        {
+          "text": "the",
+          "start": 3.158,
+          "end": 3.239
+        },
+        {
+          "text": "engine",
+          "start": 3.297,
+          "end": 3.715
+        }
+      ],
+      "duration": 3.996735,
+      "audio_onset_s": 0.08,
+      "audio_sha256": "89b00acf0b425b6779cf10d39dac514ece4383797652f9d7fe4bf73882822d7c",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "A thick belt of Kevlar around the fan catches them.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "A",
+          "start": 1.088,
+          "end": 1.138
+        },
+        {
+          "text": "thick",
+          "start": 1.265,
+          "end": 1.474
+        },
+        {
+          "text": "belt",
+          "start": 1.556,
+          "end": 1.834
+        },
+        {
+          "text": "of",
+          "start": 1.892,
+          "end": 1.95
+        },
+        {
+          "text": "Kevlar",
+          "start": 2.032,
+          "end": 2.531
+        },
+        {
+          "text": "around",
+          "start": 2.577,
+          "end": 2.879
+        },
+        {
+          "text": "the",
+          "start": 2.914,
+          "end": 2.984
+        },
+        {
+          "text": "fan",
+          "start": 3.03,
+          "end": 3.32
+        },
+        {
+          "text": "catches",
+          "start": 3.413,
+          "end": 3.785
+        },
+        {
+          "text": "them",
+          "start": 3.831,
+          "end": 3.959
+        }
+      ],
+      "duration": 4.310204,
+      "audio_onset_s": 1.317,
+      "audio_sha256": "2175716741c6d86f6bb9a6ef7856cd94e514e84208903f352529a81791eedd1e",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "To prove it, they fire dead birds into a running engine with an air cannon.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "To",
+          "start": 0.066,
+          "end": 0.116
+        },
+        {
+          "text": "prove",
+          "start": 0.174,
+          "end": 0.499
+        },
+        {
+          "text": "it",
+          "start": 0.534,
+          "end": 0.65
+        },
+        {
+          "text": "they",
+          "start": 0.871,
+          "end": 1.01
+        },
+        {
+          "text": "fire",
+          "start": 1.068,
+          "end": 1.37
+        },
+        {
+          "text": "dead",
+          "start": 1.451,
+          "end": 1.683
+        },
+        {
+          "text": "birds",
+          "start": 1.741,
+          "end": 2.02
+        },
+        {
+          "text": "into",
+          "start": 2.067,
+          "end": 2.241
+        },
+        {
+          "text": "a",
+          "start": 2.334,
+          "end": 2.368
+        },
+        {
+          "text": "running",
+          "start": 2.45,
+          "end": 2.717
+        },
+        {
+          "text": "engine",
+          "start": 2.775,
+          "end": 3.042
+        },
+        {
+          "text": "with",
+          "start": 3.065,
+          "end": 3.204
+        },
+        {
+          "text": "an",
+          "start": 3.251,
+          "end": 3.309
+        },
+        {
+          "text": "air",
+          "start": 3.355,
+          "end": 3.506
+        },
+        {
+          "text": "cannon",
+          "start": 3.564,
+          "end": 3.982
+        }
+      ],
+      "duration": 4.310204,
+      "audio_onset_s": 0.233,
+      "audio_sha256": "508259cc730019a9225f170bdd3ce9e96d431deaac0199718c717a75d85a3479",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "An eight-pound goose may wreck the engine, but it must not catch fire.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "An",
+          "start": 0.355396,
+          "end": 1.219
+        },
+        {
+          "text": "eight-pound",
+          "start": 1.265,
+          "end": 1.73
+        },
+        {
+          "text": "goose",
+          "start": 1.788,
+          "end": 2.067
+        },
+        {
+          "text": "may",
+          "start": 2.125,
+          "end": 2.287
+        },
+        {
+          "text": "wreck",
+          "start": 2.334,
+          "end": 2.519
+        },
+        {
+          "text": "the",
+          "start": 2.566,
+          "end": 2.635
+        },
+        {
+          "text": "engine",
+          "start": 2.728,
+          "end": 3.1
+        },
+        {
+          "text": "but",
+          "start": 3.402,
+          "end": 3.599
+        },
+        {
+          "text": "it",
+          "start": 3.646,
+          "end": 3.715
+        },
+        {
+          "text": "must",
+          "start": 3.796,
+          "end": 4.029
+        },
+        {
+          "text": "not",
+          "start": 4.11,
+          "end": 4.319
+        },
+        {
+          "text": "catch",
+          "start": 4.377,
+          "end": 4.632
+        },
+        {
+          "text": "fire",
+          "start": 4.69,
+          "end": 5.155
+        }
+      ],
+      "duration": 5.433469,
+      "audio_onset_s": 0.385,
+      "audio_sha256": "808890db9f4be0415eb7a4ecf9e10c72b7fc0b09b0cdca473b9682d586dece47",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "Smaller birds in a flock? It must keep three quarters of its thrust.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Smaller",
+          "start": 0.39825,
+          "end": 0.755
+        },
+        {
+          "text": "birds",
+          "start": 0.813,
+          "end": 1.173
+        },
+        {
+          "text": "in",
+          "start": 1.219,
+          "end": 1.289
+        },
+        {
+          "text": "a",
+          "start": 1.347,
+          "end": 1.382
+        },
+        {
+          "text": "flock",
+          "start": 1.474,
+          "end": 1.892
+        },
+        {
+          "text": "It",
+          "start": 2.299,
+          "end": 2.45
+        },
+        {
+          "text": "must",
+          "start": 2.496,
+          "end": 2.694
+        },
+        {
+          "text": "keep",
+          "start": 2.728,
+          "end": 2.914
+        },
+        {
+          "text": "three",
+          "start": 2.972,
+          "end": 3.239
+        },
+        {
+          "text": "quarters",
+          "start": 3.286,
+          "end": 3.634
+        },
+        {
+          "text": "of",
+          "start": 3.68,
+          "end": 3.738
+        },
+        {
+          "text": "its",
+          "start": 3.773,
+          "end": 3.878
+        },
+        {
+          "text": "thrust",
+          "start": 3.913,
+          "end": 4.423
+        }
+      ],
+      "duration": 4.545306,
+      "audio_onset_s": 0.428,
+      "audio_sha256": "ad1c9a8e0774f233283bb71548cbede30b3d3449b121de58c18d1dce6d4369ad",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "And yes, I had the window seat. I saw everything.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.037854,
+          "end": 0.128
+        },
+        {
+          "text": "yes",
+          "start": 0.174,
+          "end": 0.395
+        },
+        {
+          "text": "I",
+          "start": 0.464,
+          "end": 0.488
+        },
+        {
+          "text": "had",
+          "start": 0.592,
+          "end": 0.72
+        },
+        {
+          "text": "the",
+          "start": 0.755,
+          "end": 0.824
+        },
+        {
+          "text": "window",
+          "start": 0.859,
+          "end": 1.138
+        },
+        {
+          "text": "seat",
+          "start": 1.219,
+          "end": 1.405
+        },
+        {
+          "text": "I",
+          "start": 1.451,
+          "end": 1.474
+        },
+        {
+          "text": "saw",
+          "start": 1.533,
+          "end": 1.695
+        },
+        {
+          "text": "everything",
+          "start": 1.776,
+          "end": 2.241
+        }
+      ],
+      "duration": 2.533878,
+      "audio_onset_s": 0.068,
+      "audio_sha256": "5c01084eced58cb289797f5b265d5daeec4ad86dc3d5bd4645332ccb83596d9e",
+      "available_seconds": 7,
+      "fits": true
+    }
+  ]
+}
