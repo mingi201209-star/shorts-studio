@@ -1,0 +1,82 @@
+{
+ "text": "Subscribe for part eleven: what happens when space junk hits the space station?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.499729,
+   "end": 1.045
+  },
+  {
+   "text": "for",
+   "start": 1.08,
+   "end": 1.184
+  },
+  {
+   "text": "part",
+   "start": 1.242,
+   "end": 1.44
+  },
+  {
+   "text": "eleven",
+   "start": 1.486,
+   "end": 1.846
+  },
+  {
+   "text": "what",
+   "start": 2.38,
+   "end": 2.577
+  },
+  {
+   "text": "happens",
+   "start": 2.635,
+   "end": 2.972
+  },
+  {
+   "text": "when",
+   "start": 3.007,
+   "end": 3.158
+  },
+  {
+   "text": "space",
+   "start": 3.239,
+   "end": 3.634
+  },
+  {
+   "text": "junk",
+   "start": 3.692,
+   "end": 3.913
+  },
+  {
+   "text": "hits",
+   "start": 3.959,
+   "end": 4.156
+  },
+  {
+   "text": "the",
+   "start": 4.203,
+   "end": 4.284
+  },
+  {
+   "text": "space",
+   "start": 4.331,
+   "end": 4.644
+  },
+  {
+   "text": "station",
+   "start": 4.667,
+   "end": 5.097
+  }
+ ],
+ "audio_onset_s": 0.53,
+ "source_mp3_sha256": "4717d8746a65d605111e1172790723fd522f0e4b05d352e9b06d923df3f3439b",
+ "wav_sha256": "f4f9583ac8258453535f23afc21c2ef610b8d1fbdc703621b140f54ecdab6009",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes",
+ "next_episode": {
+  "episode": "EP.42",
+  "film": "What happens when space junk hits the space station?",
+  "frames": "pending",
+  "ci_run": "pending"
+ }
+}
