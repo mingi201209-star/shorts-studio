@@ -50,3 +50,9 @@ spreads the hit over about 83 times the area. Gate PASS.
   is now measured from the station's true silhouette (hook_gate.silhouette_box, a one-sample mask through an over-wide copy of the
   camera); frames 0-23 re-measured with the renderer's --telemetry-only pass (examples/episodes/ep42-audio/opening-subject-boxes.json:
   100 % in frame, 76 % of the width), and the gates re-run on the same frames (frames_run 46652886476).
+- Re-run (CI run 46697308001, the same frames): every gate PASS: physics, pace, opening hook (100 % in frame), scene alignment,
+  telemetry, visible action, no scene text, smoothness, black opening, captions, audio (-15.1 LUFS, true peak -1.9 dBFS, the lines
+  11.4 dB over the effects). 817 frames, 34.04 s.
+- Part-twelve tail: EP.43's frames 0-127 with its opening sound 4 dB down under the line (--tail-fx-db -4: at 0 dB the line was
+  only 7.4 dB over the reentry roar); every tail gate PASS. 39.38 s.
+- Delivered: ep05-review/EP42-space-junk-station.mp4 (sha256 9e5da079...).
