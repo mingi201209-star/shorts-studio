@@ -171,7 +171,7 @@ def main():
         if v == "panel":
             show(pnl["all"], True)
             show([pnl["bolt"], pnl["spot"], pnl["hot"]], on)
-            set_strength(pnl["copper"], (0.4 + 10.0 * g) if on else 0.0)
+            set_strength(pnl["copper"], (2.0 + 30.0 * g) if on else 0.0)
             pnl["hot"].data.energy = 120.0 * g if on else 0.0
             info["mesh_glow"] = round(g, 4)
         if sh.get("xray"):
@@ -270,6 +270,10 @@ def main():
                 r.hide_render = True
         xr_on = bool(sh.get("xray"))
         xr.set(xr_on, glow_strength=3.0)
+        if xr_on:                                                     # the x-ray: the storm drops out, a dark background
+            show(sky["parts"], False)
+        elif sh["segment"] not in ("A1-storm", "A2-nose"):
+            show(sky["parts"], True)
         bpy.context.view_layer.update()
         if sh["segment"] == "A1-storm":                               # the subject: the plane
             box = hook_gate.project_box(scene, cam, Matrix.Identity(4), (-12.0, -38.0, -3.0), (12.0, 22.0, 5.0))

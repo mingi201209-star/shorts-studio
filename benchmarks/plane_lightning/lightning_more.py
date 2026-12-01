@@ -191,7 +191,7 @@ def copper_panel():
         keep = [tuple(p) for p in pts if -0.15 <= p.x - c.x <= 1.2 and abs(p.y - c.y) <= 0.8]
         if len(keep) > 1:
             clipped.append(keep)
-    mesh = _strands("Copper mesh", clipped, 0.008, cu)
+    mesh = _strands("Copper mesh", clipped, 0.012, cu)
     top = cube("Panel top ply", tuple(c + Vector((-0.65, 0.0, 0.012))), (1.1, 1.6, 0.02), carbon)
     me = bpy.data.meshes.new("Peeled ply")                        # the peeled ply: a strip curling up off the mesh
     verts, faces = [], []
