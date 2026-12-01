@@ -1,0 +1,144 @@
+# Long-form 2 plan: coming home from the Moon (Artemis I's last hour, and the heat shield that came back broken)
+
+Owner 2026-12-01: "롱폼을 이번엔 퀄리티 좋게 기획하자"; chose: the Artemis I return, 8-10 minutes, Bumper as the voice with short
+on-screen moments. Lessons from Long-form 1 (a 5-minute compilation of re-framed Shorts at 720p, seven chapters in a row with no
+arc): this one is made for 16:9 from the start, photoreal at 1080p (the EP.42/EP.43 pipeline: NASA models, real satellite imagery of
+the day), and told as one story with a question at the start, rising stakes, a twist and a payoff.
+
+Status: DRAFT for the owner's review. Nothing recorded or rendered yet.
+
+## Format
+- 16:9 1920x1080, 24 fps, about 9 minutes (about 1,300 words at about 150 wpm, the long-form pace), English, Bumper's voice.
+- No text in the scene; an .srt for YouTube captions; chapters in the description.
+- Bumper on screen only at chapter turns and the jokes (about 5 short moments); everything else photoreal.
+- Shot every 4-6 s on average (calmer than the Shorts' 2.5 s), with long held "wow" shots at the plasma, the skip and the parachutes.
+
+## Story spine
+Question (0:00): in twenty minutes this capsule must go from 25,000 mph to the speed of a bicycle, behind a shield two inches thick.
+Rising: letting go of the service module, hitting the air, the plasma and the blackout, the skip, eleven parachutes, splashdown.
+Twist (7:00): it looked perfect, but when engineers lifted it out, pieces of the shield were missing.
+Payoff (8:30): why, and what NASA changed before four people rode the next one home (Artemis II, April 2026: 103 spots down to 9).
+
+## Draft script (narration; [picture] in brackets)
+
+### 0. Cold open (0:00-0:45)
+[Orion wrapped in orange plasma over the Pacific, the EP.43 look, held long; the roar]
+This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour. Thirty times the speed of sound.
+[The heat shield face, glowing]
+In the next twenty minutes, it has to slow down to the speed of a bicycle, with nothing but a shield about as thick as a phone
+book between it and air hotter than lava.
+[Wide: the plasma trail across the sky]
+It made it. It splashed down perfectly. And then engineers looked at that shield, and found something nobody expected.
+[Black. Title moment without text: the capsule silhouette]
+
+### 1. The passenger (0:45-1:40)
+[Orion flying past the Moon, real scale; the Earth small]
+December 2022. Orion is coming home from the Moon after twenty-five and a half days: Artemis One, the first flight of the
+spacecraft NASA built to carry astronauts back to the Moon.
+[Inside the cabin: a suited manikin strapped in the commander's seat]
+No astronauts this time. In the commander's seat: a manikin in a real spacesuit, covered in sensors, measuring every shake and every
+bit of radiation, so the next crew would know exactly what they'd feel.
+[Bumper, arms crossed, beside the capsule model]
+A dummy went to the Moon. Not me. I'm fine. I'm totally fine.
+
+### 2. Letting go (1:40-2:40)
+[The full Orion stack: crew module on the service module, solar wings]
+For most of the trip, the capsule rides on a service module: the engine, the fuel, the solar wings.
+[Separation: the service module drifts away, turns, falls behind]
+Twenty minutes before it hits the air, the capsule lets go. The service module will burn up. The capsule turns its heat shield
+forward, toward the Earth, and it's on its own.
+[Earth growing; the capsule's speed: the ground sliding]
+It's moving at eleven kilometers a second. It will cross the United States in about six minutes. And the only thing that can slow
+it down now is the air itself.
+
+### 3. Hitting the air (2:40-4:10)
+[Entry interface: 120 km up, the first faint glow]
+At four hundred thousand feet, the air is so thin you would call it space. But at this speed, even that is enough.
+[Shock wave: a diagram-free view of the glow forming a cap in front of the shield]
+The air in front of the shield can't get out of the way. It piles up into a shock wave, a hand's width in front of the shield, and
+gets squeezed so hard it heats to thousands of degrees.
+[Plasma flares; the colors]
+So hot the air itself starts to glow. The molecules break apart. It becomes plasma.
+[Heat shield close-up: the surface charring, flakes of glowing char streaming off]
+The shield's surface reaches five thousand degrees Fahrenheit, about half as hot as the surface of the Sun. It's made of a material
+called Avcoat, and it's designed to burn. Layer by layer it chars and wears away, and that carries the heat off with it.
+[Inside the cabin: calm, the manikin, faint vibration]
+Two inches behind that, inside the cabin: room temperature.
+[Mission control, a silent console; the plasma from far away]
+And for a few minutes, nobody on Earth can hear the capsule. The plasma blocks the radio. Blackout.
+
+### 4. The skip (4:10-5:20)
+[Side view across the curve of the Earth: the capsule dips, then climbs back out]
+Then Orion does something no capsule built for astronauts had ever done. It dips into the atmosphere, and then it climbs back out.
+[A stone skipping on water, intercut once]
+Like a stone skipping on a lake. The capsule's off-center weight tilts it, so the air pushes it up as well as back.
+[The capsule high again, the glow fading, then returning]
+Why? To spread out the braking, and to let it steer to its landing spot from much farther away. It skips, cools for a moment, and
+then falls in for good.
+
+### 5. Eleven parachutes (5:20-6:35)
+[The capsule, glow gone, falling through cloud tops off Baja]
+Now it's slow enough, just a few hundred miles an hour, for parachutes.
+[Forward bay cover popped off by three small chutes]
+First, three small chutes yank the cover off the top.
+[Two drogues snap open, the capsule swinging]
+Then two drogues, to steady it and slow it down.
+[Three pilot chutes pulling out the mains; the mains bloom, huge, over the ocean]
+Then three pilot chutes pull out the three mains: each one a hundred and sixteen feet across. Eleven parachutes, one after another,
+in about ten minutes.
+[Bumper, hanging under a tiny parachute, cameo]
+I asked for one parachute. They said I don't need one. Because I'm a dummy. ...Fair.
+
+### 6. Splashdown (6:35-7:05)
+[Splash into the Pacific west of Baja California; the recovery ship far off]
+Twelve forty in the afternoon, Eastern time. Splashdown in the Pacific, west of Baja California, at under twenty miles an hour.
+From twenty-five thousand miles an hour to a gentle splash in about twenty minutes. A perfect landing.
+
+### 7. The twist (7:05-8:30)
+[The capsule hoisted into the well deck of the ship; the shield, charred]
+Then the capsule was lifted out of the water, and the engineers looked at the shield.
+[Close: pits and missing chunks scattered over the shield]
+Pieces of it were missing. Not burned away the way they're supposed to be. Chipped out. More than a hundred spots where chunks of
+the charred layer had broken off.
+[Cross-section of the shield: char layer, gas bubbles forming inside]
+It took NASA almost two years to find out why. During the skip, the shield heated up, cooled down, and heated up again. Inside the
+material, gases were building up, and the Avcoat wasn't letting them out fast enough.
+[The pressure cracks the char; a piece pops off]
+The pressure cracked the char from the inside and popped pieces out, like a lid on a pot that's boiling over.
+[The bolts in the shield, exposed]
+The cabin stayed safe. But next time, there would be people inside.
+
+### 8. Proof, with people (8:30-9:30)
+[April 2026: Orion with four astronauts, falling through plasma again]
+April twenty twenty-six. Artemis Two. Four astronauts, coming home from around the Moon, behind the same kind of heat shield.
+[A shorter, steeper path: no skip]
+This time, no skip. NASA flew a shorter, steeper path down, so the shield wouldn't go through that heat-cool-heat cycle.
+[The shield after splashdown: almost clean]
+When they lifted it out: nine small spots, instead of a hundred and three. Ten times better. And the crew walked out.
+[Bumper looking at the capsule]
+Built to get hit. By the air itself, at twenty-five thousand miles an hour.
+And for the record: I'd still like a parachute.
+
+## Facts to verify before recording (sources so far)
+- Entry interface 12:20 p.m. EST at 400,000 ft; parachutes from about 12:36; splashdown 12:40 p.m. EST west of Baja California
+  (NASA Artemis I blog; Aviation Week; CBS).
+- 11 parachutes (3 forward bay cover, 2 drogue, 3 pilot, 3 main); mains 116 ft; splashdown 20 mph or less (NASA).
+- Speed about 24,500 mph, about Mach 32; shield about 5,000 F, "about half as hot as the Sun's surface" (NASA).
+- Commander Moonikin Campos in the commander's seat with sensors (NASA). Two phantom torsos also flew (radiation); leave out or add.
+- Skip entry: first for a crew-rated capsule (NASA); the skip's altitudes and the blackout durations still to be checked.
+- Char loss: more than 100 locations (NASA: 103); cause: gases not venting from Avcoat, cracking (NASA root cause, December 2024;
+  OIG IG-24-011, May 2024).
+- Artemis II: splashdown 10 April 2026; no skip, shorter downrange; 9 spots versus 103, about ten times less (NASA, "Rigorous
+  Analysis Confirms NASA's Artemis II Heat Shield Performance").
+- "Two inches", "phone book", "cross the United States in six minutes" (11 km/s, about 4,500 km: about 7 minutes; to fix), "a hand's
+  width" (the model: about 0.3 m; fix to "about a foot"), "almost two years" (December 2022 to December 2024): all to check against
+  the model and sources.
+
+## Production plan
+1. Owner reviews this draft (story, jokes, length).
+2. Facts pass; script frozen; voice recorded block by block (Bumper voice, -20 % rate as LF01).
+3. New assets: Orion with service module and solar wings, the manikin in the seat, the parachutes (cover chutes, drogues, pilots,
+   116 ft mains, cloth simulation), the ocean at splashdown (Baja, real imagery), the recovery ship's well deck, the cracked shield
+   (103 spots) and the clean one (9), the Moon flyby, Artemis II's path.
+4. Storyboard stills at 16:9 for every shot, for the owner, before any long render.
+5. CI render in shards (about 13,000 frames), assembly, gates (as LF01 plus the Shorts' photoreal checks), thumbnails, publish kit.
