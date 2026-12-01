@@ -1,0 +1,617 @@
+{
+  "variant": "ep42",
+  "note": "line 1 frozen (line1/); lines 2-8 at the model's default speed, the shortest clean take of each (re-worded once to fit 35 s)",
+  "beats": [
+    {
+      "text": "What happens when space junk hits the space station?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.17175,
+          "end": 0.36
+        },
+        {
+          "text": "happens",
+          "start": 0.418,
+          "end": 0.755
+        },
+        {
+          "text": "when",
+          "start": 0.789,
+          "end": 0.94
+        },
+        {
+          "text": "space",
+          "start": 0.998,
+          "end": 1.416
+        },
+        {
+          "text": "junk",
+          "start": 1.474,
+          "end": 1.73
+        },
+        {
+          "text": "hits",
+          "start": 1.776,
+          "end": 1.974
+        },
+        {
+          "text": "the",
+          "start": 2.032,
+          "end": 2.113
+        },
+        {
+          "text": "space",
+          "start": 2.171,
+          "end": 2.531
+        },
+        {
+          "text": "station",
+          "start": 2.554,
+          "end": 2.984
+        }
+      ],
+      "duration": 3.291429,
+      "audio_onset_s": 0.202,
+      "audio_sha256": "5b067d8505b6823e37ada5f47d006b3eae88723047614bcc874769573c91e120",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "Even a paint fleck hits at twenty-two thousand miles an hour, ten times faster than a bullet.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "Even",
+          "start": 0.0,
+          "end": 0.279
+        },
+        {
+          "text": "a",
+          "start": 0.337,
+          "end": 0.372
+        },
+        {
+          "text": "paint",
+          "start": 0.441,
+          "end": 0.685
+        },
+        {
+          "text": "fleck",
+          "start": 0.731,
+          "end": 0.998
+        },
+        {
+          "text": "hits",
+          "start": 1.057,
+          "end": 1.277
+        },
+        {
+          "text": "at",
+          "start": 1.324,
+          "end": 1.393
+        },
+        {
+          "text": "twenty-two",
+          "start": 1.428,
+          "end": 1.869
+        },
+        {
+          "text": "thousand",
+          "start": 1.939,
+          "end": 2.287
+        },
+        {
+          "text": "miles",
+          "start": 2.345,
+          "end": 2.635
+        },
+        {
+          "text": "an",
+          "start": 2.682,
+          "end": 2.74
+        },
+        {
+          "text": "hour",
+          "start": 2.786,
+          "end": 3.007
+        },
+        {
+          "text": "ten",
+          "start": 3.239,
+          "end": 3.529
+        },
+        {
+          "text": "times",
+          "start": 3.611,
+          "end": 3.913
+        },
+        {
+          "text": "faster",
+          "start": 3.971,
+          "end": 4.365
+        },
+        {
+          "text": "than",
+          "start": 4.412,
+          "end": 4.551
+        },
+        {
+          "text": "a",
+          "start": 4.598,
+          "end": 4.632
+        },
+        {
+          "text": "bullet",
+          "start": 4.69,
+          "end": 5.004
+        }
+      ],
+      "duration": 5.276735,
+      "audio_onset_s": 0.011,
+      "audio_sha256": "ad11f0835a49eed0d0d370a79158096ef21723a6e66379a3af2a83807f10a04d",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "So the walls wear a bumper: a thin metal sheet a few inches off the hull.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.362979,
+          "end": 0.441
+        },
+        {
+          "text": "the",
+          "start": 0.488,
+          "end": 0.557
+        },
+        {
+          "text": "walls",
+          "start": 0.604,
+          "end": 0.848
+        },
+        {
+          "text": "wear",
+          "start": 0.894,
+          "end": 1.033
+        },
+        {
+          "text": "a",
+          "start": 1.08,
+          "end": 1.103
+        },
+        {
+          "text": "bumper",
+          "start": 1.149,
+          "end": 1.509
+        },
+        {
+          "text": "a",
+          "start": 1.858,
+          "end": 1.939
+        },
+        {
+          "text": "thin",
+          "start": 2.09,
+          "end": 2.368
+        },
+        {
+          "text": "metal",
+          "start": 2.45,
+          "end": 2.705
+        },
+        {
+          "text": "sheet",
+          "start": 2.763,
+          "end": 2.995
+        },
+        {
+          "text": "a",
+          "start": 3.042,
+          "end": 3.065
+        },
+        {
+          "text": "few",
+          "start": 3.123,
+          "end": 3.274
+        },
+        {
+          "text": "inches",
+          "start": 3.32,
+          "end": 3.564
+        },
+        {
+          "text": "off",
+          "start": 3.622,
+          "end": 3.773
+        },
+        {
+          "text": "the",
+          "start": 3.808,
+          "end": 3.889
+        },
+        {
+          "text": "hull",
+          "start": 3.947,
+          "end": 4.249
+        }
+      ],
+      "duration": 4.545306,
+      "audio_onset_s": 0.393,
+      "audio_sha256": "b68c3d9e44b0118507b41354a1d6bfe8fadd8695b633e930328d8988f5f40964",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "The junk punches through and shatters into a spray of molten bits.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.049687,
+          "end": 0.139
+        },
+        {
+          "text": "junk",
+          "start": 0.209,
+          "end": 0.453
+        },
+        {
+          "text": "punches",
+          "start": 0.522,
+          "end": 0.836
+        },
+        {
+          "text": "through",
+          "start": 0.871,
+          "end": 1.103
+        },
+        {
+          "text": "and",
+          "start": 1.149,
+          "end": 1.231
+        },
+        {
+          "text": "shatters",
+          "start": 1.3,
+          "end": 1.707
+        },
+        {
+          "text": "into",
+          "start": 1.765,
+          "end": 1.939
+        },
+        {
+          "text": "a",
+          "start": 2.02,
+          "end": 2.043
+        },
+        {
+          "text": "spray",
+          "start": 2.101,
+          "end": 2.461
+        },
+        {
+          "text": "of",
+          "start": 2.519,
+          "end": 2.577
+        },
+        {
+          "text": "molten",
+          "start": 2.635,
+          "end": 2.949
+        },
+        {
+          "text": "bits",
+          "start": 2.995,
+          "end": 3.332
+        }
+      ],
+      "duration": 3.657143,
+      "audio_onset_s": 0.08,
+      "audio_sha256": "e1e6349b70fa080cfa89c030a723ee5b72172939ecbdb83e80346e6e5489550c",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "Layers of Kevlar and ceramic cloth catch that spray before it hits the wall.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "Layers",
+          "start": 0.178208,
+          "end": 0.627
+        },
+        {
+          "text": "of",
+          "start": 0.673,
+          "end": 0.743
+        },
+        {
+          "text": "Kevlar",
+          "start": 0.813,
+          "end": 1.289
+        },
+        {
+          "text": "and",
+          "start": 1.335,
+          "end": 1.416
+        },
+        {
+          "text": "ceramic",
+          "start": 1.463,
+          "end": 1.95
+        },
+        {
+          "text": "cloth",
+          "start": 1.985,
+          "end": 2.252
+        },
+        {
+          "text": "catch",
+          "start": 2.322,
+          "end": 2.577
+        },
+        {
+          "text": "that",
+          "start": 2.624,
+          "end": 2.763
+        },
+        {
+          "text": "spray",
+          "start": 2.81,
+          "end": 3.065
+        },
+        {
+          "text": "before",
+          "start": 3.123,
+          "end": 3.402
+        },
+        {
+          "text": "it",
+          "start": 3.437,
+          "end": 3.495
+        },
+        {
+          "text": "hits",
+          "start": 3.529,
+          "end": 3.715
+        },
+        {
+          "text": "the",
+          "start": 3.75,
+          "end": 3.82
+        },
+        {
+          "text": "wall",
+          "start": 3.866,
+          "end": 4.18
+        }
+      ],
+      "duration": 4.493061,
+      "audio_onset_s": 0.208,
+      "audio_sha256": "53b78dc8274b9e8beb582325a3b9c68fa4b0475a6ca8fbed4ae901076d7ad289",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "In 2016, a flake smaller than a grain of salt chipped this window.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "In",
+          "start": 0.461,
+          "end": 0.511
+        },
+        {
+          "text": "2016",
+          "start": 0.627,
+          "end": 1.533
+        },
+        {
+          "text": "a",
+          "start": 1.95,
+          "end": 2.02
+        },
+        {
+          "text": "flake",
+          "start": 2.101,
+          "end": 2.403
+        },
+        {
+          "text": "smaller",
+          "start": 2.438,
+          "end": 2.786
+        },
+        {
+          "text": "than",
+          "start": 2.821,
+          "end": 2.949
+        },
+        {
+          "text": "a",
+          "start": 2.995,
+          "end": 3.03
+        },
+        {
+          "text": "grain",
+          "start": 3.088,
+          "end": 3.32
+        },
+        {
+          "text": "of",
+          "start": 3.367,
+          "end": 3.425
+        },
+        {
+          "text": "salt",
+          "start": 3.471,
+          "end": 3.727
+        },
+        {
+          "text": "chipped",
+          "start": 3.762,
+          "end": 4.017
+        },
+        {
+          "text": "this",
+          "start": 4.04,
+          "end": 4.18
+        },
+        {
+          "text": "window",
+          "start": 4.238,
+          "end": 4.574
+        }
+      ],
+      "duration": 4.858776,
+      "audio_onset_s": 0.637,
+      "audio_sha256": "82ac9028bc12d0227668f8882e91e45b7782f1f87dd2ac80ea8a0faf91b3431c",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "Anything softball-sized is tracked, and the station moves out of the way.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "Anything",
+          "start": 0.034583,
+          "end": 0.348
+        },
+        {
+          "text": "softball-sized",
+          "start": 0.43,
+          "end": 1.324
+        },
+        {
+          "text": "is",
+          "start": 1.37,
+          "end": 1.451
+        },
+        {
+          "text": "tracked",
+          "start": 1.498,
+          "end": 1.892
+        },
+        {
+          "text": "and",
+          "start": 2.043,
+          "end": 2.183
+        },
+        {
+          "text": "the",
+          "start": 2.229,
+          "end": 2.299
+        },
+        {
+          "text": "station",
+          "start": 2.334,
+          "end": 2.717
+        },
+        {
+          "text": "moves",
+          "start": 2.775,
+          "end": 3.03
+        },
+        {
+          "text": "out",
+          "start": 3.077,
+          "end": 3.193
+        },
+        {
+          "text": "of",
+          "start": 3.228,
+          "end": 3.274
+        },
+        {
+          "text": "the",
+          "start": 3.309,
+          "end": 3.379
+        },
+        {
+          "text": "way",
+          "start": 3.425,
+          "end": 3.692
+        }
+      ],
+      "duration": 3.996735,
+      "audio_onset_s": 0.065,
+      "audio_sha256": "f42eef4547667ccd09a36748584d89e0c6d70ad5e1be587511898716a09c8ca0",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "Yes, it's really called a bumper. No, not after me.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "Yes",
+          "start": 0.0,
+          "end": 0.43
+        },
+        {
+          "text": "it's",
+          "start": 1.022,
+          "end": 1.231
+        },
+        {
+          "text": "really",
+          "start": 1.277,
+          "end": 1.533
+        },
+        {
+          "text": "called",
+          "start": 1.591,
+          "end": 1.834
+        },
+        {
+          "text": "a",
+          "start": 1.869,
+          "end": 1.892
+        },
+        {
+          "text": "bumper",
+          "start": 1.962,
+          "end": 2.345
+        },
+        {
+          "text": "No",
+          "start": 2.856,
+          "end": 3.332
+        },
+        {
+          "text": "not",
+          "start": 3.715,
+          "end": 3.982
+        },
+        {
+          "text": "after",
+          "start": 4.04,
+          "end": 4.307
+        },
+        {
+          "text": "me",
+          "start": 4.365,
+          "end": 4.656
+        }
+      ],
+      "duration": 4.91102,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "1614ffe73eb03a3d2a68c379b2a90722cd00e3a93fafa6cc6eac2c7ef9c4e5cc",
+      "available_seconds": 7,
+      "fits": true
+    }
+  ]
+}

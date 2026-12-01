@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 34.057,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 0.8282499999999999,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.88625,
+      "end": 1.86225,
+      "text": "space junk hits"
+    },
+    {
+      "start": 1.92025,
+      "end": 2.87225,
+      "text": "the space station?"
+    },
+    {
+      "start": 3.1622421250000006,
+      "end": 3.8472421250000006,
+      "text": "Even a paint"
+    },
+    {
+      "start": 3.8932421250000004,
+      "end": 4.555242125,
+      "text": "fleck hits at"
+    },
+    {
+      "start": 4.5902421250000005,
+      "end": 5.797242125,
+      "text": "twenty-two\\Nthousand miles"
+    },
+    {
+      "start": 5.844242125000001,
+      "end": 6.6912421250000005,
+      "text": "an hour, ten"
+    },
+    {
+      "start": 6.773242125000001,
+      "end": 7.713242125000001,
+      "text": "times faster than"
+    },
+    {
+      "start": 7.760242125,
+      "end": 8.166242125,
+      "text": "a bullet."
+    },
+    {
+      "start": 8.51623425,
+      "end": 9.001255250000002,
+      "text": "So the walls"
+    },
+    {
+      "start": 9.047255250000001,
+      "end": 9.662255250000001,
+      "text": "wear a bumper:"
+    },
+    {
+      "start": 10.011255250000001,
+      "end": 10.858255250000001,
+      "text": "a thin metal"
+    },
+    {
+      "start": 10.91625525,
+      "end": 11.427255250000002,
+      "text": "sheet a few"
+    },
+    {
+      "start": 11.473255250000001,
+      "end": 11.92625525,
+      "text": "inches off"
+    },
+    {
+      "start": 11.96125525,
+      "end": 12.40225525,
+      "text": "the hull."
+    },
+    {
+      "start": 12.741934375000001,
+      "end": 13.528247375000001,
+      "text": "The junk punches"
+    },
+    {
+      "start": 13.563247375000001,
+      "end": 14.399247375000002,
+      "text": "through and shatters"
+    },
+    {
+      "start": 14.457247375000001,
+      "end": 15.153247375000001,
+      "text": "into a spray"
+    },
+    {
+      "start": 15.211247375000001,
+      "end": 16.024247375,
+      "text": "of molten bits."
+    },
+    {
+      "start": 16.374239500000005,
+      "end": 17.485031500000005,
+      "text": "Layers of Kevlar"
+    },
+    {
+      "start": 17.531031500000005,
+      "end": 18.448031500000003,
+      "text": "and ceramic cloth"
+    },
+    {
+      "start": 18.518031500000003,
+      "end": 19.261031500000005,
+      "text": "catch that spray"
+    },
+    {
+      "start": 19.319031500000005,
+      "end": 19.911031500000004,
+      "text": "before it hits"
+    },
+    {
+      "start": 19.946031500000004,
+      "end": 20.376031500000003,
+      "text": "the wall."
+    },
+    {
+      "start": 20.726023625,
+      "end": 22.285023625,
+      "text": "In 2016, a"
+    },
+    {
+      "start": 22.366023625,
+      "end": 23.214023625,
+      "text": "flake smaller than"
+    },
+    {
+      "start": 23.260023625000002,
+      "end": 23.690023625000002,
+      "text": "a grain of"
+    },
+    {
+      "start": 23.736023625,
+      "end": 24.282023625,
+      "text": "salt chipped"
+    },
+    {
+      "start": 24.305023625,
+      "end": 24.839023625,
+      "text": "this window."
+    },
+    {
+      "start": 25.163598750000002,
+      "end": 26.58001575,
+      "text": "Anything\\Nsoftball-sized is"
+    },
+    {
+      "start": 26.62701575,
+      "end": 27.42801575,
+      "text": "tracked, and the"
+    },
+    {
+      "start": 27.46301575,
+      "end": 28.322015750000002,
+      "text": "station moves out"
+    },
+    {
+      "start": 28.357015750000002,
+      "end": 28.82101575,
+      "text": "of the way."
+    },
+    {
+      "start": 29.111007875000002,
+      "end": 30.644007875000003,
+      "text": "Yes, it's really"
+    },
+    {
+      "start": 30.702007875000003,
+      "end": 31.456007875,
+      "text": "called a bumper."
+    },
+    {
+      "start": 31.967007875,
+      "end": 33.093007875000005,
+      "text": "No, not"
+    },
+    {
+      "start": 33.151007875000005,
+      "end": 33.767007875000004,
+      "text": "after me."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.1622421250000006,
+      "narration_en": "What happens when space junk hits the space station?",
+      "source_audio_sha256": "5b067d8505b6823e37ada5f47d006b3eae88723047614bcc874769573c91e120"
+    },
+    {
+      "start": 3.1622421250000006,
+      "end": 8.456234250000001,
+      "narration_en": "Even a paint fleck hits at twenty-two thousand miles an hour, ten times faster than a bullet.",
+      "source_audio_sha256": "ad11f0835a49eed0d0d370a79158096ef21723a6e66379a3af2a83807f10a04d"
+    },
+    {
+      "start": 8.456234250000001,
+      "end": 12.692247375,
+      "narration_en": "So the walls wear a bumper: a thin metal sheet a few inches off the hull.",
+      "source_audio_sha256": "b68c3d9e44b0118507b41354a1d6bfe8fadd8695b633e930328d8988f5f40964"
+    },
+    {
+      "start": 12.692247375,
+      "end": 16.314239500000003,
+      "narration_en": "The junk punches through and shatters into a spray of molten bits.",
+      "source_audio_sha256": "e1e6349b70fa080cfa89c030a723ee5b72172939ecbdb83e80346e6e5489550c"
+    },
+    {
+      "start": 16.314239500000003,
+      "end": 20.666023625,
+      "narration_en": "Layers of Kevlar and ceramic cloth catch that spray before it hits the wall.",
+      "source_audio_sha256": "53b78dc8274b9e8beb582325a3b9c68fa4b0475a6ca8fbed4ae901076d7ad289"
+    },
+    {
+      "start": 20.666023625,
+      "end": 25.12901575,
+      "narration_en": "In 2016, a flake smaller than a grain of salt chipped this window.",
+      "source_audio_sha256": "82ac9028bc12d0227668f8882e91e45b7782f1f87dd2ac80ea8a0faf91b3431c"
+    },
+    {
+      "start": 25.12901575,
+      "end": 29.111007875000002,
+      "narration_en": "Anything softball-sized is tracked, and the station moves out of the way.",
+      "source_audio_sha256": "f42eef4547667ccd09a36748584d89e0c6d70ad5e1be587511898716a09c8ca0"
+    },
+    {
+      "start": 29.111007875000002,
+      "end": 34.057,
+      "narration_en": "Yes, it's really called a bumper. No, not after me.",
+      "source_audio_sha256": "1614ffe73eb03a3d2a68c379b2a90722cd00e3a93fafa6cc6eac2c7ef9c4e5cc"
+    }
+  ],
+  "silence_gaps": [
+    0.426229,
+    0.38825,
+    0.435375,
+    0.325562,
+    0.409875,
+    0.34325,
+    0.340646,
+    0.842812,
+    0.46425,
+    0.394229,
+    0.416458
+  ],
+  "loudness": {
+    "integrated_lufs": -16.2,
+    "loudness_range_lu": 2.7,
+    "true_peak_dbfs": -1.4,
+    "shot_integrated_lufs": [
+      -16.1,
+      -15.6,
+      -17.1,
+      -17.2,
+      -15.7,
+      -16.2
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "afa4305ddbf575568248ce01078d86f4fba1194f47149341d7198283eda0348c"
+}

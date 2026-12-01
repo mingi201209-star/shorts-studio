@@ -1,0 +1,82 @@
+{
+ "text": "Layers of Kevlar and ceramic cloth catch that spray before it hits the wall.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Layers",
+   "start": 0.178208,
+   "end": 0.627
+  },
+  {
+   "text": "of",
+   "start": 0.673,
+   "end": 0.743
+  },
+  {
+   "text": "Kevlar",
+   "start": 0.813,
+   "end": 1.289
+  },
+  {
+   "text": "and",
+   "start": 1.335,
+   "end": 1.416
+  },
+  {
+   "text": "ceramic",
+   "start": 1.463,
+   "end": 1.95
+  },
+  {
+   "text": "cloth",
+   "start": 1.985,
+   "end": 2.252
+  },
+  {
+   "text": "catch",
+   "start": 2.322,
+   "end": 2.577
+  },
+  {
+   "text": "that",
+   "start": 2.624,
+   "end": 2.763
+  },
+  {
+   "text": "spray",
+   "start": 2.81,
+   "end": 3.065
+  },
+  {
+   "text": "before",
+   "start": 3.123,
+   "end": 3.402
+  },
+  {
+   "text": "it",
+   "start": 3.437,
+   "end": 3.495
+  },
+  {
+   "text": "hits",
+   "start": 3.529,
+   "end": 3.715
+  },
+  {
+   "text": "the",
+   "start": 3.75,
+   "end": 3.82
+  },
+  {
+   "text": "wall",
+   "start": 3.866,
+   "end": 4.18
+  }
+ ],
+ "duration": 4.493061,
+ "audio_onset_s": 0.208,
+ "audio_sha256": "834c602755b01cb004ebb7c776d4b4b4cccfd5d9a3e81a99a3a96c01c513d205",
+ "available_seconds": 7,
+ "fits": true
+}

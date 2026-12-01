@@ -9,7 +9,8 @@ from benchmarks.space_shield import shield_timeline as tl
 def test_gate_passes():
     r = m.shield_physics()
     assert r["status"] == "PASS", r["problems"]
-    assert m.cloud(1.0)["at_wall"] and not m.cloud(m.STANDOFF / m.CLOUD_V_AXIAL * 0.5)["at_wall"]
+    assert m.cloud(1.0)["at_cloth"] and not m.cloud(m.STUFF_X / m.CLOUD_V_AXIAL * 0.5)["at_cloth"]
+    assert not m.caught(1.0)["wall_hit"] and m.caught(1.0)["bulge"] == m.BULGE_MAX
 
 
 def test_frozen_opening():
@@ -18,7 +19,7 @@ def test_frozen_opening():
     assert tl.frame_count(opening_only=True) == 124 and abs(segs[-1]["t1"] - 124 / 24) < 1e-9
     assert hook_gate.opening_rule(segs, tl.line1_seconds() + tl.GAP_S) == []
     assert segs[0]["sim0"] < 0.0 < segs[0]["sim1"] and segs[1]["sim0"] < 0.0 < segs[1]["sim1"]   # the hit in both shots
-    assert segs[1]["sim1"] > m.STANDOFF / m.CLOUD_V_AXIAL                                         # the cloud reaches the wall
+    assert segs[1]["sim1"] > m.STUFF_X / m.CLOUD_V_AXIAL                                          # the spray reaches the cloth
     line = json.loads(tl.LINE1.read_text())["beats"][0]["text"]
     assert line == "What happens when space junk hits the space station?"
 
@@ -35,3 +36,59 @@ def test_opening_sound():
     n = int(round(tl.opening_end() * sfx.SR))
     a, ev = sfx.render_opening(n)
     assert len(a) == n and np.isfinite(a).all()
+
+
+def test_timeline_rules():
+    segs = tl.segments()
+    assert [s["label"] for s in segs[:2]] == ["A1-orbit", "A2-burst"] and abs(segs[2]["t0"] - 124 / 24) < 1e-9
+    assert tl.pace(segs)["status"] == "PASS", tl.pace(segs)["problems"]
+    assert tl.scene_alignment(segs)["status"] == "PASS", tl.scene_alignment(segs)["problems"]
+
+
+def test_claims_in_the_lines():
+    """'twenty-two thousand miles an hour, ten times faster than a bullet', 'a few inches off the hull'."""
+    r = m.shield_physics()
+    assert 21_000 <= r["mph"] <= 23_000 and r["times_bullet"] >= 10
+    assert 2 * 0.0254 <= m.STANDOFF <= 6 * 0.0254
+
+
+def _records():
+    segs = tl.segments()
+    frames = []
+    for f in range(tl.frame_count()):
+        sh = tl.frame_state(f, segs)
+        t = sh["t"]
+        p = {"variant": sh["variant"], "t": round(t, 9)}
+        if sh["segment"] == "A1-orbit":
+            p.update(hit=t >= 0, junk_dist_m=round(-m.V_IMPACT * t, 4) if t < 0 else 0.0)
+        if sh["variant"] == "whipple":
+            cl, ca = m.cloud(t), m.caught(t)
+            hole = 0.0 if t < 0 else min(0.0095, m.D_PELLET / 2 + 0.25 * m.V_IMPACT * t)
+            p.update(pellet_x=round(m.pellet_x(t), 6), hole_r=round(hole, 5), cloud_front=round(cl["front"], 5), cloud_r=round(cl["radius"], 5),
+                     bulge_m=round(ca["bulge"], 5), wall_hit=False)
+        if sh["variant"] == "race":
+            p.update(fleck_m=round(m.fleck_y(t), 5), bullet_m=round(m.bullet_y(t), 5))
+        if sh.get("lift"):
+            p["panel_lifted"] = True
+        if sh["variant"] == "cupola":
+            p["chip_mm"] = 7.0
+            if sh.get("bumper"):
+                p["bumper"] = "shrug" if sh.get("shrug") else "looking out"
+        if sh["variant"] == "stage":
+            p["stage_tumble"] = 0.1
+        if sh.get("burn"):
+            p["station_dz_m"] = round(1.5 * sh["u"] ** 2, 4)
+        frames.append({"frame": f, "segment": sh["segment"], "parts": [p]})
+    return segs, frames
+
+
+def test_telemetry_and_action_gates_take_model_records():
+    from benchmarks.space_shield import assemble_shield_film as asm
+    segs, frames = _records()
+    r = asm.telemetry_matches_model(frames, segs)
+    assert r["status"] == "PASS", r["problems"]
+    r = asm.visible_action(frames)
+    assert r["status"] == "PASS", r["problems"]
+    w = next(fr for fr in frames if fr["segment"] == "E1-cloth")
+    w["parts"][0]["wall_hit"] = True
+    assert asm.telemetry_matches_model(frames, segs)["status"] == "FAIL"

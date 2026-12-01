@@ -1,0 +1,97 @@
+{
+ "text": "Even a paint fleck hits at twenty-two thousand miles an hour, ten times faster than a bullet.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Even",
+   "start": 0.0,
+   "end": 0.279
+  },
+  {
+   "text": "a",
+   "start": 0.337,
+   "end": 0.372
+  },
+  {
+   "text": "paint",
+   "start": 0.441,
+   "end": 0.685
+  },
+  {
+   "text": "fleck",
+   "start": 0.731,
+   "end": 0.998
+  },
+  {
+   "text": "hits",
+   "start": 1.057,
+   "end": 1.277
+  },
+  {
+   "text": "at",
+   "start": 1.324,
+   "end": 1.393
+  },
+  {
+   "text": "twenty-two",
+   "start": 1.428,
+   "end": 1.869
+  },
+  {
+   "text": "thousand",
+   "start": 1.939,
+   "end": 2.287
+  },
+  {
+   "text": "miles",
+   "start": 2.345,
+   "end": 2.635
+  },
+  {
+   "text": "an",
+   "start": 2.682,
+   "end": 2.74
+  },
+  {
+   "text": "hour",
+   "start": 2.786,
+   "end": 3.007
+  },
+  {
+   "text": "ten",
+   "start": 3.239,
+   "end": 3.529
+  },
+  {
+   "text": "times",
+   "start": 3.611,
+   "end": 3.913
+  },
+  {
+   "text": "faster",
+   "start": 3.971,
+   "end": 4.365
+  },
+  {
+   "text": "than",
+   "start": 4.412,
+   "end": 4.551
+  },
+  {
+   "text": "a",
+   "start": 4.598,
+   "end": 4.632
+  },
+  {
+   "text": "bullet",
+   "start": 4.69,
+   "end": 5.004
+  }
+ ],
+ "duration": 5.276735,
+ "audio_onset_s": 0.011,
+ "audio_sha256": "284de95f68bf2f92797e414d9c4425c66e9f211cd0f7e3590c74d2b987d2421c",
+ "available_seconds": 7,
+ "fits": true
+}

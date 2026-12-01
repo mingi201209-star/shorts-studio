@@ -1,0 +1,57 @@
+{
+ "text": "What happens when space junk hits the space station?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.17175,
+   "end": 0.36
+  },
+  {
+   "text": "happens",
+   "start": 0.418,
+   "end": 0.755
+  },
+  {
+   "text": "when",
+   "start": 0.789,
+   "end": 0.94
+  },
+  {
+   "text": "space",
+   "start": 0.998,
+   "end": 1.416
+  },
+  {
+   "text": "junk",
+   "start": 1.474,
+   "end": 1.73
+  },
+  {
+   "text": "hits",
+   "start": 1.776,
+   "end": 1.974
+  },
+  {
+   "text": "the",
+   "start": 2.032,
+   "end": 2.113
+  },
+  {
+   "text": "space",
+   "start": 2.171,
+   "end": 2.531
+  },
+  {
+   "text": "station",
+   "start": 2.554,
+   "end": 2.984
+  }
+ ],
+ "duration": 3.291429,
+ "audio_onset_s": 0.202,
+ "audio_sha256": "2173124b7437c5cf701797bc695bf9bf66cbb9e12eec4f221a48646ef2ef41a3",
+ "available_seconds": 7,
+ "fits": true
+}

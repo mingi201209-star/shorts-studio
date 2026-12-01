@@ -1,0 +1,72 @@
+{
+ "text": "Anything softball-sized is tracked, and the station moves out of the way.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Anything",
+   "start": 0.034583,
+   "end": 0.348
+  },
+  {
+   "text": "softball-sized",
+   "start": 0.43,
+   "end": 1.324
+  },
+  {
+   "text": "is",
+   "start": 1.37,
+   "end": 1.451
+  },
+  {
+   "text": "tracked",
+   "start": 1.498,
+   "end": 1.892
+  },
+  {
+   "text": "and",
+   "start": 2.043,
+   "end": 2.183
+  },
+  {
+   "text": "the",
+   "start": 2.229,
+   "end": 2.299
+  },
+  {
+   "text": "station",
+   "start": 2.334,
+   "end": 2.717
+  },
+  {
+   "text": "moves",
+   "start": 2.775,
+   "end": 3.03
+  },
+  {
+   "text": "out",
+   "start": 3.077,
+   "end": 3.193
+  },
+  {
+   "text": "of",
+   "start": 3.228,
+   "end": 3.274
+  },
+  {
+   "text": "the",
+   "start": 3.309,
+   "end": 3.379
+  },
+  {
+   "text": "way",
+   "start": 3.425,
+   "end": 3.692
+  }
+ ],
+ "duration": 3.996735,
+ "audio_onset_s": 0.065,
+ "audio_sha256": "7d2b428e11bea797bbe6c66e31df31167078601ea79dffb8d058bc72343898e3",
+ "available_seconds": 7,
+ "fits": true
+}

@@ -1,12 +1,10 @@
-"""EP.42 film timeline (pure data). The opening is made first, so it can be EP.41's teaser (owner, 2026-11-28: the teaser comes with
-the first build; 2026-11-30: earlier episodes are never rebuilt), and its rows are frozen (frames 0-123: EP.41's teaser line runs
-4.6 s); the rest of the film is added later without touching them.
+"""EP.42 film timeline (pure data), photoreal remake (owner, 2026-12-01: "존나 사실성 있게"; the opening is remade and EP.41's
+teaser tail rebuilt from it, before either is uploaded). The opening's rows (frames 0-123) are what EP.41's teaser shows.
 
-Frame 1: a space station module in sunlight over the Earth, its solar wings behind; a glowing chip of space junk streaks in and,
-on "hits", strikes the shield with a flash (slowed 250 times so it can be seen). Held until line 2 starts, then the hit again in
-extreme slow motion, close on the shield cut away: the fragment punches the thin bumper sheet and bursts into a hot cloud that
-spreads before it reaches the wall. Line 2 starts on that shot. Simulated time t is seconds from the fragment touching the bumper
-(shield_motion)."""
+Frame 1: the whole International Space Station (NASA's model) in sunlight 420 km over the Earth (NASA imagery); a glint of junk
+streaks in and, on "hits", strikes a module with a flash (slowed 250 times so it can be seen). Held until line 2 starts, then the
+hit again in extreme slow motion at a stuffed Whipple shield cut away at true thickness. Every shot after that shows what its line
+says. Cameras are given relative to a set's anchor ("rel"), which the renderer resolves. Simulated time t: see each row."""
 from __future__ import annotations
 
 import json
@@ -20,19 +18,57 @@ HIT_FILM_S = 1.80                                     # the hit, on "hits"
 WIDE_SLOW = 0.004                                     # the wide shot runs at 1/250 speed (the chip at 10 km/s crosses 40 m a second)
 
 
-def cam(loc, target, lens, fstop=11.0, rel="plane"):
+def cam(loc, target, lens, fstop=0.0, rel="iss"):
     return {"rel": rel, "loc": tuple(loc), "target": tuple(target), "lens": lens, "fstop": fstop}
 
 
-A1 = cam((-6.5, -13.0, 3.6), (0.6, 0.0, -0.6), 30.0)                       # the module over the Earth, the chip streaking in
-A1_B = cam((-6.0, -12.0, 3.3), (0.8, 0.0, -0.6), 30.0)
-SET = (0.0, 0.0, 600.0)                                                     # shield_parts.SET_AT
-A2 = cam((SET[0] - 0.03, SET[1] - 0.36, SET[2] + 0.07), (SET[0] + 0.05, SET[1], SET[2]), 35.0, rel="set")   # the cut-away, slowed
-A2_B = cam((SET[0] - 0.01, SET[1] - 0.32, SET[2] + 0.06), (SET[0] + 0.05, SET[1], SET[2]), 35.0, rel="set")
+A1 = cam((-48.0, -16.0, 16.0), (0.0, 2.0, -5.0), 26.0, rel="iss")               # the station over the Earth, junk streaking in
+A1_B = cam((-45.0, -14.0, 15.0), (0.0, 2.0, -5.0), 26.0, rel="iss")
+A2 = cam((0.05, -0.42, 0.07), (0.06, 0.0, 0.0), 40.0, 4.0, rel="whipple")       # the shield cut away, extreme slow motion
+A2_B = cam((0.055, -0.38, 0.065), (0.06, 0.0, 0.0), 40.0, 4.0, rel="whipple")
+B1 = cam((-0.16, -0.03, 0.035), (0.0, 0.0, 0.0), 50.0, 5.6, rel="bullet")          # a paint fleck and a bullet, side by side
+B1_B = cam((-0.15, -0.02, 0.03), (0.0, 0.0, 0.0), 50.0, 5.6, rel="bullet")
+C1 = cam((7.0, -8.5, 2.6), (0.0, -3.2, 0.0), 30.0, rel="columbus")             # Columbus: its walls wear shield panels
+C1_B = cam((6.0, -7.2, 2.2), (0.3, -3.2, 0.0), 30.0, rel="columbus")
+C2 = cam((1.3, -1.1, 0.12), (0.2, -0.2, -0.03), 30.0, 5.6, rel="panel")     # one panel lifted: the gap to the hull
+C2_B = cam((1.15, -0.95, 0.1), (0.2, -0.2, -0.03), 30.0, 5.6, rel="panel")
+D1 = cam((-0.30, -0.24, 0.12), (0.0, 0.03, 0.0), 50.0, 4.0, rel="whipple")      # the junk punches the bumper
+D1_B = cam((-0.27, -0.22, 0.11), (0.0, 0.03, 0.0), 50.0, 4.0, rel="whipple")
+D2 = cam((0.03, -0.26, 0.04), (0.035, 0.0, 0.0), 40.0, 4.0, rel="whipple")      # behind it: the molten spray
+D2_B = cam((0.032, -0.23, 0.035), (0.035, 0.0, 0.0), 40.0, 4.0, rel="whipple")
+E1 = cam((0.075, -0.22, 0.05), (0.07, 0.0, 0.0), 45.0, 4.0, rel="whipple")      # the cloth layers catch it
+E1_B = cam((0.078, -0.2, 0.045), (0.07, 0.0, 0.0), 45.0, 4.0, rel="whipple")
+E2 = cam((0.2, -0.2, 0.06), (0.09, 0.0, 0.0), 40.0, 4.0, rel="whipple")         # the wall behind: untouched
+E2_B = cam((0.19, -0.18, 0.055), (0.09, 0.0, 0.0), 40.0, 4.0, rel="whipple")
+F1 = cam((2.4, -2.0, -2.2), (0.0, 0.0, -0.2), 35.0, rel="cupola")              # the Cupola, its windows on the Earth
+F1_B = cam((1.9, -1.6, -1.8), (0.0, 0.0, -0.3), 35.0, rel="cupola")
+F2 = cam((0.06, 0.04, 0.16), (0.0, 0.0, -0.02), 45.0, 8.0, rel="chip")          # inside, at the window: the chip, the Earth beyond
+F2_B = cam((0.05, 0.03, 0.13), (0.0, 0.0, -0.02), 45.0, 8.0, rel="chip")
+G1 = cam((16.0, -20.0, 5.0), (0.0, 0.0, 0.0), 35.0, rel="stage")               # tracked: a dead rocket stage tumbling
+G1_B = cam((14.0, -18.0, 4.6), (0.0, 0.0, 0.0), 35.0, rel="stage")
+G2 = cam((-56.0, -18.0, 9.0), (0.0, 2.0, -12.0), 24.0, rel="iss")              # the station fires its thrusters and moves
+G2_B = cam((-53.0, -17.0, 9.0), (0.0, 2.0, -10.0), 24.0, rel="iss")
+H1 = cam((0.5, -0.35, -1.7), (0.0, 0.1, -0.35), 32.0, rel="cupola")             # Bumper in the Cupola, looking down at us
+H1_B = cam((0.4, -0.3, -1.45), (0.0, 0.1, -0.35), 32.0, rel="cupola")
+H2 = cam((0.22, -0.12, -1.05), (0.0, 0.25, -0.3), 40.0, rel="cupola")
+H2_B = cam((0.2, -0.1, -0.95), (0.0, 0.25, -0.3), 40.0, rel="cupola")
 
 ROWS = [
-    ("A1-orbit", 0.0, [(0.0, -HIT_FILM_S * WIDE_SLOW), (1.0, (1.0 - HIT_FILM_S) * WIDE_SLOW)], A1, A1_B, "station", {}, (1,)),
-    ("A2-burst", None, [(0.0, -12e-6), (2.27, 26e-6)], A2, A2_B, "set", {"slow": True}, (1, 2)),
+    ("A1-orbit", 0.0, [(0.0, -HIT_FILM_S * WIDE_SLOW), (1.0, (1.0 - HIT_FILM_S) * WIDE_SLOW)], A1, A1_B, "iss", {}, (1,)),
+    ("A2-burst", None, [(0.0, -12e-6), (2.2, 40e-6)], A2, A2_B, "whipple", {"slow": True}, (1, 2)),
+    ("B1-race", FROZEN_FRAMES / FPS, [(0.0, 0.0), (3.29, 66e-6)], B1, B1_B, "race", {}, (2,)),
+    ("C1-panels", 3, [(0.0, 0.0), (1.0, 1.0)], C1, C1_B, "columbus", {}, (3,)),
+    ("C2-gap", (3, "a"), [(0.0, 0.0), (1.0, 1.0)], C2, C2_B, "columbus", {"lift": True}, (3,)),
+    ("D1-punch", 4, [(0.0, -9e-6), (1.72, 8e-6)], D1, D1_B, "whipple", {"slow": True}, (4,)),
+    ("D2-spray", (4, "into"), [(0.0, 1e-6), (1.9, 7e-6)], D2, D2_B, "whipple", {"slow": True}, (4,)),
+    ("E1-cloth", 5, [(0.0, 5e-6), (2.95, 40e-6)], E1, E1_B, "whipple", {"slow": True}, (5,)),
+    ("E2-wall", (5, "before"), [(0.0, 40e-6), (1.4, 60e-6)], E2, E2_B, "whipple", {"slow": True}, (5,)),
+    ("F1-cupola", 6, [(0.0, 0.0), (1.0, 1.0)], F1, F1_B, "cupola", {}, (6,)),
+    ("F2-chip", (6, "salt"), [(0.0, 0.0), (1.0, 1.0)], F2, F2_B, "cupola", {"chip": True}, (6,)),
+    ("G1-tracked", 7, [(0.0, 0.0), (1.0, 1.0)], G1, G1_B, "stage", {}, (7,)),
+    ("G2-dodge", (7, "station"), [(0.0, 0.0), (1.0, 1.0)], G2, G2_B, "iss", {"burn": True}, (7,)),
+    ("H1-bumper", 8, [(0.0, 0.0), (1.0, 1.0)], H1, H1_B, "cupola", {"bumper": True}, (8,)),
+    ("H2-shrug", (8, "no"), [(0.0, 0.0), (1.0, 1.0)], H2, H2_B, "cupola", {"bumper": True, "shrug": True}, (8,)),
 ]
 OPENING_ROWS = 2
 
@@ -119,7 +155,7 @@ def frame_state(f: int, segs: list[dict]) -> dict:
     a, b = seg["cam_a"], seg["cam_b"]
     c = {"rel": a["rel"], "loc": tuple(x + (y - x) * uc for x, y in zip(a["loc"], b["loc"])),
          "target": tuple(x + (y - x) * uc for x, y in zip(a["target"], b["target"])), "lens": a["lens"] + (b["lens"] - a["lens"]) * uc,
-         "fstop": a.get("fstop", 8.0)}
+         "fstop": a.get("fstop", 0.0)}
     st = {"frame": f, "film_t": t, "segment": seg["label"], "t": sim_time(seg, t), "variant": seg["variant"], "cam": c, "u": u,
           "shot_t": t - seg["t0"], "time_scale": seg["time_scale"]}
     st.update(seg["flags"])

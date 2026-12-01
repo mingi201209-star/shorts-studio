@@ -1,0 +1,62 @@
+{
+ "text": "Yes, it's really called a bumper. No, not after me.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Yes",
+   "start": 0.0,
+   "end": 0.43
+  },
+  {
+   "text": "it's",
+   "start": 1.022,
+   "end": 1.231
+  },
+  {
+   "text": "really",
+   "start": 1.277,
+   "end": 1.533
+  },
+  {
+   "text": "called",
+   "start": 1.591,
+   "end": 1.834
+  },
+  {
+   "text": "a",
+   "start": 1.869,
+   "end": 1.892
+  },
+  {
+   "text": "bumper",
+   "start": 1.962,
+   "end": 2.345
+  },
+  {
+   "text": "No",
+   "start": 2.856,
+   "end": 3.332
+  },
+  {
+   "text": "not",
+   "start": 3.715,
+   "end": 3.982
+  },
+  {
+   "text": "after",
+   "start": 4.04,
+   "end": 4.307
+  },
+  {
+   "text": "me",
+   "start": 4.365,
+   "end": 4.656
+  }
+ ],
+ "duration": 4.91102,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "87bfb4792226a0f1988bbebe59038468f412a02a959b495f7646815795d3373f",
+ "available_seconds": 7,
+ "fits": true
+}

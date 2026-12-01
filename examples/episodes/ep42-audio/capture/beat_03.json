@@ -1,0 +1,92 @@
+{
+ "text": "So the walls wear a bumper: a thin metal sheet a few inches off the hull.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.362979,
+   "end": 0.441
+  },
+  {
+   "text": "the",
+   "start": 0.488,
+   "end": 0.557
+  },
+  {
+   "text": "walls",
+   "start": 0.604,
+   "end": 0.848
+  },
+  {
+   "text": "wear",
+   "start": 0.894,
+   "end": 1.033
+  },
+  {
+   "text": "a",
+   "start": 1.08,
+   "end": 1.103
+  },
+  {
+   "text": "bumper",
+   "start": 1.149,
+   "end": 1.509
+  },
+  {
+   "text": "a",
+   "start": 1.858,
+   "end": 1.939
+  },
+  {
+   "text": "thin",
+   "start": 2.09,
+   "end": 2.368
+  },
+  {
+   "text": "metal",
+   "start": 2.45,
+   "end": 2.705
+  },
+  {
+   "text": "sheet",
+   "start": 2.763,
+   "end": 2.995
+  },
+  {
+   "text": "a",
+   "start": 3.042,
+   "end": 3.065
+  },
+  {
+   "text": "few",
+   "start": 3.123,
+   "end": 3.274
+  },
+  {
+   "text": "inches",
+   "start": 3.32,
+   "end": 3.564
+  },
+  {
+   "text": "off",
+   "start": 3.622,
+   "end": 3.773
+  },
+  {
+   "text": "the",
+   "start": 3.808,
+   "end": 3.889
+  },
+  {
+   "text": "hull",
+   "start": 3.947,
+   "end": 4.249
+  }
+ ],
+ "duration": 4.545306,
+ "audio_onset_s": 0.393,
+ "audio_sha256": "468dd8eca4f5d2714485a8997bfe74b9edf0d3d11aee156dab83e76a5d09bf28",
+ "available_seconds": 7,
+ "fits": true
+}

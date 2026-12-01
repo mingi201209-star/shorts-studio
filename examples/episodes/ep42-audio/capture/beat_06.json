@@ -1,0 +1,77 @@
+{
+ "text": "In 2016, a flake smaller than a grain of salt chipped this window.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.461,
+   "end": 0.511
+  },
+  {
+   "text": "2016",
+   "start": 0.627,
+   "end": 1.533
+  },
+  {
+   "text": "a",
+   "start": 1.95,
+   "end": 2.02
+  },
+  {
+   "text": "flake",
+   "start": 2.101,
+   "end": 2.403
+  },
+  {
+   "text": "smaller",
+   "start": 2.438,
+   "end": 2.786
+  },
+  {
+   "text": "than",
+   "start": 2.821,
+   "end": 2.949
+  },
+  {
+   "text": "a",
+   "start": 2.995,
+   "end": 3.03
+  },
+  {
+   "text": "grain",
+   "start": 3.088,
+   "end": 3.32
+  },
+  {
+   "text": "of",
+   "start": 3.367,
+   "end": 3.425
+  },
+  {
+   "text": "salt",
+   "start": 3.471,
+   "end": 3.727
+  },
+  {
+   "text": "chipped",
+   "start": 3.762,
+   "end": 4.017
+  },
+  {
+   "text": "this",
+   "start": 4.04,
+   "end": 4.18
+  },
+  {
+   "text": "window",
+   "start": 4.238,
+   "end": 4.574
+  }
+ ],
+ "duration": 4.858776,
+ "audio_onset_s": 0.637,
+ "audio_sha256": "aba5a1db5843d4a2df090e1932447fbae025427a88d083f5e6b96acc1369ac5a",
+ "available_seconds": 7,
+ "fits": true
+}
