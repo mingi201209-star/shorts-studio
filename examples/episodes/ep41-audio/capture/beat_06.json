@@ -1,0 +1,82 @@
+{
+ "text": "The fuel tanks are built so not even a tiny spark can form inside.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.063375,
+   "end": 0.151
+  },
+  {
+   "text": "fuel",
+   "start": 0.232,
+   "end": 0.557
+  },
+  {
+   "text": "tanks",
+   "start": 0.639,
+   "end": 0.917
+  },
+  {
+   "text": "are",
+   "start": 0.94,
+   "end": 1.045
+  },
+  {
+   "text": "built",
+   "start": 1.08,
+   "end": 1.312
+  },
+  {
+   "text": "so",
+   "start": 1.347,
+   "end": 1.486
+  },
+  {
+   "text": "not",
+   "start": 1.567,
+   "end": 1.741
+  },
+  {
+   "text": "even",
+   "start": 1.8,
+   "end": 1.985
+  },
+  {
+   "text": "a",
+   "start": 2.032,
+   "end": 2.067
+  },
+  {
+   "text": "tiny",
+   "start": 2.125,
+   "end": 2.473
+  },
+  {
+   "text": "spark",
+   "start": 2.531,
+   "end": 2.879
+  },
+  {
+   "text": "can",
+   "start": 2.926,
+   "end": 3.042
+  },
+  {
+   "text": "form",
+   "start": 3.123,
+   "end": 3.413
+  },
+  {
+   "text": "inside",
+   "start": 3.495,
+   "end": 4.098
+  }
+ ],
+ "duration": 4.362449,
+ "audio_onset_s": 0.093,
+ "audio_sha256": "bcdad1dba11f7fabd312985cfbd9d51e593edf14ee40f8de8c207aea5e942fa4",
+ "available_seconds": 7,
+ "fits": true
+}

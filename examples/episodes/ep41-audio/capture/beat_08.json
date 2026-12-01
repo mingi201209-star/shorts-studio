@@ -1,0 +1,62 @@
+{
+ "text": "And yes, my hair stood up. I don't have hair.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.043292,
+   "end": 0.139
+  },
+  {
+   "text": "yes",
+   "start": 0.197,
+   "end": 0.453
+  },
+  {
+   "text": "my",
+   "start": 0.522,
+   "end": 0.673
+  },
+  {
+   "text": "hair",
+   "start": 0.755,
+   "end": 0.917
+  },
+  {
+   "text": "stood",
+   "start": 0.964,
+   "end": 1.196
+  },
+  {
+   "text": "up",
+   "start": 1.254,
+   "end": 1.358
+  },
+  {
+   "text": "I",
+   "start": 1.428,
+   "end": 1.451
+  },
+  {
+   "text": "don't",
+   "start": 1.498,
+   "end": 1.66
+  },
+  {
+   "text": "have",
+   "start": 1.695,
+   "end": 1.858
+  },
+  {
+   "text": "hair",
+   "start": 1.904,
+   "end": 2.264
+  }
+ ],
+ "duration": 2.586122,
+ "audio_onset_s": 0.073,
+ "audio_sha256": "6190b629b09524c45ef3b09d19b97b41eea4c563ff33fe85acac4fddf19a93ab",
+ "available_seconds": 7,
+ "fits": true
+}

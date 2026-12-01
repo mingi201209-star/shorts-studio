@@ -1,0 +1,87 @@
+{
+ "text": "Most planes get hit about once a year, usually on the nose or a wingtip.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Most",
+   "start": 0.270437,
+   "end": 0.557
+  },
+  {
+   "text": "planes",
+   "start": 0.604,
+   "end": 0.975
+  },
+  {
+   "text": "get",
+   "start": 1.033,
+   "end": 1.196
+  },
+  {
+   "text": "hit",
+   "start": 1.242,
+   "end": 1.382
+  },
+  {
+   "text": "about",
+   "start": 1.416,
+   "end": 1.637
+  },
+  {
+   "text": "once",
+   "start": 1.718,
+   "end": 1.974
+  },
+  {
+   "text": "a",
+   "start": 2.009,
+   "end": 2.043
+  },
+  {
+   "text": "year",
+   "start": 2.125,
+   "end": 2.461
+  },
+  {
+   "text": "usually",
+   "start": 2.856,
+   "end": 3.239
+  },
+  {
+   "text": "on",
+   "start": 3.297,
+   "end": 3.402
+  },
+  {
+   "text": "the",
+   "start": 3.437,
+   "end": 3.506
+  },
+  {
+   "text": "nose",
+   "start": 3.553,
+   "end": 3.913
+  },
+  {
+   "text": "or",
+   "start": 3.947,
+   "end": 4.029
+  },
+  {
+   "text": "a",
+   "start": 4.087,
+   "end": 4.11
+  },
+  {
+   "text": "wingtip",
+   "start": 4.156,
+   "end": 4.702
+  }
+ ],
+ "duration": 4.832653,
+ "audio_onset_s": 0.3,
+ "audio_sha256": "4095ed99f91dce45acfca5c23c98c27372ef2052348bd62964466fada528ae91",
+ "available_seconds": 7,
+ "fits": true
+}

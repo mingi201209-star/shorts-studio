@@ -1,0 +1,72 @@
+{
+ "text": "The skin works like a cage, so nothing reaches the people inside.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.0,
+   "end": 0.151
+  },
+  {
+   "text": "skin",
+   "start": 0.232,
+   "end": 0.662
+  },
+  {
+   "text": "works",
+   "start": 0.72,
+   "end": 0.975
+  },
+  {
+   "text": "like",
+   "start": 1.022,
+   "end": 1.207
+  },
+  {
+   "text": "a",
+   "start": 1.242,
+   "end": 1.265
+  },
+  {
+   "text": "cage",
+   "start": 1.347,
+   "end": 1.881
+  },
+  {
+   "text": "so",
+   "start": 2.101,
+   "end": 2.31
+  },
+  {
+   "text": "nothing",
+   "start": 2.415,
+   "end": 2.786
+  },
+  {
+   "text": "reaches",
+   "start": 2.868,
+   "end": 3.228
+  },
+  {
+   "text": "the",
+   "start": 3.286,
+   "end": 3.355
+  },
+  {
+   "text": "people",
+   "start": 3.402,
+   "end": 3.715
+  },
+  {
+   "text": "inside",
+   "start": 3.75,
+   "end": 4.389
+  }
+ ],
+ "duration": 4.675918,
+ "audio_onset_s": 0.027,
+ "audio_sha256": "d792995884a2c6ffa751ad4da73d25607b6a4d692648fefa0f42f79b38bd8cd0",
+ "available_seconds": 7,
+ "fits": true
+}

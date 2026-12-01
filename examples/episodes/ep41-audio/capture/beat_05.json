@@ -1,0 +1,87 @@
+{
+ "text": "Carbon fiber planes hide a copper mesh in the skin to do the same job.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "Carbon",
+   "start": 0.035167,
+   "end": 0.395
+  },
+  {
+   "text": "fiber",
+   "start": 0.476,
+   "end": 0.778
+  },
+  {
+   "text": "planes",
+   "start": 0.824,
+   "end": 1.265
+  },
+  {
+   "text": "hide",
+   "start": 1.324,
+   "end": 1.556
+  },
+  {
+   "text": "a",
+   "start": 1.591,
+   "end": 1.614
+  },
+  {
+   "text": "copper",
+   "start": 1.707,
+   "end": 2.067
+  },
+  {
+   "text": "mesh",
+   "start": 2.125,
+   "end": 2.368
+  },
+  {
+   "text": "in",
+   "start": 2.403,
+   "end": 2.473
+  },
+  {
+   "text": "the",
+   "start": 2.519,
+   "end": 2.589
+  },
+  {
+   "text": "skin",
+   "start": 2.624,
+   "end": 3.042
+  },
+  {
+   "text": "to",
+   "start": 3.123,
+   "end": 3.193
+  },
+  {
+   "text": "do",
+   "start": 3.274,
+   "end": 3.355
+  },
+  {
+   "text": "the",
+   "start": 3.437,
+   "end": 3.518
+  },
+  {
+   "text": "same",
+   "start": 3.564,
+   "end": 3.843
+  },
+  {
+   "text": "job",
+   "start": 3.889,
+   "end": 4.319
+  }
+ ],
+ "duration": 4.623673,
+ "audio_onset_s": 0.065,
+ "audio_sha256": "8c48aa5fa08bb5b32fbb4f7bc3356930c4b8fdc8190d9e8373359064694ac1c3",
+ "available_seconds": 7,
+ "fits": true
+}

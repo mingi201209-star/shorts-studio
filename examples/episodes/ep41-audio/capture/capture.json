@@ -1,0 +1,607 @@
+{
+  "variant": "ep41",
+  "note": "line 1 frozen (line1/); lines 2-8 at speed 0.92, the shortest clean take of each",
+  "beats": [
+    {
+      "text": "What happens when lightning hits a plane in flight?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.201042,
+          "end": 0.464
+        },
+        {
+          "text": "happens",
+          "start": 0.534,
+          "end": 1.022
+        },
+        {
+          "text": "when",
+          "start": 1.08,
+          "end": 1.289
+        },
+        {
+          "text": "lightning",
+          "start": 1.37,
+          "end": 1.788
+        },
+        {
+          "text": "hits",
+          "start": 1.846,
+          "end": 2.032
+        },
+        {
+          "text": "a",
+          "start": 2.078,
+          "end": 2.113
+        },
+        {
+          "text": "plane",
+          "start": 2.159,
+          "end": 2.45
+        },
+        {
+          "text": "in",
+          "start": 2.496,
+          "end": 2.566
+        },
+        {
+          "text": "flight",
+          "start": 2.635,
+          "end": 2.972
+        }
+      ],
+      "duration": 3.291429,
+      "audio_onset_s": 0.231,
+      "audio_sha256": "bd3bde9bf32eb3e64df7a3b6a1f0c5a5ed77838b4efe0eb5f23370d353aae021",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "Most planes get hit about once a year, usually on the nose or a wingtip.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Most",
+          "start": 0.270437,
+          "end": 0.557
+        },
+        {
+          "text": "planes",
+          "start": 0.604,
+          "end": 0.975
+        },
+        {
+          "text": "get",
+          "start": 1.033,
+          "end": 1.196
+        },
+        {
+          "text": "hit",
+          "start": 1.242,
+          "end": 1.382
+        },
+        {
+          "text": "about",
+          "start": 1.416,
+          "end": 1.637
+        },
+        {
+          "text": "once",
+          "start": 1.718,
+          "end": 1.974
+        },
+        {
+          "text": "a",
+          "start": 2.009,
+          "end": 2.043
+        },
+        {
+          "text": "year",
+          "start": 2.125,
+          "end": 2.461
+        },
+        {
+          "text": "usually",
+          "start": 2.856,
+          "end": 3.239
+        },
+        {
+          "text": "on",
+          "start": 3.297,
+          "end": 3.402
+        },
+        {
+          "text": "the",
+          "start": 3.437,
+          "end": 3.506
+        },
+        {
+          "text": "nose",
+          "start": 3.553,
+          "end": 3.913
+        },
+        {
+          "text": "or",
+          "start": 3.947,
+          "end": 4.029
+        },
+        {
+          "text": "a",
+          "start": 4.087,
+          "end": 4.11
+        },
+        {
+          "text": "wingtip",
+          "start": 4.156,
+          "end": 4.702
+        }
+      ],
+      "duration": 4.832653,
+      "audio_onset_s": 0.3,
+      "audio_sha256": "63d319ef4872f84bf1532d5bec786cf956da344aff3c46a2f34fdca8963f589f",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "The current races along the metal skin and leaves from the tail.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.053417,
+          "end": 0.139
+        },
+        {
+          "text": "current",
+          "start": 0.186,
+          "end": 0.43
+        },
+        {
+          "text": "races",
+          "start": 0.476,
+          "end": 0.824
+        },
+        {
+          "text": "along",
+          "start": 0.882,
+          "end": 1.126
+        },
+        {
+          "text": "the",
+          "start": 1.173,
+          "end": 1.242
+        },
+        {
+          "text": "metal",
+          "start": 1.277,
+          "end": 1.463
+        },
+        {
+          "text": "skin",
+          "start": 1.498,
+          "end": 1.695
+        },
+        {
+          "text": "and",
+          "start": 1.741,
+          "end": 1.811
+        },
+        {
+          "text": "leaves",
+          "start": 1.869,
+          "end": 2.09
+        },
+        {
+          "text": "from",
+          "start": 2.125,
+          "end": 2.264
+        },
+        {
+          "text": "the",
+          "start": 2.31,
+          "end": 2.38
+        },
+        {
+          "text": "tail",
+          "start": 2.426,
+          "end": 2.798
+        }
+      ],
+      "duration": 3.160816,
+      "audio_onset_s": 0.083,
+      "audio_sha256": "83712acc7bb236eaa1a24368cd1165660172ed091b08306512ee33ce1ca9598f",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "The skin works like a cage, so nothing reaches the people inside.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.0,
+          "end": 0.151
+        },
+        {
+          "text": "skin",
+          "start": 0.232,
+          "end": 0.662
+        },
+        {
+          "text": "works",
+          "start": 0.72,
+          "end": 0.975
+        },
+        {
+          "text": "like",
+          "start": 1.022,
+          "end": 1.207
+        },
+        {
+          "text": "a",
+          "start": 1.242,
+          "end": 1.265
+        },
+        {
+          "text": "cage",
+          "start": 1.347,
+          "end": 1.881
+        },
+        {
+          "text": "so",
+          "start": 2.101,
+          "end": 2.31
+        },
+        {
+          "text": "nothing",
+          "start": 2.415,
+          "end": 2.786
+        },
+        {
+          "text": "reaches",
+          "start": 2.868,
+          "end": 3.228
+        },
+        {
+          "text": "the",
+          "start": 3.286,
+          "end": 3.355
+        },
+        {
+          "text": "people",
+          "start": 3.402,
+          "end": 3.715
+        },
+        {
+          "text": "inside",
+          "start": 3.75,
+          "end": 4.389
+        }
+      ],
+      "duration": 4.675918,
+      "audio_onset_s": 0.027,
+      "audio_sha256": "c0c62378dfa01b8658938ab12501a59d9ac456efc3923b3ca329aae0cc424a9a",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "Carbon fiber planes hide a copper mesh in the skin to do the same job.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "Carbon",
+          "start": 0.035167,
+          "end": 0.395
+        },
+        {
+          "text": "fiber",
+          "start": 0.476,
+          "end": 0.778
+        },
+        {
+          "text": "planes",
+          "start": 0.824,
+          "end": 1.265
+        },
+        {
+          "text": "hide",
+          "start": 1.324,
+          "end": 1.556
+        },
+        {
+          "text": "a",
+          "start": 1.591,
+          "end": 1.614
+        },
+        {
+          "text": "copper",
+          "start": 1.707,
+          "end": 2.067
+        },
+        {
+          "text": "mesh",
+          "start": 2.125,
+          "end": 2.368
+        },
+        {
+          "text": "in",
+          "start": 2.403,
+          "end": 2.473
+        },
+        {
+          "text": "the",
+          "start": 2.519,
+          "end": 2.589
+        },
+        {
+          "text": "skin",
+          "start": 2.624,
+          "end": 3.042
+        },
+        {
+          "text": "to",
+          "start": 3.123,
+          "end": 3.193
+        },
+        {
+          "text": "do",
+          "start": 3.274,
+          "end": 3.355
+        },
+        {
+          "text": "the",
+          "start": 3.437,
+          "end": 3.518
+        },
+        {
+          "text": "same",
+          "start": 3.564,
+          "end": 3.843
+        },
+        {
+          "text": "job",
+          "start": 3.889,
+          "end": 4.319
+        }
+      ],
+      "duration": 4.623673,
+      "audio_onset_s": 0.065,
+      "audio_sha256": "2b125167b26c4def9f147cf44775fca5a5abadcd448def68fbe4ae6a28308e6b",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "The fuel tanks are built so not even a tiny spark can form inside.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.063375,
+          "end": 0.151
+        },
+        {
+          "text": "fuel",
+          "start": 0.232,
+          "end": 0.557
+        },
+        {
+          "text": "tanks",
+          "start": 0.639,
+          "end": 0.917
+        },
+        {
+          "text": "are",
+          "start": 0.94,
+          "end": 1.045
+        },
+        {
+          "text": "built",
+          "start": 1.08,
+          "end": 1.312
+        },
+        {
+          "text": "so",
+          "start": 1.347,
+          "end": 1.486
+        },
+        {
+          "text": "not",
+          "start": 1.567,
+          "end": 1.741
+        },
+        {
+          "text": "even",
+          "start": 1.8,
+          "end": 1.985
+        },
+        {
+          "text": "a",
+          "start": 2.032,
+          "end": 2.067
+        },
+        {
+          "text": "tiny",
+          "start": 2.125,
+          "end": 2.473
+        },
+        {
+          "text": "spark",
+          "start": 2.531,
+          "end": 2.879
+        },
+        {
+          "text": "can",
+          "start": 2.926,
+          "end": 3.042
+        },
+        {
+          "text": "form",
+          "start": 3.123,
+          "end": 3.413
+        },
+        {
+          "text": "inside",
+          "start": 3.495,
+          "end": 4.098
+        }
+      ],
+      "duration": 4.362449,
+      "audio_onset_s": 0.093,
+      "audio_sha256": "985a655a65465406f82be544333346fe3023f1b886a51a2bfec639a9292594bd",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "To prove it, they blast parts with two hundred thousand amps of fake lightning.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "To",
+          "start": 0.057896,
+          "end": 0.163
+        },
+        {
+          "text": "prove",
+          "start": 0.221,
+          "end": 0.534
+        },
+        {
+          "text": "it",
+          "start": 0.569,
+          "end": 0.697
+        },
+        {
+          "text": "they",
+          "start": 0.882,
+          "end": 1.057
+        },
+        {
+          "text": "blast",
+          "start": 1.138,
+          "end": 1.44
+        },
+        {
+          "text": "parts",
+          "start": 1.486,
+          "end": 1.753
+        },
+        {
+          "text": "with",
+          "start": 1.8,
+          "end": 1.95
+        },
+        {
+          "text": "two",
+          "start": 1.985,
+          "end": 2.136
+        },
+        {
+          "text": "hundred",
+          "start": 2.194,
+          "end": 2.438
+        },
+        {
+          "text": "thousand",
+          "start": 2.473,
+          "end": 2.844
+        },
+        {
+          "text": "amps",
+          "start": 2.902,
+          "end": 3.088
+        },
+        {
+          "text": "of",
+          "start": 3.135,
+          "end": 3.193
+        },
+        {
+          "text": "fake",
+          "start": 3.228,
+          "end": 3.483
+        },
+        {
+          "text": "lightning",
+          "start": 3.518,
+          "end": 3.936
+        }
+      ],
+      "duration": 4.257959,
+      "audio_onset_s": 0.088,
+      "audio_sha256": "ed2a633c1133678d87e235e71ea3d1ebadfd566d84ff6c8090a22a153ec06010",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "And yes, my hair stood up. I don't have hair.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.92",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.043292,
+          "end": 0.139
+        },
+        {
+          "text": "yes",
+          "start": 0.197,
+          "end": 0.453
+        },
+        {
+          "text": "my",
+          "start": 0.522,
+          "end": 0.673
+        },
+        {
+          "text": "hair",
+          "start": 0.755,
+          "end": 0.917
+        },
+        {
+          "text": "stood",
+          "start": 0.964,
+          "end": 1.196
+        },
+        {
+          "text": "up",
+          "start": 1.254,
+          "end": 1.358
+        },
+        {
+          "text": "I",
+          "start": 1.428,
+          "end": 1.451
+        },
+        {
+          "text": "don't",
+          "start": 1.498,
+          "end": 1.66
+        },
+        {
+          "text": "have",
+          "start": 1.695,
+          "end": 1.858
+        },
+        {
+          "text": "hair",
+          "start": 1.904,
+          "end": 2.264
+        }
+      ],
+      "duration": 2.586122,
+      "audio_onset_s": 0.073,
+      "audio_sha256": "757ea49a2f39f43c0d3b7807eada90407067017fe5bbbe9e08f1161700549a64",
+      "available_seconds": 7,
+      "fits": true
+    }
+  ]
+}

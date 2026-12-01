@@ -1,0 +1,82 @@
+{
+ "text": "To prove it, they blast parts with two hundred thousand amps of fake lightning.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "To",
+   "start": 0.057896,
+   "end": 0.163
+  },
+  {
+   "text": "prove",
+   "start": 0.221,
+   "end": 0.534
+  },
+  {
+   "text": "it",
+   "start": 0.569,
+   "end": 0.697
+  },
+  {
+   "text": "they",
+   "start": 0.882,
+   "end": 1.057
+  },
+  {
+   "text": "blast",
+   "start": 1.138,
+   "end": 1.44
+  },
+  {
+   "text": "parts",
+   "start": 1.486,
+   "end": 1.753
+  },
+  {
+   "text": "with",
+   "start": 1.8,
+   "end": 1.95
+  },
+  {
+   "text": "two",
+   "start": 1.985,
+   "end": 2.136
+  },
+  {
+   "text": "hundred",
+   "start": 2.194,
+   "end": 2.438
+  },
+  {
+   "text": "thousand",
+   "start": 2.473,
+   "end": 2.844
+  },
+  {
+   "text": "amps",
+   "start": 2.902,
+   "end": 3.088
+  },
+  {
+   "text": "of",
+   "start": 3.135,
+   "end": 3.193
+  },
+  {
+   "text": "fake",
+   "start": 3.228,
+   "end": 3.483
+  },
+  {
+   "text": "lightning",
+   "start": 3.518,
+   "end": 3.936
+  }
+ ],
+ "duration": 4.257959,
+ "audio_onset_s": 0.088,
+ "audio_sha256": "1d321d9b2ae67b24f40644fccd314734ad25c183b90c909ce76d8d1edd93b4bd",
+ "available_seconds": 7,
+ "fits": true
+}

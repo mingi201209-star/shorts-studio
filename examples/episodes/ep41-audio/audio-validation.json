@@ -1,0 +1,256 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 31.194,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 1.147958,
+      "text": "What happens when"
+    },
+    {
+      "start": 1.228958,
+      "end": 1.9719579999999999,
+      "text": "lightning hits a"
+    },
+    {
+      "start": 2.0179579999999997,
+      "end": 2.830958,
+      "text": "plane in flight?"
+    },
+    {
+      "start": 3.1509831249999998,
+      "end": 4.076546125,
+      "text": "Most planes get"
+    },
+    {
+      "start": 4.122546125,
+      "end": 4.854546125000001,
+      "text": "hit about once"
+    },
+    {
+      "start": 4.889546125,
+      "end": 6.119546125,
+      "text": "a year, usually"
+    },
+    {
+      "start": 6.177546125,
+      "end": 6.793546125,
+      "text": "on the nose"
+    },
+    {
+      "start": 6.8275461250000005,
+      "end": 7.582546125,
+      "text": "or a wingtip."
+    },
+    {
+      "start": 7.886641249999999,
+      "end": 8.65722425,
+      "text": "The current races"
+    },
+    {
+      "start": 8.71522425,
+      "end": 9.29622425,
+      "text": "along the metal"
+    },
+    {
+      "start": 9.33122425,
+      "end": 9.92322425,
+      "text": "skin and leaves"
+    },
+    {
+      "start": 9.95822425,
+      "end": 10.631224249999999,
+      "text": "from the tail."
+    },
+    {
+      "start": 10.891249375000001,
+      "end": 11.866249375,
+      "text": "The skin works"
+    },
+    {
+      "start": 11.913249375000001,
+      "end": 12.772249375000001,
+      "text": "like a cage,"
+    },
+    {
+      "start": 12.992249375,
+      "end": 14.119249375,
+      "text": "so nothing reaches"
+    },
+    {
+      "start": 14.177249375,
+      "end": 15.280249375,
+      "text": "the people inside."
+    },
+    {
+      "start": 15.5754415,
+      "end": 16.8052745,
+      "text": "Carbon fiber planes"
+    },
+    {
+      "start": 16.8642745,
+      "end": 17.607274500000003,
+      "text": "hide a copper"
+    },
+    {
+      "start": 17.665274500000002,
+      "end": 18.1292745,
+      "text": "mesh in the"
+    },
+    {
+      "start": 18.1642745,
+      "end": 18.8952745,
+      "text": "skin to do"
+    },
+    {
+      "start": 18.9772745,
+      "end": 19.8592745,
+      "text": "the same job."
+    },
+    {
+      "start": 20.179299625000002,
+      "end": 21.032924625000003,
+      "text": "The fuel tanks"
+    },
+    {
+      "start": 21.055924625000003,
+      "end": 21.601924625000002,
+      "text": "are built so"
+    },
+    {
+      "start": 21.682924625000002,
+      "end": 22.182924625000002,
+      "text": "not even a"
+    },
+    {
+      "start": 22.240924625,
+      "end": 23.157924625,
+      "text": "tiny spark can"
+    },
+    {
+      "start": 23.238924625000003,
+      "end": 24.213924625,
+      "text": "form inside."
+    },
+    {
+      "start": 24.53184575,
+      "end": 25.17094975,
+      "text": "To prove it,"
+    },
+    {
+      "start": 25.35594975,
+      "end": 26.22694975,
+      "text": "they blast parts"
+    },
+    {
+      "start": 26.27394975,
+      "end": 26.911949749999998,
+      "text": "with two hundred"
+    },
+    {
+      "start": 26.946949749999998,
+      "end": 27.66694975,
+      "text": "thousand amps of"
+    },
+    {
+      "start": 27.70194975,
+      "end": 28.40994975,
+      "text": "fake lightning."
+    },
+    {
+      "start": 28.713266875000002,
+      "end": 29.342974875000003,
+      "text": "And yes, my"
+    },
+    {
+      "start": 29.424974875,
+      "end": 30.027974875,
+      "text": "hair stood up."
+    },
+    {
+      "start": 30.097974875000002,
+      "end": 30.329974875,
+      "text": "I don't"
+    },
+    {
+      "start": 30.364974875,
+      "end": 30.933974875,
+      "text": "have hair."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.090983125,
+      "narration_en": "What happens when lightning hits a plane in flight?",
+      "source_audio_sha256": "bd3bde9bf32eb3e64df7a3b6a1f0c5a5ed77838b4efe0eb5f23370d353aae021"
+    },
+    {
+      "start": 3.090983125,
+      "end": 7.83322425,
+      "narration_en": "Most planes get hit about once a year, usually on the nose or a wingtip.",
+      "source_audio_sha256": "63d319ef4872f84bf1532d5bec786cf956da344aff3c46a2f34fdca8963f589f"
+    },
+    {
+      "start": 7.83322425,
+      "end": 10.891249375000001,
+      "narration_en": "The current races along the metal skin and leaves from the tail.",
+      "source_audio_sha256": "83712acc7bb236eaa1a24368cd1165660172ed091b08306512ee33ce1ca9598f"
+    },
+    {
+      "start": 10.891249375000001,
+      "end": 15.5402745,
+      "narration_en": "The skin works like a cage, so nothing reaches the people inside.",
+      "source_audio_sha256": "c0c62378dfa01b8658938ab12501a59d9ac456efc3923b3ca329aae0cc424a9a"
+    },
+    {
+      "start": 15.5402745,
+      "end": 20.119299625,
+      "narration_en": "Carbon fiber planes hide a copper mesh in the skin to do the same job.",
+      "source_audio_sha256": "2b125167b26c4def9f147cf44775fca5a5abadcd448def68fbe4ae6a28308e6b"
+    },
+    {
+      "start": 20.119299625,
+      "end": 24.47394975,
+      "narration_en": "The fuel tanks are built so not even a tiny spark can form inside.",
+      "source_audio_sha256": "985a655a65465406f82be544333346fe3023f1b886a51a2bfec639a9292594bd"
+    },
+    {
+      "start": 24.47394975,
+      "end": 28.669974875,
+      "narration_en": "To prove it, they blast parts with two hundred thousand amps of fake lightning.",
+      "source_audio_sha256": "ed2a633c1133678d87e235e71ea3d1ebadfd566d84ff6c8090a22a153ec06010"
+    },
+    {
+      "start": 28.669974875,
+      "end": 31.194,
+      "narration_en": "And yes, my hair stood up. I don't have hair.",
+      "source_audio_sha256": "757ea49a2f39f43c0d3b7807eada90407067017fe5bbbe9e08f1161700549a64"
+    }
+  ],
+  "silence_gaps": [
+    0.414812,
+    0.40125,
+    0.358271,
+    0.414,
+    0.467812,
+    0.435667
+  ],
+  "loudness": {
+    "integrated_lufs": -16.1,
+    "loudness_range_lu": 1.7,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -15.8,
+      -16.2,
+      -16.3,
+      -15.9,
+      -16.1,
+      -16.0
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "37b69017871c335e0dd015c8b20252b75a3257ba72c3bd39bbc9487beda17dd6"
+}

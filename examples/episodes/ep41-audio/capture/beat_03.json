@@ -1,0 +1,72 @@
+{
+ "text": "The current races along the metal skin and leaves from the tail.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.92",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.053417,
+   "end": 0.139
+  },
+  {
+   "text": "current",
+   "start": 0.186,
+   "end": 0.43
+  },
+  {
+   "text": "races",
+   "start": 0.476,
+   "end": 0.824
+  },
+  {
+   "text": "along",
+   "start": 0.882,
+   "end": 1.126
+  },
+  {
+   "text": "the",
+   "start": 1.173,
+   "end": 1.242
+  },
+  {
+   "text": "metal",
+   "start": 1.277,
+   "end": 1.463
+  },
+  {
+   "text": "skin",
+   "start": 1.498,
+   "end": 1.695
+  },
+  {
+   "text": "and",
+   "start": 1.741,
+   "end": 1.811
+  },
+  {
+   "text": "leaves",
+   "start": 1.869,
+   "end": 2.09
+  },
+  {
+   "text": "from",
+   "start": 2.125,
+   "end": 2.264
+  },
+  {
+   "text": "the",
+   "start": 2.31,
+   "end": 2.38
+  },
+  {
+   "text": "tail",
+   "start": 2.426,
+   "end": 2.798
+  }
+ ],
+ "duration": 3.160816,
+ "audio_onset_s": 0.083,
+ "audio_sha256": "bcf92e2891390fd315ad3f6a5eef3d1995d6f95d5ff399a6748676a92743eab7",
+ "available_seconds": 7,
+ "fits": true
+}
