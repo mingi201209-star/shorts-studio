@@ -42,8 +42,8 @@ def _s(x, y, z):
     return (SC[0] + x, SC[1] + y, SC[2] + z)
 
 
-B1 = cam(_s(-2.0, -32.0, 3.5), _s(2.0, 0.0, 15.0), 22.0)                     # the ball on a giant balance against 300 cars
-B1_B = cam(_s(-2.3, -30.5, 3.5), _s(2.0, 0.0, 15.0), 22.0)
+B1 = cam(_s(1.0, -40.0, 4.0), _s(1.5, 0.0, 13.0), 20.0)                      # the ball on a giant balance against 300 cars
+B1_B = cam(_s(0.8, -38.5, 4.0), _s(1.5, 0.0, 13.0), 20.0)
 C1 = cam((7.5, -8.0, 403.0), (0.3, 0.0, 403.6), 26.0, rel="tower")            # side on: a cable measured top to bottom
 C1_B = cam((7.2, -7.6, 403.0), (0.3, 0.0, 403.6), 26.0, rel="tower")
 C2 = cam((0.0, -26.0, 400.5), (0.0, 0.0, 401.0), 24.0)                      # x-ray: the crown sways and the ball swings in time
@@ -60,14 +60,14 @@ E2 = cam((2.4, -6.4, 393.3), (0.4, -2.6, 392.9), 24.0, rel="tower")            #
 E2_B = cam((2.2, -6.0, 393.25), (0.4, -2.6, 392.9), 24.0, rel="tower")
 F1 = cam((0.0, -200.0, 400.0), (0.0, 0.0, 420.0), 35.0)                      # the tower and its ghost (no ball) swaying wider
 F1_B = cam((0.0, -192.0, 400.0), (0.0, 0.0, 420.0), 35.0)
-F2 = cam((0.47, -9.88, 369.885), (-0.99, -17.65, 369.95), 50.0, rel="tower")  # the office upstairs, low on the front desk: a full
-F2_B = cam((0.46, -9.95, 369.885), (-0.99, -17.65, 369.95), 50.0, rel="tower") # glass of water, not a drop spilled, people at work
+F2 = cam((0.47, -9.88, 370.1), (-0.99, -17.65, 370.25), 50.0, rel="tower")    # the office upstairs, low on the front desk: a full
+F2_B = cam((0.46, -9.95, 370.1), (-0.99, -17.65, 370.25), 50.0, rel="tower")   # glass of juice, not a drop spilled, people at work
 G1 = cam((50.0, -170.0, 240.0), (0.0, 0.0, 400.0), 24.0)                     # 2015: the typhoon, lightning, the tower swaying
 G1_B = cam((47.0, -163.0, 243.0), (0.0, 0.0, 400.0), 24.0)
 G2 = cam((3.6, 9.8, 400.2), (0.4, 2.2, 394.6), 24.0, rel="tower")             # from above behind the ball: its full metre (3.3 ft)
 G2_B = cam((3.4, 9.4, 399.9), (0.4, 2.2, 394.6), 24.0, rel="tower")           # over a floor marker
-H = cam((3.8, -9.4, 395.2), (0.9, -3.2, 394.4), 28.0, rel="tower")            # over the rail: Bumper, the ball behind him: not allowed
-H_B = cam((3.65, -9.1, 395.1), (0.9, -3.2, 394.4), 28.0, rel="tower")          # to ride it
+H = cam((3.1, -8.9, 394.9), (1.0, -3.6, 394.3), 26.0, rel="tower")            # over the rail: Bumper, the ball behind him: not allowed
+H_B = cam((3.0, -8.75, 394.85), (1.0, -3.6, 394.3), 26.0, rel="tower")         # to ride it
 
 ROWS = [
     ("A1-storm", 0.0, [(0.0, 0.0), (1.0, 1.0)], A1, A1_B, "storm", {}, (1,)),

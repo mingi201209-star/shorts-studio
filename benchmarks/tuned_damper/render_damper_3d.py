@@ -243,7 +243,7 @@ def main():
         if sh.get("shrug"):                                    # points back at the ball, then turns to us and shrugs ("I asked.")
             u_pt = min(1.0, max(0.0, sh["shot_t"] / 0.35))
             u_sh = min(1.0, max(0.0, (sh["shot_t"] - 1.55) / 0.3))
-            b["root"].rotation_euler = (0.0, 0.0, -2.40)               # facing the camera, the ball behind his left shoulder
+            b["root"].rotation_euler = (0.0, 0.0, -2.47)               # facing the camera, the ball behind his left shoulder
             if u_sh <= 0:                                          # left arm thrown back over the shoulder at the ball, looking at it
                 b["shoulder_L"].rotation_euler = (0.7 + (-2.37 - 0.7) * u_pt, -0.77 * u_pt, 0.0)
                 b["elbow_L"].rotation_euler = (0.7 + (0.2 - 0.7) * u_pt, 0.0, 0.0)

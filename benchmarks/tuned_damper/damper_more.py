@@ -5,7 +5,7 @@ its shot shows it, so the opening's frames see exactly the scene they were made 
 - the measuring line: a yellow line run down one cable with a tick at each end;
 - arrows: the wind's shove (pale blue, outside) and the cables' tug on the tower (red, at the frame);
 - the ghost: the tower's outline in see-through red, for the sway it would have without the ball;
-- the office upstairs: desks, screens seen from behind, chairs, plants, ceiling panels, a pendant lamp, a full glass of water,
+- the office upstairs: desks, screens seen from behind, chairs, plants, ceiling panels, a pendant lamp, a full glass of juice,
   four crash-test dummies at work, and a window wall with the night outside;
 - the floor marker: two yellow posts one metre (3.3 ft) apart with foot ticks between, and a red pointer on the ball.
 No text anywhere."""
@@ -243,7 +243,7 @@ def ghost(tower_parts):
 
 def office(mt):
     """An office floor near the top (tower frame): desks in a row facing the camera, screens seen from behind, four dummies at work,
-    a full glass of water and a pendant lamp on the front desk, plants, ceiling panels, the night through a window wall."""
+    a full glass of juice and a pendant lamp on the front desk, plants, ceiling panels, the night through a window wall."""
     z = OFFICE_Z
     carpet = material("Office carpet", (0.22, 0.24, 0.27), rough=0.9)
     wall = material("Office wall", (0.55, 0.54, 0.52), rough=0.7)
@@ -255,13 +255,15 @@ def office(mt):
     pot = material("Pot", (0.75, 0.40, 0.25), rough=0.6)
     panel = emissive("Ceiling panel", (1.0, 0.95, 0.86), 3.0)
     night = _night()
-    water = bpy.data.materials.new("Water")
+    water = bpy.data.materials.new("Juice")
     water.use_nodes = True
     wb = water.node_tree.nodes.get("Principled BSDF")
-    wb.inputs["Base Color"].default_value = (0.75, 0.88, 0.95, 1)
-    wb.inputs["Transmission Weight"].default_value = 1.0
-    wb.inputs["Roughness"].default_value = 0.02
-    wb.inputs["IOR"].default_value = 1.33
+    wb.inputs["Base Color"].default_value = (1.0, 0.45, 0.04, 1)
+    wb.inputs["Transmission Weight"].default_value = 0.25
+    wb.inputs["Roughness"].default_value = 0.08
+    wb.inputs["IOR"].default_value = 1.34
+    wb.inputs["Subsurface Weight"].default_value = 0.4
+    wb.inputs["Subsurface Radius"].default_value = (0.02, 0.01, 0.005)
     gl = bpy.data.materials.new("Glass tumbler")
     gl.use_nodes = True
     gb = gl.node_tree.nodes.get("Principled BSDF")
@@ -288,8 +290,8 @@ def office(mt):
             for sy in (-1, 1):
                 P.append(cube(f"Desk leg {yd} {sx} {sy}", (sx * (5.6 if len(xs) > 1 else 1.5), yd + sy * 0.7, z + 0.36), (0.06, 0.06, 0.72), leg))
         for x in (xs if len(xs) > 1 else ()):                        # the front desk has no screen (the camera looks past it)
-            P.append(cube(f"Screen {yd} {x}", (x, yd - 0.35 if len(xs) > 1 else yd + 0.35, z + 1.06), (0.95, 0.04, 0.58), screen_back))
-            P.append(cube(f"Screen stand {yd} {x}", (x, yd - 0.4 if len(xs) > 1 else yd + 0.4, z + 0.86), (0.08, 0.08, 0.2), leg))
+            P.append(cube(f"Screen {yd} {x}", (x, yd - 0.35 if len(xs) > 1 else yd + 0.35, z + 0.98), (0.9, 0.04, 0.42), screen_back))
+            P.append(cube(f"Screen stand {yd} {x}", (x, yd - 0.4 if len(xs) > 1 else yd + 0.4, z + 0.8), (0.08, 0.08, 0.12), leg))
     for x in (-4.2, -1.4, 1.4, 4.2):                               # the far row's chairs and workers, facing the camera (+y)
         P.append(_rbox(f"Chair seat {x}", (x, -17.75, z + 0.48), (0.55, 0.55, 0.1), chair, 0.03))
         P.append(_rbox(f"Chair back {x}", (x, -18.05, z + 0.85), (0.5, 0.08, 0.65), chair, 0.03))
