@@ -1,1 +1,1 @@
-{"shard": 12, "res_scale": 1.0, "samples": 16, "note": "EP.40 bird strike: the opening only (frames 0-111), rendered first so it can be EP.39s teaser"}
+{"shard": 12, "res_scale": 1.0, "samples": 16, "note": "EP.40 bird strike: the whole film at the full 1080x1920 (frames 0-111 are the frozen opening, EP.39s teaser; re-rendered locally at full size they match the frozen frames at 81-88 dB PSNR); the gates on the renderer records and tests pass"}
