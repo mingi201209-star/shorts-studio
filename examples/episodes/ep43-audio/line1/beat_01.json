@@ -1,0 +1,82 @@
+{
+ "text": "What happens when a spacecraft hits the air at twenty-five thousand miles an hour?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.166125,
+   "end": 0.302
+  },
+  {
+   "text": "happens",
+   "start": 0.36,
+   "end": 0.778
+  },
+  {
+   "text": "when",
+   "start": 0.813,
+   "end": 0.952
+  },
+  {
+   "text": "a",
+   "start": 0.998,
+   "end": 1.022
+  },
+  {
+   "text": "spacecraft",
+   "start": 1.091,
+   "end": 1.741
+  },
+  {
+   "text": "hits",
+   "start": 1.776,
+   "end": 1.962
+  },
+  {
+   "text": "the",
+   "start": 2.009,
+   "end": 2.09
+  },
+  {
+   "text": "air",
+   "start": 2.159,
+   "end": 2.368
+  },
+  {
+   "text": "at",
+   "start": 2.426,
+   "end": 2.508
+  },
+  {
+   "text": "twenty-five",
+   "start": 2.543,
+   "end": 3.077
+  },
+  {
+   "text": "thousand",
+   "start": 3.111,
+   "end": 3.506
+  },
+  {
+   "text": "miles",
+   "start": 3.564,
+   "end": 3.866
+  },
+  {
+   "text": "an",
+   "start": 3.913,
+   "end": 3.982
+  },
+  {
+   "text": "hour",
+   "start": 4.029,
+   "end": 4.296
+  }
+ ],
+ "duration": 4.414694,
+ "audio_onset_s": 0.196,
+ "audio_sha256": "f07918ecfd31eace5af0f23685b3affe6b70c35d5bb01df3ebe56037b5e257f4",
+ "available_seconds": 6,
+ "fits": true
+}

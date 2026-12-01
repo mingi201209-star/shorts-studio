@@ -1,0 +1,80 @@
+{
+ "text": "Subscribe for part twelve: what happens when a spacecraft hits the air?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.743229,
+   "end": 1.347
+  },
+  {
+   "text": "for",
+   "start": 1.382,
+   "end": 1.486
+  },
+  {
+   "text": "part",
+   "start": 1.544,
+   "end": 1.741
+  },
+  {
+   "text": "twelve",
+   "start": 1.765,
+   "end": 2.229
+  },
+  {
+   "text": "what",
+   "start": 2.972,
+   "end": 3.17
+  },
+  {
+   "text": "happens",
+   "start": 3.216,
+   "end": 3.541
+  },
+  {
+   "text": "when",
+   "start": 3.587,
+   "end": 3.727
+  },
+  {
+   "text": "a",
+   "start": 3.762,
+   "end": 3.785
+  },
+  {
+   "text": "spacecraft",
+   "start": 3.843,
+   "end": 4.481
+  },
+  {
+   "text": "hits",
+   "start": 4.528,
+   "end": 4.76
+  },
+  {
+   "text": "the",
+   "start": 4.818,
+   "end": 4.923
+  },
+  {
+   "text": "air",
+   "start": 4.992,
+   "end": 5.329
+  }
+ ],
+ "audio_onset_s": 0.773,
+ "source_mp3_sha256": "d428552d0a2a7bc7d8d48ee97d98cc425a74c85e05b524b2b592bdf7303ac82c",
+ "wav_sha256": "f4e2fd696ccb6b984a8dbb6ad31d71dd99f439beb24c03defe3fa95db1646aec",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes",
+ "next_episode": {
+  "episode": "EP.43",
+  "film": "What happens when a spacecraft hits the air at twenty-five thousand miles an hour?",
+  "frames": [
+   0,
+   127
+  ],
+  "ci_run": null
+ }
+}

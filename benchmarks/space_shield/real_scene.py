@@ -26,7 +26,7 @@ STRAY_MAT = "bendedtruss_bli1"     # a stray shape floating above the model
 
 
 def _img(name: str, non_color: bool = False):
-    im = bpy.data.images.load(str(ASSETS / name), check_existing=True)
+    im = bpy.data.images.load(str(name if Path(name).is_absolute() else ASSETS / name), check_existing=True)
     if non_color:
         im.colorspace_settings.name = "Non-Color"
     return im
@@ -77,8 +77,8 @@ def link_light(light, objects, name):
     return col
 
 
-def _sphere(name, r, segs=384, rings=192):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=r, location=EARTH_C)
+def _sphere(name, r, segs=384, rings=192, centre=EARTH_C):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=r, location=centre)
     ob = bpy.context.object
     ob.name = name
     for p in ob.data.polygons:
@@ -144,10 +144,13 @@ def _region_mask(nt, ur, vr, edge=0.04):
     return acc
 
 
-def earth(lat_c: float = NADIR[0], lon_c: float = NADIR[1]):
+def earth(lat_c: float = NADIR[0], lon_c: float = NADIR[1], region: dict | None = None, alt: float = ALT, heading: float = 0.0):
     """The planet: NASA's Blue Marble everywhere, and under the station a real day's NOAA-20 VIIRS image (about 460 m a pixel,
     clouds and all) blended in; the oceans glossy (sun glint) from the water mask; outside the regional image a cloud layer 10 km up;
-    the atmosphere's blue limb 90 km up. The globe is turned so (lat_c, lon_c) lies straight below the station, north ahead (+y)."""
+    the atmosphere's blue limb 90 km up. The globe is turned so (lat_c, lon_c) lies straight below the station (alt metres up),
+    north ahead (+y), or `heading` degrees east of north ahead (EP.43 uses its own region, altitude and heading)."""
+    region = region or REGION
+    centre = (0.0, 0.0, -(R_EARTH + alt))
     mt, nt, b = _new_mat("Earth")
     lat, lon = _geo(nt)
     u = _lin(nt, lon, 1.0 / (2 * math.pi), 0.5)
@@ -156,11 +159,11 @@ def earth(lat_c: float = NADIR[0], lon_c: float = NADIR[1]):
     day.image = _img("earth_day.jpg")
     day.interpolation = "Cubic"
     nt.links.new(_uv(nt, u, v).outputs[0], day.inputs["Vector"])
-    (la0, la1), (lo0, lo1) = REGION["lat"], REGION["lon"]
+    (la0, la1), (lo0, lo1) = region["lat"], region["lon"]
     ur = _lin(nt, lon, 180.0 / math.pi / (lo1 - lo0), -lo0 / (lo1 - lo0))
     vr = _lin(nt, lat, 180.0 / math.pi / (la1 - la0), -la0 / (la1 - la0))
     reg = nt.nodes.new("ShaderNodeTexImage")
-    reg.image = _img(REGION["file"])
+    reg.image = _img(region["file"])
     reg.interpolation = "Cubic"
     reg.extension = "EXTEND"
     nt.links.new(_uv(nt, ur, vr).outputs[0], reg.inputs["Vector"])
@@ -179,7 +182,7 @@ def earth(lat_c: float = NADIR[0], lon_c: float = NADIR[1]):
     nt.links.new(water.outputs["Color"], rough.inputs["Value"])
     nt.links.new(rough.outputs["Result"], b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.5
-    planet = _sphere("Earth", R_EARTH)
+    planet = _sphere("Earth", R_EARTH, centre=centre)
     planet.data.materials.append(mt)
     cm, nt, b = _new_mat("Clouds")
     lat, lon = _geo(nt)
@@ -199,7 +202,7 @@ def earth(lat_c: float = NADIR[0], lon_c: float = NADIR[1]):
     nt.links.new(cl.outputs["Color"], ca.inputs[0])
     nt.links.new(inv.outputs[0], ca.inputs[1])
     nt.links.new(ca.outputs[0], b.inputs["Alpha"])
-    clouds = _sphere("Earth clouds", R_EARTH + 10_000.0)
+    clouds = _sphere("Earth clouds", R_EARTH + 10_000.0, centre=centre)
     clouds.data.materials.append(cm)
     am = bpy.data.materials.new("Atmosphere")
     am.use_nodes = True
@@ -222,12 +225,12 @@ def earth(lat_c: float = NADIR[0], lon_c: float = NADIR[1]):
     nt.links.new(tr.outputs["BSDF"], mixs.inputs[1])
     nt.links.new(em.outputs["Emission"], mixs.inputs[2])
     nt.links.new(mixs.outputs["Shader"], out.inputs["Surface"])
-    atmo = _sphere("Atmosphere", R_EARTH + 90_000.0)
+    atmo = _sphere("Atmosphere", R_EARTH + 90_000.0, centre=centre)
     atmo.data.materials.append(am)
-    rot = (Matrix.Rotation(math.radians(-90.0), 4, "Z") @ Matrix.Rotation(math.radians(lat_c - 90.0), 4, "Y")
+    rot = (Matrix.Rotation(math.radians(heading), 4, "Z") @ Matrix.Rotation(math.radians(-90.0), 4, "Z") @ Matrix.Rotation(math.radians(lat_c - 90.0), 4, "Y")
            @ Matrix.Rotation(math.radians(-lon_c), 4, "Z"))
     for ob in (planet, clouds, atmo):
-        ob.matrix_world = Matrix.Translation(EARTH_C) @ rot
+        ob.matrix_world = Matrix.Translation(centre) @ rot
     atmo.visible_shadow = False
     return {"parts": [planet, clouds, atmo], "planet": planet, "clouds": clouds, "atmo": atmo}
 
