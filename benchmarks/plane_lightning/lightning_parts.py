@@ -53,16 +53,16 @@ def bolt(seed=4141):
     obs = []
     top = Vector((-30.0, 150.0, 170.0))
     pin = _jagged(top, m.NOSE, 26, 7.0, rng)
-    obs.append(_curve("Bolt in", pin, mt, 0.35))
+    obs.append(_curve("Bolt in", pin, mt, 0.07))
     bot = Vector((25.0, -190.0, -160.0))
     pout = _jagged(m.TAIL, bot, 26, 7.0, rng)
-    obs.append(_curve("Bolt out", pout, mt, 0.35))
+    obs.append(_curve("Bolt out", pout, mt, 0.07))
     for k, (pts, i) in enumerate(((pin, 6), (pin, 12), (pin, 17), (pout, 8), (pout, 15))):
         a = pts[i]
         b = a + Vector((rng.uniform(-40, 40), rng.uniform(-30, 30), rng.uniform(-45, -15)))
-        obs.append(_curve(f"Bolt fork {k}", _jagged(a, b, 9, 4.0, rng), mt, 0.15))
-    spot = _sphere("Attachment glow", 0.35, m.NOSE, emissive("Attachment", (0.9, 0.95, 1.0), 120.0))
-    spot2 = _sphere("Exit glow", 0.35, m.TAIL, emissive("Exit", (0.9, 0.95, 1.0), 120.0))
+        obs.append(_curve(f"Bolt fork {k}", _jagged(a, b, 9, 4.0, rng), mt, 0.07))
+    spot = _sphere("Attachment glow", 0.18, m.NOSE, emissive("Attachment", (0.9, 0.95, 1.0), 120.0))
+    spot2 = _sphere("Exit glow", 0.18, m.TAIL, emissive("Exit", (0.9, 0.95, 1.0), 120.0))
     sparks = []
     for k in range(40):
         s = _sphere(f"Spark {k}", 0.025, m.NOSE, emissive("Spark", (1.0, 0.85, 0.5), 40.0))
@@ -105,13 +105,13 @@ def storm(seed=4142):
         x = rng.choice((-1, 1)) * rng.uniform(140, 900)
         y = rng.uniform(-2500, 2500)
         r = rng.uniform(60, 160)
-        P.append(_sphere(f"Cloud tower {k}", r, (x, y, rng.uniform(-120, 160)), deck, scale=(1.0, 1.3, 0.8)))
+        P.append(_sphere(f"Cloud tower {k}", r, (x, y, rng.uniform(-140, -60)), deck, scale=(1.0, 1.3, 0.45)))
     for ob in P:
         ob.parent = root
-    rain_mt = material("Rain", (0.7, 0.78, 0.88), rough=0.1, emission=0.6)
+    rain_mt = material("Rain", (0.7, 0.78, 0.88), rough=0.1, emission=0.25)
     rain = []
     for k in range(450):
-        ob = cube(f"Rain {k}", (0, 0, 0), (0.015, 1.6, 0.015), rain_mt)
+        ob = cube(f"Rain {k}", (0, 0, 0), (0.012, 0.8, 0.012), rain_mt)
         ob["u"] = (rng.random(), rng.random(), rng.random())
         rain.append(ob)
     return {"root": root, "parts": P, "rain": rain}

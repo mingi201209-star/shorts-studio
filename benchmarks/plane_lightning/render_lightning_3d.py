@@ -55,10 +55,10 @@ def main():
     scene.world = bpy.data.worlds.new("World")
     scene.world.use_nodes = True
     bg = scene.world.node_tree.nodes.get("Background")
-    bg.inputs["Color"].default_value = (0.03, 0.045, 0.08, 1)
+    bg.inputs["Color"].default_value = (0.06, 0.08, 0.13, 1)
     bpy.ops.object.light_add(type="SUN")
     moon = bpy.context.object
-    moon.data.energy, moon.data.angle, moon.data.color = 0.5, 0.3, (0.6, 0.7, 0.95)
+    moon.data.energy, moon.data.angle, moon.data.color = 1.6, 0.3, (0.6, 0.7, 0.95)
     moon.rotation_euler = (0.6, 0.2, 2.6)
 
     mt = bp.mats()
@@ -67,6 +67,11 @@ def main():
     right = bp.engine(mt, at=(-bm.ENGINE[0], bm.ENGINE[1], bm.ENGINE[2]), name="Right engine", detailed=False)
     for e in (left, right):                                       # cruise: a dim glow in the cabin windows and the strobes
         pass
+    bpy.ops.object.light_add(type="AREA", location=(-20.0, -10.0, 45.0))
+    fill = bpy.context.object                                         # the storm's dim glow on the plane's top
+    fill.name = "Storm fill"
+    fill.data.size, fill.data.energy, fill.data.color = 60.0, 6.0e4, (0.55, 0.65, 0.9)
+    fill.rotation_euler = (Vector((0.0, -10.0, 0.0)) - fill.location).to_track_quat("-Z", "Y").to_euler()
     sky = lp.storm()
     bolt = lp.bolt()
     bpy.ops.object.light_add(type="AREA", location=(-30.0, 60.0, 120.0))
@@ -93,11 +98,11 @@ def main():
         t = sh["t"]
         g = m.glow(t)
         on = m.attached(t)
-        bolt["material"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 60.0 * g if on else 0.0
+        bolt["material"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 25.0 * g if on else 0.0
         for ob in bolt["channel"] + [bolt["spot"], bolt["exit"]]:
             ob.hide_render = not on
-        flash.data.energy = 6.0e7 * g if on else 0.0
-        nose_light.data.energy = tail_light.data.energy = 4000.0 * g if on else 0.0
+        flash.data.energy = 2.5e6 * g if on else 0.0
+        nose_light.data.energy = tail_light.data.energy = 300.0 * g if on else 0.0
         for k, s in enumerate(bolt["sparks"]):
             age = t - (k % 4) * 0.08
             s.hide_render = not (0.0 <= age <= 0.25 and on)
@@ -110,9 +115,10 @@ def main():
         return {"glow": round(g, 4), "current_ka": round(m.current_ka(t), 3), "attached": on}
 
     def place_rain(loc, fwd, film_t):
-        for r in sky["rain"]:
+        for k, r in enumerate(sky["rain"]):
+            r.hide_render = k >= 220
             u = r["u"]
-            ctr = loc + fwd * (2.0 + 26.0 * u[0])
+            ctr = loc + fwd * (4.0 + 26.0 * u[0])
             dy = (u[1] * 31.7 - film_t * 9.0) % 1.0
             r.location = (ctr.x + (u[1] - 0.5) * 24.0, ctr.y + (dy - 0.5) * 40.0, ctr.z + (u[2] - 0.5) * 24.0)
             r.rotation_euler = (0.08, 0.0, 0.0)
@@ -129,7 +135,7 @@ def main():
         place_rain(loc, (tgt - loc).normalized(), sh["film_t"])
         bpy.context.view_layer.update()
         if sh["segment"] == "A1-storm":                               # the subject: the plane
-            box = hook_gate.project_box(scene, cam, Matrix.Identity(4), (-32.0, -55.0, -3.0), (32.0, 22.0, 13.0))
+            box = hook_gate.project_box(scene, cam, Matrix.Identity(4), (-12.0, -38.0, -3.0), (12.0, 22.0, 5.0))
         else:
             box = hook_gate.project_box(scene, cam, Matrix.Identity(4), (-1.6, 17.0, -0.4), (1.6, 22.2, 2.8))
         info.update({"variant": sh["variant"], "t": round(sh["t"], 6), "subject_box": box})
