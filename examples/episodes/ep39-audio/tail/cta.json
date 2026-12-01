@@ -76,7 +76,11 @@
  "next_episode": {
   "episode": "EP.40",
   "film": "What happens when a bird hits a jet engine at full power?",
-  "frames": "pending",
-  "ci_run": "pending"
- }
+  "frames": [
+   0,
+   110
+  ],
+  "ci_run": 46594075295
+ },
+ "tail_fx_db": -2.5
 }

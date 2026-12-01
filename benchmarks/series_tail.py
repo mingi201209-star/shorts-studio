@@ -108,7 +108,7 @@ def rms_db(x: np.ndarray) -> float:
 
 
 def build_audio(film_dir: Path, narration_wav: Path, next_sfx_wav: Path, cta: dict, voice: np.ndarray, voice_at: float, tail_s: float,
-                out: Path) -> dict:
+                out: Path, tail_fx_db: float = 0.0) -> dict:
     """The film's mix, then the tail: the spoken line at the film narration's loudness over the next episode's effects (ducked under
     the line), both scaled by the film's own normalisation gain so the tail sits at the film's level. One overall trim to -15 LUFS."""
     mix = read_wav(film_dir / "mix.wav")
@@ -134,7 +134,7 @@ def build_audio(film_dir: Path, narration_wav: Path, next_sfx_wav: Path, cta: di
     placed[max(0, i0):max(0, i0) + len(src)] = src
     nfx = np.pad(read_wav(next_sfx_wav), (0, m))[:m]
     span = voice_span(cta, voice_at)
-    under = db(SFX_GAIN_DB) * nfx * duck(m, [span])
+    under = db(SFX_GAIN_DB + tail_fx_db) * nfx * duck(m, [span])     # tail_fx_db: a loud next opening sits lower
     tail = (placed + under) * g_film
     f = int(FADE_S * SR)
     head = mix.copy()
@@ -231,6 +231,7 @@ def main() -> None:
     p.add_argument("--frames", type=int, default=84)
     p.add_argument("--voice-at", type=float, default=0.25)
     p.add_argument("--name", default="film-with-tail")
+    p.add_argument("--tail-fx-db", type=float, default=0.0, help="extra gain (dB) on the next episode's effects under the line")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     info = probe(a.film)
@@ -245,7 +246,7 @@ def main() -> None:
         raise SystemExit("the spoken line does not fit the tail with a breath after it: more frames or an earlier start")
     frames_dir = a.out / "tail-frames"
     frames_rec = tail_frames(a.next_panels, a.frames, frames_dir, n + 1)
-    levels = build_audio(a.film_dir, a.narration, a.next_sfx, cta, voice, a.voice_at, tail_s, a.out)
+    levels = build_audio(a.film_dir, a.narration, a.next_sfx, cta, voice, a.voice_at, tail_s, a.out, a.tail_fx_db)
     events = cues(cta, film_s, a.voice_at, tail_s)
     ass = a.out / "tail.ass"
     write_ass(a.film_dir / "film.ass", ass, events)
