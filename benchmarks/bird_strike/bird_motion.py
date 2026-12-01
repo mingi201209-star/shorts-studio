@@ -78,6 +78,53 @@ def climb(t: float) -> dict:
     return {"s": s, "alt": ALT0 + s * math.sin(math.radians(CLIMB_DEG))}
 
 
+# ---------------------------------------------------------------------------------------------------------------- the rest of the film
+HIT_BLADES = 7                    # the blades that cut through the goose (round(slices()))
+CASE_R = FAN_D / 2 + 0.06         # the fan case's liner
+BELT_R = (1.62, 1.76)             # the Kevlar belt wrapped round the case (inner, outer radius)
+CANNON_V = 100.0                  # m/s, the air cannon's bird, about the speed of a plane at takeoff
+CANNON_L = 14.0                   # m, from the muzzle to the fan face in the test cell
+SPOOL_DOWN_S = 6.0                # the wrecked engine's fan running down after it is shut off (time constant)
+
+
+def blades_hit(t: float) -> int:
+    """How many blades have passed through the goose by time t (0 before it reaches the fan)."""
+    if t <= 0:
+        return 0
+    return min(HIT_BLADES, int(t / blade_passing_s()) + 1)
+
+
+def fragment(t: float) -> dict:
+    """A blade tip's piece released at t = 0 flies off at the tip speed along the tangent until the case's liner stops it."""
+    r0 = FAN_D / 2 - 0.02
+    if t <= 0:
+        return {"x": 0.0, "z": r0, "r": r0, "caught": False}
+    s = tip_speed() * t
+    r = math.hypot(r0, s)
+    if r >= CASE_R:
+        s = math.sqrt(CASE_R ** 2 - r0 ** 2)
+        return {"x": -s, "z": r0, "r": CASE_R, "caught": True}
+    return {"x": -s, "z": r0, "r": r, "caught": False}
+
+
+def cannon_bird(t: float) -> float:
+    """The cannon's bird: metres ahead of the fan face at time t after the shot (it reaches the fan at CANNON_L / CANNON_V)."""
+    return CANNON_L - CANNON_V * max(0.0, t)
+
+
+def fan_rpm_cell(t: float, wrecked_at: float | None) -> float:
+    """The test engine's fan speed: takeoff power, running down after the large bird wrecks it and it is shut off."""
+    if wrecked_at is None or t <= wrecked_at:
+        return N1_RPM
+    return N1_RPM * math.exp(-(t - wrecked_at) / SPOOL_DOWN_S)
+
+
+def thrust_frac(u: float) -> float:
+    """The flock test's thrust as a share of takeoff thrust over the shot (u 0..1): it drops after the hit but must stay at or above
+    three quarters (14 CFR 33.76(c): no more than a sustained 25 % loss)."""
+    return 1.0 - 0.22 * min(1.0, max(0.0, (u - 0.2) / 0.4))
+
+
 def bird_physics() -> dict:
     problems = []
     if not 1.0 < tip_mach() < 1.5:
@@ -86,6 +133,12 @@ def bird_physics() -> dict:
         problems.append(f"a {GOOSE_KG} kg goose is not the FAA's large bird (3.65 kg)")
     if not m_hub_ok():
         problems.append("the goose does not meet the blades between the hub and the tips")
+    if round(slices()) != HIT_BLADES:
+        problems.append(f"{slices():.1f} blades through the goose, the film shows {HIT_BLADES}")
+    if not fragment(0.01)["caught"] or BELT_R[0] <= CASE_R:
+        problems.append("the tip's piece is not stopped by the case inside the Kevlar belt")
+    if thrust_frac(1.0) < 0.75:
+        problems.append("the flock test's thrust falls below three quarters")
     if not 2.0 <= slices() <= 8.0:
         problems.append(f"{slices():.1f} blades through the goose")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "tip_speed_ms": round(tip_speed(), 1),

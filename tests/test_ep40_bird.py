@@ -45,3 +45,70 @@ def test_opening_sound():
     n = int(round(tl.opening_end() * sfx.SR))
     a, ev = sfx.render_opening(n)
     assert len(a) == n and np.isfinite(a).all() and {e["segment"] for e in ev} == {"A1-goose", "A2-fan"}
+
+
+def test_timeline_rules():
+    segs = tl.segments()
+    assert [s["label"] for s in segs[:2]] == ["A1-goose", "A2-fan"] and abs(segs[2]["t0"] - 112 / 24) < 1e-9
+    assert tl.pace(segs)["status"] == "PASS", tl.pace(segs)["problems"]
+    assert tl.scene_alignment(segs)["status"] == "PASS", tl.scene_alignment(segs)["problems"]
+    assert tl.total_seconds() + 4.75 <= 40.0
+
+
+def test_claims_in_the_lines():
+    """'faster than sound', 'about seven blades ... under a hundredth of a second', 'an eight-pound goose', 'three quarters'."""
+    assert m.tip_mach() > 1.0 and round(m.slices()) == 7 and m.GOOSE_LEN / m.closing_speed() < 0.01
+    assert m.thrust_frac(1.0) >= 0.75 and m.fragment(0.01)["caught"]
+
+
+def _records():
+    segs = tl.segments()
+    hit_t = m.CANNON_L / m.CANNON_V
+    frames = []
+    for f in range(tl.frame_count()):
+        sh = tl.frame_state(f, segs)
+        t = sh["t"]
+        g = m.goose(t)
+        r = {}
+        if sh.get("shock"):
+            r["shock_fronts"] = m.BLADES
+        if sh.get("slice") and t > 0:
+            r["blades_hit"] = m.blades_hit(t)
+        if sh.get("bent"):
+            r["bent_blades"] = m.HIT_BLADES
+        if sh.get("frag"):
+            fr = m.fragment(t)
+            r.update(fragment_r=round(fr["r"], 4), caught=fr["caught"])
+        if sh.get("belt"):
+            r["belt"] = True
+        if sh.get("window"):
+            r["wave"] = round(min(1.0, max(0.0, (sh["shot_t"] - 0.3) / 0.4)), 3)
+        if sh["variant"] == "cell":
+            wrecked = sh.get("wreck")
+            r["fan_rpm"] = round(m.fan_rpm_cell(t, hit_t if wrecked else None), 2)
+            if sh.get("cannon"):
+                r.update(bird_ahead_m=round(max(0.0, m.cannon_bird(t)), 4), wrecked=bool(wrecked and t > hit_t))
+            if sh.get("smoke"):
+                r.update(smoke=True, fire=False)
+            if sh.get("flock_test"):
+                r["small_birds"] = 8
+            if sh.get("thrust"):
+                r["thrust_frac"] = round(m.thrust_frac(sh["u"]), 4)
+        p = {"variant": sh["variant"], "t": round(t, 6), "fan_angle": round(m.fan_angle(t), 5), "goose": [round(g["x"], 4), round(g["y"], 4), round(g["z"], 4)],
+             "goose_ahead_m": round(g["ahead_m"], 4), "rest": r}
+        if sh.get("xray"):
+            p["xray"] = True
+        frames.append({"frame": f, "segment": sh["segment"], "parts": [p]})
+    return segs, frames
+
+
+def test_telemetry_and_action_gates_take_model_records():
+    from benchmarks.bird_strike import assemble_bird_film as asm
+    segs, frames = _records()
+    r = asm.telemetry_matches_model(frames, segs)
+    assert r["status"] == "PASS", r["problems"]
+    r = asm.visible_action(frames)
+    assert r["status"] == "PASS", r["problems"]
+    cell = next(fr for fr in frames if fr["segment"] == "G2-thrust")
+    cell["parts"][0]["rest"]["thrust_frac"] = 0.5
+    assert asm.telemetry_matches_model(frames, segs)["status"] == "FAIL"
