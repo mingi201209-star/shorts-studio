@@ -35,6 +35,7 @@ def arguments():
     p.add_argument("--samples", type=int, default=16)
     p.add_argument("--frames", default="0-0")
     p.add_argument("--list", default="")
+    p.add_argument("--telemetry-only", action="store_true", help="place and measure every frame without rendering it (shield-boxes-*.json)")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
@@ -277,11 +278,13 @@ def main():
         base.set_camera(cam, loc, tgt)
         bpy.context.view_layer.update()
         if sh["segment"] == "A1-orbit":
-            box = hook_gate.project_box(scene, cam, Matrix.Identity(4), (-40.0, -18.0, -8.0), (40.0, 18.0, 8.0))   # truss, arrays, modules
+            box = hook_gate.silhouette_box(scene, cam, iss["parts"])           # the station's own silhouette: truss, arrays, modules
         else:
             box = hook_gate.project_box(scene, cam, Matrix.Identity(4), tuple(sets.WHIPPLE_AT + Vector((-0.01, 0.0, -0.06))),
                                         tuple(sets.WHIPPLE_AT + Vector((m.STANDOFF, 0.08, 0.06))))
         info.update({"variant": sh["variant"], "subject_box": box})
+        if args.telemetry_only:
+            return info
         scene.render.filepath = str(path)
         bpy.ops.render.render(write_still=True)
         info["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -298,7 +301,8 @@ def main():
         info = {"frame": f, "segment": sh["segment"], "split": False, "parts": [part], "render_seconds": round(time.time() - t0, 1)}
         out.append(info)
         print("SHIELD_FRAME " + json.dumps(info), flush=True)
-    (args.out / f"shield-frames-{frames[0]:05d}.json").write_text(json.dumps({"renderer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    kind = "boxes" if args.telemetry_only else "frames"
+    (args.out / f"shield-{kind}-{frames[0]:05d}.json").write_text(json.dumps({"renderer_source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                                                                              "frames": out}, indent=1))
 
 

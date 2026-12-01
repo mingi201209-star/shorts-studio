@@ -92,3 +92,14 @@ def test_telemetry_and_action_gates_take_model_records():
     w = next(fr for fr in frames if fr["segment"] == "E1-cloth")
     w["parts"][0]["wall_hit"] = True
     assert asm.telemetry_matches_model(frames, segs)["status"] == "FAIL"
+
+
+def test_remeasured_opening_boxes_pass_the_hook():
+    import json
+    from benchmarks import hook_gate
+    from benchmarks.space_shield import shield_timeline as tl
+    from benchmarks.space_shield.assemble_shield_film import AUDIO_DIR
+    rec = json.loads((AUDIO_DIR / "opening-subject-boxes.json").read_text())
+    assert [b["frame"] for b in rec["frames"]] == list(range(24)) and {b["segment"] for b in rec["frames"]} == {"A1-orbit"}
+    frames = [{"frame": b["frame"], "parts": [{"subject_box": b["subject_box"]}]} for b in rec["frames"]]
+    assert hook_gate.opening_hook(frames, tl.segments(), tl.line_starts()[1], tl.FPS)["status"] == "PASS"

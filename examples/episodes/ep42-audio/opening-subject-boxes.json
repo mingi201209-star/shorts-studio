@@ -1,0 +1,246 @@
+{
+ "note": "EP.42 opening (frames 0-23): the station's subject box re-measured from its true silhouette (hook_gate.silhouette_box) by the renderer's --telemetry-only pass, with the same scene and cameras as the rendered frames; the first measurement projected a hand-set 3D box whose near corners fell far outside the picture although the whole station is in it",
+ "renderer_source_sha256": "e1355e7baf6229e900b0d320af740ded49a58673d5576051525072046e9d6997",
+ "frames": [
+  {
+   "frame": 0,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9722,
+    0.474,
+    0.7891
+   ]
+  },
+  {
+   "frame": 1,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9722,
+    0.474,
+    0.7891
+   ]
+  },
+  {
+   "frame": 2,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9722,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 3,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9722,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 4,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9722,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 5,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9722,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 6,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9769,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 7,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9769,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 8,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9769,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 9,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9769,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 10,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2083,
+    0.9769,
+    0.474,
+    0.7917
+   ]
+  },
+  {
+   "frame": 11,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9769,
+    0.474,
+    0.7943
+   ]
+  },
+  {
+   "frame": 12,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9769,
+    0.474,
+    0.7943
+   ]
+  },
+  {
+   "frame": 13,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7943
+   ]
+  },
+  {
+   "frame": 14,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7943
+   ]
+  },
+  {
+   "frame": 15,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7943
+   ]
+  },
+  {
+   "frame": 16,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7943
+   ]
+  },
+  {
+   "frame": 17,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7969
+   ]
+  },
+  {
+   "frame": 18,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7969
+   ]
+  },
+  {
+   "frame": 19,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9815,
+    0.474,
+    0.7969
+   ]
+  },
+  {
+   "frame": 20,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9861,
+    0.474,
+    0.7969
+   ]
+  },
+  {
+   "frame": 21,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9861,
+    0.474,
+    0.7969
+   ]
+  },
+  {
+   "frame": 22,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9861,
+    0.474,
+    0.7969
+   ]
+  },
+  {
+   "frame": 23,
+   "segment": "A1-orbit",
+   "subject_box": [
+    0.2037,
+    0.9861,
+    0.474,
+    0.7995
+   ]
+  }
+ ]
+}

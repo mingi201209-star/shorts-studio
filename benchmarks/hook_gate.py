@@ -28,6 +28,61 @@ def project_box(scene, cam, matrix_world, lo, hi) -> list[float]:
     return [round(min(xs), 4), round(max(xs), 4), round(min(ys), 4), round(max(ys), 4)]
 
 
+def silhouette_box(scene, cam, objects, over: int = 3, res: tuple = (216, 384)) -> list[float]:
+    """The subject's true silhouette in the camera view, as project_box: the subject alone (everything else hidden) rendered as a
+    flat mask with Cycles at one sample through an over-wide copy of the camera (sensor `over` times wider, so the parts outside the
+    picture are seen too), its alpha's bounding box mapped back to the picture's 0..1 coordinates. A 3D bounding box's near corners
+    project far wider than the subject when the camera is close (EP.42's station: 50 m away, 109 m wide); this does not.
+    Every setting it touches is restored. Blender only."""
+    import os
+    import tempfile
+
+    import bpy
+    import numpy as np
+    keep = set(objects)
+    r, cy, vl, cd = scene.render, scene.cycles, scene.view_layers[0], cam.data
+    saved = {"engine": r.engine, "film": r.film_transparent, "rx": r.resolution_x, "ry": r.resolution_y, "pct": r.resolution_percentage,
+             "path": r.filepath, "fmt": r.image_settings.file_format, "mode": r.image_settings.color_mode, "samples": cy.samples,
+             "den": cy.use_denoising, "ovr": vl.material_override, "sensor": cd.sensor_width, "dof": cd.dof.use_dof}
+    hidden = {o.name: o.hide_render for o in scene.objects}
+    flat = bpy.data.materials.get("Silhouette mask") or bpy.data.materials.new("Silhouette mask")
+    fd, path = tempfile.mkstemp(suffix=".png")
+    os.close(fd)
+    try:
+        for o in scene.objects:
+            if o not in keep and o.type != "CAMERA":
+                o.hide_render = True
+        r.engine, r.film_transparent, r.resolution_percentage = "CYCLES", True, 100
+        r.resolution_x, r.resolution_y = res[0] * over, res[1] * over
+        r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGBA"
+        cy.samples, cy.use_denoising, vl.material_override = 1, False, flat
+        cd.sensor_width, cd.dof.use_dof = saved["sensor"] * over, False
+        r.filepath = path
+        bpy.ops.render.render(write_still=True)
+        img = bpy.data.images.load(path)
+        w, h = img.size
+        alpha = np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, 3]     # rows from the bottom, as view y
+        bpy.data.images.remove(img)
+    finally:
+        for o in scene.objects:
+            if o.name in hidden:
+                o.hide_render = hidden[o.name]
+        r.engine, r.film_transparent, r.resolution_percentage = saved["engine"], saved["film"], saved["pct"]
+        r.resolution_x, r.resolution_y, r.filepath = saved["rx"], saved["ry"], saved["path"]
+        r.image_settings.file_format, r.image_settings.color_mode = saved["fmt"], saved["mode"]
+        cy.samples, cy.use_denoising, vl.material_override = saved["samples"], saved["den"], saved["ovr"]
+        cd.sensor_width, cd.dof.use_dof = saved["sensor"], saved["dof"]
+        os.unlink(path)
+    ys, xs = np.nonzero(alpha > 0.03)
+    if len(xs) == 0:
+        return [-1.0, 2.0, -1.0, 2.0]
+    lo = (over - 1) / 2.0
+
+    def v(px, n):
+        return round((px / n * over) - lo, 4)
+    return [v(xs.min(), w), v(xs.max() + 1, w), v(ys.min(), h), v(ys.max() + 1, h)]
+
+
 def box_metrics(box: list[float]) -> tuple[float, float]:
     """(share of the box inside the picture, visible width as a share of the picture width)."""
     x0, x1, y0, y1 = box

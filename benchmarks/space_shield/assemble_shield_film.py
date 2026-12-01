@@ -159,17 +159,35 @@ def probe_video(video: Path) -> dict:
     return {"streams": [{"codec_type": "video", "width": w, "height": h, "nb_read_frames": str(n), "counted_by": "opencv decode"}]}
 
 
+def apply_subject_boxes(frames: list[dict], path: Path) -> dict:
+    """Swap in re-measured subject boxes (same scene, same cameras, a truer measurement); the pixels are untouched."""
+    if not path or not path.exists():
+        return {}
+    rec = json.loads(path.read_text())
+    for b in rec["frames"]:
+        fr = frames[b["frame"]]
+        if fr["segment"] != b["segment"]:
+            raise SystemExit(f"subject box for frame {b['frame']} is for {b['segment']}, the frame is {fr['segment']}")
+        fr["parts"][0]["subject_box_rendered"] = fr["parts"][0].get("subject_box")
+        fr["parts"][0]["subject_box"] = b["subject_box"]
+    return {"subject_boxes_remeasured": f"frames {rec['frames'][0]['frame']}-{rec['frames'][-1]['frame']} from {path.name}",
+            "measuring_renderer_sha256": rec["renderer_source_sha256"]}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--panels", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--frames-dir", type=Path, default=None)
+    p.add_argument("--subject-boxes", type=Path, default=AUDIO_DIR / "opening-subject-boxes.json",
+                   help="re-measured subject boxes (the renderer's --telemetry-only pass) that replace the frames' own for the hook gate")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     frames_dir = a.frames_dir or (a.out / "frames")
     segs = tl.segments()
     n = tl.frame_count()
     frames, sha = compose(a.panels, frames_dir, n)
+    remeasured = apply_subject_boxes(frames, a.subject_boxes)
     audio = json.loads((AUDIO_DIR / "audio-validation.json").read_text())
     narration_sha = hashlib.sha256((AUDIO_DIR / "narration.wav").read_bytes()).hexdigest()
     if narration_sha != audio["narration_sha256"]:
@@ -197,7 +215,7 @@ def main():
     report = {
         "shield_physics": m.shield_physics(),
         "pace": tl.pace(segs),
-        "opening_hook": hook_gate.opening_hook(frames, segs, tl.line_starts()[1], tl.FPS),
+        "opening_hook": {**hook_gate.opening_hook(frames, segs, tl.line_starts()[1], tl.FPS), **remeasured},
         "scene_alignment": tl.scene_alignment(segs),
         "telemetry_matches_model": telemetry_matches_model(frames, segs),
         "visible_action": visible_action(frames),
