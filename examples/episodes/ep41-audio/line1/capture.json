@@ -1,0 +1,63 @@
+{
+  "variant": "ep41_line1",
+  "note": "EP.41's first line, recorded first and frozen so its opening can be EP.40's teaser; the steadiest of three takes (two ran at 245 words a minute)",
+  "beats": [
+    {
+      "text": "What happens when lightning hits a plane in flight?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.201042,
+          "end": 0.464
+        },
+        {
+          "text": "happens",
+          "start": 0.534,
+          "end": 1.022
+        },
+        {
+          "text": "when",
+          "start": 1.08,
+          "end": 1.289
+        },
+        {
+          "text": "lightning",
+          "start": 1.37,
+          "end": 1.788
+        },
+        {
+          "text": "hits",
+          "start": 1.846,
+          "end": 2.032
+        },
+        {
+          "text": "a",
+          "start": 2.078,
+          "end": 2.113
+        },
+        {
+          "text": "plane",
+          "start": 2.159,
+          "end": 2.45
+        },
+        {
+          "text": "in",
+          "start": 2.496,
+          "end": 2.566
+        },
+        {
+          "text": "flight",
+          "start": 2.635,
+          "end": 2.972
+        }
+      ],
+      "duration": 3.291429,
+      "audio_onset_s": 0.231,
+      "audio_sha256": "2eef8d3139a4380e7298afca6eb95892495382f61af5bc418c107a5bd1279c8f",
+      "available_seconds": 6,
+      "fits": true
+    }
+  ]
+}

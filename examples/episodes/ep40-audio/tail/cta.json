@@ -1,0 +1,72 @@
+{
+ "text": "Subscribe for part ten: what happens when lightning hits a plane?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.4885,
+   "end": 0.998
+  },
+  {
+   "text": "for",
+   "start": 1.033,
+   "end": 1.126
+  },
+  {
+   "text": "part",
+   "start": 1.184,
+   "end": 1.382
+  },
+  {
+   "text": "ten",
+   "start": 1.416,
+   "end": 1.695
+  },
+  {
+   "text": "what",
+   "start": 2.229,
+   "end": 2.415
+  },
+  {
+   "text": "happens",
+   "start": 2.473,
+   "end": 2.844
+  },
+  {
+   "text": "when",
+   "start": 2.879,
+   "end": 3.03
+  },
+  {
+   "text": "lightning",
+   "start": 3.111,
+   "end": 3.495
+  },
+  {
+   "text": "hits",
+   "start": 3.553,
+   "end": 3.75
+  },
+  {
+   "text": "a",
+   "start": 3.785,
+   "end": 3.82
+  },
+  {
+   "text": "plane",
+   "start": 3.866,
+   "end": 4.342
+  }
+ ],
+ "audio_onset_s": 0.518,
+ "source_mp3_sha256": "aa76f986a5b984536394f90dd12251dfbfa2e1d36d703e970067cd0d8b4508d0",
+ "wav_sha256": "3231ab3d0622b90e79eb38c5eba7f917ed6d4a28453ec60e4ec95783595a4b42",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes",
+ "next_episode": {
+  "episode": "EP.41",
+  "film": "What happens when lightning hits a plane in flight?",
+  "frames": "pending",
+  "ci_run": "pending"
+ }
+}
