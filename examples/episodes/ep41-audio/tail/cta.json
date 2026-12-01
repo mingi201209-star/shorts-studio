@@ -76,7 +76,10 @@
  "next_episode": {
   "episode": "EP.42",
   "film": "What happens when space junk hits the space station?",
-  "frames": "pending",
-  "ci_run": "pending"
+  "frames": [
+   0,
+   121
+  ],
+  "ci_run": 46621895267
  }
 }
