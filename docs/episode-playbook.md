@@ -155,3 +155,20 @@ Proposed together, from EP.35 on (EP.32-EP.34 stay as rendered):
 Owner, 2026-11-28: "이전편은 고치지 말고 한번 만들 때 예고까지 한번에 넣어". An episode is delivered once, teaser included, and
 is not reopened afterwards. A later change to the next episode never sends an earlier one back for a rebuild. So the next
 episode's opening is built and frozen before the current episode is finished, and that frozen opening is what the teaser shows.
+
+## 12. Long-form (owner, 2026-12-02: "analyse other channels' long-form; the engine is built for Shorts")
+From docs/longform/competitor-analysis-2026-12-02.md (187 long videos from the leading explainer channels and our topic). Shorts rules
+above stay as they are; long-form differs where the analysis says so:
+- Length 9-15 minutes (the 3D explainer hits: Primal Space 9, Kurzgesagt 11, Mustard 14, Jared Owen 15); never under 8 (mid-rolls).
+- Real footage where it exists, our animation for what no camera can show: benchmarks/longform/archive.py (assets pinned by hash and
+  fetched, crops that keep slates, timestamps and insignia out; "Footage: NASA" / "Photo: NASA" credit on the picture and in the
+  description). NASA, ESA, NOAA and other public-domain agency media only; nothing under copyright.
+- Words on the picture are allowed in long-form, only through benchmarks/longform/graphics.py: chapter cards, labels on parts, live
+  readouts, counts and comparisons, credits. One look (Inter Display Black, white on dark panels, one orange accent). Narration
+  captions stay in the .srt.
+- A score under the whole film (benchmarks/longform/score.py): chords per chapter, a pulse in the tense chapters, risers into the
+  reveals, silence before the twist; the real footage keeps its own sound under the narration.
+- Structure: open on the strongest real image with the stakes in the first 30 s; the title promise paid off at the end; a re-hook at
+  every chapter end (a question, a "or so everyone thought"); the twist near the middle-to-two-thirds; chapters in the description.
+- Every line still shows what it says; real footage counts when it shows exactly that.
+- Thumbnail: one hero object and 2-4 words or one number.

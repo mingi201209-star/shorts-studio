@@ -102,7 +102,7 @@ def segment_sound(s: dict, rng) -> tuple[np.ndarray, list]:
     elif st == "cabin":
         x += _bed(n, 40, 300, rng, -36) + db(-44) * np.sin(2 * np.pi * 120 * t)
         if kind == "glow":
-            x += _bed(n, 20, 200, rng, -18, wob=0.4) + db(-30) * _crackle(n, rng, int(25 * L), 300, 2500)
+            x += _bed(n, 20, 200, rng, -25, wob=0.4) + db(-34) * _crackle(n, rng, int(25 * L), 300, 2500)
             ev.append("the entry's rumble and rattle inside")
     elif st == "lab":
         x += _bed(n, 50, 400, rng, -38) + db(-46) * np.sin(2 * np.pi * 60 * t)

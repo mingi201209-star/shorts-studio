@@ -72,7 +72,7 @@ CLIPS = {
     "window_splash": {"asset": "window", "kind": "video", "start": 1436.0, "crop": (0.0, 0.08, 1.0, 1.0)},
     "splash_mains": {"asset": "splashdown", "kind": "video", "start": 40.0, "crop": (0.2, 0.0, 0.8, 0.75)},
     "splash_hit": {"asset": "splashdown", "kind": "video", "start": 94.0, "crop": (0.22, 0.35, 0.78, 1.0)},
-    "rec_divers": {"asset": "recovery", "kind": "video", "start": 10.5, "crop": (0.05, 0.08, 1.0, 1.0)},
+    "rec_divers": {"asset": "recovery", "kind": "video", "start": 11.6, "crop": (0.05, 0.08, 1.0, 1.0)},
     "rec_tow": {"asset": "recovery", "kind": "video", "start": 16.5, "crop": (0.05, 0.08, 1.0, 1.0)},
     "rec_stern": {"asset": "recovery", "kind": "video", "start": 34.5, "crop": (0.05, 0.08, 1.0, 1.0)},
     "rec_welldeck": {"asset": "recovery", "kind": "video", "start": 55.5, "crop": (0.08, 0.1, 1.0, 1.0)},

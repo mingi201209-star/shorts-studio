@@ -160,3 +160,22 @@ And for the record: I'd still like a parachute.
 - Next: the owner's notes; a polish pass on the weakest sets (the cabin and its manikin, the shield cutaway's glow, the parachutes seen
   from below, the lake's stone); then the CI render (.github/workflows/lf02-film.yml, 1920x1080, 16 samples, about 243 shards of 48
   frames, about a day on free runners).
+
+## v2 from the long-form analysis (2026-12-02)
+- Owner: analyse other channels' long-form and build accordingly. docs/longform/competitor-analysis-2026-12-02.md; playbook section 12.
+- Real NASA media cut in (benchmarks/lf02_moon/footage.py): the cold open now starts on Orion's own window camera as it hits the air;
+  Orion's own pictures of its wing with the Earth and the Moon; the manikin in his suit; the window camera's plasma streaks, its two
+  drogues and three mains and the water over the window; the real splashdown; the divers, the ship's stern, the flooded well deck, the
+  cradle; the real Artemis I shield after flight (over the cold open's last line and "Pieces of it were missing"); Artemis II's shield
+  with the 103-vs-9 comparison; NASA's G-III jet. 22 of 97 shots are real; they also replace the weakest renders (the manikin, the
+  ship, the recovery).
+- New lines (checked): the real-footage opening; Orion's selfie (NASA FD14 image); the honeycomb (about 320,000 hand-filled cells on
+  the first test flight, NASA) and the switch to about 180 machined blocks for Artemis I (NASA); the window camera seeing the sky turn
+  orange, then white; the re-hook "Everyone cheered. The hardest part was over. Or so everyone thought."; the G-III filming Artemis
+  II's shield (NASA Armstrong). 91 lines, 1,262 words; 8:58.
+- Graphics layer: chapter cards (the film's title after the cold open, then PART 1-8), labels (heat shield, crew module, service
+  module, solar wing, shock wave, about a foot, char/Avcoat/structure, about 180 blocks, centre of mass, separation bolt), speed and
+  altitude readouts on the entry and skip shots, counts (11 parachutes, 103 spots, 121 tests), 17,500 vs 25,000 mph, x2 energy,
+  5,000 F, the 103-vs-9 comparison, credits.
+- Score: one section per chapter, a pulse in the tense chapters, risers into the cracked shield and the nine spots, silence before the
+  twist.

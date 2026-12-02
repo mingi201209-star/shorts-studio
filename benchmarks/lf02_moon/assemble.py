@@ -86,7 +86,7 @@ def compose(panels: Path, out: Path, animatic: bool) -> dict:
     for sg in segs:
         if sg["set"] != "nasa":
             continue
-        f0, f1 = int(round(sg["t0"] * tl.FPS)), min(n, int(round(sg["t1"] * tl.FPS)))
+        f0, f1 = math.ceil(sg["t0"] * tl.FPS - 1e-9), min(n, math.ceil(sg["t1"] * tl.FPS - 1e-9))   # the frames whose time falls in the shot
         clip = footage.CLIPS[sg["kind"]]
         path = archive.fetch(footage.ASSETS[clip["asset"]], footage.CACHE)
         for k, p in enumerate(archive.frames(clip, path, tmp, f0, f1 - f0)):
