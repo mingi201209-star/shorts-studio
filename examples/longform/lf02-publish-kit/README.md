@@ -18,15 +18,15 @@ It skipped off the atmosphere like a stone on a lake, opened eleven parachutes, 
 
 This is the story of that last hour, why the shield cracked (it took almost two years to find out), and what NASA changed before four astronauts rode the next one home on Artemis II.
 
-0:00 Twenty-five thousand miles an hour
-0:32 The passenger
-1:21 Letting go
-2:20 Hitting the air
-3:51 The skip
-4:33 Eleven parachutes
-5:10 Splashdown
-5:50 The twist
-7:10 Proof, with people
+0:00 Coming home from the Moon
+0:39 The passenger
+1:35 Letting go
+2:34 Hitting the air
+4:29 The skip
+5:11 Eleven parachutes
+5:49 Splashdown
+6:37 The twist
+7:57 Proof, with people
 
 I'm Bumper, the crash-test dummy who narrates this channel. A dummy went to the Moon. Not me. I'm fine.
 
