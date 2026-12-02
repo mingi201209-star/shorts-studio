@@ -1,0 +1,57 @@
+{
+ "text": "The service module drifts away. It will burn up.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.053729,
+   "end": 0.151
+  },
+  {
+   "text": "service",
+   "start": 0.232,
+   "end": 0.627
+  },
+  {
+   "text": "module",
+   "start": 0.662,
+   "end": 1.068
+  },
+  {
+   "text": "drifts",
+   "start": 1.103,
+   "end": 1.382
+  },
+  {
+   "text": "away",
+   "start": 1.428,
+   "end": 1.8
+  },
+  {
+   "text": "It",
+   "start": 2.264,
+   "end": 2.438
+  },
+  {
+   "text": "will",
+   "start": 2.485,
+   "end": 2.659
+  },
+  {
+   "text": "burn",
+   "start": 2.728,
+   "end": 3.088
+  },
+  {
+   "text": "up",
+   "start": 3.17,
+   "end": 3.344
+  }
+ ],
+ "duration": 3.761633,
+ "audio_onset_s": 0.084,
+ "audio_sha256": "008ee10d0784804ed18e213027e7608e01a303e7b4ac3afb183ae0fdcc0480e2",
+ "available_seconds": 5.250000000000002,
+ "fits": true
+}

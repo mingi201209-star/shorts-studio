@@ -1,0 +1,52 @@
+{
+ "text": "Then three pilot chutes pull out the mains.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Then",
+   "start": 0.042479,
+   "end": 0.232
+  },
+  {
+   "text": "three",
+   "start": 0.313,
+   "end": 0.592
+  },
+  {
+   "text": "pilot",
+   "start": 0.639,
+   "end": 1.022
+  },
+  {
+   "text": "chutes",
+   "start": 1.045,
+   "end": 1.312
+  },
+  {
+   "text": "pull",
+   "start": 1.358,
+   "end": 1.509
+  },
+  {
+   "text": "out",
+   "start": 1.556,
+   "end": 1.672
+  },
+  {
+   "text": "the",
+   "start": 1.718,
+   "end": 1.788
+  },
+  {
+   "text": "mains",
+   "start": 1.823,
+   "end": 2.183
+  }
+ ],
+ "duration": 2.533878,
+ "audio_onset_s": 0.072,
+ "audio_sha256": "5c6357c3c10539f44d620f34e9c1c1f1d71015bbf42d59bec8f0bcd4b68cefe9",
+ "available_seconds": 4.829999999999998,
+ "fits": true
+}

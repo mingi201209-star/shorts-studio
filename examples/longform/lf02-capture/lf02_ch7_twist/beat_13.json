@@ -1,0 +1,107 @@
+{
+ "text": "The pressure cracked the char from the inside and popped pieces out, like a lid on a boiling pot.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.056875,
+   "end": 0.151
+  },
+  {
+   "text": "pressure",
+   "start": 0.221,
+   "end": 0.615
+  },
+  {
+   "text": "cracked",
+   "start": 0.673,
+   "end": 1.022
+  },
+  {
+   "text": "the",
+   "start": 1.045,
+   "end": 1.115
+  },
+  {
+   "text": "char",
+   "start": 1.149,
+   "end": 1.37
+  },
+  {
+   "text": "from",
+   "start": 1.428,
+   "end": 1.556
+  },
+  {
+   "text": "the",
+   "start": 1.591,
+   "end": 1.66
+  },
+  {
+   "text": "inside",
+   "start": 1.718,
+   "end": 2.206
+  },
+  {
+   "text": "and",
+   "start": 2.241,
+   "end": 2.31
+  },
+  {
+   "text": "popped",
+   "start": 2.392,
+   "end": 2.67
+  },
+  {
+   "text": "pieces",
+   "start": 2.728,
+   "end": 3.065
+  },
+  {
+   "text": "out",
+   "start": 3.123,
+   "end": 3.355
+  },
+  {
+   "text": "like",
+   "start": 3.541,
+   "end": 3.727
+  },
+  {
+   "text": "a",
+   "start": 3.762,
+   "end": 3.796
+  },
+  {
+   "text": "lid",
+   "start": 3.878,
+   "end": 4.063
+  },
+  {
+   "text": "on",
+   "start": 4.11,
+   "end": 4.18
+  },
+  {
+   "text": "a",
+   "start": 4.226,
+   "end": 4.249
+  },
+  {
+   "text": "boiling",
+   "start": 4.296,
+   "end": 4.644
+  },
+  {
+   "text": "pot",
+   "start": 4.702,
+   "end": 5.05
+  }
+ ],
+ "duration": 5.381224,
+ "audio_onset_s": 0.087,
+ "audio_sha256": "85d0f1551d4b06be0f5abeb43842a0ece36ab1f472d8b523ae590f25a1774ba2",
+ "available_seconds": 9.409999999999997,
+ "fits": true
+}

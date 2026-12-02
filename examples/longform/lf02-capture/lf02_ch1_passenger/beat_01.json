@@ -1,0 +1,62 @@
+{
+ "text": "December twenty twenty-two. Orion is coming home from the Moon.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "December",
+   "start": 0.042542,
+   "end": 0.511
+  },
+  {
+   "text": "twenty",
+   "start": 0.557,
+   "end": 0.882
+  },
+  {
+   "text": "twenty-two",
+   "start": 0.94,
+   "end": 1.649
+  },
+  {
+   "text": "Orion",
+   "start": 1.974,
+   "end": 2.728
+  },
+  {
+   "text": "is",
+   "start": 2.798,
+   "end": 2.891
+  },
+  {
+   "text": "coming",
+   "start": 2.961,
+   "end": 3.274
+  },
+  {
+   "text": "home",
+   "start": 3.332,
+   "end": 3.587
+  },
+  {
+   "text": "from",
+   "start": 3.646,
+   "end": 3.843
+  },
+  {
+   "text": "the",
+   "start": 3.901,
+   "end": 3.971
+  },
+  {
+   "text": "Moon",
+   "start": 4.04,
+   "end": 4.493
+  }
+ ],
+ "duration": 4.858776,
+ "audio_onset_s": 0.073,
+ "audio_sha256": "a94202880ee48766d98bba8fa2893ed200d6c7ced229281d579f35f675119008",
+ "available_seconds": 5.67,
+ "fits": true
+}

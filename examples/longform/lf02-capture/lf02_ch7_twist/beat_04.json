@@ -1,0 +1,82 @@
+{
+ "text": "More than a hundred spots where chunks of the charred layer had broken off.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "More",
+   "start": 0.19425,
+   "end": 0.488
+  },
+  {
+   "text": "than",
+   "start": 0.534,
+   "end": 0.673
+  },
+  {
+   "text": "a",
+   "start": 0.72,
+   "end": 0.743
+  },
+  {
+   "text": "hundred",
+   "start": 0.813,
+   "end": 1.103
+  },
+  {
+   "text": "spots",
+   "start": 1.149,
+   "end": 1.567
+  },
+  {
+   "text": "where",
+   "start": 1.753,
+   "end": 1.985
+  },
+  {
+   "text": "chunks",
+   "start": 2.032,
+   "end": 2.345
+  },
+  {
+   "text": "of",
+   "start": 2.392,
+   "end": 2.461
+  },
+  {
+   "text": "the",
+   "start": 2.519,
+   "end": 2.589
+  },
+  {
+   "text": "charred",
+   "start": 2.647,
+   "end": 2.972
+  },
+  {
+   "text": "layer",
+   "start": 3.019,
+   "end": 3.297
+  },
+  {
+   "text": "had",
+   "start": 3.355,
+   "end": 3.46
+  },
+  {
+   "text": "broken",
+   "start": 3.495,
+   "end": 3.82
+  },
+  {
+   "text": "off",
+   "start": 3.878,
+   "end": 4.098
+  }
+ ],
+ "duration": 4.257959,
+ "audio_onset_s": 0.224,
+ "audio_sha256": "965cd85aa1e2871daed9c0440fdee548887fab8e7fee4c27ce624baca4792973",
+ "available_seconds": 7.329999999999998,
+ "fits": true
+}

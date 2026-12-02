@@ -1,0 +1,87 @@
+{
+ "text": "Splashdown in the Pacific, west of Baja California, at less than twenty miles an hour.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Splashdown",
+   "start": 0.345375,
+   "end": 0.987
+  },
+  {
+   "text": "in",
+   "start": 1.033,
+   "end": 1.091
+  },
+  {
+   "text": "the",
+   "start": 1.126,
+   "end": 1.196
+  },
+  {
+   "text": "Pacific",
+   "start": 1.231,
+   "end": 1.66
+  },
+  {
+   "text": "west",
+   "start": 2.009,
+   "end": 2.334
+  },
+  {
+   "text": "of",
+   "start": 2.403,
+   "end": 2.485
+  },
+  {
+   "text": "Baja",
+   "start": 2.577,
+   "end": 3.019
+  },
+  {
+   "text": "California",
+   "start": 3.146,
+   "end": 3.866
+  },
+  {
+   "text": "at",
+   "start": 4.063,
+   "end": 4.249
+  },
+  {
+   "text": "less",
+   "start": 4.319,
+   "end": 4.551
+  },
+  {
+   "text": "than",
+   "start": 4.586,
+   "end": 4.76
+  },
+  {
+   "text": "twenty",
+   "start": 4.83,
+   "end": 5.12
+  },
+  {
+   "text": "miles",
+   "start": 5.178,
+   "end": 5.492
+  },
+  {
+   "text": "an",
+   "start": 5.526,
+   "end": 5.584
+  },
+  {
+   "text": "hour",
+   "start": 5.631,
+   "end": 5.933
+  }
+ ],
+ "duration": 6.086531,
+ "audio_onset_s": 0.375,
+ "audio_sha256": "1232d3642e27f37f04cc6539818c7e02e4d236b8a48a80c648b0bcfc735f7eec",
+ "available_seconds": 7.75,
+ "fits": true
+}

@@ -1,0 +1,102 @@
+{
+ "text": "It's too heavy to lift with a helicopter. So the ship flooded the back of its own hull,",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It's",
+   "start": 0.030562,
+   "end": 0.209
+  },
+  {
+   "text": "too",
+   "start": 0.255,
+   "end": 0.43
+  },
+  {
+   "text": "heavy",
+   "start": 0.511,
+   "end": 0.743
+  },
+  {
+   "text": "to",
+   "start": 0.789,
+   "end": 0.848
+  },
+  {
+   "text": "lift",
+   "start": 0.94,
+   "end": 1.138
+  },
+  {
+   "text": "with",
+   "start": 1.173,
+   "end": 1.3
+  },
+  {
+   "text": "a",
+   "start": 1.335,
+   "end": 1.37
+  },
+  {
+   "text": "helicopter",
+   "start": 1.416,
+   "end": 2.09
+  },
+  {
+   "text": "So",
+   "start": 2.403,
+   "end": 2.566
+  },
+  {
+   "text": "the",
+   "start": 2.612,
+   "end": 2.682
+  },
+  {
+   "text": "ship",
+   "start": 2.74,
+   "end": 2.949
+  },
+  {
+   "text": "flooded",
+   "start": 3.019,
+   "end": 3.355
+  },
+  {
+   "text": "the",
+   "start": 3.379,
+   "end": 3.448
+  },
+  {
+   "text": "back",
+   "start": 3.495,
+   "end": 3.704
+  },
+  {
+   "text": "of",
+   "start": 3.75,
+   "end": 3.796
+  },
+  {
+   "text": "its",
+   "start": 3.843,
+   "end": 3.959
+  },
+  {
+   "text": "own",
+   "start": 4.005,
+   "end": 4.18
+  },
+  {
+   "text": "hull",
+   "start": 4.226,
+   "end": 4.493
+  }
+ ],
+ "duration": 4.858776,
+ "audio_onset_s": 0.061,
+ "audio_sha256": "4d3161857881902235ff4429181cc76b37acfe5c44126c820d76ec735c147e34",
+ "available_seconds": 9.0,
+ "fits": true
+}

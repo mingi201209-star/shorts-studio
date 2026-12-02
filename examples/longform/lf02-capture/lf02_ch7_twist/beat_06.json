@@ -1,0 +1,57 @@
+{
+ "text": "It took almost two years to find out why.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It",
+   "start": 0.027771,
+   "end": 0.163
+  },
+  {
+   "text": "took",
+   "start": 0.197,
+   "end": 0.383
+  },
+  {
+   "text": "almost",
+   "start": 0.441,
+   "end": 0.743
+  },
+  {
+   "text": "two",
+   "start": 0.778,
+   "end": 0.964
+  },
+  {
+   "text": "years",
+   "start": 1.045,
+   "end": 1.347
+  },
+  {
+   "text": "to",
+   "start": 1.393,
+   "end": 1.463
+  },
+  {
+   "text": "find",
+   "start": 1.544,
+   "end": 1.811
+  },
+  {
+   "text": "out",
+   "start": 1.881,
+   "end": 2.02
+  },
+  {
+   "text": "why",
+   "start": 2.067,
+   "end": 2.438
+  }
+ ],
+ "duration": 2.742857,
+ "audio_onset_s": 0.058,
+ "audio_sha256": "7cdb76fbb98570dd51f49273c4987e06b29a6c7d54c7db2e94c2bff606f887a9",
+ "available_seconds": 5.25,
+ "fits": true
+}

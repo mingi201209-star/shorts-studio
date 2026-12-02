@@ -1,0 +1,72 @@
+{
+ "text": "Back on land, the engineers took a close look at the shield.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Back",
+   "start": 0.365271,
+   "end": 1.254
+  },
+  {
+   "text": "on",
+   "start": 1.335,
+   "end": 1.416
+  },
+  {
+   "text": "land",
+   "start": 1.486,
+   "end": 1.834
+  },
+  {
+   "text": "the",
+   "start": 2.02,
+   "end": 2.125
+  },
+  {
+   "text": "engineers",
+   "start": 2.194,
+   "end": 2.67
+  },
+  {
+   "text": "took",
+   "start": 2.717,
+   "end": 2.879
+  },
+  {
+   "text": "a",
+   "start": 2.926,
+   "end": 2.961
+  },
+  {
+   "text": "close",
+   "start": 3.007,
+   "end": 3.286
+  },
+  {
+   "text": "look",
+   "start": 3.32,
+   "end": 3.483
+  },
+  {
+   "text": "at",
+   "start": 3.518,
+   "end": 3.576
+  },
+  {
+   "text": "the",
+   "start": 3.599,
+   "end": 3.669
+  },
+  {
+   "text": "shield",
+   "start": 3.704,
+   "end": 4.098
+  }
+ ],
+ "duration": 4.414694,
+ "audio_onset_s": 0.395,
+ "audio_sha256": "fefed22e8390be379b996b06f717d40a12415a5060e3de32a384bbf2cd113a3f",
+ "available_seconds": 6.5,
+ "fits": true
+}

@@ -1,0 +1,107 @@
+{
+ "text": "It's moving at eleven kilometers a second. Fast enough to cross the whole United States in about seven minutes.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It's",
+   "start": 0.766875,
+   "end": 0.964
+  },
+  {
+   "text": "moving",
+   "start": 1.045,
+   "end": 1.382
+  },
+  {
+   "text": "at",
+   "start": 1.44,
+   "end": 1.521
+  },
+  {
+   "text": "eleven",
+   "start": 1.579,
+   "end": 2.009
+  },
+  {
+   "text": "kilometers",
+   "start": 2.067,
+   "end": 2.682
+  },
+  {
+   "text": "a",
+   "start": 2.74,
+   "end": 2.775
+  },
+  {
+   "text": "second",
+   "start": 2.856,
+   "end": 3.239
+  },
+  {
+   "text": "Fast",
+   "start": 4.029,
+   "end": 4.354
+  },
+  {
+   "text": "enough",
+   "start": 4.412,
+   "end": 4.632
+  },
+  {
+   "text": "to",
+   "start": 4.667,
+   "end": 4.714
+  },
+  {
+   "text": "cross",
+   "start": 4.772,
+   "end": 5.027
+  },
+  {
+   "text": "the",
+   "start": 5.062,
+   "end": 5.132
+  },
+  {
+   "text": "whole",
+   "start": 5.178,
+   "end": 5.41
+  },
+  {
+   "text": "United",
+   "start": 5.468,
+   "end": 5.817
+  },
+  {
+   "text": "States",
+   "start": 5.863,
+   "end": 6.188
+  },
+  {
+   "text": "in",
+   "start": 6.223,
+   "end": 6.293
+  },
+  {
+   "text": "about",
+   "start": 6.339,
+   "end": 6.606
+  },
+  {
+   "text": "seven",
+   "start": 6.664,
+   "end": 6.978
+  },
+  {
+   "text": "minutes",
+   "start": 7.036,
+   "end": 7.419
+  }
+ ],
+ "duration": 7.549388,
+ "audio_onset_s": 0.797,
+ "audio_sha256": "de4ebaaa03d8308be4a43433737a6054d66c9ee74672ab244ef7a7eb03e7a7ff",
+ "available_seconds": 9.409999999999997,
+ "fits": true
+}

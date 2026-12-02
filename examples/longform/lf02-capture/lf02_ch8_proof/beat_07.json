@@ -1,0 +1,112 @@
+{
+ "text": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.048167,
+   "end": 0.128
+  },
+  {
+   "text": "for",
+   "start": 0.174,
+   "end": 0.337
+  },
+  {
+   "text": "Artemis",
+   "start": 0.406,
+   "end": 0.778
+  },
+  {
+   "text": "Three",
+   "start": 0.824,
+   "end": 1.358
+  },
+  {
+   "text": "the",
+   "start": 1.498,
+   "end": 1.602
+  },
+  {
+   "text": "shield",
+   "start": 1.649,
+   "end": 1.916
+  },
+  {
+   "text": "itself",
+   "start": 1.974,
+   "end": 2.334
+  },
+  {
+   "text": "is",
+   "start": 2.392,
+   "end": 2.473
+  },
+  {
+   "text": "changing",
+   "start": 2.531,
+   "end": 3.042
+  },
+  {
+   "text": "Avcoat",
+   "start": 3.704,
+   "end": 4.319
+  },
+  {
+   "text": "made",
+   "start": 4.389,
+   "end": 4.609
+  },
+  {
+   "text": "to",
+   "start": 4.644,
+   "end": 4.702
+  },
+  {
+   "text": "breathe",
+   "start": 4.772,
+   "end": 5.341
+  },
+  {
+   "text": "so",
+   "start": 5.654,
+   "end": 5.875
+  },
+  {
+   "text": "the",
+   "start": 5.933,
+   "end": 6.002
+  },
+  {
+   "text": "gas",
+   "start": 6.072,
+   "end": 6.374
+  },
+  {
+   "text": "can",
+   "start": 6.42,
+   "end": 6.536
+  },
+  {
+   "text": "always",
+   "start": 6.583,
+   "end": 6.827
+  },
+  {
+   "text": "get",
+   "start": 6.861,
+   "end": 6.989
+  },
+  {
+   "text": "out",
+   "start": 7.047,
+   "end": 7.326
+  }
+ ],
+ "duration": 7.47102,
+ "audio_onset_s": 0.078,
+ "audio_sha256": "e9a971792b953c971aef0ce507f7e41490029d99a08db6ce8445c8235ce1acda",
+ "available_seconds": 9.829999999999998,
+ "fits": true
+}

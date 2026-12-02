@@ -1,0 +1,107 @@
+{
+ "text": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It",
+   "start": 0.349938,
+   "end": 0.488
+  },
+  {
+   "text": "measured",
+   "start": 0.557,
+   "end": 0.906
+  },
+  {
+   "text": "every",
+   "start": 0.952,
+   "end": 1.149
+  },
+  {
+   "text": "shake",
+   "start": 1.207,
+   "end": 1.486
+  },
+  {
+   "text": "and",
+   "start": 1.521,
+   "end": 1.602
+  },
+  {
+   "text": "every",
+   "start": 1.66,
+   "end": 1.869
+  },
+  {
+   "text": "bit",
+   "start": 1.927,
+   "end": 2.067
+  },
+  {
+   "text": "of",
+   "start": 2.113,
+   "end": 2.159
+  },
+  {
+   "text": "radiation",
+   "start": 2.194,
+   "end": 2.821
+  },
+  {
+   "text": "so",
+   "start": 3.204,
+   "end": 3.355
+  },
+  {
+   "text": "the",
+   "start": 3.413,
+   "end": 3.483
+  },
+  {
+   "text": "next",
+   "start": 3.541,
+   "end": 3.762
+  },
+  {
+   "text": "crew",
+   "start": 3.808,
+   "end": 4.017
+  },
+  {
+   "text": "would",
+   "start": 4.052,
+   "end": 4.203
+  },
+  {
+   "text": "know",
+   "start": 4.238,
+   "end": 4.389
+  },
+  {
+   "text": "exactly",
+   "start": 4.458,
+   "end": 5.178
+  },
+  {
+   "text": "what",
+   "start": 5.248,
+   "end": 5.457
+  },
+  {
+   "text": "they'd",
+   "start": 5.492,
+   "end": 5.724
+  },
+  {
+   "text": "feel",
+   "start": 5.77,
+   "end": 6.13
+  }
+ ],
+ "duration": 6.452245,
+ "audio_onset_s": 0.38,
+ "audio_sha256": "9072b8b71ffffc2079efae2f45184cae2ea18a95e833dd2abec4680479cc9ecb",
+ "available_seconds": 9.420000000000002,
+ "fits": true
+}

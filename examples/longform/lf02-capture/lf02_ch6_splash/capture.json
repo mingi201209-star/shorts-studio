@@ -1,0 +1,519 @@
+{
+  "variant": "lf02_ch6_splash",
+  "beats": [
+    {
+      "text": "Twelve forty in the afternoon, Eastern time.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Twelve",
+          "start": 0.067146,
+          "end": 0.383
+        },
+        {
+          "text": "forty",
+          "start": 0.43,
+          "end": 0.72
+        },
+        {
+          "text": "in",
+          "start": 0.778,
+          "end": 0.836
+        },
+        {
+          "text": "the",
+          "start": 0.871,
+          "end": 0.952
+        },
+        {
+          "text": "afternoon",
+          "start": 1.022,
+          "end": 1.591
+        },
+        {
+          "text": "Eastern",
+          "start": 1.672,
+          "end": 2.043
+        },
+        {
+          "text": "time",
+          "start": 2.09,
+          "end": 2.45
+        }
+      ],
+      "duration": 2.76898,
+      "audio_onset_s": 0.097,
+      "audio_sha256": "24047fc8d4c92b176f433583a0420e988d87214853f3ec7ec99494f8e7b10fea",
+      "available_seconds": 4.42,
+      "fits": true
+    },
+    {
+      "text": "Splashdown in the Pacific, west of Baja California, at less than twenty miles an hour.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Splashdown",
+          "start": 0.345375,
+          "end": 0.987
+        },
+        {
+          "text": "in",
+          "start": 1.033,
+          "end": 1.091
+        },
+        {
+          "text": "the",
+          "start": 1.126,
+          "end": 1.196
+        },
+        {
+          "text": "Pacific",
+          "start": 1.231,
+          "end": 1.66
+        },
+        {
+          "text": "west",
+          "start": 2.009,
+          "end": 2.334
+        },
+        {
+          "text": "of",
+          "start": 2.403,
+          "end": 2.485
+        },
+        {
+          "text": "Baja",
+          "start": 2.577,
+          "end": 3.019
+        },
+        {
+          "text": "California",
+          "start": 3.146,
+          "end": 3.866
+        },
+        {
+          "text": "at",
+          "start": 4.063,
+          "end": 4.249
+        },
+        {
+          "text": "less",
+          "start": 4.319,
+          "end": 4.551
+        },
+        {
+          "text": "than",
+          "start": 4.586,
+          "end": 4.76
+        },
+        {
+          "text": "twenty",
+          "start": 4.83,
+          "end": 5.12
+        },
+        {
+          "text": "miles",
+          "start": 5.178,
+          "end": 5.492
+        },
+        {
+          "text": "an",
+          "start": 5.526,
+          "end": 5.584
+        },
+        {
+          "text": "hour",
+          "start": 5.631,
+          "end": 5.933
+        }
+      ],
+      "duration": 6.086531,
+      "audio_onset_s": 0.375,
+      "audio_sha256": "1232d3642e27f37f04cc6539818c7e02e4d236b8a48a80c648b0bcfc735f7eec",
+      "available_seconds": 7.75,
+      "fits": true
+    },
+    {
+      "text": "From twenty-five thousand miles an hour to a gentle splash, in about twenty minutes.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "From",
+          "start": 0.064833,
+          "end": 0.197
+        },
+        {
+          "text": "twenty-five",
+          "start": 0.244,
+          "end": 0.766
+        },
+        {
+          "text": "thousand",
+          "start": 0.801,
+          "end": 1.126
+        },
+        {
+          "text": "miles",
+          "start": 1.161,
+          "end": 1.428
+        },
+        {
+          "text": "an",
+          "start": 1.463,
+          "end": 1.521
+        },
+        {
+          "text": "hour",
+          "start": 1.556,
+          "end": 1.765
+        },
+        {
+          "text": "to",
+          "start": 1.834,
+          "end": 1.916
+        },
+        {
+          "text": "a",
+          "start": 1.997,
+          "end": 2.032
+        },
+        {
+          "text": "gentle",
+          "start": 2.113,
+          "end": 2.415
+        },
+        {
+          "text": "splash",
+          "start": 2.438,
+          "end": 2.914
+        },
+        {
+          "text": "in",
+          "start": 3.181,
+          "end": 3.309
+        },
+        {
+          "text": "about",
+          "start": 3.367,
+          "end": 3.646
+        },
+        {
+          "text": "twenty",
+          "start": 3.692,
+          "end": 3.994
+        },
+        {
+          "text": "minutes",
+          "start": 4.052,
+          "end": 4.423
+        }
+      ],
+      "duration": 4.780408,
+      "audio_onset_s": 0.095,
+      "audio_sha256": "248c108ab21dd935fb46065342a144044aa83944389b24e9bcfe8c3451df34ee",
+      "available_seconds": 7.33,
+      "fits": true
+    },
+    {
+      "text": "A perfect landing.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.02,
+          "end": 0.07
+        },
+        {
+          "text": "perfect",
+          "start": 0.128,
+          "end": 0.441
+        },
+        {
+          "text": "landing",
+          "start": 0.476,
+          "end": 0.848
+        }
+      ],
+      "duration": 1.149388,
+      "audio_onset_s": 0.166,
+      "audio_sha256": "5eb0ac4748dae34914649afb64d806efb7e66d20999a27dc1c92c647bcdc51b3",
+      "available_seconds": 2.75,
+      "fits": true
+    },
+    {
+      "text": "Navy divers raced out in small boats, checked the capsule for hazards, and tied on lines.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Navy",
+          "start": 0.149104,
+          "end": 0.441
+        },
+        {
+          "text": "divers",
+          "start": 0.499,
+          "end": 0.848
+        },
+        {
+          "text": "raced",
+          "start": 0.929,
+          "end": 1.207
+        },
+        {
+          "text": "out",
+          "start": 1.265,
+          "end": 1.405
+        },
+        {
+          "text": "in",
+          "start": 1.44,
+          "end": 1.509
+        },
+        {
+          "text": "small",
+          "start": 1.556,
+          "end": 1.823
+        },
+        {
+          "text": "boats",
+          "start": 1.869,
+          "end": 2.229
+        },
+        {
+          "text": "checked",
+          "start": 2.601,
+          "end": 2.902
+        },
+        {
+          "text": "the",
+          "start": 2.926,
+          "end": 2.995
+        },
+        {
+          "text": "capsule",
+          "start": 3.042,
+          "end": 3.471
+        },
+        {
+          "text": "for",
+          "start": 3.506,
+          "end": 3.611
+        },
+        {
+          "text": "hazards",
+          "start": 3.669,
+          "end": 4.122
+        },
+        {
+          "text": "and",
+          "start": 4.412,
+          "end": 4.574
+        },
+        {
+          "text": "tied",
+          "start": 4.632,
+          "end": 4.957
+        },
+        {
+          "text": "on",
+          "start": 5.016,
+          "end": 5.097
+        },
+        {
+          "text": "lines",
+          "start": 5.166,
+          "end": 5.631
+        }
+      ],
+      "duration": 5.982041,
+      "audio_onset_s": 0.179,
+      "audio_sha256": "5226448af73bb765f36475648148a5cf3883536f95f27e61d9e0902b5f8ea6fc",
+      "available_seconds": 8.170000000000002,
+      "fits": true
+    },
+    {
+      "text": "It's too heavy to lift with a helicopter. So the ship flooded the back of its own hull,",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.030562,
+          "end": 0.209
+        },
+        {
+          "text": "too",
+          "start": 0.255,
+          "end": 0.43
+        },
+        {
+          "text": "heavy",
+          "start": 0.511,
+          "end": 0.743
+        },
+        {
+          "text": "to",
+          "start": 0.789,
+          "end": 0.848
+        },
+        {
+          "text": "lift",
+          "start": 0.94,
+          "end": 1.138
+        },
+        {
+          "text": "with",
+          "start": 1.173,
+          "end": 1.3
+        },
+        {
+          "text": "a",
+          "start": 1.335,
+          "end": 1.37
+        },
+        {
+          "text": "helicopter",
+          "start": 1.416,
+          "end": 2.09
+        },
+        {
+          "text": "So",
+          "start": 2.403,
+          "end": 2.566
+        },
+        {
+          "text": "the",
+          "start": 2.612,
+          "end": 2.682
+        },
+        {
+          "text": "ship",
+          "start": 2.74,
+          "end": 2.949
+        },
+        {
+          "text": "flooded",
+          "start": 3.019,
+          "end": 3.355
+        },
+        {
+          "text": "the",
+          "start": 3.379,
+          "end": 3.448
+        },
+        {
+          "text": "back",
+          "start": 3.495,
+          "end": 3.704
+        },
+        {
+          "text": "of",
+          "start": 3.75,
+          "end": 3.796
+        },
+        {
+          "text": "its",
+          "start": 3.843,
+          "end": 3.959
+        },
+        {
+          "text": "own",
+          "start": 4.005,
+          "end": 4.18
+        },
+        {
+          "text": "hull",
+          "start": 4.226,
+          "end": 4.493
+        }
+      ],
+      "duration": 4.858776,
+      "audio_onset_s": 0.061,
+      "audio_sha256": "4d3161857881902235ff4429181cc76b37acfe5c44126c820d76ec735c147e34",
+      "available_seconds": 9.0,
+      "fits": true
+    },
+    {
+      "text": "and winched the capsule inside, into a cradle. That took about five hours.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "and",
+          "start": 0.0,
+          "end": 0.151
+        },
+        {
+          "text": "winched",
+          "start": 0.279,
+          "end": 0.673
+        },
+        {
+          "text": "the",
+          "start": 0.72,
+          "end": 0.813
+        },
+        {
+          "text": "capsule",
+          "start": 0.882,
+          "end": 1.37
+        },
+        {
+          "text": "inside",
+          "start": 1.416,
+          "end": 2.159
+        },
+        {
+          "text": "into",
+          "start": 2.426,
+          "end": 2.717
+        },
+        {
+          "text": "a",
+          "start": 2.798,
+          "end": 2.833
+        },
+        {
+          "text": "cradle",
+          "start": 2.891,
+          "end": 3.379
+        },
+        {
+          "text": "That",
+          "start": 3.889,
+          "end": 4.156
+        },
+        {
+          "text": "took",
+          "start": 4.203,
+          "end": 4.389
+        },
+        {
+          "text": "about",
+          "start": 4.447,
+          "end": 4.69
+        },
+        {
+          "text": "five",
+          "start": 4.76,
+          "end": 5.108
+        },
+        {
+          "text": "hours",
+          "start": 5.143,
+          "end": 5.561
+        }
+      ],
+      "duration": 5.668571,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "72576e81f6d8d26e5968a05c15c5ac2d4f0a11fb1bea5d87eaee8c50eb32fef2",
+      "available_seconds": 6.909999999999997,
+      "fits": true
+    }
+  ]
+}

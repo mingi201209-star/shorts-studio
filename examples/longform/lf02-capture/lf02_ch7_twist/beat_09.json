@@ -1,0 +1,82 @@
+{
+ "text": "More than a hundred tests later, they made it happen again. The same cracks.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "More",
+   "start": 0.374521,
+   "end": 0.557
+  },
+  {
+   "text": "than",
+   "start": 0.592,
+   "end": 0.72
+  },
+  {
+   "text": "a",
+   "start": 0.755,
+   "end": 0.778
+  },
+  {
+   "text": "hundred",
+   "start": 0.848,
+   "end": 1.091
+  },
+  {
+   "text": "tests",
+   "start": 1.126,
+   "end": 1.37
+  },
+  {
+   "text": "later",
+   "start": 1.428,
+   "end": 1.753
+  },
+  {
+   "text": "they",
+   "start": 2.101,
+   "end": 2.252
+  },
+  {
+   "text": "made",
+   "start": 2.299,
+   "end": 2.473
+  },
+  {
+   "text": "it",
+   "start": 2.508,
+   "end": 2.577
+  },
+  {
+   "text": "happen",
+   "start": 2.612,
+   "end": 2.879
+  },
+  {
+   "text": "again",
+   "start": 2.937,
+   "end": 3.402
+  },
+  {
+   "text": "The",
+   "start": 3.866,
+   "end": 3.982
+  },
+  {
+   "text": "same",
+   "start": 4.04,
+   "end": 4.342
+  },
+  {
+   "text": "cracks",
+   "start": 4.4,
+   "end": 4.934
+  }
+ ],
+ "duration": 5.041633,
+ "audio_onset_s": 0.405,
+ "audio_sha256": "9c7088c21a356397ee6d189d067abc0edd390b1f8f000a0782ee3a981fb1a61d",
+ "available_seconds": 7.340000000000003,
+ "fits": true
+}

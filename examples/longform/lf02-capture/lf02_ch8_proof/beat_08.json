@@ -1,0 +1,72 @@
+{
+ "text": "And with a shield that can breathe, the skip can come back.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.040292,
+   "end": 0.128
+  },
+  {
+   "text": "with",
+   "start": 0.163,
+   "end": 0.29
+  },
+  {
+   "text": "a",
+   "start": 0.325,
+   "end": 0.348
+  },
+  {
+   "text": "shield",
+   "start": 0.406,
+   "end": 0.685
+  },
+  {
+   "text": "that",
+   "start": 0.72,
+   "end": 0.824
+  },
+  {
+   "text": "can",
+   "start": 0.859,
+   "end": 0.975
+  },
+  {
+   "text": "breathe",
+   "start": 1.022,
+   "end": 1.347
+  },
+  {
+   "text": "the",
+   "start": 1.393,
+   "end": 1.498
+  },
+  {
+   "text": "skip",
+   "start": 1.556,
+   "end": 1.858
+  },
+  {
+   "text": "can",
+   "start": 1.916,
+   "end": 2.032
+  },
+  {
+   "text": "come",
+   "start": 2.09,
+   "end": 2.276
+  },
+  {
+   "text": "back",
+   "start": 2.31,
+   "end": 2.624
+  }
+ ],
+ "duration": 3.004082,
+ "audio_onset_s": 0.07,
+ "audio_sha256": "c4daa99222e724606b225bc4656834ab5a22d9eb1bc30721195fad9742854243",
+ "available_seconds": 6.5,
+ "fits": true
+}

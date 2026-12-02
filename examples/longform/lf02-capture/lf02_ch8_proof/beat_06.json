@@ -1,0 +1,67 @@
+{
+ "text": "About ten times less damage. And all four came home safe.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "About",
+   "start": 0.093792,
+   "end": 0.302
+  },
+  {
+   "text": "ten",
+   "start": 0.36,
+   "end": 0.592
+  },
+  {
+   "text": "times",
+   "start": 0.65,
+   "end": 0.906
+  },
+  {
+   "text": "less",
+   "start": 0.952,
+   "end": 1.126
+  },
+  {
+   "text": "damage",
+   "start": 1.173,
+   "end": 1.625
+  },
+  {
+   "text": "And",
+   "start": 1.776,
+   "end": 1.916
+  },
+  {
+   "text": "all",
+   "start": 1.962,
+   "end": 2.125
+  },
+  {
+   "text": "four",
+   "start": 2.194,
+   "end": 2.426
+  },
+  {
+   "text": "came",
+   "start": 2.485,
+   "end": 2.682
+  },
+  {
+   "text": "home",
+   "start": 2.717,
+   "end": 2.891
+  },
+  {
+   "text": "safe",
+   "start": 2.937,
+   "end": 3.309
+  }
+ ],
+ "duration": 3.604898,
+ "audio_onset_s": 0.124,
+ "audio_sha256": "8656dea6577151542e4241b67b337f5ec1ae5c9702fd6248450862112dfa4dde",
+ "available_seconds": 6.079999999999998,
+ "fits": true
+}

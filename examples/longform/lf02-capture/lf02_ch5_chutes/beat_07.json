@@ -1,0 +1,92 @@
+{
+ "text": "I asked for one parachute. They said I don't need one, because I'm a dummy. Fair.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "I",
+   "start": 0.324229,
+   "end": 0.383
+  },
+  {
+   "text": "asked",
+   "start": 0.511,
+   "end": 0.743
+  },
+  {
+   "text": "for",
+   "start": 0.778,
+   "end": 0.894
+  },
+  {
+   "text": "one",
+   "start": 0.987,
+   "end": 1.184
+  },
+  {
+   "text": "parachute",
+   "start": 1.231,
+   "end": 1.927
+  },
+  {
+   "text": "They",
+   "start": 2.148,
+   "end": 2.299
+  },
+  {
+   "text": "said",
+   "start": 2.357,
+   "end": 2.519
+  },
+  {
+   "text": "I",
+   "start": 2.554,
+   "end": 2.577
+  },
+  {
+   "text": "don't",
+   "start": 2.624,
+   "end": 2.786
+  },
+  {
+   "text": "need",
+   "start": 2.81,
+   "end": 2.984
+  },
+  {
+   "text": "one",
+   "start": 3.042,
+   "end": 3.193
+  },
+  {
+   "text": "because",
+   "start": 3.239,
+   "end": 3.564
+  },
+  {
+   "text": "I'm",
+   "start": 3.599,
+   "end": 3.715
+  },
+  {
+   "text": "a",
+   "start": 3.75,
+   "end": 3.773
+  },
+  {
+   "text": "dummy",
+   "start": 3.82,
+   "end": 4.168
+  },
+  {
+   "text": "Fair",
+   "start": 5.422,
+   "end": 5.979
+  }
+ ],
+ "duration": 6.347755,
+ "audio_onset_s": 0.354,
+ "audio_sha256": "3c7c8e6304a6047617428c1c5c10c816fcee1d3bcd1a1261a54e291ad5e746c7",
+ "available_seconds": 8.170000000000002,
+ "fits": true
+}

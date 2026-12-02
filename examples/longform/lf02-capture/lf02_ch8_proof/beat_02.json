@@ -1,0 +1,82 @@
+{
+ "text": "Four astronauts, coming home from around the Moon, behind the same kind of shield.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Four",
+   "start": 1.452583,
+   "end": 1.73
+  },
+  {
+   "text": "astronauts",
+   "start": 1.811,
+   "end": 2.554
+  },
+  {
+   "text": "coming",
+   "start": 3.007,
+   "end": 3.286
+  },
+  {
+   "text": "home",
+   "start": 3.344,
+   "end": 3.529
+  },
+  {
+   "text": "from",
+   "start": 3.564,
+   "end": 3.704
+  },
+  {
+   "text": "around",
+   "start": 3.75,
+   "end": 4.04
+  },
+  {
+   "text": "the",
+   "start": 4.075,
+   "end": 4.145
+  },
+  {
+   "text": "Moon",
+   "start": 4.18,
+   "end": 4.505
+  },
+  {
+   "text": "behind",
+   "start": 4.772,
+   "end": 5.108
+  },
+  {
+   "text": "the",
+   "start": 5.155,
+   "end": 5.224
+  },
+  {
+   "text": "same",
+   "start": 5.283,
+   "end": 5.584
+  },
+  {
+   "text": "kind",
+   "start": 5.642,
+   "end": 5.886
+  },
+  {
+   "text": "of",
+   "start": 5.933,
+   "end": 5.991
+  },
+  {
+   "text": "shield",
+   "start": 6.037,
+   "end": 6.525
+  }
+ ],
+ "duration": 6.635102,
+ "audio_onset_s": 1.483,
+ "audio_sha256": "e075b7a8ca2b48e3602a0b60df2506c906878f05f665d3634b02cbfa795620ec",
+ "available_seconds": 7.34,
+ "fits": true
+}

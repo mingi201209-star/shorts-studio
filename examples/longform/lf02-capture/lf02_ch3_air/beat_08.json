@@ -1,0 +1,87 @@
+{
+ "text": "It piles up into a shock wave, about a foot in front of the shield.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It",
+   "start": 0.0,
+   "end": 0.174
+  },
+  {
+   "text": "piles",
+   "start": 0.244,
+   "end": 0.65
+  },
+  {
+   "text": "up",
+   "start": 0.708,
+   "end": 0.824
+  },
+  {
+   "text": "into",
+   "start": 0.894,
+   "end": 1.115
+  },
+  {
+   "text": "a",
+   "start": 1.184,
+   "end": 1.207
+  },
+  {
+   "text": "shock",
+   "start": 1.265,
+   "end": 1.544
+  },
+  {
+   "text": "wave",
+   "start": 1.614,
+   "end": 2.02
+  },
+  {
+   "text": "about",
+   "start": 2.183,
+   "end": 2.45
+  },
+  {
+   "text": "a",
+   "start": 2.485,
+   "end": 2.508
+  },
+  {
+   "text": "foot",
+   "start": 2.577,
+   "end": 2.775
+  },
+  {
+   "text": "in",
+   "start": 2.821,
+   "end": 2.879
+  },
+  {
+   "text": "front",
+   "start": 2.926,
+   "end": 3.1
+  },
+  {
+   "text": "of",
+   "start": 3.135,
+   "end": 3.181
+  },
+  {
+   "text": "the",
+   "start": 3.216,
+   "end": 3.286
+  },
+  {
+   "text": "shield",
+   "start": 3.332,
+   "end": 3.796
+  }
+ ],
+ "duration": 4.075102,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "2a2c92cbae16881b0b4e2004dbab048a8820b9e0a6bb716a45a2b0e2a0c514c2",
+ "available_seconds": 7.75,
+ "fits": true
+}

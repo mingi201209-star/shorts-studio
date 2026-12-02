@@ -1,0 +1,62 @@
+{
+ "text": "Was it the material? The shape? The path it flew?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Was",
+   "start": 0.029729,
+   "end": 0.174
+  },
+  {
+   "text": "it",
+   "start": 0.232,
+   "end": 0.302
+  },
+  {
+   "text": "the",
+   "start": 0.337,
+   "end": 0.406
+  },
+  {
+   "text": "material",
+   "start": 0.441,
+   "end": 0.975
+  },
+  {
+   "text": "The",
+   "start": 1.405,
+   "end": 1.533
+  },
+  {
+   "text": "shape",
+   "start": 1.591,
+   "end": 2.078
+  },
+  {
+   "text": "The",
+   "start": 2.45,
+   "end": 2.566
+  },
+  {
+   "text": "path",
+   "start": 2.624,
+   "end": 2.972
+  },
+  {
+   "text": "it",
+   "start": 3.03,
+   "end": 3.1
+  },
+  {
+   "text": "flew",
+   "start": 3.146,
+   "end": 3.448
+  }
+ ],
+ "duration": 3.761633,
+ "audio_onset_s": 0.06,
+ "audio_sha256": "9c3b01c1e07a298201147c4dc8d0a643fd036463dc1aa665052b80e226082b4d",
+ "available_seconds": 5.670000000000002,
+ "fits": true
+}

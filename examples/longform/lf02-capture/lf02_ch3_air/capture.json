@@ -1,0 +1,1285 @@
+{
+  "variant": "lf02_ch3_air",
+  "beats": [
+    {
+      "text": "At four hundred thousand feet, the air is so thin you would still call it space.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "At",
+          "start": 0.029875,
+          "end": 0.151
+        },
+        {
+          "text": "four",
+          "start": 0.221,
+          "end": 0.453
+        },
+        {
+          "text": "hundred",
+          "start": 0.499,
+          "end": 0.731
+        },
+        {
+          "text": "thousand",
+          "start": 0.766,
+          "end": 1.091
+        },
+        {
+          "text": "feet",
+          "start": 1.149,
+          "end": 1.393
+        },
+        {
+          "text": "the",
+          "start": 1.579,
+          "end": 1.695
+        },
+        {
+          "text": "air",
+          "start": 1.765,
+          "end": 1.95
+        },
+        {
+          "text": "is",
+          "start": 1.997,
+          "end": 2.078
+        },
+        {
+          "text": "so",
+          "start": 2.125,
+          "end": 2.252
+        },
+        {
+          "text": "thin",
+          "start": 2.334,
+          "end": 2.694
+        },
+        {
+          "text": "you",
+          "start": 2.879,
+          "end": 2.972
+        },
+        {
+          "text": "would",
+          "start": 3.019,
+          "end": 3.181
+        },
+        {
+          "text": "still",
+          "start": 3.228,
+          "end": 3.483
+        },
+        {
+          "text": "call",
+          "start": 3.553,
+          "end": 3.738
+        },
+        {
+          "text": "it",
+          "start": 3.796,
+          "end": 3.866
+        },
+        {
+          "text": "space",
+          "start": 3.913,
+          "end": 4.447
+        }
+      ],
+      "duration": 4.675918,
+      "audio_onset_s": 0.06,
+      "audio_sha256": "af57a7b2c0aa71bb1605258f9f59f09afb58a12d7018d0cca5c8298552b3b9b5",
+      "available_seconds": 8.17,
+      "fits": true
+    },
+    {
+      "text": "But at this speed, even that is enough.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.044208,
+          "end": 0.163
+        },
+        {
+          "text": "at",
+          "start": 0.209,
+          "end": 0.29
+        },
+        {
+          "text": "this",
+          "start": 0.325,
+          "end": 0.476
+        },
+        {
+          "text": "speed",
+          "start": 0.511,
+          "end": 0.975
+        },
+        {
+          "text": "even",
+          "start": 1.405,
+          "end": 1.672
+        },
+        {
+          "text": "that",
+          "start": 1.718,
+          "end": 1.962
+        },
+        {
+          "text": "is",
+          "start": 2.02,
+          "end": 2.101
+        },
+        {
+          "text": "enough",
+          "start": 2.171,
+          "end": 2.461
+        }
+      ],
+      "duration": 2.821224,
+      "audio_onset_s": 0.074,
+      "audio_sha256": "e3de0759c8fccc1ade07da40deaebae1111ab221b75adb111e310f4052544ef1",
+      "available_seconds": 4.83,
+      "fits": true
+    },
+    {
+      "text": "Look at the shape. A rocket going up is pointy. A capsule coming home is blunt, on purpose.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Look",
+          "start": 0.383854,
+          "end": 0.534
+        },
+        {
+          "text": "at",
+          "start": 0.592,
+          "end": 0.65
+        },
+        {
+          "text": "the",
+          "start": 0.685,
+          "end": 0.766
+        },
+        {
+          "text": "shape",
+          "start": 0.824,
+          "end": 1.312
+        },
+        {
+          "text": "A",
+          "start": 1.707,
+          "end": 1.8
+        },
+        {
+          "text": "rocket",
+          "start": 1.892,
+          "end": 2.206
+        },
+        {
+          "text": "going",
+          "start": 2.241,
+          "end": 2.485
+        },
+        {
+          "text": "up",
+          "start": 2.531,
+          "end": 2.647
+        },
+        {
+          "text": "is",
+          "start": 2.705,
+          "end": 2.786
+        },
+        {
+          "text": "pointy",
+          "start": 2.868,
+          "end": 3.297
+        },
+        {
+          "text": "A",
+          "start": 3.646,
+          "end": 3.715
+        },
+        {
+          "text": "capsule",
+          "start": 3.796,
+          "end": 4.238
+        },
+        {
+          "text": "coming",
+          "start": 4.284,
+          "end": 4.551
+        },
+        {
+          "text": "home",
+          "start": 4.598,
+          "end": 4.783
+        },
+        {
+          "text": "is",
+          "start": 4.818,
+          "end": 4.899
+        },
+        {
+          "text": "blunt",
+          "start": 4.969,
+          "end": 5.294
+        },
+        {
+          "text": "on",
+          "start": 5.677,
+          "end": 5.979
+        },
+        {
+          "text": "purpose",
+          "start": 6.06,
+          "end": 6.664
+        }
+      ],
+      "duration": 6.922449,
+      "audio_onset_s": 0.414,
+      "audio_sha256": "ac66f41a8d27b5c8a20f4099d958e8091fb400e0efa860c1afbd8ca457fc0680",
+      "available_seconds": 9.0,
+      "fits": true
+    },
+    {
+      "text": "Engineers worked this out in the nineteen fifties: a blunt face pushes the shock wave out ahead of it,",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Engineers",
+          "start": 0.0,
+          "end": 0.592
+        },
+        {
+          "text": "worked",
+          "start": 0.65,
+          "end": 0.906
+        },
+        {
+          "text": "this",
+          "start": 0.929,
+          "end": 1.045
+        },
+        {
+          "text": "out",
+          "start": 1.103,
+          "end": 1.242
+        },
+        {
+          "text": "in",
+          "start": 1.289,
+          "end": 1.347
+        },
+        {
+          "text": "the",
+          "start": 1.382,
+          "end": 1.451
+        },
+        {
+          "text": "nineteen",
+          "start": 1.486,
+          "end": 1.858
+        },
+        {
+          "text": "fifties",
+          "start": 1.916,
+          "end": 2.345
+        },
+        {
+          "text": "a",
+          "start": 2.868,
+          "end": 2.926
+        },
+        {
+          "text": "blunt",
+          "start": 3.007,
+          "end": 3.309
+        },
+        {
+          "text": "face",
+          "start": 3.379,
+          "end": 3.808
+        },
+        {
+          "text": "pushes",
+          "start": 3.901,
+          "end": 4.319
+        },
+        {
+          "text": "the",
+          "start": 4.365,
+          "end": 4.447
+        },
+        {
+          "text": "shock",
+          "start": 4.493,
+          "end": 4.737
+        },
+        {
+          "text": "wave",
+          "start": 4.807,
+          "end": 5.05
+        },
+        {
+          "text": "out",
+          "start": 5.085,
+          "end": 5.213
+        },
+        {
+          "text": "ahead",
+          "start": 5.248,
+          "end": 5.433
+        },
+        {
+          "text": "of",
+          "start": 5.468,
+          "end": 5.526
+        },
+        {
+          "text": "it",
+          "start": 5.573,
+          "end": 5.689
+        }
+      ],
+      "duration": 5.982041,
+      "audio_onset_s": 0.002,
+      "audio_sha256": "a2a14240c8ea797ae5b0a242b5840b2ad4b9616d25f527edaac9732dbacec7f6",
+      "available_seconds": 9.420000000000002,
+      "fits": true
+    },
+    {
+      "text": "and most of the heat stays in the air, instead of pouring into the ship.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "and",
+          "start": 0.21975,
+          "end": 0.325
+        },
+        {
+          "text": "most",
+          "start": 0.383,
+          "end": 0.615
+        },
+        {
+          "text": "of",
+          "start": 0.673,
+          "end": 0.731
+        },
+        {
+          "text": "the",
+          "start": 0.766,
+          "end": 0.848
+        },
+        {
+          "text": "heat",
+          "start": 0.906,
+          "end": 1.103
+        },
+        {
+          "text": "stays",
+          "start": 1.161,
+          "end": 1.486
+        },
+        {
+          "text": "in",
+          "start": 1.544,
+          "end": 1.614
+        },
+        {
+          "text": "the",
+          "start": 1.66,
+          "end": 1.741
+        },
+        {
+          "text": "air",
+          "start": 1.823,
+          "end": 2.148
+        },
+        {
+          "text": "instead",
+          "start": 2.461,
+          "end": 2.821
+        },
+        {
+          "text": "of",
+          "start": 2.856,
+          "end": 2.914
+        },
+        {
+          "text": "pouring",
+          "start": 2.961,
+          "end": 3.32
+        },
+        {
+          "text": "into",
+          "start": 3.39,
+          "end": 3.587
+        },
+        {
+          "text": "the",
+          "start": 3.657,
+          "end": 3.738
+        },
+        {
+          "text": "ship",
+          "start": 3.796,
+          "end": 4.098
+        }
+      ],
+      "duration": 4.440816,
+      "audio_onset_s": 0.25,
+      "audio_sha256": "05d4dc148a39608d44c1898691d9fd322dd904d1de8a45227e63974936813f09",
+      "available_seconds": 7.75,
+      "fits": true
+    },
+    {
+      "text": "Orion's shield is sixteen and a half feet across. The biggest of its kind ever built for a crew.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Orion's",
+          "start": 1.143292,
+          "end": 1.741
+        },
+        {
+          "text": "shield",
+          "start": 1.765,
+          "end": 2.159
+        },
+        {
+          "text": "is",
+          "start": 2.218,
+          "end": 2.31
+        },
+        {
+          "text": "sixteen",
+          "start": 2.357,
+          "end": 2.821
+        },
+        {
+          "text": "and",
+          "start": 2.879,
+          "end": 2.961
+        },
+        {
+          "text": "a",
+          "start": 3.007,
+          "end": 3.042
+        },
+        {
+          "text": "half",
+          "start": 3.123,
+          "end": 3.344
+        },
+        {
+          "text": "feet",
+          "start": 3.39,
+          "end": 3.599
+        },
+        {
+          "text": "across",
+          "start": 3.634,
+          "end": 4.168
+        },
+        {
+          "text": "The",
+          "start": 4.818,
+          "end": 4.981
+        },
+        {
+          "text": "biggest",
+          "start": 5.108,
+          "end": 5.538
+        },
+        {
+          "text": "of",
+          "start": 5.596,
+          "end": 5.666
+        },
+        {
+          "text": "its",
+          "start": 5.724,
+          "end": 5.851
+        },
+        {
+          "text": "kind",
+          "start": 5.909,
+          "end": 6.397
+        },
+        {
+          "text": "ever",
+          "start": 6.653,
+          "end": 6.978
+        },
+        {
+          "text": "built",
+          "start": 7.047,
+          "end": 7.268
+        },
+        {
+          "text": "for",
+          "start": 7.326,
+          "end": 7.465
+        },
+        {
+          "text": "a",
+          "start": 7.535,
+          "end": 7.57
+        },
+        {
+          "text": "crew",
+          "start": 7.628,
+          "end": 7.918
+        }
+      ],
+      "duration": 8.254694,
+      "audio_onset_s": 1.173,
+      "audio_sha256": "5a67d381ef1eefa8e5a08315f1dcb3fffb27d7f6364d66e477c272bb190ae81e",
+      "available_seconds": 9.409999999999997,
+      "fits": true
+    },
+    {
+      "text": "The air in front of the shield can't get out of the way.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.040896,
+          "end": 0.163
+        },
+        {
+          "text": "air",
+          "start": 0.244,
+          "end": 0.43
+        },
+        {
+          "text": "in",
+          "start": 0.488,
+          "end": 0.557
+        },
+        {
+          "text": "front",
+          "start": 0.627,
+          "end": 0.824
+        },
+        {
+          "text": "of",
+          "start": 0.859,
+          "end": 0.906
+        },
+        {
+          "text": "the",
+          "start": 0.94,
+          "end": 1.01
+        },
+        {
+          "text": "shield",
+          "start": 1.045,
+          "end": 1.324
+        },
+        {
+          "text": "can't",
+          "start": 1.382,
+          "end": 1.602
+        },
+        {
+          "text": "get",
+          "start": 1.649,
+          "end": 1.8
+        },
+        {
+          "text": "out",
+          "start": 1.846,
+          "end": 1.962
+        },
+        {
+          "text": "of",
+          "start": 1.985,
+          "end": 2.043
+        },
+        {
+          "text": "the",
+          "start": 2.067,
+          "end": 2.136
+        },
+        {
+          "text": "way",
+          "start": 2.183,
+          "end": 2.496
+        }
+      ],
+      "duration": 2.821224,
+      "audio_onset_s": 0.071,
+      "audio_sha256": "8dd1000b8ae8cacd24a4c4276562b121a0ff6812e3b3b1d5906ffabdb4caa63a",
+      "available_seconds": 6.920000000000002,
+      "fits": true
+    },
+    {
+      "text": "It piles up into a shock wave, about a foot in front of the shield.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "text": "piles",
+          "start": 0.244,
+          "end": 0.65
+        },
+        {
+          "text": "up",
+          "start": 0.708,
+          "end": 0.824
+        },
+        {
+          "text": "into",
+          "start": 0.894,
+          "end": 1.115
+        },
+        {
+          "text": "a",
+          "start": 1.184,
+          "end": 1.207
+        },
+        {
+          "text": "shock",
+          "start": 1.265,
+          "end": 1.544
+        },
+        {
+          "text": "wave",
+          "start": 1.614,
+          "end": 2.02
+        },
+        {
+          "text": "about",
+          "start": 2.183,
+          "end": 2.45
+        },
+        {
+          "text": "a",
+          "start": 2.485,
+          "end": 2.508
+        },
+        {
+          "text": "foot",
+          "start": 2.577,
+          "end": 2.775
+        },
+        {
+          "text": "in",
+          "start": 2.821,
+          "end": 2.879
+        },
+        {
+          "text": "front",
+          "start": 2.926,
+          "end": 3.1
+        },
+        {
+          "text": "of",
+          "start": 3.135,
+          "end": 3.181
+        },
+        {
+          "text": "the",
+          "start": 3.216,
+          "end": 3.286
+        },
+        {
+          "text": "shield",
+          "start": 3.332,
+          "end": 3.796
+        }
+      ],
+      "duration": 4.075102,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "2a2c92cbae16881b0b4e2004dbab048a8820b9e0a6bb716a45a2b0e2a0c514c2",
+      "available_seconds": 7.75,
+      "fits": true
+    },
+    {
+      "text": "Squeezed that hard, the air heats to thousands of degrees.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Squeezed",
+          "start": 0.740729,
+          "end": 1.695
+        },
+        {
+          "text": "that",
+          "start": 1.73,
+          "end": 1.892
+        },
+        {
+          "text": "hard",
+          "start": 1.95,
+          "end": 2.31
+        },
+        {
+          "text": "the",
+          "start": 2.554,
+          "end": 2.659
+        },
+        {
+          "text": "air",
+          "start": 2.728,
+          "end": 2.914
+        },
+        {
+          "text": "heats",
+          "start": 2.984,
+          "end": 3.216
+        },
+        {
+          "text": "to",
+          "start": 3.274,
+          "end": 3.367
+        },
+        {
+          "text": "thousands",
+          "start": 3.495,
+          "end": 4.087
+        },
+        {
+          "text": "of",
+          "start": 4.122,
+          "end": 4.18
+        },
+        {
+          "text": "degrees",
+          "start": 4.226,
+          "end": 4.748
+        }
+      ],
+      "duration": 5.093878,
+      "audio_onset_s": 0.771,
+      "audio_sha256": "6150c5c4a3ed545921c19b29e42863b0be9b2817df79884f9fbbc871bfd3a994",
+      "available_seconds": 5.670000000000002,
+      "fits": true
+    },
+    {
+      "text": "So hot it starts to glow. The molecules tear apart. The air becomes plasma.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.426958,
+          "end": 0.65
+        },
+        {
+          "text": "hot",
+          "start": 0.778,
+          "end": 1.115
+        },
+        {
+          "text": "it",
+          "start": 1.161,
+          "end": 1.242
+        },
+        {
+          "text": "starts",
+          "start": 1.312,
+          "end": 1.672
+        },
+        {
+          "text": "to",
+          "start": 1.718,
+          "end": 1.788
+        },
+        {
+          "text": "glow",
+          "start": 1.834,
+          "end": 2.218
+        },
+        {
+          "text": "The",
+          "start": 2.635,
+          "end": 2.74
+        },
+        {
+          "text": "molecules",
+          "start": 2.798,
+          "end": 3.425
+        },
+        {
+          "text": "tear",
+          "start": 3.483,
+          "end": 3.692
+        },
+        {
+          "text": "apart",
+          "start": 3.738,
+          "end": 4.145
+        },
+        {
+          "text": "The",
+          "start": 4.621,
+          "end": 4.748
+        },
+        {
+          "text": "air",
+          "start": 4.818,
+          "end": 5.027
+        },
+        {
+          "text": "becomes",
+          "start": 5.097,
+          "end": 5.492
+        },
+        {
+          "text": "plasma",
+          "start": 5.55,
+          "end": 6.118
+        }
+      ],
+      "duration": 6.452245,
+      "audio_onset_s": 0.457,
+      "audio_sha256": "8169927439f6dbe6a63cb99df79354875c5261b137a085bba75e7fccf218bef2",
+      "available_seconds": 7.329999999999998,
+      "fits": true
+    },
+    {
+      "text": "The shield's face reaches five thousand degrees Fahrenheit. About half as hot as the surface of the Sun.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.062208,
+          "end": 0.139
+        },
+        {
+          "text": "shield's",
+          "start": 0.186,
+          "end": 0.534
+        },
+        {
+          "text": "face",
+          "start": 0.58,
+          "end": 0.882
+        },
+        {
+          "text": "reaches",
+          "start": 0.94,
+          "end": 1.265
+        },
+        {
+          "text": "five",
+          "start": 1.358,
+          "end": 1.707
+        },
+        {
+          "text": "thousand",
+          "start": 1.741,
+          "end": 2.113
+        },
+        {
+          "text": "degrees",
+          "start": 2.159,
+          "end": 2.508
+        },
+        {
+          "text": "Fahrenheit",
+          "start": 2.577,
+          "end": 3.286
+        },
+        {
+          "text": "About",
+          "start": 3.599,
+          "end": 3.901
+        },
+        {
+          "text": "half",
+          "start": 3.959,
+          "end": 4.168
+        },
+        {
+          "text": "as",
+          "start": 4.226,
+          "end": 4.307
+        },
+        {
+          "text": "hot",
+          "start": 4.365,
+          "end": 4.598
+        },
+        {
+          "text": "as",
+          "start": 4.644,
+          "end": 4.714
+        },
+        {
+          "text": "the",
+          "start": 4.772,
+          "end": 4.841
+        },
+        {
+          "text": "surface",
+          "start": 4.911,
+          "end": 5.283
+        },
+        {
+          "text": "of",
+          "start": 5.317,
+          "end": 5.387
+        },
+        {
+          "text": "the",
+          "start": 5.433,
+          "end": 5.515
+        },
+        {
+          "text": "Sun",
+          "start": 5.573,
+          "end": 5.956
+        }
+      ],
+      "duration": 6.269388,
+      "audio_onset_s": 0.092,
+      "audio_sha256": "a902015ae7d7917812980ef218398e0de3266b3f8a9c873942568d7a70bafa0c",
+      "available_seconds": 9.0,
+      "fits": true
+    },
+    {
+      "text": "It's made of a material called Avcoat, and it's designed to burn.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.043396,
+          "end": 0.232
+        },
+        {
+          "text": "made",
+          "start": 0.302,
+          "end": 0.58
+        },
+        {
+          "text": "of",
+          "start": 0.615,
+          "end": 0.662
+        },
+        {
+          "text": "a",
+          "start": 0.72,
+          "end": 0.743
+        },
+        {
+          "text": "material",
+          "start": 0.801,
+          "end": 1.358
+        },
+        {
+          "text": "called",
+          "start": 1.44,
+          "end": 1.73
+        },
+        {
+          "text": "Avcoat",
+          "start": 1.788,
+          "end": 2.357
+        },
+        {
+          "text": "and",
+          "start": 2.612,
+          "end": 2.798
+        },
+        {
+          "text": "it's",
+          "start": 2.856,
+          "end": 2.995
+        },
+        {
+          "text": "designed",
+          "start": 3.053,
+          "end": 3.587
+        },
+        {
+          "text": "to",
+          "start": 3.611,
+          "end": 3.68
+        },
+        {
+          "text": "burn",
+          "start": 3.762,
+          "end": 4.214
+        }
+      ],
+      "duration": 4.545306,
+      "audio_onset_s": 0.073,
+      "audio_sha256": "84009a705830c19bc6dad0fa30513ddb813e3d77e701cc5e9396d0dffe4033ca",
+      "available_seconds": 6.5,
+      "fits": true
+    },
+    {
+      "text": "Layer by layer, it chars and wears away, and every layer that leaves takes heat with it.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Layer",
+          "start": 0.290542,
+          "end": 0.673
+        },
+        {
+          "text": "by",
+          "start": 0.755,
+          "end": 0.906
+        },
+        {
+          "text": "layer",
+          "start": 0.975,
+          "end": 1.289
+        },
+        {
+          "text": "it",
+          "start": 1.637,
+          "end": 1.776
+        },
+        {
+          "text": "chars",
+          "start": 1.846,
+          "end": 2.368
+        },
+        {
+          "text": "and",
+          "start": 2.415,
+          "end": 2.496
+        },
+        {
+          "text": "wears",
+          "start": 2.566,
+          "end": 2.902
+        },
+        {
+          "text": "away",
+          "start": 2.949,
+          "end": 3.39
+        },
+        {
+          "text": "and",
+          "start": 3.808,
+          "end": 3.982
+        },
+        {
+          "text": "every",
+          "start": 4.052,
+          "end": 4.261
+        },
+        {
+          "text": "layer",
+          "start": 4.342,
+          "end": 4.574
+        },
+        {
+          "text": "that",
+          "start": 4.621,
+          "end": 4.748
+        },
+        {
+          "text": "leaves",
+          "start": 4.818,
+          "end": 5.201
+        },
+        {
+          "text": "takes",
+          "start": 5.259,
+          "end": 5.503
+        },
+        {
+          "text": "heat",
+          "start": 5.55,
+          "end": 5.712
+        },
+        {
+          "text": "with",
+          "start": 5.759,
+          "end": 5.921
+        },
+        {
+          "text": "it",
+          "start": 5.968,
+          "end": 6.072
+        }
+      ],
+      "duration": 6.347755,
+      "audio_onset_s": 0.321,
+      "audio_sha256": "a4bf74870d65239e3ffd9436d784d013fa966fd68083ac3b96efaf81bffdd4c0",
+      "available_seconds": 8.579999999999998,
+      "fits": true
+    },
+    {
+      "text": "Behind the shield, inside the cabin: room temperature.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Behind",
+          "start": 0.0,
+          "end": 0.348
+        },
+        {
+          "text": "the",
+          "start": 0.383,
+          "end": 0.453
+        },
+        {
+          "text": "shield",
+          "start": 0.488,
+          "end": 0.906
+        },
+        {
+          "text": "inside",
+          "start": 1.196,
+          "end": 1.614
+        },
+        {
+          "text": "the",
+          "start": 1.637,
+          "end": 1.707
+        },
+        {
+          "text": "cabin",
+          "start": 1.753,
+          "end": 2.159
+        },
+        {
+          "text": "room",
+          "start": 2.752,
+          "end": 3.123
+        },
+        {
+          "text": "temperature",
+          "start": 3.204,
+          "end": 3.889
+        }
+      ],
+      "duration": 4.127347,
+      "audio_onset_s": 0.028,
+      "audio_sha256": "d0f1add742a31a754d238386719dff30c4b0dded4174d39dcd1570e53d1a6c62",
+      "available_seconds": 4.840000000000003,
+      "fits": true
+    },
+    {
+      "text": "And for a few minutes, nobody on Earth can hear the capsule. The plasma swallows the radio. Blackout.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "And",
+          "start": 1.109917,
+          "end": 1.173
+        },
+        {
+          "text": "for",
+          "start": 1.219,
+          "end": 1.358
+        },
+        {
+          "text": "a",
+          "start": 1.405,
+          "end": 1.428
+        },
+        {
+          "text": "few",
+          "start": 1.474,
+          "end": 1.637
+        },
+        {
+          "text": "minutes",
+          "start": 1.683,
+          "end": 2.043
+        },
+        {
+          "text": "nobody",
+          "start": 2.798,
+          "end": 3.309
+        },
+        {
+          "text": "on",
+          "start": 3.379,
+          "end": 3.483
+        },
+        {
+          "text": "Earth",
+          "start": 3.553,
+          "end": 3.773
+        },
+        {
+          "text": "can",
+          "start": 3.82,
+          "end": 3.959
+        },
+        {
+          "text": "hear",
+          "start": 4.017,
+          "end": 4.191
+        },
+        {
+          "text": "the",
+          "start": 4.249,
+          "end": 4.319
+        },
+        {
+          "text": "capsule",
+          "start": 4.377,
+          "end": 5.027
+        },
+        {
+          "text": "The",
+          "start": 6.258,
+          "end": 6.385
+        },
+        {
+          "text": "plasma",
+          "start": 6.455,
+          "end": 6.954
+        },
+        {
+          "text": "swallows",
+          "start": 7.024,
+          "end": 7.465
+        },
+        {
+          "text": "the",
+          "start": 7.5,
+          "end": 7.57
+        },
+        {
+          "text": "radio",
+          "start": 7.639,
+          "end": 8.208
+        },
+        {
+          "text": "Blackout",
+          "start": 9.543,
+          "end": 10.728
+        }
+      ],
+      "duration": 10.997551,
+      "audio_onset_s": 1.14,
+      "audio_sha256": "43d9ecf047f96a3fd1376e1886d011597cee0443aed9b26d4bd7f3d088d9bc04",
+      "available_seconds": 9.0,
+      "fits": false
+    }
+  ]
+}

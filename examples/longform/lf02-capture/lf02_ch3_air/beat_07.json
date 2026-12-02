@@ -1,0 +1,77 @@
+{
+ "text": "The air in front of the shield can't get out of the way.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.040896,
+   "end": 0.163
+  },
+  {
+   "text": "air",
+   "start": 0.244,
+   "end": 0.43
+  },
+  {
+   "text": "in",
+   "start": 0.488,
+   "end": 0.557
+  },
+  {
+   "text": "front",
+   "start": 0.627,
+   "end": 0.824
+  },
+  {
+   "text": "of",
+   "start": 0.859,
+   "end": 0.906
+  },
+  {
+   "text": "the",
+   "start": 0.94,
+   "end": 1.01
+  },
+  {
+   "text": "shield",
+   "start": 1.045,
+   "end": 1.324
+  },
+  {
+   "text": "can't",
+   "start": 1.382,
+   "end": 1.602
+  },
+  {
+   "text": "get",
+   "start": 1.649,
+   "end": 1.8
+  },
+  {
+   "text": "out",
+   "start": 1.846,
+   "end": 1.962
+  },
+  {
+   "text": "of",
+   "start": 1.985,
+   "end": 2.043
+  },
+  {
+   "text": "the",
+   "start": 2.067,
+   "end": 2.136
+  },
+  {
+   "text": "way",
+   "start": 2.183,
+   "end": 2.496
+  }
+ ],
+ "duration": 2.821224,
+ "audio_onset_s": 0.071,
+ "audio_sha256": "8dd1000b8ae8cacd24a4c4276562b121a0ff6812e3b3b1d5906ffabdb4caa63a",
+ "available_seconds": 6.920000000000002,
+ "fits": true
+}

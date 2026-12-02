@@ -1,0 +1,77 @@
+{
+ "text": "and winched the capsule inside, into a cradle. That took about five hours.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "and",
+   "start": 0.0,
+   "end": 0.151
+  },
+  {
+   "text": "winched",
+   "start": 0.279,
+   "end": 0.673
+  },
+  {
+   "text": "the",
+   "start": 0.72,
+   "end": 0.813
+  },
+  {
+   "text": "capsule",
+   "start": 0.882,
+   "end": 1.37
+  },
+  {
+   "text": "inside",
+   "start": 1.416,
+   "end": 2.159
+  },
+  {
+   "text": "into",
+   "start": 2.426,
+   "end": 2.717
+  },
+  {
+   "text": "a",
+   "start": 2.798,
+   "end": 2.833
+  },
+  {
+   "text": "cradle",
+   "start": 2.891,
+   "end": 3.379
+  },
+  {
+   "text": "That",
+   "start": 3.889,
+   "end": 4.156
+  },
+  {
+   "text": "took",
+   "start": 4.203,
+   "end": 4.389
+  },
+  {
+   "text": "about",
+   "start": 4.447,
+   "end": 4.69
+  },
+  {
+   "text": "five",
+   "start": 4.76,
+   "end": 5.108
+  },
+  {
+   "text": "hours",
+   "start": 5.143,
+   "end": 5.561
+  }
+ ],
+ "duration": 5.668571,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "72576e81f6d8d26e5968a05c15c5ac2d4f0a11fb1bea5d87eaee8c50eb32fef2",
+ "available_seconds": 6.909999999999997,
+ "fits": true
+}

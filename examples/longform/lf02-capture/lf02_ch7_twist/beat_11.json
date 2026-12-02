@@ -1,0 +1,92 @@
+{
+ "text": "While the shield burns, the material makes gas, and that gas has to escape through it.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "While",
+   "start": 0.231979,
+   "end": 0.522
+  },
+  {
+   "text": "the",
+   "start": 0.557,
+   "end": 0.639
+  },
+  {
+   "text": "shield",
+   "start": 0.685,
+   "end": 1.022
+  },
+  {
+   "text": "burns",
+   "start": 1.08,
+   "end": 1.602
+  },
+  {
+   "text": "the",
+   "start": 1.916,
+   "end": 2.02
+  },
+  {
+   "text": "material",
+   "start": 2.067,
+   "end": 2.519
+  },
+  {
+   "text": "makes",
+   "start": 2.577,
+   "end": 2.775
+  },
+  {
+   "text": "gas",
+   "start": 2.844,
+   "end": 3.355
+  },
+  {
+   "text": "and",
+   "start": 3.576,
+   "end": 3.727
+  },
+  {
+   "text": "that",
+   "start": 3.785,
+   "end": 3.936
+  },
+  {
+   "text": "gas",
+   "start": 3.994,
+   "end": 4.272
+  },
+  {
+   "text": "has",
+   "start": 4.331,
+   "end": 4.458
+  },
+  {
+   "text": "to",
+   "start": 4.505,
+   "end": 4.574
+  },
+  {
+   "text": "escape",
+   "start": 4.656,
+   "end": 5.039
+  },
+  {
+   "text": "through",
+   "start": 5.062,
+   "end": 5.329
+  },
+  {
+   "text": "it",
+   "start": 5.364,
+   "end": 5.457
+  }
+ ],
+ "duration": 5.564082,
+ "audio_onset_s": 0.262,
+ "audio_sha256": "f65cdcb092caf1259bf1e0fff5cca34d3f0cfca59c40dffddb29191978b552bf",
+ "available_seconds": 8.159999999999997,
+ "fits": true
+}

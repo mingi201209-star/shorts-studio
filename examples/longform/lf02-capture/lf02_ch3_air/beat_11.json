@@ -1,0 +1,102 @@
+{
+ "text": "The shield's face reaches five thousand degrees Fahrenheit. About half as hot as the surface of the Sun.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.062208,
+   "end": 0.139
+  },
+  {
+   "text": "shield's",
+   "start": 0.186,
+   "end": 0.534
+  },
+  {
+   "text": "face",
+   "start": 0.58,
+   "end": 0.882
+  },
+  {
+   "text": "reaches",
+   "start": 0.94,
+   "end": 1.265
+  },
+  {
+   "text": "five",
+   "start": 1.358,
+   "end": 1.707
+  },
+  {
+   "text": "thousand",
+   "start": 1.741,
+   "end": 2.113
+  },
+  {
+   "text": "degrees",
+   "start": 2.159,
+   "end": 2.508
+  },
+  {
+   "text": "Fahrenheit",
+   "start": 2.577,
+   "end": 3.286
+  },
+  {
+   "text": "About",
+   "start": 3.599,
+   "end": 3.901
+  },
+  {
+   "text": "half",
+   "start": 3.959,
+   "end": 4.168
+  },
+  {
+   "text": "as",
+   "start": 4.226,
+   "end": 4.307
+  },
+  {
+   "text": "hot",
+   "start": 4.365,
+   "end": 4.598
+  },
+  {
+   "text": "as",
+   "start": 4.644,
+   "end": 4.714
+  },
+  {
+   "text": "the",
+   "start": 4.772,
+   "end": 4.841
+  },
+  {
+   "text": "surface",
+   "start": 4.911,
+   "end": 5.283
+  },
+  {
+   "text": "of",
+   "start": 5.317,
+   "end": 5.387
+  },
+  {
+   "text": "the",
+   "start": 5.433,
+   "end": 5.515
+  },
+  {
+   "text": "Sun",
+   "start": 5.573,
+   "end": 5.956
+  }
+ ],
+ "duration": 6.269388,
+ "audio_onset_s": 0.092,
+ "audio_sha256": "a902015ae7d7917812980ef218398e0de3266b3f8a9c873942568d7a70bafa0c",
+ "available_seconds": 9.0,
+ "fits": true
+}

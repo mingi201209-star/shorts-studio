@@ -1,0 +1,62 @@
+{
+ "text": "Farther than any spacecraft built for people had ever gone.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Farther",
+   "start": 0.349354,
+   "end": 1.846
+  },
+  {
+   "text": "than",
+   "start": 1.892,
+   "end": 2.032
+  },
+  {
+   "text": "any",
+   "start": 2.09,
+   "end": 2.241
+  },
+  {
+   "text": "spacecraft",
+   "start": 2.299,
+   "end": 2.879
+  },
+  {
+   "text": "built",
+   "start": 2.926,
+   "end": 3.111
+  },
+  {
+   "text": "for",
+   "start": 3.146,
+   "end": 3.251
+  },
+  {
+   "text": "people",
+   "start": 3.297,
+   "end": 3.564
+  },
+  {
+   "text": "had",
+   "start": 3.611,
+   "end": 3.715
+  },
+  {
+   "text": "ever",
+   "start": 3.762,
+   "end": 3.924
+  },
+  {
+   "text": "gone",
+   "start": 3.982,
+   "end": 4.447
+  }
+ ],
+ "duration": 4.675918,
+ "audio_onset_s": 0.379,
+ "audio_sha256": "2ffa1b712b308e1306dc4d0a24abec486055b608659b68ed8e2d026b737cefba",
+ "available_seconds": 5.659999999999997,
+ "fits": true
+}

@@ -1,0 +1,37 @@
+{
+ "text": "No astronauts on this one.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "No",
+   "start": 0.017604,
+   "end": 0.116
+  },
+  {
+   "text": "astronauts",
+   "start": 0.186,
+   "end": 0.673
+  },
+  {
+   "text": "on",
+   "start": 0.72,
+   "end": 0.789
+  },
+  {
+   "text": "this",
+   "start": 0.824,
+   "end": 0.964
+  },
+  {
+   "text": "one",
+   "start": 1.022,
+   "end": 1.173
+  }
+ ],
+ "duration": 1.436735,
+ "audio_onset_s": 0.048,
+ "audio_sha256": "121e9eab2d34e3e481b9df6f3bfe225ecbc0c5bbd9af67d487db68884f6a94f4",
+ "available_seconds": 3.5900000000000034,
+ "fits": true
+}

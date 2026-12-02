@@ -1,0 +1,47 @@
+{
+ "text": "Twelve forty in the afternoon, Eastern time.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Twelve",
+   "start": 0.067146,
+   "end": 0.383
+  },
+  {
+   "text": "forty",
+   "start": 0.43,
+   "end": 0.72
+  },
+  {
+   "text": "in",
+   "start": 0.778,
+   "end": 0.836
+  },
+  {
+   "text": "the",
+   "start": 0.871,
+   "end": 0.952
+  },
+  {
+   "text": "afternoon",
+   "start": 1.022,
+   "end": 1.591
+  },
+  {
+   "text": "Eastern",
+   "start": 1.672,
+   "end": 2.043
+  },
+  {
+   "text": "time",
+   "start": 2.09,
+   "end": 2.45
+  }
+ ],
+ "duration": 2.76898,
+ "audio_onset_s": 0.097,
+ "audio_sha256": "24047fc8d4c92b176f433583a0420e988d87214853f3ec7ec99494f8e7b10fea",
+ "available_seconds": 4.42,
+ "fits": true
+}

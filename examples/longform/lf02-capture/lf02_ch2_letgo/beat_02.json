@@ -1,0 +1,67 @@
+{
+ "text": "Twenty minutes before it reaches the air, the capsule lets go.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Twenty",
+   "start": 0.060938,
+   "end": 0.325
+  },
+  {
+   "text": "minutes",
+   "start": 0.372,
+   "end": 0.604
+  },
+  {
+   "text": "before",
+   "start": 0.639,
+   "end": 0.917
+  },
+  {
+   "text": "it",
+   "start": 0.952,
+   "end": 1.01
+  },
+  {
+   "text": "reaches",
+   "start": 1.057,
+   "end": 1.358
+  },
+  {
+   "text": "the",
+   "start": 1.416,
+   "end": 1.498
+  },
+  {
+   "text": "air",
+   "start": 1.567,
+   "end": 1.892
+  },
+  {
+   "text": "the",
+   "start": 2.148,
+   "end": 2.241
+  },
+  {
+   "text": "capsule",
+   "start": 2.31,
+   "end": 2.728
+  },
+  {
+   "text": "lets",
+   "start": 2.752,
+   "end": 2.961
+  },
+  {
+   "text": "go",
+   "start": 3.019,
+   "end": 3.286
+  }
+ ],
+ "duration": 3.709388,
+ "audio_onset_s": 0.091,
+ "audio_sha256": "9e54ab7c752afeb91d7ede04bb7678116ad8332cf31057499edb138f674d30d8",
+ "available_seconds": 6.09,
+ "fits": true
+}

@@ -1,0 +1,72 @@
+{
+ "text": "It's made of a material called Avcoat, and it's designed to burn.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It's",
+   "start": 0.043396,
+   "end": 0.232
+  },
+  {
+   "text": "made",
+   "start": 0.302,
+   "end": 0.58
+  },
+  {
+   "text": "of",
+   "start": 0.615,
+   "end": 0.662
+  },
+  {
+   "text": "a",
+   "start": 0.72,
+   "end": 0.743
+  },
+  {
+   "text": "material",
+   "start": 0.801,
+   "end": 1.358
+  },
+  {
+   "text": "called",
+   "start": 1.44,
+   "end": 1.73
+  },
+  {
+   "text": "Avcoat",
+   "start": 1.788,
+   "end": 2.357
+  },
+  {
+   "text": "and",
+   "start": 2.612,
+   "end": 2.798
+  },
+  {
+   "text": "it's",
+   "start": 2.856,
+   "end": 2.995
+  },
+  {
+   "text": "designed",
+   "start": 3.053,
+   "end": 3.587
+  },
+  {
+   "text": "to",
+   "start": 3.611,
+   "end": 3.68
+  },
+  {
+   "text": "burn",
+   "start": 3.762,
+   "end": 4.214
+  }
+ ],
+ "duration": 4.545306,
+ "audio_onset_s": 0.073,
+ "audio_sha256": "84009a705830c19bc6dad0fa30513ddb813e3d77e701cc5e9396d0dffe4033ca",
+ "available_seconds": 6.5,
+ "fits": true
+}

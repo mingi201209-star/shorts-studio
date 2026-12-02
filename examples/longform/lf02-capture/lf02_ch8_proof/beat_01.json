@@ -1,0 +1,37 @@
+{
+ "text": "April twenty twenty-six. Artemis Two.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "April",
+   "start": 0.018563,
+   "end": 0.279
+  },
+  {
+   "text": "twenty",
+   "start": 0.313,
+   "end": 0.511
+  },
+  {
+   "text": "twenty-six",
+   "start": 0.546,
+   "end": 1.091
+  },
+  {
+   "text": "Artemis",
+   "start": 1.637,
+   "end": 2.043
+  },
+  {
+   "text": "Two",
+   "start": 2.101,
+   "end": 2.322
+  }
+ ],
+ "duration": 2.690612,
+ "audio_onset_s": 0.049,
+ "audio_sha256": "3d710cef336e1d7d7eaae81dc42614472570dfa8dc83eac60cb0001be9c3bfbb",
+ "available_seconds": 3.58,
+ "fits": true
+}

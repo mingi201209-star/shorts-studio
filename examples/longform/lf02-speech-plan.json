@@ -1,0 +1,478 @@
+{
+ "variants": [
+  {
+   "id": "lf02_ch0_open",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+     "start": 0.0,
+     "end": 6.92
+    },
+    {
+     "narration_en": "More than thirty times the speed of sound.",
+     "start": 6.92,
+     "end": 11.75
+    },
+    {
+     "narration_en": "In the next twenty minutes, it has to slow down to the speed of a bicycle.",
+     "start": 11.75,
+     "end": 19.92
+    },
+    {
+     "narration_en": "And the only thing between the people's seats and air hotter than lava is this shield.",
+     "start": 19.92,
+     "end": 28.08
+    },
+    {
+     "narration_en": "It made it. It splashed down perfectly.",
+     "start": 28.08,
+     "end": 32.5
+    },
+    {
+     "narration_en": "And then engineers lifted it out of the water, looked at that shield, and found something nobody expected.",
+     "start": 32.5,
+     "end": 41.5
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch1_passenger",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "December twenty twenty-two. Orion is coming home from the Moon.",
+     "start": 0.0,
+     "end": 5.67
+    },
+    {
+     "narration_en": "It's the first flight of the spacecraft NASA built to carry astronauts back there: Artemis One.",
+     "start": 5.67,
+     "end": 13.83
+    },
+    {
+     "narration_en": "Twenty-five and a half days, and more than a million miles.",
+     "start": 13.83,
+     "end": 19.92
+    },
+    {
+     "narration_en": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
+     "start": 19.92,
+     "end": 26.42
+    },
+    {
+     "narration_en": "Farther than any spacecraft built for people had ever gone.",
+     "start": 26.42,
+     "end": 32.08
+    },
+    {
+     "narration_en": "No astronauts on this one.",
+     "start": 32.08,
+     "end": 35.67
+    },
+    {
+     "narration_en": "In the commander's seat: a manikin in a real spacesuit, covered in sensors.",
+     "start": 35.67,
+     "end": 42.58
+    },
+    {
+     "narration_en": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
+     "start": 42.58,
+     "end": 52.0
+    },
+    {
+     "narration_en": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+     "start": 52.0,
+     "end": 58.92
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch2_letgo",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "For most of the trip, the capsule rides on a service module: the engine, the fuel, and four solar wings.",
+     "start": 0.0,
+     "end": 9.83
+    },
+    {
+     "narration_en": "Twenty minutes before it reaches the air, the capsule lets go.",
+     "start": 9.83,
+     "end": 15.92
+    },
+    {
+     "narration_en": "The service module drifts away. It will burn up.",
+     "start": 15.92,
+     "end": 21.17
+    },
+    {
+     "narration_en": "The capsule turns its heat shield forward, toward the Earth. Now it's on its own.",
+     "start": 21.17,
+     "end": 28.92
+    },
+    {
+     "narration_en": "It's moving at eleven kilometers a second. Fast enough to cross the whole United States in about seven minutes.",
+     "start": 28.92,
+     "end": 38.33
+    },
+    {
+     "narration_en": "Coming home from the space station, a capsule hits the air at about seventeen thousand miles an hour.",
+     "start": 38.33,
+     "end": 47.33
+    },
+    {
+     "narration_en": "Coming home from the Moon, it's twenty-five thousand. That doesn't sound like much more.",
+     "start": 47.33,
+     "end": 54.67
+    },
+    {
+     "narration_en": "But the energy grows with the speed squared. Every pound of this capsule is carrying about twice as much.",
+     "start": 54.67,
+     "end": 64.08
+    },
+    {
+     "narration_en": "No engine can stop it now. The only brake left is the air itself.",
+     "start": 64.08,
+     "end": 71.42
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch3_air",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "At four hundred thousand feet, the air is so thin you would still call it space.",
+     "start": 0.0,
+     "end": 8.17
+    },
+    {
+     "narration_en": "But at this speed, even that is enough.",
+     "start": 8.17,
+     "end": 13.0
+    },
+    {
+     "narration_en": "Look at the shape. A rocket going up is pointy. A capsule coming home is blunt, on purpose.",
+     "start": 13.0,
+     "end": 22.0
+    },
+    {
+     "narration_en": "Engineers worked this out in the nineteen fifties: a blunt face pushes the shock wave out ahead of it,",
+     "start": 22.0,
+     "end": 31.42
+    },
+    {
+     "narration_en": "and most of the heat stays in the air, instead of pouring into the ship.",
+     "start": 31.42,
+     "end": 39.17
+    },
+    {
+     "narration_en": "Orion's shield is sixteen and a half feet across. The biggest of its kind ever built for a crew.",
+     "start": 39.17,
+     "end": 48.58
+    },
+    {
+     "narration_en": "The air in front of the shield can't get out of the way.",
+     "start": 48.58,
+     "end": 55.5
+    },
+    {
+     "narration_en": "It piles up into a shock wave, about a foot in front of the shield.",
+     "start": 55.5,
+     "end": 63.25
+    },
+    {
+     "narration_en": "Squeezed that hard, the air heats to thousands of degrees.",
+     "start": 63.25,
+     "end": 68.92
+    },
+    {
+     "narration_en": "So hot it starts to glow. The molecules tear apart. The air becomes plasma.",
+     "start": 68.92,
+     "end": 76.25
+    },
+    {
+     "narration_en": "The shield's face reaches five thousand degrees Fahrenheit. About half as hot as the surface of the Sun.",
+     "start": 76.25,
+     "end": 85.25
+    },
+    {
+     "narration_en": "It's made of a material called Avcoat, and it's designed to burn.",
+     "start": 85.25,
+     "end": 91.75
+    },
+    {
+     "narration_en": "Layer by layer, it chars and wears away, and every layer that leaves takes heat with it.",
+     "start": 91.75,
+     "end": 100.33
+    },
+    {
+     "narration_en": "Behind the shield, inside the cabin: room temperature.",
+     "start": 100.33,
+     "end": 105.17
+    },
+    {
+     "narration_en": "And for a few minutes, nobody on Earth can hear the capsule. The plasma swallows the radio. Blackout.",
+     "start": 105.17,
+     "end": 114.17
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch4_skip",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "Then Orion does something no capsule built for astronauts had ever done.",
+     "start": 0.0,
+     "end": 6.5
+    },
+    {
+     "narration_en": "In two minutes it dives to about two hundred thousand feet.",
+     "start": 6.5,
+     "end": 12.58
+    },
+    {
+     "narration_en": "And then it climbs back up, almost a hundred thousand feet. Out of the thickest air.",
+     "start": 12.58,
+     "end": 20.75
+    },
+    {
+     "narration_en": "Like a stone skipping across a lake.",
+     "start": 20.75,
+     "end": 25.17
+    },
+    {
+     "narration_en": "The capsule's weight sits off center, so it flies tilted, and the air pushes it up as well as back.",
+     "start": 25.17,
+     "end": 35.0
+    },
+    {
+     "narration_en": "The skip spreads out the braking, and it lets the capsule steer to its landing spot from thousands of miles away.",
+     "start": 35.0,
+     "end": 45.25
+    },
+    {
+     "narration_en": "It coasts, the glow fades, and then it falls back in for good. A second blackout.",
+     "start": 45.25,
+     "end": 53.42
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch5_chutes",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "Now it's slow enough, a few hundred miles an hour, for parachutes.",
+     "start": 0.0,
+     "end": 6.5
+    },
+    {
+     "narration_en": "First, three small chutes pull the cover off the top.",
+     "start": 6.5,
+     "end": 12.17
+    },
+    {
+     "narration_en": "Then two drogues snap open, to steady it and slow it down.",
+     "start": 12.17,
+     "end": 18.67
+    },
+    {
+     "narration_en": "Then three pilot chutes pull out the mains.",
+     "start": 18.67,
+     "end": 23.5
+    },
+    {
+     "narration_en": "Three main parachutes, each one a hundred and sixteen feet across.",
+     "start": 23.5,
+     "end": 29.58
+    },
+    {
+     "narration_en": "Eleven parachutes, one after another, in about four minutes.",
+     "start": 29.58,
+     "end": 34.83
+    },
+    {
+     "narration_en": "I asked for one parachute. They said I don't need one, because I'm a dummy. Fair.",
+     "start": 34.83,
+     "end": 43.0
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch6_splash",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "Twelve forty in the afternoon, Eastern time.",
+     "start": 0.0,
+     "end": 4.42
+    },
+    {
+     "narration_en": "Splashdown in the Pacific, west of Baja California, at less than twenty miles an hour.",
+     "start": 4.42,
+     "end": 12.17
+    },
+    {
+     "narration_en": "From twenty-five thousand miles an hour to a gentle splash, in about twenty minutes.",
+     "start": 12.17,
+     "end": 19.5
+    },
+    {
+     "narration_en": "A perfect landing.",
+     "start": 19.5,
+     "end": 22.25
+    },
+    {
+     "narration_en": "Navy divers raced out in small boats, checked the capsule for hazards, and tied on lines.",
+     "start": 22.25,
+     "end": 30.42
+    },
+    {
+     "narration_en": "It's too heavy to lift with a helicopter. So the ship flooded the back of its own hull,",
+     "start": 30.42,
+     "end": 39.42
+    },
+    {
+     "narration_en": "and winched the capsule inside, into a cradle. That took about five hours.",
+     "start": 39.42,
+     "end": 46.33
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch7_twist",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "Back on land, the engineers took a close look at the shield.",
+     "start": 0.0,
+     "end": 6.5
+    },
+    {
+     "narration_en": "Pieces of it were missing.",
+     "start": 6.5,
+     "end": 10.08
+    },
+    {
+     "narration_en": "Not burned away, the way they're supposed to be. Chipped out.",
+     "start": 10.08,
+     "end": 16.17
+    },
+    {
+     "narration_en": "More than a hundred spots where chunks of the charred layer had broken off.",
+     "start": 16.17,
+     "end": 23.5
+    },
+    {
+     "narration_en": "And that wasn't the only surprise. Bolts set into the shield, the ones that held the capsule to the service module, had partly melted.",
+     "start": 23.5,
+     "end": 35.0
+    },
+    {
+     "narration_en": "It took almost two years to find out why.",
+     "start": 35.0,
+     "end": 40.25
+    },
+    {
+     "narration_en": "Was it the material? The shape? The path it flew?",
+     "start": 40.25,
+     "end": 45.92
+    },
+    {
+     "narration_en": "Engineers rebuilt the flight on the ground, blasting pieces of shield with a jet of plasma.",
+     "start": 45.92,
+     "end": 54.08
+    },
+    {
+     "narration_en": "More than a hundred tests later, they made it happen again. The same cracks.",
+     "start": 54.08,
+     "end": 61.42
+    },
+    {
+     "narration_en": "And the clue: the parts of the shield that let gas through more easily hadn't cracked at all.",
+     "start": 61.42,
+     "end": 70.42
+    },
+    {
+     "narration_en": "While the shield burns, the material makes gas, and that gas has to escape through it.",
+     "start": 70.42,
+     "end": 78.58
+    },
+    {
+     "narration_en": "During the skip, the heating eased off, and inside the Avcoat, gas built up faster than it could get out.",
+     "start": 78.58,
+     "end": 88.42
+    },
+    {
+     "narration_en": "The pressure cracked the char from the inside and popped pieces out, like a lid on a boiling pot.",
+     "start": 88.42,
+     "end": 97.83
+    },
+    {
+     "narration_en": "The cabin stayed perfectly safe. But next time, there would be people inside.",
+     "start": 97.83,
+     "end": 104.75
+    }
+   ]
+  },
+  {
+   "id": "lf02_ch8_proof",
+   "speed": 0.95,
+   "beats": [
+    {
+     "narration_en": "April twenty twenty-six. Artemis Two.",
+     "start": 0.0,
+     "end": 3.58
+    },
+    {
+     "narration_en": "Four astronauts, coming home from around the Moon, behind the same kind of shield.",
+     "start": 3.58,
+     "end": 10.92
+    },
+    {
+     "narration_en": "This time, no skip.",
+     "start": 10.92,
+     "end": 14.08
+    },
+    {
+     "narration_en": "Orion flew a shorter path down, so the shield never got that pause for gas to build up.",
+     "start": 14.08,
+     "end": 23.08
+    },
+    {
+     "narration_en": "When they lifted it out: nine small spots, instead of a hundred and three.",
+     "start": 23.08,
+     "end": 30.42
+    },
+    {
+     "narration_en": "About ten times less damage. And all four came home safe.",
+     "start": 30.42,
+     "end": 36.5
+    },
+    {
+     "narration_en": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
+     "start": 36.5,
+     "end": 46.33
+    },
+    {
+     "narration_en": "And with a shield that can breathe, the skip can come back.",
+     "start": 46.33,
+     "end": 52.83
+    },
+    {
+     "narration_en": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
+     "start": 52.83,
+     "end": 60.17
+    },
+    {
+     "narration_en": "And for the record: I'd still like a parachute.",
+     "start": 60.17,
+     "end": 65.42
+    }
+   ]
+  }
+ ]
+}

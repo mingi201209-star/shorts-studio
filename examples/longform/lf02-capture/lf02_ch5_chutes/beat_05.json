@@ -1,0 +1,67 @@
+{
+ "text": "Three main parachutes, each one a hundred and sixteen feet across.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Three",
+   "start": 0.406521,
+   "end": 1.672
+  },
+  {
+   "text": "main",
+   "start": 1.73,
+   "end": 1.927
+  },
+  {
+   "text": "parachutes",
+   "start": 1.997,
+   "end": 2.624
+  },
+  {
+   "text": "each",
+   "start": 2.937,
+   "end": 3.135
+  },
+  {
+   "text": "one",
+   "start": 3.204,
+   "end": 3.367
+  },
+  {
+   "text": "a",
+   "start": 3.402,
+   "end": 3.425
+  },
+  {
+   "text": "hundred",
+   "start": 3.471,
+   "end": 3.727
+  },
+  {
+   "text": "and",
+   "start": 3.762,
+   "end": 3.831
+  },
+  {
+   "text": "sixteen",
+   "start": 3.889,
+   "end": 4.307
+  },
+  {
+   "text": "feet",
+   "start": 4.365,
+   "end": 4.54
+  },
+  {
+   "text": "across",
+   "start": 4.574,
+   "end": 5.05
+  }
+ ],
+ "duration": 5.198367,
+ "audio_onset_s": 0.437,
+ "audio_sha256": "5cae5b39349c8d546086cc1bdf3fd815e175e49c283ecfe5136e6d2b3c648a6a",
+ "available_seconds": 6.079999999999998,
+ "fits": true
+}

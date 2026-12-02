@@ -1,0 +1,62 @@
+{
+ "text": "First, three small chutes pull the cover off the top.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "First",
+   "start": 1.443875,
+   "end": 1.997
+  },
+  {
+   "text": "three",
+   "start": 2.566,
+   "end": 2.949
+  },
+  {
+   "text": "small",
+   "start": 3.007,
+   "end": 3.413
+  },
+  {
+   "text": "chutes",
+   "start": 3.483,
+   "end": 3.831
+  },
+  {
+   "text": "pull",
+   "start": 3.901,
+   "end": 4.098
+  },
+  {
+   "text": "the",
+   "start": 4.156,
+   "end": 4.226
+  },
+  {
+   "text": "cover",
+   "start": 4.272,
+   "end": 4.528
+  },
+  {
+   "text": "off",
+   "start": 4.598,
+   "end": 4.748
+  },
+  {
+   "text": "the",
+   "start": 4.795,
+   "end": 4.865
+  },
+  {
+   "text": "top",
+   "start": 4.911,
+   "end": 5.248
+  }
+ ],
+ "duration": 5.381224,
+ "audio_onset_s": 1.474,
+ "audio_sha256": "6b8af2bc2315b7b9399f68e0b7417c5a9362ad56547ced03ab9dac77c8ee9f66",
+ "available_seconds": 5.67,
+ "fits": true
+}

@@ -1,0 +1,92 @@
+{
+ "text": "It coasts, the glow fades, and then it falls back in for good. A second blackout.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "It",
+   "start": 0.007604,
+   "end": 0.151
+  },
+  {
+   "text": "coasts",
+   "start": 0.209,
+   "end": 0.72
+  },
+  {
+   "text": "the",
+   "start": 1.033,
+   "end": 1.126
+  },
+  {
+   "text": "glow",
+   "start": 1.173,
+   "end": 1.382
+  },
+  {
+   "text": "fades",
+   "start": 1.451,
+   "end": 1.927
+  },
+  {
+   "text": "and",
+   "start": 2.334,
+   "end": 2.519
+  },
+  {
+   "text": "then",
+   "start": 2.577,
+   "end": 2.728
+  },
+  {
+   "text": "it",
+   "start": 2.775,
+   "end": 2.844
+  },
+  {
+   "text": "falls",
+   "start": 2.891,
+   "end": 3.146
+  },
+  {
+   "text": "back",
+   "start": 3.204,
+   "end": 3.413
+  },
+  {
+   "text": "in",
+   "start": 3.483,
+   "end": 3.576
+  },
+  {
+   "text": "for",
+   "start": 3.646,
+   "end": 3.75
+  },
+  {
+   "text": "good",
+   "start": 3.796,
+   "end": 4.214
+  },
+  {
+   "text": "A",
+   "start": 4.563,
+   "end": 4.656
+  },
+  {
+   "text": "second",
+   "start": 4.783,
+   "end": 5.143
+  },
+  {
+   "text": "blackout",
+   "start": 5.19,
+   "end": 5.782
+  }
+ ],
+ "duration": 6.086531,
+ "audio_onset_s": 0.038,
+ "audio_sha256": "eada19a9ae8614e847e8a8ebf6fb3849c316dc1a1363d87619f46d97713773d7",
+ "available_seconds": 8.170000000000002,
+ "fits": true
+}

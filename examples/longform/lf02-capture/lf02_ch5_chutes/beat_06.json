@@ -1,0 +1,57 @@
+{
+ "text": "Eleven parachutes, one after another, in about four minutes.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Eleven",
+   "start": 0.043021,
+   "end": 0.43
+  },
+  {
+   "text": "parachutes",
+   "start": 0.488,
+   "end": 1.033
+  },
+  {
+   "text": "one",
+   "start": 1.103,
+   "end": 1.393
+  },
+  {
+   "text": "after",
+   "start": 1.44,
+   "end": 1.707
+  },
+  {
+   "text": "another",
+   "start": 1.765,
+   "end": 2.055
+  },
+  {
+   "text": "in",
+   "start": 2.113,
+   "end": 2.171
+  },
+  {
+   "text": "about",
+   "start": 2.229,
+   "end": 2.485
+  },
+  {
+   "text": "four",
+   "start": 2.543,
+   "end": 2.752
+  },
+  {
+   "text": "minutes",
+   "start": 2.798,
+   "end": 3.111
+  }
+ ],
+ "duration": 3.239184,
+ "audio_onset_s": 0.073,
+ "audio_sha256": "b40f9fac2da5fa279d7992c7e61bd14696324cd5124f72d98075ccaae478ab36",
+ "available_seconds": 5.25,
+ "fits": true
+}

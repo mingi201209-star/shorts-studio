@@ -1,0 +1,72 @@
+{
+ "text": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "At",
+   "start": 0.032229,
+   "end": 0.151
+  },
+  {
+   "text": "its",
+   "start": 0.197,
+   "end": 0.337
+  },
+  {
+   "text": "farthest",
+   "start": 0.395,
+   "end": 0.998
+  },
+  {
+   "text": "it",
+   "start": 1.347,
+   "end": 1.463
+  },
+  {
+   "text": "was",
+   "start": 1.509,
+   "end": 1.649
+  },
+  {
+   "text": "two",
+   "start": 1.73,
+   "end": 1.985
+  },
+  {
+   "text": "hundred",
+   "start": 2.113,
+   "end": 2.508
+  },
+  {
+   "text": "sixty-eight",
+   "start": 2.601,
+   "end": 3.379
+  },
+  {
+   "text": "thousand",
+   "start": 3.437,
+   "end": 3.994
+  },
+  {
+   "text": "miles",
+   "start": 4.063,
+   "end": 4.423
+  },
+  {
+   "text": "from",
+   "start": 4.481,
+   "end": 4.632
+  },
+  {
+   "text": "home",
+   "start": 4.702,
+   "end": 5.155
+  }
+ ],
+ "duration": 5.459592,
+ "audio_onset_s": 0.062,
+ "audio_sha256": "2b691d7e540016d30759287a21ccd13536ffbdc8bb94ba5a19b1a2af599f607b",
+ "available_seconds": 6.5,
+ "fits": true
+}

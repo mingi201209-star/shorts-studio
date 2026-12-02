@@ -1,0 +1,97 @@
+{
+ "text": "Layer by layer, it chars and wears away, and every layer that leaves takes heat with it.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Layer",
+   "start": 0.290542,
+   "end": 0.673
+  },
+  {
+   "text": "by",
+   "start": 0.755,
+   "end": 0.906
+  },
+  {
+   "text": "layer",
+   "start": 0.975,
+   "end": 1.289
+  },
+  {
+   "text": "it",
+   "start": 1.637,
+   "end": 1.776
+  },
+  {
+   "text": "chars",
+   "start": 1.846,
+   "end": 2.368
+  },
+  {
+   "text": "and",
+   "start": 2.415,
+   "end": 2.496
+  },
+  {
+   "text": "wears",
+   "start": 2.566,
+   "end": 2.902
+  },
+  {
+   "text": "away",
+   "start": 2.949,
+   "end": 3.39
+  },
+  {
+   "text": "and",
+   "start": 3.808,
+   "end": 3.982
+  },
+  {
+   "text": "every",
+   "start": 4.052,
+   "end": 4.261
+  },
+  {
+   "text": "layer",
+   "start": 4.342,
+   "end": 4.574
+  },
+  {
+   "text": "that",
+   "start": 4.621,
+   "end": 4.748
+  },
+  {
+   "text": "leaves",
+   "start": 4.818,
+   "end": 5.201
+  },
+  {
+   "text": "takes",
+   "start": 5.259,
+   "end": 5.503
+  },
+  {
+   "text": "heat",
+   "start": 5.55,
+   "end": 5.712
+  },
+  {
+   "text": "with",
+   "start": 5.759,
+   "end": 5.921
+  },
+  {
+   "text": "it",
+   "start": 5.968,
+   "end": 6.072
+  }
+ ],
+ "duration": 6.347755,
+ "audio_onset_s": 0.321,
+ "audio_sha256": "a4bf74870d65239e3ffd9436d784d013fa966fd68083ac3b96efaf81bffdd4c0",
+ "available_seconds": 8.579999999999998,
+ "fits": true
+}

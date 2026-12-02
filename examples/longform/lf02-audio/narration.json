@@ -1,0 +1,6605 @@
+{
+ "seconds": 484.406,
+ "lines": [
+  {
+   "chapter": 0,
+   "line": 0,
+   "text": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch0_open/beat_01.mp3",
+   "t_audio": 0.546,
+   "start": 0.6,
+   "end": 4.76,
+   "words": [
+    {
+     "text": "This",
+     "start": 0.6,
+     "end": 0.801
+    },
+    {
+     "text": "capsule",
+     "start": 0.883,
+     "end": 1.324
+    },
+    {
+     "text": "is",
+     "start": 1.359,
+     "end": 1.44
+    },
+    {
+     "text": "falling",
+     "start": 1.498,
+     "end": 1.835
+    },
+    {
+     "text": "into",
+     "start": 1.881,
+     "end": 2.02
+    },
+    {
+     "text": "Earth's",
+     "start": 2.09,
+     "end": 2.346
+    },
+    {
+     "text": "atmosphere",
+     "start": 2.392,
+     "end": 2.891
+    },
+    {
+     "text": "at",
+     "start": 2.926,
+     "end": 3.019
+    },
+    {
+     "text": "twenty-five",
+     "start": 3.065,
+     "end": 3.623
+    },
+    {
+     "text": "thousand",
+     "start": 3.657,
+     "end": 3.994
+    },
+    {
+     "text": "miles",
+     "start": 4.041,
+     "end": 4.331
+    },
+    {
+     "text": "an",
+     "start": 4.377,
+     "end": 4.435
+    },
+    {
+     "text": "hour",
+     "start": 4.482,
+     "end": 4.76
+    }
+   ]
+  },
+  {
+   "chapter": 0,
+   "line": 1,
+   "text": "More than thirty times the speed of sound.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch0_open/beat_02.mp3",
+   "t_audio": 5.472,
+   "start": 5.51,
+   "end": 7.736,
+   "words": [
+    {
+     "text": "More",
+     "start": 5.51,
+     "end": 5.716
+    },
+    {
+     "text": "than",
+     "start": 5.751,
+     "end": 5.902
+    },
+    {
+     "text": "thirty",
+     "start": 5.994,
+     "end": 6.331
+    },
+    {
+     "text": "times",
+     "start": 6.401,
+     "end": 6.726
+    },
+    {
+     "text": "the",
+     "start": 6.761,
+     "end": 6.842
+    },
+    {
+     "text": "speed",
+     "start": 6.877,
+     "end": 7.121
+    },
+    {
+     "text": "of",
+     "start": 7.155,
+     "end": 7.202
+    },
+    {
+     "text": "sound",
+     "start": 7.248,
+     "end": 7.736
+    }
+   ]
+  },
+  {
+   "chapter": 0,
+   "line": 2,
+   "text": "In the next twenty minutes, it has to slow down to the speed of a bicycle.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch0_open/beat_03.mp3",
+   "t_audio": 8.176,
+   "start": 8.486,
+   "end": 12.692,
+   "words": [
+    {
+     "text": "In",
+     "start": 8.486,
+     "end": 8.536
+    },
+    {
+     "text": "the",
+     "start": 8.582,
+     "end": 8.652
+    },
+    {
+     "text": "next",
+     "start": 8.71,
+     "end": 8.942
+    },
+    {
+     "text": "twenty",
+     "start": 8.989,
+     "end": 9.256
+    },
+    {
+     "text": "minutes",
+     "start": 9.302,
+     "end": 9.65
+    },
+    {
+     "text": "it",
+     "start": 9.976,
+     "end": 10.092
+    },
+    {
+     "text": "has",
+     "start": 10.138,
+     "end": 10.266
+    },
+    {
+     "text": "to",
+     "start": 10.335,
+     "end": 10.394
+    },
+    {
+     "text": "slow",
+     "start": 10.463,
+     "end": 10.777
+    },
+    {
+     "text": "down",
+     "start": 10.858,
+     "end": 11.195
+    },
+    {
+     "text": "to",
+     "start": 11.253,
+     "end": 11.322
+    },
+    {
+     "text": "the",
+     "start": 11.38,
+     "end": 11.45
+    },
+    {
+     "text": "speed",
+     "start": 11.52,
+     "end": 11.856
+    },
+    {
+     "text": "of",
+     "start": 11.891,
+     "end": 11.949
+    },
+    {
+     "text": "a",
+     "start": 12.007,
+     "end": 12.031
+    },
+    {
+     "text": "bicycle",
+     "start": 12.1,
+     "end": 12.692
+    }
+   ]
+  },
+  {
+   "chapter": 0,
+   "line": 3,
+   "text": "And the only thing between the people's seats and air hotter than lava is this shield.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch0_open/beat_04.mp3",
+   "t_audio": 13.406,
+   "start": 13.442,
+   "end": 18.004,
+   "words": [
+    {
+     "text": "And",
+     "start": 13.442,
+     "end": 13.545
+    },
+    {
+     "text": "the",
+     "start": 13.58,
+     "end": 13.673
+    },
+    {
+     "text": "only",
+     "start": 13.743,
+     "end": 13.952
+    },
+    {
+     "text": "thing",
+     "start": 14.01,
+     "end": 14.207
+    },
+    {
+     "text": "between",
+     "start": 14.265,
+     "end": 14.555
+    },
+    {
+     "text": "the",
+     "start": 14.59,
+     "end": 14.66
+    },
+    {
+     "text": "people's",
+     "start": 14.718,
+     "end": 15.113
+    },
+    {
+     "text": "seats",
+     "start": 15.147,
+     "end": 15.415
+    },
+    {
+     "text": "and",
+     "start": 15.449,
+     "end": 15.542
+    },
+    {
+     "text": "air",
+     "start": 15.6,
+     "end": 15.763
+    },
+    {
+     "text": "hotter",
+     "start": 15.832,
+     "end": 16.134
+    },
+    {
+     "text": "than",
+     "start": 16.181,
+     "end": 16.32
+    },
+    {
+     "text": "lava",
+     "start": 16.39,
+     "end": 16.796
+    },
+    {
+     "text": "is",
+     "start": 16.877,
+     "end": 17.098
+    },
+    {
+     "text": "this",
+     "start": 17.179,
+     "end": 17.411
+    },
+    {
+     "text": "shield",
+     "start": 17.481,
+     "end": 18.004
+    }
+   ]
+  },
+  {
+   "chapter": 0,
+   "line": 4,
+   "text": "It made it. It splashed down perfectly.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch0_open/beat_05.mp3",
+   "t_audio": 18.754,
+   "start": 18.754,
+   "end": 21.389,
+   "words": [
+    {
+     "text": "It",
+     "start": 18.754,
+     "end": 18.917
+    },
+    {
+     "text": "made",
+     "start": 18.986,
+     "end": 19.265
+    },
+    {
+     "text": "it",
+     "start": 19.3,
+     "end": 19.393
+    },
+    {
+     "text": "It",
+     "start": 19.706,
+     "end": 19.869
+    },
+    {
+     "text": "splashed",
+     "start": 19.938,
+     "end": 20.519
+    },
+    {
+     "text": "down",
+     "start": 20.554,
+     "end": 20.809
+    },
+    {
+     "text": "perfectly",
+     "start": 20.867,
+     "end": 21.389
+    }
+   ]
+  },
+  {
+   "chapter": 0,
+   "line": 5,
+   "text": "And then engineers lifted it out of the water, looked at that shield, and found something nobody expected.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch0_open/beat_06.mp3",
+   "t_audio": 22.106,
+   "start": 22.139,
+   "end": 28.015,
+   "words": [
+    {
+     "text": "And",
+     "start": 22.139,
+     "end": 22.245
+    },
+    {
+     "text": "then",
+     "start": 22.303,
+     "end": 22.617
+    },
+    {
+     "text": "engineers",
+     "start": 22.698,
+     "end": 23.221
+    },
+    {
+     "text": "lifted",
+     "start": 23.29,
+     "end": 23.627
+    },
+    {
+     "text": "it",
+     "start": 23.662,
+     "end": 23.731
+    },
+    {
+     "text": "out",
+     "start": 23.766,
+     "end": 23.882
+    },
+    {
+     "text": "of",
+     "start": 23.906,
+     "end": 23.952
+    },
+    {
+     "text": "the",
+     "start": 23.987,
+     "end": 24.056
+    },
+    {
+     "text": "water",
+     "start": 24.103,
+     "end": 24.428
+    },
+    {
+     "text": "looked",
+     "start": 24.846,
+     "end": 25.113
+    },
+    {
+     "text": "at",
+     "start": 25.148,
+     "end": 25.229
+    },
+    {
+     "text": "that",
+     "start": 25.276,
+     "end": 25.438
+    },
+    {
+     "text": "shield",
+     "start": 25.496,
+     "end": 25.937
+    },
+    {
+     "text": "and",
+     "start": 26.135,
+     "end": 26.274
+    },
+    {
+     "text": "found",
+     "start": 26.332,
+     "end": 26.576
+    },
+    {
+     "text": "something",
+     "start": 26.646,
+     "end": 26.982
+    },
+    {
+     "text": "nobody",
+     "start": 27.052,
+     "end": 27.423
+    },
+    {
+     "text": "expected",
+     "start": 27.481,
+     "end": 28.015
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 0,
+   "text": "December twenty twenty-two. Orion is coming home from the Moon.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_01.mp3",
+   "t_audio": 33.572,
+   "start": 33.615,
+   "end": 38.065,
+   "words": [
+    {
+     "text": "December",
+     "start": 33.615,
+     "end": 34.083
+    },
+    {
+     "text": "twenty",
+     "start": 34.129,
+     "end": 34.454
+    },
+    {
+     "text": "twenty-two",
+     "start": 34.512,
+     "end": 35.221
+    },
+    {
+     "text": "Orion",
+     "start": 35.546,
+     "end": 36.3
+    },
+    {
+     "text": "is",
+     "start": 36.37,
+     "end": 36.463
+    },
+    {
+     "text": "coming",
+     "start": 36.533,
+     "end": 36.846
+    },
+    {
+     "text": "home",
+     "start": 36.904,
+     "end": 37.159
+    },
+    {
+     "text": "from",
+     "start": 37.218,
+     "end": 37.415
+    },
+    {
+     "text": "the",
+     "start": 37.473,
+     "end": 37.543
+    },
+    {
+     "text": "Moon",
+     "start": 37.612,
+     "end": 38.065
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 1,
+   "text": "It's the first flight of the spacecraft NASA built to carry astronauts back there: Artemis One.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_02.mp3",
+   "t_audio": 38.053,
+   "start": 38.815,
+   "end": 45.437,
+   "words": [
+    {
+     "text": "It's",
+     "start": 38.815,
+     "end": 38.993
+    },
+    {
+     "text": "the",
+     "start": 39.028,
+     "end": 39.121
+    },
+    {
+     "text": "first",
+     "start": 39.191,
+     "end": 39.481
+    },
+    {
+     "text": "flight",
+     "start": 39.551,
+     "end": 39.853
+    },
+    {
+     "text": "of",
+     "start": 39.887,
+     "end": 39.945
+    },
+    {
+     "text": "the",
+     "start": 39.992,
+     "end": 40.062
+    },
+    {
+     "text": "spacecraft",
+     "start": 40.108,
+     "end": 40.77
+    },
+    {
+     "text": "NASA",
+     "start": 40.851,
+     "end": 41.257
+    },
+    {
+     "text": "built",
+     "start": 41.315,
+     "end": 41.571
+    },
+    {
+     "text": "to",
+     "start": 41.757,
+     "end": 41.873
+    },
+    {
+     "text": "carry",
+     "start": 41.954,
+     "end": 42.244
+    },
+    {
+     "text": "astronauts",
+     "start": 42.314,
+     "end": 42.836
+    },
+    {
+     "text": "back",
+     "start": 42.894,
+     "end": 43.08
+    },
+    {
+     "text": "there",
+     "start": 43.127,
+     "end": 43.382
+    },
+    {
+     "text": "Artemis",
+     "start": 44.171,
+     "end": 44.775
+    },
+    {
+     "text": "One",
+     "start": 44.914,
+     "end": 45.437
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 2,
+   "text": "Twenty-five and a half days, and more than a million miles.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_03.mp3",
+   "t_audio": 46.146,
+   "start": 46.187,
+   "end": 49.466,
+   "words": [
+    {
+     "text": "Twenty-five",
+     "start": 46.187,
+     "end": 46.75
+    },
+    {
+     "text": "and",
+     "start": 46.773,
+     "end": 46.843
+    },
+    {
+     "text": "a",
+     "start": 46.877,
+     "end": 46.901
+    },
+    {
+     "text": "half",
+     "start": 46.97,
+     "end": 47.156
+    },
+    {
+     "text": "days",
+     "start": 47.214,
+     "end": 47.586
+    },
+    {
+     "text": "and",
+     "start": 47.771,
+     "end": 47.934
+    },
+    {
+     "text": "more",
+     "start": 48.004,
+     "end": 48.155
+    },
+    {
+     "text": "than",
+     "start": 48.189,
+     "end": 48.305
+    },
+    {
+     "text": "a",
+     "start": 48.352,
+     "end": 48.375
+    },
+    {
+     "text": "million",
+     "start": 48.503,
+     "end": 48.909
+    },
+    {
+     "text": "miles",
+     "start": 48.979,
+     "end": 49.466
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 3,
+   "text": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_04.mp3",
+   "t_audio": 50.184,
+   "start": 50.216,
+   "end": 55.339,
+   "words": [
+    {
+     "text": "At",
+     "start": 50.216,
+     "end": 50.335
+    },
+    {
+     "text": "its",
+     "start": 50.381,
+     "end": 50.521
+    },
+    {
+     "text": "farthest",
+     "start": 50.579,
+     "end": 51.182
+    },
+    {
+     "text": "it",
+     "start": 51.531,
+     "end": 51.647
+    },
+    {
+     "text": "was",
+     "start": 51.693,
+     "end": 51.833
+    },
+    {
+     "text": "two",
+     "start": 51.914,
+     "end": 52.169
+    },
+    {
+     "text": "hundred",
+     "start": 52.297,
+     "end": 52.692
+    },
+    {
+     "text": "sixty-eight",
+     "start": 52.785,
+     "end": 53.563
+    },
+    {
+     "text": "thousand",
+     "start": 53.621,
+     "end": 54.178
+    },
+    {
+     "text": "miles",
+     "start": 54.247,
+     "end": 54.607
+    },
+    {
+     "text": "from",
+     "start": 54.665,
+     "end": 54.816
+    },
+    {
+     "text": "home",
+     "start": 54.886,
+     "end": 55.339
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 4,
+   "text": "Farther than any spacecraft built for people had ever gone.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_05.mp3",
+   "t_audio": 55.74,
+   "start": 56.089,
+   "end": 60.187,
+   "words": [
+    {
+     "text": "Farther",
+     "start": 56.089,
+     "end": 57.586
+    },
+    {
+     "text": "than",
+     "start": 57.632,
+     "end": 57.772
+    },
+    {
+     "text": "any",
+     "start": 57.83,
+     "end": 57.981
+    },
+    {
+     "text": "spacecraft",
+     "start": 58.039,
+     "end": 58.619
+    },
+    {
+     "text": "built",
+     "start": 58.666,
+     "end": 58.851
+    },
+    {
+     "text": "for",
+     "start": 58.886,
+     "end": 58.991
+    },
+    {
+     "text": "people",
+     "start": 59.037,
+     "end": 59.304
+    },
+    {
+     "text": "had",
+     "start": 59.351,
+     "end": 59.455
+    },
+    {
+     "text": "ever",
+     "start": 59.502,
+     "end": 59.664
+    },
+    {
+     "text": "gone",
+     "start": 59.722,
+     "end": 60.187
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 5,
+   "text": "No astronauts on this one.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_06.mp3",
+   "t_audio": 60.919,
+   "start": 60.937,
+   "end": 62.092,
+   "words": [
+    {
+     "text": "No",
+     "start": 60.937,
+     "end": 61.035
+    },
+    {
+     "text": "astronauts",
+     "start": 61.105,
+     "end": 61.592
+    },
+    {
+     "text": "on",
+     "start": 61.639,
+     "end": 61.708
+    },
+    {
+     "text": "this",
+     "start": 61.743,
+     "end": 61.883
+    },
+    {
+     "text": "one",
+     "start": 61.941,
+     "end": 62.092
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 6,
+   "text": "In the commander's seat: a manikin in a real spacesuit, covered in sensors.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_07.mp3",
+   "t_audio": 62.526,
+   "start": 62.842,
+   "end": 67.518,
+   "words": [
+    {
+     "text": "In",
+     "start": 62.842,
+     "end": 62.921
+    },
+    {
+     "text": "the",
+     "start": 62.956,
+     "end": 63.025
+    },
+    {
+     "text": "commander's",
+     "start": 63.072,
+     "end": 63.571
+    },
+    {
+     "text": "seat",
+     "start": 63.594,
+     "end": 63.884
+    },
+    {
+     "text": "a",
+     "start": 64.233,
+     "end": 64.291
+    },
+    {
+     "text": "manikin",
+     "start": 64.418,
+     "end": 64.871
+    },
+    {
+     "text": "in",
+     "start": 64.929,
+     "end": 64.987
+    },
+    {
+     "text": "a",
+     "start": 65.034,
+     "end": 65.069
+    },
+    {
+     "text": "real",
+     "start": 65.161,
+     "end": 65.452
+    },
+    {
+     "text": "spacesuit",
+     "start": 65.521,
+     "end": 66.125
+    },
+    {
+     "text": "covered",
+     "start": 66.346,
+     "end": 66.74
+    },
+    {
+     "text": "in",
+     "start": 66.787,
+     "end": 66.857
+    },
+    {
+     "text": "sensors",
+     "start": 66.938,
+     "end": 67.518
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 7,
+   "text": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_08.mp3",
+   "t_audio": 67.918,
+   "start": 68.268,
+   "end": 74.048,
+   "words": [
+    {
+     "text": "It",
+     "start": 68.268,
+     "end": 68.406
+    },
+    {
+     "text": "measured",
+     "start": 68.475,
+     "end": 68.824
+    },
+    {
+     "text": "every",
+     "start": 68.87,
+     "end": 69.067
+    },
+    {
+     "text": "shake",
+     "start": 69.125,
+     "end": 69.404
+    },
+    {
+     "text": "and",
+     "start": 69.439,
+     "end": 69.52
+    },
+    {
+     "text": "every",
+     "start": 69.578,
+     "end": 69.787
+    },
+    {
+     "text": "bit",
+     "start": 69.845,
+     "end": 69.985
+    },
+    {
+     "text": "of",
+     "start": 70.031,
+     "end": 70.077
+    },
+    {
+     "text": "radiation",
+     "start": 70.112,
+     "end": 70.739
+    },
+    {
+     "text": "so",
+     "start": 71.122,
+     "end": 71.273
+    },
+    {
+     "text": "the",
+     "start": 71.331,
+     "end": 71.401
+    },
+    {
+     "text": "next",
+     "start": 71.459,
+     "end": 71.68
+    },
+    {
+     "text": "crew",
+     "start": 71.726,
+     "end": 71.935
+    },
+    {
+     "text": "would",
+     "start": 71.97,
+     "end": 72.121
+    },
+    {
+     "text": "know",
+     "start": 72.156,
+     "end": 72.307
+    },
+    {
+     "text": "exactly",
+     "start": 72.376,
+     "end": 73.096
+    },
+    {
+     "text": "what",
+     "start": 73.166,
+     "end": 73.375
+    },
+    {
+     "text": "they'd",
+     "start": 73.41,
+     "end": 73.642
+    },
+    {
+     "text": "feel",
+     "start": 73.688,
+     "end": 74.048
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "line": 8,
+   "text": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch1_passenger/beat_09.mp3",
+   "t_audio": 74.767,
+   "start": 74.798,
+   "end": 79.341,
+   "words": [
+    {
+     "text": "A",
+     "start": 74.798,
+     "end": 74.871
+    },
+    {
+     "text": "dummy",
+     "start": 74.953,
+     "end": 75.208
+    },
+    {
+     "text": "went",
+     "start": 75.266,
+     "end": 75.417
+    },
+    {
+     "text": "to",
+     "start": 75.452,
+     "end": 75.51
+    },
+    {
+     "text": "the",
+     "start": 75.568,
+     "end": 75.638
+    },
+    {
+     "text": "Moon",
+     "start": 75.673,
+     "end": 75.986
+    },
+    {
+     "text": "Not",
+     "start": 76.985,
+     "end": 77.193
+    },
+    {
+     "text": "me",
+     "start": 77.24,
+     "end": 77.507
+    },
+    {
+     "text": "I'm",
+     "start": 77.6,
+     "end": 77.739
+    },
+    {
+     "text": "fine",
+     "start": 77.797,
+     "end": 78.308
+    },
+    {
+     "text": "I'm",
+     "start": 78.424,
+     "end": 78.563
+    },
+    {
+     "text": "totally",
+     "start": 78.61,
+     "end": 78.935
+    },
+    {
+     "text": "fine",
+     "start": 78.993,
+     "end": 79.341
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 0,
+   "text": "For most of the trip, the capsule rides on a service module: the engine, the fuel, and four solar wings.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_01.mp3",
+   "t_audio": 82.348,
+   "start": 82.741,
+   "end": 90.127,
+   "words": [
+    {
+     "text": "For",
+     "start": 82.741,
+     "end": 82.859
+    },
+    {
+     "text": "most",
+     "start": 82.917,
+     "end": 83.137
+    },
+    {
+     "text": "of",
+     "start": 83.184,
+     "end": 83.242
+    },
+    {
+     "text": "the",
+     "start": 83.288,
+     "end": 83.358
+    },
+    {
+     "text": "trip",
+     "start": 83.405,
+     "end": 83.66
+    },
+    {
+     "text": "the",
+     "start": 83.939,
+     "end": 84.043
+    },
+    {
+     "text": "capsule",
+     "start": 84.101,
+     "end": 84.507
+    },
+    {
+     "text": "rides",
+     "start": 84.554,
+     "end": 84.914
+    },
+    {
+     "text": "on",
+     "start": 84.96,
+     "end": 85.053
+    },
+    {
+     "text": "a",
+     "start": 85.1,
+     "end": 85.123
+    },
+    {
+     "text": "service",
+     "start": 85.216,
+     "end": 85.599
+    },
+    {
+     "text": "module",
+     "start": 85.634,
+     "end": 86.214
+    },
+    {
+     "text": "the",
+     "start": 86.586,
+     "end": 86.69
+    },
+    {
+     "text": "engine",
+     "start": 86.783,
+     "end": 87.34
+    },
+    {
+     "text": "the",
+     "start": 87.526,
+     "end": 87.631
+    },
+    {
+     "text": "fuel",
+     "start": 87.689,
+     "end": 88.176
+    },
+    {
+     "text": "and",
+     "start": 88.466,
+     "end": 88.757
+    },
+    {
+     "text": "four",
+     "start": 88.85,
+     "end": 89.151
+    },
+    {
+     "text": "solar",
+     "start": 89.244,
+     "end": 89.627
+    },
+    {
+     "text": "wings",
+     "start": 89.686,
+     "end": 90.127
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 1,
+   "text": "Twenty minutes before it reaches the air, the capsule lets go.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_02.mp3",
+   "t_audio": 90.816,
+   "start": 90.877,
+   "end": 94.102,
+   "words": [
+    {
+     "text": "Twenty",
+     "start": 90.877,
+     "end": 91.141
+    },
+    {
+     "text": "minutes",
+     "start": 91.188,
+     "end": 91.42
+    },
+    {
+     "text": "before",
+     "start": 91.455,
+     "end": 91.733
+    },
+    {
+     "text": "it",
+     "start": 91.768,
+     "end": 91.826
+    },
+    {
+     "text": "reaches",
+     "start": 91.873,
+     "end": 92.174
+    },
+    {
+     "text": "the",
+     "start": 92.232,
+     "end": 92.314
+    },
+    {
+     "text": "air",
+     "start": 92.383,
+     "end": 92.708
+    },
+    {
+     "text": "the",
+     "start": 92.964,
+     "end": 93.057
+    },
+    {
+     "text": "capsule",
+     "start": 93.126,
+     "end": 93.544
+    },
+    {
+     "text": "lets",
+     "start": 93.568,
+     "end": 93.777
+    },
+    {
+     "text": "go",
+     "start": 93.835,
+     "end": 94.102
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 2,
+   "text": "The service module drifts away. It will burn up.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_03.mp3",
+   "t_audio": 94.798,
+   "start": 94.852,
+   "end": 98.142,
+   "words": [
+    {
+     "text": "The",
+     "start": 94.852,
+     "end": 94.949
+    },
+    {
+     "text": "service",
+     "start": 95.03,
+     "end": 95.425
+    },
+    {
+     "text": "module",
+     "start": 95.46,
+     "end": 95.866
+    },
+    {
+     "text": "drifts",
+     "start": 95.901,
+     "end": 96.18
+    },
+    {
+     "text": "away",
+     "start": 96.226,
+     "end": 96.598
+    },
+    {
+     "text": "It",
+     "start": 97.062,
+     "end": 97.236
+    },
+    {
+     "text": "will",
+     "start": 97.283,
+     "end": 97.457
+    },
+    {
+     "text": "burn",
+     "start": 97.526,
+     "end": 97.886
+    },
+    {
+     "text": "up",
+     "start": 97.968,
+     "end": 98.142
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 3,
+   "text": "The capsule turns its heat shield forward, toward the Earth. Now it's on its own.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_04.mp3",
+   "t_audio": 99.653,
+   "start": 100.092,
+   "end": 104.773,
+   "words": [
+    {
+     "text": "The",
+     "start": 100.092,
+     "end": 100.187
+    },
+    {
+     "text": "capsule",
+     "start": 100.257,
+     "end": 100.768
+    },
+    {
+     "text": "turns",
+     "start": 100.802,
+     "end": 101.081
+    },
+    {
+     "text": "its",
+     "start": 101.139,
+     "end": 101.255
+    },
+    {
+     "text": "heat",
+     "start": 101.29,
+     "end": 101.453
+    },
+    {
+     "text": "shield",
+     "start": 101.499,
+     "end": 101.766
+    },
+    {
+     "text": "forward",
+     "start": 101.812,
+     "end": 102.23
+    },
+    {
+     "text": "toward",
+     "start": 102.381,
+     "end": 102.73
+    },
+    {
+     "text": "the",
+     "start": 102.776,
+     "end": 102.846
+    },
+    {
+     "text": "Earth",
+     "start": 102.904,
+     "end": 103.182
+    },
+    {
+     "text": "Now",
+     "start": 103.682,
+     "end": 103.925
+    },
+    {
+     "text": "it's",
+     "start": 103.995,
+     "end": 104.134
+    },
+    {
+     "text": "on",
+     "start": 104.181,
+     "end": 104.262
+    },
+    {
+     "text": "its",
+     "start": 104.32,
+     "end": 104.436
+    },
+    {
+     "text": "own",
+     "start": 104.494,
+     "end": 104.773
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 4,
+   "text": "It's moving at eleven kilometers a second. Fast enough to cross the whole United States in about seven minutes.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_05.mp3",
+   "t_audio": 104.756,
+   "start": 105.523,
+   "end": 112.175,
+   "words": [
+    {
+     "text": "It's",
+     "start": 105.523,
+     "end": 105.72
+    },
+    {
+     "text": "moving",
+     "start": 105.801,
+     "end": 106.138
+    },
+    {
+     "text": "at",
+     "start": 106.196,
+     "end": 106.277
+    },
+    {
+     "text": "eleven",
+     "start": 106.335,
+     "end": 106.765
+    },
+    {
+     "text": "kilometers",
+     "start": 106.823,
+     "end": 107.438
+    },
+    {
+     "text": "a",
+     "start": 107.496,
+     "end": 107.531
+    },
+    {
+     "text": "second",
+     "start": 107.612,
+     "end": 107.995
+    },
+    {
+     "text": "Fast",
+     "start": 108.785,
+     "end": 109.11
+    },
+    {
+     "text": "enough",
+     "start": 109.168,
+     "end": 109.388
+    },
+    {
+     "text": "to",
+     "start": 109.423,
+     "end": 109.47
+    },
+    {
+     "text": "cross",
+     "start": 109.528,
+     "end": 109.783
+    },
+    {
+     "text": "the",
+     "start": 109.818,
+     "end": 109.888
+    },
+    {
+     "text": "whole",
+     "start": 109.934,
+     "end": 110.166
+    },
+    {
+     "text": "United",
+     "start": 110.224,
+     "end": 110.573
+    },
+    {
+     "text": "States",
+     "start": 110.619,
+     "end": 110.944
+    },
+    {
+     "text": "in",
+     "start": 110.979,
+     "end": 111.049
+    },
+    {
+     "text": "about",
+     "start": 111.095,
+     "end": 111.362
+    },
+    {
+     "text": "seven",
+     "start": 111.42,
+     "end": 111.734
+    },
+    {
+     "text": "minutes",
+     "start": 111.792,
+     "end": 112.175
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 5,
+   "text": "Coming home from the space station, a capsule hits the air at about seventeen thousand miles an hour.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_06.mp3",
+   "t_audio": 112.652,
+   "start": 112.925,
+   "end": 119.479,
+   "words": [
+    {
+     "text": "Coming",
+     "start": 112.925,
+     "end": 113.256
+    },
+    {
+     "text": "home",
+     "start": 113.325,
+     "end": 113.639
+    },
+    {
+     "text": "from",
+     "start": 113.685,
+     "end": 113.836
+    },
+    {
+     "text": "the",
+     "start": 113.883,
+     "end": 113.952
+    },
+    {
+     "text": "space",
+     "start": 113.987,
+     "end": 114.289
+    },
+    {
+     "text": "station",
+     "start": 114.312,
+     "end": 114.788
+    },
+    {
+     "text": "a",
+     "start": 115.171,
+     "end": 115.264
+    },
+    {
+     "text": "capsule",
+     "start": 115.392,
+     "end": 115.972
+    },
+    {
+     "text": "hits",
+     "start": 116.031,
+     "end": 116.274
+    },
+    {
+     "text": "the",
+     "start": 116.332,
+     "end": 116.425
+    },
+    {
+     "text": "air",
+     "start": 116.495,
+     "end": 116.785
+    },
+    {
+     "text": "at",
+     "start": 116.913,
+     "end": 117.075
+    },
+    {
+     "text": "about",
+     "start": 117.133,
+     "end": 117.424
+    },
+    {
+     "text": "seventeen",
+     "start": 117.493,
+     "end": 118.097
+    },
+    {
+     "text": "thousand",
+     "start": 118.155,
+     "end": 118.596
+    },
+    {
+     "text": "miles",
+     "start": 118.654,
+     "end": 119.014
+    },
+    {
+     "text": "an",
+     "start": 119.061,
+     "end": 119.13
+    },
+    {
+     "text": "hour",
+     "start": 119.177,
+     "end": 119.479
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 6,
+   "text": "Coming home from the Moon, it's twenty-five thousand. That doesn't sound like much more.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_07.mp3",
+   "t_audio": 120.202,
+   "start": 120.229,
+   "end": 125.392,
+   "words": [
+    {
+     "text": "Coming",
+     "start": 120.229,
+     "end": 120.504
+    },
+    {
+     "text": "home",
+     "start": 120.55,
+     "end": 120.748
+    },
+    {
+     "text": "from",
+     "start": 120.771,
+     "end": 120.91
+    },
+    {
+     "text": "the",
+     "start": 120.957,
+     "end": 121.026
+    },
+    {
+     "text": "Moon",
+     "start": 121.084,
+     "end": 121.305
+    },
+    {
+     "text": "it's",
+     "start": 121.363,
+     "end": 121.502
+    },
+    {
+     "text": "twenty-five",
+     "start": 121.537,
+     "end": 122.129
+    },
+    {
+     "text": "thousand",
+     "start": 122.164,
+     "end": 122.756
+    },
+    {
+     "text": "That",
+     "start": 123.29,
+     "end": 123.546
+    },
+    {
+     "text": "doesn't",
+     "start": 123.615,
+     "end": 123.964
+    },
+    {
+     "text": "sound",
+     "start": 124.01,
+     "end": 124.277
+    },
+    {
+     "text": "like",
+     "start": 124.335,
+     "end": 124.544
+    },
+    {
+     "text": "much",
+     "start": 124.602,
+     "end": 124.846
+    },
+    {
+     "text": "more",
+     "start": 124.916,
+     "end": 125.392
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 7,
+   "text": "But the energy grows with the speed squared. Every pound of this capsule is carrying about twice as much.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_08.mp3",
+   "t_audio": 125.368,
+   "start": 126.142,
+   "end": 133.112,
+   "words": [
+    {
+     "text": "But",
+     "start": 126.142,
+     "end": 126.285
+    },
+    {
+     "text": "the",
+     "start": 126.32,
+     "end": 126.39
+    },
+    {
+     "text": "energy",
+     "start": 126.459,
+     "end": 126.784
+    },
+    {
+     "text": "grows",
+     "start": 126.854,
+     "end": 127.191
+    },
+    {
+     "text": "with",
+     "start": 127.249,
+     "end": 127.377
+    },
+    {
+     "text": "the",
+     "start": 127.411,
+     "end": 127.481
+    },
+    {
+     "text": "speed",
+     "start": 127.527,
+     "end": 127.876
+    },
+    {
+     "text": "squared",
+     "start": 127.934,
+     "end": 128.468
+    },
+    {
+     "text": "Every",
+     "start": 129.13,
+     "end": 129.64
+    },
+    {
+     "text": "pound",
+     "start": 129.768,
+     "end": 130.175
+    },
+    {
+     "text": "of",
+     "start": 130.233,
+     "end": 130.291
+    },
+    {
+     "text": "this",
+     "start": 130.349,
+     "end": 130.523
+    },
+    {
+     "text": "capsule",
+     "start": 130.592,
+     "end": 131.196
+    },
+    {
+     "text": "is",
+     "start": 131.266,
+     "end": 131.475
+    },
+    {
+     "text": "carrying",
+     "start": 131.545,
+     "end": 131.893
+    },
+    {
+     "text": "about",
+     "start": 131.928,
+     "end": 132.16
+    },
+    {
+     "text": "twice",
+     "start": 132.183,
+     "end": 132.555
+    },
+    {
+     "text": "as",
+     "start": 132.589,
+     "end": 132.671
+    },
+    {
+     "text": "much",
+     "start": 132.74,
+     "end": 133.112
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "line": 8,
+   "text": "No engine can stop it now. The only brake left is the air itself.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch2_letgo/beat_09.mp3",
+   "t_audio": 133.547,
+   "start": 133.862,
+   "end": 138.075,
+   "words": [
+    {
+     "text": "No",
+     "start": 133.862,
+     "end": 134.058
+    },
+    {
+     "text": "engine",
+     "start": 134.139,
+     "end": 134.453
+    },
+    {
+     "text": "can",
+     "start": 134.487,
+     "end": 134.615
+    },
+    {
+     "text": "stop",
+     "start": 134.673,
+     "end": 134.975
+    },
+    {
+     "text": "it",
+     "start": 135.033,
+     "end": 135.114
+    },
+    {
+     "text": "now",
+     "start": 135.161,
+     "end": 135.428
+    },
+    {
+     "text": "The",
+     "start": 135.904,
+     "end": 136.032
+    },
+    {
+     "text": "only",
+     "start": 136.101,
+     "end": 136.322
+    },
+    {
+     "text": "brake",
+     "start": 136.391,
+     "end": 136.647
+    },
+    {
+     "text": "left",
+     "start": 136.693,
+     "end": 136.937
+    },
+    {
+     "text": "is",
+     "start": 136.995,
+     "end": 137.076
+    },
+    {
+     "text": "the",
+     "start": 137.134,
+     "end": 137.227
+    },
+    {
+     "text": "air",
+     "start": 137.309,
+     "end": 137.506
+    },
+    {
+     "text": "itself",
+     "start": 137.576,
+     "end": 138.075
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 0,
+   "text": "At four hundred thousand feet, the air is so thin you would still call it space.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_01.mp3",
+   "t_audio": 141.445,
+   "start": 141.475,
+   "end": 145.892,
+   "words": [
+    {
+     "text": "At",
+     "start": 141.475,
+     "end": 141.596
+    },
+    {
+     "text": "four",
+     "start": 141.666,
+     "end": 141.898
+    },
+    {
+     "text": "hundred",
+     "start": 141.944,
+     "end": 142.176
+    },
+    {
+     "text": "thousand",
+     "start": 142.211,
+     "end": 142.536
+    },
+    {
+     "text": "feet",
+     "start": 142.594,
+     "end": 142.838
+    },
+    {
+     "text": "the",
+     "start": 143.024,
+     "end": 143.14
+    },
+    {
+     "text": "air",
+     "start": 143.21,
+     "end": 143.395
+    },
+    {
+     "text": "is",
+     "start": 143.442,
+     "end": 143.523
+    },
+    {
+     "text": "so",
+     "start": 143.57,
+     "end": 143.697
+    },
+    {
+     "text": "thin",
+     "start": 143.779,
+     "end": 144.139
+    },
+    {
+     "text": "you",
+     "start": 144.324,
+     "end": 144.417
+    },
+    {
+     "text": "would",
+     "start": 144.464,
+     "end": 144.626
+    },
+    {
+     "text": "still",
+     "start": 144.673,
+     "end": 144.928
+    },
+    {
+     "text": "call",
+     "start": 144.998,
+     "end": 145.183
+    },
+    {
+     "text": "it",
+     "start": 145.241,
+     "end": 145.311
+    },
+    {
+     "text": "space",
+     "start": 145.358,
+     "end": 145.892
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 1,
+   "text": "But at this speed, even that is enough.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_02.mp3",
+   "t_audio": 146.598,
+   "start": 146.642,
+   "end": 149.059,
+   "words": [
+    {
+     "text": "But",
+     "start": 146.642,
+     "end": 146.761
+    },
+    {
+     "text": "at",
+     "start": 146.807,
+     "end": 146.888
+    },
+    {
+     "text": "this",
+     "start": 146.923,
+     "end": 147.074
+    },
+    {
+     "text": "speed",
+     "start": 147.109,
+     "end": 147.573
+    },
+    {
+     "text": "even",
+     "start": 148.003,
+     "end": 148.27
+    },
+    {
+     "text": "that",
+     "start": 148.316,
+     "end": 148.56
+    },
+    {
+     "text": "is",
+     "start": 148.618,
+     "end": 148.699
+    },
+    {
+     "text": "enough",
+     "start": 148.769,
+     "end": 149.059
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 2,
+   "text": "Look at the shape. A rocket going up is pointy. A capsule coming home is blunt, on purpose.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_03.mp3",
+   "t_audio": 149.425,
+   "start": 149.809,
+   "end": 156.089,
+   "words": [
+    {
+     "text": "Look",
+     "start": 149.809,
+     "end": 149.959
+    },
+    {
+     "text": "at",
+     "start": 150.017,
+     "end": 150.075
+    },
+    {
+     "text": "the",
+     "start": 150.11,
+     "end": 150.191
+    },
+    {
+     "text": "shape",
+     "start": 150.249,
+     "end": 150.737
+    },
+    {
+     "text": "A",
+     "start": 151.132,
+     "end": 151.225
+    },
+    {
+     "text": "rocket",
+     "start": 151.317,
+     "end": 151.631
+    },
+    {
+     "text": "going",
+     "start": 151.666,
+     "end": 151.91
+    },
+    {
+     "text": "up",
+     "start": 151.956,
+     "end": 152.072
+    },
+    {
+     "text": "is",
+     "start": 152.13,
+     "end": 152.211
+    },
+    {
+     "text": "pointy",
+     "start": 152.293,
+     "end": 152.722
+    },
+    {
+     "text": "A",
+     "start": 153.071,
+     "end": 153.14
+    },
+    {
+     "text": "capsule",
+     "start": 153.221,
+     "end": 153.663
+    },
+    {
+     "text": "coming",
+     "start": 153.709,
+     "end": 153.976
+    },
+    {
+     "text": "home",
+     "start": 154.023,
+     "end": 154.208
+    },
+    {
+     "text": "is",
+     "start": 154.243,
+     "end": 154.324
+    },
+    {
+     "text": "blunt",
+     "start": 154.394,
+     "end": 154.719
+    },
+    {
+     "text": "on",
+     "start": 155.102,
+     "end": 155.404
+    },
+    {
+     "text": "purpose",
+     "start": 155.485,
+     "end": 156.089
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 3,
+   "text": "Engineers worked this out in the nineteen fifties: a blunt face pushes the shock wave out ahead of it,",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_04.mp3",
+   "t_audio": 156.839,
+   "start": 156.839,
+   "end": 162.528,
+   "words": [
+    {
+     "text": "Engineers",
+     "start": 156.839,
+     "end": 157.431
+    },
+    {
+     "text": "worked",
+     "start": 157.489,
+     "end": 157.745
+    },
+    {
+     "text": "this",
+     "start": 157.768,
+     "end": 157.884
+    },
+    {
+     "text": "out",
+     "start": 157.942,
+     "end": 158.081
+    },
+    {
+     "text": "in",
+     "start": 158.128,
+     "end": 158.186
+    },
+    {
+     "text": "the",
+     "start": 158.221,
+     "end": 158.29
+    },
+    {
+     "text": "nineteen",
+     "start": 158.325,
+     "end": 158.697
+    },
+    {
+     "text": "fifties",
+     "start": 158.755,
+     "end": 159.184
+    },
+    {
+     "text": "a",
+     "start": 159.707,
+     "end": 159.765
+    },
+    {
+     "text": "blunt",
+     "start": 159.846,
+     "end": 160.148
+    },
+    {
+     "text": "face",
+     "start": 160.218,
+     "end": 160.647
+    },
+    {
+     "text": "pushes",
+     "start": 160.74,
+     "end": 161.158
+    },
+    {
+     "text": "the",
+     "start": 161.204,
+     "end": 161.286
+    },
+    {
+     "text": "shock",
+     "start": 161.332,
+     "end": 161.576
+    },
+    {
+     "text": "wave",
+     "start": 161.646,
+     "end": 161.889
+    },
+    {
+     "text": "out",
+     "start": 161.924,
+     "end": 162.052
+    },
+    {
+     "text": "ahead",
+     "start": 162.087,
+     "end": 162.272
+    },
+    {
+     "text": "of",
+     "start": 162.307,
+     "end": 162.365
+    },
+    {
+     "text": "it",
+     "start": 162.412,
+     "end": 162.528
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 4,
+   "text": "and most of the heat stays in the air, instead of pouring into the ship.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_05.mp3",
+   "t_audio": 163.058,
+   "start": 163.278,
+   "end": 167.156,
+   "words": [
+    {
+     "text": "and",
+     "start": 163.278,
+     "end": 163.383
+    },
+    {
+     "text": "most",
+     "start": 163.441,
+     "end": 163.673
+    },
+    {
+     "text": "of",
+     "start": 163.731,
+     "end": 163.789
+    },
+    {
+     "text": "the",
+     "start": 163.824,
+     "end": 163.906
+    },
+    {
+     "text": "heat",
+     "start": 163.964,
+     "end": 164.161
+    },
+    {
+     "text": "stays",
+     "start": 164.219,
+     "end": 164.544
+    },
+    {
+     "text": "in",
+     "start": 164.602,
+     "end": 164.672
+    },
+    {
+     "text": "the",
+     "start": 164.718,
+     "end": 164.799
+    },
+    {
+     "text": "air",
+     "start": 164.881,
+     "end": 165.206
+    },
+    {
+     "text": "instead",
+     "start": 165.519,
+     "end": 165.879
+    },
+    {
+     "text": "of",
+     "start": 165.914,
+     "end": 165.972
+    },
+    {
+     "text": "pouring",
+     "start": 166.019,
+     "end": 166.378
+    },
+    {
+     "text": "into",
+     "start": 166.448,
+     "end": 166.645
+    },
+    {
+     "text": "the",
+     "start": 166.715,
+     "end": 166.796
+    },
+    {
+     "text": "ship",
+     "start": 166.854,
+     "end": 167.156
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 5,
+   "text": "Orion's shield is sixteen and a half feet across. The biggest of its kind ever built for a crew.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_06.mp3",
+   "t_audio": 166.763,
+   "start": 167.906,
+   "end": 174.681,
+   "words": [
+    {
+     "text": "Orion's",
+     "start": 167.906,
+     "end": 168.504
+    },
+    {
+     "text": "shield",
+     "start": 168.528,
+     "end": 168.922
+    },
+    {
+     "text": "is",
+     "start": 168.981,
+     "end": 169.073
+    },
+    {
+     "text": "sixteen",
+     "start": 169.12,
+     "end": 169.584
+    },
+    {
+     "text": "and",
+     "start": 169.642,
+     "end": 169.724
+    },
+    {
+     "text": "a",
+     "start": 169.77,
+     "end": 169.805
+    },
+    {
+     "text": "half",
+     "start": 169.886,
+     "end": 170.107
+    },
+    {
+     "text": "feet",
+     "start": 170.153,
+     "end": 170.362
+    },
+    {
+     "text": "across",
+     "start": 170.397,
+     "end": 170.931
+    },
+    {
+     "text": "The",
+     "start": 171.581,
+     "end": 171.744
+    },
+    {
+     "text": "biggest",
+     "start": 171.871,
+     "end": 172.301
+    },
+    {
+     "text": "of",
+     "start": 172.359,
+     "end": 172.429
+    },
+    {
+     "text": "its",
+     "start": 172.487,
+     "end": 172.614
+    },
+    {
+     "text": "kind",
+     "start": 172.672,
+     "end": 173.16
+    },
+    {
+     "text": "ever",
+     "start": 173.416,
+     "end": 173.741
+    },
+    {
+     "text": "built",
+     "start": 173.81,
+     "end": 174.031
+    },
+    {
+     "text": "for",
+     "start": 174.089,
+     "end": 174.228
+    },
+    {
+     "text": "a",
+     "start": 174.298,
+     "end": 174.333
+    },
+    {
+     "text": "crew",
+     "start": 174.391,
+     "end": 174.681
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 6,
+   "text": "The air in front of the shield can't get out of the way.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_07.mp3",
+   "t_audio": 175.39,
+   "start": 175.431,
+   "end": 177.886,
+   "words": [
+    {
+     "text": "The",
+     "start": 175.431,
+     "end": 175.553
+    },
+    {
+     "text": "air",
+     "start": 175.634,
+     "end": 175.82
+    },
+    {
+     "text": "in",
+     "start": 175.878,
+     "end": 175.947
+    },
+    {
+     "text": "front",
+     "start": 176.017,
+     "end": 176.214
+    },
+    {
+     "text": "of",
+     "start": 176.249,
+     "end": 176.296
+    },
+    {
+     "text": "the",
+     "start": 176.33,
+     "end": 176.4
+    },
+    {
+     "text": "shield",
+     "start": 176.435,
+     "end": 176.714
+    },
+    {
+     "text": "can't",
+     "start": 176.772,
+     "end": 176.992
+    },
+    {
+     "text": "get",
+     "start": 177.039,
+     "end": 177.19
+    },
+    {
+     "text": "out",
+     "start": 177.236,
+     "end": 177.352
+    },
+    {
+     "text": "of",
+     "start": 177.375,
+     "end": 177.433
+    },
+    {
+     "text": "the",
+     "start": 177.457,
+     "end": 177.526
+    },
+    {
+     "text": "way",
+     "start": 177.573,
+     "end": 177.886
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 7,
+   "text": "It piles up into a shock wave, about a foot in front of the shield.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_08.mp3",
+   "t_audio": 178.636,
+   "start": 178.636,
+   "end": 182.432,
+   "words": [
+    {
+     "text": "It",
+     "start": 178.636,
+     "end": 178.81
+    },
+    {
+     "text": "piles",
+     "start": 178.88,
+     "end": 179.286
+    },
+    {
+     "text": "up",
+     "start": 179.344,
+     "end": 179.46
+    },
+    {
+     "text": "into",
+     "start": 179.53,
+     "end": 179.751
+    },
+    {
+     "text": "a",
+     "start": 179.82,
+     "end": 179.843
+    },
+    {
+     "text": "shock",
+     "start": 179.901,
+     "end": 180.18
+    },
+    {
+     "text": "wave",
+     "start": 180.25,
+     "end": 180.656
+    },
+    {
+     "text": "about",
+     "start": 180.819,
+     "end": 181.086
+    },
+    {
+     "text": "a",
+     "start": 181.121,
+     "end": 181.144
+    },
+    {
+     "text": "foot",
+     "start": 181.213,
+     "end": 181.411
+    },
+    {
+     "text": "in",
+     "start": 181.457,
+     "end": 181.515
+    },
+    {
+     "text": "front",
+     "start": 181.562,
+     "end": 181.736
+    },
+    {
+     "text": "of",
+     "start": 181.771,
+     "end": 181.817
+    },
+    {
+     "text": "the",
+     "start": 181.852,
+     "end": 181.922
+    },
+    {
+     "text": "shield",
+     "start": 181.968,
+     "end": 182.432
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 8,
+   "text": "Squeezed that hard, the air heats to thousands of degrees.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_09.mp3",
+   "t_audio": 182.441,
+   "start": 183.182,
+   "end": 187.189,
+   "words": [
+    {
+     "text": "Squeezed",
+     "start": 183.182,
+     "end": 184.136
+    },
+    {
+     "text": "that",
+     "start": 184.171,
+     "end": 184.333
+    },
+    {
+     "text": "hard",
+     "start": 184.391,
+     "end": 184.751
+    },
+    {
+     "text": "the",
+     "start": 184.995,
+     "end": 185.1
+    },
+    {
+     "text": "air",
+     "start": 185.169,
+     "end": 185.355
+    },
+    {
+     "text": "heats",
+     "start": 185.425,
+     "end": 185.657
+    },
+    {
+     "text": "to",
+     "start": 185.715,
+     "end": 185.808
+    },
+    {
+     "text": "thousands",
+     "start": 185.936,
+     "end": 186.528
+    },
+    {
+     "text": "of",
+     "start": 186.563,
+     "end": 186.621
+    },
+    {
+     "text": "degrees",
+     "start": 186.667,
+     "end": 187.189
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 9,
+   "text": "So hot it starts to glow. The molecules tear apart. The air becomes plasma.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_10.mp3",
+   "t_audio": 187.512,
+   "start": 187.939,
+   "end": 193.63,
+   "words": [
+    {
+     "text": "So",
+     "start": 187.939,
+     "end": 188.162
+    },
+    {
+     "text": "hot",
+     "start": 188.29,
+     "end": 188.627
+    },
+    {
+     "text": "it",
+     "start": 188.673,
+     "end": 188.754
+    },
+    {
+     "text": "starts",
+     "start": 188.824,
+     "end": 189.184
+    },
+    {
+     "text": "to",
+     "start": 189.23,
+     "end": 189.3
+    },
+    {
+     "text": "glow",
+     "start": 189.346,
+     "end": 189.73
+    },
+    {
+     "text": "The",
+     "start": 190.147,
+     "end": 190.252
+    },
+    {
+     "text": "molecules",
+     "start": 190.31,
+     "end": 190.937
+    },
+    {
+     "text": "tear",
+     "start": 190.995,
+     "end": 191.204
+    },
+    {
+     "text": "apart",
+     "start": 191.25,
+     "end": 191.657
+    },
+    {
+     "text": "The",
+     "start": 192.133,
+     "end": 192.26
+    },
+    {
+     "text": "air",
+     "start": 192.33,
+     "end": 192.539
+    },
+    {
+     "text": "becomes",
+     "start": 192.609,
+     "end": 193.004
+    },
+    {
+     "text": "plasma",
+     "start": 193.062,
+     "end": 193.63
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 10,
+   "text": "The shield's face reaches five thousand degrees Fahrenheit. About half as hot as the surface of the Sun.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_11.mp3",
+   "t_audio": 195.318,
+   "start": 195.38,
+   "end": 201.274,
+   "words": [
+    {
+     "text": "The",
+     "start": 195.38,
+     "end": 195.457
+    },
+    {
+     "text": "shield's",
+     "start": 195.504,
+     "end": 195.852
+    },
+    {
+     "text": "face",
+     "start": 195.898,
+     "end": 196.2
+    },
+    {
+     "text": "reaches",
+     "start": 196.258,
+     "end": 196.583
+    },
+    {
+     "text": "five",
+     "start": 196.676,
+     "end": 197.025
+    },
+    {
+     "text": "thousand",
+     "start": 197.059,
+     "end": 197.431
+    },
+    {
+     "text": "degrees",
+     "start": 197.477,
+     "end": 197.826
+    },
+    {
+     "text": "Fahrenheit",
+     "start": 197.895,
+     "end": 198.604
+    },
+    {
+     "text": "About",
+     "start": 198.917,
+     "end": 199.219
+    },
+    {
+     "text": "half",
+     "start": 199.277,
+     "end": 199.486
+    },
+    {
+     "text": "as",
+     "start": 199.544,
+     "end": 199.625
+    },
+    {
+     "text": "hot",
+     "start": 199.683,
+     "end": 199.916
+    },
+    {
+     "text": "as",
+     "start": 199.962,
+     "end": 200.032
+    },
+    {
+     "text": "the",
+     "start": 200.09,
+     "end": 200.159
+    },
+    {
+     "text": "surface",
+     "start": 200.229,
+     "end": 200.601
+    },
+    {
+     "text": "of",
+     "start": 200.635,
+     "end": 200.705
+    },
+    {
+     "text": "the",
+     "start": 200.751,
+     "end": 200.833
+    },
+    {
+     "text": "Sun",
+     "start": 200.891,
+     "end": 201.274
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 11,
+   "text": "It's made of a material called Avcoat, and it's designed to burn.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_12.mp3",
+   "t_audio": 201.981,
+   "start": 202.024,
+   "end": 206.195,
+   "words": [
+    {
+     "text": "It's",
+     "start": 202.024,
+     "end": 202.213
+    },
+    {
+     "text": "made",
+     "start": 202.283,
+     "end": 202.561
+    },
+    {
+     "text": "of",
+     "start": 202.596,
+     "end": 202.643
+    },
+    {
+     "text": "a",
+     "start": 202.701,
+     "end": 202.724
+    },
+    {
+     "text": "material",
+     "start": 202.782,
+     "end": 203.339
+    },
+    {
+     "text": "called",
+     "start": 203.421,
+     "end": 203.711
+    },
+    {
+     "text": "Avcoat",
+     "start": 203.769,
+     "end": 204.338
+    },
+    {
+     "text": "and",
+     "start": 204.593,
+     "end": 204.779
+    },
+    {
+     "text": "it's",
+     "start": 204.837,
+     "end": 204.976
+    },
+    {
+     "text": "designed",
+     "start": 205.034,
+     "end": 205.568
+    },
+    {
+     "text": "to",
+     "start": 205.592,
+     "end": 205.661
+    },
+    {
+     "text": "burn",
+     "start": 205.743,
+     "end": 206.195
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 12,
+   "text": "Layer by layer, it chars and wears away, and every layer that leaves takes heat with it.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_13.mp3",
+   "t_audio": 206.654,
+   "start": 206.945,
+   "end": 212.726,
+   "words": [
+    {
+     "text": "Layer",
+     "start": 206.945,
+     "end": 207.327
+    },
+    {
+     "text": "by",
+     "start": 207.409,
+     "end": 207.56
+    },
+    {
+     "text": "layer",
+     "start": 207.629,
+     "end": 207.943
+    },
+    {
+     "text": "it",
+     "start": 208.291,
+     "end": 208.43
+    },
+    {
+     "text": "chars",
+     "start": 208.5,
+     "end": 209.022
+    },
+    {
+     "text": "and",
+     "start": 209.069,
+     "end": 209.15
+    },
+    {
+     "text": "wears",
+     "start": 209.22,
+     "end": 209.556
+    },
+    {
+     "text": "away",
+     "start": 209.603,
+     "end": 210.044
+    },
+    {
+     "text": "and",
+     "start": 210.462,
+     "end": 210.636
+    },
+    {
+     "text": "every",
+     "start": 210.706,
+     "end": 210.915
+    },
+    {
+     "text": "layer",
+     "start": 210.996,
+     "end": 211.228
+    },
+    {
+     "text": "that",
+     "start": 211.275,
+     "end": 211.402
+    },
+    {
+     "text": "leaves",
+     "start": 211.472,
+     "end": 211.855
+    },
+    {
+     "text": "takes",
+     "start": 211.913,
+     "end": 212.157
+    },
+    {
+     "text": "heat",
+     "start": 212.204,
+     "end": 212.366
+    },
+    {
+     "text": "with",
+     "start": 212.413,
+     "end": 212.575
+    },
+    {
+     "text": "it",
+     "start": 212.622,
+     "end": 212.726
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 13,
+   "text": "Behind the shield, inside the cabin: room temperature.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_14.mp3",
+   "t_audio": 213.476,
+   "start": 213.476,
+   "end": 217.365,
+   "words": [
+    {
+     "text": "Behind",
+     "start": 213.476,
+     "end": 213.824
+    },
+    {
+     "text": "the",
+     "start": 213.859,
+     "end": 213.929
+    },
+    {
+     "text": "shield",
+     "start": 213.964,
+     "end": 214.382
+    },
+    {
+     "text": "inside",
+     "start": 214.672,
+     "end": 215.09
+    },
+    {
+     "text": "the",
+     "start": 215.113,
+     "end": 215.183
+    },
+    {
+     "text": "cabin",
+     "start": 215.229,
+     "end": 215.635
+    },
+    {
+     "text": "room",
+     "start": 216.228,
+     "end": 216.599
+    },
+    {
+     "text": "temperature",
+     "start": 216.68,
+     "end": 217.365
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "line": 14,
+   "text": "And for a few minutes, nobody on Earth can hear the capsule. The plasma swallows the radio. Blackout.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch3_air/beat_15.mp3",
+   "t_audio": 217.005,
+   "start": 218.115,
+   "end": 227.733,
+   "words": [
+    {
+     "text": "And",
+     "start": 218.115,
+     "end": 218.178
+    },
+    {
+     "text": "for",
+     "start": 218.224,
+     "end": 218.363
+    },
+    {
+     "text": "a",
+     "start": 218.41,
+     "end": 218.433
+    },
+    {
+     "text": "few",
+     "start": 218.479,
+     "end": 218.642
+    },
+    {
+     "text": "minutes",
+     "start": 218.688,
+     "end": 219.048
+    },
+    {
+     "text": "nobody",
+     "start": 219.803,
+     "end": 220.314
+    },
+    {
+     "text": "on",
+     "start": 220.384,
+     "end": 220.488
+    },
+    {
+     "text": "Earth",
+     "start": 220.558,
+     "end": 220.778
+    },
+    {
+     "text": "can",
+     "start": 220.825,
+     "end": 220.964
+    },
+    {
+     "text": "hear",
+     "start": 221.022,
+     "end": 221.196
+    },
+    {
+     "text": "the",
+     "start": 221.254,
+     "end": 221.324
+    },
+    {
+     "text": "capsule",
+     "start": 221.382,
+     "end": 222.032
+    },
+    {
+     "text": "The",
+     "start": 223.263,
+     "end": 223.39
+    },
+    {
+     "text": "plasma",
+     "start": 223.46,
+     "end": 223.959
+    },
+    {
+     "text": "swallows",
+     "start": 224.029,
+     "end": 224.47
+    },
+    {
+     "text": "the",
+     "start": 224.505,
+     "end": 224.575
+    },
+    {
+     "text": "radio",
+     "start": 224.644,
+     "end": 225.213
+    },
+    {
+     "text": "Blackout",
+     "start": 226.548,
+     "end": 227.733
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 0,
+   "text": "Then Orion does something no capsule built for astronauts had ever done.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_01.mp3",
+   "t_audio": 231.3,
+   "start": 232.733,
+   "end": 236.223,
+   "words": [
+    {
+     "text": "Then",
+     "start": 232.733,
+     "end": 232.879
+    },
+    {
+     "text": "Orion",
+     "start": 232.949,
+     "end": 233.32
+    },
+    {
+     "text": "does",
+     "start": 233.39,
+     "end": 233.552
+    },
+    {
+     "text": "something",
+     "start": 233.587,
+     "end": 233.924
+    },
+    {
+     "text": "no",
+     "start": 234.005,
+     "end": 234.214
+    },
+    {
+     "text": "capsule",
+     "start": 234.307,
+     "end": 234.702
+    },
+    {
+     "text": "built",
+     "start": 234.737,
+     "end": 234.934
+    },
+    {
+     "text": "for",
+     "start": 234.969,
+     "end": 235.062
+    },
+    {
+     "text": "astronauts",
+     "start": 235.131,
+     "end": 235.607
+    },
+    {
+     "text": "had",
+     "start": 235.642,
+     "end": 235.723
+    },
+    {
+     "text": "ever",
+     "start": 235.758,
+     "end": 235.909
+    },
+    {
+     "text": "done",
+     "start": 235.956,
+     "end": 236.223
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 1,
+   "text": "In two minutes it dives to about two hundred thousand feet.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_02.mp3",
+   "t_audio": 236.967,
+   "start": 236.973,
+   "end": 239.893,
+   "words": [
+    {
+     "text": "In",
+     "start": 236.973,
+     "end": 237.106
+    },
+    {
+     "text": "two",
+     "start": 237.153,
+     "end": 237.327
+    },
+    {
+     "text": "minutes",
+     "start": 237.397,
+     "end": 237.698
+    },
+    {
+     "text": "it",
+     "start": 237.745,
+     "end": 237.815
+    },
+    {
+     "text": "dives",
+     "start": 237.861,
+     "end": 238.151
+    },
+    {
+     "text": "to",
+     "start": 238.186,
+     "end": 238.267
+    },
+    {
+     "text": "about",
+     "start": 238.349,
+     "end": 238.569
+    },
+    {
+     "text": "two",
+     "start": 238.604,
+     "end": 238.778
+    },
+    {
+     "text": "hundred",
+     "start": 238.848,
+     "end": 239.126
+    },
+    {
+     "text": "thousand",
+     "start": 239.161,
+     "end": 239.544
+    },
+    {
+     "text": "feet",
+     "start": 239.614,
+     "end": 239.893
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 2,
+   "text": "And then it climbs back up, almost a hundred thousand feet. Out of the thickest air.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_03.mp3",
+   "t_audio": 240.612,
+   "start": 240.643,
+   "end": 245.836,
+   "words": [
+    {
+     "text": "And",
+     "start": 240.643,
+     "end": 240.751
+    },
+    {
+     "text": "then",
+     "start": 240.798,
+     "end": 240.937
+    },
+    {
+     "text": "it",
+     "start": 240.995,
+     "end": 241.065
+    },
+    {
+     "text": "climbs",
+     "start": 241.123,
+     "end": 241.506
+    },
+    {
+     "text": "back",
+     "start": 241.576,
+     "end": 241.831
+    },
+    {
+     "text": "up",
+     "start": 241.924,
+     "end": 242.075
+    },
+    {
+     "text": "almost",
+     "start": 242.481,
+     "end": 242.818
+    },
+    {
+     "text": "a",
+     "start": 242.876,
+     "end": 242.899
+    },
+    {
+     "text": "hundred",
+     "start": 242.957,
+     "end": 243.224
+    },
+    {
+     "text": "thousand",
+     "start": 243.271,
+     "end": 243.689
+    },
+    {
+     "text": "feet",
+     "start": 243.758,
+     "end": 244.037
+    },
+    {
+     "text": "Out",
+     "start": 244.385,
+     "end": 244.606
+    },
+    {
+     "text": "of",
+     "start": 244.641,
+     "end": 244.699
+    },
+    {
+     "text": "the",
+     "start": 244.757,
+     "end": 244.826
+    },
+    {
+     "text": "thickest",
+     "start": 244.954,
+     "end": 245.442
+    },
+    {
+     "text": "air",
+     "start": 245.511,
+     "end": 245.836
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 3,
+   "text": "Like a stone skipping across a lake.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_04.mp3",
+   "t_audio": 247.527,
+   "start": 247.586,
+   "end": 249.617,
+   "words": [
+    {
+     "text": "Like",
+     "start": 247.586,
+     "end": 247.794
+    },
+    {
+     "text": "a",
+     "start": 247.829,
+     "end": 247.852
+    },
+    {
+     "text": "stone",
+     "start": 247.899,
+     "end": 248.34
+    },
+    {
+     "text": "skipping",
+     "start": 248.409,
+     "end": 248.792
+    },
+    {
+     "text": "across",
+     "start": 248.851,
+     "end": 249.187
+    },
+    {
+     "text": "a",
+     "start": 249.234,
+     "end": 249.257
+    },
+    {
+     "text": "lake",
+     "start": 249.315,
+     "end": 249.617
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 4,
+   "text": "The capsule's weight sits off center, so it flies tilted, and the air pushes it up as well as back.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_05.mp3",
+   "t_audio": 251.017,
+   "start": 251.367,
+   "end": 257.217,
+   "words": [
+    {
+     "text": "The",
+     "start": 251.367,
+     "end": 251.458
+    },
+    {
+     "text": "capsule's",
+     "start": 251.528,
+     "end": 252.027
+    },
+    {
+     "text": "weight",
+     "start": 252.085,
+     "end": 252.329
+    },
+    {
+     "text": "sits",
+     "start": 252.399,
+     "end": 252.689
+    },
+    {
+     "text": "off",
+     "start": 252.747,
+     "end": 252.921
+    },
+    {
+     "text": "center",
+     "start": 252.979,
+     "end": 253.339
+    },
+    {
+     "text": "so",
+     "start": 253.722,
+     "end": 253.885
+    },
+    {
+     "text": "it",
+     "start": 253.954,
+     "end": 254.024
+    },
+    {
+     "text": "flies",
+     "start": 254.07,
+     "end": 254.407
+    },
+    {
+     "text": "tilted",
+     "start": 254.465,
+     "end": 254.895
+    },
+    {
+     "text": "and",
+     "start": 255.057,
+     "end": 255.208
+    },
+    {
+     "text": "the",
+     "start": 255.255,
+     "end": 255.324
+    },
+    {
+     "text": "air",
+     "start": 255.382,
+     "end": 255.58
+    },
+    {
+     "text": "pushes",
+     "start": 255.638,
+     "end": 255.986
+    },
+    {
+     "text": "it",
+     "start": 256.033,
+     "end": 256.091
+    },
+    {
+     "text": "up",
+     "start": 256.149,
+     "end": 256.276
+    },
+    {
+     "text": "as",
+     "start": 256.346,
+     "end": 256.427
+    },
+    {
+     "text": "well",
+     "start": 256.485,
+     "end": 256.659
+    },
+    {
+     "text": "as",
+     "start": 256.706,
+     "end": 256.776
+    },
+    {
+     "text": "back",
+     "start": 256.845,
+     "end": 257.217
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 5,
+   "text": "The skip spreads out the braking, and it lets the capsule steer to its landing spot from thousands of miles away.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_06.mp3",
+   "t_audio": 257.724,
+   "start": 257.967,
+   "end": 264.783,
+   "words": [
+    {
+     "text": "The",
+     "start": 257.967,
+     "end": 258.049
+    },
+    {
+     "text": "skip",
+     "start": 258.096,
+     "end": 258.421
+    },
+    {
+     "text": "spreads",
+     "start": 258.49,
+     "end": 258.85
+    },
+    {
+     "text": "out",
+     "start": 258.897,
+     "end": 259.024
+    },
+    {
+     "text": "the",
+     "start": 259.071,
+     "end": 259.14
+    },
+    {
+     "text": "braking",
+     "start": 259.175,
+     "end": 259.605
+    },
+    {
+     "text": "and",
+     "start": 259.918,
+     "end": 260.092
+    },
+    {
+     "text": "it",
+     "start": 260.162,
+     "end": 260.232
+    },
+    {
+     "text": "lets",
+     "start": 260.29,
+     "end": 260.522
+    },
+    {
+     "text": "the",
+     "start": 260.58,
+     "end": 260.65
+    },
+    {
+     "text": "capsule",
+     "start": 260.708,
+     "end": 261.149
+    },
+    {
+     "text": "steer",
+     "start": 261.195,
+     "end": 261.567
+    },
+    {
+     "text": "to",
+     "start": 261.648,
+     "end": 261.741
+    },
+    {
+     "text": "its",
+     "start": 261.834,
+     "end": 261.95
+    },
+    {
+     "text": "landing",
+     "start": 262.008,
+     "end": 262.356
+    },
+    {
+     "text": "spot",
+     "start": 262.414,
+     "end": 262.681
+    },
+    {
+     "text": "from",
+     "start": 262.728,
+     "end": 262.879
+    },
+    {
+     "text": "thousands",
+     "start": 263.007,
+     "end": 263.726
+    },
+    {
+     "text": "of",
+     "start": 263.773,
+     "end": 263.831
+    },
+    {
+     "text": "miles",
+     "start": 263.924,
+     "end": 264.342
+    },
+    {
+     "text": "away",
+     "start": 264.388,
+     "end": 264.783
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "line": 6,
+   "text": "It coasts, the glow fades, and then it falls back in for good. A second blackout.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch4_skip/beat_07.mp3",
+   "t_audio": 265.525,
+   "start": 265.533,
+   "end": 271.307,
+   "words": [
+    {
+     "text": "It",
+     "start": 265.533,
+     "end": 265.676
+    },
+    {
+     "text": "coasts",
+     "start": 265.734,
+     "end": 266.245
+    },
+    {
+     "text": "the",
+     "start": 266.558,
+     "end": 266.651
+    },
+    {
+     "text": "glow",
+     "start": 266.698,
+     "end": 266.907
+    },
+    {
+     "text": "fades",
+     "start": 266.976,
+     "end": 267.452
+    },
+    {
+     "text": "and",
+     "start": 267.859,
+     "end": 268.044
+    },
+    {
+     "text": "then",
+     "start": 268.102,
+     "end": 268.253
+    },
+    {
+     "text": "it",
+     "start": 268.3,
+     "end": 268.369
+    },
+    {
+     "text": "falls",
+     "start": 268.416,
+     "end": 268.671
+    },
+    {
+     "text": "back",
+     "start": 268.729,
+     "end": 268.938
+    },
+    {
+     "text": "in",
+     "start": 269.008,
+     "end": 269.101
+    },
+    {
+     "text": "for",
+     "start": 269.171,
+     "end": 269.275
+    },
+    {
+     "text": "good",
+     "start": 269.321,
+     "end": 269.739
+    },
+    {
+     "text": "A",
+     "start": 270.088,
+     "end": 270.181
+    },
+    {
+     "text": "second",
+     "start": 270.308,
+     "end": 270.668
+    },
+    {
+     "text": "blackout",
+     "start": 270.715,
+     "end": 271.307
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 0,
+   "text": "Now it's slow enough, a few hundred miles an hour, for parachutes.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_01.mp3",
+   "t_audio": 273.979,
+   "start": 274.707,
+   "end": 279.424,
+   "words": [
+    {
+     "text": "Now",
+     "start": 274.707,
+     "end": 275.616
+    },
+    {
+     "text": "it's",
+     "start": 275.674,
+     "end": 275.813
+    },
+    {
+     "text": "slow",
+     "start": 275.837,
+     "end": 276.104
+    },
+    {
+     "text": "enough",
+     "start": 276.162,
+     "end": 276.44
+    },
+    {
+     "text": "a",
+     "start": 276.789,
+     "end": 276.847
+    },
+    {
+     "text": "few",
+     "start": 276.974,
+     "end": 277.23
+    },
+    {
+     "text": "hundred",
+     "start": 277.299,
+     "end": 277.566
+    },
+    {
+     "text": "miles",
+     "start": 277.613,
+     "end": 277.95
+    },
+    {
+     "text": "an",
+     "start": 277.996,
+     "end": 278.066
+    },
+    {
+     "text": "hour",
+     "start": 278.112,
+     "end": 278.402
+    },
+    {
+     "text": "for",
+     "start": 278.588,
+     "end": 278.727
+    },
+    {
+     "text": "parachutes",
+     "start": 278.786,
+     "end": 279.424
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 1,
+   "text": "First, three small chutes pull the cover off the top.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_02.mp3",
+   "t_audio": 278.73,
+   "start": 280.174,
+   "end": 283.978,
+   "words": [
+    {
+     "text": "First",
+     "start": 280.174,
+     "end": 280.727
+    },
+    {
+     "text": "three",
+     "start": 281.296,
+     "end": 281.679
+    },
+    {
+     "text": "small",
+     "start": 281.737,
+     "end": 282.143
+    },
+    {
+     "text": "chutes",
+     "start": 282.213,
+     "end": 282.561
+    },
+    {
+     "text": "pull",
+     "start": 282.631,
+     "end": 282.828
+    },
+    {
+     "text": "the",
+     "start": 282.886,
+     "end": 282.956
+    },
+    {
+     "text": "cover",
+     "start": 283.002,
+     "end": 283.258
+    },
+    {
+     "text": "off",
+     "start": 283.328,
+     "end": 283.478
+    },
+    {
+     "text": "the",
+     "start": 283.525,
+     "end": 283.595
+    },
+    {
+     "text": "top",
+     "start": 283.641,
+     "end": 283.978
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 2,
+   "text": "Then two drogues snap open, to steady it and slow it down.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_03.mp3",
+   "t_audio": 284.668,
+   "start": 284.728,
+   "end": 287.71,
+   "words": [
+    {
+     "text": "Then",
+     "start": 284.728,
+     "end": 284.854
+    },
+    {
+     "text": "two",
+     "start": 284.912,
+     "end": 285.063
+    },
+    {
+     "text": "drogues",
+     "start": 285.121,
+     "end": 285.446
+    },
+    {
+     "text": "snap",
+     "start": 285.481,
+     "end": 285.771
+    },
+    {
+     "text": "open",
+     "start": 285.852,
+     "end": 286.119
+    },
+    {
+     "text": "to",
+     "start": 286.328,
+     "end": 286.421
+    },
+    {
+     "text": "steady",
+     "start": 286.479,
+     "end": 286.781
+    },
+    {
+     "text": "it",
+     "start": 286.827,
+     "end": 286.897
+    },
+    {
+     "text": "and",
+     "start": 286.932,
+     "end": 287.002
+    },
+    {
+     "text": "slow",
+     "start": 287.036,
+     "end": 287.234
+    },
+    {
+     "text": "it",
+     "start": 287.292,
+     "end": 287.35
+    },
+    {
+     "text": "down",
+     "start": 287.396,
+     "end": 287.71
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 3,
+   "text": "Then three pilot chutes pull out the mains.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_04.mp3",
+   "t_audio": 289.218,
+   "start": 289.26,
+   "end": 291.401,
+   "words": [
+    {
+     "text": "Then",
+     "start": 289.26,
+     "end": 289.45
+    },
+    {
+     "text": "three",
+     "start": 289.531,
+     "end": 289.81
+    },
+    {
+     "text": "pilot",
+     "start": 289.857,
+     "end": 290.24
+    },
+    {
+     "text": "chutes",
+     "start": 290.263,
+     "end": 290.53
+    },
+    {
+     "text": "pull",
+     "start": 290.576,
+     "end": 290.727
+    },
+    {
+     "text": "out",
+     "start": 290.774,
+     "end": 290.89
+    },
+    {
+     "text": "the",
+     "start": 290.936,
+     "end": 291.006
+    },
+    {
+     "text": "mains",
+     "start": 291.041,
+     "end": 291.401
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 4,
+   "text": "Three main parachutes, each one a hundred and sixteen feet across.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_05.mp3",
+   "t_audio": 291.744,
+   "start": 292.151,
+   "end": 296.794,
+   "words": [
+    {
+     "text": "Three",
+     "start": 292.151,
+     "end": 293.416
+    },
+    {
+     "text": "main",
+     "start": 293.474,
+     "end": 293.671
+    },
+    {
+     "text": "parachutes",
+     "start": 293.741,
+     "end": 294.368
+    },
+    {
+     "text": "each",
+     "start": 294.681,
+     "end": 294.879
+    },
+    {
+     "text": "one",
+     "start": 294.948,
+     "end": 295.111
+    },
+    {
+     "text": "a",
+     "start": 295.146,
+     "end": 295.169
+    },
+    {
+     "text": "hundred",
+     "start": 295.215,
+     "end": 295.471
+    },
+    {
+     "text": "and",
+     "start": 295.506,
+     "end": 295.575
+    },
+    {
+     "text": "sixteen",
+     "start": 295.633,
+     "end": 296.051
+    },
+    {
+     "text": "feet",
+     "start": 296.109,
+     "end": 296.284
+    },
+    {
+     "text": "across",
+     "start": 296.318,
+     "end": 296.794
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 5,
+   "text": "Eleven parachutes, one after another, in about four minutes.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_06.mp3",
+   "t_audio": 298.901,
+   "start": 298.944,
+   "end": 302.012,
+   "words": [
+    {
+     "text": "Eleven",
+     "start": 298.944,
+     "end": 299.331
+    },
+    {
+     "text": "parachutes",
+     "start": 299.389,
+     "end": 299.934
+    },
+    {
+     "text": "one",
+     "start": 300.004,
+     "end": 300.294
+    },
+    {
+     "text": "after",
+     "start": 300.341,
+     "end": 300.608
+    },
+    {
+     "text": "another",
+     "start": 300.666,
+     "end": 300.956
+    },
+    {
+     "text": "in",
+     "start": 301.014,
+     "end": 301.072
+    },
+    {
+     "text": "about",
+     "start": 301.13,
+     "end": 301.386
+    },
+    {
+     "text": "four",
+     "start": 301.444,
+     "end": 301.653
+    },
+    {
+     "text": "minutes",
+     "start": 301.699,
+     "end": 302.012
+    }
+   ]
+  },
+  {
+   "chapter": 5,
+   "line": 6,
+   "text": "I asked for one parachute. They said I don't need one, because I'm a dummy. Fair.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch5_chutes/beat_07.mp3",
+   "t_audio": 302.438,
+   "start": 302.762,
+   "end": 308.417,
+   "words": [
+    {
+     "text": "I",
+     "start": 302.762,
+     "end": 302.821
+    },
+    {
+     "text": "asked",
+     "start": 302.949,
+     "end": 303.181
+    },
+    {
+     "text": "for",
+     "start": 303.216,
+     "end": 303.332
+    },
+    {
+     "text": "one",
+     "start": 303.425,
+     "end": 303.622
+    },
+    {
+     "text": "parachute",
+     "start": 303.669,
+     "end": 304.365
+    },
+    {
+     "text": "They",
+     "start": 304.586,
+     "end": 304.737
+    },
+    {
+     "text": "said",
+     "start": 304.795,
+     "end": 304.957
+    },
+    {
+     "text": "I",
+     "start": 304.992,
+     "end": 305.015
+    },
+    {
+     "text": "don't",
+     "start": 305.062,
+     "end": 305.224
+    },
+    {
+     "text": "need",
+     "start": 305.248,
+     "end": 305.422
+    },
+    {
+     "text": "one",
+     "start": 305.48,
+     "end": 305.631
+    },
+    {
+     "text": "because",
+     "start": 305.677,
+     "end": 306.002
+    },
+    {
+     "text": "I'm",
+     "start": 306.037,
+     "end": 306.153
+    },
+    {
+     "text": "a",
+     "start": 306.188,
+     "end": 306.211
+    },
+    {
+     "text": "dummy",
+     "start": 306.258,
+     "end": 306.606
+    },
+    {
+     "text": "Fair",
+     "start": 307.86,
+     "end": 308.417
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 0,
+   "text": "Twelve forty in the afternoon, Eastern time.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_01.mp3",
+   "t_audio": 311.75,
+   "start": 311.817,
+   "end": 314.2,
+   "words": [
+    {
+     "text": "Twelve",
+     "start": 311.817,
+     "end": 312.133
+    },
+    {
+     "text": "forty",
+     "start": 312.18,
+     "end": 312.47
+    },
+    {
+     "text": "in",
+     "start": 312.528,
+     "end": 312.586
+    },
+    {
+     "text": "the",
+     "start": 312.621,
+     "end": 312.702
+    },
+    {
+     "text": "afternoon",
+     "start": 312.772,
+     "end": 313.341
+    },
+    {
+     "text": "Eastern",
+     "start": 313.422,
+     "end": 313.793
+    },
+    {
+     "text": "time",
+     "start": 313.84,
+     "end": 314.2
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 1,
+   "text": "Splashdown in the Pacific, west of Baja California, at less than twenty miles an hour.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_02.mp3",
+   "t_audio": 314.605,
+   "start": 314.95,
+   "end": 320.538,
+   "words": [
+    {
+     "text": "Splashdown",
+     "start": 314.95,
+     "end": 315.592
+    },
+    {
+     "text": "in",
+     "start": 315.638,
+     "end": 315.696
+    },
+    {
+     "text": "the",
+     "start": 315.731,
+     "end": 315.801
+    },
+    {
+     "text": "Pacific",
+     "start": 315.836,
+     "end": 316.265
+    },
+    {
+     "text": "west",
+     "start": 316.614,
+     "end": 316.939
+    },
+    {
+     "text": "of",
+     "start": 317.008,
+     "end": 317.09
+    },
+    {
+     "text": "Baja",
+     "start": 317.182,
+     "end": 317.624
+    },
+    {
+     "text": "California",
+     "start": 317.751,
+     "end": 318.471
+    },
+    {
+     "text": "at",
+     "start": 318.668,
+     "end": 318.854
+    },
+    {
+     "text": "less",
+     "start": 318.924,
+     "end": 319.156
+    },
+    {
+     "text": "than",
+     "start": 319.191,
+     "end": 319.365
+    },
+    {
+     "text": "twenty",
+     "start": 319.435,
+     "end": 319.725
+    },
+    {
+     "text": "miles",
+     "start": 319.783,
+     "end": 320.097
+    },
+    {
+     "text": "an",
+     "start": 320.131,
+     "end": 320.189
+    },
+    {
+     "text": "hour",
+     "start": 320.236,
+     "end": 320.538
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 2,
+   "text": "From twenty-five thousand miles an hour to a gentle splash, in about twenty minutes.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_03.mp3",
+   "t_audio": 322.423,
+   "start": 322.488,
+   "end": 326.846,
+   "words": [
+    {
+     "text": "From",
+     "start": 322.488,
+     "end": 322.62
+    },
+    {
+     "text": "twenty-five",
+     "start": 322.667,
+     "end": 323.189
+    },
+    {
+     "text": "thousand",
+     "start": 323.224,
+     "end": 323.549
+    },
+    {
+     "text": "miles",
+     "start": 323.584,
+     "end": 323.851
+    },
+    {
+     "text": "an",
+     "start": 323.886,
+     "end": 323.944
+    },
+    {
+     "text": "hour",
+     "start": 323.979,
+     "end": 324.188
+    },
+    {
+     "text": "to",
+     "start": 324.257,
+     "end": 324.339
+    },
+    {
+     "text": "a",
+     "start": 324.42,
+     "end": 324.455
+    },
+    {
+     "text": "gentle",
+     "start": 324.536,
+     "end": 324.838
+    },
+    {
+     "text": "splash",
+     "start": 324.861,
+     "end": 325.337
+    },
+    {
+     "text": "in",
+     "start": 325.604,
+     "end": 325.732
+    },
+    {
+     "text": "about",
+     "start": 325.79,
+     "end": 326.069
+    },
+    {
+     "text": "twenty",
+     "start": 326.115,
+     "end": 326.417
+    },
+    {
+     "text": "minutes",
+     "start": 326.475,
+     "end": 326.846
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 3,
+   "text": "A perfect landing.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_04.mp3",
+   "t_audio": 327.576,
+   "start": 327.596,
+   "end": 328.424,
+   "words": [
+    {
+     "text": "A",
+     "start": 327.596,
+     "end": 327.646
+    },
+    {
+     "text": "perfect",
+     "start": 327.704,
+     "end": 328.017
+    },
+    {
+     "text": "landing",
+     "start": 328.052,
+     "end": 328.424
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 4,
+   "text": "Navy divers raced out in small boats, checked the capsule for hazards, and tied on lines.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_05.mp3",
+   "t_audio": 330.825,
+   "start": 330.974,
+   "end": 336.456,
+   "words": [
+    {
+     "text": "Navy",
+     "start": 330.974,
+     "end": 331.266
+    },
+    {
+     "text": "divers",
+     "start": 331.324,
+     "end": 331.673
+    },
+    {
+     "text": "raced",
+     "start": 331.754,
+     "end": 332.032
+    },
+    {
+     "text": "out",
+     "start": 332.09,
+     "end": 332.23
+    },
+    {
+     "text": "in",
+     "start": 332.265,
+     "end": 332.334
+    },
+    {
+     "text": "small",
+     "start": 332.381,
+     "end": 332.648
+    },
+    {
+     "text": "boats",
+     "start": 332.694,
+     "end": 333.054
+    },
+    {
+     "text": "checked",
+     "start": 333.426,
+     "end": 333.727
+    },
+    {
+     "text": "the",
+     "start": 333.751,
+     "end": 333.82
+    },
+    {
+     "text": "capsule",
+     "start": 333.867,
+     "end": 334.296
+    },
+    {
+     "text": "for",
+     "start": 334.331,
+     "end": 334.436
+    },
+    {
+     "text": "hazards",
+     "start": 334.494,
+     "end": 334.947
+    },
+    {
+     "text": "and",
+     "start": 335.237,
+     "end": 335.399
+    },
+    {
+     "text": "tied",
+     "start": 335.457,
+     "end": 335.782
+    },
+    {
+     "text": "on",
+     "start": 335.841,
+     "end": 335.922
+    },
+    {
+     "text": "lines",
+     "start": 335.991,
+     "end": 336.456
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 5,
+   "text": "It's too heavy to lift with a helicopter. So the ship flooded the back of its own hull,",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_06.mp3",
+   "t_audio": 337.175,
+   "start": 337.206,
+   "end": 341.668,
+   "words": [
+    {
+     "text": "It's",
+     "start": 337.206,
+     "end": 337.384
+    },
+    {
+     "text": "too",
+     "start": 337.43,
+     "end": 337.605
+    },
+    {
+     "text": "heavy",
+     "start": 337.686,
+     "end": 337.918
+    },
+    {
+     "text": "to",
+     "start": 337.964,
+     "end": 338.023
+    },
+    {
+     "text": "lift",
+     "start": 338.115,
+     "end": 338.313
+    },
+    {
+     "text": "with",
+     "start": 338.348,
+     "end": 338.475
+    },
+    {
+     "text": "a",
+     "start": 338.51,
+     "end": 338.545
+    },
+    {
+     "text": "helicopter",
+     "start": 338.591,
+     "end": 339.265
+    },
+    {
+     "text": "So",
+     "start": 339.578,
+     "end": 339.741
+    },
+    {
+     "text": "the",
+     "start": 339.787,
+     "end": 339.857
+    },
+    {
+     "text": "ship",
+     "start": 339.915,
+     "end": 340.124
+    },
+    {
+     "text": "flooded",
+     "start": 340.194,
+     "end": 340.53
+    },
+    {
+     "text": "the",
+     "start": 340.554,
+     "end": 340.623
+    },
+    {
+     "text": "back",
+     "start": 340.67,
+     "end": 340.879
+    },
+    {
+     "text": "of",
+     "start": 340.925,
+     "end": 340.971
+    },
+    {
+     "text": "its",
+     "start": 341.018,
+     "end": 341.134
+    },
+    {
+     "text": "own",
+     "start": 341.18,
+     "end": 341.355
+    },
+    {
+     "text": "hull",
+     "start": 341.401,
+     "end": 341.668
+    }
+   ]
+  },
+  {
+   "chapter": 6,
+   "line": 6,
+   "text": "and winched the capsule inside, into a cradle. That took about five hours.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch6_splash/beat_07.mp3",
+   "t_audio": 342.418,
+   "start": 342.418,
+   "end": 347.979,
+   "words": [
+    {
+     "text": "and",
+     "start": 342.418,
+     "end": 342.569
+    },
+    {
+     "text": "winched",
+     "start": 342.697,
+     "end": 343.091
+    },
+    {
+     "text": "the",
+     "start": 343.138,
+     "end": 343.231
+    },
+    {
+     "text": "capsule",
+     "start": 343.3,
+     "end": 343.788
+    },
+    {
+     "text": "inside",
+     "start": 343.834,
+     "end": 344.577
+    },
+    {
+     "text": "into",
+     "start": 344.844,
+     "end": 345.135
+    },
+    {
+     "text": "a",
+     "start": 345.216,
+     "end": 345.251
+    },
+    {
+     "text": "cradle",
+     "start": 345.309,
+     "end": 345.797
+    },
+    {
+     "text": "That",
+     "start": 346.307,
+     "end": 346.574
+    },
+    {
+     "text": "took",
+     "start": 346.621,
+     "end": 346.807
+    },
+    {
+     "text": "about",
+     "start": 346.865,
+     "end": 347.108
+    },
+    {
+     "text": "five",
+     "start": 347.178,
+     "end": 347.526
+    },
+    {
+     "text": "hours",
+     "start": 347.561,
+     "end": 347.979
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 0,
+   "text": "Back on land, the engineers took a close look at the shield.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_01.mp3",
+   "t_audio": 351.014,
+   "start": 351.379,
+   "end": 355.112,
+   "words": [
+    {
+     "text": "Back",
+     "start": 351.379,
+     "end": 352.268
+    },
+    {
+     "text": "on",
+     "start": 352.349,
+     "end": 352.43
+    },
+    {
+     "text": "land",
+     "start": 352.5,
+     "end": 352.848
+    },
+    {
+     "text": "the",
+     "start": 353.034,
+     "end": 353.139
+    },
+    {
+     "text": "engineers",
+     "start": 353.208,
+     "end": 353.684
+    },
+    {
+     "text": "took",
+     "start": 353.731,
+     "end": 353.893
+    },
+    {
+     "text": "a",
+     "start": 353.94,
+     "end": 353.975
+    },
+    {
+     "text": "close",
+     "start": 354.021,
+     "end": 354.3
+    },
+    {
+     "text": "look",
+     "start": 354.334,
+     "end": 354.497
+    },
+    {
+     "text": "at",
+     "start": 354.532,
+     "end": 354.59
+    },
+    {
+     "text": "the",
+     "start": 354.613,
+     "end": 354.683
+    },
+    {
+     "text": "shield",
+     "start": 354.718,
+     "end": 355.112
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 1,
+   "text": "Pieces of it were missing.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_02.mp3",
+   "t_audio": 355.826,
+   "start": 355.862,
+   "end": 357.091,
+   "words": [
+    {
+     "text": "Pieces",
+     "start": 355.862,
+     "end": 356.279
+    },
+    {
+     "text": "of",
+     "start": 356.337,
+     "end": 356.406
+    },
+    {
+     "text": "it",
+     "start": 356.465,
+     "end": 356.534
+    },
+    {
+     "text": "were",
+     "start": 356.569,
+     "end": 356.72
+    },
+    {
+     "text": "missing",
+     "start": 356.755,
+     "end": 357.091
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 2,
+   "text": "Not burned away, the way they're supposed to be. Chipped out.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_03.mp3",
+   "t_audio": 359.008,
+   "start": 359.041,
+   "end": 362.27,
+   "words": [
+    {
+     "text": "Not",
+     "start": 359.041,
+     "end": 359.229
+    },
+    {
+     "text": "burned",
+     "start": 359.287,
+     "end": 359.554
+    },
+    {
+     "text": "away",
+     "start": 359.588,
+     "end": 359.832
+    },
+    {
+     "text": "the",
+     "start": 359.89,
+     "end": 359.96
+    },
+    {
+     "text": "way",
+     "start": 359.995,
+     "end": 360.088
+    },
+    {
+     "text": "they're",
+     "start": 360.134,
+     "end": 360.32
+    },
+    {
+     "text": "supposed",
+     "start": 360.343,
+     "end": 360.796
+    },
+    {
+     "text": "to",
+     "start": 360.831,
+     "end": 360.889
+    },
+    {
+     "text": "be",
+     "start": 360.947,
+     "end": 361.214
+    },
+    {
+     "text": "Chipped",
+     "start": 361.597,
+     "end": 361.934
+    },
+    {
+     "text": "out",
+     "start": 361.992,
+     "end": 362.27
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 3,
+   "text": "More than a hundred spots where chunks of the charred layer had broken off.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_04.mp3",
+   "t_audio": 362.826,
+   "start": 363.02,
+   "end": 366.924,
+   "words": [
+    {
+     "text": "More",
+     "start": 363.02,
+     "end": 363.314
+    },
+    {
+     "text": "than",
+     "start": 363.36,
+     "end": 363.499
+    },
+    {
+     "text": "a",
+     "start": 363.546,
+     "end": 363.569
+    },
+    {
+     "text": "hundred",
+     "start": 363.639,
+     "end": 363.929
+    },
+    {
+     "text": "spots",
+     "start": 363.975,
+     "end": 364.393
+    },
+    {
+     "text": "where",
+     "start": 364.579,
+     "end": 364.811
+    },
+    {
+     "text": "chunks",
+     "start": 364.858,
+     "end": 365.171
+    },
+    {
+     "text": "of",
+     "start": 365.218,
+     "end": 365.287
+    },
+    {
+     "text": "the",
+     "start": 365.345,
+     "end": 365.415
+    },
+    {
+     "text": "charred",
+     "start": 365.473,
+     "end": 365.798
+    },
+    {
+     "text": "layer",
+     "start": 365.845,
+     "end": 366.123
+    },
+    {
+     "text": "had",
+     "start": 366.181,
+     "end": 366.286
+    },
+    {
+     "text": "broken",
+     "start": 366.321,
+     "end": 366.646
+    },
+    {
+     "text": "off",
+     "start": 366.704,
+     "end": 366.924
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 4,
+   "text": "And that wasn't the only surprise. Bolts set into the shield, the ones that held the capsule to the service module, had partly melted.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_05.mp3",
+   "t_audio": 366.918,
+   "start": 367.674,
+   "end": 378.47,
+   "words": [
+    {
+     "text": "And",
+     "start": 367.674,
+     "end": 368.137
+    },
+    {
+     "text": "that",
+     "start": 368.195,
+     "end": 368.346
+    },
+    {
+     "text": "wasn't",
+     "start": 368.404,
+     "end": 368.683
+    },
+    {
+     "text": "the",
+     "start": 368.718,
+     "end": 368.81
+    },
+    {
+     "text": "only",
+     "start": 368.892,
+     "end": 369.205
+    },
+    {
+     "text": "surprise",
+     "start": 369.263,
+     "end": 370.041
+    },
+    {
+     "text": "Bolts",
+     "start": 371.458,
+     "end": 372.061
+    },
+    {
+     "text": "set",
+     "start": 372.317,
+     "end": 372.595
+    },
+    {
+     "text": "into",
+     "start": 372.642,
+     "end": 372.839
+    },
+    {
+     "text": "the",
+     "start": 372.909,
+     "end": 372.99
+    },
+    {
+     "text": "shield",
+     "start": 373.036,
+     "end": 373.524
+    },
+    {
+     "text": "the",
+     "start": 373.872,
+     "end": 373.988
+    },
+    {
+     "text": "ones",
+     "start": 374.07,
+     "end": 374.372
+    },
+    {
+     "text": "that",
+     "start": 374.43,
+     "end": 374.592
+    },
+    {
+     "text": "held",
+     "start": 374.662,
+     "end": 374.917
+    },
+    {
+     "text": "the",
+     "start": 374.975,
+     "end": 375.045
+    },
+    {
+     "text": "capsule",
+     "start": 375.115,
+     "end": 375.637
+    },
+    {
+     "text": "to",
+     "start": 375.684,
+     "end": 375.765
+    },
+    {
+     "text": "the",
+     "start": 375.834,
+     "end": 375.904
+    },
+    {
+     "text": "service",
+     "start": 375.962,
+     "end": 376.357
+    },
+    {
+     "text": "module",
+     "start": 376.403,
+     "end": 377.042
+    },
+    {
+     "text": "had",
+     "start": 377.262,
+     "end": 377.413
+    },
+    {
+     "text": "partly",
+     "start": 377.483,
+     "end": 377.866
+    },
+    {
+     "text": "melted",
+     "start": 377.936,
+     "end": 378.47
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 5,
+   "text": "It took almost two years to find out why.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_06.mp3",
+   "t_audio": 379.192,
+   "start": 379.22,
+   "end": 381.63,
+   "words": [
+    {
+     "text": "It",
+     "start": 379.22,
+     "end": 379.355
+    },
+    {
+     "text": "took",
+     "start": 379.389,
+     "end": 379.575
+    },
+    {
+     "text": "almost",
+     "start": 379.633,
+     "end": 379.935
+    },
+    {
+     "text": "two",
+     "start": 379.97,
+     "end": 380.156
+    },
+    {
+     "text": "years",
+     "start": 380.237,
+     "end": 380.539
+    },
+    {
+     "text": "to",
+     "start": 380.585,
+     "end": 380.655
+    },
+    {
+     "text": "find",
+     "start": 380.736,
+     "end": 381.003
+    },
+    {
+     "text": "out",
+     "start": 381.073,
+     "end": 381.212
+    },
+    {
+     "text": "why",
+     "start": 381.259,
+     "end": 381.63
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 6,
+   "text": "Was it the material? The shape? The path it flew?",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_07.mp3",
+   "t_audio": 382.35,
+   "start": 382.38,
+   "end": 385.798,
+   "words": [
+    {
+     "text": "Was",
+     "start": 382.38,
+     "end": 382.524
+    },
+    {
+     "text": "it",
+     "start": 382.582,
+     "end": 382.652
+    },
+    {
+     "text": "the",
+     "start": 382.687,
+     "end": 382.756
+    },
+    {
+     "text": "material",
+     "start": 382.791,
+     "end": 383.325
+    },
+    {
+     "text": "The",
+     "start": 383.755,
+     "end": 383.883
+    },
+    {
+     "text": "shape",
+     "start": 383.941,
+     "end": 384.428
+    },
+    {
+     "text": "The",
+     "start": 384.8,
+     "end": 384.916
+    },
+    {
+     "text": "path",
+     "start": 384.974,
+     "end": 385.322
+    },
+    {
+     "text": "it",
+     "start": 385.38,
+     "end": 385.45
+    },
+    {
+     "text": "flew",
+     "start": 385.496,
+     "end": 385.798
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 7,
+   "text": "Engineers rebuilt the flight on the ground, blasting pieces of shield with a jet of plasma.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_08.mp3",
+   "t_audio": 386.379,
+   "start": 386.548,
+   "end": 391.662,
+   "words": [
+    {
+     "text": "Engineers",
+     "start": 386.548,
+     "end": 387.099
+    },
+    {
+     "text": "rebuilt",
+     "start": 387.168,
+     "end": 387.528
+    },
+    {
+     "text": "the",
+     "start": 387.563,
+     "end": 387.633
+    },
+    {
+     "text": "flight",
+     "start": 387.679,
+     "end": 387.958
+    },
+    {
+     "text": "on",
+     "start": 388.004,
+     "end": 388.074
+    },
+    {
+     "text": "the",
+     "start": 388.12,
+     "end": 388.19
+    },
+    {
+     "text": "ground",
+     "start": 388.237,
+     "end": 388.724
+    },
+    {
+     "text": "blasting",
+     "start": 388.945,
+     "end": 389.456
+    },
+    {
+     "text": "pieces",
+     "start": 389.514,
+     "end": 389.85
+    },
+    {
+     "text": "of",
+     "start": 389.908,
+     "end": 389.978
+    },
+    {
+     "text": "shield",
+     "start": 390.025,
+     "end": 390.338
+    },
+    {
+     "text": "with",
+     "start": 390.384,
+     "end": 390.512
+    },
+    {
+     "text": "a",
+     "start": 390.547,
+     "end": 390.582
+    },
+    {
+     "text": "jet",
+     "start": 390.675,
+     "end": 390.907
+    },
+    {
+     "text": "of",
+     "start": 390.942,
+     "end": 390.988
+    },
+    {
+     "text": "plasma",
+     "start": 391.046,
+     "end": 391.662
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 8,
+   "text": "More than a hundred tests later, they made it happen again. The same cracks.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_09.mp3",
+   "t_audio": 392.037,
+   "start": 392.412,
+   "end": 396.971,
+   "words": [
+    {
+     "text": "More",
+     "start": 392.412,
+     "end": 392.594
+    },
+    {
+     "text": "than",
+     "start": 392.629,
+     "end": 392.757
+    },
+    {
+     "text": "a",
+     "start": 392.792,
+     "end": 392.815
+    },
+    {
+     "text": "hundred",
+     "start": 392.885,
+     "end": 393.128
+    },
+    {
+     "text": "tests",
+     "start": 393.163,
+     "end": 393.407
+    },
+    {
+     "text": "later",
+     "start": 393.465,
+     "end": 393.79
+    },
+    {
+     "text": "they",
+     "start": 394.138,
+     "end": 394.289
+    },
+    {
+     "text": "made",
+     "start": 394.336,
+     "end": 394.51
+    },
+    {
+     "text": "it",
+     "start": 394.545,
+     "end": 394.614
+    },
+    {
+     "text": "happen",
+     "start": 394.649,
+     "end": 394.916
+    },
+    {
+     "text": "again",
+     "start": 394.974,
+     "end": 395.439
+    },
+    {
+     "text": "The",
+     "start": 395.903,
+     "end": 396.019
+    },
+    {
+     "text": "same",
+     "start": 396.077,
+     "end": 396.379
+    },
+    {
+     "text": "cracks",
+     "start": 396.437,
+     "end": 396.971
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 9,
+   "text": "And the clue: the parts of the shield that let gas through more easily hadn't cracked at all.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_10.mp3",
+   "t_audio": 397.692,
+   "start": 397.721,
+   "end": 403.95,
+   "words": [
+    {
+     "text": "And",
+     "start": 397.721,
+     "end": 397.831
+    },
+    {
+     "text": "the",
+     "start": 397.866,
+     "end": 397.936
+    },
+    {
+     "text": "clue",
+     "start": 397.994,
+     "end": 398.493
+    },
+    {
+     "text": "the",
+     "start": 399.921,
+     "end": 400.037
+    },
+    {
+     "text": "parts",
+     "start": 400.107,
+     "end": 400.386
+    },
+    {
+     "text": "of",
+     "start": 400.42,
+     "end": 400.478
+    },
+    {
+     "text": "the",
+     "start": 400.513,
+     "end": 400.583
+    },
+    {
+     "text": "shield",
+     "start": 400.629,
+     "end": 400.931
+    },
+    {
+     "text": "that",
+     "start": 400.978,
+     "end": 401.094
+    },
+    {
+     "text": "let",
+     "start": 401.14,
+     "end": 401.291
+    },
+    {
+     "text": "gas",
+     "start": 401.349,
+     "end": 401.605
+    },
+    {
+     "text": "through",
+     "start": 401.651,
+     "end": 401.872
+    },
+    {
+     "text": "more",
+     "start": 401.906,
+     "end": 402.092
+    },
+    {
+     "text": "easily",
+     "start": 402.139,
+     "end": 402.568
+    },
+    {
+     "text": "hadn't",
+     "start": 402.905,
+     "end": 403.195
+    },
+    {
+     "text": "cracked",
+     "start": 403.23,
+     "end": 403.532
+    },
+    {
+     "text": "at",
+     "start": 403.567,
+     "end": 403.625
+    },
+    {
+     "text": "all",
+     "start": 403.683,
+     "end": 403.95
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 10,
+   "text": "While the shield burns, the material makes gas, and that gas has to escape through it.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_11.mp3",
+   "t_audio": 404.468,
+   "start": 404.7,
+   "end": 409.925,
+   "words": [
+    {
+     "text": "While",
+     "start": 404.7,
+     "end": 404.99
+    },
+    {
+     "text": "the",
+     "start": 405.025,
+     "end": 405.107
+    },
+    {
+     "text": "shield",
+     "start": 405.153,
+     "end": 405.49
+    },
+    {
+     "text": "burns",
+     "start": 405.548,
+     "end": 406.07
+    },
+    {
+     "text": "the",
+     "start": 406.384,
+     "end": 406.488
+    },
+    {
+     "text": "material",
+     "start": 406.535,
+     "end": 406.987
+    },
+    {
+     "text": "makes",
+     "start": 407.045,
+     "end": 407.243
+    },
+    {
+     "text": "gas",
+     "start": 407.312,
+     "end": 407.823
+    },
+    {
+     "text": "and",
+     "start": 408.044,
+     "end": 408.195
+    },
+    {
+     "text": "that",
+     "start": 408.253,
+     "end": 408.404
+    },
+    {
+     "text": "gas",
+     "start": 408.462,
+     "end": 408.74
+    },
+    {
+     "text": "has",
+     "start": 408.799,
+     "end": 408.926
+    },
+    {
+     "text": "to",
+     "start": 408.973,
+     "end": 409.042
+    },
+    {
+     "text": "escape",
+     "start": 409.124,
+     "end": 409.507
+    },
+    {
+     "text": "through",
+     "start": 409.53,
+     "end": 409.797
+    },
+    {
+     "text": "it",
+     "start": 409.832,
+     "end": 409.925
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 11,
+   "text": "During the skip, the heating eased off, and inside the Avcoat, gas built up faster than it could get out.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_12.mp3",
+   "t_audio": 409.639,
+   "start": 410.675,
+   "end": 416.768,
+   "words": [
+    {
+     "text": "During",
+     "start": 410.675,
+     "end": 410.904
+    },
+    {
+     "text": "the",
+     "start": 410.939,
+     "end": 411.009
+    },
+    {
+     "text": "skip",
+     "start": 411.032,
+     "end": 411.346
+    },
+    {
+     "text": "the",
+     "start": 411.659,
+     "end": 411.775
+    },
+    {
+     "text": "heating",
+     "start": 411.833,
+     "end": 412.112
+    },
+    {
+     "text": "eased",
+     "start": 412.17,
+     "end": 412.402
+    },
+    {
+     "text": "off",
+     "start": 412.483,
+     "end": 412.716
+    },
+    {
+     "text": "and",
+     "start": 413.029,
+     "end": 413.273
+    },
+    {
+     "text": "inside",
+     "start": 413.343,
+     "end": 413.761
+    },
+    {
+     "text": "the",
+     "start": 413.795,
+     "end": 413.865
+    },
+    {
+     "text": "Avcoat",
+     "start": 413.923,
+     "end": 414.411
+    },
+    {
+     "text": "gas",
+     "start": 414.678,
+     "end": 414.956
+    },
+    {
+     "text": "built",
+     "start": 415.014,
+     "end": 415.2
+    },
+    {
+     "text": "up",
+     "start": 415.247,
+     "end": 415.316
+    },
+    {
+     "text": "faster",
+     "start": 415.374,
+     "end": 415.757
+    },
+    {
+     "text": "than",
+     "start": 415.816,
+     "end": 415.932
+    },
+    {
+     "text": "it",
+     "start": 415.978,
+     "end": 416.036
+    },
+    {
+     "text": "could",
+     "start": 416.083,
+     "end": 416.222
+    },
+    {
+     "text": "get",
+     "start": 416.268,
+     "end": 416.431
+    },
+    {
+     "text": "out",
+     "start": 416.489,
+     "end": 416.768
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 12,
+   "text": "The pressure cracked the char from the inside and popped pieces out, like a lid on a boiling pot.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_13.mp3",
+   "t_audio": 417.461,
+   "start": 417.518,
+   "end": 422.511,
+   "words": [
+    {
+     "text": "The",
+     "start": 417.518,
+     "end": 417.612
+    },
+    {
+     "text": "pressure",
+     "start": 417.682,
+     "end": 418.076
+    },
+    {
+     "text": "cracked",
+     "start": 418.134,
+     "end": 418.483
+    },
+    {
+     "text": "the",
+     "start": 418.506,
+     "end": 418.576
+    },
+    {
+     "text": "char",
+     "start": 418.61,
+     "end": 418.831
+    },
+    {
+     "text": "from",
+     "start": 418.889,
+     "end": 419.017
+    },
+    {
+     "text": "the",
+     "start": 419.052,
+     "end": 419.121
+    },
+    {
+     "text": "inside",
+     "start": 419.179,
+     "end": 419.667
+    },
+    {
+     "text": "and",
+     "start": 419.702,
+     "end": 419.771
+    },
+    {
+     "text": "popped",
+     "start": 419.853,
+     "end": 420.131
+    },
+    {
+     "text": "pieces",
+     "start": 420.189,
+     "end": 420.526
+    },
+    {
+     "text": "out",
+     "start": 420.584,
+     "end": 420.816
+    },
+    {
+     "text": "like",
+     "start": 421.002,
+     "end": 421.188
+    },
+    {
+     "text": "a",
+     "start": 421.223,
+     "end": 421.257
+    },
+    {
+     "text": "lid",
+     "start": 421.339,
+     "end": 421.524
+    },
+    {
+     "text": "on",
+     "start": 421.571,
+     "end": 421.641
+    },
+    {
+     "text": "a",
+     "start": 421.687,
+     "end": 421.71
+    },
+    {
+     "text": "boiling",
+     "start": 421.757,
+     "end": 422.105
+    },
+    {
+     "text": "pot",
+     "start": 422.163,
+     "end": 422.511
+    }
+   ]
+  },
+  {
+   "chapter": 7,
+   "line": 13,
+   "text": "The cabin stayed perfectly safe. But next time, there would be people inside.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch7_twist/beat_14.mp3",
+   "t_audio": 423.204,
+   "start": 423.261,
+   "end": 427.627,
+   "words": [
+    {
+     "text": "The",
+     "start": 423.261,
+     "end": 423.355
+    },
+    {
+     "text": "cabin",
+     "start": 423.413,
+     "end": 423.761
+    },
+    {
+     "text": "stayed",
+     "start": 423.819,
+     "end": 424.086
+    },
+    {
+     "text": "perfectly",
+     "start": 424.133,
+     "end": 424.528
+    },
+    {
+     "text": "safe",
+     "start": 424.574,
+     "end": 424.969
+    },
+    {
+     "text": "But",
+     "start": 425.271,
+     "end": 425.433
+    },
+    {
+     "text": "next",
+     "start": 425.491,
+     "end": 425.689
+    },
+    {
+     "text": "time",
+     "start": 425.723,
+     "end": 426.048
+    },
+    {
+     "text": "there",
+     "start": 426.257,
+     "end": 426.42
+    },
+    {
+     "text": "would",
+     "start": 426.455,
+     "end": 426.594
+    },
+    {
+     "text": "be",
+     "start": 426.617,
+     "end": 426.687
+    },
+    {
+     "text": "people",
+     "start": 426.733,
+     "end": 427.012
+    },
+    {
+     "text": "inside",
+     "start": 427.059,
+     "end": 427.627
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 0,
+   "text": "April twenty twenty-six. Artemis Two.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_01.mp3",
+   "t_audio": 431.008,
+   "start": 431.027,
+   "end": 433.33,
+   "words": [
+    {
+     "text": "April",
+     "start": 431.027,
+     "end": 431.287
+    },
+    {
+     "text": "twenty",
+     "start": 431.321,
+     "end": 431.519
+    },
+    {
+     "text": "twenty-six",
+     "start": 431.554,
+     "end": 432.099
+    },
+    {
+     "text": "Artemis",
+     "start": 432.645,
+     "end": 433.051
+    },
+    {
+     "text": "Two",
+     "start": 433.109,
+     "end": 433.33
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 1,
+   "text": "Four astronauts, coming home from around the Moon, behind the same kind of shield.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_02.mp3",
+   "t_audio": 432.627,
+   "start": 434.08,
+   "end": 439.152,
+   "words": [
+    {
+     "text": "Four",
+     "start": 434.08,
+     "end": 434.357
+    },
+    {
+     "text": "astronauts",
+     "start": 434.438,
+     "end": 435.181
+    },
+    {
+     "text": "coming",
+     "start": 435.634,
+     "end": 435.913
+    },
+    {
+     "text": "home",
+     "start": 435.971,
+     "end": 436.156
+    },
+    {
+     "text": "from",
+     "start": 436.191,
+     "end": 436.331
+    },
+    {
+     "text": "around",
+     "start": 436.377,
+     "end": 436.667
+    },
+    {
+     "text": "the",
+     "start": 436.702,
+     "end": 436.772
+    },
+    {
+     "text": "Moon",
+     "start": 436.807,
+     "end": 437.132
+    },
+    {
+     "text": "behind",
+     "start": 437.399,
+     "end": 437.735
+    },
+    {
+     "text": "the",
+     "start": 437.782,
+     "end": 437.851
+    },
+    {
+     "text": "same",
+     "start": 437.91,
+     "end": 438.211
+    },
+    {
+     "text": "kind",
+     "start": 438.269,
+     "end": 438.513
+    },
+    {
+     "text": "of",
+     "start": 438.56,
+     "end": 438.618
+    },
+    {
+     "text": "shield",
+     "start": 438.664,
+     "end": 439.152
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 2,
+   "text": "This time, no skip.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_03.mp3",
+   "t_audio": 439.861,
+   "start": 439.902,
+   "end": 440.836,
+   "words": [
+    {
+     "text": "This",
+     "start": 439.902,
+     "end": 440.07
+    },
+    {
+     "text": "time",
+     "start": 440.116,
+     "end": 440.36
+    },
+    {
+     "text": "no",
+     "start": 440.407,
+     "end": 440.511
+    },
+    {
+     "text": "skip",
+     "start": 440.558,
+     "end": 440.836
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 3,
+   "text": "Orion flew a shorter path down, so the shield never got that pause for gas to build up.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_04.mp3",
+   "t_audio": 441.125,
+   "start": 441.586,
+   "end": 446.512,
+   "words": [
+    {
+     "text": "Orion",
+     "start": 441.586,
+     "end": 441.949
+    },
+    {
+     "text": "flew",
+     "start": 442.019,
+     "end": 442.24
+    },
+    {
+     "text": "a",
+     "start": 442.286,
+     "end": 442.321
+    },
+    {
+     "text": "shorter",
+     "start": 442.379,
+     "end": 442.669
+    },
+    {
+     "text": "path",
+     "start": 442.727,
+     "end": 442.994
+    },
+    {
+     "text": "down",
+     "start": 443.052,
+     "end": 443.401
+    },
+    {
+     "text": "so",
+     "start": 443.819,
+     "end": 443.969
+    },
+    {
+     "text": "the",
+     "start": 444.027,
+     "end": 444.109
+    },
+    {
+     "text": "shield",
+     "start": 444.155,
+     "end": 444.445
+    },
+    {
+     "text": "never",
+     "start": 444.504,
+     "end": 444.712
+    },
+    {
+     "text": "got",
+     "start": 444.771,
+     "end": 444.91
+    },
+    {
+     "text": "that",
+     "start": 444.956,
+     "end": 445.096
+    },
+    {
+     "text": "pause",
+     "start": 445.154,
+     "end": 445.444
+    },
+    {
+     "text": "for",
+     "start": 445.479,
+     "end": 445.583
+    },
+    {
+     "text": "gas",
+     "start": 445.641,
+     "end": 445.897
+    },
+    {
+     "text": "to",
+     "start": 445.955,
+     "end": 446.024
+    },
+    {
+     "text": "build",
+     "start": 446.082,
+     "end": 446.303
+    },
+    {
+     "text": "up",
+     "start": 446.373,
+     "end": 446.512
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 4,
+   "text": "When they lifted it out: nine small spots, instead of a hundred and three.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_05.mp3",
+   "t_audio": 447.209,
+   "start": 447.262,
+   "end": 453.397,
+   "words": [
+    {
+     "text": "When",
+     "start": 447.262,
+     "end": 447.406
+    },
+    {
+     "text": "they",
+     "start": 447.453,
+     "end": 447.569
+    },
+    {
+     "text": "lifted",
+     "start": 447.639,
+     "end": 447.94
+    },
+    {
+     "text": "it",
+     "start": 447.987,
+     "end": 448.057
+    },
+    {
+     "text": "out",
+     "start": 448.115,
+     "end": 448.382
+    },
+    {
+     "text": "nine",
+     "start": 449.241,
+     "end": 449.868
+    },
+    {
+     "text": "small",
+     "start": 449.961,
+     "end": 450.529
+    },
+    {
+     "text": "spots",
+     "start": 450.622,
+     "end": 451.238
+    },
+    {
+     "text": "instead",
+     "start": 451.714,
+     "end": 452.132
+    },
+    {
+     "text": "of",
+     "start": 452.166,
+     "end": 452.225
+    },
+    {
+     "text": "a",
+     "start": 452.283,
+     "end": 452.317
+    },
+    {
+     "text": "hundred",
+     "start": 452.41,
+     "end": 452.759
+    },
+    {
+     "text": "and",
+     "start": 452.793,
+     "end": 452.886
+    },
+    {
+     "text": "three",
+     "start": 452.944,
+     "end": 453.397
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 5,
+   "text": "About ten times less damage. And all four came home safe.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_06.mp3",
+   "t_audio": 455.053,
+   "start": 455.147,
+   "end": 458.362,
+   "words": [
+    {
+     "text": "About",
+     "start": 455.147,
+     "end": 455.355
+    },
+    {
+     "text": "ten",
+     "start": 455.413,
+     "end": 455.645
+    },
+    {
+     "text": "times",
+     "start": 455.703,
+     "end": 455.959
+    },
+    {
+     "text": "less",
+     "start": 456.005,
+     "end": 456.179
+    },
+    {
+     "text": "damage",
+     "start": 456.226,
+     "end": 456.678
+    },
+    {
+     "text": "And",
+     "start": 456.829,
+     "end": 456.969
+    },
+    {
+     "text": "all",
+     "start": 457.015,
+     "end": 457.178
+    },
+    {
+     "text": "four",
+     "start": 457.247,
+     "end": 457.479
+    },
+    {
+     "text": "came",
+     "start": 457.538,
+     "end": 457.735
+    },
+    {
+     "text": "home",
+     "start": 457.77,
+     "end": 457.944
+    },
+    {
+     "text": "safe",
+     "start": 457.99,
+     "end": 458.362
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 6,
+   "text": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_07.mp3",
+   "t_audio": 459.064,
+   "start": 459.112,
+   "end": 466.39,
+   "words": [
+    {
+     "text": "And",
+     "start": 459.112,
+     "end": 459.192
+    },
+    {
+     "text": "for",
+     "start": 459.238,
+     "end": 459.401
+    },
+    {
+     "text": "Artemis",
+     "start": 459.47,
+     "end": 459.842
+    },
+    {
+     "text": "Three",
+     "start": 459.888,
+     "end": 460.422
+    },
+    {
+     "text": "the",
+     "start": 460.562,
+     "end": 460.666
+    },
+    {
+     "text": "shield",
+     "start": 460.713,
+     "end": 460.98
+    },
+    {
+     "text": "itself",
+     "start": 461.038,
+     "end": 461.398
+    },
+    {
+     "text": "is",
+     "start": 461.456,
+     "end": 461.537
+    },
+    {
+     "text": "changing",
+     "start": 461.595,
+     "end": 462.106
+    },
+    {
+     "text": "Avcoat",
+     "start": 462.768,
+     "end": 463.383
+    },
+    {
+     "text": "made",
+     "start": 463.453,
+     "end": 463.673
+    },
+    {
+     "text": "to",
+     "start": 463.708,
+     "end": 463.766
+    },
+    {
+     "text": "breathe",
+     "start": 463.836,
+     "end": 464.405
+    },
+    {
+     "text": "so",
+     "start": 464.718,
+     "end": 464.939
+    },
+    {
+     "text": "the",
+     "start": 464.997,
+     "end": 465.066
+    },
+    {
+     "text": "gas",
+     "start": 465.136,
+     "end": 465.438
+    },
+    {
+     "text": "can",
+     "start": 465.484,
+     "end": 465.6
+    },
+    {
+     "text": "always",
+     "start": 465.647,
+     "end": 465.891
+    },
+    {
+     "text": "get",
+     "start": 465.925,
+     "end": 466.053
+    },
+    {
+     "text": "out",
+     "start": 466.111,
+     "end": 466.39
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 7,
+   "text": "And with a shield that can breathe, the skip can come back.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_08.mp3",
+   "t_audio": 467.1,
+   "start": 467.14,
+   "end": 469.724,
+   "words": [
+    {
+     "text": "And",
+     "start": 467.14,
+     "end": 467.228
+    },
+    {
+     "text": "with",
+     "start": 467.263,
+     "end": 467.39
+    },
+    {
+     "text": "a",
+     "start": 467.425,
+     "end": 467.448
+    },
+    {
+     "text": "shield",
+     "start": 467.506,
+     "end": 467.785
+    },
+    {
+     "text": "that",
+     "start": 467.82,
+     "end": 467.924
+    },
+    {
+     "text": "can",
+     "start": 467.959,
+     "end": 468.075
+    },
+    {
+     "text": "breathe",
+     "start": 468.122,
+     "end": 468.447
+    },
+    {
+     "text": "the",
+     "start": 468.493,
+     "end": 468.598
+    },
+    {
+     "text": "skip",
+     "start": 468.656,
+     "end": 468.958
+    },
+    {
+     "text": "can",
+     "start": 469.016,
+     "end": 469.132
+    },
+    {
+     "text": "come",
+     "start": 469.19,
+     "end": 469.376
+    },
+    {
+     "text": "back",
+     "start": 469.41,
+     "end": 469.724
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 8,
+   "text": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_09.mp3",
+   "t_audio": 469.893,
+   "start": 470.474,
+   "end": 475.477,
+   "words": [
+    {
+     "text": "Built",
+     "start": 470.474,
+     "end": 470.706
+    },
+    {
+     "text": "to",
+     "start": 470.729,
+     "end": 470.787
+    },
+    {
+     "text": "get",
+     "start": 470.833,
+     "end": 470.961
+    },
+    {
+     "text": "hit",
+     "start": 470.996,
+     "end": 471.263
+    },
+    {
+     "text": "By",
+     "start": 471.762,
+     "end": 471.925
+    },
+    {
+     "text": "the",
+     "start": 471.983,
+     "end": 472.064
+    },
+    {
+     "text": "air",
+     "start": 472.122,
+     "end": 472.25
+    },
+    {
+     "text": "itself",
+     "start": 472.296,
+     "end": 472.795
+    },
+    {
+     "text": "at",
+     "start": 473.353,
+     "end": 473.527
+    },
+    {
+     "text": "twenty-five",
+     "start": 473.573,
+     "end": 474.189
+    },
+    {
+     "text": "thousand",
+     "start": 474.224,
+     "end": 474.595
+    },
+    {
+     "text": "miles",
+     "start": 474.641,
+     "end": 474.967
+    },
+    {
+     "text": "an",
+     "start": 475.013,
+     "end": 475.083
+    },
+    {
+     "text": "hour",
+     "start": 475.129,
+     "end": 475.477
+    }
+   ]
+  },
+  {
+   "chapter": 8,
+   "line": 9,
+   "text": "And for the record: I'd still like a parachute.",
+   "mp3": "/home/user/shorts-studio/examples/longform/lf02-capture/lf02_ch8_proof/beat_10.mp3",
+   "t_audio": 477.027,
+   "start": 477.027,
+   "end": 480.406,
+   "words": [
+    {
+     "text": "And",
+     "start": 477.027,
+     "end": 477.294
+    },
+    {
+     "text": "for",
+     "start": 477.352,
+     "end": 477.468
+    },
+    {
+     "text": "the",
+     "start": 477.503,
+     "end": 477.573
+    },
+    {
+     "text": "record",
+     "start": 477.642,
+     "end": 478.072
+    },
+    {
+     "text": "I'd",
+     "start": 478.664,
+     "end": 478.861
+    },
+    {
+     "text": "still",
+     "start": 478.919,
+     "end": 479.21
+    },
+    {
+     "text": "like",
+     "start": 479.268,
+     "end": 479.477
+    },
+    {
+     "text": "a",
+     "start": 479.512,
+     "end": 479.535
+    },
+    {
+     "text": "parachute",
+     "start": 479.593,
+     "end": 480.406
+    }
+   ]
+  }
+ ],
+ "narration_sha256": "2b922ce62c8753e941d668d42dfbde0ae0a6a9423957e44af50b71d94698a8b9"
+}

@@ -1,0 +1,82 @@
+{
+ "text": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Built",
+   "start": 0.581021,
+   "end": 0.813
+  },
+  {
+   "text": "to",
+   "start": 0.836,
+   "end": 0.894
+  },
+  {
+   "text": "get",
+   "start": 0.94,
+   "end": 1.068
+  },
+  {
+   "text": "hit",
+   "start": 1.103,
+   "end": 1.37
+  },
+  {
+   "text": "By",
+   "start": 1.869,
+   "end": 2.032
+  },
+  {
+   "text": "the",
+   "start": 2.09,
+   "end": 2.171
+  },
+  {
+   "text": "air",
+   "start": 2.229,
+   "end": 2.357
+  },
+  {
+   "text": "itself",
+   "start": 2.403,
+   "end": 2.902
+  },
+  {
+   "text": "at",
+   "start": 3.46,
+   "end": 3.634
+  },
+  {
+   "text": "twenty-five",
+   "start": 3.68,
+   "end": 4.296
+  },
+  {
+   "text": "thousand",
+   "start": 4.331,
+   "end": 4.702
+  },
+  {
+   "text": "miles",
+   "start": 4.748,
+   "end": 5.074
+  },
+  {
+   "text": "an",
+   "start": 5.12,
+   "end": 5.19
+  },
+  {
+   "text": "hour",
+   "start": 5.236,
+   "end": 5.584
+  }
+ ],
+ "duration": 6.347755,
+ "audio_onset_s": 0.611,
+ "audio_sha256": "656b1193b9fab02e4a0706730177c417aad50b4831fae0245e9cc5d6a88ca261",
+ "available_seconds": 7.340000000000003,
+ "fits": true
+}

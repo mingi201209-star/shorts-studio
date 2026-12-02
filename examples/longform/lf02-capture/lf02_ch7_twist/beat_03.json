@@ -1,0 +1,67 @@
+{
+ "text": "Not burned away, the way they're supposed to be. Chipped out.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Not",
+   "start": 0.032667,
+   "end": 0.221
+  },
+  {
+   "text": "burned",
+   "start": 0.279,
+   "end": 0.546
+  },
+  {
+   "text": "away",
+   "start": 0.58,
+   "end": 0.824
+  },
+  {
+   "text": "the",
+   "start": 0.882,
+   "end": 0.952
+  },
+  {
+   "text": "way",
+   "start": 0.987,
+   "end": 1.08
+  },
+  {
+   "text": "they're",
+   "start": 1.126,
+   "end": 1.312
+  },
+  {
+   "text": "supposed",
+   "start": 1.335,
+   "end": 1.788
+  },
+  {
+   "text": "to",
+   "start": 1.823,
+   "end": 1.881
+  },
+  {
+   "text": "be",
+   "start": 1.939,
+   "end": 2.206
+  },
+  {
+   "text": "Chipped",
+   "start": 2.589,
+   "end": 2.926
+  },
+  {
+   "text": "out",
+   "start": 2.984,
+   "end": 3.262
+  }
+ ],
+ "duration": 3.526531,
+ "audio_onset_s": 0.063,
+ "audio_sha256": "0460d3187487bcef5fd800348766dd6f16c40fef2038ece9ec0b8336dc5de77a",
+ "available_seconds": 6.090000000000002,
+ "fits": true
+}

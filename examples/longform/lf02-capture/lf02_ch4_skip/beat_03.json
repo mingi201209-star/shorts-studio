@@ -1,0 +1,92 @@
+{
+ "text": "And then it climbs back up, almost a hundred thousand feet. Out of the thickest air.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.031083,
+   "end": 0.139
+  },
+  {
+   "text": "then",
+   "start": 0.186,
+   "end": 0.325
+  },
+  {
+   "text": "it",
+   "start": 0.383,
+   "end": 0.453
+  },
+  {
+   "text": "climbs",
+   "start": 0.511,
+   "end": 0.894
+  },
+  {
+   "text": "back",
+   "start": 0.964,
+   "end": 1.219
+  },
+  {
+   "text": "up",
+   "start": 1.312,
+   "end": 1.463
+  },
+  {
+   "text": "almost",
+   "start": 1.869,
+   "end": 2.206
+  },
+  {
+   "text": "a",
+   "start": 2.264,
+   "end": 2.287
+  },
+  {
+   "text": "hundred",
+   "start": 2.345,
+   "end": 2.612
+  },
+  {
+   "text": "thousand",
+   "start": 2.659,
+   "end": 3.077
+  },
+  {
+   "text": "feet",
+   "start": 3.146,
+   "end": 3.425
+  },
+  {
+   "text": "Out",
+   "start": 3.773,
+   "end": 3.994
+  },
+  {
+   "text": "of",
+   "start": 4.029,
+   "end": 4.087
+  },
+  {
+   "text": "the",
+   "start": 4.145,
+   "end": 4.214
+  },
+  {
+   "text": "thickest",
+   "start": 4.342,
+   "end": 4.83
+  },
+  {
+   "text": "air",
+   "start": 4.899,
+   "end": 5.224
+  }
+ ],
+ "duration": 5.564082,
+ "audio_onset_s": 0.061,
+ "audio_sha256": "bc40dcd40525b24c1244fe4f317299ce307b10126f7125c9868e57b753833148",
+ "available_seconds": 8.17,
+ "fits": true
+}

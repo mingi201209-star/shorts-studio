@@ -1,0 +1,107 @@
+{
+ "text": "Engineers worked this out in the nineteen fifties: a blunt face pushes the shock wave out ahead of it,",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Engineers",
+   "start": 0.0,
+   "end": 0.592
+  },
+  {
+   "text": "worked",
+   "start": 0.65,
+   "end": 0.906
+  },
+  {
+   "text": "this",
+   "start": 0.929,
+   "end": 1.045
+  },
+  {
+   "text": "out",
+   "start": 1.103,
+   "end": 1.242
+  },
+  {
+   "text": "in",
+   "start": 1.289,
+   "end": 1.347
+  },
+  {
+   "text": "the",
+   "start": 1.382,
+   "end": 1.451
+  },
+  {
+   "text": "nineteen",
+   "start": 1.486,
+   "end": 1.858
+  },
+  {
+   "text": "fifties",
+   "start": 1.916,
+   "end": 2.345
+  },
+  {
+   "text": "a",
+   "start": 2.868,
+   "end": 2.926
+  },
+  {
+   "text": "blunt",
+   "start": 3.007,
+   "end": 3.309
+  },
+  {
+   "text": "face",
+   "start": 3.379,
+   "end": 3.808
+  },
+  {
+   "text": "pushes",
+   "start": 3.901,
+   "end": 4.319
+  },
+  {
+   "text": "the",
+   "start": 4.365,
+   "end": 4.447
+  },
+  {
+   "text": "shock",
+   "start": 4.493,
+   "end": 4.737
+  },
+  {
+   "text": "wave",
+   "start": 4.807,
+   "end": 5.05
+  },
+  {
+   "text": "out",
+   "start": 5.085,
+   "end": 5.213
+  },
+  {
+   "text": "ahead",
+   "start": 5.248,
+   "end": 5.433
+  },
+  {
+   "text": "of",
+   "start": 5.468,
+   "end": 5.526
+  },
+  {
+   "text": "it",
+   "start": 5.573,
+   "end": 5.689
+  }
+ ],
+ "duration": 5.982041,
+ "audio_onset_s": 0.002,
+ "audio_sha256": "a2a14240c8ea797ae5b0a242b5840b2ad4b9616d25f527edaac9732dbacec7f6",
+ "available_seconds": 9.420000000000002,
+ "fits": true
+}

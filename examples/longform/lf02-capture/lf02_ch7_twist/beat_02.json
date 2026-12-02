@@ -1,0 +1,37 @@
+{
+ "text": "Pieces of it were missing.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Pieces",
+   "start": 0.036042,
+   "end": 0.453
+  },
+  {
+   "text": "of",
+   "start": 0.511,
+   "end": 0.58
+  },
+  {
+   "text": "it",
+   "start": 0.639,
+   "end": 0.708
+  },
+  {
+   "text": "were",
+   "start": 0.743,
+   "end": 0.894
+  },
+  {
+   "text": "missing",
+   "start": 0.929,
+   "end": 1.265
+  }
+ ],
+ "duration": 1.567347,
+ "audio_onset_s": 0.066,
+ "audio_sha256": "b7f0015a0132ee24d1f812228513e0da161409a3e036e5973af4423bc7244442",
+ "available_seconds": 3.58,
+ "fits": true
+}

@@ -1,0 +1,730 @@
+{
+  "variant": "lf02_ch8_proof",
+  "beats": [
+    {
+      "text": "April twenty twenty-six. Artemis Two.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "April",
+          "start": 0.018563,
+          "end": 0.279
+        },
+        {
+          "text": "twenty",
+          "start": 0.313,
+          "end": 0.511
+        },
+        {
+          "text": "twenty-six",
+          "start": 0.546,
+          "end": 1.091
+        },
+        {
+          "text": "Artemis",
+          "start": 1.637,
+          "end": 2.043
+        },
+        {
+          "text": "Two",
+          "start": 2.101,
+          "end": 2.322
+        }
+      ],
+      "duration": 2.690612,
+      "audio_onset_s": 0.049,
+      "audio_sha256": "3d710cef336e1d7d7eaae81dc42614472570dfa8dc83eac60cb0001be9c3bfbb",
+      "available_seconds": 3.58,
+      "fits": true
+    },
+    {
+      "text": "Four astronauts, coming home from around the Moon, behind the same kind of shield.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Four",
+          "start": 1.452583,
+          "end": 1.73
+        },
+        {
+          "text": "astronauts",
+          "start": 1.811,
+          "end": 2.554
+        },
+        {
+          "text": "coming",
+          "start": 3.007,
+          "end": 3.286
+        },
+        {
+          "text": "home",
+          "start": 3.344,
+          "end": 3.529
+        },
+        {
+          "text": "from",
+          "start": 3.564,
+          "end": 3.704
+        },
+        {
+          "text": "around",
+          "start": 3.75,
+          "end": 4.04
+        },
+        {
+          "text": "the",
+          "start": 4.075,
+          "end": 4.145
+        },
+        {
+          "text": "Moon",
+          "start": 4.18,
+          "end": 4.505
+        },
+        {
+          "text": "behind",
+          "start": 4.772,
+          "end": 5.108
+        },
+        {
+          "text": "the",
+          "start": 5.155,
+          "end": 5.224
+        },
+        {
+          "text": "same",
+          "start": 5.283,
+          "end": 5.584
+        },
+        {
+          "text": "kind",
+          "start": 5.642,
+          "end": 5.886
+        },
+        {
+          "text": "of",
+          "start": 5.933,
+          "end": 5.991
+        },
+        {
+          "text": "shield",
+          "start": 6.037,
+          "end": 6.525
+        }
+      ],
+      "duration": 6.635102,
+      "audio_onset_s": 1.483,
+      "audio_sha256": "e075b7a8ca2b48e3602a0b60df2506c906878f05f665d3634b02cbfa795620ec",
+      "available_seconds": 7.34,
+      "fits": true
+    },
+    {
+      "text": "This time, no skip.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.040792,
+          "end": 0.209
+        },
+        {
+          "text": "time",
+          "start": 0.255,
+          "end": 0.499
+        },
+        {
+          "text": "no",
+          "start": 0.546,
+          "end": 0.65
+        },
+        {
+          "text": "skip",
+          "start": 0.697,
+          "end": 0.975
+        }
+      ],
+      "duration": 1.332245,
+      "audio_onset_s": 0.071,
+      "audio_sha256": "bb4db12bcd0597d254f882e48d3d9a3e9860d13f932b256f9591ce621eea0a99",
+      "available_seconds": 3.16,
+      "fits": true
+    },
+    {
+      "text": "Orion flew a shorter path down, so the shield never got that pause for gas to build up.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Orion",
+          "start": 0.460729,
+          "end": 0.824
+        },
+        {
+          "text": "flew",
+          "start": 0.894,
+          "end": 1.115
+        },
+        {
+          "text": "a",
+          "start": 1.161,
+          "end": 1.196
+        },
+        {
+          "text": "shorter",
+          "start": 1.254,
+          "end": 1.544
+        },
+        {
+          "text": "path",
+          "start": 1.602,
+          "end": 1.869
+        },
+        {
+          "text": "down",
+          "start": 1.927,
+          "end": 2.276
+        },
+        {
+          "text": "so",
+          "start": 2.694,
+          "end": 2.844
+        },
+        {
+          "text": "the",
+          "start": 2.902,
+          "end": 2.984
+        },
+        {
+          "text": "shield",
+          "start": 3.03,
+          "end": 3.32
+        },
+        {
+          "text": "never",
+          "start": 3.379,
+          "end": 3.587
+        },
+        {
+          "text": "got",
+          "start": 3.646,
+          "end": 3.785
+        },
+        {
+          "text": "that",
+          "start": 3.831,
+          "end": 3.971
+        },
+        {
+          "text": "pause",
+          "start": 4.029,
+          "end": 4.319
+        },
+        {
+          "text": "for",
+          "start": 4.354,
+          "end": 4.458
+        },
+        {
+          "text": "gas",
+          "start": 4.516,
+          "end": 4.772
+        },
+        {
+          "text": "to",
+          "start": 4.83,
+          "end": 4.899
+        },
+        {
+          "text": "build",
+          "start": 4.957,
+          "end": 5.178
+        },
+        {
+          "text": "up",
+          "start": 5.248,
+          "end": 5.387
+        }
+      ],
+      "duration": 5.694694,
+      "audio_onset_s": 0.491,
+      "audio_sha256": "7d5c2a96f21d2c36b2ad9841879ce86c09cbec1eb8a8e9cd336ae5452602b488",
+      "available_seconds": 8.999999999999998,
+      "fits": true
+    },
+    {
+      "text": "When they lifted it out: nine small spots, instead of a hundred and three.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "When",
+          "start": 0.05325,
+          "end": 0.197
+        },
+        {
+          "text": "they",
+          "start": 0.244,
+          "end": 0.36
+        },
+        {
+          "text": "lifted",
+          "start": 0.43,
+          "end": 0.731
+        },
+        {
+          "text": "it",
+          "start": 0.778,
+          "end": 0.848
+        },
+        {
+          "text": "out",
+          "start": 0.906,
+          "end": 1.173
+        },
+        {
+          "text": "nine",
+          "start": 2.032,
+          "end": 2.659
+        },
+        {
+          "text": "small",
+          "start": 2.752,
+          "end": 3.32
+        },
+        {
+          "text": "spots",
+          "start": 3.413,
+          "end": 4.029
+        },
+        {
+          "text": "instead",
+          "start": 4.505,
+          "end": 4.923
+        },
+        {
+          "text": "of",
+          "start": 4.957,
+          "end": 5.016
+        },
+        {
+          "text": "a",
+          "start": 5.074,
+          "end": 5.108
+        },
+        {
+          "text": "hundred",
+          "start": 5.201,
+          "end": 5.55
+        },
+        {
+          "text": "and",
+          "start": 5.584,
+          "end": 5.677
+        },
+        {
+          "text": "three",
+          "start": 5.735,
+          "end": 6.188
+        }
+      ],
+      "duration": 6.452245,
+      "audio_onset_s": 0.083,
+      "audio_sha256": "07a9ac0acbac460c7a1dce182a4248647f5e28283701e2fe247f63b328d3810b",
+      "available_seconds": 7.340000000000003,
+      "fits": true
+    },
+    {
+      "text": "About ten times less damage. And all four came home safe.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "About",
+          "start": 0.093792,
+          "end": 0.302
+        },
+        {
+          "text": "ten",
+          "start": 0.36,
+          "end": 0.592
+        },
+        {
+          "text": "times",
+          "start": 0.65,
+          "end": 0.906
+        },
+        {
+          "text": "less",
+          "start": 0.952,
+          "end": 1.126
+        },
+        {
+          "text": "damage",
+          "start": 1.173,
+          "end": 1.625
+        },
+        {
+          "text": "And",
+          "start": 1.776,
+          "end": 1.916
+        },
+        {
+          "text": "all",
+          "start": 1.962,
+          "end": 2.125
+        },
+        {
+          "text": "four",
+          "start": 2.194,
+          "end": 2.426
+        },
+        {
+          "text": "came",
+          "start": 2.485,
+          "end": 2.682
+        },
+        {
+          "text": "home",
+          "start": 2.717,
+          "end": 2.891
+        },
+        {
+          "text": "safe",
+          "start": 2.937,
+          "end": 3.309
+        }
+      ],
+      "duration": 3.604898,
+      "audio_onset_s": 0.124,
+      "audio_sha256": "8656dea6577151542e4241b67b337f5ec1ae5c9702fd6248450862112dfa4dde",
+      "available_seconds": 6.079999999999998,
+      "fits": true
+    },
+    {
+      "text": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.048167,
+          "end": 0.128
+        },
+        {
+          "text": "for",
+          "start": 0.174,
+          "end": 0.337
+        },
+        {
+          "text": "Artemis",
+          "start": 0.406,
+          "end": 0.778
+        },
+        {
+          "text": "Three",
+          "start": 0.824,
+          "end": 1.358
+        },
+        {
+          "text": "the",
+          "start": 1.498,
+          "end": 1.602
+        },
+        {
+          "text": "shield",
+          "start": 1.649,
+          "end": 1.916
+        },
+        {
+          "text": "itself",
+          "start": 1.974,
+          "end": 2.334
+        },
+        {
+          "text": "is",
+          "start": 2.392,
+          "end": 2.473
+        },
+        {
+          "text": "changing",
+          "start": 2.531,
+          "end": 3.042
+        },
+        {
+          "text": "Avcoat",
+          "start": 3.704,
+          "end": 4.319
+        },
+        {
+          "text": "made",
+          "start": 4.389,
+          "end": 4.609
+        },
+        {
+          "text": "to",
+          "start": 4.644,
+          "end": 4.702
+        },
+        {
+          "text": "breathe",
+          "start": 4.772,
+          "end": 5.341
+        },
+        {
+          "text": "so",
+          "start": 5.654,
+          "end": 5.875
+        },
+        {
+          "text": "the",
+          "start": 5.933,
+          "end": 6.002
+        },
+        {
+          "text": "gas",
+          "start": 6.072,
+          "end": 6.374
+        },
+        {
+          "text": "can",
+          "start": 6.42,
+          "end": 6.536
+        },
+        {
+          "text": "always",
+          "start": 6.583,
+          "end": 6.827
+        },
+        {
+          "text": "get",
+          "start": 6.861,
+          "end": 6.989
+        },
+        {
+          "text": "out",
+          "start": 7.047,
+          "end": 7.326
+        }
+      ],
+      "duration": 7.47102,
+      "audio_onset_s": 0.078,
+      "audio_sha256": "e9a971792b953c971aef0ce507f7e41490029d99a08db6ce8445c8235ce1acda",
+      "available_seconds": 9.829999999999998,
+      "fits": true
+    },
+    {
+      "text": "And with a shield that can breathe, the skip can come back.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.040292,
+          "end": 0.128
+        },
+        {
+          "text": "with",
+          "start": 0.163,
+          "end": 0.29
+        },
+        {
+          "text": "a",
+          "start": 0.325,
+          "end": 0.348
+        },
+        {
+          "text": "shield",
+          "start": 0.406,
+          "end": 0.685
+        },
+        {
+          "text": "that",
+          "start": 0.72,
+          "end": 0.824
+        },
+        {
+          "text": "can",
+          "start": 0.859,
+          "end": 0.975
+        },
+        {
+          "text": "breathe",
+          "start": 1.022,
+          "end": 1.347
+        },
+        {
+          "text": "the",
+          "start": 1.393,
+          "end": 1.498
+        },
+        {
+          "text": "skip",
+          "start": 1.556,
+          "end": 1.858
+        },
+        {
+          "text": "can",
+          "start": 1.916,
+          "end": 2.032
+        },
+        {
+          "text": "come",
+          "start": 2.09,
+          "end": 2.276
+        },
+        {
+          "text": "back",
+          "start": 2.31,
+          "end": 2.624
+        }
+      ],
+      "duration": 3.004082,
+      "audio_onset_s": 0.07,
+      "audio_sha256": "c4daa99222e724606b225bc4656834ab5a22d9eb1bc30721195fad9742854243",
+      "available_seconds": 6.5,
+      "fits": true
+    },
+    {
+      "text": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Built",
+          "start": 0.581021,
+          "end": 0.813
+        },
+        {
+          "text": "to",
+          "start": 0.836,
+          "end": 0.894
+        },
+        {
+          "text": "get",
+          "start": 0.94,
+          "end": 1.068
+        },
+        {
+          "text": "hit",
+          "start": 1.103,
+          "end": 1.37
+        },
+        {
+          "text": "By",
+          "start": 1.869,
+          "end": 2.032
+        },
+        {
+          "text": "the",
+          "start": 2.09,
+          "end": 2.171
+        },
+        {
+          "text": "air",
+          "start": 2.229,
+          "end": 2.357
+        },
+        {
+          "text": "itself",
+          "start": 2.403,
+          "end": 2.902
+        },
+        {
+          "text": "at",
+          "start": 3.46,
+          "end": 3.634
+        },
+        {
+          "text": "twenty-five",
+          "start": 3.68,
+          "end": 4.296
+        },
+        {
+          "text": "thousand",
+          "start": 4.331,
+          "end": 4.702
+        },
+        {
+          "text": "miles",
+          "start": 4.748,
+          "end": 5.074
+        },
+        {
+          "text": "an",
+          "start": 5.12,
+          "end": 5.19
+        },
+        {
+          "text": "hour",
+          "start": 5.236,
+          "end": 5.584
+        }
+      ],
+      "duration": 6.347755,
+      "audio_onset_s": 0.611,
+      "audio_sha256": "656b1193b9fab02e4a0706730177c417aad50b4831fae0245e9cc5d6a88ca261",
+      "available_seconds": 7.340000000000003,
+      "fits": true
+    },
+    {
+      "text": "And for the record: I'd still like a parachute.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.0,
+          "end": 0.267
+        },
+        {
+          "text": "for",
+          "start": 0.325,
+          "end": 0.441
+        },
+        {
+          "text": "the",
+          "start": 0.476,
+          "end": 0.546
+        },
+        {
+          "text": "record",
+          "start": 0.615,
+          "end": 1.045
+        },
+        {
+          "text": "I'd",
+          "start": 1.637,
+          "end": 1.834
+        },
+        {
+          "text": "still",
+          "start": 1.892,
+          "end": 2.183
+        },
+        {
+          "text": "like",
+          "start": 2.241,
+          "end": 2.45
+        },
+        {
+          "text": "a",
+          "start": 2.485,
+          "end": 2.508
+        },
+        {
+          "text": "parachute",
+          "start": 2.566,
+          "end": 3.379
+        }
+      ],
+      "duration": 3.657143,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "1e960982f2b2c0a8651659b2c425a3f863b7b2cbbe454492255a9c279650d3b4",
+      "available_seconds": 5.25,
+      "fits": true
+    }
+  ]
+}

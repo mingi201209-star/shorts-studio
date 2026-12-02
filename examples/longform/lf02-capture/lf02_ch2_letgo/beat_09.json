@@ -1,0 +1,82 @@
+{
+ "text": "No engine can stop it now. The only brake left is the air itself.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "No",
+   "start": 0.314937,
+   "end": 0.511
+  },
+  {
+   "text": "engine",
+   "start": 0.592,
+   "end": 0.906
+  },
+  {
+   "text": "can",
+   "start": 0.94,
+   "end": 1.068
+  },
+  {
+   "text": "stop",
+   "start": 1.126,
+   "end": 1.428
+  },
+  {
+   "text": "it",
+   "start": 1.486,
+   "end": 1.567
+  },
+  {
+   "text": "now",
+   "start": 1.614,
+   "end": 1.881
+  },
+  {
+   "text": "The",
+   "start": 2.357,
+   "end": 2.485
+  },
+  {
+   "text": "only",
+   "start": 2.554,
+   "end": 2.775
+  },
+  {
+   "text": "brake",
+   "start": 2.844,
+   "end": 3.1
+  },
+  {
+   "text": "left",
+   "start": 3.146,
+   "end": 3.39
+  },
+  {
+   "text": "is",
+   "start": 3.448,
+   "end": 3.529
+  },
+  {
+   "text": "the",
+   "start": 3.587,
+   "end": 3.68
+  },
+  {
+   "text": "air",
+   "start": 3.762,
+   "end": 3.959
+  },
+  {
+   "text": "itself",
+   "start": 4.029,
+   "end": 4.528
+  }
+ ],
+ "duration": 4.858776,
+ "audio_onset_s": 0.345,
+ "audio_sha256": "10a7c47bb0e36a8ee6a8ca1289b5e1bfd2058d70a0fa34263b038ee844a14b3c",
+ "available_seconds": 7.340000000000003,
+ "fits": true
+}

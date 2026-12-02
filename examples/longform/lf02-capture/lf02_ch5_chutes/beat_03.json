@@ -1,0 +1,72 @@
+{
+ "text": "Then two drogues snap open, to steady it and slow it down.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Then",
+   "start": 0.060208,
+   "end": 0.186
+  },
+  {
+   "text": "two",
+   "start": 0.244,
+   "end": 0.395
+  },
+  {
+   "text": "drogues",
+   "start": 0.453,
+   "end": 0.778
+  },
+  {
+   "text": "snap",
+   "start": 0.813,
+   "end": 1.103
+  },
+  {
+   "text": "open",
+   "start": 1.184,
+   "end": 1.451
+  },
+  {
+   "text": "to",
+   "start": 1.66,
+   "end": 1.753
+  },
+  {
+   "text": "steady",
+   "start": 1.811,
+   "end": 2.113
+  },
+  {
+   "text": "it",
+   "start": 2.159,
+   "end": 2.229
+  },
+  {
+   "text": "and",
+   "start": 2.264,
+   "end": 2.334
+  },
+  {
+   "text": "slow",
+   "start": 2.368,
+   "end": 2.566
+  },
+  {
+   "text": "it",
+   "start": 2.624,
+   "end": 2.682
+  },
+  {
+   "text": "down",
+   "start": 2.728,
+   "end": 3.042
+  }
+ ],
+ "duration": 3.369796,
+ "audio_onset_s": 0.09,
+ "audio_sha256": "1c876e28a22873e32f2bb6e040b1ed255d411eec38cfcfa5972dd8497744bf6a",
+ "available_seconds": 6.500000000000002,
+ "fits": true
+}

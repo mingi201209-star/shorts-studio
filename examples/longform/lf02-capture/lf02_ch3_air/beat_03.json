@@ -1,0 +1,102 @@
+{
+ "text": "Look at the shape. A rocket going up is pointy. A capsule coming home is blunt, on purpose.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Look",
+   "start": 0.383854,
+   "end": 0.534
+  },
+  {
+   "text": "at",
+   "start": 0.592,
+   "end": 0.65
+  },
+  {
+   "text": "the",
+   "start": 0.685,
+   "end": 0.766
+  },
+  {
+   "text": "shape",
+   "start": 0.824,
+   "end": 1.312
+  },
+  {
+   "text": "A",
+   "start": 1.707,
+   "end": 1.8
+  },
+  {
+   "text": "rocket",
+   "start": 1.892,
+   "end": 2.206
+  },
+  {
+   "text": "going",
+   "start": 2.241,
+   "end": 2.485
+  },
+  {
+   "text": "up",
+   "start": 2.531,
+   "end": 2.647
+  },
+  {
+   "text": "is",
+   "start": 2.705,
+   "end": 2.786
+  },
+  {
+   "text": "pointy",
+   "start": 2.868,
+   "end": 3.297
+  },
+  {
+   "text": "A",
+   "start": 3.646,
+   "end": 3.715
+  },
+  {
+   "text": "capsule",
+   "start": 3.796,
+   "end": 4.238
+  },
+  {
+   "text": "coming",
+   "start": 4.284,
+   "end": 4.551
+  },
+  {
+   "text": "home",
+   "start": 4.598,
+   "end": 4.783
+  },
+  {
+   "text": "is",
+   "start": 4.818,
+   "end": 4.899
+  },
+  {
+   "text": "blunt",
+   "start": 4.969,
+   "end": 5.294
+  },
+  {
+   "text": "on",
+   "start": 5.677,
+   "end": 5.979
+  },
+  {
+   "text": "purpose",
+   "start": 6.06,
+   "end": 6.664
+  }
+ ],
+ "duration": 6.922449,
+ "audio_onset_s": 0.414,
+ "audio_sha256": "ac66f41a8d27b5c8a20f4099d958e8091fb400e0efa860c1afbd8ca457fc0680",
+ "available_seconds": 9.0,
+ "fits": true
+}

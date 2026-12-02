@@ -1,0 +1,112 @@
+{
+ "text": "For most of the trip, the capsule rides on a service module: the engine, the fuel, and four solar wings.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "For",
+   "start": 0.392833,
+   "end": 0.511
+  },
+  {
+   "text": "most",
+   "start": 0.569,
+   "end": 0.789
+  },
+  {
+   "text": "of",
+   "start": 0.836,
+   "end": 0.894
+  },
+  {
+   "text": "the",
+   "start": 0.94,
+   "end": 1.01
+  },
+  {
+   "text": "trip",
+   "start": 1.057,
+   "end": 1.312
+  },
+  {
+   "text": "the",
+   "start": 1.591,
+   "end": 1.695
+  },
+  {
+   "text": "capsule",
+   "start": 1.753,
+   "end": 2.159
+  },
+  {
+   "text": "rides",
+   "start": 2.206,
+   "end": 2.566
+  },
+  {
+   "text": "on",
+   "start": 2.612,
+   "end": 2.705
+  },
+  {
+   "text": "a",
+   "start": 2.752,
+   "end": 2.775
+  },
+  {
+   "text": "service",
+   "start": 2.868,
+   "end": 3.251
+  },
+  {
+   "text": "module",
+   "start": 3.286,
+   "end": 3.866
+  },
+  {
+   "text": "the",
+   "start": 4.238,
+   "end": 4.342
+  },
+  {
+   "text": "engine",
+   "start": 4.435,
+   "end": 4.992
+  },
+  {
+   "text": "the",
+   "start": 5.178,
+   "end": 5.283
+  },
+  {
+   "text": "fuel",
+   "start": 5.341,
+   "end": 5.828
+  },
+  {
+   "text": "and",
+   "start": 6.118,
+   "end": 6.409
+  },
+  {
+   "text": "four",
+   "start": 6.502,
+   "end": 6.803
+  },
+  {
+   "text": "solar",
+   "start": 6.896,
+   "end": 7.279
+  },
+  {
+   "text": "wings",
+   "start": 7.338,
+   "end": 7.779
+  }
+ ],
+ "duration": 8.176327,
+ "audio_onset_s": 0.423,
+ "audio_sha256": "3f96a13c6772029ccdeb9e62dcd83836f399e94eed9317aaf137e56c39bd74e2",
+ "available_seconds": 9.83,
+ "fits": true
+}

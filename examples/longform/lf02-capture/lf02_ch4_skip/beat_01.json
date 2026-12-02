@@ -1,0 +1,72 @@
+{
+ "text": "Then Orion does something no capsule built for astronauts had ever done.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Then",
+   "start": 1.432583,
+   "end": 1.579
+  },
+  {
+   "text": "Orion",
+   "start": 1.649,
+   "end": 2.02
+  },
+  {
+   "text": "does",
+   "start": 2.09,
+   "end": 2.252
+  },
+  {
+   "text": "something",
+   "start": 2.287,
+   "end": 2.624
+  },
+  {
+   "text": "no",
+   "start": 2.705,
+   "end": 2.914
+  },
+  {
+   "text": "capsule",
+   "start": 3.007,
+   "end": 3.402
+  },
+  {
+   "text": "built",
+   "start": 3.437,
+   "end": 3.634
+  },
+  {
+   "text": "for",
+   "start": 3.669,
+   "end": 3.762
+  },
+  {
+   "text": "astronauts",
+   "start": 3.831,
+   "end": 4.307
+  },
+  {
+   "text": "had",
+   "start": 4.342,
+   "end": 4.423
+  },
+  {
+   "text": "ever",
+   "start": 4.458,
+   "end": 4.609
+  },
+  {
+   "text": "done",
+   "start": 4.656,
+   "end": 4.923
+  }
+ ],
+ "duration": 5.041633,
+ "audio_onset_s": 1.463,
+ "audio_sha256": "932c9a3cd55fba8ad425fc9477d3a6994d7cea17bf8c83fe62d0b1edea1606aa",
+ "available_seconds": 6.5,
+ "fits": true
+}

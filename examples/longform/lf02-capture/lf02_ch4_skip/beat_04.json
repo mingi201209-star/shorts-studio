@@ -1,0 +1,47 @@
+{
+ "text": "Like a stone skipping across a lake.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Like",
+   "start": 0.058896,
+   "end": 0.267
+  },
+  {
+   "text": "a",
+   "start": 0.302,
+   "end": 0.325
+  },
+  {
+   "text": "stone",
+   "start": 0.372,
+   "end": 0.813
+  },
+  {
+   "text": "skipping",
+   "start": 0.882,
+   "end": 1.265
+  },
+  {
+   "text": "across",
+   "start": 1.324,
+   "end": 1.66
+  },
+  {
+   "text": "a",
+   "start": 1.707,
+   "end": 1.73
+  },
+  {
+   "text": "lake",
+   "start": 1.788,
+   "end": 2.09
+  }
+ ],
+ "duration": 2.35102,
+ "audio_onset_s": 0.089,
+ "audio_sha256": "d8f7df41d21439e59132a9991d69bfed390d43d193a1b181e9fe3c8ed90eab8d",
+ "available_seconds": 4.420000000000002,
+ "fits": true
+}

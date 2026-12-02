@@ -1,0 +1,102 @@
+{
+ "text": "And for a few minutes, nobody on Earth can hear the capsule. The plasma swallows the radio. Blackout.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 1.109917,
+   "end": 1.173
+  },
+  {
+   "text": "for",
+   "start": 1.219,
+   "end": 1.358
+  },
+  {
+   "text": "a",
+   "start": 1.405,
+   "end": 1.428
+  },
+  {
+   "text": "few",
+   "start": 1.474,
+   "end": 1.637
+  },
+  {
+   "text": "minutes",
+   "start": 1.683,
+   "end": 2.043
+  },
+  {
+   "text": "nobody",
+   "start": 2.798,
+   "end": 3.309
+  },
+  {
+   "text": "on",
+   "start": 3.379,
+   "end": 3.483
+  },
+  {
+   "text": "Earth",
+   "start": 3.553,
+   "end": 3.773
+  },
+  {
+   "text": "can",
+   "start": 3.82,
+   "end": 3.959
+  },
+  {
+   "text": "hear",
+   "start": 4.017,
+   "end": 4.191
+  },
+  {
+   "text": "the",
+   "start": 4.249,
+   "end": 4.319
+  },
+  {
+   "text": "capsule",
+   "start": 4.377,
+   "end": 5.027
+  },
+  {
+   "text": "The",
+   "start": 6.258,
+   "end": 6.385
+  },
+  {
+   "text": "plasma",
+   "start": 6.455,
+   "end": 6.954
+  },
+  {
+   "text": "swallows",
+   "start": 7.024,
+   "end": 7.465
+  },
+  {
+   "text": "the",
+   "start": 7.5,
+   "end": 7.57
+  },
+  {
+   "text": "radio",
+   "start": 7.639,
+   "end": 8.208
+  },
+  {
+   "text": "Blackout",
+   "start": 9.543,
+   "end": 10.728
+  }
+ ],
+ "duration": 10.997551,
+ "audio_onset_s": 1.14,
+ "audio_sha256": "43d9ecf047f96a3fd1376e1886d011597cee0443aed9b26d4bd7f3d088d9bc04",
+ "available_seconds": 9.0,
+ "fits": false
+}

@@ -1,0 +1,92 @@
+{
+ "text": "In the next twenty minutes, it has to slow down to the speed of a bicycle.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.31,
+   "end": 0.36
+  },
+  {
+   "text": "the",
+   "start": 0.406,
+   "end": 0.476
+  },
+  {
+   "text": "next",
+   "start": 0.534,
+   "end": 0.766
+  },
+  {
+   "text": "twenty",
+   "start": 0.813,
+   "end": 1.08
+  },
+  {
+   "text": "minutes",
+   "start": 1.126,
+   "end": 1.474
+  },
+  {
+   "text": "it",
+   "start": 1.8,
+   "end": 1.916
+  },
+  {
+   "text": "has",
+   "start": 1.962,
+   "end": 2.09
+  },
+  {
+   "text": "to",
+   "start": 2.159,
+   "end": 2.218
+  },
+  {
+   "text": "slow",
+   "start": 2.287,
+   "end": 2.601
+  },
+  {
+   "text": "down",
+   "start": 2.682,
+   "end": 3.019
+  },
+  {
+   "text": "to",
+   "start": 3.077,
+   "end": 3.146
+  },
+  {
+   "text": "the",
+   "start": 3.204,
+   "end": 3.274
+  },
+  {
+   "text": "speed",
+   "start": 3.344,
+   "end": 3.68
+  },
+  {
+   "text": "of",
+   "start": 3.715,
+   "end": 3.773
+  },
+  {
+   "text": "a",
+   "start": 3.831,
+   "end": 3.855
+  },
+  {
+   "text": "bicycle",
+   "start": 3.924,
+   "end": 4.516
+  }
+ ],
+ "duration": 4.780408,
+ "audio_onset_s": 0.499,
+ "audio_sha256": "5f34193844f826a9f6cc8d9d9be720389174115709e144f76381e0bff6e7d476",
+ "available_seconds": 8.170000000000002,
+ "fits": true
+}

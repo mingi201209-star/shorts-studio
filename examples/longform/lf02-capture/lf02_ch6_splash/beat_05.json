@@ -1,0 +1,92 @@
+{
+ "text": "Navy divers raced out in small boats, checked the capsule for hazards, and tied on lines.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Navy",
+   "start": 0.149104,
+   "end": 0.441
+  },
+  {
+   "text": "divers",
+   "start": 0.499,
+   "end": 0.848
+  },
+  {
+   "text": "raced",
+   "start": 0.929,
+   "end": 1.207
+  },
+  {
+   "text": "out",
+   "start": 1.265,
+   "end": 1.405
+  },
+  {
+   "text": "in",
+   "start": 1.44,
+   "end": 1.509
+  },
+  {
+   "text": "small",
+   "start": 1.556,
+   "end": 1.823
+  },
+  {
+   "text": "boats",
+   "start": 1.869,
+   "end": 2.229
+  },
+  {
+   "text": "checked",
+   "start": 2.601,
+   "end": 2.902
+  },
+  {
+   "text": "the",
+   "start": 2.926,
+   "end": 2.995
+  },
+  {
+   "text": "capsule",
+   "start": 3.042,
+   "end": 3.471
+  },
+  {
+   "text": "for",
+   "start": 3.506,
+   "end": 3.611
+  },
+  {
+   "text": "hazards",
+   "start": 3.669,
+   "end": 4.122
+  },
+  {
+   "text": "and",
+   "start": 4.412,
+   "end": 4.574
+  },
+  {
+   "text": "tied",
+   "start": 4.632,
+   "end": 4.957
+  },
+  {
+   "text": "on",
+   "start": 5.016,
+   "end": 5.097
+  },
+  {
+   "text": "lines",
+   "start": 5.166,
+   "end": 5.631
+  }
+ ],
+ "duration": 5.982041,
+ "audio_onset_s": 0.179,
+ "audio_sha256": "5226448af73bb765f36475648148a5cf3883536f95f27e61d9e0902b5f8ea6fc",
+ "available_seconds": 8.170000000000002,
+ "fits": true
+}

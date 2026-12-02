@@ -1,0 +1,467 @@
+{
+  "variant": "lf02_ch0_open",
+  "beats": [
+    {
+      "text": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.053667,
+          "end": 0.255
+        },
+        {
+          "text": "capsule",
+          "start": 0.337,
+          "end": 0.778
+        },
+        {
+          "text": "is",
+          "start": 0.813,
+          "end": 0.894
+        },
+        {
+          "text": "falling",
+          "start": 0.952,
+          "end": 1.289
+        },
+        {
+          "text": "into",
+          "start": 1.335,
+          "end": 1.474
+        },
+        {
+          "text": "Earth's",
+          "start": 1.544,
+          "end": 1.8
+        },
+        {
+          "text": "atmosphere",
+          "start": 1.846,
+          "end": 2.345
+        },
+        {
+          "text": "at",
+          "start": 2.38,
+          "end": 2.473
+        },
+        {
+          "text": "twenty-five",
+          "start": 2.519,
+          "end": 3.077
+        },
+        {
+          "text": "thousand",
+          "start": 3.111,
+          "end": 3.448
+        },
+        {
+          "text": "miles",
+          "start": 3.495,
+          "end": 3.785
+        },
+        {
+          "text": "an",
+          "start": 3.831,
+          "end": 3.889
+        },
+        {
+          "text": "hour",
+          "start": 3.936,
+          "end": 4.214
+        }
+      ],
+      "duration": 4.545306,
+      "audio_onset_s": 0.084,
+      "audio_sha256": "4fe15c2c5f4cef63c276b1f496ecf0ee90acf948b25f565134b6255d9bf5a6dc",
+      "available_seconds": 6.92,
+      "fits": true
+    },
+    {
+      "text": "More than thirty times the speed of sound.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "More",
+          "start": 0.038458,
+          "end": 0.244
+        },
+        {
+          "text": "than",
+          "start": 0.279,
+          "end": 0.43
+        },
+        {
+          "text": "thirty",
+          "start": 0.522,
+          "end": 0.859
+        },
+        {
+          "text": "times",
+          "start": 0.929,
+          "end": 1.254
+        },
+        {
+          "text": "the",
+          "start": 1.289,
+          "end": 1.37
+        },
+        {
+          "text": "speed",
+          "start": 1.405,
+          "end": 1.649
+        },
+        {
+          "text": "of",
+          "start": 1.683,
+          "end": 1.73
+        },
+        {
+          "text": "sound",
+          "start": 1.776,
+          "end": 2.264
+        }
+      ],
+      "duration": 2.586122,
+      "audio_onset_s": 0.068,
+      "audio_sha256": "08a4392e23e5f09cf12d292d4117c79e3bf6538efb803a5a80b0992d50ceb736",
+      "available_seconds": 4.83,
+      "fits": true
+    },
+    {
+      "text": "In the next twenty minutes, it has to slow down to the speed of a bicycle.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "In",
+          "start": 0.31,
+          "end": 0.36
+        },
+        {
+          "text": "the",
+          "start": 0.406,
+          "end": 0.476
+        },
+        {
+          "text": "next",
+          "start": 0.534,
+          "end": 0.766
+        },
+        {
+          "text": "twenty",
+          "start": 0.813,
+          "end": 1.08
+        },
+        {
+          "text": "minutes",
+          "start": 1.126,
+          "end": 1.474
+        },
+        {
+          "text": "it",
+          "start": 1.8,
+          "end": 1.916
+        },
+        {
+          "text": "has",
+          "start": 1.962,
+          "end": 2.09
+        },
+        {
+          "text": "to",
+          "start": 2.159,
+          "end": 2.218
+        },
+        {
+          "text": "slow",
+          "start": 2.287,
+          "end": 2.601
+        },
+        {
+          "text": "down",
+          "start": 2.682,
+          "end": 3.019
+        },
+        {
+          "text": "to",
+          "start": 3.077,
+          "end": 3.146
+        },
+        {
+          "text": "the",
+          "start": 3.204,
+          "end": 3.274
+        },
+        {
+          "text": "speed",
+          "start": 3.344,
+          "end": 3.68
+        },
+        {
+          "text": "of",
+          "start": 3.715,
+          "end": 3.773
+        },
+        {
+          "text": "a",
+          "start": 3.831,
+          "end": 3.855
+        },
+        {
+          "text": "bicycle",
+          "start": 3.924,
+          "end": 4.516
+        }
+      ],
+      "duration": 4.780408,
+      "audio_onset_s": 0.499,
+      "audio_sha256": "5f34193844f826a9f6cc8d9d9be720389174115709e144f76381e0bff6e7d476",
+      "available_seconds": 8.170000000000002,
+      "fits": true
+    },
+    {
+      "text": "And the only thing between the people's seats and air hotter than lava is this shield.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.036229,
+          "end": 0.139
+        },
+        {
+          "text": "the",
+          "start": 0.174,
+          "end": 0.267
+        },
+        {
+          "text": "only",
+          "start": 0.337,
+          "end": 0.546
+        },
+        {
+          "text": "thing",
+          "start": 0.604,
+          "end": 0.801
+        },
+        {
+          "text": "between",
+          "start": 0.859,
+          "end": 1.149
+        },
+        {
+          "text": "the",
+          "start": 1.184,
+          "end": 1.254
+        },
+        {
+          "text": "people's",
+          "start": 1.312,
+          "end": 1.707
+        },
+        {
+          "text": "seats",
+          "start": 1.741,
+          "end": 2.009
+        },
+        {
+          "text": "and",
+          "start": 2.043,
+          "end": 2.136
+        },
+        {
+          "text": "air",
+          "start": 2.194,
+          "end": 2.357
+        },
+        {
+          "text": "hotter",
+          "start": 2.426,
+          "end": 2.728
+        },
+        {
+          "text": "than",
+          "start": 2.775,
+          "end": 2.914
+        },
+        {
+          "text": "lava",
+          "start": 2.984,
+          "end": 3.39
+        },
+        {
+          "text": "is",
+          "start": 3.471,
+          "end": 3.692
+        },
+        {
+          "text": "this",
+          "start": 3.773,
+          "end": 4.005
+        },
+        {
+          "text": "shield",
+          "start": 4.075,
+          "end": 4.598
+        }
+      ],
+      "duration": 4.91102,
+      "audio_onset_s": 0.066,
+      "audio_sha256": "457f5b36f8fed11b464da9375e346887305c0bd0ae64053bb31441b917eb27a1",
+      "available_seconds": 8.159999999999997,
+      "fits": true
+    },
+    {
+      "text": "It made it. It splashed down perfectly.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.0,
+          "end": 0.163
+        },
+        {
+          "text": "made",
+          "start": 0.232,
+          "end": 0.511
+        },
+        {
+          "text": "it",
+          "start": 0.546,
+          "end": 0.639
+        },
+        {
+          "text": "It",
+          "start": 0.952,
+          "end": 1.115
+        },
+        {
+          "text": "splashed",
+          "start": 1.184,
+          "end": 1.765
+        },
+        {
+          "text": "down",
+          "start": 1.8,
+          "end": 2.055
+        },
+        {
+          "text": "perfectly",
+          "start": 2.113,
+          "end": 2.635
+        }
+      ],
+      "duration": 2.742857,
+      "audio_onset_s": 0.02,
+      "audio_sha256": "e56823bf3799251066e88b92a8f9cbe546fa55a26e436132226cebb51284e104",
+      "available_seconds": 4.420000000000002,
+      "fits": true
+    },
+    {
+      "text": "And then engineers lifted it out of the water, looked at that shield, and found something nobody expected.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.032625,
+          "end": 0.139
+        },
+        {
+          "text": "then",
+          "start": 0.197,
+          "end": 0.511
+        },
+        {
+          "text": "engineers",
+          "start": 0.592,
+          "end": 1.115
+        },
+        {
+          "text": "lifted",
+          "start": 1.184,
+          "end": 1.521
+        },
+        {
+          "text": "it",
+          "start": 1.556,
+          "end": 1.625
+        },
+        {
+          "text": "out",
+          "start": 1.66,
+          "end": 1.776
+        },
+        {
+          "text": "of",
+          "start": 1.8,
+          "end": 1.846
+        },
+        {
+          "text": "the",
+          "start": 1.881,
+          "end": 1.95
+        },
+        {
+          "text": "water",
+          "start": 1.997,
+          "end": 2.322
+        },
+        {
+          "text": "looked",
+          "start": 2.74,
+          "end": 3.007
+        },
+        {
+          "text": "at",
+          "start": 3.042,
+          "end": 3.123
+        },
+        {
+          "text": "that",
+          "start": 3.17,
+          "end": 3.332
+        },
+        {
+          "text": "shield",
+          "start": 3.39,
+          "end": 3.831
+        },
+        {
+          "text": "and",
+          "start": 4.029,
+          "end": 4.168
+        },
+        {
+          "text": "found",
+          "start": 4.226,
+          "end": 4.47
+        },
+        {
+          "text": "something",
+          "start": 4.54,
+          "end": 4.876
+        },
+        {
+          "text": "nobody",
+          "start": 4.946,
+          "end": 5.317
+        },
+        {
+          "text": "expected",
+          "start": 5.375,
+          "end": 5.909
+        }
+      ],
+      "duration": 6.217143,
+      "audio_onset_s": 0.063,
+      "audio_sha256": "43d287c46fd7f423990ee4509c40f6b3f8e349237275266035497281a9f4c1df",
+      "available_seconds": 9.0,
+      "fits": true
+    }
+  ]
+}

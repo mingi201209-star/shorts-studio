@@ -1,0 +1,72 @@
+{
+ "text": "Now it's slow enough, a few hundred miles an hour, for parachutes.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Now",
+   "start": 0.727646,
+   "end": 1.637
+  },
+  {
+   "text": "it's",
+   "start": 1.695,
+   "end": 1.834
+  },
+  {
+   "text": "slow",
+   "start": 1.858,
+   "end": 2.125
+  },
+  {
+   "text": "enough",
+   "start": 2.183,
+   "end": 2.461
+  },
+  {
+   "text": "a",
+   "start": 2.81,
+   "end": 2.868
+  },
+  {
+   "text": "few",
+   "start": 2.995,
+   "end": 3.251
+  },
+  {
+   "text": "hundred",
+   "start": 3.32,
+   "end": 3.587
+  },
+  {
+   "text": "miles",
+   "start": 3.634,
+   "end": 3.971
+  },
+  {
+   "text": "an",
+   "start": 4.017,
+   "end": 4.087
+  },
+  {
+   "text": "hour",
+   "start": 4.133,
+   "end": 4.423
+  },
+  {
+   "text": "for",
+   "start": 4.609,
+   "end": 4.748
+  },
+  {
+   "text": "parachutes",
+   "start": 4.807,
+   "end": 5.445
+  }
+ ],
+ "duration": 5.564082,
+ "audio_onset_s": 0.758,
+ "audio_sha256": "d816f5005962a76d18301db933fe835fe7b3305ca2378ca4d87873bdab8d0fab",
+ "available_seconds": 6.5,
+ "fits": true
+}

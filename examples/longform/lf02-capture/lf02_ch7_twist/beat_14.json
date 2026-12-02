@@ -1,0 +1,77 @@
+{
+ "text": "The cabin stayed perfectly safe. But next time, there would be people inside.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.056625,
+   "end": 0.151
+  },
+  {
+   "text": "cabin",
+   "start": 0.209,
+   "end": 0.557
+  },
+  {
+   "text": "stayed",
+   "start": 0.615,
+   "end": 0.882
+  },
+  {
+   "text": "perfectly",
+   "start": 0.929,
+   "end": 1.324
+  },
+  {
+   "text": "safe",
+   "start": 1.37,
+   "end": 1.765
+  },
+  {
+   "text": "But",
+   "start": 2.067,
+   "end": 2.229
+  },
+  {
+   "text": "next",
+   "start": 2.287,
+   "end": 2.485
+  },
+  {
+   "text": "time",
+   "start": 2.519,
+   "end": 2.844
+  },
+  {
+   "text": "there",
+   "start": 3.053,
+   "end": 3.216
+  },
+  {
+   "text": "would",
+   "start": 3.251,
+   "end": 3.39
+  },
+  {
+   "text": "be",
+   "start": 3.413,
+   "end": 3.483
+  },
+  {
+   "text": "people",
+   "start": 3.529,
+   "end": 3.808
+  },
+  {
+   "text": "inside",
+   "start": 3.855,
+   "end": 4.423
+  }
+ ],
+ "duration": 4.675918,
+ "audio_onset_s": 0.087,
+ "audio_sha256": "f359deb7127922a47c1435e4467fb30e764e749b868d738faa5200e51bc7cb6c",
+ "available_seconds": 6.920000000000002,
+ "fits": true
+}

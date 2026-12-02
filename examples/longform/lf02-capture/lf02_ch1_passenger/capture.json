@@ -1,0 +1,658 @@
+{
+  "variant": "lf02_ch1_passenger",
+  "beats": [
+    {
+      "text": "December twenty twenty-two. Orion is coming home from the Moon.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "December",
+          "start": 0.042542,
+          "end": 0.511
+        },
+        {
+          "text": "twenty",
+          "start": 0.557,
+          "end": 0.882
+        },
+        {
+          "text": "twenty-two",
+          "start": 0.94,
+          "end": 1.649
+        },
+        {
+          "text": "Orion",
+          "start": 1.974,
+          "end": 2.728
+        },
+        {
+          "text": "is",
+          "start": 2.798,
+          "end": 2.891
+        },
+        {
+          "text": "coming",
+          "start": 2.961,
+          "end": 3.274
+        },
+        {
+          "text": "home",
+          "start": 3.332,
+          "end": 3.587
+        },
+        {
+          "text": "from",
+          "start": 3.646,
+          "end": 3.843
+        },
+        {
+          "text": "the",
+          "start": 3.901,
+          "end": 3.971
+        },
+        {
+          "text": "Moon",
+          "start": 4.04,
+          "end": 4.493
+        }
+      ],
+      "duration": 4.858776,
+      "audio_onset_s": 0.073,
+      "audio_sha256": "a94202880ee48766d98bba8fa2893ed200d6c7ced229281d579f35f675119008",
+      "available_seconds": 5.67,
+      "fits": true
+    },
+    {
+      "text": "It's the first flight of the spacecraft NASA built to carry astronauts back there: Artemis One.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.761854,
+          "end": 0.94
+        },
+        {
+          "text": "the",
+          "start": 0.975,
+          "end": 1.068
+        },
+        {
+          "text": "first",
+          "start": 1.138,
+          "end": 1.428
+        },
+        {
+          "text": "flight",
+          "start": 1.498,
+          "end": 1.8
+        },
+        {
+          "text": "of",
+          "start": 1.834,
+          "end": 1.892
+        },
+        {
+          "text": "the",
+          "start": 1.939,
+          "end": 2.009
+        },
+        {
+          "text": "spacecraft",
+          "start": 2.055,
+          "end": 2.717
+        },
+        {
+          "text": "NASA",
+          "start": 2.798,
+          "end": 3.204
+        },
+        {
+          "text": "built",
+          "start": 3.262,
+          "end": 3.518
+        },
+        {
+          "text": "to",
+          "start": 3.704,
+          "end": 3.82
+        },
+        {
+          "text": "carry",
+          "start": 3.901,
+          "end": 4.191
+        },
+        {
+          "text": "astronauts",
+          "start": 4.261,
+          "end": 4.783
+        },
+        {
+          "text": "back",
+          "start": 4.841,
+          "end": 5.027
+        },
+        {
+          "text": "there",
+          "start": 5.074,
+          "end": 5.329
+        },
+        {
+          "text": "Artemis",
+          "start": 6.118,
+          "end": 6.722
+        },
+        {
+          "text": "One",
+          "start": 6.861,
+          "end": 7.384
+        }
+      ],
+      "duration": 7.653878,
+      "audio_onset_s": 0.792,
+      "audio_sha256": "f1aee534a71729ceb47e04f210d878f25854d7aca5b4fcfe16f6bdb0c0f9adfc",
+      "available_seconds": 8.16,
+      "fits": true
+    },
+    {
+      "text": "Twenty-five and a half days, and more than a million miles.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Twenty-five",
+          "start": 0.041042,
+          "end": 0.604
+        },
+        {
+          "text": "and",
+          "start": 0.627,
+          "end": 0.697
+        },
+        {
+          "text": "a",
+          "start": 0.731,
+          "end": 0.755
+        },
+        {
+          "text": "half",
+          "start": 0.824,
+          "end": 1.01
+        },
+        {
+          "text": "days",
+          "start": 1.068,
+          "end": 1.44
+        },
+        {
+          "text": "and",
+          "start": 1.625,
+          "end": 1.788
+        },
+        {
+          "text": "more",
+          "start": 1.858,
+          "end": 2.009
+        },
+        {
+          "text": "than",
+          "start": 2.043,
+          "end": 2.159
+        },
+        {
+          "text": "a",
+          "start": 2.206,
+          "end": 2.229
+        },
+        {
+          "text": "million",
+          "start": 2.357,
+          "end": 2.763
+        },
+        {
+          "text": "miles",
+          "start": 2.833,
+          "end": 3.32
+        }
+      ],
+      "duration": 3.709388,
+      "audio_onset_s": 0.071,
+      "audio_sha256": "ad6827a0e1577e2e4ad7b25a6bb6de595da193e9f123141cab1c931a244bc2c5",
+      "available_seconds": 6.090000000000002,
+      "fits": true
+    },
+    {
+      "text": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "At",
+          "start": 0.032229,
+          "end": 0.151
+        },
+        {
+          "text": "its",
+          "start": 0.197,
+          "end": 0.337
+        },
+        {
+          "text": "farthest",
+          "start": 0.395,
+          "end": 0.998
+        },
+        {
+          "text": "it",
+          "start": 1.347,
+          "end": 1.463
+        },
+        {
+          "text": "was",
+          "start": 1.509,
+          "end": 1.649
+        },
+        {
+          "text": "two",
+          "start": 1.73,
+          "end": 1.985
+        },
+        {
+          "text": "hundred",
+          "start": 2.113,
+          "end": 2.508
+        },
+        {
+          "text": "sixty-eight",
+          "start": 2.601,
+          "end": 3.379
+        },
+        {
+          "text": "thousand",
+          "start": 3.437,
+          "end": 3.994
+        },
+        {
+          "text": "miles",
+          "start": 4.063,
+          "end": 4.423
+        },
+        {
+          "text": "from",
+          "start": 4.481,
+          "end": 4.632
+        },
+        {
+          "text": "home",
+          "start": 4.702,
+          "end": 5.155
+        }
+      ],
+      "duration": 5.459592,
+      "audio_onset_s": 0.062,
+      "audio_sha256": "2b691d7e540016d30759287a21ccd13536ffbdc8bb94ba5a19b1a2af599f607b",
+      "available_seconds": 6.5,
+      "fits": true
+    },
+    {
+      "text": "Farther than any spacecraft built for people had ever gone.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Farther",
+          "start": 0.349354,
+          "end": 1.846
+        },
+        {
+          "text": "than",
+          "start": 1.892,
+          "end": 2.032
+        },
+        {
+          "text": "any",
+          "start": 2.09,
+          "end": 2.241
+        },
+        {
+          "text": "spacecraft",
+          "start": 2.299,
+          "end": 2.879
+        },
+        {
+          "text": "built",
+          "start": 2.926,
+          "end": 3.111
+        },
+        {
+          "text": "for",
+          "start": 3.146,
+          "end": 3.251
+        },
+        {
+          "text": "people",
+          "start": 3.297,
+          "end": 3.564
+        },
+        {
+          "text": "had",
+          "start": 3.611,
+          "end": 3.715
+        },
+        {
+          "text": "ever",
+          "start": 3.762,
+          "end": 3.924
+        },
+        {
+          "text": "gone",
+          "start": 3.982,
+          "end": 4.447
+        }
+      ],
+      "duration": 4.675918,
+      "audio_onset_s": 0.379,
+      "audio_sha256": "2ffa1b712b308e1306dc4d0a24abec486055b608659b68ed8e2d026b737cefba",
+      "available_seconds": 5.659999999999997,
+      "fits": true
+    },
+    {
+      "text": "No astronauts on this one.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "No",
+          "start": 0.017604,
+          "end": 0.116
+        },
+        {
+          "text": "astronauts",
+          "start": 0.186,
+          "end": 0.673
+        },
+        {
+          "text": "on",
+          "start": 0.72,
+          "end": 0.789
+        },
+        {
+          "text": "this",
+          "start": 0.824,
+          "end": 0.964
+        },
+        {
+          "text": "one",
+          "start": 1.022,
+          "end": 1.173
+        }
+      ],
+      "duration": 1.436735,
+      "audio_onset_s": 0.048,
+      "audio_sha256": "121e9eab2d34e3e481b9df6f3bfe225ecbc0c5bbd9af67d487db68884f6a94f4",
+      "available_seconds": 3.5900000000000034,
+      "fits": true
+    },
+    {
+      "text": "In the commander's seat: a manikin in a real spacesuit, covered in sensors.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "In",
+          "start": 0.315667,
+          "end": 0.395
+        },
+        {
+          "text": "the",
+          "start": 0.43,
+          "end": 0.499
+        },
+        {
+          "text": "commander's",
+          "start": 0.546,
+          "end": 1.045
+        },
+        {
+          "text": "seat",
+          "start": 1.068,
+          "end": 1.358
+        },
+        {
+          "text": "a",
+          "start": 1.707,
+          "end": 1.765
+        },
+        {
+          "text": "manikin",
+          "start": 1.892,
+          "end": 2.345
+        },
+        {
+          "text": "in",
+          "start": 2.403,
+          "end": 2.461
+        },
+        {
+          "text": "a",
+          "start": 2.508,
+          "end": 2.543
+        },
+        {
+          "text": "real",
+          "start": 2.635,
+          "end": 2.926
+        },
+        {
+          "text": "spacesuit",
+          "start": 2.995,
+          "end": 3.599
+        },
+        {
+          "text": "covered",
+          "start": 3.82,
+          "end": 4.214
+        },
+        {
+          "text": "in",
+          "start": 4.261,
+          "end": 4.331
+        },
+        {
+          "text": "sensors",
+          "start": 4.412,
+          "end": 4.992
+        }
+      ],
+      "duration": 5.250612,
+      "audio_onset_s": 0.346,
+      "audio_sha256": "18f3343aba378f23e2267ba115747029e97cde588a52aae11ae243e8cf6e9197",
+      "available_seconds": 6.909999999999997,
+      "fits": true
+    },
+    {
+      "text": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.349938,
+          "end": 0.488
+        },
+        {
+          "text": "measured",
+          "start": 0.557,
+          "end": 0.906
+        },
+        {
+          "text": "every",
+          "start": 0.952,
+          "end": 1.149
+        },
+        {
+          "text": "shake",
+          "start": 1.207,
+          "end": 1.486
+        },
+        {
+          "text": "and",
+          "start": 1.521,
+          "end": 1.602
+        },
+        {
+          "text": "every",
+          "start": 1.66,
+          "end": 1.869
+        },
+        {
+          "text": "bit",
+          "start": 1.927,
+          "end": 2.067
+        },
+        {
+          "text": "of",
+          "start": 2.113,
+          "end": 2.159
+        },
+        {
+          "text": "radiation",
+          "start": 2.194,
+          "end": 2.821
+        },
+        {
+          "text": "so",
+          "start": 3.204,
+          "end": 3.355
+        },
+        {
+          "text": "the",
+          "start": 3.413,
+          "end": 3.483
+        },
+        {
+          "text": "next",
+          "start": 3.541,
+          "end": 3.762
+        },
+        {
+          "text": "crew",
+          "start": 3.808,
+          "end": 4.017
+        },
+        {
+          "text": "would",
+          "start": 4.052,
+          "end": 4.203
+        },
+        {
+          "text": "know",
+          "start": 4.238,
+          "end": 4.389
+        },
+        {
+          "text": "exactly",
+          "start": 4.458,
+          "end": 5.178
+        },
+        {
+          "text": "what",
+          "start": 5.248,
+          "end": 5.457
+        },
+        {
+          "text": "they'd",
+          "start": 5.492,
+          "end": 5.724
+        },
+        {
+          "text": "feel",
+          "start": 5.77,
+          "end": 6.13
+        }
+      ],
+      "duration": 6.452245,
+      "audio_onset_s": 0.38,
+      "audio_sha256": "9072b8b71ffffc2079efae2f45184cae2ea18a95e833dd2abec4680479cc9ecb",
+      "available_seconds": 9.420000000000002,
+      "fits": true
+    },
+    {
+      "text": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.031,
+          "end": 0.104
+        },
+        {
+          "text": "dummy",
+          "start": 0.186,
+          "end": 0.441
+        },
+        {
+          "text": "went",
+          "start": 0.499,
+          "end": 0.65
+        },
+        {
+          "text": "to",
+          "start": 0.685,
+          "end": 0.743
+        },
+        {
+          "text": "the",
+          "start": 0.801,
+          "end": 0.871
+        },
+        {
+          "text": "Moon",
+          "start": 0.906,
+          "end": 1.219
+        },
+        {
+          "text": "Not",
+          "start": 2.218,
+          "end": 2.426
+        },
+        {
+          "text": "me",
+          "start": 2.473,
+          "end": 2.74
+        },
+        {
+          "text": "I'm",
+          "start": 2.833,
+          "end": 2.972
+        },
+        {
+          "text": "fine",
+          "start": 3.03,
+          "end": 3.541
+        },
+        {
+          "text": "I'm",
+          "start": 3.657,
+          "end": 3.796
+        },
+        {
+          "text": "totally",
+          "start": 3.843,
+          "end": 4.168
+        },
+        {
+          "text": "fine",
+          "start": 4.226,
+          "end": 4.574
+        }
+      ],
+      "duration": 4.858776,
+      "audio_onset_s": 0.061,
+      "audio_sha256": "ffee1c01cb640e4e043215f12aac19bdea8cc3eb463200dc4f601d9c547852cc",
+      "available_seconds": 6.920000000000002,
+      "fits": true
+    }
+  ]
+}

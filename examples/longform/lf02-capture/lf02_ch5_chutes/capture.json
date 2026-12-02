@@ -1,0 +1,479 @@
+{
+  "variant": "lf02_ch5_chutes",
+  "beats": [
+    {
+      "text": "Now it's slow enough, a few hundred miles an hour, for parachutes.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Now",
+          "start": 0.727646,
+          "end": 1.637
+        },
+        {
+          "text": "it's",
+          "start": 1.695,
+          "end": 1.834
+        },
+        {
+          "text": "slow",
+          "start": 1.858,
+          "end": 2.125
+        },
+        {
+          "text": "enough",
+          "start": 2.183,
+          "end": 2.461
+        },
+        {
+          "text": "a",
+          "start": 2.81,
+          "end": 2.868
+        },
+        {
+          "text": "few",
+          "start": 2.995,
+          "end": 3.251
+        },
+        {
+          "text": "hundred",
+          "start": 3.32,
+          "end": 3.587
+        },
+        {
+          "text": "miles",
+          "start": 3.634,
+          "end": 3.971
+        },
+        {
+          "text": "an",
+          "start": 4.017,
+          "end": 4.087
+        },
+        {
+          "text": "hour",
+          "start": 4.133,
+          "end": 4.423
+        },
+        {
+          "text": "for",
+          "start": 4.609,
+          "end": 4.748
+        },
+        {
+          "text": "parachutes",
+          "start": 4.807,
+          "end": 5.445
+        }
+      ],
+      "duration": 5.564082,
+      "audio_onset_s": 0.758,
+      "audio_sha256": "d816f5005962a76d18301db933fe835fe7b3305ca2378ca4d87873bdab8d0fab",
+      "available_seconds": 6.5,
+      "fits": true
+    },
+    {
+      "text": "First, three small chutes pull the cover off the top.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "First",
+          "start": 1.443875,
+          "end": 1.997
+        },
+        {
+          "text": "three",
+          "start": 2.566,
+          "end": 2.949
+        },
+        {
+          "text": "small",
+          "start": 3.007,
+          "end": 3.413
+        },
+        {
+          "text": "chutes",
+          "start": 3.483,
+          "end": 3.831
+        },
+        {
+          "text": "pull",
+          "start": 3.901,
+          "end": 4.098
+        },
+        {
+          "text": "the",
+          "start": 4.156,
+          "end": 4.226
+        },
+        {
+          "text": "cover",
+          "start": 4.272,
+          "end": 4.528
+        },
+        {
+          "text": "off",
+          "start": 4.598,
+          "end": 4.748
+        },
+        {
+          "text": "the",
+          "start": 4.795,
+          "end": 4.865
+        },
+        {
+          "text": "top",
+          "start": 4.911,
+          "end": 5.248
+        }
+      ],
+      "duration": 5.381224,
+      "audio_onset_s": 1.474,
+      "audio_sha256": "6b8af2bc2315b7b9399f68e0b7417c5a9362ad56547ced03ab9dac77c8ee9f66",
+      "available_seconds": 5.67,
+      "fits": true
+    },
+    {
+      "text": "Then two drogues snap open, to steady it and slow it down.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Then",
+          "start": 0.060208,
+          "end": 0.186
+        },
+        {
+          "text": "two",
+          "start": 0.244,
+          "end": 0.395
+        },
+        {
+          "text": "drogues",
+          "start": 0.453,
+          "end": 0.778
+        },
+        {
+          "text": "snap",
+          "start": 0.813,
+          "end": 1.103
+        },
+        {
+          "text": "open",
+          "start": 1.184,
+          "end": 1.451
+        },
+        {
+          "text": "to",
+          "start": 1.66,
+          "end": 1.753
+        },
+        {
+          "text": "steady",
+          "start": 1.811,
+          "end": 2.113
+        },
+        {
+          "text": "it",
+          "start": 2.159,
+          "end": 2.229
+        },
+        {
+          "text": "and",
+          "start": 2.264,
+          "end": 2.334
+        },
+        {
+          "text": "slow",
+          "start": 2.368,
+          "end": 2.566
+        },
+        {
+          "text": "it",
+          "start": 2.624,
+          "end": 2.682
+        },
+        {
+          "text": "down",
+          "start": 2.728,
+          "end": 3.042
+        }
+      ],
+      "duration": 3.369796,
+      "audio_onset_s": 0.09,
+      "audio_sha256": "1c876e28a22873e32f2bb6e040b1ed255d411eec38cfcfa5972dd8497744bf6a",
+      "available_seconds": 6.500000000000002,
+      "fits": true
+    },
+    {
+      "text": "Then three pilot chutes pull out the mains.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Then",
+          "start": 0.042479,
+          "end": 0.232
+        },
+        {
+          "text": "three",
+          "start": 0.313,
+          "end": 0.592
+        },
+        {
+          "text": "pilot",
+          "start": 0.639,
+          "end": 1.022
+        },
+        {
+          "text": "chutes",
+          "start": 1.045,
+          "end": 1.312
+        },
+        {
+          "text": "pull",
+          "start": 1.358,
+          "end": 1.509
+        },
+        {
+          "text": "out",
+          "start": 1.556,
+          "end": 1.672
+        },
+        {
+          "text": "the",
+          "start": 1.718,
+          "end": 1.788
+        },
+        {
+          "text": "mains",
+          "start": 1.823,
+          "end": 2.183
+        }
+      ],
+      "duration": 2.533878,
+      "audio_onset_s": 0.072,
+      "audio_sha256": "5c6357c3c10539f44d620f34e9c1c1f1d71015bbf42d59bec8f0bcd4b68cefe9",
+      "available_seconds": 4.829999999999998,
+      "fits": true
+    },
+    {
+      "text": "Three main parachutes, each one a hundred and sixteen feet across.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Three",
+          "start": 0.406521,
+          "end": 1.672
+        },
+        {
+          "text": "main",
+          "start": 1.73,
+          "end": 1.927
+        },
+        {
+          "text": "parachutes",
+          "start": 1.997,
+          "end": 2.624
+        },
+        {
+          "text": "each",
+          "start": 2.937,
+          "end": 3.135
+        },
+        {
+          "text": "one",
+          "start": 3.204,
+          "end": 3.367
+        },
+        {
+          "text": "a",
+          "start": 3.402,
+          "end": 3.425
+        },
+        {
+          "text": "hundred",
+          "start": 3.471,
+          "end": 3.727
+        },
+        {
+          "text": "and",
+          "start": 3.762,
+          "end": 3.831
+        },
+        {
+          "text": "sixteen",
+          "start": 3.889,
+          "end": 4.307
+        },
+        {
+          "text": "feet",
+          "start": 4.365,
+          "end": 4.54
+        },
+        {
+          "text": "across",
+          "start": 4.574,
+          "end": 5.05
+        }
+      ],
+      "duration": 5.198367,
+      "audio_onset_s": 0.437,
+      "audio_sha256": "5cae5b39349c8d546086cc1bdf3fd815e175e49c283ecfe5136e6d2b3c648a6a",
+      "available_seconds": 6.079999999999998,
+      "fits": true
+    },
+    {
+      "text": "Eleven parachutes, one after another, in about four minutes.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Eleven",
+          "start": 0.043021,
+          "end": 0.43
+        },
+        {
+          "text": "parachutes",
+          "start": 0.488,
+          "end": 1.033
+        },
+        {
+          "text": "one",
+          "start": 1.103,
+          "end": 1.393
+        },
+        {
+          "text": "after",
+          "start": 1.44,
+          "end": 1.707
+        },
+        {
+          "text": "another",
+          "start": 1.765,
+          "end": 2.055
+        },
+        {
+          "text": "in",
+          "start": 2.113,
+          "end": 2.171
+        },
+        {
+          "text": "about",
+          "start": 2.229,
+          "end": 2.485
+        },
+        {
+          "text": "four",
+          "start": 2.543,
+          "end": 2.752
+        },
+        {
+          "text": "minutes",
+          "start": 2.798,
+          "end": 3.111
+        }
+      ],
+      "duration": 3.239184,
+      "audio_onset_s": 0.073,
+      "audio_sha256": "b40f9fac2da5fa279d7992c7e61bd14696324cd5124f72d98075ccaae478ab36",
+      "available_seconds": 5.25,
+      "fits": true
+    },
+    {
+      "text": "I asked for one parachute. They said I don't need one, because I'm a dummy. Fair.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "I",
+          "start": 0.324229,
+          "end": 0.383
+        },
+        {
+          "text": "asked",
+          "start": 0.511,
+          "end": 0.743
+        },
+        {
+          "text": "for",
+          "start": 0.778,
+          "end": 0.894
+        },
+        {
+          "text": "one",
+          "start": 0.987,
+          "end": 1.184
+        },
+        {
+          "text": "parachute",
+          "start": 1.231,
+          "end": 1.927
+        },
+        {
+          "text": "They",
+          "start": 2.148,
+          "end": 2.299
+        },
+        {
+          "text": "said",
+          "start": 2.357,
+          "end": 2.519
+        },
+        {
+          "text": "I",
+          "start": 2.554,
+          "end": 2.577
+        },
+        {
+          "text": "don't",
+          "start": 2.624,
+          "end": 2.786
+        },
+        {
+          "text": "need",
+          "start": 2.81,
+          "end": 2.984
+        },
+        {
+          "text": "one",
+          "start": 3.042,
+          "end": 3.193
+        },
+        {
+          "text": "because",
+          "start": 3.239,
+          "end": 3.564
+        },
+        {
+          "text": "I'm",
+          "start": 3.599,
+          "end": 3.715
+        },
+        {
+          "text": "a",
+          "start": 3.75,
+          "end": 3.773
+        },
+        {
+          "text": "dummy",
+          "start": 3.82,
+          "end": 4.168
+        },
+        {
+          "text": "Fair",
+          "start": 5.422,
+          "end": 5.979
+        }
+      ],
+      "duration": 6.347755,
+      "audio_onset_s": 0.354,
+      "audio_sha256": "3c7c8e6304a6047617428c1c5c10c816fcee1d3bcd1a1261a54e291ad5e746c7",
+      "available_seconds": 8.170000000000002,
+      "fits": true
+    }
+  ]
+}

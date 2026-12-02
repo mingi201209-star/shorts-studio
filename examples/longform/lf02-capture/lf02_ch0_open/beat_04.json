@@ -1,0 +1,92 @@
+{
+ "text": "And the only thing between the people's seats and air hotter than lava is this shield.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.036229,
+   "end": 0.139
+  },
+  {
+   "text": "the",
+   "start": 0.174,
+   "end": 0.267
+  },
+  {
+   "text": "only",
+   "start": 0.337,
+   "end": 0.546
+  },
+  {
+   "text": "thing",
+   "start": 0.604,
+   "end": 0.801
+  },
+  {
+   "text": "between",
+   "start": 0.859,
+   "end": 1.149
+  },
+  {
+   "text": "the",
+   "start": 1.184,
+   "end": 1.254
+  },
+  {
+   "text": "people's",
+   "start": 1.312,
+   "end": 1.707
+  },
+  {
+   "text": "seats",
+   "start": 1.741,
+   "end": 2.009
+  },
+  {
+   "text": "and",
+   "start": 2.043,
+   "end": 2.136
+  },
+  {
+   "text": "air",
+   "start": 2.194,
+   "end": 2.357
+  },
+  {
+   "text": "hotter",
+   "start": 2.426,
+   "end": 2.728
+  },
+  {
+   "text": "than",
+   "start": 2.775,
+   "end": 2.914
+  },
+  {
+   "text": "lava",
+   "start": 2.984,
+   "end": 3.39
+  },
+  {
+   "text": "is",
+   "start": 3.471,
+   "end": 3.692
+  },
+  {
+   "text": "this",
+   "start": 3.773,
+   "end": 4.005
+  },
+  {
+   "text": "shield",
+   "start": 4.075,
+   "end": 4.598
+  }
+ ],
+ "duration": 4.91102,
+ "audio_onset_s": 0.066,
+ "audio_sha256": "457f5b36f8fed11b464da9375e346887305c0bd0ae64053bb31441b917eb27a1",
+ "available_seconds": 8.159999999999997,
+ "fits": true
+}

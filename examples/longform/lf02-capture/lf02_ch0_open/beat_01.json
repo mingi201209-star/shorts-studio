@@ -1,0 +1,77 @@
+{
+ "text": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.053667,
+   "end": 0.255
+  },
+  {
+   "text": "capsule",
+   "start": 0.337,
+   "end": 0.778
+  },
+  {
+   "text": "is",
+   "start": 0.813,
+   "end": 0.894
+  },
+  {
+   "text": "falling",
+   "start": 0.952,
+   "end": 1.289
+  },
+  {
+   "text": "into",
+   "start": 1.335,
+   "end": 1.474
+  },
+  {
+   "text": "Earth's",
+   "start": 1.544,
+   "end": 1.8
+  },
+  {
+   "text": "atmosphere",
+   "start": 1.846,
+   "end": 2.345
+  },
+  {
+   "text": "at",
+   "start": 2.38,
+   "end": 2.473
+  },
+  {
+   "text": "twenty-five",
+   "start": 2.519,
+   "end": 3.077
+  },
+  {
+   "text": "thousand",
+   "start": 3.111,
+   "end": 3.448
+  },
+  {
+   "text": "miles",
+   "start": 3.495,
+   "end": 3.785
+  },
+  {
+   "text": "an",
+   "start": 3.831,
+   "end": 3.889
+  },
+  {
+   "text": "hour",
+   "start": 3.936,
+   "end": 4.214
+  }
+ ],
+ "duration": 4.545306,
+ "audio_onset_s": 0.084,
+ "audio_sha256": "4fe15c2c5f4cef63c276b1f496ecf0ee90acf948b25f565134b6255d9bf5a6dc",
+ "available_seconds": 6.92,
+ "fits": true
+}

@@ -1,0 +1,67 @@
+{
+ "text": "In two minutes it dives to about two hundred thousand feet.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.005687,
+   "end": 0.139
+  },
+  {
+   "text": "two",
+   "start": 0.186,
+   "end": 0.36
+  },
+  {
+   "text": "minutes",
+   "start": 0.43,
+   "end": 0.731
+  },
+  {
+   "text": "it",
+   "start": 0.778,
+   "end": 0.848
+  },
+  {
+   "text": "dives",
+   "start": 0.894,
+   "end": 1.184
+  },
+  {
+   "text": "to",
+   "start": 1.219,
+   "end": 1.3
+  },
+  {
+   "text": "about",
+   "start": 1.382,
+   "end": 1.602
+  },
+  {
+   "text": "two",
+   "start": 1.637,
+   "end": 1.811
+  },
+  {
+   "text": "hundred",
+   "start": 1.881,
+   "end": 2.159
+  },
+  {
+   "text": "thousand",
+   "start": 2.194,
+   "end": 2.577
+  },
+  {
+   "text": "feet",
+   "start": 2.647,
+   "end": 2.926
+  }
+ ],
+ "duration": 3.186939,
+ "audio_onset_s": 0.036,
+ "audio_sha256": "d3ce00de6544b2daf2bfcd4d2bda3493cd4030a569198b9077ae3a24c70c4363",
+ "available_seconds": 6.08,
+ "fits": true
+}

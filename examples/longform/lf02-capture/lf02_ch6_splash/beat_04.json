@@ -1,0 +1,27 @@
+{
+ "text": "A perfect landing.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.02,
+   "end": 0.07
+  },
+  {
+   "text": "perfect",
+   "start": 0.128,
+   "end": 0.441
+  },
+  {
+   "text": "landing",
+   "start": 0.476,
+   "end": 0.848
+  }
+ ],
+ "duration": 1.149388,
+ "audio_onset_s": 0.166,
+ "audio_sha256": "5eb0ac4748dae34914649afb64d806efb7e66d20999a27dc1c92c647bcdc51b3",
+ "available_seconds": 2.75,
+ "fits": true
+}

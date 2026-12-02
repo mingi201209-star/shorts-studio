@@ -1,0 +1,52 @@
+{
+ "text": "More than thirty times the speed of sound.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "More",
+   "start": 0.038458,
+   "end": 0.244
+  },
+  {
+   "text": "than",
+   "start": 0.279,
+   "end": 0.43
+  },
+  {
+   "text": "thirty",
+   "start": 0.522,
+   "end": 0.859
+  },
+  {
+   "text": "times",
+   "start": 0.929,
+   "end": 1.254
+  },
+  {
+   "text": "the",
+   "start": 1.289,
+   "end": 1.37
+  },
+  {
+   "text": "speed",
+   "start": 1.405,
+   "end": 1.649
+  },
+  {
+   "text": "of",
+   "start": 1.683,
+   "end": 1.73
+  },
+  {
+   "text": "sound",
+   "start": 1.776,
+   "end": 2.264
+  }
+ ],
+ "duration": 2.586122,
+ "audio_onset_s": 0.068,
+ "audio_sha256": "08a4392e23e5f09cf12d292d4117c79e3bf6538efb803a5a80b0992d50ceb736",
+ "available_seconds": 4.83,
+ "fits": true
+}

@@ -1,0 +1,92 @@
+{
+ "text": "At four hundred thousand feet, the air is so thin you would still call it space.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "At",
+   "start": 0.029875,
+   "end": 0.151
+  },
+  {
+   "text": "four",
+   "start": 0.221,
+   "end": 0.453
+  },
+  {
+   "text": "hundred",
+   "start": 0.499,
+   "end": 0.731
+  },
+  {
+   "text": "thousand",
+   "start": 0.766,
+   "end": 1.091
+  },
+  {
+   "text": "feet",
+   "start": 1.149,
+   "end": 1.393
+  },
+  {
+   "text": "the",
+   "start": 1.579,
+   "end": 1.695
+  },
+  {
+   "text": "air",
+   "start": 1.765,
+   "end": 1.95
+  },
+  {
+   "text": "is",
+   "start": 1.997,
+   "end": 2.078
+  },
+  {
+   "text": "so",
+   "start": 2.125,
+   "end": 2.252
+  },
+  {
+   "text": "thin",
+   "start": 2.334,
+   "end": 2.694
+  },
+  {
+   "text": "you",
+   "start": 2.879,
+   "end": 2.972
+  },
+  {
+   "text": "would",
+   "start": 3.019,
+   "end": 3.181
+  },
+  {
+   "text": "still",
+   "start": 3.228,
+   "end": 3.483
+  },
+  {
+   "text": "call",
+   "start": 3.553,
+   "end": 3.738
+  },
+  {
+   "text": "it",
+   "start": 3.796,
+   "end": 3.866
+  },
+  {
+   "text": "space",
+   "start": 3.913,
+   "end": 4.447
+  }
+ ],
+ "duration": 4.675918,
+ "audio_onset_s": 0.06,
+ "audio_sha256": "af57a7b2c0aa71bb1605258f9f59f09afb58a12d7018d0cca5c8298552b3b9b5",
+ "available_seconds": 8.17,
+ "fits": true
+}

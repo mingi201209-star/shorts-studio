@@ -1,0 +1,808 @@
+{
+  "variant": "lf02_ch2_letgo",
+  "beats": [
+    {
+      "text": "For most of the trip, the capsule rides on a service module: the engine, the fuel, and four solar wings.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "For",
+          "start": 0.392833,
+          "end": 0.511
+        },
+        {
+          "text": "most",
+          "start": 0.569,
+          "end": 0.789
+        },
+        {
+          "text": "of",
+          "start": 0.836,
+          "end": 0.894
+        },
+        {
+          "text": "the",
+          "start": 0.94,
+          "end": 1.01
+        },
+        {
+          "text": "trip",
+          "start": 1.057,
+          "end": 1.312
+        },
+        {
+          "text": "the",
+          "start": 1.591,
+          "end": 1.695
+        },
+        {
+          "text": "capsule",
+          "start": 1.753,
+          "end": 2.159
+        },
+        {
+          "text": "rides",
+          "start": 2.206,
+          "end": 2.566
+        },
+        {
+          "text": "on",
+          "start": 2.612,
+          "end": 2.705
+        },
+        {
+          "text": "a",
+          "start": 2.752,
+          "end": 2.775
+        },
+        {
+          "text": "service",
+          "start": 2.868,
+          "end": 3.251
+        },
+        {
+          "text": "module",
+          "start": 3.286,
+          "end": 3.866
+        },
+        {
+          "text": "the",
+          "start": 4.238,
+          "end": 4.342
+        },
+        {
+          "text": "engine",
+          "start": 4.435,
+          "end": 4.992
+        },
+        {
+          "text": "the",
+          "start": 5.178,
+          "end": 5.283
+        },
+        {
+          "text": "fuel",
+          "start": 5.341,
+          "end": 5.828
+        },
+        {
+          "text": "and",
+          "start": 6.118,
+          "end": 6.409
+        },
+        {
+          "text": "four",
+          "start": 6.502,
+          "end": 6.803
+        },
+        {
+          "text": "solar",
+          "start": 6.896,
+          "end": 7.279
+        },
+        {
+          "text": "wings",
+          "start": 7.338,
+          "end": 7.779
+        }
+      ],
+      "duration": 8.176327,
+      "audio_onset_s": 0.423,
+      "audio_sha256": "3f96a13c6772029ccdeb9e62dcd83836f399e94eed9317aaf137e56c39bd74e2",
+      "available_seconds": 9.83,
+      "fits": true
+    },
+    {
+      "text": "Twenty minutes before it reaches the air, the capsule lets go.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Twenty",
+          "start": 0.060938,
+          "end": 0.325
+        },
+        {
+          "text": "minutes",
+          "start": 0.372,
+          "end": 0.604
+        },
+        {
+          "text": "before",
+          "start": 0.639,
+          "end": 0.917
+        },
+        {
+          "text": "it",
+          "start": 0.952,
+          "end": 1.01
+        },
+        {
+          "text": "reaches",
+          "start": 1.057,
+          "end": 1.358
+        },
+        {
+          "text": "the",
+          "start": 1.416,
+          "end": 1.498
+        },
+        {
+          "text": "air",
+          "start": 1.567,
+          "end": 1.892
+        },
+        {
+          "text": "the",
+          "start": 2.148,
+          "end": 2.241
+        },
+        {
+          "text": "capsule",
+          "start": 2.31,
+          "end": 2.728
+        },
+        {
+          "text": "lets",
+          "start": 2.752,
+          "end": 2.961
+        },
+        {
+          "text": "go",
+          "start": 3.019,
+          "end": 3.286
+        }
+      ],
+      "duration": 3.709388,
+      "audio_onset_s": 0.091,
+      "audio_sha256": "9e54ab7c752afeb91d7ede04bb7678116ad8332cf31057499edb138f674d30d8",
+      "available_seconds": 6.09,
+      "fits": true
+    },
+    {
+      "text": "The service module drifts away. It will burn up.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.053729,
+          "end": 0.151
+        },
+        {
+          "text": "service",
+          "start": 0.232,
+          "end": 0.627
+        },
+        {
+          "text": "module",
+          "start": 0.662,
+          "end": 1.068
+        },
+        {
+          "text": "drifts",
+          "start": 1.103,
+          "end": 1.382
+        },
+        {
+          "text": "away",
+          "start": 1.428,
+          "end": 1.8
+        },
+        {
+          "text": "It",
+          "start": 2.264,
+          "end": 2.438
+        },
+        {
+          "text": "will",
+          "start": 2.485,
+          "end": 2.659
+        },
+        {
+          "text": "burn",
+          "start": 2.728,
+          "end": 3.088
+        },
+        {
+          "text": "up",
+          "start": 3.17,
+          "end": 3.344
+        }
+      ],
+      "duration": 3.761633,
+      "audio_onset_s": 0.084,
+      "audio_sha256": "008ee10d0784804ed18e213027e7608e01a303e7b4ac3afb183ae0fdcc0480e2",
+      "available_seconds": 5.250000000000002,
+      "fits": true
+    },
+    {
+      "text": "The capsule turns its heat shield forward, toward the Earth. Now it's on its own.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.438792,
+          "end": 0.534
+        },
+        {
+          "text": "capsule",
+          "start": 0.604,
+          "end": 1.115
+        },
+        {
+          "text": "turns",
+          "start": 1.149,
+          "end": 1.428
+        },
+        {
+          "text": "its",
+          "start": 1.486,
+          "end": 1.602
+        },
+        {
+          "text": "heat",
+          "start": 1.637,
+          "end": 1.8
+        },
+        {
+          "text": "shield",
+          "start": 1.846,
+          "end": 2.113
+        },
+        {
+          "text": "forward",
+          "start": 2.159,
+          "end": 2.577
+        },
+        {
+          "text": "toward",
+          "start": 2.728,
+          "end": 3.077
+        },
+        {
+          "text": "the",
+          "start": 3.123,
+          "end": 3.193
+        },
+        {
+          "text": "Earth",
+          "start": 3.251,
+          "end": 3.529
+        },
+        {
+          "text": "Now",
+          "start": 4.029,
+          "end": 4.272
+        },
+        {
+          "text": "it's",
+          "start": 4.342,
+          "end": 4.481
+        },
+        {
+          "text": "on",
+          "start": 4.528,
+          "end": 4.609
+        },
+        {
+          "text": "its",
+          "start": 4.667,
+          "end": 4.783
+        },
+        {
+          "text": "own",
+          "start": 4.841,
+          "end": 5.12
+        }
+      ],
+      "duration": 5.694694,
+      "audio_onset_s": 0.469,
+      "audio_sha256": "5b7af7c1968dea602506955c424e442e2129219410c9ccd22ef57750638663d5",
+      "available_seconds": 7.75,
+      "fits": true
+    },
+    {
+      "text": "It's moving at eleven kilometers a second. Fast enough to cross the whole United States in about seven minutes.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.766875,
+          "end": 0.964
+        },
+        {
+          "text": "moving",
+          "start": 1.045,
+          "end": 1.382
+        },
+        {
+          "text": "at",
+          "start": 1.44,
+          "end": 1.521
+        },
+        {
+          "text": "eleven",
+          "start": 1.579,
+          "end": 2.009
+        },
+        {
+          "text": "kilometers",
+          "start": 2.067,
+          "end": 2.682
+        },
+        {
+          "text": "a",
+          "start": 2.74,
+          "end": 2.775
+        },
+        {
+          "text": "second",
+          "start": 2.856,
+          "end": 3.239
+        },
+        {
+          "text": "Fast",
+          "start": 4.029,
+          "end": 4.354
+        },
+        {
+          "text": "enough",
+          "start": 4.412,
+          "end": 4.632
+        },
+        {
+          "text": "to",
+          "start": 4.667,
+          "end": 4.714
+        },
+        {
+          "text": "cross",
+          "start": 4.772,
+          "end": 5.027
+        },
+        {
+          "text": "the",
+          "start": 5.062,
+          "end": 5.132
+        },
+        {
+          "text": "whole",
+          "start": 5.178,
+          "end": 5.41
+        },
+        {
+          "text": "United",
+          "start": 5.468,
+          "end": 5.817
+        },
+        {
+          "text": "States",
+          "start": 5.863,
+          "end": 6.188
+        },
+        {
+          "text": "in",
+          "start": 6.223,
+          "end": 6.293
+        },
+        {
+          "text": "about",
+          "start": 6.339,
+          "end": 6.606
+        },
+        {
+          "text": "seven",
+          "start": 6.664,
+          "end": 6.978
+        },
+        {
+          "text": "minutes",
+          "start": 7.036,
+          "end": 7.419
+        }
+      ],
+      "duration": 7.549388,
+      "audio_onset_s": 0.797,
+      "audio_sha256": "de4ebaaa03d8308be4a43433737a6054d66c9ee74672ab244ef7a7eb03e7a7ff",
+      "available_seconds": 9.409999999999997,
+      "fits": true
+    },
+    {
+      "text": "Coming home from the space station, a capsule hits the air at about seventeen thousand miles an hour.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Coming",
+          "start": 0.272938,
+          "end": 0.604
+        },
+        {
+          "text": "home",
+          "start": 0.673,
+          "end": 0.987
+        },
+        {
+          "text": "from",
+          "start": 1.033,
+          "end": 1.184
+        },
+        {
+          "text": "the",
+          "start": 1.231,
+          "end": 1.3
+        },
+        {
+          "text": "space",
+          "start": 1.335,
+          "end": 1.637
+        },
+        {
+          "text": "station",
+          "start": 1.66,
+          "end": 2.136
+        },
+        {
+          "text": "a",
+          "start": 2.519,
+          "end": 2.612
+        },
+        {
+          "text": "capsule",
+          "start": 2.74,
+          "end": 3.32
+        },
+        {
+          "text": "hits",
+          "start": 3.379,
+          "end": 3.622
+        },
+        {
+          "text": "the",
+          "start": 3.68,
+          "end": 3.773
+        },
+        {
+          "text": "air",
+          "start": 3.843,
+          "end": 4.133
+        },
+        {
+          "text": "at",
+          "start": 4.261,
+          "end": 4.423
+        },
+        {
+          "text": "about",
+          "start": 4.481,
+          "end": 4.772
+        },
+        {
+          "text": "seventeen",
+          "start": 4.841,
+          "end": 5.445
+        },
+        {
+          "text": "thousand",
+          "start": 5.503,
+          "end": 5.944
+        },
+        {
+          "text": "miles",
+          "start": 6.002,
+          "end": 6.362
+        },
+        {
+          "text": "an",
+          "start": 6.409,
+          "end": 6.478
+        },
+        {
+          "text": "hour",
+          "start": 6.525,
+          "end": 6.827
+        }
+      ],
+      "duration": 7.131429,
+      "audio_onset_s": 0.303,
+      "audio_sha256": "d22eec9bab5294062316f9ccb5b72b77f8afe278b9173803cdd8ae83068dcad6",
+      "available_seconds": 9.0,
+      "fits": true
+    },
+    {
+      "text": "Coming home from the Moon, it's twenty-five thousand. That doesn't sound like much more.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Coming",
+          "start": 0.027,
+          "end": 0.302
+        },
+        {
+          "text": "home",
+          "start": 0.348,
+          "end": 0.546
+        },
+        {
+          "text": "from",
+          "start": 0.569,
+          "end": 0.708
+        },
+        {
+          "text": "the",
+          "start": 0.755,
+          "end": 0.824
+        },
+        {
+          "text": "Moon",
+          "start": 0.882,
+          "end": 1.103
+        },
+        {
+          "text": "it's",
+          "start": 1.161,
+          "end": 1.3
+        },
+        {
+          "text": "twenty-five",
+          "start": 1.335,
+          "end": 1.927
+        },
+        {
+          "text": "thousand",
+          "start": 1.962,
+          "end": 2.554
+        },
+        {
+          "text": "That",
+          "start": 3.088,
+          "end": 3.344
+        },
+        {
+          "text": "doesn't",
+          "start": 3.413,
+          "end": 3.762
+        },
+        {
+          "text": "sound",
+          "start": 3.808,
+          "end": 4.075
+        },
+        {
+          "text": "like",
+          "start": 4.133,
+          "end": 4.342
+        },
+        {
+          "text": "much",
+          "start": 4.4,
+          "end": 4.644
+        },
+        {
+          "text": "more",
+          "start": 4.714,
+          "end": 5.19
+        }
+      ],
+      "duration": 5.433469,
+      "audio_onset_s": 0.057,
+      "audio_sha256": "430eff6cc56a6d3ffe7d6b6b32f24ba4c43e3a0981c870641c3080f0be92842f",
+      "available_seconds": 7.340000000000003,
+      "fits": true
+    },
+    {
+      "text": "But the energy grows with the speed squared. Every pound of this capsule is carrying about twice as much.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.773979,
+          "end": 0.917
+        },
+        {
+          "text": "the",
+          "start": 0.952,
+          "end": 1.022
+        },
+        {
+          "text": "energy",
+          "start": 1.091,
+          "end": 1.416
+        },
+        {
+          "text": "grows",
+          "start": 1.486,
+          "end": 1.823
+        },
+        {
+          "text": "with",
+          "start": 1.881,
+          "end": 2.009
+        },
+        {
+          "text": "the",
+          "start": 2.043,
+          "end": 2.113
+        },
+        {
+          "text": "speed",
+          "start": 2.159,
+          "end": 2.508
+        },
+        {
+          "text": "squared",
+          "start": 2.566,
+          "end": 3.1
+        },
+        {
+          "text": "Every",
+          "start": 3.762,
+          "end": 4.272
+        },
+        {
+          "text": "pound",
+          "start": 4.4,
+          "end": 4.807
+        },
+        {
+          "text": "of",
+          "start": 4.865,
+          "end": 4.923
+        },
+        {
+          "text": "this",
+          "start": 4.981,
+          "end": 5.155
+        },
+        {
+          "text": "capsule",
+          "start": 5.224,
+          "end": 5.828
+        },
+        {
+          "text": "is",
+          "start": 5.898,
+          "end": 6.107
+        },
+        {
+          "text": "carrying",
+          "start": 6.177,
+          "end": 6.525
+        },
+        {
+          "text": "about",
+          "start": 6.56,
+          "end": 6.792
+        },
+        {
+          "text": "twice",
+          "start": 6.815,
+          "end": 7.187
+        },
+        {
+          "text": "as",
+          "start": 7.221,
+          "end": 7.303
+        },
+        {
+          "text": "much",
+          "start": 7.372,
+          "end": 7.744
+        }
+      ],
+      "duration": 8.777143,
+      "audio_onset_s": 0.804,
+      "audio_sha256": "e3d3d835e70ac45751b634dca109f3d52e53552bc135fa463cb87bb25af1ba26",
+      "available_seconds": 9.409999999999997,
+      "fits": true
+    },
+    {
+      "text": "No engine can stop it now. The only brake left is the air itself.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "No",
+          "start": 0.314937,
+          "end": 0.511
+        },
+        {
+          "text": "engine",
+          "start": 0.592,
+          "end": 0.906
+        },
+        {
+          "text": "can",
+          "start": 0.94,
+          "end": 1.068
+        },
+        {
+          "text": "stop",
+          "start": 1.126,
+          "end": 1.428
+        },
+        {
+          "text": "it",
+          "start": 1.486,
+          "end": 1.567
+        },
+        {
+          "text": "now",
+          "start": 1.614,
+          "end": 1.881
+        },
+        {
+          "text": "The",
+          "start": 2.357,
+          "end": 2.485
+        },
+        {
+          "text": "only",
+          "start": 2.554,
+          "end": 2.775
+        },
+        {
+          "text": "brake",
+          "start": 2.844,
+          "end": 3.1
+        },
+        {
+          "text": "left",
+          "start": 3.146,
+          "end": 3.39
+        },
+        {
+          "text": "is",
+          "start": 3.448,
+          "end": 3.529
+        },
+        {
+          "text": "the",
+          "start": 3.587,
+          "end": 3.68
+        },
+        {
+          "text": "air",
+          "start": 3.762,
+          "end": 3.959
+        },
+        {
+          "text": "itself",
+          "start": 4.029,
+          "end": 4.528
+        }
+      ],
+      "duration": 4.858776,
+      "audio_onset_s": 0.345,
+      "audio_sha256": "10a7c47bb0e36a8ee6a8ca1289b5e1bfd2058d70a0fa34263b038ee844a14b3c",
+      "available_seconds": 7.340000000000003,
+      "fits": true
+    }
+  ]
+}

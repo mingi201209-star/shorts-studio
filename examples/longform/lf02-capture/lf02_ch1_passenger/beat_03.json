@@ -1,0 +1,67 @@
+{
+ "text": "Twenty-five and a half days, and more than a million miles.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Twenty-five",
+   "start": 0.041042,
+   "end": 0.604
+  },
+  {
+   "text": "and",
+   "start": 0.627,
+   "end": 0.697
+  },
+  {
+   "text": "a",
+   "start": 0.731,
+   "end": 0.755
+  },
+  {
+   "text": "half",
+   "start": 0.824,
+   "end": 1.01
+  },
+  {
+   "text": "days",
+   "start": 1.068,
+   "end": 1.44
+  },
+  {
+   "text": "and",
+   "start": 1.625,
+   "end": 1.788
+  },
+  {
+   "text": "more",
+   "start": 1.858,
+   "end": 2.009
+  },
+  {
+   "text": "than",
+   "start": 2.043,
+   "end": 2.159
+  },
+  {
+   "text": "a",
+   "start": 2.206,
+   "end": 2.229
+  },
+  {
+   "text": "million",
+   "start": 2.357,
+   "end": 2.763
+  },
+  {
+   "text": "miles",
+   "start": 2.833,
+   "end": 3.32
+  }
+ ],
+ "duration": 3.709388,
+ "audio_onset_s": 0.071,
+ "audio_sha256": "ad6827a0e1577e2e4ad7b25a6bb6de595da193e9f123141cab1c931a244bc2c5",
+ "available_seconds": 6.090000000000002,
+ "fits": true
+}

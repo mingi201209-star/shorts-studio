@@ -1,0 +1,132 @@
+{
+ "text": "And that wasn't the only surprise. Bolts set into the shield, the ones that held the capsule to the service module, had partly melted.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.755708,
+   "end": 1.219
+  },
+  {
+   "text": "that",
+   "start": 1.277,
+   "end": 1.428
+  },
+  {
+   "text": "wasn't",
+   "start": 1.486,
+   "end": 1.765
+  },
+  {
+   "text": "the",
+   "start": 1.8,
+   "end": 1.892
+  },
+  {
+   "text": "only",
+   "start": 1.974,
+   "end": 2.287
+  },
+  {
+   "text": "surprise",
+   "start": 2.345,
+   "end": 3.123
+  },
+  {
+   "text": "Bolts",
+   "start": 4.54,
+   "end": 5.143
+  },
+  {
+   "text": "set",
+   "start": 5.399,
+   "end": 5.677
+  },
+  {
+   "text": "into",
+   "start": 5.724,
+   "end": 5.921
+  },
+  {
+   "text": "the",
+   "start": 5.991,
+   "end": 6.072
+  },
+  {
+   "text": "shield",
+   "start": 6.118,
+   "end": 6.606
+  },
+  {
+   "text": "the",
+   "start": 6.954,
+   "end": 7.07
+  },
+  {
+   "text": "ones",
+   "start": 7.152,
+   "end": 7.454
+  },
+  {
+   "text": "that",
+   "start": 7.512,
+   "end": 7.674
+  },
+  {
+   "text": "held",
+   "start": 7.744,
+   "end": 7.999
+  },
+  {
+   "text": "the",
+   "start": 8.057,
+   "end": 8.127
+  },
+  {
+   "text": "capsule",
+   "start": 8.197,
+   "end": 8.719
+  },
+  {
+   "text": "to",
+   "start": 8.766,
+   "end": 8.847
+  },
+  {
+   "text": "the",
+   "start": 8.916,
+   "end": 8.986
+  },
+  {
+   "text": "service",
+   "start": 9.044,
+   "end": 9.439
+  },
+  {
+   "text": "module",
+   "start": 9.485,
+   "end": 10.124
+  },
+  {
+   "text": "had",
+   "start": 10.344,
+   "end": 10.495
+  },
+  {
+   "text": "partly",
+   "start": 10.565,
+   "end": 10.948
+  },
+  {
+   "text": "melted",
+   "start": 11.018,
+   "end": 11.552
+  }
+ ],
+ "duration": 11.833469,
+ "audio_onset_s": 0.786,
+ "audio_sha256": "e83d1872d6f4b777fed1d791375ad2fded13dfe7c01b923a04239f9d891cb638",
+ "available_seconds": 11.5,
+ "fits": false
+}

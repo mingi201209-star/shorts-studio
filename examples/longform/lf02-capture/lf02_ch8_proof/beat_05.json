@@ -1,0 +1,82 @@
+{
+ "text": "When they lifted it out: nine small spots, instead of a hundred and three.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "When",
+   "start": 0.05325,
+   "end": 0.197
+  },
+  {
+   "text": "they",
+   "start": 0.244,
+   "end": 0.36
+  },
+  {
+   "text": "lifted",
+   "start": 0.43,
+   "end": 0.731
+  },
+  {
+   "text": "it",
+   "start": 0.778,
+   "end": 0.848
+  },
+  {
+   "text": "out",
+   "start": 0.906,
+   "end": 1.173
+  },
+  {
+   "text": "nine",
+   "start": 2.032,
+   "end": 2.659
+  },
+  {
+   "text": "small",
+   "start": 2.752,
+   "end": 3.32
+  },
+  {
+   "text": "spots",
+   "start": 3.413,
+   "end": 4.029
+  },
+  {
+   "text": "instead",
+   "start": 4.505,
+   "end": 4.923
+  },
+  {
+   "text": "of",
+   "start": 4.957,
+   "end": 5.016
+  },
+  {
+   "text": "a",
+   "start": 5.074,
+   "end": 5.108
+  },
+  {
+   "text": "hundred",
+   "start": 5.201,
+   "end": 5.55
+  },
+  {
+   "text": "and",
+   "start": 5.584,
+   "end": 5.677
+  },
+  {
+   "text": "three",
+   "start": 5.735,
+   "end": 6.188
+  }
+ ],
+ "duration": 6.452245,
+ "audio_onset_s": 0.083,
+ "audio_sha256": "07a9ac0acbac460c7a1dce182a4248647f5e28283701e2fe247f63b328d3810b",
+ "available_seconds": 7.340000000000003,
+ "fits": true
+}

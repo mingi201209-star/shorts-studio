@@ -1,0 +1,107 @@
+{
+ "text": "Orion's shield is sixteen and a half feet across. The biggest of its kind ever built for a crew.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Orion's",
+   "start": 1.143292,
+   "end": 1.741
+  },
+  {
+   "text": "shield",
+   "start": 1.765,
+   "end": 2.159
+  },
+  {
+   "text": "is",
+   "start": 2.218,
+   "end": 2.31
+  },
+  {
+   "text": "sixteen",
+   "start": 2.357,
+   "end": 2.821
+  },
+  {
+   "text": "and",
+   "start": 2.879,
+   "end": 2.961
+  },
+  {
+   "text": "a",
+   "start": 3.007,
+   "end": 3.042
+  },
+  {
+   "text": "half",
+   "start": 3.123,
+   "end": 3.344
+  },
+  {
+   "text": "feet",
+   "start": 3.39,
+   "end": 3.599
+  },
+  {
+   "text": "across",
+   "start": 3.634,
+   "end": 4.168
+  },
+  {
+   "text": "The",
+   "start": 4.818,
+   "end": 4.981
+  },
+  {
+   "text": "biggest",
+   "start": 5.108,
+   "end": 5.538
+  },
+  {
+   "text": "of",
+   "start": 5.596,
+   "end": 5.666
+  },
+  {
+   "text": "its",
+   "start": 5.724,
+   "end": 5.851
+  },
+  {
+   "text": "kind",
+   "start": 5.909,
+   "end": 6.397
+  },
+  {
+   "text": "ever",
+   "start": 6.653,
+   "end": 6.978
+  },
+  {
+   "text": "built",
+   "start": 7.047,
+   "end": 7.268
+  },
+  {
+   "text": "for",
+   "start": 7.326,
+   "end": 7.465
+  },
+  {
+   "text": "a",
+   "start": 7.535,
+   "end": 7.57
+  },
+  {
+   "text": "crew",
+   "start": 7.628,
+   "end": 7.918
+  }
+ ],
+ "duration": 8.254694,
+ "audio_onset_s": 1.173,
+ "audio_sha256": "5a67d381ef1eefa8e5a08315f1dcb3fffb27d7f6364d66e477c272bb190ae81e",
+ "available_seconds": 9.409999999999997,
+ "fits": true
+}

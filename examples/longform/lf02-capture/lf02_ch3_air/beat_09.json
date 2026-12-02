@@ -1,0 +1,62 @@
+{
+ "text": "Squeezed that hard, the air heats to thousands of degrees.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Squeezed",
+   "start": 0.740729,
+   "end": 1.695
+  },
+  {
+   "text": "that",
+   "start": 1.73,
+   "end": 1.892
+  },
+  {
+   "text": "hard",
+   "start": 1.95,
+   "end": 2.31
+  },
+  {
+   "text": "the",
+   "start": 2.554,
+   "end": 2.659
+  },
+  {
+   "text": "air",
+   "start": 2.728,
+   "end": 2.914
+  },
+  {
+   "text": "heats",
+   "start": 2.984,
+   "end": 3.216
+  },
+  {
+   "text": "to",
+   "start": 3.274,
+   "end": 3.367
+  },
+  {
+   "text": "thousands",
+   "start": 3.495,
+   "end": 4.087
+  },
+  {
+   "text": "of",
+   "start": 4.122,
+   "end": 4.18
+  },
+  {
+   "text": "degrees",
+   "start": 4.226,
+   "end": 4.748
+  }
+ ],
+ "duration": 5.093878,
+ "audio_onset_s": 0.771,
+ "audio_sha256": "6150c5c4a3ed545921c19b29e42863b0be9b2817df79884f9fbbc871bfd3a994",
+ "available_seconds": 5.670000000000002,
+ "fits": true
+}

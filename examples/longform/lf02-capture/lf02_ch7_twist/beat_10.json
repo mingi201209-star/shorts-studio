@@ -1,0 +1,102 @@
+{
+ "text": "And the clue: the parts of the shield that let gas through more easily hadn't cracked at all.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.028729,
+   "end": 0.139
+  },
+  {
+   "text": "the",
+   "start": 0.174,
+   "end": 0.244
+  },
+  {
+   "text": "clue",
+   "start": 0.302,
+   "end": 0.801
+  },
+  {
+   "text": "the",
+   "start": 2.229,
+   "end": 2.345
+  },
+  {
+   "text": "parts",
+   "start": 2.415,
+   "end": 2.694
+  },
+  {
+   "text": "of",
+   "start": 2.728,
+   "end": 2.786
+  },
+  {
+   "text": "the",
+   "start": 2.821,
+   "end": 2.891
+  },
+  {
+   "text": "shield",
+   "start": 2.937,
+   "end": 3.239
+  },
+  {
+   "text": "that",
+   "start": 3.286,
+   "end": 3.402
+  },
+  {
+   "text": "let",
+   "start": 3.448,
+   "end": 3.599
+  },
+  {
+   "text": "gas",
+   "start": 3.657,
+   "end": 3.913
+  },
+  {
+   "text": "through",
+   "start": 3.959,
+   "end": 4.18
+  },
+  {
+   "text": "more",
+   "start": 4.214,
+   "end": 4.4
+  },
+  {
+   "text": "easily",
+   "start": 4.447,
+   "end": 4.876
+  },
+  {
+   "text": "hadn't",
+   "start": 5.213,
+   "end": 5.503
+  },
+  {
+   "text": "cracked",
+   "start": 5.538,
+   "end": 5.84
+  },
+  {
+   "text": "at",
+   "start": 5.875,
+   "end": 5.933
+  },
+  {
+   "text": "all",
+   "start": 5.991,
+   "end": 6.258
+  }
+ ],
+ "duration": 6.582857,
+ "audio_onset_s": 0.059,
+ "audio_sha256": "0a52211ce01bea9e90009990ec249959a7586ca4b74aa426099da42b154d433e",
+ "available_seconds": 9.0,
+ "fits": true
+}

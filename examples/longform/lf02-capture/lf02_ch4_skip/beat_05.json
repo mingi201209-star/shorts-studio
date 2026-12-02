@@ -1,0 +1,112 @@
+{
+ "text": "The capsule's weight sits off center, so it flies tilted, and the air pushes it up as well as back.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.350437,
+   "end": 0.441
+  },
+  {
+   "text": "capsule's",
+   "start": 0.511,
+   "end": 1.01
+  },
+  {
+   "text": "weight",
+   "start": 1.068,
+   "end": 1.312
+  },
+  {
+   "text": "sits",
+   "start": 1.382,
+   "end": 1.672
+  },
+  {
+   "text": "off",
+   "start": 1.73,
+   "end": 1.904
+  },
+  {
+   "text": "center",
+   "start": 1.962,
+   "end": 2.322
+  },
+  {
+   "text": "so",
+   "start": 2.705,
+   "end": 2.868
+  },
+  {
+   "text": "it",
+   "start": 2.937,
+   "end": 3.007
+  },
+  {
+   "text": "flies",
+   "start": 3.053,
+   "end": 3.39
+  },
+  {
+   "text": "tilted",
+   "start": 3.448,
+   "end": 3.878
+  },
+  {
+   "text": "and",
+   "start": 4.04,
+   "end": 4.191
+  },
+  {
+   "text": "the",
+   "start": 4.238,
+   "end": 4.307
+  },
+  {
+   "text": "air",
+   "start": 4.365,
+   "end": 4.563
+  },
+  {
+   "text": "pushes",
+   "start": 4.621,
+   "end": 4.969
+  },
+  {
+   "text": "it",
+   "start": 5.016,
+   "end": 5.074
+  },
+  {
+   "text": "up",
+   "start": 5.132,
+   "end": 5.259
+  },
+  {
+   "text": "as",
+   "start": 5.329,
+   "end": 5.41
+  },
+  {
+   "text": "well",
+   "start": 5.468,
+   "end": 5.642
+  },
+  {
+   "text": "as",
+   "start": 5.689,
+   "end": 5.759
+  },
+  {
+   "text": "back",
+   "start": 5.828,
+   "end": 6.2
+  }
+ ],
+ "duration": 6.50449,
+ "audio_onset_s": 0.38,
+ "audio_sha256": "6c900c19eafe9dcf3fd2a9166c0af2bca3b5790dfe9e22664dd35887ea435a18",
+ "available_seconds": 9.829999999999998,
+ "fits": true
+}
