@@ -59,7 +59,7 @@ SHOTS = [
         [S("space:far")],
         [S("cabin:empty")],
         [S("nasa:campos", gfx=[NASA_P])],
-        [S("cabin:close")],
+        [S("nasa:campos_close", gfx=[NASA_P])],
         [S("lab:bumper_crossed")],
     ],
     [  # 2 letting go
@@ -92,7 +92,7 @@ SHOTS = [
         [S("cut:avcoat")],
         [S("cut:layers", gfx=[L("Char", (0.5, 0.33), (0.75, 0.2), t0=0.6), L("Avcoat", (0.5, 0.58), (0.75, 0.62), t0=1.1),
                               L("Structure", (0.5, 0.8), (0.25, 0.88), t0=1.6)])],
-        [S("cabin:glow")],
+        [S("nasa:window_inside", gfx=[NASA_V])],
         [S("ground:dish"), S("entry:far", at="blackout")],
     ],
     [  # 4 the skip

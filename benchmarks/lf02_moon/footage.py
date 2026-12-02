@@ -67,6 +67,7 @@ CLIPS = {
     "window_earth": {"asset": "window", "kind": "video", "start": 236.0, "crop": (0.0, 0.08, 1.0, 1.0)},
     "window_glow": {"asset": "window", "kind": "video", "start": 258.0, "crop": (0.0, 0.08, 1.0, 1.0)},
     "window_streaks": {"asset": "window", "kind": "video", "start": 316.0, "crop": (0.0, 0.08, 1.0, 1.0)},
+    "window_inside": {"asset": "window", "kind": "video", "start": 376.0, "crop": (0.0, 0.08, 1.0, 1.0)},
     "window_drogues": {"asset": "window", "kind": "video", "start": 1198.0, "crop": (0.0, 0.08, 1.0, 1.0)},
     "window_mains": {"asset": "window", "kind": "video", "start": 1264.0, "crop": (0.0, 0.08, 1.0, 1.0)},
     "window_splash": {"asset": "window", "kind": "video", "start": 1436.0, "crop": (0.0, 0.08, 1.0, 1.0)},
@@ -84,6 +85,7 @@ CLIPS = {
     "a2_shield": {"asset": "a2_shield", "kind": "photo", "crop": (0.0, 0.0, 1.0, 1.0), "zoom": (1.0, 1.3), "focus": (0.5, 0.5)},
     "a2_inspection": {"asset": "a2_inspection", "kind": "photo", "crop": (0.0, 0.0, 1.0, 1.0), "zoom": (1.0, 1.12), "focus": (0.5, 0.5)},
     "campos": {"asset": "campos_helmet", "kind": "photo", "crop": (0.0, 0.4, 1.0, 1.0), "zoom": (1.0, 1.12), "focus": (0.35, 0.7)},
+    "campos_close": {"asset": "campos_helmet", "kind": "photo", "crop": (0.0, 0.45, 0.62, 1.0), "zoom": (1.05, 1.2), "focus": (0.4, 0.5)},
     "selfie_moon": {"asset": "selfie_moon", "kind": "photo", "crop": (0.0, 0.0, 1.0, 1.0), "zoom": (1.0, 1.1), "focus": (0.6, 0.4)},
     "selfie_earth": {"asset": "selfie_earth", "kind": "photo", "crop": (0.0, 0.0, 1.0, 1.0), "zoom": (1.0, 1.15), "focus": (0.55, 0.55)},
 }
