@@ -5,43 +5,43 @@
  "words": [
   {
    "text": "Twelve",
-   "start": 0.067146,
-   "end": 0.383
+   "start": 0.071479,
+   "end": 0.36
   },
   {
    "text": "forty",
-   "start": 0.43,
-   "end": 0.72
+   "start": 0.395,
+   "end": 0.65
   },
   {
    "text": "in",
-   "start": 0.778,
-   "end": 0.836
+   "start": 0.685,
+   "end": 0.731
   },
   {
    "text": "the",
-   "start": 0.871,
-   "end": 0.952
+   "start": 0.766,
+   "end": 0.836
   },
   {
    "text": "afternoon",
-   "start": 1.022,
-   "end": 1.591
+   "start": 0.894,
+   "end": 1.312
   },
   {
    "text": "Eastern",
-   "start": 1.672,
-   "end": 2.043
+   "start": 1.37,
+   "end": 1.707
   },
   {
    "text": "time",
-   "start": 2.09,
-   "end": 2.45
+   "start": 1.753,
+   "end": 2.032
   }
  ],
- "duration": 2.76898,
- "audio_onset_s": 0.097,
- "audio_sha256": "24047fc8d4c92b176f433583a0420e988d87214853f3ec7ec99494f8e7b10fea",
+ "duration": 2.168163,
+ "audio_onset_s": 0.101,
+ "audio_sha256": "d4a98a040b9cbf8569f6479f97b85264a9f97788bf014225ada20f4d7bd344ba",
  "available_seconds": 4.42,
  "fits": true
 }

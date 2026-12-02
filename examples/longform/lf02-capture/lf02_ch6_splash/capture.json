@@ -8,43 +8,43 @@
       "words": [
         {
           "text": "Twelve",
-          "start": 0.067146,
-          "end": 0.383
+          "start": 0.071479,
+          "end": 0.36
         },
         {
           "text": "forty",
-          "start": 0.43,
-          "end": 0.72
+          "start": 0.395,
+          "end": 0.65
         },
         {
           "text": "in",
-          "start": 0.778,
-          "end": 0.836
+          "start": 0.685,
+          "end": 0.731
         },
         {
           "text": "the",
-          "start": 0.871,
-          "end": 0.952
+          "start": 0.766,
+          "end": 0.836
         },
         {
           "text": "afternoon",
-          "start": 1.022,
-          "end": 1.591
+          "start": 0.894,
+          "end": 1.312
         },
         {
           "text": "Eastern",
-          "start": 1.672,
-          "end": 2.043
+          "start": 1.37,
+          "end": 1.707
         },
         {
           "text": "time",
-          "start": 2.09,
-          "end": 2.45
+          "start": 1.753,
+          "end": 2.032
         }
       ],
-      "duration": 2.76898,
-      "audio_onset_s": 0.097,
-      "audio_sha256": "24047fc8d4c92b176f433583a0420e988d87214853f3ec7ec99494f8e7b10fea",
+      "duration": 2.168163,
+      "audio_onset_s": 0.101,
+      "audio_sha256": "d4a98a040b9cbf8569f6479f97b85264a9f97788bf014225ada20f4d7bd344ba",
       "available_seconds": 4.42,
       "fits": true
     },
@@ -55,83 +55,83 @@
       "words": [
         {
           "text": "Splashdown",
-          "start": 0.345375,
-          "end": 0.987
+          "start": 0.34925,
+          "end": 1.08
         },
         {
           "text": "in",
-          "start": 1.033,
-          "end": 1.091
-        },
-        {
-          "text": "the",
-          "start": 1.126,
+          "start": 1.138,
           "end": 1.196
         },
         {
-          "text": "Pacific",
+          "text": "the",
           "start": 1.231,
-          "end": 1.66
+          "end": 1.3
+        },
+        {
+          "text": "Pacific",
+          "start": 1.335,
+          "end": 1.765
         },
         {
           "text": "west",
-          "start": 2.009,
+          "start": 2.02,
           "end": 2.334
         },
         {
           "text": "of",
-          "start": 2.403,
-          "end": 2.485
+          "start": 2.392,
+          "end": 2.45
         },
         {
           "text": "Baja",
-          "start": 2.577,
-          "end": 3.019
+          "start": 2.519,
+          "end": 2.914
         },
         {
           "text": "California",
-          "start": 3.146,
-          "end": 3.866
+          "start": 2.995,
+          "end": 3.669
         },
         {
           "text": "at",
-          "start": 4.063,
-          "end": 4.249
+          "start": 3.889,
+          "end": 4.017
         },
         {
           "text": "less",
-          "start": 4.319,
-          "end": 4.551
+          "start": 4.075,
+          "end": 4.272
         },
         {
           "text": "than",
-          "start": 4.586,
-          "end": 4.76
+          "start": 4.307,
+          "end": 4.447
         },
         {
           "text": "twenty",
-          "start": 4.83,
-          "end": 5.12
+          "start": 4.493,
+          "end": 4.748
         },
         {
           "text": "miles",
-          "start": 5.178,
-          "end": 5.492
+          "start": 4.783,
+          "end": 5.039
         },
         {
           "text": "an",
-          "start": 5.526,
-          "end": 5.584
+          "start": 5.074,
+          "end": 5.132
         },
         {
           "text": "hour",
-          "start": 5.631,
-          "end": 5.933
+          "start": 5.178,
+          "end": 5.457
         }
       ],
-      "duration": 6.086531,
-      "audio_onset_s": 0.375,
-      "audio_sha256": "1232d3642e27f37f04cc6539818c7e02e4d236b8a48a80c648b0bcfc735f7eec",
+      "duration": 5.564082,
+      "audio_onset_s": 0.379,
+      "audio_sha256": "119ab1995b026bf39dd1cd6ae029266ce85a490b62a7f5cfd11e2715997f6685",
       "available_seconds": 7.75,
       "fits": true
     },
@@ -142,78 +142,78 @@
       "words": [
         {
           "text": "From",
-          "start": 0.064833,
+          "start": 0.075021,
           "end": 0.197
         },
         {
           "text": "twenty-five",
-          "start": 0.244,
-          "end": 0.766
+          "start": 0.255,
+          "end": 0.882
         },
         {
           "text": "thousand",
-          "start": 0.801,
-          "end": 1.126
+          "start": 0.917,
+          "end": 1.265
         },
         {
           "text": "miles",
-          "start": 1.161,
-          "end": 1.428
+          "start": 1.312,
+          "end": 1.579
         },
         {
           "text": "an",
-          "start": 1.463,
-          "end": 1.521
+          "start": 1.614,
+          "end": 1.672
         },
         {
           "text": "hour",
-          "start": 1.556,
-          "end": 1.765
+          "start": 1.707,
+          "end": 1.974
         },
         {
           "text": "to",
-          "start": 1.834,
-          "end": 1.916
+          "start": 2.055,
+          "end": 2.136
         },
         {
           "text": "a",
-          "start": 1.997,
-          "end": 2.032
+          "start": 2.218,
+          "end": 2.252
         },
         {
           "text": "gentle",
-          "start": 2.113,
-          "end": 2.415
+          "start": 2.345,
+          "end": 2.67
         },
         {
           "text": "splash",
-          "start": 2.438,
-          "end": 2.914
+          "start": 2.705,
+          "end": 3.251
         },
         {
           "text": "in",
-          "start": 3.181,
-          "end": 3.309
+          "start": 3.46,
+          "end": 3.564
         },
         {
           "text": "about",
-          "start": 3.367,
-          "end": 3.646
+          "start": 3.611,
+          "end": 3.82
         },
         {
           "text": "twenty",
-          "start": 3.692,
-          "end": 3.994
+          "start": 3.843,
+          "end": 4.075
         },
         {
           "text": "minutes",
-          "start": 4.052,
+          "start": 4.11,
           "end": 4.423
         }
       ],
-      "duration": 4.780408,
-      "audio_onset_s": 0.095,
-      "audio_sha256": "248c108ab21dd935fb46065342a144044aa83944389b24e9bcfe8c3451df34ee",
+      "duration": 4.728163,
+      "audio_onset_s": 0.105,
+      "audio_sha256": "2b6f21e77cb478a7e2efc115ddda8cd9d88c01b311e62255524a951a12f0a228",
       "available_seconds": 7.33,
       "fits": true
     },
@@ -224,23 +224,23 @@
       "words": [
         {
           "text": "A",
-          "start": 0.02,
-          "end": 0.07
+          "start": 0.043,
+          "end": 0.093
         },
         {
           "text": "perfect",
-          "start": 0.128,
-          "end": 0.441
+          "start": 0.221,
+          "end": 0.557
         },
         {
           "text": "landing",
-          "start": 0.476,
-          "end": 0.848
+          "start": 0.604,
+          "end": 0.964
         }
       ],
-      "duration": 1.149388,
-      "audio_onset_s": 0.166,
-      "audio_sha256": "5eb0ac4748dae34914649afb64d806efb7e66d20999a27dc1c92c647bcdc51b3",
+      "duration": 1.28,
+      "audio_onset_s": 0.292,
+      "audio_sha256": "8c9d823bce2fa77e5382df186b2f0e860203e4cb22e952a8d7e11cc666e45b7a",
       "available_seconds": 2.75,
       "fits": true
     },
@@ -251,88 +251,88 @@
       "words": [
         {
           "text": "Navy",
-          "start": 0.149104,
-          "end": 0.441
+          "start": 0.924125,
+          "end": 1.277
         },
         {
           "text": "divers",
-          "start": 0.499,
-          "end": 0.848
+          "start": 1.335,
+          "end": 1.718
         },
         {
           "text": "raced",
-          "start": 0.929,
-          "end": 1.207
+          "start": 1.788,
+          "end": 2.055
         },
         {
           "text": "out",
-          "start": 1.265,
-          "end": 1.405
+          "start": 2.101,
+          "end": 2.252
         },
         {
           "text": "in",
-          "start": 1.44,
-          "end": 1.509
+          "start": 2.299,
+          "end": 2.368
         },
         {
           "text": "small",
-          "start": 1.556,
-          "end": 1.823
+          "start": 2.438,
+          "end": 2.798
         },
         {
           "text": "boats",
-          "start": 1.869,
-          "end": 2.229
+          "start": 2.868,
+          "end": 3.239
         },
         {
           "text": "checked",
-          "start": 2.601,
-          "end": 2.902
+          "start": 3.529,
+          "end": 3.831
         },
         {
           "text": "the",
-          "start": 2.926,
-          "end": 2.995
+          "start": 3.855,
+          "end": 3.924
         },
         {
           "text": "capsule",
-          "start": 3.042,
-          "end": 3.471
+          "start": 3.971,
+          "end": 4.365
         },
         {
           "text": "for",
-          "start": 3.506,
-          "end": 3.611
+          "start": 4.4,
+          "end": 4.516
         },
         {
           "text": "hazards",
-          "start": 3.669,
-          "end": 4.122
+          "start": 4.574,
+          "end": 5.016
         },
         {
           "text": "and",
-          "start": 4.412,
-          "end": 4.574
+          "start": 5.201,
+          "end": 5.399
         },
         {
           "text": "tied",
-          "start": 4.632,
-          "end": 4.957
+          "start": 5.457,
+          "end": 5.793
         },
         {
           "text": "on",
-          "start": 5.016,
-          "end": 5.097
+          "start": 5.851,
+          "end": 5.979
         },
         {
           "text": "lines",
-          "start": 5.166,
-          "end": 5.631
+          "start": 6.06,
+          "end": 6.525
         }
       ],
-      "duration": 5.982041,
-      "audio_onset_s": 0.179,
-      "audio_sha256": "5226448af73bb765f36475648148a5cf3883536f95f27e61d9e0902b5f8ea6fc",
+      "duration": 6.687347,
+      "audio_onset_s": 0.954,
+      "audio_sha256": "100eaebc6337893721b4af57c3efcfe095881758e0978533b5608522b26eb6a5",
       "available_seconds": 8.170000000000002,
       "fits": true
     },
@@ -343,98 +343,98 @@
       "words": [
         {
           "text": "It's",
-          "start": 0.030562,
-          "end": 0.209
+          "start": 0.049458,
+          "end": 0.313
         },
         {
           "text": "too",
-          "start": 0.255,
-          "end": 0.43
+          "start": 0.383,
+          "end": 0.639
         },
         {
           "text": "heavy",
-          "start": 0.511,
-          "end": 0.743
+          "start": 0.766,
+          "end": 1.01
         },
         {
           "text": "to",
-          "start": 0.789,
-          "end": 0.848
-        },
-        {
-          "text": "lift",
-          "start": 0.94,
+          "start": 1.068,
           "end": 1.138
         },
         {
+          "text": "lift",
+          "start": 1.207,
+          "end": 1.44
+        },
+        {
           "text": "with",
-          "start": 1.173,
-          "end": 1.3
+          "start": 1.474,
+          "end": 1.614
         },
         {
           "text": "a",
-          "start": 1.335,
-          "end": 1.37
+          "start": 1.649,
+          "end": 1.672
         },
         {
           "text": "helicopter",
-          "start": 1.416,
-          "end": 2.09
+          "start": 1.73,
+          "end": 2.299
         },
         {
           "text": "So",
-          "start": 2.403,
-          "end": 2.566
+          "start": 2.519,
+          "end": 2.984
         },
         {
           "text": "the",
-          "start": 2.612,
-          "end": 2.682
+          "start": 3.065,
+          "end": 3.204
         },
         {
           "text": "ship",
-          "start": 2.74,
-          "end": 2.949
+          "start": 3.286,
+          "end": 3.541
         },
         {
           "text": "flooded",
-          "start": 3.019,
-          "end": 3.355
+          "start": 3.599,
+          "end": 3.924
         },
         {
           "text": "the",
-          "start": 3.379,
-          "end": 3.448
+          "start": 3.959,
+          "end": 4.029
         },
         {
           "text": "back",
-          "start": 3.495,
-          "end": 3.704
+          "start": 4.087,
+          "end": 4.284
         },
         {
           "text": "of",
-          "start": 3.75,
-          "end": 3.796
+          "start": 4.342,
+          "end": 4.389
         },
         {
           "text": "its",
-          "start": 3.843,
-          "end": 3.959
+          "start": 4.435,
+          "end": 4.551
         },
         {
           "text": "own",
-          "start": 4.005,
-          "end": 4.18
+          "start": 4.598,
+          "end": 4.748
         },
         {
           "text": "hull",
-          "start": 4.226,
-          "end": 4.493
+          "start": 4.807,
+          "end": 5.12
         }
       ],
-      "duration": 4.858776,
-      "audio_onset_s": 0.061,
-      "audio_sha256": "4d3161857881902235ff4429181cc76b37acfe5c44126c820d76ec735c147e34",
+      "duration": 5.433469,
+      "audio_onset_s": 0.079,
+      "audio_sha256": "fff10b1453883a23f21ca4473ad057327271b792ecf630a3f46598be85980d17",
       "available_seconds": 9.0,
       "fits": true
     },
@@ -445,75 +445,142 @@
       "words": [
         {
           "text": "and",
-          "start": 0.0,
-          "end": 0.151
+          "start": 0.027188,
+          "end": 0.139
         },
         {
           "text": "winched",
-          "start": 0.279,
-          "end": 0.673
+          "start": 0.197,
+          "end": 0.511
         },
         {
           "text": "the",
-          "start": 0.72,
-          "end": 0.813
+          "start": 0.546,
+          "end": 0.627
         },
         {
           "text": "capsule",
-          "start": 0.882,
-          "end": 1.37
+          "start": 0.673,
+          "end": 1.103
         },
         {
           "text": "inside",
-          "start": 1.416,
-          "end": 2.159
+          "start": 1.138,
+          "end": 1.66
         },
         {
           "text": "into",
-          "start": 2.426,
-          "end": 2.717
+          "start": 1.834,
+          "end": 2.183
         },
         {
           "text": "a",
-          "start": 2.798,
-          "end": 2.833
+          "start": 2.276,
+          "end": 2.31
         },
         {
           "text": "cradle",
-          "start": 2.891,
-          "end": 3.379
+          "start": 2.38,
+          "end": 2.891
         },
         {
           "text": "That",
-          "start": 3.889,
-          "end": 4.156
+          "start": 3.39,
+          "end": 3.622
         },
         {
           "text": "took",
-          "start": 4.203,
-          "end": 4.389
+          "start": 3.68,
+          "end": 3.878
         },
         {
           "text": "about",
-          "start": 4.447,
-          "end": 4.69
+          "start": 3.936,
+          "end": 4.191
         },
         {
           "text": "five",
-          "start": 4.76,
-          "end": 5.108
+          "start": 4.249,
+          "end": 4.563
         },
         {
           "text": "hours",
-          "start": 5.143,
-          "end": 5.561
+          "start": 4.598,
+          "end": 5.05
         }
       ],
-      "duration": 5.668571,
-      "audio_onset_s": 0.0,
-      "audio_sha256": "72576e81f6d8d26e5968a05c15c5ac2d4f0a11fb1bea5d87eaee8c50eb32fef2",
+      "duration": 5.381224,
+      "audio_onset_s": 0.057,
+      "audio_sha256": "509f9b63add38626ff2c5902e8bdaf52bba9348233562b1c1ad7fecbb03e723a",
       "available_seconds": 6.909999999999997,
       "fits": true
+    },
+    {
+      "text": "Everyone cheered. The hardest part was over. Or so everyone thought.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "Everyone",
+          "start": 0.0,
+          "end": 0.592
+        },
+        {
+          "text": "cheered",
+          "start": 0.639,
+          "end": 1.08
+        },
+        {
+          "text": "The",
+          "start": 2.067,
+          "end": 2.206
+        },
+        {
+          "text": "hardest",
+          "start": 2.276,
+          "end": 2.647
+        },
+        {
+          "text": "part",
+          "start": 2.694,
+          "end": 2.949
+        },
+        {
+          "text": "was",
+          "start": 3.007,
+          "end": 3.17
+        },
+        {
+          "text": "over",
+          "start": 3.251,
+          "end": 3.587
+        },
+        {
+          "text": "Or",
+          "start": 4.574,
+          "end": 5.004
+        },
+        {
+          "text": "so",
+          "start": 5.132,
+          "end": 5.422
+        },
+        {
+          "text": "everyone",
+          "start": 5.55,
+          "end": 6.002
+        },
+        {
+          "text": "thought",
+          "start": 6.037,
+          "end": 6.467
+        }
+      ],
+      "duration": 6.765714,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "79945c3b695d1c36173621645b9af083212df83134fa807dfdbc8ee999528304",
+      "available_seconds": 6.090000000000003,
+      "fits": false
     }
   ]
 }

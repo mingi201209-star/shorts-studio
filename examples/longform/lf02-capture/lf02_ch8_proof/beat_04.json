@@ -1,102 +1,32 @@
 {
- "text": "Orion flew a shorter path down, so the shield never got that pause for gas to build up.",
+ "text": "This time, no skip.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "Orion",
-   "start": 0.460729,
-   "end": 0.824
+   "text": "This",
+   "start": 0.067271,
+   "end": 0.232
   },
   {
-   "text": "flew",
-   "start": 0.894,
-   "end": 1.115
+   "text": "time",
+   "start": 0.302,
+   "end": 0.569
   },
   {
-   "text": "a",
-   "start": 1.161,
-   "end": 1.196
+   "text": "no",
+   "start": 0.627,
+   "end": 0.743
   },
   {
-   "text": "shorter",
-   "start": 1.254,
-   "end": 1.544
-  },
-  {
-   "text": "path",
-   "start": 1.602,
-   "end": 1.869
-  },
-  {
-   "text": "down",
-   "start": 1.927,
-   "end": 2.276
-  },
-  {
-   "text": "so",
-   "start": 2.694,
-   "end": 2.844
-  },
-  {
-   "text": "the",
-   "start": 2.902,
-   "end": 2.984
-  },
-  {
-   "text": "shield",
-   "start": 3.03,
-   "end": 3.32
-  },
-  {
-   "text": "never",
-   "start": 3.379,
-   "end": 3.587
-  },
-  {
-   "text": "got",
-   "start": 3.646,
-   "end": 3.785
-  },
-  {
-   "text": "that",
-   "start": 3.831,
-   "end": 3.971
-  },
-  {
-   "text": "pause",
-   "start": 4.029,
-   "end": 4.319
-  },
-  {
-   "text": "for",
-   "start": 4.354,
-   "end": 4.458
-  },
-  {
-   "text": "gas",
-   "start": 4.516,
-   "end": 4.772
-  },
-  {
-   "text": "to",
-   "start": 4.83,
-   "end": 4.899
-  },
-  {
-   "text": "build",
-   "start": 4.957,
-   "end": 5.178
-  },
-  {
-   "text": "up",
-   "start": 5.248,
-   "end": 5.387
+   "text": "skip",
+   "start": 0.801,
+   "end": 1.149
   }
  ],
- "duration": 5.694694,
- "audio_onset_s": 0.491,
- "audio_sha256": "7d5c2a96f21d2c36b2ad9841879ce86c09cbec1eb8a8e9cd336ae5452602b488",
- "available_seconds": 8.999999999999998,
+ "duration": 1.48898,
+ "audio_onset_s": 0.097,
+ "audio_sha256": "78e1667803599c7f71e8040c3e1865a08db50fb97de9a59096ea60025dfb5349",
+ "available_seconds": 3.1700000000000017,
  "fits": true
 }

@@ -1,82 +1,72 @@
 {
- "text": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
+ "text": "And with a shield that can breathe, the skip can come back.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "Built",
-   "start": 0.581021,
-   "end": 0.813
+   "text": "And",
+   "start": 0.052458,
+   "end": 0.163
   },
   {
-   "text": "to",
-   "start": 0.836,
-   "end": 0.894
+   "text": "with",
+   "start": 0.209,
+   "end": 0.348
   },
   {
-   "text": "get",
-   "start": 0.94,
-   "end": 1.068
+   "text": "a",
+   "start": 0.395,
+   "end": 0.43
   },
   {
-   "text": "hit",
-   "start": 1.103,
-   "end": 1.37
+   "text": "shield",
+   "start": 0.511,
+   "end": 0.836
   },
   {
-   "text": "By",
-   "start": 1.869,
-   "end": 2.032
+   "text": "that",
+   "start": 0.882,
+   "end": 1.01
+  },
+  {
+   "text": "can",
+   "start": 1.057,
+   "end": 1.196
+  },
+  {
+   "text": "breathe",
+   "start": 1.254,
+   "end": 1.741
   },
   {
    "text": "the",
-   "start": 2.09,
-   "end": 2.171
+   "start": 1.974,
+   "end": 2.113
   },
   {
-   "text": "air",
-   "start": 2.229,
-   "end": 2.357
+   "text": "skip",
+   "start": 2.183,
+   "end": 2.473
   },
   {
-   "text": "itself",
-   "start": 2.403,
-   "end": 2.902
+   "text": "can",
+   "start": 2.531,
+   "end": 2.659
   },
   {
-   "text": "at",
-   "start": 3.46,
-   "end": 3.634
+   "text": "come",
+   "start": 2.717,
+   "end": 2.914
   },
   {
-   "text": "twenty-five",
-   "start": 3.68,
-   "end": 4.296
-  },
-  {
-   "text": "thousand",
-   "start": 4.331,
-   "end": 4.702
-  },
-  {
-   "text": "miles",
-   "start": 4.748,
-   "end": 5.074
-  },
-  {
-   "text": "an",
-   "start": 5.12,
-   "end": 5.19
-  },
-  {
-   "text": "hour",
-   "start": 5.236,
-   "end": 5.584
+   "text": "back",
+   "start": 2.949,
+   "end": 3.262
   }
  ],
- "duration": 6.347755,
- "audio_onset_s": 0.611,
- "audio_sha256": "656b1193b9fab02e4a0706730177c417aad50b4831fae0245e9cc5d6a88ca261",
- "available_seconds": 7.340000000000003,
+ "duration": 3.604898,
+ "audio_onset_s": 0.082,
+ "audio_sha256": "2700090976fd16aff0f1520483e9a39c8595346a522a3e07603b13a69999bed4",
+ "available_seconds": 6.5,
  "fits": true
 }

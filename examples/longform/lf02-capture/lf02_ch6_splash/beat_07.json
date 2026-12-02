@@ -5,73 +5,73 @@
  "words": [
   {
    "text": "and",
-   "start": 0.0,
-   "end": 0.151
+   "start": 0.027188,
+   "end": 0.139
   },
   {
    "text": "winched",
-   "start": 0.279,
-   "end": 0.673
+   "start": 0.197,
+   "end": 0.511
   },
   {
    "text": "the",
-   "start": 0.72,
-   "end": 0.813
+   "start": 0.546,
+   "end": 0.627
   },
   {
    "text": "capsule",
-   "start": 0.882,
-   "end": 1.37
+   "start": 0.673,
+   "end": 1.103
   },
   {
    "text": "inside",
-   "start": 1.416,
-   "end": 2.159
+   "start": 1.138,
+   "end": 1.66
   },
   {
    "text": "into",
-   "start": 2.426,
-   "end": 2.717
+   "start": 1.834,
+   "end": 2.183
   },
   {
    "text": "a",
-   "start": 2.798,
-   "end": 2.833
+   "start": 2.276,
+   "end": 2.31
   },
   {
    "text": "cradle",
-   "start": 2.891,
-   "end": 3.379
+   "start": 2.38,
+   "end": 2.891
   },
   {
    "text": "That",
-   "start": 3.889,
-   "end": 4.156
+   "start": 3.39,
+   "end": 3.622
   },
   {
    "text": "took",
-   "start": 4.203,
-   "end": 4.389
+   "start": 3.68,
+   "end": 3.878
   },
   {
    "text": "about",
-   "start": 4.447,
-   "end": 4.69
+   "start": 3.936,
+   "end": 4.191
   },
   {
    "text": "five",
-   "start": 4.76,
-   "end": 5.108
+   "start": 4.249,
+   "end": 4.563
   },
   {
    "text": "hours",
-   "start": 5.143,
-   "end": 5.561
+   "start": 4.598,
+   "end": 5.05
   }
  ],
- "duration": 5.668571,
- "audio_onset_s": 0.0,
- "audio_sha256": "72576e81f6d8d26e5968a05c15c5ac2d4f0a11fb1bea5d87eaee8c50eb32fef2",
+ "duration": 5.381224,
+ "audio_onset_s": 0.057,
+ "audio_sha256": "509f9b63add38626ff2c5902e8bdaf52bba9348233562b1c1ad7fecbb03e723a",
  "available_seconds": 6.909999999999997,
  "fits": true
 }

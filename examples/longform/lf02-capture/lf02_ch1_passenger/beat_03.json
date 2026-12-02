@@ -1,67 +1,107 @@
 {
- "text": "Twenty-five and a half days, and more than a million miles.",
+ "text": "On the way, it took this picture of itself: one of its solar wings, the Earth, and the Moon.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "Twenty-five",
-   "start": 0.041042,
-   "end": 0.604
+   "text": "On",
+   "start": 0.0,
+   "end": 0.151
   },
   {
-   "text": "and",
-   "start": 0.627,
+   "text": "the",
+   "start": 0.197,
+   "end": 0.267
+  },
+  {
+   "text": "way",
+   "start": 0.325,
    "end": 0.697
   },
   {
-   "text": "a",
-   "start": 0.731,
-   "end": 0.755
+   "text": "it",
+   "start": 0.987,
+   "end": 1.161
   },
   {
-   "text": "half",
-   "start": 0.824,
-   "end": 1.01
+   "text": "took",
+   "start": 1.207,
+   "end": 1.405
   },
   {
-   "text": "days",
-   "start": 1.068,
-   "end": 1.44
+   "text": "this",
+   "start": 1.451,
+   "end": 1.614
   },
   {
-   "text": "and",
-   "start": 1.625,
-   "end": 1.788
-  },
-  {
-   "text": "more",
-   "start": 1.858,
+   "text": "picture",
+   "start": 1.683,
    "end": 2.009
   },
   {
-   "text": "than",
+   "text": "of",
    "start": 2.043,
-   "end": 2.159
+   "end": 2.101
   },
   {
-   "text": "a",
-   "start": 2.206,
-   "end": 2.229
+   "text": "itself",
+   "start": 2.159,
+   "end": 2.612
   },
   {
-   "text": "million",
-   "start": 2.357,
-   "end": 2.763
+   "text": "one",
+   "start": 3.135,
+   "end": 3.46
   },
   {
-   "text": "miles",
-   "start": 2.833,
-   "end": 3.32
+   "text": "of",
+   "start": 3.506,
+   "end": 3.576
+  },
+  {
+   "text": "its",
+   "start": 3.634,
+   "end": 3.773
+  },
+  {
+   "text": "solar",
+   "start": 3.843,
+   "end": 4.331
+  },
+  {
+   "text": "wings",
+   "start": 4.4,
+   "end": 4.934
+  },
+  {
+   "text": "the",
+   "start": 5.248,
+   "end": 5.399
+  },
+  {
+   "text": "Earth",
+   "start": 5.526,
+   "end": 5.828
+  },
+  {
+   "text": "and",
+   "start": 6.246,
+   "end": 6.803
+  },
+  {
+   "text": "the",
+   "start": 6.896,
+   "end": 7.012
+  },
+  {
+   "text": "Moon",
+   "start": 7.082,
+   "end": 7.605
   }
  ],
- "duration": 3.709388,
- "audio_onset_s": 0.071,
- "audio_sha256": "ad6827a0e1577e2e4ad7b25a6bb6de595da193e9f123141cab1c931a244bc2c5",
- "available_seconds": 6.090000000000002,
+ "duration": 7.967347,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "aa2da58bec2293853afd8788c74184bb56532a4cf19b9f7f1c8f5d4439db14f1",
+ "available_seconds": 9.42,
  "fits": true
 }

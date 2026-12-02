@@ -1,72 +1,67 @@
 {
- "text": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
+ "text": "Twenty-five and a half days, and more than a million miles.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "At",
-   "start": 0.032229,
-   "end": 0.151
+   "text": "Twenty-five",
+   "start": 0.038062,
+   "end": 0.534
   },
   {
-   "text": "its",
-   "start": 0.197,
-   "end": 0.337
+   "text": "and",
+   "start": 0.557,
+   "end": 0.627
   },
   {
-   "text": "farthest",
-   "start": 0.395,
-   "end": 0.998
+   "text": "a",
+   "start": 0.662,
+   "end": 0.685
   },
   {
-   "text": "it",
-   "start": 1.347,
-   "end": 1.463
+   "text": "half",
+   "start": 0.743,
+   "end": 0.894
   },
   {
-   "text": "was",
-   "start": 1.509,
-   "end": 1.649
+   "text": "days",
+   "start": 0.952,
+   "end": 1.289
   },
   {
-   "text": "two",
-   "start": 1.73,
-   "end": 1.985
+   "text": "and",
+   "start": 1.637,
+   "end": 1.8
   },
   {
-   "text": "hundred",
-   "start": 2.113,
-   "end": 2.508
+   "text": "more",
+   "start": 1.846,
+   "end": 1.997
   },
   {
-   "text": "sixty-eight",
-   "start": 2.601,
-   "end": 3.379
+   "text": "than",
+   "start": 2.032,
+   "end": 2.171
   },
   {
-   "text": "thousand",
-   "start": 3.437,
-   "end": 3.994
+   "text": "a",
+   "start": 2.229,
+   "end": 2.252
+  },
+  {
+   "text": "million",
+   "start": 2.38,
+   "end": 2.81
   },
   {
    "text": "miles",
-   "start": 4.063,
-   "end": 4.423
-  },
-  {
-   "text": "from",
-   "start": 4.481,
-   "end": 4.632
-  },
-  {
-   "text": "home",
-   "start": 4.702,
-   "end": 5.155
+   "start": 2.868,
+   "end": 3.367
   }
  ],
- "duration": 5.459592,
- "audio_onset_s": 0.062,
- "audio_sha256": "2b691d7e540016d30759287a21ccd13536ffbdc8bb94ba5a19b1a2af599f607b",
- "available_seconds": 6.5,
+ "duration": 3.474286,
+ "audio_onset_s": 0.068,
+ "audio_sha256": "8c5bd83fba7d69d1a150254ced619a190e25d9e463e141ce866f05456e62b683",
+ "available_seconds": 6.079999999999998,
  "fits": true
 }

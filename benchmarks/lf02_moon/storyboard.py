@@ -17,6 +17,8 @@ def mids(set_name: str | None = None) -> list[tuple[int, dict]]:
     for s in tl.segments():
         if set_name and s["set"] != set_name:
             continue
+        if not set_name and s["set"] == "nasa":
+            continue
         out.append((int(round((s["t0"] + 0.55 * (s["t1"] - s["t0"])) * tl.FPS)), s))
     return out
 

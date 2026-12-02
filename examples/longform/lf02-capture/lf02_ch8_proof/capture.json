@@ -8,33 +8,33 @@
       "words": [
         {
           "text": "April",
-          "start": 0.018563,
-          "end": 0.279
+          "start": 0.0,
+          "end": 0.418
         },
         {
           "text": "twenty",
-          "start": 0.313,
-          "end": 0.511
+          "start": 0.488,
+          "end": 0.755
         },
         {
           "text": "twenty-six",
-          "start": 0.546,
-          "end": 1.091
+          "start": 0.801,
+          "end": 1.393
         },
         {
           "text": "Artemis",
-          "start": 1.637,
-          "end": 2.043
+          "start": 2.043,
+          "end": 2.45
         },
         {
           "text": "Two",
-          "start": 2.101,
-          "end": 2.322
+          "start": 2.496,
+          "end": 2.74
         }
       ],
-      "duration": 2.690612,
-      "audio_onset_s": 0.049,
-      "audio_sha256": "3d710cef336e1d7d7eaae81dc42614472570dfa8dc83eac60cb0001be9c3bfbb",
+      "duration": 3.108571,
+      "audio_onset_s": 0.008,
+      "audio_sha256": "34016f1b702555b7738cddde8a6f056dddc0dd99d4f2ad72aa15926f9a517944",
       "available_seconds": 3.58,
       "fits": true
     },
@@ -45,79 +45,191 @@
       "words": [
         {
           "text": "Four",
-          "start": 1.452583,
-          "end": 1.73
+          "start": 0.250479,
+          "end": 0.534
         },
         {
           "text": "astronauts",
-          "start": 1.811,
-          "end": 2.554
+          "start": 0.627,
+          "end": 1.3
         },
         {
           "text": "coming",
-          "start": 3.007,
-          "end": 3.286
+          "start": 1.533,
+          "end": 1.811
         },
         {
           "text": "home",
-          "start": 3.344,
-          "end": 3.529
+          "start": 1.858,
+          "end": 2.032
         },
         {
           "text": "from",
-          "start": 3.564,
-          "end": 3.704
+          "start": 2.067,
+          "end": 2.194
         },
         {
           "text": "around",
-          "start": 3.75,
-          "end": 4.04
+          "start": 2.241,
+          "end": 2.508
         },
         {
           "text": "the",
-          "start": 4.075,
-          "end": 4.145
+          "start": 2.543,
+          "end": 2.612
         },
         {
           "text": "Moon",
-          "start": 4.18,
-          "end": 4.505
+          "start": 2.659,
+          "end": 2.972
         },
         {
           "text": "behind",
-          "start": 4.772,
-          "end": 5.108
+          "start": 3.286,
+          "end": 3.657
         },
         {
           "text": "the",
-          "start": 5.155,
-          "end": 5.224
+          "start": 3.715,
+          "end": 3.785
         },
         {
           "text": "same",
-          "start": 5.283,
-          "end": 5.584
+          "start": 3.831,
+          "end": 4.133
         },
         {
           "text": "kind",
-          "start": 5.642,
-          "end": 5.886
+          "start": 4.191,
+          "end": 4.389
         },
         {
           "text": "of",
-          "start": 5.933,
-          "end": 5.991
+          "start": 4.435,
+          "end": 4.481
         },
         {
           "text": "shield",
-          "start": 6.037,
-          "end": 6.525
+          "start": 4.516,
+          "end": 4.934
         }
       ],
-      "duration": 6.635102,
-      "audio_onset_s": 1.483,
-      "audio_sha256": "e075b7a8ca2b48e3602a0b60df2506c906878f05f665d3634b02cbfa795620ec",
+      "duration": 5.198367,
+      "audio_onset_s": 0.28,
+      "audio_sha256": "216df69a06379a30ac8bd8529f9a239fe91eb872c235f46af5f6d1fc6391b02b",
       "available_seconds": 7.34,
+      "fits": true
+    },
+    {
+      "text": "A NASA jet was waiting along its path with a special camera, to film the shield's heat from the outside.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.187938,
+          "end": 0.255
+        },
+        {
+          "text": "NASA",
+          "start": 0.383,
+          "end": 0.708
+        },
+        {
+          "text": "jet",
+          "start": 0.778,
+          "end": 1.022
+        },
+        {
+          "text": "was",
+          "start": 1.068,
+          "end": 1.196
+        },
+        {
+          "text": "waiting",
+          "start": 1.254,
+          "end": 1.567
+        },
+        {
+          "text": "along",
+          "start": 1.614,
+          "end": 1.823
+        },
+        {
+          "text": "its",
+          "start": 1.869,
+          "end": 1.974
+        },
+        {
+          "text": "path",
+          "start": 2.02,
+          "end": 2.368
+        },
+        {
+          "text": "with",
+          "start": 2.415,
+          "end": 2.543
+        },
+        {
+          "text": "a",
+          "start": 2.589,
+          "end": 2.624
+        },
+        {
+          "text": "special",
+          "start": 2.682,
+          "end": 3.135
+        },
+        {
+          "text": "camera",
+          "start": 3.204,
+          "end": 3.692
+        },
+        {
+          "text": "to",
+          "start": 3.947,
+          "end": 4.04
+        },
+        {
+          "text": "film",
+          "start": 4.098,
+          "end": 4.331
+        },
+        {
+          "text": "the",
+          "start": 4.365,
+          "end": 4.435
+        },
+        {
+          "text": "shield's",
+          "start": 4.458,
+          "end": 4.772
+        },
+        {
+          "text": "heat",
+          "start": 4.807,
+          "end": 4.969
+        },
+        {
+          "text": "from",
+          "start": 5.016,
+          "end": 5.143
+        },
+        {
+          "text": "the",
+          "start": 5.178,
+          "end": 5.248
+        },
+        {
+          "text": "outside",
+          "start": 5.306,
+          "end": 5.921
+        }
+      ],
+      "duration": 6.217143,
+      "audio_onset_s": 0.218,
+      "audio_sha256": "9e262a0c5d36b0643e6151b280a0d240cacf79aa34dc642d94f3fac398a8fd38",
+      "available_seconds": 9.83,
       "fits": true
     },
     {
@@ -127,29 +239,29 @@
       "words": [
         {
           "text": "This",
-          "start": 0.040792,
-          "end": 0.209
+          "start": 0.067271,
+          "end": 0.232
         },
         {
           "text": "time",
-          "start": 0.255,
-          "end": 0.499
+          "start": 0.302,
+          "end": 0.569
         },
         {
           "text": "no",
-          "start": 0.546,
-          "end": 0.65
+          "start": 0.627,
+          "end": 0.743
         },
         {
           "text": "skip",
-          "start": 0.697,
-          "end": 0.975
+          "start": 0.801,
+          "end": 1.149
         }
       ],
-      "duration": 1.332245,
-      "audio_onset_s": 0.071,
-      "audio_sha256": "bb4db12bcd0597d254f882e48d3d9a3e9860d13f932b256f9591ce621eea0a99",
-      "available_seconds": 3.16,
+      "duration": 1.48898,
+      "audio_onset_s": 0.097,
+      "audio_sha256": "78e1667803599c7f71e8040c3e1865a08db50fb97de9a59096ea60025dfb5349",
+      "available_seconds": 3.1700000000000017,
       "fits": true
     },
     {
@@ -159,99 +271,99 @@
       "words": [
         {
           "text": "Orion",
-          "start": 0.460729,
-          "end": 0.824
+          "start": 1.376646,
+          "end": 1.846
         },
         {
           "text": "flew",
-          "start": 0.894,
-          "end": 1.115
+          "start": 1.892,
+          "end": 2.09
         },
         {
           "text": "a",
-          "start": 1.161,
-          "end": 1.196
+          "start": 2.136,
+          "end": 2.159
         },
         {
           "text": "shorter",
-          "start": 1.254,
-          "end": 1.544
+          "start": 2.218,
+          "end": 2.519
         },
         {
           "text": "path",
-          "start": 1.602,
-          "end": 1.869
+          "start": 2.577,
+          "end": 2.81
         },
         {
           "text": "down",
-          "start": 1.927,
-          "end": 2.276
+          "start": 2.856,
+          "end": 3.204
         },
         {
           "text": "so",
-          "start": 2.694,
-          "end": 2.844
+          "start": 3.46,
+          "end": 3.657
         },
         {
           "text": "the",
-          "start": 2.902,
-          "end": 2.984
-        },
-        {
-          "text": "shield",
-          "start": 3.03,
-          "end": 3.32
-        },
-        {
-          "text": "never",
-          "start": 3.379,
-          "end": 3.587
-        },
-        {
-          "text": "got",
-          "start": 3.646,
+          "start": 3.715,
           "end": 3.785
         },
         {
-          "text": "that",
+          "text": "shield",
           "start": 3.831,
-          "end": 3.971
+          "end": 4.098
+        },
+        {
+          "text": "never",
+          "start": 4.145,
+          "end": 4.331
+        },
+        {
+          "text": "got",
+          "start": 4.389,
+          "end": 4.54
+        },
+        {
+          "text": "that",
+          "start": 4.574,
+          "end": 4.69
         },
         {
           "text": "pause",
-          "start": 4.029,
-          "end": 4.319
+          "start": 4.737,
+          "end": 4.992
         },
         {
           "text": "for",
-          "start": 4.354,
-          "end": 4.458
+          "start": 5.027,
+          "end": 5.132
         },
         {
           "text": "gas",
-          "start": 4.516,
-          "end": 4.772
+          "start": 5.201,
+          "end": 5.48
         },
         {
           "text": "to",
-          "start": 4.83,
-          "end": 4.899
+          "start": 5.538,
+          "end": 5.608
         },
         {
           "text": "build",
-          "start": 4.957,
-          "end": 5.178
+          "start": 5.666,
+          "end": 5.863
         },
         {
           "text": "up",
-          "start": 5.248,
-          "end": 5.387
+          "start": 5.944,
+          "end": 6.13
         }
       ],
-      "duration": 5.694694,
-      "audio_onset_s": 0.491,
-      "audio_sha256": "7d5c2a96f21d2c36b2ad9841879ce86c09cbec1eb8a8e9cd336ae5452602b488",
-      "available_seconds": 8.999999999999998,
+      "duration": 6.29551,
+      "audio_onset_s": 1.407,
+      "audio_sha256": "256b384f24443bea74b696c4d35db4bd1e97b83e1691f25b491e5030c4d2689c",
+      "available_seconds": 9.0,
       "fits": true
     },
     {
@@ -261,79 +373,79 @@
       "words": [
         {
           "text": "When",
-          "start": 0.05325,
+          "start": 0.051083,
           "end": 0.197
         },
         {
           "text": "they",
-          "start": 0.244,
+          "start": 0.232,
           "end": 0.36
         },
         {
           "text": "lifted",
           "start": 0.43,
-          "end": 0.731
+          "end": 0.766
         },
         {
           "text": "it",
-          "start": 0.778,
-          "end": 0.848
+          "start": 0.824,
+          "end": 0.894
         },
         {
           "text": "out",
-          "start": 0.906,
-          "end": 1.173
+          "start": 0.952,
+          "end": 1.184
         },
         {
           "text": "nine",
-          "start": 2.032,
-          "end": 2.659
+          "start": 1.544,
+          "end": 1.939
         },
         {
           "text": "small",
-          "start": 2.752,
-          "end": 3.32
+          "start": 1.985,
+          "end": 2.299
         },
         {
           "text": "spots",
-          "start": 3.413,
-          "end": 4.029
+          "start": 2.357,
+          "end": 2.937
         },
         {
           "text": "instead",
-          "start": 4.505,
-          "end": 4.923
+          "start": 3.413,
+          "end": 3.831
         },
         {
           "text": "of",
-          "start": 4.957,
-          "end": 5.016
+          "start": 3.866,
+          "end": 3.936
         },
         {
           "text": "a",
-          "start": 5.074,
-          "end": 5.108
+          "start": 3.994,
+          "end": 4.017
         },
         {
           "text": "hundred",
-          "start": 5.201,
-          "end": 5.55
+          "start": 4.087,
+          "end": 4.389
         },
         {
           "text": "and",
-          "start": 5.584,
-          "end": 5.677
+          "start": 4.423,
+          "end": 4.493
         },
         {
           "text": "three",
-          "start": 5.735,
-          "end": 6.188
+          "start": 4.54,
+          "end": 4.911
         }
       ],
-      "duration": 6.452245,
-      "audio_onset_s": 0.083,
-      "audio_sha256": "07a9ac0acbac460c7a1dce182a4248647f5e28283701e2fe247f63b328d3810b",
-      "available_seconds": 7.340000000000003,
+      "duration": 5.198367,
+      "audio_onset_s": 0.081,
+      "audio_sha256": "db905f5bea21f00ba35965c7e2c03407ae259d7166efc5d7fa5ac6c340258b61",
+      "available_seconds": 7.329999999999998,
       "fits": true
     },
     {
@@ -343,63 +455,63 @@
       "words": [
         {
           "text": "About",
-          "start": 0.093792,
-          "end": 0.302
+          "start": 0.144646,
+          "end": 0.372
         },
         {
           "text": "ten",
-          "start": 0.36,
-          "end": 0.592
+          "start": 0.418,
+          "end": 0.65
         },
         {
           "text": "times",
-          "start": 0.65,
-          "end": 0.906
+          "start": 0.72,
+          "end": 1.045
         },
         {
           "text": "less",
-          "start": 0.952,
-          "end": 1.126
+          "start": 1.091,
+          "end": 1.277
         },
         {
           "text": "damage",
-          "start": 1.173,
-          "end": 1.625
+          "start": 1.324,
+          "end": 1.765
         },
         {
           "text": "And",
-          "start": 1.776,
-          "end": 1.916
+          "start": 1.985,
+          "end": 2.171
         },
         {
           "text": "all",
-          "start": 1.962,
-          "end": 2.125
+          "start": 2.241,
+          "end": 2.508
         },
         {
           "text": "four",
-          "start": 2.194,
-          "end": 2.426
+          "start": 2.589,
+          "end": 2.844
         },
         {
           "text": "came",
-          "start": 2.485,
-          "end": 2.682
+          "start": 2.914,
+          "end": 3.111
         },
         {
           "text": "home",
-          "start": 2.717,
-          "end": 2.891
+          "start": 3.146,
+          "end": 3.32
         },
         {
           "text": "safe",
-          "start": 2.937,
-          "end": 3.309
+          "start": 3.355,
+          "end": 3.727
         }
       ],
-      "duration": 3.604898,
-      "audio_onset_s": 0.124,
-      "audio_sha256": "8656dea6577151542e4241b67b337f5ec1ae5c9702fd6248450862112dfa4dde",
+      "duration": 3.996735,
+      "audio_onset_s": 0.175,
+      "audio_sha256": "a3a7246004410e4799d0e8f1dfa64ccb903f554ab03e018dcacbf640ab50c778",
       "available_seconds": 6.079999999999998,
       "fits": true
     },
@@ -410,109 +522,109 @@
       "words": [
         {
           "text": "And",
-          "start": 0.048167,
-          "end": 0.128
+          "start": 0.762021,
+          "end": 0.882
         },
         {
           "text": "for",
-          "start": 0.174,
-          "end": 0.337
+          "start": 0.929,
+          "end": 1.045
         },
         {
           "text": "Artemis",
-          "start": 0.406,
-          "end": 0.778
+          "start": 1.103,
+          "end": 1.474
         },
         {
           "text": "Three",
-          "start": 0.824,
-          "end": 1.358
-        },
-        {
-          "text": "the",
-          "start": 1.498,
-          "end": 1.602
-        },
-        {
-          "text": "shield",
-          "start": 1.649,
+          "start": 1.521,
           "end": 1.916
         },
         {
-          "text": "itself",
+          "text": "the",
           "start": 1.974,
-          "end": 2.334
+          "end": 2.055
+        },
+        {
+          "text": "shield",
+          "start": 2.113,
+          "end": 2.392
+        },
+        {
+          "text": "itself",
+          "start": 2.45,
+          "end": 2.798
         },
         {
           "text": "is",
-          "start": 2.392,
-          "end": 2.473
+          "start": 2.856,
+          "end": 2.949
         },
         {
           "text": "changing",
-          "start": 2.531,
-          "end": 3.042
+          "start": 3.03,
+          "end": 3.529
         },
         {
           "text": "Avcoat",
-          "start": 3.704,
-          "end": 4.319
+          "start": 3.796,
+          "end": 4.307
         },
         {
           "text": "made",
-          "start": 4.389,
-          "end": 4.609
+          "start": 4.365,
+          "end": 4.551
         },
         {
           "text": "to",
-          "start": 4.644,
-          "end": 4.702
+          "start": 4.574,
+          "end": 4.644
         },
         {
           "text": "breathe",
-          "start": 4.772,
-          "end": 5.341
+          "start": 4.702,
+          "end": 5.039
         },
         {
           "text": "so",
-          "start": 5.654,
-          "end": 5.875
+          "start": 5.085,
+          "end": 5.201
         },
         {
           "text": "the",
-          "start": 5.933,
-          "end": 6.002
+          "start": 5.259,
+          "end": 5.329
         },
         {
           "text": "gas",
-          "start": 6.072,
-          "end": 6.374
+          "start": 5.387,
+          "end": 5.666
         },
         {
           "text": "can",
-          "start": 6.42,
-          "end": 6.536
+          "start": 5.724,
+          "end": 5.84
         },
         {
           "text": "always",
-          "start": 6.583,
-          "end": 6.827
+          "start": 5.898,
+          "end": 6.142
         },
         {
           "text": "get",
-          "start": 6.861,
-          "end": 6.989
+          "start": 6.188,
+          "end": 6.327
         },
         {
           "text": "out",
-          "start": 7.047,
-          "end": 7.326
+          "start": 6.385,
+          "end": 6.583
         }
       ],
-      "duration": 7.47102,
-      "audio_onset_s": 0.078,
-      "audio_sha256": "e9a971792b953c971aef0ce507f7e41490029d99a08db6ce8445c8235ce1acda",
-      "available_seconds": 9.829999999999998,
+      "duration": 6.687347,
+      "audio_onset_s": 0.792,
+      "audio_sha256": "d0186dcabe9b79f3cb8c776514f16bb1a541612e8a7f2c737781a948a14a3229",
+      "available_seconds": 9.840000000000003,
       "fits": true
     },
     {
@@ -522,68 +634,68 @@
       "words": [
         {
           "text": "And",
-          "start": 0.040292,
-          "end": 0.128
+          "start": 0.052458,
+          "end": 0.163
         },
         {
           "text": "with",
-          "start": 0.163,
-          "end": 0.29
-        },
-        {
-          "text": "a",
-          "start": 0.325,
+          "start": 0.209,
           "end": 0.348
         },
         {
+          "text": "a",
+          "start": 0.395,
+          "end": 0.43
+        },
+        {
           "text": "shield",
-          "start": 0.406,
-          "end": 0.685
+          "start": 0.511,
+          "end": 0.836
         },
         {
           "text": "that",
-          "start": 0.72,
-          "end": 0.824
+          "start": 0.882,
+          "end": 1.01
         },
         {
           "text": "can",
-          "start": 0.859,
-          "end": 0.975
+          "start": 1.057,
+          "end": 1.196
         },
         {
           "text": "breathe",
-          "start": 1.022,
-          "end": 1.347
+          "start": 1.254,
+          "end": 1.741
         },
         {
           "text": "the",
-          "start": 1.393,
-          "end": 1.498
+          "start": 1.974,
+          "end": 2.113
         },
         {
           "text": "skip",
-          "start": 1.556,
-          "end": 1.858
+          "start": 2.183,
+          "end": 2.473
         },
         {
           "text": "can",
-          "start": 1.916,
-          "end": 2.032
+          "start": 2.531,
+          "end": 2.659
         },
         {
           "text": "come",
-          "start": 2.09,
-          "end": 2.276
+          "start": 2.717,
+          "end": 2.914
         },
         {
           "text": "back",
-          "start": 2.31,
-          "end": 2.624
+          "start": 2.949,
+          "end": 3.262
         }
       ],
-      "duration": 3.004082,
-      "audio_onset_s": 0.07,
-      "audio_sha256": "c4daa99222e724606b225bc4656834ab5a22d9eb1bc30721195fad9742854243",
+      "duration": 3.604898,
+      "audio_onset_s": 0.082,
+      "audio_sha256": "2700090976fd16aff0f1520483e9a39c8595346a522a3e07603b13a69999bed4",
       "available_seconds": 6.5,
       "fits": true
     },
@@ -594,79 +706,79 @@
       "words": [
         {
           "text": "Built",
-          "start": 0.581021,
-          "end": 0.813
+          "start": 0.460542,
+          "end": 0.697
         },
         {
           "text": "to",
-          "start": 0.836,
-          "end": 0.894
+          "start": 0.743,
+          "end": 0.813
         },
         {
           "text": "get",
-          "start": 0.94,
-          "end": 1.068
+          "start": 0.882,
+          "end": 1.045
         },
         {
           "text": "hit",
-          "start": 1.103,
-          "end": 1.37
+          "start": 1.091,
+          "end": 1.393
         },
         {
           "text": "By",
-          "start": 1.869,
-          "end": 2.032
+          "start": 2.902,
+          "end": 3.088
         },
         {
           "text": "the",
-          "start": 2.09,
-          "end": 2.171
+          "start": 3.146,
+          "end": 3.239
         },
         {
           "text": "air",
-          "start": 2.229,
-          "end": 2.357
+          "start": 3.286,
+          "end": 3.437
         },
         {
           "text": "itself",
-          "start": 2.403,
-          "end": 2.902
+          "start": 3.495,
+          "end": 3.924
         },
         {
           "text": "at",
-          "start": 3.46,
-          "end": 3.634
+          "start": 4.296,
+          "end": 4.481
         },
         {
           "text": "twenty-five",
-          "start": 3.68,
-          "end": 4.296
+          "start": 4.528,
+          "end": 5.259
         },
         {
           "text": "thousand",
-          "start": 4.331,
-          "end": 4.702
+          "start": 5.306,
+          "end": 5.677
         },
         {
           "text": "miles",
-          "start": 4.748,
-          "end": 5.074
+          "start": 5.724,
+          "end": 6.049
         },
         {
           "text": "an",
-          "start": 5.12,
-          "end": 5.19
+          "start": 6.095,
+          "end": 6.165
         },
         {
           "text": "hour",
-          "start": 5.236,
-          "end": 5.584
+          "start": 6.211,
+          "end": 6.513
         }
       ],
-      "duration": 6.347755,
-      "audio_onset_s": 0.611,
-      "audio_sha256": "656b1193b9fab02e4a0706730177c417aad50b4831fae0245e9cc5d6a88ca261",
-      "available_seconds": 7.340000000000003,
+      "duration": 6.817959,
+      "audio_onset_s": 0.491,
+      "audio_sha256": "c7dfe23aa3855bce4b75b63dddab7af1197370e4772cabb77f8f611ea158f727",
+      "available_seconds": 7.329999999999998,
       "fits": true
     },
     {
@@ -676,53 +788,53 @@
       "words": [
         {
           "text": "And",
-          "start": 0.0,
-          "end": 0.267
+          "start": 0.479917,
+          "end": 0.615
         },
         {
           "text": "for",
-          "start": 0.325,
-          "end": 0.441
+          "start": 0.673,
+          "end": 0.778
         },
         {
           "text": "the",
-          "start": 0.476,
-          "end": 0.546
+          "start": 0.813,
+          "end": 0.882
         },
         {
           "text": "record",
-          "start": 0.615,
-          "end": 1.045
+          "start": 0.94,
+          "end": 1.312
         },
         {
           "text": "I'd",
-          "start": 1.637,
-          "end": 1.834
+          "start": 1.846,
+          "end": 2.159
         },
         {
           "text": "still",
-          "start": 1.892,
-          "end": 2.183
+          "start": 2.229,
+          "end": 2.554
         },
         {
           "text": "like",
-          "start": 2.241,
-          "end": 2.45
+          "start": 2.612,
+          "end": 2.798
         },
         {
           "text": "a",
-          "start": 2.485,
-          "end": 2.508
+          "start": 2.833,
+          "end": 2.868
         },
         {
           "text": "parachute",
-          "start": 2.566,
-          "end": 3.379
+          "start": 2.937,
+          "end": 3.495
         }
       ],
-      "duration": 3.657143,
-      "audio_onset_s": 0.0,
-      "audio_sha256": "1e960982f2b2c0a8651659b2c425a3f863b7b2cbbe454492255a9c279650d3b4",
+      "duration": 3.604898,
+      "audio_onset_s": 0.51,
+      "audio_sha256": "0a49afd80f4d6a05b59373bdeef123f0f890a0d93c6abd02350031f7dacb3d27",
       "available_seconds": 5.25,
       "fits": true
     }

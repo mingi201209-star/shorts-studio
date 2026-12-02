@@ -1,0 +1,77 @@
+{
+ "text": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.002021,
+   "end": 0.081
+  },
+  {
+   "text": "dummy",
+   "start": 0.174,
+   "end": 0.441
+  },
+  {
+   "text": "went",
+   "start": 0.511,
+   "end": 0.673
+  },
+  {
+   "text": "to",
+   "start": 0.708,
+   "end": 0.778
+  },
+  {
+   "text": "the",
+   "start": 0.848,
+   "end": 0.917
+  },
+  {
+   "text": "Moon",
+   "start": 0.964,
+   "end": 1.335
+  },
+  {
+   "text": "Not",
+   "start": 2.148,
+   "end": 2.392
+  },
+  {
+   "text": "me",
+   "start": 2.438,
+   "end": 2.74
+  },
+  {
+   "text": "I'm",
+   "start": 3.68,
+   "end": 3.855
+  },
+  {
+   "text": "fine",
+   "start": 3.924,
+   "end": 4.354
+  },
+  {
+   "text": "I'm",
+   "start": 4.4,
+   "end": 4.505
+  },
+  {
+   "text": "totally",
+   "start": 4.551,
+   "end": 4.876
+  },
+  {
+   "text": "fine",
+   "start": 4.934,
+   "end": 5.352
+  }
+ ],
+ "duration": 5.616327,
+ "audio_onset_s": 0.032,
+ "audio_sha256": "e284217861266b5023d8b75b9ec7c1e731ad2ff797f949fa8fb8dadb232136a4",
+ "available_seconds": 6.909999999999997,
+ "fits": true
+}

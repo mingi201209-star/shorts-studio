@@ -1,77 +1,107 @@
 {
- "text": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+ "text": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "A",
-   "start": 0.031,
-   "end": 0.104
-  },
-  {
-   "text": "dummy",
-   "start": 0.186,
+   "text": "It",
+   "start": 0.307542,
    "end": 0.441
   },
   {
-   "text": "went",
+   "text": "measured",
    "start": 0.499,
-   "end": 0.65
+   "end": 0.882
   },
   {
-   "text": "to",
-   "start": 0.685,
-   "end": 0.743
+   "text": "every",
+   "start": 0.952,
+   "end": 1.254
+  },
+  {
+   "text": "shake",
+   "start": 1.335,
+   "end": 1.672
+  },
+  {
+   "text": "and",
+   "start": 1.695,
+   "end": 1.776
+  },
+  {
+   "text": "every",
+   "start": 1.834,
+   "end": 2.09
+  },
+  {
+   "text": "bit",
+   "start": 2.148,
+   "end": 2.322
+  },
+  {
+   "text": "of",
+   "start": 2.368,
+   "end": 2.415
+  },
+  {
+   "text": "radiation",
+   "start": 2.473,
+   "end": 3.17
+  },
+  {
+   "text": "so",
+   "start": 3.495,
+   "end": 3.773
   },
   {
    "text": "the",
-   "start": 0.801,
-   "end": 0.871
+   "start": 3.831,
+   "end": 3.924
   },
   {
-   "text": "Moon",
-   "start": 0.906,
-   "end": 1.219
+   "text": "next",
+   "start": 3.994,
+   "end": 4.261
   },
   {
-   "text": "Not",
-   "start": 2.218,
-   "end": 2.426
+   "text": "crew",
+   "start": 4.319,
+   "end": 4.644
   },
   {
-   "text": "me",
-   "start": 2.473,
-   "end": 2.74
+   "text": "would",
+   "start": 4.714,
+   "end": 4.888
   },
   {
-   "text": "I'm",
-   "start": 2.833,
-   "end": 2.972
+   "text": "know",
+   "start": 4.923,
+   "end": 5.074
   },
   {
-   "text": "fine",
-   "start": 3.03,
-   "end": 3.541
+   "text": "exactly",
+   "start": 5.155,
+   "end": 5.828
   },
   {
-   "text": "I'm",
-   "start": 3.657,
-   "end": 3.796
+   "text": "what",
+   "start": 5.898,
+   "end": 6.118
   },
   {
-   "text": "totally",
-   "start": 3.843,
-   "end": 4.168
+   "text": "they'd",
+   "start": 6.165,
+   "end": 6.385
   },
   {
-   "text": "fine",
-   "start": 4.226,
-   "end": 4.574
+   "text": "feel",
+   "start": 6.444,
+   "end": 6.838
   }
  ],
- "duration": 4.858776,
- "audio_onset_s": 0.061,
- "audio_sha256": "ffee1c01cb640e4e043215f12aac19bdea8cc3eb463200dc4f601d9c547852cc",
- "available_seconds": 6.920000000000002,
+ "duration": 7.183673,
+ "audio_onset_s": 0.338,
+ "audio_sha256": "3a1cc1639a9f8ffda29a0fda8bcae3e38941c9ad758714e38383eea6d6bad15a",
+ "available_seconds": 9.420000000000002,
  "fits": true
 }

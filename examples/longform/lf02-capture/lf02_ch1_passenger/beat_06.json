@@ -1,37 +1,62 @@
 {
- "text": "No astronauts on this one.",
+ "text": "Farther than any spacecraft built for people had ever gone.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "No",
-   "start": 0.017604,
-   "end": 0.116
+   "text": "Farther",
+   "start": 0.043979,
+   "end": 0.43
   },
   {
-   "text": "astronauts",
-   "start": 0.186,
-   "end": 0.673
+   "text": "than",
+   "start": 0.464,
+   "end": 0.592
   },
   {
-   "text": "on",
-   "start": 0.72,
+   "text": "any",
+   "start": 0.639,
    "end": 0.789
   },
   {
-   "text": "this",
-   "start": 0.824,
-   "end": 0.964
+   "text": "spacecraft",
+   "start": 0.848,
+   "end": 1.428
   },
   {
-   "text": "one",
-   "start": 1.022,
-   "end": 1.173
+   "text": "built",
+   "start": 1.463,
+   "end": 1.637
+  },
+  {
+   "text": "for",
+   "start": 1.672,
+   "end": 1.776
+  },
+  {
+   "text": "people",
+   "start": 1.834,
+   "end": 2.101
+  },
+  {
+   "text": "had",
+   "start": 2.125,
+   "end": 2.206
+  },
+  {
+   "text": "ever",
+   "start": 2.252,
+   "end": 2.392
+  },
+  {
+   "text": "gone",
+   "start": 2.438,
+   "end": 2.74
   }
  ],
- "duration": 1.436735,
- "audio_onset_s": 0.048,
- "audio_sha256": "121e9eab2d34e3e481b9df6f3bfe225ecbc0c5bbd9af67d487db68884f6a94f4",
- "available_seconds": 3.5900000000000034,
+ "duration": 3.056327,
+ "audio_onset_s": 0.074,
+ "audio_sha256": "a94752c78620bf1d21fb57bfe78f4d96dcf8b512585beee2bd55a07527750986",
+ "available_seconds": 5.670000000000002,
  "fits": true
 }

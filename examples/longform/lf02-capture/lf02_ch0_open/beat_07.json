@@ -1,0 +1,102 @@
+{
+ "text": "And then engineers lifted it out of the water, looked at that shield, and found something nobody expected.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.417979,
+   "end": 0.546
+  },
+  {
+   "text": "then",
+   "start": 0.604,
+   "end": 0.929
+  },
+  {
+   "text": "engineers",
+   "start": 1.01,
+   "end": 1.556
+  },
+  {
+   "text": "lifted",
+   "start": 1.637,
+   "end": 1.985
+  },
+  {
+   "text": "it",
+   "start": 2.032,
+   "end": 2.113
+  },
+  {
+   "text": "out",
+   "start": 2.159,
+   "end": 2.299
+  },
+  {
+   "text": "of",
+   "start": 2.334,
+   "end": 2.38
+  },
+  {
+   "text": "the",
+   "start": 2.415,
+   "end": 2.485
+  },
+  {
+   "text": "water",
+   "start": 2.531,
+   "end": 2.891
+  },
+  {
+   "text": "looked",
+   "start": 3.274,
+   "end": 3.506
+  },
+  {
+   "text": "at",
+   "start": 3.541,
+   "end": 3.599
+  },
+  {
+   "text": "that",
+   "start": 3.634,
+   "end": 3.785
+  },
+  {
+   "text": "shield",
+   "start": 3.855,
+   "end": 4.296
+  },
+  {
+   "text": "and",
+   "start": 4.586,
+   "end": 4.76
+  },
+  {
+   "text": "found",
+   "start": 4.841,
+   "end": 5.097
+  },
+  {
+   "text": "something",
+   "start": 5.166,
+   "end": 5.515
+  },
+  {
+   "text": "nobody",
+   "start": 5.642,
+   "end": 6.084
+  },
+  {
+   "text": "expected",
+   "start": 6.153,
+   "end": 6.687
+  }
+ ],
+ "duration": 6.817959,
+ "audio_onset_s": 0.448,
+ "audio_sha256": "1c18b29651b99a4b73909904b2e59a612e62fbdbfb15a54a3f54ff01724db851",
+ "available_seconds": 9.0,
+ "fits": true
+}

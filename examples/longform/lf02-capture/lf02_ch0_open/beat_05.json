@@ -1,47 +1,92 @@
 {
- "text": "It made it. It splashed down perfectly.",
+ "text": "And the only thing between the people's seats and air hotter than lava is this shield.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "It",
-   "start": 0.0,
-   "end": 0.163
+   "text": "And",
+   "start": 0.049292,
+   "end": 0.139
   },
   {
-   "text": "made",
-   "start": 0.232,
-   "end": 0.511
+   "text": "the",
+   "start": 0.186,
+   "end": 0.267
   },
   {
-   "text": "it",
-   "start": 0.546,
-   "end": 0.639
+   "text": "only",
+   "start": 0.337,
+   "end": 0.569
   },
   {
-   "text": "It",
-   "start": 0.952,
-   "end": 1.115
+   "text": "thing",
+   "start": 0.615,
+   "end": 0.824
   },
   {
-   "text": "splashed",
-   "start": 1.184,
-   "end": 1.765
+   "text": "between",
+   "start": 0.882,
+   "end": 1.184
   },
   {
-   "text": "down",
-   "start": 1.8,
-   "end": 2.055
+   "text": "the",
+   "start": 1.219,
+   "end": 1.289
   },
   {
-   "text": "perfectly",
-   "start": 2.113,
-   "end": 2.635
+   "text": "people's",
+   "start": 1.324,
+   "end": 1.649
+  },
+  {
+   "text": "seats",
+   "start": 1.672,
+   "end": 1.962
+  },
+  {
+   "text": "and",
+   "start": 1.997,
+   "end": 2.09
+  },
+  {
+   "text": "air",
+   "start": 2.136,
+   "end": 2.287
+  },
+  {
+   "text": "hotter",
+   "start": 2.357,
+   "end": 2.647
+  },
+  {
+   "text": "than",
+   "start": 2.682,
+   "end": 2.798
+  },
+  {
+   "text": "lava",
+   "start": 2.856,
+   "end": 3.216
+  },
+  {
+   "text": "is",
+   "start": 3.274,
+   "end": 3.355
+  },
+  {
+   "text": "this",
+   "start": 3.413,
+   "end": 3.576
+  },
+  {
+   "text": "shield",
+   "start": 3.622,
+   "end": 4.098
   }
  ],
- "duration": 2.742857,
- "audio_onset_s": 0.02,
- "audio_sha256": "e56823bf3799251066e88b92a8f9cbe546fa55a26e436132226cebb51284e104",
- "available_seconds": 4.420000000000002,
+ "duration": 4.414694,
+ "audio_onset_s": 0.079,
+ "audio_sha256": "dfa62768fd8640fa7343ceca13a3f4c56222bc75cbb5bcb65cdb964ee5afca55",
+ "available_seconds": 8.170000000000002,
  "fits": true
 }

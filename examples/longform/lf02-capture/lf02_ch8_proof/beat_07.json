@@ -1,112 +1,67 @@
 {
- "text": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
+ "text": "About ten times less damage. And all four came home safe.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
+   "text": "About",
+   "start": 0.144646,
+   "end": 0.372
+  },
+  {
+   "text": "ten",
+   "start": 0.418,
+   "end": 0.65
+  },
+  {
+   "text": "times",
+   "start": 0.72,
+   "end": 1.045
+  },
+  {
+   "text": "less",
+   "start": 1.091,
+   "end": 1.277
+  },
+  {
+   "text": "damage",
+   "start": 1.324,
+   "end": 1.765
+  },
+  {
    "text": "And",
-   "start": 0.048167,
-   "end": 0.128
+   "start": 1.985,
+   "end": 2.171
   },
   {
-   "text": "for",
-   "start": 0.174,
-   "end": 0.337
+   "text": "all",
+   "start": 2.241,
+   "end": 2.508
   },
   {
-   "text": "Artemis",
-   "start": 0.406,
-   "end": 0.778
+   "text": "four",
+   "start": 2.589,
+   "end": 2.844
   },
   {
-   "text": "Three",
-   "start": 0.824,
-   "end": 1.358
+   "text": "came",
+   "start": 2.914,
+   "end": 3.111
   },
   {
-   "text": "the",
-   "start": 1.498,
-   "end": 1.602
+   "text": "home",
+   "start": 3.146,
+   "end": 3.32
   },
   {
-   "text": "shield",
-   "start": 1.649,
-   "end": 1.916
-  },
-  {
-   "text": "itself",
-   "start": 1.974,
-   "end": 2.334
-  },
-  {
-   "text": "is",
-   "start": 2.392,
-   "end": 2.473
-  },
-  {
-   "text": "changing",
-   "start": 2.531,
-   "end": 3.042
-  },
-  {
-   "text": "Avcoat",
-   "start": 3.704,
-   "end": 4.319
-  },
-  {
-   "text": "made",
-   "start": 4.389,
-   "end": 4.609
-  },
-  {
-   "text": "to",
-   "start": 4.644,
-   "end": 4.702
-  },
-  {
-   "text": "breathe",
-   "start": 4.772,
-   "end": 5.341
-  },
-  {
-   "text": "so",
-   "start": 5.654,
-   "end": 5.875
-  },
-  {
-   "text": "the",
-   "start": 5.933,
-   "end": 6.002
-  },
-  {
-   "text": "gas",
-   "start": 6.072,
-   "end": 6.374
-  },
-  {
-   "text": "can",
-   "start": 6.42,
-   "end": 6.536
-  },
-  {
-   "text": "always",
-   "start": 6.583,
-   "end": 6.827
-  },
-  {
-   "text": "get",
-   "start": 6.861,
-   "end": 6.989
-  },
-  {
-   "text": "out",
-   "start": 7.047,
-   "end": 7.326
+   "text": "safe",
+   "start": 3.355,
+   "end": 3.727
   }
  ],
- "duration": 7.47102,
- "audio_onset_s": 0.078,
- "audio_sha256": "e9a971792b953c971aef0ce507f7e41490029d99a08db6ce8445c8235ce1acda",
- "available_seconds": 9.829999999999998,
+ "duration": 3.996735,
+ "audio_onset_s": 0.175,
+ "audio_sha256": "a3a7246004410e4799d0e8f1dfa64ccb903f554ab03e018dcacbf640ab50c778",
+ "available_seconds": 6.079999999999998,
  "fits": true
 }

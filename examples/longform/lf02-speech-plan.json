@@ -5,34 +5,39 @@
    "speed": 0.95,
    "beats": [
     {
-     "narration_en": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+     "narration_en": "This is real footage. A camera looking out of a spacecraft's window, as it hits Earth's air.",
      "start": 0.0,
-     "end": 6.92
+     "end": 8.58
+    },
+    {
+     "narration_en": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+     "start": 8.58,
+     "end": 15.5
     },
     {
      "narration_en": "More than thirty times the speed of sound.",
-     "start": 6.92,
-     "end": 11.75
+     "start": 15.5,
+     "end": 20.33
     },
     {
      "narration_en": "In the next twenty minutes, it has to slow down to the speed of a bicycle.",
-     "start": 11.75,
-     "end": 19.92
+     "start": 20.33,
+     "end": 28.5
     },
     {
      "narration_en": "And the only thing between the people's seats and air hotter than lava is this shield.",
-     "start": 19.92,
-     "end": 28.08
+     "start": 28.5,
+     "end": 36.67
     },
     {
      "narration_en": "It made it. It splashed down perfectly.",
-     "start": 28.08,
-     "end": 32.5
+     "start": 36.67,
+     "end": 41.08
     },
     {
      "narration_en": "And then engineers lifted it out of the water, looked at that shield, and found something nobody expected.",
-     "start": 32.5,
-     "end": 41.5
+     "start": 41.08,
+     "end": 50.08
     }
    ]
   },
@@ -51,39 +56,44 @@
      "end": 13.83
     },
     {
-     "narration_en": "Twenty-five and a half days, and more than a million miles.",
+     "narration_en": "On the way, it took this picture of itself: one of its solar wings, the Earth, and the Moon.",
      "start": 13.83,
-     "end": 19.92
+     "end": 23.25
+    },
+    {
+     "narration_en": "Twenty-five and a half days, and more than a million miles.",
+     "start": 23.25,
+     "end": 29.33
     },
     {
      "narration_en": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
-     "start": 19.92,
-     "end": 26.42
+     "start": 29.33,
+     "end": 35.83
     },
     {
      "narration_en": "Farther than any spacecraft built for people had ever gone.",
-     "start": 26.42,
-     "end": 32.08
+     "start": 35.83,
+     "end": 41.5
     },
     {
      "narration_en": "No astronauts on this one.",
-     "start": 32.08,
-     "end": 35.67
+     "start": 41.5,
+     "end": 45.08
     },
     {
      "narration_en": "In the commander's seat: a manikin in a real spacesuit, covered in sensors.",
-     "start": 35.67,
-     "end": 42.58
-    },
-    {
-     "narration_en": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
-     "start": 42.58,
+     "start": 45.08,
      "end": 52.0
     },
     {
-     "narration_en": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+     "narration_en": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
      "start": 52.0,
-     "end": 58.92
+     "end": 61.42
+    },
+    {
+     "narration_en": "A dummy went to the Moon. Not me. I'm fine. I'm totally fine.",
+     "start": 61.42,
+     "end": 68.33
     }
    ]
   },
@@ -173,49 +183,64 @@
      "end": 48.58
     },
     {
-     "narration_en": "The air in front of the shield can't get out of the way.",
+     "narration_en": "For Apollo, workers filled a honeycomb with Avcoat by hand, one cell at a time. On Orion's first test flight, that meant about three hundred and twenty thousand cells.",
      "start": 48.58,
-     "end": 55.5
+     "end": 62.17
+    },
+    {
+     "narration_en": "For Artemis One, NASA switched to about a hundred and eighty machined blocks, bonded on like tiles.",
+     "start": 62.17,
+     "end": 70.75
+    },
+    {
+     "narration_en": "The air in front of the shield can't get out of the way.",
+     "start": 70.75,
+     "end": 77.67
     },
     {
      "narration_en": "It piles up into a shock wave, about a foot in front of the shield.",
-     "start": 55.5,
-     "end": 63.25
+     "start": 77.67,
+     "end": 85.42
     },
     {
      "narration_en": "Squeezed that hard, the air heats to thousands of degrees.",
-     "start": 63.25,
-     "end": 68.92
+     "start": 85.42,
+     "end": 91.08
     },
     {
      "narration_en": "So hot it starts to glow. The molecules tear apart. The air becomes plasma.",
-     "start": 68.92,
-     "end": 76.25
+     "start": 91.08,
+     "end": 98.42
+    },
+    {
+     "narration_en": "The camera in the window saw it: the sky outside turning orange, then white.",
+     "start": 98.42,
+     "end": 105.75
     },
     {
      "narration_en": "The shield's face reaches five thousand degrees Fahrenheit. About half as hot as the surface of the Sun.",
-     "start": 76.25,
-     "end": 85.25
+     "start": 105.75,
+     "end": 114.75
     },
     {
      "narration_en": "It's made of a material called Avcoat, and it's designed to burn.",
-     "start": 85.25,
-     "end": 91.75
+     "start": 114.75,
+     "end": 121.25
     },
     {
      "narration_en": "Layer by layer, it chars and wears away, and every layer that leaves takes heat with it.",
-     "start": 91.75,
-     "end": 100.33
+     "start": 121.25,
+     "end": 129.83
     },
     {
      "narration_en": "Behind the shield, inside the cabin: room temperature.",
-     "start": 100.33,
-     "end": 105.17
+     "start": 129.83,
+     "end": 134.67
     },
     {
      "narration_en": "And for a few minutes, nobody on Earth can hear the capsule. The plasma swallows the radio. Blackout.",
-     "start": 105.17,
-     "end": 114.17
+     "start": 134.67,
+     "end": 143.67
     }
    ]
   },
@@ -339,6 +364,11 @@
      "narration_en": "and winched the capsule inside, into a cradle. That took about five hours.",
      "start": 39.42,
      "end": 46.33
+    },
+    {
+     "narration_en": "Everyone cheered. The hardest part was over. Or so everyone thought.",
+     "start": 46.33,
+     "end": 52.42
     }
    ]
   },
@@ -433,44 +463,49 @@
      "end": 10.92
     },
     {
-     "narration_en": "This time, no skip.",
+     "narration_en": "A NASA jet was waiting along its path with a special camera, to film the shield's heat from the outside.",
      "start": 10.92,
-     "end": 14.08
+     "end": 20.75
+    },
+    {
+     "narration_en": "This time, no skip.",
+     "start": 20.75,
+     "end": 23.92
     },
     {
      "narration_en": "Orion flew a shorter path down, so the shield never got that pause for gas to build up.",
-     "start": 14.08,
-     "end": 23.08
+     "start": 23.92,
+     "end": 32.92
     },
     {
      "narration_en": "When they lifted it out: nine small spots, instead of a hundred and three.",
-     "start": 23.08,
-     "end": 30.42
+     "start": 32.92,
+     "end": 40.25
     },
     {
      "narration_en": "About ten times less damage. And all four came home safe.",
-     "start": 30.42,
-     "end": 36.5
-    },
-    {
-     "narration_en": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
-     "start": 36.5,
+     "start": 40.25,
      "end": 46.33
     },
     {
-     "narration_en": "And with a shield that can breathe, the skip can come back.",
+     "narration_en": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
      "start": 46.33,
-     "end": 52.83
+     "end": 56.17
+    },
+    {
+     "narration_en": "And with a shield that can breathe, the skip can come back.",
+     "start": 56.17,
+     "end": 62.67
     },
     {
      "narration_en": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
-     "start": 52.83,
-     "end": 60.17
+     "start": 62.67,
+     "end": 70.0
     },
     {
      "narration_en": "And for the record: I'd still like a parachute.",
-     "start": 60.17,
-     "end": 65.42
+     "start": 70.0,
+     "end": 75.25
     }
    ]
   }

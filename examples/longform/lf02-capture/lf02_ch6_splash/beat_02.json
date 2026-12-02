@@ -5,83 +5,83 @@
  "words": [
   {
    "text": "Splashdown",
-   "start": 0.345375,
-   "end": 0.987
+   "start": 0.34925,
+   "end": 1.08
   },
   {
    "text": "in",
-   "start": 1.033,
-   "end": 1.091
-  },
-  {
-   "text": "the",
-   "start": 1.126,
+   "start": 1.138,
    "end": 1.196
   },
   {
-   "text": "Pacific",
+   "text": "the",
    "start": 1.231,
-   "end": 1.66
+   "end": 1.3
+  },
+  {
+   "text": "Pacific",
+   "start": 1.335,
+   "end": 1.765
   },
   {
    "text": "west",
-   "start": 2.009,
+   "start": 2.02,
    "end": 2.334
   },
   {
    "text": "of",
-   "start": 2.403,
-   "end": 2.485
+   "start": 2.392,
+   "end": 2.45
   },
   {
    "text": "Baja",
-   "start": 2.577,
-   "end": 3.019
+   "start": 2.519,
+   "end": 2.914
   },
   {
    "text": "California",
-   "start": 3.146,
-   "end": 3.866
+   "start": 2.995,
+   "end": 3.669
   },
   {
    "text": "at",
-   "start": 4.063,
-   "end": 4.249
+   "start": 3.889,
+   "end": 4.017
   },
   {
    "text": "less",
-   "start": 4.319,
-   "end": 4.551
+   "start": 4.075,
+   "end": 4.272
   },
   {
    "text": "than",
-   "start": 4.586,
-   "end": 4.76
+   "start": 4.307,
+   "end": 4.447
   },
   {
    "text": "twenty",
-   "start": 4.83,
-   "end": 5.12
+   "start": 4.493,
+   "end": 4.748
   },
   {
    "text": "miles",
-   "start": 5.178,
-   "end": 5.492
+   "start": 4.783,
+   "end": 5.039
   },
   {
    "text": "an",
-   "start": 5.526,
-   "end": 5.584
+   "start": 5.074,
+   "end": 5.132
   },
   {
    "text": "hour",
-   "start": 5.631,
-   "end": 5.933
+   "start": 5.178,
+   "end": 5.457
   }
  ],
- "duration": 6.086531,
- "audio_onset_s": 0.375,
- "audio_sha256": "1232d3642e27f37f04cc6539818c7e02e4d236b8a48a80c648b0bcfc735f7eec",
+ "duration": 5.564082,
+ "audio_onset_s": 0.379,
+ "audio_sha256": "119ab1995b026bf39dd1cd6ae029266ce85a490b62a7f5cfd11e2715997f6685",
  "available_seconds": 7.75,
  "fits": true
 }

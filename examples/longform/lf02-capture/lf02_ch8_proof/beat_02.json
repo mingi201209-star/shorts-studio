@@ -5,78 +5,78 @@
  "words": [
   {
    "text": "Four",
-   "start": 1.452583,
-   "end": 1.73
+   "start": 0.250479,
+   "end": 0.534
   },
   {
    "text": "astronauts",
-   "start": 1.811,
-   "end": 2.554
+   "start": 0.627,
+   "end": 1.3
   },
   {
    "text": "coming",
-   "start": 3.007,
-   "end": 3.286
+   "start": 1.533,
+   "end": 1.811
   },
   {
    "text": "home",
-   "start": 3.344,
-   "end": 3.529
+   "start": 1.858,
+   "end": 2.032
   },
   {
    "text": "from",
-   "start": 3.564,
-   "end": 3.704
+   "start": 2.067,
+   "end": 2.194
   },
   {
    "text": "around",
-   "start": 3.75,
-   "end": 4.04
+   "start": 2.241,
+   "end": 2.508
   },
   {
    "text": "the",
-   "start": 4.075,
-   "end": 4.145
+   "start": 2.543,
+   "end": 2.612
   },
   {
    "text": "Moon",
-   "start": 4.18,
-   "end": 4.505
+   "start": 2.659,
+   "end": 2.972
   },
   {
    "text": "behind",
-   "start": 4.772,
-   "end": 5.108
+   "start": 3.286,
+   "end": 3.657
   },
   {
    "text": "the",
-   "start": 5.155,
-   "end": 5.224
+   "start": 3.715,
+   "end": 3.785
   },
   {
    "text": "same",
-   "start": 5.283,
-   "end": 5.584
+   "start": 3.831,
+   "end": 4.133
   },
   {
    "text": "kind",
-   "start": 5.642,
-   "end": 5.886
+   "start": 4.191,
+   "end": 4.389
   },
   {
    "text": "of",
-   "start": 5.933,
-   "end": 5.991
+   "start": 4.435,
+   "end": 4.481
   },
   {
    "text": "shield",
-   "start": 6.037,
-   "end": 6.525
+   "start": 4.516,
+   "end": 4.934
   }
  ],
- "duration": 6.635102,
- "audio_onset_s": 1.483,
- "audio_sha256": "e075b7a8ca2b48e3602a0b60df2506c906878f05f665d3634b02cbfa795620ec",
+ "duration": 5.198367,
+ "audio_onset_s": 0.28,
+ "audio_sha256": "216df69a06379a30ac8bd8529f9a239fe91eb872c235f46af5f6d1fc6391b02b",
  "available_seconds": 7.34,
  "fits": true
 }

@@ -1,0 +1,57 @@
+{
+ "text": "And for the record: I'd still like a parachute.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.479917,
+   "end": 0.615
+  },
+  {
+   "text": "for",
+   "start": 0.673,
+   "end": 0.778
+  },
+  {
+   "text": "the",
+   "start": 0.813,
+   "end": 0.882
+  },
+  {
+   "text": "record",
+   "start": 0.94,
+   "end": 1.312
+  },
+  {
+   "text": "I'd",
+   "start": 1.846,
+   "end": 2.159
+  },
+  {
+   "text": "still",
+   "start": 2.229,
+   "end": 2.554
+  },
+  {
+   "text": "like",
+   "start": 2.612,
+   "end": 2.798
+  },
+  {
+   "text": "a",
+   "start": 2.833,
+   "end": 2.868
+  },
+  {
+   "text": "parachute",
+   "start": 2.937,
+   "end": 3.495
+  }
+ ],
+ "duration": 3.604898,
+ "audio_onset_s": 0.51,
+ "audio_sha256": "0a49afd80f4d6a05b59373bdeef123f0f890a0d93c6abd02350031f7dacb3d27",
+ "available_seconds": 5.25,
+ "fits": true
+}

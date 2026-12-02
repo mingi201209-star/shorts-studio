@@ -1,6 +1,8 @@
 # Long-form 2 publish kit: coming home from the Moon (the owner uploads, nothing here uploads)
 
-16:9, 1920x1080, 8:04. Narrated by Bumper. Captions are in `lf02.srt` (upload it as English subtitles); the picture has no text.
+16:9, 1920x1080, about 9 minutes. Narrated by Bumper. Real NASA footage and photos cut with our photoreal animation; long-form
+graphics (chapter cards, labels, speed and altitude readouts, the 103-vs-9 count); a music score. Captions are in `lf02.srt` (upload it
+as English subtitles).
 
 ## Title (recommended)
 **The Heat Shield That Came Back Broken (Artemis I's Return)**
@@ -28,12 +30,16 @@ This is the story of that last hour, why the shield cracked (it took almost two 
 
 I'm Bumper, the crash-test dummy who narrates this channel. A dummy went to the Moon. Not me. I'm fine.
 
-Earth and Moon imagery courtesy NASA (Blue Marble, NOAA-20 VIIRS via NASA GIBS, the CGI Moon Kit). Animation for explanation: the spacecraft, the parachutes, the ship and the test scenes are recreated, not NASA footage.
+Footage and photos: NASA (Orion's onboard camera, the splashdown and recovery, the heat shields after flight, the Artemis I manikin, Orion's own pictures). Earth and Moon imagery courtesy NASA (Blue Marble, NOAA-20 VIIRS via NASA GIBS, the CGI Moon Kit). Animation for explanation: the outside views of the entry, the shock layer, the cutaways, the skip trajectory and the test scenes are our reconstructions.
 
 #Artemis #NASA #Orion #Space #HeatShield #Engineering #HowItWorks
 
 ## Pinned comment
 Would you ride the skip entry home, or take the shorter path down? 🚀👇
+
+## Thumbnail (from the long-form analysis: one hero object, 2-4 words)
+- A: the real Artemis I heat shield on its stand (NASA photo), red circles on three char-loss spots, text "103 HOLES".
+- B: the glowing capsule from our entry shot over the dark Pacific, text "25,000 MPH".
 
 ## Upload
 - Upload `LF02-coming-home-from-the-moon.mp4`; add `lf02.srt` as English subtitles; paste the chapters in the description (as above).

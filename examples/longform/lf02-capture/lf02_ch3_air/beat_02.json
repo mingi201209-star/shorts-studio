@@ -5,48 +5,48 @@
  "words": [
   {
    "text": "But",
-   "start": 0.044208,
-   "end": 0.163
+   "start": 0.049083,
+   "end": 0.186
   },
   {
    "text": "at",
-   "start": 0.209,
-   "end": 0.29
+   "start": 0.232,
+   "end": 0.313
   },
   {
    "text": "this",
-   "start": 0.325,
-   "end": 0.476
+   "start": 0.36,
+   "end": 0.499
   },
   {
    "text": "speed",
-   "start": 0.511,
-   "end": 0.975
+   "start": 0.546,
+   "end": 1.022
   },
   {
    "text": "even",
-   "start": 1.405,
-   "end": 1.672
+   "start": 1.614,
+   "end": 1.846
   },
   {
    "text": "that",
-   "start": 1.718,
-   "end": 1.962
+   "start": 1.892,
+   "end": 2.078
   },
   {
    "text": "is",
-   "start": 2.02,
-   "end": 2.101
+   "start": 2.136,
+   "end": 2.218
   },
   {
    "text": "enough",
-   "start": 2.171,
-   "end": 2.461
+   "start": 2.276,
+   "end": 2.543
   }
  ],
- "duration": 2.821224,
- "audio_onset_s": 0.074,
- "audio_sha256": "e3de0759c8fccc1ade07da40deaebae1111ab221b75adb111e310f4052544ef1",
+ "duration": 2.873469,
+ "audio_onset_s": 0.079,
+ "audio_sha256": "c58faace9c00676c82d6d4cbe914f622057a5f8531dfeb40f492bbca12cc2ef9",
  "available_seconds": 4.83,
  "fits": true
 }

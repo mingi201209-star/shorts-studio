@@ -1,0 +1,52 @@
+{
+ "text": "Behind the shield, inside the cabin: room temperature.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Behind",
+   "start": 0.054875,
+   "end": 0.36
+  },
+  {
+   "text": "the",
+   "start": 0.406,
+   "end": 0.476
+  },
+  {
+   "text": "shield",
+   "start": 0.511,
+   "end": 0.906
+  },
+  {
+   "text": "inside",
+   "start": 0.964,
+   "end": 1.335
+  },
+  {
+   "text": "the",
+   "start": 1.37,
+   "end": 1.44
+  },
+  {
+   "text": "cabin",
+   "start": 1.474,
+   "end": 1.892
+  },
+  {
+   "text": "room",
+   "start": 2.229,
+   "end": 2.566
+  },
+  {
+   "text": "temperature",
+   "start": 2.647,
+   "end": 3.32
+  }
+ ],
+ "duration": 3.604898,
+ "audio_onset_s": 0.085,
+ "audio_sha256": "c4df7eaa2c3f985f6e2f50c1e8fb3e32f9637772e22aa318c2a725e59e108de3",
+ "available_seconds": 4.839999999999975,
+ "fits": true
+}

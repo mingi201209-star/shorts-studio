@@ -5,23 +5,23 @@
  "words": [
   {
    "text": "A",
-   "start": 0.02,
-   "end": 0.07
+   "start": 0.043,
+   "end": 0.093
   },
   {
    "text": "perfect",
-   "start": 0.128,
-   "end": 0.441
+   "start": 0.221,
+   "end": 0.557
   },
   {
    "text": "landing",
-   "start": 0.476,
-   "end": 0.848
+   "start": 0.604,
+   "end": 0.964
   }
  ],
- "duration": 1.149388,
- "audio_onset_s": 0.166,
- "audio_sha256": "5eb0ac4748dae34914649afb64d806efb7e66d20999a27dc1c92c647bcdc51b3",
+ "duration": 1.28,
+ "audio_onset_s": 0.292,
+ "audio_sha256": "8c9d823bce2fa77e5382df186b2f0e860203e4cb22e952a8d7e11cc666e45b7a",
  "available_seconds": 2.75,
  "fits": true
 }

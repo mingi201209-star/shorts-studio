@@ -47,7 +47,9 @@ def main():
     frames = [int(v) for v in a.list.split(",")] if a.list else list(range(a0, b0 + 1))
     by_set = {}
     for f in frames:
-        by_set.setdefault(tl.frame_state(f)["set"], []).append(f)
+        st_name = tl.frame_state(f)["set"]
+        if st_name != "nasa":                                       # real footage: made by the assembler from NASA's media
+            by_set.setdefault(st_name, []).append(f)
     out = []
     for st_name, fs in by_set.items():
         mod = importlib.import_module(f"benchmarks.lf02_moon.sets_{st_name}")

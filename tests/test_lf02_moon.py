@@ -29,3 +29,26 @@ def test_sound_renders():
     s = tl.segments()[0]
     x, ev = sfx.segment_sound(s, np.random.default_rng(0))
     assert len(x) == int(round((s["t1"] - s["t0"]) * sfx.SR)) and np.isfinite(x).all()
+
+
+def test_footage_manifest_and_graphics():
+    from PIL import Image
+    from benchmarks.lf02_moon import footage
+    from benchmarks.longform import archive, graphics
+    assert all(c["asset"] in footage.ASSETS and len(footage.ASSETS[c["asset"]]["sha256"]) == 64 for c in footage.CLIPS.values())
+    used = {s["kind"] for s in tl.segments() if s["set"] == "nasa"}
+    assert used <= set(footage.CLIPS)
+    x, y, w, h = archive._crop_px((1280, 720), (0.1, 0.2, 0.9, 1.0))
+    assert abs(w / h - 16 / 9) < 0.01 and x >= 0 and y >= 0 and x + w <= 1280 and y + h <= 720
+    im = Image.new("RGB", (480, 270), (30, 40, 50))
+    out = graphics.draw(im, [{"type": "label", "text": "Heat shield", "at": (0.5, 0.5), "box": (0.7, 0.3), "t0": 0.0},
+                             {"type": "hud", "mph": (24600, 24500), "alt_ft": (400000, 390000), "t0": 0.0}], 1.0, 3.0)
+    assert out.size == im.size and out.tobytes() != im.tobytes()
+
+
+def test_score():
+    import numpy as np
+    from benchmarks.longform import score
+    m = score.render(48000 * 8, [(0.0, 8.0, ["Dm", "Bb"], 0.7, 90)], drops=[6.0], swells=[5.0])
+    assert np.isfinite(m).all() and np.max(np.abs(m)) <= 0.71
+    assert np.max(np.abs(m[int(5.2 * 48000):int(6.1 * 48000)])) < 1e-6          # silent before the twist

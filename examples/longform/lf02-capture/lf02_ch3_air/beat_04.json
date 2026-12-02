@@ -6,102 +6,102 @@
   {
    "text": "Engineers",
    "start": 0.0,
-   "end": 0.592
+   "end": 0.778
   },
   {
    "text": "worked",
-   "start": 0.65,
-   "end": 0.906
+   "start": 0.871,
+   "end": 1.173
   },
   {
    "text": "this",
-   "start": 0.929,
-   "end": 1.045
+   "start": 1.196,
+   "end": 1.382
   },
   {
    "text": "out",
-   "start": 1.103,
-   "end": 1.242
+   "start": 1.451,
+   "end": 1.683
   },
   {
    "text": "in",
-   "start": 1.289,
-   "end": 1.347
+   "start": 1.741,
+   "end": 1.811
   },
   {
    "text": "the",
-   "start": 1.382,
-   "end": 1.451
+   "start": 1.846,
+   "end": 1.916
   },
   {
    "text": "nineteen",
-   "start": 1.486,
-   "end": 1.858
+   "start": 1.974,
+   "end": 2.426
   },
   {
    "text": "fifties",
-   "start": 1.916,
-   "end": 2.345
+   "start": 2.508,
+   "end": 2.984
   },
   {
    "text": "a",
-   "start": 2.868,
-   "end": 2.926
+   "start": 3.448,
+   "end": 3.506
   },
   {
    "text": "blunt",
-   "start": 3.007,
-   "end": 3.309
+   "start": 3.634,
+   "end": 3.936
   },
   {
    "text": "face",
-   "start": 3.379,
-   "end": 3.808
-  },
-  {
-   "text": "pushes",
-   "start": 3.901,
+   "start": 3.994,
    "end": 4.319
   },
   {
-   "text": "the",
+   "text": "pushes",
    "start": 4.365,
-   "end": 4.447
+   "end": 4.69
+  },
+  {
+   "text": "the",
+   "start": 4.737,
+   "end": 4.818
   },
   {
    "text": "shock",
-   "start": 4.493,
-   "end": 4.737
+   "start": 4.865,
+   "end": 5.12
   },
   {
    "text": "wave",
-   "start": 4.807,
-   "end": 5.05
+   "start": 5.178,
+   "end": 5.445
   },
   {
    "text": "out",
-   "start": 5.085,
-   "end": 5.213
+   "start": 5.492,
+   "end": 5.654
   },
   {
    "text": "ahead",
-   "start": 5.248,
-   "end": 5.433
+   "start": 5.7,
+   "end": 5.909
   },
   {
    "text": "of",
-   "start": 5.468,
-   "end": 5.526
+   "start": 5.944,
+   "end": 6.002
   },
   {
    "text": "it",
-   "start": 5.573,
-   "end": 5.689
+   "start": 6.049,
+   "end": 6.165
   }
  ],
- "duration": 5.982041,
- "audio_onset_s": 0.002,
- "audio_sha256": "a2a14240c8ea797ae5b0a242b5840b2ad4b9616d25f527edaac9732dbacec7f6",
+ "duration": 6.452245,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "7b453d5ed4f9b6b6a6bad64133154e6767f30e070457fb52cbe9351d16da8258",
  "available_seconds": 9.420000000000002,
  "fits": true
 }

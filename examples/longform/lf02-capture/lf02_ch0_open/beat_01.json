@@ -1,77 +1,97 @@
 {
- "text": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
+ "text": "This is real footage. A camera looking out of a spacecraft's window, as it hits Earth's air.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
    "text": "This",
-   "start": 0.053667,
-   "end": 0.255
-  },
-  {
-   "text": "capsule",
-   "start": 0.337,
-   "end": 0.778
+   "start": 1.374083,
+   "end": 1.683
   },
   {
    "text": "is",
-   "start": 0.813,
-   "end": 0.894
+   "start": 1.765,
+   "end": 1.858
   },
   {
-   "text": "falling",
-   "start": 0.952,
-   "end": 1.289
+   "text": "real",
+   "start": 1.95,
+   "end": 2.171
   },
   {
-   "text": "into",
-   "start": 1.335,
-   "end": 1.474
+   "text": "footage",
+   "start": 2.229,
+   "end": 2.717
+  },
+  {
+   "text": "A",
+   "start": 3.053,
+   "end": 3.123
+  },
+  {
+   "text": "camera",
+   "start": 3.204,
+   "end": 3.576
+  },
+  {
+   "text": "looking",
+   "start": 3.634,
+   "end": 3.878
+  },
+  {
+   "text": "out",
+   "start": 3.924,
+   "end": 4.052
+  },
+  {
+   "text": "of",
+   "start": 4.087,
+   "end": 4.145
+  },
+  {
+   "text": "a",
+   "start": 4.203,
+   "end": 4.226
+  },
+  {
+   "text": "spacecraft's",
+   "start": 4.272,
+   "end": 4.923
+  },
+  {
+   "text": "window",
+   "start": 4.957,
+   "end": 5.283
+  },
+  {
+   "text": "as",
+   "start": 5.352,
+   "end": 5.433
+  },
+  {
+   "text": "it",
+   "start": 5.503,
+   "end": 5.573
+  },
+  {
+   "text": "hits",
+   "start": 5.619,
+   "end": 5.84
   },
   {
    "text": "Earth's",
-   "start": 1.544,
-   "end": 1.8
+   "start": 5.898,
+   "end": 6.165
   },
   {
-   "text": "atmosphere",
-   "start": 1.846,
-   "end": 2.345
-  },
-  {
-   "text": "at",
-   "start": 2.38,
-   "end": 2.473
-  },
-  {
-   "text": "twenty-five",
-   "start": 2.519,
-   "end": 3.077
-  },
-  {
-   "text": "thousand",
-   "start": 3.111,
-   "end": 3.448
-  },
-  {
-   "text": "miles",
-   "start": 3.495,
-   "end": 3.785
-  },
-  {
-   "text": "an",
-   "start": 3.831,
-   "end": 3.889
-  },
-  {
-   "text": "hour",
-   "start": 3.936,
-   "end": 4.214
+   "text": "air",
+   "start": 6.223,
+   "end": 6.594
   }
  ],
- "duration": 4.545306,
- "audio_onset_s": 0.084,
- "audio_sha256": "4fe15c2c5f4cef63c276b1f496ecf0ee90acf948b25f565134b6255d9bf5a6dc",
- "available_seconds": 6.92,
+ "duration": 6.948571,
+ "audio_onset_s": 1.404,
+ "audio_sha256": "be9870b7a344efddf725d859c61e09d7c396c8ed17aa0a359b11db7e5852a8c2",
+ "available_seconds": 8.58,
  "fits": true
 }

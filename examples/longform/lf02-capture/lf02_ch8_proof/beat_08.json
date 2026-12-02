@@ -1,72 +1,112 @@
 {
- "text": "And with a shield that can breathe, the skip can come back.",
+ "text": "And for Artemis Three, the shield itself is changing: Avcoat made to breathe, so the gas can always get out.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
    "text": "And",
-   "start": 0.040292,
-   "end": 0.128
+   "start": 0.762021,
+   "end": 0.882
   },
   {
-   "text": "with",
-   "start": 0.163,
-   "end": 0.29
+   "text": "for",
+   "start": 0.929,
+   "end": 1.045
   },
   {
-   "text": "a",
-   "start": 0.325,
-   "end": 0.348
+   "text": "Artemis",
+   "start": 1.103,
+   "end": 1.474
   },
   {
-   "text": "shield",
-   "start": 0.406,
-   "end": 0.685
-  },
-  {
-   "text": "that",
-   "start": 0.72,
-   "end": 0.824
-  },
-  {
-   "text": "can",
-   "start": 0.859,
-   "end": 0.975
-  },
-  {
-   "text": "breathe",
-   "start": 1.022,
-   "end": 1.347
+   "text": "Three",
+   "start": 1.521,
+   "end": 1.916
   },
   {
    "text": "the",
-   "start": 1.393,
-   "end": 1.498
+   "start": 1.974,
+   "end": 2.055
   },
   {
-   "text": "skip",
-   "start": 1.556,
-   "end": 1.858
+   "text": "shield",
+   "start": 2.113,
+   "end": 2.392
+  },
+  {
+   "text": "itself",
+   "start": 2.45,
+   "end": 2.798
+  },
+  {
+   "text": "is",
+   "start": 2.856,
+   "end": 2.949
+  },
+  {
+   "text": "changing",
+   "start": 3.03,
+   "end": 3.529
+  },
+  {
+   "text": "Avcoat",
+   "start": 3.796,
+   "end": 4.307
+  },
+  {
+   "text": "made",
+   "start": 4.365,
+   "end": 4.551
+  },
+  {
+   "text": "to",
+   "start": 4.574,
+   "end": 4.644
+  },
+  {
+   "text": "breathe",
+   "start": 4.702,
+   "end": 5.039
+  },
+  {
+   "text": "so",
+   "start": 5.085,
+   "end": 5.201
+  },
+  {
+   "text": "the",
+   "start": 5.259,
+   "end": 5.329
+  },
+  {
+   "text": "gas",
+   "start": 5.387,
+   "end": 5.666
   },
   {
    "text": "can",
-   "start": 1.916,
-   "end": 2.032
+   "start": 5.724,
+   "end": 5.84
   },
   {
-   "text": "come",
-   "start": 2.09,
-   "end": 2.276
+   "text": "always",
+   "start": 5.898,
+   "end": 6.142
   },
   {
-   "text": "back",
-   "start": 2.31,
-   "end": 2.624
+   "text": "get",
+   "start": 6.188,
+   "end": 6.327
+  },
+  {
+   "text": "out",
+   "start": 6.385,
+   "end": 6.583
   }
  ],
- "duration": 3.004082,
- "audio_onset_s": 0.07,
- "audio_sha256": "c4daa99222e724606b225bc4656834ab5a22d9eb1bc30721195fad9742854243",
- "available_seconds": 6.5,
+ "duration": 6.687347,
+ "audio_onset_s": 0.792,
+ "audio_sha256": "d0186dcabe9b79f3cb8c776514f16bb1a541612e8a7f2c737781a948a14a3229",
+ "available_seconds": 9.840000000000003,
  "fits": true
 }

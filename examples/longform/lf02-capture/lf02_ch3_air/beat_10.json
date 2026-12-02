@@ -1,82 +1,87 @@
 {
- "text": "So hot it starts to glow. The molecules tear apart. The air becomes plasma.",
+ "text": "It piles up into a shock wave, about a foot in front of the shield.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "So",
-   "start": 0.426958,
-   "end": 0.65
+   "text": "It",
+   "start": 0.033979,
+   "end": 0.151
   },
   {
-   "text": "hot",
-   "start": 0.778,
-   "end": 1.115
+   "text": "piles",
+   "start": 0.221,
+   "end": 0.604
   },
   {
-   "text": "it",
-   "start": 1.161,
-   "end": 1.242
+   "text": "up",
+   "start": 0.662,
+   "end": 0.778
   },
   {
-   "text": "starts",
-   "start": 1.312,
-   "end": 1.672
+   "text": "into",
+   "start": 0.836,
+   "end": 1.01
   },
   {
-   "text": "to",
-   "start": 1.718,
-   "end": 1.788
+   "text": "a",
+   "start": 1.091,
+   "end": 1.126
   },
   {
-   "text": "glow",
-   "start": 1.834,
-   "end": 2.218
+   "text": "shock",
+   "start": 1.196,
+   "end": 1.521
   },
   {
-   "text": "The",
-   "start": 2.635,
-   "end": 2.74
+   "text": "wave",
+   "start": 1.591,
+   "end": 1.95
   },
   {
-   "text": "molecules",
-   "start": 2.798,
-   "end": 3.425
+   "text": "about",
+   "start": 1.997,
+   "end": 2.252
   },
   {
-   "text": "tear",
-   "start": 3.483,
-   "end": 3.692
+   "text": "a",
+   "start": 2.287,
+   "end": 2.322
   },
   {
-   "text": "apart",
-   "start": 3.738,
-   "end": 4.145
+   "text": "foot",
+   "start": 2.415,
+   "end": 2.659
   },
   {
-   "text": "The",
-   "start": 4.621,
-   "end": 4.748
+   "text": "in",
+   "start": 2.705,
+   "end": 2.775
   },
   {
-   "text": "air",
-   "start": 4.818,
-   "end": 5.027
+   "text": "front",
+   "start": 2.844,
+   "end": 3.03
   },
   {
-   "text": "becomes",
-   "start": 5.097,
-   "end": 5.492
+   "text": "of",
+   "start": 3.065,
+   "end": 3.123
   },
   {
-   "text": "plasma",
-   "start": 5.55,
-   "end": 6.118
+   "text": "the",
+   "start": 3.158,
+   "end": 3.228
+  },
+  {
+   "text": "shield",
+   "start": 3.274,
+   "end": 3.75
   }
  ],
- "duration": 6.452245,
- "audio_onset_s": 0.457,
- "audio_sha256": "8169927439f6dbe6a63cb99df79354875c5261b137a085bba75e7fccf218bef2",
- "available_seconds": 7.329999999999998,
+ "duration": 4.075102,
+ "audio_onset_s": 0.064,
+ "audio_sha256": "d0583db894ef08b551fc3184aed72e575497987f1ad2cf53813a449c8033e97a",
+ "available_seconds": 7.75,
  "fits": true
 }

@@ -5,78 +5,78 @@
  "words": [
   {
    "text": "From",
-   "start": 0.064833,
+   "start": 0.075021,
    "end": 0.197
   },
   {
    "text": "twenty-five",
-   "start": 0.244,
-   "end": 0.766
+   "start": 0.255,
+   "end": 0.882
   },
   {
    "text": "thousand",
-   "start": 0.801,
-   "end": 1.126
+   "start": 0.917,
+   "end": 1.265
   },
   {
    "text": "miles",
-   "start": 1.161,
-   "end": 1.428
+   "start": 1.312,
+   "end": 1.579
   },
   {
    "text": "an",
-   "start": 1.463,
-   "end": 1.521
+   "start": 1.614,
+   "end": 1.672
   },
   {
    "text": "hour",
-   "start": 1.556,
-   "end": 1.765
+   "start": 1.707,
+   "end": 1.974
   },
   {
    "text": "to",
-   "start": 1.834,
-   "end": 1.916
+   "start": 2.055,
+   "end": 2.136
   },
   {
    "text": "a",
-   "start": 1.997,
-   "end": 2.032
+   "start": 2.218,
+   "end": 2.252
   },
   {
    "text": "gentle",
-   "start": 2.113,
-   "end": 2.415
+   "start": 2.345,
+   "end": 2.67
   },
   {
    "text": "splash",
-   "start": 2.438,
-   "end": 2.914
+   "start": 2.705,
+   "end": 3.251
   },
   {
    "text": "in",
-   "start": 3.181,
-   "end": 3.309
+   "start": 3.46,
+   "end": 3.564
   },
   {
    "text": "about",
-   "start": 3.367,
-   "end": 3.646
+   "start": 3.611,
+   "end": 3.82
   },
   {
    "text": "twenty",
-   "start": 3.692,
-   "end": 3.994
+   "start": 3.843,
+   "end": 4.075
   },
   {
    "text": "minutes",
-   "start": 4.052,
+   "start": 4.11,
    "end": 4.423
   }
  ],
- "duration": 4.780408,
- "audio_onset_s": 0.095,
- "audio_sha256": "248c108ab21dd935fb46065342a144044aa83944389b24e9bcfe8c3451df34ee",
+ "duration": 4.728163,
+ "audio_onset_s": 0.105,
+ "audio_sha256": "2b6f21e77cb478a7e2efc115ddda8cd9d88c01b311e62255524a951a12f0a228",
  "available_seconds": 7.33,
  "fits": true
 }

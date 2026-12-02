@@ -1,77 +1,37 @@
 {
- "text": "In the commander's seat: a manikin in a real spacesuit, covered in sensors.",
+ "text": "No astronauts on this one.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "In",
-   "start": 0.315667,
-   "end": 0.395
+   "text": "No",
+   "start": 0.052208,
+   "end": 0.174
   },
   {
-   "text": "the",
-   "start": 0.43,
-   "end": 0.499
+   "text": "astronauts",
+   "start": 0.255,
+   "end": 0.778
   },
   {
-   "text": "commander's",
-   "start": 0.546,
-   "end": 1.045
+   "text": "on",
+   "start": 0.836,
+   "end": 0.929
   },
   {
-   "text": "seat",
-   "start": 1.068,
-   "end": 1.358
+   "text": "this",
+   "start": 0.975,
+   "end": 1.126
   },
   {
-   "text": "a",
-   "start": 1.707,
-   "end": 1.765
-  },
-  {
-   "text": "manikin",
-   "start": 1.892,
-   "end": 2.345
-  },
-  {
-   "text": "in",
-   "start": 2.403,
-   "end": 2.461
-  },
-  {
-   "text": "a",
-   "start": 2.508,
-   "end": 2.543
-  },
-  {
-   "text": "real",
-   "start": 2.635,
-   "end": 2.926
-  },
-  {
-   "text": "spacesuit",
-   "start": 2.995,
-   "end": 3.599
-  },
-  {
-   "text": "covered",
-   "start": 3.82,
-   "end": 4.214
-  },
-  {
-   "text": "in",
-   "start": 4.261,
-   "end": 4.331
-  },
-  {
-   "text": "sensors",
-   "start": 4.412,
-   "end": 4.992
+   "text": "one",
+   "start": 1.196,
+   "end": 1.416
   }
  ],
- "duration": 5.250612,
- "audio_onset_s": 0.346,
- "audio_sha256": "18f3343aba378f23e2267ba115747029e97cde588a52aae11ae243e8cf6e9197",
- "available_seconds": 6.909999999999997,
+ "duration": 1.671837,
+ "audio_onset_s": 0.082,
+ "audio_sha256": "bfae05e6478ee4f32c46588960dcff2de6a15731441f9db02ec00857615fecae",
+ "available_seconds": 3.5799999999999983,
  "fits": true
 }

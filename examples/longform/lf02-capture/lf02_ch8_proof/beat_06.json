@@ -1,67 +1,82 @@
 {
- "text": "About ten times less damage. And all four came home safe.",
+ "text": "When they lifted it out: nine small spots, instead of a hundred and three.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "About",
-   "start": 0.093792,
-   "end": 0.302
+   "text": "When",
+   "start": 0.051083,
+   "end": 0.197
   },
   {
-   "text": "ten",
-   "start": 0.36,
-   "end": 0.592
+   "text": "they",
+   "start": 0.232,
+   "end": 0.36
   },
   {
-   "text": "times",
-   "start": 0.65,
-   "end": 0.906
+   "text": "lifted",
+   "start": 0.43,
+   "end": 0.766
   },
   {
-   "text": "less",
+   "text": "it",
+   "start": 0.824,
+   "end": 0.894
+  },
+  {
+   "text": "out",
    "start": 0.952,
-   "end": 1.126
+   "end": 1.184
   },
   {
-   "text": "damage",
-   "start": 1.173,
-   "end": 1.625
+   "text": "nine",
+   "start": 1.544,
+   "end": 1.939
   },
   {
-   "text": "And",
-   "start": 1.776,
-   "end": 1.916
+   "text": "small",
+   "start": 1.985,
+   "end": 2.299
   },
   {
-   "text": "all",
-   "start": 1.962,
-   "end": 2.125
+   "text": "spots",
+   "start": 2.357,
+   "end": 2.937
   },
   {
-   "text": "four",
-   "start": 2.194,
-   "end": 2.426
+   "text": "instead",
+   "start": 3.413,
+   "end": 3.831
   },
   {
-   "text": "came",
-   "start": 2.485,
-   "end": 2.682
+   "text": "of",
+   "start": 3.866,
+   "end": 3.936
   },
   {
-   "text": "home",
-   "start": 2.717,
-   "end": 2.891
+   "text": "a",
+   "start": 3.994,
+   "end": 4.017
   },
   {
-   "text": "safe",
-   "start": 2.937,
-   "end": 3.309
+   "text": "hundred",
+   "start": 4.087,
+   "end": 4.389
+  },
+  {
+   "text": "and",
+   "start": 4.423,
+   "end": 4.493
+  },
+  {
+   "text": "three",
+   "start": 4.54,
+   "end": 4.911
   }
  ],
- "duration": 3.604898,
- "audio_onset_s": 0.124,
- "audio_sha256": "8656dea6577151542e4241b67b337f5ec1ae5c9702fd6248450862112dfa4dde",
- "available_seconds": 6.079999999999998,
+ "duration": 5.198367,
+ "audio_onset_s": 0.081,
+ "audio_sha256": "db905f5bea21f00ba35965c7e2c03407ae259d7166efc5d7fa5ac6c340258b61",
+ "available_seconds": 7.329999999999998,
  "fits": true
 }

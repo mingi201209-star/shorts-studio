@@ -1,92 +1,52 @@
 {
- "text": "In the next twenty minutes, it has to slow down to the speed of a bicycle.",
+ "text": "More than thirty times the speed of sound.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "In",
-   "start": 0.31,
-   "end": 0.36
+   "text": "More",
+   "start": 0.422312,
+   "end": 0.569
   },
   {
-   "text": "the",
-   "start": 0.406,
-   "end": 0.476
+   "text": "than",
+   "start": 0.604,
+   "end": 0.72
   },
   {
-   "text": "next",
-   "start": 0.534,
-   "end": 0.766
+   "text": "thirty",
+   "start": 0.778,
+   "end": 1.057
   },
   {
-   "text": "twenty",
-   "start": 0.813,
-   "end": 1.08
-  },
-  {
-   "text": "minutes",
+   "text": "times",
    "start": 1.126,
-   "end": 1.474
-  },
-  {
-   "text": "it",
-   "start": 1.8,
-   "end": 1.916
-  },
-  {
-   "text": "has",
-   "start": 1.962,
-   "end": 2.09
-  },
-  {
-   "text": "to",
-   "start": 2.159,
-   "end": 2.218
-  },
-  {
-   "text": "slow",
-   "start": 2.287,
-   "end": 2.601
-  },
-  {
-   "text": "down",
-   "start": 2.682,
-   "end": 3.019
-  },
-  {
-   "text": "to",
-   "start": 3.077,
-   "end": 3.146
+   "end": 1.44
   },
   {
    "text": "the",
-   "start": 3.204,
-   "end": 3.274
+   "start": 1.486,
+   "end": 1.556
   },
   {
    "text": "speed",
-   "start": 3.344,
-   "end": 3.68
+   "start": 1.602,
+   "end": 1.881
   },
   {
    "text": "of",
-   "start": 3.715,
-   "end": 3.773
+   "start": 1.927,
+   "end": 1.985
   },
   {
-   "text": "a",
-   "start": 3.831,
-   "end": 3.855
-  },
-  {
-   "text": "bicycle",
-   "start": 3.924,
-   "end": 4.516
+   "text": "sound",
+   "start": 2.032,
+   "end": 2.45
   }
  ],
- "duration": 4.780408,
- "audio_onset_s": 0.499,
- "audio_sha256": "5f34193844f826a9f6cc8d9d9be720389174115709e144f76381e0bff6e7d476",
- "available_seconds": 8.170000000000002,
+ "duration": 2.533878,
+ "audio_onset_s": 0.452,
+ "audio_sha256": "a2954ca5e3cc063351907992b06335adf179f24592eccfd0ad6fd8709f0b46be",
+ "available_seconds": 4.829999999999998,
  "fits": true
 }

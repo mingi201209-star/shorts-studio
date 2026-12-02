@@ -1,57 +1,82 @@
 {
- "text": "And for the record: I'd still like a parachute.",
+ "text": "Built to get hit. By the air itself, at twenty-five thousand miles an hour.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "And",
-   "start": 0.0,
-   "end": 0.267
+   "text": "Built",
+   "start": 0.460542,
+   "end": 0.697
   },
   {
-   "text": "for",
-   "start": 0.325,
-   "end": 0.441
+   "text": "to",
+   "start": 0.743,
+   "end": 0.813
   },
   {
-   "text": "the",
-   "start": 0.476,
-   "end": 0.546
-  },
-  {
-   "text": "record",
-   "start": 0.615,
+   "text": "get",
+   "start": 0.882,
    "end": 1.045
   },
   {
-   "text": "I'd",
-   "start": 1.637,
-   "end": 1.834
+   "text": "hit",
+   "start": 1.091,
+   "end": 1.393
   },
   {
-   "text": "still",
-   "start": 1.892,
-   "end": 2.183
+   "text": "By",
+   "start": 2.902,
+   "end": 3.088
   },
   {
-   "text": "like",
-   "start": 2.241,
-   "end": 2.45
+   "text": "the",
+   "start": 3.146,
+   "end": 3.239
   },
   {
-   "text": "a",
-   "start": 2.485,
-   "end": 2.508
+   "text": "air",
+   "start": 3.286,
+   "end": 3.437
   },
   {
-   "text": "parachute",
-   "start": 2.566,
-   "end": 3.379
+   "text": "itself",
+   "start": 3.495,
+   "end": 3.924
+  },
+  {
+   "text": "at",
+   "start": 4.296,
+   "end": 4.481
+  },
+  {
+   "text": "twenty-five",
+   "start": 4.528,
+   "end": 5.259
+  },
+  {
+   "text": "thousand",
+   "start": 5.306,
+   "end": 5.677
+  },
+  {
+   "text": "miles",
+   "start": 5.724,
+   "end": 6.049
+  },
+  {
+   "text": "an",
+   "start": 6.095,
+   "end": 6.165
+  },
+  {
+   "text": "hour",
+   "start": 6.211,
+   "end": 6.513
   }
  ],
- "duration": 3.657143,
- "audio_onset_s": 0.0,
- "audio_sha256": "1e960982f2b2c0a8651659b2c425a3f863b7b2cbbe454492255a9c279650d3b4",
- "available_seconds": 5.25,
+ "duration": 6.817959,
+ "audio_onset_s": 0.491,
+ "audio_sha256": "c7dfe23aa3855bce4b75b63dddab7af1197370e4772cabb77f8f611ea158f727",
+ "available_seconds": 7.329999999999998,
  "fits": true
 }

@@ -1,62 +1,72 @@
 {
- "text": "Farther than any spacecraft built for people had ever gone.",
+ "text": "At its farthest, it was two hundred sixty-eight thousand miles from home.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "Farther",
-   "start": 0.349354,
-   "end": 1.846
+   "text": "At",
+   "start": 0.0,
+   "end": 0.151
   },
   {
-   "text": "than",
-   "start": 1.892,
-   "end": 2.032
+   "text": "its",
+   "start": 0.209,
+   "end": 0.325
   },
   {
-   "text": "any",
-   "start": 2.09,
-   "end": 2.241
+   "text": "farthest",
+   "start": 0.36,
+   "end": 0.848
   },
   {
-   "text": "spacecraft",
-   "start": 2.299,
-   "end": 2.879
+   "text": "it",
+   "start": 1.068,
+   "end": 1.196
   },
   {
-   "text": "built",
-   "start": 2.926,
-   "end": 3.111
+   "text": "was",
+   "start": 1.242,
+   "end": 1.358
   },
   {
-   "text": "for",
-   "start": 3.146,
-   "end": 3.251
+   "text": "two",
+   "start": 1.428,
+   "end": 1.637
   },
   {
-   "text": "people",
-   "start": 3.297,
-   "end": 3.564
+   "text": "hundred",
+   "start": 1.718,
+   "end": 1.985
   },
   {
-   "text": "had",
-   "start": 3.611,
+   "text": "sixty-eight",
+   "start": 2.032,
+   "end": 2.519
+  },
+  {
+   "text": "thousand",
+   "start": 2.554,
+   "end": 2.868
+  },
+  {
+   "text": "miles",
+   "start": 2.914,
+   "end": 3.135
+  },
+  {
+   "text": "from",
+   "start": 3.158,
+   "end": 3.286
+  },
+  {
+   "text": "home",
+   "start": 3.332,
    "end": 3.715
-  },
-  {
-   "text": "ever",
-   "start": 3.762,
-   "end": 3.924
-  },
-  {
-   "text": "gone",
-   "start": 3.982,
-   "end": 4.447
   }
  ],
- "duration": 4.675918,
- "audio_onset_s": 0.379,
- "audio_sha256": "2ffa1b712b308e1306dc4d0a24abec486055b608659b68ed8e2d026b737cefba",
- "available_seconds": 5.659999999999997,
+ "duration": 3.996735,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "2702d9781baf8379156d4581d44e4e723c2e1240ffc6d8bead8a7038e1e1d023",
+ "available_seconds": 6.5,
  "fits": true
 }

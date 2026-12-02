@@ -1,87 +1,97 @@
 {
- "text": "It piles up into a shock wave, about a foot in front of the shield.",
+ "text": "For Artemis One, NASA switched to about a hundred and eighty machined blocks, bonded on like tiles.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "It",
-   "start": 0.0,
-   "end": 0.174
+   "text": "For",
+   "start": 0.302312,
+   "end": 0.395
   },
   {
-   "text": "piles",
-   "start": 0.244,
-   "end": 0.65
+   "text": "Artemis",
+   "start": 0.453,
+   "end": 0.801
   },
   {
-   "text": "up",
-   "start": 0.708,
-   "end": 0.824
+   "text": "One",
+   "start": 0.882,
+   "end": 1.196
   },
   {
-   "text": "into",
-   "start": 0.894,
-   "end": 1.115
+   "text": "NASA",
+   "start": 1.486,
+   "end": 1.892
   },
   {
-   "text": "a",
-   "start": 1.184,
-   "end": 1.207
+   "text": "switched",
+   "start": 1.927,
+   "end": 2.229
   },
   {
-   "text": "shock",
-   "start": 1.265,
-   "end": 1.544
-  },
-  {
-   "text": "wave",
-   "start": 1.614,
-   "end": 2.02
+   "text": "to",
+   "start": 2.252,
+   "end": 2.322
   },
   {
    "text": "about",
-   "start": 2.183,
-   "end": 2.45
+   "start": 2.415,
+   "end": 2.659
   },
   {
    "text": "a",
-   "start": 2.485,
-   "end": 2.508
+   "start": 2.694,
+   "end": 2.717
   },
   {
-   "text": "foot",
-   "start": 2.577,
-   "end": 2.775
-  },
-  {
-   "text": "in",
-   "start": 2.821,
-   "end": 2.879
-  },
-  {
-   "text": "front",
-   "start": 2.926,
+   "text": "hundred",
+   "start": 2.786,
    "end": 3.1
   },
   {
-   "text": "of",
-   "start": 3.135,
-   "end": 3.181
+   "text": "and",
+   "start": 3.146,
+   "end": 3.216
   },
   {
-   "text": "the",
-   "start": 3.216,
-   "end": 3.286
+   "text": "eighty",
+   "start": 3.262,
+   "end": 3.471
   },
   {
-   "text": "shield",
-   "start": 3.332,
-   "end": 3.796
+   "text": "machined",
+   "start": 3.541,
+   "end": 3.913
+  },
+  {
+   "text": "blocks",
+   "start": 3.936,
+   "end": 4.342
+  },
+  {
+   "text": "bonded",
+   "start": 4.586,
+   "end": 4.969
+  },
+  {
+   "text": "on",
+   "start": 5.039,
+   "end": 5.166
+  },
+  {
+   "text": "like",
+   "start": 5.236,
+   "end": 5.457
+  },
+  {
+   "text": "tiles",
+   "start": 5.503,
+   "end": 6.06
   }
  ],
- "duration": 4.075102,
- "audio_onset_s": 0.0,
- "audio_sha256": "2a2c92cbae16881b0b4e2004dbab048a8820b9e0a6bb716a45a2b0e2a0c514c2",
- "available_seconds": 7.75,
+ "duration": 6.4,
+ "audio_onset_s": 0.332,
+ "audio_sha256": "cf2e7bd4aacb2a75068bab3d551d909afe7f614dd422b2eb45d59438d3976246",
+ "available_seconds": 8.579999999999998,
  "fits": true
 }

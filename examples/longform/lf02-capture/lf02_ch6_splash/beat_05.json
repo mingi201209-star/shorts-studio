@@ -5,88 +5,88 @@
  "words": [
   {
    "text": "Navy",
-   "start": 0.149104,
-   "end": 0.441
+   "start": 0.924125,
+   "end": 1.277
   },
   {
    "text": "divers",
-   "start": 0.499,
-   "end": 0.848
+   "start": 1.335,
+   "end": 1.718
   },
   {
    "text": "raced",
-   "start": 0.929,
-   "end": 1.207
+   "start": 1.788,
+   "end": 2.055
   },
   {
    "text": "out",
-   "start": 1.265,
-   "end": 1.405
+   "start": 2.101,
+   "end": 2.252
   },
   {
    "text": "in",
-   "start": 1.44,
-   "end": 1.509
+   "start": 2.299,
+   "end": 2.368
   },
   {
    "text": "small",
-   "start": 1.556,
-   "end": 1.823
+   "start": 2.438,
+   "end": 2.798
   },
   {
    "text": "boats",
-   "start": 1.869,
-   "end": 2.229
+   "start": 2.868,
+   "end": 3.239
   },
   {
    "text": "checked",
-   "start": 2.601,
-   "end": 2.902
+   "start": 3.529,
+   "end": 3.831
   },
   {
    "text": "the",
-   "start": 2.926,
-   "end": 2.995
+   "start": 3.855,
+   "end": 3.924
   },
   {
    "text": "capsule",
-   "start": 3.042,
-   "end": 3.471
+   "start": 3.971,
+   "end": 4.365
   },
   {
    "text": "for",
-   "start": 3.506,
-   "end": 3.611
+   "start": 4.4,
+   "end": 4.516
   },
   {
    "text": "hazards",
-   "start": 3.669,
-   "end": 4.122
+   "start": 4.574,
+   "end": 5.016
   },
   {
    "text": "and",
-   "start": 4.412,
-   "end": 4.574
+   "start": 5.201,
+   "end": 5.399
   },
   {
    "text": "tied",
-   "start": 4.632,
-   "end": 4.957
+   "start": 5.457,
+   "end": 5.793
   },
   {
    "text": "on",
-   "start": 5.016,
-   "end": 5.097
+   "start": 5.851,
+   "end": 5.979
   },
   {
    "text": "lines",
-   "start": 5.166,
-   "end": 5.631
+   "start": 6.06,
+   "end": 6.525
   }
  ],
- "duration": 5.982041,
- "audio_onset_s": 0.179,
- "audio_sha256": "5226448af73bb765f36475648148a5cf3883536f95f27e61d9e0902b5f8ea6fc",
+ "duration": 6.687347,
+ "audio_onset_s": 0.954,
+ "audio_sha256": "100eaebc6337893721b4af57c3efcfe095881758e0978533b5608522b26eb6a5",
  "available_seconds": 8.170000000000002,
  "fits": true
 }

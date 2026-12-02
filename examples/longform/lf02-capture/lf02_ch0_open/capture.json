@@ -2,79 +2,176 @@
   "variant": "lf02_ch0_open",
   "beats": [
     {
+      "text": "This is real footage. A camera looking out of a spacecraft's window, as it hits Earth's air.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 0.95",
+      "words": [
+        {
+          "text": "This",
+          "start": 1.374083,
+          "end": 1.683
+        },
+        {
+          "text": "is",
+          "start": 1.765,
+          "end": 1.858
+        },
+        {
+          "text": "real",
+          "start": 1.95,
+          "end": 2.171
+        },
+        {
+          "text": "footage",
+          "start": 2.229,
+          "end": 2.717
+        },
+        {
+          "text": "A",
+          "start": 3.053,
+          "end": 3.123
+        },
+        {
+          "text": "camera",
+          "start": 3.204,
+          "end": 3.576
+        },
+        {
+          "text": "looking",
+          "start": 3.634,
+          "end": 3.878
+        },
+        {
+          "text": "out",
+          "start": 3.924,
+          "end": 4.052
+        },
+        {
+          "text": "of",
+          "start": 4.087,
+          "end": 4.145
+        },
+        {
+          "text": "a",
+          "start": 4.203,
+          "end": 4.226
+        },
+        {
+          "text": "spacecraft's",
+          "start": 4.272,
+          "end": 4.923
+        },
+        {
+          "text": "window",
+          "start": 4.957,
+          "end": 5.283
+        },
+        {
+          "text": "as",
+          "start": 5.352,
+          "end": 5.433
+        },
+        {
+          "text": "it",
+          "start": 5.503,
+          "end": 5.573
+        },
+        {
+          "text": "hits",
+          "start": 5.619,
+          "end": 5.84
+        },
+        {
+          "text": "Earth's",
+          "start": 5.898,
+          "end": 6.165
+        },
+        {
+          "text": "air",
+          "start": 6.223,
+          "end": 6.594
+        }
+      ],
+      "duration": 6.948571,
+      "audio_onset_s": 1.404,
+      "audio_sha256": "be9870b7a344efddf725d859c61e09d7c396c8ed17aa0a359b11db7e5852a8c2",
+      "available_seconds": 8.58,
+      "fits": true
+    },
+    {
       "text": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
       "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
       "rate": "speed 0.95",
       "words": [
         {
           "text": "This",
-          "start": 0.053667,
-          "end": 0.255
+          "start": 0.899562,
+          "end": 1.579
         },
         {
           "text": "capsule",
-          "start": 0.337,
-          "end": 0.778
+          "start": 1.66,
+          "end": 2.183
         },
         {
           "text": "is",
-          "start": 0.813,
-          "end": 0.894
+          "start": 2.218,
+          "end": 2.299
         },
         {
           "text": "falling",
-          "start": 0.952,
-          "end": 1.289
+          "start": 2.345,
+          "end": 2.659
         },
         {
           "text": "into",
-          "start": 1.335,
-          "end": 1.474
+          "start": 2.705,
+          "end": 2.879
         },
         {
           "text": "Earth's",
-          "start": 1.544,
-          "end": 1.8
+          "start": 2.949,
+          "end": 3.228
         },
         {
           "text": "atmosphere",
-          "start": 1.846,
-          "end": 2.345
+          "start": 3.274,
+          "end": 3.796
         },
         {
           "text": "at",
-          "start": 2.38,
-          "end": 2.473
-        },
-        {
-          "text": "twenty-five",
-          "start": 2.519,
-          "end": 3.077
-        },
-        {
-          "text": "thousand",
-          "start": 3.111,
-          "end": 3.448
-        },
-        {
-          "text": "miles",
-          "start": 3.495,
-          "end": 3.785
-        },
-        {
-          "text": "an",
           "start": 3.831,
           "end": 3.889
         },
         {
+          "text": "twenty-five",
+          "start": 3.924,
+          "end": 4.47
+        },
+        {
+          "text": "thousand",
+          "start": 4.505,
+          "end": 4.865
+        },
+        {
+          "text": "miles",
+          "start": 4.923,
+          "end": 5.236
+        },
+        {
+          "text": "an",
+          "start": 5.271,
+          "end": 5.341
+        },
+        {
           "text": "hour",
-          "start": 3.936,
-          "end": 4.214
+          "start": 5.387,
+          "end": 5.677
         }
       ],
-      "duration": 4.545306,
-      "audio_onset_s": 0.084,
-      "audio_sha256": "4fe15c2c5f4cef63c276b1f496ecf0ee90acf948b25f565134b6255d9bf5a6dc",
+      "duration": 5.982041,
+      "audio_onset_s": 0.93,
+      "audio_sha256": "2e5dc755ce279823ac0053fddcff91e29376f21821c712a9f505c468654ba9a5",
       "available_seconds": 6.92,
       "fits": true
     },
@@ -85,49 +182,49 @@
       "words": [
         {
           "text": "More",
-          "start": 0.038458,
-          "end": 0.244
+          "start": 0.422312,
+          "end": 0.569
         },
         {
           "text": "than",
-          "start": 0.279,
-          "end": 0.43
+          "start": 0.604,
+          "end": 0.72
         },
         {
           "text": "thirty",
-          "start": 0.522,
-          "end": 0.859
+          "start": 0.778,
+          "end": 1.057
         },
         {
           "text": "times",
-          "start": 0.929,
-          "end": 1.254
+          "start": 1.126,
+          "end": 1.44
         },
         {
           "text": "the",
-          "start": 1.289,
-          "end": 1.37
+          "start": 1.486,
+          "end": 1.556
         },
         {
           "text": "speed",
-          "start": 1.405,
-          "end": 1.649
+          "start": 1.602,
+          "end": 1.881
         },
         {
           "text": "of",
-          "start": 1.683,
-          "end": 1.73
+          "start": 1.927,
+          "end": 1.985
         },
         {
           "text": "sound",
-          "start": 1.776,
-          "end": 2.264
+          "start": 2.032,
+          "end": 2.45
         }
       ],
-      "duration": 2.586122,
-      "audio_onset_s": 0.068,
-      "audio_sha256": "08a4392e23e5f09cf12d292d4117c79e3bf6538efb803a5a80b0992d50ceb736",
-      "available_seconds": 4.83,
+      "duration": 2.533878,
+      "audio_onset_s": 0.452,
+      "audio_sha256": "a2954ca5e3cc063351907992b06335adf179f24592eccfd0ad6fd8709f0b46be",
+      "available_seconds": 4.829999999999998,
       "fits": true
     },
     {
@@ -137,88 +234,88 @@
       "words": [
         {
           "text": "In",
-          "start": 0.31,
-          "end": 0.36
+          "start": 0.383896,
+          "end": 0.557
         },
         {
           "text": "the",
-          "start": 0.406,
-          "end": 0.476
+          "start": 0.615,
+          "end": 0.697
         },
         {
           "text": "next",
-          "start": 0.534,
-          "end": 0.766
+          "start": 0.778,
+          "end": 1.033
         },
         {
           "text": "twenty",
-          "start": 0.813,
-          "end": 1.08
+          "start": 1.068,
+          "end": 1.358
         },
         {
           "text": "minutes",
-          "start": 1.126,
-          "end": 1.474
+          "start": 1.416,
+          "end": 1.753
         },
         {
           "text": "it",
-          "start": 1.8,
-          "end": 1.916
+          "start": 2.276,
+          "end": 2.415
         },
         {
           "text": "has",
-          "start": 1.962,
-          "end": 2.09
+          "start": 2.461,
+          "end": 2.624
         },
         {
           "text": "to",
-          "start": 2.159,
-          "end": 2.218
+          "start": 2.694,
+          "end": 2.775
         },
         {
           "text": "slow",
-          "start": 2.287,
-          "end": 2.601
-        },
-        {
-          "text": "down",
-          "start": 2.682,
-          "end": 3.019
-        },
-        {
-          "text": "to",
-          "start": 3.077,
+          "start": 2.856,
           "end": 3.146
         },
         {
+          "text": "down",
+          "start": 3.216,
+          "end": 3.506
+        },
+        {
+          "text": "to",
+          "start": 3.564,
+          "end": 3.657
+        },
+        {
           "text": "the",
-          "start": 3.204,
-          "end": 3.274
+          "start": 3.727,
+          "end": 3.808
         },
         {
           "text": "speed",
-          "start": 3.344,
-          "end": 3.68
+          "start": 3.866,
+          "end": 4.238
         },
         {
           "text": "of",
-          "start": 3.715,
-          "end": 3.773
+          "start": 4.284,
+          "end": 4.342
         },
         {
           "text": "a",
-          "start": 3.831,
-          "end": 3.855
+          "start": 4.4,
+          "end": 4.423
         },
         {
           "text": "bicycle",
-          "start": 3.924,
-          "end": 4.516
+          "start": 4.493,
+          "end": 5.143
         }
       ],
-      "duration": 4.780408,
-      "audio_onset_s": 0.499,
-      "audio_sha256": "5f34193844f826a9f6cc8d9d9be720389174115709e144f76381e0bff6e7d476",
+      "duration": 5.32898,
+      "audio_onset_s": 0.414,
+      "audio_sha256": "6b1d344d083cbbf61ce654ddbf8d6ade8938ad0af2fb563644ff57872dac804b",
       "available_seconds": 8.170000000000002,
       "fits": true
     },
@@ -229,89 +326,89 @@
       "words": [
         {
           "text": "And",
-          "start": 0.036229,
+          "start": 0.049292,
           "end": 0.139
         },
         {
           "text": "the",
-          "start": 0.174,
+          "start": 0.186,
           "end": 0.267
         },
         {
           "text": "only",
           "start": 0.337,
-          "end": 0.546
+          "end": 0.569
         },
         {
           "text": "thing",
-          "start": 0.604,
-          "end": 0.801
+          "start": 0.615,
+          "end": 0.824
         },
         {
           "text": "between",
-          "start": 0.859,
-          "end": 1.149
+          "start": 0.882,
+          "end": 1.184
         },
         {
           "text": "the",
-          "start": 1.184,
-          "end": 1.254
+          "start": 1.219,
+          "end": 1.289
         },
         {
           "text": "people's",
-          "start": 1.312,
-          "end": 1.707
+          "start": 1.324,
+          "end": 1.649
         },
         {
           "text": "seats",
-          "start": 1.741,
-          "end": 2.009
+          "start": 1.672,
+          "end": 1.962
         },
         {
           "text": "and",
-          "start": 2.043,
-          "end": 2.136
+          "start": 1.997,
+          "end": 2.09
         },
         {
           "text": "air",
-          "start": 2.194,
-          "end": 2.357
+          "start": 2.136,
+          "end": 2.287
         },
         {
           "text": "hotter",
-          "start": 2.426,
-          "end": 2.728
+          "start": 2.357,
+          "end": 2.647
         },
         {
           "text": "than",
-          "start": 2.775,
-          "end": 2.914
+          "start": 2.682,
+          "end": 2.798
         },
         {
           "text": "lava",
-          "start": 2.984,
-          "end": 3.39
+          "start": 2.856,
+          "end": 3.216
         },
         {
           "text": "is",
-          "start": 3.471,
-          "end": 3.692
+          "start": 3.274,
+          "end": 3.355
         },
         {
           "text": "this",
-          "start": 3.773,
-          "end": 4.005
+          "start": 3.413,
+          "end": 3.576
         },
         {
           "text": "shield",
-          "start": 4.075,
-          "end": 4.598
+          "start": 3.622,
+          "end": 4.098
         }
       ],
-      "duration": 4.91102,
-      "audio_onset_s": 0.066,
-      "audio_sha256": "457f5b36f8fed11b464da9375e346887305c0bd0ae64053bb31441b917eb27a1",
-      "available_seconds": 8.159999999999997,
+      "duration": 4.414694,
+      "audio_onset_s": 0.079,
+      "audio_sha256": "dfa62768fd8640fa7343ceca13a3f4c56222bc75cbb5bcb65cdb964ee5afca55",
+      "available_seconds": 8.170000000000002,
       "fits": true
     },
     {
@@ -321,44 +418,44 @@
       "words": [
         {
           "text": "It",
-          "start": 0.0,
-          "end": 0.163
+          "start": 0.044896,
+          "end": 0.197
         },
         {
           "text": "made",
-          "start": 0.232,
-          "end": 0.511
+          "start": 0.279,
+          "end": 0.592
         },
         {
           "text": "it",
-          "start": 0.546,
-          "end": 0.639
+          "start": 0.627,
+          "end": 0.743
         },
         {
           "text": "It",
-          "start": 0.952,
-          "end": 1.115
+          "start": 1.103,
+          "end": 1.277
         },
         {
           "text": "splashed",
-          "start": 1.184,
-          "end": 1.765
+          "start": 1.335,
+          "end": 1.788
         },
         {
           "text": "down",
-          "start": 1.8,
-          "end": 2.055
+          "start": 1.834,
+          "end": 2.125
         },
         {
           "text": "perfectly",
-          "start": 2.113,
-          "end": 2.635
+          "start": 2.194,
+          "end": 2.81
         }
       ],
-      "duration": 2.742857,
-      "audio_onset_s": 0.02,
-      "audio_sha256": "e56823bf3799251066e88b92a8f9cbe546fa55a26e436132226cebb51284e104",
-      "available_seconds": 4.420000000000002,
+      "duration": 3.108571,
+      "audio_onset_s": 0.075,
+      "audio_sha256": "fd8645488f8816d5b17506e075dc1ac56aa059f3a670cd14608396c9135e48e4",
+      "available_seconds": 4.409999999999997,
       "fits": true
     },
     {
@@ -368,98 +465,98 @@
       "words": [
         {
           "text": "And",
-          "start": 0.032625,
-          "end": 0.139
+          "start": 0.417979,
+          "end": 0.546
         },
         {
           "text": "then",
-          "start": 0.197,
-          "end": 0.511
+          "start": 0.604,
+          "end": 0.929
         },
         {
           "text": "engineers",
-          "start": 0.592,
-          "end": 1.115
+          "start": 1.01,
+          "end": 1.556
         },
         {
           "text": "lifted",
-          "start": 1.184,
-          "end": 1.521
+          "start": 1.637,
+          "end": 1.985
         },
         {
           "text": "it",
-          "start": 1.556,
-          "end": 1.625
+          "start": 2.032,
+          "end": 2.113
         },
         {
           "text": "out",
-          "start": 1.66,
-          "end": 1.776
+          "start": 2.159,
+          "end": 2.299
         },
         {
           "text": "of",
-          "start": 1.8,
-          "end": 1.846
+          "start": 2.334,
+          "end": 2.38
         },
         {
           "text": "the",
-          "start": 1.881,
-          "end": 1.95
+          "start": 2.415,
+          "end": 2.485
         },
         {
           "text": "water",
-          "start": 1.997,
-          "end": 2.322
+          "start": 2.531,
+          "end": 2.891
         },
         {
           "text": "looked",
-          "start": 2.74,
-          "end": 3.007
+          "start": 3.274,
+          "end": 3.506
         },
         {
           "text": "at",
-          "start": 3.042,
-          "end": 3.123
+          "start": 3.541,
+          "end": 3.599
         },
         {
           "text": "that",
-          "start": 3.17,
-          "end": 3.332
+          "start": 3.634,
+          "end": 3.785
         },
         {
           "text": "shield",
-          "start": 3.39,
-          "end": 3.831
+          "start": 3.855,
+          "end": 4.296
         },
         {
           "text": "and",
-          "start": 4.029,
-          "end": 4.168
+          "start": 4.586,
+          "end": 4.76
         },
         {
           "text": "found",
-          "start": 4.226,
-          "end": 4.47
+          "start": 4.841,
+          "end": 5.097
         },
         {
           "text": "something",
-          "start": 4.54,
-          "end": 4.876
+          "start": 5.166,
+          "end": 5.515
         },
         {
           "text": "nobody",
-          "start": 4.946,
-          "end": 5.317
+          "start": 5.642,
+          "end": 6.084
         },
         {
           "text": "expected",
-          "start": 5.375,
-          "end": 5.909
+          "start": 6.153,
+          "end": 6.687
         }
       ],
-      "duration": 6.217143,
-      "audio_onset_s": 0.063,
-      "audio_sha256": "43d287c46fd7f423990ee4509c40f6b3f8e349237275266035497281a9f4c1df",
+      "duration": 6.817959,
+      "audio_onset_s": 0.448,
+      "audio_sha256": "1c18b29651b99a4b73909904b2e59a612e62fbdbfb15a54a3f54ff01724db851",
       "available_seconds": 9.0,
       "fits": true
     }

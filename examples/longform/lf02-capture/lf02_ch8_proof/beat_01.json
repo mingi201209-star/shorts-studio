@@ -5,33 +5,33 @@
  "words": [
   {
    "text": "April",
-   "start": 0.018563,
-   "end": 0.279
+   "start": 0.0,
+   "end": 0.418
   },
   {
    "text": "twenty",
-   "start": 0.313,
-   "end": 0.511
+   "start": 0.488,
+   "end": 0.755
   },
   {
    "text": "twenty-six",
-   "start": 0.546,
-   "end": 1.091
+   "start": 0.801,
+   "end": 1.393
   },
   {
    "text": "Artemis",
-   "start": 1.637,
-   "end": 2.043
+   "start": 2.043,
+   "end": 2.45
   },
   {
    "text": "Two",
-   "start": 2.101,
-   "end": 2.322
+   "start": 2.496,
+   "end": 2.74
   }
  ],
- "duration": 2.690612,
- "audio_onset_s": 0.049,
- "audio_sha256": "3d710cef336e1d7d7eaae81dc42614472570dfa8dc83eac60cb0001be9c3bfbb",
+ "duration": 3.108571,
+ "audio_onset_s": 0.008,
+ "audio_sha256": "34016f1b702555b7738cddde8a6f056dddc0dd99d4f2ad72aa15926f9a517944",
  "available_seconds": 3.58,
  "fits": true
 }

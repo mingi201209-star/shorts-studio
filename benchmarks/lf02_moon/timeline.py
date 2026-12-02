@@ -14,104 +14,125 @@ ROOT = Path(__file__).resolve().parents[2]
 CAPTURE = ROOT / "examples/longform/lf02-capture"
 CHAPTERS = ["lf02_ch0_open", "lf02_ch1_passenger", "lf02_ch2_letgo", "lf02_ch3_air", "lf02_ch4_skip", "lf02_ch5_chutes",
             "lf02_ch6_splash", "lf02_ch7_twist", "lf02_ch8_proof"]
-TITLES = ["Twenty-five thousand miles an hour", "The passenger", "Letting go", "Hitting the air", "The skip", "Eleven parachutes",
+TITLES = ["Coming home from the Moon", "The passenger", "Letting go", "Hitting the air", "The skip", "Eleven parachutes",
           "Splashdown", "The twist", "Proof, with people"]
-LEAD_IN = 0.6
+LEAD_IN = 0.4
 GAP_LINE = 0.75
-GAP_CHAPTER = 3.4
+GAP_CHAPTER = 3.4                 # room for the chapter card before each chapter's first line
 TAIL = 4.0
 CUT_LEAD = 0.18                   # a shot starts this long before its line's first word
-HOLD = {(0, 5): 2.2, (2, 2): 1.2, (3, 9): 1.0, (3, 14): 1.6, (4, 2): 1.0, (4, 3): 1.0, (5, 2): 0.8, (5, 4): 1.4, (6, 1): 1.2,
-        (6, 3): 1.8, (7, 1): 1.2, (8, 4): 1.0, (8, 8): 0.8}    # (chapter, line): extra seconds after that line
+HOLD = {(0, 0): 1.2, (0, 6): 1.0, (1, 2): 0.8, (2, 2): 1.2, (3, 11): 0.6, (3, 12): 1.4, (3, 17): 1.6, (4, 2): 1.0, (4, 3): 1.0,
+        (5, 2): 1.4, (5, 4): 1.8, (6, 1): 2.4, (6, 3): 1.8, (6, 7): 1.2, (7, 1): 1.6, (8, 5): 1.2, (8, 9): 0.8}
+# (chapter, line): extra seconds after that line; the real footage's own sound carries the holds
 
 S = lambda shot, at=None, **p: {"shot": shot, "at": at, **p}               # noqa: E731
+NASA_V = {"type": "credit", "text": "Footage: NASA"}
+NASA_P = {"type": "credit", "text": "Photo: NASA"}
 
-# One list per line: the first shot starts with the line, the others at their word.
+
+def L(text, at, box, t0=0.4, t1=None):
+    return {"type": "label", "text": text, "at": at, "box": box, "t0": t0, "t1": t1}
+
+
+def HUD(mph, alt, t0=0.3):
+    return {"type": "hud", "mph": mph, "alt_ft": alt, "t0": t0}
+
+
+# One list per line: the first shot starts with the line, the others at their word. "nasa:<clip>" is real footage or a photo
+# (benchmarks/lf02_moon/footage.py); "gfx" is the long-form graphics layer (benchmarks/longform/graphics.py).
 SHOTS = [
-    [  # 0 cold open
-        [S("entry:hero")],
+    [  # 0 cold open: the real thing first
+        [S("nasa:window_glow", gfx=[NASA_V])],
+        [S("entry:hero", gfx=[HUD((24600, 24500), (312000, 300000))])],
         [S("entry:trail")],
-        [S("entry:far"), S("chutes:mains_wide", at="bicycle")],
-        [S("entry:shield")],
-        [S("ocean:splash")],
-        [S("lab:reveal")],
+        [S("entry:far"), S("nasa:splash_mains", at="bicycle", gfx=[NASA_V])],
+        [S("entry:shield", gfx=[L("Heat shield", (0.47, 0.5), (0.68, 0.3))])],
+        [S("nasa:splash_hit", gfx=[NASA_V])],
+        [S("nasa:a1_shield", gfx=[NASA_P])],
     ],
     [  # 1 the passenger
         [S("space:moon")],
         [S("space:flyby")],
+        [S("nasa:selfie_moon", gfx=[NASA_P])],
         [S("space:wide_moon")],
-        [S("space:selfie")],
+        [S("nasa:selfie_earth", gfx=[NASA_P])],
         [S("space:far")],
         [S("cabin:empty")],
-        [S("cabin:manikin")],
+        [S("nasa:campos", gfx=[NASA_P])],
         [S("cabin:close")],
         [S("lab:bumper_crossed")],
     ],
     [  # 2 letting go
-        [S("space:stack")],
+        [S("space:stack", gfx=[L("Crew module", (0.5, 0.25), (0.68, 0.16)), L("Service module", (0.5, 0.55), (0.3, 0.62), t0=0.9),
+                               L("Solar wing", (0.22, 0.62), (0.16, 0.8), t0=1.4)])],
         [S("space:sep")],
         [S("space:drift")],
         [S("space:turn")],
-        [S("space:over_us")],
-        [S("space:iss")],
-        [S("space:inbound")],
-        [S("entry:flare")],
+        [S("space:over_us", gfx=[HUD((24600, 24600), (2_950_000, 2_900_000))])],
+        [S("space:iss", gfx=[{"type": "stat", "big": "17,500", "small": "mph, coming home from low orbit", "t0": 0.5, "pos": (0.5, 0.2)}])],
+        [S("space:inbound", gfx=[{"type": "stat", "big": "25,000", "small": "mph, coming home from the Moon", "t0": 0.5, "pos": (0.5, 0.2)}])],
+        [S("entry:flare", gfx=[{"type": "stat", "big": "x2", "small": "the energy, pound for pound", "t0": 1.0, "pos": (0.3, 0.4)}])],
         [S("space:limb")],
     ],
     [  # 3 hitting the air
-        [S("entry:ei", glow=0.0)],
-        [S("entry:ei", glow="rise")],
+        [S("entry:ei", glow=0.0, gfx=[HUD((24600, 24600), (400000, 390000))])],
+        [S("entry:ei", glow="rise", gfx=[HUD((24600, 24600), (390000, 375000))])],
         [S("entry:cone"), S("entry:profile", at="blunt")],
-        [S("entry:shock_side")],
+        [S("entry:shock_side", gfx=[L("Shock wave", (0.62, 0.5), (0.78, 0.25), t0=1.2)])],
         [S("entry:wake")],
-        [S("lab:shield_clean")],
+        [S("lab:shield_clean", gfx=[L("16.5 feet", (0.6, 0.35), (0.8, 0.2), t0=0.8)])],
+        [S("cut:honeycomb")],
+        [S("lab:blocks", gfx=[L("About 180 Avcoat blocks", (0.5, 0.5), (0.72, 0.25), t0=1.0)])],
         [S("entry:pileup")],
-        [S("entry:standoff")],
+        [S("entry:standoff", gfx=[L("About a foot", (0.5, 0.55), (0.7, 0.3), t0=0.8)])],
         [S("entry:hot")],
         [S("entry:plasma_close")],
-        [S("entry:shield_face")],
+        [S("nasa:window_streaks", gfx=[NASA_V])],
+        [S("entry:shield_face", gfx=[{"type": "stat", "big": "5,000 \u00b0F", "small": "the shield's face", "t0": 0.6, "pos": (0.5, 0.18)}])],
         [S("cut:avcoat")],
-        [S("cut:layers")],
+        [S("cut:layers", gfx=[L("Char", (0.5, 0.33), (0.75, 0.2), t0=0.6), L("Avcoat", (0.5, 0.58), (0.75, 0.62), t0=1.1),
+                              L("Structure", (0.5, 0.8), (0.25, 0.88), t0=1.6)])],
         [S("cabin:glow")],
         [S("ground:dish"), S("entry:far", at="blackout")],
     ],
     [  # 4 the skip
         [S("entry:wide2")],
-        [S("skip:down")],
-        [S("skip:up")],
+        [S("skip:down", gfx=[HUD((24500, 21000), (400000, 200000))])],
+        [S("skip:up", gfx=[HUD((21000, 17000), (200000, 295000))])],
         [S("lake:skip")],
-        [S("entry:tilt")],
+        [S("entry:tilt", gfx=[L("Center of mass, off center", (0.48, 0.52), (0.7, 0.22), t0=0.8)])],
         [S("skip:arc")],
         [S("entry:refall")],
     ],
     [  # 5 eleven parachutes
         [S("chutes:fall")],
         [S("chutes:fbc")],
-        [S("chutes:drogue")],
+        [S("nasa:window_drogues", gfx=[NASA_V])],
         [S("chutes:pilot")],
-        [S("chutes:mains_wide")],
-        [S("chutes:under")],
+        [S("nasa:window_mains", gfx=[NASA_V, {"type": "stat", "big": "116 ft", "small": "across, each", "t0": 1.2, "pos": (0.5, 0.82)}])],
+        [S("chutes:under", gfx=[{"type": "count", "value": 11, "caption": "parachutes", "t0": 0.3, "pos": (0.5, 0.4)}])],
         [S("lab:bumper_shrug")],
     ],
     [  # 6 splashdown
-        [S("ocean:descent")],
-        [S("ocean:splash")],
+        [S("nasa:splash_mains", gfx=[NASA_V])],
+        [S("nasa:splash_hit", gfx=[NASA_V])],
+        [S("nasa:window_splash", gfx=[NASA_V])],
         [S("ocean:float")],
-        [S("ocean:wide")],
-        [S("ocean:divers")],
-        [S("ocean:ship")],
-        [S("ocean:well_deck")],
+        [S("nasa:rec_divers", gfx=[NASA_V])],
+        [S("nasa:rec_stern", gfx=[NASA_V])],
+        [S("nasa:rec_welldeck", gfx=[NASA_V]), S("nasa:rec_cradle", at="cradle", gfx=[NASA_V])],
+        [S("ocean:sunset")],
     ],
     [  # 7 the twist
-        [S("lab:arrive")],
-        [S("lab:pits")],
+        [S("nasa:a1_capsule", gfx=[NASA_P])],
+        [S("nasa:a1_shield_close", gfx=[NASA_P])],
         [S("lab:pit_macro")],
-        [S("lab:pits_wide")],
-        [S("lab:bolts")],
+        [S("lab:pits_wide", gfx=[{"type": "count", "value": 103, "caption": "spots where the char broke away", "t0": 0.6, "pos": (0.5, 0.42)}])],
+        [S("lab:bolts", gfx=[L("Separation bolt", (0.5, 0.5), (0.72, 0.25), t0=1.0)])],
         [S("lab:scan")],
         [S("cut:avcoat"), S("entry:profile", at="shape"), S("skip:arc", at="path")],
         [S("arcjet:test")],
-        [S("arcjet:crack")],
+        [S("arcjet:crack", gfx=[{"type": "count", "value": 121, "caption": "tests", "t0": 0.4, "pos": (0.25, 0.4)}])],
         [S("lab:two_blocks")],
         [S("cut:gas")],
         [S("cut:pressure")],
@@ -121,10 +142,12 @@ SHOTS = [
     [  # 8 proof, with people
         [S("space:a2")],
         [S("entry:hero", a2=True)],
-        [S("skip:direct")],
+        [S("nasa:g3_jet", gfx=[NASA_V])],
+        [S("skip:direct", gfx=[HUD((24600, 18000), (400000, 150000))])],
         [S("skip:direct_arc")],
-        [S("lab:nine")],
-        [S("ocean:sunset")],
+        [S("nasa:a2_shield", gfx=[NASA_P, {"type": "compare", "left": ("ARTEMIS I", "103"), "right": ("ARTEMIS II", "9"),
+                                          "caption": "spots of char loss", "t0": 1.0}])],
+        [S("nasa:a2_inspection", gfx=[NASA_P])],
         [S("cut:breathe")],
         [S("skip:arc", a3=True)],
         [S("entry:hero_end")],

@@ -5,98 +5,98 @@
  "words": [
   {
    "text": "Look",
-   "start": 0.383854,
-   "end": 0.534
+   "start": 1.364979,
+   "end": 1.591
   },
   {
    "text": "at",
-   "start": 0.592,
-   "end": 0.65
+   "start": 1.637,
+   "end": 1.707
   },
   {
    "text": "the",
-   "start": 0.685,
-   "end": 0.766
+   "start": 1.741,
+   "end": 1.811
   },
   {
    "text": "shape",
-   "start": 0.824,
-   "end": 1.312
+   "start": 1.858,
+   "end": 2.287
   },
   {
    "text": "A",
-   "start": 1.707,
-   "end": 1.8
+   "start": 2.786,
+   "end": 2.879
   },
   {
    "text": "rocket",
-   "start": 1.892,
-   "end": 2.206
+   "start": 3.007,
+   "end": 3.367
   },
   {
    "text": "going",
-   "start": 2.241,
-   "end": 2.485
-  },
-  {
-   "text": "up",
-   "start": 2.531,
-   "end": 2.647
-  },
-  {
-   "text": "is",
-   "start": 2.705,
-   "end": 2.786
-  },
-  {
-   "text": "pointy",
-   "start": 2.868,
-   "end": 3.297
-  },
-  {
-   "text": "A",
-   "start": 3.646,
+   "start": 3.425,
    "end": 3.715
   },
   {
-   "text": "capsule",
-   "start": 3.796,
-   "end": 4.238
-  },
-  {
-   "text": "coming",
-   "start": 4.284,
-   "end": 4.551
-  },
-  {
-   "text": "home",
-   "start": 4.598,
-   "end": 4.783
+   "text": "up",
+   "start": 3.773,
+   "end": 3.855
   },
   {
    "text": "is",
-   "start": 4.818,
-   "end": 4.899
+   "start": 3.913,
+   "end": 3.994
+  },
+  {
+   "text": "pointy",
+   "start": 4.052,
+   "end": 4.458
+  },
+  {
+   "text": "A",
+   "start": 4.923,
+   "end": 4.992
+  },
+  {
+   "text": "capsule",
+   "start": 5.074,
+   "end": 5.515
+  },
+  {
+   "text": "coming",
+   "start": 5.55,
+   "end": 5.805
+  },
+  {
+   "text": "home",
+   "start": 5.851,
+   "end": 6.06
+  },
+  {
+   "text": "is",
+   "start": 6.095,
+   "end": 6.177
   },
   {
    "text": "blunt",
-   "start": 4.969,
-   "end": 5.294
+   "start": 6.235,
+   "end": 6.664
   },
   {
    "text": "on",
-   "start": 5.677,
-   "end": 5.979
+   "start": 7.047,
+   "end": 7.303
   },
   {
    "text": "purpose",
-   "start": 6.06,
-   "end": 6.664
+   "start": 7.372,
+   "end": 8.104
   }
  ],
- "duration": 6.922449,
- "audio_onset_s": 0.414,
- "audio_sha256": "ac66f41a8d27b5c8a20f4099d958e8091fb400e0efa860c1afbd8ca457fc0680",
+ "duration": 8.306939,
+ "audio_onset_s": 1.395,
+ "audio_sha256": "3ae6039c3ae8eef446fc3d6a525cf0e47a01380c97d41e9ecfdb5b7e2b441efd",
  "available_seconds": 9.0,
  "fits": true
 }

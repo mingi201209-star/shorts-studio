@@ -1,52 +1,77 @@
 {
- "text": "More than thirty times the speed of sound.",
+ "text": "This capsule is falling into Earth's atmosphere at twenty-five thousand miles an hour.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "More",
-   "start": 0.038458,
-   "end": 0.244
+   "text": "This",
+   "start": 0.899562,
+   "end": 1.579
   },
   {
-   "text": "than",
-   "start": 0.279,
-   "end": 0.43
+   "text": "capsule",
+   "start": 1.66,
+   "end": 2.183
   },
   {
-   "text": "thirty",
-   "start": 0.522,
-   "end": 0.859
+   "text": "is",
+   "start": 2.218,
+   "end": 2.299
   },
   {
-   "text": "times",
-   "start": 0.929,
-   "end": 1.254
+   "text": "falling",
+   "start": 2.345,
+   "end": 2.659
   },
   {
-   "text": "the",
-   "start": 1.289,
-   "end": 1.37
+   "text": "into",
+   "start": 2.705,
+   "end": 2.879
   },
   {
-   "text": "speed",
-   "start": 1.405,
-   "end": 1.649
+   "text": "Earth's",
+   "start": 2.949,
+   "end": 3.228
   },
   {
-   "text": "of",
-   "start": 1.683,
-   "end": 1.73
+   "text": "atmosphere",
+   "start": 3.274,
+   "end": 3.796
   },
   {
-   "text": "sound",
-   "start": 1.776,
-   "end": 2.264
+   "text": "at",
+   "start": 3.831,
+   "end": 3.889
+  },
+  {
+   "text": "twenty-five",
+   "start": 3.924,
+   "end": 4.47
+  },
+  {
+   "text": "thousand",
+   "start": 4.505,
+   "end": 4.865
+  },
+  {
+   "text": "miles",
+   "start": 4.923,
+   "end": 5.236
+  },
+  {
+   "text": "an",
+   "start": 5.271,
+   "end": 5.341
+  },
+  {
+   "text": "hour",
+   "start": 5.387,
+   "end": 5.677
   }
  ],
- "duration": 2.586122,
- "audio_onset_s": 0.068,
- "audio_sha256": "08a4392e23e5f09cf12d292d4117c79e3bf6538efb803a5a80b0992d50ceb736",
- "available_seconds": 4.83,
+ "duration": 5.982041,
+ "audio_onset_s": 0.93,
+ "audio_sha256": "2e5dc755ce279823ac0053fddcff91e29376f21821c712a9f505c468654ba9a5",
+ "available_seconds": 6.92,
  "fits": true
 }

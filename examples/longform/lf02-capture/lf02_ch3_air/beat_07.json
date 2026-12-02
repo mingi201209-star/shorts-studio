@@ -1,77 +1,157 @@
 {
- "text": "The air in front of the shield can't get out of the way.",
+ "text": "For Apollo, workers filled a honeycomb with Avcoat by hand, one cell at a time. On Orion's first test flight, that meant about three hundred and twenty thousand cells.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "The",
-   "start": 0.040896,
-   "end": 0.163
+   "text": "For",
+   "start": 0.441063,
+   "end": 0.639
   },
   {
-   "text": "air",
-   "start": 0.244,
-   "end": 0.43
+   "text": "Apollo",
+   "start": 0.697,
+   "end": 1.219
   },
   {
-   "text": "in",
-   "start": 0.488,
-   "end": 0.557
+   "text": "workers",
+   "start": 1.66,
+   "end": 2.055
   },
   {
-   "text": "front",
-   "start": 0.627,
-   "end": 0.824
+   "text": "filled",
+   "start": 2.113,
+   "end": 2.357
   },
   {
-   "text": "of",
-   "start": 0.859,
-   "end": 0.906
+   "text": "a",
+   "start": 2.403,
+   "end": 2.438
   },
   {
-   "text": "the",
-   "start": 0.94,
-   "end": 1.01
+   "text": "honeycomb",
+   "start": 2.566,
+   "end": 3.123
   },
   {
-   "text": "shield",
-   "start": 1.045,
-   "end": 1.324
+   "text": "with",
+   "start": 3.158,
+   "end": 3.297
   },
   {
-   "text": "can't",
-   "start": 1.382,
-   "end": 1.602
+   "text": "Avcoat",
+   "start": 3.367,
+   "end": 3.855
   },
   {
-   "text": "get",
-   "start": 1.649,
-   "end": 1.8
+   "text": "by",
+   "start": 3.913,
+   "end": 4.063
   },
   {
-   "text": "out",
-   "start": 1.846,
-   "end": 1.962
+   "text": "hand",
+   "start": 4.145,
+   "end": 4.516
   },
   {
-   "text": "of",
-   "start": 1.985,
-   "end": 2.043
+   "text": "one",
+   "start": 4.865,
+   "end": 5.213
   },
   {
-   "text": "the",
-   "start": 2.067,
-   "end": 2.136
+   "text": "cell",
+   "start": 5.271,
+   "end": 5.596
   },
   {
-   "text": "way",
-   "start": 2.183,
-   "end": 2.496
+   "text": "at",
+   "start": 5.666,
+   "end": 5.747
+  },
+  {
+   "text": "a",
+   "start": 5.793,
+   "end": 5.828
+  },
+  {
+   "text": "time",
+   "start": 5.886,
+   "end": 6.385
+  },
+  {
+   "text": "On",
+   "start": 6.827,
+   "end": 7.07
+  },
+  {
+   "text": "Orion's",
+   "start": 7.14,
+   "end": 7.663
+  },
+  {
+   "text": "first",
+   "start": 7.709,
+   "end": 7.953
+  },
+  {
+   "text": "test",
+   "start": 7.988,
+   "end": 8.22
+  },
+  {
+   "text": "flight",
+   "start": 8.255,
+   "end": 8.557
+  },
+  {
+   "text": "that",
+   "start": 8.835,
+   "end": 9.079
+  },
+  {
+   "text": "meant",
+   "start": 9.149,
+   "end": 9.381
+  },
+  {
+   "text": "about",
+   "start": 9.427,
+   "end": 9.694
+  },
+  {
+   "text": "three",
+   "start": 9.741,
+   "end": 10.136
+  },
+  {
+   "text": "hundred",
+   "start": 10.205,
+   "end": 10.53
+  },
+  {
+   "text": "and",
+   "start": 10.565,
+   "end": 10.646
+  },
+  {
+   "text": "twenty",
+   "start": 10.704,
+   "end": 11.018
+  },
+  {
+   "text": "thousand",
+   "start": 11.076,
+   "end": 11.494
+  },
+  {
+   "text": "cells",
+   "start": 11.552,
+   "end": 12.04
   }
  ],
- "duration": 2.821224,
- "audio_onset_s": 0.071,
- "audio_sha256": "8dd1000b8ae8cacd24a4c4276562b121a0ff6812e3b3b1d5906ffabdb4caa63a",
- "available_seconds": 6.920000000000002,
+ "duration": 12.355918,
+ "audio_onset_s": 0.471,
+ "audio_sha256": "2f0e9e3dd0e4ed42e02cda38766a74294179e10d088165a6016a6e6bb58123d2",
+ "available_seconds": 13.590000000000003,
  "fits": true
 }

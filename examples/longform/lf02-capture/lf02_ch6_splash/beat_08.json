@@ -1,0 +1,67 @@
+{
+ "text": "Everyone cheered. The hardest part was over. Or so everyone thought.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 0.95",
+ "words": [
+  {
+   "text": "Everyone",
+   "start": 0.0,
+   "end": 0.592
+  },
+  {
+   "text": "cheered",
+   "start": 0.639,
+   "end": 1.08
+  },
+  {
+   "text": "The",
+   "start": 2.067,
+   "end": 2.206
+  },
+  {
+   "text": "hardest",
+   "start": 2.276,
+   "end": 2.647
+  },
+  {
+   "text": "part",
+   "start": 2.694,
+   "end": 2.949
+  },
+  {
+   "text": "was",
+   "start": 3.007,
+   "end": 3.17
+  },
+  {
+   "text": "over",
+   "start": 3.251,
+   "end": 3.587
+  },
+  {
+   "text": "Or",
+   "start": 4.574,
+   "end": 5.004
+  },
+  {
+   "text": "so",
+   "start": 5.132,
+   "end": 5.422
+  },
+  {
+   "text": "everyone",
+   "start": 5.55,
+   "end": 6.002
+  },
+  {
+   "text": "thought",
+   "start": 6.037,
+   "end": 6.467
+  }
+ ],
+ "duration": 6.765714,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "79945c3b695d1c36173621645b9af083212df83134fa807dfdbc8ee999528304",
+ "available_seconds": 6.090000000000003,
+ "fits": false
+}

@@ -1,102 +1,72 @@
 {
- "text": "And for a few minutes, nobody on Earth can hear the capsule. The plasma swallows the radio. Blackout.",
+ "text": "It's made of a material called Avcoat, and it's designed to burn.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "And",
-   "start": 1.109917,
-   "end": 1.173
+   "text": "It's",
+   "start": 0.147,
+   "end": 0.197
   },
   {
-   "text": "for",
-   "start": 1.219,
-   "end": 1.358
+   "text": "made",
+   "start": 0.255,
+   "end": 0.464
+  },
+  {
+   "text": "of",
+   "start": 0.488,
+   "end": 0.546
   },
   {
    "text": "a",
-   "start": 1.405,
-   "end": 1.428
+   "start": 0.592,
+   "end": 0.615
   },
   {
-   "text": "few",
-   "start": 1.474,
-   "end": 1.637
+   "text": "material",
+   "start": 0.662,
+   "end": 1.149
   },
   {
-   "text": "minutes",
-   "start": 1.683,
-   "end": 2.043
+   "text": "called",
+   "start": 1.207,
+   "end": 1.474
   },
   {
-   "text": "nobody",
-   "start": 2.798,
-   "end": 3.309
+   "text": "Avcoat",
+   "start": 1.509,
+   "end": 1.927
   },
   {
-   "text": "on",
-   "start": 3.379,
-   "end": 3.483
+   "text": "and",
+   "start": 2.183,
+   "end": 2.322
   },
   {
-   "text": "Earth",
-   "start": 3.553,
-   "end": 3.773
+   "text": "it's",
+   "start": 2.38,
+   "end": 2.496
   },
   {
-   "text": "can",
-   "start": 3.82,
-   "end": 3.959
+   "text": "designed",
+   "start": 2.543,
+   "end": 2.926
   },
   {
-   "text": "hear",
-   "start": 4.017,
-   "end": 4.191
+   "text": "to",
+   "start": 2.949,
+   "end": 2.995
   },
   {
-   "text": "the",
-   "start": 4.249,
-   "end": 4.319
-  },
-  {
-   "text": "capsule",
-   "start": 4.377,
-   "end": 5.027
-  },
-  {
-   "text": "The",
-   "start": 6.258,
-   "end": 6.385
-  },
-  {
-   "text": "plasma",
-   "start": 6.455,
-   "end": 6.954
-  },
-  {
-   "text": "swallows",
-   "start": 7.024,
-   "end": 7.465
-  },
-  {
-   "text": "the",
-   "start": 7.5,
-   "end": 7.57
-  },
-  {
-   "text": "radio",
-   "start": 7.639,
-   "end": 8.208
-  },
-  {
-   "text": "Blackout",
-   "start": 9.543,
-   "end": 10.728
+   "text": "burn",
+   "start": 3.042,
+   "end": 3.471
   }
  ],
- "duration": 10.997551,
- "audio_onset_s": 1.14,
- "audio_sha256": "43d9ecf047f96a3fd1376e1886d011597cee0443aed9b26d4bd7f3d088d9bc04",
- "available_seconds": 9.0,
- "fits": false
+ "duration": 3.787755,
+ "audio_onset_s": 0.23,
+ "audio_sha256": "0a5e5a00063210adaff289c2bc1e4538bbf582c93ea88d57ee36e9a5ee89075e",
+ "available_seconds": 6.5,
+ "fits": true
 }

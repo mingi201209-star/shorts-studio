@@ -23,6 +23,7 @@ CAMS = {
     "gas": (c.cam((0.03, -0.3, 0.02), (0.0, 0.0, -0.02), 60.0, 5.6), c.cam((0.025, -0.27, 0.02), (0.0, 0.0, -0.02), 60.0, 5.6), {"mode": "vent"}),
     "pressure": (c.cam((0.03, -0.3, 0.02), (0.0, 0.0, -0.02), 60.0, 5.6), c.cam((0.02, -0.26, 0.02), (0.0, 0.0, -0.02), 60.0, 5.6), {"mode": "trap"}),
     "pop": (c.cam((0.06, -0.3, 0.05), (0.0, 0.0, -0.01), 55.0, 5.6), c.cam((0.05, -0.28, 0.05), (0.0, 0.0, -0.01), 55.0, 5.6), {"mode": "pop"}),
+    "honeycomb": (c.cam((0.06, -0.2, 0.16), (0.0, 0.0, 0.0), 40.0, 4.0), c.cam((0.05, -0.17, 0.14), (0.0, 0.0, 0.0), 40.0, 4.0), {"mode": "honeycomb"}),
     "breathe": (c.cam((0.0, -0.36, 0.03), (0.0, 0.0, -0.02), 50.0, 5.6), c.cam((0.0, -0.33, 0.03), (0.0, 0.0, -0.02), 50.0, 5.6), {"mode": "breathe"}),
 }
 N_BUB = 140
@@ -72,6 +73,50 @@ def _char_mat():
     nt.links.new(bb.outputs["Color"], b.inputs["Emission Color"])
     nt.links.new(k.outputs[0], b.inputs["Emission Strength"])
     return mt
+
+
+def _honeycomb(cell=0.0095, rows=34, cols=40):
+    """Apollo's and EFT-1's way: a fibreglass-phenolic honeycomb, each cell filled with Avcoat by hand (the fills appear row by row)."""
+    import bmesh
+    walls = bmesh.new()
+    fills = []
+    wall_m = c.mat("Honeycomb", (0.55, 0.5, 0.36), rough=0.5)
+    fill_m = c.mat("Avcoat paste", (0.42, 0.38, 0.3), rough=0.9)
+    r = cell / math.sqrt(3)
+    hexes = []
+    for i in range(rows):
+        for j in range(cols):
+            x = (j - cols / 2) * cell + (cell / 2 if i % 2 else 0.0)
+            y = (i - rows / 2) * cell * math.sqrt(3) / 2
+            hexes.append((x, y, i))
+    bm = walls
+    for (x, y, _) in hexes:
+        ring_lo = [bm.verts.new((x + r * math.cos(math.pi / 6 + k * math.pi / 3), y + r * math.sin(math.pi / 6 + k * math.pi / 3), -0.012)) for k in range(6)]
+        ring_hi = [bm.verts.new((v.co.x, v.co.y, 0.0)) for v in ring_lo]
+        for k in range(6):
+            bm.faces.new((ring_lo[k], ring_lo[(k + 1) % 6], ring_hi[(k + 1) % 6], ring_hi[k]))
+    me = bpy.data.meshes.new("Honeycomb")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("Honeycomb", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.modifiers.new("Wall", "SOLIDIFY").thickness = 0.0006
+    ob.data.materials.append(wall_m)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=6, radius=r * 0.97, depth=0.012)
+    proto = bpy.context.object
+    proto.data.materials.append(fill_m)
+    proto.rotation_euler = (0, 0, math.pi / 6)
+    for (x, y, i) in hexes:
+        f = proto.copy()
+        bpy.context.scene.collection.objects.link(f)
+        f.location = (x, y, -0.006)
+        f["row"] = i
+        fills.append(f)
+    proto.hide_render = True
+    bpy.ops.mesh.primitive_plane_add(size=0.6, location=(0, 0, -0.0125))
+    base = bpy.context.object
+    base.data.materials.append(c.mat("Carrier", (0.18, 0.19, 0.2), rough=0.45, metal=0.5))
+    return [ob, base], fills
 
 
 def build(sc, camob):
@@ -156,8 +201,9 @@ def build(sc, camob):
     chunk.name = "Char chunk"
     chunk.scale = (0.03, 0.028, 0.006)
     chunk.data.materials.append(charm)
+    hc_walls, hc_fill = _honeycomb()
     c.bloom(sc, threshold=1.0, strength=0.35, size=0.55)
-    return {"cam": camob, "char": char, "pyro": pyro, "virgin": virgin, "sheet": sheet, "flow": mpv, "glow": glow, "charm": charm,
+    return {"hc_walls": hc_walls, "hc_fill": hc_fill, "cam": camob, "char": char, "pyro": pyro, "virgin": virgin, "sheet": sheet, "flow": mpv, "glow": glow, "charm": charm,
             "bubs": bubs, "seeds": seeds, "chunk": chunk}
 
 
@@ -165,6 +211,19 @@ def place(ctx, st):
     ca, cb, ex = CAMS[st["kind"]]
     mode = ex["mode"]
     t, u = st["shot_t"], st["u"]
+    hc = mode == "honeycomb"
+    c.show(ctx["hc_walls"], hc)
+    rows_done = 34 * (0.25 + 0.75 * u)
+    for f in ctx["hc_fill"]:
+        f.hide_render = not hc or f["row"] > rows_done
+    for k in ("char", "pyro", "virgin", "sheet", "chunk"):
+        ctx[k].hide_render = hc
+    if hc:
+        for b in ctx["bubs"]:
+            b.hide_render = True
+        ctx["glow"].data.energy = 0.0
+        c.apply_cam(ctx["cam"], c.lerp_cam(ca, cb, u), clip=(0.002, 50.0))
+        return {"mode": mode, "rows_filled": round(rows_done, 1)}
     ctx["flow"].inputs["Location"].default_value = (-0.6 * st["film_t"], 0.0, 0.0)
     ctx["charm"].node_tree.nodes["Heat"].outputs[0].default_value = 3.0
     ctx["glow"].data.energy = 1.0

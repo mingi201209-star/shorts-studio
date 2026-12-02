@@ -5,103 +5,103 @@
  "words": [
   {
    "text": "Orion's",
-   "start": 1.143292,
-   "end": 1.741
+   "start": 0.42725,
+   "end": 0.975
   },
   {
    "text": "shield",
-   "start": 1.765,
-   "end": 2.159
+   "start": 0.998,
+   "end": 1.347
   },
   {
    "text": "is",
-   "start": 2.218,
-   "end": 2.31
+   "start": 1.405,
+   "end": 1.486
   },
   {
    "text": "sixteen",
-   "start": 2.357,
-   "end": 2.821
+   "start": 1.544,
+   "end": 2.02
   },
   {
    "text": "and",
-   "start": 2.879,
-   "end": 2.961
+   "start": 2.067,
+   "end": 2.148
   },
   {
    "text": "a",
-   "start": 3.007,
-   "end": 3.042
+   "start": 2.194,
+   "end": 2.229
   },
   {
    "text": "half",
-   "start": 3.123,
-   "end": 3.344
+   "start": 2.299,
+   "end": 2.508
   },
   {
    "text": "feet",
-   "start": 3.39,
-   "end": 3.599
+   "start": 2.566,
+   "end": 2.763
   },
   {
    "text": "across",
-   "start": 3.634,
-   "end": 4.168
+   "start": 2.798,
+   "end": 3.379
   },
   {
    "text": "The",
-   "start": 4.818,
-   "end": 4.981
+   "start": 3.808,
+   "end": 3.936
   },
   {
    "text": "biggest",
-   "start": 5.108,
-   "end": 5.538
+   "start": 4.005,
+   "end": 4.354
   },
   {
    "text": "of",
-   "start": 5.596,
-   "end": 5.666
+   "start": 4.4,
+   "end": 4.447
   },
   {
    "text": "its",
-   "start": 5.724,
-   "end": 5.851
+   "start": 4.505,
+   "end": 4.621
   },
   {
    "text": "kind",
-   "start": 5.909,
-   "end": 6.397
+   "start": 4.667,
+   "end": 5.016
   },
   {
    "text": "ever",
-   "start": 6.653,
-   "end": 6.978
+   "start": 5.085,
+   "end": 5.294
   },
   {
    "text": "built",
-   "start": 7.047,
-   "end": 7.268
+   "start": 5.364,
+   "end": 5.631
   },
   {
    "text": "for",
-   "start": 7.326,
-   "end": 7.465
+   "start": 5.689,
+   "end": 5.851
   },
   {
    "text": "a",
-   "start": 7.535,
-   "end": 7.57
+   "start": 5.898,
+   "end": 5.933
   },
   {
    "text": "crew",
-   "start": 7.628,
-   "end": 7.918
+   "start": 5.991,
+   "end": 6.316
   }
  ],
- "duration": 8.254694,
- "audio_onset_s": 1.173,
- "audio_sha256": "5a67d381ef1eefa8e5a08315f1dcb3fffb27d7f6364d66e477c272bb190ae81e",
+ "duration": 6.635102,
+ "audio_onset_s": 0.457,
+ "audio_sha256": "1f0a6a7d319f17a5e8f2a7d793a072863d47991c9492cfabb645614598e416c5",
  "available_seconds": 9.409999999999997,
  "fits": true
 }

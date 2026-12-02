@@ -5,88 +5,88 @@
  "words": [
   {
    "text": "It's",
-   "start": 0.761854,
-   "end": 0.94
+   "start": 0.354854,
+   "end": 0.557
   },
   {
    "text": "the",
-   "start": 0.975,
-   "end": 1.068
+   "start": 0.615,
+   "end": 0.72
   },
   {
    "text": "first",
-   "start": 1.138,
-   "end": 1.428
+   "start": 0.789,
+   "end": 1.068
   },
   {
    "text": "flight",
-   "start": 1.498,
-   "end": 1.8
+   "start": 1.115,
+   "end": 1.382
   },
   {
    "text": "of",
-   "start": 1.834,
-   "end": 1.892
+   "start": 1.416,
+   "end": 1.474
   },
   {
    "text": "the",
-   "start": 1.939,
-   "end": 2.009
+   "start": 1.509,
+   "end": 1.579
   },
   {
    "text": "spacecraft",
-   "start": 2.055,
-   "end": 2.717
+   "start": 1.614,
+   "end": 2.218
   },
   {
    "text": "NASA",
-   "start": 2.798,
-   "end": 3.204
+   "start": 2.252,
+   "end": 2.624
   },
   {
    "text": "built",
-   "start": 3.262,
-   "end": 3.518
+   "start": 2.659,
+   "end": 2.868
   },
   {
    "text": "to",
-   "start": 3.704,
-   "end": 3.82
+   "start": 2.902,
+   "end": 2.972
   },
   {
    "text": "carry",
-   "start": 3.901,
-   "end": 4.191
+   "start": 3.053,
+   "end": 3.344
   },
   {
    "text": "astronauts",
-   "start": 4.261,
-   "end": 4.783
+   "start": 3.413,
+   "end": 4.005
   },
   {
    "text": "back",
-   "start": 4.841,
-   "end": 5.027
+   "start": 4.052,
+   "end": 4.261
   },
   {
    "text": "there",
-   "start": 5.074,
-   "end": 5.329
+   "start": 4.319,
+   "end": 4.656
   },
   {
    "text": "Artemis",
-   "start": 6.118,
-   "end": 6.722
+   "start": 5.039,
+   "end": 5.608
   },
   {
    "text": "One",
-   "start": 6.861,
-   "end": 7.384
+   "start": 5.747,
+   "end": 6.362
   }
  ],
- "duration": 7.653878,
- "audio_onset_s": 0.792,
- "audio_sha256": "f1aee534a71729ceb47e04f210d878f25854d7aca5b4fcfe16f6bdb0c0f9adfc",
+ "duration": 6.635102,
+ "audio_onset_s": 0.385,
+ "audio_sha256": "46f81f584d0e323a8e612c753eebd81427ccf33d500fb9e64e6d526de32a77e0",
  "available_seconds": 8.16,
  "fits": true
 }

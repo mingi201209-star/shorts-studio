@@ -1,107 +1,77 @@
 {
- "text": "It measured every shake and every bit of radiation, so the next crew would know exactly what they'd feel.",
+ "text": "In the commander's seat: a manikin in a real spacesuit, covered in sensors.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "It",
-   "start": 0.349938,
-   "end": 0.488
-  },
-  {
-   "text": "measured",
-   "start": 0.557,
-   "end": 0.906
-  },
-  {
-   "text": "every",
-   "start": 0.952,
-   "end": 1.149
-  },
-  {
-   "text": "shake",
-   "start": 1.207,
-   "end": 1.486
-  },
-  {
-   "text": "and",
-   "start": 1.521,
-   "end": 1.602
-  },
-  {
-   "text": "every",
-   "start": 1.66,
-   "end": 1.869
-  },
-  {
-   "text": "bit",
-   "start": 1.927,
-   "end": 2.067
-  },
-  {
-   "text": "of",
-   "start": 2.113,
-   "end": 2.159
-  },
-  {
-   "text": "radiation",
-   "start": 2.194,
-   "end": 2.821
-  },
-  {
-   "text": "so",
-   "start": 3.204,
-   "end": 3.355
+   "text": "In",
+   "start": 0.031125,
+   "end": 0.128
   },
   {
    "text": "the",
-   "start": 3.413,
-   "end": 3.483
+   "start": 0.163,
+   "end": 0.232
   },
   {
-   "text": "next",
-   "start": 3.541,
-   "end": 3.762
+   "text": "commander's",
+   "start": 0.279,
+   "end": 0.778
   },
   {
-   "text": "crew",
-   "start": 3.808,
-   "end": 4.017
+   "text": "seat",
+   "start": 0.801,
+   "end": 1.045
   },
   {
-   "text": "would",
+   "text": "a",
+   "start": 1.242,
+   "end": 1.312
+  },
+  {
+   "text": "manikin",
+   "start": 1.405,
+   "end": 1.95
+  },
+  {
+   "text": "in",
+   "start": 2.02,
+   "end": 2.09
+  },
+  {
+   "text": "a",
+   "start": 2.159,
+   "end": 2.194
+  },
+  {
+   "text": "real",
+   "start": 2.322,
+   "end": 2.705
+  },
+  {
+   "text": "spacesuit",
+   "start": 2.786,
+   "end": 3.379
+  },
+  {
+   "text": "covered",
+   "start": 3.599,
+   "end": 4.005
+  },
+  {
+   "text": "in",
    "start": 4.052,
-   "end": 4.203
+   "end": 4.133
   },
   {
-   "text": "know",
-   "start": 4.238,
-   "end": 4.389
-  },
-  {
-   "text": "exactly",
-   "start": 4.458,
-   "end": 5.178
-  },
-  {
-   "text": "what",
-   "start": 5.248,
-   "end": 5.457
-  },
-  {
-   "text": "they'd",
-   "start": 5.492,
-   "end": 5.724
-  },
-  {
-   "text": "feel",
-   "start": 5.77,
-   "end": 6.13
+   "text": "sensors",
+   "start": 4.203,
+   "end": 4.725
   }
  ],
- "duration": 6.452245,
- "audio_onset_s": 0.38,
- "audio_sha256": "9072b8b71ffffc2079efae2f45184cae2ea18a95e833dd2abec4680479cc9ecb",
- "available_seconds": 9.420000000000002,
+ "duration": 5.041633,
+ "audio_onset_s": 0.061,
+ "audio_sha256": "ff3243760153e568e04549d44356e37bd0a85551aa7829c2b160fdd9037da90f",
+ "available_seconds": 6.920000000000002,
  "fits": true
 }

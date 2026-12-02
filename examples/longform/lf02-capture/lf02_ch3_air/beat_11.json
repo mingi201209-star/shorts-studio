@@ -1,102 +1,62 @@
 {
- "text": "The shield's face reaches five thousand degrees Fahrenheit. About half as hot as the surface of the Sun.",
+ "text": "Squeezed that hard, the air heats to thousands of degrees.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "The",
-   "start": 0.062208,
-   "end": 0.139
-  },
-  {
-   "text": "shield's",
-   "start": 0.186,
+   "text": "Squeezed",
+   "start": 0.141083,
    "end": 0.534
   },
   {
-   "text": "face",
-   "start": 0.58,
-   "end": 0.882
+   "text": "that",
+   "start": 0.557,
+   "end": 0.789
   },
   {
-   "text": "reaches",
-   "start": 0.94,
-   "end": 1.265
+   "text": "hard",
+   "start": 0.848,
+   "end": 1.231
   },
   {
-   "text": "five",
-   "start": 1.358,
-   "end": 1.707
+   "text": "the",
+   "start": 1.498,
+   "end": 1.625
   },
   {
-   "text": "thousand",
-   "start": 1.741,
+   "text": "air",
+   "start": 1.683,
+   "end": 1.834
+  },
+  {
+   "text": "heats",
+   "start": 1.892,
    "end": 2.113
   },
   {
-   "text": "degrees",
+   "text": "to",
    "start": 2.159,
-   "end": 2.508
+   "end": 2.241
   },
   {
-   "text": "Fahrenheit",
-   "start": 2.577,
-   "end": 3.286
-  },
-  {
-   "text": "About",
-   "start": 3.599,
-   "end": 3.901
-  },
-  {
-   "text": "half",
-   "start": 3.959,
-   "end": 4.168
-  },
-  {
-   "text": "as",
-   "start": 4.226,
-   "end": 4.307
-  },
-  {
-   "text": "hot",
-   "start": 4.365,
-   "end": 4.598
-  },
-  {
-   "text": "as",
-   "start": 4.644,
-   "end": 4.714
-  },
-  {
-   "text": "the",
-   "start": 4.772,
-   "end": 4.841
-  },
-  {
-   "text": "surface",
-   "start": 4.911,
-   "end": 5.283
+   "text": "thousands",
+   "start": 2.368,
+   "end": 2.914
   },
   {
    "text": "of",
-   "start": 5.317,
-   "end": 5.387
+   "start": 2.949,
+   "end": 2.995
   },
   {
-   "text": "the",
-   "start": 5.433,
-   "end": 5.515
-  },
-  {
-   "text": "Sun",
-   "start": 5.573,
-   "end": 5.956
+   "text": "degrees",
+   "start": 3.042,
+   "end": 3.541
   }
  ],
- "duration": 6.269388,
- "audio_onset_s": 0.092,
- "audio_sha256": "a902015ae7d7917812980ef218398e0de3266b3f8a9c873942568d7a70bafa0c",
- "available_seconds": 9.0,
+ "duration": 3.892245,
+ "audio_onset_s": 0.171,
+ "audio_sha256": "3b26efbfaf4c3d1873a2bbec2e2b349a16491bc62abf55460b709275b593d8c3",
+ "available_seconds": 5.659999999999997,
  "fits": true
 }

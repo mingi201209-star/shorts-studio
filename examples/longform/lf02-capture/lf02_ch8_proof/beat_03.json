@@ -1,32 +1,112 @@
 {
- "text": "This time, no skip.",
+ "text": "A NASA jet was waiting along its path with a special camera, to film the shield's heat from the outside.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 0.95",
  "words": [
   {
-   "text": "This",
-   "start": 0.040792,
-   "end": 0.209
+   "text": "A",
+   "start": 0.187938,
+   "end": 0.255
   },
   {
-   "text": "time",
-   "start": 0.255,
-   "end": 0.499
+   "text": "NASA",
+   "start": 0.383,
+   "end": 0.708
   },
   {
-   "text": "no",
-   "start": 0.546,
-   "end": 0.65
+   "text": "jet",
+   "start": 0.778,
+   "end": 1.022
   },
   {
-   "text": "skip",
-   "start": 0.697,
-   "end": 0.975
+   "text": "was",
+   "start": 1.068,
+   "end": 1.196
+  },
+  {
+   "text": "waiting",
+   "start": 1.254,
+   "end": 1.567
+  },
+  {
+   "text": "along",
+   "start": 1.614,
+   "end": 1.823
+  },
+  {
+   "text": "its",
+   "start": 1.869,
+   "end": 1.974
+  },
+  {
+   "text": "path",
+   "start": 2.02,
+   "end": 2.368
+  },
+  {
+   "text": "with",
+   "start": 2.415,
+   "end": 2.543
+  },
+  {
+   "text": "a",
+   "start": 2.589,
+   "end": 2.624
+  },
+  {
+   "text": "special",
+   "start": 2.682,
+   "end": 3.135
+  },
+  {
+   "text": "camera",
+   "start": 3.204,
+   "end": 3.692
+  },
+  {
+   "text": "to",
+   "start": 3.947,
+   "end": 4.04
+  },
+  {
+   "text": "film",
+   "start": 4.098,
+   "end": 4.331
+  },
+  {
+   "text": "the",
+   "start": 4.365,
+   "end": 4.435
+  },
+  {
+   "text": "shield's",
+   "start": 4.458,
+   "end": 4.772
+  },
+  {
+   "text": "heat",
+   "start": 4.807,
+   "end": 4.969
+  },
+  {
+   "text": "from",
+   "start": 5.016,
+   "end": 5.143
+  },
+  {
+   "text": "the",
+   "start": 5.178,
+   "end": 5.248
+  },
+  {
+   "text": "outside",
+   "start": 5.306,
+   "end": 5.921
   }
  ],
- "duration": 1.332245,
- "audio_onset_s": 0.071,
- "audio_sha256": "bb4db12bcd0597d254f882e48d3d9a3e9860d13f932b256f9591ce621eea0a99",
- "available_seconds": 3.16,
+ "duration": 6.217143,
+ "audio_onset_s": 0.218,
+ "audio_sha256": "9e262a0c5d36b0643e6151b280a0d240cacf79aa34dc642d94f3fac398a8fd38",
+ "available_seconds": 9.83,
  "fits": true
 }
