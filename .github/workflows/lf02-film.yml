@@ -87,7 +87,8 @@ jobs:
           xvfb-run -a "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b -t 4 --python-exit-code 1 \
             -P benchmarks/lf02_moon/render.py -- --frames ${{ matrix.start }}-${{ matrix.end }} \
             --res-scale ${{ needs.plan.outputs.res_scale }} --samples ${{ needs.plan.outputs.samples }} --jpeg --out "$RUNNER_TEMP/native" > "$RUNNER_TEMP/native/render.log" 2>&1 || { tail -40 "$RUNNER_TEMP/native/render.log"; exit 1; }
-          grep -c "LF02_FRAME {" "$RUNNER_TEMP/native/render.log"
+          # a shard of real NASA footage only renders nothing (the assembler makes those frames): zero is fine
+          echo "rendered $(grep -c 'LF02_FRAME {' "$RUNNER_TEMP/native/render.log" || true) frames"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lf02-panels-${{ matrix.start }}
