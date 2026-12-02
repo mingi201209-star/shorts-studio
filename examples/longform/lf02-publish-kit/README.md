@@ -38,8 +38,8 @@ Footage and photos: NASA (Orion's onboard camera, the splashdown and recovery, t
 Would you ride the skip entry home, or take the shorter path down? 🚀👇
 
 ## Thumbnail (from the long-form analysis: one hero object, 2-4 words)
-- A: the real Artemis I heat shield on its stand (NASA photo), red circles on three char-loss spots, text "103 HOLES".
-- B: the glowing capsule from our entry shot over the dark Pacific, text "25,000 MPH".
+- A (recommended): NASA's photo of the Artemis I shield on its stand, three char-loss spots circled, "IT CAME BACK BROKEN": ep05-review/lf02-thumb-A-shield.jpg.
+- B: our entry render, the capsule in plasma over the Pacific, "25,000 MPH": ep05-review/lf02-thumb-B-plasma.jpg (benchmarks/lf02_moon/thumbnail.py).
 
 ## Upload
 - Upload `LF02-coming-home-from-the-moon.mp4`; add `lf02.srt` as English subtitles; paste the chapters in the description (as above).
