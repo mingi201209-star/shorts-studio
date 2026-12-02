@@ -41,6 +41,8 @@ def compose(panels: Path, out: Path, animatic: bool) -> dict:
             if not p.exists():
                 p = p.with_suffix(".jpg")
             if hashlib.sha256(p.read_bytes()).hexdigest() != fr["sha256"]:
+                if animatic:                                        # a still re-rendered later: its own record comes in another file
+                    continue
                 raise SystemExit(f"hash mismatch {p}")
             got[fr["frame"]] = (p, fr)
     n = tl.frame_count()

@@ -5,7 +5,8 @@ on-screen moments. Lessons from Long-form 1 (a 5-minute compilation of re-framed
 arc): this one is made for 16:9 from the start, photoreal at 1080p (the EP.42/EP.43 pipeline: NASA models, real satellite imagery of
 the day), and told as one story with a question at the start, rising stakes, a twist and a payoff.
 
-Status: DRAFT for the owner's review. Nothing recorded or rendered yet.
+Status (2026-12-02): script frozen and recorded; all 89 shots built and storyboarded; an animatic (one still per shot, the real
+narration and effects) sent to the owner for review before the long render. See "Build" at the end.
 
 ## Format
 - 16:9 1920x1080, 24 fps, about 9 minutes (about 1,300 words at about 150 wpm, the long-form pace), English, Bumper's voice.
@@ -142,3 +143,20 @@ And for the record: I'd still like a parachute.
    (103 spots) and the clean one (9), the Moon flyby, Artemis II's path.
 4. Storyboard stills at 16:9 for every shot, for the owner, before any long render.
 5. CI render in shards (about 13,000 frames), assembly, gates (as LF01 plus the Shorts' photoreal checks), thumbnails, publish kit.
+
+## Build (2026-12-02, owner: "만들어봐")
+- Script frozen after a facts pass (crossing the US: about seven minutes, not six; the shock "about a foot" ahead; eleven parachutes
+  in about four minutes; two blackouts; the shield's thickness left out, no source) and extended to eight minutes with checked lines
+  (why the Moon return carries twice the energy; the blunt-body idea; the arc-jet tests; the recovery: divers, the flooded well deck,
+  about five hours; the separation bolts; the breathable Avcoat for Artemis III). 84 lines, 1,135 words, recorded in Bumper's voice
+  (ElevenLabs, speed 0.95): examples/longform/lf02-capture; laid out by benchmarks/lf02_moon/timeline.py: 89 shots, 8:04 (11,626
+  frames), nine chapters.
+- Code: benchmarks/lf02_moon/ (model.py: claims gate PASS; timeline.py; audio.py; sfx.py; sets_*.py: entry, space, cabin, lab, cut,
+  arcjet, skip, lake, ground, chutes, ocean; chutes.py; shield_maps.py: the 103 and 9 char-loss spots; render.py; storyboard.py;
+  assemble.py). Assets: NASA CGI Moon Kit (assets/nasa_moon), the EP.42/EP.43 NASA Earth imagery and station model.
+- Animatic (every shot's middle still held for its length, 480x270 at 16 samples, the real narration and effects): every gate PASS but
+  smoothness (needs every frame): lines shown, claims model, no scene text, no black frames, length 484 s (mid-roll ads need 480),
+  mix -14 LUFS (speech at least 8 dB over the effects). ep05-review/LF02-animatic-review.mp4, ep05-review/LF02-storyboard.jpg.
+- Next: the owner's notes; a polish pass on the weakest sets (the cabin and its manikin, the shield cutaway's glow, the parachutes seen
+  from below, the lake's stone); then the CI render (.github/workflows/lf02-film.yml, 1920x1080, 16 samples, about 243 shards of 48
+  frames, about a day on free runners).

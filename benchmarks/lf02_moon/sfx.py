@@ -79,10 +79,10 @@ def segment_sound(s: dict, rng) -> tuple[np.ndarray, list]:
         else:
             g = np.ones(n)
         close = kind in ("shield", "flare", "standoff", "hot", "shield_face", "plasma_close")
-        x += _bed(n, 25, 380, rng, -15 if close else -17) * g + _bed(n, 400, 2500, rng, -30) * g
-        x += db(-27) * np.sin(2 * np.pi * 47 * t + 0.8 * np.sin(2 * np.pi * 6.3 * t)) * g
+        x += _bed(n, 25, 380, rng, -21 if close else -23) * g + _bed(n, 400, 2500, rng, -34) * g
+        x += db(-31) * np.sin(2 * np.pi * 47 * t + 0.8 * np.sin(2 * np.pi * 6.3 * t)) * g
         if close:
-            x += db(-24) * _crackle(n, rng, int(30 * L)) * g
+            x += db(-29) * _crackle(n, rng, int(30 * L)) * g
         if kind == "ei":
             x += _bed(n, 80, 600, rng, -40, wob=0.5)
         ev.append("the shock layer's roar")
@@ -118,7 +118,7 @@ def segment_sound(s: dict, rng) -> tuple[np.ndarray, list]:
             _place(x, 0.45 * L, _snap(rng, 0.6), db(-10))
             ev.append("the char's crack and pop")
     elif st == "arcjet":
-        x += _bed(n, 60, 6000, rng, -18) + _bed(n, 20, 120, rng, -20)
+        x += _bed(n, 60, 6000, rng, -25) + _bed(n, 20, 120, rng, -26)
         if kind == "crack":
             _place(x, 0.7 * L, _snap(rng, 0.5), db(-12))
     elif st == "skip":
