@@ -41,12 +41,22 @@ jobs:
           all_ = [{"start": s, "end": min(s + size - 1, n - 1)} for s in range(0, n, size)]
           only = req.get("rerender")                               # [[first, last], ...]: only the shards touching these frames
           inc = [x for x in all_ if not only or any(x["start"] <= b and a <= x["end"] for a, b in only)]
+          split = int(req.get("split", 1))                         # a shard too slow for one runner: render it in parts
+          jobs = []
+          for x in inc:
+              if split <= 1:
+                  jobs.append({**x, "name": str(x["start"])})
+                  continue
+              k = -(-(x["end"] - x["start"] + 1) // split)
+              for i, a in enumerate(range(x["start"], x["end"] + 1, k)):
+                  jobs.append({"start": a, "end": min(a + k - 1, x["end"]), "name": f"{x['start']}-p{i}"})
+          inc = jobs
           print("res_scale=" + str(float(req.get("res_scale", 1.0))))
           print("samples=" + str(int(req.get("samples", 16))))
           print("frames_run=" + str(req.get("frames_run", "")))
           print("render=" + ("true" if (not req.get("frames_run") or only) else "false"))
           print("shards=" + str(len(all_)))
-          print("matrix=" + json.dumps({"include": inc or [all_[0]]}))
+          print("matrix=" + json.dumps({"include": inc or [{**all_[0], "name": str(all_[0]["start"])}]}))
           PY
   frames:
     needs: plan
@@ -91,7 +101,7 @@ jobs:
           echo "rendered $(grep -c 'LF02_FRAME {' "$RUNNER_TEMP/native/render.log" || true) frames"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: lf02-panels-${{ matrix.start }}
+          name: lf02-panels-${{ matrix.name }}
           path: ${{ runner.temp }}/native/
           if-no-files-found: error
           retention-days: 14
@@ -133,8 +143,15 @@ jobs:
           if [ "${{ needs.plan.outputs.render }}" = "true" ]; then
             mkdir -p "$LF_WORK/fresh"
             gh run download "${{ github.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'lf02-panels-*' --dir "$LF_WORK/fresh"
-            for d in "$LF_WORK/fresh"/*; do
-              n="$(basename "$d")"; rm -rf "$LF_WORK/native/$n"; mv "$d" "$LF_WORK/native/$n"
+            for d in "$LF_WORK/fresh"/*; do                         # a shard rendered in parts (lf02-panels-N-pK) goes back into lf02-panels-N
+              n="$(basename "$d")"
+              if [[ "$n" =~ ^(lf02-panels-[0-9]+)-p[0-9]+$ ]]; then
+                base_n="${BASH_REMATCH[1]}"
+                [ -d "$LF_WORK/native/$base_n/.parts" ] || { rm -rf "$LF_WORK/native/$base_n"; mkdir -p "$LF_WORK/native/$base_n/.parts"; }
+                mv "$d" "$LF_WORK/native/$base_n/${n##*-}"
+              else
+                rm -rf "$LF_WORK/native/$n"; mv "$d" "$LF_WORK/native/$n"
+              fi
             done
           fi
           test "$(ls "$LF_WORK/native" | wc -l)" = "${{ needs.plan.outputs.shards }}"
