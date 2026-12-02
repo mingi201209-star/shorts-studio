@@ -30,41 +30,102 @@ N_SPRAY = 260
 
 
 def _ship():
-    """A grey amphibious transport dock's stern (generic): the hull, the superstructure, the stern gate lowered into the water and
-    the flooded well deck inside, its walls, overhead and the recovery cradle at its far end."""
+    """A grey amphibious transport dock (generic, no markings): a hull that narrows to the bow, the flight deck over the well deck,
+    the sloped superstructure and two enclosed octagonal masts; the stern gate lowered into the water, the flooded well deck inside
+    with its lamps and the recovery cradle at its far end."""
+    import bmesh
     grey = c.mat("Haze grey", (0.2, 0.215, 0.23), rough=0.6, metal=0.1)
+    nz = grey.node_tree.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.4
+    rr = grey.node_tree.nodes.new("ShaderNodeMapRange")
+    rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = 0.45, 0.8
+    grey.node_tree.links.new(nz.outputs["Fac"], rr.inputs["Value"])
+    grey.node_tree.links.new(rr.outputs["Result"], grey.node_tree.nodes["Principled BSDF"].inputs["Roughness"])
     dark = c.mat("Well deck", (0.05, 0.05, 0.055), rough=0.7)
+    boot = c.mat("Boot top", (0.03, 0.03, 0.035), rough=0.5)
     parts = []
+    L, B, FB, WD = 208.0, 32.0, 12.0, 60.0          # length, beam, freeboard, the well deck's length
 
-    def box(loc, scale, m, name="Ship"):
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
-        o = bpy.context.object
-        o.name = name
-        o.scale = scale
+    def half_beam(y):
+        if y < L * 0.6:
+            return B / 2
+        u = (y - L * 0.6) / (L * 0.4)
+        return B / 2 * math.sqrt(max(0.0, 1.0 - u ** 1.7))
+
+    def solid(name, sections, m):
+        """A closed body from (y, half width, z bottom, z top) sections along the length."""
+        bm = bmesh.new()
+        rings = []
+        for (y, hw, z0, z1) in sections:
+            hw = max(hw, 0.05)
+            rings.append([bm.verts.new(v) for v in ((-hw, y, z0), (hw, y, z0), (hw * 1.04, y, z1), (-hw * 1.04, y, z1))])
+        for i in range(len(rings) - 1):
+            for k in range(4):
+                bm.faces.new((rings[i][k], rings[i][(k + 1) % 4], rings[i + 1][(k + 1) % 4], rings[i + 1][k]))
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[-1])
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
         o.data.materials.append(m)
         parts.append(o)
         return o
-    L, B = 200.0, 32.0
-    box((-B / 2 + 3.0, 100.0, 3.0), (6.0, L, 18.0), grey)          # port and starboard sides of the hull (the well deck between)
-    box((B / 2 - 3.0, 100.0, 3.0), (6.0, L, 18.0), grey)
-    box((0.0, 130.0, 3.0), (B, L - 60.0, 18.0), grey)              # the forward hull
-    box((0.0, 70.0, 13.0), (B, 140.0, 2.0), grey)                  # the flight deck over the well deck
-    box((0.0, 150.0, 22.0), (24.0, 60.0, 16.0), grey)              # the superstructure
-    box((0.0, 150.0, 34.0), (6.0, 6.0, 10.0), grey)                # the mast
-    box((0.0, 30.0, -2.0), (B - 12.0, 60.0, 0.4), dark, "Well deck floor")
-    gate = box((0.0, 0.0, 0.5), (B - 12.0, 0.6, 10.0), grey, "Stern gate")
+    ys = [WD + (L - WD) * k / 24 for k in range(25)]
+    solid("Hull forward", [(y, half_beam(y), -6.0, FB + 0.8 * max(0.0, y - L * 0.8) / 10) for y in ys], grey)
+    for sx in (-1, 1):                                             # the well deck's side walls (the hull's wings)
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(sx * (B / 2 - 3.0), WD / 2, (FB - 6.0) / 2))
+        w = bpy.context.object
+        w.scale = (6.0, WD, FB + 6.0)
+        w.data.materials.append(grey)
+        parts.append(w)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, WD / 2, FB - 0.5))       # the flight deck over the well deck
+    fd = bpy.context.object
+    fd.scale = (B, WD, 1.0)
+    fd.data.materials.append(grey)
+    parts.append(fd)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, WD / 2, -1.2))           # the well deck's floor, under the flooding
+    fl = bpy.context.object
+    fl.scale = (B - 12.0, WD, 0.4)
+    fl.data.materials.append(dark)
+    parts.append(fl)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, WD - 0.5, (FB - 1.2) / 2))  # the well deck's forward bulkhead
+    bh = bpy.context.object
+    bh.scale = (B - 12.0, 1.0, FB + 1.2)
+    bh.data.materials.append(dark)
+    parts.append(bh)
+    sup = [(WD + 20.0, 13.0, FB, FB + 16.0), (WD + 75.0, 13.0, FB, FB + 16.0)]
+    solid("Superstructure", [(y, hw, z0, z1) for (y, hw, z0, z1) in sup], grey)
+    solid("Superstructure top", [(WD + 26.0, 10.0, FB + 16.0, FB + 22.0), (WD + 70.0, 10.0, FB + 16.0, FB + 22.0)], grey)
+    for y in (WD + 30.0, WD + 66.0):                               # the two enclosed masts
+        bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=4.2, radius2=2.4, depth=24.0, location=(0.0, y, FB + 34.0))
+        mst = bpy.context.object
+        mst.data.materials.append(grey)
+        parts.append(mst)
+    solid("Boot top", [(y, half_beam(y) + 0.05, -0.4, 0.6) for y in ys], boot)
+    gate = None
+    bpy.ops.mesh.primitive_cube_add(size=1.0)
+    gate = bpy.context.object
+    gate.name = "Stern gate"
+    gate.scale = (B - 12.0, 0.6, 11.0)
     gate.rotation_euler = (math.radians(-80), 0, 0)
-    gate.location = (0.0, -4.0, -0.5)
-    cradle = box((0.0, 52.0, -0.5), (6.0, 6.0, 1.5), c.mat("Cradle", (0.2, 0.3, 0.45), rough=0.4, metal=0.6), "Recovery cradle")
+    gate.location = (0.0, -4.5, -0.6)
+    gate.data.materials.append(grey)
+    parts.append(gate)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 50.0, -0.4))
+    cradle = bpy.context.object
+    cradle.name = "Recovery cradle"
+    cradle.scale = (6.0, 6.0, 1.6)
+    cradle.data.materials.append(c.mat("Cradle", (0.2, 0.3, 0.45), rough=0.4, metal=0.6))
+    parts.append(cradle)
     root = bpy.data.objects.new("Ship", None)
     bpy.context.scene.collection.objects.link(root)
     for o in parts:
         o.parent = root
-    inner = bpy.data.objects.new("Well deck lamps", None)
-    bpy.context.scene.collection.objects.link(inner)
     lamps = []
-    for y in (15.0, 30.0, 45.0):
-        bpy.ops.object.light_add(type="AREA", location=(0.0, y, 11.0))
+    for y in (12.0, 28.0, 44.0):
+        bpy.ops.object.light_add(type="AREA", location=(0.0, y, FB - 1.6))
         lp = bpy.context.object
         lp.data.size, lp.data.energy, lp.data.color = 6.0, 2500.0, (1.0, 0.9, 0.75)
         lp.rotation_euler = (math.pi, 0, 0)

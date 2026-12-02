@@ -28,6 +28,7 @@ def arguments():
     p.add_argument("--samples", type=int, default=16)
     p.add_argument("--frames", default="0-0")
     p.add_argument("--list", default="")
+    p.add_argument("--jpeg", action="store_true", help="write JPEG (quality 95) instead of PNG: a long film's PNGs do not fit a runner")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
@@ -53,11 +54,14 @@ def main():
         sc, camob = common.scene_setup(a.samples, getattr(mod, "EXPOSURE", -0.2))
         sc.render.resolution_x, sc.render.resolution_y = round(common.FRAME[0] * a.res_scale), round(common.FRAME[1] * a.res_scale)
         ctx = mod.build(sc, camob)
+        if a.jpeg:
+            sc.render.image_settings.file_format = "JPEG"
+            sc.render.image_settings.quality = 95
         for f in fs:
             t0 = time.time()
             st = tl.frame_state(f)
             info = mod.place(ctx, st)
-            path = a.out / f"frame_{f:05d}.png"
+            path = a.out / f"frame_{f:05d}.{'jpg' if a.jpeg else 'png'}"
             sc.render.filepath = str(path)
             bpy.ops.render.render(write_still=True)
             rec = {"frame": f, "segment": st["segment"], "set": st_name, "kind": st["kind"], "info": info,

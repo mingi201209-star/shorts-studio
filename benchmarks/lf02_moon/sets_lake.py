@@ -10,7 +10,7 @@ from mathutils import Vector
 from benchmarks.lf02_moon import common as c
 
 EXPOSURE = -1.5
-HOPS = [(0.0, 0.0), (0.42, 3.0), (0.78, 5.4), (1.08, 7.2), (1.32, 8.5)]   # (time of each touch, distance)
+from benchmarks.lf02_moon.model import STONE_HOPS as HOPS  # noqa: E402
 CAMS = {"skip": (c.cam((3.6, -1.6, 0.3), (3.0, 3.0, 0.05), 30.0), c.cam((3.8, -1.4, 0.3), (3.4, 3.4, 0.05), 30.0), {})}
 
 

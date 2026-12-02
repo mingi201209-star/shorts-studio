@@ -78,3 +78,7 @@ def skip_altitude_ft(s: float) -> float:
 def direct_altitude_ft(s: float) -> float:
     """Artemis II's path for the pictures: one descent, no climb."""
     return EI_FT * (1 - s) ** 1.4
+
+
+# the skipping stone (the lake shot): (time of each touch in s, distance in m); each hop a little shorter
+STONE_HOPS = [(0.0, 0.0), (0.42, 3.0), (0.78, 5.4), (1.08, 7.2), (1.32, 8.5)]
