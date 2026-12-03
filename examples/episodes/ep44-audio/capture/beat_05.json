@@ -1,0 +1,67 @@
+{
+ "text": "The water swallows the sound and the heat, flashing into steam.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.046,
+   "end": 0.139
+  },
+  {
+   "text": "water",
+   "start": 0.209,
+   "end": 0.557
+  },
+  {
+   "text": "swallows",
+   "start": 0.615,
+   "end": 1.045
+  },
+  {
+   "text": "the",
+   "start": 1.091,
+   "end": 1.161
+  },
+  {
+   "text": "sound",
+   "start": 1.207,
+   "end": 1.509
+  },
+  {
+   "text": "and",
+   "start": 1.556,
+   "end": 1.637
+  },
+  {
+   "text": "the",
+   "start": 1.672,
+   "end": 1.741
+  },
+  {
+   "text": "heat",
+   "start": 1.776,
+   "end": 2.02
+  },
+  {
+   "text": "flashing",
+   "start": 2.241,
+   "end": 2.694
+  },
+  {
+   "text": "into",
+   "start": 2.752,
+   "end": 2.926
+  },
+  {
+   "text": "steam",
+   "start": 2.984,
+   "end": 3.379
+  }
+ ],
+ "duration": 3.709388,
+ "audio_onset_s": 0.076,
+ "audio_sha256": "d59f6c558c42974c798b4cc26b610229cf3385392fed8dfc37cba958e658b906",
+ "available_seconds": 4,
+ "fits": true
+}

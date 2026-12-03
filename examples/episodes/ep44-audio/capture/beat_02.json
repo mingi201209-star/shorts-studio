@@ -1,0 +1,77 @@
+{
+ "text": "Its roar is so loud, the sound alone could shake the rocket apart.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Its",
+   "start": 0.013937,
+   "end": 0.186
+  },
+  {
+   "text": "roar",
+   "start": 0.232,
+   "end": 0.464
+  },
+  {
+   "text": "is",
+   "start": 0.511,
+   "end": 0.592
+  },
+  {
+   "text": "so",
+   "start": 0.65,
+   "end": 0.848
+  },
+  {
+   "text": "loud",
+   "start": 0.929,
+   "end": 1.312
+  },
+  {
+   "text": "the",
+   "start": 1.44,
+   "end": 1.544
+  },
+  {
+   "text": "sound",
+   "start": 1.602,
+   "end": 1.858
+  },
+  {
+   "text": "alone",
+   "start": 1.904,
+   "end": 2.241
+  },
+  {
+   "text": "could",
+   "start": 2.287,
+   "end": 2.461
+  },
+  {
+   "text": "shake",
+   "start": 2.508,
+   "end": 2.74
+  },
+  {
+   "text": "the",
+   "start": 2.775,
+   "end": 2.844
+  },
+  {
+   "text": "rocket",
+   "start": 2.902,
+   "end": 3.204
+  },
+  {
+   "text": "apart",
+   "start": 3.239,
+   "end": 3.622
+  }
+ ],
+ "duration": 3.892245,
+ "audio_onset_s": 0.044,
+ "audio_sha256": "03d881761e1b3e34239a7049ec875a9451f676b2683c5e39db6def45542a2cf6",
+ "available_seconds": 4,
+ "fits": true
+}

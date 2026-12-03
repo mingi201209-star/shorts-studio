@@ -1,0 +1,52 @@
+{
+ "text": "Those giant white clouds aren't smoke. They're steam.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Those",
+   "start": 0.062,
+   "end": 0.267
+  },
+  {
+   "text": "giant",
+   "start": 0.313,
+   "end": 0.592
+  },
+  {
+   "text": "white",
+   "start": 0.627,
+   "end": 0.801
+  },
+  {
+   "text": "clouds",
+   "start": 0.824,
+   "end": 1.126
+  },
+  {
+   "text": "aren't",
+   "start": 1.149,
+   "end": 1.335
+  },
+  {
+   "text": "smoke",
+   "start": 1.382,
+   "end": 1.683
+  },
+  {
+   "text": "They're",
+   "start": 1.73,
+   "end": 1.95
+  },
+  {
+   "text": "steam",
+   "start": 1.985,
+   "end": 2.45
+  }
+ ],
+ "duration": 2.742857,
+ "audio_onset_s": 0.092,
+ "audio_sha256": "c1f71bd256a801ee9bb4bc9cbb63e0291e2435e84cf9397295c109a3f68b840a",
+ "available_seconds": 4,
+ "fits": true
+}

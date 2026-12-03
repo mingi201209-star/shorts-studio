@@ -1,0 +1,57 @@
+{
+ "text": "So twenty seconds before liftoff, the pad floods itself.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.662646,
+   "end": 1.66
+  },
+  {
+   "text": "twenty",
+   "start": 1.741,
+   "end": 2.067
+  },
+  {
+   "text": "seconds",
+   "start": 2.136,
+   "end": 2.519
+  },
+  {
+   "text": "before",
+   "start": 2.577,
+   "end": 2.879
+  },
+  {
+   "text": "liftoff",
+   "start": 2.926,
+   "end": 3.402
+  },
+  {
+   "text": "the",
+   "start": 3.599,
+   "end": 3.704
+  },
+  {
+   "text": "pad",
+   "start": 3.773,
+   "end": 4.098
+  },
+  {
+   "text": "floods",
+   "start": 4.156,
+   "end": 4.481
+  },
+  {
+   "text": "itself",
+   "start": 4.528,
+   "end": 4.981
+  }
+ ],
+ "duration": 5.276735,
+ "audio_onset_s": 0.693,
+ "audio_sha256": "df5ff97341a70bbdc8ebe087d8693a531792526f277541c7ec24c32e71fadae1",
+ "available_seconds": 4,
+ "fits": false
+}

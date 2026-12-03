@@ -1,0 +1,52 @@
+{
+ "text": "And the rocket climbs out of it, untouched.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.044188,
+   "end": 0.139
+  },
+  {
+   "text": "the",
+   "start": 0.174,
+   "end": 0.244
+  },
+  {
+   "text": "rocket",
+   "start": 0.302,
+   "end": 0.615
+  },
+  {
+   "text": "climbs",
+   "start": 0.662,
+   "end": 0.987
+  },
+  {
+   "text": "out",
+   "start": 1.033,
+   "end": 1.161
+  },
+  {
+   "text": "of",
+   "start": 1.196,
+   "end": 1.254
+  },
+  {
+   "text": "it",
+   "start": 1.3,
+   "end": 1.416
+  },
+  {
+   "text": "untouched",
+   "start": 2.078,
+   "end": 2.937
+  }
+ ],
+ "duration": 3.239184,
+ "audio_onset_s": 0.074,
+ "audio_sha256": "16812d45c6b294a695248cdfed55c19ad9839ffa9a9b4d6e9abab8aab1a1255b",
+ "available_seconds": 4,
+ "fits": true
+}

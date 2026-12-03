@@ -1,0 +1,72 @@
+{
+ "text": "And me? I watched from three miles away. Still deafening. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.035396,
+   "end": 0.151
+  },
+  {
+   "text": "me",
+   "start": 0.197,
+   "end": 0.453
+  },
+  {
+   "text": "I",
+   "start": 0.859,
+   "end": 0.929
+  },
+  {
+   "text": "watched",
+   "start": 1.045,
+   "end": 1.289
+  },
+  {
+   "text": "from",
+   "start": 1.312,
+   "end": 1.44
+  },
+  {
+   "text": "three",
+   "start": 1.498,
+   "end": 1.718
+  },
+  {
+   "text": "miles",
+   "start": 1.776,
+   "end": 2.055
+  },
+  {
+   "text": "away",
+   "start": 2.101,
+   "end": 2.438
+  },
+  {
+   "text": "Still",
+   "start": 2.879,
+   "end": 3.17
+  },
+  {
+   "text": "deafening",
+   "start": 3.239,
+   "end": 3.704
+  },
+  {
+   "text": "I'm",
+   "start": 3.773,
+   "end": 3.901
+  },
+  {
+   "text": "fine",
+   "start": 3.959,
+   "end": 4.47
+  }
+ ],
+ "duration": 4.728163,
+ "audio_onset_s": 0.065,
+ "audio_sha256": "68164b337d6e04a3ca3c5fb7fb85fdf3f138d4101c739677a98a8a843ff25782",
+ "available_seconds": 4,
+ "fits": false
+}

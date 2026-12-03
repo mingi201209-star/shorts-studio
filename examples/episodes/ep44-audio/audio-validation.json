@@ -1,0 +1,246 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 30.702,
+  "cues": [
+    {
+      "start": 0.06000000000000005,
+      "end": 0.7626460000000002,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.808646,
+      "end": 1.6096460000000001,
+      "text": "a rocket's fire"
+    },
+    {
+      "start": 1.6566460000000003,
+      "end": 2.178646,
+      "text": "hits its own"
+    },
+    {
+      "start": 2.236646,
+      "end": 2.8406460000000004,
+      "text": "launch pad?"
+    },
+    {
+      "start": 3.0545830000000005,
+      "end": 3.6326460000000007,
+      "text": "Its roar is"
+    },
+    {
+      "start": 3.6906460000000005,
+      "end": 4.584646000000001,
+      "text": "so loud, the"
+    },
+    {
+      "start": 4.642646000000001,
+      "end": 5.501646000000001,
+      "text": "sound alone could"
+    },
+    {
+      "start": 5.548646000000001,
+      "end": 5.884646,
+      "text": "shake the"
+    },
+    {
+      "start": 5.942646000000001,
+      "end": 6.6626460000000005,
+      "text": "rocket apart."
+    },
+    {
+      "start": 6.922646000000001,
+      "end": 8.779000000000002,
+      "text": "So twenty seconds"
+    },
+    {
+      "start": 8.837000000000002,
+      "end": 9.964000000000002,
+      "text": "before liftoff, the"
+    },
+    {
+      "start": 10.033000000000001,
+      "end": 11.241000000000001,
+      "text": "pad floods itself."
+    },
+    {
+      "start": 11.492146000000002,
+      "end": 12.672000000000002,
+      "text": "Four hundred thousand"
+    },
+    {
+      "start": 12.730000000000002,
+      "end": 13.902000000000003,
+      "text": "gallons, more than"
+    },
+    {
+      "start": 13.972000000000003,
+      "end": 14.611000000000002,
+      "text": "half an Olympic"
+    },
+    {
+      "start": 14.657000000000004,
+      "end": 15.957000000000003,
+      "text": "pool, in under"
+    },
+    {
+      "start": 16.015,
+      "end": 16.468000000000004,
+      "text": "a minute."
+    },
+    {
+      "start": 16.714000000000002,
+      "end": 17.713,
+      "text": "The water swallows"
+    },
+    {
+      "start": 17.759000000000004,
+      "end": 18.305000000000003,
+      "text": "the sound and"
+    },
+    {
+      "start": 18.340000000000003,
+      "end": 19.362000000000002,
+      "text": "the heat, flashing"
+    },
+    {
+      "start": 19.42,
+      "end": 20.047000000000004,
+      "text": "into steam."
+    },
+    {
+      "start": 20.307000000000006,
+      "end": 21.046000000000003,
+      "text": "Those giant white"
+    },
+    {
+      "start": 21.069000000000006,
+      "end": 21.928000000000004,
+      "text": "clouds aren't smoke."
+    },
+    {
+      "start": 21.975000000000005,
+      "end": 22.695000000000004,
+      "text": "They're steam."
+    },
+    {
+      "start": 22.939188,
+      "end": 23.51,
+      "text": "And the rocket"
+    },
+    {
+      "start": 23.557000000000002,
+      "end": 24.149000000000004,
+      "text": "climbs out of"
+    },
+    {
+      "start": 24.195000000000004,
+      "end": 25.832000000000004,
+      "text": "it, untouched."
+    },
+    {
+      "start": 26.067396000000002,
+      "end": 26.485000000000003,
+      "text": "And me?"
+    },
+    {
+      "start": 26.891000000000005,
+      "end": 27.472000000000005,
+      "text": "I watched from"
+    },
+    {
+      "start": 27.530000000000005,
+      "end": 28.470000000000002,
+      "text": "three miles away."
+    },
+    {
+      "start": 28.911000000000005,
+      "end": 29.736000000000004,
+      "text": "Still deafening."
+    },
+    {
+      "start": 29.805000000000003,
+      "end": 30.502000000000002,
+      "text": "I'm fine."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.0406460000000006,
+      "narration_en": "What happens when a rocket's fire hits its own launch pad?",
+      "source_audio_sha256": "14c92252b54462c75ce360ef39b20d1b77bc3900cab37ef5a7bfcf30b15393b2"
+    },
+    {
+      "start": 3.0406460000000006,
+      "end": 6.862646000000002,
+      "narration_en": "Its roar is so loud, the sound alone could shake the rocket apart.",
+      "source_audio_sha256": "06cf4efa3a92230a531963964aaa16433b00ee42f758d74083ba4102a8497b56"
+    },
+    {
+      "start": 6.862646000000002,
+      "end": 11.441000000000003,
+      "narration_en": "So twenty seconds before liftoff, the pad floods itself.",
+      "source_audio_sha256": "cd43aee1ca626bba04543544046d1ceddf95283707db6262c3c15d74667d633e"
+    },
+    {
+      "start": 11.441000000000003,
+      "end": 16.668000000000003,
+      "narration_en": "Four hundred thousand gallons, more than half an Olympic pool, in under a minute.",
+      "source_audio_sha256": "36cbaff5a9b41c1dd568a15bba0d4b95c8bee7f03674b6c67362056bc676724c"
+    },
+    {
+      "start": 16.668000000000003,
+      "end": 20.247000000000003,
+      "narration_en": "The water swallows the sound and the heat, flashing into steam.",
+      "source_audio_sha256": "8871b154fc51e73cd0571a0910b7934edec7aa466aa09538f1b848f0052835ae"
+    },
+    {
+      "start": 20.247000000000003,
+      "end": 22.895000000000003,
+      "narration_en": "Those giant white clouds aren't smoke. They're steam.",
+      "source_audio_sha256": "e7e26eb82d2da3b3cedf2d97e2faa88236f8508ab33bab47d17367dccac7fbd7"
+    },
+    {
+      "start": 22.895000000000003,
+      "end": 26.032000000000004,
+      "narration_en": "And the rocket climbs out of it, untouched.",
+      "source_audio_sha256": "a1a8f95d9b987e76ee115e082d1811fd26558ab69353cdb294ece12054e439c0"
+    },
+    {
+      "start": 26.032000000000004,
+      "end": 30.702,
+      "narration_en": "And me? I watched from three miles away. Still deafening. I'm fine.",
+      "source_audio_sha256": "0a852208fffac2a8c1bfaccbdaf2c2cef3be0f154257f45cdd5852d129bec004"
+    }
+  ],
+  "silence_gaps": [
+    0.300063,
+    0.667063,
+    0.300292,
+    0.375292,
+    0.467583,
+    0.576667,
+    0.310333,
+    0.612417,
+    0.489354,
+    0.527354,
+    0.333167
+  ],
+  "loudness": {
+    "integrated_lufs": -16.2,
+    "loudness_range_lu": 2.3,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -16.0,
+      -16.4,
+      -15.8,
+      -16.7,
+      -16.0,
+      -16.3
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "94ea73f8229c2cf05aab5a96713c0eb587612db6e96a1574c1d38784a1ed0bc3"
+}

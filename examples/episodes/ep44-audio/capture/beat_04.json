@@ -1,0 +1,82 @@
+{
+ "text": "Four hundred thousand gallons, more than half an Olympic pool, in under a minute.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Four",
+   "start": 0.051146,
+   "end": 0.372
+  },
+  {
+   "text": "hundred",
+   "start": 0.441,
+   "end": 0.766
+  },
+  {
+   "text": "thousand",
+   "start": 0.801,
+   "end": 1.231
+  },
+  {
+   "text": "gallons",
+   "start": 1.289,
+   "end": 1.823
+  },
+  {
+   "text": "more",
+   "start": 2.125,
+   "end": 2.299
+  },
+  {
+   "text": "than",
+   "start": 2.334,
+   "end": 2.461
+  },
+  {
+   "text": "half",
+   "start": 2.531,
+   "end": 2.717
+  },
+  {
+   "text": "an",
+   "start": 2.763,
+   "end": 2.81
+  },
+  {
+   "text": "Olympic",
+   "start": 2.856,
+   "end": 3.17
+  },
+  {
+   "text": "pool",
+   "start": 3.216,
+   "end": 3.553
+  },
+  {
+   "text": "in",
+   "start": 4.11,
+   "end": 4.249
+  },
+  {
+   "text": "under",
+   "start": 4.307,
+   "end": 4.516
+  },
+  {
+   "text": "a",
+   "start": 4.574,
+   "end": 4.609
+  },
+  {
+   "text": "minute",
+   "start": 4.667,
+   "end": 5.027
+  }
+ ],
+ "duration": 5.276735,
+ "audio_onset_s": 0.081,
+ "audio_sha256": "0be37dc4e9ee31859c2e44d92e707f912a7a2cf8ed9e3f573a24aff6b28fffa4",
+ "available_seconds": 4,
+ "fits": false
+}
