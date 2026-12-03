@@ -54,7 +54,7 @@
       ],
       "duration": 2.690612,
       "audio_onset_s": 0.075,
-      "audio_sha256": "9a191a263c546fa403e96fe9460ccd664c8abdf20f65d2615dc39d30ac1a722b",
+      "audio_sha256": "7e16edba984581eacf56b7264688fcb012ce2be0df8ff1385f0897047eb2b267",
       "available_seconds": 5,
       "fits": true
     },
@@ -116,111 +116,91 @@
       ],
       "duration": 3.604898,
       "audio_onset_s": 0.349,
-      "audio_sha256": "b21e8ba03cf0a13b0a2a34388f97700d7925e9ec18e7c66efa024fe981552cb8",
+      "audio_sha256": "8b76129ab7896ca7b6bdfd39beb78a005c63ecc4c34b545f588478a1ac24a823",
       "available_seconds": 3,
       "fits": false
     },
     {
-      "text": "The front has two feet to crumple. The side has inches, so it's built like a steel cage.",
+      "text": "The side has just inches to crumple, so it's built like a steel cage.",
       "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
       "rate": "speed 1.1",
       "words": [
         {
           "text": "The",
-          "start": 0.046479,
-          "end": 0.139
-        },
-        {
-          "text": "front",
-          "start": 0.197,
-          "end": 0.464
-        },
-        {
-          "text": "has",
-          "start": 0.511,
-          "end": 0.673
-        },
-        {
-          "text": "two",
-          "start": 0.731,
-          "end": 0.906
-        },
-        {
-          "text": "feet",
-          "start": 0.975,
-          "end": 1.173
-        },
-        {
-          "text": "to",
-          "start": 1.207,
-          "end": 1.277
-        },
-        {
-          "text": "crumple",
-          "start": 1.335,
-          "end": 1.8
-        },
-        {
-          "text": "The",
-          "start": 2.148,
-          "end": 2.287
+          "start": 0.061188,
+          "end": 0.151
         },
         {
           "text": "side",
-          "start": 2.345,
-          "end": 2.728
+          "start": 0.209,
+          "end": 0.499
         },
         {
           "text": "has",
-          "start": 2.763,
-          "end": 2.949
+          "start": 0.534,
+          "end": 0.662
+        },
+        {
+          "text": "just",
+          "start": 0.72,
+          "end": 0.894
         },
         {
           "text": "inches",
-          "start": 3.019,
-          "end": 3.425
+          "start": 0.975,
+          "end": 1.289
+        },
+        {
+          "text": "to",
+          "start": 1.347,
+          "end": 1.416
+        },
+        {
+          "text": "crumple",
+          "start": 1.474,
+          "end": 1.927
         },
         {
           "text": "so",
-          "start": 3.878,
-          "end": 3.994
+          "start": 2.101,
+          "end": 2.241
         },
         {
           "text": "it's",
-          "start": 4.052,
-          "end": 4.191
+          "start": 2.299,
+          "end": 2.415
         },
         {
           "text": "built",
-          "start": 4.249,
-          "end": 4.54
+          "start": 2.45,
+          "end": 2.624
         },
         {
           "text": "like",
-          "start": 4.598,
-          "end": 4.795
+          "start": 2.67,
+          "end": 2.798
         },
         {
           "text": "a",
-          "start": 4.83,
-          "end": 4.853
+          "start": 2.821,
+          "end": 2.844
         },
         {
           "text": "steel",
-          "start": 4.899,
-          "end": 5.19
+          "start": 2.879,
+          "end": 3.111
         },
         {
           "text": "cage",
-          "start": 5.259,
-          "end": 5.828
+          "start": 3.17,
+          "end": 3.611
         }
       ],
-      "duration": 6.034286,
-      "audio_onset_s": 0.076,
-      "audio_sha256": "c5cb23bdde366bd6ab45aad03f0fd3f634cc017a167d3559811c69a638b74376",
-      "available_seconds": 6,
-      "fits": false
+      "duration": 3.84,
+      "audio_onset_s": 0.091,
+      "audio_sha256": "d6dbd90995de3255afd6b7a83910058c7713ba9a5ebd061e988b218d2bc3c425",
+      "available_seconds": 5,
+      "fits": true
     },
     {
       "text": "At twenty miles an hour, the side wraps the pole, and a curtain airbag catches the head.",
@@ -315,7 +295,7 @@
       ],
       "duration": 4.362449,
       "audio_onset_s": 0.0,
-      "audio_sha256": "8a9bdc9f3ca4d3bd277de658c5a3f88ce60627683955e499b5827be6a3349753",
+      "audio_sha256": "4dc2eb8bcfc96c98fbcc6a74efc94f38c7df8777c5c3345088d32275e5aa64ee",
       "available_seconds": 5,
       "fits": true
     },
@@ -367,7 +347,7 @@
       ],
       "duration": 3.657143,
       "audio_onset_s": 0.201,
-      "audio_sha256": "0f5299aaf56b2796a0bfba0b893e745d2f7f9c88dd5ab1df91c8d2feb880993c",
+      "audio_sha256": "015061230c808cab70275d708783c3b0d67010916601a04d76240bcc7d9524b0",
       "available_seconds": 4,
       "fits": true
     }

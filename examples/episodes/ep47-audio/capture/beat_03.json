@@ -1,102 +1,82 @@
 {
- "text": "The front has two feet to crumple. The side has inches, so it's built like a steel cage.",
+ "text": "The side has just inches to crumple, so it's built like a steel cage.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.1",
  "words": [
   {
    "text": "The",
-   "start": 0.046479,
-   "end": 0.139
-  },
-  {
-   "text": "front",
-   "start": 0.197,
-   "end": 0.464
-  },
-  {
-   "text": "has",
-   "start": 0.511,
-   "end": 0.673
-  },
-  {
-   "text": "two",
-   "start": 0.731,
-   "end": 0.906
-  },
-  {
-   "text": "feet",
-   "start": 0.975,
-   "end": 1.173
-  },
-  {
-   "text": "to",
-   "start": 1.207,
-   "end": 1.277
-  },
-  {
-   "text": "crumple",
-   "start": 1.335,
-   "end": 1.8
-  },
-  {
-   "text": "The",
-   "start": 2.148,
-   "end": 2.287
+   "start": 0.061188,
+   "end": 0.151
   },
   {
    "text": "side",
-   "start": 2.345,
-   "end": 2.728
+   "start": 0.209,
+   "end": 0.499
   },
   {
    "text": "has",
-   "start": 2.763,
-   "end": 2.949
+   "start": 0.534,
+   "end": 0.662
+  },
+  {
+   "text": "just",
+   "start": 0.72,
+   "end": 0.894
   },
   {
    "text": "inches",
-   "start": 3.019,
-   "end": 3.425
+   "start": 0.975,
+   "end": 1.289
+  },
+  {
+   "text": "to",
+   "start": 1.347,
+   "end": 1.416
+  },
+  {
+   "text": "crumple",
+   "start": 1.474,
+   "end": 1.927
   },
   {
    "text": "so",
-   "start": 3.878,
-   "end": 3.994
+   "start": 2.101,
+   "end": 2.241
   },
   {
    "text": "it's",
-   "start": 4.052,
-   "end": 4.191
+   "start": 2.299,
+   "end": 2.415
   },
   {
    "text": "built",
-   "start": 4.249,
-   "end": 4.54
+   "start": 2.45,
+   "end": 2.624
   },
   {
    "text": "like",
-   "start": 4.598,
-   "end": 4.795
+   "start": 2.67,
+   "end": 2.798
   },
   {
    "text": "a",
-   "start": 4.83,
-   "end": 4.853
+   "start": 2.821,
+   "end": 2.844
   },
   {
    "text": "steel",
-   "start": 4.899,
-   "end": 5.19
+   "start": 2.879,
+   "end": 3.111
   },
   {
    "text": "cage",
-   "start": 5.259,
-   "end": 5.828
+   "start": 3.17,
+   "end": 3.611
   }
  ],
- "duration": 6.034286,
- "audio_onset_s": 0.076,
- "audio_sha256": "f2042661523e445718c0ecf13d4872b767c3eadcb6f8ffdf94fcb25285dbaa07",
- "available_seconds": 6,
- "fits": false
+ "duration": 3.84,
+ "audio_onset_s": 0.091,
+ "audio_sha256": "2e2eae3782b789d24b0e5119d3ae1fba38df849b7078e14da85e53b66cc7f53a",
+ "available_seconds": 5,
+ "fits": true
 }

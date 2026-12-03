@@ -1,11 +1,11 @@
 {
- "text": "Subscribe for part thirteen: what happens when a car hits the back of a truck?",
+ "text": "Part thirteen: what happens when a car hits the back of a truck?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
- "rate": "model default",
- "audio_onset_s": 0.292,
- "source_mp3_sha256": "9af7580c6886ee3d353742d2b501b5546347ad39913c1b46da93112e1fe54f97",
- "wav_sha256": "e482ca30049c4e32aba4eb0f4307d3b2ce24f2905860f2073fc996a1234cae90",
- "note": "the series tail's line in Bumper's voice (ElevenLabs), 48 kHz mono. Part thirteen: the space episodes (EP.43, EP.44) were shelved when the series was refocused on car crashes, so EP.45 is part twelve and EP.46 part thirteen",
+ "rate": "speed 1.15",
+ "audio_onset_s": 0.43,
+ "source_mp3_sha256": "db8d2182a8422a1299771c7f5118de754b8b3db4f1dc4749d1bc4379b277b713",
+ "wav_sha256": "0383122e6207f11a5c287444251220a2b63fd2f38953cc6cbfd13a40b3f1684a",
+ "note": "the series tail's short line (owner: keep the Short short; the subscribe ask is in the pinned comment) in Bumper's voice (ElevenLabs), 48 kHz mono. Part thirteen: the space episodes (EP.43, EP.44) were shelved when the series was refocused on car crashes, so EP.45 is part twelve and EP.46 part thirteen",
  "next_episode": {
   "episode": "EP.46",
   "film": "What happens when a car hits the back of a truck?",
@@ -17,79 +17,69 @@
  },
  "words": [
   {
-   "text": "Subscribe",
-   "start": 0.262208,
-   "end": 0.906
-  },
-  {
-   "text": "for",
-   "start": 0.94,
-   "end": 1.045
-  },
-  {
-   "text": "part",
-   "start": 1.103,
-   "end": 1.312
+   "text": "Part",
+   "start": 0.4,
+   "end": 0.575167
   },
   {
    "text": "thirteen",
-   "start": 1.358,
-   "end": 2.009
+   "start": 0.610167,
+   "end": 1.121167
   },
   {
    "text": "what",
-   "start": 2.357,
-   "end": 2.566
+   "start": 1.829167,
+   "end": 1.992167
   },
   {
    "text": "happens",
-   "start": 2.624,
-   "end": 2.949
+   "start": 2.038167,
+   "end": 2.329167
   },
   {
    "text": "when",
-   "start": 2.984,
-   "end": 3.111
+   "start": 2.363167,
+   "end": 2.503167
   },
   {
    "text": "a",
-   "start": 3.158,
-   "end": 3.181
+   "start": 2.537167,
+   "end": 2.572167
   },
   {
    "text": "car",
-   "start": 3.239,
-   "end": 3.46
+   "start": 2.619167,
+   "end": 2.816167
   },
   {
    "text": "hits",
-   "start": 3.529,
-   "end": 3.715
+   "start": 2.863167,
+   "end": 3.013167
   },
   {
    "text": "the",
-   "start": 3.773,
-   "end": 3.855
+   "start": 3.048167,
+   "end": 3.118167
   },
   {
    "text": "back",
-   "start": 3.913,
-   "end": 4.122
+   "start": 3.153167,
+   "end": 3.315167
   },
   {
    "text": "of",
-   "start": 4.18,
-   "end": 4.238
+   "start": 3.362167,
+   "end": 3.408167
   },
   {
    "text": "a",
-   "start": 4.284,
-   "end": 4.319
+   "start": 3.455167,
+   "end": 3.478167
   },
   {
    "text": "truck",
-   "start": 4.365,
-   "end": 4.725
+   "start": 3.513167,
+   "end": 3.803167
   }
  ]
 }

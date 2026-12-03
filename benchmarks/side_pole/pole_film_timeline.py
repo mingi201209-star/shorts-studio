@@ -8,8 +8,8 @@ its steel cage; or at rest against the pole after the side hit).
 
 Lines:
 1. What happens when a car hits a pole sideways?   (the frozen opening)
-2. All that force lands on one spot: the driver's door.   (the opening's replay from above and the stopped car; then the front hit)
-3. The front has two feet to crumple. | The side has inches, | so it's built like a steel cage.
+2. All that force lands on one spot: the driver's door.   (the opening's replay from above and the stopped car; then the side hit, close)
+3. The side has just inches to crumple, | so it's built like a steel cage.   (owner: shorter, so nobody swipes away)
 4. At twenty miles an hour, | the side wraps the pole, | and a curtain airbag catches the head.   (the reveal: the wrap, close)
 5. And me? Driver's side. | Soft landing. I'm fine."""
 from __future__ import annotations
@@ -33,10 +33,8 @@ def cam(loc, target, lens, fstop=0.0, roll=0.0):
 # label, start, cam a, cam b, scene, lines.  scene: hit ("side" | "front"), sim0, rate; or pose ("cage" | "rest");
 # cut: the passenger side opened to see in; seat / bumper: Bumper
 SHOTS = [
-    ("B1-front", OPENING_FRAMES / FPS, cam((1.2, 3.6, 1.0), (1.1, 0.0, 0.6), 30.0), cam((1.15, 3.4, 0.98), (1.0, 0.0, 0.6), 30.0),
-     {"hit": "front", "sim0": -0.17, "rate": 0.12}, (2, 3)),
-    ("B2-side", (3, "side"), cam((-1.6, 1.9, 1.0), (0.4, 0.0, 0.75), 24.0), cam((-1.5, 1.8, 0.98), (0.4, 0.0, 0.75), 24.0),
-     {"hit": "side", "sim0": -0.025, "rate": 0.04}, (3,)),
+    ("B2-side", OPENING_FRAMES / FPS, cam((-1.6, 1.9, 1.0), (0.4, 0.0, 0.75), 24.0), cam((-1.5, 1.8, 0.98), (0.4, 0.0, 0.75), 24.0),
+     {"hit": "side", "sim0": -0.025, "rate": 0.04}, (2, 3)),
     ("C1-cage", (3, "so"), cam((-1.4, 3.6, 2.0), (1.6, 0.4, 0.7), 28.0), cam((-1.9, 2.6, 1.95), (1.6, 0.4, 0.7), 28.0),
      {"pose": "cage"}, (3,)),
     ("D1-speed", 4, cam((-6.0, -4.6, 1.1), (3.4, 0.5, 0.7), 60.0), cam((-5.9, -4.5, 1.1), (1.0, 0.3, 0.7), 55.0),

@@ -18,3 +18,10 @@
 | EP.54 | What happens when two cars hit head-on? | closing speed vs one car into a wall |
 
 Each topic's facts are checked against primary sources before its lines are recorded.
+
+## Length (owner, 2026-12-03: "short enough that nobody gets bored and swipes away")
+- The whole Short, teaser included, runs about 21-24 s: five narration lines in 17-18 s (EP.49 on: at most 17.5 s), then the
+  next part's teaser in about 3.5 s.
+- The teaser's spoken line is just "Part N: <the next question>" (no "Subscribe for"); the subscribe ask lives in the pinned comment.
+- EP.45 and EP.46 were already rendering at 20.3 s of narration, so with the short teaser they come to about 24.5 s; EP.47's line 3
+  was cut (5.8 s to 3.6 s) before its film render, so it comes to about 22 s; EP.48 about 21 s.

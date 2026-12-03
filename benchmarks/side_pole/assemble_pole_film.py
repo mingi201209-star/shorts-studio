@@ -94,14 +94,12 @@ def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
 
 
 def visible_action(frames: list[dict]) -> dict:
-    """The front hit crushes the nose; the side hit folds the door in; the cage shown with the body see-through; the car seen sliding
+    """The side hit folds the door in; the cage shown with the body see-through; the car seen sliding
     in at speed; the reveal folds the side around the pole; the curtain fills with Bumper in the seat; then Bumper standing, thumb up."""
     by = {}
     for fr in frames:
         by.setdefault(fr["segment"], []).append(fr["parts"][0])
     problems = []
-    if max((p.get("front_crush_m", 0) for p in by.get("B1-front", [])), default=0) < 0.3:
-        problems.append("the front hit does not show the nose crumpling")
     if max((p.get("fold_m", 0) for p in by.get("B2-side", [])), default=0) <= 0.1:
         problems.append("the side hit does not show the door folding in")
     if not by.get("C1-cage") or any(p.get("pose") != "cage" for p in by["C1-cage"]):

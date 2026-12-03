@@ -2,7 +2,7 @@
   "status": "PASS",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
-  "seconds": 19.83,
+  "seconds": 17.612,
   "cues": [
     {
       "start": 0.045083,
@@ -20,161 +20,149 @@
       "text": "a pole sideways?"
     },
     {
-      "start": 2.8106729999999995,
-      "end": 3.4557559999999996,
+      "start": 2.8107105999999997,
+      "end": 3.4557936,
       "text": "All that force"
     },
     {
-      "start": 3.501756,
-      "end": 4.163755999999999,
+      "start": 3.5017935999999996,
+      "end": 4.163793599999999,
       "text": "lands on one"
     },
     {
-      "start": 4.1987559999999995,
-      "end": 4.941756,
+      "start": 4.198793599999999,
+      "end": 4.9417936,
       "text": "spot: the"
     },
     {
-      "start": 4.999756,
-      "end": 5.707756,
+      "start": 4.999793599999999,
+      "end": 5.7077936,
       "text": "driver's door."
     },
     {
-      "start": 5.954295999999999,
-      "end": 6.580817,
-      "text": "The front has"
-    },
-    {
-      "start": 6.6388169999999995,
-      "end": 7.080817,
-      "text": "two feet"
-    },
-    {
-      "start": 7.1148169999999995,
-      "end": 7.7078169999999995,
-      "text": "to crumple."
-    },
-    {
-      "start": 8.055817,
-      "end": 8.856817,
+      "start": 5.9678922,
+      "end": 6.5687042,
       "text": "The side has"
     },
     {
-      "start": 8.926817,
-      "end": 10.098817,
-      "text": "inches, so it's"
+      "start": 6.6267042,
+      "end": 7.3227041999999996,
+      "text": "just inches to"
     },
     {
-      "start": 10.156817,
-      "end": 10.760817,
+      "start": 7.3807042,
+      "end": 8.3217042,
+      "text": "crumple, so it's"
+    },
+    {
+      "start": 8.3567042,
+      "end": 8.7507042,
       "text": "built like a"
     },
     {
-      "start": 10.806816999999999,
-      "end": 11.735817,
+      "start": 8.7857042,
+      "end": 9.517704199999999,
       "text": "steel cage."
     },
     {
-      "start": 11.935877999999999,
-      "end": 12.632877999999998,
+      "start": 9.717802800000001,
+      "end": 10.4148028,
       "text": "At twenty miles"
     },
     {
-      "start": 12.666877999999999,
-      "end": 13.235878,
+      "start": 10.448802800000001,
+      "end": 11.017802800000002,
       "text": "an hour, the"
     },
     {
-      "start": 13.317877999999999,
-      "end": 13.967877999999999,
+      "start": 11.0998028,
+      "end": 11.749802800000001,
       "text": "side wraps the"
     },
     {
-      "start": 13.990877999999999,
-      "end": 14.803878,
+      "start": 11.772802800000001,
+      "end": 12.585802800000002,
       "text": "pole, and a"
     },
     {
-      "start": 14.849877999999999,
-      "end": 15.697878,
+      "start": 12.6318028,
+      "end": 13.479802800000002,
       "text": "curtain airbag catches"
     },
     {
-      "start": 15.731877999999998,
-      "end": 16.057878,
+      "start": 13.5138028,
+      "end": 13.839802800000001,
       "text": "the head."
     },
     {
-      "start": 16.317938999999996,
-      "end": 16.773938999999995,
+      "start": 14.099901400000002,
+      "end": 14.555901400000002,
       "text": "And me?"
     },
     {
-      "start": 17.423938999999997,
-      "end": 18.201938999999996,
+      "start": 15.205901400000002,
+      "end": 15.9839014,
       "text": "Driver's side."
     },
     {
-      "start": 18.387938999999996,
-      "end": 19.037938999999998,
+      "start": 16.1699014,
+      "end": 16.819901400000003,
       "text": "Soft landing."
     },
     {
-      "start": 19.095938999999998,
-      "end": 19.629938999999997,
+      "start": 16.877901400000002,
+      "end": 17.4119014,
       "text": "I'm fine."
     }
   ],
   "beats": [
     {
       "start": 0,
-      "end": 2.7506729999999995,
+      "end": 2.7507105999999997,
       "narration_en": "What happens when a car hits a pole sideways?",
-      "source_audio_sha256": "9a191a263c546fa403e96fe9460ccd664c8abdf20f65d2615dc39d30ac1a722b"
+      "source_audio_sha256": "7e16edba984581eacf56b7264688fcb012ce2be0df8ff1385f0897047eb2b267"
     },
     {
-      "start": 2.7506729999999995,
-      "end": 5.907817,
+      "start": 2.7507105999999997,
+      "end": 5.9078922,
       "narration_en": "All that force lands on one spot: the driver's door.",
-      "source_audio_sha256": "b21e8ba03cf0a13b0a2a34388f97700d7925e9ec18e7c66efa024fe981552cb8"
+      "source_audio_sha256": "8b76129ab7896ca7b6bdfd39beb78a005c63ecc4c34b545f588478a1ac24a823"
     },
     {
-      "start": 5.907817,
-      "end": 11.935877999999999,
-      "narration_en": "The front has two feet to crumple. The side has inches, so it's built like a steel cage.",
-      "source_audio_sha256": "c5cb23bdde366bd6ab45aad03f0fd3f634cc017a167d3559811c69a638b74376"
+      "start": 5.9078922,
+      "end": 9.717802800000001,
+      "narration_en": "The side has just inches to crumple, so it's built like a steel cage.",
+      "source_audio_sha256": "d6dbd90995de3255afd6b7a83910058c7713ba9a5ebd061e988b218d2bc3c425"
     },
     {
-      "start": 11.935877999999999,
-      "end": 16.257938999999997,
+      "start": 9.717802800000001,
+      "end": 14.039901400000002,
       "narration_en": "At twenty miles an hour, the side wraps the pole, and a curtain airbag catches the head.",
-      "source_audio_sha256": "8a9bdc9f3ca4d3bd277de658c5a3f88ce60627683955e499b5827be6a3349753"
+      "source_audio_sha256": "4dc2eb8bcfc96c98fbcc6a74efc94f38c7df8777c5c3345088d32275e5aa64ee"
     },
     {
-      "start": 16.257938999999997,
-      "end": 19.83,
+      "start": 14.039901400000002,
+      "end": 17.612,
       "narration_en": "And me? Driver's side. Soft landing. I'm fine.",
-      "source_audio_sha256": "0f5299aaf56b2796a0bfba0b893e745d2f7f9c88dd5ab1df91c8d2feb880993c"
+      "source_audio_sha256": "015061230c808cab70275d708783c3b0d67010916601a04d76240bcc7d9524b0"
     }
   ],
   "silence_gaps": [
-    0.417604,
-    0.563771,
-    0.512083,
-    0.468854,
-    0.445021,
-    0.720333
+    0.417583,
+    0.468833,
+    0.442188,
+    0.720313
   ],
   "loudness": {
     "integrated_lufs": -16.1,
-    "loudness_range_lu": 2.3,
+    "loudness_range_lu": 1.8,
     "true_peak_dbfs": -1.5,
     "shot_integrated_lufs": [
-      -16.1,
-      -16.4,
-      -15.9
+      -16.0,
+      -16.3,
+      -16.1
     ]
   },
   "production_approved": false,
-  "narration_sha256": "5c44c89fca7541b6aec3ade2337e7811bbd45cba17ee024af88ed309bc7e7660"
+  "narration_sha256": "ad3298466f4db274821efded6e3054e595f16d9b7a035c85ba5d060fc80e268b"
 }
