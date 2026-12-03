@@ -138,9 +138,9 @@ def trailer():
         P.append(cube(f"Rail {sx}", (sx * 0.5, TRAILER_L / 2, m.SILL_Z - 0.06), (0.08, TRAILER_L, 0.25), steel))
     for k in range(40):
         P.append(cube(f"Cross member {k}", (0, 0.4 + k * 0.4, m.SILL_Z + 0.03), (2 * HALF_W - 0.1, 0.06, 0.12), steel))
-    # the tandem: two axles of dual tyres, the slider box, air springs
+    # the tandem (slid forward of the rear: a car that goes under stops short of it): two axles of dual tyres, the slider box, air springs
     r_t = 0.51
-    for ay in (1.9, 3.15):
+    for ay in (3.1, 4.35):
         P.append(_cyl(f"Axle {ay}", 0.07, 2.2, (0, ay, r_t), (0, math.pi / 2, 0), steel, 16))
         for sx in (-1, 1):
             for xo in (0.78, 1.08):
@@ -149,9 +149,9 @@ def trailer():
                     P.append(_cyl(f"Rim {ay} {sx}", 0.29, 0.28, (sx * xo + sx * 0.005, ay, r_t), (0, math.pi / 2, 0), rim_m, 28))
                     P.append(_cyl(f"Hub {ay} {sx}", 0.11, 0.3, (sx * xo + sx * 0.02, ay, r_t), (0, math.pi / 2, 0), steel, 16))
             P.append(_cyl(f"Air spring {ay} {sx}", 0.13, 0.3, (sx * 0.5, ay + 0.45, 0.82), (0, 0, 0), black, 18))
-    P.append(cube("Slider box", (0, 2.5, 0.98), (1.1, 2.6, 0.18), steel))
+    P.append(cube("Slider box", (0, 3.7, 0.98), (1.1, 2.6, 0.18), steel))
     for sx in (-1, 1):
-        P.append(cube(f"Mud flap {sx}", (sx * 0.93, 0.95, 0.62), (0.62, 0.012, 0.7), black))
+        P.append(cube(f"Mud flap {sx}", (sx * 0.93, 2.15, 0.62), (0.62, 0.012, 0.7), black))
         P.append(cube(f"Landing leg {sx}", (sx * 0.6, 11.8, 0.6), (0.1, 0.1, 1.2), steel))
         P.append(cube(f"Landing foot {sx}", (sx * 0.6, 11.8, 0.03), (0.25, 0.25, 0.06), steel))
     # the tractor's back at the far end: red cab, black fairing, a stack
