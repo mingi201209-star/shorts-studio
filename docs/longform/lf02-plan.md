@@ -179,3 +179,17 @@ And for the record: I'd still like a parachute.
   5,000 F, the 103-vs-9 comparison, credits.
 - Score: one section per chapter, a pulse in the tense chapters, risers into the cracked shield and the nine spots, silence before the
   twist.
+
+## v2.1: the full render (2026-12-03)
+- CI runs: 46873392065 (all 249 shards, 1920x1080, 16 samples), 47031841156 (shard 5720-5771 split in 8 parts: it had hit the
+  340-minute timeout), 47043246663 (the 8 fixed shots, 885 frames, in pieces of 25; one stuck piece cancelled and re-run),
+  47071566474 (final only: assembles the three runs).
+- The smoothness gate caught: the skip shots juddering (the trail's head snapped to its 400 samples and the camera followed: now
+  interpolated, sets_skip.py), the inbound shot's camera at rest at its ends (now a linear drift, sets_space.py), NASA photo push-ins
+  easing to a stop (archive.py) and a duplicated source frame in the real splashdown (blended, archive.py). Now 0 frozen frames.
+- The black-frame gate flagged the inbound shot's opening (the lit shield small against space): it now flags only dark frames with
+  nothing visible (99th percentile under 40).
+- Frames from two renderer versions, accepted in benchmarks/lf02_moon/renderer-versions.json (8,839 + 885 rendered, the rest NASA's
+  media). Every gate PASS: frames complete, claims model, lines shown, no scene text, no black frames, smoothness, length 537.8 s,
+  mix -14.7 LUFS / -1.7 dBTP (speech at least 8.5 dB over the effects).
+- Delivered: ep05-review/LF02-coming-home-from-the-moon.mp4, lf02.srt, lf02-chapters.txt.

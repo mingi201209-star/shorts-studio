@@ -1,6 +1,7 @@
 # Long-form 2 publish kit: coming home from the Moon (the owner uploads, nothing here uploads)
 
-16:9, 1920x1080, about 9 minutes. Narrated by Bumper. Real NASA footage and photos cut with our photoreal animation; long-form
+16:9, 1920x1080, 8:58 (ep05-review/LF02-coming-home-from-the-moon.mp4; CI runs 46873392065, 47031841156, 47043246663, final
+47071566474; every gate PASS). Narrated by Bumper. Real NASA footage and photos cut with our photoreal animation; long-form
 graphics (chapter cards, labels, speed and altitude readouts, the 103-vs-9 count); a music score. Captions are in `lf02.srt` (upload it
 as English subtitles).
 
@@ -43,7 +44,7 @@ Would you ride the skip entry home, or take the shorter path down? 🚀👇
 
 ## Upload
 - Upload `LF02-coming-home-from-the-moon.mp4`; add `lf02.srt` as English subtitles; paste the chapters in the description (as above).
-- Thumbnail: the glowing capsule against the dark limb, or the charred shield with its spots (the frame list in the CI report).
+- Thumbnail: A or B above.
 - Keep the NASA courtesy line; no NASA logo or name in the thumbnail text (nothing implies endorsement).
 
 ## Tags
