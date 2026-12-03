@@ -3,7 +3,7 @@
 Series: part twelve of "Built to Get Hit", the first of the car-crash run (the series was refocused on car crashes and cut to 20-25 s;
 the space episodes EP.43 and EP.44 were shelved). Note: EP.42's tail promised "part twelve: a spacecraft hitting the air"; this
 film takes the part-twelve slot instead. This film ends with part thirteen's teaser: EP.46's opening, a car slamming into the guard
-bar under a truck's back in slow motion, and "Subscribe for part thirteen: what happens when a car hits the back of a truck?".
+bar under a truck's back in slow motion, and "Part thirteen: what happens when a car hits the back of a truck?" (the teaser line was kept short so the Short stays short, about 24.5 s; the subscribe ask is in the pinned comment).
 
 ## Title (recommended)
 **What Happens When a Race Car Hits a Wall at Full Speed? 🏎️💥**
@@ -22,7 +22,7 @@ Facts: the SAFER barrier (Steel And Foam Energy Reduction) was developed at the 
 #Shorts #Racing #CarCrash #SAFERbarrier #Physics #HowItWorks #Engineering #Motorsport
 
 ## Pinned comment
-Concrete or foam? 🏎️👇 Part 13 is next: what happens when a car hits the back of a truck? 🚛💥
+Concrete or foam? 🏎️👇 Part 13 is next: what happens when a car hits the back of a truck? 🚛💥 Subscribe so you don't miss it 🔔
 
 ## Upload
 - Upload ep05-review/EP45-race-car-hits-the-wall.mp4 (it already ends with part thirteen's teaser).
