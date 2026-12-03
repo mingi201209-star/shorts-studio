@@ -1,0 +1,82 @@
+{
+ "text": "The shield's face hits five thousand degrees, half as hot as the Sun's surface.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.052146,
+   "end": 0.139
+  },
+  {
+   "text": "shield's",
+   "start": 0.186,
+   "end": 0.592
+  },
+  {
+   "text": "face",
+   "start": 0.662,
+   "end": 0.998
+  },
+  {
+   "text": "hits",
+   "start": 1.033,
+   "end": 1.219
+  },
+  {
+   "text": "five",
+   "start": 1.277,
+   "end": 1.614
+  },
+  {
+   "text": "thousand",
+   "start": 1.66,
+   "end": 2.02
+  },
+  {
+   "text": "degrees",
+   "start": 2.067,
+   "end": 2.566
+  },
+  {
+   "text": "half",
+   "start": 2.868,
+   "end": 3.111
+  },
+  {
+   "text": "as",
+   "start": 3.17,
+   "end": 3.239
+  },
+  {
+   "text": "hot",
+   "start": 3.286,
+   "end": 3.448
+  },
+  {
+   "text": "as",
+   "start": 3.495,
+   "end": 3.564
+  },
+  {
+   "text": "the",
+   "start": 3.611,
+   "end": 3.68
+  },
+  {
+   "text": "Sun's",
+   "start": 3.727,
+   "end": 4.017
+  },
+  {
+   "text": "surface",
+   "start": 4.052,
+   "end": 4.598
+  }
+ ],
+ "duration": 4.832653,
+ "audio_onset_s": 0.082,
+ "audio_sha256": "f88b7dae2fc418fecd1e32e38ebb571df430034b3ad30a751c44f209023de692",
+ "available_seconds": 6,
+ "fits": true
+}

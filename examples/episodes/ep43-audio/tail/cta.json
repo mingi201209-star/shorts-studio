@@ -1,0 +1,92 @@
+{
+ "text": "Subscribe for part thirteen: what happens when a rocket's fire hits its own launch pad?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "audio_onset_s": 0.27,
+ "source_mp3_sha256": "a94224c098300ae72d2ac5559aeb53a5cad68205633e8d86fe89d7351909441f",
+ "wav_sha256": "8b0e7c823936eb768c79c0775adb16fa690d165f158bf35247b2df27ad607646",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes (no pause after 'thirteen')",
+ "next_episode": {
+  "episode": "EP.44",
+  "film": "What happens when a rocket's fire hits its own launch pad?",
+  "frames": null,
+  "ci_run": null
+ },
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.239688,
+   "end": 0.952
+  },
+  {
+   "text": "for",
+   "start": 1.01,
+   "end": 1.138
+  },
+  {
+   "text": "part",
+   "start": 1.207,
+   "end": 1.428
+  },
+  {
+   "text": "thirteen",
+   "start": 1.463,
+   "end": 1.985
+  },
+  {
+   "text": "what",
+   "start": 2.194,
+   "end": 2.392
+  },
+  {
+   "text": "happens",
+   "start": 2.461,
+   "end": 2.798
+  },
+  {
+   "text": "when",
+   "start": 2.833,
+   "end": 2.961
+  },
+  {
+   "text": "a",
+   "start": 2.995,
+   "end": 3.019
+  },
+  {
+   "text": "rocket's",
+   "start": 3.088,
+   "end": 3.437
+  },
+  {
+   "text": "fire",
+   "start": 3.483,
+   "end": 3.785
+  },
+  {
+   "text": "hits",
+   "start": 3.82,
+   "end": 3.994
+  },
+  {
+   "text": "its",
+   "start": 4.04,
+   "end": 4.145
+  },
+  {
+   "text": "own",
+   "start": 4.18,
+   "end": 4.307
+  },
+  {
+   "text": "launch",
+   "start": 4.354,
+   "end": 4.632
+  },
+  {
+   "text": "pad",
+   "start": 4.679,
+   "end": 5.05
+  }
+ ]
+}

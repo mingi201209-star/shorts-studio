@@ -1,0 +1,62 @@
+{
+ "text": "Squeezed that hard, it gets so hot it glows: plasma.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Squeezed",
+   "start": 1.210167,
+   "end": 1.602
+  },
+  {
+   "text": "that",
+   "start": 1.625,
+   "end": 1.823
+  },
+  {
+   "text": "hard",
+   "start": 1.892,
+   "end": 2.241
+  },
+  {
+   "text": "it",
+   "start": 2.426,
+   "end": 2.543
+  },
+  {
+   "text": "gets",
+   "start": 2.589,
+   "end": 2.775
+  },
+  {
+   "text": "so",
+   "start": 2.821,
+   "end": 2.984
+  },
+  {
+   "text": "hot",
+   "start": 3.053,
+   "end": 3.204
+  },
+  {
+   "text": "it",
+   "start": 3.251,
+   "end": 3.297
+  },
+  {
+   "text": "glows",
+   "start": 3.32,
+   "end": 3.796
+  },
+  {
+   "text": "plasma",
+   "start": 4.296,
+   "end": 4.934
+  }
+ ],
+ "duration": 5.146122,
+ "audio_onset_s": 1.24,
+ "audio_sha256": "90c4f7faab644acebaebcf1fbce553403fb5b5b94f339744bf44bf9670e1557e",
+ "available_seconds": 6,
+ "fits": true
+}

@@ -1,0 +1,92 @@
+{
+ "text": "The air can't get out of the way, so it piles up into a shock wave.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.065125,
+   "end": 0.163
+  },
+  {
+   "text": "air",
+   "start": 0.232,
+   "end": 0.406
+  },
+  {
+   "text": "can't",
+   "start": 0.464,
+   "end": 0.697
+  },
+  {
+   "text": "get",
+   "start": 0.731,
+   "end": 0.859
+  },
+  {
+   "text": "out",
+   "start": 0.917,
+   "end": 1.022
+  },
+  {
+   "text": "of",
+   "start": 1.057,
+   "end": 1.103
+  },
+  {
+   "text": "the",
+   "start": 1.138,
+   "end": 1.207
+  },
+  {
+   "text": "way",
+   "start": 1.254,
+   "end": 1.533
+  },
+  {
+   "text": "so",
+   "start": 1.834,
+   "end": 1.962
+  },
+  {
+   "text": "it",
+   "start": 2.043,
+   "end": 2.113
+  },
+  {
+   "text": "piles",
+   "start": 2.159,
+   "end": 2.496
+  },
+  {
+   "text": "up",
+   "start": 2.566,
+   "end": 2.682
+  },
+  {
+   "text": "into",
+   "start": 2.74,
+   "end": 2.914
+  },
+  {
+   "text": "a",
+   "start": 2.984,
+   "end": 3.019
+  },
+  {
+   "text": "shock",
+   "start": 3.077,
+   "end": 3.379
+  },
+  {
+   "text": "wave",
+   "start": 3.448,
+   "end": 3.855
+  }
+ ],
+ "duration": 4.127347,
+ "audio_onset_s": 0.095,
+ "audio_sha256": "4955c1c0648acd26901054ebbc98feca291fe782b05f04542a7cb030b2376e40",
+ "available_seconds": 6,
+ "fits": true
+}

@@ -1,0 +1,67 @@
+{
+ "text": "And in the commander's seat, a dummy. Not me. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.033854,
+   "end": 0.139
+  },
+  {
+   "text": "in",
+   "start": 0.209,
+   "end": 0.267
+  },
+  {
+   "text": "the",
+   "start": 0.313,
+   "end": 0.383
+  },
+  {
+   "text": "commander's",
+   "start": 0.43,
+   "end": 0.929
+  },
+  {
+   "text": "seat",
+   "start": 0.964,
+   "end": 1.196
+  },
+  {
+   "text": "a",
+   "start": 1.37,
+   "end": 1.451
+  },
+  {
+   "text": "dummy",
+   "start": 1.544,
+   "end": 1.962
+  },
+  {
+   "text": "Not",
+   "start": 2.461,
+   "end": 2.717
+  },
+  {
+   "text": "me",
+   "start": 2.786,
+   "end": 3.17
+  },
+  {
+   "text": "I'm",
+   "start": 4.621,
+   "end": 4.899
+  },
+  {
+   "text": "fine",
+   "start": 4.969,
+   "end": 5.503
+  }
+ ],
+ "duration": 5.746939,
+ "audio_onset_s": 0.064,
+ "audio_sha256": "461006448d598aea3d11f8c512b1ba70a180a76154e162912c52c58ebeb6e2b0",
+ "available_seconds": 6,
+ "fits": true
+}

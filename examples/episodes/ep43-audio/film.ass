@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.85,Caption,,0,0,0,,What happens when
+Dialogue: 0,0:00:00.89,0:00:01.86,Caption,,0,0,0,,a spacecraft hits
+Dialogue: 0,0:00:01.90,0:00:02.40,Caption,,0,0,0,,the air at
+Dialogue: 0,0:00:02.44,0:00:03.76,Caption,,0,0,0,,twenty-five\Nthousand miles
+Dialogue: 0,0:00:03.81,0:00:04.19,Caption,,0,0,0,,an hour?
+Dialogue: 0,0:00:04.43,0:00:05.06,Caption,,0,0,0,,The air can't
+Dialogue: 0,0:00:05.09,0:00:05.47,Caption,,0,0,0,,get out of
+Dialogue: 0,0:00:05.50,0:00:06.33,Caption,,0,0,0,,the way, so
+Dialogue: 0,0:00:06.41,0:00:07.05,Caption,,0,0,0,,it piles up
+Dialogue: 0,0:00:07.10,0:00:07.38,Caption,,0,0,0,,into a
+Dialogue: 0,0:00:07.44,0:00:08.22,Caption,,0,0,0,,shock wave.
+Dialogue: 0,0:00:08.48,0:00:09.51,Caption,,0,0,0,,Squeezed that hard,
+Dialogue: 0,0:00:09.69,0:00:10.25,Caption,,0,0,0,,it gets so
+Dialogue: 0,0:00:10.32,0:00:10.57,Caption,,0,0,0,,hot it
+Dialogue: 0,0:00:10.59,0:00:12.20,Caption,,0,0,0,,glows: plasma.
+Dialogue: 0,0:00:12.45,0:00:13.40,Caption,,0,0,0,,The shield's face
+Dialogue: 0,0:00:13.44,0:00:14.42,Caption,,0,0,0,,hits five thousand
+Dialogue: 0,0:00:14.47,0:00:15.64,Caption,,0,0,0,,degrees, half as
+Dialogue: 0,0:00:15.69,0:00:16.08,Caption,,0,0,0,,hot as the
+Dialogue: 0,0:00:16.13,0:00:17.00,Caption,,0,0,0,,Sun's surface.
+Dialogue: 0,0:00:17.23,0:00:17.80,Caption,,0,0,0,,It's built to
+Dialogue: 0,0:00:17.90,0:00:19.26,Caption,,0,0,0,,burn, charring away
+Dialogue: 0,0:00:19.34,0:00:20.27,Caption,,0,0,0,,layer by layer
+Dialogue: 0,0:00:20.31,0:00:20.93,Caption,,0,0,0,,and taking the
+Dialogue: 0,0:00:20.99,0:00:21.47,Caption,,0,0,0,,heat with it.
+Dialogue: 0,0:00:21.72,0:00:22.52,Caption,,0,0,0,,Behind it, the
+Dialogue: 0,0:00:22.58,0:00:23.33,Caption,,0,0,0,,cabin stays at
+Dialogue: 0,0:00:23.38,0:00:24.10,Caption,,0,0,0,,room temperature.
+Dialogue: 0,0:00:24.34,0:00:25.58,Caption,,0,0,0,,Then eleven parachutes
+Dialogue: 0,0:00:25.61,0:00:26.13,Caption,,0,0,0,,bring it down
+Dialogue: 0,0:00:26.18,0:00:26.90,Caption,,0,0,0,,into the Pacific.
+Dialogue: 0,0:00:27.13,0:00:27.48,Caption,,0,0,0,,And in the
+Dialogue: 0,0:00:27.53,0:00:28.30,Caption,,0,0,0,,commander's seat,
+Dialogue: 0,0:00:28.47,0:00:29.06,Caption,,0,0,0,,a dummy.
+Dialogue: 0,0:00:29.56,0:00:30.27,Caption,,0,0,0,,Not me.
+Dialogue: 0,0:00:31.72,0:00:32.60,Caption,,0,0,0,,I'm fine.

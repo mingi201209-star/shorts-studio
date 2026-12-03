@@ -1,0 +1,52 @@
+{
+ "text": "Behind it, the cabin stays at room temperature.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Behind",
+   "start": 0.045417,
+   "end": 0.418
+  },
+  {
+   "text": "it",
+   "start": 0.488,
+   "end": 0.58
+  },
+  {
+   "text": "the",
+   "start": 0.743,
+   "end": 0.848
+  },
+  {
+   "text": "cabin",
+   "start": 0.906,
+   "end": 1.219
+  },
+  {
+   "text": "stays",
+   "start": 1.277,
+   "end": 1.556
+  },
+  {
+   "text": "at",
+   "start": 1.602,
+   "end": 1.66
+  },
+  {
+   "text": "room",
+   "start": 1.707,
+   "end": 1.892
+  },
+  {
+   "text": "temperature",
+   "start": 1.95,
+   "end": 2.426
+  }
+ ],
+ "duration": 2.742857,
+ "audio_onset_s": 0.075,
+ "audio_sha256": "17a892bd49eca6d3cfa3d7b43ce343740c40f1661d7ee1492a53ac8613cebd20",
+ "available_seconds": 6,
+ "fits": true
+}

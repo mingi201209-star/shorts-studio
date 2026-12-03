@@ -1,0 +1,57 @@
+{
+ "text": "Then eleven parachutes bring it down into the Pacific.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "Then",
+   "start": 0.037729,
+   "end": 0.209
+  },
+  {
+   "text": "eleven",
+   "start": 0.29,
+   "end": 0.65
+  },
+  {
+   "text": "parachutes",
+   "start": 0.72,
+   "end": 1.277
+  },
+  {
+   "text": "bring",
+   "start": 1.312,
+   "end": 1.486
+  },
+  {
+   "text": "it",
+   "start": 1.533,
+   "end": 1.602
+  },
+  {
+   "text": "down",
+   "start": 1.637,
+   "end": 1.834
+  },
+  {
+   "text": "into",
+   "start": 1.881,
+   "end": 2.032
+  },
+  {
+   "text": "the",
+   "start": 2.09,
+   "end": 2.159
+  },
+  {
+   "text": "Pacific",
+   "start": 2.194,
+   "end": 2.601
+  }
+ ],
+ "duration": 2.951837,
+ "audio_onset_s": 0.068,
+ "audio_sha256": "d74cf66c81b672b7378552b73b4ee80e111c22d22306151d094b34fe929bacbf",
+ "available_seconds": 6,
+ "fits": true
+}

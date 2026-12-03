@@ -1,0 +1,266 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 32.802,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 0.8458749999999999,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.891875,
+      "end": 1.855875,
+      "text": "a spacecraft hits"
+    },
+    {
+      "start": 1.9028749999999999,
+      "end": 2.401875,
+      "text": "the air at"
+    },
+    {
+      "start": 2.436875,
+      "end": 3.759875,
+      "text": "twenty-five\\Nthousand miles"
+    },
+    {
+      "start": 3.806875,
+      "end": 4.189875000000001,
+      "text": "an hour?"
+    },
+    {
+      "start": 4.428534375000001,
+      "end": 5.060409375000001,
+      "text": "The air can't"
+    },
+    {
+      "start": 5.094409375000001,
+      "end": 5.4664093750000005,
+      "text": "get out of"
+    },
+    {
+      "start": 5.501409375000001,
+      "end": 6.3254093750000004,
+      "text": "the way, so"
+    },
+    {
+      "start": 6.406409375000001,
+      "end": 7.045409375,
+      "text": "it piles up"
+    },
+    {
+      "start": 7.103409375000001,
+      "end": 7.382409375000001,
+      "text": "into a"
+    },
+    {
+      "start": 7.440409375000001,
+      "end": 8.218409375,
+      "text": "shock wave."
+    },
+    {
+      "start": 8.478374750000002,
+      "end": 9.509207750000002,
+      "text": "Squeezed that hard,"
+    },
+    {
+      "start": 9.694207750000002,
+      "end": 10.252207750000002,
+      "text": "it gets so"
+    },
+    {
+      "start": 10.321207750000003,
+      "end": 10.565207750000003,
+      "text": "hot it"
+    },
+    {
+      "start": 10.588207750000002,
+      "end": 12.202207750000003,
+      "text": "glows: plasma."
+    },
+    {
+      "start": 12.454319125000001,
+      "end": 13.400173125,
+      "text": "The shield's face"
+    },
+    {
+      "start": 13.435173125,
+      "end": 14.422173125,
+      "text": "hits five thousand"
+    },
+    {
+      "start": 14.469173125000001,
+      "end": 15.641173125000002,
+      "text": "degrees, half as"
+    },
+    {
+      "start": 15.688173125,
+      "end": 16.082173125,
+      "text": "hot as the"
+    },
+    {
+      "start": 16.129173125,
+      "end": 17.000173125,
+      "text": "Sun's surface."
+    },
+    {
+      "start": 17.2255135,
+      "end": 17.8041385,
+      "text": "It's built to"
+    },
+    {
+      "start": 17.8971385,
+      "end": 19.2551385,
+      "text": "burn, charring away"
+    },
+    {
+      "start": 19.3361385,
+      "end": 20.265138500000003,
+      "text": "layer by layer"
+    },
+    {
+      "start": 20.311138500000002,
+      "end": 20.9271385,
+      "text": "and taking the"
+    },
+    {
+      "start": 20.9851385,
+      "end": 21.4721385,
+      "text": "heat with it."
+    },
+    {
+      "start": 21.717520875,
+      "end": 22.520103875,
+      "text": "Behind it, the"
+    },
+    {
+      "start": 22.578103875,
+      "end": 23.332103875,
+      "text": "cabin stays at"
+    },
+    {
+      "start": 23.379103875000002,
+      "end": 24.098103875,
+      "text": "room temperature."
+    },
+    {
+      "start": 24.33579825,
+      "end": 25.575069250000002,
+      "text": "Then eleven parachutes"
+    },
+    {
+      "start": 25.610069250000002,
+      "end": 26.13206925,
+      "text": "bring it down"
+    },
+    {
+      "start": 26.17906925,
+      "end": 26.89906925,
+      "text": "into the Pacific."
+    },
+    {
+      "start": 27.132888625000003,
+      "end": 27.482034625,
+      "text": "And in the"
+    },
+    {
+      "start": 27.529034625,
+      "end": 28.295034625000003,
+      "text": "commander's seat,"
+    },
+    {
+      "start": 28.469034625000003,
+      "end": 29.061034625,
+      "text": "a dummy."
+    },
+    {
+      "start": 29.560034625,
+      "end": 30.269034625000003,
+      "text": "Not me."
+    },
+    {
+      "start": 31.720034625000004,
+      "end": 32.602034625,
+      "text": "I'm fine."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 4.368534375,
+      "narration_en": "What happens when a spacecraft hits the air at twenty-five thousand miles an hour?",
+      "source_audio_sha256": "7d59a474d1bae5a2f451e81eda64c7bd5ee5881f441c3dbdd95a1a314b028573"
+    },
+    {
+      "start": 4.368534375,
+      "end": 8.418374750000002,
+      "narration_en": "The air can't get out of the way, so it piles up into a shock wave.",
+      "source_audio_sha256": "77ecddcdecee6fdc8f4753dbac3402767d1c1fe1a71cdf3e805eae356cfc6b27"
+    },
+    {
+      "start": 8.418374750000002,
+      "end": 12.402173125000001,
+      "narration_en": "Squeezed that hard, it gets so hot it glows: plasma.",
+      "source_audio_sha256": "0dd170389235f466b45c3ef725eb0a1b6a637e3e83bf69ecdf14a98df95d7716"
+    },
+    {
+      "start": 12.402173125000001,
+      "end": 17.2001385,
+      "narration_en": "The shield's face hits five thousand degrees, half as hot as the Sun's surface.",
+      "source_audio_sha256": "ee71082a7d1e684976cc2484576356809dff04d4f98c6b648ff4c4a2a6b6fec7"
+    },
+    {
+      "start": 17.2001385,
+      "end": 21.672103875,
+      "narration_en": "It's built to burn, charring away layer by layer and taking the heat with it.",
+      "source_audio_sha256": "be167daa504e8726d60f8618dc61d27db1f57066ff3a700059f81900ca009ba4"
+    },
+    {
+      "start": 21.672103875,
+      "end": 24.29806925,
+      "narration_en": "Behind it, the cabin stays at room temperature.",
+      "source_audio_sha256": "5c7b823bbb5a6d9cf86e98cc74a9823c7d1e3eecb7fd63022447080215c1dc4c"
+    },
+    {
+      "start": 24.29806925,
+      "end": 27.099034625,
+      "narration_en": "Then eleven parachutes bring it down into the Pacific.",
+      "source_audio_sha256": "73f4cd7cf530fd91e6555bbeee750d4f213a079e61af58ad8b5b17cbee76cdc9"
+    },
+    {
+      "start": 27.099034625,
+      "end": 32.802,
+      "narration_en": "And in the commander's seat, a dummy. Not me. I'm fine.",
+      "source_audio_sha256": "5f659e887bbb67e7f2a484aa47f13a7179aeef0cf8d3f44d0830d77a1c7d33fd"
+    }
+  ],
+  "silence_gaps": [
+    0.397146,
+    0.337396,
+    0.464667,
+    0.357333,
+    0.323917,
+    0.32525,
+    0.335479,
+    0.519417,
+    0.481896,
+    0.849667,
+    0.3765
+  ],
+  "loudness": {
+    "integrated_lufs": -16.2,
+    "loudness_range_lu": 2.8,
+    "true_peak_dbfs": -1.3,
+    "shot_integrated_lufs": [
+      -16.3,
+      -15.8,
+      -16.3,
+      -16.0,
+      -16.2,
+      -16.7
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "0dcf92802406016a57be561f07a6e740316e2748583a99166342fb468a44b6dd"
+}

@@ -1,0 +1,87 @@
+{
+ "text": "It's built to burn, charring away layer by layer and taking the heat with it.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "It's",
+   "start": 0.025375,
+   "end": 0.209
+  },
+  {
+   "text": "built",
+   "start": 0.255,
+   "end": 0.488
+  },
+  {
+   "text": "to",
+   "start": 0.522,
+   "end": 0.604
+  },
+  {
+   "text": "burn",
+   "start": 0.697,
+   "end": 1.138
+  },
+  {
+   "text": "charring",
+   "start": 1.358,
+   "end": 1.765
+  },
+  {
+   "text": "away",
+   "start": 1.823,
+   "end": 2.055
+  },
+  {
+   "text": "layer",
+   "start": 2.136,
+   "end": 2.415
+  },
+  {
+   "text": "by",
+   "start": 2.485,
+   "end": 2.647
+  },
+  {
+   "text": "layer",
+   "start": 2.74,
+   "end": 3.065
+  },
+  {
+   "text": "and",
+   "start": 3.111,
+   "end": 3.193
+  },
+  {
+   "text": "taking",
+   "start": 3.251,
+   "end": 3.611
+  },
+  {
+   "text": "the",
+   "start": 3.657,
+   "end": 3.727
+  },
+  {
+   "text": "heat",
+   "start": 3.785,
+   "end": 3.959
+  },
+  {
+   "text": "with",
+   "start": 3.994,
+   "end": 4.145
+  },
+  {
+   "text": "it",
+   "start": 4.191,
+   "end": 4.272
+  }
+ ],
+ "duration": 4.545306,
+ "audio_onset_s": 0.055,
+ "audio_sha256": "8f990ade5c8432ecd9beac88648e9ebf413a151d9896ed5df3928150e2579615",
+ "available_seconds": 6,
+ "fits": true
+}
