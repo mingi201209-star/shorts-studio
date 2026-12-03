@@ -124,7 +124,7 @@ def place(ctx, st) -> dict:
     guard_on = st.get("guard", True)
     for o in ctx["guard_parts"]:
         o.hide_render = not guard_on
-    info = {"hit": hit, "pose": pose, "guard": guard_on}
+    info = {"hit": hit, "pose": pose, "guard": guard_on, "u": round(st["u"], 5)}
     _car(ctx, pose != "away")
     if hit == "none":
         t = st["t"]
