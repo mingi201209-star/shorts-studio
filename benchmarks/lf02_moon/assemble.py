@@ -226,7 +226,7 @@ def black_frames(frames_dir: Path, n: int) -> dict:
     dark = []
     for i in range(1, n + 1, 12):
         g = np.asarray(Image.open(frames_dir / f"frame_{i:05d}.jpg").convert("L").resize((96, 54)), dtype=np.float32)
-        if g.mean() < 6.0:
+        if g.mean() < 6.0 and np.percentile(g, 99) < 40.0:          # black: dark AND nothing visible (a lit capsule in space is not)
             dark.append(i)
     return {"status": "FAIL" if dark else "PASS", "dark_frames": dark[:20]}
 
