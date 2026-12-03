@@ -1,0 +1,82 @@
+{
+ "text": "Subscribe for part fifteen: what happens when a car hits a security bollard?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "audio_onset_s": 0.43,
+ "source_mp3_sha256": "0833de93bf93097c0577b8a92f3deb8243a7a9ef482299dc8c56fa8f46f2414f",
+ "wav_sha256": "bcbf284922df7f2292b989da251c3544b6a8585dc9c5ba98843f2edee0af195d",
+ "note": "the series tail's line in Bumper's voice (ElevenLabs), 48 kHz mono. Part fifteen: EP.45 is part twelve, EP.46 thirteen, EP.47 fourteen",
+ "next_episode": {
+  "episode": "EP.48",
+  "film": "What happens when a car hits a security bollard?",
+  "frames": null,
+  "ci_run": null
+ },
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.4,
+   "end": 1.323917
+  },
+  {
+   "text": "for",
+   "start": 1.370917,
+   "end": 1.497917
+  },
+  {
+   "text": "part",
+   "start": 1.555917,
+   "end": 1.799917
+  },
+  {
+   "text": "fifteen",
+   "start": 1.857917,
+   "end": 2.368917
+  },
+  {
+   "text": "what",
+   "start": 2.937917,
+   "end": 3.123917
+  },
+  {
+   "text": "happens",
+   "start": 3.169917,
+   "end": 3.529917
+  },
+  {
+   "text": "when",
+   "start": 3.576917,
+   "end": 3.738917
+  },
+  {
+   "text": "a",
+   "start": 3.785917,
+   "end": 3.819917
+  },
+  {
+   "text": "car",
+   "start": 3.889917,
+   "end": 4.179917
+  },
+  {
+   "text": "hits",
+   "start": 4.237917,
+   "end": 4.435917
+  },
+  {
+   "text": "a",
+   "start": 4.470917,
+   "end": 4.504917
+  },
+  {
+   "text": "security",
+   "start": 4.562917,
+   "end": 4.992917
+  },
+  {
+   "text": "bollard",
+   "start": 5.050917,
+   "end": 5.514917
+  }
+ ]
+}

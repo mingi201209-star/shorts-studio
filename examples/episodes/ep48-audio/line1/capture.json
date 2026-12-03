@@ -1,0 +1,62 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "What happens when a car hits a security bollard?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "What",
+          "start": 1.035542,
+          "end": 1.207
+        },
+        {
+          "text": "happens",
+          "start": 1.265,
+          "end": 1.602
+        },
+        {
+          "text": "when",
+          "start": 1.637,
+          "end": 1.776
+        },
+        {
+          "text": "a",
+          "start": 1.811,
+          "end": 1.846
+        },
+        {
+          "text": "car",
+          "start": 1.904,
+          "end": 2.125
+        },
+        {
+          "text": "hits",
+          "start": 2.183,
+          "end": 2.392
+        },
+        {
+          "text": "a",
+          "start": 2.438,
+          "end": 2.473
+        },
+        {
+          "text": "security",
+          "start": 2.531,
+          "end": 2.949
+        },
+        {
+          "text": "bollard",
+          "start": 2.995,
+          "end": 3.367
+        }
+      ],
+      "duration": 3.657143,
+      "audio_onset_s": 1.066,
+      "audio_sha256": "6dab657a36ce4f67f0e64bcd4e5d1e6b4e845c63aac606fb14b9e37f30786451",
+      "available_seconds": 5,
+      "fits": true
+    }
+  ]
+}
