@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.44",
   "film": "What happens when a rocket's fire hits its own launch pad?",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   127
+  ],
+  "ci_run": 47102355723
  },
  "words": [
   {
