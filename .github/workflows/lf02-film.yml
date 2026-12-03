@@ -43,6 +43,16 @@ jobs:
           inc = [x for x in all_ if not only or any(x["start"] <= b and a <= x["end"] for a, b in only)]
           split = int(req.get("split", 1))                         # a shard too slow for one runner: render it in parts
           jobs = []
+          if req.get("exact"):                                     # only the frames asked for, in pieces of `piece` frames, kept within shards
+              piece = int(req.get("piece", 10))
+              for a, b in only:
+                  f = a
+                  while f <= b:
+                      sh = f // size * size
+                      e = min(b, f + piece - 1, sh + size - 1)
+                      jobs.append({"start": f, "end": e, "name": f"{sh}-p{f}"})
+                      f = e + 1
+              inc = []
           for x in inc:
               if split <= 1:
                   jobs.append({**x, "name": str(x["start"])})
@@ -50,13 +60,12 @@ jobs:
               k = -(-(x["end"] - x["start"] + 1) // split)
               for i, a in enumerate(range(x["start"], x["end"] + 1, k)):
                   jobs.append({"start": a, "end": min(a + k - 1, x["end"]), "name": f"{x['start']}-p{i}"})
-          inc = jobs
           print("res_scale=" + str(float(req.get("res_scale", 1.0))))
           print("samples=" + str(int(req.get("samples", 16))))
           print("frames_run=" + str(req.get("frames_run", "")))
           print("render=" + ("true" if (not req.get("frames_run") or only) else "false"))
           print("shards=" + str(len(all_)))
-          print("matrix=" + json.dumps({"include": inc or [{**all_[0], "name": str(all_[0]["start"])}]}))
+          print("matrix=" + json.dumps({"include": jobs or [{**all_[0], "name": str(all_[0]["start"])}]}))
           PY
   frames:
     needs: plan
@@ -136,23 +145,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$LF_WORK/native"
-          base="${{ needs.plan.outputs.frames_run }}"
-          if [ -n "$base" ]; then
-            gh run download "$base" --repo "$GITHUB_REPOSITORY" --pattern 'lf02-panels-*' --dir "$LF_WORK/native"
-          fi
-          if [ "${{ needs.plan.outputs.render }}" = "true" ]; then
-            mkdir -p "$LF_WORK/fresh"
-            gh run download "${{ github.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'lf02-panels-*' --dir "$LF_WORK/fresh"
-            for d in "$LF_WORK/fresh"/*; do                         # a shard rendered in parts (lf02-panels-N-pK) goes back into lf02-panels-N
+          merge() {                                                # a part (lf02-panels-N-pK) joins its shard's folder; a whole shard replaces it
+            for d in "$1"/*; do
               n="$(basename "$d")"
-              if [[ "$n" =~ ^(lf02-panels-[0-9]+)-p[0-9]+$ ]]; then
-                base_n="${BASH_REMATCH[1]}"
-                [ -d "$LF_WORK/native/$base_n/.parts" ] || { rm -rf "$LF_WORK/native/$base_n"; mkdir -p "$LF_WORK/native/$base_n/.parts"; }
-                mv "$d" "$LF_WORK/native/$base_n/${n##*-}"
+              if [[ "$n" =~ ^(lf02-panels-[0-9]+)-(p[0-9]+)$ ]]; then
+                mkdir -p "$LF_WORK/native/${BASH_REMATCH[1]}"; rm -rf "$LF_WORK/native/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
+                mv "$d" "$LF_WORK/native/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
               else
                 rm -rf "$LF_WORK/native/$n"; mv "$d" "$LF_WORK/native/$n"
               fi
             done
+          }
+          for base in ${{ needs.plan.outputs.frames_run }}; do       # earlier runs, oldest first; the assembler keeps the newest renderer's frames
+            rm -rf "$LF_WORK/dl"; mkdir -p "$LF_WORK/dl"
+            gh run download "$base" --repo "$GITHUB_REPOSITORY" --pattern 'lf02-panels-*' --dir "$LF_WORK/dl"
+            merge "$LF_WORK/dl"
+          done
+          if [ "${{ needs.plan.outputs.render }}" = "true" ]; then
+            rm -rf "$LF_WORK/dl"; mkdir -p "$LF_WORK/dl"
+            gh run download "${{ github.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'lf02-panels-*' --dir "$LF_WORK/dl"
+            merge "$LF_WORK/dl"
           fi
           test "$(ls "$LF_WORK/native" | wc -l)" = "${{ needs.plan.outputs.shards }}"
       - name: Compose, mux and run every gate

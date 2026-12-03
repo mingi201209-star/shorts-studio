@@ -36,7 +36,7 @@ CAMS = {
     "turn": (c.cam((7.0, -9.0, 8.0), (0.0, 0.0, -3.0), 28.0), c.cam((6.5, -8.4, 7.4), (0.0, 0.0, -3.0), 28.0), "earth_near", {"sep": 9.0, "turn": True}),
     "over_us": (c.cam((10.0, -11.0, 4.0), (0.0, 0.0, -0.5), 24.0), c.cam((9.0, -10.0, 3.6), (0.0, 0.0, -0.5), 24.0), "earth_us", {"sep": 9.0}),
     "iss": (c.cam((-160.0, -60.0, 50.0), (0.0, 0.0, -10.0), 30.0), c.cam((-150.0, -55.0, 47.0), (0.0, 0.0, -10.0), 30.0), "iss", {}),
-    "inbound": (c.cam((5.0, -10.0, 9.0), (0.0, 0.0, -4.0), 26.0), c.cam((4.5, -9.0, 8.2), (0.0, 0.0, -4.0), 26.0), "earth_inbound", {"sep": 9.0, "turn": 1.0}),
+    "inbound": (c.cam((5.4, -10.8, 9.7), (0.0, 0.0, -4.0), 26.0), c.cam((4.3, -8.6, 7.8), (0.0, 0.0, -4.0), 26.0), "earth_inbound", {"sep": 9.0, "turn": 1.0, "linear": True}),
     "limb": (c.cam((-6.0, -14.0, 1.2), (0.0, 8.0, 0.6), 26.0), c.cam((-5.4, -12.6, 1.1), (0.0, 8.0, 0.6), 26.0), "earth_limb", {"sep": 9.0, "turn": 1.0}),
     "a2": (c.cam((15.0, -12.0, 5.0), (0.0, 0.0, -2.0), 30.0), c.cam((14.0, -11.0, 4.6), (0.0, 0.0, -2.0), 30.0), "earth_far", {}),
 }
@@ -231,7 +231,7 @@ def place(ctx, st):
         turnm = Matrix.Translation(cen) @ Matrix.Rotation(-11_000.0 * st["film_t"] / (rs.R_EARTH + alt), 4, "X") @ Matrix.Translation(-cen)
         for o in earth["parts"]:
             o.matrix_world = drop @ rot @ turnm @ ctx["rest"][o.name]
-    cm = c.lerp_cam(ca, cb, u)
+    cm = c.lerp_cam(ca, cb, u, ease=not extra.get("linear"))
     offs = Vector((0, 0, 0))
     if back == "iss":
         offs = Vector((0, 0, 0))

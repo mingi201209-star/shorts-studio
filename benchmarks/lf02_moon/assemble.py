@@ -63,13 +63,17 @@ def compose(panels: Path, out: Path, animatic: bool) -> dict:
     """Every frame: the rendered ones from the panels (in an animatic, each shot's still held), the real footage from NASA's media,
     then the graphics layer and the chapter cards."""
     out.mkdir(parents=True, exist_ok=True)
-    got, sha = {}, None
-    for js in sorted(panels.rglob("lf02-frames-*.json")):
-        rec = json.loads(js.read_text())
-        if sha is None:
-            sha = rec["renderer_source_sha256"]
-        elif rec["renderer_source_sha256"] != sha and not animatic:
-            raise SystemExit("mixed renderer versions across shards")
+    got, versions = {}, {}
+    vers = json.loads((HERE / "renderer-versions.json").read_text())
+    accepted = vers["accepted"]                                     # earlier renderer versions whose frames still stand, with why
+    recs = [(js, json.loads(js.read_text())) for js in sorted(panels.rglob("lf02-frames-*.json"))]
+    shas = {r["renderer_source_sha256"] for _, r in recs}
+    newer = shas - set(accepted)
+    if len(newer) > 1 and not animatic:
+        raise SystemExit(f"mixed renderer versions across shards: {sorted(newer)}")
+    rank = lambda sha: 1 if sha in newer else 0                     # noqa: E731  a frame rendered again by the newer renderer wins
+    for js, rec in sorted(recs, key=lambda x: rank(x[1]["renderer_source_sha256"])):
+        sha = rec["renderer_source_sha256"]
         for fr in rec["frames"]:
             p = js.parent / f"frame_{fr['frame']:05d}.png"
             if not p.exists():
@@ -79,6 +83,12 @@ def compose(panels: Path, out: Path, animatic: bool) -> dict:
                     continue
                 raise SystemExit(f"hash mismatch {p}")
             got[fr["frame"]] = (p, fr)
+            versions[fr["frame"]] = sha
+    if not animatic:                                                 # the shots that had to be rendered again are wholly the newer renderer's
+        must = set(vers.get("rerendered_shots", []))
+        stale = sorted({tl.frame_state(f)["segment"] for f, v in versions.items() if v not in newer and tl.frame_state(f)["segment"] in must})
+        if must and (not newer or stale):
+            raise SystemExit(f"shots that must be re-rendered still hold earlier frames: {stale or sorted(must)}")
     n = tl.frame_count()
     segs = tl.segments()
     real = {}
@@ -114,7 +124,11 @@ def compose(panels: Path, out: Path, animatic: bool) -> dict:
         _gfx_frame(im, f, segs, cardlist).save(out / f"frame_{f + 1:05d}.jpg", quality=93)
         telemetry.append(fr)
     shutil.rmtree(tmp, ignore_errors=True)
-    return {"renderer_source_sha256": sha, "frames": n, "telemetry": telemetry, "real_frames": len(real)}
+    from collections import Counter
+    by_version = Counter(versions.values())
+    return {"renderer_source_sha256": sorted(newer)[0] if len(newer) == 1 else (sorted(shas)[0] if len(shas) == 1 else sorted(shas)),
+            "renderer_versions": {v: {"frames": k, "accepted_because": accepted.get(v, "newest renderer")} for v, k in by_version.items()},
+            "frames": n, "telemetry": telemetry, "real_frames": len(real)}
 
 
 SCORE = [(["Dm", "Bb", "F", "C"], 0.7, 84), (["F", "C", "Dm", "Bb"], 0.35, 72), (["Dm", "Bb", "Gm", "A"], 0.5, 80),
@@ -255,7 +269,7 @@ def main():
     }
     ok = ("PASS", "SKIPPED_ANIMATIC")
     report["preview_status"] = "PASS" if all(v["status"] in ok for v in report.values() if isinstance(v, dict) and "status" in v) else "FAIL"
-    report.update(renderer_source_sha256=comp["renderer_source_sha256"], narration_sha256=info["narration_sha256"], chapters=chap,
+    report.update(renderer_source_sha256=comp["renderer_source_sha256"], renderer_versions=comp["renderer_versions"], narration_sha256=info["narration_sha256"], chapters=chap,
                   note="nothing uploaded; the sound mix and the voice are not human-checked")
     (a.out / f"{name}-report.json").write_text(json.dumps(report, indent=1, default=str))
     print("LF02_REPORT " + json.dumps({k: (v["status"] if isinstance(v, dict) and "status" in v else v) for k, v in report.items()

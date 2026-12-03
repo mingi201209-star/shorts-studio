@@ -52,3 +52,30 @@ def test_score():
     m = score.render(48000 * 8, [(0.0, 8.0, ["Dm", "Bb"], 0.7, 90)], drops=[6.0], swells=[5.0])
     assert np.isfinite(m).all() and np.max(np.abs(m)) <= 0.71
     assert np.max(np.abs(m[int(5.2 * 48000):int(6.1 * 48000)])) < 1e-6          # silent before the twist
+
+
+def test_accepted_renderer_versions_match_their_commits():
+    """Every earlier renderer version the assembler accepts is the hash of the sources at its commit, and only the declared files
+    changed since (so frames of shots not rendered again are what the current sources would draw)."""
+    import hashlib
+    import json
+    import subprocess
+    from pathlib import Path
+    here = Path(__file__).resolve().parents[1] / "benchmarks/lf02_moon"
+    vers = json.loads((here / "renderer-versions.json").read_text())
+    for sha, commit in vers["accepted_commit"].items():
+        assert sha in vers["accepted"]
+        try:
+            names = subprocess.run(["git", "ls-tree", "--name-only", commit, "benchmarks/lf02_moon/"], capture_output=True, text=True, check=True).stdout.split()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            import pytest
+            pytest.skip("the commit is not in this checkout's history")
+        names = sorted(n.split("/")[-1] for n in names if n.endswith(".py"))
+        h = hashlib.sha256()
+        for n in names:
+            h.update(n.encode() + subprocess.run(["git", "show", f"{commit}:benchmarks/lf02_moon/{n}"], capture_output=True, check=True).stdout)
+        assert h.hexdigest() == sha
+        now = sorted(f.name for f in here.glob("*.py"))
+        changed = [n for n in sorted(set(names) | set(now)) if n not in names or n not in now
+                   or subprocess.run(["git", "show", f"{commit}:benchmarks/lf02_moon/{n}"], capture_output=True).stdout != (here / n).read_bytes()]
+        assert set(changed) <= set(vers["changed_since"]), changed

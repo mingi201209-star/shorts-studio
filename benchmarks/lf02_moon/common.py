@@ -38,8 +38,8 @@ def smooth(u: float) -> float:
     return 0.5 * u + 0.5 * u * u * (3 - 2 * u)
 
 
-def lerp_cam(a: dict, b: dict, u: float) -> dict:
-    uc = smooth(u)
+def lerp_cam(a: dict, b: dict, u: float, ease: bool = True) -> dict:
+    uc = smooth(u) if ease else min(1.0, max(0.0, u))             # linear: a drift that never comes to rest (no held frames at the ends)
     mix = lambda x, y: tuple(p + (q - p) * uc for p, q in zip(x, y))       # noqa: E731
     return {"loc": mix(a["loc"], b["loc"]), "target": mix(a["target"], b["target"]), "lens": a["lens"] + (b["lens"] - a["lens"]) * uc,
             "fstop": a["fstop"], "roll": a.get("roll", 0.0) + (b.get("roll", 0.0) - a.get("roll", 0.0)) * uc}

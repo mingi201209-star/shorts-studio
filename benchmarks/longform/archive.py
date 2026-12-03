@@ -57,6 +57,23 @@ def _probe_size(path: Path) -> tuple[int, int]:
     return int(s["width"]), int(s["height"])
 
 
+def _blend_repeats(paths: list[Path], thr: float = 0.03) -> int:
+    """A frame the source repeats (a duplicated frame in NASA's file shows as a hitch at 24 fps) becomes the mix of its neighbours.
+    thr: mean gray change (0..255) on a 240x135 copy, the same scale the smoothness gate measures at."""
+    import numpy as np
+    from PIL import Image
+    small = [np.asarray(Image.open(p).convert("L").resize((240, 135)), dtype=np.float32) for p in paths]
+    fixed = 0
+    for k in range(1, len(paths) - 1):
+        if np.abs(small[k] - small[k - 1]).mean() < thr and np.abs(small[k + 1] - small[k]).mean() >= thr:
+            a = np.asarray(Image.open(paths[k - 1]).convert("RGB"), dtype=np.float32)
+            b = np.asarray(Image.open(paths[k + 1]).convert("RGB"), dtype=np.float32)
+            Image.fromarray(((a + b) / 2).round().astype(np.uint8)).save(paths[k], quality=94)
+            small[k] = (small[k - 1] + small[k + 1]) / 2
+            fixed += 1
+    return fixed
+
+
 def frames(clip: dict, asset_path: Path, out: Path, first_frame: int, n: int, grade: str = "eq=contrast=1.06:saturation=1.08") -> list[Path]:
     """Writes n frames (frame_{first_frame + k:05d}.jpg, k = 0..n-1) of the clip at 1920x1080, 24 fps."""
     out.mkdir(parents=True, exist_ok=True)
@@ -74,6 +91,7 @@ def frames(clip: dict, asset_path: Path, out: Path, first_frame: int, n: int, gr
         missing = [p for p in got if not p.exists()]
         if missing:
             raise SystemExit(f"clip {clip['asset']}@{clip['start']}: {len(missing)} of {n} frames missing (the source is too short)")
+        _blend_repeats(got)
         return got
     from PIL import Image
     im = Image.open(asset_path).convert("RGB")
@@ -83,7 +101,7 @@ def frames(clip: dict, asset_path: Path, out: Path, first_frame: int, n: int, gr
     paths = []
     for k in range(n):
         u = k / max(1, n - 1)
-        u = 0.5 - 0.5 * __import__("math").cos(__import__("math").pi * u)
+        u = 0.7 * u + 0.3 * (0.5 - 0.5 * __import__("math").cos(__import__("math").pi * u))   # eases, but never comes to rest (no held frames)
         z = z0 + (z1 - z0) * u
         w2, h2 = cw / z, ch / z
         cx = x + cw / 2 + (fx - 0.5) * (cw - w2)

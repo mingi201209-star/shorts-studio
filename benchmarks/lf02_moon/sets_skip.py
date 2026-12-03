@@ -44,20 +44,33 @@ def _path(profile: str) -> list[Vector]:
     return [_point(k / (N - 1), f(k / (N - 1))) for k in range(N)]
 
 
+def _at(pts, head: float) -> Vector:
+    """The point a fraction `head` along pts, between its samples (a head snapped to the samples made the camera, which follows
+    it, jump every other frame: the planet juddered)."""
+    x = min(1.0, max(0.0, head)) * (len(pts) - 1)
+    i = min(len(pts) - 2, int(x))
+    return pts[i].lerp(pts[i + 1], x - i)
+
+
 def _tube(name, pts, head: float, radius=2500.0):
-    """A tube along pts up to the head (0..1), with a per-vertex brightness: 1 at the head, fading over the trail behind."""
+    """A tube along pts up to the head (0..1), with a per-vertex brightness: 1 at the head, fading over the trail behind; its last
+    ring sits exactly at the head, between samples."""
     me = bpy.data.meshes.get(name) or bpy.data.meshes.new(name)
     bm = bmesh.new()
-    k_end = max(2, int(head * (len(pts) - 1)) + 1)
+    n_all = len(pts)
+    x = min(1.0, max(0.0, head)) * (n_all - 1)
+    idx = list(range(int(x) + 1)) + ([x] if x > int(x) + 1e-6 else [])     # sample positions along the path, the head last
+    pts = [_at(pts, k / (n_all - 1)) for k in idx]
+    k_end = len(pts)
     seg = 10
     rings = []
     bright = bm.verts.layers.float.new("bright")
     for i in range(k_end):
         p = pts[i]
-        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        t = (pts[min(i + 1, k_end - 1)] - pts[max(i - 1, 0)]).normalized()
         nrm = (p - C).normalized()
         side = t.cross(nrm).normalized()
-        age = (k_end - 1 - i) / max(1, len(pts) * 0.35)
+        age = (x - idx[i]) / max(1, n_all * 0.35)                          # how far behind the head, in the whole path's samples
         b = math.exp(-age * 2.2)
         rr = radius * (0.5 + 0.5 * b)
         ring = []
@@ -130,7 +143,7 @@ def place(ctx, st):
     if old.users == 0:
         bpy.data.meshes.remove(old)
     ctx["trail"].data.materials.append(ctx["mat"])
-    hp = pts[min(len(pts) - 1, int(head * (len(pts) - 1)))]
+    hp = _at(pts, head)
     ctx["head"].location = hp
     # the camera: off to the side (+x) and slightly above the trail's plane, aimed at the trail's middle, drifting with the head
     mid = _point(0.5, 260_000.0)

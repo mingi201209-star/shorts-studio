@@ -1,0 +1,25 @@
+{
+ "note": "Renderer versions whose frames still stand in the film. assemble.py takes every frame from the newest renderer where it has one, else from an accepted earlier version below; the shots listed under rerendered_shots must be wholly the newest renderer's. tests/test_lf02_moon.py recomputes each accepted hash from its commit and checks what changed since.",
+ "accepted": {
+  "ac7b1aa50f031aab87d2ccb9804cceb1d4e3c7d5587f1c6ffb98c5115932ac38": "LF02 v2 (runs 46873392065 and 47031841156, commit 8ec7ef5): since then only the skip trail's head (sets_skip.py: between samples, the camera no longer judders), the inbound shot's camera (sets_space.py: a linear drift), lerp_cam's optional linear mode (common.py, the default unchanged) and the assembler changed; frames of every other shot are unaffected"
+ },
+ "accepted_commit": {
+  "ac7b1aa50f031aab87d2ccb9804cceb1d4e3c7d5587f1c6ffb98c5115932ac38": "8ec7ef50e95150edc97222bad98f2b99e918f4fa"
+ },
+ "changed_since": [
+  "assemble.py",
+  "common.py",
+  "sets_skip.py",
+  "sets_space.py"
+ ],
+ "rerendered_shots": [
+  "024-space-inbound",
+  "048-skip-down",
+  "049-skip-up",
+  "052-skip-arc",
+  "078-skip-arc",
+  "089-skip-direct",
+  "090-skip-direct_arc",
+  "094-skip-arc"
+ ]
+}
