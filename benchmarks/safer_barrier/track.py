@@ -152,7 +152,26 @@ def _crowd():
         e.color = col
     ramp.color_ramp.interpolation = "CONSTANT"
     nt.links.new(vo.outputs["Color"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    wave = nt.nodes.new("ShaderNodeTexWave")                 # the rows: a darker line where each row's seat backs are
+    wave.wave_type, wave.bands_direction = "BANDS", "Z"
+    wave.inputs["Scale"].default_value = 0.0
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+    rows = nt.nodes.new("ShaderNodeMath")
+    rows.operation = "PINGPONG"
+    rows.inputs[1].default_value = 0.45
+    nt.links.new(sep.outputs["Z"], rows.inputs[0])
+    dark = nt.nodes.new("ShaderNodeMapRange")
+    dark.inputs["From Min"].default_value, dark.inputs["From Max"].default_value = 0.0, 0.12
+    dark.inputs["To Min"].default_value, dark.inputs["To Max"].default_value = 0.35, 1.0
+    nt.links.new(rows.outputs["Value"], dark.inputs["Value"])
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    nt.links.new(ramp.outputs["Color"], mul.inputs[6])
+    nt.links.new(dark.outputs["Result"], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
     return mt
 
 
@@ -384,12 +403,13 @@ def car():
     root = bpy.data.objects.new("Car", None)
     bpy.context.scene.collection.objects.link(root)
     L, W = m.CAR_L, m.CAR_W
-    body_sec = [(-2.5, 0.90, 0.16, 0.80), (-2.35, 0.96, 0.13, 0.86), (-1.6, 0.975, 0.12, 0.86), (-0.9, 0.975, 0.12, 0.84),
-                (0.2, 0.975, 0.12, 0.80), (1.2, 0.97, 0.12, 0.74), (1.9, 0.95, 0.12, 0.66), (2.3, 0.90, 0.12, 0.56), (2.5, 0.78, 0.14, 0.44)]
-    body = _loft("Car body", body_sec, _livery(), k=28, n=5.0)
-    gh_sec = [(-1.75, 0.62, 0.70, 0.84), (-1.45, 0.70, 0.74, 1.12), (-0.6, 0.74, 0.74, 1.19), (0.25, 0.74, 0.74, 1.19), (0.75, 0.72, 0.72, 1.02),
-              (1.15, 0.66, 0.70, 0.80)]
-    gh = _loft("Greenhouse", gh_sec, _glass_roof(), k=24, n=4.0)
+    body_sec = [(-2.5, 0.92, 0.18, 0.84), (-2.42, 0.96, 0.14, 0.86), (-1.6, 0.975, 0.12, 0.86), (-0.9, 0.975, 0.12, 0.84),
+                (0.2, 0.975, 0.12, 0.80), (1.2, 0.97, 0.12, 0.74), (1.9, 0.955, 0.12, 0.68), (2.3, 0.93, 0.11, 0.60), (2.46, 0.86, 0.11, 0.50),
+                (2.52, 0.74, 0.14, 0.42)]
+    body = _loft("Car body", body_sec, _livery(), k=40, n=9.0)
+    gh_sec = [(-1.85, 0.66, 0.74, 0.86), (-1.5, 0.71, 0.76, 1.08), (-1.05, 0.73, 0.76, 1.17), (-0.4, 0.74, 0.76, 1.19), (0.2, 0.74, 0.76, 1.18),
+              (0.65, 0.72, 0.75, 1.06), (1.05, 0.68, 0.74, 0.88), (1.25, 0.64, 0.73, 0.79)]
+    gh = _loft("Greenhouse", gh_sec, _glass_roof(), k=32, n=7.0)
     rubber = fd._bump_mat("Tyre", (0.03, 0.03, 0.03), 0.75, 80.0, 0.05)
     rim_m = c.mat("Wheel", (0.12, 0.12, 0.13), rough=0.3, metal=1.0)
     nut = c.mat("Wheel nut", (0.7, 0.6, 0.1), rough=0.3, metal=1.0)
@@ -447,7 +467,7 @@ def effects():
     nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.6, 6.0
     rr = nt.nodes.new("ShaderNodeMapRange")
     rr.inputs["From Min"].default_value, rr.inputs["From Max"].default_value = 0.45, 0.75
-    rr.inputs["To Max"].default_value = 1.6
+    rr.inputs["To Max"].default_value = 0.45
     nt.links.new(nz.outputs["Fac"], rr.inputs["Value"])
     nt.links.new(rr.outputs["Result"], vol.inputs["Density"])
     nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
@@ -558,8 +578,8 @@ def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
             o.hide_render = True
             continue
         x = m.x_along(born) - 1.0 - 2.0 * a
-        r = 0.4 + 2.2 * min(1.0, age / 0.5) + 0.5 * b
-        o.location = (x, -0.6 - r * 0.6, track_z(-0.6) + r * 0.7)
+        r = 0.3 + 1.2 * min(1.0, age / 0.5) + 0.3 * b
+        o.location = (x, -0.4 - r * 0.5, track_z(-0.4) + r * 0.6)
         o.scale = (r * 1.4, r, r * 0.8)
         o.hide_render = False
     # debris: bits of bodywork and tube paint, thrown off at the hit
