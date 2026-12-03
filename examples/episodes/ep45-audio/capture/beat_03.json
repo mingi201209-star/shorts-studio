@@ -1,72 +1,97 @@
 {
- "text": "So in 2002, engineers in Nebraska gave the wall a second wall.",
+ "text": "On a hit, the steel bends back and crushes the foam, spreading the blow down the wall.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.1",
  "words": [
   {
-   "text": "So",
-   "start": 0.242438,
+   "text": "On",
+   "start": 0.142792,
    "end": 0.325
   },
   {
-   "text": "in",
-   "start": 0.383,
-   "end": 0.453
+   "text": "a",
+   "start": 0.372,
+   "end": 0.395
   },
   {
-   "text": "2002",
-   "start": 0.511,
-   "end": 1.254
-  },
-  {
-   "text": "engineers",
-   "start": 1.579,
-   "end": 2.055
-  },
-  {
-   "text": "in",
-   "start": 2.101,
-   "end": 2.159
-  },
-  {
-   "text": "Nebraska",
-   "start": 2.194,
-   "end": 2.647
-  },
-  {
-   "text": "gave",
-   "start": 2.705,
-   "end": 2.891
+   "text": "hit",
+   "start": 0.453,
+   "end": 0.685
   },
   {
    "text": "the",
-   "start": 2.926,
-   "end": 2.995
+   "start": 0.894,
+   "end": 0.998
+  },
+  {
+   "text": "steel",
+   "start": 1.045,
+   "end": 1.335
+  },
+  {
+   "text": "bends",
+   "start": 1.416,
+   "end": 1.707
+  },
+  {
+   "text": "back",
+   "start": 1.765,
+   "end": 1.997
+  },
+  {
+   "text": "and",
+   "start": 2.055,
+   "end": 2.136
+  },
+  {
+   "text": "crushes",
+   "start": 2.194,
+   "end": 2.543
+  },
+  {
+   "text": "the",
+   "start": 2.589,
+   "end": 2.659
+  },
+  {
+   "text": "foam",
+   "start": 2.705,
+   "end": 2.984
+  },
+  {
+   "text": "spreading",
+   "start": 3.193,
+   "end": 3.587
+  },
+  {
+   "text": "the",
+   "start": 3.634,
+   "end": 3.704
+  },
+  {
+   "text": "blow",
+   "start": 3.738,
+   "end": 3.936
+  },
+  {
+   "text": "down",
+   "start": 3.994,
+   "end": 4.156
+  },
+  {
+   "text": "the",
+   "start": 4.191,
+   "end": 4.261
   },
   {
    "text": "wall",
-   "start": 3.03,
-   "end": 3.262
-  },
-  {
-   "text": "a",
-   "start": 3.32,
-   "end": 3.344
-  },
-  {
-   "text": "second",
-   "start": 3.402,
-   "end": 3.68
-  },
-  {
-   "text": "wall",
-   "start": 3.727,
-   "end": 3.971
+   "start": 4.296,
+   "end": 4.621
   }
  ],
- "duration": 4.075102,
- "audio_onset_s": 0.272,
- "audio_sha256": "d7672738410ed30a5872220c783228b63bae306669c96be7260dcac887380257",
+ "duration": 4.91102,
+ "audio_onset_s": 0.173,
+ "audio_sha256": "4f0ff389b74346e6ee983986fb6bc58bf1e4acddd2998d1ef0280122b8d85101",
  "available_seconds": 7,
  "fits": true
 }

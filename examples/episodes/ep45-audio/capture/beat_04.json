@@ -1,82 +1,87 @@
 {
- "text": "Four steel tubes, welded into twenty-foot panels, standing out on blocks of pink foam.",
+ "text": "The stop takes twice as long, so the hit lands less than half as hard.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.1",
  "words": [
   {
-   "text": "Four",
-   "start": 0.208542,
-   "end": 0.522
+   "text": "The",
+   "start": 0.206979,
+   "end": 0.313
   },
   {
-   "text": "steel",
-   "start": 0.58,
-   "end": 0.859
+   "text": "stop",
+   "start": 0.372,
+   "end": 0.697
   },
   {
-   "text": "tubes",
-   "start": 0.929,
-   "end": 1.347
+   "text": "takes",
+   "start": 0.755,
+   "end": 0.987
   },
   {
-   "text": "welded",
-   "start": 1.649,
-   "end": 2.02
+   "text": "twice",
+   "start": 1.033,
+   "end": 1.358
   },
   {
-   "text": "into",
+   "text": "as",
+   "start": 1.405,
+   "end": 1.474
+  },
+  {
+   "text": "long",
+   "start": 1.533,
+   "end": 1.834
+  },
+  {
+   "text": "so",
    "start": 2.067,
    "end": 2.241
   },
   {
-   "text": "twenty-foot",
+   "text": "the",
    "start": 2.299,
-   "end": 2.81
+   "end": 2.38
   },
   {
-   "text": "panels",
-   "start": 2.856,
-   "end": 3.286
+   "text": "hit",
+   "start": 2.438,
+   "end": 2.601
   },
   {
-   "text": "standing",
-   "start": 3.506,
-   "end": 3.924
+   "text": "lands",
+   "start": 2.659,
+   "end": 2.937
   },
   {
-   "text": "out",
-   "start": 3.982,
-   "end": 4.11
+   "text": "less",
+   "start": 2.995,
+   "end": 3.193
   },
   {
-   "text": "on",
-   "start": 4.168,
-   "end": 4.261
+   "text": "than",
+   "start": 3.228,
+   "end": 3.367
   },
   {
-   "text": "blocks",
-   "start": 4.319,
-   "end": 4.632
+   "text": "half",
+   "start": 3.437,
+   "end": 3.646
   },
   {
-   "text": "of",
-   "start": 4.667,
-   "end": 4.737
+   "text": "as",
+   "start": 3.704,
+   "end": 3.773
   },
   {
-   "text": "pink",
-   "start": 4.807,
-   "end": 5.016
-  },
-  {
-   "text": "foam",
-   "start": 5.074,
-   "end": 5.364
+   "text": "hard",
+   "start": 3.831,
+   "end": 4.203
   }
  ],
- "duration": 5.668571,
- "audio_onset_s": 0.239,
- "audio_sha256": "5f4062f69d789cd19a9527ef3e8e0f0eeeed8fa534704e21cf016aec84eb2f73",
+ "duration": 4.362449,
+ "audio_onset_s": 0.237,
+ "audio_sha256": "bf2ef67390fd153924379d88147653cf2fa9d16d2346d7be1196f5e389af612e",
  "available_seconds": 7,
  "fits": true
 }

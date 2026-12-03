@@ -2,7 +2,7 @@
   "status": "PASS",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
-  "seconds": 32.42,
+  "seconds": 20.341,
   "cues": [
     {
       "start": 0.06,
@@ -25,244 +25,155 @@
       "text": "at full speed?"
     },
     {
-      "start": 3.1519533750000006,
-      "end": 4.375370375000001,
+      "start": 3.1520540000000006,
+      "end": 4.375471000000001,
       "text": "Against bare concrete,"
     },
     {
-      "start": 4.468370375000001,
-      "end": 5.234370375000001,
+      "start": 4.468471000000001,
+      "end": 5.234471000000001,
       "text": "the car stops"
     },
     {
-      "start": 5.281370375000001,
-      "end": 5.861370375000001,
+      "start": 5.281471000000001,
+      "end": 5.861471000000001,
       "text": "in a flash."
     },
     {
-      "start": 6.140370375000001,
-      "end": 6.755370375,
+      "start": 6.140471000000001,
+      "end": 6.755471,
       "text": "So does"
     },
     {
-      "start": 6.802370375000001,
-      "end": 7.324370375000001,
+      "start": 6.802471000000001,
+      "end": 7.324471000000001,
       "text": "the driver."
     },
     {
-      "start": 7.5843447500000005,
-      "end": 8.595906750000001,
-      "text": "So in 2002,"
-    },
-    {
-      "start": 8.920906750000002,
-      "end": 9.988906750000002,
-      "text": "engineers in Nebraska"
-    },
-    {
-      "start": 10.046906750000002,
-      "end": 10.603906750000002,
-      "text": "gave the wall"
-    },
-    {
-      "start": 10.661906750000002,
-      "end": 11.312906750000002,
-      "text": "a second wall."
-    },
-    {
-      "start": 11.536983125,
-      "end": 12.675441125,
-      "text": "Four steel tubes,"
-    },
-    {
-      "start": 12.977441125,
-      "end": 14.138441125000002,
-      "text": "welded into twenty-foot"
-    },
-    {
-      "start": 14.184441125000001,
-      "end": 15.438441125000002,
-      "text": "panels, standing out"
-    },
-    {
-      "start": 15.496441125000002,
-      "end": 16.065441125000003,
-      "text": "on blocks of"
-    },
-    {
-      "start": 16.135441125000003,
-      "end": 16.692441125000002,
-      "text": "pink foam."
-    },
-    {
-      "start": 16.9524155,
-      "end": 17.4946235,
+      "start": 7.5845460000000005,
+      "end": 8.126754000000002,
       "text": "On a hit,"
     },
     {
-      "start": 17.7036235,
-      "end": 18.5166235,
+      "start": 8.335754000000001,
+      "end": 9.148754000000002,
       "text": "the steel bends"
     },
     {
-      "start": 18.5746235,
-      "end": 19.3526235,
+      "start": 9.206754000000002,
+      "end": 9.984754,
       "text": "back and crushes"
     },
     {
-      "start": 19.3986235,
-      "end": 20.3966235,
+      "start": 10.030754000000002,
+      "end": 11.028754000000001,
       "text": "the foam, spreading"
     },
     {
-      "start": 20.4436235,
-      "end": 20.9656235,
+      "start": 11.075754000000002,
+      "end": 11.597754,
       "text": "the blow down"
     },
     {
-      "start": 21.0006235,
-      "end": 21.4306235,
+      "start": 11.632754,
+      "end": 12.062754000000002,
       "text": "the wall."
     },
     {
-      "start": 21.690597875,
-      "end": 22.470618875,
+      "start": 12.322829,
+      "end": 13.10285,
       "text": "The stop takes"
     },
     {
-      "start": 22.516618875000002,
-      "end": 23.317618875,
+      "start": 13.14885,
+      "end": 13.94985,
       "text": "twice as long,"
     },
     {
-      "start": 23.550618875,
-      "end": 24.084618875,
+      "start": 14.18285,
+      "end": 14.716849999999999,
       "text": "so the hit"
     },
     {
-      "start": 24.142618875,
-      "end": 24.850618875000002,
+      "start": 14.774849999999999,
+      "end": 15.482850000000001,
       "text": "lands less than"
     },
     {
-      "start": 24.920618875000002,
-      "end": 25.686618875,
+      "start": 15.55285,
+      "end": 16.318849999999998,
       "text": "half as hard."
     },
     {
-      "start": 25.946593250000003,
-      "end": 26.506051250000002,
-      "text": "Then the steel"
-    },
-    {
-      "start": 26.552051250000005,
-      "end": 27.551051250000004,
-      "text": "springs back, ready"
-    },
-    {
-      "start": 27.597051250000003,
-      "end": 27.795051250000004,
-      "text": "for the"
-    },
-    {
-      "start": 27.841051250000003,
-      "end": 28.39805125,
-      "text": "next car."
-    },
-    {
-      "start": 28.648712625000005,
-      "end": 29.097025625000004,
+      "start": 16.569612,
+      "end": 17.017924999999998,
       "text": "And me?"
     },
     {
-      "start": 29.480025625000007,
-      "end": 30.258025625000005,
+      "start": 17.400925,
+      "end": 18.178925,
       "text": "I was driving."
     },
     {
-      "start": 30.699025625000004,
-      "end": 31.442025625000007,
+      "start": 18.619925,
+      "end": 19.362925,
       "text": "A little dizzy."
     },
     {
-      "start": 31.512025625000007,
-      "end": 32.220025625000005,
+      "start": 19.432925,
+      "end": 20.140925,
       "text": "I'm fine."
     }
   ],
   "beats": [
     {
       "start": 0,
-      "end": 3.1333703750000006,
+      "end": 3.1334710000000006,
       "narration_en": "What happens when a race car hits a wall at full speed?",
       "source_audio_sha256": "64a031de593477fedc5d63fba0de2fc21d86843dfeec28e1db1895b36227cbd3"
     },
     {
-      "start": 3.1333703750000006,
-      "end": 7.524344750000001,
+      "start": 3.1334710000000006,
+      "end": 7.524546000000001,
       "narration_en": "Against bare concrete, the car stops in a flash. So does the driver.",
       "source_audio_sha256": "4fc85d2ce4baec49d8f4f08921a37303ac36b7a627d9475b0f5b24a205f7ecce"
     },
     {
-      "start": 7.524344750000001,
-      "end": 11.476983125000002,
-      "narration_en": "So in 2002, engineers in Nebraska gave the wall a second wall.",
-      "source_audio_sha256": "5abae2a24ac2ceb33eb71975bcbd52f89a0f591b8f4106f21712414d417f3560"
-    },
-    {
-      "start": 11.476983125000002,
-      "end": 16.892415500000002,
-      "narration_en": "Four steel tubes, welded into twenty-foot panels, standing out on blocks of pink foam.",
-      "source_audio_sha256": "6b8b4b061a130e0aab1082d89ddcbee640cc14c3db0b2f4d7eb0950a461cf42f"
-    },
-    {
-      "start": 16.892415500000002,
-      "end": 21.630597875000003,
+      "start": 7.524546000000001,
+      "end": 12.262829,
       "narration_en": "On a hit, the steel bends back and crushes the foam, spreading the blow down the wall.",
       "source_audio_sha256": "39ff6defde0a39948d9ac9457ef67d4ba3d108924d6fee5f55bb13b704375d96"
     },
     {
-      "start": 21.630597875000003,
-      "end": 25.886593250000004,
+      "start": 12.262829,
+      "end": 16.518925,
       "narration_en": "The stop takes twice as long, so the hit lands less than half as hard.",
       "source_audio_sha256": "69a6b0e6e32eb03c3824111bdd2a5ac3de7d513c6b892d11eaabde05a4526433"
     },
     {
-      "start": 25.886593250000004,
-      "end": 28.598025625000005,
-      "narration_en": "Then the steel springs back, ready for the next car.",
-      "source_audio_sha256": "7b38a6e5b60205b22732941eea31c56fbaaa5b419640ed0673572537831f6a7d"
-    },
-    {
-      "start": 28.598025625000005,
-      "end": 32.42,
+      "start": 16.518925,
+      "end": 20.341,
       "narration_en": "And me? I was driving. A little dizzy. I'm fine.",
       "source_audio_sha256": "52d6ff082daecaaa3c512508f556700849051aae983078c9099d8f001d737c29"
     }
   ],
   "silence_gaps": [
-    0.305646,
-    0.332562,
-    0.352396,
-    0.303937,
-    0.340938,
-    0.346667,
-    0.432208,
+    0.304021,
+    0.338687,
+    0.432229,
     0.506208
   ],
   "loudness": {
     "integrated_lufs": -16.2,
-    "loudness_range_lu": 2.0,
-    "true_peak_dbfs": -1.4,
+    "loudness_range_lu": 1.3,
+    "true_peak_dbfs": -1.5,
     "shot_integrated_lufs": [
       -16.2,
-      -15.9,
-      -15.5,
-      -16.9,
-      -16.4,
-      -16.4
+      -16.1,
+      -16.3,
+      -16.3
     ]
   },
   "production_approved": false,
-  "narration_sha256": "0776d2d92cb278214436171edd3d3bbc935975dc86eb24c7bc502e9088b32d1c"
+  "narration_sha256": "dcdb2d38a0cb62b33d00a23d250f88172bcaf9e83fe344353aa2ccd973993c1d"
 }

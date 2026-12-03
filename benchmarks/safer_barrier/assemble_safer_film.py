@@ -92,30 +92,20 @@ def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
 
 
 def visible_action(frames: list[dict]) -> dict:
-    """The driver thrown by the bare-wall hit, the barrier coming out of the wall, the module beside the car, the hits from above
-    (bare and SAFER, the barrier giving only in the SAFER one), the spring back, the next car, and Bumper fine, thumb up."""
+    """The driver thrown by the bare-wall hit, the hits from above (bare and SAFER, the barrier giving only in the SAFER one), and
+    Bumper fine, thumb up."""
     by = {}
     for fr in frames:
         by.setdefault(fr["segment"], []).append(fr["parts"][0])
     problems = []
     if not by.get("B1-driver") or max(p.get("driver_jolt", 0) for p in by["B1-driver"]) < 0.5:
         problems.append("the driver is not seen thrown by the bare-wall hit")
-    outs = [p["out"] for p in by.get("C3-second", [])]
-    if not outs or outs[0] > 0.05 or outs[-1] < 0.99:
-        problems.append("the barrier does not come out of the wall in C3-second")
-    if not by.get("D2-panel") or not all(p.get("parked_beside") for p in by["D2-panel"]):
-        problems.append("the car is not beside a module for its length")
     for seg, safer in (("E1-above", True), ("F1-bare", False), ("F2-safer", True)):
         ps = by.get(seg, [])
         if not ps or any(p.get("safer") != safer for p in ps) or max(p["car_crush_m"] for p in ps) <= 0:
             problems.append(f"{seg} does not show the {'SAFER' if safer else 'bare-wall'} hit")
     if max(p["barrier_give_m"] for p in by.get(tl.REVEAL, [{"barrier_give_m": 0}])) < 0.3:
         problems.append("the barrier is not seen giving in the reveal")
-    g = [p["barrier_give_m"] for p in by.get("G1-springs", [])]
-    if not g or g[-1] >= g[0]:
-        problems.append("the barrier does not spring back in G1-springs")
-    if not by.get("G2-next") or "next_car_x" not in by["G2-next"][-1]:
-        problems.append("the next car is not shown")
     end = by.get("H2-fine", [])
     if not end or end[-1].get("bumper") != "thumbs_up":
         problems.append("Bumper is not seen fine at the end (thumb up)")

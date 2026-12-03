@@ -5,15 +5,12 @@ render_safer_3d.py, unchanged: EP.44's teaser shows them); every later frame is 
 Each shot says which hit it shows (SAFER at x = 0, or the same car into the bare concrete stretch before the barrier starts), its
 simulated time at the start and how fast it runs (slow motion: 0.05-0.1 simulated seconds a film second).
 
-Lines:
+Lines (cut to five so the Short runs about 20 s, 25 s with the next part's teaser):
 1. What happens when a race car hits a wall at full speed?   (the frozen opening)
 2. Against bare concrete, the car stops in a flash. So does the driver.
-3. So in 2002, engineers in Nebraska | gave the wall a second wall.
-4. Four steel tubes, | welded into twenty-foot panels, | standing out on blocks of pink foam.
-5. On a hit, the steel bends back and crushes the foam, | spreading the blow down the wall.   (the reveal: from straight above)
-6. The stop takes twice as long, | so the hit lands less than half as hard.
-7. Then the steel springs back, | ready for the next car.
-8. And me? I was driving. | A little dizzy. I'm fine."""
+3. On a hit, the steel | bends back and crushes the foam, | spreading the blow down the wall.   (the reveal: from straight above)
+4. The stop takes twice as long, | so the hit lands less than half as hard.
+5. And me? I was driving. | A little dizzy. I'm fine."""
 from __future__ import annotations
 
 import json
@@ -43,32 +40,20 @@ B = BARE_HIT_X
 SHOTS = [
     ("B1-driver", OPENING_FRAMES / FPS, cam((0.9, -1.5, 2.6), (-0.4, 0.3, 0.7), 32.0), cam((0.85, -1.45, 2.55), (-0.4, 0.3, 0.7), 32.0),
      {"hit": "bare", "sim0": -0.03, "rate": 0.06, "car_cam": True, "cutaway": True}, (2,)),
-    ("C1-bare", 3, cam((30.0, -16.0, 4.0), (5.0, 0.3, 1.0), 30.0), cam((28.0, -15.0, 3.8), (5.0, 0.3, 1.0), 30.0), {"out": 0.0}, (3,)),
-    ("C2-closer", (3, "engineers"), cam((9.0, -6.5, 1.7), (-6.0, 0.3, 0.6), 28.0), cam((8.2, -6.0, 1.6), (-6.0, 0.3, 0.6), 28.0), {"out": 0.0}, (3,)),
-    ("C3-second", (3, "wall", 1), cam((8.2, -6.0, 1.6), (-6.0, 0.3, 0.6), 28.0), cam((7.6, -5.6, 1.5), (-6.0, 0.3, 0.6), 28.0),
-     {"out": (0.0, 1.0)}, (3,)),
-    ("D1-tubes", 4, cam((BARE_X - 1.3, -0.95, 0.75), (BARE_X + 3.0, 0.12, 0.62), 28.0), cam((BARE_X - 1.1, -0.9, 0.72), (BARE_X + 3.0, 0.12, 0.62), 28.0),
-     {}, (4,)),
-    ("D2-panel", (4, "welded"), cam((mx, -10.5, 1.8), (mx, 0.0, 0.7), 35.0), cam((mx + 0.6, -10.2, 1.8), (mx + 0.2, 0.0, 0.7), 35.0),
-     {"parked_beside": True}, (4,)),
-    ("D3-foam", (4, "standing"), cam((mx - 2.5, 0.33, 3.0), (mx + 0.5, 0.36, 0.3), 24.0), cam((mx - 2.2, 0.33, 2.9), (mx + 0.8, 0.36, 0.3), 24.0),
-     {}, (4,)),
-    ("E1-above", 5, cam((1.0, -0.6, 8.5), (1.0, -0.55, 0.0), 30.0, roll=90.0), cam((1.4, -0.6, 7.9), (1.4, -0.55, 0.0), 30.0, roll=90.0),
-     {"hit": "safer", "sim0": -0.035, "rate": 0.05}, (5,)),
-    ("E2-spread", (5, "spreading"), cam((4.0, -0.6, 17.0), (4.0, -0.55, 0.0), 30.0, roll=90.0), cam((4.5, -0.6, 16.0), (4.5, -0.55, 0.0), 30.0, roll=90.0),
-     {"hit": "safer", "sim0": 0.03, "rate": 0.03}, (5,)),
-    ("F1-bare", 6, cam((B + 1.0, -0.6, 8.5), (B + 1.0, -0.55, 0.0), 30.0, roll=90.0), cam((B + 1.4, -0.6, 7.9), (B + 1.4, -0.55, 0.0), 30.0, roll=90.0),
-     {"hit": "bare", "sim0": -0.03, "rate": 0.05}, (6,)),
-    ("F2-safer", (6, "so"), cam((1.0, -0.6, 8.5), (1.0, -0.55, 0.0), 30.0, roll=90.0), cam((1.4, -0.6, 7.9), (1.4, -0.55, 0.0), 30.0, roll=90.0),
-     {"hit": "safer", "sim0": -0.03, "rate": 0.05}, (6,)),
-    ("G1-springs", 7, cam((-6.0, -2.2, 0.9), (4.0, 0.1, 0.5), 30.0), cam((-5.6, -2.1, 0.88), (4.0, 0.1, 0.5), 30.0),
-     {"hit": "safer", "sim0": 0.06, "rate": 0.4}, (7,)),
-    ("G2-next", (7, "ready"), cam((2.0, -2.0, 0.7), (-12.0, -5.5, 0.9), 26.0), cam((2.2, -2.1, 0.72), (-10.0, -5.6, 0.9), 26.0),
-     {"next_car": True}, (7,)),
-    ("H1-dizzy", 8, cam((px - 4.5, -12.5, 1.6), (px - 1.0, -4.8, 1.0), 40.0), cam((px - 4.0, -12.2, 1.6), (px - 1.0, -4.8, 1.0), 40.0),
-     {"parked": True, "bumper": True}, (8,)),
-    ("H2-fine", (8, "dizzy"), cam((px - 2.6, -9.6, 1.45), (px - 1.5, -5.9, 1.25), 50.0, 2.8), cam((px - 2.5, -9.4, 1.44), (px - 1.5, -5.9, 1.25), 50.0, 2.8),
-     {"parked": True, "bumper": True}, (8,)),
+    ("D3-foam", 3, cam((mx - 2.5, 0.33, 3.0), (mx + 0.5, 0.36, 0.3), 24.0), cam((mx - 2.2, 0.33, 2.9), (mx + 0.8, 0.36, 0.3), 24.0),
+     {}, (3,)),
+    ("E1-above", (3, "bends"), cam((1.0, -0.6, 8.5), (1.0, -0.55, 0.0), 30.0, roll=90.0), cam((1.4, -0.6, 7.9), (1.4, -0.55, 0.0), 30.0, roll=90.0),
+     {"hit": "safer", "sim0": -0.02, "rate": 0.05}, (3,)),
+    ("E2-spread", (3, "spreading"), cam((4.0, -0.6, 17.0), (4.0, -0.55, 0.0), 30.0, roll=90.0), cam((4.5, -0.6, 16.0), (4.5, -0.55, 0.0), 30.0, roll=90.0),
+     {"hit": "safer", "sim0": 0.03, "rate": 0.03}, (3,)),
+    ("F1-bare", 4, cam((B + 1.0, -0.6, 8.5), (B + 1.0, -0.55, 0.0), 30.0, roll=90.0), cam((B + 1.4, -0.6, 7.9), (B + 1.4, -0.55, 0.0), 30.0, roll=90.0),
+     {"hit": "bare", "sim0": -0.03, "rate": 0.05}, (4,)),
+    ("F2-safer", (4, "so"), cam((1.0, -0.6, 8.5), (1.0, -0.55, 0.0), 30.0, roll=90.0), cam((1.4, -0.6, 7.9), (1.4, -0.55, 0.0), 30.0, roll=90.0),
+     {"hit": "safer", "sim0": -0.03, "rate": 0.05}, (4,)),
+    ("H1-dizzy", 5, cam((px - 4.5, -12.5, 1.6), (px - 1.0, -4.8, 1.0), 40.0), cam((px - 4.0, -12.2, 1.6), (px - 1.0, -4.8, 1.0), 40.0),
+     {"parked": True, "bumper": True}, (5,)),
+    ("H2-fine", (5, "dizzy"), cam((px - 2.6, -9.6, 1.45), (px - 1.5, -5.9, 1.25), 50.0, 2.8), cam((px - 2.5, -9.4, 1.44), (px - 1.5, -5.9, 1.25), 50.0, 2.8),
+     {"parked": True, "bumper": True}, (5,)),
 ]
 REVEAL = "E1-above"
 

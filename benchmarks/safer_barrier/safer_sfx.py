@@ -161,7 +161,7 @@ def render_rest(n_samples: int) -> tuple[np.ndarray, list]:
             hits[i0:i1] += db(-12) * roar + db(-20) * _band_noise(n, 200, 4000, rng) * (12.0 / (r + 6.0))
             ev(s["t0"], "the next car's pass: a V8 roaring by, its pitch dropping", s)
         if s["label"] == "H2-fine":
-            at = ftl.word_at(8, "i'm")
+            at = ftl.word_at(5, "i'm")
             k = int(0.3 * SR)
             ding = np.sin(2 * np.pi * 880 * np.arange(k) / SR) * _env(k, 0.003, 0.12)
             _place(hits, at, ding, db(-22))

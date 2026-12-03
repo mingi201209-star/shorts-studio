@@ -179,7 +179,7 @@ def place(ctx, st) -> dict:
         ft = st["film_t"]
         bx, by = x - 1.5, y - 2.2
         b["root"].matrix_world = Matrix.Translation((bx, by, track.track_z(by))) @ Matrix.Rotation(math.radians(180.0 + 15.0), 4, "Z")
-        up = min(1.0, max(0.0, (ft - tl.word_at(8, "i'm") + 0.25) / 0.35))
+        up = min(1.0, max(0.0, (ft - tl.word_at(5, "i'm") + 0.25) / 0.35))
         sway = 0.12 * math.sin(2 * math.pi * 0.7 * ft) * (1.0 - up)
         dummy.pose(b, lean=0.0, thumbs_up=up, seated=False, head_nod=0.1 * math.sin(2 * math.pi * 0.5 * ft))
         b["torso"].rotation_euler = (b["torso"].rotation_euler[0], sway, 0.0)
