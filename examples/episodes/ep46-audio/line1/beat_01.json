@@ -1,0 +1,62 @@
+{
+ "text": "What happens when a plane's black box hits the ground?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.144792,
+   "end": 0.337
+  },
+  {
+   "text": "happens",
+   "start": 0.395,
+   "end": 0.789
+  },
+  {
+   "text": "when",
+   "start": 0.824,
+   "end": 0.975
+  },
+  {
+   "text": "a",
+   "start": 1.022,
+   "end": 1.045
+  },
+  {
+   "text": "plane's",
+   "start": 1.115,
+   "end": 1.474
+  },
+  {
+   "text": "black",
+   "start": 1.521,
+   "end": 1.811
+  },
+  {
+   "text": "box",
+   "start": 1.869,
+   "end": 2.159
+  },
+  {
+   "text": "hits",
+   "start": 2.206,
+   "end": 2.392
+  },
+  {
+   "text": "the",
+   "start": 2.438,
+   "end": 2.519
+  },
+  {
+   "text": "ground",
+   "start": 2.566,
+   "end": 3.077
+  }
+ ],
+ "duration": 3.239184,
+ "audio_onset_s": 0.175,
+ "audio_sha256": "c734daeafc2d6f4d142ec8a8697f5d0dfb94dca88a7453e32456870f6a02bb0f",
+ "available_seconds": 5,
+ "fits": true
+}

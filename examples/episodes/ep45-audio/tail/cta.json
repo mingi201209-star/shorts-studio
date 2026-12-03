@@ -1,0 +1,87 @@
+{
+ "text": "Subscribe for part fifteen: what happens when a plane's black box hits the ground?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "audio_onset_s": 0.188,
+ "source_mp3_sha256": "4f0ccebdf6a5ce9ab167205637c2be56ea1d66c22bdb7afc95106dca3f5f8def",
+ "wav_sha256": "7f3ace8dde8ceebbb13866505af41fe2725d5f396f326a15fb332afa544c13c7",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes",
+ "next_episode": {
+  "episode": "EP.46",
+  "film": "What happens when a plane's black box hits the ground?",
+  "frames": null,
+  "ci_run": null
+ },
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.158333,
+   "end": 0.673
+  },
+  {
+   "text": "for",
+   "start": 0.708,
+   "end": 0.813
+  },
+  {
+   "text": "part",
+   "start": 0.871,
+   "end": 1.091
+  },
+  {
+   "text": "fifteen",
+   "start": 1.138,
+   "end": 1.672
+  },
+  {
+   "text": "what",
+   "start": 1.892,
+   "end": 2.101
+  },
+  {
+   "text": "happens",
+   "start": 2.159,
+   "end": 2.554
+  },
+  {
+   "text": "when",
+   "start": 2.601,
+   "end": 2.752
+  },
+  {
+   "text": "a",
+   "start": 2.798,
+   "end": 2.833
+  },
+  {
+   "text": "plane's",
+   "start": 2.902,
+   "end": 3.332
+  },
+  {
+   "text": "black",
+   "start": 3.379,
+   "end": 3.669
+  },
+  {
+   "text": "box",
+   "start": 3.738,
+   "end": 4.017
+  },
+  {
+   "text": "hits",
+   "start": 4.063,
+   "end": 4.261
+  },
+  {
+   "text": "the",
+   "start": 4.319,
+   "end": 4.389
+  },
+  {
+   "text": "ground",
+   "start": 4.447,
+   "end": 4.969
+  }
+ ]
+}
