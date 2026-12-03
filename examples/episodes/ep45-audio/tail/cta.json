@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.46",
   "film": "What happens when a car hits the back of a truck?",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   119
+  ],
+  "ci_run": 47200543476
  },
  "words": [
   {
