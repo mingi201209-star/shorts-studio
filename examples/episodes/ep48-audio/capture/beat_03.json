@@ -1,0 +1,87 @@
+{
+ "text": "Most of it is hidden: it goes almost four feet down, into a concrete footing.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Most",
+   "start": 1.347708,
+   "end": 1.614
+  },
+  {
+   "text": "of",
+   "start": 1.649,
+   "end": 1.707
+  },
+  {
+   "text": "it",
+   "start": 1.753,
+   "end": 1.823
+  },
+  {
+   "text": "is",
+   "start": 1.869,
+   "end": 1.95
+  },
+  {
+   "text": "hidden",
+   "start": 2.009,
+   "end": 2.276
+  },
+  {
+   "text": "it",
+   "start": 2.519,
+   "end": 2.612
+  },
+  {
+   "text": "goes",
+   "start": 2.659,
+   "end": 2.879
+  },
+  {
+   "text": "almost",
+   "start": 2.937,
+   "end": 3.228
+  },
+  {
+   "text": "four",
+   "start": 3.286,
+   "end": 3.495
+  },
+  {
+   "text": "feet",
+   "start": 3.541,
+   "end": 3.727
+  },
+  {
+   "text": "down",
+   "start": 3.773,
+   "end": 4.087
+  },
+  {
+   "text": "into",
+   "start": 4.319,
+   "end": 4.563
+  },
+  {
+   "text": "a",
+   "start": 4.632,
+   "end": 4.667
+  },
+  {
+   "text": "concrete",
+   "start": 4.725,
+   "end": 5.236
+  },
+  {
+   "text": "footing",
+   "start": 5.259,
+   "end": 5.584
+  }
+ ],
+ "duration": 5.851429,
+ "audio_onset_s": 1.378,
+ "audio_sha256": "f73b665e7fd9206e77971ce6d5aea92ab398250c0b74f17765d5266ccd9c4b01",
+ "available_seconds": 5,
+ "fits": false
+}

@@ -1,0 +1,67 @@
+{
+ "text": "It's a steel pipe filled with concrete, and it doesn't budge.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "It's",
+   "start": 0.752042,
+   "end": 0.952
+  },
+  {
+   "text": "a",
+   "start": 0.987,
+   "end": 1.022
+  },
+  {
+   "text": "steel",
+   "start": 1.068,
+   "end": 1.335
+  },
+  {
+   "text": "pipe",
+   "start": 1.393,
+   "end": 1.649
+  },
+  {
+   "text": "filled",
+   "start": 1.672,
+   "end": 1.881
+  },
+  {
+   "text": "with",
+   "start": 1.904,
+   "end": 2.009
+  },
+  {
+   "text": "concrete",
+   "start": 2.055,
+   "end": 2.519
+  },
+  {
+   "text": "and",
+   "start": 2.694,
+   "end": 2.821
+  },
+  {
+   "text": "it",
+   "start": 2.879,
+   "end": 2.949
+  },
+  {
+   "text": "doesn't",
+   "start": 2.995,
+   "end": 3.286
+  },
+  {
+   "text": "budge",
+   "start": 3.32,
+   "end": 3.715
+  }
+ ],
+ "duration": 3.84,
+ "audio_onset_s": 0.782,
+ "audio_sha256": "361aea78f0622e59ccdfc79735a3b1b343b7dd5098f452a87d92ad9de17c599d",
+ "available_seconds": 4,
+ "fits": true
+}

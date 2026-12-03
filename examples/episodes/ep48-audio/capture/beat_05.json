@@ -1,0 +1,52 @@
+{
+ "text": "And me? Seatbelt on. Airbag out. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.030917,
+   "end": 0.128
+  },
+  {
+   "text": "me",
+   "start": 0.174,
+   "end": 0.453
+  },
+  {
+   "text": "Seatbelt",
+   "start": 0.766,
+   "end": 1.231
+  },
+  {
+   "text": "on",
+   "start": 1.289,
+   "end": 1.509
+  },
+  {
+   "text": "Airbag",
+   "start": 1.556,
+   "end": 1.939
+  },
+  {
+   "text": "out",
+   "start": 1.997,
+   "end": 2.218
+  },
+  {
+   "text": "I'm",
+   "start": 2.264,
+   "end": 2.357
+  },
+  {
+   "text": "fine",
+   "start": 2.415,
+   "end": 2.856
+  }
+ ],
+ "duration": 3.108571,
+ "audio_onset_s": 0.061,
+ "audio_sha256": "91b0c9847424d1340f0defcecbd879a049da5ef09343a442e4a2b0223c55c0d7",
+ "available_seconds": 4,
+ "fits": true
+}

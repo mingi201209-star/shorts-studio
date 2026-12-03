@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 17.437,
+  "cues": [
+    {
+      "start": 0.06000000000000005,
+      "end": 0.8004580000000001,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.835458,
+      "end": 1.416458,
+      "text": "a car hits"
+    },
+    {
+      "start": 1.4624580000000003,
+      "end": 2.391458,
+      "text": "a security bollard?"
+    },
+    {
+      "start": 2.651454,
+      "end": 3.2344120000000007,
+      "text": "It's a steel"
+    },
+    {
+      "start": 3.2924120000000006,
+      "end": 3.908412000000001,
+      "text": "pipe filled with"
+    },
+    {
+      "start": 3.9544120000000005,
+      "end": 4.848412000000001,
+      "text": "concrete, and it"
+    },
+    {
+      "start": 4.894412000000001,
+      "end": 5.614412000000001,
+      "text": "doesn't budge."
+    },
+    {
+      "start": 5.859408000000002,
+      "end": 6.3347000000000016,
+      "text": "Most of it"
+    },
+    {
+      "start": 6.380700000000001,
+      "end": 7.123700000000001,
+      "text": "is hidden: it"
+    },
+    {
+      "start": 7.170700000000002,
+      "end": 8.0067,
+      "text": "goes almost four"
+    },
+    {
+      "start": 8.052700000000002,
+      "end": 9.074700000000002,
+      "text": "feet down, into"
+    },
+    {
+      "start": 9.1437,
+      "end": 10.0957,
+      "text": "a concrete footing."
+    },
+    {
+      "start": 10.355696000000002,
+      "end": 11.430008,
+      "text": "Crash-rated ones must"
+    },
+    {
+      "start": 11.465008000000001,
+      "end": 12.869008000000001,
+      "text": "stop\\Na fifteen-thousand-pound"
+    },
+    {
+      "start": 12.916008000000001,
+      "end": 13.520008,
+      "text": "truck at fifty"
+    },
+    {
+      "start": 13.578008,
+      "end": 14.181008,
+      "text": "miles an hour."
+    },
+    {
+      "start": 14.411921000000001,
+      "end": 14.834004,
+      "text": "And me?"
+    },
+    {
+      "start": 15.147004,
+      "end": 15.890004000000001,
+      "text": "Seatbelt on."
+    },
+    {
+      "start": 15.937004000000002,
+      "end": 16.599004,
+      "text": "Airbag out."
+    },
+    {
+      "start": 16.645004,
+      "end": 17.237004,
+      "text": "I'm fine."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 2.5914540000000006,
+      "narration_en": "What happens when a car hits a security bollard?",
+      "source_audio_sha256": "680357b8d37be45ec7a280708a6a49c2180f72c35e855058c43f04f51b11bff7"
+    },
+    {
+      "start": 2.5914540000000006,
+      "end": 5.7994080000000015,
+      "narration_en": "It's a steel pipe filled with concrete, and it doesn't budge.",
+      "source_audio_sha256": "c0fa3b9edf206cf5f4516260b75fdf8eceb0f11ef3001fe3ebacbcdbe994bda0"
+    },
+    {
+      "start": 5.7994080000000015,
+      "end": 10.295696000000001,
+      "narration_en": "Most of it is hidden: it goes almost four feet down, into a concrete footing.",
+      "source_audio_sha256": "6893cf0a86f4c6cc966704a7772e6703f0f17643f877db98a683ef3d20f4b26c"
+    },
+    {
+      "start": 10.295696000000001,
+      "end": 14.381004,
+      "narration_en": "Crash-rated ones must stop a fifteen-thousand-pound truck at fifty miles an hour.",
+      "source_audio_sha256": "5ec8898c5882050bdd012a6b2a1e63ef22bfc643ffdabe162b2f30ad1a57bfe4"
+    },
+    {
+      "start": 14.381004,
+      "end": 17.437,
+      "narration_en": "And me? Seatbelt on. Airbag out. I'm fine.",
+      "source_audio_sha256": "012c19b80f18e4d432dcea6186ff2b889596ffe22a106395ddc0858dd5fbd277"
+    }
+  ],
+  "silence_gaps": [
+    0.371312,
+    0.323937,
+    0.407854,
+    0.373062
+  ],
+  "loudness": {
+    "integrated_lufs": -16.0,
+    "loudness_range_lu": 1.8,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -16.4,
+      -15.9,
+      -15.9
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "ca90320e504a5907fd96b82c85c097789d3d824113fcf25598fb57b9dbb512b1"
+}

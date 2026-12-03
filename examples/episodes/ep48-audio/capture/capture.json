@@ -1,0 +1,340 @@
+{
+  "variant": "ep48",
+  "beats": [
+    {
+      "text": "What happens when a car hits a security bollard?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "What",
+          "start": 1.035542,
+          "end": 1.207
+        },
+        {
+          "text": "happens",
+          "start": 1.265,
+          "end": 1.602
+        },
+        {
+          "text": "when",
+          "start": 1.637,
+          "end": 1.776
+        },
+        {
+          "text": "a",
+          "start": 1.811,
+          "end": 1.846
+        },
+        {
+          "text": "car",
+          "start": 1.904,
+          "end": 2.125
+        },
+        {
+          "text": "hits",
+          "start": 2.183,
+          "end": 2.392
+        },
+        {
+          "text": "a",
+          "start": 2.438,
+          "end": 2.473
+        },
+        {
+          "text": "security",
+          "start": 2.531,
+          "end": 2.949
+        },
+        {
+          "text": "bollard",
+          "start": 2.995,
+          "end": 3.367
+        }
+      ],
+      "duration": 3.657143,
+      "audio_onset_s": 1.066,
+      "audio_sha256": "680357b8d37be45ec7a280708a6a49c2180f72c35e855058c43f04f51b11bff7",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "It's a steel pipe filled with concrete, and it doesn't budge.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.752042,
+          "end": 0.952
+        },
+        {
+          "text": "a",
+          "start": 0.987,
+          "end": 1.022
+        },
+        {
+          "text": "steel",
+          "start": 1.068,
+          "end": 1.335
+        },
+        {
+          "text": "pipe",
+          "start": 1.393,
+          "end": 1.649
+        },
+        {
+          "text": "filled",
+          "start": 1.672,
+          "end": 1.881
+        },
+        {
+          "text": "with",
+          "start": 1.904,
+          "end": 2.009
+        },
+        {
+          "text": "concrete",
+          "start": 2.055,
+          "end": 2.519
+        },
+        {
+          "text": "and",
+          "start": 2.694,
+          "end": 2.821
+        },
+        {
+          "text": "it",
+          "start": 2.879,
+          "end": 2.949
+        },
+        {
+          "text": "doesn't",
+          "start": 2.995,
+          "end": 3.286
+        },
+        {
+          "text": "budge",
+          "start": 3.32,
+          "end": 3.715
+        }
+      ],
+      "duration": 3.84,
+      "audio_onset_s": 0.782,
+      "audio_sha256": "c0fa3b9edf206cf5f4516260b75fdf8eceb0f11ef3001fe3ebacbcdbe994bda0",
+      "available_seconds": 4,
+      "fits": true
+    },
+    {
+      "text": "Most of it is hidden: it goes almost four feet down, into a concrete footing.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "Most",
+          "start": 1.347708,
+          "end": 1.614
+        },
+        {
+          "text": "of",
+          "start": 1.649,
+          "end": 1.707
+        },
+        {
+          "text": "it",
+          "start": 1.753,
+          "end": 1.823
+        },
+        {
+          "text": "is",
+          "start": 1.869,
+          "end": 1.95
+        },
+        {
+          "text": "hidden",
+          "start": 2.009,
+          "end": 2.276
+        },
+        {
+          "text": "it",
+          "start": 2.519,
+          "end": 2.612
+        },
+        {
+          "text": "goes",
+          "start": 2.659,
+          "end": 2.879
+        },
+        {
+          "text": "almost",
+          "start": 2.937,
+          "end": 3.228
+        },
+        {
+          "text": "four",
+          "start": 3.286,
+          "end": 3.495
+        },
+        {
+          "text": "feet",
+          "start": 3.541,
+          "end": 3.727
+        },
+        {
+          "text": "down",
+          "start": 3.773,
+          "end": 4.087
+        },
+        {
+          "text": "into",
+          "start": 4.319,
+          "end": 4.563
+        },
+        {
+          "text": "a",
+          "start": 4.632,
+          "end": 4.667
+        },
+        {
+          "text": "concrete",
+          "start": 4.725,
+          "end": 5.236
+        },
+        {
+          "text": "footing",
+          "start": 5.259,
+          "end": 5.584
+        }
+      ],
+      "duration": 5.851429,
+      "audio_onset_s": 1.378,
+      "audio_sha256": "6893cf0a86f4c6cc966704a7772e6703f0f17643f877db98a683ef3d20f4b26c",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "Crash-rated ones must stop a fifteen-thousand-pound truck at fifty miles an hour.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "Crash-rated",
+          "start": 0.063688,
+          "end": 0.627
+        },
+        {
+          "text": "ones",
+          "start": 0.685,
+          "end": 0.894
+        },
+        {
+          "text": "must",
+          "start": 0.952,
+          "end": 1.138
+        },
+        {
+          "text": "stop",
+          "start": 1.173,
+          "end": 1.416
+        },
+        {
+          "text": "a",
+          "start": 1.474,
+          "end": 1.498
+        },
+        {
+          "text": "fifteen-thousand-pound",
+          "start": 1.556,
+          "end": 2.577
+        },
+        {
+          "text": "truck",
+          "start": 2.624,
+          "end": 2.844
+        },
+        {
+          "text": "at",
+          "start": 2.891,
+          "end": 2.949
+        },
+        {
+          "text": "fifty",
+          "start": 2.995,
+          "end": 3.228
+        },
+        {
+          "text": "miles",
+          "start": 3.286,
+          "end": 3.529
+        },
+        {
+          "text": "an",
+          "start": 3.564,
+          "end": 3.622
+        },
+        {
+          "text": "hour",
+          "start": 3.657,
+          "end": 3.889
+        }
+      ],
+      "duration": 4.127347,
+      "audio_onset_s": 0.094,
+      "audio_sha256": "5ec8898c5882050bdd012a6b2a1e63ef22bfc643ffdabe162b2f30ad1a57bfe4",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "And me? Seatbelt on. Airbag out. I'm fine.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.030917,
+          "end": 0.128
+        },
+        {
+          "text": "me",
+          "start": 0.174,
+          "end": 0.453
+        },
+        {
+          "text": "Seatbelt",
+          "start": 0.766,
+          "end": 1.231
+        },
+        {
+          "text": "on",
+          "start": 1.289,
+          "end": 1.509
+        },
+        {
+          "text": "Airbag",
+          "start": 1.556,
+          "end": 1.939
+        },
+        {
+          "text": "out",
+          "start": 1.997,
+          "end": 2.218
+        },
+        {
+          "text": "I'm",
+          "start": 2.264,
+          "end": 2.357
+        },
+        {
+          "text": "fine",
+          "start": 2.415,
+          "end": 2.856
+        }
+      ],
+      "duration": 3.108571,
+      "audio_onset_s": 0.061,
+      "audio_sha256": "012c19b80f18e4d432dcea6186ff2b889596ffe22a106395ddc0858dd5fbd277",
+      "available_seconds": 4,
+      "fits": true
+    }
+  ]
+}

@@ -30,7 +30,7 @@ from benchmarks.speed_bump.assemble_speed_bump import verify_captions_over_pictu
 from shorts_studio.final_video_qa import verify_no_black_opening
 
 ROOT = Path(__file__).resolve().parents[2]
-AUDIO_DIR = ROOT / "examples/episodes/ep46-audio"
+AUDIO_DIR = ROOT / "examples/episodes/ep47-audio"
 W, H = 1080, 1920
 CAPTION_BAND = (1400, 1919)
 RECORDS = {"pole-frames-*.json": "opening", "pole-film-frames-*.json": "film"}
