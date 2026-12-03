@@ -1,11 +1,11 @@
 {
- "text": "Subscribe for part fifteen: what happens when a car hits the back of a truck?",
+ "text": "Subscribe for part thirteen: what happens when a car hits the back of a truck?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "model default",
- "audio_onset_s": 0.233,
- "source_mp3_sha256": "3bdd549f259fca24d0b5902f8d54ff72fe934b631180d3225fcd965c9d698734",
- "wav_sha256": "63c7994a28da231b2c83947ca640aca2d4f7e137aad1f18b832d10cd1a60ebb1",
- "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service; the tightest of three takes",
+ "audio_onset_s": 0.292,
+ "source_mp3_sha256": "9af7580c6886ee3d353742d2b501b5546347ad39913c1b46da93112e1fe54f97",
+ "wav_sha256": "e482ca30049c4e32aba4eb0f4307d3b2ce24f2905860f2073fc996a1234cae90",
+ "note": "the series tail's line in Bumper's voice (ElevenLabs), 48 kHz mono. Part thirteen: the space episodes (EP.43, EP.44) were shelved when the series was refocused on car crashes, so EP.45 is part twelve and EP.46 part thirteen",
  "next_episode": {
   "episode": "EP.46",
   "film": "What happens when a car hits the back of a truck?",
@@ -15,32 +15,32 @@
  "words": [
   {
    "text": "Subscribe",
-   "start": 0.202875,
-   "end": 0.882
+   "start": 0.262208,
+   "end": 0.906
   },
   {
    "text": "for",
-   "start": 0.929,
+   "start": 0.94,
    "end": 1.045
   },
   {
    "text": "part",
    "start": 1.103,
-   "end": 1.358
+   "end": 1.312
   },
   {
-   "text": "fifteen",
-   "start": 1.416,
-   "end": 2.113
+   "text": "thirteen",
+   "start": 1.358,
+   "end": 2.009
   },
   {
    "text": "what",
-   "start": 2.345,
-   "end": 2.543
+   "start": 2.357,
+   "end": 2.566
   },
   {
    "text": "happens",
-   "start": 2.589,
+   "start": 2.624,
    "end": 2.949
   },
   {
@@ -50,32 +50,32 @@
   },
   {
    "text": "a",
-   "start": 3.146,
-   "end": 3.17
+   "start": 3.158,
+   "end": 3.181
   },
   {
    "text": "car",
    "start": 3.239,
-   "end": 3.506
+   "end": 3.46
   },
   {
    "text": "hits",
-   "start": 3.564,
-   "end": 3.762
+   "start": 3.529,
+   "end": 3.715
   },
   {
    "text": "the",
-   "start": 3.808,
-   "end": 3.878
+   "start": 3.773,
+   "end": 3.855
   },
   {
    "text": "back",
-   "start": 3.924,
+   "start": 3.913,
    "end": 4.122
   },
   {
    "text": "of",
-   "start": 4.168,
+   "start": 4.18,
    "end": 4.238
   },
   {
@@ -85,8 +85,8 @@
   },
   {
    "text": "truck",
-   "start": 4.377,
-   "end": 4.748
+   "start": 4.365,
+   "end": 4.725
   }
  ]
 }
