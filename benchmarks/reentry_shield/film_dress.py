@@ -230,7 +230,7 @@ def _rhib(name, tube_m, strake_m, hull_m, deck_m, black_m, glass_m, steel_m):
     cn.scale = (0.7, 0.55, 0.85)
     bv = cn.modifiers.new("Bevel", "BEVEL")
     bv.width, bv.segments = 0.05, 3
-    cn.data.materials.append(hull_m)
+    cn.data.materials.append(black_m)
     parts.append(cn)
     bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0, 0.66, 1.3))   # its windscreen
     ws = bpy.context.object
@@ -380,7 +380,7 @@ def _splash_crown():
     nt.links.new(sep.outputs["Z"], hm.inputs[0])
     nt.links.new(hm.outputs[0], hi.inputs[1])
     a = nt.nodes.new("ShaderNodeMapRange")
-    a.inputs["From Min"].default_value, a.inputs["From Max"].default_value = 0.22, 0.3
+    a.inputs["From Min"].default_value, a.inputs["From Max"].default_value = 0.3, 0.36
     nt.links.new(hi.outputs[0], a.inputs["Value"])
     nt.links.new(a.outputs["Result"], b.inputs["Alpha"])
     o = _mesh_obj("Splash crown", verts, faces, m)
@@ -401,7 +401,7 @@ def place_ocean(ctx, st):
         ring = ctx["ring"]
         grow = 1.0 - math.exp(-k / 0.35)
         r = 2.2 + 1.8 * grow
-        h = 5.5 * min(1.0, k / 0.4) ** 0.6 * max(0.15, 1.0 - k / 2.2)
+        h = 3.6 * min(1.0, k / 0.4) ** 0.6 * max(0.15, 1.0 - k / 2.2)
         cr.location = (ring.location.x, ring.location.y, -0.1)
         cr.scale = (r, r, max(0.05, h))
 
@@ -425,29 +425,46 @@ def _screen_mat(k):
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
-    hz = nt.nodes.new("ShaderNodeMath")                        # the attitude display's horizon: sky blue over earth brown
-    hz.operation = "GREATER_THAN"
-    hz.inputs[1].default_value = 0.45 + 0.1 * k
-    nt.links.new(sep.outputs["Z"], hz.inputs[0])
+    def math_node(op, a, b):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                nt.links.new(v, n.inputs[i])
+        return n.outputs[0]
+    cx = math_node("SUBTRACT", sep.outputs["X"], 0.3 + 0.4 * (k % 2))
+    cz = math_node("SUBTRACT", sep.outputs["Z"], 0.5)
+    r = math_node("SQRT", math_node("ADD", math_node("MULTIPLY", cx, cx), math_node("MULTIPLY", cz, cz)), 0.0)
+    inside = math_node("LESS_THAN", r, 0.26)                   # the attitude ball: a round instrument
+    ring = math_node("MULTIPLY", math_node("GREATER_THAN", r, 0.27), math_node("LESS_THAN", r, 0.285))
+    sky = math_node("GREATER_THAN", sep.outputs["Z"], 0.47 + 0.06 * k)
+    ball = nt.nodes.new("ShaderNodeMix")
+    ball.data_type = "RGBA"
+    ball.inputs["A"].default_value = (0.3, 0.14, 0.04, 1)
+    ball.inputs["B"].default_value = (0.04, 0.22, 0.6, 1)
+    nt.links.new(sky, ball.inputs["Factor"])
+    wave = nt.nodes.new("ShaderNodeTexWave")                   # a faint grid of the display's bars
+    wave.inputs["Scale"].default_value = 14.0
+    grid = math_node("GREATER_THAN", wave.outputs["Fac"], 0.97)
+    bg = nt.nodes.new("ShaderNodeMix")
+    bg.data_type = "RGBA"
+    bg.inputs["A"].default_value = (0.004, 0.012, 0.03, 1)
+    bg.inputs["B"].default_value = (0.05, 0.25, 0.12, 1)
+    nt.links.new(math_node("MULTIPLY", grid, 0.6), bg.inputs["Factor"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
-    mix.inputs["A"].default_value = (0.35, 0.18, 0.05, 1)
-    mix.inputs["B"].default_value = (0.05, 0.3, 0.7, 1)
-    nt.links.new(hz.outputs[0], mix.inputs["Factor"])
-    wave = nt.nodes.new("ShaderNodeTexWave")                   # thin bands like a display's tapes and bars
-    wave.inputs["Scale"].default_value = 6.0 + 3 * k
-    wave.inputs["Distortion"].default_value = 0.0
-    lines = nt.nodes.new("ShaderNodeMapRange")
-    lines.inputs["From Min"].default_value, lines.inputs["From Max"].default_value = 0.965, 0.99
-    nt.links.new(wave.outputs["Fac"], lines.inputs["Value"])
-    add = nt.nodes.new("ShaderNodeMix")
-    add.data_type = "RGBA"
-    add.blend_type = "ADD"
-    add.inputs["B"].default_value = (0.3, 0.9, 0.5, 1)
-    nt.links.new(lines.outputs["Result"], add.inputs["Factor"])
-    nt.links.new(mix.outputs["Result"], add.inputs["A"])
-    nt.links.new(mix.outputs["Result"], b.inputs["Emission Color"])
-    b.inputs["Emission Strength"].default_value = 0.9
+    nt.links.new(inside, mix.inputs["Factor"])
+    nt.links.new(bg.outputs["Result"], mix.inputs["A"])
+    nt.links.new(ball.outputs["Result"], mix.inputs["B"])
+    rim = nt.nodes.new("ShaderNodeMix")
+    rim.data_type = "RGBA"
+    rim.inputs["B"].default_value = (0.6, 0.7, 0.75, 1)
+    nt.links.new(ring, rim.inputs["Factor"])
+    nt.links.new(mix.outputs["Result"], rim.inputs["A"])
+    nt.links.new(rim.outputs["Result"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.6
     b.inputs["Coat Weight"].default_value = 1.0
     return m
 
@@ -480,6 +497,13 @@ def dress_cabin(ctx, sc):
             bp.inputs["Strength"].default_value = 0.08
             nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
             nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    shell = bpy.data.objects.get("Cabin shell")
+    if shell:                                                  # the ceiling: the docking tunnel's hatch, not a void
+        bpy.ops.mesh.primitive_circle_add(vertices=64, radius=1.27, fill_type="NGON", location=(0, 0, 2.89))
+        cap = bpy.context.object
+        cap.data.materials.append(shell.active_material)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.42, depth=0.06, location=(0, 0, 2.86))
+        bpy.context.object.data.materials.append(c.mat("Hatch", (0.35, 0.36, 0.37), rough=0.35, metal=0.7))
     rng = np.random.default_rng(4301)
     mats = [_bump_mat("Locker", (0.62, 0.62, 0.6), 0.4, 40.0, 0.03), _bump_mat("Panel dark", (0.12, 0.125, 0.13), 0.35, 30.0, 0.03),
             _bump_mat("Panel mid", (0.3, 0.31, 0.32), 0.5, 30.0, 0.03)]
