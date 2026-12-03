@@ -81,7 +81,9 @@ def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
         f, p = fr["frame"], fr["parts"][0]
         st = tl.frame_state(f, segs)
         t_want = None if st["t"] is None else round(st["t"], 6)
-        bad = fr["segment"] != st["segment"] or (p["t"] is None) != (t_want is None) or (t_want is not None and abs(p["t"] - t_want) > 1e-5)
+        posed = t_want is None and st.get("pose") is not None                # a pose: the renderer holds the car at its pose's own time
+        bad = fr["segment"] != st["segment"] or (not posed and ((p["t"] is None) != (t_want is None) or
+                                                                 (t_want is not None and abs(p["t"] - t_want) > 1e-5)))
         if f >= tl.OPENING_FRAMES:
             bad = bad or abs(p.get("u", -1) - round(st["u"], 5)) > 1e-5 or p.get("hit") != st.get("hit") or p.get("pose") != st.get("pose")
         if bad:
