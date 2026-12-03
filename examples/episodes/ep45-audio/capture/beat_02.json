@@ -1,0 +1,77 @@
+{
+ "text": "Against bare concrete, the car stops in a flash. So does the driver.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Against",
+   "start": 0.018583,
+   "end": 0.337
+  },
+  {
+   "text": "bare",
+   "start": 0.383,
+   "end": 0.615
+  },
+  {
+   "text": "concrete",
+   "start": 0.662,
+   "end": 1.242
+  },
+  {
+   "text": "the",
+   "start": 1.335,
+   "end": 1.44
+  },
+  {
+   "text": "car",
+   "start": 1.498,
+   "end": 1.73
+  },
+  {
+   "text": "stops",
+   "start": 1.788,
+   "end": 2.101
+  },
+  {
+   "text": "in",
+   "start": 2.148,
+   "end": 2.206
+  },
+  {
+   "text": "a",
+   "start": 2.252,
+   "end": 2.276
+  },
+  {
+   "text": "flash",
+   "start": 2.322,
+   "end": 2.728
+  },
+  {
+   "text": "So",
+   "start": 3.007,
+   "end": 3.367
+  },
+  {
+   "text": "does",
+   "start": 3.437,
+   "end": 3.622
+  },
+  {
+   "text": "the",
+   "start": 3.669,
+   "end": 3.738
+  },
+  {
+   "text": "driver",
+   "start": 3.785,
+   "end": 4.191
+  }
+ ],
+ "duration": 4.440816,
+ "audio_onset_s": 0.049,
+ "audio_sha256": "871dd3e3bf2eb7e272c7462539929fe688e9fa69caa0d0b70833409255d78cf3",
+ "available_seconds": 7,
+ "fits": true
+}

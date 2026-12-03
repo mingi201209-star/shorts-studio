@@ -1,0 +1,72 @@
+{
+ "text": "So in 2002, engineers in Nebraska gave the wall a second wall.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.242438,
+   "end": 0.325
+  },
+  {
+   "text": "in",
+   "start": 0.383,
+   "end": 0.453
+  },
+  {
+   "text": "2002",
+   "start": 0.511,
+   "end": 1.254
+  },
+  {
+   "text": "engineers",
+   "start": 1.579,
+   "end": 2.055
+  },
+  {
+   "text": "in",
+   "start": 2.101,
+   "end": 2.159
+  },
+  {
+   "text": "Nebraska",
+   "start": 2.194,
+   "end": 2.647
+  },
+  {
+   "text": "gave",
+   "start": 2.705,
+   "end": 2.891
+  },
+  {
+   "text": "the",
+   "start": 2.926,
+   "end": 2.995
+  },
+  {
+   "text": "wall",
+   "start": 3.03,
+   "end": 3.262
+  },
+  {
+   "text": "a",
+   "start": 3.32,
+   "end": 3.344
+  },
+  {
+   "text": "second",
+   "start": 3.402,
+   "end": 3.68
+  },
+  {
+   "text": "wall",
+   "start": 3.727,
+   "end": 3.971
+  }
+ ],
+ "duration": 4.075102,
+ "audio_onset_s": 0.272,
+ "audio_sha256": "d7672738410ed30a5872220c783228b63bae306669c96be7260dcac887380257",
+ "available_seconds": 7,
+ "fits": true
+}

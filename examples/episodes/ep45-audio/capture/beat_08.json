@@ -1,0 +1,62 @@
+{
+ "text": "And me? I was driving. A little dizzy. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.050687,
+   "end": 0.163
+  },
+  {
+   "text": "me",
+   "start": 0.209,
+   "end": 0.499
+  },
+  {
+   "text": "I",
+   "start": 0.882,
+   "end": 0.952
+  },
+  {
+   "text": "was",
+   "start": 1.045,
+   "end": 1.161
+  },
+  {
+   "text": "driving",
+   "start": 1.207,
+   "end": 1.66
+  },
+  {
+   "text": "A",
+   "start": 2.101,
+   "end": 2.171
+  },
+  {
+   "text": "little",
+   "start": 2.252,
+   "end": 2.473
+  },
+  {
+   "text": "dizzy",
+   "start": 2.519,
+   "end": 2.844
+  },
+  {
+   "text": "I'm",
+   "start": 2.914,
+   "end": 3.042
+  },
+  {
+   "text": "fine",
+   "start": 3.111,
+   "end": 3.622
+  }
+ ],
+ "duration": 3.94449,
+ "audio_onset_s": 0.081,
+ "audio_sha256": "fea23a6647cc6dca48a37fb8d9eb0d6a0c88e3f5781cac08f07574cc593f3d79",
+ "available_seconds": 7,
+ "fits": true
+}

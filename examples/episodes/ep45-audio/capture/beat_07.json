@@ -1,0 +1,62 @@
+{
+ "text": "Then the steel springs back, ready for the next car.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Then",
+   "start": 0.067542,
+   "end": 0.209
+  },
+  {
+   "text": "the",
+   "start": 0.255,
+   "end": 0.337
+  },
+  {
+   "text": "steel",
+   "start": 0.372,
+   "end": 0.627
+  },
+  {
+   "text": "springs",
+   "start": 0.673,
+   "end": 0.964
+  },
+  {
+   "text": "back",
+   "start": 1.022,
+   "end": 1.242
+  },
+  {
+   "text": "ready",
+   "start": 1.474,
+   "end": 1.672
+  },
+  {
+   "text": "for",
+   "start": 1.718,
+   "end": 1.811
+  },
+  {
+   "text": "the",
+   "start": 1.846,
+   "end": 1.916
+  },
+  {
+   "text": "next",
+   "start": 1.962,
+   "end": 2.148
+  },
+  {
+   "text": "car",
+   "start": 2.194,
+   "end": 2.519
+  }
+ ],
+ "duration": 2.821224,
+ "audio_onset_s": 0.098,
+ "audio_sha256": "1d47fdee7eab9cbe8eaa547aa615a6c88a91195e692b1ab8b79448823f68c6bc",
+ "available_seconds": 7,
+ "fits": true
+}
