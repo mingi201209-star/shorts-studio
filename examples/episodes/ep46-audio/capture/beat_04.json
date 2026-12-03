@@ -1,0 +1,82 @@
+{
+ "text": "At thirty-five miles an hour, a good guard stops the car in two feet.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "At",
+   "start": 0.03875,
+   "end": 0.128
+  },
+  {
+   "text": "thirty-five",
+   "start": 0.151,
+   "end": 0.673
+  },
+  {
+   "text": "miles",
+   "start": 0.708,
+   "end": 0.975
+  },
+  {
+   "text": "an",
+   "start": 1.01,
+   "end": 1.068
+  },
+  {
+   "text": "hour",
+   "start": 1.115,
+   "end": 1.358
+  },
+  {
+   "text": "a",
+   "start": 1.625,
+   "end": 1.683
+  },
+  {
+   "text": "good",
+   "start": 1.788,
+   "end": 1.985
+  },
+  {
+   "text": "guard",
+   "start": 2.043,
+   "end": 2.287
+  },
+  {
+   "text": "stops",
+   "start": 2.334,
+   "end": 2.612
+  },
+  {
+   "text": "the",
+   "start": 2.647,
+   "end": 2.717
+  },
+  {
+   "text": "car",
+   "start": 2.763,
+   "end": 2.972
+  },
+  {
+   "text": "in",
+   "start": 3.03,
+   "end": 3.1
+  },
+  {
+   "text": "two",
+   "start": 3.146,
+   "end": 3.297
+  },
+  {
+   "text": "feet",
+   "start": 3.355,
+   "end": 3.599
+  }
+ ],
+ "duration": 3.892245,
+ "audio_onset_s": 0.069,
+ "audio_sha256": "524c0198153cd83f81f8ee99ae55fa2007f391e05f53cfe4238f36dbb82e6b90",
+ "available_seconds": 5,
+ "fits": true
+}

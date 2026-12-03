@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.89,Caption,,0,0,0,,What happens when
+Dialogue: 0,0:00:00.92,0:00:01.57,Caption,,0,0,0,,a car hits
+Dialogue: 0,0:00:01.62,0:00:02.05,Caption,,0,0,0,,the back of
+Dialogue: 0,0:00:02.09,0:00:02.59,Caption,,0,0,0,,a truck?
+Dialogue: 0,0:00:02.81,0:00:03.55,Caption,,0,0,0,,A trailer sits
+Dialogue: 0,0:00:03.58,0:00:04.01,Caption,,0,0,0,,higher than a
+Dialogue: 0,0:00:04.06,0:00:04.63,Caption,,0,0,0,,car's hood.
+Dialogue: 0,0:00:05.08,0:00:05.78,Caption,,0,0,0,,With no guard,
+Dialogue: 0,0:00:05.82,0:00:06.48,Caption,,0,0,0,,the car slides
+Dialogue: 0,0:00:06.54,0:00:07.38,Caption,,0,0,0,,under, into
+Dialogue: 0,0:00:07.44,0:00:08.16,Caption,,0,0,0,,the windshield.
+Dialogue: 0,0:00:08.42,0:00:09.14,Caption,,0,0,0,,So trucks hang
+Dialogue: 0,0:00:09.20,0:00:09.88,Caption,,0,0,0,,a steel bar
+Dialogue: 0,0:00:09.95,0:00:10.52,Caption,,0,0,0,,low across
+Dialogue: 0,0:00:10.55,0:00:10.90,Caption,,0,0,0,,the back.
+Dialogue: 0,0:00:11.12,0:00:11.74,Caption,,0,0,0,,It catches the
+Dialogue: 0,0:00:11.80,0:00:12.61,Caption,,0,0,0,,bumper instead.
+Dialogue: 0,0:00:12.81,0:00:13.75,Caption,,0,0,0,,At thirty-five miles
+Dialogue: 0,0:00:13.78,0:00:14.46,Caption,,0,0,0,,an hour, a
+Dialogue: 0,0:00:14.56,0:00:15.39,Caption,,0,0,0,,good guard stops
+Dialogue: 0,0:00:15.42,0:00:15.87,Caption,,0,0,0,,the car in
+Dialogue: 0,0:00:15.92,0:00:16.37,Caption,,0,0,0,,two feet.
+Dialogue: 0,0:00:16.59,0:00:17.06,Caption,,0,0,0,,And me?
+Dialogue: 0,0:00:17.45,0:00:18.04,Caption,,0,0,0,,Front seat.
+Dialogue: 0,0:00:18.19,0:00:19.02,Caption,,0,0,0,,Roof still on.
+Dialogue: 0,0:00:19.59,0:00:20.15,Caption,,0,0,0,,I'm fine.

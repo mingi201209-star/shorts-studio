@@ -1,0 +1,67 @@
+{
+ "text": "What happens when a car hits the back of a truck?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.195375,
+   "end": 0.395
+  },
+  {
+   "text": "happens",
+   "start": 0.453,
+   "end": 0.848
+  },
+  {
+   "text": "when",
+   "start": 0.882,
+   "end": 1.022
+  },
+  {
+   "text": "a",
+   "start": 1.057,
+   "end": 1.08
+  },
+  {
+   "text": "car",
+   "start": 1.138,
+   "end": 1.463
+  },
+  {
+   "text": "hits",
+   "start": 1.521,
+   "end": 1.707
+  },
+  {
+   "text": "the",
+   "start": 1.753,
+   "end": 1.823
+  },
+  {
+   "text": "back",
+   "start": 1.881,
+   "end": 2.078
+  },
+  {
+   "text": "of",
+   "start": 2.136,
+   "end": 2.183
+  },
+  {
+   "text": "a",
+   "start": 2.229,
+   "end": 2.264
+  },
+  {
+   "text": "truck",
+   "start": 2.322,
+   "end": 2.728
+  }
+ ],
+ "duration": 3.108571,
+ "audio_onset_s": 0.225,
+ "audio_sha256": "b98b0aa0781ad49b3666bd3e6094321165ae9d9599978108e8979b5505584c3b",
+ "available_seconds": 5,
+ "fits": true
+}

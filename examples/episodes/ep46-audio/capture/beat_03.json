@@ -1,0 +1,87 @@
+{
+ "text": "So trucks hang a steel bar low across the back. It catches the bumper instead.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "So",
+   "start": 1.450562,
+   "end": 1.556
+  },
+  {
+   "text": "trucks",
+   "start": 1.614,
+   "end": 1.927
+  },
+  {
+   "text": "hang",
+   "start": 1.974,
+   "end": 2.171
+  },
+  {
+   "text": "a",
+   "start": 2.229,
+   "end": 2.252
+  },
+  {
+   "text": "steel",
+   "start": 2.31,
+   "end": 2.601
+  },
+  {
+   "text": "bar",
+   "start": 2.659,
+   "end": 2.914
+  },
+  {
+   "text": "low",
+   "start": 2.984,
+   "end": 3.158
+  },
+  {
+   "text": "across",
+   "start": 3.216,
+   "end": 3.553
+  },
+  {
+   "text": "the",
+   "start": 3.587,
+   "end": 3.657
+  },
+  {
+   "text": "back",
+   "start": 3.704,
+   "end": 3.936
+  },
+  {
+   "text": "It",
+   "start": 4.156,
+   "end": 4.284
+  },
+  {
+   "text": "catches",
+   "start": 4.331,
+   "end": 4.656
+  },
+  {
+   "text": "the",
+   "start": 4.702,
+   "end": 4.772
+  },
+  {
+   "text": "bumper",
+   "start": 4.83,
+   "end": 5.143
+  },
+  {
+   "text": "instead",
+   "start": 5.19,
+   "end": 5.642
+  }
+ ],
+ "duration": 5.746939,
+ "audio_onset_s": 1.481,
+ "audio_sha256": "ba5e891af062f50e2711f353469754d845490264f92ea8878193a7ab570db342",
+ "available_seconds": 5,
+ "fits": false
+}

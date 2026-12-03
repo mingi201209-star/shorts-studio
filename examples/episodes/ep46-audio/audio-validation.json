@@ -1,0 +1,192 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 20.348,
+  "cues": [
+    {
+      "start": 0.06,
+      "end": 0.886625,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.9216249999999999,
+      "end": 1.571625,
+      "text": "a car hits"
+    },
+    {
+      "start": 1.6176249999999999,
+      "end": 2.047625,
+      "text": "the back of"
+    },
+    {
+      "start": 2.0936250000000003,
+      "end": 2.5926250000000004,
+      "text": "a truck?"
+    },
+    {
+      "start": 2.8129376,
+      "end": 3.5476246000000002,
+      "text": "A trailer sits"
+    },
+    {
+      "start": 3.5816246000000005,
+      "end": 4.0116246,
+      "text": "higher than a"
+    },
+    {
+      "start": 4.0576246000000005,
+      "end": 4.6266246,
+      "text": "car's hood."
+    },
+    {
+      "start": 5.079624600000001,
+      "end": 5.7766246,
+      "text": "With no guard,"
+    },
+    {
+      "start": 5.8226246,
+      "end": 6.4846246,
+      "text": "the car slides"
+    },
+    {
+      "start": 6.5426246,
+      "end": 7.3786246,
+      "text": "under, into"
+    },
+    {
+      "start": 7.4366246,
+      "end": 8.1566246,
+      "text": "the windshield."
+    },
+    {
+      "start": 8.4166242,
+      "end": 9.137062199999999,
+      "text": "So trucks hang"
+    },
+    {
+      "start": 9.195062199999999,
+      "end": 9.8800622,
+      "text": "a steel bar"
+    },
+    {
+      "start": 9.9500622,
+      "end": 10.5190622,
+      "text": "low across"
+    },
+    {
+      "start": 10.5530622,
+      "end": 10.9020622,
+      "text": "the back."
+    },
+    {
+      "start": 11.122062199999998,
+      "end": 11.7380622,
+      "text": "It catches the"
+    },
+    {
+      "start": 11.7960622,
+      "end": 12.608062199999999,
+      "text": "bumper instead."
+    },
+    {
+      "start": 12.811750799999999,
+      "end": 13.748000799999998,
+      "text": "At thirty-five miles"
+    },
+    {
+      "start": 13.783000799999998,
+      "end": 14.456000799999998,
+      "text": "an hour, a"
+    },
+    {
+      "start": 14.561000799999999,
+      "end": 15.385000799999998,
+      "text": "good guard stops"
+    },
+    {
+      "start": 15.420000799999999,
+      "end": 15.873000799999998,
+      "text": "the car in"
+    },
+    {
+      "start": 15.9190008,
+      "end": 16.3720008,
+      "text": "two feet."
+    },
+    {
+      "start": 16.5889584,
+      "end": 17.0600004,
+      "text": "And me?"
+    },
+    {
+      "start": 17.4540004,
+      "end": 18.0350004,
+      "text": "Front seat."
+    },
+    {
+      "start": 18.1860004,
+      "end": 19.0220004,
+      "text": "Roof still on."
+    },
+    {
+      "start": 19.5910004,
+      "end": 20.1480004,
+      "text": "I'm fine."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 2.7926246000000003,
+      "narration_en": "What happens when a car hits the back of a truck?",
+      "source_audio_sha256": "680d27ee867c58926ec98e57d871c31ab8836e8d4e5aff134ad12c69bc054768"
+    },
+    {
+      "start": 2.7926246000000003,
+      "end": 8.356624199999999,
+      "narration_en": "A trailer sits higher than a car's hood. With no guard, the car slides under, into the windshield.",
+      "source_audio_sha256": "7bede7a69a5768ae494426457f2b0f2b944c50598cfa5fcc8084dc3adc1598e0"
+    },
+    {
+      "start": 8.356624199999999,
+      "end": 12.773000799999998,
+      "narration_en": "So trucks hang a steel bar low across the back. It catches the bumper instead.",
+      "source_audio_sha256": "8c746010d70d1de870cb51eb9ce104a37c6d2f9f7682fd673b5e444a0ee113a0"
+    },
+    {
+      "start": 12.773000799999998,
+      "end": 16.5720004,
+      "narration_en": "At thirty-five miles an hour, a good guard stops the car in two feet.",
+      "source_audio_sha256": "31d68fc1fe0c75e7e408b2e79275608248685e9ceb6a5d62b43a2a4e3a424ce2"
+    },
+    {
+      "start": 16.5720004,
+      "end": 20.348,
+      "narration_en": "And me? Front seat. Roof still on. I'm fine.",
+      "source_audio_sha256": "af0871426bf205a68706fa232a916a01bc15d5cc8ff25ab81486f69e2ce58dd6"
+    }
+  ],
+  "silence_gaps": [
+    0.520958,
+    0.342375,
+    0.320104,
+    0.341271,
+    0.439479,
+    0.649312,
+    0.315667
+  ],
+  "loudness": {
+    "integrated_lufs": -16.1,
+    "loudness_range_lu": 2.1,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -16.3,
+      -15.8,
+      -16.7,
+      -16.1
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "63c57576221391646a14b891df8e4f1ac06327cdf807d369854e53c64f8be532"
+}

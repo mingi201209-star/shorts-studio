@@ -1,0 +1,102 @@
+{
+ "text": "A trailer sits higher than a car's hood. With no guard, the car slides under, into the windshield.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.020313,
+   "end": 0.081
+  },
+  {
+   "text": "trailer",
+   "start": 0.139,
+   "end": 0.511
+  },
+  {
+   "text": "sits",
+   "start": 0.569,
+   "end": 0.755
+  },
+  {
+   "text": "higher",
+   "start": 0.789,
+   "end": 1.01
+  },
+  {
+   "text": "than",
+   "start": 1.045,
+   "end": 1.161
+  },
+  {
+   "text": "a",
+   "start": 1.196,
+   "end": 1.219
+  },
+  {
+   "text": "car's",
+   "start": 1.265,
+   "end": 1.521
+  },
+  {
+   "text": "hood",
+   "start": 1.567,
+   "end": 1.834
+  },
+  {
+   "text": "With",
+   "start": 2.287,
+   "end": 2.461
+  },
+  {
+   "text": "no",
+   "start": 2.508,
+   "end": 2.624
+  },
+  {
+   "text": "guard",
+   "start": 2.705,
+   "end": 2.984
+  },
+  {
+   "text": "the",
+   "start": 3.03,
+   "end": 3.1
+  },
+  {
+   "text": "car",
+   "start": 3.146,
+   "end": 3.309
+  },
+  {
+   "text": "slides",
+   "start": 3.367,
+   "end": 3.692
+  },
+  {
+   "text": "under",
+   "start": 3.75,
+   "end": 3.994
+  },
+  {
+   "text": "into",
+   "start": 4.319,
+   "end": 4.586
+  },
+  {
+   "text": "the",
+   "start": 4.644,
+   "end": 4.714
+  },
+  {
+   "text": "windshield",
+   "start": 4.76,
+   "end": 5.364
+  }
+ ],
+ "duration": 5.616327,
+ "audio_onset_s": 0.05,
+ "audio_sha256": "fc2e2d370a0d5c01ac2a2709bff626191021e25e73e892de900379305865bac4",
+ "available_seconds": 7,
+ "fits": true
+}

@@ -1,0 +1,57 @@
+{
+ "text": "And me? Front seat. Roof still on. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.016958,
+   "end": 0.151
+  },
+  {
+   "text": "me",
+   "start": 0.209,
+   "end": 0.488
+  },
+  {
+   "text": "Front",
+   "start": 0.882,
+   "end": 1.161
+  },
+  {
+   "text": "seat",
+   "start": 1.219,
+   "end": 1.463
+  },
+  {
+   "text": "Roof",
+   "start": 1.614,
+   "end": 1.834
+  },
+  {
+   "text": "still",
+   "start": 1.892,
+   "end": 2.136
+  },
+  {
+   "text": "on",
+   "start": 2.241,
+   "end": 2.45
+  },
+  {
+   "text": "I'm",
+   "start": 3.019,
+   "end": 3.193
+  },
+  {
+   "text": "fine",
+   "start": 3.251,
+   "end": 3.576
+  }
+ ],
+ "duration": 3.84,
+ "audio_onset_s": 0.047,
+ "audio_sha256": "cbe60cbbfbcd38aa5607ca818e7c4ceb90d3f851a9db48d1bd61cd64f07337e2",
+ "available_seconds": 4,
+ "fits": true
+}
