@@ -1,0 +1,47 @@
+{
+ "text": "What happens when a car rolls over?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.773312,
+   "end": 0.929
+  },
+  {
+   "text": "happens",
+   "start": 0.987,
+   "end": 1.335
+  },
+  {
+   "text": "when",
+   "start": 1.382,
+   "end": 1.521
+  },
+  {
+   "text": "a",
+   "start": 1.556,
+   "end": 1.591
+  },
+  {
+   "text": "car",
+   "start": 1.649,
+   "end": 1.916
+  },
+  {
+   "text": "rolls",
+   "start": 1.974,
+   "end": 2.229
+  },
+  {
+   "text": "over",
+   "start": 2.287,
+   "end": 2.531
+  }
+ ],
+ "duration": 2.690612,
+ "audio_onset_s": 0.803,
+ "audio_sha256": "74fe0dffe5ba2ad681590039bedf71b5b9b27a21581c7cb53845c2419579179a",
+ "available_seconds": 3,
+ "fits": true
+}

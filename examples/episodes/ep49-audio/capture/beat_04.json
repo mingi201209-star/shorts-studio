@@ -1,0 +1,67 @@
+{
+ "text": "Curtain airbags stay inflated for seconds, so nobody gets thrown out.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Curtain",
+   "start": 0.03475,
+   "end": 0.348
+  },
+  {
+   "text": "airbags",
+   "start": 0.383,
+   "end": 0.801
+  },
+  {
+   "text": "stay",
+   "start": 0.824,
+   "end": 1.022
+  },
+  {
+   "text": "inflated",
+   "start": 1.08,
+   "end": 1.474
+  },
+  {
+   "text": "for",
+   "start": 1.521,
+   "end": 1.625
+  },
+  {
+   "text": "seconds",
+   "start": 1.683,
+   "end": 2.078
+  },
+  {
+   "text": "so",
+   "start": 2.229,
+   "end": 2.357
+  },
+  {
+   "text": "nobody",
+   "start": 2.415,
+   "end": 2.763
+  },
+  {
+   "text": "gets",
+   "start": 2.821,
+   "end": 2.995
+  },
+  {
+   "text": "thrown",
+   "start": 3.03,
+   "end": 3.332
+  },
+  {
+   "text": "out",
+   "start": 3.39,
+   "end": 3.634
+  }
+ ],
+ "duration": 3.94449,
+ "audio_onset_s": 0.065,
+ "audio_sha256": "3dc80917ada854db75863e53f48125054f5c068720280ded3c965c4caa3e13ba",
+ "available_seconds": 4,
+ "fits": false
+}

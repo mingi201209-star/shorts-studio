@@ -1,0 +1,52 @@
+{
+ "text": "And me? Upside down. Belted in. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.02975,
+   "end": 0.151
+  },
+  {
+   "text": "me",
+   "start": 0.209,
+   "end": 0.488
+  },
+  {
+   "text": "Upside",
+   "start": 1.265,
+   "end": 1.718
+  },
+  {
+   "text": "down",
+   "start": 1.765,
+   "end": 2.09
+  },
+  {
+   "text": "Belted",
+   "start": 2.148,
+   "end": 2.45
+  },
+  {
+   "text": "in",
+   "start": 2.508,
+   "end": 2.67
+  },
+  {
+   "text": "I'm",
+   "start": 2.74,
+   "end": 2.879
+  },
+  {
+   "text": "fine",
+   "start": 2.937,
+   "end": 3.39
+  }
+ ],
+ "duration": 3.604898,
+ "audio_onset_s": 0.06,
+ "audio_sha256": "1db5d2e6999848a898c29b21b49a277c37ed586b55093601c096e7b201fdf839",
+ "available_seconds": 3,
+ "fits": false
+}

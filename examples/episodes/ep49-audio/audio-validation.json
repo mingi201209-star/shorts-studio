@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 17.312,
+  "cues": [
+    {
+      "start": 0.06000000000000005,
+      "end": 0.807688,
+      "text": "What happens when"
+    },
+    {
+      "start": 0.8426880000000001,
+      "end": 1.202688,
+      "text": "a car"
+    },
+    {
+      "start": 1.260688,
+      "end": 1.8176880000000002,
+      "text": "rolls over?"
+    },
+    {
+      "start": 2.0777512000000007,
+      "end": 2.7515432000000004,
+      "text": "The roof has"
+    },
+    {
+      "start": 2.8095432000000007,
+      "end": 3.2975432000000007,
+      "text": "to hold up"
+    },
+    {
+      "start": 3.3435432000000005,
+      "end": 4.249543200000001,
+      "text": "the whole car,"
+    },
+    {
+      "start": 4.3305432,
+      "end": 4.736543200000001,
+      "text": "every time"
+    },
+    {
+      "start": 4.771543200000001,
+      "end": 5.3175432,
+      "text": "it lands."
+    },
+    {
+      "start": 5.565898400000002,
+      "end": 6.2376064000000015,
+      "text": "The pillars are"
+    },
+    {
+      "start": 6.272606400000002,
+      "end": 7.235606400000002,
+      "text": "the strongest steel:"
+    },
+    {
+      "start": 7.630606400000001,
+      "end": 8.408606400000002,
+      "text": "good roofs hold"
+    },
+    {
+      "start": 8.466606400000002,
+      "end": 9.104606400000002,
+      "text": "four times the"
+    },
+    {
+      "start": 9.139606400000002,
+      "end": 9.720606400000001,
+      "text": "car's weight."
+    },
+    {
+      "start": 9.922623600000003,
+      "end": 10.909873600000003,
+      "text": "Curtain airbags stay"
+    },
+    {
+      "start": 10.967873600000003,
+      "end": 11.965873600000002,
+      "text": "inflated for seconds,"
+    },
+    {
+      "start": 12.116873600000002,
+      "end": 12.882873600000003,
+      "text": "so nobody gets"
+    },
+    {
+      "start": 12.917873600000002,
+      "end": 13.521873600000003,
+      "text": "thrown out."
+    },
+    {
+      "start": 13.751686800000003,
+      "end": 14.209936800000003,
+      "text": "And me?"
+    },
+    {
+      "start": 14.986936800000004,
+      "end": 15.811936800000003,
+      "text": "Upside down."
+    },
+    {
+      "start": 15.869936800000003,
+      "end": 16.391936800000003,
+      "text": "Belted in."
+    },
+    {
+      "start": 16.461936800000004,
+      "end": 17.111936800000002,
+      "text": "I'm fine."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 2.0177512000000006,
+      "narration_en": "What happens when a car rolls over?",
+      "source_audio_sha256": "5e234a03b8ecfa6ed087a702bfdfd882775c7d98eabb826cb8a31d0bc7caef09"
+    },
+    {
+      "start": 2.0177512000000006,
+      "end": 5.517606400000002,
+      "narration_en": "The roof has to hold up the whole car, every time it lands.",
+      "source_audio_sha256": "02587a602bc09c0345e7c39adc6828037565a289577a50c9ed3c42f4883cf1af"
+    },
+    {
+      "start": 5.517606400000002,
+      "end": 9.887873600000002,
+      "narration_en": "The pillars are the strongest steel: good roofs hold four times the car's weight.",
+      "source_audio_sha256": "0d1858fe40f127e10eaea5e926b7f52aecb24655ac3dc77b522a76326d5eba3c"
+    },
+    {
+      "start": 9.887873600000002,
+      "end": 13.721936800000003,
+      "narration_en": "Curtain airbags stay inflated for seconds, so nobody gets thrown out.",
+      "source_audio_sha256": "8401f9a54a1c803160d335c06af80abf550924d29ba6f01b05948b1bc9a64c9c"
+    },
+    {
+      "start": 13.721936800000003,
+      "end": 17.312,
+      "narration_en": "And me? Upside down. Belted in. I'm fine.",
+      "source_audio_sha256": "2e936bc80ae6c5e89ac2c513a58964242f2a61d4f5a94735d03da712ac59fffe"
+    }
+  ],
+  "silence_gaps": [
+    0.422292,
+    0.332979,
+    0.830854,
+    0.327854
+  ],
+  "loudness": {
+    "integrated_lufs": -16.1,
+    "loudness_range_lu": 3.0,
+    "true_peak_dbfs": -1.5,
+    "shot_integrated_lufs": [
+      -16.0,
+      -16.2,
+      -16.2
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "e8ae0c57e8561548e991de7c9ed9bcb88839b8959fd5632062cd67073b8009a1"
+}
