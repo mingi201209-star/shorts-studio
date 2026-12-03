@@ -1,0 +1,72 @@
+{
+ "text": "Subscribe for part sixteen: what happens when a car rolls over?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "audio_onset_s": 0.43,
+ "source_mp3_sha256": "ae353f094a0a3e1b92c453afeb7a33f684aafc2d151f81e3457034a412279a74",
+ "wav_sha256": "5dc8f024e64500a06efe2ccbcfe60b62fb358ca58a6c36484ea63da2e3e22de5",
+ "note": "the series tail's line in Bumper's voice (ElevenLabs), 48 kHz mono. Part sixteen: EP.45 is part twelve, EP.46 thirteen, EP.47 fourteen, EP.48 fifteen",
+ "next_episode": {
+  "episode": "EP.49",
+  "film": "What happens when a car rolls over?",
+  "frames": null,
+  "ci_run": null
+ },
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.4,
+   "end": 0.916229
+  },
+  {
+   "text": "for",
+   "start": 0.962229,
+   "end": 1.067229
+  },
+  {
+   "text": "part",
+   "start": 1.125229,
+   "end": 1.334229
+  },
+  {
+   "text": "sixteen",
+   "start": 1.392229,
+   "end": 1.926229
+  },
+  {
+   "text": "what",
+   "start": 2.437229,
+   "end": 2.622229
+  },
+  {
+   "text": "happens",
+   "start": 2.680229,
+   "end": 2.994229
+  },
+  {
+   "text": "when",
+   "start": 3.017229,
+   "end": 3.145229
+  },
+  {
+   "text": "a",
+   "start": 3.180229,
+   "end": 3.203229
+  },
+  {
+   "text": "car",
+   "start": 3.261229,
+   "end": 3.458229
+  },
+  {
+   "text": "rolls",
+   "start": 3.505229,
+   "end": 3.737229
+  },
+  {
+   "text": "over",
+   "start": 3.795229,
+   "end": 4.062229
+  }
+ ]
+}
