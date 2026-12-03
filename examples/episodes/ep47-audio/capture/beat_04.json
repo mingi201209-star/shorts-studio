@@ -1,0 +1,97 @@
+{
+ "text": "At twenty miles an hour, the side wraps the pole, and a curtain airbag catches the head.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.2",
+ "words": [
+  {
+   "text": "At",
+   "start": 0.0,
+   "end": 0.116
+  },
+  {
+   "text": "twenty",
+   "start": 0.151,
+   "end": 0.395
+  },
+  {
+   "text": "miles",
+   "start": 0.441,
+   "end": 0.697
+  },
+  {
+   "text": "an",
+   "start": 0.731,
+   "end": 0.778
+  },
+  {
+   "text": "hour",
+   "start": 0.813,
+   "end": 1.033
+  },
+  {
+   "text": "the",
+   "start": 1.219,
+   "end": 1.3
+  },
+  {
+   "text": "side",
+   "start": 1.382,
+   "end": 1.637
+  },
+  {
+   "text": "wraps",
+   "start": 1.66,
+   "end": 1.916
+  },
+  {
+   "text": "the",
+   "start": 1.962,
+   "end": 2.032
+  },
+  {
+   "text": "pole",
+   "start": 2.055,
+   "end": 2.403
+  },
+  {
+   "text": "and",
+   "start": 2.694,
+   "end": 2.81
+  },
+  {
+   "text": "a",
+   "start": 2.844,
+   "end": 2.868
+  },
+  {
+   "text": "curtain",
+   "start": 2.914,
+   "end": 3.135
+  },
+  {
+   "text": "airbag",
+   "start": 3.158,
+   "end": 3.483
+  },
+  {
+   "text": "catches",
+   "start": 3.529,
+   "end": 3.762
+  },
+  {
+   "text": "the",
+   "start": 3.796,
+   "end": 3.866
+  },
+  {
+   "text": "head",
+   "start": 3.913,
+   "end": 4.122
+  }
+ ],
+ "duration": 4.362449,
+ "audio_onset_s": 0.0,
+ "audio_sha256": "5414377b0a94f9962a25ccda36153e4eb88e01b028ca2cb2f5e7c6c4441bcb97",
+ "available_seconds": 5,
+ "fits": true
+}

@@ -1,0 +1,52 @@
+{
+ "text": "And me? Driver's side. Soft landing. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.101,
+   "end": 0.151
+  },
+  {
+   "text": "me",
+   "start": 0.209,
+   "end": 0.557
+  },
+  {
+   "text": "Driver's",
+   "start": 1.207,
+   "end": 1.567
+  },
+  {
+   "text": "side",
+   "start": 1.591,
+   "end": 1.985
+  },
+  {
+   "text": "Soft",
+   "start": 2.171,
+   "end": 2.45
+  },
+  {
+   "text": "landing",
+   "start": 2.496,
+   "end": 2.821
+  },
+  {
+   "text": "I'm",
+   "start": 2.879,
+   "end": 3.007
+  },
+  {
+   "text": "fine",
+   "start": 3.065,
+   "end": 3.413
+  }
+ ],
+ "duration": 3.657143,
+ "audio_onset_s": 0.201,
+ "audio_sha256": "8c06e9c77f43c10a72a60d3033222701c27173b1a3c2eb1f1065b576ec04738b",
+ "available_seconds": 4,
+ "fits": true
+}

@@ -1,0 +1,375 @@
+{
+  "variant": "ep47",
+  "beats": [
+    {
+      "text": "What happens when a car hits a pole sideways?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.045083,
+          "end": 0.29
+        },
+        {
+          "text": "happens",
+          "start": 0.337,
+          "end": 0.673
+        },
+        {
+          "text": "when",
+          "start": 0.708,
+          "end": 0.848
+        },
+        {
+          "text": "a",
+          "start": 0.894,
+          "end": 0.917
+        },
+        {
+          "text": "car",
+          "start": 0.975,
+          "end": 1.219
+        },
+        {
+          "text": "hits",
+          "start": 1.277,
+          "end": 1.463
+        },
+        {
+          "text": "a",
+          "start": 1.509,
+          "end": 1.533
+        },
+        {
+          "text": "pole",
+          "start": 1.591,
+          "end": 1.858
+        },
+        {
+          "text": "sideways",
+          "start": 1.892,
+          "end": 2.589
+        }
+      ],
+      "duration": 2.690612,
+      "audio_onset_s": 0.075,
+      "audio_sha256": "9a191a263c546fa403e96fe9460ccd664c8abdf20f65d2615dc39d30ac1a722b",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "All that force lands on one spot: the driver's door.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "All",
+          "start": 0.318917,
+          "end": 0.488
+        },
+        {
+          "text": "that",
+          "start": 0.534,
+          "end": 0.662
+        },
+        {
+          "text": "force",
+          "start": 0.72,
+          "end": 0.964
+        },
+        {
+          "text": "lands",
+          "start": 1.01,
+          "end": 1.289
+        },
+        {
+          "text": "on",
+          "start": 1.335,
+          "end": 1.428
+        },
+        {
+          "text": "one",
+          "start": 1.498,
+          "end": 1.672
+        },
+        {
+          "text": "spot",
+          "start": 1.707,
+          "end": 2.009
+        },
+        {
+          "text": "the",
+          "start": 2.357,
+          "end": 2.45
+        },
+        {
+          "text": "driver's",
+          "start": 2.508,
+          "end": 2.902
+        },
+        {
+          "text": "door",
+          "start": 2.937,
+          "end": 3.216
+        }
+      ],
+      "duration": 3.604898,
+      "audio_onset_s": 0.349,
+      "audio_sha256": "b21e8ba03cf0a13b0a2a34388f97700d7925e9ec18e7c66efa024fe981552cb8",
+      "available_seconds": 3,
+      "fits": false
+    },
+    {
+      "text": "The front has two feet to crumple. The side has inches, so it's built like a steel cage.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.046479,
+          "end": 0.139
+        },
+        {
+          "text": "front",
+          "start": 0.197,
+          "end": 0.464
+        },
+        {
+          "text": "has",
+          "start": 0.511,
+          "end": 0.673
+        },
+        {
+          "text": "two",
+          "start": 0.731,
+          "end": 0.906
+        },
+        {
+          "text": "feet",
+          "start": 0.975,
+          "end": 1.173
+        },
+        {
+          "text": "to",
+          "start": 1.207,
+          "end": 1.277
+        },
+        {
+          "text": "crumple",
+          "start": 1.335,
+          "end": 1.8
+        },
+        {
+          "text": "The",
+          "start": 2.148,
+          "end": 2.287
+        },
+        {
+          "text": "side",
+          "start": 2.345,
+          "end": 2.728
+        },
+        {
+          "text": "has",
+          "start": 2.763,
+          "end": 2.949
+        },
+        {
+          "text": "inches",
+          "start": 3.019,
+          "end": 3.425
+        },
+        {
+          "text": "so",
+          "start": 3.878,
+          "end": 3.994
+        },
+        {
+          "text": "it's",
+          "start": 4.052,
+          "end": 4.191
+        },
+        {
+          "text": "built",
+          "start": 4.249,
+          "end": 4.54
+        },
+        {
+          "text": "like",
+          "start": 4.598,
+          "end": 4.795
+        },
+        {
+          "text": "a",
+          "start": 4.83,
+          "end": 4.853
+        },
+        {
+          "text": "steel",
+          "start": 4.899,
+          "end": 5.19
+        },
+        {
+          "text": "cage",
+          "start": 5.259,
+          "end": 5.828
+        }
+      ],
+      "duration": 6.034286,
+      "audio_onset_s": 0.076,
+      "audio_sha256": "c5cb23bdde366bd6ab45aad03f0fd3f634cc017a167d3559811c69a638b74376",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "At twenty miles an hour, the side wraps the pole, and a curtain airbag catches the head.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.2",
+      "words": [
+        {
+          "text": "At",
+          "start": 0.0,
+          "end": 0.116
+        },
+        {
+          "text": "twenty",
+          "start": 0.151,
+          "end": 0.395
+        },
+        {
+          "text": "miles",
+          "start": 0.441,
+          "end": 0.697
+        },
+        {
+          "text": "an",
+          "start": 0.731,
+          "end": 0.778
+        },
+        {
+          "text": "hour",
+          "start": 0.813,
+          "end": 1.033
+        },
+        {
+          "text": "the",
+          "start": 1.219,
+          "end": 1.3
+        },
+        {
+          "text": "side",
+          "start": 1.382,
+          "end": 1.637
+        },
+        {
+          "text": "wraps",
+          "start": 1.66,
+          "end": 1.916
+        },
+        {
+          "text": "the",
+          "start": 1.962,
+          "end": 2.032
+        },
+        {
+          "text": "pole",
+          "start": 2.055,
+          "end": 2.403
+        },
+        {
+          "text": "and",
+          "start": 2.694,
+          "end": 2.81
+        },
+        {
+          "text": "a",
+          "start": 2.844,
+          "end": 2.868
+        },
+        {
+          "text": "curtain",
+          "start": 2.914,
+          "end": 3.135
+        },
+        {
+          "text": "airbag",
+          "start": 3.158,
+          "end": 3.483
+        },
+        {
+          "text": "catches",
+          "start": 3.529,
+          "end": 3.762
+        },
+        {
+          "text": "the",
+          "start": 3.796,
+          "end": 3.866
+        },
+        {
+          "text": "head",
+          "start": 3.913,
+          "end": 4.122
+        }
+      ],
+      "duration": 4.362449,
+      "audio_onset_s": 0.0,
+      "audio_sha256": "8a9bdc9f3ca4d3bd277de658c5a3f88ce60627683955e499b5827be6a3349753",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "And me? Driver's side. Soft landing. I'm fine.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.101,
+          "end": 0.151
+        },
+        {
+          "text": "me",
+          "start": 0.209,
+          "end": 0.557
+        },
+        {
+          "text": "Driver's",
+          "start": 1.207,
+          "end": 1.567
+        },
+        {
+          "text": "side",
+          "start": 1.591,
+          "end": 1.985
+        },
+        {
+          "text": "Soft",
+          "start": 2.171,
+          "end": 2.45
+        },
+        {
+          "text": "landing",
+          "start": 2.496,
+          "end": 2.821
+        },
+        {
+          "text": "I'm",
+          "start": 2.879,
+          "end": 3.007
+        },
+        {
+          "text": "fine",
+          "start": 3.065,
+          "end": 3.413
+        }
+      ],
+      "duration": 3.657143,
+      "audio_onset_s": 0.201,
+      "audio_sha256": "0f5299aaf56b2796a0bfba0b893e745d2f7f9c88dd5ab1df91c8d2feb880993c",
+      "available_seconds": 4,
+      "fits": true
+    }
+  ]
+}

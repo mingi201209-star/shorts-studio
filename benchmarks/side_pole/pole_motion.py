@@ -21,7 +21,7 @@ V = SPEED_MPH * MPH                         # 8.9 m/s
 ANGLE_DEG = 75.0                            # the car's path against its own length (90 would be straight sideways)
 POLE_D = 0.254                              # 10 in
 INTRUSION_M = 0.32                          # how far the door folds in around the pole
-STOP_M = 0.45                               # the car's travel toward the pole after contact (intrusion plus the body's give)
+STOP_M = 0.34                               # the car's travel toward the pole after contact (the fold, plus a little give of the body)
 WRAP_M = 0.38                               # the fold's half-width along the car
 FRONT_CRUMPLE_M = 0.61                      # about two feet of crumple zone ahead of the cabin
 SIDE_SPACE_M = 0.25                         # about ten inches from the door's skin to the person's shoulder
@@ -82,6 +82,18 @@ def yaw_deg(t: float) -> float:
     if t <= 0:
         return 0.0
     return 6.0 * (1.0 - math.exp(-t / 0.15))
+
+
+def front_pulse_s() -> float:
+    """The same pole hit nose first (for the comparison): the front's two feet of crumple zone fold over the stop."""
+    return math.pi * FRONT_CRUMPLE_M / (2.0 * V)
+
+
+def front_travel(t: float) -> float:
+    if t <= 0:
+        return V * t
+    tau = front_pulse_s()
+    return FRONT_CRUMPLE_M * math.sin(math.pi * min(t, tau) / (2.0 * tau))
 
 
 def pole_physics() -> dict:

@@ -1,0 +1,102 @@
+{
+ "text": "The front has two feet to crumple. The side has inches, so it's built like a steel cage.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.046479,
+   "end": 0.139
+  },
+  {
+   "text": "front",
+   "start": 0.197,
+   "end": 0.464
+  },
+  {
+   "text": "has",
+   "start": 0.511,
+   "end": 0.673
+  },
+  {
+   "text": "two",
+   "start": 0.731,
+   "end": 0.906
+  },
+  {
+   "text": "feet",
+   "start": 0.975,
+   "end": 1.173
+  },
+  {
+   "text": "to",
+   "start": 1.207,
+   "end": 1.277
+  },
+  {
+   "text": "crumple",
+   "start": 1.335,
+   "end": 1.8
+  },
+  {
+   "text": "The",
+   "start": 2.148,
+   "end": 2.287
+  },
+  {
+   "text": "side",
+   "start": 2.345,
+   "end": 2.728
+  },
+  {
+   "text": "has",
+   "start": 2.763,
+   "end": 2.949
+  },
+  {
+   "text": "inches",
+   "start": 3.019,
+   "end": 3.425
+  },
+  {
+   "text": "so",
+   "start": 3.878,
+   "end": 3.994
+  },
+  {
+   "text": "it's",
+   "start": 4.052,
+   "end": 4.191
+  },
+  {
+   "text": "built",
+   "start": 4.249,
+   "end": 4.54
+  },
+  {
+   "text": "like",
+   "start": 4.598,
+   "end": 4.795
+  },
+  {
+   "text": "a",
+   "start": 4.83,
+   "end": 4.853
+  },
+  {
+   "text": "steel",
+   "start": 4.899,
+   "end": 5.19
+  },
+  {
+   "text": "cage",
+   "start": 5.259,
+   "end": 5.828
+  }
+ ],
+ "duration": 6.034286,
+ "audio_onset_s": 0.076,
+ "audio_sha256": "f2042661523e445718c0ecf13d4872b767c3eadcb6f8ffdf94fcb25285dbaa07",
+ "available_seconds": 6,
+ "fits": false
+}

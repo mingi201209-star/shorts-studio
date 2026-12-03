@@ -1,0 +1,62 @@
+{
+ "text": "All that force lands on one spot: the driver's door.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "All",
+   "start": 0.318917,
+   "end": 0.488
+  },
+  {
+   "text": "that",
+   "start": 0.534,
+   "end": 0.662
+  },
+  {
+   "text": "force",
+   "start": 0.72,
+   "end": 0.964
+  },
+  {
+   "text": "lands",
+   "start": 1.01,
+   "end": 1.289
+  },
+  {
+   "text": "on",
+   "start": 1.335,
+   "end": 1.428
+  },
+  {
+   "text": "one",
+   "start": 1.498,
+   "end": 1.672
+  },
+  {
+   "text": "spot",
+   "start": 1.707,
+   "end": 2.009
+  },
+  {
+   "text": "the",
+   "start": 2.357,
+   "end": 2.45
+  },
+  {
+   "text": "driver's",
+   "start": 2.508,
+   "end": 2.902
+  },
+  {
+   "text": "door",
+   "start": 2.937,
+   "end": 3.216
+  }
+ ],
+ "duration": 3.604898,
+ "audio_onset_s": 0.349,
+ "audio_sha256": "4096f3c58bd65a35a5fe462e6dfb3174c92461bd04d447100d61d7c2fc3121b7",
+ "available_seconds": 3,
+ "fits": false
+}
