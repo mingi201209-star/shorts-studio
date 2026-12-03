@@ -1,0 +1,62 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "What happens when a car hits a pole sideways?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "model default",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.045083,
+          "end": 0.29
+        },
+        {
+          "text": "happens",
+          "start": 0.337,
+          "end": 0.673
+        },
+        {
+          "text": "when",
+          "start": 0.708,
+          "end": 0.848
+        },
+        {
+          "text": "a",
+          "start": 0.894,
+          "end": 0.917
+        },
+        {
+          "text": "car",
+          "start": 0.975,
+          "end": 1.219
+        },
+        {
+          "text": "hits",
+          "start": 1.277,
+          "end": 1.463
+        },
+        {
+          "text": "a",
+          "start": 1.509,
+          "end": 1.533
+        },
+        {
+          "text": "pole",
+          "start": 1.591,
+          "end": 1.858
+        },
+        {
+          "text": "sideways",
+          "start": 1.892,
+          "end": 2.589
+        }
+      ],
+      "duration": 2.690612,
+      "audio_onset_s": 0.075,
+      "audio_sha256": "63b45a7020150398ca7fbc71e641271210c29bfc689eb324ef458d958870e368",
+      "available_seconds": 5,
+      "fits": true
+    }
+  ]
+}
