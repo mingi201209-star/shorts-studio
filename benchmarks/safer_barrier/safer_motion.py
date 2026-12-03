@@ -57,42 +57,48 @@ def mean_g(safer: bool = True) -> float:
     return v_normal() ** 2 / (2.0 * stop_distance(safer)) / G
 
 
-def into_wall(t: float) -> float:
-    """How far the car's wall side has gone past the barrier's resting face (m): negative before contact."""
-    vn, tau, s = v_normal(), pulse_s(), stop_distance()
+BARE_REBOUND_M = 0.3                     # off bare concrete the car bounces back off the wall
+
+
+def into_wall(t: float, safer: bool = True) -> float:
+    """How far the car's wall side has gone past the wall's resting face (m): negative before contact."""
+    vn, tau, s = v_normal(), pulse_s(safer), stop_distance(safer)
     if t <= 0:
         return vn * t
     if t <= tau:
         return s * math.sin(math.pi * t / (2.0 * tau))
+    if not safer:
+        return s - BARE_REBOUND_M * (1.0 - math.exp(-(t - tau) / 0.06))
     return barrier_give(t) + (s - BARRIER_GIVE_M)
 
 
-def barrier_give(t: float) -> float:
+def barrier_give(t: float, safer: bool = True) -> float:
     """The steel skin's bend at the hit (m): it follows the car in, then springs most of the way back over half a second."""
     tau = pulse_s()
-    if t <= 0:
+    if t <= 0 or not safer:
         return 0.0
     if t <= tau:
         return BARRIER_GIVE_M * math.sin(math.pi * t / (2.0 * tau)) ** 1.2
     return BARRIER_GIVE_M * (0.12 + 0.88 * math.exp(-(t - tau) / 0.18))
 
 
-def car_crush(t: float) -> float:
-    return max(0.0, min(CRUSH_M, into_wall(t) - barrier_give(t))) if t > 0 else 0.0
+def car_crush(t: float, safer: bool = True) -> float:
+    return max(0.0, min(CRUSH_M, into_wall(t, safer) - barrier_give(t, safer))) if t > 0 else 0.0
 
 
-def yaw_deg(t: float) -> float:
-    """Heading toward the wall: 15 degrees in, swung parallel by the hit, then a little away as the car rides off the barrier."""
-    tau = pulse_s()
+def yaw_deg(t: float, safer: bool = True) -> float:
+    """Heading toward the wall: 15 degrees in, swung parallel by the hit, then away as the car rides off the wall (further and
+    faster off bare concrete, which throws the car back)."""
+    tau = pulse_s(safer)
     if t <= 0:
         return ANGLE_DEG
     if t <= 3 * tau:
         return ANGLE_DEG * math.cos(math.pi * t / (6.0 * tau))
-    return -2.5 * (1.0 - math.exp(-(t - 3 * tau) / 0.25))
+    return (-2.5 if safer else -9.0) * (1.0 - math.exp(-(t - 3 * tau) / (0.25 if safer else 0.12)))
 
 
-def speed_along(t: float) -> float:
-    tau = pulse_s()
+def speed_along(t: float, safer: bool = True) -> float:
+    tau = pulse_s(safer)
     dv = FRICTION_IMPULSE * v_normal()
     if t <= 0:
         return v_along()
@@ -101,13 +107,13 @@ def speed_along(t: float) -> float:
     return max(0.0, v_along() - dv - SLIDE_DECEL * (t - tau))
 
 
-def x_along(t: float) -> float:
+def x_along(t: float, safer: bool = True) -> float:
     """The contact corner's distance along the wall from the point of contact (m)."""
     if t <= 0:
         return v_along() * t
     n = 40
     h = t / n
-    return sum(speed_along((k + 0.5) * h) for k in range(n)) * h
+    return sum(speed_along((k + 0.5) * h, safer) for k in range(n)) * h
 
 
 def deflection_params(t: float) -> tuple[float, float, float]:

@@ -23,6 +23,8 @@ TUBE_Z = (0.33, 0.55, 0.77, 0.99)           # the four tubes' centres
 TUBE_H, TUBE_D = 0.18, 0.16
 SEG = 0.2                                    # a module's tubes bend at 0.2 m steps
 WALL_Y0, WALL_Y1, WALL_TOP = m.STANDOFF_M, m.STANDOFF_M + 0.6, 1.25
+BARE_X = -150.0                              # the barrier starts here: before it, the same wall bare (the film's comparison hits)
+BARE_HIT_X = -220.0
 
 
 def track_z(y: float) -> float:
@@ -242,9 +244,10 @@ def barrier():
     steel = c.mat("Galvanised steel", (0.55, 0.56, 0.57), rough=0.35, metal=1.0)
     concrete = fd._bump_mat("Wall concrete", (0.62, 0.62, 0.6), 0.85, 18.0, 0.2)
     tubes, foams = [], []
-    n_mod = int((X1 - X0) / m.MODULE_M)
+    n_mod = int((X1 - BARE_X) / m.MODULE_M)
+    splices = []
     for k in range(n_mod):
-        x0 = X0 + k * m.MODULE_M
+        x0 = BARE_X + k * m.MODULE_M
         x1 = x0 + m.MODULE_M - 0.03
         for j, z in enumerate(TUBE_Z):
             tubes.append(_tube_module(f"Tube {k}.{j}", x0, x1, z, white))
@@ -254,7 +257,7 @@ def barrier():
             o["x"] = xf
             foams.append(o)
         # the splice plate where modules meet
-        _box(f"Splice {k}", (x1 - 0.18, -0.012, 0.22), (x1 + 0.21, 0.0, 1.1), steel)
+        splices.append(_box(f"Splice {k}", (x1 - 0.18, -0.012, 0.22), (x1 + 0.21, 0.0, 1.1), steel))
     wall = _box("Concrete wall", (X0, WALL_Y0, -0.4), (X1, WALL_Y1, WALL_TOP), concrete)
     cap = _box("Wall cap", (X0, WALL_Y0 - 0.03, WALL_TOP), (X1, WALL_Y1 + 0.03, WALL_TOP + 0.06), concrete)
     # the catch fence: posts every 3 m, three cables, the chain-link
@@ -267,7 +270,7 @@ def barrier():
         bpy.context.object.data.materials.append(steel)
     mesh = _mesh("Catch fence", [(X0, WALL_Y0 + 0.3, WALL_TOP), (X1, WALL_Y0 + 0.3, WALL_TOP), (X1, WALL_Y0 + 0.3, WALL_TOP + 6.2),
                                  (X0, WALL_Y0 + 0.3, WALL_TOP + 6.2)], [(0, 1, 2, 3)], _fence_mesh())
-    return {"tubes": tubes, "foams": foams, "wall": wall, "cap": cap, "posts": posts, "fence": mesh}
+    return {"tubes": tubes, "foams": foams, "splices": splices, "wall": wall, "cap": cap, "posts": posts, "fence": mesh}
 
 
 def stands():
@@ -331,9 +334,9 @@ def _loft(name, sections, mt, k=24, n=4.0):
     return o
 
 
-def _livery():
+def _livery(colour=(0.9, 0.25, 0.02)):
     """Orange with a white flash down the side and a black rocker; clear-coated. No numbers, no words."""
-    mt = _paint("Car paint", (0.9, 0.25, 0.02), coat=1.0, metal=0.25, rough=0.28)
+    mt = _paint("Car paint", colour, coat=1.0, metal=0.25, rough=0.28)
     nt = mt.node_tree
     b = nt.nodes["Principled BSDF"]
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -357,7 +360,7 @@ def _livery():
     nt.links.new(sep.outputs["Z"], rock.inputs[0])
     m1 = nt.nodes.new("ShaderNodeMix")
     m1.data_type = "RGBA"
-    m1.inputs[6].default_value = (0.9, 0.25, 0.02, 1)
+    m1.inputs[6].default_value = (*colour, 1)
     m1.inputs[7].default_value = (0.9, 0.9, 0.88, 1)
     nt.links.new(band.outputs["Value"], m1.inputs["Factor"])
     m2 = nt.nodes.new("ShaderNodeMix")
@@ -369,7 +372,7 @@ def _livery():
     return mt
 
 
-def _glass_roof():
+def _glass_roof(colour=(0.9, 0.25, 0.02)):
     """The greenhouse: dark tinted glass on the sides and screens, the roof itself painted (by the surface's facing)."""
     mt = bpy.data.materials.new("Greenhouse")
     mt.use_nodes = True
@@ -380,7 +383,7 @@ def _glass_roof():
     pb.inputs["Roughness"].default_value = 0.02
     pb.inputs["Coat Weight"].default_value = 1.0
     paint = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    paint.inputs["Base Color"].default_value = (0.9, 0.25, 0.02, 1)
+    paint.inputs["Base Color"].default_value = (*colour, 1)
     paint.inputs["Roughness"].default_value = 0.28
     paint.inputs["Coat Weight"].default_value = 1.0
     geo = nt.nodes.new("ShaderNodeNewGeometry")
@@ -398,18 +401,18 @@ def _glass_roof():
     return mt
 
 
-def car():
+def car(colour=(0.9, 0.25, 0.02), name="Car"):
     """A generic stock car about 5.0 m x 1.95 m x 1.2 m, built in its own frame: x forward, y left, z up from the ground."""
-    root = bpy.data.objects.new("Car", None)
+    root = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(root)
     L, W = m.CAR_L, m.CAR_W
     body_sec = [(-2.5, 0.92, 0.18, 0.84), (-2.42, 0.96, 0.14, 0.86), (-1.6, 0.975, 0.12, 0.86), (-0.9, 0.975, 0.12, 0.84),
                 (0.2, 0.975, 0.12, 0.80), (1.2, 0.97, 0.12, 0.74), (1.9, 0.955, 0.12, 0.68), (2.3, 0.93, 0.11, 0.60), (2.46, 0.86, 0.11, 0.50),
                 (2.52, 0.74, 0.14, 0.42)]
-    body = _loft("Car body", body_sec, _livery(), k=40, n=9.0)
+    body = _loft("Car body", body_sec, _livery(colour), k=40, n=9.0)
     gh_sec = [(-1.85, 0.66, 0.74, 0.86), (-1.5, 0.71, 0.76, 1.08), (-1.05, 0.73, 0.76, 1.17), (-0.4, 0.74, 0.76, 1.19), (0.2, 0.74, 0.76, 1.18),
               (0.65, 0.72, 0.75, 1.06), (1.05, 0.68, 0.74, 0.88), (1.25, 0.64, 0.73, 0.79)]
-    gh = _loft("Greenhouse", gh_sec, _glass_roof(), k=32, n=7.0)
+    gh = _loft("Greenhouse", gh_sec, _glass_roof(colour), k=32, n=7.0)
     rubber = fd._bump_mat("Tyre", (0.03, 0.03, 0.03), 0.75, 80.0, 0.05)
     rim_m = c.mat("Wheel", (0.12, 0.12, 0.13), rough=0.3, metal=1.0)
     nut = c.mat("Wheel nut", (0.7, 0.6, 0.1), rough=0.3, metal=1.0)
@@ -440,7 +443,7 @@ def car():
     for p in parts:
         p.parent = root
     body["base"] = [tuple(v.co) for v in body.data.vertices]
-    return {"root": root, "body": body, "parts": parts}
+    return {"root": root, "body": body, "greenhouse": gh, "parts": parts}
 
 
 # --------------------------------------------------------------------------------------------------------------- sparks, smoke, debris
@@ -495,27 +498,37 @@ def effects():
 
 
 # --------------------------------------------------------------------------------------------------------------- placing a moment
-def car_pose(t: float) -> Matrix:
-    """The car's frame at time t: its wall-side extreme at into_wall(t), its yaw, its contact corner at x_along(t)."""
-    psi = math.radians(m.yaw_deg(t))
+def car_pose(t: float, safer: bool = True, x0: float = 0.0) -> Matrix:
+    """The car's frame at time t: its wall-side extreme at into_wall(t), its yaw, its contact corner at x0 + x_along(t)."""
+    psi = math.radians(m.yaw_deg(t, safer))
     L2, W2 = m.CAR_L / 2, m.CAR_W / 2
     cx, sy = math.cos(psi), math.sin(psi)
-    # the extreme point toward the wall is the front-left corner while yawed in, the whole left side once parallel
-    # the uncrushed corner leads while the car is angled in (its crush is drawn on the body); once parallel the side rests on the skin
-    lead = min(1.0, max(0.0, m.yaw_deg(t) / m.ANGLE_DEG))
-    extreme = m.into_wall(t) if t <= m.pulse_s() else m.barrier_give(t) + m.car_crush(m.pulse_s()) * lead
+    # the uncrushed corner leads while the car is angled in (its crush is drawn on the body); once parallel the side leads
+    lead = min(1.0, max(0.0, m.yaw_deg(t, safer) / m.ANGLE_DEG))
+    tau = m.pulse_s(safer)
+    extreme = m.into_wall(t, safer) if t <= tau else m.into_wall(t, safer) - m.car_crush(tau, safer) * (1.0 - lead)
     py = extreme - (L2 * max(0.0, sy) + W2 * cx)
-    px = m.x_along(t) - (L2 * cx - W2 * sy)
+    px = x0 + m.x_along(t, safer) - (L2 * cx - W2 * sy)
     z = track_z(py) + 0.0
-    roll = -BANK                                               # the car sits on the banked surface
     return Matrix.Translation((px, py, z)) @ Matrix.Rotation(psi, 4, "Z") @ Matrix.Rotation(math.atan(BANK), 4, "X")
 
 
-def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
-    car_ = ctx["car"]
-    car_["root"].matrix_world = car_pose(t)
+def place_barrier_out(ctx, out: float):
+    """The barrier coming out of the wall (out 0: inside the concrete, unseen; 1: in place)."""
+    dy = (1.0 - out) * (WALL_Y0 + 0.02)
+    for o in ctx["barrier"]["tubes"] + ctx["barrier"]["splices"]:
+        o.location.y = dy
+        o.hide_render = out <= 0.0
+    for f in ctx["barrier"]["foams"]:
+        f.hide_render = out <= 0.0
+
+
+def place(ctx, t: float, safer: bool = True, x0: float = 0.0, car=None, fx=None) -> dict:
+    car_ = car or ctx["car"]
+    car_["root"].matrix_world = car_pose(t, safer, x0)
     # the car's own crush at its front-left corner (car frame: +x forward, +y left)
-    crush = m.car_crush(t) if t <= m.pulse_s() else m.car_crush(m.pulse_s())
+    tau = m.pulse_s(safer)
+    crush = m.car_crush(t, safer) if t <= tau else m.car_crush(tau, safer)
     body = car_["body"]
     for v, (x, y, z) in zip(body.data.vertices, body["base"]):
         if y > 0.3 and x > 0.6:
@@ -525,7 +538,7 @@ def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
             v.co = (x, y, z)
     body.data.update()
     # the barrier's bend, module by module (only those near the hit move)
-    dp = m.deflection_params(t)
+    dp = m.deflection_params(t) if safer and x0 == 0.0 else (0.0, 0.0, 0.0)
     lo, hi = dp[1] - 3 * m.SPREAD_M, max(dp[1], dp[2]) + 3 * m.SPREAD_M
     for o in ctx["barrier"]["tubes"]:
         vs = o.data.vertices
@@ -547,10 +560,9 @@ def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
         f.location.y = TUBE_D + d
         f.scale.y = max(0.05, (span - d) / span)
     # sparks: streaks thrown forward and up from the scrape, each living 0.15 s, re-born along the contact
-    fx = ctx["fx"]
+    fx = fx or ctx["fx"]
     on = m.sparks_on(t)
-    corner = m.x_along(t)
-    vt = m.speed_along(t) if t > 0 else 0.0
+    vt = m.speed_along(t, safer) if t > 0 else 0.0
     n_lit = 0
     for k, o in enumerate(fx["sparks"]):
         a, b, cc, dd = o["seed"]
@@ -561,7 +573,7 @@ def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
             o.hide_render = True
             continue
         v0 = Vector((vt * (0.5 + 0.5 * b), -2.0 - 10.0 * cc, 1.5 + 7.0 * dd))
-        p0 = Vector((m.x_along(born) - 0.4 - 1.6 * a, -0.05, 0.25 + 0.6 * dd))
+        p0 = Vector((x0 + m.x_along(born, safer) - 0.4 - 1.6 * a, -0.05, 0.25 + 0.6 * dd))
         p = p0 + v0 * age + Vector((0, 0, -0.5 * m.G * age * age))
         vel = v0 + Vector((0, 0, -m.G * age))
         o.location = p
@@ -577,7 +589,7 @@ def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
         if age <= 0:
             o.hide_render = True
             continue
-        x = m.x_along(born) - 1.0 - 2.0 * a
+        x = x0 + m.x_along(born, safer) - 1.0 - 2.0 * a
         r = 0.3 + 1.2 * min(1.0, age / 0.5) + 0.3 * b
         o.location = (x, -0.4 - r * 0.5, track_z(-0.4) + r * 0.6)
         o.scale = (r * 1.4, r, r * 0.8)
@@ -590,10 +602,10 @@ def place(ctx, t: float, wall_shake: float = 0.0) -> dict:
             continue
         age = t - 0.004
         v0 = Vector((vt * (0.4 + 0.5 * a), -3.0 - 9.0 * b, 2.0 + 6.0 * cc))
-        p = Vector((0.6 * dd, -0.1, 0.5)) + v0 * age + Vector((0, 0, -0.5 * m.G * age * age))
+        p = Vector((x0 + 0.6 * dd, -0.1, 0.5)) + v0 * age + Vector((0, 0, -0.5 * m.G * age * age))
         p.z = max(p.z, track_z(p.y) + 0.01)
         o.location = p
         o.rotation_euler = (age * 30 * a, age * 25 * b, age * 40 * cc)
         o.hide_render = False
-    return {"into_wall_m": round(m.into_wall(t), 4), "barrier_give_m": round(m.barrier_give(t), 4), "car_crush_m": round(crush, 4),
-            "yaw_deg": round(m.yaw_deg(t), 3), "x_along_m": round(m.x_along(t), 3), "sparks": n_lit}
+    return {"into_wall_m": round(m.into_wall(t, safer), 4), "barrier_give_m": round(m.barrier_give(t, safer), 4), "car_crush_m": round(crush, 4),
+            "yaw_deg": round(m.yaw_deg(t, safer), 3), "x_along_m": round(m.x_along(t, safer), 3), "sparks": n_lit, "safer": safer}
