@@ -36,8 +36,9 @@ def fetch_assets() -> None:
 
 
 # ------------------------------------------------------------------------------------------------------------------- the grade
-def grade(sc, bloom=(1.2, 0.3, 0.6), dispersion=0.012, vignette=0.0):
-    """The compositor: bloom on the brights, a touch of lens dispersion at the edges, a soft vignette."""
+def grade(sc, bloom=(1.2, 0.3, 0.6), dispersion=0.012, vignette=0.0, haze=None):
+    """The compositor: bloom on the brights, a touch of lens dispersion at the edges, a soft vignette; with haze=(colour, start, depth,
+    amount) the air's own haze over distance (the mist pass), so far things fade into the sky."""
     ng = bpy.data.node_groups.new("EP43 grade", "CompositorNodeTree")
     sc.compositing_node_group = ng
     ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
@@ -45,7 +46,23 @@ def grade(sc, bloom=(1.2, 0.3, 0.6), dispersion=0.012, vignette=0.0):
     g = ng.nodes.new("CompositorNodeGlare")
     g.inputs["Type"].default_value = "Bloom"
     g.inputs["Threshold"].default_value, g.inputs["Strength"].default_value, g.inputs["Size"].default_value = bloom
-    ng.links.new(rl.outputs["Image"], g.inputs["Image"])
+    src = rl.outputs["Image"]
+    if haze:
+        colour, start, depth, amount = haze
+        sc.view_layers[0].use_pass_mist = True
+        if sc.world:
+            sc.world.mist_settings.start, sc.world.mist_settings.depth = start, depth
+            sc.world.mist_settings.falloff = "QUADRATIC"
+        mr = ng.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Max"].default_value = amount
+        ng.links.new(rl.outputs["Mist"], mr.inputs["Value"])
+        hz = ng.nodes.new("ShaderNodeMix")
+        hz.data_type = "RGBA"
+        hz.inputs["B"].default_value = (*colour, 1)
+        ng.links.new(mr.outputs["Result"], hz.inputs["Factor"])
+        ng.links.new(src, hz.inputs["A"])
+        src = hz.outputs["Result"]
+    ng.links.new(src, g.inputs["Image"])
     last = g.outputs["Image"]
     if dispersion:
         ld = ng.nodes.new("CompositorNodeLensdist")
