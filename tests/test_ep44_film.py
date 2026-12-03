@@ -1,6 +1,9 @@
 """EP.44 film after the frozen opening: timeline gates, the shots' simulated times, the sound (the sting once, on the reveal)."""
 import json
+import shutil
 from pathlib import Path
+
+import pytest
 
 from benchmarks.launch_deluge import launch_film_timeline as tl
 from benchmarks.launch_deluge import launch_motion as m
@@ -33,6 +36,7 @@ def test_story_times():
     assert end["segment"] == "H2-fine" and end["bumper"]
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="the loudness meter is ffmpeg's (the final job measures it)")
 def test_sound_has_the_sting_once_on_the_reveal(tmp_path):
     from benchmarks.launch_deluge import launch_sfx as sfx
     levels = sfx.build(ROOT / "examples/episodes/ep44-audio/narration.wav", tmp_path, tl.frame_count() / tl.FPS)

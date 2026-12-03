@@ -1,6 +1,9 @@
 """EP.43 film after the frozen opening: timeline gates, the shots' sets and cameras, the sound (the sting once, on the reveal)."""
 import json
+import shutil
 from pathlib import Path
+
+import pytest
 
 from benchmarks.reentry_shield import reentry_film_timeline as tl
 from benchmarks.reentry_shield import reentry_timeline as op
@@ -30,6 +33,7 @@ def test_every_shot_has_a_known_set_and_one_reveal():
     assert tl.frame_state(tl.frame_count() - 1)["segment"] == "H2-bumper"
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="the loudness meter is ffmpeg's (the final job measures it)")
 def test_sound_has_the_sting_once_on_the_reveal(tmp_path):
     from benchmarks.reentry_shield import reentry_sfx as sfx
     levels = sfx.build(ROOT / "examples/episodes/ep43-audio/narration.wav", tmp_path, tl.frame_count() / tl.FPS)
