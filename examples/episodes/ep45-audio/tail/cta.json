@@ -1,87 +1,92 @@
 {
- "text": "Subscribe for part fifteen: what happens when a plane's black box hits the ground?",
+ "text": "Subscribe for part fifteen: what happens when a car hits the back of a truck?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "model default",
- "audio_onset_s": 0.188,
- "source_mp3_sha256": "4f0ccebdf6a5ce9ab167205637c2be56ea1d66c22bdb7afc95106dca3f5f8def",
- "wav_sha256": "7f3ace8dde8ceebbb13866505af41fe2725d5f396f326a15fb332afa544c13c7",
- "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes",
+ "audio_onset_s": 0.233,
+ "source_mp3_sha256": "3bdd549f259fca24d0b5902f8d54ff72fe934b631180d3225fcd965c9d698734",
+ "wav_sha256": "63c7994a28da231b2c83947ca640aca2d4f7e137aad1f18b832d10cd1a60ebb1",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service; the tightest of three takes",
  "next_episode": {
   "episode": "EP.46",
-  "film": "What happens when a plane's black box hits the ground?",
+  "film": "What happens when a car hits the back of a truck?",
   "frames": null,
   "ci_run": null
  },
  "words": [
   {
    "text": "Subscribe",
-   "start": 0.158333,
-   "end": 0.673
+   "start": 0.202875,
+   "end": 0.882
   },
   {
    "text": "for",
-   "start": 0.708,
-   "end": 0.813
+   "start": 0.929,
+   "end": 1.045
   },
   {
    "text": "part",
-   "start": 0.871,
-   "end": 1.091
+   "start": 1.103,
+   "end": 1.358
   },
   {
    "text": "fifteen",
-   "start": 1.138,
-   "end": 1.672
+   "start": 1.416,
+   "end": 2.113
   },
   {
    "text": "what",
-   "start": 1.892,
-   "end": 2.101
+   "start": 2.345,
+   "end": 2.543
   },
   {
    "text": "happens",
-   "start": 2.159,
-   "end": 2.554
+   "start": 2.589,
+   "end": 2.949
   },
   {
    "text": "when",
-   "start": 2.601,
-   "end": 2.752
+   "start": 2.984,
+   "end": 3.111
   },
   {
    "text": "a",
-   "start": 2.798,
-   "end": 2.833
+   "start": 3.146,
+   "end": 3.17
   },
   {
-   "text": "plane's",
-   "start": 2.902,
-   "end": 3.332
-  },
-  {
-   "text": "black",
-   "start": 3.379,
-   "end": 3.669
-  },
-  {
-   "text": "box",
-   "start": 3.738,
-   "end": 4.017
+   "text": "car",
+   "start": 3.239,
+   "end": 3.506
   },
   {
    "text": "hits",
-   "start": 4.063,
-   "end": 4.261
+   "start": 3.564,
+   "end": 3.762
   },
   {
    "text": "the",
-   "start": 4.319,
-   "end": 4.389
+   "start": 3.808,
+   "end": 3.878
   },
   {
-   "text": "ground",
-   "start": 4.447,
-   "end": 4.969
+   "text": "back",
+   "start": 3.924,
+   "end": 4.122
+  },
+  {
+   "text": "of",
+   "start": 4.168,
+   "end": 4.238
+  },
+  {
+   "text": "a",
+   "start": 4.284,
+   "end": 4.319
+  },
+  {
+   "text": "truck",
+   "start": 4.377,
+   "end": 4.748
   }
  ]
 }

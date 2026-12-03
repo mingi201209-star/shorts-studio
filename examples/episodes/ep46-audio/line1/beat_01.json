@@ -1,62 +1,67 @@
 {
- "text": "What happens when a plane's black box hits the ground?",
+ "text": "What happens when a car hits the back of a truck?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "model default",
  "words": [
   {
    "text": "What",
-   "start": 0.144792,
-   "end": 0.337
+   "start": 0.195375,
+   "end": 0.395
   },
   {
    "text": "happens",
-   "start": 0.395,
-   "end": 0.789
+   "start": 0.453,
+   "end": 0.848
   },
   {
    "text": "when",
-   "start": 0.824,
-   "end": 0.975
+   "start": 0.882,
+   "end": 1.022
   },
   {
    "text": "a",
-   "start": 1.022,
-   "end": 1.045
+   "start": 1.057,
+   "end": 1.08
   },
   {
-   "text": "plane's",
-   "start": 1.115,
-   "end": 1.474
-  },
-  {
-   "text": "black",
-   "start": 1.521,
-   "end": 1.811
-  },
-  {
-   "text": "box",
-   "start": 1.869,
-   "end": 2.159
+   "text": "car",
+   "start": 1.138,
+   "end": 1.463
   },
   {
    "text": "hits",
-   "start": 2.206,
-   "end": 2.392
+   "start": 1.521,
+   "end": 1.707
   },
   {
    "text": "the",
-   "start": 2.438,
-   "end": 2.519
+   "start": 1.753,
+   "end": 1.823
   },
   {
-   "text": "ground",
-   "start": 2.566,
-   "end": 3.077
+   "text": "back",
+   "start": 1.881,
+   "end": 2.078
+  },
+  {
+   "text": "of",
+   "start": 2.136,
+   "end": 2.183
+  },
+  {
+   "text": "a",
+   "start": 2.229,
+   "end": 2.264
+  },
+  {
+   "text": "truck",
+   "start": 2.322,
+   "end": 2.728
   }
  ],
- "duration": 3.239184,
- "audio_onset_s": 0.175,
- "audio_sha256": "c734daeafc2d6f4d142ec8a8697f5d0dfb94dca88a7453e32456870f6a02bb0f",
+ "duration": 3.108571,
+ "audio_onset_s": 0.225,
+ "audio_sha256": "b98b0aa0781ad49b3666bd3e6094321165ae9d9599978108e8979b5505584c3b",
  "available_seconds": 5,
  "fits": true
 }
