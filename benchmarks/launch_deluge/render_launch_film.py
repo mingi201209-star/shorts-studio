@@ -17,6 +17,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from benchmarks.launch_deluge import launch_extra as ex  # noqa: E402
 from benchmarks.launch_deluge import launch_film_timeline as tl  # noqa: E402
+from benchmarks.launch_deluge import launch_motion as m  # noqa: E402
 from benchmarks.launch_deluge import render_launch_3d as rl  # noqa: E402
 from benchmarks.lf02_moon import common as c  # noqa: E402
 from benchmarks.reentry_shield import film_dress  # noqa: E402
@@ -74,12 +75,58 @@ def dress(ctx):
         b.inputs["Roughness"].default_value = 0.6
         tc = nt.nodes.new("ShaderNodeTexCoord")
         nz = nt.nodes.new("ShaderNodeTexNoise")
-        nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.2, 12.0
+        nz.noise_dimensions = "4D"
+        nz.name = "Spray flow"
+        nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 2.6, 14.0
         nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
         rr = nt.nodes.new("ShaderNodeMapRange")
-        rr.inputs["From Min"].default_value, rr.inputs["From Max"].default_value = 0.3, 0.48
+        rr.inputs["From Min"].default_value, rr.inputs["From Max"].default_value = 0.4, 0.62
         nt.links.new(nz.outputs["Fac"], rr.inputs["Value"])
         nt.links.new(rr.outputs["Result"], b.inputs["Alpha"])
+        vol = nt.nodes.new("ShaderNodeVolumeScatter")         # the mist inside the jet: spray, not a solid tube
+        vol.inputs["Density"].default_value = 0.35
+        vol.inputs["Color"].default_value = (0.9, 0.93, 0.96, 1)
+        nt.links.new(vol.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
+        ctx["spray_flow"] = nz
+    # the deck awash: a sheet of running water over the launcher's deck around the flame hole while the deluge flows
+    wm = bpy.data.materials.new("Deck water")
+    wm.use_nodes = True
+    nt = wm.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.55, 0.62, 0.66, 1)
+    b.inputs["Roughness"].default_value = 0.05
+    b.inputs["Transmission Weight"].default_value = 0.6
+    b.inputs["IOR"].default_value = 1.33
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.noise_dimensions = "4D"
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.4, 10.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.5
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    foam = nt.nodes.new("ShaderNodeMapRange")
+    foam.inputs["From Min"].default_value, foam.inputs["From Max"].default_value = 0.58, 0.7
+    nt.links.new(nz.outputs["Fac"], foam.inputs["Value"])
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    mx.inputs["A"].default_value = (0.55, 0.62, 0.66, 1)
+    mx.inputs["B"].default_value = (0.95, 0.97, 1.0, 1)
+    nt.links.new(foam.outputs["Result"], mx.inputs["Factor"])
+    nt.links.new(mx.outputs["Result"], b.inputs["Base Color"])
+    hx, hy = rl.pad.HOLE
+    bx, by = rl.pad.BASE[0] / 2, rl.pad.BASE[1] / 2
+    sheet = []
+    for (x0, x1, y0, y1) in ((-bx + 1, -hx / 2, -by + 1, by - 1), (hx / 2, bx - 1, -by + 1, by - 1), (-hx / 2, hx / 2, -by + 1, -hy / 2),
+                             (-hx / 2, hx / 2, hy / 2, by - 1)):
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=((x0 + x1) / 2, (y0 + y1) / 2, 0.06))
+        o = bpy.context.object
+        o.scale = (x1 - x0, y1 - y0, 1.0)
+        o.data.materials.append(wm)
+        o.hide_render = True
+        sheet.append(o)
+    ctx["deck_water"], ctx["deck_flow"] = sheet, nz
     bpy.ops.object.light_add(type="POINT", location=(0.0, 40.0, rl.pad.PAD_Z - 8.0))
     lp = bpy.context.object
     lp.data.color, lp.data.shadow_soft_size = (1.0, 0.45, 0.12), 3.0
@@ -110,6 +157,11 @@ def main():
         sc.view_settings.exposure = -1.7 + st.get("exposure", 0.0)
         ctx["trench_lamp"].data.energy = 5.0e6 * min(1.0, max(0.0, st["t"] + 0.5)) if st.get("trench_light") else 0.0
         info = rl.place(ctx, st)
+        if "spray_flow" in ctx:                                 # the spray streams (its noise moves with time)
+            ctx["spray_flow"].inputs["W"].default_value = 2.5 * st["film_t"]
+        for o in ctx["deck_water"]:
+            o.hide_render = not m.water_on(st["t"])
+        ctx["deck_flow"].inputs["W"].default_value = 1.5 * st["film_t"]
         if st.get("shake"):                                     # the roar shaking the camera
             ctx["cam"].location += c.jitter(st["film_t"], st["shake"])
         info.update(ex.place_viewer(view, st, bool(st.get("bumper"))))

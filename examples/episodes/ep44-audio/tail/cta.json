@@ -1,0 +1,97 @@
+{
+ "text": "Subscribe for part fourteen: what happens when a race car hits a wall at full speed?",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "model default",
+ "audio_onset_s": 0.404,
+ "source_mp3_sha256": "4028eca5ece6aaa8562f49acaabc584f9c47461bf2ddd542fc408694a4fbf2ac",
+ "wav_sha256": "2ea4584d48d6517aefcc6d2e91766cc46bf81aaaf001630f99599d170f3b6aed",
+ "note": "the series tail's line in the channel's voice (Bumper, ElevenLabs), decoded to 48 kHz mono; word timings measured by the service, the first word moved to where the sound starts; the shortest of three takes",
+ "next_episode": {
+  "episode": "EP.45",
+  "film": "What happens when a race car hits a wall at full speed?",
+  "frames": null,
+  "ci_run": null
+ },
+ "words": [
+  {
+   "text": "Subscribe",
+   "start": 0.374417,
+   "end": 1.08
+  },
+  {
+   "text": "for",
+   "start": 1.126,
+   "end": 1.231
+  },
+  {
+   "text": "part",
+   "start": 1.289,
+   "end": 1.474
+  },
+  {
+   "text": "fourteen",
+   "start": 1.521,
+   "end": 2.055
+  },
+  {
+   "text": "what",
+   "start": 2.496,
+   "end": 2.728
+  },
+  {
+   "text": "happens",
+   "start": 2.798,
+   "end": 3.135
+  },
+  {
+   "text": "when",
+   "start": 3.17,
+   "end": 3.309
+  },
+  {
+   "text": "a",
+   "start": 3.355,
+   "end": 3.379
+  },
+  {
+   "text": "race",
+   "start": 3.471,
+   "end": 3.727
+  },
+  {
+   "text": "car",
+   "start": 3.762,
+   "end": 3.971
+  },
+  {
+   "text": "hits",
+   "start": 4.029,
+   "end": 4.226
+  },
+  {
+   "text": "a",
+   "start": 4.261,
+   "end": 4.296
+  },
+  {
+   "text": "wall",
+   "start": 4.354,
+   "end": 4.621
+  },
+  {
+   "text": "at",
+   "start": 4.679,
+   "end": 4.76
+  },
+  {
+   "text": "full",
+   "start": 4.818,
+   "end": 5.027
+  },
+  {
+   "text": "speed",
+   "start": 5.097,
+   "end": 5.515
+  }
+ ]
+}
