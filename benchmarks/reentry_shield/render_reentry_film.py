@@ -22,6 +22,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from benchmarks.identity import dummy  # noqa: E402
 from benchmarks.lf02_moon import common as c  # noqa: E402
+from benchmarks.reentry_shield import film_dress  # noqa: E402
 from benchmarks.reentry_shield import reentry_film_timeline as tl  # noqa: E402
 from benchmarks.reentry_shield.render_reentry_3d import SUN_DIR  # noqa: E402
 
@@ -29,7 +30,7 @@ FRAME = (1080, 1920)
 ROOT = Path(__file__).resolve().parents[2]
 SUN_ANGLE_DEG = 0.53                       # the Sun's true size in the sky
 H2_BOAT = Matrix.Translation((2.6, -6.2, 0.0)) @ Matrix.Rotation(math.radians(-35.0), 4, "Z")
-BUMPER_IN_BOAT = Matrix.Translation((0.35, -1.6, 0.62)) @ Matrix.Rotation(math.radians(150.0), 4, "Z")
+BUMPER_IN_BOAT = Matrix.Translation((0.9, -1.2, 0.86)) @ Matrix.Rotation(math.radians(-118.0), 4, "Z")   # on the starboard tube, facing the camera
 
 
 def arguments():
@@ -47,7 +48,8 @@ def sources_sha() -> str:
     """This renderer, its timeline and every Long-form 2 set file it draws with (and the capsule they share)."""
     h = hashlib.sha256()
     files = [Path(__file__), ROOT / "benchmarks/reentry_shield/reentry_film_timeline.py", ROOT / "benchmarks/reentry_shield/orion.py",
-             ROOT / "benchmarks/reentry_shield/reentry_motion.py", ROOT / "benchmarks/identity/dummy.py"]
+             ROOT / "benchmarks/reentry_shield/reentry_motion.py", ROOT / "benchmarks/identity/dummy.py",
+             ROOT / "benchmarks/reentry_shield/film_dress.py"]
     files += sorted((ROOT / "benchmarks/lf02_moon").glob("*.py"))
     for f in files:
         h.update(f.name.encode() + f.read_bytes())
@@ -84,13 +86,18 @@ def build_set(set_name: str, samples: int):
     ctx = mod.build(sc, camob)
     if set_name == "entry":
         _sun_disc(ctx)
+    if set_name in film_dress.DRESS:
+        film_dress.DRESS[set_name](ctx, sc)
     if set_name == "ocean":
         _bumper(ctx)
+    film_dress.grade(sc, bloom=(1.0, 0.45, 0.7) if set_name == "entry" else (1.5, 0.25, 0.6))
     return mod, sc, ctx
 
 
 def place(mod, set_name, ctx, st):
     info = mod.place(ctx, st)
+    if set_name in film_dress.PLACE:
+        film_dress.PLACE[set_name](ctx, st)
     ex = mod.CAMS[st["kind"]][-1] if set_name != "entry" else {}
     if set_name == "entry":
         ctx["sun_disc"].hide_render = st["kind"] != "v_sun"

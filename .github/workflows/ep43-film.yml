@@ -40,12 +40,16 @@ jobs:
           from benchmarks.reentry_shield import reentry_film_timeline as ftl
           req = json.load(open("examples/experiments/reentry-film-request.json"))
           size = int(req.get("shard", 12))
-          if req.get("film"):
+          if req.get("stills"):
+              n, first, script = ftl.frame_count(), ftl.OPENING_FRAMES, "render_reentry_film.py"
+          elif req.get("film"):
               n, first, script = ftl.frame_count(), ftl.OPENING_FRAMES, "render_reentry_film.py"
           else:
               n, first, script = tl.frame_count(), 0, "render_reentry_3d.py"
           include = [{"start": s, "end": min(s + size - 1, n - 1), "script": script} for s in range(first, n, size)]
-          print("film=" + ("true" if req.get("film") else "false"))
+          if req.get("stills"):                                   # quality samples: one frame a job, no assembly
+              include = [{"start": f, "end": f, "script": script} for f in req["stills"]]
+          print("film=" + ("true" if req.get("film") and not req.get("stills") else "false"))
           print("opening_run=" + str(req.get("opening_run", "")))
           print("res_scale=" + str(float(req.get("res_scale", 0.6667))))
           print("samples=" + str(int(req.get("samples", 12))))

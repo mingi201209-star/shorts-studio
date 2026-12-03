@@ -41,4 +41,5 @@ def test_sound_has_the_sting_once_on_the_reveal(tmp_path):
 
 def test_request_renders_only_after_the_opening():
     req = json.loads((ROOT / "examples/experiments/reentry-film-request.json").read_text())
-    assert req["film"] is True and req["opening_run"]
+    assert req["opening_run"]
+    assert req.get("film") is True or all(f >= tl.OPENING_FRAMES for f in req["stills"])
