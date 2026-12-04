@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.50",
   "film": "What happens when a car hits sand barrels?",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   101
+  ],
+  "ci_run": "47261786509"
  },
  "words": [
   {

@@ -1,0 +1,127 @@
+{
+ "length": {
+  "status": "PASS",
+  "problems": [],
+  "film_frames": 415,
+  "tail_frames": 102,
+  "seconds": 21.542,
+  "film_seconds": 17.292,
+  "tail_seconds": 4.25
+ },
+ "film_part_unchanged": {
+  "status": "PASS",
+  "psnr_db": 47.81,
+  "min_db": 38.0
+ },
+ "tail_is_next_episode": {
+  "status": "PASS",
+  "frames": 102,
+  "renderer_source_sha256": "bcbd8030201f54d40ccd50cb70f04802ba28fd47699e7c8122027e6c58447b87",
+  "segments": [
+   "A1-hit",
+   "A2-plough",
+   "A3-stopped"
+  ]
+ },
+ "captions_say_the_line": {
+  "status": "PASS",
+  "captions": "Part seventeen: what happens when a car hits sand barrels?",
+  "spoken": "Part seventeen: what happens when a car hits sand barrels?"
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 18.352281166666668,
+    "rows_in_band": [
+     1437,
+     1493
+    ]
+   },
+   {
+    "t": 19.464395666666668,
+    "rows_in_band": [
+     1436,
+     1504
+    ]
+   },
+   {
+    "t": 19.975395666666667,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 20.87478116666667,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   }
+  ]
+ },
+ "no_scene_text": {
+  "status": "PASS",
+  "problems": []
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 3.942
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 149.03746077674896,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.8,
+  "speech_over_effects_db_min": 11.3,
+  "film_gain_fit": 1.0887,
+  "film_fit_residual_db": -18.6,
+  "line_gain_db": 5.7,
+  "overall_trim_db": 0.4,
+  "film_mix_gain_db": 0.17,
+  "film_mix_residual_db": -35.2,
+  "film_samples": 830000,
+  "tail_samples": 204000
+ },
+ "status": "PASS",
+ "cues": [
+  {
+   "start": 17.541666666666668,
+   "end": 19.162895666666667,
+   "text": "Part seventeen: what"
+  },
+  {
+   "start": 19.208895666666667,
+   "end": 19.719895666666666,
+   "text": "happens when a"
+  },
+  {
+   "start": 19.777895666666666,
+   "end": 20.17289566666667,
+   "text": "car hits"
+  },
+  {
+   "start": 20.20789566666667,
+   "end": 21.541666666666668,
+   "text": "sand barrels?"
+  }
+ ],
+ "film_sha256": "0f67da71abde5e4983e86d8d06ca57821844f247a74e8150ff1816a51cdb37bb",
+ "cta_wav_sha256": "ed8bdc1b1937265e8054a3c72cd67690010b6c88777716812431da2544f5544f",
+ "voice_at_s": 0.25,
+ "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
+ "note": "nothing uploaded; the sound and the voice are not human-checked"
+}
