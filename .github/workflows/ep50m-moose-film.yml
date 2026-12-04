@@ -94,12 +94,11 @@ jobs:
           set -euo pipefail
           gh release download rumble-episode2-scene-a82e0582-20261018 -R "$GITHUB_REPOSITORY" -p 'guardrail-car-cc0-pinned-a82e0582.blend' -D "$RUNNER_TEMP/source"
           echo "a82e05825f907cc99678ab12855527552e34323b31ae801625af4a0f563ed877  $RUNNER_TEMP/source/guardrail-car-cc0-pinned-a82e0582.blend" | sha256sum -c -
-      - name: Download the pinned moose scan (CC BY 4.0, Objaverse mirror of Sketchfab "Hirvi (Alces alces)" by Juha M)
+      - name: Check the pinned moose scan (CC BY 4.0, "Hirvi (Alces alces)" by Juha M, kept in assets/moose)
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/source"
-          curl -fLsS --retry 3 --retry-delay 10 --retry-all-errors --max-time 280 \
-            https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-034/5a6866b2912348dabcb634acf5c93221.glb -o "$RUNNER_TEMP/source/moose.glb"
+          cp assets/moose/hirvi.glb "$RUNNER_TEMP/source/moose.glb"
           echo "5ae8b8d451ee4adc971452e524642bfa395e8c6e114e92b8879b4e8eb8b20bbc  $RUNNER_TEMP/source/moose.glb" | sha256sum -c -
       - name: Render film frames ${{ matrix.start }}-${{ matrix.end }}
         run: |
