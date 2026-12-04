@@ -1,0 +1,127 @@
+{
+ "length": {
+  "status": "PASS",
+  "problems": [],
+  "film_frames": 488,
+  "tail_frames": 100,
+  "seconds": 24.5,
+  "film_seconds": 20.333,
+  "tail_seconds": 4.167
+ },
+ "film_part_unchanged": {
+  "status": "PASS",
+  "psnr_db": 49.91,
+  "min_db": 38.0
+ },
+ "tail_is_next_episode": {
+  "status": "PASS",
+  "frames": 100,
+  "renderer_source_sha256": "f5bebcf7bfa60164991eda22bd66d482d2ea4f12b4e62e62505654ad637372bc",
+  "segments": [
+   "A1-hit",
+   "A2-replay",
+   "A3-pinned"
+  ]
+ },
+ "captions_say_the_line": {
+  "status": "PASS",
+  "captions": "Next: what happens when a car hits the back of a truck?",
+  "spoken": "Next: what happens when a car hits the back of a truck?"
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 21.232104333333332,
+    "rows_in_band": [
+     1443,
+     1497
+    ]
+   },
+   {
+    "t": 22.176375333333333,
+    "rows_in_band": [
+     1443,
+     1485
+    ]
+   },
+   {
+    "t": 22.716375333333332,
+    "rows_in_band": [
+     1442,
+     1485
+    ]
+   },
+   {
+    "t": 23.747437666666666,
+    "rows_in_band": [
+     1442,
+     1485
+    ]
+   }
+  ]
+ },
+ "no_scene_text": {
+  "status": "PASS",
+  "problems": []
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 2.514
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 128.265848122428,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.9,
+  "speech_over_effects_db_min": 12.2,
+  "film_gain_fit": 1.0988,
+  "film_fit_residual_db": -19.1,
+  "line_gain_db": 4.9,
+  "overall_trim_db": 0.3,
+  "film_mix_gain_db": 0.14,
+  "film_mix_residual_db": -37.4,
+  "film_samples": 976000,
+  "tail_samples": 200000
+ },
+ "status": "PASS",
+ "cues": [
+  {
+   "start": 20.583333333333332,
+   "end": 21.880875333333332,
+   "text": "Next: what happens"
+  },
+  {
+   "start": 21.92687533333333,
+   "end": 22.42587533333333,
+   "text": "when a car"
+  },
+  {
+   "start": 22.47287533333333,
+   "end": 22.959875333333333,
+   "text": "hits the back"
+  },
+  {
+   "start": 22.994875333333333,
+   "end": 24.5,
+   "text": "of a truck?"
+  }
+ ],
+ "film_sha256": "a058d9cfb599dd93186cfa5acf94db7b7e7241fd64d5ec2c51153e2168c2d99d",
+ "cta_wav_sha256": "7da60eddcdf43160a7124c850bd0f36a2eda03f228acf2a458d820fe93e3895b",
+ "voice_at_s": 0.25,
+ "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
+ "note": "nothing uploaded; the sound and the voice are not human-checked"
+}

@@ -1,7 +1,7 @@
 # EP.47 publish kit: what happens when a car hits a pole sideways? (the owner uploads, nothing here uploads)
 
-Series: part fourteen of "Built to Get Hit" (car crashes). This film ends with part fifteen's teaser: EP.48's opening, a car
-hitting a steel security bollard in slow motion, and "Part fifteen: what happens when a car hits a security bollard?" (about 21.9 s in
+Series: part fourteen of "Built to Get Hit" (car crashes). This film ends with the next film's teaser: EP.48's opening, a car
+hitting a steel security bollard in slow motion, and "Next: what happens when a car hits a security bollard?" (about 21.9 s in
 all; the subscribe ask is in the pinned comment).
 
 ## Title (recommended)
@@ -14,17 +14,17 @@ Alternatives:
 ## Description
 What happens when a car hits a pole sideways? All the force lands on one spot: the driver's door. The front of a car has about two feet to crumple; the side has just inches, so it's built like a steel cage. At 20 mph the side wraps around the pole, and a curtain airbag drops down to catch the head.
 
-Part 14 of Built to Get Hit. I'm Bumper, the crash-test dummy who narrates this channel (driver's side, soft landing, I'm fine).
+From the Built to Get Hit series. I'm Bumper, the crash-test dummy who narrates this channel (driver's side, soft landing, I'm fine).
 
 Facts: 20 mph and the 10-inch pole are the US side-pole test (FMVSS 214). Simplified animation for explanation; the car is generic, without markings.
 
 #Shorts #CarCrash #SideImpact #Airbag #Physics #HowItWorks #Engineering #CrashTest
 
 ## Pinned comment
-Would you have guessed the side only has inches? 🚗👇 Part 15 is next: what happens when a car hits a security bollard? 💥 Subscribe so you don't miss it 🔔
+Would you have guessed the side only has inches? 🚗👇 Next: what happens when a car hits a security bollard? 💥 Subscribe so you don't miss it 🔔
 
 ## Upload
-- Upload ep05-review/EP47-car-hits-a-pole-sideways.mp4 (it already ends with part fifteen's teaser).
+- Upload ep05-review/EP47-car-hits-a-pole-sideways.mp4 (it already ends with the next film's "Next:" teaser).
 - Add to the "Built to Get Hit" playlist.
 
 ## Tags
@@ -43,3 +43,8 @@ how it works, Built to Get Hit, Curious Mechanics
 Film (CI run 47261857195): every gate PASS, 17.6 s. Tail (EP.48's opening frames 0-101 from run 47208114592): every gate PASS
 (tail-report.json). The opening shot was widened to 24 mm so the whole car is in frame from the first frame (run 47255377476);
 EP.46's part-fourteen teaser is rebuilt from it.
+
+## v3 (2026-12-04): no part numbers on screen or in the text
+The owner's view numbers were down. A part number tells a first-time viewer (most Shorts viewers) that they came in halfway, so the
+teaser now says "Next:" and the next film's first line, and the description and pinned comment above carry no part number. Upload this
+version (ep05-review/, same file name); the film part is unchanged.

@@ -1,7 +1,7 @@
 # EP.49 publish kit: what happens when a car rolls over? (the owner uploads, nothing here uploads)
 
-Series: part sixteen of "Built to Get Hit" (car crashes). This film ends with part seventeen's teaser: EP.50's opening, a car
-ploughing into a gore of yellow sand barrels under an overpass, and "Part seventeen: what happens when a car hits sand barrels?"
+Series: part sixteen of "Built to Get Hit" (car crashes). This film ends with the next film's teaser: EP.50's opening, a car
+ploughing into a gore of yellow sand barrels under an overpass, and "Next: what happens when a car hits sand barrels?"
 (about 21.5 s in all; the subscribe ask is in the pinned comment).
 
 ## Title (recommended)
@@ -14,17 +14,17 @@ Alternatives:
 ## Description
 What happens when a car rolls over? The roof has to hold up the whole car, every time it lands. The pillars are the strongest steel: good roofs hold four times the car's weight. Curtain airbags stay inflated for seconds, so nobody gets thrown out.
 
-Part 16 of Built to Get Hit. I'm Bumper, the crash-test dummy who narrates this channel (upside down, belted in, I'm fine).
+From the Built to Get Hit series. I'm Bumper, the crash-test dummy who narrates this channel (upside down, belted in, I'm fine).
 
 Facts: "good" is the IIHS roof-strength rating (4 times the car's weight); the US rule (FMVSS 216a) asks for 3 times. Simplified animation for explanation; the car is generic, without markings.
 
 #Shorts #CarCrash #Rollover #Airbag #CrashTest #Physics #HowItWorks #Engineering
 
 ## Pinned comment
-Would you have trusted the roof? 🚗👇 Part 17 is next: what happens when a car hits sand barrels? 💥 Subscribe so you don't miss it 🔔
+Would you have trusted the roof? 🚗👇 Next: what happens when a car hits sand barrels? 💥 Subscribe so you don't miss it 🔔
 
 ## Upload
-- Upload ep05-review/EP49-car-rolls-over.mp4 (it already ends with part seventeen's teaser).
+- Upload ep05-review/EP49-car-rolls-over.mp4 (it already ends with the next film's "Next:" teaser).
 - Add to the "Built to Get Hit" playlist.
 
 ## Tags
@@ -43,3 +43,8 @@ crash test dummy, physics, how it works, Built to Get Hit, Curious Mechanics
 ## Gates
 Film (CI run 47229885281): every gate PASS, 17.3 s. Tail (EP.50's opening frames 0-101 from run 47261786509): every gate PASS
 (tail-report.json).
+
+## v3 (2026-12-04): no part numbers on screen or in the text
+The owner's view numbers were down. A part number tells a first-time viewer (most Shorts viewers) that they came in halfway, so the
+teaser now says "Next:" and the next film's first line, and the description and pinned comment above carry no part number. Upload this
+version (ep05-review/, same file name); the film part is unchanged.

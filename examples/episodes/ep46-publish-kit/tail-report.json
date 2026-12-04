@@ -1,0 +1,126 @@
+{
+ "length": {
+  "status": "PASS",
+  "problems": [],
+  "film_frames": 488,
+  "tail_frames": 98,
+  "seconds": 24.417,
+  "film_seconds": 20.333,
+  "tail_seconds": 4.083
+ },
+ "film_part_unchanged": {
+  "status": "PASS",
+  "psnr_db": 53.38,
+  "min_db": 38.0
+ },
+ "tail_is_next_episode": {
+  "status": "PASS",
+  "frames": 98,
+  "renderer_source_sha256": "67b241ba8213bbf46de14c1afed1181fe6298f98f2a581441026fb9b736a72b6",
+  "segments": [
+   "A1-hit",
+   "A2-above"
+  ]
+ },
+ "captions_say_the_line": {
+  "status": "PASS",
+  "captions": "Next: what happens when a car hits a pole sideways?",
+  "spoken": "Next: what happens when a car hits a pole sideways?"
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 21.399031333333333,
+    "rows_in_band": [
+     1443,
+     1496
+    ]
+   },
+   {
+    "t": 22.51072933333333,
+    "rows_in_band": [
+     1443,
+     1485
+    ]
+   },
+   {
+    "t": 22.946229333333328,
+    "rows_in_band": [
+     1442,
+     1485
+    ]
+   },
+   {
+    "t": 23.756697999999997,
+    "rows_in_band": [
+     1442,
+     1497
+    ]
+   }
+  ]
+ },
+ "no_scene_text": {
+  "status": "PASS",
+  "problems": []
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 1.23
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 128.21280542695473,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.9,
+  "speech_over_effects_db_min": 11.9,
+  "film_gain_fit": 1.088,
+  "film_fit_residual_db": -18.4,
+  "line_gain_db": 5.2,
+  "overall_trim_db": 0.3,
+  "film_mix_gain_db": 0.14,
+  "film_mix_residual_db": -37.5,
+  "film_samples": 976000,
+  "tail_samples": 196000
+ },
+ "status": "PASS",
+ "cues": [
+  {
+   "start": 20.583333333333332,
+   "end": 22.21472933333333,
+   "text": "Next: what happens"
+  },
+  {
+   "start": 22.24972933333333,
+   "end": 22.77172933333333,
+   "text": "when a car"
+  },
+  {
+   "start": 22.82972933333333,
+   "end": 23.06272933333333,
+   "text": "hits a"
+  },
+  {
+   "start": 23.09672933333333,
+   "end": 24.416666666666664,
+   "text": "pole sideways?"
+  }
+ ],
+ "film_sha256": "cf30a7ad23c859368d0f52317630609cbf884141fb764a43d59de97bf56e4a0d",
+ "cta_wav_sha256": "014a1482719f806a2925c49da5c3670564fa0c21b71cfee146eb841ddd460868",
+ "voice_at_s": 0.25,
+ "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
+ "note": "nothing uploaded; the sound and the voice are not human-checked"
+}

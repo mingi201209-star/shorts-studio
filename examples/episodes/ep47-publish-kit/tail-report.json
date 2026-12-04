@@ -25,36 +25,36 @@
  },
  "captions_say_the_line": {
   "status": "PASS",
-  "captions": "Part fifteen: what happens when a car hits a security bollard?",
-  "spoken": "Part fifteen: what happens when a car hits a security bollard?"
+  "captions": "Next: what happens when a car hits a security bollard?",
+  "spoken": "Next: what happens when a car hits a security bollard?"
  },
  "captions_visible": {
   "status": "PASS",
   "method": "encoded frame vs caption-free composed frame",
   "evidence": [
    {
-    "t": 18.7952815,
-    "rows_in_band": [
-     1436,
-     1493
-    ]
-   },
-   {
-    "t": 19.989063,
+    "t": 18.583312499999998,
     "rows_in_band": [
      1436,
      1505
     ]
    },
    {
-    "t": 20.482063000000004,
+    "t": 19.529625,
     "rows_in_band": [
      1436,
      1493
     ]
    },
    {
-    "t": 21.317781500000002,
+    "t": 19.889125,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 20.9663125,
     "rows_in_band": [
      1436,
      1505
@@ -71,7 +71,7 @@
   "problems": [],
   "frozen_frames": 0,
   "frozen_frame_numbers": [],
-  "median_diff": 1.263
+  "median_diff": 1.244
  },
  "black_opening": {
   "status": "PASS",
@@ -86,10 +86,10 @@
   "problems": [],
   "mix_lufs": -15.2,
   "mix_true_peak_dbfs": -1.9,
-  "speech_over_effects_db_min": 10.6,
+  "speech_over_effects_db_min": 10.8,
   "film_gain_fit": 1.0771,
   "film_fit_residual_db": -18.3,
-  "line_gain_db": 7.4,
+  "line_gain_db": 6.3,
   "overall_trim_db": 0.4,
   "film_mix_gain_db": 0.19,
   "film_mix_residual_db": -35.0,
@@ -100,27 +100,27 @@
  "cues": [
   {
    "start": 17.875,
-   "end": 19.715563000000003,
-   "text": "Part fifteen: what"
+   "end": 19.291625,
+   "text": "Next: what happens"
   },
   {
-   "start": 19.762563,
-   "end": 20.215563000000003,
-   "text": "happens when a"
+   "start": 19.326625,
+   "end": 19.732625,
+   "text": "when a car"
   },
   {
-   "start": 20.249563000000002,
-   "end": 20.714563000000002,
-   "text": "car hits a"
+   "start": 19.778625,
+   "end": 19.999625,
+   "text": "hits a"
   },
   {
-   "start": 20.760563,
+   "start": 20.057625,
    "end": 21.875,
    "text": "security bollard?"
   }
  ],
  "film_sha256": "928f8a3c44da1376e5c2f96b1c987798c82e2adfef42d289c0a56f22981e13c3",
- "cta_wav_sha256": "049bb569146b937fcc3e3d7945ac6475eb9cd8a059aad4fca63cef577ada502e",
+ "cta_wav_sha256": "b0cfa96b6b0e1c8416254322ddd6d536d7e357179d3a8d2a52886fec16207d50",
  "voice_at_s": 0.25,
  "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
  "note": "nothing uploaded; the sound and the voice are not human-checked"
