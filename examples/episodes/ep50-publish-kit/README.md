@@ -37,3 +37,7 @@ car crash physics, crash test dummy, physics, how it works, Built to Get Hit, Cu
   0.019 to 0.69 s.
 - "Stops in twenty feet": the model stops at 0.88 s, the nose 6.3 m (20.7 ft) into the array, short of the pier. A model of one hit,
   not a measured crash.
+
+## Gates
+Film (CI run 47355467042, opening run 47346132267): every gate PASS, 15.5 s, 371 frames. The "Next:" teaser for EP.51 is added once
+EP.51's opening is rendered; until then the review copy is ep05-review/EP50-sand-barrels-stop-a-car-NO-TAIL-YET.mp4 (do not upload it).
