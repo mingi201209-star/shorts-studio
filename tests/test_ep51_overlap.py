@@ -1,4 +1,8 @@
 """EP.51 a car clipping a tree with one corner: the model's claims and the opening's timing."""
+import shutil
+
+import pytest
+
 from benchmarks.hook_gate import opening_rule
 from benchmarks.small_overlap import overlap_motion as m
 from benchmarks.small_overlap import overlap_timeline as tl
@@ -31,3 +35,29 @@ def test_opening_timing():
     a = json.loads((tl.AUDIO_DIR / "audio-validation.json").read_text())
     words = sum(len(b["narration_en"].split()) for b in a["beats"])
     assert a["seconds"] <= 17.5 and 160 <= 60 * words / a["seconds"] <= 200
+
+
+def test_film_timeline_paces_and_aligns():
+    from benchmarks.small_overlap import overlap_film_timeline as ftl
+    segs = ftl.segments()
+    assert ftl.pace(segs)["status"] == "PASS"
+    assert ftl.scene_alignment(segs)["status"] == "PASS"
+    assert ftl.frame_count() == 398 and ftl.OPENING_FRAMES == 176
+    assert sum(s.get("reveal", False) for s in segs) == 1
+    st = ftl.frame_state(190, segs)                       # line 3: still driving at the barrier
+    assert st["barrier"] and st["kind"] == "new" and st["t"] < 0
+
+
+def test_film_physics_claims():
+    from benchmarks.small_overlap.assemble_overlap_film import overlap_physics
+    assert overlap_physics()["status"] == "PASS"
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="the loudness meter is ffmpeg's (the final job measures it)")
+def test_film_sound_keeps_the_voice_clear(tmp_path):
+    from benchmarks.small_overlap import overlap_film_timeline as ftl
+    from benchmarks.small_overlap import overlap_sfx as sfx
+    lv = sfx.build(ftl.AUDIO_DIR / "narration.wav", tmp_path, ftl.total_seconds())
+    assert lv["speech_over_effects_db_min"] >= 8.0 and abs(lv["mix_lufs"] + 15.0) < 0.5
+    ev = [e for e in __import__("json").loads((tmp_path / "sfx-events.json").read_text()) if e["sound"] == "signature reveal sting"]
+    assert len(ev) == 1 and ev[0]["segment"] == ftl.REVEAL

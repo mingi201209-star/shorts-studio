@@ -73,3 +73,120 @@ def build_opening(out_dir: Path) -> dict:
     write_wav(out_dir / "sfx.wav", fx)
     (out_dir / "sfx-events.json").write_text(json.dumps(events, indent=1))
     return {"seconds": round(n / SR, 3), "events": len(events)}
+
+
+# ---- the rest of the film (after the frozen opening) ----
+import math  # noqa: E402
+
+from benchmarks.guardrail_end.terminal_sfx import limit, lufs, read_wav  # noqa: E402
+from benchmarks.moose.moose_sfx import _screech  # noqa: E402
+from benchmarks.signature_sting import RISE_S, reveal_sting  # noqa: E402
+
+
+def render_rest(n_samples: int) -> tuple[np.ndarray, list]:
+    """Effects after the frozen opening, shot by shot (overlap_film_timeline), each placed where its moment falls in that shot's slowed
+    clock: the test car's tyres on the concrete pad as it runs at the barrier; the corner meeting the barrier's (or the trunk's) rounded
+    edge (a crunch); the trunk reaching the new car's wheel (a bang, lighter than the old car's: the wheel turned away); the reveal, with
+    the sting: the car scraping off the trunk and its tyres scrubbing as it rolls on; stopped: the airbag's dust hiss, the engine ticking,
+    a 'ding' for the thumb."""
+    from benchmarks.small_overlap import overlap_film_timeline as ftl
+    rng = np.random.default_rng(5152)
+    t_film = np.arange(n_samples) / SR
+    bed = db(-34) * _band_noise(n_samples, 150, 3000, rng)
+    fx = np.zeros(n_samples)
+    events = []
+    ev = lambda at, what, s: events.append({"film_s": round(at, 3), "sound": what, "segment": s["label"]})   # noqa: E731
+    sm = m.summary("new")
+    moments = [(0.0, "corner"), (sm["wheel_t"], "wheel"), (sm["contact_ended"], "off")]
+    for s in [x for x in ftl.segments() if x["film"]]:
+        sc = s["scene"]
+        i0, i1 = int(s["t0"] * SR), min(n_samples, int(s["t1"] * SR))
+        n = i1 - i0
+        if n <= 0:
+            continue
+        tt = t_film[i0:i1]
+        if sc["rate"] > 0:
+            fx[i0:i1] += db(-24) * _band_noise(n, 50, 500, rng)                # the tyres' roar, slowed
+            for tb, what in moments:
+                at = s["t0"] + (tb - sc["sim0"]) / sc["rate"]
+                if not s["t0"] <= at < s["t1"]:
+                    continue
+                if what == "corner":
+                    _place(fx, at, _thud(rng, 1.8), db(-5))
+                    _place(fx, at + 0.02, _crunch(rng), db(-12))
+                    ev(at, "the corner meets the rounded edge: a heavy crunch", s)
+                elif what == "wheel":
+                    _place(fx, at, _thud(rng, 1.6), db(-6))
+                    ev(at, "the trunk reaches the wheel, which turns outward: a bang", s)
+                else:
+                    _place(fx, at, _tear(rng, 0.9), db(-16))
+                    ev(at, "the car scrapes off the trunk", s)
+            if s.get("reveal"):
+                _place(fx, s["t0"] + 0.5, _screech(rng, max(0.5, s["t1"] - s["t0"] - 0.6)), db(-22))
+                ev(s["t0"] + 0.5, "the tyres scrubbing as the car rolls on past the tree", s)
+        else:
+            tick = (np.sin(2 * np.pi * 1.6 * (tt - s["t0"])) > 0.97).astype(float)
+            fx[i0:i1] += db(-30) * tick * _band_noise(n, 1500, 5000, rng)
+            if s["label"] == "E1-me":
+                k = int(1.0 * SR)
+                _place(fx, s["t0"], _band_noise(k, 1500, 7000, rng) * _env(k, 0.02, 0.6), db(-26))
+                ev(s["t0"], "stopped: the airbag's dust hissing out, the engine ticking", s)
+        if s.get("reveal"):
+            _place(fx, s["t0"] - RISE_S, reveal_sting(SR), db(-8))
+            ev(s["t0"], "signature reveal sting", s)
+        if sc.get("thumb"):
+            at = ftl.word_at(5, "i'm")
+            k = int(0.3 * SR)
+            ding = np.sin(2 * np.pi * 880 * np.arange(k) / SR) * _env(k, 0.003, 0.12)
+            _place(fx, at, ding, db(-22))
+            ev(at, "a little 'ding' for the thumbs-up", s)
+    beat = 60.0 / 96.0
+    t_open = tl.opening_end()
+    pulse = np.zeros(n_samples)
+    kn = int(0.35 * SR)
+    kick = np.sin(2 * np.pi * np.cumsum(55 * np.exp(-np.arange(kn) / SR / 0.08) + 42) / SR) * _env(kn, 0.003, 0.12)
+    k = math.ceil(t_open / beat) * beat
+    while k < t_film[-1]:
+        _place(pulse, k, kick, 1.0)
+        k += beat
+    drone = (np.sin(2 * np.pi * 55 * t_film) + 0.6 * np.sin(2 * np.pi * 82.4 * t_film + 0.5)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.2 * t_film))
+    bed += db(-31) * 0.6 * (0.8 * pulse + 0.35 * drone)
+    bed[: int(t_open * SR)] = 0.0
+    fx[: max(0, int((t_open - 0.5) * SR))] = 0.0
+    return bed + fx, events
+
+
+def build(narration_wav: Path, out_dir: Path, seconds: float, sfx_gain_db: float = -6.0, target_lufs: float = -15.0) -> dict:
+    from benchmarks.small_overlap import overlap_film_timeline as ftl
+    out_dir.mkdir(parents=True, exist_ok=True)
+    narr = read_wav(narration_wav)
+    n = int(round(seconds * SR))
+    narr = np.pad(narr, (0, max(0, n - len(narr))))[:n]
+    n_open = int(round(tl.opening_end() * SR))
+    fx = np.zeros(n)
+    head, ev0 = render_opening(n_open)
+    fx[:n_open] = head
+    rest, ev1 = render_rest(n)
+    fx += rest
+    peak = np.max(np.abs(fx)) + 1e-9
+    if peak > db(-3):
+        fx *= db(-3) / peak
+    mix = limit(narr + db(sfx_gain_db) * fx)
+    write_wav(out_dir / "mix.wav", mix)
+    for _ in range(3):
+        i_lufs, _tp = lufs(out_dir / "mix.wav")
+        if abs(i_lufs - target_lufs) < 0.3:
+            break
+        mix = limit(mix * db(target_lufs - i_lufs), ceiling_db=-2.0)
+        write_wav(out_dir / "mix.wav", mix)
+    i_lufs, tp = lufs(out_dir / "mix.wav")
+    write_wav(out_dir / "sfx.wav", fx)
+    (out_dir / "sfx-events.json").write_text(json.dumps(ev0 + ev1, indent=1))
+    worst = 99.0
+    for b in ftl._audio()["beats"]:
+        i0, i1 = int(b["start"] * SR), int(b["end"] * SR)
+        r_n = np.sqrt(np.mean(narr[i0:i1] ** 2)) + 1e-9
+        r_s = np.sqrt(np.mean((db(sfx_gain_db) * fx[i0:i1]) ** 2)) + 1e-9
+        worst = min(worst, 20 * math.log10(r_n / r_s))
+    return {"events": len(ev0) + len(ev1), "speech_over_effects_db_min": round(worst, 1), "mix_lufs": i_lufs, "mix_true_peak_dbfs": tp,
+            "mix_peak_dbfs": round(20 * math.log10(np.max(np.abs(mix)) + 1e-9), 2)}
