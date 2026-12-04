@@ -1,70 +1,67 @@
 {
- "text": "Part seventeen: what happens when a car hits sand barrels?",
+ "text": "Next: fifty-six miles an hour, stopped by barrels of sand.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
- "rate": "speed 1.15",
- "audio_onset_s": 0.743,
- "source_mp3_sha256": "88e75135ae176f6acac7739e50ce04465a3d8eb2b6835964f411ee783efd85ac",
- "wav_sha256": "ed8bdc1b1937265e8054a3c72cd67690010b6c88777716812431da2544f5544f",
- "note": "the series tail's short line (owner: keep the Short short; the subscribe ask is in the pinned comment) in Bumper's voice (ElevenLabs), 48 kHz mono. Part seventeen: EP.45 is part twelve ... EP.49 sixteen",
+ "rate": "speed 1.1",
+ "audio_onset_s": 0.053,
+ "source_mp3_sha256": "c6073eed8b21a85ce6d1d93afa1e26713f0f9eafbf7b7f6c3b15247045fd6b00",
+ "wav_sha256": "1d1925615c17b9079ca9ee2062e176726ce84d86c2a160e84778c910763a9778",
+ "note": "v2 (owner's view numbers, 2026-12-04): the teaser says 'Next:' and EP.50's first line (a fact), no part number (a part number tells a first-time viewer they came in halfway); Bumper's voice (ElevenLabs), 48 kHz mono",
  "next_episode": {
   "episode": "EP.50",
-  "film": "What happens when a car hits sand barrels?",
-  "frames": [
-   0,
-   101
-  ],
-  "ci_run": "47261786509"
+  "film": "Fifty-six miles an hour, stopped by barrels of sand.",
+  "frames": null,
+  "ci_run": null
  },
  "words": [
   {
-   "text": "Part",
-   "start": 0.712771,
-   "end": 0.917
+   "text": "Next",
+   "start": 0.023271,
+   "end": 0.418
   },
   {
-   "text": "seventeen",
-   "start": 0.952,
-   "end": 1.533
+   "text": "fifty-six",
+   "start": 0.662,
+   "end": 1.231
   },
   {
-   "text": "what",
-   "start": 2.171,
-   "end": 2.334
+   "text": "miles",
+   "start": 1.289,
+   "end": 1.579
   },
   {
-   "text": "happens",
-   "start": 2.38,
-   "end": 2.67
+   "text": "an",
+   "start": 1.625,
+   "end": 1.695
   },
   {
-   "text": "when",
-   "start": 2.705,
-   "end": 2.833
+   "text": "hour",
+   "start": 1.753,
+   "end": 2.02
   },
   {
-   "text": "a",
-   "start": 2.868,
-   "end": 2.891
+   "text": "stopped",
+   "start": 2.345,
+   "end": 2.659
   },
   {
-   "text": "car",
-   "start": 2.949,
-   "end": 3.135
-  },
-  {
-   "text": "hits",
-   "start": 3.181,
-   "end": 3.344
-  },
-  {
-   "text": "sand",
-   "start": 3.379,
-   "end": 3.634
+   "text": "by",
+   "start": 2.682,
+   "end": 2.798
   },
   {
    "text": "barrels",
-   "start": 3.669,
-   "end": 4.087
+   "start": 2.879,
+   "end": 3.251
+  },
+  {
+   "text": "of",
+   "start": 3.297,
+   "end": 3.367
+  },
+  {
+   "text": "sand",
+   "start": 3.425,
+   "end": 3.808
   }
  ]
 }
