@@ -1,0 +1,77 @@
+{
+ "text": "A moose weighs half a ton, and its body sits above your hood.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.0,
+   "end": 0.07
+  },
+  {
+   "text": "moose",
+   "start": 0.174,
+   "end": 0.43
+  },
+  {
+   "text": "weighs",
+   "start": 0.464,
+   "end": 0.685
+  },
+  {
+   "text": "half",
+   "start": 0.743,
+   "end": 0.929
+  },
+  {
+   "text": "a",
+   "start": 0.987,
+   "end": 1.01
+  },
+  {
+   "text": "ton",
+   "start": 1.057,
+   "end": 1.312
+  },
+  {
+   "text": "and",
+   "start": 1.428,
+   "end": 1.567
+  },
+  {
+   "text": "its",
+   "start": 1.625,
+   "end": 1.741
+  },
+  {
+   "text": "body",
+   "start": 1.8,
+   "end": 2.078
+  },
+  {
+   "text": "sits",
+   "start": 2.136,
+   "end": 2.403
+  },
+  {
+   "text": "above",
+   "start": 2.45,
+   "end": 2.682
+  },
+  {
+   "text": "your",
+   "start": 2.717,
+   "end": 2.833
+  },
+  {
+   "text": "hood",
+   "start": 2.879,
+   "end": 3.158
+  }
+ ],
+ "duration": 3.422041,
+ "audio_onset_s": 0.001,
+ "audio_sha256": "e2dc00f8d87f92af3ae0b678f0815bac9ecae09289f5b72faa18d4bcd0fee7f8",
+ "available_seconds": 4,
+ "fits": true
+}

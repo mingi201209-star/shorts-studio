@@ -1,0 +1,320 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "A moose weighs half a ton, and its body sits above your hood.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.0,
+          "end": 0.07
+        },
+        {
+          "text": "moose",
+          "start": 0.174,
+          "end": 0.43
+        },
+        {
+          "text": "weighs",
+          "start": 0.464,
+          "end": 0.685
+        },
+        {
+          "text": "half",
+          "start": 0.743,
+          "end": 0.929
+        },
+        {
+          "text": "a",
+          "start": 0.987,
+          "end": 1.01
+        },
+        {
+          "text": "ton",
+          "start": 1.057,
+          "end": 1.312
+        },
+        {
+          "text": "and",
+          "start": 1.428,
+          "end": 1.567
+        },
+        {
+          "text": "its",
+          "start": 1.625,
+          "end": 1.741
+        },
+        {
+          "text": "body",
+          "start": 1.8,
+          "end": 2.078
+        },
+        {
+          "text": "sits",
+          "start": 2.136,
+          "end": 2.403
+        },
+        {
+          "text": "above",
+          "start": 2.45,
+          "end": 2.682
+        },
+        {
+          "text": "your",
+          "start": 2.717,
+          "end": 2.833
+        },
+        {
+          "text": "hood",
+          "start": 2.879,
+          "end": 3.158
+        }
+      ],
+      "duration": 3.422041,
+      "audio_onset_s": 0.001,
+      "audio_sha256": "e2dc00f8d87f92af3ae0b678f0815bac9ecae09289f5b72faa18d4bcd0fee7f8",
+      "available_seconds": 4,
+      "fits": true
+    },
+    {
+      "text": "So the bumper only hits its legs.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.075875,
+          "end": 0.151
+        },
+        {
+          "text": "the",
+          "start": 0.197,
+          "end": 0.279
+        },
+        {
+          "text": "bumper",
+          "start": 0.337,
+          "end": 0.662
+        },
+        {
+          "text": "only",
+          "start": 0.72,
+          "end": 0.906
+        },
+        {
+          "text": "hits",
+          "start": 0.952,
+          "end": 1.138
+        },
+        {
+          "text": "its",
+          "start": 1.184,
+          "end": 1.312
+        },
+        {
+          "text": "legs",
+          "start": 1.37,
+          "end": 1.8
+        }
+      ],
+      "duration": 2.168163,
+      "audio_onset_s": 0.106,
+      "audio_sha256": "6908b0c92dd8a2c0c006ca708afb4cf86a216982e759069972d9b236de58cc18",
+      "available_seconds": 2,
+      "fits": false
+    },
+    {
+      "text": "They fold, and the body comes over, at the windshield.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "They",
+          "start": 0.045125,
+          "end": 0.186
+        },
+        {
+          "text": "fold",
+          "start": 0.255,
+          "end": 0.662
+        },
+        {
+          "text": "and",
+          "start": 0.952,
+          "end": 1.091
+        },
+        {
+          "text": "the",
+          "start": 1.149,
+          "end": 1.219
+        },
+        {
+          "text": "body",
+          "start": 1.265,
+          "end": 1.486
+        },
+        {
+          "text": "comes",
+          "start": 1.544,
+          "end": 1.753
+        },
+        {
+          "text": "over",
+          "start": 1.8,
+          "end": 1.985
+        },
+        {
+          "text": "at",
+          "start": 2.032,
+          "end": 2.113
+        },
+        {
+          "text": "the",
+          "start": 2.148,
+          "end": 2.218
+        },
+        {
+          "text": "windshield",
+          "start": 2.252,
+          "end": 2.798
+        }
+      ],
+      "duration": 2.951837,
+      "audio_onset_s": 0.075,
+      "audio_sha256": "06a4b7734eae247011dce79a737b0f860538c5e81f8b0e101f74b9893df4dade",
+      "available_seconds": 3,
+      "fits": false
+    },
+    {
+      "text": "The pillars and roof are built for this: they hold, and the moose rolls over.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.051562,
+          "end": 0.139
+        },
+        {
+          "text": "pillars",
+          "start": 0.244,
+          "end": 0.604
+        },
+        {
+          "text": "and",
+          "start": 0.639,
+          "end": 0.72
+        },
+        {
+          "text": "roof",
+          "start": 0.766,
+          "end": 0.929
+        },
+        {
+          "text": "are",
+          "start": 0.987,
+          "end": 1.068
+        },
+        {
+          "text": "built",
+          "start": 1.103,
+          "end": 1.289
+        },
+        {
+          "text": "for",
+          "start": 1.324,
+          "end": 1.428
+        },
+        {
+          "text": "this",
+          "start": 1.474,
+          "end": 1.718
+        },
+        {
+          "text": "they",
+          "start": 2.206,
+          "end": 2.392
+        },
+        {
+          "text": "hold",
+          "start": 2.45,
+          "end": 2.856
+        },
+        {
+          "text": "and",
+          "start": 3.088,
+          "end": 3.297
+        },
+        {
+          "text": "the",
+          "start": 3.355,
+          "end": 3.437
+        },
+        {
+          "text": "moose",
+          "start": 3.506,
+          "end": 3.773
+        },
+        {
+          "text": "rolls",
+          "start": 3.831,
+          "end": 4.145
+        },
+        {
+          "text": "over",
+          "start": 4.203,
+          "end": 4.493
+        }
+      ],
+      "duration": 4.780408,
+      "audio_onset_s": 0.082,
+      "audio_sha256": "1a2b9722b518388897ae5da50dee1d03bc647ec5cfc054190057077f9d0e97ff",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "And me? Cracked windshield. I'm fine.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.043833,
+          "end": 0.163
+        },
+        {
+          "text": "me",
+          "start": 0.221,
+          "end": 0.534
+        },
+        {
+          "text": "Cracked",
+          "start": 1.184,
+          "end": 1.533
+        },
+        {
+          "text": "windshield",
+          "start": 1.591,
+          "end": 2.148
+        },
+        {
+          "text": "I'm",
+          "start": 2.194,
+          "end": 2.299
+        },
+        {
+          "text": "fine",
+          "start": 2.357,
+          "end": 2.81
+        }
+      ],
+      "duration": 2.925714,
+      "audio_onset_s": 0.074,
+      "audio_sha256": "a672f41ac1c4b36a5b6e50d37df3958c72182ab14ac31b618360773825370545",
+      "available_seconds": 3,
+      "fits": false
+    }
+  ]
+}

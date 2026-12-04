@@ -1,0 +1,62 @@
+{
+ "text": "They fold, and the body comes over, at the windshield.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "They",
+   "start": 0.045125,
+   "end": 0.186
+  },
+  {
+   "text": "fold",
+   "start": 0.255,
+   "end": 0.662
+  },
+  {
+   "text": "and",
+   "start": 0.952,
+   "end": 1.091
+  },
+  {
+   "text": "the",
+   "start": 1.149,
+   "end": 1.219
+  },
+  {
+   "text": "body",
+   "start": 1.265,
+   "end": 1.486
+  },
+  {
+   "text": "comes",
+   "start": 1.544,
+   "end": 1.753
+  },
+  {
+   "text": "over",
+   "start": 1.8,
+   "end": 1.985
+  },
+  {
+   "text": "at",
+   "start": 2.032,
+   "end": 2.113
+  },
+  {
+   "text": "the",
+   "start": 2.148,
+   "end": 2.218
+  },
+  {
+   "text": "windshield",
+   "start": 2.252,
+   "end": 2.798
+  }
+ ],
+ "duration": 2.951837,
+ "audio_onset_s": 0.075,
+ "audio_sha256": "06a4b7734eae247011dce79a737b0f860538c5e81f8b0e101f74b9893df4dade",
+ "available_seconds": 3,
+ "fits": false
+}

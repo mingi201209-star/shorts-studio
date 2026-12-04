@@ -1,0 +1,47 @@
+{
+ "text": "So the bumper only hits its legs.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.075875,
+   "end": 0.151
+  },
+  {
+   "text": "the",
+   "start": 0.197,
+   "end": 0.279
+  },
+  {
+   "text": "bumper",
+   "start": 0.337,
+   "end": 0.662
+  },
+  {
+   "text": "only",
+   "start": 0.72,
+   "end": 0.906
+  },
+  {
+   "text": "hits",
+   "start": 0.952,
+   "end": 1.138
+  },
+  {
+   "text": "its",
+   "start": 1.184,
+   "end": 1.312
+  },
+  {
+   "text": "legs",
+   "start": 1.37,
+   "end": 1.8
+  }
+ ],
+ "duration": 2.168163,
+ "audio_onset_s": 0.106,
+ "audio_sha256": "6908b0c92dd8a2c0c006ca708afb4cf86a216982e759069972d9b236de58cc18",
+ "available_seconds": 2,
+ "fits": false
+}

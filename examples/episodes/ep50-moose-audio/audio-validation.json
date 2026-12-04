@@ -1,0 +1,159 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 16.419,
+ "cues": [
+  {
+   "start": 0.4,
+   "end": 1.085,
+   "text": "A moose weighs"
+  },
+  {
+   "start": 1.143,
+   "end": 1.712,
+   "text": "half a ton,"
+  },
+  {
+   "start": 1.828,
+   "end": 2.478,
+   "text": "and its body"
+  },
+  {
+   "start": 2.536,
+   "end": 3.082,
+   "text": "sits above"
+  },
+  {
+   "start": 3.117,
+   "end": 3.558,
+   "text": "your hood."
+  },
+  {
+   "start": 3.818032,
+   "end": 4.404157,
+   "text": "So the bumper"
+  },
+  {
+   "start": 4.462157,
+   "end": 4.880157,
+   "text": "only hits"
+  },
+  {
+   "start": 4.926157,
+   "end": 5.542157,
+   "text": "its legs."
+  },
+  {
+   "start": 5.787314,
+   "end": 6.833189,
+   "text": "They fold, and"
+  },
+  {
+   "start": 6.891189,
+   "end": 7.495189,
+   "text": "the body comes"
+  },
+  {
+   "start": 7.542189,
+   "end": 7.855189,
+   "text": "over, at"
+  },
+  {
+   "start": 7.890189,
+   "end": 8.540189,
+   "text": "the windshield."
+  },
+  {
+   "start": 8.791784,
+   "end": 9.460222,
+   "text": "The pillars and"
+  },
+  {
+   "start": 9.506222,
+   "end": 10.029222,
+   "text": "roof are built"
+  },
+  {
+   "start": 10.064222,
+   "end": 11.132222,
+   "text": "for this: they"
+  },
+  {
+   "start": 11.190222,
+   "end": 12.177222,
+   "text": "hold, and the"
+  },
+  {
+   "start": 12.246222,
+   "end": 13.233222,
+   "text": "moose rolls over."
+  },
+  {
+   "start": 13.477087,
+   "end": 13.967254,
+   "text": "And me?"
+  },
+  {
+   "start": 14.617254,
+   "end": 15.581254,
+   "text": "Cracked windshield."
+  },
+  {
+   "start": 15.627254,
+   "end": 16.243254,
+   "text": "I'm fine."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 3.758032,
+   "narration_en": "A moose weighs half a ton, and its body sits above your hood.",
+   "source_audio_sha256": "e2dc00f8d87f92af3ae0b678f0815bac9ecae09289f5b72faa18d4bcd0fee7f8"
+  },
+  {
+   "start": 3.758032,
+   "end": 5.742189,
+   "narration_en": "So the bumper only hits its legs.",
+   "source_audio_sha256": "6908b0c92dd8a2c0c006ca708afb4cf86a216982e759069972d9b236de58cc18"
+  },
+  {
+   "start": 5.742189,
+   "end": 8.740222,
+   "narration_en": "They fold, and the body comes over, at the windshield.",
+   "source_audio_sha256": "06a4b7734eae247011dce79a737b0f860538c5e81f8b0e101f74b9893df4dade"
+  },
+  {
+   "start": 8.740222,
+   "end": 13.433254,
+   "narration_en": "The pillars and roof are built for this: they hold, and the moose rolls over.",
+   "source_audio_sha256": "1a2b9722b518388897ae5da50dee1d03bc647ec5cfc054190057077f9d0e97ff"
+  },
+  {
+   "start": 13.433254,
+   "end": 16.419,
+   "narration_en": "And me? Cracked windshield. I'm fine.",
+   "source_audio_sha256": "a672f41ac1c4b36a5b6e50d37df3958c72182ab14ac31b618360773825370545"
+  }
+ ],
+ "silence_gaps": [
+  0.337583,
+  0.527708,
+  0.685021,
+  0.346208
+ ],
+ "loudness": {
+  "integrated_lufs": -16.5,
+  "loudness_range_lu": 4.3,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.0,
+   -18.0,
+   -16.3
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "4e9ad1ed11ba837f566a9d0805d6dd10ea981634f77bb1c612ea6853bcf2561d",
+ "lead_in_s": 0.4
+}

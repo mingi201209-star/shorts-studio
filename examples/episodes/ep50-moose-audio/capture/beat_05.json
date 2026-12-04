@@ -1,0 +1,42 @@
+{
+ "text": "And me? Cracked windshield. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.043833,
+   "end": 0.163
+  },
+  {
+   "text": "me",
+   "start": 0.221,
+   "end": 0.534
+  },
+  {
+   "text": "Cracked",
+   "start": 1.184,
+   "end": 1.533
+  },
+  {
+   "text": "windshield",
+   "start": 1.591,
+   "end": 2.148
+  },
+  {
+   "text": "I'm",
+   "start": 2.194,
+   "end": 2.299
+  },
+  {
+   "text": "fine",
+   "start": 2.357,
+   "end": 2.81
+  }
+ ],
+ "duration": 2.925714,
+ "audio_onset_s": 0.074,
+ "audio_sha256": "a672f41ac1c4b36a5b6e50d37df3958c72182ab14ac31b618360773825370545",
+ "available_seconds": 3,
+ "fits": false
+}
