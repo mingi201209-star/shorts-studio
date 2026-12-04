@@ -1,6 +1,6 @@
 {"variants": [{"id": "b", "beats": [
- {"narration_en": "Hit a tree with just one corner, and your car's crash rails miss it completely.", "start": 0, "end": 5},
- {"narration_en": "Nothing stops the wheel, so it gets shoved back, right toward your feet.", "start": 5, "end": 9},
- {"narration_en": "That's why crash tests now hit just that corner, at forty miles an hour.", "start": 9, "end": 13},
- {"narration_en": "Newer cars push the wheel outward, so the car glances off the tree instead.", "start": 13, "end": 17},
- {"narration_en": "When this test began in 2012, most cars scored poorly. Today, most pass.", "start": 17, "end": 21}]}]}
+ {"narration_en": "Crash testers hit just one corner of a car, on purpose.", "start": 0, "end": 4},
+ {"narration_en": "Trees and poles hit cars like this, and the crash rails miss them completely.", "start": 4, "end": 9},
+ {"narration_en": "Nothing stops the wheel, so it gets shoved back, right toward your feet.", "start": 9, "end": 13},
+ {"narration_en": "Older tests hit most of the front, so cars aced them, then crumpled in real crashes like this.", "start": 13, "end": 18},
+ {"narration_en": "So now, cars push the wheel outward, and the car glances off the tree.", "start": 18, "end": 22}]}]}
