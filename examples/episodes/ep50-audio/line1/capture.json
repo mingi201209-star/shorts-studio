@@ -1,0 +1,57 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "What happens when a car hits sand barrels?",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "What",
+          "start": 0.051687,
+          "end": 0.209
+        },
+        {
+          "text": "happens",
+          "start": 0.267,
+          "end": 0.58
+        },
+        {
+          "text": "when",
+          "start": 0.615,
+          "end": 0.743
+        },
+        {
+          "text": "a",
+          "start": 0.789,
+          "end": 0.813
+        },
+        {
+          "text": "car",
+          "start": 0.859,
+          "end": 1.068
+        },
+        {
+          "text": "hits",
+          "start": 1.126,
+          "end": 1.324
+        },
+        {
+          "text": "sand",
+          "start": 1.358,
+          "end": 1.614
+        },
+        {
+          "text": "barrels",
+          "start": 1.66,
+          "end": 2.02
+        }
+      ],
+      "duration": 2.115918,
+      "audio_onset_s": 0.082,
+      "audio_sha256": "d2f1c652c794523e036d56f82eabcd894dcff978fe65d82d3711dccb9c6795e9",
+      "available_seconds": 5,
+      "fits": true
+    }
+  ]
+}
