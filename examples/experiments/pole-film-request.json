@@ -1,1 +1,1 @@
-{"shard":6,"res_scale":1.0,"samples":48,"rev":3,"note":"EP.47 opening v3: A1 at 24 mm so the whole car is in frame from frame 0"}
+{"shard":6,"res_scale":1.0,"samples":48,"film":true,"opening_run":"47255377476","frames_run":"47226145496","note":"EP.47 film: the widened opening (run 47255377476) with the film frames already rendered in run 47226145496"}
