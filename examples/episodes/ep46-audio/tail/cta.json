@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.47",
   "film": "What happens when a car hits a pole sideways?",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   131
+  ],
+  "ci_run": 47205501181
  },
  "words": [
   {
