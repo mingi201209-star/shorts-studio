@@ -50,3 +50,10 @@ def test_sound_has_the_sting_once_on_the_reveal(tmp_path):
     sting = [e for e in ev if e["sound"] == "signature reveal sting"]
     assert len(sting) == 1 and sting[0]["segment"] == tl.REVEAL
     assert -16.5 <= levels["mix_lufs"] <= -13.5 and levels["speech_over_effects_db_min"] >= 8.0
+
+
+def test_reveal_starts_with_truck_fully_crushed():
+    from benchmarks.security_bollard import bollard_film_timeline as tl2
+    from benchmarks.security_bollard import truck_motion as tm
+    sim0 = next(s[4]["sim0"] for s in tl2.SHOTS if s[0] == tl2.REVEAL)
+    assert tm.truck_travel(sim0) >= 0.9 * tm.TRUCK_CRUSH_M
