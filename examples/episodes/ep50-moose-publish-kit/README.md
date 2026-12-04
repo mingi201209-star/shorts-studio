@@ -2,7 +2,7 @@
 
 Series: "Built to Get Hit" (car crashes). Replaces the sand-barrel EP.50 (a repeat; see ../ep50-publish-kit/SUPERSEDED.md).
 Opens on the crash itself: a red car's bumper already at the moose's legs, in slow motion. The first 0.4 s is the crash's own
-sound; Bumper's voice comes in after it. Ends with the next film's teaser and a "Next:" line (filled in once EP.51's opening exists).
+sound; Bumper's voice comes in after it. Ends with the next film's teaser: EP.51's opening, a silver car's corner buried in a tree trunk, and "Next: hit a tree with one corner."
 
 ## Title (recommended)
 **A Moose Weighs Half a Ton. Here's What Hits Your Car 🫎💥**
@@ -21,8 +21,7 @@ Simplified animation for explanation; the car is generic, without markings. Moos
 #Shorts #CarCrash #Moose #CrashTest #Physics #HowItWorks #Engineering #RoadSafety
 
 ## Pinned comment
-Ever seen a moose on the road? 🫎👇 Subscribe so you don't miss the next one 🔔
-(add "Next: <EP.51's first line>" once it is made)
+Ever seen a moose on the road? 🫎👇 Next: hit a tree with one corner 🌳💥 Subscribe so you don't miss it 🔔
 
 ## Upload
 - Upload ep05-review/EP50-car-hits-a-moose.mp4 when it is delivered.

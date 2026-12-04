@@ -1,0 +1,55 @@
+{
+ "text": "Next: hit a tree with one corner.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "audio_onset_s": 0.021,
+ "source_mp3_sha256": "aabdf8aece9377743f235dfcd2fe5e3a48c5dde01d60d1d4a7e545c53b20de27",
+ "wav_sha256": "000e27f8596526d1d7422461ca68cd23f4d1027998a5764d7442b99726539ccb",
+ "note": "the teaser says 'Next:' and the start of EP.51's first line (a fact), no part number; Bumper's voice (ElevenLabs), 48 kHz mono",
+ "next_episode": {
+  "episode": "EP.51",
+  "film": "Hit a tree with one corner, and your car's crash rails miss it.",
+  "frames": [
+   0,
+   95
+  ],
+  "ci_run": 47424150940
+ },
+ "words": [
+  {
+   "text": "Next",
+   "start": 0.020542,
+   "end": 0.418
+  },
+  {
+   "text": "hit",
+   "start": 0.94,
+   "end": 1.103
+  },
+  {
+   "text": "a",
+   "start": 1.149,
+   "end": 1.173
+  },
+  {
+   "text": "tree",
+   "start": 1.231,
+   "end": 1.498
+  },
+  {
+   "text": "with",
+   "start": 1.544,
+   "end": 1.695
+  },
+  {
+   "text": "one",
+   "start": 1.753,
+   "end": 1.916
+  },
+  {
+   "text": "corner",
+   "start": 1.974,
+   "end": 2.345
+  }
+ ]
+}
