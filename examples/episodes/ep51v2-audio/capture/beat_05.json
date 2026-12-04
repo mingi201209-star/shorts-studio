@@ -1,0 +1,81 @@
+{
+  "text": "So now, cars push the wheel outward, and the car glances off the tree.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.314291
+    },
+    {
+      "text": "now",
+      "start": 0.326208,
+      "end": 0.611916
+    },
+    {
+      "text": "cars",
+      "start": 0.742875,
+      "end": 1.016666
+    },
+    {
+      "text": "push",
+      "start": 1.028583,
+      "end": 1.219041
+    },
+    {
+      "text": "the",
+      "start": 1.230958,
+      "end": 1.326208
+    },
+    {
+      "text": "wheel",
+      "start": 1.338083,
+      "end": 1.504749
+    },
+    {
+      "text": "outward",
+      "start": 1.516666,
+      "end": 1.861916
+    },
+    {
+      "text": "and",
+      "start": 2.123791,
+      "end": 2.207124
+    },
+    {
+      "text": "the",
+      "start": 2.219041,
+      "end": 2.302374
+    },
+    {
+      "text": "car",
+      "start": 2.314291,
+      "end": 2.599999
+    },
+    {
+      "text": "glances",
+      "start": 2.611916,
+      "end": 2.980957
+    },
+    {
+      "text": "off",
+      "start": 2.992875,
+      "end": 3.111916
+    },
+    {
+      "text": "the",
+      "start": 3.123791,
+      "end": 3.183332
+    },
+    {
+      "text": "tree",
+      "start": 3.19525,
+      "end": 3.516666
+    }
+  ],
+  "duration": 3.864,
+  "audio_sha256": "0713f38ad03908d3280dd549df1c7e29ba9dfd4fdaaae4e04d7cad8354369cfa",
+  "available_seconds": 4,
+  "fits": true
+}

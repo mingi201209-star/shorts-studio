@@ -1,0 +1,66 @@
+{
+  "text": "Crash testers hit just one corner of a car, on purpose.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Crash",
+      "start": 0.1,
+      "end": 0.44525
+    },
+    {
+      "text": "testers",
+      "start": 0.457125,
+      "end": 0.838083
+    },
+    {
+      "text": "hit",
+      "start": 0.85,
+      "end": 1.016666
+    },
+    {
+      "text": "just",
+      "start": 1.028583,
+      "end": 1.254791
+    },
+    {
+      "text": "one",
+      "start": 1.266666,
+      "end": 1.421416
+    },
+    {
+      "text": "corner",
+      "start": 1.433333,
+      "end": 1.754749
+    },
+    {
+      "text": "of",
+      "start": 1.766666,
+      "end": 1.826207
+    },
+    {
+      "text": "a",
+      "start": 1.838083,
+      "end": 1.897624
+    },
+    {
+      "text": "car",
+      "start": 1.909541,
+      "end": 2.338124
+    },
+    {
+      "text": "on",
+      "start": 2.469041,
+      "end": 2.564291
+    },
+    {
+      "text": "purpose",
+      "start": 2.576208,
+      "end": 3.088124
+    }
+  ],
+  "duration": 3.432,
+  "audio_sha256": "a7d09a356c85078cc6217c8c175b87dd03a898f942a8fe8b5fd7f1313b7bf131",
+  "available_seconds": 4,
+  "fits": true
+}

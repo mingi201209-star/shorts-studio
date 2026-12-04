@@ -1,0 +1,76 @@
+{
+  "text": "Nothing stops the wheel, so it gets shoved back, right toward your feet.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Nothing",
+      "start": 0.1,
+      "end": 0.480958
+    },
+    {
+      "text": "stops",
+      "start": 0.492875,
+      "end": 0.7905
+    },
+    {
+      "text": "the",
+      "start": 0.802375,
+      "end": 0.885708
+    },
+    {
+      "text": "wheel",
+      "start": 0.897625,
+      "end": 1.183333
+    },
+    {
+      "text": "so",
+      "start": 1.50475,
+      "end": 1.611875
+    },
+    {
+      "text": "it",
+      "start": 1.623791,
+      "end": 1.707124
+    },
+    {
+      "text": "gets",
+      "start": 1.719041,
+      "end": 1.885707
+    },
+    {
+      "text": "shoved",
+      "start": 1.897625,
+      "end": 2.111916
+    },
+    {
+      "text": "back",
+      "start": 2.123791,
+      "end": 2.457124
+    },
+    {
+      "text": "right",
+      "start": 2.802375,
+      "end": 2.94525
+    },
+    {
+      "text": "toward",
+      "start": 2.957125,
+      "end": 3.207125
+    },
+    {
+      "text": "your",
+      "start": 3.219041,
+      "end": 3.290457
+    },
+    {
+      "text": "feet",
+      "start": 3.302375,
+      "end": 3.647625
+    }
+  ],
+  "duration": 4.008,
+  "audio_sha256": "b97c66fb0ab4a7d9094633f022270790f055cbb6114a46ba8d8e450b0cc0d171",
+  "available_seconds": 4,
+  "fits": false
+}

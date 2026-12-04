@@ -25,7 +25,7 @@ from benchmarks.lf02_moon import common as c  # noqa: E402
 from benchmarks.reentry_shield import film_dress as fd  # noqa: E402
 from benchmarks.rollover.render_rollover_film import SEAT_X  # noqa: E402
 from benchmarks.security_bollard import film_parts as fp  # noqa: E402
-from benchmarks.small_overlap import overlap_film_timeline as tl  # noqa: E402
+from benchmarks.small_overlap import overlap_v2_timeline as tl  # noqa: E402
 from benchmarks.small_overlap import overlap_motion as m  # noqa: E402
 from benchmarks.small_overlap import render_overlap_3d as ro  # noqa: E402
 
@@ -34,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 
 def sources_sha() -> str:
     h = hashlib.sha256()
-    for f in ("render_overlap_film.py", "render_overlap_3d.py", "overlap_motion.py", "overlap_timeline.py", "overlap_film_timeline.py"):
+    for f in ("render_overlap_film.py", "render_overlap_3d.py", "overlap_motion.py", "overlap_timeline.py", "overlap_v2_timeline.py"):
         h.update(f.encode() + (HERE / f).read_bytes())
     for f in ("rollover/render_rollover_3d.py", "rollover/render_rollover_film.py", "rollover/rural.py", "reentry_shield/film_dress.py",
               "side_pole/render_pole_film.py", "security_bollard/film_parts.py", "identity/dummy.py"):
@@ -86,10 +86,12 @@ def barrier():
     bpy.ops.object.shade_smooth()
     P.append(edge)
     P.append(_box("Barrier top cap", (X - 2.2, Y - R, H), (X + R, Y + 1.4, H + 0.04), stripe))
-    P.append(_box("Test pad", (X - 9.0, Y - 30.0, -0.02), (X + 9.0, Y + 12.0, 0.012), pad))
-    for o in P:
+    W = [_box("Wide barrier block", (X - 2.2, Y - R, 0.0), (X + 2.4, Y + 1.4, H), steel),        # the older test: across the whole front
+         _box("Wide barrier top cap", (X - 2.2, Y - R, H), (X + 2.4, Y + 1.4, H + 0.04), stripe)]
+    pad = [_box("Test pad", (X - 9.0, Y - 30.0, -0.02), (X + 9.0, Y + 12.0, 0.012), pad)]
+    for o in P + W + pad:
         o.hide_render = True
-    return P
+    return {"corner": P, "wide": W, "pad": pad}
 
 
 def build(source: Path, samples: int):
@@ -133,26 +135,35 @@ def build(source: Path, samples: int):
 
 def place(ctx, st) -> dict:
     t = st["t"]
-    info = ro.place(ctx, {**st, "t": max(0.0, t), "seat": False})
+    seat = bool(st.get("seat"))
+    ghost_seat = seat and float(st.get("ghost", 0.0)) > 0.5         # seen through the see-through body: no cutaway
+    info = ro.place(ctx, {**st, "t": max(0.0, t), "seat": ghost_seat})
     root = ctx["root"]
     if t < 0.0:                                                     # still driving at the barrier: back along its line
         root.matrix_world = Matrix.Translation((0.0, t * m.V0, 0.0)) @ root.matrix_world
         info["car_xy"] = (info["car_xy"][0], round(info["car_xy"][1] + t * m.V0, 4))
         info["t"] = round(t, 6)
-    on_b = bool(st.get("barrier"))
-    for o in ctx["barrier"]:
-        o.hide_render = not on_b
+    mode = st.get("barrier")
+    mode = "corner" if mode is True else mode
+    on_b = bool(mode)
+    for k, objs in ctx["barrier"].items():
+        for o in objs:
+            o.hide_render = not (on_b and (k == "pad" or k == mode))
     for o in ctx["tree"]:
         o.hide_render = on_b
-    seat = bool(st.get("seat"))
+    if ghost_seat:
+        seat = False                                                  # (ro.place drew the cabin and the dummy)
     for o in ctx["cabin"]:
-        o.hide_render = not seat
+        o.hide_render = not (seat or ghost_seat)
     for o in ctx["driver_glass"]:
         o.hide_render = seat
     for md in ctx["opening"]:
         md.show_render = seat
     drv = ctx["driver"]
-    c.show(drv["parts"] + ctx["belt"], seat)
+    if not ghost_seat:
+        c.show(drv["parts"] + ctx["belt"], seat)
+    else:
+        info.update({"driver": "seated", "see_through": True})
     bag = ctx["airbag"]
     bag.hide_render = not (seat and st.get("airbag"))
     fl = ctx["fill"]
@@ -185,7 +196,7 @@ def place(ctx, st) -> dict:
         lo, hi = (-ctx["hw"], -geom["tail"], 0.0), (ctx["hw"], geom["nose"], geom["roof"])
         info["car_box"] = hook_gate.project_box(ctx["sc"], ctx["cam"], root.matrix_world, lo, hi)
     info["subject_box"] = info["car_box"]
-    info.update({"barrier": on_b, "tree": not on_b, "u": round(st["u"], 5),
+    info.update({"barrier": mode or False, "tree": not on_b, "u": round(st["u"], 5),
                  "heading_deg": round(math.degrees(math.atan2(-mw[0][1], mw[1][1])), 2)})
     return info
 

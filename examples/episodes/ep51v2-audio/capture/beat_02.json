@@ -1,0 +1,81 @@
+{
+  "text": "Trees and poles hit cars like this, and the crash rails miss them completely.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Trees",
+      "start": 0.1,
+      "end": 0.480958
+    },
+    {
+      "text": "and",
+      "start": 0.492875,
+      "end": 0.588125
+    },
+    {
+      "text": "poles",
+      "start": 0.6,
+      "end": 0.921416
+    },
+    {
+      "text": "hit",
+      "start": 0.933333,
+      "end": 1.076208
+    },
+    {
+      "text": "cars",
+      "start": 1.088083,
+      "end": 1.385708
+    },
+    {
+      "text": "like",
+      "start": 1.397625,
+      "end": 1.528583
+    },
+    {
+      "text": "this",
+      "start": 1.540458,
+      "end": 1.897583
+    },
+    {
+      "text": "and",
+      "start": 2.111916,
+      "end": 2.207166
+    },
+    {
+      "text": "the",
+      "start": 2.219041,
+      "end": 2.290457
+    },
+    {
+      "text": "crash",
+      "start": 2.302375,
+      "end": 2.671416
+    },
+    {
+      "text": "rails",
+      "start": 2.683333,
+      "end": 3.016666
+    },
+    {
+      "text": "miss",
+      "start": 3.028583,
+      "end": 3.254791
+    },
+    {
+      "text": "them",
+      "start": 3.266666,
+      "end": 3.409541
+    },
+    {
+      "text": "completely",
+      "start": 3.421416,
+      "end": 4.004749
+    }
+  ],
+  "duration": 4.368,
+  "audio_sha256": "1c73614c671df0438b0ef625444c7c41a1f847da259901fc11daede008df2085",
+  "available_seconds": 5,
+  "fits": true
+}

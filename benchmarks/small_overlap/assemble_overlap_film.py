@@ -1,10 +1,10 @@
-"""EP.51: composes the car-clips-a-tree (small overlap) film (the frozen opening's frames 0-175 from render_overlap_3d.py, every later
-frame from render_overlap_film.py), builds the sound mix (frozen narration in Bumper's voice, after the opening's 0.4 s of crash sound,
-+ effects, overlap_sfx, with the channel's signature reveal sting on the new car glancing off the tree), burns in the narration captions
-in the channel's caption look and runs every gate that can be decided from the clip.
+"""EP.51 v2: composes the corner-crash-test film (every frame from render_overlap_film.py on overlap_v2_timeline), builds the sound mix
+(frozen narration in Andrew's narrator voice, after the first frame's 0.4 s of crash sound, + effects, overlap_sfx.render_v2, with the
+channel's signature reveal sting on the new car glancing off the tree), burns in the narration captions in the channel's caption look
+and runs every gate that can be decided from the clip.
 
 Gates: physics, pace, opening hook, line alignment, telemetry, visible action, reveal sting, no scene text, smoothness, black
-opening, captions, audio. No loop gate: the end belongs to the next part's teaser. No text on the picture other than the captions.
+opening, captions, audio. No teaser and no mascot lines (the explainer format). No text on the picture other than the captions.
 Never uploads."""
 from __future__ import annotations
 
@@ -20,20 +20,19 @@ from benchmarks import hook_gate
 from benchmarks.crumple_zone import crumple_gates as gates
 from benchmarks.crumple_zone.assemble_crumple_preview import gray_diffs
 from benchmarks.identity import captions
-from benchmarks.small_overlap import overlap_film_timeline as tl
 from benchmarks.small_overlap import overlap_motion as m
 from benchmarks.small_overlap import overlap_sfx as sfx
-from benchmarks.small_overlap import overlap_timeline as op
+from benchmarks.small_overlap import overlap_v2_timeline as tl
 from benchmarks.road_safety.episode2_film import probe, run
 from benchmarks.space_shield.assemble_shield_film import audio_mix, probe_video
 from benchmarks.speed_bump.assemble_speed_bump import verify_captions_over_picture
 from shorts_studio.final_video_qa import verify_no_black_opening
 
 ROOT = Path(__file__).resolve().parents[2]
-AUDIO_DIR = op.AUDIO_DIR
+AUDIO_DIR = tl.AUDIO_DIR
 W, H = 1080, 1920
 CAPTION_BAND = (1400, 1919)
-RECORDS = {"overlap-frames-*.json": "opening", "overlap-film-frames-*.json": "film"}
+RECORDS = {"overlap-film-frames-*.json": "film"}
 
 
 def no_scene_text() -> dict:
@@ -60,8 +59,6 @@ def compose(panels: Path, out: Path, n: int) -> tuple[list[dict], dict]:
                 raise SystemExit(f"mixed {kind} renderer versions across shards")
             for fr in rec["frames"]:
                 f = fr["frame"]
-                if (kind == "opening") != (f < tl.OPENING_FRAMES):
-                    raise SystemExit(f"frame {f} came from the {kind} renderer")
                 path = js.parent / f"frame_{f:05d}.png"
                 if hashlib.sha256(path.read_bytes()).hexdigest() != fr["parts"][0]["sha256"]:
                     raise SystemExit(f"hash mismatch {path}")
@@ -81,12 +78,11 @@ def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
     for fr in frames:
         f, p = fr["frame"], fr["parts"][0]
         st = tl.frame_state(f, segs)
-        film = f >= tl.OPENING_FRAMES                                        # (the film draws the approach before first touch)
-        t_want = None if st["t"] is None else round(st["t"] if film else max(0.0, st["t"]), 6)
+        t_want = round(st["t"], 6)                                          # (the film draws the approach before first touch)
         posed = t_want is None and st.get("pose") is not None                # a pose: the renderer holds the car at its pose's own time
         bad = fr["segment"] != st["segment"] or (not posed and ((p["t"] is None) != (t_want is None) or
                                                                  (t_want is not None and abs(p["t"] - t_want) > 1e-5)))
-        if f >= tl.OPENING_FRAMES:
+        if True:
             bad = bad or abs(p.get("u", -1) - round(st["u"], 5)) > 1e-5 or p.get("hit") != st.get("hit") or p.get("pose") != st.get("pose")
         if bad:
             problems.append(f"frame {f}: drawn as {fr['segment']} at t={p['t']}, the timeline gives {st['segment']} at t={st['t']}")
@@ -113,32 +109,36 @@ def overlap_physics() -> dict:
 
 
 def visible_action(frames: list[dict]) -> dict:
-    """Line 3: the (new, blue) car driving at the test barrier, only its corner in line, then the corner meeting the barrier's rounded
-    edge; line 4: see-through, the trunk turning the wheel outward; the reveal: the car sliding off the trunk and rolling on past it; line
-    5: Bumper in his seat behind his airbag, then his thumb up."""
+    """Line 1: the blue car's corner in the test barrier's rounded edge; line 2: the silver car's corner in the tree, the rails shown
+    (see-through) passing inside the trunk; line 3: see-through, the wheel shoved back toward the dummy's feet; line 4: a car running at
+    the older test's full-width barrier, then the silver car stopped on the tree, crushed; line 5: see-through, the wheel turned
+    outward; the reveal: the car glancing off the tree and rolling on past it."""
     by = {}
     for fr in frames:
         by.setdefault(fr["segment"], []).append(fr["parts"][0])
-    s = m.summary("new")
+    old, new = m.summary("old"), m.summary("new")
     problems = []
-    c1 = by.get("C1-test", [])
-    if not c1 or any(not p["barrier"] or p["kind"] != "new" or p["t"] >= 0 for p in c1):
-        problems.append("C1 does not show the car driving at the test barrier")
-    c2 = by.get("C2-corner", [])
-    if not c2 or not c2[-1]["barrier"] or c2[-1]["crush_m"] <= 0.0:
-        problems.append("C2 does not show the corner meeting the barrier")
-    d1 = by.get("D1-outward", [])
-    if not d1 or not all(p["rails"] for p in d1) or d1[-1]["wheel_out_deg"] < 10 or d1[-1]["wheel_back_m"] > 0.5 * m.summary("old")["wheel_back_m"]:
-        problems.append("D1 does not show the wheel turned outward, see-through")
+    a1 = by.get("A1-test", [])
+    if not a1 or any(p["barrier"] != "corner" or p["crush_m"] <= 0.0 for p in a1):
+        problems.append("A1 does not show the corner in the test barrier")
+    a2 = by.get("A2-tree", [])
+    if not a2 or any(not p["tree"] or p["kind"] != "old" for p in a2) or not a2[-1]["rails"]:
+        problems.append("A2 does not show the corner in the tree with the rails shown")
+    a3 = by.get("A3-wheel", [])
+    if not a3 or not a3[-1]["rails"] or a3[-1]["wheel_back_m"] < 0.2 or a3[-1].get("driver") != "seated":
+        problems.append("A3 does not show the wheel shoved back toward the driver's feet")
+    b1 = by.get("B1-old-test", [])
+    if not b1 or any(p["barrier"] != "wide" or p["t"] >= 0 for p in b1):
+        problems.append("B1 does not show a car running at the full-width barrier")
+    b2 = by.get("B2-crumpled", [])
+    if not b2 or any(p["mph"] > 0.1 or p["crush_m"] < 0.8 * old["crush_m"] or not p["tree"] for p in b2):
+        problems.append("B2 does not show the silver car stopped on the tree, crushed")
+    c1 = by.get("C1-outward", [])
+    if not c1 or not all(p["rails"] for p in c1) or c1[-1]["wheel_out_deg"] < 10 or c1[-1]["wheel_back_m"] > 0.5 * old["wheel_back_m"]:
+        problems.append("C1 does not show the wheel turned outward, see-through")
     rv = by.get(tl.REVEAL, [])
-    if not rv or rv[0]["t"] > s["contact_ended"] or rv[-1]["car_xy"][1] < m.YT + 2.0 or not all(p["tree"] for p in rv):
+    if not rv or rv[0]["t"] > new["contact_ended"] or rv[-1]["car_xy"][1] < m.YT + 2.0 or not all(p["tree"] for p in rv):
         problems.append("the reveal does not show the car glancing off the tree and rolling on past it")
-    e1 = by.get("E1-me", [])
-    if not e1 or any(p.get("driver") != "seated" or p.get("airbag") != "out" for p in e1):
-        problems.append("Bumper is not seen in his seat behind his airbag")
-    end = by.get("E2-fine", [])
-    if not end or end[-1].get("thumbs_up", 0) < 1.0:
-        problems.append("Bumper is not seen fine at the end (thumb up)")
     return {"status": "FAIL" if problems else "PASS", "problems": problems}
 
 
@@ -182,7 +182,7 @@ def main():
     report = {
         "overlap_physics": overlap_physics(),
         "pace": tl.pace(segs),
-        "opening_hook": hook_gate.opening_hook(frames, op.segments(opening_only=True), op.line_starts()[1], tl.FPS),
+        "opening_hook": hook_gate.opening_hook(frames, segs, tl.line_starts()[1], tl.FPS),
         "scene_alignment": tl.scene_alignment(segs),
         "telemetry_matches_timeline": telemetry_matches_timeline(frames, segs),
         "visible_action": visible_action(frames),
@@ -195,7 +195,7 @@ def main():
     }
     report["preview_status"] = "PASS" if not problems and all(v["status"] in ("PASS", "AUTO_PASS_HUMAN_REVIEW_PENDING") for v in report.values() if isinstance(v, dict) and "status" in v) else "FAIL"
     report.update(problems=problems, renderer_source_sha256=shas, frames=n, seconds=round(seconds, 3), narration_sha256=narration_sha,
-                  loop="none: the end belongs to the next part's teaser (playbook section 10)",
+                  loop="none", format="explainer: the odd thing, why, what the old way missed; no mascot, no teaser",
                   segments=[{k: s[k] for k in ("label", "t0", "t1")} for s in segs],
                   note="preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED")
     (a.out / "overlap-film-report.json").write_text(json.dumps(report, indent=1, default=str))

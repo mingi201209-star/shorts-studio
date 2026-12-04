@@ -1,0 +1,101 @@
+{
+  "text": "Older tests hit most of the front, so cars aced them, then crumpled in real crashes like this.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Older",
+      "start": 0.1,
+      "end": 0.44525
+    },
+    {
+      "text": "tests",
+      "start": 0.457125,
+      "end": 0.75475
+    },
+    {
+      "text": "hit",
+      "start": 0.766666,
+      "end": 0.945249
+    },
+    {
+      "text": "most",
+      "start": 0.957125,
+      "end": 1.219041
+    },
+    {
+      "text": "of",
+      "start": 1.230958,
+      "end": 1.290499
+    },
+    {
+      "text": "the",
+      "start": 1.302375,
+      "end": 1.361916
+    },
+    {
+      "text": "front",
+      "start": 1.373791,
+      "end": 1.730916
+    },
+    {
+      "text": "so",
+      "start": 2.076208,
+      "end": 2.207166
+    },
+    {
+      "text": "cars",
+      "start": 2.219041,
+      "end": 2.528582
+    },
+    {
+      "text": "aced",
+      "start": 2.540458,
+      "end": 2.766666
+    },
+    {
+      "text": "them",
+      "start": 2.778583,
+      "end": 2.980958
+    },
+    {
+      "text": "then",
+      "start": 3.278583,
+      "end": 3.421458
+    },
+    {
+      "text": "crumpled",
+      "start": 3.433333,
+      "end": 3.814291
+    },
+    {
+      "text": "in",
+      "start": 3.826208,
+      "end": 3.933333
+    },
+    {
+      "text": "real",
+      "start": 3.94525,
+      "end": 4.19525
+    },
+    {
+      "text": "crashes",
+      "start": 4.207125,
+      "end": 4.635708
+    },
+    {
+      "text": "like",
+      "start": 4.647625,
+      "end": 4.778583
+    },
+    {
+      "text": "this",
+      "start": 4.790458,
+      "end": 5.135708
+    }
+  ],
+  "duration": 5.496,
+  "audio_sha256": "66cd22529340059a60483405913b834f1ae7027f5904e82a2e0edc677faba6d9",
+  "available_seconds": 5,
+  "fits": false
+}

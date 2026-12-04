@@ -1,7 +1,6 @@
 name: EP51 small-overlap film PREVIEW (rendered on free runners at 1080x1920)
-# EP.51: renders the car-clips-a-tree (small overlap) film's frames (photoreal; no text overlays). The opening (frames 0-175) is rendered first as
-# EP.50's teaser and is never re-rendered: with "film": true (once the rest of the film exists) the request renders every later frame and
-# the final job assembles the opening run's frames with these and runs every gate.
+# EP.51 v2: renders every frame of the corner-crash-test explainer (photoreal; no text overlays) and, with "film": true, assembles them
+# and runs every gate.
 # Starts only when the request file changes. Never uploads anything.
 on:
   push:
@@ -36,14 +35,10 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, sys
           sys.path.insert(0, ".")
-          from benchmarks.small_overlap import overlap_timeline as tl
+          from benchmarks.small_overlap import overlap_v2_timeline as v2
           req = json.load(open("examples/experiments/overlap-film-request.json"))
           size = int(req.get("shard", 12))
-          if req.get("stills") or req.get("film"):
-              from benchmarks.small_overlap import overlap_film_timeline as ftl
-              n, first, script = ftl.frame_count(), ftl.OPENING_FRAMES, "render_overlap_film.py"
-          else:
-              n, first, script = tl.frame_count(), 0, "render_overlap_3d.py"
+          n, first, script = v2.frame_count(), 0, "render_overlap_film.py"      # v2: one renderer draws every frame
           include = [{"start": s, "end": min(s + size - 1, n - 1), "script": script} for s in range(first, n, size)]
           if req.get("stills"):                                   # quality samples: one frame a job, no assembly
               include = [{"start": f, "end": f, "script": script} for f in req["stills"]]
@@ -133,15 +128,14 @@ jobs:
           command -v ffmpeg
           ffmpeg -hide_banner -filters | grep -E " ass " || { echo "this ffmpeg has no libass filter"; exit 1; }
       - run: python -m pip install Pillow==13.0.0 pydantic==2.14.1 opencv-python-headless==5.0.0.93 numpy
-      - name: Retrieve frame shards (the opening's run, then this film's)
+      - name: Retrieve frame shards
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/native/opening" "$RUNNER_TEMP/native/film"
-          gh run download "${{ needs.plan.outputs.opening_run }}" --repo "$GITHUB_REPOSITORY" --pattern 'overlap-film-panels-*' --dir "$RUNNER_TEMP/native/opening"
+          mkdir -p "$RUNNER_TEMP/native/film"
           gh run download "${{ needs.plan.outputs.frames_run || github.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'overlap-film-panels-*' --dir "$RUNNER_TEMP/native/film"
-          echo "opening shards: $(ls "$RUNNER_TEMP/native/opening" | wc -l), film shards: $(ls "$RUNNER_TEMP/native/film" | wc -l)"
+          echo "film shards: $(ls "$RUNNER_TEMP/native/film" | wc -l)"
           test "$(ls "$RUNNER_TEMP/native/film" | wc -l)" = "${{ needs.plan.outputs.shards }}"
       - name: Compose, mux and run every gate
         id: gates

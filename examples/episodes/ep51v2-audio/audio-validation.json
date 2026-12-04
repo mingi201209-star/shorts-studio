@@ -1,0 +1,188 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 21.293,
+ "cues": [
+  {
+   "start": 0.46,
+   "end": 1.376666,
+   "text": "Crash testers hit"
+  },
+  {
+   "start": 1.388583,
+   "end": 2.114749,
+   "text": "just one corner"
+  },
+  {
+   "start": 2.126666,
+   "end": 2.698124,
+   "text": "of a car,"
+  },
+  {
+   "start": 2.829041,
+   "end": 3.448124,
+   "text": "on purpose."
+  },
+  {
+   "start": 3.70815,
+   "end": 4.529566,
+   "text": "Trees and poles"
+  },
+  {
+   "start": 4.541483,
+   "end": 5.136733,
+   "text": "hit cars like"
+  },
+  {
+   "start": 5.148608,
+   "end": 5.898607,
+   "text": "this, and the"
+  },
+  {
+   "start": 5.910525,
+   "end": 6.862941,
+   "text": "crash rails miss"
+  },
+  {
+   "start": 6.874816,
+   "end": 7.612899,
+   "text": "them completely."
+  },
+  {
+   "start": 7.872924,
+   "end": 8.658632,
+   "text": "Nothing stops the"
+  },
+  {
+   "start": 8.670549,
+   "end": 9.480048,
+   "text": "wheel, so it"
+  },
+  {
+   "start": 9.491965,
+   "end": 10.230048,
+   "text": "gets shoved back,"
+  },
+  {
+   "start": 10.575299,
+   "end": 10.980049,
+   "text": "right toward"
+  },
+  {
+   "start": 10.991965,
+   "end": 11.420549,
+   "text": "your feet."
+  },
+  {
+   "start": 11.680575,
+   "end": 12.525824,
+   "text": "Older tests hit"
+  },
+  {
+   "start": 12.5377,
+   "end": 12.942491,
+   "text": "most of the"
+  },
+  {
+   "start": 12.954366,
+   "end": 14.109157,
+   "text": "front, so cars"
+  },
+  {
+   "start": 14.121033,
+   "end": 15.002033,
+   "text": "aced them, then"
+  },
+  {
+   "start": 15.013908,
+   "end": 15.775825,
+   "text": "crumpled in real"
+  },
+  {
+   "start": 15.7877,
+   "end": 16.716283,
+   "text": "crashes like this."
+  },
+  {
+   "start": 16.976308,
+   "end": 17.892974,
+   "text": "So now, cars"
+  },
+  {
+   "start": 17.904891,
+   "end": 18.381057,
+   "text": "push the wheel"
+  },
+  {
+   "start": 18.392974,
+   "end": 19.178682,
+   "text": "outward, and the"
+  },
+  {
+   "start": 19.190599,
+   "end": 19.988224,
+   "text": "car glances off"
+  },
+  {
+   "start": 20.000099,
+   "end": 20.392974,
+   "text": "the tree."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 3.64815,
+   "narration_en": "Crash testers hit just one corner of a car, on purpose.",
+   "source_audio_sha256": "a7d09a356c85078cc6217c8c175b87dd03a898f942a8fe8b5fd7f1313b7bf131"
+  },
+  {
+   "start": 3.64815,
+   "end": 7.812924,
+   "narration_en": "Trees and poles hit cars like this, and the crash rails miss them completely.",
+   "source_audio_sha256": "1c73614c671df0438b0ef625444c7c41a1f847da259901fc11daede008df2085"
+  },
+  {
+   "start": 7.812924,
+   "end": 11.620575,
+   "narration_en": "Nothing stops the wheel, so it gets shoved back, right toward your feet.",
+   "source_audio_sha256": "b97c66fb0ab4a7d9094633f022270790f055cbb6114a46ba8d8e450b0cc0d171"
+  },
+  {
+   "start": 11.620575,
+   "end": 16.916308,
+   "narration_en": "Older tests hit most of the front, so cars aced them, then crumpled in real crashes like this.",
+   "source_audio_sha256": "66cd22529340059a60483405913b834f1ae7027f5904e82a2e0edc677faba6d9"
+  },
+  {
+   "start": 16.916308,
+   "end": 20.593,
+   "narration_en": "So now, cars push the wheel outward, and the car glances off the tree.",
+   "source_audio_sha256": "0713f38ad03908d3280dd549df1c7e29ba9dfd4fdaaae4e04d7cad8354369cfa"
+  }
+ ],
+ "silence_gaps": [
+  0.384167,
+  0.358104,
+  0.320062,
+  0.369917,
+  0.317417,
+  0.372271
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.1,
+   -15.9,
+   -17.3,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "67835d7a395f183006b6277a13eac2020fb2117111e1491f6914d8b448dc8180",
+ "lead_in_s": 0.4,
+ "tail_hold_s": 0.7
+}

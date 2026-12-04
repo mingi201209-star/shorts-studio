@@ -1,0 +1,413 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "Crash testers hit just one corner of a car, on purpose.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Crash",
+          "start": 0.1,
+          "end": 0.44525
+        },
+        {
+          "text": "testers",
+          "start": 0.457125,
+          "end": 0.838083
+        },
+        {
+          "text": "hit",
+          "start": 0.85,
+          "end": 1.016666
+        },
+        {
+          "text": "just",
+          "start": 1.028583,
+          "end": 1.254791
+        },
+        {
+          "text": "one",
+          "start": 1.266666,
+          "end": 1.421416
+        },
+        {
+          "text": "corner",
+          "start": 1.433333,
+          "end": 1.754749
+        },
+        {
+          "text": "of",
+          "start": 1.766666,
+          "end": 1.826207
+        },
+        {
+          "text": "a",
+          "start": 1.838083,
+          "end": 1.897624
+        },
+        {
+          "text": "car",
+          "start": 1.909541,
+          "end": 2.338124
+        },
+        {
+          "text": "on",
+          "start": 2.469041,
+          "end": 2.564291
+        },
+        {
+          "text": "purpose",
+          "start": 2.576208,
+          "end": 3.088124
+        }
+      ],
+      "duration": 3.432,
+      "audio_sha256": "a7d09a356c85078cc6217c8c175b87dd03a898f942a8fe8b5fd7f1313b7bf131",
+      "available_seconds": 4,
+      "fits": true
+    },
+    {
+      "text": "Trees and poles hit cars like this, and the crash rails miss them completely.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Trees",
+          "start": 0.1,
+          "end": 0.480958
+        },
+        {
+          "text": "and",
+          "start": 0.492875,
+          "end": 0.588125
+        },
+        {
+          "text": "poles",
+          "start": 0.6,
+          "end": 0.921416
+        },
+        {
+          "text": "hit",
+          "start": 0.933333,
+          "end": 1.076208
+        },
+        {
+          "text": "cars",
+          "start": 1.088083,
+          "end": 1.385708
+        },
+        {
+          "text": "like",
+          "start": 1.397625,
+          "end": 1.528583
+        },
+        {
+          "text": "this",
+          "start": 1.540458,
+          "end": 1.897583
+        },
+        {
+          "text": "and",
+          "start": 2.111916,
+          "end": 2.207166
+        },
+        {
+          "text": "the",
+          "start": 2.219041,
+          "end": 2.290457
+        },
+        {
+          "text": "crash",
+          "start": 2.302375,
+          "end": 2.671416
+        },
+        {
+          "text": "rails",
+          "start": 2.683333,
+          "end": 3.016666
+        },
+        {
+          "text": "miss",
+          "start": 3.028583,
+          "end": 3.254791
+        },
+        {
+          "text": "them",
+          "start": 3.266666,
+          "end": 3.409541
+        },
+        {
+          "text": "completely",
+          "start": 3.421416,
+          "end": 4.004749
+        }
+      ],
+      "duration": 4.368,
+      "audio_sha256": "1c73614c671df0438b0ef625444c7c41a1f847da259901fc11daede008df2085",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "Nothing stops the wheel, so it gets shoved back, right toward your feet.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Nothing",
+          "start": 0.1,
+          "end": 0.480958
+        },
+        {
+          "text": "stops",
+          "start": 0.492875,
+          "end": 0.7905
+        },
+        {
+          "text": "the",
+          "start": 0.802375,
+          "end": 0.885708
+        },
+        {
+          "text": "wheel",
+          "start": 0.897625,
+          "end": 1.183333
+        },
+        {
+          "text": "so",
+          "start": 1.50475,
+          "end": 1.611875
+        },
+        {
+          "text": "it",
+          "start": 1.623791,
+          "end": 1.707124
+        },
+        {
+          "text": "gets",
+          "start": 1.719041,
+          "end": 1.885707
+        },
+        {
+          "text": "shoved",
+          "start": 1.897625,
+          "end": 2.111916
+        },
+        {
+          "text": "back",
+          "start": 2.123791,
+          "end": 2.457124
+        },
+        {
+          "text": "right",
+          "start": 2.802375,
+          "end": 2.94525
+        },
+        {
+          "text": "toward",
+          "start": 2.957125,
+          "end": 3.207125
+        },
+        {
+          "text": "your",
+          "start": 3.219041,
+          "end": 3.290457
+        },
+        {
+          "text": "feet",
+          "start": 3.302375,
+          "end": 3.647625
+        }
+      ],
+      "duration": 4.008,
+      "audio_sha256": "b97c66fb0ab4a7d9094633f022270790f055cbb6114a46ba8d8e450b0cc0d171",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "Older tests hit most of the front, so cars aced them, then crumpled in real crashes like this.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Older",
+          "start": 0.1,
+          "end": 0.44525
+        },
+        {
+          "text": "tests",
+          "start": 0.457125,
+          "end": 0.75475
+        },
+        {
+          "text": "hit",
+          "start": 0.766666,
+          "end": 0.945249
+        },
+        {
+          "text": "most",
+          "start": 0.957125,
+          "end": 1.219041
+        },
+        {
+          "text": "of",
+          "start": 1.230958,
+          "end": 1.290499
+        },
+        {
+          "text": "the",
+          "start": 1.302375,
+          "end": 1.361916
+        },
+        {
+          "text": "front",
+          "start": 1.373791,
+          "end": 1.730916
+        },
+        {
+          "text": "so",
+          "start": 2.076208,
+          "end": 2.207166
+        },
+        {
+          "text": "cars",
+          "start": 2.219041,
+          "end": 2.528582
+        },
+        {
+          "text": "aced",
+          "start": 2.540458,
+          "end": 2.766666
+        },
+        {
+          "text": "them",
+          "start": 2.778583,
+          "end": 2.980958
+        },
+        {
+          "text": "then",
+          "start": 3.278583,
+          "end": 3.421458
+        },
+        {
+          "text": "crumpled",
+          "start": 3.433333,
+          "end": 3.814291
+        },
+        {
+          "text": "in",
+          "start": 3.826208,
+          "end": 3.933333
+        },
+        {
+          "text": "real",
+          "start": 3.94525,
+          "end": 4.19525
+        },
+        {
+          "text": "crashes",
+          "start": 4.207125,
+          "end": 4.635708
+        },
+        {
+          "text": "like",
+          "start": 4.647625,
+          "end": 4.778583
+        },
+        {
+          "text": "this",
+          "start": 4.790458,
+          "end": 5.135708
+        }
+      ],
+      "duration": 5.496,
+      "audio_sha256": "66cd22529340059a60483405913b834f1ae7027f5904e82a2e0edc677faba6d9",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "So now, cars push the wheel outward, and the car glances off the tree.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.314291
+        },
+        {
+          "text": "now",
+          "start": 0.326208,
+          "end": 0.611916
+        },
+        {
+          "text": "cars",
+          "start": 0.742875,
+          "end": 1.016666
+        },
+        {
+          "text": "push",
+          "start": 1.028583,
+          "end": 1.219041
+        },
+        {
+          "text": "the",
+          "start": 1.230958,
+          "end": 1.326208
+        },
+        {
+          "text": "wheel",
+          "start": 1.338083,
+          "end": 1.504749
+        },
+        {
+          "text": "outward",
+          "start": 1.516666,
+          "end": 1.861916
+        },
+        {
+          "text": "and",
+          "start": 2.123791,
+          "end": 2.207124
+        },
+        {
+          "text": "the",
+          "start": 2.219041,
+          "end": 2.302374
+        },
+        {
+          "text": "car",
+          "start": 2.314291,
+          "end": 2.599999
+        },
+        {
+          "text": "glances",
+          "start": 2.611916,
+          "end": 2.980957
+        },
+        {
+          "text": "off",
+          "start": 2.992875,
+          "end": 3.111916
+        },
+        {
+          "text": "the",
+          "start": 3.123791,
+          "end": 3.183332
+        },
+        {
+          "text": "tree",
+          "start": 3.19525,
+          "end": 3.516666
+        }
+      ],
+      "duration": 3.864,
+      "audio_sha256": "0713f38ad03908d3280dd549df1c7e29ba9dfd4fdaaae4e04d7cad8354369cfa",
+      "available_seconds": 4,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 21.168,
+  "target_seconds": 30,
+  "production_approved": false
+}

@@ -37,15 +37,19 @@ def test_opening_timing():
     assert a["seconds"] <= 17.5 and 160 <= 60 * words / a["seconds"] <= 200
 
 
-def test_film_timeline_paces_and_aligns():
-    from benchmarks.small_overlap import overlap_film_timeline as ftl
-    segs = ftl.segments()
-    assert ftl.pace(segs)["status"] == "PASS"
-    assert ftl.scene_alignment(segs)["status"] == "PASS"
-    assert ftl.frame_count() == 398 and ftl.OPENING_FRAMES == 176
-    assert sum(s.get("reveal", False) for s in segs) == 1
-    st = ftl.frame_state(190, segs)                       # line 3: still driving at the barrier
-    assert st["barrier"] and st["kind"] == "new" and st["t"] < 0
+def test_v2_timeline_paces_and_aligns():
+    from benchmarks.small_overlap import overlap_v2_timeline as v2
+    segs = v2.segments()
+    assert v2.pace(segs)["status"] == "PASS"
+    assert v2.scene_alignment(segs)["status"] == "PASS"
+    assert sum(s["reveal"] for s in segs) == 1
+    a = v2._audio()
+    assert a["voice"] == "en-US-AndrewNeural" and a["lead_in_s"] == 0.4
+    assert not any(w in b["narration_en"].lower() for b in a["beats"] for w in ("and me", "i'm fine", "next:"))   # no mascot, no teaser
+    st0 = v2.frame_state(0, segs)
+    assert st0["barrier"] == "corner" and st0["t"] > 0                    # frame 0: the corner already in the test barrier
+    b1 = next(s for s in segs if s["label"] == "B1-old-test")
+    assert v2.frame_state(int(b1["t1"] * v2.FPS) - 1, segs)["t"] < 0      # the older test: the car only runs at the barrier
 
 
 def test_film_physics_claims():
@@ -54,10 +58,12 @@ def test_film_physics_claims():
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="the loudness meter is ffmpeg's (the final job measures it)")
-def test_film_sound_keeps_the_voice_clear(tmp_path):
-    from benchmarks.small_overlap import overlap_film_timeline as ftl
+def test_v2_sound_keeps_the_voice_clear(tmp_path):
     from benchmarks.small_overlap import overlap_sfx as sfx
-    lv = sfx.build(ftl.AUDIO_DIR / "narration.wav", tmp_path, ftl.total_seconds())
+    from benchmarks.small_overlap import overlap_v2_timeline as v2
+    lv = sfx.build(v2.AUDIO_DIR / "narration.wav", tmp_path, v2.total_seconds())
     assert lv["speech_over_effects_db_min"] >= 8.0 and abs(lv["mix_lufs"] + 15.0) < 0.5
-    ev = [e for e in __import__("json").loads((tmp_path / "sfx-events.json").read_text()) if e["sound"] == "signature reveal sting"]
-    assert len(ev) == 1 and ev[0]["segment"] == ftl.REVEAL
+    ev = __import__("json").loads((tmp_path / "sfx-events.json").read_text())
+    sting = [e for e in ev if e["sound"] == "signature reveal sting"]
+    assert len(sting) == 1 and sting[0]["segment"] == v2.REVEAL
+    assert ev[0]["film_s"] == 0.0 and "crunch" in ev[0]["sound"]                  # the first 0.4 s is the crash's own sound
