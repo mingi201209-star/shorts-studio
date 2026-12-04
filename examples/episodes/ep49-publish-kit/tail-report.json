@@ -3,10 +3,10 @@
   "status": "PASS",
   "problems": [],
   "film_frames": 415,
-  "tail_frames": 102,
-  "seconds": 21.542,
+  "tail_frames": 96,
+  "seconds": 21.292,
   "film_seconds": 17.292,
-  "tail_seconds": 4.25
+  "tail_seconds": 4.0
  },
  "film_part_unchanged": {
   "status": "PASS",
@@ -15,47 +15,40 @@
  },
  "tail_is_next_episode": {
   "status": "PASS",
-  "frames": 102,
-  "renderer_source_sha256": "81f16b43c782cacf72abe4ba85ead2002471441d2b58326e83a8af022e9b1e6e",
+  "frames": 96,
+  "renderer_source_sha256": "85b856ee39af13d6fe57529a91dc6280839a98b6cd67960d261b5c78ccd41af3",
   "segments": [
    "A1-hit",
-   "A2-burst"
+   "A2-legs"
   ]
  },
  "captions_say_the_line": {
   "status": "PASS",
-  "captions": "Next: fifty-six miles an hour, stopped by barrels of sand.",
-  "spoken": "Next: fifty-six miles an hour, stopped by barrels of sand."
+  "captions": "Next: a moose weighs half a ton.",
+  "spoken": "Next: a moose weighs half a ton."
  },
  "captions_visible": {
   "status": "PASS",
   "method": "encoded frame vs caption-free composed frame",
   "evidence": [
    {
-    "t": 18.319531166666668,
+    "t": 18.095916666666668,
     "rows_in_band": [
-     1436,
-     1504
+     1437,
+     1493
     ]
    },
    {
-    "t": 19.660395666666666,
+    "t": 18.940666666666672,
     "rows_in_band": [
      1436,
-     1504
+     1505
     ]
    },
    {
-    "t": 20.484895666666667,
+    "t": 20.26141666666667,
     "rows_in_band": [
-     1436,
-     1504
-    ]
-   },
-   {
-    "t": 21.178531166666666,
-    "rows_in_band": [
-     1436,
+     1447,
      1493
     ]
    }
@@ -70,7 +63,7 @@
   "problems": [],
   "frozen_frames": 0,
   "frozen_frame_numbers": [],
-  "median_diff": 4.026
+  "median_diff": 3.94
  },
  "black_opening": {
   "status": "PASS",
@@ -83,43 +76,38 @@
  "audio_mix": {
   "status": "PASS",
   "problems": [],
-  "mix_lufs": -15.2,
+  "mix_lufs": -15.5,
   "mix_true_peak_dbfs": -1.8,
-  "speech_over_effects_db_min": 8.2,
+  "speech_over_effects_db_min": 12.7,
   "film_gain_fit": 1.0887,
   "film_fit_residual_db": -18.6,
-  "line_gain_db": 5.6,
-  "overall_trim_db": 0.4,
-  "film_mix_gain_db": 0.17,
-  "film_mix_residual_db": -35.2,
+  "line_gain_db": 7.8,
+  "overall_trim_db": 0.0,
+  "film_mix_gain_db": -0.0,
+  "film_mix_residual_db": -132.1,
   "film_samples": 830000,
-  "tail_samples": 204000
+  "tail_samples": 192000
  },
  "status": "PASS",
  "cues": [
   {
    "start": 17.541666666666668,
-   "end": 19.097395666666667,
-   "text": "Next: fifty-six miles"
+   "end": 18.65016666666667,
+   "text": "Next: a moose"
   },
   {
-   "start": 19.143395666666667,
-   "end": 20.177395666666666,
-   "text": "an hour, stopped"
+   "start": 18.70816666666667,
+   "end": 19.17316666666667,
+   "text": "weighs half"
   },
   {
-   "start": 20.200395666666665,
-   "end": 20.769395666666668,
-   "text": "by barrels"
-  },
-  {
-   "start": 20.815395666666667,
-   "end": 21.541666666666668,
-   "text": "of sand."
+   "start": 19.23116666666667,
+   "end": 21.291666666666668,
+   "text": "a ton."
   }
  ],
  "film_sha256": "0f67da71abde5e4983e86d8d06ca57821844f247a74e8150ff1816a51cdb37bb",
- "cta_wav_sha256": "1d1925615c17b9079ca9ee2062e176726ce84d86c2a160e84778c910763a9778",
+ "cta_wav_sha256": "ebf92cf75e1d598065c0b2f3e7a16b0dd86e6158d66ecbc5a9ab547d6f603367",
  "voice_at_s": 0.25,
  "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
  "note": "nothing uploaded; the sound and the voice are not human-checked"

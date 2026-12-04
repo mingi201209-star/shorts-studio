@@ -108,7 +108,7 @@ def rms_db(x: np.ndarray) -> float:
 
 
 def build_audio(film_dir: Path, narration_wav: Path, next_sfx_wav: Path, cta: dict, voice: np.ndarray, voice_at: float, tail_s: float,
-                out: Path, tail_fx_db: float = 0.0) -> dict:
+                out: Path, tail_fx_db: float = 0.0, lufs_tol: float = 0.3) -> dict:
     """The film's mix, then the tail: the spoken line at the film narration's loudness over the next episode's effects (ducked under
     the line), both scaled by the film's own normalisation gain so the tail sits at the film's level. One overall trim to -15 LUFS."""
     mix = read_wav(film_dir / "mix.wav")
@@ -147,7 +147,7 @@ def build_audio(film_dir: Path, narration_wav: Path, next_sfx_wav: Path, cta: di
     trim_db = 0.0
     for _ in range(3):
         i_lufs, _tp = lufs(out / "mix.wav")
-        if abs(i_lufs - TARGET_LUFS) < 0.3:
+        if abs(i_lufs - TARGET_LUFS) < lufs_tol:     # (a wider tolerance keeps a trim from pushing the film into the limiter)
             break
         trim_db += TARGET_LUFS - i_lufs
         full = limit(full * db(TARGET_LUFS - i_lufs), ceiling_db=-2.0)
@@ -224,6 +224,7 @@ def main() -> None:
     p.add_argument("--film", type=Path, required=True)
     p.add_argument("--film-dir", type=Path, required=True)
     p.add_argument("--narration", type=Path, required=True)
+    p.add_argument("--lufs-tol", type=float, default=0.3, help="leave the mix untrimmed within this many LU of -15 (the gate allows +-1.5)")
     p.add_argument("--next-panels", type=Path, required=True)
     p.add_argument("--next-sfx", type=Path, required=True)
     p.add_argument("--cta", type=Path, required=True)
@@ -246,7 +247,7 @@ def main() -> None:
         raise SystemExit("the spoken line does not fit the tail with a breath after it: more frames or an earlier start")
     frames_dir = a.out / "tail-frames"
     frames_rec = tail_frames(a.next_panels, a.frames, frames_dir, n + 1)
-    levels = build_audio(a.film_dir, a.narration, a.next_sfx, cta, voice, a.voice_at, tail_s, a.out, a.tail_fx_db)
+    levels = build_audio(a.film_dir, a.narration, a.next_sfx, cta, voice, a.voice_at, tail_s, a.out, a.tail_fx_db, a.lufs_tol)
     events = cues(cta, film_s, a.voice_at, tail_s)
     ass = a.out / "tail.ass"
     write_ass(a.film_dir / "film.ass", ass, events)

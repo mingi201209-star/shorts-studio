@@ -41,8 +41,8 @@ crash test dummy, physics, how it works, Built to Get Hit, Curious Mechanics
   they still cover the windows as the car keeps rolling.
 
 ## Gates
-Film (CI run 47229885281): every gate PASS, 17.3 s. Tail (EP.50's opening frames 0-101 from run 47261786509): every gate PASS
-(tail-report.json).
+Film (CI run 47229885281): every gate PASS, 17.3 s. Tail (EP.50's moose opening frames 0-95 from run 47417222447, the moose's own
+crash sound under "Next: a moose weighs half a ton."): every gate PASS (tail-report.json). Whole Short 21.3 s.
 
 ## v3 (2026-12-04): no part numbers on screen or in the text
 The owner's view numbers were down. A part number tells a first-time viewer (most Shorts viewers) that they came in halfway, so the

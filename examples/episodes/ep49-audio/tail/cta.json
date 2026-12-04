@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.50",
   "film": "A moose weighs half a ton, and its body sits above your hood.",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   95
+  ],
+  "ci_run": 47417222447
  },
  "words": [
   {
