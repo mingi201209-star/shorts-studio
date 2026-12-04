@@ -33,3 +33,27 @@ def test_narration_pace():
     words = sum(len(b["narration_en"].split()) for b in a["beats"])
     assert a["seconds"] <= 17.5
     assert 160 <= 60 * words / a["seconds"] <= 200
+
+
+def test_film_cuts_on_the_words_and_reveal_has_the_landing():
+    from benchmarks.moose import moose_film_timeline as ftl
+    segs = ftl.segments()
+    assert ftl.pace(segs)["status"] == "PASS"
+    assert ftl.scene_alignment(segs)["status"] == "PASS"
+    rv = next(s for s in segs if s["label"] == ftl.REVEAL)
+    sc = rv["scene"]
+    s = m.summary()
+    assert sc["sim0"] <= s["over_roof_t"] and sc["sim0"] + sc["rate"] * (rv["t1"] - rv["t0"]) >= s["landed_t"]
+    b2 = next(x for x in segs if x["label"] == "B2-windshield")["scene"]
+    assert b2["sim0"] < s["first_glass_t"]
+    assert ftl.frame_state(ftl.OPENING_FRAMES)["film"] and not ftl.frame_state(ftl.OPENING_FRAMES - 1)["film"]
+
+
+def test_sound_keeps_the_voice_clear(tmp_path):
+    from benchmarks.moose import moose_film_timeline as ftl
+    from benchmarks.moose import moose_sfx
+    r = moose_sfx.build(tl.AUDIO_DIR / "narration.wav", tmp_path, ftl.total_seconds())
+    assert r["speech_over_effects_db_min"] >= 8.0
+    import json
+    ev = json.loads((tmp_path / "sfx-events.json").read_text())
+    assert [e["segment"] for e in ev if e["sound"] == "signature reveal sting"] == [ftl.REVEAL]

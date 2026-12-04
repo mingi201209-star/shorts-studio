@@ -2,7 +2,7 @@
 render_moose_3d.py, unchanged: EP.49's teaser shows them); every later frame is drawn by render_moose_film.py on the same road. The
 cuts fall on the frozen narration's words (examples/episodes/ep50-moose-audio).
 
-Each shot gives the crash's simulated time at its start and how fast it runs (slow motion). "car_cam": the camera's place and aim are
+Each shot gives the crash's simulated time at its start and how fast it runs (slow motion). "follow": the camera keeps pace with the car (its place and aim given from the car's origin, y along the road); "car_cam": the camera's place and aim are
 given in the car's frame from the driver's seat (x across from the car's middle, y along from the seat, nose +y, z up from the road;
 the car has stopped); "seat": Bumper in the driver's seat, his window down; "thumb": his thumb up on "I'm".
 
@@ -35,17 +35,17 @@ def cam(loc, target, lens, fstop=0.0, roll=0.0):
 # world frame as the opening's: the car drives +y in the lane at x = XM (its origin at y = -1.926 when the bumper touches), the moose
 # broadside across the lane at y = 0, the other lane at -x
 SHOTS = [
-    ("B1-fold", OPENING_FRAMES / FPS, cam((XM - 2.1, 0.9, 0.45), (XM + 0.1, -0.1, 0.75), 24.0),
-     cam((XM - 2.0, 0.75, 0.48), (XM + 0.1, 0.0, 0.8), 24.0), {"sim0": 0.024, "rate": 0.021}, (3,)),
+    ("B1-fold", OPENING_FRAMES / FPS, cam((XM - 1.9, 3.3, 0.7), (XM + 0.1, -0.1, 0.85), 24.0),
+     cam((XM - 1.8, 3.1, 0.72), (XM + 0.1, 0.0, 0.9), 24.0), {"sim0": 0.024, "rate": 0.021}, (3,)),
     ("B2-windshield", (3, "and"), cam((XM - 3.1, 1.2, 1.75), (XM + 0.1, -0.35, 1.2), 26.0),
      cam((XM - 2.8, 1.0, 1.75), (XM + 0.1, -0.3, 1.2), 26.0), {"sim0": 0.045, "rate": 0.02}, (3,)),
     ("C1-pillars", 4, cam((XM - 2.6, 2.4, 1.95), (XM - 0.2, 0.2, 1.3), 28.0), cam((XM - 2.5, 2.7, 2.0), (XM - 0.2, 0.7, 1.35), 28.0),
      {"sim0": 0.08, "rate": 0.04}, (4,)),
-    ("C2-rolls", (4, "they"), cam((XM - 9.0, 3.0, 2.3), (XM, 2.4, 1.6), 24.0), cam((XM - 9.5, 9.5, 2.1), (XM, 10.5, 1.0), 24.0),
-     {"sim0": 0.17, "rate": 0.45}, (4,)),
-    ("E1-me", 5, cam((-1.9, 1.1, 1.3), (-0.3, -0.05, 0.95), 30.0), cam((-1.8, 1.0, 1.28), (-0.3, -0.05, 0.95), 30.0),
+    ("C2-rolls", (4, "they"), cam((XM - 3.2, 4.5, 1.6), (XM, -1.2, 1.5), 24.0), cam((XM - 3.4, 5.0, 1.5), (XM, -4.8, 1.0), 24.0),
+     {"sim0": 0.17, "rate": 0.45, "follow": True}, (4,)),
+    ("E1-me", 5, cam((-2.0, 0.45, 1.12), (-0.3, 0.0, 0.95), 32.0), cam((-1.9, 0.42, 1.12), (-0.3, 0.0, 0.95), 32.0),
      {"sim0": REST_T, "rate": 0.0, "car_cam": True, "seat": True}, (5,)),
-    ("E2-fine", (5, "cracked"), cam((-1.35, 2.5, 1.2), (-0.25, 0.4, 1.0), 30.0), cam((-1.3, 2.4, 1.19), (-0.25, 0.4, 1.0), 30.0),
+    ("E2-fine", (5, "cracked"), cam((-1.9, 1.15, 1.6), (-0.3, 0.2, 1.02), 38.0), cam((-1.85, 1.1, 1.58), (-0.3, 0.2, 1.02), 38.0),
      {"sim0": REST_T, "rate": 0.0, "car_cam": True, "seat": True, "thumb": True}, (5,)),
 ]
 REVEAL = "C2-rolls"
@@ -122,7 +122,7 @@ def pace(segs: list[dict]) -> dict:
     secs = total_seconds()
     wpm = 60 * words / secs
     cuts = 60 * len(segs) / secs
-    problems = opening_rule(op.segments(), op.line1_seconds() + op.GAP_S)
+    problems = opening_rule(op.segments(), line_starts()[1])
     if cuts < 18:
         problems.append(f"{cuts:.0f} cuts a minute (rule: at least 18)")
     if not 160 <= wpm <= 200:
