@@ -38,3 +38,7 @@ physics, how it works, Built to Get Hit, Curious Mechanics
 - "At 35 mph a good guard stops the car in two feet": the IIHS tests are at 35 mph; the model's guarded stop is 0.65 m (about
   2 ft) in 65 ms, against 1.7 m with the windshield reaching the sill and 0.55 m of cabin intrusion with no guard. A model of one
   hit, not a measured crash.
+
+## v2 (2026-12-04)
+The part-fourteen teaser is rebuilt from EP.47's widened opening (run 47255377476: the whole car in frame from the first frame);
+the film part is unchanged. Tail gates all PASS, 24.4 s. Upload this version, not the first one.

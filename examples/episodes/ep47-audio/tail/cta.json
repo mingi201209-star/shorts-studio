@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.48",
   "film": "What happens when a car hits a security bollard?",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   101
+  ],
+  "ci_run": 47208114592
  },
  "words": [
   {
