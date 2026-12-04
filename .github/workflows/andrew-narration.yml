@@ -1,0 +1,36 @@
+name: Andrew narration capture (edge-tts with real word timings)
+# Records a plan's lines in en-US-AndrewNeural with the service's own word boundaries (curious_mechanics_speech.py; edge-tts needs a
+# WebSocket, which the dev container cannot open). Starts only when the request file changes. Uploads only this run's artifact.
+on:
+  push:
+    branches: [claude/focused-ptolemy-6o7vl9]
+    paths:
+      - examples/experiments/andrew-narration-request.json
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: |
+          command -v ffprobe || (sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends ffmpeg)
+          python -m pip install edge-tts==7.3.1
+      - name: Capture
+        run: |
+          set -euo pipefail
+          PLAN=$(python3 -c "import json;print(json.load(open('examples/experiments/andrew-narration-request.json'))['plan'])")
+          export SPEECH_RATE=$(python3 -c "import json;print(json.load(open('examples/experiments/andrew-narration-request.json')).get('rate','+5%'))")
+          export SPEECH_REQUEST_GAP=2
+          mkdir -p out/speech-new
+          PYTHONPATH=. python3 benchmarks/road_safety/curious_mechanics_speech.py --plan "$PLAN" --out out/speech-new
+          ls -lR out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: andrew-narration
+          path: out/speech-new/
+          retention-days: 14
