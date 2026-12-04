@@ -1,0 +1,5 @@
+file '/home/user/shorts-studio/examples/episodes/ep50-audio/voice_01.wav'
+file '/home/user/shorts-studio/examples/episodes/ep50-audio/voice_02.wav'
+file '/home/user/shorts-studio/examples/episodes/ep50-audio/voice_03.wav'
+file '/home/user/shorts-studio/examples/episodes/ep50-audio/voice_04.wav'
+file '/home/user/shorts-studio/examples/episodes/ep50-audio/voice_05.wav'

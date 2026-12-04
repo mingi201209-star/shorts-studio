@@ -1,0 +1,300 @@
+{
+ "variant": "b",
+ "beats": [
+  {
+   "text": "Fifty-six miles an hour, stopped by barrels of sand.",
+   "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+   "rate": "speed 1.1",
+   "words": [
+    {
+     "text": "Fifty-six",
+     "start": 0.051021,
+     "end": 0.72
+    },
+    {
+     "text": "miles",
+     "start": 0.789,
+     "end": 1.103
+    },
+    {
+     "text": "an",
+     "start": 1.149,
+     "end": 1.219
+    },
+    {
+     "text": "hour",
+     "start": 1.265,
+     "end": 1.521
+    },
+    {
+     "text": "stopped",
+     "start": 1.846,
+     "end": 2.183
+    },
+    {
+     "text": "by",
+     "start": 2.206,
+     "end": 2.357
+    },
+    {
+     "text": "barrels",
+     "start": 2.438,
+     "end": 2.798
+    },
+    {
+     "text": "of",
+     "start": 2.856,
+     "end": 2.926
+    },
+    {
+     "text": "sand",
+     "start": 2.972,
+     "end": 3.355
+    }
+   ],
+   "duration": 3.657143,
+   "audio_onset_s": 0.081,
+   "audio_sha256": "cf5dc3f09b9bac8516313e754f4b2f5419201157a8ee59f799be1e3c9bb67178",
+   "available_seconds": 5,
+   "fits": true
+  },
+  {
+   "text": "Each barrel is just plastic, full of sand.",
+   "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+   "rate": "speed 1.1",
+   "words": [
+    {
+     "text": "Each",
+     "start": 0.028687,
+     "end": 0.221
+    },
+    {
+     "text": "barrel",
+     "start": 0.267,
+     "end": 0.534
+    },
+    {
+     "text": "is",
+     "start": 0.592,
+     "end": 0.65
+    },
+    {
+     "text": "just",
+     "start": 0.708,
+     "end": 0.871
+    },
+    {
+     "text": "plastic",
+     "start": 0.906,
+     "end": 1.289
+    },
+    {
+     "text": "full",
+     "start": 1.335,
+     "end": 1.498
+    },
+    {
+     "text": "of",
+     "start": 1.544,
+     "end": 1.591
+    },
+    {
+     "text": "sand",
+     "start": 1.637,
+     "end": 1.985
+    }
+   ],
+   "duration": 2.220408,
+   "audio_onset_s": 0.059,
+   "audio_sha256": "a2ca65f50df8ae93535d0fd2822f5cd5632b5ac52f957ca8d549c457df6b6e76",
+   "available_seconds": 5,
+   "fits": true
+  },
+  {
+   "text": "Light ones in front, heavy ones in back.",
+   "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+   "rate": "speed 1.1",
+   "words": [
+    {
+     "text": "Light",
+     "start": 1.3605,
+     "end": 1.625
+    },
+    {
+     "text": "ones",
+     "start": 1.672,
+     "end": 1.858
+    },
+    {
+     "text": "in",
+     "start": 1.892,
+     "end": 1.962
+    },
+    {
+     "text": "front",
+     "start": 2.02,
+     "end": 2.299
+    },
+    {
+     "text": "heavy",
+     "start": 2.81,
+     "end": 3.042
+    },
+    {
+     "text": "ones",
+     "start": 3.1,
+     "end": 3.297
+    },
+    {
+     "text": "in",
+     "start": 3.332,
+     "end": 3.402
+    },
+    {
+     "text": "back",
+     "start": 3.46,
+     "end": 3.704
+    }
+   ],
+   "duration": 4.022857,
+   "audio_onset_s": 1.391,
+   "audio_sha256": "a604e271e7cbf858e094afc1c92f03bb6a977672fb959c7228b1951f2c1a8a38",
+   "available_seconds": 5,
+   "fits": true
+  },
+  {
+   "text": "The car hands its speed to the sand, row by row, and stops in twenty feet.",
+   "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+   "rate": "speed 1.1",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.048354,
+     "end": 0.139
+    },
+    {
+     "text": "car",
+     "start": 0.197,
+     "end": 0.418
+    },
+    {
+     "text": "hands",
+     "start": 0.476,
+     "end": 0.697
+    },
+    {
+     "text": "its",
+     "start": 0.743,
+     "end": 0.859
+    },
+    {
+     "text": "speed",
+     "start": 0.894,
+     "end": 1.149
+    },
+    {
+     "text": "to",
+     "start": 1.184,
+     "end": 1.242
+    },
+    {
+     "text": "the",
+     "start": 1.3,
+     "end": 1.37
+    },
+    {
+     "text": "sand",
+     "start": 1.416,
+     "end": 1.8
+    },
+    {
+     "text": "row",
+     "start": 1.927,
+     "end": 2.136
+    },
+    {
+     "text": "by",
+     "start": 2.194,
+     "end": 2.299
+    },
+    {
+     "text": "row",
+     "start": 2.368,
+     "end": 2.554
+    },
+    {
+     "text": "and",
+     "start": 2.612,
+     "end": 2.705
+    },
+    {
+     "text": "stops",
+     "start": 2.763,
+     "end": 3.111
+    },
+    {
+     "text": "in",
+     "start": 3.158,
+     "end": 3.228
+    },
+    {
+     "text": "twenty",
+     "start": 3.286,
+     "end": 3.576
+    },
+    {
+     "text": "feet",
+     "start": 3.622,
+     "end": 3.878
+    }
+   ],
+   "duration": 4.127347,
+   "audio_onset_s": 0.078,
+   "audio_sha256": "49f384aa35c6a0916994e08789a14696b691e2a8b0ee287178718649adebfb52",
+   "available_seconds": 7,
+   "fits": true
+  },
+  {
+   "text": "And me? Sand everywhere. I'm fine.",
+   "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+   "rate": "speed 1.1",
+   "words": [
+    {
+     "text": "And",
+     "start": 0.096125,
+     "end": 0.151
+    },
+    {
+     "text": "me",
+     "start": 0.209,
+     "end": 0.557
+    },
+    {
+     "text": "Sand",
+     "start": 1.3,
+     "end": 1.672
+    },
+    {
+     "text": "everywhere",
+     "start": 1.73,
+     "end": 2.183
+    },
+    {
+     "text": "I'm",
+     "start": 2.229,
+     "end": 2.368
+    },
+    {
+     "text": "fine",
+     "start": 2.426,
+     "end": 2.879
+    }
+   ],
+   "duration": 3.160816,
+   "audio_onset_s": 0.126,
+   "audio_sha256": "c4e8710bef880cc23c33ba19464e5759de3b494a3dd1c077e99d3436a4b18f09",
+   "available_seconds": 5,
+   "fits": true
+  }
+ ]
+}

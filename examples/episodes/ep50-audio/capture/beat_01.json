@@ -1,0 +1,57 @@
+{
+ "text": "Fifty-six miles an hour, stopped by barrels of sand.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Fifty-six",
+   "start": 0.051021,
+   "end": 0.72
+  },
+  {
+   "text": "miles",
+   "start": 0.789,
+   "end": 1.103
+  },
+  {
+   "text": "an",
+   "start": 1.149,
+   "end": 1.219
+  },
+  {
+   "text": "hour",
+   "start": 1.265,
+   "end": 1.521
+  },
+  {
+   "text": "stopped",
+   "start": 1.846,
+   "end": 2.183
+  },
+  {
+   "text": "by",
+   "start": 2.206,
+   "end": 2.357
+  },
+  {
+   "text": "barrels",
+   "start": 2.438,
+   "end": 2.798
+  },
+  {
+   "text": "of",
+   "start": 2.856,
+   "end": 2.926
+  },
+  {
+   "text": "sand",
+   "start": 2.972,
+   "end": 3.355
+  }
+ ],
+ "duration": 3.657143,
+ "audio_onset_s": 0.081,
+ "audio_sha256": "cf5dc3f09b9bac8516313e754f4b2f5419201157a8ee59f799be1e3c9bb67178",
+ "available_seconds": 5,
+ "fits": true
+}

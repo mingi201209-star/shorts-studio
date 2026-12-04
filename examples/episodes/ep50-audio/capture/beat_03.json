@@ -1,0 +1,52 @@
+{
+ "text": "Light ones in front, heavy ones in back.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Light",
+   "start": 1.3605,
+   "end": 1.625
+  },
+  {
+   "text": "ones",
+   "start": 1.672,
+   "end": 1.858
+  },
+  {
+   "text": "in",
+   "start": 1.892,
+   "end": 1.962
+  },
+  {
+   "text": "front",
+   "start": 2.02,
+   "end": 2.299
+  },
+  {
+   "text": "heavy",
+   "start": 2.81,
+   "end": 3.042
+  },
+  {
+   "text": "ones",
+   "start": 3.1,
+   "end": 3.297
+  },
+  {
+   "text": "in",
+   "start": 3.332,
+   "end": 3.402
+  },
+  {
+   "text": "back",
+   "start": 3.46,
+   "end": 3.704
+  }
+ ],
+ "duration": 4.022857,
+ "audio_onset_s": 1.391,
+ "audio_sha256": "a604e271e7cbf858e094afc1c92f03bb6a977672fb959c7228b1951f2c1a8a38",
+ "available_seconds": 5,
+ "fits": true
+}

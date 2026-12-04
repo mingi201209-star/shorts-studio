@@ -1,7 +1,7 @@
 """EP.50 sound design (pure numpy, deterministic), built like EP.13-EP.49's. The opening (EP.49's teaser) first.
 The opening is in slow motion, so its sound is deep and stretched:
-- before the hit: tyres roaring on the highway, the engine at speed, the wind past the car, slowed;
-- "hits": each row of barrels as the nose meets it: the plastic shell's crack, then a heavy rush of sand thrown forward, deeper for
+- the first frames (v2: the nose is already at the first barrel): the last of the tyres' roar and the engine, slowed;
+- then each row of barrels as the nose meets it: the plastic shell's crack, then a heavy rush of sand thrown forward, deeper for
   the heavy back rows; shell pieces clattering on the road;
 - stopped: sand still pattering down and hissing, the car's engine ticking, traffic far off;
 - the channel's low pulse and drone."""
@@ -44,7 +44,7 @@ def film_at(seg: dict, t: float) -> float:
     fl = seg["flags"]
     if "replay" in fl:
         return seg["t0"] + (t - fl["replay"]) / fl["rate"]
-    return tl.hits_at() + t / tl.SLOW
+    return (t - tl.SIM0) / tl.SLOW
 
 
 def render_opening(n_samples: int) -> tuple[np.ndarray, list]:
@@ -52,12 +52,12 @@ def render_opening(n_samples: int) -> tuple[np.ndarray, list]:
     segs = tl.segments(opening_only=True)
     t_film = np.arange(n_samples) / SR
     events = []
-    hit = tl.hits_at()
+    hit = -tl.SIM0 / tl.SLOW                                       # contact, a few frames in
     pre = np.clip(1.0 - (t_film - hit) / 0.3, 0.0, 1.0)
     roar = _band_noise(n_samples, 60, 700, rng)
     engine = np.sin(2 * np.pi * np.cumsum(np.full(n_samples, 32.0)) / SR)
     bed = db(-17) * pre * roar + db(-24) * pre * engine
-    events.append({"film_s": 0.0, "sound": "tyres roaring on the highway, the engine at speed, slowed", "segment": "A1-hit"})
+    events.append({"film_s": 0.0, "sound": "the last of the tyres' roar and the engine at speed, slowed", "segment": "A1-hit"})
     fx = np.zeros(n_samples)
     rows = len(m.ROWS)
     for s in segs:

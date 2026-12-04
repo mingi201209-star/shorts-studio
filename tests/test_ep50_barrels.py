@@ -16,20 +16,19 @@ def test_gate_passes():
 
 def test_frozen_opening():
     segs = tl.segments(opening_only=True)
-    assert [s["label"] for s in segs] == ["A1-hit", "A2-plough", "A3-stopped"]
-    assert tl.frame_count(opening_only=True) == 136 and abs(segs[-1]["t1"] - 136 / 24) < 1e-9
+    assert [s["label"] for s in segs] == ["A1-hit", "A2-burst"]
+    assert tl.frame_count(opening_only=True) == 138 and abs(segs[-1]["t1"] - 138 / 24) < 1e-9
     assert hook_gate.opening_rule(segs, tl.line1_seconds() + tl.GAP_S) == []
-    assert segs[0]["t0"] < tl.hits_at() < segs[0]["t1"]
-    assert json.loads(tl.LINE1.read_text())["beats"][0]["text"] == "What happens when a car hits sand barrels?"
+    assert abs(tl.FROZEN_FRAMES / tl.FPS - tl.line_starts()[2]) < 1 / tl.FPS          # the opening ends as line 3 starts
     assert all(s["t1"] - s["t0"] >= 0.9 for s in segs)
-    assert tl.frame_state(int(segs[0]["t1"] * 24) - 1, segs)["t"] > m.burst_times()[3]   # the first shot shows rows bursting
-    assert tl.frame_state(135, segs)["t"] >= m.stop()["t"]                            # the opening ends with it stopped
-
-
-def test_teaser_fits_the_frozen_frames():
-    cta = json.loads((tl.LINE1.parents[2] / "ep49-audio/tail/cta.json").read_text())
-    assert cta["next_episode"]["episode"] == "EP.50"
-    assert cta["words"][-1]["end"] * 24 <= tl.FROZEN_FRAMES
+    st0 = tl.frame_state(0, segs)
+    assert -0.02 <= st0["t"] <= 0.0 and m.burst_times()[0] < tl.frame_state(6, segs)["t"]   # v2: the impact from the first frame
+    assert tl.frame_state(int(segs[0]["t1"] * 24) - 1, segs)["t"] > m.burst_times()[5]    # the held first shot shows six rows burst
+    a2 = [tl.frame_state(f, segs)["t"] for f in range(int(segs[1]["t0"] * 24) + 1, 138)]
+    assert min(a2) < m.burst_times()[5] and max(a2) > m.burst_times()[6]               # the replay shows the heavy back rows burst
+    cap = json.loads((tl.AUDIO_DIR / "capture/capture.json").read_text())["beats"]
+    assert cap[0]["text"] == "Fifty-six miles an hour, stopped by barrels of sand."   # a fact first, not a question
+    assert abs(m.SPEED / m.MPH - 56) < 0.5
 
 
 def test_opening_sound():

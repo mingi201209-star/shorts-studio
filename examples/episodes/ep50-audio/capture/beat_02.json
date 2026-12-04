@@ -1,0 +1,52 @@
+{
+ "text": "Each barrel is just plastic, full of sand.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Each",
+   "start": 0.028687,
+   "end": 0.221
+  },
+  {
+   "text": "barrel",
+   "start": 0.267,
+   "end": 0.534
+  },
+  {
+   "text": "is",
+   "start": 0.592,
+   "end": 0.65
+  },
+  {
+   "text": "just",
+   "start": 0.708,
+   "end": 0.871
+  },
+  {
+   "text": "plastic",
+   "start": 0.906,
+   "end": 1.289
+  },
+  {
+   "text": "full",
+   "start": 1.335,
+   "end": 1.498
+  },
+  {
+   "text": "of",
+   "start": 1.544,
+   "end": 1.591
+  },
+  {
+   "text": "sand",
+   "start": 1.637,
+   "end": 1.985
+  }
+ ],
+ "duration": 2.220408,
+ "audio_onset_s": 0.059,
+ "audio_sha256": "a2ca65f50df8ae93535d0fd2822f5cd5632b5ac52f957ca8d549c457df6b6e76",
+ "available_seconds": 5,
+ "fits": true
+}

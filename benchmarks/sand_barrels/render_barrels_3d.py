@@ -3,7 +3,7 @@ drives straight into an array of yellow sand barrels guarding a concrete overpas
 afternoon sky (Poly Haven's CC0 HDRI, film_dress). Every state comes from the model (barrels_motion.py, the project's unit-tested
 sand-barrel physics) at the frame's simulated time: the car's travel, speed and nose dive, each barrel squashing and then bursting as
 the nose pushes into it, every clump of sand and shell chip flying on its own ballistic path at the speed the car gave it, the piles
-and the drift the sand leaves. No text anywhere. The subject (for the opening-hook gate) is the car and the barrel array together.
+and the drift the sand leaves. No text anywhere. The subject (for the opening-hook gate) is the car (v2: the camera is in among the barrels, so the array runs out of the picture).
 
   blender -b -P benchmarks/sand_barrels/render_barrels_3d.py -- --source CAR.blend --out DIR [--frames A-B | --list f,g] [--res-scale S] [--samples N]"""
 from __future__ import annotations
@@ -184,7 +184,7 @@ def place(ctx, st):
                 p.hide_render = True
             g = min(1.0, (t - tb) / 0.25)
             b["pile"].hide_render = False
-            b["pile"].scale = (1.0 + 0.3 * g, 1.0 + 0.6 * g, 0.12 + 0.2 * g)
+            b["pile"].scale = (0.85 + 0.2 * g, 0.85 + 0.35 * g, 0.08 + 0.1 * g)
     sp = m.stop()
     dr = ctx["drift"]
     if t > bursts[2]:
@@ -235,7 +235,7 @@ def place(ctx, st):
     union = [min(car_box[0], arr_box[0]), max(car_box[1], arr_box[1]), min(car_box[2], arr_box[2]), max(car_box[3], arr_box[3])]
     info = {"t": round(t, 6), "nose_m": round(s.nose, 4), "speed_mps": round(s.speed, 3), "pitch_deg": round(math.degrees(s.pitch), 2),
             "rows_burst": burst_rows, "sand_flying": flying,
-            "subject_box": union, "car_box": car_box, "array_box": arr_box}
+            "subject_box": car_box, "union_box": union, "car_box": car_box, "array_box": arr_box}
     return info
 
 

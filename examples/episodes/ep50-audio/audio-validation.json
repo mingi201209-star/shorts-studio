@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "seconds": 15.464,
+  "cues": [
+    {
+      "start": 0.051021,
+      "end": 1.219,
+      "text": "Fifty-six miles an"
+    },
+    {
+      "start": 1.265,
+      "end": 2.357,
+      "text": "hour, stopped by"
+    },
+    {
+      "start": 2.438,
+      "end": 3.355,
+      "text": "barrels of sand."
+    },
+    {
+      "start": 3.5836120000000005,
+      "end": 4.204925,
+      "text": "Each barrel is"
+    },
+    {
+      "start": 4.262925,
+      "end": 5.052925,
+      "text": "just plastic, full"
+    },
+    {
+      "start": 5.098925,
+      "end": 5.539925,
+      "text": "of sand."
+    },
+    {
+      "start": 5.799850000000001,
+      "end": 6.401350000000001,
+      "text": "Light ones in"
+    },
+    {
+      "start": 6.459350000000001,
+      "end": 7.736350000000002,
+      "text": "front, heavy ones"
+    },
+    {
+      "start": 7.771350000000002,
+      "end": 8.143350000000002,
+      "text": "in back."
+    },
+    {
+      "start": 8.391629000000002,
+      "end": 9.040275000000001,
+      "text": "The car hands"
+    },
+    {
+      "start": 9.086275000000002,
+      "end": 9.585275000000003,
+      "text": "its speed to"
+    },
+    {
+      "start": 9.643275000000003,
+      "end": 10.479275000000001,
+      "text": "the sand, row"
+    },
+    {
+      "start": 10.537275000000001,
+      "end": 11.048275000000002,
+      "text": "by row, and"
+    },
+    {
+      "start": 11.106275000000002,
+      "end": 11.571275000000002,
+      "text": "stops in"
+    },
+    {
+      "start": 11.629275000000002,
+      "end": 12.221275000000002,
+      "text": "twenty feet."
+    },
+    {
+      "start": 12.481200000000003,
+      "end": 12.942075000000003,
+      "text": "And me?"
+    },
+    {
+      "start": 13.685075000000003,
+      "end": 14.568075000000002,
+      "text": "Sand everywhere."
+    },
+    {
+      "start": 14.614075000000001,
+      "end": 15.264075000000002,
+      "text": "I'm fine."
+    }
+  ],
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.5549250000000003,
+      "narration_en": "Fifty-six miles an hour, stopped by barrels of sand.",
+      "source_audio_sha256": "cf5dc3f09b9bac8516313e754f4b2f5419201157a8ee59f799be1e3c9bb67178"
+    },
+    {
+      "start": 3.5549250000000003,
+      "end": 5.739850000000001,
+      "narration_en": "Each barrel is just plastic, full of sand.",
+      "source_audio_sha256": "a2ca65f50df8ae93535d0fd2822f5cd5632b5ac52f957ca8d549c457df6b6e76"
+    },
+    {
+      "start": 5.739850000000001,
+      "end": 8.343275000000002,
+      "narration_en": "Light ones in front, heavy ones in back.",
+      "source_audio_sha256": "a604e271e7cbf858e094afc1c92f03bb6a977672fb959c7228b1951f2c1a8a38"
+    },
+    {
+      "start": 8.343275000000002,
+      "end": 12.421200000000002,
+      "narration_en": "The car hands its speed to the sand, row by row, and stops in twenty feet.",
+      "source_audio_sha256": "49f384aa35c6a0916994e08789a14696b691e2a8b0ee287178718649adebfb52"
+    },
+    {
+      "start": 12.421200000000002,
+      "end": 15.464,
+      "narration_en": "And me? Sand everywhere. I'm fine.",
+      "source_audio_sha256": "c4e8710bef880cc23c33ba19464e5759de3b494a3dd1c077e99d3436a4b18f09"
+    }
+  ],
+  "silence_gaps": [
+    0.329437,
+    0.575792,
+    0.345271,
+    0.8185,
+    0.329
+  ],
+  "loudness": {
+    "integrated_lufs": -16.5,
+    "loudness_range_lu": 3.3,
+    "true_peak_dbfs": -1.4,
+    "shot_integrated_lufs": [
+      -16.1,
+      -17.2,
+      -16.4
+    ]
+  },
+  "production_approved": false,
+  "narration_sha256": "ae44cc835ffcee801d835bd6e90eb4286d481f0487bcea722762a06fd7537e25"
+}

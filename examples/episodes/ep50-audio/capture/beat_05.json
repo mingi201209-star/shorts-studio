@@ -1,0 +1,42 @@
+{
+ "text": "And me? Sand everywhere. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.096125,
+   "end": 0.151
+  },
+  {
+   "text": "me",
+   "start": 0.209,
+   "end": 0.557
+  },
+  {
+   "text": "Sand",
+   "start": 1.3,
+   "end": 1.672
+  },
+  {
+   "text": "everywhere",
+   "start": 1.73,
+   "end": 2.183
+  },
+  {
+   "text": "I'm",
+   "start": 2.229,
+   "end": 2.368
+  },
+  {
+   "text": "fine",
+   "start": 2.426,
+   "end": 2.879
+  }
+ ],
+ "duration": 3.160816,
+ "audio_onset_s": 0.126,
+ "audio_sha256": "c4e8710bef880cc23c33ba19464e5759de3b494a3dd1c077e99d3436a4b18f09",
+ "available_seconds": 5,
+ "fits": true
+}
