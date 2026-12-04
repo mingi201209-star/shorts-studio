@@ -1,7 +1,7 @@
 # EP.49 publish kit: what happens when a car rolls over? (the owner uploads, nothing here uploads)
 
-Series: part sixteen of "Built to Get Hit" (car crashes). This film ends with the next film's teaser: EP.50's opening, a car
-ploughing into a gore of yellow sand barrels under an overpass, and "Next: what happens when a car hits sand barrels?"
+Series: part sixteen of "Built to Get Hit" (car crashes). This film ends with the next film's teaser: EP.50's opening, the car
+already in the yellow sand barrels under an overpass, bursting them row by row in slow motion, and "Next: fifty-six miles an hour, stopped by barrels of sand."
 (about 21.5 s in all; the subscribe ask is in the pinned comment).
 
 ## Title (recommended)
@@ -21,7 +21,7 @@ Facts: "good" is the IIHS roof-strength rating (4 times the car's weight); the U
 #Shorts #CarCrash #Rollover #Airbag #CrashTest #Physics #HowItWorks #Engineering
 
 ## Pinned comment
-Would you have trusted the roof? 🚗👇 Next: what happens when a car hits sand barrels? 💥 Subscribe so you don't miss it 🔔
+Would you have trusted the roof? 🚗👇 Next: 56 mph, stopped by barrels of sand 💥 Subscribe so you don't miss it 🔔
 
 ## Upload
 - Upload ep05-review/EP49-car-rolls-over.mp4 (it already ends with the next film's "Next:" teaser).
