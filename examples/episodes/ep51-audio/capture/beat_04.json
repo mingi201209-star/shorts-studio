@@ -1,0 +1,77 @@
+{
+ "text": "Now the wheel gets pushed outward, and the car glances off the tree.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Now",
+   "start": 0.187396,
+   "end": 0.557
+  },
+  {
+   "text": "the",
+   "start": 0.615,
+   "end": 0.697
+  },
+  {
+   "text": "wheel",
+   "start": 0.743,
+   "end": 0.975
+  },
+  {
+   "text": "gets",
+   "start": 1.033,
+   "end": 1.207
+  },
+  {
+   "text": "pushed",
+   "start": 1.254,
+   "end": 1.509
+  },
+  {
+   "text": "outward",
+   "start": 1.556,
+   "end": 1.927
+  },
+  {
+   "text": "and",
+   "start": 2.055,
+   "end": 2.218
+  },
+  {
+   "text": "the",
+   "start": 2.276,
+   "end": 2.345
+  },
+  {
+   "text": "car",
+   "start": 2.392,
+   "end": 2.577
+  },
+  {
+   "text": "glances",
+   "start": 2.635,
+   "end": 3.042
+  },
+  {
+   "text": "off",
+   "start": 3.1,
+   "end": 3.251
+  },
+  {
+   "text": "the",
+   "start": 3.297,
+   "end": 3.367
+  },
+  {
+   "text": "tree",
+   "start": 3.402,
+   "end": 3.727
+  }
+ ],
+ "duration": 3.996735,
+ "audio_onset_s": 0.217,
+ "audio_sha256": "74729f38c0e8b8c17fcba2fd73202e5204f975b2385f7e5cf861104efe60c9ed",
+ "available_seconds": 4,
+ "fits": false
+}

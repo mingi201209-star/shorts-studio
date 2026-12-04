@@ -1,0 +1,162 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 16.577,
+ "cues": [
+  {
+   "start": 0.451312,
+   "end": 0.888,
+   "text": "Hit a tree"
+  },
+  {
+   "start": 0.922,
+   "end": 1.584,
+   "text": "with one corner,"
+  },
+  {
+   "start": 1.631,
+   "end": 2.176,
+   "text": "and your car's"
+  },
+  {
+   "start": 2.234,
+   "end": 2.85,
+   "text": "crash rails"
+  },
+  {
+   "start": 2.908,
+   "end": 3.256,
+   "text": "miss it."
+  },
+  {
+   "start": 3.515925,
+   "end": 4.944696,
+   "text": "So the wheel"
+  },
+  {
+   "start": 5.014696,
+   "end": 5.954696,
+   "text": "gets shoved back,"
+  },
+  {
+   "start": 6.349696,
+   "end": 7.138696,
+   "text": "toward your feet."
+  },
+  {
+   "start": 7.365829,
+   "end": 8.244621,
+   "text": "Crash tests now"
+  },
+  {
+   "start": 8.302621,
+   "end": 8.685621,
+   "text": "hit just"
+  },
+  {
+   "start": 8.720621,
+   "end": 9.196621,
+   "text": "that corner."
+  },
+  {
+   "start": 9.456546,
+   "end": 10.24415,
+   "text": "Now the wheel"
+  },
+  {
+   "start": 10.30215,
+   "end": 11.19615,
+   "text": "gets pushed outward,"
+  },
+  {
+   "start": 11.32415,
+   "end": 11.84615,
+   "text": "and the car"
+  },
+  {
+   "start": 11.90415,
+   "end": 12.52015,
+   "text": "glances off"
+  },
+  {
+   "start": 12.56615,
+   "end": 12.99615,
+   "text": "the tree."
+  },
+  {
+   "start": 13.229596,
+   "end": 13.626075,
+   "text": "And me?"
+  },
+  {
+   "start": 14.578075,
+   "end": 15.135075,
+   "text": "Airbag to"
+  },
+  {
+   "start": 15.181075,
+   "end": 15.727075,
+   "text": "the face."
+  },
+  {
+   "start": 15.773075,
+   "end": 16.377075,
+   "text": "I'm fine."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 3.455925,
+   "narration_en": "Hit a tree with one corner, and your car's crash rails miss it.",
+   "source_audio_sha256": "b9e92e34abdb4e2018f30cd7693105a6ce244785b26385bd8133e340371c2c07"
+  },
+  {
+   "start": 3.455925,
+   "end": 7.338621,
+   "narration_en": "So the wheel gets shoved back, toward your feet.",
+   "source_audio_sha256": "cc0d3f0a9103950ed114b9a6628fb89a834e7fdf37d7492c2f598111d3f3b890"
+  },
+  {
+   "start": 7.338621,
+   "end": 9.396546,
+   "narration_en": "Crash tests now hit just that corner.",
+   "source_audio_sha256": "f25a66d9c3e9c7850ab5c6d45e026ad00fbe1cb4dbdfb027d36a690ada0d404f"
+  },
+  {
+   "start": 9.396546,
+   "end": 13.196075,
+   "narration_en": "Now the wheel gets pushed outward, and the car glances off the tree.",
+   "source_audio_sha256": "74729f38c0e8b8c17fcba2fd73202e5204f975b2385f7e5cf861104efe60c9ed"
+  },
+  {
+   "start": 13.196075,
+   "end": 16.577,
+   "narration_en": "And me? Airbag to the face. I'm fine.",
+   "source_audio_sha256": "802183b028f4cb8ac0c1509030bdaffdcb720ca7d22e0f34729260e054d2ce5f"
+  }
+ ],
+ "silence_gaps": [
+  0.376333,
+  0.729542,
+  0.303208,
+  0.30825,
+  0.476187,
+  0.567937,
+  0.367312
+ ],
+ "loudness": {
+  "integrated_lufs": -16.5,
+  "loudness_range_lu": 2.8,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.0,
+   -16.6,
+   -17.0
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "d399f2fa4af0c841cf83e5307cbba0708ec36990673d77b348188ea6faec948a",
+ "lead_in_s": 0.4
+}

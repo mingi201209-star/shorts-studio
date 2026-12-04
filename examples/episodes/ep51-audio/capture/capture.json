@@ -1,0 +1,315 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "Hit a tree with one corner, and your car's crash rails miss it.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "Hit",
+          "start": 0.051312,
+          "end": 0.174
+        },
+        {
+          "text": "a",
+          "start": 0.221,
+          "end": 0.255
+        },
+        {
+          "text": "tree",
+          "start": 0.302,
+          "end": 0.488
+        },
+        {
+          "text": "with",
+          "start": 0.522,
+          "end": 0.65
+        },
+        {
+          "text": "one",
+          "start": 0.708,
+          "end": 0.848
+        },
+        {
+          "text": "corner",
+          "start": 0.894,
+          "end": 1.184
+        },
+        {
+          "text": "and",
+          "start": 1.231,
+          "end": 1.3
+        },
+        {
+          "text": "your",
+          "start": 1.347,
+          "end": 1.451
+        },
+        {
+          "text": "car's",
+          "start": 1.486,
+          "end": 1.776
+        },
+        {
+          "text": "crash",
+          "start": 1.834,
+          "end": 2.125
+        },
+        {
+          "text": "rails",
+          "start": 2.183,
+          "end": 2.45
+        },
+        {
+          "text": "miss",
+          "start": 2.508,
+          "end": 2.705
+        },
+        {
+          "text": "it",
+          "start": 2.752,
+          "end": 2.856
+        }
+      ],
+      "duration": 3.108571,
+      "audio_onset_s": 0.081,
+      "audio_sha256": "b9e92e34abdb4e2018f30cd7693105a6ce244785b26385bd8133e340371c2c07",
+      "available_seconds": 4,
+      "fits": true
+    },
+    {
+      "text": "So the wheel gets shoved back, toward your feet.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.649229,
+          "end": 1.567
+        },
+        {
+          "text": "the",
+          "start": 1.625,
+          "end": 1.707
+        },
+        {
+          "text": "wheel",
+          "start": 1.765,
+          "end": 2.078
+        },
+        {
+          "text": "gets",
+          "start": 2.148,
+          "end": 2.357
+        },
+        {
+          "text": "shoved",
+          "start": 2.403,
+          "end": 2.752
+        },
+        {
+          "text": "back",
+          "start": 2.81,
+          "end": 3.088
+        },
+        {
+          "text": "toward",
+          "start": 3.483,
+          "end": 3.808
+        },
+        {
+          "text": "your",
+          "start": 3.855,
+          "end": 3.971
+        },
+        {
+          "text": "feet",
+          "start": 4.017,
+          "end": 4.272
+        }
+      ],
+      "duration": 4.440816,
+      "audio_onset_s": 0.679,
+      "audio_sha256": "cc0d3f0a9103950ed114b9a6628fb89a834e7fdf37d7492c2f598111d3f3b890",
+      "available_seconds": 2,
+      "fits": false
+    },
+    {
+      "text": "Crash tests now hit just that corner.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "Crash",
+          "start": 0.027208,
+          "end": 0.313
+        },
+        {
+          "text": "tests",
+          "start": 0.348,
+          "end": 0.685
+        },
+        {
+          "text": "now",
+          "start": 0.731,
+          "end": 0.906
+        },
+        {
+          "text": "hit",
+          "start": 0.964,
+          "end": 1.115
+        },
+        {
+          "text": "just",
+          "start": 1.161,
+          "end": 1.347
+        },
+        {
+          "text": "that",
+          "start": 1.382,
+          "end": 1.509
+        },
+        {
+          "text": "corner",
+          "start": 1.567,
+          "end": 1.858
+        }
+      ],
+      "duration": 2.115918,
+      "audio_onset_s": 0.057,
+      "audio_sha256": "f25a66d9c3e9c7850ab5c6d45e026ad00fbe1cb4dbdfb027d36a690ada0d404f",
+      "available_seconds": 3,
+      "fits": true
+    },
+    {
+      "text": "Now the wheel gets pushed outward, and the car glances off the tree.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "Now",
+          "start": 0.187396,
+          "end": 0.557
+        },
+        {
+          "text": "the",
+          "start": 0.615,
+          "end": 0.697
+        },
+        {
+          "text": "wheel",
+          "start": 0.743,
+          "end": 0.975
+        },
+        {
+          "text": "gets",
+          "start": 1.033,
+          "end": 1.207
+        },
+        {
+          "text": "pushed",
+          "start": 1.254,
+          "end": 1.509
+        },
+        {
+          "text": "outward",
+          "start": 1.556,
+          "end": 1.927
+        },
+        {
+          "text": "and",
+          "start": 2.055,
+          "end": 2.218
+        },
+        {
+          "text": "the",
+          "start": 2.276,
+          "end": 2.345
+        },
+        {
+          "text": "car",
+          "start": 2.392,
+          "end": 2.577
+        },
+        {
+          "text": "glances",
+          "start": 2.635,
+          "end": 3.042
+        },
+        {
+          "text": "off",
+          "start": 3.1,
+          "end": 3.251
+        },
+        {
+          "text": "the",
+          "start": 3.297,
+          "end": 3.367
+        },
+        {
+          "text": "tree",
+          "start": 3.402,
+          "end": 3.727
+        }
+      ],
+      "duration": 3.996735,
+      "audio_onset_s": 0.217,
+      "audio_sha256": "74729f38c0e8b8c17fcba2fd73202e5204f975b2385f7e5cf861104efe60c9ed",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "And me? Airbag to the face. I'm fine.",
+      "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+      "rate": "speed 1.1",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.033521,
+          "end": 0.151
+        },
+        {
+          "text": "me",
+          "start": 0.197,
+          "end": 0.43
+        },
+        {
+          "text": "Airbag",
+          "start": 1.382,
+          "end": 1.834
+        },
+        {
+          "text": "to",
+          "start": 1.881,
+          "end": 1.939
+        },
+        {
+          "text": "the",
+          "start": 1.985,
+          "end": 2.055
+        },
+        {
+          "text": "face",
+          "start": 2.09,
+          "end": 2.531
+        },
+        {
+          "text": "I'm",
+          "start": 2.577,
+          "end": 2.728
+        },
+        {
+          "text": "fine",
+          "start": 2.786,
+          "end": 3.181
+        }
+      ],
+      "duration": 3.422041,
+      "audio_onset_s": 0.064,
+      "audio_sha256": "802183b028f4cb8ac0c1509030bdaffdcb720ca7d22e0f34729260e054d2ce5f",
+      "available_seconds": 3,
+      "fits": false
+    }
+  ]
+}

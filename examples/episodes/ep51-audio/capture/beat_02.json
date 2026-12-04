@@ -1,0 +1,57 @@
+{
+ "text": "So the wheel gets shoved back, toward your feet.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.649229,
+   "end": 1.567
+  },
+  {
+   "text": "the",
+   "start": 1.625,
+   "end": 1.707
+  },
+  {
+   "text": "wheel",
+   "start": 1.765,
+   "end": 2.078
+  },
+  {
+   "text": "gets",
+   "start": 2.148,
+   "end": 2.357
+  },
+  {
+   "text": "shoved",
+   "start": 2.403,
+   "end": 2.752
+  },
+  {
+   "text": "back",
+   "start": 2.81,
+   "end": 3.088
+  },
+  {
+   "text": "toward",
+   "start": 3.483,
+   "end": 3.808
+  },
+  {
+   "text": "your",
+   "start": 3.855,
+   "end": 3.971
+  },
+  {
+   "text": "feet",
+   "start": 4.017,
+   "end": 4.272
+  }
+ ],
+ "duration": 4.440816,
+ "audio_onset_s": 0.679,
+ "audio_sha256": "cc0d3f0a9103950ed114b9a6628fb89a834e7fdf37d7492c2f598111d3f3b890",
+ "available_seconds": 2,
+ "fits": false
+}

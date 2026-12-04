@@ -1,0 +1,6 @@
+{"variants": [{"id": "b", "speed": 1.1, "beats": [
+ {"narration_en": "Hit a tree with one corner, and your car's crash rails miss it.", "start": 0, "end": 4},
+ {"narration_en": "So the wheel gets shoved back, toward your feet.", "start": 4, "end": 6},
+ {"narration_en": "Crash tests now hit just that corner.", "start": 6, "end": 9},
+ {"narration_en": "Now the wheel gets pushed outward, and the car glances off the tree.", "start": 9, "end": 13},
+ {"narration_en": "And me? Airbag to the face. I'm fine.", "start": 13, "end": 16}]}]}

@@ -1,0 +1,52 @@
+{
+ "text": "And me? Airbag to the face. I'm fine.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "And",
+   "start": 0.033521,
+   "end": 0.151
+  },
+  {
+   "text": "me",
+   "start": 0.197,
+   "end": 0.43
+  },
+  {
+   "text": "Airbag",
+   "start": 1.382,
+   "end": 1.834
+  },
+  {
+   "text": "to",
+   "start": 1.881,
+   "end": 1.939
+  },
+  {
+   "text": "the",
+   "start": 1.985,
+   "end": 2.055
+  },
+  {
+   "text": "face",
+   "start": 2.09,
+   "end": 2.531
+  },
+  {
+   "text": "I'm",
+   "start": 2.577,
+   "end": 2.728
+  },
+  {
+   "text": "fine",
+   "start": 2.786,
+   "end": 3.181
+  }
+ ],
+ "duration": 3.422041,
+ "audio_onset_s": 0.064,
+ "audio_sha256": "802183b028f4cb8ac0c1509030bdaffdcb720ca7d22e0f34729260e054d2ce5f",
+ "available_seconds": 3,
+ "fits": false
+}

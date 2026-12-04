@@ -1,0 +1,47 @@
+{
+ "text": "Crash tests now hit just that corner.",
+ "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
+ "rate": "speed 1.1",
+ "words": [
+  {
+   "text": "Crash",
+   "start": 0.027208,
+   "end": 0.313
+  },
+  {
+   "text": "tests",
+   "start": 0.348,
+   "end": 0.685
+  },
+  {
+   "text": "now",
+   "start": 0.731,
+   "end": 0.906
+  },
+  {
+   "text": "hit",
+   "start": 0.964,
+   "end": 1.115
+  },
+  {
+   "text": "just",
+   "start": 1.161,
+   "end": 1.347
+  },
+  {
+   "text": "that",
+   "start": 1.382,
+   "end": 1.509
+  },
+  {
+   "text": "corner",
+   "start": 1.567,
+   "end": 1.858
+  }
+ ],
+ "duration": 2.115918,
+ "audio_onset_s": 0.057,
+ "audio_sha256": "f25a66d9c3e9c7850ab5c6d45e026ad00fbe1cb4dbdfb027d36a690ada0d404f",
+ "available_seconds": 3,
+ "fits": true
+}
