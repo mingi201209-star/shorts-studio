@@ -1,11 +1,11 @@
 {
- "text": "Part fifteen: what happens when a car hits a security bollard?",
+ "text": "Next: what happens when a car hits a security bollard?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.15",
- "audio_onset_s": 0.43,
- "source_mp3_sha256": "d65e7bcaed61390186924521caae3bacff2370e13d2737dc67873506b47868a8",
- "wav_sha256": "049bb569146b937fcc3e3d7945ac6475eb9cd8a059aad4fca63cef577ada502e",
- "note": "the series tail's short line (owner: keep the Short short; the subscribe ask is in the pinned comment) in Bumper's voice (ElevenLabs), 48 kHz mono. Part fifteen: EP.45 is part twelve, EP.46 thirteen, EP.47 fourteen",
+ "audio_onset_s": 1.121,
+ "source_mp3_sha256": "365914ac7417b8f2ad03138ca220e316ceb7fc6d9457347ac57ca7e312b58987",
+ "wav_sha256": "b0cfa96b6b0e1c8416254322ddd6d536d7e357179d3a8d2a52886fec16207d50",
+ "note": "v3 (owner's view numbers, 2026-12-04): 'Next:' instead of a part number (a part number tells a first-time viewer they came in halfway); Bumper's voice (ElevenLabs), 48 kHz mono",
  "next_episode": {
   "episode": "EP.48",
   "film": "What happens when a car hits a security bollard?",
@@ -17,59 +17,54 @@
  },
  "words": [
   {
-   "text": "Part",
-   "start": 0.4,
-   "end": 0.569563
-  },
-  {
-   "text": "fifteen",
-   "start": 0.603563,
-   "end": 1.010563
+   "text": "Next",
+   "start": 1.091375,
+   "end": 1.567
   },
   {
    "text": "what",
-   "start": 2.078563,
-   "end": 2.240563
+   "start": 2.032,
+   "end": 2.206
   },
   {
    "text": "happens",
-   "start": 2.287563,
-   "end": 2.519563
+   "start": 2.241,
+   "end": 2.508
   },
   {
    "text": "when",
-   "start": 2.554563,
-   "end": 2.682563
+   "start": 2.543,
+   "end": 2.67
   },
   {
    "text": "a",
-   "start": 2.716563,
-   "end": 2.740563
+   "start": 2.705,
+   "end": 2.728
   },
   {
    "text": "car",
-   "start": 2.774563,
-   "end": 2.949563
+   "start": 2.763,
+   "end": 2.949
   },
   {
    "text": "hits",
-   "start": 3.007563,
-   "end": 3.169563
+   "start": 2.995,
+   "end": 3.146
   },
   {
    "text": "a",
-   "start": 3.204563,
-   "end": 3.239563
+   "start": 3.181,
+   "end": 3.216
   },
   {
    "text": "security",
-   "start": 3.285563,
-   "end": 3.657563
+   "start": 3.274,
+   "end": 3.669
   },
   {
    "text": "bollard",
-   "start": 3.703563,
-   "end": 4.040563
+   "start": 3.715,
+   "end": 4.075
   }
  ]
 }

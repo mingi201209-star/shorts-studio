@@ -1,11 +1,11 @@
 {
- "text": "Part fourteen: what happens when a car hits a pole sideways?",
+ "text": "Next: what happens when a car hits a pole sideways?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.15",
- "audio_onset_s": 0.43,
- "source_mp3_sha256": "0784ad00f2619723c79f358d6afef69b3d284e70ab0453dea6cfeeeb18bb92a7",
- "wav_sha256": "a14fe36c569b2dca64cea4a04900d667c88ef3e0fcadaf326c314a9841915a1c",
- "note": "the series tail's short line (owner: keep the Short short; the subscribe ask is in the pinned comment) in Bumper's voice (ElevenLabs), decoded to 48 kHz mono; the tightest of three takes",
+ "audio_onset_s": 0.036,
+ "source_mp3_sha256": "bbf9a8f63329df329e3c0501b43cdda46dde62b26775082d69b59d427b1ef775",
+ "wav_sha256": "014a1482719f806a2925c49da5c3670564fa0c21b71cfee146eb841ddd460868",
+ "note": "v3 (owner's view numbers, 2026-12-04): 'Next:' instead of a part number (a part number tells a first-time viewer they came in halfway); Bumper's voice (ElevenLabs), 48 kHz mono",
  "next_episode": {
   "episode": "EP.47",
   "film": "What happens when a car hits a pole sideways?",
@@ -17,59 +17,54 @@
  },
  "words": [
   {
-   "text": "Part",
-   "start": 0.4,
-   "end": 0.563229
-  },
-  {
-   "text": "fourteen",
-   "start": 0.598229,
-   "end": 1.027229
+   "text": "Next",
+   "start": 0.005604,
+   "end": 0.476
   },
   {
    "text": "what",
-   "start": 1.608229,
-   "end": 1.770229
+   "start": 1.149,
+   "end": 1.335
   },
   {
    "text": "happens",
-   "start": 1.817229,
-   "end": 2.084229
+   "start": 1.37,
+   "end": 1.637
   },
   {
    "text": "when",
-   "start": 2.119229,
-   "end": 2.246229
+   "start": 1.672,
+   "end": 1.8
   },
   {
    "text": "a",
-   "start": 2.281229,
-   "end": 2.304229
+   "start": 1.834,
+   "end": 1.869
   },
   {
    "text": "car",
-   "start": 2.339229,
-   "end": 2.537229
+   "start": 1.939,
+   "end": 2.194
   },
   {
    "text": "hits",
-   "start": 2.583229,
-   "end": 2.746229
+   "start": 2.252,
+   "end": 2.415
   },
   {
    "text": "a",
-   "start": 2.780229,
-   "end": 2.815229
+   "start": 2.45,
+   "end": 2.485
   },
   {
    "text": "pole",
-   "start": 2.862229,
-   "end": 3.106229
+   "start": 2.519,
+   "end": 2.775
   },
   {
    "text": "sideways",
-   "start": 3.140229,
-   "end": 3.744229
+   "start": 2.81,
+   "end": 3.448
   }
  ]
 }

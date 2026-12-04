@@ -1,11 +1,11 @@
 {
- "text": "Part sixteen: what happens when a car rolls over?",
+ "text": "Next: what happens when a car rolls over?",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.15",
- "audio_onset_s": 0.43,
- "source_mp3_sha256": "b826aadd9b3750cc1fba25bace48e648ee59d04b59192455fe035108d68dea92",
- "wav_sha256": "e0018990ee8832e2e926c67f01060dbddc7526d84fddccf81bf2019385a5850f",
- "note": "the series tail's short line (owner: keep the Short short; the subscribe ask is in the pinned comment) in Bumper's voice (ElevenLabs), 48 kHz mono. Part sixteen: EP.45 is part twelve, EP.46 thirteen, EP.47 fourteen, EP.48 fifteen",
+ "audio_onset_s": 0.036,
+ "source_mp3_sha256": "35f900fa08545683aafead31146ada2770fc1fddb7254f12918aa3dd4b876e95",
+ "wav_sha256": "cd8b9fc6c4d603309744467ba085949311ce56c51cf6f973b0ef56218acb7216",
+ "note": "v3 (owner's view numbers, 2026-12-04): 'Next:' instead of a part number (a part number tells a first-time viewer they came in halfway); Bumper's voice (ElevenLabs), 48 kHz mono",
  "next_episode": {
   "episode": "EP.49",
   "film": "What happens when a car rolls over?",
@@ -17,49 +17,44 @@
  },
  "words": [
   {
-   "text": "Part",
-   "start": 0.4,
-   "end": 0.56725
-  },
-  {
-   "text": "sixteen",
-   "start": 0.60225,
-   "end": 0.99725
+   "text": "Next",
+   "start": 0.006292,
+   "end": 0.441
   },
   {
    "text": "what",
-   "start": 1.62325,
-   "end": 1.80925
+   "start": 0.987,
+   "end": 1.138
   },
   {
    "text": "happens",
-   "start": 1.86725,
-   "end": 2.15825
+   "start": 1.173,
+   "end": 1.405
   },
   {
    "text": "when",
-   "start": 2.19225,
-   "end": 2.32025
+   "start": 1.44,
+   "end": 1.567
   },
   {
    "text": "a",
-   "start": 2.35525,
-   "end": 2.37825
+   "start": 1.602,
+   "end": 1.625
   },
   {
    "text": "car",
-   "start": 2.43625,
-   "end": 2.73825
+   "start": 1.672,
+   "end": 1.869
   },
   {
    "text": "rolls",
-   "start": 2.81925,
-   "end": 3.11025
+   "start": 1.927,
+   "end": 2.148
   },
   {
    "text": "over",
-   "start": 3.17925,
-   "end": 3.43525
+   "start": 2.194,
+   "end": 2.403
   }
  ]
 }
