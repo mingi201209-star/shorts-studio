@@ -1,70 +1,52 @@
 {
- "text": "Next: fifty-six miles an hour, stopped by barrels of sand.",
+ "text": "Next: a moose weighs half a ton.",
  "voice": "elevenlabs:Curious Mechanics - Bumper:K53Vjt7kKqCUbAwe7Y34",
  "rate": "speed 1.1",
- "audio_onset_s": 0.053,
- "source_mp3_sha256": "c6073eed8b21a85ce6d1d93afa1e26713f0f9eafbf7b7f6c3b15247045fd6b00",
- "wav_sha256": "1d1925615c17b9079ca9ee2062e176726ce84d86c2a160e84778c910763a9778",
- "note": "v2 (owner's view numbers, 2026-12-04): the teaser says 'Next:' and EP.50's first line (a fact), no part number (a part number tells a first-time viewer they came in halfway); Bumper's voice (ElevenLabs), 48 kHz mono",
+ "audio_onset_s": 0.018,
+ "source_mp3_sha256": "2fc965d9bebebe1311b104593ccfdb2db98e6d4c89d68df50831d977ec55e39c",
+ "wav_sha256": "ebf92cf75e1d598065c0b2f3e7a16b0dd86e6158d66ecbc5a9ab547d6f603367",
+ "note": "v2 (owner's view numbers, 2026-12-04): the teaser says 'Next:' and EP.50's first line (a fact), no part number (a part number tells a first-time viewer they came in halfway); Bumper's voice (ElevenLabs), 48 kHz mono; v3 (2026-12-04): EP.50 is the moose (the sand barrels were a repeat)",
  "next_episode": {
   "episode": "EP.50",
-  "film": "Fifty-six miles an hour, stopped by barrels of sand.",
-  "frames": [
-   0,
-   101
-  ],
-  "ci_run": "47346132267"
+  "film": "A moose weighs half a ton, and its body sits above your hood.",
+  "frames": null,
+  "ci_run": null
  },
  "words": [
   {
    "text": "Next",
-   "start": 0.023271,
-   "end": 0.418
+   "start": 0.0175,
+   "end": 0.372
   },
   {
-   "text": "fifty-six",
-   "start": 0.662,
-   "end": 1.231
+   "text": "a",
+   "start": 0.697,
+   "end": 0.755
   },
   {
-   "text": "miles",
-   "start": 1.289,
-   "end": 1.579
+   "text": "moose",
+   "start": 0.859,
+   "end": 1.126
   },
   {
-   "text": "an",
-   "start": 1.625,
-   "end": 1.695
+   "text": "weighs",
+   "start": 1.184,
+   "end": 1.44
   },
   {
-   "text": "hour",
-   "start": 1.753,
-   "end": 2.02
+   "text": "half",
+   "start": 1.486,
+   "end": 1.649
   },
   {
-   "text": "stopped",
-   "start": 2.345,
-   "end": 2.659
+   "text": "a",
+   "start": 1.707,
+   "end": 1.73
   },
   {
-   "text": "by",
-   "start": 2.682,
-   "end": 2.798
-  },
-  {
-   "text": "barrels",
-   "start": 2.879,
-   "end": 3.251
-  },
-  {
-   "text": "of",
-   "start": 3.297,
-   "end": 3.367
-  },
-  {
-   "text": "sand",
-   "start": 3.425,
-   "end": 3.808
+   "text": "ton",
+   "start": 1.788,
+   "end": 2.009
   }
  ]
 }
