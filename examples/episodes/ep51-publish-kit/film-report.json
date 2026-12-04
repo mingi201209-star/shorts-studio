@@ -1,0 +1,363 @@
+{
+ "overlap_physics": {
+  "status": "PASS",
+  "problems": [],
+  "old": {
+   "kind": "old",
+   "speed_mph": 40,
+   "rails_miss": true,
+   "overlap_frac": 0.224,
+   "peak_kn": 400.0,
+   "crush_m": 0.831,
+   "wheel_back_m": 0.428,
+   "wheel_t": 0.023,
+   "contact_ended": null,
+   "stopped_t": 0.311,
+   "exit_mph": 0.0,
+   "end_xy": [
+    0.72,
+    -1.1
+   ],
+   "end_yaw_deg": 15.4
+  },
+  "new": {
+   "kind": "new",
+   "speed_mph": 40,
+   "rails_miss": true,
+   "overlap_frac": 0.224,
+   "peak_kn": 347.1,
+   "crush_m": 1.002,
+   "wheel_back_m": 0.12,
+   "wheel_t": 0.023,
+   "contact_ended": 0.06589999999999883,
+   "stopped_t": null,
+   "exit_mph": 27.4,
+   "end_xy": [
+    10.17,
+    11.14
+   ],
+   "end_yaw_deg": -9.1
+  }
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 19.7,
+  "wpm": 197,
+  "seconds": 21.293
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 3.59,
+  "subject_in_frame_min": 1.0,
+  "subject_width_min": 0.657
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0.4,
+    "segment": "A1-test"
+   },
+   {
+    "line": 2,
+    "cue_s": 3.65,
+    "segment": "A2-tree"
+   },
+   {
+    "line": 3,
+    "cue_s": 7.81,
+    "segment": "A3-wheel"
+   },
+   {
+    "line": 4,
+    "cue_s": 11.62,
+    "segment": "B1-old-test"
+   },
+   {
+    "line": 5,
+    "cue_s": 16.92,
+    "segment": "C1-outward"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 18.96,
+    "sound": "signature reveal sting",
+    "segment": "C2-glances"
+   }
+  ]
+ },
+ "no_scene_text": {
+  "status": "PASS",
+  "problems": []
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 1.593
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 149.16250321502056,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.918333,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 1.7516660000000002,
+    "rows_in_band": [
+     1436,
+     1505
+    ]
+   },
+   {
+    "t": 2.412395,
+    "rows_in_band": [
+     1436,
+     1502
+    ]
+   },
+   {
+    "t": 3.1385825,
+    "rows_in_band": [
+     1448,
+     1505
+    ]
+   },
+   {
+    "t": 4.1188579999999995,
+    "rows_in_band": [
+     1437,
+     1504
+    ]
+   },
+   {
+    "t": 4.839108,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 5.523607500000001,
+    "rows_in_band": [
+     1436,
+     1502
+    ]
+   },
+   {
+    "t": 6.3867329999999995,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 7.2438575,
+    "rows_in_band": [
+     1437,
+     1504
+    ]
+   },
+   {
+    "t": 8.265778000000001,
+    "rows_in_band": [
+     1436,
+     1505
+    ]
+   },
+   {
+    "t": 9.075298499999999,
+    "rows_in_band": [
+     1436,
+     1502
+    ]
+   },
+   {
+    "t": 9.8610065,
+    "rows_in_band": [
+     1437,
+     1505
+    ]
+   },
+   {
+    "t": 10.777674,
+    "rows_in_band": [
+     1436,
+     1505
+    ]
+   },
+   {
+    "t": 11.206257,
+    "rows_in_band": [
+     1437,
+     1505
+    ]
+   },
+   {
+    "t": 12.103199499999999,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 12.740095499999999,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 13.5317615,
+    "rows_in_band": [
+     1437,
+     1502
+    ]
+   },
+   {
+    "t": 14.561533,
+    "rows_in_band": [
+     1436,
+     1502
+    ]
+   },
+   {
+    "t": 15.3948665,
+    "rows_in_band": [
+     1436,
+     1504
+    ]
+   },
+   {
+    "t": 16.2519915,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   },
+   {
+    "t": 17.434641,
+    "rows_in_band": [
+     1436,
+     1502
+    ]
+   },
+   {
+    "t": 18.142974,
+    "rows_in_band": [
+     1437,
+     1504
+    ]
+   },
+   {
+    "t": 18.785828,
+    "rows_in_band": [
+     1437,
+     1502
+    ]
+   },
+   {
+    "t": 19.589411499999997,
+    "rows_in_band": [
+     1437,
+     1505
+    ]
+   },
+   {
+    "t": 20.1965365,
+    "rows_in_band": [
+     1437,
+     1493
+    ]
+   }
+  ],
+  "widest_line_px": 654
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 10,
+  "speech_over_effects_db_min": 12.6,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.4,
+  "mix_peak_dbfs": -2.0
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "9c6e7414f38c27a6c6a2a3e3d59fdf84275f6166f40a60dc65702e2fd134386b"
+ },
+ "frames": 511,
+ "seconds": 21.292,
+ "narration_sha256": "67835d7a395f183006b6277a13eac2020fb2117111e1491f6914d8b448dc8180",
+ "loop": "none",
+ "format": "explainer: the odd thing, why, what the old way missed; no mascot, no teaser",
+ "segments": [
+  {
+   "label": "A1-test",
+   "t0": 0.0,
+   "t1": 3.5881499999999997
+  },
+  {
+   "label": "A2-tree",
+   "t0": 3.5881499999999997,
+   "t1": 7.752924
+  },
+  {
+   "label": "A3-wheel",
+   "t0": 7.752924,
+   "t1": 11.560575
+  },
+  {
+   "label": "B1-old-test",
+   "t0": 11.560575,
+   "t1": 14.819158000000002
+  },
+  {
+   "label": "B2-crumpled",
+   "t0": 14.819158000000002,
+   "t1": 16.856308000000002
+  },
+  {
+   "label": "C1-outward",
+   "t0": 16.856308000000002,
+   "t1": 18.960099000000003
+  },
+  {
+   "label": "C2-glances",
+   "t0": 18.960099000000003,
+   "t1": 21.293
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}
