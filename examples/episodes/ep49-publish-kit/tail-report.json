@@ -16,45 +16,44 @@
  "tail_is_next_episode": {
   "status": "PASS",
   "frames": 102,
-  "renderer_source_sha256": "bcbd8030201f54d40ccd50cb70f04802ba28fd47699e7c8122027e6c58447b87",
+  "renderer_source_sha256": "81f16b43c782cacf72abe4ba85ead2002471441d2b58326e83a8af022e9b1e6e",
   "segments": [
    "A1-hit",
-   "A2-plough",
-   "A3-stopped"
+   "A2-burst"
   ]
  },
  "captions_say_the_line": {
   "status": "PASS",
-  "captions": "Part seventeen: what happens when a car hits sand barrels?",
-  "spoken": "Part seventeen: what happens when a car hits sand barrels?"
+  "captions": "Next: fifty-six miles an hour, stopped by barrels of sand.",
+  "spoken": "Next: fifty-six miles an hour, stopped by barrels of sand."
  },
  "captions_visible": {
   "status": "PASS",
   "method": "encoded frame vs caption-free composed frame",
   "evidence": [
    {
-    "t": 18.352281166666668,
-    "rows_in_band": [
-     1437,
-     1493
-    ]
-   },
-   {
-    "t": 19.464395666666668,
+    "t": 18.319531166666668,
     "rows_in_band": [
      1436,
      1504
     ]
    },
    {
-    "t": 19.975395666666667,
+    "t": 19.660395666666666,
     "rows_in_band": [
      1436,
-     1493
+     1504
     ]
    },
    {
-    "t": 20.87478116666667,
+    "t": 20.484895666666667,
+    "rows_in_band": [
+     1436,
+     1504
+    ]
+   },
+   {
+    "t": 21.178531166666666,
     "rows_in_band": [
      1436,
      1493
@@ -71,7 +70,7 @@
   "problems": [],
   "frozen_frames": 0,
   "frozen_frame_numbers": [],
-  "median_diff": 3.942
+  "median_diff": 4.026
  },
  "black_opening": {
   "status": "PASS",
@@ -86,10 +85,10 @@
   "problems": [],
   "mix_lufs": -15.2,
   "mix_true_peak_dbfs": -1.8,
-  "speech_over_effects_db_min": 11.3,
+  "speech_over_effects_db_min": 8.2,
   "film_gain_fit": 1.0887,
   "film_fit_residual_db": -18.6,
-  "line_gain_db": 5.7,
+  "line_gain_db": 5.6,
   "overall_trim_db": 0.4,
   "film_mix_gain_db": 0.17,
   "film_mix_residual_db": -35.2,
@@ -100,27 +99,27 @@
  "cues": [
   {
    "start": 17.541666666666668,
-   "end": 19.162895666666667,
-   "text": "Part seventeen: what"
+   "end": 19.097395666666667,
+   "text": "Next: fifty-six miles"
   },
   {
-   "start": 19.208895666666667,
-   "end": 19.719895666666666,
-   "text": "happens when a"
+   "start": 19.143395666666667,
+   "end": 20.177395666666666,
+   "text": "an hour, stopped"
   },
   {
-   "start": 19.777895666666666,
-   "end": 20.17289566666667,
-   "text": "car hits"
+   "start": 20.200395666666665,
+   "end": 20.769395666666668,
+   "text": "by barrels"
   },
   {
-   "start": 20.20789566666667,
+   "start": 20.815395666666667,
    "end": 21.541666666666668,
-   "text": "sand barrels?"
+   "text": "of sand."
   }
  ],
  "film_sha256": "0f67da71abde5e4983e86d8d06ca57821844f247a74e8150ff1816a51cdb37bb",
- "cta_wav_sha256": "ed8bdc1b1937265e8054a3c72cd67690010b6c88777716812431da2544f5544f",
+ "cta_wav_sha256": "1d1925615c17b9079ca9ee2062e176726ce84d86c2a160e84778c910763a9778",
  "voice_at_s": 0.25,
  "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
  "note": "nothing uploaded; the sound and the voice are not human-checked"
