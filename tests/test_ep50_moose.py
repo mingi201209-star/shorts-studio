@@ -1,3 +1,6 @@
+import shutil
+
+import pytest
 """EP.50 a car hitting a moose: the model's claims, the opening's timing, the narration's lead-in."""
 from benchmarks.hook_gate import opening_rule
 from benchmarks.moose import moose_motion as m
@@ -49,6 +52,7 @@ def test_film_cuts_on_the_words_and_reveal_has_the_landing():
     assert ftl.frame_state(ftl.OPENING_FRAMES)["film"] and not ftl.frame_state(ftl.OPENING_FRAMES - 1)["film"]
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="the loudness meter is ffmpeg's (the final job measures it)")
 def test_sound_keeps_the_voice_clear(tmp_path):
     from benchmarks.moose import moose_film_timeline as ftl
     from benchmarks.moose import moose_sfx
