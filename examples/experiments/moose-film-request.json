@@ -1,6 +1,8 @@
 {
- "shard": 6,
+ "shard": 12,
  "res_scale": 1.0,
  "samples": 48,
- "note": "EP.50 moose opening frames 0-137 (retry: the scan now from assets/moose)"
+ "film": true,
+ "opening_run": "47417222447",
+ "note": "EP.50 moose: the rest of the film (frames 138-393), then assembly with the opening and every gate"
 }
