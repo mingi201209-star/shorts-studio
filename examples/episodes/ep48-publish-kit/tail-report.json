@@ -1,0 +1,114 @@
+{
+ "length": {
+  "status": "PASS",
+  "problems": [],
+  "film_frames": 418,
+  "tail_frames": 90,
+  "seconds": 21.167,
+  "film_seconds": 17.417,
+  "tail_seconds": 3.75
+ },
+ "film_part_unchanged": {
+  "status": "PASS",
+  "psnr_db": 54.31,
+  "min_db": 38.0
+ },
+ "tail_is_next_episode": {
+  "status": "PASS",
+  "frames": 90,
+  "renderer_source_sha256": "1739dc6b2de68236f4055ab64efa6d47b57ee0679a980f8977232fb78469d084",
+  "segments": [
+   "A1-trip",
+   "A2-roof"
+  ]
+ },
+ "captions_say_the_line": {
+  "status": "PASS",
+  "captions": "Part sixteen: what happens when a car rolls over?",
+  "spoken": "Part sixteen: what happens when a car rolls over?"
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 18.371291666666668,
+    "rows_in_band": [
+     1437,
+     1492
+    ]
+   },
+   {
+    "t": 19.38941666666667,
+    "rows_in_band": [
+     1437,
+     1503
+    ]
+   },
+   {
+    "t": 20.43479166666667,
+    "rows_in_band": [
+     1436,
+     1493
+    ]
+   }
+  ]
+ },
+ "no_scene_text": {
+  "status": "PASS",
+  "problems": []
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 1.269
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 150.57006558641976,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.8,
+  "speech_over_effects_db_min": 14.8,
+  "film_gain_fit": 1.0676,
+  "film_fit_residual_db": -20.4,
+  "line_gain_db": 5.8,
+  "overall_trim_db": 0.4,
+  "film_mix_gain_db": 0.21,
+  "film_mix_residual_db": -34.9,
+  "film_samples": 836000,
+  "tail_samples": 180000
+ },
+ "status": "PASS",
+ "cues": [
+  {
+   "start": 17.666666666666668,
+   "end": 19.075916666666668,
+   "text": "Part sixteen: what"
+  },
+  {
+   "start": 19.133916666666668,
+   "end": 19.64491666666667,
+   "text": "happens when a"
+  },
+  {
+   "start": 19.70291666666667,
+   "end": 21.166666666666668,
+   "text": "car rolls over?"
+  }
+ ],
+ "film_sha256": "858733b5d4944263974dc8fd0ba42ec9732f90433707e4a6b8b46a9a6e920475",
+ "cta_wav_sha256": "e0018990ee8832e2e926c67f01060dbddc7526d84fddccf81bf2019385a5850f",
+ "voice_at_s": 0.25,
+ "loop": "given up for the next-episode teaser (owner plan 2026-11-26)",
+ "note": "nothing uploaded; the sound and the voice are not human-checked"
+}

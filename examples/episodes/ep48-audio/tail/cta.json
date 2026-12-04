@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.49",
   "film": "What happens when a car rolls over?",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   89
+  ],
+  "ci_run": "47213002377"
  },
  "words": [
   {
