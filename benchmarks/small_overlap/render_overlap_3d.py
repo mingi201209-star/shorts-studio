@@ -134,7 +134,7 @@ def tree():
     bark = fd._bump_mat("Bark", (0.11, 0.085, 0.065), 0.95, 9.0, 1.2)
     leaf = fd._bump_mat("Tree leaves", (0.05, 0.11, 0.03), 0.85, 14.0, 0.6)
     P = []
-    bpy.ops.mesh.primitive_cylinder_add(radius=m.R_TREE, depth=4.2, vertices=40, location=(tl.OX + m.XT, tl.OY + m.YT, 2.1))
+    bpy.ops.mesh.primitive_cylinder_add(radius=m.R_TREE, depth=4.2, vertices=64, location=(tl.OX + m.XT, tl.OY + m.YT, 2.1))
     tr = bpy.context.object
     tr.name = "Tree trunk"
     me = tr.data
@@ -146,14 +146,13 @@ def tree():
         v.co.x *= taper * ridge
         v.co.y *= taper * ridge
     tr.data.materials.append(bark)
-    sub = tr.modifiers.new("Bark detail", "SUBSURF")
-    sub.levels = sub.render_levels = 1
+    bpy.ops.object.shade_smooth()
     P.append(tr)
     rng = np.random.default_rng(51)
     for k, (h, az, ln) in enumerate([(2.6, 0.4, 1.5), (3.0, 2.3, 1.3), (3.4, 4.1, 1.2), (2.2, 5.3, 1.1)]):
         a = Vector((tl.OX + m.XT, tl.OY + m.YT, h))
         b = a + Vector((math.cos(az) * ln, math.sin(az) * ln, 0.9))
-        P.append(_tube(f"Tree limb {k}", a, b, 0.06, bark, None))
+        P.append(_tube(f"Tree limb {k}", a, b, 0.045, bark, None))
     for k in range(14):
         az, rad = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 1.3)
         loc = (tl.OX + m.XT + math.cos(az) * rad, tl.OY + m.YT + math.sin(az) * rad, rng.uniform(3.9, 5.3))

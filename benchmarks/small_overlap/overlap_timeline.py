@@ -28,10 +28,10 @@ def cam(loc, target, lens, fstop=0.0, roll=0.0):
 
 
 # world: the trunk at (OX, OY); the car drives +y with its centre line about 0.6 m to the trunk's right (+x)
-A1 = cam((OX + 2.7, OY + 2.6, 1.35), (OX + 0.35, OY - 0.6, 0.6), 24.0)     # ahead and to the right: the corner buried in the trunk
-A1_B = cam((OX + 2.3, OY + 2.3, 2.4), (OX + 0.45, OY - 0.7, 0.4), 24.0)     # rising to look down on the rails as the body clears
-A2 = cam((OX - 2.3, OY - 0.7, 1.35), (OX + 0.5, OY - 0.8, 0.55), 24.0)      # the driver's side, see-through: the wheel shoved back
-A2_B = cam((OX - 2.1, OY - 0.9, 1.3), (OX + 0.5, OY - 0.95, 0.5), 24.0)
+A1 = cam((OX + 2.3, OY + 2.2, 1.3), (OX + 0.35, OY - 0.55, 0.62), 26.0)     # ahead and to the right: the corner buried in the trunk
+A1_B = cam((OX + 2.0, OY + 2.0, 2.3), (OX + 0.45, OY - 0.7, 0.4), 26.0)     # rising to look down on the rails as the body clears
+A2 = cam((OX - 1.7, OY - 1.7, 1.05), (OX + 0.45, OY - 0.35, 0.6), 30.0)      # the driver's side from behind, see-through: the wheel
+A2_B = cam((OX - 1.55, OY - 1.6, 1.0), (OX + 0.45, OY - 0.45, 0.6), 30.0)      # shoved back, the trunk ahead of it
 
 ROWS = [
     ("A1-corner", 0, A1, A1_B, {"ghost_in": GHOST_IN}, (1,)),
