@@ -22,8 +22,8 @@ def cam(loc, target, lens, fstop=0.0, roll=0.0):
 
 
 # the pole stands at the origin; the car slides toward -x, its nose to +y, its driver's side (left, -x) first
-A1 = cam((-2.7, -2.3, 2.05), (0.9, 0.35, 0.72), 26.0)               # on the sidewalk behind the pole, above the roof line, off the car's rear
-A1_B = cam((-2.5, -2.1, 1.95), (0.9, 0.4, 0.72), 26.0)
+A1 = cam((-2.7, -2.3, 2.05), (0.9, 0.35, 0.72), 24.0)               # on the sidewalk behind the pole, above the roof line, off the car's rear
+A1_B = cam((-2.5, -2.1, 1.95), (0.9, 0.4, 0.72), 24.0)
 A2 = cam((1.35, 0.25, 4.0), (1.0, 0.25, 0.0), 22.0, roll=90.0)        # replayed from above, under the lantern: the side wrapping round the pole
 A2_B = cam((1.3, 0.25, 3.7), (1.0, 0.25, 0.0), 22.0, roll=90.0)
 A3 = cam((-3.0, 3.8, 2.7), (0.6, -0.2, 0.6), 30.0)                  # wide from the sidewalk ahead, looking down: the car stopped, wrapped on the pole
