@@ -9,8 +9,11 @@
  "next_episode": {
   "episode": "EP.50",
   "film": "Fifty-six miles an hour, stopped by barrels of sand.",
-  "frames": null,
-  "ci_run": null
+  "frames": [
+   0,
+   101
+  ],
+  "ci_run": "47346132267"
  },
  "words": [
   {
