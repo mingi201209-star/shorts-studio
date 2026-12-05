@@ -161,8 +161,10 @@ def visible_action(frames: list[dict]) -> dict:
          "the new spring holding")
     need("F1-same-bump", lambda ps: ps[0]["front_y"] < 0 < ps[-1]["front_y"] and all(p["engine_on"] for p in ps),
          "the fixed car over the same ridge, engine running")
-    need("F2-stays", lambda ps: all(p["switch"] == "fixed" and p["position"] == "RUN" for p in ps) and swing(ps) > 20 and ps[-1]["xray"] > 0.9,
-         "the keys shaking and the key staying in RUN")
+    need("F2-shakes", lambda ps: all(p["switch"] == "fixed" and p["position"] == "RUN" for p in ps) and swing(ps) > 20,
+         "the keys shaking, the key in RUN")
+    need("F3-stays", lambda ps: all(p["switch"] == "fixed" and p["position"] == "RUN" and p["xray"] > 0.9 for p in ps),
+         "the plunger staying in the RUN notch")
     need(tl.REVEAL, lambda ps: all(p["ring"] == "light" and p["position"] == "RUN" for p in ps), "a light ring, the key in RUN")
     need("G2-pull", lambda ps: all(p["ring"] == "heavy" and p["overlay"] == "pull" for p in ps) and ps[-1]["xray"] > 0.9,
          "the heavy bunch's pull and the switch")

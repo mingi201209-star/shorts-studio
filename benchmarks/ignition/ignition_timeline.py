@@ -17,8 +17,8 @@ Lines and shots:
 5. GM's fund paid claims for 124 deaths, | and every switch got a stronger spring.
    E1 the car rolling off the road into the field toward the trees ("124").  E2 macro: the new, thick spring.
 6. Now the same bump | just shakes the keys, and the key stays in run.
-   F1 the car (the fixed switch) over the same ridge.  F2 the bunch swinging hard, the key in RUN; the camera pushes into the lock and
-   it turns see-through: the plunger stays in its notch.
+   F1 the car (the fixed switch) over the same ridge.  F2 the bunch swinging hard, the key in RUN.  F3 macro: the plunger stays in
+   its notch.
 7. So keep your key ring light: | everything hanging from it is pulling on your ignition switch.
    G1 (reveal) the key with a light ring over the bump: barely moves.  G2 the heavy bunch, its pull glowing, pushing into the switch.
 
@@ -92,12 +92,14 @@ SHOTS = [
      dict(KEY, switch="fixed", ring="heavy", sim0=0.3, rate=1.0, xray=1.0), (5,), "spring"),
     ("F1-same-bump", 6, cam("world", (cp.XM - 2.0, 4.2, 0.35), (cp.XM + 0.2, -3.0, 0.45), 28.0),
      cam("world", (cp.XM - 2.0, 4.2, 0.35), (cp.XM + 0.4, -0.5, 0.5), 28.0), dict(set="road", car="fixed", sim0=0.55, rate=0.7), (6,), None),
-    ("F2-stays", (6, "shakes"), ccam((0.1, -0.17, -0.07), (-0.02, 0.0, -0.045), 35.0), ccam((0.003, SW + 0.022, 0.0115), (0.0, SW, 0.0098), 55.0),
-     dict(KEY, nowheel=True, switch="fixed", ring="heavy", sim0=0.98, rate=0.35, xray=(0.0, 1.0), push=True), (6,), "plunger"),
+    ("F2-shakes", (6, "shakes"), ccam((0.06, -0.12, -0.09), (0.0, 0.0, -0.075), 32.0, 4.0), ccam((0.058, -0.115, -0.088), (0.0, 0.0, -0.075), 32.0, 4.0),
+     dict(KEY, nowheel=True, switch="fixed", ring="heavy", sim0=0.98, rate=0.35, overlay="pull"), (6,), "key ring"),
+    ("F3-stays", (6, "and"), ccam((0.003, SW + 0.024, 0.0115), (0.0, SW, 0.0095), 55.0), ccam((0.003, SW + 0.022, 0.011), (0.0, SW, 0.0095), 55.0),
+     dict(KEY, switch="fixed", ring="heavy", sim0=1.0, rate=0.12, xray=1.0), (6,), "plunger"),
     ("G1-light", 7, ccam((0.075, -0.125, -0.06), (-0.02, 0.0, -0.045), 35.0, 5.6), ccam((0.07, -0.118, -0.057), (-0.02, 0.0, -0.045), 35.0, 5.6),
      dict(KEY, nowheel=True, switch="weak", ring="light", sim0=0.85, rate=0.45), (7,), None),
     ("G2-pull", (7, "everything"), ccam((0.105, -0.18, -0.075), (-0.02, 0.0, -0.04), 33.0), ccam((0.032, SW + 0.052, 0.03), (0.0, SW, 0.009), 40.0),
-     dict(KEY, nowheel=True, switch="weak", ring="heavy", sim0=0.0, rate=0.0, turn=(0.0, 0.0), xray=(0.2, 1.0), overlay="pull", push=True), (7,), "switch"),
+     dict(KEY, nowheel=True, switch="weak", ring="heavy", sim0=0.2, rate=0.15, xray=(0.2, 1.0), overlay="pull", push=True), (7,), "switch"),
 ]
 
 
@@ -190,7 +192,8 @@ def frame_state(f: int, segs: list[dict] | None = None) -> dict:
     sc = seg["scene"]
     t = sc["sim0"] + sc["rate"] * (ft - seg["t0"])
     a, b = resolve_cam(seg["cam_a"], sc, t), resolve_cam(seg["cam_b"], sc, t)
-    ue = _ease(u) if not sc.get("push") else _ease(min(1.0, u / 0.5)) ** 1.4      # a push into the lock: in by half the shot
+    # a push into the lock: most of the way in by half the shot, then still creeping in to the end (never a frozen frame)
+    ue = _ease(u) if not sc.get("push") else 0.88 * _ease(min(1.0, u / 0.5)) ** 1.4 + 0.12 * u
     c = {"loc": tuple(x + (y - x) * ue for x, y in zip(a["loc"], b["loc"])),
          "target": tuple(x + (y - x) * ue for x, y in zip(a["target"], b["target"])), "lens": a["lens"] + (b["lens"] - a["lens"]) * ue,
          "fstop": a["fstop"], "roll": 0.0}

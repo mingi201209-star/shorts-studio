@@ -30,7 +30,7 @@ def test_every_part_line_has_a_close_up():
     """The owner's rule (2026-12-05): the lines that explain a part have a shot that names it (checked on the pictures in assembly)."""
     parts = {s["label"]: s["part"] for s in tl.segments() if s["part"]}
     assert {"spring", "plunger", "switch", "key ring", "airbag", "tach"} <= set(parts.values())
-    for label in ("B2-spring", "B3-plunger", "C4-tug", "E2-new-spring", "F2-stays"):
+    for label in ("B2-spring", "B3-plunger", "C4-tug", "E2-new-spring", "F3-stays"):
         assert label in parts
 
 
