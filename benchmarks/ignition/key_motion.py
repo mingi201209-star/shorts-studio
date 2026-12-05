@@ -28,6 +28,7 @@ FRICTION = 0.006               # the rotor's dry friction (N m)
 SWITCHES = {"weak": 0.08, "fixed": 0.30}       # HOLD: the detent's peak torque (N m)
 RINGS = {"heavy": 0.20, "light": 0.03}
 BUMP_T, BUMP_S, BUMP_G = 1.0, 0.07, 2.6
+SIDE_G = 1.2
 T_END = 3.0
 DT = 2.0e-5
 
@@ -39,6 +40,14 @@ def column_accel(t: float) -> float:
         a += BUMP_G * G * math.sin(math.pi * (t - BUMP_T) / BUMP_S)
     elif BUMP_T + BUMP_S <= t < BUMP_T + 2.4 * BUMP_S:
         a -= 0.8 * G * math.sin(math.pi * (t - BUMP_T - BUMP_S) / (1.4 * BUMP_S))
+    return a
+
+
+def column_side(t: float) -> float:
+    """The column's sideways acceleration in the key's plane (m/s^2): the bump also kicks the car sideways a little."""
+    a = 0.12 * G * math.sin(2 * math.pi * 9.0 * t + 0.7) * math.sin(2 * math.pi * 1.3 * t)
+    if BUMP_T <= t < BUMP_T + 1.6 * BUMP_S:
+        a += SIDE_G * G * math.sin(math.pi * (t - BUMP_T) / (1.6 * BUMP_S))
     return a
 
 
@@ -68,10 +77,9 @@ def simulate(switch: str, ring: str) -> tuple:
         g_eff = G + column_accel(t)
         psi = head0 + theta
         hx, hy = R_HOLE * math.sin(psi), R_HOLE * math.cos(psi)              # the hole (x right, y up)
-        # hole acceleration from the key turning (tangential and centripetal), in the column's frame
-        al = 0.0
         # the ring: pendulum on a moving pivot; force on the pivot along the link
-        tension = m * (g_eff * math.cos(beta) + L_RING * bom * bom)
+        a_side = column_side(t)
+        tension = m * max(0.0, g_eff * math.cos(beta) - a_side * math.sin(beta) + L_RING * bom * bom)
         fx, fy = tension * math.sin(beta), -tension * math.cos(beta)          # pulls the hole toward the ring
         tau_ring = -(hx * fy - hy * fx)                                       # clockwise positive
         tau = tau_ring + detent(theta, hold) - C_KEY * om
@@ -85,7 +93,7 @@ def simulate(switch: str, ring: str) -> tuple:
         # the pivot's acceleration (key turning), for the ring's swing
         ax = R_HOLE * (al * math.cos(psi) - om * om * math.sin(psi))
         ay = R_HOLE * (-al * math.sin(psi) - om * om * math.cos(psi))
-        b_al = -(g_eff * math.sin(beta) + ax * math.cos(beta) + ay * math.sin(beta)) / L_RING - 2.5 * bom
+        b_al = -(g_eff * math.sin(beta) + (ax + a_side) * math.cos(beta) + ay * math.sin(beta)) / L_RING - 2.5 * bom
         om += al * DT
         theta += om * DT
         bom += b_al * DT
