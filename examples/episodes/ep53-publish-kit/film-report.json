@@ -1,0 +1,674 @@
+{
+ "physics": {
+  "status": "PASS",
+  "problems": [],
+  "key": {
+   "status": "PASS",
+   "problems": [],
+   "cases": {
+    "weak/heavy": {
+     "switch": "weak",
+     "ring": "heavy",
+     "hold_nm": 0.08,
+     "ring_static_nm": 0.0614,
+     "peak_ring_torque_nm": 0.4778,
+     "turned_to_acc_t": 1.01504,
+     "end_deg": -34.9,
+     "min_deg": -35.22
+    },
+    "weak/light": {
+     "switch": "weak",
+     "ring": "light",
+     "hold_nm": 0.08,
+     "ring_static_nm": 0.0092,
+     "peak_ring_torque_nm": 0.0351,
+     "turned_to_acc_t": null,
+     "end_deg": -0.6,
+     "min_deg": -1.92
+    },
+    "fixed/heavy": {
+     "switch": "fixed",
+     "ring": "heavy",
+     "hold_nm": 0.3,
+     "ring_static_nm": 0.0614,
+     "peak_ring_torque_nm": 0.2346,
+     "turned_to_acc_t": null,
+     "end_deg": -1.05,
+     "min_deg": -4.44
+    },
+    "fixed/light": {
+     "switch": "fixed",
+     "ring": "light",
+     "hold_nm": 0.3,
+     "ring_static_nm": 0.0092,
+     "peak_ring_torque_nm": 0.035,
+     "turned_to_acc_t": null,
+     "end_deg": -0.16,
+     "min_deg": -0.5
+    }
+   }
+  },
+  "car": {
+   "status": "PASS",
+   "problems": [],
+   "key_turned_s": 1.01504,
+   "leaves_lane_s": 2.07,
+   "speed_at_6s_mph": 26.2
+  }
+ },
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "B1-switch",
+    "part": "switch",
+    "size_min": 0.671,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B2-spring",
+    "part": "spring",
+    "size_min": 0.376,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B3-plunger",
+    "part": "plunger",
+    "size_min": 0.358,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B4-run",
+    "part": "key",
+    "size_min": 0.354,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C1-weak",
+    "part": "spring",
+    "size_min": 0.38,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C3-ring",
+    "part": "key ring",
+    "size_min": 0.352,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C4-tug",
+    "part": "plunger",
+    "size_min": 0.375,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D1-revs",
+    "part": "tach",
+    "size_min": 0.511,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D3-airbag",
+    "part": "airbag",
+    "size_min": 0.601,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E2-new-spring",
+    "part": "spring",
+    "size_min": 0.362,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F2-shakes",
+    "part": "key ring",
+    "size_min": 0.364,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F3-stays",
+    "part": "plunger",
+    "size_min": 0.375,
+    "inside_min": 1.0
+   },
+   {
+    "label": "G2-pull",
+    "part": "switch",
+    "size_min": 0.674,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 33.9,
+  "wpm": 194,
+  "seconds": 37.186
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 3.46,
+  "subject_in_frame_min": 1.0,
+  "subject_width_min": 0.458
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0.4,
+    "segment": "A1-key"
+   },
+   {
+    "line": 2,
+    "cue_s": 6.53,
+    "segment": "B1-switch"
+   },
+   {
+    "line": 3,
+    "cue_s": 12.69,
+    "segment": "C1-weak"
+   },
+   {
+    "line": 4,
+    "cue_s": 18.66,
+    "segment": "D1-revs"
+   },
+   {
+    "line": 5,
+    "cue_s": 23.17,
+    "segment": "E1-field"
+   },
+   {
+    "line": 6,
+    "cue_s": 28.42,
+    "segment": "F1-same-bump"
+   },
+   {
+    "line": 7,
+    "cue_s": 31.8,
+    "segment": "G1-light"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 31.735,
+    "sound": "signature reveal sting",
+    "segment": "G1-light"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "2.6 MILLION",
+   "124"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 1.643
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 81.21990997942387,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 1.5790415,
+    "rows_in_band": [
+     1006,
+     1171
+    ]
+   },
+   {
+    "t": 3.46,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 4.5135615,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 5.156416,
+    "rows_in_band": [
+     1106,
+     1185
+    ]
+   },
+   {
+    "t": 5.900479,
+    "rows_in_band": [
+     1098,
+     1171
+    ]
+   },
+   {
+    "t": 7.0814520000000005,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 8.135035499999999,
+    "rows_in_band": [
+     1098,
+     1181
+    ]
+   },
+   {
+    "t": 9.039806,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 9.7302855,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 10.58741,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 11.444576999999999,
+    "rows_in_band": [
+     1098,
+     1162
+    ]
+   },
+   {
+    "t": 11.920744,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 12.2540975,
+    "rows_in_band": [
+     1099,
+     1161
+    ]
+   },
+   {
+    "t": 13.167238000000001,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 13.941051,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 14.7803425,
+    "rows_in_band": [
+     1114,
+     1169
+    ]
+   },
+   {
+    "t": 15.458905,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 16.3339255,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 16.988655,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   },
+   {
+    "t": 17.50653,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 18.077946500000003,
+    "rows_in_band": [
+     1104,
+     1184
+    ]
+   },
+   {
+    "t": 19.0148985,
+    "rows_in_band": [
+     1098,
+     1177
+    ]
+   },
+   {
+    "t": 19.812503,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 20.592273499999997,
+    "rows_in_band": [
+     1104,
+     1172
+    ]
+   },
+   {
+    "t": 21.276794,
+    "rows_in_band": [
+     1099,
+     1176
+    ]
+   },
+   {
+    "t": 21.9851485,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 22.616086,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 23.7494545,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 25.041121500000003,
+    "rows_in_band": [
+     1098,
+     1170
+    ]
+   },
+   {
+    "t": 26.3387465,
+    "rows_in_band": [
+     1099,
+     1182
+    ]
+   },
+   {
+    "t": 27.118517500000003,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 27.779226,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 28.781636499999998,
+    "rows_in_band": [
+     1099,
+     1170
+    ]
+   },
+   {
+    "t": 29.412574,
+    "rows_in_band": [
+     1099,
+     1176
+    ]
+   },
+   {
+    "t": 30.144740499999997,
+    "rows_in_band": [
+     1107,
+     1176
+    ]
+   },
+   {
+    "t": 30.847095,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 31.353053,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 32.1292775,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 32.760234999999994,
+    "rows_in_band": [
+     1106,
+     1177
+    ]
+   },
+   {
+    "t": 34.034026999999995,
+    "rows_in_band": [
+     1014,
+     1177
+    ]
+   },
+   {
+    "t": 34.754277,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 35.129277,
+    "rows_in_band": [
+     1113,
+     1187
+    ]
+   },
+   {
+    "t": 35.6411935,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   }
+  ],
+  "widest_line_px": 824
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 37,
+  "speech_over_effects_db_min": 9.9,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.8,
+  "mix_peak_dbfs": -2.0
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "dbbe5edb1a3b17db77fc0d33e10b96dab1b759113db5a50a0fbd68e2c30ee92a"
+ },
+ "frames": 892,
+ "seconds": 37.167,
+ "narration_sha256": "0b1977bc761227000eca4141dd40cee9d6e884e086f41624f71f5e0705410d8f",
+ "loop": "none",
+ "format": "real case: what happened, why, the fix; part close-ups; centred captions, two number cards, glowing pull line",
+ "segments": [
+  {
+   "label": "A1-key",
+   "t0": 0.0,
+   "t1": 3.455708
+  },
+  {
+   "label": "A2-car",
+   "t0": 3.455708,
+   "t1": 4.491416
+  },
+  {
+   "label": "A3-dash",
+   "t0": 4.491416,
+   "t1": 6.473369000000001
+  },
+  {
+   "label": "B1-switch",
+   "t0": 6.473369000000001,
+   "t1": 8.184327000000001
+  },
+  {
+   "label": "B2-spring",
+   "t0": 8.184327000000001,
+   "t1": 9.350994000000002
+  },
+  {
+   "label": "B3-plunger",
+   "t0": 9.350994000000002,
+   "t1": 10.803369000000002
+  },
+  {
+   "label": "B4-run",
+   "t0": 10.803369000000002,
+   "t1": 12.630571999999999
+  },
+  {
+   "label": "C1-weak",
+   "t0": 12.630571999999999,
+   "t1": 14.579613000000002
+  },
+  {
+   "label": "C2-bump",
+   "t0": 14.579613000000002,
+   "t1": 15.936780000000002
+  },
+  {
+   "label": "C3-ring",
+   "t0": 15.936780000000002,
+   "t1": 16.865322
+  },
+  {
+   "label": "C4-tug",
+   "t0": 16.865322,
+   "t1": 18.597274000000002
+  },
+  {
+   "label": "D1-revs",
+   "t0": 18.597274000000002,
+   "t1": 19.677274000000004
+  },
+  {
+   "label": "D2-drift",
+   "t0": 19.677274000000004,
+   "t1": 21.439190000000004
+  },
+  {
+   "label": "D3-airbag",
+   "t0": 21.439190000000004,
+   "t1": 23.111601
+  },
+  {
+   "label": "E1-field",
+   "t0": 23.111601,
+   "t1": 26.465392
+  },
+  {
+   "label": "E2-new-spring",
+   "t0": 26.465392,
+   "t1": 28.364012000000002
+  },
+  {
+   "label": "F1-same-bump",
+   "t0": 28.364012000000002,
+   "t1": 29.479720000000004
+  },
+  {
+   "label": "F2-shakes",
+   "t0": 29.479720000000004,
+   "t1": 30.420220000000004
+  },
+  {
+   "label": "F3-stays",
+   "t0": 30.420220000000004,
+   "t1": 31.735465
+  },
+  {
+   "label": "G1-light",
+   "t0": 31.735465,
+   "t1": 33.553548
+  },
+  {
+   "label": "G2-pull",
+   "t0": 33.553548,
+   "t1": 37.186
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}

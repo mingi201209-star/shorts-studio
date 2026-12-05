@@ -43,4 +43,9 @@ How heavy is your key ring? 🔑👇
 
 ## Gates
 
-(filled in from film-report.json after the CI run)
+All 13 gates PASS on the CI film (1080x1920, 892 frames, 37.2 s):
+physics, part_closeup (B1-switch switch 67%, B2-spring spring 38%, B3-plunger plunger 36%, B4-run key 35%, C1-weak spring 38%, C3-ring key ring 35%, C4-tug plunger 38%, D1-revs tach 51%, D3-airbag airbag 60%, E2-new-spring spring 36%, F2-shakes key ring 36%, F3-stays plunger 38%, G2-pull switch 67%), pace (33.9 cuts/min, 194 wpm),
+opening_hook (held 3.46 s, subject 46% wide), scene_alignment,
+telemetry_matches_timeline, visible_action, reveal_sting, text_on_screen (2.6 MILLION, 124), smoothness (0 frozen frames),
+black_opening, captions_visible, audio_mix (speech over effects 9.9 dB, -15.2 LUFS).
+Full report: film-report.json. Not uploaded; first human view pending.
