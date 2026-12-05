@@ -1,0 +1,91 @@
+{
+  "text": "That's stability control, and now every new car in America and Europe has to have it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.338083
+    },
+    {
+      "text": "stability",
+      "start": 0.35,
+      "end": 0.790458
+    },
+    {
+      "text": "control",
+      "start": 0.802375,
+      "end": 1.219041
+    },
+    {
+      "text": "and",
+      "start": 1.492875,
+      "end": 1.564291
+    },
+    {
+      "text": "now",
+      "start": 1.576208,
+      "end": 1.790499
+    },
+    {
+      "text": "every",
+      "start": 1.861916,
+      "end": 2.052374
+    },
+    {
+      "text": "new",
+      "start": 2.064291,
+      "end": 2.230957
+    },
+    {
+      "text": "car",
+      "start": 2.242875,
+      "end": 2.564291
+    },
+    {
+      "text": "in",
+      "start": 2.576208,
+      "end": 2.695249
+    },
+    {
+      "text": "America",
+      "start": 2.707125,
+      "end": 3.25475
+    },
+    {
+      "text": "and",
+      "start": 3.266666,
+      "end": 3.397624
+    },
+    {
+      "text": "Europe",
+      "start": 3.409541,
+      "end": 3.742874
+    },
+    {
+      "text": "has",
+      "start": 3.75475,
+      "end": 3.921416
+    },
+    {
+      "text": "to",
+      "start": 3.933333,
+      "end": 3.992874
+    },
+    {
+      "text": "have",
+      "start": 4.00475,
+      "end": 4.219041
+    },
+    {
+      "text": "it",
+      "start": 4.230958,
+      "end": 4.373833
+    }
+  ],
+  "duration": 4.728,
+  "audio_sha256": "5144264beec0abf272a71d27a46e3659c9321bcde3b7cae97de4c3f42ac6af9f",
+  "available_seconds": 5,
+  "fits": true
+}

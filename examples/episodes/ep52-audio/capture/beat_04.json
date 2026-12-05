@@ -1,0 +1,106 @@
+{
+  "text": "Swerving back, all that weight swung outward, past the outside wheels, and the inside wheels lifted off the road.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Swerving",
+      "start": 0.1,
+      "end": 0.540458
+    },
+    {
+      "text": "back",
+      "start": 0.552375,
+      "end": 0.921416
+    },
+    {
+      "text": "all",
+      "start": 1.123791,
+      "end": 1.219041
+    },
+    {
+      "text": "that",
+      "start": 1.230958,
+      "end": 1.397624
+    },
+    {
+      "text": "weight",
+      "start": 1.409541,
+      "end": 1.576207
+    },
+    {
+      "text": "swung",
+      "start": 1.588083,
+      "end": 1.909499
+    },
+    {
+      "text": "outward",
+      "start": 1.921416,
+      "end": 2.290457
+    },
+    {
+      "text": "past",
+      "start": 2.588083,
+      "end": 2.909499
+    },
+    {
+      "text": "the",
+      "start": 2.921416,
+      "end": 3.016666
+    },
+    {
+      "text": "outside",
+      "start": 3.028583,
+      "end": 3.540499
+    },
+    {
+      "text": "wheels",
+      "start": 3.552375,
+      "end": 3.992833
+    },
+    {
+      "text": "and",
+      "start": 4.207125,
+      "end": 4.302375
+    },
+    {
+      "text": "the",
+      "start": 4.314291,
+      "end": 4.385707
+    },
+    {
+      "text": "inside",
+      "start": 4.397625,
+      "end": 4.873833
+    },
+    {
+      "text": "wheels",
+      "start": 4.885708,
+      "end": 5.135708
+    },
+    {
+      "text": "lifted",
+      "start": 5.147625,
+      "end": 5.469041
+    },
+    {
+      "text": "off",
+      "start": 5.480958,
+      "end": 5.599999
+    },
+    {
+      "text": "the",
+      "start": 5.611916,
+      "end": 5.707166
+    },
+    {
+      "text": "road",
+      "start": 5.719041,
+      "end": 6.076166
+    }
+  ],
+  "duration": 6.432,
+  "audio_sha256": "29f4267d6144ca6993fddd277baacb73b0785881a5112ea9b63c3e07a957e9c0",
+  "available_seconds": 6,
+  "fits": false
+}

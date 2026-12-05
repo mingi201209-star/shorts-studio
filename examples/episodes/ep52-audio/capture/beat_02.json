@@ -1,0 +1,96 @@
+{
+  "text": "The test is simple: swerve around a moose, then swerve straight back, at under 40 miles an hour.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.278583
+    },
+    {
+      "text": "test",
+      "start": 0.290458,
+      "end": 0.540458
+    },
+    {
+      "text": "is",
+      "start": 0.552375,
+      "end": 0.635708
+    },
+    {
+      "text": "simple",
+      "start": 0.647625,
+      "end": 1.00475
+    },
+    {
+      "text": "swerve",
+      "start": 1.338083,
+      "end": 1.588083
+    },
+    {
+      "text": "around",
+      "start": 1.6,
+      "end": 1.85
+    },
+    {
+      "text": "a",
+      "start": 1.861916,
+      "end": 1.885707
+    },
+    {
+      "text": "moose",
+      "start": 1.897625,
+      "end": 2.35
+    },
+    {
+      "text": "then",
+      "start": 2.564291,
+      "end": 2.683332
+    },
+    {
+      "text": "swerve",
+      "start": 2.69525,
+      "end": 3.016666
+    },
+    {
+      "text": "straight",
+      "start": 3.028583,
+      "end": 3.349999
+    },
+    {
+      "text": "back",
+      "start": 3.361916,
+      "end": 3.683332
+    },
+    {
+      "text": "at",
+      "start": 4.052375,
+      "end": 4.123791
+    },
+    {
+      "text": "under",
+      "start": 4.135708,
+      "end": 4.314291
+    },
+    {
+      "text": "40 miles",
+      "start": 4.326208,
+      "end": 4.957124
+    },
+    {
+      "text": "an",
+      "start": 4.969041,
+      "end": 5.040457
+    },
+    {
+      "text": "hour",
+      "start": 5.052375,
+      "end": 5.361916
+    }
+  ],
+  "duration": 5.712,
+  "audio_sha256": "ab6d384423c33b458a74a1f990f24c4069f3c11246a48766d4907b7ad7c3df7b",
+  "available_seconds": 5,
+  "fits": false
+}

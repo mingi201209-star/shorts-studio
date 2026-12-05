@@ -1,0 +1,96 @@
+{
+  "text": "Mercedes recalled every car, lowered it, and added a computer that brakes one wheel at a time.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Mercedes",
+      "start": 0.1,
+      "end": 0.659541
+    },
+    {
+      "text": "recalled",
+      "start": 0.671416,
+      "end": 1.099999
+    },
+    {
+      "text": "every",
+      "start": 1.242875,
+      "end": 1.469083
+    },
+    {
+      "text": "car",
+      "start": 1.480958,
+      "end": 1.897624
+    },
+    {
+      "text": "lowered",
+      "start": 2.207125,
+      "end": 2.528541
+    },
+    {
+      "text": "it",
+      "start": 2.540458,
+      "end": 2.635708
+    },
+    {
+      "text": "and",
+      "start": 2.980958,
+      "end": 3.088083
+    },
+    {
+      "text": "added",
+      "start": 3.1,
+      "end": 3.35
+    },
+    {
+      "text": "a",
+      "start": 3.361916,
+      "end": 3.409541
+    },
+    {
+      "text": "computer",
+      "start": 3.421416,
+      "end": 3.897624
+    },
+    {
+      "text": "that",
+      "start": 3.909541,
+      "end": 4.064291
+    },
+    {
+      "text": "brakes",
+      "start": 4.076208,
+      "end": 4.385749
+    },
+    {
+      "text": "one",
+      "start": 4.397625,
+      "end": 4.588083
+    },
+    {
+      "text": "wheel",
+      "start": 4.6,
+      "end": 4.742875
+    },
+    {
+      "text": "at",
+      "start": 4.75475,
+      "end": 4.826166
+    },
+    {
+      "text": "a",
+      "start": 4.838083,
+      "end": 4.885708
+    },
+    {
+      "text": "time",
+      "start": 4.897625,
+      "end": 5.242875
+    }
+  ],
+  "duration": 5.592,
+  "audio_sha256": "7653b885ece0042688962425090b08cc451e52de7c1fa7ccd18597d4d47fee59",
+  "available_seconds": 5,
+  "fits": false
+}

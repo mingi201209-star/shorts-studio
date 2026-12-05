@@ -1,0 +1,61 @@
+{
+  "text": "In 1997, a new Mercedes tipped over in a moose test.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "In 1997",
+      "start": 0.1,
+      "end": 1.373833
+    },
+    {
+      "text": "a",
+      "start": 1.671416,
+      "end": 1.695207
+    },
+    {
+      "text": "new",
+      "start": 1.707125,
+      "end": 1.861875
+    },
+    {
+      "text": "Mercedes",
+      "start": 1.873791,
+      "end": 2.385707
+    },
+    {
+      "text": "tipped",
+      "start": 2.397625,
+      "end": 2.659541
+    },
+    {
+      "text": "over",
+      "start": 2.671416,
+      "end": 2.897624
+    },
+    {
+      "text": "in",
+      "start": 2.909541,
+      "end": 3.016666
+    },
+    {
+      "text": "a",
+      "start": 3.028583,
+      "end": 3.064291
+    },
+    {
+      "text": "moose",
+      "start": 3.076208,
+      "end": 3.326208
+    },
+    {
+      "text": "test",
+      "start": 3.338083,
+      "end": 3.671416
+    }
+  ],
+  "duration": 4.032,
+  "audio_sha256": "ce509b2f8d8a97c7f26471f3734d8e0f794d42c7a4fe80514d6163990a386076",
+  "available_seconds": 4,
+  "fits": false
+}

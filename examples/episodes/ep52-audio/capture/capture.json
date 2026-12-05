@@ -1,0 +1,655 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "In 1997, a new Mercedes tipped over in a moose test.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "In 1997",
+          "start": 0.1,
+          "end": 1.373833
+        },
+        {
+          "text": "a",
+          "start": 1.671416,
+          "end": 1.695207
+        },
+        {
+          "text": "new",
+          "start": 1.707125,
+          "end": 1.861875
+        },
+        {
+          "text": "Mercedes",
+          "start": 1.873791,
+          "end": 2.385707
+        },
+        {
+          "text": "tipped",
+          "start": 2.397625,
+          "end": 2.659541
+        },
+        {
+          "text": "over",
+          "start": 2.671416,
+          "end": 2.897624
+        },
+        {
+          "text": "in",
+          "start": 2.909541,
+          "end": 3.016666
+        },
+        {
+          "text": "a",
+          "start": 3.028583,
+          "end": 3.064291
+        },
+        {
+          "text": "moose",
+          "start": 3.076208,
+          "end": 3.326208
+        },
+        {
+          "text": "test",
+          "start": 3.338083,
+          "end": 3.671416
+        }
+      ],
+      "duration": 4.032,
+      "audio_sha256": "ce509b2f8d8a97c7f26471f3734d8e0f794d42c7a4fe80514d6163990a386076",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "The test is simple: swerve around a moose, then swerve straight back, at under 40 miles an hour.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.278583
+        },
+        {
+          "text": "test",
+          "start": 0.290458,
+          "end": 0.540458
+        },
+        {
+          "text": "is",
+          "start": 0.552375,
+          "end": 0.635708
+        },
+        {
+          "text": "simple",
+          "start": 0.647625,
+          "end": 1.00475
+        },
+        {
+          "text": "swerve",
+          "start": 1.338083,
+          "end": 1.588083
+        },
+        {
+          "text": "around",
+          "start": 1.6,
+          "end": 1.85
+        },
+        {
+          "text": "a",
+          "start": 1.861916,
+          "end": 1.885707
+        },
+        {
+          "text": "moose",
+          "start": 1.897625,
+          "end": 2.35
+        },
+        {
+          "text": "then",
+          "start": 2.564291,
+          "end": 2.683332
+        },
+        {
+          "text": "swerve",
+          "start": 2.69525,
+          "end": 3.016666
+        },
+        {
+          "text": "straight",
+          "start": 3.028583,
+          "end": 3.349999
+        },
+        {
+          "text": "back",
+          "start": 3.361916,
+          "end": 3.683332
+        },
+        {
+          "text": "at",
+          "start": 4.052375,
+          "end": 4.123791
+        },
+        {
+          "text": "under",
+          "start": 4.135708,
+          "end": 4.314291
+        },
+        {
+          "text": "40 miles",
+          "start": 4.326208,
+          "end": 4.957124
+        },
+        {
+          "text": "an",
+          "start": 4.969041,
+          "end": 5.040457
+        },
+        {
+          "text": "hour",
+          "start": 5.052375,
+          "end": 5.361916
+        }
+      ],
+      "duration": 5.712,
+      "audio_sha256": "ab6d384423c33b458a74a1f990f24c4069f3c11246a48766d4907b7ad7c3df7b",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "But the little A-Class was tall and narrow, so its weight sat high above the wheels.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.278583
+        },
+        {
+          "text": "the",
+          "start": 0.290458,
+          "end": 0.373791
+        },
+        {
+          "text": "little",
+          "start": 0.385708,
+          "end": 0.635708
+        },
+        {
+          "text": "A-Class",
+          "start": 0.647625,
+          "end": 1.076208
+        },
+        {
+          "text": "was",
+          "start": 1.088083,
+          "end": 1.242833
+        },
+        {
+          "text": "tall",
+          "start": 1.25475,
+          "end": 1.6
+        },
+        {
+          "text": "and",
+          "start": 1.611916,
+          "end": 1.730957
+        },
+        {
+          "text": "narrow",
+          "start": 1.742875,
+          "end": 2.111916
+        },
+        {
+          "text": "so",
+          "start": 2.385708,
+          "end": 2.480958
+        },
+        {
+          "text": "its",
+          "start": 2.492875,
+          "end": 2.6
+        },
+        {
+          "text": "weight",
+          "start": 2.611916,
+          "end": 2.826207
+        },
+        {
+          "text": "sat",
+          "start": 2.838083,
+          "end": 3.064291
+        },
+        {
+          "text": "high",
+          "start": 3.076208,
+          "end": 3.349999
+        },
+        {
+          "text": "above",
+          "start": 3.361916,
+          "end": 3.576207
+        },
+        {
+          "text": "the",
+          "start": 3.588083,
+          "end": 3.659499
+        },
+        {
+          "text": "wheels",
+          "start": 3.671416,
+          "end": 4.123791
+        }
+      ],
+      "duration": 4.488,
+      "audio_sha256": "34ca59e7c698518db52532a9918074931ea10e242c4211fe03863feec6ee966f",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "Swerving back, all that weight swung outward, past the outside wheels, and the inside wheels lifted off the road.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Swerving",
+          "start": 0.1,
+          "end": 0.540458
+        },
+        {
+          "text": "back",
+          "start": 0.552375,
+          "end": 0.921416
+        },
+        {
+          "text": "all",
+          "start": 1.123791,
+          "end": 1.219041
+        },
+        {
+          "text": "that",
+          "start": 1.230958,
+          "end": 1.397624
+        },
+        {
+          "text": "weight",
+          "start": 1.409541,
+          "end": 1.576207
+        },
+        {
+          "text": "swung",
+          "start": 1.588083,
+          "end": 1.909499
+        },
+        {
+          "text": "outward",
+          "start": 1.921416,
+          "end": 2.290457
+        },
+        {
+          "text": "past",
+          "start": 2.588083,
+          "end": 2.909499
+        },
+        {
+          "text": "the",
+          "start": 2.921416,
+          "end": 3.016666
+        },
+        {
+          "text": "outside",
+          "start": 3.028583,
+          "end": 3.540499
+        },
+        {
+          "text": "wheels",
+          "start": 3.552375,
+          "end": 3.992833
+        },
+        {
+          "text": "and",
+          "start": 4.207125,
+          "end": 4.302375
+        },
+        {
+          "text": "the",
+          "start": 4.314291,
+          "end": 4.385707
+        },
+        {
+          "text": "inside",
+          "start": 4.397625,
+          "end": 4.873833
+        },
+        {
+          "text": "wheels",
+          "start": 4.885708,
+          "end": 5.135708
+        },
+        {
+          "text": "lifted",
+          "start": 5.147625,
+          "end": 5.469041
+        },
+        {
+          "text": "off",
+          "start": 5.480958,
+          "end": 5.599999
+        },
+        {
+          "text": "the",
+          "start": 5.611916,
+          "end": 5.707166
+        },
+        {
+          "text": "road",
+          "start": 5.719041,
+          "end": 6.076166
+        }
+      ],
+      "duration": 6.432,
+      "audio_sha256": "29f4267d6144ca6993fddd277baacb73b0785881a5112ea9b63c3e07a957e9c0",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "Mercedes recalled every car, lowered it, and added a computer that brakes one wheel at a time.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Mercedes",
+          "start": 0.1,
+          "end": 0.659541
+        },
+        {
+          "text": "recalled",
+          "start": 0.671416,
+          "end": 1.099999
+        },
+        {
+          "text": "every",
+          "start": 1.242875,
+          "end": 1.469083
+        },
+        {
+          "text": "car",
+          "start": 1.480958,
+          "end": 1.897624
+        },
+        {
+          "text": "lowered",
+          "start": 2.207125,
+          "end": 2.528541
+        },
+        {
+          "text": "it",
+          "start": 2.540458,
+          "end": 2.635708
+        },
+        {
+          "text": "and",
+          "start": 2.980958,
+          "end": 3.088083
+        },
+        {
+          "text": "added",
+          "start": 3.1,
+          "end": 3.35
+        },
+        {
+          "text": "a",
+          "start": 3.361916,
+          "end": 3.409541
+        },
+        {
+          "text": "computer",
+          "start": 3.421416,
+          "end": 3.897624
+        },
+        {
+          "text": "that",
+          "start": 3.909541,
+          "end": 4.064291
+        },
+        {
+          "text": "brakes",
+          "start": 4.076208,
+          "end": 4.385749
+        },
+        {
+          "text": "one",
+          "start": 4.397625,
+          "end": 4.588083
+        },
+        {
+          "text": "wheel",
+          "start": 4.6,
+          "end": 4.742875
+        },
+        {
+          "text": "at",
+          "start": 4.75475,
+          "end": 4.826166
+        },
+        {
+          "text": "a",
+          "start": 4.838083,
+          "end": 4.885708
+        },
+        {
+          "text": "time",
+          "start": 4.897625,
+          "end": 5.242875
+        }
+      ],
+      "duration": 5.592,
+      "audio_sha256": "7653b885ece0042688962425090b08cc451e52de7c1fa7ccd18597d4d47fee59",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "The instant the car starts swinging too hard, it brakes the outside front wheel and pulls the car straight.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.278583
+        },
+        {
+          "text": "instant",
+          "start": 0.290458,
+          "end": 0.599999
+        },
+        {
+          "text": "the",
+          "start": 0.611916,
+          "end": 0.683332
+        },
+        {
+          "text": "car",
+          "start": 0.69525,
+          "end": 0.969041
+        },
+        {
+          "text": "starts",
+          "start": 0.980958,
+          "end": 1.302374
+        },
+        {
+          "text": "swinging",
+          "start": 1.314291,
+          "end": 1.647624
+        },
+        {
+          "text": "too",
+          "start": 1.659541,
+          "end": 1.814291
+        },
+        {
+          "text": "hard",
+          "start": 1.826208,
+          "end": 2.230958
+        },
+        {
+          "text": "it",
+          "start": 2.516666,
+          "end": 2.588082
+        },
+        {
+          "text": "brakes",
+          "start": 2.6,
+          "end": 2.909541
+        },
+        {
+          "text": "the",
+          "start": 2.921416,
+          "end": 3.028541
+        },
+        {
+          "text": "outside",
+          "start": 3.040458,
+          "end": 3.528541
+        },
+        {
+          "text": "front",
+          "start": 3.540458,
+          "end": 3.802374
+        },
+        {
+          "text": "wheel",
+          "start": 3.814291,
+          "end": 4.123832
+        },
+        {
+          "text": "and",
+          "start": 4.135708,
+          "end": 4.207124
+        },
+        {
+          "text": "pulls",
+          "start": 4.219041,
+          "end": 4.504749
+        },
+        {
+          "text": "the",
+          "start": 4.516666,
+          "end": 4.588082
+        },
+        {
+          "text": "car",
+          "start": 4.6,
+          "end": 4.826208
+        },
+        {
+          "text": "straight",
+          "start": 4.838083,
+          "end": 5.207124
+        }
+      ],
+      "duration": 5.568,
+      "audio_sha256": "8c8416553982e29da62a9481857236d14dbcd234baff31de99182683b0d540c1",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "That's stability control, and now every new car in America and Europe has to have it.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.338083
+        },
+        {
+          "text": "stability",
+          "start": 0.35,
+          "end": 0.790458
+        },
+        {
+          "text": "control",
+          "start": 0.802375,
+          "end": 1.219041
+        },
+        {
+          "text": "and",
+          "start": 1.492875,
+          "end": 1.564291
+        },
+        {
+          "text": "now",
+          "start": 1.576208,
+          "end": 1.790499
+        },
+        {
+          "text": "every",
+          "start": 1.861916,
+          "end": 2.052374
+        },
+        {
+          "text": "new",
+          "start": 2.064291,
+          "end": 2.230957
+        },
+        {
+          "text": "car",
+          "start": 2.242875,
+          "end": 2.564291
+        },
+        {
+          "text": "in",
+          "start": 2.576208,
+          "end": 2.695249
+        },
+        {
+          "text": "America",
+          "start": 2.707125,
+          "end": 3.25475
+        },
+        {
+          "text": "and",
+          "start": 3.266666,
+          "end": 3.397624
+        },
+        {
+          "text": "Europe",
+          "start": 3.409541,
+          "end": 3.742874
+        },
+        {
+          "text": "has",
+          "start": 3.75475,
+          "end": 3.921416
+        },
+        {
+          "text": "to",
+          "start": 3.933333,
+          "end": 3.992874
+        },
+        {
+          "text": "have",
+          "start": 4.00475,
+          "end": 4.219041
+        },
+        {
+          "text": "it",
+          "start": 4.230958,
+          "end": 4.373833
+        }
+      ],
+      "duration": 4.728,
+      "audio_sha256": "5144264beec0abf272a71d27a46e3659c9321bcde3b7cae97de4c3f42ac6af9f",
+      "available_seconds": 5,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 36.552,
+  "target_seconds": 30,
+  "production_approved": false
+}

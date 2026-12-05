@@ -1,0 +1,91 @@
+{
+  "text": "But the little A-Class was tall and narrow, so its weight sat high above the wheels.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.278583
+    },
+    {
+      "text": "the",
+      "start": 0.290458,
+      "end": 0.373791
+    },
+    {
+      "text": "little",
+      "start": 0.385708,
+      "end": 0.635708
+    },
+    {
+      "text": "A-Class",
+      "start": 0.647625,
+      "end": 1.076208
+    },
+    {
+      "text": "was",
+      "start": 1.088083,
+      "end": 1.242833
+    },
+    {
+      "text": "tall",
+      "start": 1.25475,
+      "end": 1.6
+    },
+    {
+      "text": "and",
+      "start": 1.611916,
+      "end": 1.730957
+    },
+    {
+      "text": "narrow",
+      "start": 1.742875,
+      "end": 2.111916
+    },
+    {
+      "text": "so",
+      "start": 2.385708,
+      "end": 2.480958
+    },
+    {
+      "text": "its",
+      "start": 2.492875,
+      "end": 2.6
+    },
+    {
+      "text": "weight",
+      "start": 2.611916,
+      "end": 2.826207
+    },
+    {
+      "text": "sat",
+      "start": 2.838083,
+      "end": 3.064291
+    },
+    {
+      "text": "high",
+      "start": 3.076208,
+      "end": 3.349999
+    },
+    {
+      "text": "above",
+      "start": 3.361916,
+      "end": 3.576207
+    },
+    {
+      "text": "the",
+      "start": 3.588083,
+      "end": 3.659499
+    },
+    {
+      "text": "wheels",
+      "start": 3.671416,
+      "end": 4.123791
+    }
+  ],
+  "duration": 4.488,
+  "audio_sha256": "34ca59e7c698518db52532a9918074931ea10e242c4211fe03863feec6ee966f",
+  "available_seconds": 5,
+  "fits": true
+}

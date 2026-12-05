@@ -1,0 +1,291 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 36.757,
+ "cues": [
+  {
+   "start": 0.46,
+   "end": 2.221875,
+   "text": "In 1997, a new"
+  },
+  {
+   "start": 2.233791,
+   "end": 3.257624,
+   "text": "Mercedes tipped over"
+  },
+  {
+   "start": 3.269541,
+   "end": 3.424291,
+   "text": "in a"
+  },
+  {
+   "start": 3.436208,
+   "end": 4.031416,
+   "text": "moose test."
+  },
+  {
+   "start": 4.331399,
+   "end": 4.867107,
+   "text": "The test is"
+  },
+  {
+   "start": 4.879024,
+   "end": 6.081399,
+   "text": "simple: swerve around"
+  },
+  {
+   "start": 6.093315,
+   "end": 6.914731,
+   "text": "a moose, then"
+  },
+  {
+   "start": 6.926649,
+   "end": 7.914731,
+   "text": "swerve straight back,"
+  },
+  {
+   "start": 8.283774,
+   "end": 9.188523,
+   "text": "at under 40 miles"
+  },
+  {
+   "start": 9.20044,
+   "end": 9.593315,
+   "text": "an hour."
+  },
+  {
+   "start": 9.893297,
+   "end": 10.429005,
+   "text": "But the little"
+  },
+  {
+   "start": 10.440922,
+   "end": 11.393297,
+   "text": "A-Class was tall"
+  },
+  {
+   "start": 11.405213,
+   "end": 12.274255,
+   "text": "and narrow, so"
+  },
+  {
+   "start": 12.286172,
+   "end": 12.857588,
+   "text": "its weight sat"
+  },
+  {
+   "start": 12.869505,
+   "end": 13.369504,
+   "text": "high above"
+  },
+  {
+   "start": 13.38138,
+   "end": 13.917088,
+   "text": "the wheels."
+  },
+  {
+   "start": 14.217071,
+   "end": 15.336112,
+   "text": "Swerving back, all"
+  },
+  {
+   "start": 15.348029,
+   "end": 16.02657,
+   "text": "that weight swung"
+  },
+  {
+   "start": 16.038487,
+   "end": 17.133737,
+   "text": "outward, past the"
+  },
+  {
+   "start": 17.145654,
+   "end": 18.419446,
+   "text": "outside wheels, and"
+  },
+  {
+   "start": 18.431362,
+   "end": 19.252779,
+   "text": "the inside wheels"
+  },
+  {
+   "start": 19.264696,
+   "end": 19.71707,
+   "text": "lifted off"
+  },
+  {
+   "start": 19.728987,
+   "end": 20.193237,
+   "text": "the road."
+  },
+  {
+   "start": 20.49322,
+   "end": 21.862303,
+   "text": "Mercedes recalled every"
+  },
+  {
+   "start": 21.874178,
+   "end": 23.028928,
+   "text": "car, lowered it,"
+  },
+  {
+   "start": 23.374178,
+   "end": 23.802761,
+   "text": "and added a"
+  },
+  {
+   "start": 23.814636,
+   "end": 24.778969,
+   "text": "computer that brakes"
+  },
+  {
+   "start": 24.790845,
+   "end": 25.219386,
+   "text": "one wheel at"
+  },
+  {
+   "start": 25.231303,
+   "end": 25.636095,
+   "text": "a time."
+  },
+  {
+   "start": 25.936078,
+   "end": 26.51941,
+   "text": "The instant the"
+  },
+  {
+   "start": 26.531328,
+   "end": 27.483702,
+   "text": "car starts swinging"
+  },
+  {
+   "start": 27.495619,
+   "end": 28.42416,
+   "text": "too hard, it"
+  },
+  {
+   "start": 28.436078,
+   "end": 29.364619,
+   "text": "brakes the outside"
+  },
+  {
+   "start": 29.376536,
+   "end": 30.043202,
+   "text": "front wheel and"
+  },
+  {
+   "start": 30.055119,
+   "end": 30.42416,
+   "text": "pulls the"
+  },
+  {
+   "start": 30.436078,
+   "end": 31.043202,
+   "text": "car straight."
+  },
+  {
+   "start": 31.343184,
+   "end": 32.462225,
+   "text": "That's\\Nstability control,"
+  },
+  {
+   "start": 32.736059,
+   "end": 33.295558,
+   "text": "and now every"
+  },
+  {
+   "start": 33.307475,
+   "end": 33.938433,
+   "text": "new car in"
+  },
+  {
+   "start": 33.950309,
+   "end": 34.986058,
+   "text": "America and Europe"
+  },
+  {
+   "start": 34.997934,
+   "end": 35.236058,
+   "text": "has to"
+  },
+  {
+   "start": 35.247934,
+   "end": 35.617017,
+   "text": "have it."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 4.271399,
+   "narration_en": "In 1997, a new Mercedes tipped over in a moose test.",
+   "source_audio_sha256": "ce509b2f8d8a97c7f26471f3734d8e0f794d42c7a4fe80514d6163990a386076"
+  },
+  {
+   "start": 4.271399,
+   "end": 9.833297,
+   "narration_en": "The test is simple: swerve around a moose, then swerve straight back, at under 40 miles an hour.",
+   "source_audio_sha256": "ab6d384423c33b458a74a1f990f24c4069f3c11246a48766d4907b7ad7c3df7b"
+  },
+  {
+   "start": 9.833297,
+   "end": 14.157071,
+   "narration_en": "But the little A-Class was tall and narrow, so its weight sat high above the wheels.",
+   "source_audio_sha256": "34ca59e7c698518db52532a9918074931ea10e242c4211fe03863feec6ee966f"
+  },
+  {
+   "start": 14.157071,
+   "end": 20.43322,
+   "narration_en": "Swerving back, all that weight swung outward, past the outside wheels, and the inside wheels lifted off the road.",
+   "source_audio_sha256": "29f4267d6144ca6993fddd277baacb73b0785881a5112ea9b63c3e07a957e9c0"
+  },
+  {
+   "start": 20.43322,
+   "end": 25.876078,
+   "narration_en": "Mercedes recalled every car, lowered it, and added a computer that brakes one wheel at a time.",
+   "source_audio_sha256": "7653b885ece0042688962425090b08cc451e52de7c1fa7ccd18597d4d47fee59"
+  },
+  {
+   "start": 25.876078,
+   "end": 31.283184,
+   "narration_en": "The instant the car starts swinging too hard, it brakes the outside front wheel and pulls the car straight.",
+   "source_audio_sha256": "8c8416553982e29da62a9481857236d14dbcd234baff31de99182683b0d540c1"
+  },
+  {
+   "start": 31.283184,
+   "end": 35.857,
+   "narration_en": "That's stability control, and now every new car in America and Europe has to have it.",
+   "source_audio_sha256": "5144264beec0abf272a71d27a46e3659c9321bcde3b7cae97de4c3f42ac6af9f"
+  }
+ ],
+ "silence_gaps": [
+  0.428479,
+  0.344542,
+  0.411229,
+  0.400187,
+  0.326646,
+  0.411729,
+  0.331313,
+  0.386187,
+  0.4145
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.1,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.1,
+   -16.6,
+   -17.3,
+   -16.3,
+   -15.9,
+   -16.2,
+   -16.2
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "b8fed19eea87c97784f1bbdfab56d57d07a2f08782d568d9dd5e221af4c6bd07",
+ "lead_in_s": 0.4,
+ "tail_hold_s": 0.9
+}
