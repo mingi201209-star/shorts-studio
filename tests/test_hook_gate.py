@@ -28,3 +28,12 @@ def test_opening_hook_framing():
     assert hg.opening_hook(frames, _segs(2.5), 2.5, 24)["status"] == "PASS"
     frames[3]["parts"][0]["subject_box"] = [-2.5, 1.6, -1.0, 1.4]       # one wheel filling the frame: most of the car outside
     assert hg.opening_hook(frames, _segs(2.5), 2.5, 24)["status"] == "FAIL"
+
+
+def test_part_closeup():
+    big = [0.25, 0.75, 0.3, 0.6]                                       # half the width
+    small = [0.45, 0.55, 0.45, 0.5]                                    # a brake seen from across the road
+    assert hg.part_closeup([{"label": "F2", "part": "brake", "boxes": [small, big, big, big]}])["status"] == "PASS"   # push-in
+    assert hg.part_closeup([{"label": "F2", "part": "brake", "boxes": [small] * 4}])["status"] == "FAIL"
+    assert hg.part_closeup([{"label": "F2", "part": "brake", "boxes": [[0.7, 1.6, 0.3, 0.6]] * 4}])["status"] == "FAIL"  # cut off
+    assert hg.part_closeup([])["status"] == "FAIL"                     # an explainer with no part close-up at all

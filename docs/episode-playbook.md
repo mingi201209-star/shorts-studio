@@ -63,6 +63,10 @@ Check every frame against this list (each item is a mistake that happened):
 - [ ] Read each line next to its shot: could a viewer with the sound off point at what the sentence is about? If not, change the shot
       (owner rule 2026-11-25; see section 2).
 - [ ] The key subject is big: at least a third of the frame width in close shots (EP.14 burst and ball were too small at first).
+- [ ] Part close-ups (owner rule 2026-12-05: "when explaining an important part, zoom in on it"): every line that names or explains a
+      part (a brake, the stability computer, a spring, a pin) gets a shot that cuts or pushes in until that part fills at least 35 %
+      of the picture's width or height, mostly in frame (EP.52 F2-brake is the model; its E3-computer shot was too wide). Record the
+      part's projected box per frame as `part_box` and run `hook_gate.part_closeup` in the assembly gates.
 - [ ] Nothing in front of it: mirrors, posts, pillars, nozzle rows (EP.14 mirror over the burst; EP.13 post over the rail end; EP.14
       furnace pipes).
 - [ ] A moving subject stays in frame for the whole shot: follow it ("head"/"car"/"lag" cameras) (EP.12 driver slid out).

@@ -120,3 +120,33 @@ def opening_hook(frames: list[dict], segs: list[dict], line2_start: float, fps: 
         problems.append(f"the subject is too small in the first second ({worst_width:.0%} of the width)")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "opening_shot_s": round(segs[1]["t0"], 2),
             "subject_in_frame_min": round(worst_inside, 3), "subject_width_min": round(worst_width, 3)}
+
+
+PART_MIN_SIZE = 0.35          # the part's visible width or height, as a share of the picture's
+PART_MIN_INSIDE = 0.70        # how much of the part must be inside the picture
+
+
+def part_closeup(shots: list[dict]) -> dict:
+    """Owner rule 2026-12-05 ("when explaining an important part, zoom in on it"): every shot whose line explains a part (a brake,
+    the stability computer, a spring...) frames that part big. Each shot: {"label", "part", "boxes": [part_box per frame]}, the part's
+    projected box as subject_box. Over the shot's last half (a push-in may start wider) the part is at least PART_MIN_SIZE of the
+    picture's width or height and at least PART_MIN_INSIDE of it is in frame."""
+    problems, rows = [], []
+    for s in shots:
+        boxes = s["boxes"][len(s["boxes"]) // 2:]
+        if not boxes:
+            problems.append(f"{s['label']}: no frames with a box for the {s['part']}")
+            continue
+        sizes, insides = [], []
+        for b in boxes:
+            inside, width = box_metrics(b)
+            height = max(0.0, min(1.0, b[3]) - max(0.0, b[2]))
+            sizes.append(max(width, height))
+            insides.append(inside)
+        rows.append({"label": s["label"], "part": s["part"], "size_min": round(min(sizes), 3), "inside_min": round(min(insides), 3)})
+        if min(sizes) < PART_MIN_SIZE:
+            problems.append(f"{s['label']}: the {s['part']} is too small ({min(sizes):.0%} of the picture; rule {PART_MIN_SIZE:.0%})")
+        if min(insides) < PART_MIN_INSIDE:
+            problems.append(f"{s['label']}: the {s['part']} is cut off ({min(insides):.0%} in frame)")
+    return {"status": "FAIL" if problems or not shots else "PASS", "problems": problems or ([] if shots else ["no part close-ups"]),
+            "shots": rows}
