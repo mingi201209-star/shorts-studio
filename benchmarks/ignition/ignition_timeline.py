@@ -64,7 +64,7 @@ SHOTS = [
      dict(set="road", car="weak", sim0=0.0, rate=1.0, t_ref=0.6), (1,), None),
     ("A3-dash", (1, "heavy"), ccam((0.15, -0.05, -0.02), (-0.03, 0.0, -0.045), 30.0, 4.0), ccam((0.14, -0.045, -0.022), (-0.03, 0.0, -0.045), 30.0, 4.0),
      dict(KEY, nowheel=True, switch="weak", ring="heavy", sim0=0.62, rate=0.5), (1,), None),
-    ("B1-switch", 2, ccam((0.09, -0.15, -0.05), (0.0, SW - 0.01, 0.0), 40.0), ccam((0.026, -0.038, 0.02), (0.0, SW - 0.006, 0.006), 45.0),
+    ("B1-switch", 2, ccam((0.09, -0.15, -0.05), (0.0, SW - 0.01, 0.0), 40.0), ccam((0.032, SW + 0.052, 0.03), (0.0, SW, 0.009), 40.0),
      dict(KEY, nowheel=True, switch="weak", ring="heavy", sim0=0.2, rate=0.3, xray=(0.0, 1.0), push=True), (2,), "switch"),
     ("B2-spring", (2, "one"), ccam((0.006, SW + 0.032, 0.026), (0.0, SW, 0.0225), 55.0), ccam((0.005, SW + 0.027, 0.025), (0.0, SW, 0.0225), 55.0),
      dict(KEY, switch="weak", ring="heavy", sim0=0.0, rate=0.0, xray=1.0, turn=(0.0, 0.0)), (2,), "spring"),
@@ -73,7 +73,7 @@ SHOTS = [
     ("B4-run", (2, "and"), ccam((0.115, -0.165, -0.05), (-0.015, 0.0, -0.03), 35.0, 5.6), ccam((0.108, -0.158, -0.048), (-0.015, 0.0, -0.03), 35.0, 5.6),
      dict(KEY, nowheel=True, switch="weak", ring="heavy", sim0=0.0, rate=0.0, xray=0.55, turn=(0.0, 0.0), overlay="pull"), (2,), "key"),
     ("C1-weak", 3, ccam((-0.006, SW + 0.03, 0.027), (0.0, SW, 0.022), 55.0), ccam((-0.005, SW + 0.026, 0.025), (0.0, SW, 0.021), 55.0),
-     dict(KEY, switch="weak", ring="heavy", sim0=0.3, rate=1.0, xray=1.0), (3,), "spring"),
+     dict(KEY, switch="weak", ring="heavy", sim0=0.0, rate=0.45, xray=1.0), (3,), "spring"),
     ("C2-bump", (3, "so"), cam("world", (cp.XM + 1.9, 5.0, 0.32), (cp.XM - 0.2, -4.0, 0.45), 30.0),
      cam("world", (cp.XM + 1.9, 5.0, 0.32), (cp.XM - 0.4, -1.0, 0.5), 30.0), dict(set="road", car="weak", sim0=0.45, rate=0.7), (3,), None),
     ("C3-ring", (3, "heavy"), ccam((0.055, -0.115, -0.085), (-0.025, 0.0, -0.065), 35.0, 4.0), ccam((0.052, -0.108, -0.083), (-0.025, 0.0, -0.065), 35.0, 4.0),
@@ -96,7 +96,7 @@ SHOTS = [
      dict(KEY, nowheel=True, switch="fixed", ring="heavy", sim0=0.98, rate=0.35, xray=(0.0, 1.0), push=True), (6,), "plunger"),
     ("G1-light", 7, ccam((0.075, -0.125, -0.06), (-0.02, 0.0, -0.045), 35.0, 5.6), ccam((0.07, -0.118, -0.057), (-0.02, 0.0, -0.045), 35.0, 5.6),
      dict(KEY, nowheel=True, switch="weak", ring="light", sim0=0.85, rate=0.45), (7,), None),
-    ("G2-pull", (7, "everything"), ccam((0.105, -0.18, -0.075), (-0.02, 0.0, -0.04), 33.0), ccam((0.026, -0.038, 0.02), (0.0, SW - 0.006, 0.006), 45.0),
+    ("G2-pull", (7, "everything"), ccam((0.105, -0.18, -0.075), (-0.02, 0.0, -0.04), 33.0), ccam((0.032, SW + 0.052, 0.03), (0.0, SW, 0.009), 40.0),
      dict(KEY, nowheel=True, switch="weak", ring="heavy", sim0=0.0, rate=0.0, turn=(0.0, 0.0), xray=(0.2, 1.0), overlay="pull", push=True), (7,), "switch"),
 ]
 

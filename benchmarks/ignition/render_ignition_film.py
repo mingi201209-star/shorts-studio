@@ -331,6 +331,16 @@ def bunch(ctx, M, parent):
     return {"ring": ring, "heavy": heavy, "light": light, "items": items}
 
 
+def bake_holes(root):
+    """Apply the key holes' boolean cuts once (their cutters never move relative to the key), so no frame re-evaluates them."""
+    bpy.context.view_layer.update()
+    for o in [o for o in root.children_recursive if o.type == "MESH" and "Hole" in o.modifiers]:
+        with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
+            bpy.ops.object.modifier_apply(modifier="Hole")
+    for o in [o for o in root.children_recursive if o.name.endswith(" hole")]:
+        bpy.data.objects.remove(o, do_unlink=True)
+
+
 def cockpit(ctx):
     M = materials()
     root = empty("Cockpit", None, Matrix.Translation(g.SET_ORIGIN))
@@ -444,6 +454,7 @@ def cockpit(ctx):
     macro.data.shadow_soft_size = 0.01
     macro.data.energy = 0.0
     macro.visible_camera = False
+    bake_holes(root)
     cab = [o for o in root.children_recursive if o.type in ("MESH", "CURVE") and not o.name.endswith(" hole")]
     wheel = [o for o in wf.children_recursive if o.type == "MESH"]
     return {"root": root, "M": M, "kf": kf, "rf": rf, "pf": pf, "bf": bf, "cf": cf, "key": key, "rotor": rotor, "plunger": plunger,
@@ -574,10 +585,11 @@ def place_cockpit(ctx, st) -> dict:
     set_emit(M["lamp_amber"], (1.0, 0.45, 0.02), 7.0 * off_t)
     # see-through: the shroud and the housing; the switch's parts lit
     bsdf(M["shroud"]).inputs["Alpha"].default_value = 1.0 - 0.9 * xr
-    bsdf(M["housing"]).inputs["Alpha"].default_value = 1.0 - 0.72 * xr
+    bsdf(M["housing"]).inputs["Alpha"].default_value = 1.0 - 0.9 * xr
+    set_emit(M["rotor"], (1.0, 0.7, 0.3), 0.2 * xr)
     spring_col = GREEN if sw == "fixed" else ORANGE
     set_emit(M["spring"], spring_col, 4.0 * xr)
-    set_emit(M["plunger"], ORANGE, 0.0)
+    set_emit(M["plunger"], (1.0, 0.85, 0.6), 1.2 * xr)
     ck["macro"].data.energy = 0.6 * xr
     hub_x = st["xray_hub"]
     bsdf(M["hub"]).inputs["Alpha"].default_value = 0.12 if hub_x else 1.0
