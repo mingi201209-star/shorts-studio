@@ -41,4 +41,6 @@ Would your car pass the moose test? 🫎🚗👇
 
 ## Gates
 
-Filled in from the CI report when the render finishes.
+All 12 PASS (film-report.json, CI run 47466205080): physics, pace (18 shots, 29.4 cuts a minute, 189 wpm, 36.8 s), opening hook,
+line alignment, telemetry, visible action, reveal sting, text on screen (captions + the two cards only), smoothness, black opening,
+captions, audio mix. 882 frames at 1080x1920, 48 samples. Preview only: nothing uploaded; a human first view is still to come.
