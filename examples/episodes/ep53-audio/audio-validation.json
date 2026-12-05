@@ -1,0 +1,296 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 37.186,
+ "cues": [
+  {
+   "start": 0.46,
+   "end": 2.698083,
+   "text": "In 2014, GM recalled"
+  },
+  {
+   "start": 2.71,
+   "end": 4.21,
+   "text": "2.6 million cars"
+  },
+  {
+   "start": 4.221916,
+   "end": 4.805207,
+   "text": "because a heavy"
+  },
+  {
+   "start": 4.817125,
+   "end": 5.495707,
+   "text": "key ring could"
+  },
+  {
+   "start": 5.507625,
+   "end": 6.293333,
+   "text": "switch them off."
+  },
+  {
+   "start": 6.593369,
+   "end": 7.569535,
+   "text": "Inside the ignition"
+  },
+  {
+   "start": 7.581452,
+   "end": 8.688619,
+   "text": "switch, one tiny"
+  },
+  {
+   "start": 8.700494,
+   "end": 9.379118,
+   "text": "spring pushes a"
+  },
+  {
+   "start": 9.390994,
+   "end": 10.069577,
+   "text": "plunger into a"
+  },
+  {
+   "start": 10.081452,
+   "end": 11.093368,
+   "text": "notch, and that's"
+  },
+  {
+   "start": 11.105285,
+   "end": 11.783869,
+   "text": "all that holds"
+  },
+  {
+   "start": 11.795744,
+   "end": 12.045744,
+   "text": "the key"
+  },
+  {
+   "start": 12.05766,
+   "end": 12.450535,
+   "text": "in run."
+  },
+  {
+   "start": 12.750572,
+   "end": 13.583904,
+   "text": "But GM's spring"
+  },
+  {
+   "start": 13.595822,
+   "end": 14.28628,
+   "text": "was too weak,"
+  },
+  {
+   "start": 14.619613,
+   "end": 14.941072,
+   "text": "so on a"
+  },
+  {
+   "start": 14.952947,
+   "end": 15.964863,
+   "text": "bumpy road, a"
+  },
+  {
+   "start": 15.97678,
+   "end": 16.691071,
+   "text": "heavy key ring"
+  },
+  {
+   "start": 16.702947,
+   "end": 17.274363,
+   "text": "could tug the"
+  },
+  {
+   "start": 17.28628,
+   "end": 17.72678,
+   "text": "key back"
+  },
+  {
+   "start": 17.738655,
+   "end": 18.417238,
+   "text": "to accessory."
+  },
+  {
+   "start": 18.717274,
+   "end": 19.312523,
+   "text": "The engine cut"
+  },
+  {
+   "start": 19.324399,
+   "end": 20.300607,
+   "text": "out, the steering"
+  },
+  {
+   "start": 20.312524,
+   "end": 20.872023,
+   "text": "and brakes went"
+  },
+  {
+   "start": 20.88394,
+   "end": 21.669648,
+   "text": "heavy, and the"
+  },
+  {
+   "start": 21.681565,
+   "end": 22.288732,
+   "text": "airbags were"
+  },
+  {
+   "start": 22.300607,
+   "end": 22.931565,
+   "text": "switched off."
+  },
+  {
+   "start": 23.231601,
+   "end": 24.267308,
+   "text": "GM's fund paid"
+  },
+  {
+   "start": 24.279226,
+   "end": 25.803017,
+   "text": "claims for 124"
+  },
+  {
+   "start": 25.814934,
+   "end": 26.862559,
+   "text": "deaths, and every"
+  },
+  {
+   "start": 26.874476,
+   "end": 27.362559,
+   "text": "switch got a"
+  },
+  {
+   "start": 27.374476,
+   "end": 28.183976,
+   "text": "stronger spring."
+  },
+  {
+   "start": 28.484012,
+   "end": 29.079261,
+   "text": "Now the same"
+  },
+  {
+   "start": 29.091137,
+   "end": 29.734011,
+   "text": "bump just shakes"
+  },
+  {
+   "start": 29.745928,
+   "end": 30.543553,
+   "text": "the keys, and"
+  },
+  {
+   "start": 30.555428,
+   "end": 31.138762,
+   "text": "the key stays"
+  },
+  {
+   "start": 31.150678,
+   "end": 31.555428,
+   "text": "in run."
+  },
+  {
+   "start": 31.855465,
+   "end": 32.40309,
+   "text": "So keep your"
+  },
+  {
+   "start": 32.415006,
+   "end": 33.105464,
+   "text": "key ring light:"
+  },
+  {
+   "start": 33.593548,
+   "end": 34.474506,
+   "text": "everything hanging from"
+  },
+  {
+   "start": 34.486423,
+   "end": 35.022131,
+   "text": "it is pulling"
+  },
+  {
+   "start": 35.034048,
+   "end": 35.224506,
+   "text": "on your"
+  },
+  {
+   "start": 35.236423,
+   "end": 36.045964,
+   "text": "ignition switch."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 6.533369,
+   "narration_en": "In 2014, GM recalled 2.6 million cars because a heavy key ring could switch them off.",
+   "source_audio_sha256": "d4e1121223e8a3b0a57098dc0620a80af6ef878db4582b769c1b0e8d371c0a43"
+  },
+  {
+   "start": 6.533369,
+   "end": 12.690572,
+   "narration_en": "Inside the ignition switch, one tiny spring pushes a plunger into a notch, and that's all that holds the key in run.",
+   "source_audio_sha256": "69e22c3ea2c3f375ef7cbc06a7e1b0b1874b6b1a93161684aebe6a5eee83b17c"
+  },
+  {
+   "start": 12.690572,
+   "end": 18.657274,
+   "narration_en": "But GM's spring was too weak, so on a bumpy road, a heavy key ring could tug the key back to accessory.",
+   "source_audio_sha256": "93e5f86e7f46dd80833d074be2aa4d126b08870998f73d253e275a987e8ec7ce"
+  },
+  {
+   "start": 18.657274,
+   "end": 23.171601,
+   "narration_en": "The engine cut out, the steering and brakes went heavy, and the airbags were switched off.",
+   "source_audio_sha256": "d7b206effeb753bbb14b63c00d66b8caceaa9a5ecaed8e56066b3bd67d5e8a5e"
+  },
+  {
+   "start": 23.171601,
+   "end": 28.424012,
+   "narration_en": "GM's fund paid claims for 124 deaths, and every switch got a stronger spring.",
+   "source_audio_sha256": "e57d581b0e64c470836c02eab37299c6158e7d01accfc276b5e3db083329073a"
+  },
+  {
+   "start": 28.424012,
+   "end": 31.795465,
+   "narration_en": "Now the same bump just shakes the keys, and the key stays in run.",
+   "source_audio_sha256": "2f448ab03a8f7dba4831d44cc38397b9b703307fefd80e145f5be7f75692d826"
+  },
+  {
+   "start": 31.795465,
+   "end": 36.286,
+   "narration_en": "So keep your key ring light: everything hanging from it is pulling on your ignition switch.",
+   "source_audio_sha256": "7e162bdd820b27d303eb7d2715946ecd137c6df1f6dd3695fdea009d05da4390"
+  }
+ ],
+ "silence_gaps": [
+  0.409312,
+  0.335729,
+  0.391021,
+  0.3455,
+  0.379354,
+  0.416563,
+  0.413792,
+  0.386187,
+  0.469417
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 1.8,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.1,
+   -16.3,
+   -15.2,
+   -16.5,
+   -15.9,
+   -15.9,
+   -16.6
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "0b1977bc761227000eca4141dd40cee9d6e884e086f41624f71f5e0705410d8f",
+ "lead_in_s": 0.4,
+ "tail_hold_s": 0.9
+}

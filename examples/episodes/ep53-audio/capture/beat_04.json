@@ -1,0 +1,91 @@
+{
+  "text": "The engine cut out, the steering and brakes went heavy, and the airbags were switched off.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.25475
+    },
+    {
+      "text": "engine",
+      "start": 0.266666,
+      "end": 0.504749
+    },
+    {
+      "text": "cut",
+      "start": 0.516666,
+      "end": 0.695249
+    },
+    {
+      "text": "out",
+      "start": 0.707125,
+      "end": 0.861875
+    },
+    {
+      "text": "the",
+      "start": 1.1,
+      "end": 1.19525
+    },
+    {
+      "text": "steering",
+      "start": 1.207125,
+      "end": 1.683333
+    },
+    {
+      "text": "and",
+      "start": 1.69525,
+      "end": 1.754791
+    },
+    {
+      "text": "brakes",
+      "start": 1.766666,
+      "end": 2.111916
+    },
+    {
+      "text": "went",
+      "start": 2.123791,
+      "end": 2.254749
+    },
+    {
+      "text": "heavy",
+      "start": 2.266666,
+      "end": 2.683332
+    },
+    {
+      "text": "and",
+      "start": 2.861916,
+      "end": 2.957166
+    },
+    {
+      "text": "the",
+      "start": 2.969041,
+      "end": 3.052374
+    },
+    {
+      "text": "airbags",
+      "start": 3.064291,
+      "end": 3.564291
+    },
+    {
+      "text": "were",
+      "start": 3.576208,
+      "end": 3.671458
+    },
+    {
+      "text": "switched",
+      "start": 3.683333,
+      "end": 3.992874
+    },
+    {
+      "text": "off",
+      "start": 4.00475,
+      "end": 4.314291
+    }
+  ],
+  "duration": 4.656,
+  "audio_sha256": "d7b206effeb753bbb14b63c00d66b8caceaa9a5ecaed8e56066b3bd67d5e8a5e",
+  "available_seconds": 5,
+  "fits": true
+}

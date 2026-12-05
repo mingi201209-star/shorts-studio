@@ -1,0 +1,86 @@
+{
+  "text": "In 2014, GM recalled 2.6 million cars because a heavy key ring could switch them off.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "In 2014",
+      "start": 0.1,
+      "end": 1.373791
+    },
+    {
+      "text": "GM",
+      "start": 1.635708,
+      "end": 1.945249
+    },
+    {
+      "text": "recalled",
+      "start": 1.957125,
+      "end": 2.338083
+    },
+    {
+      "text": "2.6",
+      "start": 2.35,
+      "end": 3.123832
+    },
+    {
+      "text": "million",
+      "start": 3.135708,
+      "end": 3.480958
+    },
+    {
+      "text": "cars",
+      "start": 3.492875,
+      "end": 3.85
+    },
+    {
+      "text": "because",
+      "start": 3.861916,
+      "end": 4.123832
+    },
+    {
+      "text": "a",
+      "start": 4.135708,
+      "end": 4.159499
+    },
+    {
+      "text": "heavy",
+      "start": 4.171416,
+      "end": 4.445207
+    },
+    {
+      "text": "key",
+      "start": 4.457125,
+      "end": 4.671416
+    },
+    {
+      "text": "ring",
+      "start": 4.683333,
+      "end": 4.957124
+    },
+    {
+      "text": "could",
+      "start": 4.969041,
+      "end": 5.135707
+    },
+    {
+      "text": "switch",
+      "start": 5.147625,
+      "end": 5.433333
+    },
+    {
+      "text": "them",
+      "start": 5.44525,
+      "end": 5.576208
+    },
+    {
+      "text": "off",
+      "start": 5.588083,
+      "end": 5.933333
+    }
+  ],
+  "duration": 6.288,
+  "audio_sha256": "d4e1121223e8a3b0a57098dc0620a80af6ef878db4582b769c1b0e8d371c0a43",
+  "available_seconds": 5,
+  "fits": false
+}

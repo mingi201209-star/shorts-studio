@@ -1,0 +1,680 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "In 2014, GM recalled 2.6 million cars because a heavy key ring could switch them off.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "In 2014",
+          "start": 0.1,
+          "end": 1.373791
+        },
+        {
+          "text": "GM",
+          "start": 1.635708,
+          "end": 1.945249
+        },
+        {
+          "text": "recalled",
+          "start": 1.957125,
+          "end": 2.338083
+        },
+        {
+          "text": "2.6",
+          "start": 2.35,
+          "end": 3.123832
+        },
+        {
+          "text": "million",
+          "start": 3.135708,
+          "end": 3.480958
+        },
+        {
+          "text": "cars",
+          "start": 3.492875,
+          "end": 3.85
+        },
+        {
+          "text": "because",
+          "start": 3.861916,
+          "end": 4.123832
+        },
+        {
+          "text": "a",
+          "start": 4.135708,
+          "end": 4.159499
+        },
+        {
+          "text": "heavy",
+          "start": 4.171416,
+          "end": 4.445207
+        },
+        {
+          "text": "key",
+          "start": 4.457125,
+          "end": 4.671416
+        },
+        {
+          "text": "ring",
+          "start": 4.683333,
+          "end": 4.957124
+        },
+        {
+          "text": "could",
+          "start": 4.969041,
+          "end": 5.135707
+        },
+        {
+          "text": "switch",
+          "start": 5.147625,
+          "end": 5.433333
+        },
+        {
+          "text": "them",
+          "start": 5.44525,
+          "end": 5.576208
+        },
+        {
+          "text": "off",
+          "start": 5.588083,
+          "end": 5.933333
+        }
+      ],
+      "duration": 6.288,
+      "audio_sha256": "d4e1121223e8a3b0a57098dc0620a80af6ef878db4582b769c1b0e8d371c0a43",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "Inside the ignition switch, one tiny spring pushes a plunger into a notch, and that's all that holds the key in run.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Inside",
+          "start": 0.1,
+          "end": 0.552375
+        },
+        {
+          "text": "the",
+          "start": 0.564291,
+          "end": 0.623832
+        },
+        {
+          "text": "ignition",
+          "start": 0.635708,
+          "end": 1.076166
+        },
+        {
+          "text": "switch",
+          "start": 1.088083,
+          "end": 1.492833
+        },
+        {
+          "text": "one",
+          "start": 1.730958,
+          "end": 1.885708
+        },
+        {
+          "text": "tiny",
+          "start": 1.897625,
+          "end": 2.19525
+        },
+        {
+          "text": "spring",
+          "start": 2.207125,
+          "end": 2.528541
+        },
+        {
+          "text": "pushes",
+          "start": 2.540458,
+          "end": 2.814249
+        },
+        {
+          "text": "a",
+          "start": 2.826208,
+          "end": 2.885749
+        },
+        {
+          "text": "plunger",
+          "start": 2.897625,
+          "end": 3.266666
+        },
+        {
+          "text": "into",
+          "start": 3.278583,
+          "end": 3.516666
+        },
+        {
+          "text": "a",
+          "start": 3.528583,
+          "end": 3.576208
+        },
+        {
+          "text": "notch",
+          "start": 3.588083,
+          "end": 3.992833
+        },
+        {
+          "text": "and",
+          "start": 4.35,
+          "end": 4.385708
+        },
+        {
+          "text": "that's",
+          "start": 4.421416,
+          "end": 4.599999
+        },
+        {
+          "text": "all",
+          "start": 4.611916,
+          "end": 4.849999
+        },
+        {
+          "text": "that",
+          "start": 4.861916,
+          "end": 4.980957
+        },
+        {
+          "text": "holds",
+          "start": 4.992875,
+          "end": 5.2905
+        },
+        {
+          "text": "the",
+          "start": 5.302375,
+          "end": 5.385708
+        },
+        {
+          "text": "key",
+          "start": 5.397625,
+          "end": 5.552375
+        },
+        {
+          "text": "in",
+          "start": 5.564291,
+          "end": 5.683332
+        },
+        {
+          "text": "run",
+          "start": 5.69525,
+          "end": 5.957166
+        }
+      ],
+      "duration": 6.312,
+      "audio_sha256": "69e22c3ea2c3f375ef7cbc06a7e1b0b1874b6b1a93161684aebe6a5eee83b17c",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "But GM's spring was too weak, so on a bumpy road, a heavy key ring could tug the key back to accessory.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.278583
+        },
+        {
+          "text": "GM's",
+          "start": 0.290458,
+          "end": 0.647583
+        },
+        {
+          "text": "spring",
+          "start": 0.659541,
+          "end": 0.933332
+        },
+        {
+          "text": "was",
+          "start": 0.94525,
+          "end": 1.088125
+        },
+        {
+          "text": "too",
+          "start": 1.1,
+          "end": 1.338083
+        },
+        {
+          "text": "weak",
+          "start": 1.35,
+          "end": 1.635708
+        },
+        {
+          "text": "so",
+          "start": 1.969041,
+          "end": 2.147624
+        },
+        {
+          "text": "on",
+          "start": 2.159541,
+          "end": 2.230957
+        },
+        {
+          "text": "a",
+          "start": 2.242875,
+          "end": 2.2905
+        },
+        {
+          "text": "bumpy",
+          "start": 2.302375,
+          "end": 2.611916
+        },
+        {
+          "text": "road",
+          "start": 2.623791,
+          "end": 2.933332
+        },
+        {
+          "text": "a",
+          "start": 3.302375,
+          "end": 3.314291
+        },
+        {
+          "text": "heavy",
+          "start": 3.326208,
+          "end": 3.588124
+        },
+        {
+          "text": "key",
+          "start": 3.6,
+          "end": 3.814291
+        },
+        {
+          "text": "ring",
+          "start": 3.826208,
+          "end": 4.040499
+        },
+        {
+          "text": "could",
+          "start": 4.052375,
+          "end": 4.242833
+        },
+        {
+          "text": "tug",
+          "start": 4.25475,
+          "end": 4.540458
+        },
+        {
+          "text": "the",
+          "start": 4.552375,
+          "end": 4.623791
+        },
+        {
+          "text": "key",
+          "start": 4.635708,
+          "end": 4.838083
+        },
+        {
+          "text": "back",
+          "start": 4.85,
+          "end": 5.076208
+        },
+        {
+          "text": "to",
+          "start": 5.088083,
+          "end": 5.183333
+        },
+        {
+          "text": "accessory",
+          "start": 5.19525,
+          "end": 5.766666
+        }
+      ],
+      "duration": 6.12,
+      "audio_sha256": "93e5f86e7f46dd80833d074be2aa4d126b08870998f73d253e275a987e8ec7ce",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "The engine cut out, the steering and brakes went heavy, and the airbags were switched off.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.25475
+        },
+        {
+          "text": "engine",
+          "start": 0.266666,
+          "end": 0.504749
+        },
+        {
+          "text": "cut",
+          "start": 0.516666,
+          "end": 0.695249
+        },
+        {
+          "text": "out",
+          "start": 0.707125,
+          "end": 0.861875
+        },
+        {
+          "text": "the",
+          "start": 1.1,
+          "end": 1.19525
+        },
+        {
+          "text": "steering",
+          "start": 1.207125,
+          "end": 1.683333
+        },
+        {
+          "text": "and",
+          "start": 1.69525,
+          "end": 1.754791
+        },
+        {
+          "text": "brakes",
+          "start": 1.766666,
+          "end": 2.111916
+        },
+        {
+          "text": "went",
+          "start": 2.123791,
+          "end": 2.254749
+        },
+        {
+          "text": "heavy",
+          "start": 2.266666,
+          "end": 2.683332
+        },
+        {
+          "text": "and",
+          "start": 2.861916,
+          "end": 2.957166
+        },
+        {
+          "text": "the",
+          "start": 2.969041,
+          "end": 3.052374
+        },
+        {
+          "text": "airbags",
+          "start": 3.064291,
+          "end": 3.564291
+        },
+        {
+          "text": "were",
+          "start": 3.576208,
+          "end": 3.671458
+        },
+        {
+          "text": "switched",
+          "start": 3.683333,
+          "end": 3.992874
+        },
+        {
+          "text": "off",
+          "start": 4.00475,
+          "end": 4.314291
+        }
+      ],
+      "duration": 4.656,
+      "audio_sha256": "d7b206effeb753bbb14b63c00d66b8caceaa9a5ecaed8e56066b3bd67d5e8a5e",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "GM's fund paid claims for 124 deaths, and every switch got a stronger spring.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "GM's",
+          "start": 0.1,
+          "end": 0.552375
+        },
+        {
+          "text": "fund",
+          "start": 0.564291,
+          "end": 0.849999
+        },
+        {
+          "text": "paid",
+          "start": 0.861916,
+          "end": 1.135707
+        },
+        {
+          "text": "claims",
+          "start": 1.147625,
+          "end": 1.516666
+        },
+        {
+          "text": "for",
+          "start": 1.528583,
+          "end": 1.671458
+        },
+        {
+          "text": "124",
+          "start": 1.683333,
+          "end": 2.671416
+        },
+        {
+          "text": "deaths",
+          "start": 2.683333,
+          "end": 3.135708
+        },
+        {
+          "text": "and",
+          "start": 3.373791,
+          "end": 3.516666
+        },
+        {
+          "text": "every",
+          "start": 3.528583,
+          "end": 3.730958
+        },
+        {
+          "text": "switch",
+          "start": 3.742875,
+          "end": 4.028583
+        },
+        {
+          "text": "got",
+          "start": 4.040458,
+          "end": 4.183333
+        },
+        {
+          "text": "a",
+          "start": 4.19525,
+          "end": 4.230958
+        },
+        {
+          "text": "stronger",
+          "start": 4.242875,
+          "end": 4.683333
+        },
+        {
+          "text": "spring",
+          "start": 4.69525,
+          "end": 5.052375
+        }
+      ],
+      "duration": 5.4,
+      "audio_sha256": "e57d581b0e64c470836c02eab37299c6158e7d01accfc276b5e3db083329073a",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "Now the same bump just shakes the keys, and the key stays in run.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Now",
+          "start": 0.1,
+          "end": 0.302375
+        },
+        {
+          "text": "the",
+          "start": 0.314291,
+          "end": 0.397624
+        },
+        {
+          "text": "same",
+          "start": 0.409541,
+          "end": 0.695249
+        },
+        {
+          "text": "bump",
+          "start": 0.707125,
+          "end": 0.9095
+        },
+        {
+          "text": "just",
+          "start": 0.921416,
+          "end": 1.123791
+        },
+        {
+          "text": "shakes",
+          "start": 1.135708,
+          "end": 1.349999
+        },
+        {
+          "text": "the",
+          "start": 1.361916,
+          "end": 1.457166
+        },
+        {
+          "text": "keys",
+          "start": 1.469041,
+          "end": 1.897624
+        },
+        {
+          "text": "and",
+          "start": 2.076208,
+          "end": 2.159541
+        },
+        {
+          "text": "the",
+          "start": 2.171416,
+          "end": 2.242832
+        },
+        {
+          "text": "key",
+          "start": 2.25475,
+          "end": 2.445208
+        },
+        {
+          "text": "stays",
+          "start": 2.457125,
+          "end": 2.75475
+        },
+        {
+          "text": "in",
+          "start": 2.766666,
+          "end": 2.873791
+        },
+        {
+          "text": "run",
+          "start": 2.885708,
+          "end": 3.171416
+        }
+      ],
+      "duration": 3.528,
+      "audio_sha256": "2f448ab03a8f7dba4831d44cc38397b9b703307fefd80e145f5be7f75692d826",
+      "available_seconds": 4,
+      "fits": true
+    },
+    {
+      "text": "So keep your key ring light: everything hanging from it is pulling on your ignition switch.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "keep",
+          "start": 0.361916,
+          "end": 0.540499
+        },
+        {
+          "text": "your",
+          "start": 0.552375,
+          "end": 0.647625
+        },
+        {
+          "text": "key",
+          "start": 0.659541,
+          "end": 0.861916
+        },
+        {
+          "text": "ring",
+          "start": 0.873791,
+          "end": 1.076166
+        },
+        {
+          "text": "light",
+          "start": 1.088083,
+          "end": 1.349999
+        },
+        {
+          "text": "everything",
+          "start": 1.838083,
+          "end": 2.183333
+        },
+        {
+          "text": "hanging",
+          "start": 2.19525,
+          "end": 2.5405
+        },
+        {
+          "text": "from",
+          "start": 2.552375,
+          "end": 2.719041
+        },
+        {
+          "text": "it",
+          "start": 2.730958,
+          "end": 2.814291
+        },
+        {
+          "text": "is",
+          "start": 2.826208,
+          "end": 2.909541
+        },
+        {
+          "text": "pulling",
+          "start": 2.921416,
+          "end": 3.266666
+        },
+        {
+          "text": "on",
+          "start": 3.278583,
+          "end": 3.361916
+        },
+        {
+          "text": "your",
+          "start": 3.373791,
+          "end": 3.469041
+        },
+        {
+          "text": "ignition",
+          "start": 3.480958,
+          "end": 3.849999
+        },
+        {
+          "text": "switch",
+          "start": 3.861916,
+          "end": 4.290499
+        }
+      ],
+      "duration": 4.632,
+      "audio_sha256": "7e162bdd820b27d303eb7d2715946ecd137c6df1f6dd3695fdea009d05da4390",
+      "available_seconds": 5,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 36.936,
+  "target_seconds": 30,
+  "production_approved": false
+}

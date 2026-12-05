@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.46,0:00:02.70,Caption,,0,0,0,,In 2014, GM recalled
+Dialogue: 0,0:00:02.71,0:00:04.21,Caption,,0,0,0,,2.6 million cars
+Dialogue: 0,0:00:04.22,0:00:04.81,Caption,,0,0,0,,because a heavy
+Dialogue: 0,0:00:04.82,0:00:05.50,Caption,,0,0,0,,key ring could
+Dialogue: 0,0:00:05.51,0:00:06.29,Caption,,0,0,0,,switch them off.
+Dialogue: 0,0:00:06.59,0:00:07.57,Caption,,0,0,0,,Inside the ignition
+Dialogue: 0,0:00:07.58,0:00:08.69,Caption,,0,0,0,,switch, one tiny
+Dialogue: 0,0:00:08.70,0:00:09.38,Caption,,0,0,0,,spring pushes a
+Dialogue: 0,0:00:09.39,0:00:10.07,Caption,,0,0,0,,plunger into a
+Dialogue: 0,0:00:10.08,0:00:11.09,Caption,,0,0,0,,notch, and that's
+Dialogue: 0,0:00:11.11,0:00:11.78,Caption,,0,0,0,,all that holds
+Dialogue: 0,0:00:11.80,0:00:12.05,Caption,,0,0,0,,the key
+Dialogue: 0,0:00:12.06,0:00:12.45,Caption,,0,0,0,,in run.
+Dialogue: 0,0:00:12.75,0:00:13.58,Caption,,0,0,0,,But GM's spring
+Dialogue: 0,0:00:13.60,0:00:14.29,Caption,,0,0,0,,was too weak,
+Dialogue: 0,0:00:14.62,0:00:14.94,Caption,,0,0,0,,so on a
+Dialogue: 0,0:00:14.95,0:00:15.96,Caption,,0,0,0,,bumpy road, a
+Dialogue: 0,0:00:15.98,0:00:16.69,Caption,,0,0,0,,heavy key ring
+Dialogue: 0,0:00:16.70,0:00:17.27,Caption,,0,0,0,,could tug the
+Dialogue: 0,0:00:17.29,0:00:17.73,Caption,,0,0,0,,key back
+Dialogue: 0,0:00:17.74,0:00:18.42,Caption,,0,0,0,,to accessory.
+Dialogue: 0,0:00:18.72,0:00:19.31,Caption,,0,0,0,,The engine cut
+Dialogue: 0,0:00:19.32,0:00:20.30,Caption,,0,0,0,,out, the steering
+Dialogue: 0,0:00:20.31,0:00:20.87,Caption,,0,0,0,,and brakes went
+Dialogue: 0,0:00:20.88,0:00:21.67,Caption,,0,0,0,,heavy, and the
+Dialogue: 0,0:00:21.68,0:00:22.29,Caption,,0,0,0,,airbags were
+Dialogue: 0,0:00:22.30,0:00:22.93,Caption,,0,0,0,,switched off.
+Dialogue: 0,0:00:23.23,0:00:24.27,Caption,,0,0,0,,GM's fund paid
+Dialogue: 0,0:00:24.28,0:00:25.80,Caption,,0,0,0,,claims for 124
+Dialogue: 0,0:00:25.81,0:00:26.86,Caption,,0,0,0,,deaths, and every
+Dialogue: 0,0:00:26.87,0:00:27.36,Caption,,0,0,0,,switch got a
+Dialogue: 0,0:00:27.37,0:00:28.18,Caption,,0,0,0,,stronger spring.
+Dialogue: 0,0:00:28.48,0:00:29.08,Caption,,0,0,0,,Now the same
+Dialogue: 0,0:00:29.09,0:00:29.73,Caption,,0,0,0,,bump just shakes
+Dialogue: 0,0:00:29.75,0:00:30.54,Caption,,0,0,0,,the keys, and
+Dialogue: 0,0:00:30.56,0:00:31.14,Caption,,0,0,0,,the key stays
+Dialogue: 0,0:00:31.15,0:00:31.56,Caption,,0,0,0,,in run.
+Dialogue: 0,0:00:31.86,0:00:32.40,Caption,,0,0,0,,So keep your
+Dialogue: 0,0:00:32.42,0:00:33.11,Caption,,0,0,0,,key ring light:
+Dialogue: 0,0:00:33.59,0:00:34.47,Caption,,0,0,0,,everything hanging from
+Dialogue: 0,0:00:34.49,0:00:35.02,Caption,,0,0,0,,it is pulling
+Dialogue: 0,0:00:35.03,0:00:35.22,Caption,,0,0,0,,on your
+Dialogue: 0,0:00:35.24,0:00:36.05,Caption,,0,0,0,,ignition switch.

@@ -1,0 +1,121 @@
+{
+  "text": "Inside the ignition switch, one tiny spring pushes a plunger into a notch, and that's all that holds the key in run.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Inside",
+      "start": 0.1,
+      "end": 0.552375
+    },
+    {
+      "text": "the",
+      "start": 0.564291,
+      "end": 0.623832
+    },
+    {
+      "text": "ignition",
+      "start": 0.635708,
+      "end": 1.076166
+    },
+    {
+      "text": "switch",
+      "start": 1.088083,
+      "end": 1.492833
+    },
+    {
+      "text": "one",
+      "start": 1.730958,
+      "end": 1.885708
+    },
+    {
+      "text": "tiny",
+      "start": 1.897625,
+      "end": 2.19525
+    },
+    {
+      "text": "spring",
+      "start": 2.207125,
+      "end": 2.528541
+    },
+    {
+      "text": "pushes",
+      "start": 2.540458,
+      "end": 2.814249
+    },
+    {
+      "text": "a",
+      "start": 2.826208,
+      "end": 2.885749
+    },
+    {
+      "text": "plunger",
+      "start": 2.897625,
+      "end": 3.266666
+    },
+    {
+      "text": "into",
+      "start": 3.278583,
+      "end": 3.516666
+    },
+    {
+      "text": "a",
+      "start": 3.528583,
+      "end": 3.576208
+    },
+    {
+      "text": "notch",
+      "start": 3.588083,
+      "end": 3.992833
+    },
+    {
+      "text": "and",
+      "start": 4.35,
+      "end": 4.385708
+    },
+    {
+      "text": "that's",
+      "start": 4.421416,
+      "end": 4.599999
+    },
+    {
+      "text": "all",
+      "start": 4.611916,
+      "end": 4.849999
+    },
+    {
+      "text": "that",
+      "start": 4.861916,
+      "end": 4.980957
+    },
+    {
+      "text": "holds",
+      "start": 4.992875,
+      "end": 5.2905
+    },
+    {
+      "text": "the",
+      "start": 5.302375,
+      "end": 5.385708
+    },
+    {
+      "text": "key",
+      "start": 5.397625,
+      "end": 5.552375
+    },
+    {
+      "text": "in",
+      "start": 5.564291,
+      "end": 5.683332
+    },
+    {
+      "text": "run",
+      "start": 5.69525,
+      "end": 5.957166
+    }
+  ],
+  "duration": 6.312,
+  "audio_sha256": "69e22c3ea2c3f375ef7cbc06a7e1b0b1874b6b1a93161684aebe6a5eee83b17c",
+  "available_seconds": 6,
+  "fits": false
+}

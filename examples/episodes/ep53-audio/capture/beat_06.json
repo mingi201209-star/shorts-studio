@@ -1,0 +1,81 @@
+{
+  "text": "Now the same bump just shakes the keys, and the key stays in run.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Now",
+      "start": 0.1,
+      "end": 0.302375
+    },
+    {
+      "text": "the",
+      "start": 0.314291,
+      "end": 0.397624
+    },
+    {
+      "text": "same",
+      "start": 0.409541,
+      "end": 0.695249
+    },
+    {
+      "text": "bump",
+      "start": 0.707125,
+      "end": 0.9095
+    },
+    {
+      "text": "just",
+      "start": 0.921416,
+      "end": 1.123791
+    },
+    {
+      "text": "shakes",
+      "start": 1.135708,
+      "end": 1.349999
+    },
+    {
+      "text": "the",
+      "start": 1.361916,
+      "end": 1.457166
+    },
+    {
+      "text": "keys",
+      "start": 1.469041,
+      "end": 1.897624
+    },
+    {
+      "text": "and",
+      "start": 2.076208,
+      "end": 2.159541
+    },
+    {
+      "text": "the",
+      "start": 2.171416,
+      "end": 2.242832
+    },
+    {
+      "text": "key",
+      "start": 2.25475,
+      "end": 2.445208
+    },
+    {
+      "text": "stays",
+      "start": 2.457125,
+      "end": 2.75475
+    },
+    {
+      "text": "in",
+      "start": 2.766666,
+      "end": 2.873791
+    },
+    {
+      "text": "run",
+      "start": 2.885708,
+      "end": 3.171416
+    }
+  ],
+  "duration": 3.528,
+  "audio_sha256": "2f448ab03a8f7dba4831d44cc38397b9b703307fefd80e145f5be7f75692d826",
+  "available_seconds": 4,
+  "fits": true
+}

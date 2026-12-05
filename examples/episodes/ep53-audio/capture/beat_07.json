@@ -1,0 +1,91 @@
+{
+  "text": "So keep your key ring light: everything hanging from it is pulling on your ignition switch.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "keep",
+      "start": 0.361916,
+      "end": 0.540499
+    },
+    {
+      "text": "your",
+      "start": 0.552375,
+      "end": 0.647625
+    },
+    {
+      "text": "key",
+      "start": 0.659541,
+      "end": 0.861916
+    },
+    {
+      "text": "ring",
+      "start": 0.873791,
+      "end": 1.076166
+    },
+    {
+      "text": "light",
+      "start": 1.088083,
+      "end": 1.349999
+    },
+    {
+      "text": "everything",
+      "start": 1.838083,
+      "end": 2.183333
+    },
+    {
+      "text": "hanging",
+      "start": 2.19525,
+      "end": 2.5405
+    },
+    {
+      "text": "from",
+      "start": 2.552375,
+      "end": 2.719041
+    },
+    {
+      "text": "it",
+      "start": 2.730958,
+      "end": 2.814291
+    },
+    {
+      "text": "is",
+      "start": 2.826208,
+      "end": 2.909541
+    },
+    {
+      "text": "pulling",
+      "start": 2.921416,
+      "end": 3.266666
+    },
+    {
+      "text": "on",
+      "start": 3.278583,
+      "end": 3.361916
+    },
+    {
+      "text": "your",
+      "start": 3.373791,
+      "end": 3.469041
+    },
+    {
+      "text": "ignition",
+      "start": 3.480958,
+      "end": 3.849999
+    },
+    {
+      "text": "switch",
+      "start": 3.861916,
+      "end": 4.290499
+    }
+  ],
+  "duration": 4.632,
+  "audio_sha256": "7e162bdd820b27d303eb7d2715946ecd137c6df1f6dd3695fdea009d05da4390",
+  "available_seconds": 5,
+  "fits": true
+}

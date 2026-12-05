@@ -1,0 +1,121 @@
+{
+  "text": "But GM's spring was too weak, so on a bumpy road, a heavy key ring could tug the key back to accessory.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.278583
+    },
+    {
+      "text": "GM's",
+      "start": 0.290458,
+      "end": 0.647583
+    },
+    {
+      "text": "spring",
+      "start": 0.659541,
+      "end": 0.933332
+    },
+    {
+      "text": "was",
+      "start": 0.94525,
+      "end": 1.088125
+    },
+    {
+      "text": "too",
+      "start": 1.1,
+      "end": 1.338083
+    },
+    {
+      "text": "weak",
+      "start": 1.35,
+      "end": 1.635708
+    },
+    {
+      "text": "so",
+      "start": 1.969041,
+      "end": 2.147624
+    },
+    {
+      "text": "on",
+      "start": 2.159541,
+      "end": 2.230957
+    },
+    {
+      "text": "a",
+      "start": 2.242875,
+      "end": 2.2905
+    },
+    {
+      "text": "bumpy",
+      "start": 2.302375,
+      "end": 2.611916
+    },
+    {
+      "text": "road",
+      "start": 2.623791,
+      "end": 2.933332
+    },
+    {
+      "text": "a",
+      "start": 3.302375,
+      "end": 3.314291
+    },
+    {
+      "text": "heavy",
+      "start": 3.326208,
+      "end": 3.588124
+    },
+    {
+      "text": "key",
+      "start": 3.6,
+      "end": 3.814291
+    },
+    {
+      "text": "ring",
+      "start": 3.826208,
+      "end": 4.040499
+    },
+    {
+      "text": "could",
+      "start": 4.052375,
+      "end": 4.242833
+    },
+    {
+      "text": "tug",
+      "start": 4.25475,
+      "end": 4.540458
+    },
+    {
+      "text": "the",
+      "start": 4.552375,
+      "end": 4.623791
+    },
+    {
+      "text": "key",
+      "start": 4.635708,
+      "end": 4.838083
+    },
+    {
+      "text": "back",
+      "start": 4.85,
+      "end": 5.076208
+    },
+    {
+      "text": "to",
+      "start": 5.088083,
+      "end": 5.183333
+    },
+    {
+      "text": "accessory",
+      "start": 5.19525,
+      "end": 5.766666
+    }
+  ],
+  "duration": 6.12,
+  "audio_sha256": "93e5f86e7f46dd80833d074be2aa4d126b08870998f73d253e275a987e8ec7ce",
+  "available_seconds": 6,
+  "fits": false
+}

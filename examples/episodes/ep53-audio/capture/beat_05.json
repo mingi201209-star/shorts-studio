@@ -1,0 +1,81 @@
+{
+  "text": "GM's fund paid claims for 124 deaths, and every switch got a stronger spring.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "GM's",
+      "start": 0.1,
+      "end": 0.552375
+    },
+    {
+      "text": "fund",
+      "start": 0.564291,
+      "end": 0.849999
+    },
+    {
+      "text": "paid",
+      "start": 0.861916,
+      "end": 1.135707
+    },
+    {
+      "text": "claims",
+      "start": 1.147625,
+      "end": 1.516666
+    },
+    {
+      "text": "for",
+      "start": 1.528583,
+      "end": 1.671458
+    },
+    {
+      "text": "124",
+      "start": 1.683333,
+      "end": 2.671416
+    },
+    {
+      "text": "deaths",
+      "start": 2.683333,
+      "end": 3.135708
+    },
+    {
+      "text": "and",
+      "start": 3.373791,
+      "end": 3.516666
+    },
+    {
+      "text": "every",
+      "start": 3.528583,
+      "end": 3.730958
+    },
+    {
+      "text": "switch",
+      "start": 3.742875,
+      "end": 4.028583
+    },
+    {
+      "text": "got",
+      "start": 4.040458,
+      "end": 4.183333
+    },
+    {
+      "text": "a",
+      "start": 4.19525,
+      "end": 4.230958
+    },
+    {
+      "text": "stronger",
+      "start": 4.242875,
+      "end": 4.683333
+    },
+    {
+      "text": "spring",
+      "start": 4.69525,
+      "end": 5.052375
+    }
+  ],
+  "duration": 5.4,
+  "audio_sha256": "e57d581b0e64c470836c02eab37299c6158e7d01accfc276b5e3db083329073a",
+  "available_seconds": 5,
+  "fits": false
+}
