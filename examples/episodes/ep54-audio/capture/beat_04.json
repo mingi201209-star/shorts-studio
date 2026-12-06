@@ -1,0 +1,101 @@
+{
+  "text": "So the handle did nothing, with a child still inside, and four parents had to smash a window.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.326208
+    },
+    {
+      "text": "the",
+      "start": 0.338083,
+      "end": 0.409499
+    },
+    {
+      "text": "handle",
+      "start": 0.421416,
+      "end": 0.695207
+    },
+    {
+      "text": "did",
+      "start": 0.707125,
+      "end": 0.873791
+    },
+    {
+      "text": "nothing",
+      "start": 0.885708,
+      "end": 1.278583
+    },
+    {
+      "text": "with",
+      "start": 1.50475,
+      "end": 1.611875
+    },
+    {
+      "text": "a",
+      "start": 1.623791,
+      "end": 1.659499
+    },
+    {
+      "text": "child",
+      "start": 1.671416,
+      "end": 2.052374
+    },
+    {
+      "text": "still",
+      "start": 2.064291,
+      "end": 2.314291
+    },
+    {
+      "text": "inside",
+      "start": 2.326208,
+      "end": 2.826208
+    },
+    {
+      "text": "and",
+      "start": 3.088083,
+      "end": 3.207124
+    },
+    {
+      "text": "four",
+      "start": 3.219041,
+      "end": 3.492832
+    },
+    {
+      "text": "parents",
+      "start": 3.50475,
+      "end": 3.9095
+    },
+    {
+      "text": "had",
+      "start": 3.921416,
+      "end": 4.052374
+    },
+    {
+      "text": "to",
+      "start": 4.064291,
+      "end": 4.111916
+    },
+    {
+      "text": "smash",
+      "start": 4.123791,
+      "end": 4.445207
+    },
+    {
+      "text": "a",
+      "start": 4.457125,
+      "end": 4.50475
+    },
+    {
+      "text": "window",
+      "start": 4.516666,
+      "end": 4.921416
+    }
+  ],
+  "duration": 5.28,
+  "audio_sha256": "d7ff2d35dca178a15f9ab1a2c76c6b0bb19775ab3b5ede7bf6c62ba6772c617b",
+  "available_seconds": 5,
+  "fits": false
+}

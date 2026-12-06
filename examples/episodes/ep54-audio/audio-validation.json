@@ -1,0 +1,307 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 41.721,
+ "cues": [
+  {
+   "start": 0.46,
+   "end": 1.948082,
+   "text": "In 2025, U.S."
+  },
+  {
+   "start": 1.96,
+   "end": 2.971916,
+   "text": "regulators opened a"
+  },
+  {
+   "start": 2.983791,
+   "end": 5.162374,
+   "text": "probe into 174,000"
+  },
+  {
+   "start": 5.174291,
+   "end": 6.662375,
+   "text": "Teslas, because parents"
+  },
+  {
+   "start": 6.674291,
+   "end": 7.293333,
+   "text": "couldn't open the"
+  },
+  {
+   "start": 7.30525,
+   "end": 7.805249,
+   "text": "door to get"
+  },
+  {
+   "start": 7.817125,
+   "end": 8.459999,
+   "text": "their kids out."
+  },
+  {
+   "start": 8.759934,
+   "end": 9.557559,
+   "text": "On these cars,"
+  },
+  {
+   "start": 9.712309,
+   "end": 10.605183,
+   "text": "the outside handle"
+  },
+  {
+   "start": 10.617059,
+   "end": 10.998017,
+   "text": "is just a"
+  },
+  {
+   "start": 11.009934,
+   "end": 11.878975,
+   "text": "switch, and a"
+  },
+  {
+   "start": 11.890892,
+   "end": 13.057558,
+   "text": "small motor inside"
+  },
+  {
+   "start": 13.069475,
+   "end": 13.748059,
+   "text": "the door pops"
+  },
+  {
+   "start": 13.759934,
+   "end": 14.259933,
+   "text": "the latch."
+  },
+  {
+   "start": 14.559869,
+   "end": 15.309869,
+   "text": "That motor runs"
+  },
+  {
+   "start": 15.321785,
+   "end": 15.809868,
+   "text": "on the small"
+  },
+  {
+   "start": 15.821785,
+   "end": 17.143202,
+   "text": "12-volt battery, and"
+  },
+  {
+   "start": 17.155119,
+   "end": 17.61941,
+   "text": "when it ran"
+  },
+  {
+   "start": 17.631285,
+   "end": 18.345576,
+   "text": "low, there was"
+  },
+  {
+   "start": 18.357494,
+   "end": 18.988452,
+   "text": "no warning"
+  },
+  {
+   "start": 19.000327,
+   "end": 19.405118,
+   "text": "at all."
+  },
+  {
+   "start": 19.705053,
+   "end": 20.30026,
+   "text": "So the handle"
+  },
+  {
+   "start": 20.312178,
+   "end": 21.216928,
+   "text": "did nothing, with"
+  },
+  {
+   "start": 21.228844,
+   "end": 21.919344,
+   "text": "a child still"
+  },
+  {
+   "start": 21.931261,
+   "end": 23.097885,
+   "text": "inside, and four"
+  },
+  {
+   "start": 23.109803,
+   "end": 23.716969,
+   "text": "parents had to"
+  },
+  {
+   "start": 23.728844,
+   "end": 24.526469,
+   "text": "smash a window."
+  },
+  {
+   "start": 24.826404,
+   "end": 25.195445,
+   "text": "There is a"
+  },
+  {
+   "start": 25.207362,
+   "end": 26.600195,
+   "text": "mechanical\\Nrelease inside,"
+  },
+  {
+   "start": 26.921654,
+   "end": 27.385903,
+   "text": "but it's tucked"
+  },
+  {
+   "start": 27.39782,
+   "end": 28.207362,
+   "text": "away, and a"
+  },
+  {
+   "start": 28.219279,
+   "end": 29.195445,
+   "text": "small child can't"
+  },
+  {
+   "start": 29.207362,
+   "end": 29.790695,
+   "text": "find it or"
+  },
+  {
+   "start": 29.802612,
+   "end": 30.219279,
+   "text": "pull it."
+  },
+  {
+   "start": 30.519214,
+   "end": 31.28113,
+   "text": "Now China is"
+  },
+  {
+   "start": 31.293005,
+   "end": 32.328713,
+   "text": "banning these handles:"
+  },
+  {
+   "start": 32.519214,
+   "end": 34.400171,
+   "text": "from 2027, every door"
+  },
+  {
+   "start": 34.412089,
+   "end": 35.114422,
+   "text": "must open with"
+  },
+  {
+   "start": 35.126339,
+   "end": 36.126338,
+   "text": "a cable, even"
+  },
+  {
+   "start": 36.138255,
+   "end": 36.888255,
+   "text": "with no power."
+  },
+  {
+   "start": 37.188191,
+   "end": 37.783399,
+   "text": "So learn where"
+  },
+  {
+   "start": 37.795316,
+   "end": 38.676273,
+   "text": "your car's manual"
+  },
+  {
+   "start": 38.688191,
+   "end": 39.93819,
+   "text": "release is, before"
+  },
+  {
+   "start": 39.950107,
+   "end": 40.223899,
+   "text": "you ever"
+  },
+  {
+   "start": 40.235816,
+   "end": 40.581065,
+   "text": "need it."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 8.699934,
+   "narration_en": "In 2025, U.S. regulators opened a probe into 174,000 Teslas, because parents couldn't open the door to get their kids out.",
+   "source_audio_sha256": "05e27f84987b5ad3dfb858fe813327432d695d44f1bb0c23aa9f261c20fb5739"
+  },
+  {
+   "start": 8.699934,
+   "end": 14.499869,
+   "narration_en": "On these cars, the outside handle is just a switch, and a small motor inside the door pops the latch.",
+   "source_audio_sha256": "b3c9a30d880257e1a4e3a03023a41bd9002719819f2263b81e070b0b0790e123"
+  },
+  {
+   "start": 14.499869,
+   "end": 19.645053,
+   "narration_en": "That motor runs on the small 12-volt battery, and when it ran low, there was no warning at all.",
+   "source_audio_sha256": "d23572be9b9f38d1ac3b54e3719164b8c6f547ed9a8814c3beb2ca58b288b164"
+  },
+  {
+   "start": 19.645053,
+   "end": 24.766404,
+   "narration_en": "So the handle did nothing, with a child still inside, and four parents had to smash a window.",
+   "source_audio_sha256": "d7ff2d35dca178a15f9ab1a2c76c6b0bb19775ab3b5ede7bf6c62ba6772c617b"
+  },
+  {
+   "start": 24.766404,
+   "end": 30.459214,
+   "narration_en": "There is a mechanical release inside, but it's tucked away, and a small child can't find it or pull it.",
+   "source_audio_sha256": "7382e78d5880d05d72a69d6742ad863e2f94aa734316e22da07d7eaacbc509d2"
+  },
+  {
+   "start": 30.459214,
+   "end": 37.128191,
+   "narration_en": "Now China is banning these handles: from 2027, every door must open with a cable, even with no power.",
+   "source_audio_sha256": "e136a8f8d15241537f2f57a19be2f3bdefc16cc7c40e9f0376df26d4e1cbb5f1"
+  },
+  {
+   "start": 37.128191,
+   "end": 40.821,
+   "narration_en": "So learn where your car's manual release is, before you ever need it.",
+   "source_audio_sha256": "e904cd6bf7489b913f8247352edff83df92b15c864adb4a0b41b9056cd2be80b"
+  }
+ ],
+ "silence_gaps": [
+  0.417,
+  0.405375,
+  0.405979,
+  0.390375,
+  0.334917,
+  0.416125,
+  0.319146,
+  0.307312,
+  0.414312
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.3,
+   -16.5,
+   -16.1,
+   -15.3,
+   -16.8,
+   -16.7,
+   -15.9,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "429d653ed78787d2e365d8139af47358db15b3a083b9889a4eca85cd19794ac9",
+ "lead_in_s": 0.4,
+ "tail_hold_s": 0.9
+}

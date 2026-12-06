@@ -1,0 +1,111 @@
+{
+  "text": "In 2025, U.S. regulators opened a probe into 174,000 Teslas, because parents couldn't open the door to get their kids out.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "In 2025",
+      "start": 0.1,
+      "end": 1.13575
+    },
+    {
+      "text": "U.S.",
+      "start": 1.266666,
+      "end": 1.588082
+    },
+    {
+      "text": "regulators",
+      "start": 1.6,
+      "end": 2.266666
+    },
+    {
+      "text": "opened",
+      "start": 2.302375,
+      "end": 2.564291
+    },
+    {
+      "text": "a",
+      "start": 2.576208,
+      "end": 2.611916
+    },
+    {
+      "text": "probe",
+      "start": 2.623791,
+      "end": 3.004749
+    },
+    {
+      "text": "into",
+      "start": 3.028583,
+      "end": 3.195249
+    },
+    {
+      "text": "174,000",
+      "start": 3.207125,
+      "end": 4.802374
+    },
+    {
+      "text": "Teslas",
+      "start": 4.814291,
+      "end": 5.326207
+    },
+    {
+      "text": "because",
+      "start": 5.576208,
+      "end": 5.838124
+    },
+    {
+      "text": "parents",
+      "start": 5.85,
+      "end": 6.302375
+    },
+    {
+      "text": "couldn't",
+      "start": 6.314291,
+      "end": 6.599999
+    },
+    {
+      "text": "open",
+      "start": 6.611916,
+      "end": 6.826207
+    },
+    {
+      "text": "the",
+      "start": 6.838083,
+      "end": 6.933333
+    },
+    {
+      "text": "door",
+      "start": 6.94525,
+      "end": 7.171458
+    },
+    {
+      "text": "to",
+      "start": 7.183333,
+      "end": 7.266666
+    },
+    {
+      "text": "get",
+      "start": 7.278583,
+      "end": 7.445249
+    },
+    {
+      "text": "their",
+      "start": 7.457125,
+      "end": 7.56425
+    },
+    {
+      "text": "kids",
+      "start": 7.576208,
+      "end": 7.826208
+    },
+    {
+      "text": "out",
+      "start": 7.838083,
+      "end": 8.099999
+    }
+  ],
+  "duration": 8.448,
+  "audio_sha256": "05e27f84987b5ad3dfb858fe813327432d695d44f1bb0c23aa9f261c20fb5739",
+  "available_seconds": 6,
+  "fits": false
+}

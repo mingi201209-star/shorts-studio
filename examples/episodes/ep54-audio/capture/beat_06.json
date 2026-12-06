@@ -1,0 +1,101 @@
+{
+  "text": "Now China is banning these handles: from 2027, every door must open with a cable, even with no power.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Now",
+      "start": 0.1,
+      "end": 0.326208
+    },
+    {
+      "text": "China",
+      "start": 0.338083,
+      "end": 0.730958
+    },
+    {
+      "text": "is",
+      "start": 0.742875,
+      "end": 0.861916
+    },
+    {
+      "text": "banning",
+      "start": 0.873791,
+      "end": 1.219041
+    },
+    {
+      "text": "these",
+      "start": 1.230958,
+      "end": 1.409541
+    },
+    {
+      "text": "handles",
+      "start": 1.421416,
+      "end": 1.909499
+    },
+    {
+      "text": "from 2027",
+      "start": 2.1,
+      "end": 3.159499
+    },
+    {
+      "text": "every",
+      "start": 3.50475,
+      "end": 3.707125
+    },
+    {
+      "text": "door",
+      "start": 3.719041,
+      "end": 3.980957
+    },
+    {
+      "text": "must",
+      "start": 3.992875,
+      "end": 4.2905
+    },
+    {
+      "text": "open",
+      "start": 4.338083,
+      "end": 4.576166
+    },
+    {
+      "text": "with",
+      "start": 4.588083,
+      "end": 4.695208
+    },
+    {
+      "text": "a",
+      "start": 4.707125,
+      "end": 4.742833
+    },
+    {
+      "text": "cable",
+      "start": 4.75475,
+      "end": 5.171416
+    },
+    {
+      "text": "even",
+      "start": 5.516666,
+      "end": 5.707124
+    },
+    {
+      "text": "with",
+      "start": 5.719041,
+      "end": 5.838082
+    },
+    {
+      "text": "no",
+      "start": 5.85,
+      "end": 6.00475
+    },
+    {
+      "text": "power",
+      "start": 6.016666,
+      "end": 6.469041
+    }
+  ],
+  "duration": 6.816,
+  "audio_sha256": "e136a8f8d15241537f2f57a19be2f3bdefc16cc7c40e9f0376df26d4e1cbb5f1",
+  "available_seconds": 5,
+  "fits": false
+}

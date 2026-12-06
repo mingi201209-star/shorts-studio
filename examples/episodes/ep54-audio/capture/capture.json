@@ -1,0 +1,725 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "In 2025, U.S. regulators opened a probe into 174,000 Teslas, because parents couldn't open the door to get their kids out.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "In 2025",
+          "start": 0.1,
+          "end": 1.13575
+        },
+        {
+          "text": "U.S.",
+          "start": 1.266666,
+          "end": 1.588082
+        },
+        {
+          "text": "regulators",
+          "start": 1.6,
+          "end": 2.266666
+        },
+        {
+          "text": "opened",
+          "start": 2.302375,
+          "end": 2.564291
+        },
+        {
+          "text": "a",
+          "start": 2.576208,
+          "end": 2.611916
+        },
+        {
+          "text": "probe",
+          "start": 2.623791,
+          "end": 3.004749
+        },
+        {
+          "text": "into",
+          "start": 3.028583,
+          "end": 3.195249
+        },
+        {
+          "text": "174,000",
+          "start": 3.207125,
+          "end": 4.802374
+        },
+        {
+          "text": "Teslas",
+          "start": 4.814291,
+          "end": 5.326207
+        },
+        {
+          "text": "because",
+          "start": 5.576208,
+          "end": 5.838124
+        },
+        {
+          "text": "parents",
+          "start": 5.85,
+          "end": 6.302375
+        },
+        {
+          "text": "couldn't",
+          "start": 6.314291,
+          "end": 6.599999
+        },
+        {
+          "text": "open",
+          "start": 6.611916,
+          "end": 6.826207
+        },
+        {
+          "text": "the",
+          "start": 6.838083,
+          "end": 6.933333
+        },
+        {
+          "text": "door",
+          "start": 6.94525,
+          "end": 7.171458
+        },
+        {
+          "text": "to",
+          "start": 7.183333,
+          "end": 7.266666
+        },
+        {
+          "text": "get",
+          "start": 7.278583,
+          "end": 7.445249
+        },
+        {
+          "text": "their",
+          "start": 7.457125,
+          "end": 7.56425
+        },
+        {
+          "text": "kids",
+          "start": 7.576208,
+          "end": 7.826208
+        },
+        {
+          "text": "out",
+          "start": 7.838083,
+          "end": 8.099999
+        }
+      ],
+      "duration": 8.448,
+      "audio_sha256": "05e27f84987b5ad3dfb858fe813327432d695d44f1bb0c23aa9f261c20fb5739",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "On these cars, the outside handle is just a switch, and a small motor inside the door pops the latch.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "On",
+          "start": 0.1,
+          "end": 0.290458
+        },
+        {
+          "text": "these",
+          "start": 0.302375,
+          "end": 0.480958
+        },
+        {
+          "text": "cars",
+          "start": 0.492875,
+          "end": 0.897625
+        },
+        {
+          "text": "the",
+          "start": 1.052375,
+          "end": 1.123791
+        },
+        {
+          "text": "outside",
+          "start": 1.135708,
+          "end": 1.564291
+        },
+        {
+          "text": "handle",
+          "start": 1.576208,
+          "end": 1.945249
+        },
+        {
+          "text": "is",
+          "start": 1.957125,
+          "end": 2.06425
+        },
+        {
+          "text": "just",
+          "start": 2.076208,
+          "end": 2.290499
+        },
+        {
+          "text": "a",
+          "start": 2.302375,
+          "end": 2.338083
+        },
+        {
+          "text": "switch",
+          "start": 2.35,
+          "end": 2.790458
+        },
+        {
+          "text": "and",
+          "start": 3.1,
+          "end": 3.159541
+        },
+        {
+          "text": "a",
+          "start": 3.171416,
+          "end": 3.219041
+        },
+        {
+          "text": "small",
+          "start": 3.230958,
+          "end": 3.576208
+        },
+        {
+          "text": "motor",
+          "start": 3.588083,
+          "end": 3.933333
+        },
+        {
+          "text": "inside",
+          "start": 3.969041,
+          "end": 4.397624
+        },
+        {
+          "text": "the",
+          "start": 4.409541,
+          "end": 4.492874
+        },
+        {
+          "text": "door",
+          "start": 4.50475,
+          "end": 4.730958
+        },
+        {
+          "text": "pops",
+          "start": 4.742875,
+          "end": 5.088125
+        },
+        {
+          "text": "the",
+          "start": 5.1,
+          "end": 5.171416
+        },
+        {
+          "text": "latch",
+          "start": 5.183333,
+          "end": 5.599999
+        }
+      ],
+      "duration": 5.952,
+      "audio_sha256": "b3c9a30d880257e1a4e3a03023a41bd9002719819f2263b81e070b0b0790e123",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "That motor runs on the small 12-volt battery, and when it ran low, there was no warning at all.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "That",
+          "start": 0.1,
+          "end": 0.302375
+        },
+        {
+          "text": "motor",
+          "start": 0.314291,
+          "end": 0.635707
+        },
+        {
+          "text": "runs",
+          "start": 0.647625,
+          "end": 0.85
+        },
+        {
+          "text": "on",
+          "start": 0.861916,
+          "end": 0.921457
+        },
+        {
+          "text": "the",
+          "start": 0.933333,
+          "end": 1.004749
+        },
+        {
+          "text": "small",
+          "start": 1.016666,
+          "end": 1.349999
+        },
+        {
+          "text": "12-volt",
+          "start": 1.361916,
+          "end": 1.85
+        },
+        {
+          "text": "battery",
+          "start": 1.861916,
+          "end": 2.326207
+        },
+        {
+          "text": "and",
+          "start": 2.540458,
+          "end": 2.683333
+        },
+        {
+          "text": "when",
+          "start": 2.69525,
+          "end": 2.7905
+        },
+        {
+          "text": "it",
+          "start": 2.802375,
+          "end": 2.897625
+        },
+        {
+          "text": "ran",
+          "start": 2.909541,
+          "end": 3.159541
+        },
+        {
+          "text": "low",
+          "start": 3.171416,
+          "end": 3.457124
+        },
+        {
+          "text": "there",
+          "start": 3.635708,
+          "end": 3.754749
+        },
+        {
+          "text": "was",
+          "start": 3.766666,
+          "end": 3.885707
+        },
+        {
+          "text": "no",
+          "start": 3.897625,
+          "end": 4.183333
+        },
+        {
+          "text": "warning",
+          "start": 4.19525,
+          "end": 4.528583
+        },
+        {
+          "text": "at",
+          "start": 4.540458,
+          "end": 4.623791
+        },
+        {
+          "text": "all",
+          "start": 4.635708,
+          "end": 4.945249
+        }
+      ],
+      "duration": 5.304,
+      "audio_sha256": "d23572be9b9f38d1ac3b54e3719164b8c6f547ed9a8814c3beb2ca58b288b164",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "So the handle did nothing, with a child still inside, and four parents had to smash a window.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.326208
+        },
+        {
+          "text": "the",
+          "start": 0.338083,
+          "end": 0.409499
+        },
+        {
+          "text": "handle",
+          "start": 0.421416,
+          "end": 0.695207
+        },
+        {
+          "text": "did",
+          "start": 0.707125,
+          "end": 0.873791
+        },
+        {
+          "text": "nothing",
+          "start": 0.885708,
+          "end": 1.278583
+        },
+        {
+          "text": "with",
+          "start": 1.50475,
+          "end": 1.611875
+        },
+        {
+          "text": "a",
+          "start": 1.623791,
+          "end": 1.659499
+        },
+        {
+          "text": "child",
+          "start": 1.671416,
+          "end": 2.052374
+        },
+        {
+          "text": "still",
+          "start": 2.064291,
+          "end": 2.314291
+        },
+        {
+          "text": "inside",
+          "start": 2.326208,
+          "end": 2.826208
+        },
+        {
+          "text": "and",
+          "start": 3.088083,
+          "end": 3.207124
+        },
+        {
+          "text": "four",
+          "start": 3.219041,
+          "end": 3.492832
+        },
+        {
+          "text": "parents",
+          "start": 3.50475,
+          "end": 3.9095
+        },
+        {
+          "text": "had",
+          "start": 3.921416,
+          "end": 4.052374
+        },
+        {
+          "text": "to",
+          "start": 4.064291,
+          "end": 4.111916
+        },
+        {
+          "text": "smash",
+          "start": 4.123791,
+          "end": 4.445207
+        },
+        {
+          "text": "a",
+          "start": 4.457125,
+          "end": 4.50475
+        },
+        {
+          "text": "window",
+          "start": 4.516666,
+          "end": 4.921416
+        }
+      ],
+      "duration": 5.28,
+      "audio_sha256": "d7ff2d35dca178a15f9ab1a2c76c6b0bb19775ab3b5ede7bf6c62ba6772c617b",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "There is a mechanical release inside, but it's tucked away, and a small child can't find it or pull it.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "There",
+          "start": 0.1,
+          "end": 0.326208
+        },
+        {
+          "text": "is",
+          "start": 0.338083,
+          "end": 0.433333
+        },
+        {
+          "text": "a",
+          "start": 0.44525,
+          "end": 0.469041
+        },
+        {
+          "text": "mechanical",
+          "start": 0.480958,
+          "end": 1.040499
+        },
+        {
+          "text": "release",
+          "start": 1.052375,
+          "end": 1.373791
+        },
+        {
+          "text": "inside",
+          "start": 1.385708,
+          "end": 1.873791
+        },
+        {
+          "text": "but",
+          "start": 2.19525,
+          "end": 2.326208
+        },
+        {
+          "text": "it's",
+          "start": 2.338083,
+          "end": 2.457124
+        },
+        {
+          "text": "tucked",
+          "start": 2.469041,
+          "end": 2.659499
+        },
+        {
+          "text": "away",
+          "start": 2.671416,
+          "end": 3.040457
+        },
+        {
+          "text": "and",
+          "start": 3.302375,
+          "end": 3.421416
+        },
+        {
+          "text": "a",
+          "start": 3.433333,
+          "end": 3.480958
+        },
+        {
+          "text": "small",
+          "start": 3.492875,
+          "end": 3.814291
+        },
+        {
+          "text": "child",
+          "start": 3.826208,
+          "end": 4.183333
+        },
+        {
+          "text": "can't",
+          "start": 4.19525,
+          "end": 4.469041
+        },
+        {
+          "text": "find",
+          "start": 4.480958,
+          "end": 4.814291
+        },
+        {
+          "text": "it",
+          "start": 4.826208,
+          "end": 4.933333
+        },
+        {
+          "text": "or",
+          "start": 4.969041,
+          "end": 5.064291
+        },
+        {
+          "text": "pull",
+          "start": 5.076208,
+          "end": 5.338124
+        },
+        {
+          "text": "it",
+          "start": 5.35,
+          "end": 5.492875
+        }
+      ],
+      "duration": 5.856,
+      "audio_sha256": "7382e78d5880d05d72a69d6742ad863e2f94aa734316e22da07d7eaacbc509d2",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "Now China is banning these handles: from 2027, every door must open with a cable, even with no power.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "Now",
+          "start": 0.1,
+          "end": 0.326208
+        },
+        {
+          "text": "China",
+          "start": 0.338083,
+          "end": 0.730958
+        },
+        {
+          "text": "is",
+          "start": 0.742875,
+          "end": 0.861916
+        },
+        {
+          "text": "banning",
+          "start": 0.873791,
+          "end": 1.219041
+        },
+        {
+          "text": "these",
+          "start": 1.230958,
+          "end": 1.409541
+        },
+        {
+          "text": "handles",
+          "start": 1.421416,
+          "end": 1.909499
+        },
+        {
+          "text": "from 2027",
+          "start": 2.1,
+          "end": 3.159499
+        },
+        {
+          "text": "every",
+          "start": 3.50475,
+          "end": 3.707125
+        },
+        {
+          "text": "door",
+          "start": 3.719041,
+          "end": 3.980957
+        },
+        {
+          "text": "must",
+          "start": 3.992875,
+          "end": 4.2905
+        },
+        {
+          "text": "open",
+          "start": 4.338083,
+          "end": 4.576166
+        },
+        {
+          "text": "with",
+          "start": 4.588083,
+          "end": 4.695208
+        },
+        {
+          "text": "a",
+          "start": 4.707125,
+          "end": 4.742833
+        },
+        {
+          "text": "cable",
+          "start": 4.75475,
+          "end": 5.171416
+        },
+        {
+          "text": "even",
+          "start": 5.516666,
+          "end": 5.707124
+        },
+        {
+          "text": "with",
+          "start": 5.719041,
+          "end": 5.838082
+        },
+        {
+          "text": "no",
+          "start": 5.85,
+          "end": 6.00475
+        },
+        {
+          "text": "power",
+          "start": 6.016666,
+          "end": 6.469041
+        }
+      ],
+      "duration": 6.816,
+      "audio_sha256": "e136a8f8d15241537f2f57a19be2f3bdefc16cc7c40e9f0376df26d4e1cbb5f1",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "So learn where your car's manual release is, before you ever need it.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "learn",
+          "start": 0.361916,
+          "end": 0.576207
+        },
+        {
+          "text": "where",
+          "start": 0.588083,
+          "end": 0.695208
+        },
+        {
+          "text": "your",
+          "start": 0.707125,
+          "end": 0.81425
+        },
+        {
+          "text": "car's",
+          "start": 0.826208,
+          "end": 1.111916
+        },
+        {
+          "text": "manual",
+          "start": 1.123791,
+          "end": 1.588082
+        },
+        {
+          "text": "release",
+          "start": 1.6,
+          "end": 1.957125
+        },
+        {
+          "text": "is",
+          "start": 1.992875,
+          "end": 2.2905
+        },
+        {
+          "text": "before",
+          "start": 2.480958,
+          "end": 2.849999
+        },
+        {
+          "text": "you",
+          "start": 2.861916,
+          "end": 2.969041
+        },
+        {
+          "text": "ever",
+          "start": 2.980958,
+          "end": 3.135708
+        },
+        {
+          "text": "need",
+          "start": 3.147625,
+          "end": 3.35
+        },
+        {
+          "text": "it",
+          "start": 3.361916,
+          "end": 3.492874
+        }
+      ],
+      "duration": 3.84,
+      "audio_sha256": "e904cd6bf7489b913f8247352edff83df92b15c864adb4a0b41b9056cd2be80b",
+      "available_seconds": 4,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 41.496,
+  "target_seconds": 30,
+  "production_approved": false
+}

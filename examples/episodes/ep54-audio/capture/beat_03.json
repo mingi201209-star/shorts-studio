@@ -1,0 +1,106 @@
+{
+  "text": "That motor runs on the small 12-volt battery, and when it ran low, there was no warning at all.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "That",
+      "start": 0.1,
+      "end": 0.302375
+    },
+    {
+      "text": "motor",
+      "start": 0.314291,
+      "end": 0.635707
+    },
+    {
+      "text": "runs",
+      "start": 0.647625,
+      "end": 0.85
+    },
+    {
+      "text": "on",
+      "start": 0.861916,
+      "end": 0.921457
+    },
+    {
+      "text": "the",
+      "start": 0.933333,
+      "end": 1.004749
+    },
+    {
+      "text": "small",
+      "start": 1.016666,
+      "end": 1.349999
+    },
+    {
+      "text": "12-volt",
+      "start": 1.361916,
+      "end": 1.85
+    },
+    {
+      "text": "battery",
+      "start": 1.861916,
+      "end": 2.326207
+    },
+    {
+      "text": "and",
+      "start": 2.540458,
+      "end": 2.683333
+    },
+    {
+      "text": "when",
+      "start": 2.69525,
+      "end": 2.7905
+    },
+    {
+      "text": "it",
+      "start": 2.802375,
+      "end": 2.897625
+    },
+    {
+      "text": "ran",
+      "start": 2.909541,
+      "end": 3.159541
+    },
+    {
+      "text": "low",
+      "start": 3.171416,
+      "end": 3.457124
+    },
+    {
+      "text": "there",
+      "start": 3.635708,
+      "end": 3.754749
+    },
+    {
+      "text": "was",
+      "start": 3.766666,
+      "end": 3.885707
+    },
+    {
+      "text": "no",
+      "start": 3.897625,
+      "end": 4.183333
+    },
+    {
+      "text": "warning",
+      "start": 4.19525,
+      "end": 4.528583
+    },
+    {
+      "text": "at",
+      "start": 4.540458,
+      "end": 4.623791
+    },
+    {
+      "text": "all",
+      "start": 4.635708,
+      "end": 4.945249
+    }
+  ],
+  "duration": 5.304,
+  "audio_sha256": "d23572be9b9f38d1ac3b54e3719164b8c6f547ed9a8814c3beb2ca58b288b164",
+  "available_seconds": 5,
+  "fits": false
+}

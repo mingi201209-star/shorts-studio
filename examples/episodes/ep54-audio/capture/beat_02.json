@@ -1,0 +1,111 @@
+{
+  "text": "On these cars, the outside handle is just a switch, and a small motor inside the door pops the latch.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.290458
+    },
+    {
+      "text": "these",
+      "start": 0.302375,
+      "end": 0.480958
+    },
+    {
+      "text": "cars",
+      "start": 0.492875,
+      "end": 0.897625
+    },
+    {
+      "text": "the",
+      "start": 1.052375,
+      "end": 1.123791
+    },
+    {
+      "text": "outside",
+      "start": 1.135708,
+      "end": 1.564291
+    },
+    {
+      "text": "handle",
+      "start": 1.576208,
+      "end": 1.945249
+    },
+    {
+      "text": "is",
+      "start": 1.957125,
+      "end": 2.06425
+    },
+    {
+      "text": "just",
+      "start": 2.076208,
+      "end": 2.290499
+    },
+    {
+      "text": "a",
+      "start": 2.302375,
+      "end": 2.338083
+    },
+    {
+      "text": "switch",
+      "start": 2.35,
+      "end": 2.790458
+    },
+    {
+      "text": "and",
+      "start": 3.1,
+      "end": 3.159541
+    },
+    {
+      "text": "a",
+      "start": 3.171416,
+      "end": 3.219041
+    },
+    {
+      "text": "small",
+      "start": 3.230958,
+      "end": 3.576208
+    },
+    {
+      "text": "motor",
+      "start": 3.588083,
+      "end": 3.933333
+    },
+    {
+      "text": "inside",
+      "start": 3.969041,
+      "end": 4.397624
+    },
+    {
+      "text": "the",
+      "start": 4.409541,
+      "end": 4.492874
+    },
+    {
+      "text": "door",
+      "start": 4.50475,
+      "end": 4.730958
+    },
+    {
+      "text": "pops",
+      "start": 4.742875,
+      "end": 5.088125
+    },
+    {
+      "text": "the",
+      "start": 5.1,
+      "end": 5.171416
+    },
+    {
+      "text": "latch",
+      "start": 5.183333,
+      "end": 5.599999
+    }
+  ],
+  "duration": 5.952,
+  "audio_sha256": "b3c9a30d880257e1a4e3a03023a41bd9002719819f2263b81e070b0b0790e123",
+  "available_seconds": 5,
+  "fits": false
+}

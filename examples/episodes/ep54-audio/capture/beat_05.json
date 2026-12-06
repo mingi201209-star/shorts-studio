@@ -1,0 +1,111 @@
+{
+  "text": "There is a mechanical release inside, but it's tucked away, and a small child can't find it or pull it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "There",
+      "start": 0.1,
+      "end": 0.326208
+    },
+    {
+      "text": "is",
+      "start": 0.338083,
+      "end": 0.433333
+    },
+    {
+      "text": "a",
+      "start": 0.44525,
+      "end": 0.469041
+    },
+    {
+      "text": "mechanical",
+      "start": 0.480958,
+      "end": 1.040499
+    },
+    {
+      "text": "release",
+      "start": 1.052375,
+      "end": 1.373791
+    },
+    {
+      "text": "inside",
+      "start": 1.385708,
+      "end": 1.873791
+    },
+    {
+      "text": "but",
+      "start": 2.19525,
+      "end": 2.326208
+    },
+    {
+      "text": "it's",
+      "start": 2.338083,
+      "end": 2.457124
+    },
+    {
+      "text": "tucked",
+      "start": 2.469041,
+      "end": 2.659499
+    },
+    {
+      "text": "away",
+      "start": 2.671416,
+      "end": 3.040457
+    },
+    {
+      "text": "and",
+      "start": 3.302375,
+      "end": 3.421416
+    },
+    {
+      "text": "a",
+      "start": 3.433333,
+      "end": 3.480958
+    },
+    {
+      "text": "small",
+      "start": 3.492875,
+      "end": 3.814291
+    },
+    {
+      "text": "child",
+      "start": 3.826208,
+      "end": 4.183333
+    },
+    {
+      "text": "can't",
+      "start": 4.19525,
+      "end": 4.469041
+    },
+    {
+      "text": "find",
+      "start": 4.480958,
+      "end": 4.814291
+    },
+    {
+      "text": "it",
+      "start": 4.826208,
+      "end": 4.933333
+    },
+    {
+      "text": "or",
+      "start": 4.969041,
+      "end": 5.064291
+    },
+    {
+      "text": "pull",
+      "start": 5.076208,
+      "end": 5.338124
+    },
+    {
+      "text": "it",
+      "start": 5.35,
+      "end": 5.492875
+    }
+  ],
+  "duration": 5.856,
+  "audio_sha256": "7382e78d5880d05d72a69d6742ad863e2f94aa734316e22da07d7eaacbc509d2",
+  "available_seconds": 6,
+  "fits": true
+}

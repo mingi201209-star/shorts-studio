@@ -1,0 +1,56 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.46,0:00:01.95,Caption,,0,0,0,,In 2025, U.S.
+Dialogue: 0,0:00:01.96,0:00:02.97,Caption,,0,0,0,,regulators opened a
+Dialogue: 0,0:00:02.98,0:00:05.16,Caption,,0,0,0,,probe into 174,000
+Dialogue: 0,0:00:05.17,0:00:06.66,Caption,,0,0,0,,Teslas, because parents
+Dialogue: 0,0:00:06.67,0:00:07.29,Caption,,0,0,0,,couldn't open the
+Dialogue: 0,0:00:07.31,0:00:07.81,Caption,,0,0,0,,door to get
+Dialogue: 0,0:00:07.82,0:00:08.46,Caption,,0,0,0,,their kids out.
+Dialogue: 0,0:00:08.76,0:00:09.56,Caption,,0,0,0,,On these cars,
+Dialogue: 0,0:00:09.71,0:00:10.61,Caption,,0,0,0,,the outside handle
+Dialogue: 0,0:00:10.62,0:00:11.00,Caption,,0,0,0,,is just a
+Dialogue: 0,0:00:11.01,0:00:11.88,Caption,,0,0,0,,switch, and a
+Dialogue: 0,0:00:11.89,0:00:13.06,Caption,,0,0,0,,small motor inside
+Dialogue: 0,0:00:13.07,0:00:13.75,Caption,,0,0,0,,the door pops
+Dialogue: 0,0:00:13.76,0:00:14.26,Caption,,0,0,0,,the latch.
+Dialogue: 0,0:00:14.56,0:00:15.31,Caption,,0,0,0,,That motor runs
+Dialogue: 0,0:00:15.32,0:00:15.81,Caption,,0,0,0,,on the small
+Dialogue: 0,0:00:15.82,0:00:17.14,Caption,,0,0,0,,12-volt battery, and
+Dialogue: 0,0:00:17.16,0:00:17.62,Caption,,0,0,0,,when it ran
+Dialogue: 0,0:00:17.63,0:00:18.35,Caption,,0,0,0,,low, there was
+Dialogue: 0,0:00:18.36,0:00:18.99,Caption,,0,0,0,,no warning
+Dialogue: 0,0:00:19.00,0:00:19.41,Caption,,0,0,0,,at all.
+Dialogue: 0,0:00:19.71,0:00:20.30,Caption,,0,0,0,,So the handle
+Dialogue: 0,0:00:20.31,0:00:21.22,Caption,,0,0,0,,did nothing, with
+Dialogue: 0,0:00:21.23,0:00:21.92,Caption,,0,0,0,,a child still
+Dialogue: 0,0:00:21.93,0:00:23.10,Caption,,0,0,0,,inside, and four
+Dialogue: 0,0:00:23.11,0:00:23.72,Caption,,0,0,0,,parents had to
+Dialogue: 0,0:00:23.73,0:00:24.53,Caption,,0,0,0,,smash a window.
+Dialogue: 0,0:00:24.83,0:00:25.20,Caption,,0,0,0,,There is a
+Dialogue: 0,0:00:25.21,0:00:26.60,Caption,,0,0,0,,mechanical\Nrelease inside,
+Dialogue: 0,0:00:26.92,0:00:27.39,Caption,,0,0,0,,but it's tucked
+Dialogue: 0,0:00:27.40,0:00:28.21,Caption,,0,0,0,,away, and a
+Dialogue: 0,0:00:28.22,0:00:29.20,Caption,,0,0,0,,small child can't
+Dialogue: 0,0:00:29.21,0:00:29.79,Caption,,0,0,0,,find it or
+Dialogue: 0,0:00:29.80,0:00:30.22,Caption,,0,0,0,,pull it.
+Dialogue: 0,0:00:30.52,0:00:31.28,Caption,,0,0,0,,Now China is
+Dialogue: 0,0:00:31.29,0:00:32.33,Caption,,0,0,0,,banning these handles:
+Dialogue: 0,0:00:32.52,0:00:34.40,Caption,,0,0,0,,from 2027, every door
+Dialogue: 0,0:00:34.41,0:00:35.11,Caption,,0,0,0,,must open with
+Dialogue: 0,0:00:35.13,0:00:36.13,Caption,,0,0,0,,a cable, even
+Dialogue: 0,0:00:36.14,0:00:36.89,Caption,,0,0,0,,with no power.
+Dialogue: 0,0:00:37.19,0:00:37.78,Caption,,0,0,0,,So learn where
+Dialogue: 0,0:00:37.80,0:00:38.68,Caption,,0,0,0,,your car's manual
+Dialogue: 0,0:00:38.69,0:00:39.94,Caption,,0,0,0,,release is, before
+Dialogue: 0,0:00:39.95,0:00:40.22,Caption,,0,0,0,,you ever
+Dialogue: 0,0:00:40.24,0:00:40.58,Caption,,0,0,0,,need it.

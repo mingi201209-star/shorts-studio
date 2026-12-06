@@ -1,0 +1,76 @@
+{
+  "text": "So learn where your car's manual release is, before you ever need it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "learn",
+      "start": 0.361916,
+      "end": 0.576207
+    },
+    {
+      "text": "where",
+      "start": 0.588083,
+      "end": 0.695208
+    },
+    {
+      "text": "your",
+      "start": 0.707125,
+      "end": 0.81425
+    },
+    {
+      "text": "car's",
+      "start": 0.826208,
+      "end": 1.111916
+    },
+    {
+      "text": "manual",
+      "start": 1.123791,
+      "end": 1.588082
+    },
+    {
+      "text": "release",
+      "start": 1.6,
+      "end": 1.957125
+    },
+    {
+      "text": "is",
+      "start": 1.992875,
+      "end": 2.2905
+    },
+    {
+      "text": "before",
+      "start": 2.480958,
+      "end": 2.849999
+    },
+    {
+      "text": "you",
+      "start": 2.861916,
+      "end": 2.969041
+    },
+    {
+      "text": "ever",
+      "start": 2.980958,
+      "end": 3.135708
+    },
+    {
+      "text": "need",
+      "start": 3.147625,
+      "end": 3.35
+    },
+    {
+      "text": "it",
+      "start": 3.361916,
+      "end": 3.492874
+    }
+  ],
+  "duration": 3.84,
+  "audio_sha256": "e904cd6bf7489b913f8247352edff83df92b15c864adb4a0b41b9056cd2be80b",
+  "available_seconds": 4,
+  "fits": true
+}
