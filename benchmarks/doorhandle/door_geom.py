@@ -9,7 +9,7 @@ sits inside the front of the car, wired to the latch. Inside: the rear seat with
 with its electric open button, and, tucked under the mat in the door pocket, the loop of the cable release."""
 from __future__ import annotations
 
-SET_ORIGIN = (-3.6, -150.0, 0.0)
+SET_ORIGIN = (-6.8, -150.0, 0.0)        # on the shoulder; the car points up the road (set x = world +y)
 DOOR_L = 0.95
 DOOR_T = 0.13
 SILL_Z = 0.38
@@ -23,13 +23,14 @@ SWITCH = (-0.70, -0.022, 0.90)      # the microswitch behind the handle
 LATCH = (-0.905, -0.065, 0.80)      # the latch's centre, inside the door's rear edge
 STRIKER = (-DOOR_L - 0.035, -0.065, 0.80)
 MOTOR = (-0.84, -0.07, 0.86)        # the latch's release motor, above the latch
-BATTERY = (1.75, -0.45, 0.62)       # the 12-volt battery, inside the front of the car
+BATTERY = (2.02, -0.45, 0.70)       # the 12-volt battery, inside the front of the car
 BUTTON = (-0.17, -DOOR_T - 0.004, 0.86)    # the electric open button, at the front of the armrest
-POCKET = (-0.40, -DOOR_T - 0.03, 0.50)     # the door pocket's floor (its mat covers the cable loop)
-LOOP = (-0.24, -DOOR_T - 0.028, 0.505)     # the cable release's loop, under the mat
-CHILD = (-0.42, -0.62, 0.72)        # the child's chest centre (in the child seat behind the door)
+POCKET = (-0.40, -DOOR_T - 0.03, 0.60)     # the door pocket's floor (its mat covers the cable loop)
+LOOP = (-0.24, -DOOR_T - 0.028, 0.605)     # the cable release's loop, under the mat
+CHILD = (-0.42, -0.62, 0.94)        # the child's chest centre (in the child seat behind the door)
 GLASS_HIT = (-0.62, 0.0, 1.18)      # where the window is struck
 
 
 def world(p) -> tuple:
-    return tuple(SET_ORIGIN[i] + p[i] for i in range(3))
+    """Set coordinates to the world: the set turned a quarter turn left (x to world +y, y to world -x)."""
+    return (SET_ORIGIN[0] - p[1], SET_ORIGIN[1] + p[0], SET_ORIGIN[2] + p[2])

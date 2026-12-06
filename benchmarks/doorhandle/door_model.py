@@ -34,8 +34,8 @@ V_STALL = 10.6                                # the motor turns the pawl only ab
 PAWL_OPEN_DEG = 22.0                          # lift needed to free the fork
 PAWL_SPRING = 0.10                            # N m to hold the pawl down (at zero lift), rising with lift
 PAWL_SPRING_RATE = 0.004                      # N m per degree
-I_PAWL = 4.0e-5                               # kg m^2 (pawl plus the gear train seen at the pawl)
-C_PAWL = 2.0e-3                               # N m s
+I_PAWL = 1.0e-3 # kg m^2 (pawl plus the gear train seen at the pawl)
+C_PAWL = 6.0e-2 # N m s
 K_MOTOR = 0.35                                # N m at the pawl per volt above V_STALL
 
 # the cable release
@@ -86,7 +86,7 @@ def simulate(case: str) -> list[dict]:
             elif t < PRESS_T + 0.5:                                    # the latch's controller drives the motor for 0.5 s at most
                 drive = K_MOTOR * max(0.0, vl - V_STALL) * (1.0 if th < PAWL_OPEN_DEG + 4 else 0.0)
                 if vl < V_STALL + 0.05:                                # stalled: the gear train only twitches the pawl
-                    drive = (PAWL_SPRING + 0.02) * (1.0 if t - PRESS_T < 0.06 else 0.0)
+                    drive = (PAWL_SPRING + 0.09) * (1.0 if t - PRESS_T < 0.15 else 0.0)
         tq = spring + drive
         if th <= 0.0 and tq < 0.0:
             th, om = 0.0, 0.0
