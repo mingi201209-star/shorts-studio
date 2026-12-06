@@ -1,0 +1,698 @@
+{
+ "physics": {
+  "status": "PASS",
+  "problems": [],
+  "cases": {
+   "healthy": {
+    "case": "healthy",
+    "soc": 0.85,
+    "v_open": 12.54,
+    "v_loaded": 11.64,
+    "warning_lamp": false,
+    "released_at_s": 0.42,
+    "pawl_max_deg": 22.928
+   },
+   "flat": {
+    "case": "flat",
+    "soc": 0.12,
+    "v_open": 11.73,
+    "v_loaded": 9.61,
+    "warning_lamp": false,
+    "released_at_s": null,
+    "pawl_max_deg": 9.502
+   },
+   "cable": {
+    "case": "cable",
+    "soc": 0.12,
+    "v_open": 11.73,
+    "v_loaded": 9.61,
+    "warning_lamp": false,
+    "released_at_s": 0.546,
+    "pawl_max_deg": 23.326
+   }
+  }
+ },
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A3-latch-shut",
+    "part": "latch",
+    "size_min": 0.392,
+    "inside_min": 1.0
+   },
+   {
+    "label": "A4-child",
+    "part": "child",
+    "size_min": 0.47,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B1-handle",
+    "part": "handle",
+    "size_min": 0.946,
+    "inside_min": 0.736
+   },
+   {
+    "label": "B2-switch",
+    "part": "switch",
+    "size_min": 0.428,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B3-motor",
+    "part": "motor",
+    "size_min": 0.426,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B4-latch",
+    "part": "latch",
+    "size_min": 0.691,
+    "inside_min": 0.933
+   },
+   {
+    "label": "C1-battery",
+    "part": "battery",
+    "size_min": 0.493,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C2-drain",
+    "part": "battery",
+    "size_min": 0.721,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D1-stall",
+    "part": "latch",
+    "size_min": 0.643,
+    "inside_min": 0.983
+   },
+   {
+    "label": "D2-child",
+    "part": "child",
+    "size_min": 0.592,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D3-smash",
+    "part": "window",
+    "size_min": 0.749,
+    "inside_min": 0.869
+   },
+   {
+    "label": "E1-inside",
+    "part": "trim",
+    "size_min": 0.966,
+    "inside_min": 0.941
+   },
+   {
+    "label": "E2-pocket",
+    "part": "release",
+    "size_min": 0.401,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F1-handle",
+    "part": "handle",
+    "size_min": 0.426,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F3-cables",
+    "part": "cable",
+    "size_min": 0.579,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F4-cable-opens",
+    "part": "latch",
+    "size_min": 0.691,
+    "inside_min": 0.926
+   },
+   {
+    "label": "G1-pull",
+    "part": "release",
+    "size_min": 0.39,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 33.1,
+  "wpm": 187,
+  "seconds": 41.721
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 3.53,
+  "subject_in_frame_min": 0.845,
+  "subject_width_min": 0.886
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0.4,
+    "segment": "A1-handle"
+   },
+   {
+    "line": 2,
+    "cue_s": 8.7,
+    "segment": "B1-handle"
+   },
+   {
+    "line": 3,
+    "cue_s": 14.5,
+    "segment": "C1-battery"
+   },
+   {
+    "line": 4,
+    "cue_s": 19.65,
+    "segment": "D1-stall"
+   },
+   {
+    "line": 5,
+    "cue_s": 24.77,
+    "segment": "E1-inside"
+   },
+   {
+    "line": 6,
+    "cue_s": 30.46,
+    "segment": "F1-handle"
+   },
+   {
+    "line": 7,
+    "cue_s": 37.13,
+    "segment": "G1-pull"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 35.896,
+    "sound": "signature reveal sting",
+    "segment": "F4-cable-opens"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "174,000",
+   "2027"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 0.755
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 68.5668074845679,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 1.2040410000000001,
+    "rows_in_band": [
+     1106,
+     1173
+    ]
+   },
+   {
+    "t": 2.4659579999999997,
+    "rows_in_band": [
+     1014,
+     1176
+    ]
+   },
+   {
+    "t": 4.0730825,
+    "rows_in_band": [
+     1105,
+     1184
+    ]
+   },
+   {
+    "t": 5.9183330000000005,
+    "rows_in_band": [
+     1015,
+     1176
+    ]
+   },
+   {
+    "t": 6.983812,
+    "rows_in_band": [
+     1099,
+     1176
+    ]
+   },
+   {
+    "t": 7.5552495,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 8.138562,
+    "rows_in_band": [
+     1106,
+     1171
+    ]
+   },
+   {
+    "t": 9.1587465,
+    "rows_in_band": [
+     1106,
+     1173
+    ]
+   },
+   {
+    "t": 10.158746,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 10.807538000000001,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 11.444454499999999,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 12.474225,
+    "rows_in_band": [
+     1104,
+     1161
+    ]
+   },
+   {
+    "t": 13.408767000000001,
+    "rows_in_band": [
+     1107,
+     1187
+    ]
+   },
+   {
+    "t": 14.009933499999999,
+    "rows_in_band": [
+     1098,
+     1171
+    ]
+   },
+   {
+    "t": 14.934869,
+    "rows_in_band": [
+     1107,
+     1171
+    ]
+   },
+   {
+    "t": 15.5658265,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 16.4824935,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 17.3872645,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   },
+   {
+    "t": 17.9884305,
+    "rows_in_band": [
+     1107,
+     1173
+    ]
+   },
+   {
+    "t": 18.672973,
+    "rows_in_band": [
+     1104,
+     1185
+    ]
+   },
+   {
+    "t": 19.2027225,
+    "rows_in_band": [
+     1106,
+     1169
+    ]
+   },
+   {
+    "t": 20.0026565,
+    "rows_in_band": [
+     1100,
+     1172
+    ]
+   },
+   {
+    "t": 20.764553,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 21.574094,
+    "rows_in_band": [
+     1099,
+     1162
+    ]
+   },
+   {
+    "t": 22.514573,
+    "rows_in_band": [
+     1106,
+     1173
+    ]
+   },
+   {
+    "t": 23.413386,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 24.1276565,
+    "rows_in_band": [
+     1098,
+     1170
+    ]
+   },
+   {
+    "t": 25.0109245,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 25.9037785,
+    "rows_in_band": [
+     1006,
+     1181
+    ]
+   },
+   {
+    "t": 27.1537785,
+    "rows_in_band": [
+     1098,
+     1170
+    ]
+   },
+   {
+    "t": 27.802591,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 28.707362,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   },
+   {
+    "t": 29.4990285,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 30.0109455,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 30.900172,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   },
+   {
+    "t": 31.810859,
+    "rows_in_band": [
+     1014,
+     1161
+    ]
+   },
+   {
+    "t": 33.4596925,
+    "rows_in_band": [
+     1014,
+     1176
+    ]
+   },
+   {
+    "t": 34.7632555,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 35.6263385,
+    "rows_in_band": [
+     1098,
+     1173
+    ]
+   },
+   {
+    "t": 36.513255,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 37.485795,
+    "rows_in_band": [
+     1098,
+     1169
+    ]
+   },
+   {
+    "t": 38.2357945,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 39.313190500000005,
+    "rows_in_band": [
+     1098,
+     1181
+    ]
+   },
+   {
+    "t": 40.087003,
+    "rows_in_band": [
+     1122,
+     1176
+    ]
+   },
+   {
+    "t": 40.4084405,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   }
+  ],
+  "widest_line_px": 883
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 26,
+  "speech_over_effects_db_min": 15.8,
+  "mix_lufs": -15.1,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "739feabff1eb3730f2197cd12e8d0d1ef0f9c637af541e1998b4686be5856765"
+ },
+ "frames": 1001,
+ "seconds": 41.708,
+ "narration_sha256": "429d653ed78787d2e365d8139af47358db15b3a083b9889a4eca85cd19794ac9",
+ "loop": "none",
+ "format": "real case: what happened, why, the fix; part close-ups; centred captions, two number cards, glowing press, current and cable lines",
+ "segments": [
+  {
+   "label": "A1-handle",
+   "t0": 0.0,
+   "t1": 3.527125
+  },
+  {
+   "label": "A2-car",
+   "t0": 3.527125,
+   "t1": 5.896208000000001
+  },
+  {
+   "label": "A3-latch-shut",
+   "t0": 5.896208000000001,
+   "t1": 7.5033330000000005
+  },
+  {
+   "label": "A4-child",
+   "t0": 7.5033330000000005,
+   "t1": 8.639934
+  },
+  {
+   "label": "B1-handle",
+   "t0": 8.639934,
+   "t1": 10.696142000000002
+  },
+  {
+   "label": "B2-switch",
+   "t0": 10.696142000000002,
+   "t1": 11.850892000000002
+  },
+  {
+   "label": "B3-motor",
+   "t0": 11.850892000000002,
+   "t1": 13.362809000000002
+  },
+  {
+   "label": "B4-latch",
+   "t0": 13.362809000000002,
+   "t1": 14.439869
+  },
+  {
+   "label": "C1-battery",
+   "t0": 14.439869,
+   "t1": 17.115119000000004
+  },
+  {
+   "label": "C2-drain",
+   "t0": 17.115119000000004,
+   "t1": 18.055577000000003
+  },
+  {
+   "label": "C3-normal",
+   "t0": 18.055577000000003,
+   "t1": 19.585053000000002
+  },
+  {
+   "label": "D1-stall",
+   "t0": 19.585053000000002,
+   "t1": 21.069803000000004
+  },
+  {
+   "label": "D2-child",
+   "t0": 21.069803000000004,
+   "t1": 22.784094000000003
+  },
+  {
+   "label": "D3-smash",
+   "t0": 22.784094000000003,
+   "t1": 24.706404000000003
+  },
+  {
+   "label": "E1-inside",
+   "t0": 24.706404000000003,
+   "t1": 27.155445000000004
+  },
+  {
+   "label": "E2-pocket",
+   "t0": 27.155445000000004,
+   "t1": 28.179279000000005
+  },
+  {
+   "label": "E3-child-view",
+   "t0": 28.179279000000005,
+   "t1": 30.399214
+  },
+  {
+   "label": "F1-handle",
+   "t0": 30.399214,
+   "t1": 32.479214
+  },
+  {
+   "label": "F2-car",
+   "t0": 32.479214,
+   "t1": 34.717297
+  },
+  {
+   "label": "F3-cables",
+   "t0": 34.717297,
+   "t1": 35.89588
+  },
+  {
+   "label": "F4-cable-opens",
+   "t0": 35.89588,
+   "t1": 37.068191
+  },
+  {
+   "label": "G1-pull",
+   "t0": 37.068191,
+   "t1": 39.529149000000004
+  },
+  {
+   "label": "G2-open",
+   "t0": 39.529149000000004,
+   "t1": 41.721
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}
