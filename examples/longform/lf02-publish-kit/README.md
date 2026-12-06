@@ -42,6 +42,12 @@ Would you ride the skip entry home, or take the shorter path down? 🚀👇
 - A (recommended): NASA's photo of the Artemis I shield on its stand, three char-loss spots circled, "IT CAME BACK BROKEN": ep05-review/lf02-thumb-A-shield.jpg.
 - B: our entry render, the capsule in plasma over the Pacific, "25,000 MPH": ep05-review/lf02-thumb-B-plasma.jpg (benchmarks/lf02_moon/thumbnail.py).
 
+## Thumbnail round 2 (owner's analytics after 2 days: ~300 views, CTR 2.9%, 97.8% from browse and suggested)
+A's damage was too small to read. New candidates for YouTube Studio's Test & Compare (benchmarks/lf02_moon/thumbnail_v2.py):
+- C: split, the capsule in plasma | a gouge in the real shield circled, "IT CRACKED": ep05-review/lf02-thumb-C-split.jpg
+- D: the real shield with one gouge magnified, "100+ CHUNKS GONE": ep05-review/lf02-thumb-D-lens.jpg
+- E: the capsule in plasma, close, "HOTTER THAN LAVA": ep05-review/lf02-thumb-E-lava.jpg
+
 ## Upload
 - Upload `LF02-coming-home-from-the-moon.mp4`; add `lf02.srt` as English subtitles; paste the chapters in the description (as above).
 - Thumbnail: A or B above.
