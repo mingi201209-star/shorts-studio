@@ -2,7 +2,9 @@
 
 - "press": a thick arrow pushing into the flush handle from outside (orange; red once the press has done nothing).
 - "power": the wire from the battery to the latch's motor as a glowing line (green with a healthy battery, red with a flat one).
-- "cable": the release cable(s) to the latch as a glowing orange line, brightening as it is pulled."""
+- "cable": the release cable(s) to the latch as a glowing orange line, brightening as it is pulled.
+- on the battery's close-ups (v2): a glowing charge gauge beside the battery, six segments, green, then amber, then red as it drains
+  (it replaces v1's glowing bars on the battery, which no real battery has)."""
 from __future__ import annotations
 
 import math
@@ -21,13 +23,34 @@ def _poly(d, pts, col, width):
         _line(d, a, b, col, width)
 
 
+def gauge(d, at, soc, scale=1.0):
+    """Six stacked segments beside the battery; lit from the bottom up to the charge."""
+    x, y = at
+    w, h, gap = 54 * scale, 22 * scale, 8 * scale
+    col = GREEN if soc > 0.5 else ((255, 170, 30) if soc > 0.25 else RED)
+    lit = soc * 6.0
+    d.rounded_rectangle([x - 8 * scale, y - 6 * (h + gap) - 8 * scale, x + w + 8 * scale, y + 8 * scale], radius=10 * scale,
+                        outline=(255, 255, 255, 200), width=max(2, int(4 * scale)))
+    d.rectangle([x + w * 0.3, y - 6 * (h + gap) - 18 * scale, x + w * 0.7, y - 6 * (h + gap) - 8 * scale], fill=(255, 255, 255, 200))
+    for k in range(6):
+        f = min(1.0, max(0.0, lit - k))
+        y1 = y - k * (h + gap)
+        a = int(60 + 195 * f)
+        d.rounded_rectangle([x, y1 - h, x + w, y1], radius=4 * scale, fill=(col if f > 0.05 else (90, 90, 90)) + (a,))
+
+
 def draw(im: Image.Image, p: dict) -> Image.Image:
     ov = p.get("overlay")
-    if ov is None:
-        return im
     pts = p.get("points", {})
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
+    if p.get("part") == "battery" and pts.get("battery") is not None and p.get("xray", 0) > 0.3:
+        bx, by = pts["battery"]
+        bx = min(max(bx, 40), im.size[0] - 120)
+        by = min(max(by, 260), im.size[1] - 200)
+        gauge(d, (bx, by), p.get("soc", 1.0), im.size[0] / 1080)
+    if ov is None:
+        return _glow(im, layer).convert("RGB")
     if ov == "press":
         a, b = pts.get("press_from"), pts.get("press")
         if a is None or b is None or not p.get("pressed"):

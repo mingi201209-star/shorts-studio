@@ -8,3 +8,4 @@ dist/
 examples/longform/lf02-audio/narration.wav
 .cache/
 assets/polyhaven/*.exr
+assets/polyhaven/tex/
