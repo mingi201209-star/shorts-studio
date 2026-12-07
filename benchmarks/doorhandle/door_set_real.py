@@ -243,46 +243,22 @@ def child(M, parent):
     P.append(ball("Child lips", 0.012, (hx + 0.073, cy, hz - 0.042), M["lip"], parent, (0.6, 1.4, 0.5)))
     for s in (-1, 1):
         P.append(ball(f"Child eye {s}", 0.0085, (hx + 0.066, cy + s * 0.028, hz + 0.012), M["eye"], parent))
-        P.append(ball(f"Child brow {s}", 0.012, (hx + 0.069, cy + s * 0.029, hz + 0.034), M["hair"], parent, (0.4, 1.4, 0.3)))
+        P.append(ball(f"Child brow {s}", 0.012, (hx + 0.069, cy + s * 0.029, hz + 0.034), M["brow"], parent, (0.4, 1.4, 0.3)))
         P.append(ball(f"Child ear {s}", 0.017, (hx - 0.006, cy + s * 0.072, hz - 0.002), M["skin"], parent, (0.6, 0.4, 1.0)))
     scalp = ball("Child scalp", 0.083, (hx - 0.012, cy, hz + 0.018), M["hair"], parent, (1.0, 0.94, 1.03))
-    bpy.context.view_layer.update()
-    # strands: only on the top and back of the head (vertex group by height and back-ness)
-    vg = scalp.vertex_groups.new(name="hair")
-    for vtx in scalp.data.vertices:
-        p = vtx.co
-        w = 1.0 if (p.z > -0.015 and not (p.x > 0.055 and p.z < 0.04)) else 0.0
-        if w:
-            vg.add([vtx.index], w, "REPLACE")
-    ps_mod = scalp.modifiers.new("Hair", "PARTICLE_SYSTEM")
-    pset = ps_mod.particle_system.settings
-    pset.type = "HAIR"
-    pset.count = 3000
-    pset.hair_length = 0.022
-    pset.child_type = "INTERPOLATED"
-    pset.rendered_child_count = 12
-    pset.child_percent = 12
-    pset.clump_factor = 0.3
-    pset.roughness_1 = 0.004
-    pset.roughness_endpoint = 0.003
-    pset.root_radius = 0.0012
-    pset.tip_radius = 0.0
-    pset.radius_scale = 0.08
-    pset.use_advanced_hair = True
-    pset.normal_factor = 0.35
-    pset.object_align_factor = (-0.012, 0.0, -0.01)
-    ps_mod.particle_system.vertex_group_density = "hair"
-    hm = bpy.data.materials.new("Child hair strands")
-    hm.use_nodes = True
-    nt = hm.node_tree
-    nt.nodes.remove(nt.nodes["Principled BSDF"])
-    hb = nt.nodes.new("ShaderNodeBsdfHairPrincipled")
-    hb.parametrization = "MELANIN"
-    hb.inputs["Melanin"].default_value = 0.85
-    hb.inputs["Roughness"].default_value = 0.35
-    nt.links.new(hb.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-    scalp.data.materials.append(hm)
-    pset.material = 2
+    # short cropped hair: fine strands as a stretched-noise bump on the scalp (particle strands were too heavy for the gain)
+    hm = scalp.data.materials[0]
+    co = R._obj_coords(hm)
+    st = R._new(hm, "ShaderNodeMapping")
+    st.inputs["Scale"].default_value = (2500.0, 2500.0, 60.0)
+    R._link(hm, co, st.inputs["Vector"])
+    nz = R._new(hm, "ShaderNodeTexNoise", Detail=6.0)
+    nz.inputs["Scale"].default_value = 1.0
+    R._link(hm, st.outputs["Vector"], nz.inputs["Vector"])
+    bp = R._new(hm, "ShaderNodeBump", Strength=0.6, Distance=0.0006)
+    R._link(hm, nz.outputs["Fac"], bp.inputs["Height"])
+    R._link(hm, bp.outputs["Normal"], R.bsdf(hm).inputs["Normal"])
+    R.bsdf(hm).inputs["Sheen Weight"].default_value = 0.6
     P.append(scalp)
     return P
 

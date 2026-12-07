@@ -203,8 +203,8 @@ def build(source: Path, samples: int):
             o.hide_render = True
         if o.type == "LIGHT":
             o.data.energy = 0.0
-    R.world(sc, SUN_FROM)
-    R.ground([(tl.PARK["x"], tl.PARK["y"]), (g.SET_ORIGIN[0], g.SET_ORIGIN[1])])
+    ctx["hdri_rot"] = R.world(sc, SUN_FROM)
+    ctx["ground"] = R.ground([(tl.PARK["x"], tl.PARK["y"]), (g.SET_ORIGIN[0], g.SET_ORIGIN[1])])
     sc.cycles.max_bounces = 8
     sc.cycles.transmission_bounces = 8
     sc.cycles.adaptive_threshold = 0.015
@@ -358,21 +358,32 @@ def place_door(ctx, st) -> dict:
     return info
 
 
+# v2: the "road" shots are the real place itself: the camera frames a part of the HDRI photograph (u, v: fractions of its width and
+# height), pushing in from lens a to lens b; the CG car and ground are hidden. A real photo can't look like CG.
+PLATES = {"A2-car": (0.268, 0.555, 40.0, 46.0),          # a real car parked in front of a house
+          "C3-normal": (0.545, 0.515, 30.0, 33.0),       # the quiet street: nothing warns you
+          "F2-car": (0.16, 0.52, 34.0, 38.0)}            # the houses and the parking sign
+
+
 def place_road(ctx, st) -> dict:
-    root = ctx["root"]
-    c.apply_cam(ctx["cam"], st["cam"], clip=(0.05, 3000.0), shake=c.jitter(st["film_t"], 0.004))
+    u, v, la, lb = PLATES[st["segment"]]
+    d = R.plate_dir(ctx["hdri_rot"], u, v)
+    k = st["u"]
+    lens = la + (lb - la) * (k * k * (3 - 2 * k))
+    loc = Vector((0.0, 0.0, 1.6))
+    c.apply_cam(ctx["cam"], {"loc": tuple(loc), "target": tuple(loc + d), "lens": lens, "fstop": 0.0, "roll": 0.0}, clip=(0.05, 3000.0),
+                shake=c.jitter(st["film_t"], 0.0))
     bpy.context.view_layer.update()
-    geom = ctx["geom"]
-    lo = (-ctx["hw"], -geom["tail"], 0.0)
-    hi = (ctx["hw"], geom["nose"], geom["roof"])
-    box_ = hook_gate.project_box(ctx["sc"], ctx["cam"], root.matrix_world, lo, hi)
-    return {"set": "road", "t": round(st["t"], 5), "car_box": box_, "subject_box": box_, "card": st["card"], "overlay": None, "points": {}}
+    full = [0.0, float(FRAME[0]), 0.0, float(FRAME[1])]
+    return {"set": "road", "t": round(st["t"], 5), "plate": [u, v, round(lens, 3)], "subject_box": full, "card": st["card"], "overlay": None,
+            "points": {}}
 
 
 def place(ctx, st) -> dict:
     door_on = st["set"] == "door"
     c.show(ctx["ds"]["all"], door_on)
-    c.show(ctx["car_meshes"], not door_on)
+    c.show(ctx["car_meshes"], False)
+    c.show(ctx["ground"], door_on)
     if door_on:
         return place_door(ctx, st)
     return place_road(ctx, st)

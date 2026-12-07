@@ -370,6 +370,7 @@ def materials(PAINT) -> dict:
         "shoe": micro(pbr("Child shoe", (0.85, 0.85, 0.86), 0.5), 900.0, 0.05),
         "sole": micro(pbr("Child sole", (0.06, 0.06, 0.07), 0.7), 900.0, 0.05),
         "hair": pbr("Child hair", (0.05, 0.03, 0.02), 0.5),
+        "brow": pbr("Child brow", (0.05, 0.03, 0.02), 0.6),
         # the mechanism
         "zinc": micro(pbr("Zinc plate", (0.78, 0.79, 0.8), 0.32, 1.0), 2500.0, 0.02, 0.35, 0.6),
         "zinc_yellow": micro(pbr("Yellow zinc", (0.85, 0.74, 0.42), 0.3, 1.0, Thin_Film_Thickness=380.0, Thin_Film_IOR=1.6), 2500.0, 0.02, 0.35, 0.6),
@@ -404,7 +405,7 @@ def materials(PAINT) -> dict:
     M["skin_x"] = car_paint("Door skin", PAINT)
     M["fender_x"] = car_paint("Front fender", PAINT)
     M["handle_x"] = car_paint("Flush handle", PAINT)
-    M["glass"] = glass("Rear door glass", 0.3, crazing=True)
+    M["glass"] = glass("Rear door glass", 0.55, crazing=True)          # lighter than privacy glass: the child must be seen
     M["glass_plain"] = glass("Side glass", 0.3)
     return M
 
@@ -431,7 +432,16 @@ def world(sc, sun_from, strength=1.0):
     bg = nt.nodes["Background"]
     bg.inputs["Strength"].default_value = strength
     nt.links.new(env.outputs["Color"], bg.inputs["Color"])
-    return w
+    return lon - want
+
+
+def plate_dir(rot: float, u: float, v: float) -> Vector:
+    """The world direction that shows the HDRI's pixel at (u, v) (fractions of its width and height from the top-left), given the
+    world's rotation about z (so a camera can frame a real thing in the photograph: a parked car, a house)."""
+    phi = (u - 0.5) * 2 * math.pi
+    el = (0.5 - v) * math.pi
+    dp = Vector((-math.cos(phi) * math.cos(el), math.sin(phi) * math.cos(el), math.sin(el)))
+    return Matrix.Rotation(-rot, 3, "Z") @ dp
 
 
 def ground(centres, size=160.0):
