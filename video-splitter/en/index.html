@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Splitter - Split videos into 30MB parts for free</title>
+  <meta name="description" content="Split any video into 30MB parts (or any size you choose) for free. Nothing is uploaded: the video is split in your browser with no quality loss.">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/en/">
+  <link rel="alternate" hreflang="ko" href="https://YOUR-DOMAIN.com/">
+  <link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.com/en/">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">✂️ Video Splitter</a>
+    <nav><a href="./guide.html">Guide</a><a href="./about.html">About</a><a href="./privacy.html">Privacy</a><a href="../" lang="ko" hreflang="ko">한국어</a></nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Split a video into 30MB parts</h1>
+      <p>Hit an upload limit on email, chat or a forum? Split your video into parts of any size, <strong>with no quality loss</strong>.
+      Your file is <strong>never uploaded</strong>: everything happens inside your browser.</p>
+    </section>
+
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <section class="tool card">
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" accept="video/*,.mkv,.mov,.mp4,.webm,.avi,.m4v,.ts">
+        <span class="drop-icon">📁</span>
+        <span id="drop-text">Click to choose a video, or drag and drop it here</span>
+        <small>MP4, MOV, MKV, WEBM and more · up to about 1.5GB recommended</small>
+      </label>
+
+      <div class="options">
+        <label>Maximum size per part
+          <div class="size-row">
+            <input id="size" type="number" min="1" max="2000" step="1" value="30">
+            <span>MB</span>
+          </div>
+        </label>
+        <div class="presets">
+          <button type="button" data-size="8">8MB</button>
+          <button type="button" data-size="25">25MB</button>
+          <button type="button" data-size="30" class="active">30MB</button>
+          <button type="button" data-size="50">50MB</button>
+          <button type="button" data-size="100">100MB</button>
+        </div>
+      </div>
+
+      <button id="start" class="primary" disabled>Split video</button>
+
+      <div id="status" class="status" hidden>
+        <div class="bar"><div id="bar-fill"></div></div>
+        <p id="status-text"></p>
+      </div>
+
+      <div id="results" hidden>
+        <div class="results-head">
+          <h2>Your parts</h2>
+          <button id="download-all" type="button">Download all</button>
+        </div>
+        <ul id="result-list"></ul>
+      </div>
+    </section>
+
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="4444444444" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <article class="content">
+      <h2>How to use it</h2>
+      <ol>
+        <li>Choose the video you want to split.</li>
+        <li>Set the maximum size for each part. The default is 30MB.</li>
+        <li>Click <b>Split video</b>, then download each part.</li>
+      </ol>
+
+      <h2>Why is there no quality loss?</h2>
+      <p>The video is not re-encoded. The original audio and video data is cut at keyframes and copied into new files (stream copy),
+      so it is fast and every part looks and sounds exactly like the original. Each part is a normal video file that plays on its own.</p>
+
+      <h2>Where does my video go?</h2>
+      <p>Nowhere. After the video engine (FFmpeg compiled to WebAssembly) is downloaded once, all processing happens on your device.
+      Private videos never leave your computer or phone.</p>
+
+      <h2>Frequently asked questions</h2>
+      <details><summary>Why aren't the parts exactly 30MB?</summary>
+        <p>A video can only be cut cleanly at keyframes, so part sizes vary a little. Every part is guaranteed to stay at or under the size you set.</p></details>
+      <details><summary>Why does it take a while the first time?</summary>
+        <p>The first run downloads a video engine of about 30MB. After that your browser caches it and it starts faster.</p></details>
+      <details><summary>Can it handle very large files?</summary>
+        <p>Browsers limit how much memory a page can use, so files up to about 1.5GB are recommended. Computers can handle larger files than phones.</p></details>
+      <details><summary>I get "too far apart to keep every part under…"</summary>
+        <p>Some videos have very long gaps between keyframes, so a single section can already be larger than your limit. Try a slightly larger part size.</p></details>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Video Splitter · <a href="./about.html">About</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms</a></p>
+    <p class="muted">Powered by FFmpeg (LGPL) and ffmpeg.wasm (MIT).</p>
+  </footer>
+  <script src="../ads.js"></script>
+  <script type="module" src="../app.js"></script>
+</body>
+</html>

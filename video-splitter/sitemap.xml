@@ -5,4 +5,9 @@
   <url><loc>https://YOUR-DOMAIN.com/about.html</loc></url>
   <url><loc>https://YOUR-DOMAIN.com/privacy.html</loc></url>
   <url><loc>https://YOUR-DOMAIN.com/terms.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/guide.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/about.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/privacy.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/terms.html</loc></url>
 </urlset>

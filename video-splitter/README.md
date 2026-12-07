@@ -12,6 +12,11 @@
 서버 코드가 없으므로 Cloudflare Pages, Netlify, GitHub Pages 등 어디에나 이 폴더를 그대로 올리면 됩니다.
 (멀티스레드가 아닌 단일 스레드 코어를 쓰므로 COOP/COEP 헤더가 필요 없습니다.)
 
+## 언어
+- 한국어: `/` (루트의 `.html`), 영어: `/en/`
+- 두 버전은 `hreflang`으로 서로 연결되어 있고, 헤더에 언어 전환 링크가 있습니다. 언어를 정하지 않은 방문자에게는 영어판(`x-default`)이 검색 결과에 나옵니다.
+- 화면 메시지는 `app.js`의 `MESSAGES`에 두 언어로 들어 있고, 페이지의 `<html lang>`에 따라 골라 씁니다.
+
 ## 로컬 실행
 ```bash
 cd video-splitter && python3 -m http.server 8000
@@ -23,10 +28,10 @@ cd video-splitter && python3 -m http.server 8000
 |---|---|---|
 | `ca-pub-XXXXXXXXXXXXXXXX` | 모든 `.html` | AdSense 게시자 ID |
 | `pub-XXXXXXXXXXXXXXXX` | `ads.txt` | 같은 ID (`ca-` 없이) |
-| `data-ad-slot="1111111111"` 등 | `index.html` | AdSense에서 만든 광고 단위 슬롯 ID |
-| `YOUR-DOMAIN.com` | `index.html`, `robots.txt`, `sitemap.xml` | 실제 도메인 |
-| `CONTACT-EMAIL` | `about.html`, `privacy.html` | 문의 이메일 |
-| `EFFECTIVE-DATE` | `privacy.html`, `terms.html` | 시행일 |
+| `data-ad-slot="1111111111"` 등 | `index.html`, `en/index.html` | AdSense에서 만든 광고 단위 슬롯 ID |
+| `YOUR-DOMAIN.com` | 모든 `.html`, `robots.txt`, `sitemap.xml` | 실제 도메인 |
+| `CONTACT-EMAIL` | `about.html`, `privacy.html` (`en/` 포함) | 문의 이메일 |
+| `EFFECTIVE-DATE` | `privacy.html`, `terms.html` (`en/` 포함) | 시행일 |
 
 예: `grep -rl ca-pub-XXXXXXXXXXXXXXXX . | xargs sed -i 's/ca-pub-XXXXXXXXXXXXXXXX/ca-pub-1234567890123456/g'`
 

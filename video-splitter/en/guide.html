@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to split a video by size - Video Splitter</title>
+  <meta name="description" content="How to split a large video into smaller parts to get around upload size limits on email, chat apps and websites.">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/en/guide.html">
+  <link rel="alternate" hreflang="ko" href="https://YOUR-DOMAIN.com/guide.html">
+  <link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.com/en/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.com/en/guide.html">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">✂️ Video Splitter</a>
+    <nav><a href="./guide.html">Guide</a><a href="./about.html">About</a><a href="./privacy.html">Privacy</a><a href="../guide.html" lang="ko" hreflang="ko">한국어</a></nav>
+  </header>
+  <main class="container content">
+    <h1>How to split a video by file size</h1>
+    <p>If you have ever seen a "file too large" message when sending a video, splitting it into several smaller parts is the simplest fix.
+    This guide explains how to use Video Splitter and how to choose the right part size.</p>
+    <h2>1. The basics</h2>
+    <ol>
+      <li>On the <a href="./">home page</a>, choose a video file or drag it onto the box.</li>
+      <li>Enter the maximum size for each part. Common sizes (8, 25, 30, 50 and 100MB) are one click away.</li>
+      <li>Click "Split video" and wait a moment. Download the parts one by one, or click "Download all".</li>
+    </ol>
+    <h2>2. Choosing a part size</h2>
+    <p>Pick a size <b>a little below</b> the limit of the place you are sending to. Some services count 1MB as 1,000KB and others as 1,024KB.
+    Video Splitter counts 1MB as 1,000,000 bytes, which is the smaller of the two, so your parts stay under the limit either way.</p>
+    <p>Upload limits change often and depend on your plan, so check the service's official help page before sending.</p>
+    <h2>3. Why part sizes differ</h2>
+    <p>A video stores a complete picture, called a keyframe, at regular intervals, and only the changes in between.
+    To cut without re-encoding, a cut has to land on a keyframe, so part lengths and sizes vary a little.
+    Scenes with lots of motion need more data, so they get shorter parts for the same size.</p>
+    <h2>4. Using it on a phone</h2>
+    <p>Phone browsers have less memory to work with, so very large videos can fail partway. For videos over a few hundred MB, use a computer.
+    Keep the screen on and stay on the page while it works.</p>
+    <h2>5. Joining the parts again</h2>
+    <p>The recipient can simply play the parts in order (part01, part02, …). To merge them back into one file, use a program such as FFmpeg's concat feature.</p>
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Video Splitter · <a href="./about.html">About</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms</a></p>
+    <p class="muted">Powered by FFmpeg (LGPL) and ffmpeg.wasm (MIT).</p>
+  </footer>
+</body>
+</html>

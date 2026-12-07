@@ -6,6 +6,38 @@ const CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
 const MB = 1000 * 1000;
 const MAX_ATTEMPTS = 6;
 
+const MESSAGES = {
+  ko: {
+    loading: '처리 엔진을 불러오는 중… (처음 한 번만, 약 30MB)',
+    minSize: '조각 용량을 1MB 이상으로 입력해 주세요.',
+    alreadySmall: (mb) => `이미 ${mb}MB 이하인 파일이라 나눌 필요가 없습니다.`,
+    probing: '영상 정보를 확인하는 중…',
+    noDuration: '영상 길이를 읽지 못했습니다. 지원하지 않는 형식일 수 있습니다.',
+    splitting: (attempt, pct) => `영상을 나누는 중… ${attempt > 1 ? `(용량 맞추기 ${attempt}번째 시도) ` : ''}${pct}%`,
+    execFailed: '영상을 나누는 중 오류가 발생했습니다. 다른 형식(MP4 등)으로 시도해 보세요.',
+    cannotFit: (mb) => `키프레임 간격이 길어 ${mb}MB 이하로 자를 수 없습니다. 조각 용량을 늘려서 다시 시도해 주세요.`,
+    download: '다운로드',
+    done: (n, mb) => `완료! ${n}개 조각으로 나눴습니다. (모두 ${mb}MB 이하)`,
+    oom: '메모리가 부족합니다. 더 작은 파일로 시도하거나 PC에서 이용해 주세요.',
+    error: (msg) => `오류: ${msg}`,
+  },
+  en: {
+    loading: 'Loading the video engine… (first time only, about 30MB)',
+    minSize: 'Please enter a part size of at least 1MB.',
+    alreadySmall: (mb) => `This file is already ${mb}MB or smaller, so there is nothing to split.`,
+    probing: 'Reading video information…',
+    noDuration: 'Could not read the video length. The format may not be supported.',
+    splitting: (attempt, pct) => `Splitting video… ${attempt > 1 ? `(size fitting, attempt ${attempt}) ` : ''}${pct}%`,
+    execFailed: 'Something went wrong while splitting. Try another format such as MP4.',
+    cannotFit: (mb) => `The keyframes in this video are too far apart to keep every part under ${mb}MB. Try a larger part size.`,
+    download: 'Download',
+    done: (n, mb) => `Done! Split into ${n} parts (all ${mb}MB or smaller).`,
+    oom: 'Out of memory. Try a smaller file or use a computer.',
+    error: (msg) => `Error: ${msg}`,
+  },
+};
+const T = MESSAGES[document.documentElement.lang.startsWith('en') ? 'en' : 'ko'];
+
 const $ = (id) => document.getElementById(id);
 const fileInput = $('file');
 const drop = $('drop');
@@ -62,7 +94,7 @@ sizeInput.addEventListener('input', () => {
 
 async function loadFFmpeg() {
   if (ffmpeg) return ffmpeg;
-  setStatus('처리 엔진을 불러오는 중… (처음 한 번만, 약 30MB)', 0.02);
+  setStatus(T.loading, 0.02);
   const ff = new FFmpeg();
   await ff.load({
     coreURL: await toBlobURL(`${CORE_BASE}/ffmpeg-core.js`, 'text/javascript'),
@@ -100,7 +132,7 @@ async function clearOutputs(ff) {
 async function splitVideo() {
   if (!selectedFile || busy) return;
   const limitMB = Number(sizeInput.value);
-  if (!(limitMB >= 1)) { alert('조각 용량을 1MB 이상으로 입력해 주세요.'); return; }
+  if (!(limitMB >= 1)) { alert(T.minSize); return; }
   const limit = limitMB * MB;
 
   busy = true;
@@ -115,7 +147,7 @@ async function splitVideo() {
   const base = file.name.replace(/\.[^.]+$/, '') || 'video';
 
   if (file.size <= limit) {
-    setStatus(`이미 ${limitMB}MB 이하인 파일이라 나눌 필요가 없습니다.`, 1);
+    setStatus(T.alreadySmall(limitMB), 1);
     busy = false; startBtn.disabled = false;
     return;
   }
@@ -131,9 +163,9 @@ async function splitVideo() {
     mounted = true;
     const inputPath = `/in/${file.name}`;
 
-    setStatus('영상 정보를 확인하는 중…', 0.05);
+    setStatus(T.probing, 0.05);
     const duration = await probeDuration(ff, inputPath);
-    if (!duration) throw new Error('영상 길이를 읽지 못했습니다. 지원하지 않는 형식일 수 있습니다.');
+    if (!duration) throw new Error(T.noDuration);
 
     // 평균 비트레이트로 조각 길이를 정한 뒤, 넘치는 조각이 있으면 더 짧게 다시 자릅니다.
     let ratio = 0.92;
@@ -142,7 +174,7 @@ async function splitVideo() {
       const segTime = Math.max(0.5, duration * (limit / file.size) * ratio);
       await clearOutputs(ff);
       const onProgress = ({ progress }) => setStatus(
-        `영상을 나누는 중… ${attempt > 1 ? `(용량 맞추기 ${attempt}번째 시도) ` : ''}${Math.round(progress * 100)}%`,
+        T.splitting(attempt, Math.round(progress * 100)),
         0.1 + 0.85 * progress,
       );
       ff.on('progress', onProgress);
@@ -153,7 +185,7 @@ async function splitVideo() {
         `/out/part%03d.${ext}`,
       ]);
       ff.off('progress', onProgress);
-      if (code !== 0) throw new Error('영상을 나누는 중 오류가 발생했습니다. 다른 형식(MP4 등)으로 시도해 보세요.');
+      if (code !== 0) throw new Error(T.execFailed);
 
       const nodes = (await ff.listDir('/out')).filter((n) => !n.isDir).sort((a, b) => a.name.localeCompare(b.name));
       pieces = [];
@@ -164,7 +196,7 @@ async function splitVideo() {
       const biggest = Math.max(...pieces.map((p) => p.data.byteLength));
       if (biggest <= limit) break;
       if (attempt === MAX_ATTEMPTS || segTime <= 0.5) {
-        throw new Error(`키프레임 간격이 길어 ${limitMB}MB 이하로 자를 수 없습니다. 조각 용량을 늘려서 다시 시도해 주세요.`);
+        throw new Error(T.cannotFit(limitMB));
       }
       ratio *= (limit / biggest) * 0.95;
     }
@@ -179,7 +211,7 @@ async function splitVideo() {
       const a = document.createElement('a');
       a.href = url;
       a.download = `${base}_part${String(i + 1).padStart(2, '0')}.${ext}`;
-      a.textContent = '다운로드';
+      a.textContent = T.download;
       a.className = 'dl';
       const label = document.createElement('span');
       label.textContent = `${a.download} · ${formatSize(blob.size)}`;
@@ -187,13 +219,13 @@ async function splitVideo() {
       resultList.append(li);
     });
     results.hidden = false;
-    setStatus(`완료! ${pieces.length}개 조각으로 나눴습니다. (모두 ${limitMB}MB 이하)`, 1);
+    setStatus(T.done(pieces.length, limitMB), 1);
   } catch (err) {
     console.error(err);
     const msg = err && err.message ? err.message : String(err);
     setStatus(/memory|OOM|allocation/i.test(msg)
-      ? '메모리가 부족합니다. 더 작은 파일로 시도하거나 PC에서 이용해 주세요.'
-      : `오류: ${msg}`, 0);
+      ? T.oom
+      : T.error(msg), 0);
   } finally {
     if (mounted) await ff.unmount('/in').catch(() => {});
     busy = false;
