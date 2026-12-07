@@ -160,7 +160,7 @@ def battery(M, root):
         P.append(rbox(f"Battery rib {k}", (bx - 0.12 + 0.03 * k, by + 0.089, bz - 0.085), (bx - 0.114 + 0.03 * k, by + 0.093, bz + 0.064),
                       M["battery"], root, r=0.0015))
     P.append(rbox("Battery label", (bx - 0.09, by + 0.0935, bz - 0.04), (bx + 0.09, by + 0.0945, bz + 0.045), M["label"], root, r=0.002))
-    P.append(rbox("Label band", (bx - 0.09, by + 0.0947, bz + 0.02), (bx + 0.09, by + 0.0952, bz + 0.035), M["post_black"], root, r=0.0))
+    P.append(rbox("Label band", (bx - 0.09, by + 0.0947, bz + 0.02), (bx + 0.09, by + 0.0952, bz + 0.035), M["post_red"], root, r=0.0))
     for k in range(6):                                               # vent caps
         P.append(cylinder(f"Vent cap {k}", 0.009, 0.004, (bx - 0.075 + 0.03 * k, by - 0.035, bz + 0.092), (0, 0, 1), M["battery_lid"], root, 32))
     P.append(cylinder("Charge eye ring", 0.011, 0.004, (bx + 0.06, by + 0.045, bz + 0.092), (0, 0, 1), M["post_black"], root, 32))
@@ -239,8 +239,7 @@ def child(M, parent):
     P.append(head)
     P.append(ball("Child cheek L", 0.03, (hx + 0.05, cy - 0.032, hz - 0.03), M["skin"], parent, (1.0, 1.0, 0.9)))
     P.append(ball("Child cheek R", 0.03, (hx + 0.05, cy + 0.032, hz - 0.03), M["skin"], parent, (1.0, 1.0, 0.9)))
-    P.append(ball("Child nose", 0.011, (hx + 0.08, cy, hz - 0.008), M["skin"], parent, (1.0, 0.85, 1.1)))
-    P.append(ball("Child lips", 0.012, (hx + 0.073, cy, hz - 0.042), M["lip"], parent, (0.6, 1.4, 0.5)))
+    P.append(ball("Child nose", 0.009, (hx + 0.077, cy, hz - 0.01), M["skin"], parent, (0.9, 0.8, 1.1)))
     for s in (-1, 1):
         P.append(ball(f"Child eye {s}", 0.0085, (hx + 0.066, cy + s * 0.028, hz + 0.012), M["eye"], parent))
         P.append(ball(f"Child brow {s}", 0.012, (hx + 0.069, cy + s * 0.029, hz + 0.034), M["brow"], parent, (0.4, 1.4, 0.3)))
@@ -258,7 +257,7 @@ def child(M, parent):
     bp = R._new(hm, "ShaderNodeBump", Strength=0.6, Distance=0.0006)
     R._link(hm, nz.outputs["Fac"], bp.inputs["Height"])
     R._link(hm, bp.outputs["Normal"], R.bsdf(hm).inputs["Normal"])
-    R.bsdf(hm).inputs["Sheen Weight"].default_value = 0.6
+    R.bsdf(hm).inputs["Sheen Weight"].default_value = 0.15
     P.append(scalp)
     return P
 
@@ -313,9 +312,9 @@ def door_set(M):
     P.append(rbox("Front window frame", (0.075, gy - 0.02, zr - 0.05), (1.0, gy, zr - 0.02), M["gloss_black"], root, r=0.005))
     P.append(rbox("Roof", (-1.42, -Wd, zr - 0.02), (1.0, gy, zr + 0.02), M["roof"], root, r=0.015))
     P.append(rbox("Roof rail", (-1.42, gy - 0.03, zr - 0.04), (1.0, gy, zr), M["gloss_black"], root, r=0.008))
-    P.append(rbox("Far windows", (-1.35, -Wd + 0.01, zb), (0.95, -Wd + 0.02, zr - 0.03), M["glass_plain"], root, r=0.0))
-    P.append(rbox("Windscreen", (0.95, -Wd, zb), (1.35, gy, zb + 0.02), M["glass_plain"], root, r=0.0))
-    P.append(rbox("Rear glass", (-1.55, -Wd, zb + 0.06), (-1.4, gy, zr - 0.02), M["glass_plain"], root, r=0.0))
+    P.append(rbox("Far windows", (-1.35, -Wd + 0.01, zb), (0.95, -Wd + 0.02, zr - 0.03), M["glass_dark"], root, r=0.0))
+    P.append(rbox("Windscreen", (0.95, -Wd, zb), (1.35, gy, zb + 0.02), M["glass_dark"], root, r=0.0))
+    P.append(rbox("Rear glass", (-1.55, -Wd, zb + 0.06), (-1.4, gy, zr - 0.02), M["glass_dark"], root, r=0.0))
     P.append(rbox("Belt seal", (-0.955, gy - 0.004, zb - 0.006), (1.0, gy + 0.006, zb + 0.008), M["rubber"], root, r=0.003))
     # the wheels: rounded tyres, five-spoke rims, lug nuts, discs and callipers
     for k, x in enumerate((1.55, -1.35)):
@@ -439,7 +438,7 @@ def door_set(M):
         lo = bpy.context.object
         lo.name = "Lamp " + name
         lo.data.size, lo.data.energy, lo.data.color = size, 0.0, col
-        lo.visible_camera = False
+        lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False      # never seen as a white panel in glass
         lights[name] = lo
     root_loc = Vector(g.world((0, 0, 0)))
     for name, aim in (("macro", (-0.85, -0.06, 0.84)), ("bat_lamp", g.BATTERY), ("pocket_lamp", (-0.3, -0.16, 0.6)), ("fill", (-0.4, -0.3, 0.8))):

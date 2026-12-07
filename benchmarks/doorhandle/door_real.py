@@ -362,14 +362,14 @@ def materials(PAINT) -> dict:
         "cseat": textured("Child seat", "polar_fleece", 0.3, (0.22, 0.24, 0.28), 1.0, 0.8, sheen=0.4),
         "cseat_pad": textured("Child seat pad", "polar_fleece", 0.25, (0.55, 0.58, 0.66), 1.0, 0.8, sheen=0.5),
         "webbing": micro(pbr("Harness webbing", (0.03, 0.03, 0.035), 0.7, Sheen_Weight=0.5), 2500.0, 0.15),
-        "skin": pbr("Child skin", (0.78, 0.55, 0.42), 0.45, Subsurface_Weight=0.35),
+        "skin": pbr("Child skin", (0.7, 0.52, 0.43), 0.45, Subsurface_Weight=0.35),
         "lip": pbr("Child lip", (0.6, 0.3, 0.26), 0.4, Subsurface_Weight=0.3),
         "eye": pbr("Child eye", (0.03, 0.02, 0.015), 0.05, Coat_Weight=1.0),
         "shirt": textured("Child shirt", "cotton_jersey", 0.18, (1.0, 0.62, 0.12), 1.0, 0.6, sheen=0.4),
         "jeans": textured("Child jeans", "denim_fabric", 0.2, (0.55, 0.65, 0.95), 1.0, 0.6),
         "shoe": micro(pbr("Child shoe", (0.85, 0.85, 0.86), 0.5), 900.0, 0.05),
         "sole": micro(pbr("Child sole", (0.06, 0.06, 0.07), 0.7), 900.0, 0.05),
-        "hair": pbr("Child hair", (0.05, 0.03, 0.02), 0.5),
+        "hair": pbr("Child hair", (0.018, 0.011, 0.007), 0.38),
         "brow": pbr("Child brow", (0.05, 0.03, 0.02), 0.6),
         # the mechanism
         "zinc": micro(pbr("Zinc plate", (0.78, 0.79, 0.8), 0.32, 1.0), 2500.0, 0.02, 0.35, 0.6),
@@ -392,7 +392,7 @@ def materials(PAINT) -> dict:
         "button": micro(pbr("Open button", (0.04, 0.04, 0.043), 0.3, Emission_Color=(0.8, 0.9, 1.0, 1)), 2000.0, 0.01),
         "battery": micro(pbr("Battery case", (0.03, 0.03, 0.033), 0.5), 1500.0, 0.05, 0.25, 0.4),
         "battery_lid": micro(pbr("Battery lid", (0.06, 0.06, 0.065), 0.45), 1500.0, 0.05, 0.25, 0.4),
-        "label": micro(pbr("Battery label", (0.75, 0.76, 0.78), 0.35), 1500.0, 0.0),
+        "label": micro(pbr("Battery label", (0.09, 0.09, 0.1), 0.35), 1500.0, 0.0),
         "eye_green": pbr("Charge eye", (0.05, 0.6, 0.12), 0.08, Coat_Weight=1.0),
         "post_red": micro(pbr("Terminal cover red", (0.55, 0.02, 0.02), 0.4), 2000.0, 0.02),
         "post_black": micro(pbr("Terminal cover black", (0.02, 0.02, 0.02), 0.4), 2000.0, 0.02),
@@ -407,6 +407,7 @@ def materials(PAINT) -> dict:
     M["handle_x"] = car_paint("Flush handle", PAINT)
     M["glass"] = glass("Rear door glass", 0.55, crazing=True)          # lighter than privacy glass: the child must be seen
     M["glass_plain"] = glass("Side glass", 0.3)
+    M["glass_dark"] = glass("Far glass", 0.1)                         # the far side's privacy glass: the sky behind stays dim
     return M
 
 

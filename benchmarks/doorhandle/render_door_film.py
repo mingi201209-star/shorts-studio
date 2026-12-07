@@ -323,15 +323,22 @@ def place_door(ctx, st) -> dict:
         o.hide_render = mt > 0.5
     R.bsdf(M["button"]).inputs["Emission Strength"].default_value = 2.0 if powered else 0.0
     c.show(ds["cable_handle_parts"], d["case"] == "cable")
-    c.show(ds["child"], not st["inside"])
+    c.show(ds["child"] + ds["child_seat"], not st["inside"])       # the inside shots are the child's own view
     soc = d["soc"]
     R.bsdf(M["eye_green"]).inputs["Base Color"].default_value = (0.05, 0.6, 0.12, 1) if soc > 0.6 else (0.012, 0.012, 0.012, 1)
     ds["macro"].data.energy = 2.5 * xr if region == "mechanism" or region == "cables" else 0.0
     ds["bat_lamp"].data.energy = 12.0 * xr if region == "battery" else 0.0
-    ds["fill"].data.energy = 40.0 if st["inside"] else 15.0
+    ds["fill"].data.energy = 40.0 if st["inside"] else 60.0
     ds["pocket_lamp"].data.energy = 10.0 if st["inside"] else 0.0
     cam = _dof(st["cam"])
     c.apply_cam(ctx["cam"], cam, clip=(0.003 if cam["lens"] >= 45 or xr > 0 else 0.01, 3000.0))
+    if st["part"] in ("child", "window") and not st["inside"]:
+        # shot through the glass like a real camera would: focus on the window (its reflections crisp), the child soft behind it
+        lx_, tx_ = cam["loc"][0], cam["target"][0]
+        gx = g.SET_ORIGIN[0] + 0.03
+        ctx["cam"].data.dof.aperture_fstop = max(cam["fstop"], 5.6)
+        if abs(lx_ - tx_) > 1e-6:
+            ctx["cam"].data.dof.focus_distance = (Vector(cam["target"]) - Vector(cam["loc"])).length * max(0.05, (gx - lx_) / (tx_ - lx_))
     bpy.context.view_layer.update()
     Rw = ds["root"].matrix_world
     D = ds["dfr"].matrix_world
@@ -360,9 +367,9 @@ def place_door(ctx, st) -> dict:
 
 # v2: the "road" shots are the real place itself: the camera frames a part of the HDRI photograph (u, v: fractions of its width and
 # height), pushing in from lens a to lens b; the CG car and ground are hidden. A real photo can't look like CG.
-PLATES = {"A2-car": (0.268, 0.555, 40.0, 46.0),          # a real car parked in front of a house
-          "C3-normal": (0.545, 0.515, 30.0, 33.0),       # the quiet street: nothing warns you
-          "F2-car": (0.16, 0.52, 34.0, 38.0)}            # the houses and the parking sign
+PLATES = {"A2-car": (0.785, 0.556, 40.0, 46.0),          # a real car parked in front of a house
+          "C3-normal": (0.15, 0.515, 30.0, 33.0),        # the quiet street: nothing warns you
+          "F2-car": (0.885, 0.52, 34.0, 38.0)}           # the houses and their trees
 
 
 def place_road(ctx, st) -> dict:
