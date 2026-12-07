@@ -13,7 +13,7 @@ Lines and shots:
 4. So the handle did nothing, | with a child still inside, | and four parents had to smash a window.
    D1 the handle pressed again: nothing.  D2 the child behind the glass.  D3 the window crazes into pieces.
 5. There is a mechanical release inside, | but it's tucked away, | and a small child can't find it or pull it.
-   E1 inside, close on the pocket, its mat away: the release loop, its cable glowing.  E2 pulling back: the mat over it, low in
+   E1 inside, close on the pocket, its mat away: the release loop, its cable glowing.  E2 the mat back over it: hidden low in
    the pocket.  E3 from behind the child in the seat: the release low and far forward.
 6. Now China is banning these handles: | from 2027, every door | must open with a cable, | even with no power.
    F1 the flush handle.  F2 the car's doors ("2027").  F3 see-through: the cables to the latch, glowing.  F4 (reveal) macro: the cable
@@ -57,7 +57,7 @@ ROAD = dict(set="road", sim0=0.0, rate=0.0)
 SHOTS = [
     ("A1-handle", 0.0, scam((-0.52, 0.4, 1.06), (-0.56, -0.5, 1.02), 30.0, 4.0), scam((-0.53, 0.37, 1.06), (-0.56, -0.5, 1.02), 30.0, 4.0),
      dict(DOOR, case="flat", sim0=0.0, rate=0.35, overlay="press"), (1,), None),
-    ("A2-car", (1, "174,000"), scam((3.4, 4.6, 1.35), (-0.4, 0.0, 0.8), 30.0), scam((3.1, 4.2, 1.3), (-0.4, 0.0, 0.8), 30.0),
+    ("A2-car", (1, "174,000"), scam((1.0, 1.55, 1.15), (-0.45, 0.0, 0.95), 30.0), scam((0.9, 1.4, 1.13), (-0.45, 0.0, 0.95), 30.0),
      dict(DOOR, case="flat", sim0=0.0, rate=0.0), (1,), None),
     ("A3-handle-stuck", (1, "because"), scam((-0.45, 0.62, 1.04), (-0.76, 0.0, 0.92), 40.0), scam((-0.6, 0.36, 0.98), (-0.76, 0.0, 0.91), 40.0),
      dict(DOOR, case="flat", sim0=0.1, rate=0.5, overlay="press", push=True), (1,), "handle"),
@@ -75,7 +75,7 @@ SHOTS = [
      dict(DOOR, case="healthy", sim0=0.0, rate=0.0, xray=(0.0, 1.0), push=True, overlay="power"), (3,), "battery"),
     ("C2-drain", (3, "when"), scam((1.93, 0.05, 0.9), BA, 42.0), scam((1.94, 0.02, 0.89), BA, 42.0),
      dict(DOOR, case="flat", sim0=0.0, rate=0.0, xray=1.0, soc=(0.85, 0.12), overlay="power"), (3,), "battery"),
-    ("C3-normal", (3, "there"), scam((-3.6, 4.3, 1.3), (0.2, 0.0, 0.8), 30.0), scam((-3.3, 3.9, 1.27), (0.2, 0.0, 0.8), 30.0),
+    ("C3-normal", (3, "there"), scam((-1.7, 1.45, 1.1), (-0.35, 0.0, 0.92), 30.0), scam((-1.6, 1.35, 1.09), (-0.35, 0.0, 0.92), 30.0),
      dict(DOOR, case="flat", sim0=0.0, rate=0.0), (3,), None),
     ("D1-handle-dead", 4, scam((-0.95, 0.5, 1.02), (-0.76, 0.0, 0.91), 42.0), scam((-0.88, 0.36, 0.99), (-0.76, 0.0, 0.91), 42.0),
      dict(DOOR, case="flat", sim0=0.1, rate=0.6, overlay="press"), (4,), "handle"),
@@ -83,15 +83,15 @@ SHOTS = [
      dict(DOOR, case="flat", sim0=2.0, rate=0.0), (4,), "child"),
     ("D3-smash", (4, "four"), scam((-0.35, 0.95, 1.2), (-0.6, 0.0, 1.16), 32.0), scam((-0.37, 0.88, 1.2), (-0.6, 0.0, 1.16), 32.0),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0, smash=True), (4,), "window"),
-    ("E1-release", 5, scam((-0.26, -0.6, 0.92), (-0.26, -0.15, 0.62), 30.0), scam((-0.25, -0.36, 0.76), (-0.24, -0.15, 0.61), 38.0),
+    ("E1-release", 5, scam((-0.25, -0.34, 0.83), (-0.245, -0.15, 0.61), 38.0), scam((-0.245, -0.28, 0.75), (-0.24, -0.155, 0.605), 40.0),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=1.0, overlay="cable", push=True), (5,), "release"),
-    ("E2-pocket", (5, "tucked"), scam((-0.25, -0.36, 0.76), (-0.24, -0.15, 0.61), 38.0), scam((-0.28, -0.62, 0.92), (-0.3, -0.15, 0.64), 30.0),
+    ("E2-pocket", (5, "tucked"), scam((-0.245, -0.28, 0.75), (-0.24, -0.155, 0.605), 40.0), scam((-0.25, -0.3, 0.77), (-0.24, -0.155, 0.605), 40.0),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=0.0), (5,), "release"),
-    ("E3-child-view", (5, "small"), scam((-0.95, -1.15, 1.35), (-0.3, -0.2, 0.75), 26.0), scam((-0.92, -1.1, 1.33), (-0.3, -0.2, 0.75), 26.0),
+    ("E3-child-view", (5, "small"), scam((-0.1, -1.3, 1.15), (-0.36, -0.2, 0.78), 24.0), scam((-0.11, -1.25, 1.14), (-0.36, -0.2, 0.78), 24.0),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=0.0, child=True), (5,), "child"),
     ("F1-handle", 6, scam((-0.55, 0.6, 1.0), (-0.76, 0.0, 0.9), 42.0), scam((-0.6, 0.48, 0.98), (-0.76, 0.0, 0.9), 42.0),
      dict(DOOR, case="cable", sim0=0.0, rate=0.0), (6,), "handle"),
-    ("F2-doors", (6, "from"), scam((1.2, 4.4, 1.2), (-0.2, 0.0, 0.85), 28.0), scam((1.1, 4.0, 1.18), (-0.2, 0.0, 0.85), 28.0),
+    ("F2-doors", (6, "from"), scam((-0.05, 1.45, 1.15), (-0.5, -0.45, 0.95), 26.0), scam((-0.08, 1.35, 1.14), (-0.5, -0.45, 0.95), 26.0),
      dict(DOOR, case="cable", sim0=0.0, rate=0.0), (6,), None),
     ("F3-cables", (6, "open", 1), scam((-0.45, 0.95, 0.85), (-0.55, -0.07, 0.72), 30.0), scam((-0.47, 0.82, 0.84), (-0.56, -0.07, 0.72), 30.0),
      dict(DOOR, case="cable", sim0=0.0, rate=0.6, xray=1.0, overlay="cable"), (6,), "cable"),

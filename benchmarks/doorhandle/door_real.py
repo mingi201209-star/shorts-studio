@@ -387,7 +387,7 @@ def materials(PAINT) -> dict:
         "wire": micro(pbr("Wire red", (0.5, 0.02, 0.015), 0.32, Coat_Weight=0.3), 2000.0, 0.01),
         "wire_black": micro(pbr("Wire black", (0.012, 0.012, 0.013), 0.32, Coat_Weight=0.3), 2000.0, 0.01),
         "cable": micro(pbr("Cable sheath", (0.02, 0.02, 0.022), 0.4), 2000.0, 0.02),
-        "loop": micro(pbr("Release strap", (0.55, 0.035, 0.03), 0.65, Sheen_Weight=0.4), 3000.0, 0.08),
+        "loop": micro(pbr("Release strap", (0.38, 0.02, 0.015), 0.7, Sheen_Weight=0.08), 3000.0, 0.08),
         "mat": micro(pbr("Pocket mat", (0.022, 0.022, 0.023), 0.8), 1200.0, 0.1),
         "button": micro(pbr("Open button", (0.04, 0.04, 0.043), 0.3, Emission_Color=(0.8, 0.9, 1.0, 1)), 2000.0, 0.01),
         "battery": micro(pbr("Battery case", (0.03, 0.03, 0.033), 0.5), 1500.0, 0.05, 0.25, 0.4),
