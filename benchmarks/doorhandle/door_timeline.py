@@ -3,27 +3,26 @@
 
 Lines and shots:
 1. In 2025, U.S. regulators opened a probe into 174,000 Teslas, | because parents couldn't open the door | to get their kids out.
-   A1 outside the rear door: the flush handle pressed, nothing; a child in the child seat behind the window.  A2 the red car parked
-   by the road ("174,000").  A3 close on the handle, pressed again; the door's skin turns see-through: the latch stays shut.
-   A4 the child behind the glass.
+   A1 outside the rear door: the flush handle pressed, nothing; a child in the child seat behind the window.  A2 the whole red car
+   parked in the lot ("174,000").  A3 close on the handle, pressed again: the door stays shut.  A4 the child behind the glass.
 2. On these cars, the outside handle | is just a switch, and a | small motor inside the door | pops the latch.
    B1 pushing in on the handle.  B2 see-through: the microswitch behind it clicks.  B3 the latch's motor spins.  B4 macro, slow: the
    pawl lifts and the fork lets go of the striker.
 3. That motor runs on the small 12-volt battery, | and when it ran low, | there was no warning at all.
-   C1 pushing in to the battery inside the front of the car.  C2 its charge draining.  C3 the parked car: nothing looks wrong.
+   C1 pushing in to the battery inside the front of the car.  C2 its charge draining.  C3 the whole car, parked: nothing looks wrong.
 4. So the handle did nothing, | with a child still inside, | and four parents had to smash a window.
-   D1 macro: the motor twitches and stalls, the pawl falls back.  D2 the child behind the glass.  D3 the window crazes into pieces.
+   D1 the handle pressed again: nothing.  D2 the child behind the glass.  D3 the window crazes into pieces.
 5. There is a mechanical release inside, | but it's tucked away, | and a small child can't find it or pull it.
-   E1 inside: the door's trim, the electric button, the pocket.  E2 pushing in on the pocket: its mat turns see-through: the loop.
-   E3 from behind the child: the release low and far forward.
+   E1 inside, close on the pocket, its mat away: the release loop, its cable glowing.  E2 pulling back: the mat over it, low in
+   the pocket.  E3 from behind the child in the seat: the release low and far forward.
 6. Now China is banning these handles: | from 2027, every door | must open with a cable, | even with no power.
-   F1 the flush handle.  F2 the parked car ("2027").  F3 see-through: the cables to the latch, glowing.  F4 (reveal) macro: the cable
+   F1 the flush handle.  F2 the car's doors ("2027").  F3 see-through: the cables to the latch, glowing.  F4 (reveal) macro: the cable
    lifts the pawl with the battery flat; the fork lets go.
 7. So learn where your car's manual release is, | before you ever need it.
    G1 inside: the loop pulled, the cable glowing.  G2 outside: the door swings open, the child behind it.
 
 Door-set shots ("set": "door") run door_model (case, its time sim0 + rate * shot time) and take their cameras in the set's
-coordinates (door_geom). Road shots ("set": "road") show the whole car parked on the shoulder."""
+coordinates (door_geom). Every shot is in the door set now (v3): the narration's subject is on screen in each."""
 from __future__ import annotations
 
 import json
@@ -58,15 +57,15 @@ ROAD = dict(set="road", sim0=0.0, rate=0.0)
 SHOTS = [
     ("A1-handle", 0.0, scam((-0.52, 0.4, 1.06), (-0.56, -0.5, 1.02), 30.0, 4.0), scam((-0.53, 0.37, 1.06), (-0.56, -0.5, 1.02), 30.0, 4.0),
      dict(DOOR, case="flat", sim0=0.0, rate=0.35, overlay="press"), (1,), None),
-    ("A2-car", (1, "174,000"), rcam((3.6, 3.2, 1.0), (0.0, -1.2, 0.7), 32.0), rcam((3.4, 2.8, 0.98), (0.0, -1.3, 0.7), 32.0),
-     dict(ROAD), (1,), None),
-    ("A3-latch-shut", (1, "because"), scam((-0.66, 0.36, 0.95), (-0.86, -0.05, 0.83), 40.0), scam((-0.82, 0.17, 0.87), (-0.89, -0.06, 0.82), 45.0),
-     dict(DOOR, case="flat", sim0=0.1, rate=0.5, xray=(0.0, 0.85), overlay="press", push=True), (1,), "latch"),
+    ("A2-car", (1, "174,000"), scam((3.4, 4.6, 1.35), (-0.4, 0.0, 0.8), 30.0), scam((3.1, 4.2, 1.3), (-0.4, 0.0, 0.8), 30.0),
+     dict(DOOR, case="flat", sim0=0.0, rate=0.0), (1,), None),
+    ("A3-handle-stuck", (1, "because"), scam((-0.45, 0.62, 1.04), (-0.76, 0.0, 0.92), 40.0), scam((-0.6, 0.36, 0.98), (-0.76, 0.0, 0.91), 40.0),
+     dict(DOOR, case="flat", sim0=0.1, rate=0.5, overlay="press", push=True), (1,), "handle"),
     ("A4-child", (1, "to"), scam((-0.38, 0.55, 1.16), (-0.42, -0.62, 1.08), 45.0, 2.8), scam((-0.38, 0.48, 1.15), (-0.42, -0.62, 1.08), 45.0, 2.8),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0), (1,), "child"),
     ("B1-handle", 2, scam((-0.5, 0.75, 1.05), (-0.76, 0.0, 0.9), 40.0), scam((-0.72, 0.2, 0.93), (-0.76, 0.0, 0.9), 40.0),
      dict(DOOR, case="healthy", sim0=0.0, rate=0.3, push=True), (2,), "handle"),
-    ("B2-switch", (2, "just"), scam((-0.64, 0.2, 0.97), (-0.70, -0.027, 0.9), 45.0), scam((-0.69, 0.055, 0.912), (-0.70, -0.027, 0.9), 55.0),
+    ("B2-switch", (2, "just"), scam((-0.64, 0.2, 0.97), (-0.70, -0.027, 0.9), 45.0), scam((-0.693, 0.045, 0.91), (-0.70, -0.027, 0.9), 70.0),
      dict(DOOR, case="healthy", sim0=0.15, rate=0.4, xray=1.0, overlay="press", push=True), (2,), "switch"),
     ("B3-motor", (2, "small"), scam((-0.75, 0.16, 0.91), (-0.84, -0.07, 0.86), 55.0), scam((-0.76, 0.145, 0.905), (-0.84, -0.07, 0.86), 55.0),
      dict(DOOR, case="healthy", sim0=0.27, rate=0.2, xray=1.0, overlay="power"), (2,), "motor"),
@@ -76,24 +75,24 @@ SHOTS = [
      dict(DOOR, case="healthy", sim0=0.0, rate=0.0, xray=(0.0, 1.0), push=True, overlay="power"), (3,), "battery"),
     ("C2-drain", (3, "when"), scam((1.93, 0.05, 0.9), BA, 42.0), scam((1.94, 0.02, 0.89), BA, 42.0),
      dict(DOOR, case="flat", sim0=0.0, rate=0.0, xray=1.0, soc=(0.85, 0.12), overlay="power"), (3,), "battery"),
-    ("C3-normal", (3, "there"), rcam((-3.4, 5.5, 1.3), (0.0, -1.0, 0.7), 35.0), rcam((-3.2, 5.0, 1.25), (0.0, -1.0, 0.7), 35.0),
-     dict(ROAD), (3,), None),
-    ("D1-stall", 4, scam((-0.85, 0.12, 0.85), (-0.88, -0.065, 0.81), 52.0), scam((-0.86, 0.1, 0.845), (-0.89, -0.065, 0.81), 52.0),
-     dict(DOOR, case="flat", sim0=0.25, rate=0.2, xray=1.0, overlay="power"), (4,), "latch"),
+    ("C3-normal", (3, "there"), scam((-3.6, 4.3, 1.3), (0.2, 0.0, 0.8), 30.0), scam((-3.3, 3.9, 1.27), (0.2, 0.0, 0.8), 30.0),
+     dict(DOOR, case="flat", sim0=0.0, rate=0.0), (3,), None),
+    ("D1-handle-dead", 4, scam((-0.95, 0.5, 1.02), (-0.76, 0.0, 0.91), 42.0), scam((-0.88, 0.36, 0.99), (-0.76, 0.0, 0.91), 42.0),
+     dict(DOOR, case="flat", sim0=0.1, rate=0.6, overlay="press"), (4,), "handle"),
     ("D2-child", (4, "with"), scam((-0.46, 0.42, 1.12), (-0.42, -0.62, 1.1), 50.0, 2.8), scam((-0.46, 0.36, 1.12), (-0.42, -0.62, 1.1), 50.0, 2.8),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0), (4,), "child"),
     ("D3-smash", (4, "four"), scam((-0.35, 0.95, 1.2), (-0.6, 0.0, 1.16), 32.0), scam((-0.37, 0.88, 1.2), (-0.6, 0.0, 1.16), 32.0),
      dict(DOOR, case="flat", sim0=2.0, rate=0.0, smash=True), (4,), "window"),
-    ("E1-inside", 5, scam((-0.28, -0.85, 1.05), (-0.4, -0.13, 0.7), 26.0), scam((-0.29, -0.8, 1.03), (-0.4, -0.13, 0.7), 26.0),
-     dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True), (5,), "trim"),
-    ("E2-pocket", (5, "tucked"), scam((-0.3, -0.62, 0.9), (-0.3, -0.16, 0.62), 34.0), scam((-0.25, -0.28, 0.71), (-0.24, -0.15, 0.61), 42.0),
-     dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=(0.0, 1.0), push=True), (5,), "release"),
-    ("E3-child-view", (5, "small"), scam((-0.3, -0.52, 1.14), (-0.22, -0.15, 0.62), 22.0), scam((-0.29, -0.5, 1.13), (-0.22, -0.15, 0.62), 22.0),
-     dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=0.6), (5,), None),
+    ("E1-release", 5, scam((-0.26, -0.6, 0.92), (-0.26, -0.15, 0.62), 30.0), scam((-0.25, -0.36, 0.76), (-0.24, -0.15, 0.61), 38.0),
+     dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=1.0, overlay="cable", push=True), (5,), "release"),
+    ("E2-pocket", (5, "tucked"), scam((-0.25, -0.36, 0.76), (-0.24, -0.15, 0.61), 38.0), scam((-0.28, -0.62, 0.92), (-0.3, -0.15, 0.64), 30.0),
+     dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=0.0), (5,), "release"),
+    ("E3-child-view", (5, "small"), scam((-0.95, -1.15, 1.35), (-0.3, -0.2, 0.75), 26.0), scam((-0.92, -1.1, 1.33), (-0.3, -0.2, 0.75), 26.0),
+     dict(DOOR, case="flat", sim0=2.0, rate=0.0, inside=True, mat=0.0, child=True), (5,), "child"),
     ("F1-handle", 6, scam((-0.55, 0.6, 1.0), (-0.76, 0.0, 0.9), 42.0), scam((-0.6, 0.48, 0.98), (-0.76, 0.0, 0.9), 42.0),
      dict(DOOR, case="cable", sim0=0.0, rate=0.0), (6,), "handle"),
-    ("F2-car", (6, "from"), rcam((3.6, -4.2, 1.1), (0.0, -1.3, 0.7), 32.0), rcam((3.4, -3.9, 1.08), (0.0, -1.3, 0.7), 32.0),
-     dict(ROAD), (6,), None),
+    ("F2-doors", (6, "from"), scam((1.2, 4.4, 1.2), (-0.2, 0.0, 0.85), 28.0), scam((1.1, 4.0, 1.18), (-0.2, 0.0, 0.85), 28.0),
+     dict(DOOR, case="cable", sim0=0.0, rate=0.0), (6,), None),
     ("F3-cables", (6, "open", 1), scam((-0.45, 0.95, 0.85), (-0.55, -0.07, 0.72), 30.0), scam((-0.47, 0.82, 0.84), (-0.56, -0.07, 0.72), 30.0),
      dict(DOOR, case="cable", sim0=0.0, rate=0.6, xray=1.0, overlay="cable"), (6,), "cable"),
     ("F4-cable-opens", (6, "even"), scam((-0.85, 0.12, 0.85), (-0.905, -0.065, 0.80), 55.0), scam((-0.86, 0.1, 0.845), (-0.905, -0.065, 0.80), 55.0),
@@ -195,7 +194,7 @@ def frame_state(f: int, segs: list[dict] | None = None) -> dict:
             d = dict(d, soc=round(_ramp(sc["soc"], u), 4))
         swing = dm.SWING_DEG * _ease((u - 0.2) / 0.6) if sc.get("swing") and d["released"] else 0.0
         st.update(door=d, xray=round(_ramp(sc.get("xray", 0.0), u), 4), mat=round(_ramp(sc.get("mat", 0.0), u), 4),
-                  inside=bool(sc.get("inside")), smash=round(_ease((u - 0.12) / 0.45), 4) if sc.get("smash") else 0.0,
+                  inside=bool(sc.get("inside")), child=bool(sc.get("child")), smash=round(_ease((u - 0.12) / 0.45), 4) if sc.get("smash") else 0.0,
                   swing_deg=round(swing, 3), powered=sc["case"] == "healthy")
     return st
 

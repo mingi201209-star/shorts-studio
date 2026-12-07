@@ -323,13 +323,14 @@ def place_door(ctx, st) -> dict:
         o.hide_render = mt > 0.5
     R.bsdf(M["button"]).inputs["Emission Strength"].default_value = 2.0 if powered else 0.0
     c.show(ds["cable_handle_parts"], d["case"] == "cable")
-    c.show(ds["child"] + ds["child_seat"], not st["inside"])       # the inside shots are the child's own view
+    kid = not st["inside"] or st.get("child", False)
+    c.show(ds["child"] + ds["child_seat"], kid)                     # most inside shots are the child's own view
     soc = d["soc"]
     R.bsdf(M["eye_green"]).inputs["Base Color"].default_value = (0.05, 0.6, 0.12, 1) if soc > 0.6 else (0.012, 0.012, 0.012, 1)
     ds["macro"].data.energy = 2.5 * xr if region == "mechanism" or region == "cables" else 0.0
     ds["bat_lamp"].data.energy = 12.0 * xr if region == "battery" else 0.0
     ds["fill"].data.energy = 40.0 if st["inside"] else 60.0
-    ds["pocket_lamp"].data.energy = 10.0 if st["inside"] else 0.0
+    ds["pocket_lamp"].data.energy = 4.0 if st["inside"] else 0.0
     cam = _dof(st["cam"])
     c.apply_cam(ctx["cam"], cam, clip=(0.003 if cam["lens"] >= 45 or xr > 0 else 0.01, 3000.0))
     if st["part"] in ("child", "window") and not st["inside"]:
@@ -354,7 +355,7 @@ def place_door(ctx, st) -> dict:
             "fork_deg": d["fork_deg"], "released": d["released"], "door_deg": round(door_deg, 3), "motor_on": d["motor_on"],
             "soc": soc, "v_loaded": d["v_loaded"], "warning": d["warning"], "xray": xr, "mat": mt, "smash": st["smash"],
             "cable_pull": round(pull, 4), "powered": powered, "subject_box": subject, "card": st["card"], "overlay": st["overlay"],
-            "fstop": cam["fstop"],
+            "fstop": cam["fstop"], "child_shown": kid,
             "points": {"press": px(ctx, hp), "press_from": px(ctx, D @ Vector((g.HANDLE[0], 0.12, g.HANDLE[2]))),
                        "battery": px(ctx, Rw @ Vector((g.BATTERY[0] + 0.15, g.BATTERY[1] + 0.09, g.BATTERY[2]))),
                        "wire": pts(ds["wire_pts"], Rw), "cable": pts(ds["cable_loop_pts"], D) + pts(ds["cable_handle_pts"], D)
