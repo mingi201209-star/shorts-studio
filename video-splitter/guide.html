@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사용법과 용량 제한 정리 - 영상분할기</title>
+  <meta name="description" content="카카오톡, 디스코드, 이메일 등 서비스별 동영상 용량 제한과 영상을 나눠 보내는 방법을 정리했습니다.">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="./">✂️ 영상분할기</a>
+    <nav><a href="./guide.html">사용법</a><a href="./about.html">소개</a><a href="./privacy.html">개인정보처리방침</a></nav>
+  </header>
+  <main class="container content">
+    <h1>영상 분할 사용법과 서비스별 용량 제한</h1>
+    <p>큰 동영상을 보내려다 "파일 용량 초과" 메시지를 본 적이 있다면, 영상을 여러 조각으로 나눠 보내는 것이 가장 간단한 해결책입니다.
+    이 페이지에서는 영상분할기 사용법과 함께, 용량에 맞춰 영상을 나누는 요령을 정리했습니다.</p>
+    <h2>1. 기본 사용법</h2>
+    <ol>
+      <li><a href="./">첫 화면</a>에서 동영상 파일을 선택하거나 끌어다 놓습니다.</li>
+      <li>조각당 최대 용량을 입력합니다. 자주 쓰는 값(10·25·30·50·100MB)은 버튼으로 고를 수 있습니다.</li>
+      <li>"영상 분할 시작"을 누르고 잠시 기다리면 조각 목록이 나타납니다. 하나씩 받거나 "모두 다운로드"를 누르세요.</li>
+    </ol>
+    <h2>2. 용량은 어떻게 정하면 좋을까요?</h2>
+    <p>보낼 곳의 제한보다 <b>조금 작게</b> 정하는 것이 안전합니다. 서비스에 따라 1MB를 1,000KB로 계산하기도, 1,024KB로 계산하기도 하기 때문입니다.
+    영상분할기는 1MB를 1,000,000바이트로 계산하므로 어느 기준이든 설정한 용량을 넘지 않습니다.</p>
+    <p>업로드 제한은 서비스와 요금제에 따라 자주 바뀌므로, 보내기 전에 해당 서비스의 공식 안내를 확인하세요.</p>
+    <h2>3. 조각마다 용량이 다른 이유</h2>
+    <p>동영상은 일정 간격마다 "키프레임"이라는 완전한 장면을 저장하고, 그 사이 프레임은 변화량만 저장합니다.
+    화질 손실 없이 자르려면 키프레임에서만 자를 수 있으므로, 조각 길이와 용량이 조금씩 달라집니다.
+    움직임이 많은 장면은 데이터가 많아 같은 용량이라도 더 짧게 잘립니다.</p>
+    <h2>4. 휴대폰에서 사용할 때</h2>
+    <p>휴대폰 브라우저는 사용할 수 있는 메모리가 적어서 큰 영상은 처리 중에 멈출 수 있습니다. 수백 MB가 넘는 영상은 PC에서 처리하는 것을 권장합니다.
+    처리하는 동안에는 화면을 끄거나 다른 앱으로 전환하지 마세요.</p>
+    <h2>5. 나눈 영상을 다시 합치려면</h2>
+    <p>받는 사람은 조각을 순서대로(part01, part02…) 재생하면 됩니다. 하나로 합치고 싶다면 FFmpeg 같은 프로그램의 이어붙이기 기능을 사용할 수 있습니다.</p>
+
+  </main>
+  <footer class="site-footer">
+    <p>© 영상분할기 · <a href="./about.html">소개</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./terms.html">이용약관</a></p>
+  </footer>
+</body>
+</html>
