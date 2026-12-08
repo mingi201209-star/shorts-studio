@@ -1,0 +1,73 @@
+# EP.55 publish kit: the Cybertruck pedal that soap made stick
+
+Format: the real-case format (what happened, why, the fix). Andrew's narrator voice, captions big and centred a little below the
+middle, one number card ("3,878"), glowing force lines (the push, the pad sliding, the jam, the brake, the motors' power). No mascot,
+no teaser.
+
+What this one fixes from EP.54 (owner, 2026-12-08):
+- **A whole vehicle.** EP.54's wide shots showed only a side of a car. EP.55 builds the whole truck, closed (body, glass, wheels, light
+  bars, the drive units under it), and parks it in rows for "every Cybertruck built".
+- **No toy-like people.** No faces, no hands: the driver is a sneaker and a jeans leg in the footwell, and the factory is a bench.
+- **Every shot shows its line** (owner, 2026-12-07): 23 shots, each tied to the words that name it, and the `visible_action` gate
+  checks every shot's frames show that thing (the push, the slide, the wedge, the foot off with the pedal still down, the soap, the
+  brake, the power cut, the stop, the rivet).
+- **A thumbnail of its own**, rendered as a photo (below), not a frame of the film.
+
+## Thumbnail
+
+Rendered separately (`benchmarks/pedal/render_pedal_thumb.py`): the footwell, the accelerator's metal pad slid up and jammed under the
+trim, the pedal held down with no foot on it, a pump bottle of soap on the floor mat beside it, a red warning glow under the dash.
+Files: `EP55-thumb-1080x1920.png` (the Short's cover), `EP55-thumb-1280x720.png`, and `EP55-thumb-text-1080x1920.png` (with the words
+"SOAP JAMMED THE GAS PEDAL").
+
+## Title
+
+**Soap Made This Cybertruck's Gas Pedal Stick 😳**
+
+Alternatives:
+- Tesla Recalled Every Cybertruck Because of Soap 🧼
+- Why Every Cybertruck Got Recalled 🤯
+
+## Description
+
+In April 2024 Tesla recalled every Cybertruck built up to then, 3,878 trucks (all 2024 Cybertrucks made from November 13, 2023 to
+April 4, 2024), because the accelerator pedal could get stuck pressed down.
+
+The pedal has a long metal pad over it. Pushed hard, the pad could slide off and get trapped in the trim above the pedal, holding the
+pedal down. The cause: an unapproved change on the assembly line used soap as a lubricant to help fit the pad onto the pedal, and the
+leftover soap meant the pad barely held on.
+
+The good news: pressing the brake cuts the motors' drive torque, even with both pedals down, and the truck stops as quickly as if the
+accelerator were up. Tesla reported no crashes or injuries. The fix replaces or reworks the pedal, and the service fix pins the pad on
+with a rivet.
+
+If a pedal ever sticks: stand on the brake.
+
+The 3D scenes come from a simple model of a pedal, its pad and the trim (not a reconstruction of Tesla's parts).
+
+#shorts #cars #engineering #tesla #cybertruck #recall #carsafety
+
+## Pinned comment
+
+Would you know to stand on the brake if your pedal stuck? 🦶👇
+
+## Claims check
+
+| Claim in the narration | Source |
+|---|---|
+| 2024: Tesla recalled every Cybertruck built so far, 3,878 trucks | NHTSA recall 24V-276, Part 573 report (2024-04-17): 3,878 vehicles, all MY2024 Cybertrucks built 2023-11-13 to 2024-04-04, 100% with the defect |
+| the accelerator could get stuck pressed down | Part 573: the pedal "may become trapped in the interior trim above the pedal" |
+| a long metal pad on top; a hard push could slide it off and wedge it into the trim above | Part 573: "when high force is applied to the pad on the accelerator pedal, the pad may dislodge" and become trapped in the trim |
+| the cause was soap, used to help fit the pad, in a change that was never approved | Part 573: "An unapproved change introduced lubricant (soap) to aid in the component assembly of the pad onto the accelerator pedal" |
+| the leftover soap made the pad barely hold on | Part 573: "Residual lubricant reduced the retention of the pad to the pedal" |
+| pressing the brake cuts the motors' power even with both pedals down; the truck still stops | Part 573: "application of the brake pedal will cut drive torque, including when both brake and accelerator pedals are pressed" and stops the vehicle "as quickly as if the accelerator pedal was not pressed" |
+| no crashes were reported | Part 573: "As of April 15, 2024, Tesla is not aware of any collisions, injuries or deaths" |
+| the fix is a rivet that pins the pad on | Part 573 remedy: replace or rework the pedal assembly; Tesla service bulletin SB-24-33-003 rework ("secure pedal pad with rivet"), as reported by the press |
+
+The supplier named in the report is KSR International; the narration does not name it.
+
+## Gates
+
+Pending the CI film (run 47982047869). Local checks before it: pace (34.5 cuts/min, 193 wpm), scene_alignment, part_closeup (all 17
+part shots), opening_hook, visible_action and telemetry_matches_timeline all PASS on the telemetry of every frame; the physics gate
+(pedal_model.gate) PASS; 6 tests PASS.
