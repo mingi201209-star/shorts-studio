@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://YOUR-DOMAIN.com/</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/guide.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/about.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/privacy.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/terms.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/guide</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/about</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/privacy</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/terms</loc></url>
   <url><loc>https://YOUR-DOMAIN.com/en/</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/en/guide.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/en/about.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/en/privacy.html</loc></url>
-  <url><loc>https://YOUR-DOMAIN.com/en/terms.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/guide</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/about</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/privacy</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/en/terms</loc></url>
 </urlset>
