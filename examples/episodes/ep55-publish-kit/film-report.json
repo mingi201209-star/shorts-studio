@@ -44,57 +44,63 @@
   "problems": [],
   "shots": [
    {
-    "label": "A4-stuck",
+    "label": "A0-hook",
     "part": "pedal",
-    "size_min": 0.372,
-    "inside_min": 1.0
+    "size_min": 0.633,
+    "inside_min": 0.785
    },
    {
-    "label": "B1-pad",
-    "part": "pad",
-    "size_min": 0.647,
+    "label": "A0-soap",
+    "part": "bottle",
+    "size_min": 0.589,
     "inside_min": 1.0
    },
    {
     "label": "B2-push",
     "part": "pad",
-    "size_min": 0.384,
+    "size_min": 0.38,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B1-pad",
+    "part": "pad",
+    "size_min": 0.602,
     "inside_min": 1.0
    },
    {
     "label": "B3-slide",
     "part": "pad",
     "size_min": 0.556,
-    "inside_min": 0.879
+    "inside_min": 0.877
    },
    {
     "label": "B4-wedge",
     "part": "lip",
-    "size_min": 0.665,
+    "size_min": 0.66,
     "inside_min": 1.0
    },
    {
     "label": "B5-held",
     "part": "pedal",
-    "size_min": 0.374,
+    "size_min": 0.372,
     "inside_min": 1.0
    },
    {
     "label": "C1-soap",
     "part": "soap",
-    "size_min": 0.373,
+    "size_min": 0.372,
     "inside_min": 1.0
    },
    {
     "label": "C2-slide-on",
     "part": "pad",
-    "size_min": 0.58,
+    "size_min": 0.581,
     "inside_min": 1.0
    },
    {
     "label": "D1-film",
     "part": "pad",
-    "size_min": 0.879,
+    "size_min": 0.88,
     "inside_min": 0.805
    },
    {
@@ -106,13 +112,13 @@
    {
     "label": "E1-brake",
     "part": "brake",
-    "size_min": 0.394,
+    "size_min": 0.395,
     "inside_min": 1.0
    },
    {
     "label": "E2-power",
     "part": "motor",
-    "size_min": 0.381,
+    "size_min": 0.377,
     "inside_min": 1.0
    },
    {
@@ -124,13 +130,13 @@
    {
     "label": "F2-rivet",
     "part": "rivet",
-    "size_min": 0.384,
+    "size_min": 0.392,
     "inside_min": 1.0
    },
    {
     "label": "F3-holds",
     "part": "pad",
-    "size_min": 0.374,
+    "size_min": 0.375,
     "inside_min": 1.0
    },
    {
@@ -150,16 +156,16 @@
  "pace": {
   "status": "PASS",
   "problems": [],
-  "cuts_per_min": 34.5,
-  "wpm": 193,
-  "seconds": 40.031
+  "cuts_per_min": 36.3,
+  "wpm": 194,
+  "seconds": 39.652
  },
  "opening_hook": {
   "status": "PASS",
   "problems": [],
-  "opening_shot_s": 2.55,
+  "opening_shot_s": 3.24,
   "subject_in_frame_min": 1.0,
-  "subject_width_min": 0.579
+  "subject_width_min": 0.381
  },
  "scene_alignment": {
   "status": "PASS",
@@ -168,36 +174,41 @@
    {
     "line": 1,
     "cue_s": 0.4,
-    "segment": "A1-truck"
+    "segment": "A0-hook"
    },
    {
     "line": 2,
-    "cue_s": 9.45,
-    "segment": "B1-pad"
+    "cue_s": 4.52,
+    "segment": "A1-truck"
    },
    {
     "line": 3,
-    "cue_s": 17.17,
-    "segment": "C1-soap"
+    "cue_s": 11.57,
+    "segment": "B2-push"
    },
    {
     "line": 4,
-    "cue_s": 22.37,
-    "segment": "D1-film"
+    "cue_s": 17.43,
+    "segment": "C1-soap"
    },
    {
     "line": 5,
-    "cue_s": 26.1,
-    "segment": "E1-brake"
+    "cue_s": 21.99,
+    "segment": "D1-film"
    },
    {
     "line": 6,
-    "cue_s": 32.04,
-    "segment": "F1-calm"
+    "cue_s": 25.72,
+    "segment": "E1-brake"
    },
    {
     "line": 7,
-    "cue_s": 36.49,
+    "cue_s": 31.66,
+    "segment": "F1-calm"
+   },
+   {
+    "line": 8,
+    "cue_s": 36.11,
     "segment": "G1-stuck"
    }
   ]
@@ -214,7 +225,7 @@
   "status": "PASS",
   "events": [
    {
-    "film_s": 17.107,
+    "film_s": 17.371,
     "sound": "signature reveal sting",
     "segment": "C1-soap"
    }
@@ -232,12 +243,12 @@
   "problems": [],
   "frozen_frames": 0,
   "frozen_frame_numbers": [],
-  "median_diff": 1.175
+  "median_diff": 1.108
  },
  "black_opening": {
   "status": "PASS",
   "evidence": {
-   "media_mean": 149.1014486882716,
+   "media_mean": 34.67460776748971,
    "media_is_black": false,
    "has_bright_text": true
   }
@@ -247,457 +258,469 @@
   "method": "encoded frame vs caption-free composed frame",
   "evidence": [
    {
-    "t": 1.477854,
+    "t": 1.0373955000000001,
     "rows_in_band": [
-     1007,
-     1161
+     1014,
+     1176
     ]
    },
    {
-    "t": 3.1445205,
+    "t": 2.001666,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 2.86477,
+    "rows_in_band": [
+     1107,
+     1176
+    ]
+   },
+   {
+    "t": 3.5552495,
+    "rows_in_band": [
+     1099,
+     1169
+    ]
+   },
+   {
+    "t": 4.0254785,
+    "rows_in_band": [
+     1114,
+     1176
+    ]
+   },
+   {
+    "t": 5.581374500000001,
+    "rows_in_band": [
+     1007,
+     1168
+    ]
+   },
+   {
+    "t": 7.218291499999999,
     "rows_in_band": [
      1022,
      1176
     ]
    },
    {
-    "t": 5.0016665,
+    "t": 9.039708,
     "rows_in_band": [
      1098,
      1181
     ]
    },
    {
-    "t": 6.829062,
+    "t": 10.599229,
     "rows_in_band": [
-     1009,
-     1172
+     1104,
+     1181
     ]
    },
    {
-    "t": 7.8766455,
-    "rows_in_band": [
-     1006,
-     1177
-    ]
-   },
-   {
-    "t": 8.8052285,
-    "rows_in_band": [
-     1012,
-     1172
-    ]
-   },
-   {
-    "t": 9.8314225,
-    "rows_in_band": [
-     1102,
-     1176
-    ]
-   },
-   {
-    "t": 10.5516515,
+    "t": 11.1111455,
     "rows_in_band": [
      1099,
+     1171
+    ]
+   },
+   {
+    "t": 11.964667,
+    "rows_in_band": [
+     1098,
      1184
     ]
    },
    {
-    "t": 11.3552345,
+    "t": 12.613479,
     "rows_in_band": [
      1099,
-     1176
-    ]
-   },
-   {
-    "t": 12.313568,
-    "rows_in_band": [
-     1098,
-     1172
-    ]
-   },
-   {
-    "t": 12.9623805,
-    "rows_in_band": [
-     1099,
-     1178
-    ]
-   },
-   {
-    "t": 13.783818,
-    "rows_in_band": [
-     1099,
-     1176
-    ]
-   },
-   {
-    "t": 14.492151,
-    "rows_in_band": [
-     1099,
-     1177
-    ]
-   },
-   {
-    "t": 14.9802345,
-    "rows_in_band": [
-     1104,
      1168
     ]
    },
    {
-    "t": 15.771901,
+    "t": 13.4408545,
     "rows_in_band": [
      1099,
+     1183
+    ]
+   },
+   {
+    "t": 14.315854,
+    "rows_in_band": [
+     1099,
+     1185
+    ]
+   },
+   {
+    "t": 14.9230005,
+    "rows_in_band": [
+     1098,
      1177
     ]
    },
    {
-    "t": 16.6171515,
-    "rows_in_band": [
-     1099,
-     1184
-    ]
-   },
-   {
-    "t": 17.506448499999998,
+    "t": 15.524209,
     "rows_in_band": [
      1098,
-     1172
+     1181
     ]
    },
    {
-    "t": 18.226677,
+    "t": 16.387292,
+    "rows_in_band": [
+     1098,
+     1181
+    ]
+   },
+   {
+    "t": 16.875396,
+    "rows_in_band": [
+     1099,
+     1185
+    ]
+   },
+   {
+    "t": 17.776563,
     "rows_in_band": [
      1098,
      1187
     ]
    },
    {
-    "t": 19.0123855,
+    "t": 18.31225,
+    "rows_in_band": [
+     1099,
+     1172
+    ]
+   },
+   {
+    "t": 18.907479,
     "rows_in_band": [
      1106,
      1176
     ]
    },
    {
-    "t": 19.708844499999998,
+    "t": 19.746792,
     "rows_in_band": [
      1106,
      1176
     ]
    },
    {
-    "t": 20.310011,
+    "t": 20.520604499999997,
     "rows_in_band": [
      1106,
      1176
     ]
    },
    {
-    "t": 20.929053,
+    "t": 21.282479,
     "rows_in_band": [
-     1106,
+     1030,
      1176
     ]
    },
    {
-    "t": 21.7147815,
-    "rows_in_band": [
-     1107,
-     1176
-    ]
-   },
-   {
-    "t": 22.895767499999998,
+    "t": 22.5169585,
     "rows_in_band": [
      1099,
      1176
     ]
    },
    {
-    "t": 23.639788,
+    "t": 23.260979,
     "rows_in_band": [
      1099,
      1176
     ]
    },
    {
-    "t": 24.431475499999998,
+    "t": 24.0526665,
     "rows_in_band": [
      1106,
      1184
     ]
    },
    {
-    "t": 25.407642,
+    "t": 25.028833,
     "rows_in_band": [
      1104,
      1176
     ]
    },
    {
-    "t": 26.475502499999997,
+    "t": 26.0966455,
     "rows_in_band": [
      1098,
      1176
     ]
    },
    {
-    "t": 27.0945655,
+    "t": 26.715708499999998,
     "rows_in_band": [
      1104,
      1184
     ]
    },
    {
-    "t": 27.719544499999998,
+    "t": 27.3406875,
     "rows_in_band": [
      1098,
      1171
     ]
    },
    {
-    "t": 28.493357,
+    "t": 28.1145,
     "rows_in_band": [
      1099,
      1176
     ]
    },
    {
-    "t": 29.255274,
+    "t": 28.876417,
     "rows_in_band": [
      1106,
      1171
     ]
    },
    {
-    "t": 30.124294499999998,
+    "t": 29.7454375,
     "rows_in_band": [
      1099,
-     1180
+     1181
     ]
    },
    {
-    "t": 30.880252499999997,
+    "t": 30.5013955,
     "rows_in_band": [
      1107,
      1161
     ]
    },
    {
-    "t": 31.439794,
+    "t": 31.060937,
     "rows_in_band": [
      1106,
      1176
     ]
    },
    {
-    "t": 32.5016965,
+    "t": 32.1227915,
     "rows_in_band": [
      1107,
-     1167
+     1165
     ]
    },
    {
-    "t": 33.364821000000006,
+    "t": 32.985916,
     "rows_in_band": [
      1106,
      1176
     ]
    },
    {
-    "t": 34.114821500000005,
+    "t": 33.7359165,
     "rows_in_band": [
      1106,
-     1161
+     1166
     ]
    },
    {
-    "t": 34.823154,
+    "t": 34.444249,
     "rows_in_band": [
-     1100,
+     1103,
      1176
     ]
    },
    {
-    "t": 35.501738,
+    "t": 35.122833,
     "rows_in_band": [
      1099,
      1176
     ]
    },
    {
-    "t": 36.007675,
+    "t": 35.62877,
     "rows_in_band": [
      1106,
      1177
     ]
    },
    {
-    "t": 36.748180500000004,
+    "t": 36.3692285,
     "rows_in_band": [
      1106,
      1161
     ]
    },
    {
-    "t": 37.3910345,
+    "t": 37.012082500000005,
     "rows_in_band": [
      1105,
      1176
     ]
    },
    {
-    "t": 38.2362635,
+    "t": 37.8573115,
     "rows_in_band": [
      1106,
      1162
     ]
    },
    {
-    "t": 38.670764000000005,
+    "t": 38.291812,
     "rows_in_band": [
      1098,
      1171
     ]
    }
   ],
-  "widest_line_px": 840
+  "widest_line_px": 858
  },
  "audio_mix": {
   "status": "PASS",
   "problems": [],
   "events": 20,
-  "speech_over_effects_db_min": 17.3,
+  "speech_over_effects_db_min": 18.6,
   "mix_lufs": -15.2,
-  "mix_true_peak_dbfs": -1.7,
+  "mix_true_peak_dbfs": -1.8,
   "mix_peak_dbfs": -2.0
  },
  "preview_status": "PASS",
  "problems": [],
  "renderer_source_sha256": {
-  "film": "5245f0ddc858e1267f72653c62a7494fb217902303512f5f6994b782cb78eaa6"
+  "film": "0826fda5aaf8d3aab417bb4af5d17cb49949d5fa4b9b9320e6b1e3dc2a8abf6c"
  },
- "frames": 961,
- "seconds": 40.042,
- "narration_sha256": "6a202fc6a51e319d82ec6196d351acd96f18a964dd95b1533b901a9ceddb2b07",
+ "frames": 952,
+ "seconds": 39.667,
+ "narration_sha256": "37b532de86229842976ee1e1a6c39b0a85220f4ecdc58e397ef36bbcd0e48518",
  "loop": "none",
  "format": "real case: what happened, why, the fix; part close-ups; every shot shows its line; centred captions, a number card, glowing force lines",
  "segments": [
   {
-   "label": "A1-truck",
+   "label": "A0-hook",
    "t0": 0.0,
-   "t1": 2.550958
+   "t1": 3.2414159999999996
+  },
+  {
+   "label": "A0-soap",
+   "t0": 3.2414159999999996,
+   "t1": 4.461375
+  },
+  {
+   "label": "A1-truck",
+   "t0": 4.461375,
+   "t1": 6.636625
   },
   {
    "label": "A2-lot",
-   "t0": 2.550958,
-   "t1": 4.57475
+   "t0": 6.636625,
+   "t1": 8.648500000000002
   },
   {
    "label": "A3-lot-high",
-   "t0": 4.57475,
-   "t1": 6.991416
-  },
-  {
-   "label": "A4-stuck",
-   "t0": 6.991416,
-   "t1": 9.390006
-  },
-  {
-   "label": "B1-pad",
-   "t0": 9.390006,
-   "t1": 12.053339000000001
+   "t0": 8.648500000000002,
+   "t1": 11.511334
   },
   {
    "label": "B2-push",
-   "t0": 12.053339000000001,
-   "t1": 13.350964000000001
+   "t0": 11.511334,
+   "t1": 12.436584000000002
+  },
+  {
+   "label": "B1-pad",
+   "t0": 12.436584000000002,
+   "t1": 13.638959000000002
   },
   {
    "label": "B3-slide",
-   "t0": 13.350964000000001,
-   "t1": 14.362881000000002
+   "t0": 13.638959000000002,
+   "t1": 14.638959000000002
   },
   {
    "label": "B4-wedge",
-   "t0": 14.362881000000002,
-   "t1": 15.922381000000001
+   "t0": 14.638959000000002,
+   "t1": 16.186584000000003
   },
   {
    "label": "B5-held",
-   "t0": 15.922381000000001,
-   "t1": 17.106678000000002
+   "t0": 16.186584000000003,
+   "t1": 17.370834000000002
   },
   {
    "label": "C1-soap",
-   "t0": 17.106678000000002,
-   "t1": 18.353344000000003
+   "t0": 17.370834000000002,
+   "t1": 18.522250000000003
   },
   {
    "label": "C2-slide-on",
-   "t0": 18.353344000000003,
-   "t1": 20.353344000000003
+   "t0": 18.522250000000003,
+   "t1": 20.093709000000004
   },
   {
    "label": "C3-unapproved",
-   "t0": 20.353344000000003,
-   "t1": 22.311476000000003
+   "t0": 20.093709000000004,
+   "t1": 21.932667000000002
   },
   {
    "label": "D1-film",
-   "t0": 22.311476000000003,
-   "t1": 23.879559000000004
+   "t0": 21.932667000000002,
+   "t1": 23.500750000000004
   },
   {
    "label": "D2-barely",
-   "t0": 23.879559000000004,
-   "t1": 26.040024000000003
+   "t0": 23.500750000000004,
+   "t1": 25.661167000000003
   },
   {
    "label": "E1-brake",
-   "t0": 26.040024000000003,
-   "t1": 27.762899000000004
+   "t0": 25.661167000000003,
+   "t1": 27.384042000000004
   },
   {
    "label": "E2-power",
-   "t0": 27.762899000000004,
-   "t1": 28.917649000000004
+   "t0": 27.384042000000004,
+   "t1": 28.538792000000004
   },
   {
    "label": "E3-both",
-   "t0": 28.917649000000004,
-   "t1": 30.560482000000004
+   "t0": 28.538792000000004,
+   "t1": 30.181625000000004
   },
   {
    "label": "E4-stops",
-   "t0": 30.560482000000004,
-   "t1": 31.982905
+   "t0": 30.181625000000004,
+   "t1": 31.604000000000003
   },
   {
    "label": "F1-calm",
-   "t0": 31.982905,
-   "t1": 33.789113
+   "t0": 31.604000000000003,
+   "t1": 33.410208000000004
   },
   {
    "label": "F2-rivet",
-   "t0": 33.789113,
-   "t1": 34.70578
+   "t0": 33.410208000000004,
+   "t1": 34.326875
   },
   {
    "label": "F3-holds",
-   "t0": 34.70578,
-   "t1": 36.425785
+   "t0": 34.326875,
+   "t1": 36.046833
   },
   {
    "label": "G1-stuck",
-   "t0": 36.425785,
-   "t1": 37.993868
+   "t0": 36.046833,
+   "t1": 37.614916
   },
   {
    "label": "G2-brake",
-   "t0": 37.993868,
-   "t1": 40.031
+   "t0": 37.614916,
+   "t1": 39.652
   }
  ],
  "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"

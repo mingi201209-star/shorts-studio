@@ -1,12 +1,12 @@
 {
  "tail_seconds": 3.583,
  "tail_frames": 86,
- "film_frames": 961,
- "frames": 1047,
- "seconds": 43.625,
+ "film_frames": 952,
+ "frames": 1038,
+ "seconds": 43.25,
  "line": "Subscribe for more car recalls, explained.",
  "tap_s": 0.936,
  "mix_lufs": -15.3,
- "mix_true_peak_dbfs": -1.7,
+ "mix_true_peak_dbfs": -1.8,
  "status": "PASS"
 }

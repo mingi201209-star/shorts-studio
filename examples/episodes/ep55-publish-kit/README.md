@@ -86,10 +86,11 @@ The supplier named in the report is KSR International; the narration does not na
 
 ## Gates
 
-All 13 gates PASS on the CI film (1080x1920, 961 frames, 40.0 s; run 47982047869; mp4 sha256 f1ee37e897bb898f...): physics,
-part_closeup (17 part shots), pace (34.5 cuts/min, 193 wpm), opening_hook, scene_alignment, telemetry_matches_timeline,
-visible_action (all 23 shots show their line), reveal_sting, text_on_screen (3,878), smoothness, black_opening, captions_visible,
-audio_mix (-15.2 LUFS, speech 17.3 dB over effects). Full report: film-report.json.
+All 13 gates PASS on the v2 CI film (1080x1920, 952 frames, 39.7 s; run 48013508379; mp4 sha256 2ecd66a0b0152bca...): physics,
+part_closeup, pace (36.3 cuts/min, 194 wpm), opening_hook (held 3.24 s, the pedal 38% of the width), scene_alignment,
+telemetry_matches_timeline, visible_action (all 24 shots show their line), reveal_sting, text_on_screen (3,878), smoothness,
+black_opening, captions_visible, audio_mix (-15.2 LUFS, speech 18.6 dB over effects). Full report: film-report.json. With the
+subscribe tail: 43.25 s, 1038 frames (subscribe-tail-report.json). v1 (run 47982047869) opened on the recall; v2 replaces it.
 
 Known weak spot: "cuts the motors' power" is a low shot under the truck; the drive unit is not crisp, so a ring on the motor glows
 orange and goes dark as the brake cuts the power.
