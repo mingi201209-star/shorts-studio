@@ -1,0 +1,96 @@
+{
+  "text": "No crashes were reported, and the fix is a rivet that pins the pad on for good.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "No",
+      "start": 0.1,
+      "end": 0.338083
+    },
+    {
+      "text": "crashes",
+      "start": 0.35,
+      "end": 0.778583
+    },
+    {
+      "text": "were",
+      "start": 0.790458,
+      "end": 0.897583
+    },
+    {
+      "text": "reported",
+      "start": 0.909541,
+      "end": 1.349999
+    },
+    {
+      "text": "and",
+      "start": 1.623791,
+      "end": 1.730916
+    },
+    {
+      "text": "the",
+      "start": 1.742875,
+      "end": 1.814291
+    },
+    {
+      "text": "fix",
+      "start": 1.826208,
+      "end": 2.159541
+    },
+    {
+      "text": "is",
+      "start": 2.207125,
+      "end": 2.338083
+    },
+    {
+      "text": "a",
+      "start": 2.35,
+      "end": 2.397625
+    },
+    {
+      "text": "rivet",
+      "start": 2.409541,
+      "end": 2.730957
+    },
+    {
+      "text": "that",
+      "start": 2.742875,
+      "end": 2.897625
+    },
+    {
+      "text": "pins",
+      "start": 2.909541,
+      "end": 3.230957
+    },
+    {
+      "text": "the",
+      "start": 3.242875,
+      "end": 3.326208
+    },
+    {
+      "text": "pad",
+      "start": 3.338083,
+      "end": 3.647624
+    },
+    {
+      "text": "on",
+      "start": 3.659541,
+      "end": 3.754791
+    },
+    {
+      "text": "for",
+      "start": 3.766666,
+      "end": 3.897624
+    },
+    {
+      "text": "good",
+      "start": 3.909541,
+      "end": 4.242874
+    }
+  ],
+  "duration": 4.584,
+  "audio_sha256": "a3f2757c70d08a93e3f930df1e5fe26ac38d6b61dee4338758542d62a46be40e",
+  "available_seconds": 4,
+  "fits": false
+}

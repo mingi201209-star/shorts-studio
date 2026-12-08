@@ -1,0 +1,121 @@
+{
+  "text": "The good news is that pressing the brake cuts the motors' power even with both pedals down, so the truck still stops.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.266666
+    },
+    {
+      "text": "good",
+      "start": 0.278583,
+      "end": 0.457166
+    },
+    {
+      "text": "news",
+      "start": 0.469041,
+      "end": 0.730957
+    },
+    {
+      "text": "is",
+      "start": 0.742875,
+      "end": 0.814291
+    },
+    {
+      "text": "that",
+      "start": 0.826208,
+      "end": 0.969083
+    },
+    {
+      "text": "pressing",
+      "start": 0.980958,
+      "end": 1.326208
+    },
+    {
+      "text": "the",
+      "start": 1.338083,
+      "end": 1.409499
+    },
+    {
+      "text": "brake",
+      "start": 1.421416,
+      "end": 1.730957
+    },
+    {
+      "text": "cuts",
+      "start": 1.742875,
+      "end": 1.980958
+    },
+    {
+      "text": "the",
+      "start": 1.992875,
+      "end": 2.076208
+    },
+    {
+      "text": "motors'",
+      "start": 2.088083,
+      "end": 2.445208
+    },
+    {
+      "text": "power",
+      "start": 2.457125,
+      "end": 2.873791
+    },
+    {
+      "text": "even",
+      "start": 2.897625,
+      "end": 3.111916
+    },
+    {
+      "text": "with",
+      "start": 3.123791,
+      "end": 3.230916
+    },
+    {
+      "text": "both",
+      "start": 3.242875,
+      "end": 3.492875
+    },
+    {
+      "text": "pedals",
+      "start": 3.50475,
+      "end": 3.838083
+    },
+    {
+      "text": "down",
+      "start": 3.85,
+      "end": 4.207125
+    },
+    {
+      "text": "so",
+      "start": 4.540458,
+      "end": 4.623791
+    },
+    {
+      "text": "the",
+      "start": 4.635708,
+      "end": 4.719041
+    },
+    {
+      "text": "truck",
+      "start": 4.730958,
+      "end": 5.004749
+    },
+    {
+      "text": "still",
+      "start": 5.016666,
+      "end": 5.219041
+    },
+    {
+      "text": "stops",
+      "start": 5.230958,
+      "end": 5.742874
+    }
+  ],
+  "duration": 6.096,
+  "audio_sha256": "89813ce33c4f5eb77b31c7ff9d369d5d3b5def23eb6c311e8c66d38c9eff7312",
+  "available_seconds": 5,
+  "fits": false
+}

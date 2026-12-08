@@ -1,0 +1,101 @@
+{
+  "text": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, because the accelerator could get stuck pressed down.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "In 2024",
+      "start": 0.1,
+      "end": 1.159541
+    },
+    {
+      "text": "Tesla",
+      "start": 1.326208,
+      "end": 1.695249
+    },
+    {
+      "text": "recalled",
+      "start": 1.707125,
+      "end": 2.135708
+    },
+    {
+      "text": "every",
+      "start": 2.230958,
+      "end": 2.433333
+    },
+    {
+      "text": "Cybertruck",
+      "start": 2.44525,
+      "end": 3.088125
+    },
+    {
+      "text": "built",
+      "start": 3.1,
+      "end": 3.338083
+    },
+    {
+      "text": "so",
+      "start": 3.35,
+      "end": 3.564291
+    },
+    {
+      "text": "far",
+      "start": 3.576208,
+      "end": 3.933333
+    },
+    {
+      "text": "3,878",
+      "start": 4.25475,
+      "end": 5.9333329
+    },
+    {
+      "text": "trucks",
+      "start": 5.94525,
+      "end": 6.409541
+    },
+    {
+      "text": "because",
+      "start": 6.671416,
+      "end": 6.921416
+    },
+    {
+      "text": "the",
+      "start": 6.933333,
+      "end": 6.992874
+    },
+    {
+      "text": "accelerator",
+      "start": 7.00475,
+      "end": 7.671416
+    },
+    {
+      "text": "could",
+      "start": 7.707125,
+      "end": 7.861875
+    },
+    {
+      "text": "get",
+      "start": 7.873791,
+      "end": 8.028541
+    },
+    {
+      "text": "stuck",
+      "start": 8.040458,
+      "end": 8.290458
+    },
+    {
+      "text": "pressed",
+      "start": 8.302375,
+      "end": 8.576166
+    },
+    {
+      "text": "down",
+      "start": 8.588083,
+      "end": 8.849999
+    }
+  ],
+  "duration": 9.192,
+  "audio_sha256": "4cbe17b249c3e0494a6ccfa7ba1c204634c91cce6704798dbf92d13cf90be28e",
+  "available_seconds": 6,
+  "fits": false
+}

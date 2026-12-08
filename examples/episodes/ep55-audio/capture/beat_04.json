@@ -1,0 +1,71 @@
+{
+  "text": "The leftover soap made the pad slippery, so it barely held on.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.278583
+    },
+    {
+      "text": "leftover",
+      "start": 0.290458,
+      "end": 0.730916
+    },
+    {
+      "text": "soap",
+      "start": 0.742875,
+      "end": 1.028583
+    },
+    {
+      "text": "made",
+      "start": 1.040458,
+      "end": 1.207124
+    },
+    {
+      "text": "the",
+      "start": 1.219041,
+      "end": 1.290457
+    },
+    {
+      "text": "pad",
+      "start": 1.302375,
+      "end": 1.576166
+    },
+    {
+      "text": "slippery",
+      "start": 1.588083,
+      "end": 2.111874
+    },
+    {
+      "text": "so",
+      "start": 2.397625,
+      "end": 2.50475
+    },
+    {
+      "text": "it",
+      "start": 2.516666,
+      "end": 2.611916
+    },
+    {
+      "text": "barely",
+      "start": 2.623791,
+      "end": 2.921416
+    },
+    {
+      "text": "held",
+      "start": 2.933333,
+      "end": 3.195249
+    },
+    {
+      "text": "on",
+      "start": 3.207125,
+      "end": 3.528541
+    }
+  ],
+  "duration": 3.888,
+  "audio_sha256": "0e13806fd94abfe36dfde9137680c1e6fcfb169391e8f847810e2e5febba5d16",
+  "available_seconds": 3,
+  "fits": false
+}

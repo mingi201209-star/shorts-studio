@@ -1,0 +1,309 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 40.031,
+ "cues": [
+  {
+   "start": 0.46,
+   "end": 2.495708,
+   "text": "In 2024, Tesla recalled"
+  },
+  {
+   "start": 2.590958,
+   "end": 3.698083,
+   "text": "every Cybertruck built"
+  },
+  {
+   "start": 3.71,
+   "end": 6.293333,
+   "text": "so far, 3,878"
+  },
+  {
+   "start": 6.30525,
+   "end": 7.352874,
+   "text": "trucks, because the"
+  },
+  {
+   "start": 7.36475,
+   "end": 8.388541,
+   "text": "accelerator could get"
+  },
+  {
+   "start": 8.400458,
+   "end": 9.209999,
+   "text": "stuck pressed down."
+  },
+  {
+   "start": 9.510006,
+   "end": 10.152839,
+   "text": "Its pedal has"
+  },
+  {
+   "start": 10.164756,
+   "end": 10.938547,
+   "text": "a long metal"
+  },
+  {
+   "start": 10.950464,
+   "end": 11.760005,
+   "text": "pad on top,"
+  },
+  {
+   "start": 12.093339,
+   "end": 12.533797,
+   "text": "and a hard"
+  },
+  {
+   "start": 12.545714,
+   "end": 13.379047,
+   "text": "push could slide"
+  },
+  {
+   "start": 13.390964,
+   "end": 14.176672,
+   "text": "that pad off"
+  },
+  {
+   "start": 14.271922,
+   "end": 14.71238,
+   "text": "and wedge it"
+  },
+  {
+   "start": 14.724297,
+   "end": 15.236172,
+   "text": "into the trim"
+  },
+  {
+   "start": 15.248089,
+   "end": 16.295713,
+   "text": "above, holding the"
+  },
+  {
+   "start": 16.307631,
+   "end": 16.926672,
+   "text": "pedal down."
+  },
+  {
+   "start": 17.226678,
+   "end": 17.786219,
+   "text": "The cause was"
+  },
+  {
+   "start": 17.798094,
+   "end": 18.65526,
+   "text": "soap, used to"
+  },
+  {
+   "start": 18.667136,
+   "end": 19.357635,
+   "text": "help slide the"
+  },
+  {
+   "start": 19.369553,
+   "end": 20.048136,
+   "text": "pad onto the"
+  },
+  {
+   "start": 20.060011,
+   "end": 20.560011,
+   "text": "pedal in a"
+  },
+  {
+   "start": 20.571928,
+   "end": 21.286178,
+   "text": "change that was"
+  },
+  {
+   "start": 21.298094,
+   "end": 22.131469,
+   "text": "never approved."
+  },
+  {
+   "start": 22.431476,
+   "end": 23.360059,
+   "text": "The leftover soap"
+  },
+  {
+   "start": 23.371934,
+   "end": 23.907642,
+   "text": "made the pad"
+  },
+  {
+   "start": 23.919559,
+   "end": 24.943392,
+   "text": "slippery, so it"
+  },
+  {
+   "start": 24.955267,
+   "end": 25.860017,
+   "text": "barely held on."
+  },
+  {
+   "start": 26.160024,
+   "end": 26.790981,
+   "text": "The good news"
+  },
+  {
+   "start": 26.802899,
+   "end": 27.386232,
+   "text": "is that pressing"
+  },
+  {
+   "start": 27.398107,
+   "end": 28.040982,
+   "text": "the brake cuts"
+  },
+  {
+   "start": 28.052899,
+   "end": 28.933815,
+   "text": "the motors' power"
+  },
+  {
+   "start": 28.957649,
+   "end": 29.552899,
+   "text": "even with both"
+  },
+  {
+   "start": 29.564774,
+   "end": 30.683815,
+   "text": "pedals down, so"
+  },
+  {
+   "start": 30.695732,
+   "end": 31.064773,
+   "text": "the truck"
+  },
+  {
+   "start": 31.07669,
+   "end": 31.802898,
+   "text": "still stops."
+  },
+  {
+   "start": 32.102905,
+   "end": 32.900488,
+   "text": "No crashes were"
+  },
+  {
+   "start": 32.912446,
+   "end": 33.817196,
+   "text": "reported, and the"
+  },
+  {
+   "start": 33.829113,
+   "end": 34.40053,
+   "text": "fix is a"
+  },
+  {
+   "start": 34.412446,
+   "end": 35.233862,
+   "text": "rivet that pins"
+  },
+  {
+   "start": 35.24578,
+   "end": 35.757696,
+   "text": "the pad on"
+  },
+  {
+   "start": 35.769571,
+   "end": 36.245779,
+   "text": "for good."
+  },
+  {
+   "start": 36.545785,
+   "end": 36.950576,
+   "text": "So if a"
+  },
+  {
+   "start": 36.962451,
+   "end": 37.819618,
+   "text": "pedal ever sticks,"
+  },
+  {
+   "start": 38.033868,
+   "end": 38.438659,
+   "text": "stand on"
+  },
+  {
+   "start": 38.450535,
+   "end": 38.890993,
+   "text": "the brake."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 9.450006,
+   "narration_en": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, because the accelerator could get stuck pressed down.",
+   "source_audio_sha256": "4cbe17b249c3e0494a6ccfa7ba1c204634c91cce6704798dbf92d13cf90be28e"
+  },
+  {
+   "start": 9.450006,
+   "end": 17.166678,
+   "narration_en": "Its pedal has a long metal pad on top, and a hard push could slide that pad off and wedge it into the trim above, holding the pedal down.",
+   "source_audio_sha256": "82a4bb6e2517c5abb22cddeadb34c910643965b985b507647ac7caa820a5867c"
+  },
+  {
+   "start": 17.166678,
+   "end": 22.371476,
+   "narration_en": "The cause was soap, used to help slide the pad onto the pedal in a change that was never approved.",
+   "source_audio_sha256": "c2f1703e6a047b9cd4fa868fbf905f7469ff7ef864794d940684c8ea99be866c"
+  },
+  {
+   "start": 22.371476,
+   "end": 26.100024,
+   "narration_en": "The leftover soap made the pad slippery, so it barely held on.",
+   "source_audio_sha256": "0e13806fd94abfe36dfde9137680c1e6fcfb169391e8f847810e2e5febba5d16"
+  },
+  {
+   "start": 26.100024,
+   "end": 32.042905,
+   "narration_en": "The good news is that pressing the brake cuts the motors' power even with both pedals down, so the truck still stops.",
+   "source_audio_sha256": "89813ce33c4f5eb77b31c7ff9d369d5d3b5def23eb6c311e8c66d38c9eff7312"
+  },
+  {
+   "start": 32.042905,
+   "end": 36.485785,
+   "narration_en": "No crashes were reported, and the fix is a rivet that pins the pad on for good.",
+   "source_audio_sha256": "a3f2757c70d08a93e3f930df1e5fe26ac38d6b61dee4338758542d62a46be40e"
+  },
+  {
+   "start": 36.485785,
+   "end": 39.131,
+   "narration_en": "So if a pedal ever sticks, stand on the brake.",
+   "source_audio_sha256": "2e3c636bb0305495d66b4c54d096a0ae6bbac4fc936976d7d34e288fe50bfd67"
+  }
+ ],
+ "silence_gaps": [
+  0.359896,
+  0.311521,
+  0.417083,
+  0.312917,
+  0.322354,
+  0.392021,
+  0.335125,
+  0.419687,
+  0.384813,
+  0.404917,
+  0.314354,
+  0.403458
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.1,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.4,
+   -15.8,
+   -16.7,
+   -16.4,
+   -15.5,
+   -16.8,
+   -16.0
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "6a202fc6a51e319d82ec6196d351acd96f18a964dd95b1533b901a9ceddb2b07",
+ "lead_in_s": 0.4,
+ "tail_hold_s": 0.9
+}
