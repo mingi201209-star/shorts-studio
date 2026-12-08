@@ -13,6 +13,15 @@ What this one fixes from EP.54 (owner, 2026-12-08):
   brake, the power cut, the stop, the rivet).
 - **A thumbnail of its own**, rendered as a photo (below), not a frame of the film.
 
+## v2: a stronger hook (owner, 2026-12-08: "the hook is weak")
+
+EP.52's numbers (0:25 average view, 39.4% swiped away) say the first second has to sell the video. v2 changes only the opening:
+- **Frame 0 is the thumbnail's picture**: the footwell, the gas pedal jammed down with no foot on it, its pad under the trim, a pump
+  bottle of soap beside it, a red warning glow, and a warning chime. Whoever tapped the thumbnail sees it move at once.
+- **The first line says the whole surprise**: "This Cybertruck gas pedal could jam pressed down, and the cause was soap." (v1 opened
+  on "In 2024, Tesla recalled...", and the soap waited until 17 s.) Then the recall and its number, then how it happened.
+- 8 lines, 39.7 s, 194 wpm; 24 shots, 36 cuts/min.
+
 ## Thumbnail
 
 Rendered separately (`benchmarks/pedal/render_pedal_thumb.py`): the footwell, the accelerator's metal pad slid up and jammed under the
@@ -22,10 +31,10 @@ Files: `EP55-thumb-1080x1920.png` (the Short's cover), `EP55-thumb-1280x720.png`
 
 ## Subscribe tail (owner, 2026-12-08: "add a subscribe prompt")
 
-The delivered film ends with a 3.6 s end card (43.6 s in all, 1047 frames): the hero truck from the opening pushing in, a red
+The delivered film ends with a 3.6 s end card (about 43 s in all): the hero truck from the recall shot pushing in, a red
 SUBSCRIBE button with a bell pops up below the captions, is tapped (a click) and turns grey, SUBSCRIBED, while Andrew says "Subscribe
-for more car recalls, explained." (recorded on its own: examples/episodes/ep55-subscribe), captioned in the film's style. The 40.0 s
-film and its gates are unchanged; `benchmarks/pedal/subscribe_tail.py` joins the tail after it (report: subscribe-tail-report.json,
+for more car recalls, explained." (recorded on its own: examples/episodes/ep55-subscribe), captioned in the film's style. The film
+and its gates are unchanged; `benchmarks/pedal/subscribe_tail.py` joins the tail after it (report: subscribe-tail-report.json,
 mix -15.3 LUFS). The pinned comment also asks for the subscription.
 
 ## Title
