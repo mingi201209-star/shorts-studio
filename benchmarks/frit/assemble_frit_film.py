@@ -103,7 +103,7 @@ def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
         st = tl.frame_state(f, segs)
         t_ok = abs(p["t"] - st["t"]) <= 2e-5
         bad = (fr["segment"] != st["segment"] or not t_ok or p["set"] != st["set"] or p["overlay"] != st["overlay"] or
-               p["card"] != st["card"] or any(p[k] != st[k] for k in ("lift", "frit", "dots", "age", "heat", "sag", "warped", "sun", "visors")))
+               p["card"] != st["card"] or any(p[k] != st[k] for k in ("lift", "frit", "dots", "age", "heat", "sag", "warped", "sun", "visors", "off")))
         if bad:
             problems.append(f"frame {f}: drawn as {fr['segment']} at t={p['t']}, the timeline gives {st['segment']} at t={st['t']}")
         if len(problems) > 5:
@@ -136,7 +136,7 @@ def visible_action(frames: list[dict]) -> dict:
     need("B3-baked", lambda ps: all(p["set"] == "oven" and p["heat"] > 0.5 and p["sag"] == 0 for p in ps), "the flat glass baking in the furnace")
     need("C1-corner", lambda ps: all(wind(p) for p in ps), "the glass on the body")
     need("C2-lift", lambda ps: ps[0]["lift"] < 0.05 and ps[-1]["lift"] > 0.95, "the glass lifting off its bead")
-    need("C4-around", lambda ps: all(p["lift"] == 1 for p in ps), "the bead, the glass off")
+    need("C4-around", lambda ps: all(p["lift"] == 1 and p["off"] for p in ps), "the whole bead, the glass set aside")
     for lab in ("D1-sun", "D2-uv"):
         need(lab, lambda ps: all(p["lift"] == 1 and p["frit"] == 0 and p["overlay"] == "uv" for p in ps), "the rays on the bare bead")
     need("D3-age", lambda ps: ps[0]["age"] < 0.1 and ps[-1]["age"] > 0.9 and all(p["overlay"] == "uv" for p in ps), "the bead ageing in the rays")

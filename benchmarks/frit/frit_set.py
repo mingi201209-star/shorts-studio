@@ -375,8 +375,8 @@ def lens(M) -> dict:
     pane = sheet("Lens pane", M["glass"], root, 0.0, nu=80, nv=40, curved=False, thick=0.0052)
 
     def ripple(u, v):
-        k = math.exp(-((v - BAND - 0.018) / 0.02) ** 2)
-        return 0.004 * math.sin(u * 2 * math.pi / 0.045) * k + 0.002 * k
+        k = math.exp(-((v - BAND - 0.025) / 0.035) ** 2)
+        return 0.009 * math.sin(u * 2 * math.pi / 0.06) * k + 0.003 * k
 
     warped = sheet("Lens pane warped", M["glass"], root, 0.0, nu=280, nv=120, curved=False, thick=0.0052, ripple=ripple)
     frit = sheet("Lens frit", M["frit"], root, -0.0023, nu=40, nv=20, curved=False)

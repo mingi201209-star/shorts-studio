@@ -190,6 +190,7 @@ def place(ctx, st) -> dict:
         Wd = S["wind"]
         k = st["lift"]
         Wd["lift"].matrix_basis = Matrix.Translation((0.0, 0.03 * k, 0.24 * k)) @ Matrix.Rotation(-0.1 * k, 4, "X")
+        c.show(_mesh(Wd["lift"].children_recursive), not st["off"])     # "off": the glass set aside, the whole bead in view
         inside = cm["mode"] == "w"
         for v in Wd["visors"]:
             v.matrix_basis = Matrix(v["down"] if st["visors"] else v["up"])
@@ -221,11 +222,13 @@ def place(ctx, st) -> dict:
                "band": [px(ctx, lift_m @ FS.on_glass(u, FS.BEAD_IN, 0.0)) for u in us],
                "patch": px(ctx, FS.on_glass(0.0, FS.H - FS.BAND_TOP - 0.075, 0.0))}
     info = {"set": s, "t": st["t"], "lift": st["lift"], "frit": st["frit"], "dots": st["dots"], "age": st["age"], "heat": st["heat"],
-            "sag": st["sag"], "warped": st["warped"], "sun": st["sun"], "visors": st["visors"], "overlay": st["overlay"], "card": st["card"], "fstop": cam["fstop"],
+            "sag": st["sag"], "warped": st["warped"], "sun": st["sun"], "visors": st["visors"], "off": st["off"], "overlay": st["overlay"], "card": st["card"], "fstop": cam["fstop"],
             "cam_mode": cm["mode"], "subject_box": union_box(ctx, subject), "points": pts}
     if st["part"]:
         info["part"] = st["part"]["name"]
         info["part_box"] = part_box(ctx, st["part"])
+        if s == "wind":                                                  # on the car the subject is the part the shot is about, not the
+            info["subject_box"] = info["part_box"]                       # whole glass (which always overfills a close shot)
     return info
 
 
