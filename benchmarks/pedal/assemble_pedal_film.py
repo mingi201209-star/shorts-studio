@@ -1,0 +1,234 @@
+"""EP.55: composes the accelerator pad film (every frame from render_pedal_film.py on pedal_timeline), draws the glowing push, slide,
+jam, brake and power lines, the red ring over the soap and the number card over it, builds the sound mix (the frozen narration in
+Andrew's voice after frame 0's 0.4 s of the lot's wind, + pedal_sfx, with the channel's reveal sting), burns in the captions bigger and
+a little below the middle of the frame, and runs every gate that can be decided from the clip.
+
+Gates: physics, pace, part close-ups (the owner's rule of 2026-12-05), opening hook, line alignment (the owner's rule of 2026-12-07:
+each shot shows what its line says), telemetry, visible action, reveal sting, text (only the captions and the card), smoothness, black
+opening, captions, audio. Never uploads."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from PIL import Image
+
+from benchmarks import hook_gate
+from benchmarks.crumple_zone import crumple_gates as gates
+from benchmarks.crumple_zone.assemble_crumple_preview import gray_diffs
+from benchmarks.pedal import pedal_model as pm
+from benchmarks.pedal import pedal_overlay as ov
+from benchmarks.pedal import pedal_sfx as sfx
+from benchmarks.pedal import pedal_timeline as tl
+from benchmarks.identity import captions
+from benchmarks.road_safety.episode2_film import run
+from benchmarks.space_shield.assemble_shield_film import audio_mix, probe_video
+from benchmarks.speed_bump.assemble_speed_bump import verify_captions_over_picture
+from shorts_studio.final_video_qa import verify_no_black_opening
+
+ROOT = Path(__file__).resolve().parents[2]
+AUDIO_DIR = tl.AUDIO_DIR
+W, H = 1080, 1920
+CAPTION_SIZE = 92
+CAPTION_MARGIN_V = 740                    # the captions' bottom at 1180 px: a little below the middle (the reference look)
+CAPTION_BAND = (880, 1200)
+RECORDS = {"pedal-film-frames-*.json": "film"}
+
+
+def caption_style(ass_text: str) -> str:
+    """The channel's caption look (heavy font, numbers in yellow), set bigger and moved up to just below the middle of the frame."""
+    size, style = captions.SIZE, captions.STYLE
+    captions.SIZE = CAPTION_SIZE
+    captions.STYLE = (f"Style: Caption,{captions.FONT_NAME},{CAPTION_SIZE},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,"
+                      f"{captions.SPACING},0,1,8,3,2,70,70,{CAPTION_MARGIN_V},1")
+    try:
+        return captions.restyle(ass_text)
+    finally:
+        captions.SIZE, captions.STYLE = size, style
+
+
+def text_on_screen() -> dict:
+    """No text in the 3D scene; the only words drawn are the captions and the timeline's number card."""
+    problems = []
+    srcs = [Path(__file__).resolve().parent / "render_pedal_film.py", Path(__file__).resolve().parent / "pedal_set.py",
+            ROOT / "benchmarks/reentry_shield/film_dress.py", ROOT / "benchmarks/rollover/render_rollover_3d.py"]
+    for src in srcs:
+        txt = src.read_text()
+        problems += [f"{src.name} creates scene text ({b})" for b in ('"FONT"', "'FONT'", "body_text", "text_add") if b in txt]
+    if Path(__file__).read_text().count(".text(") > 1:
+        problems.append("assembly draws text of its own")
+    cards = [k["text"] for k in tl.cards()]
+    if cards != ["3,878"]:
+        problems.append(f"unexpected cards {cards}")
+    return {"status": "FAIL" if problems else "PASS", "problems": problems, "cards": cards}
+
+
+def compose(panels: Path, out: Path, n: int) -> tuple[list[dict], dict]:
+    out.mkdir(parents=True, exist_ok=True)
+    frames, shas = {}, {}
+    cards = tl.cards()
+    for pattern, kind in RECORDS.items():
+        for js in sorted(panels.rglob(pattern)):
+            rec = json.loads(js.read_text())
+            if shas.setdefault(kind, rec["renderer_source_sha256"]) != rec["renderer_source_sha256"]:
+                raise SystemExit(f"mixed {kind} renderer versions across shards")
+            for fr in rec["frames"]:
+                f = fr["frame"]
+                path = js.parent / f"frame_{f:05d}.png"
+                if hashlib.sha256(path.read_bytes()).hexdigest() != fr["parts"][0]["sha256"]:
+                    raise SystemExit(f"hash mismatch {path}")
+                im = Image.open(path).convert("RGB")
+                im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
+                p = dict(fr["parts"][0])
+                p["points"] = {k: (None if v is None else [v[0], v[1]]) for k, v in p["points"].items()}
+                im = ov.draw(im, p)
+                ft = f / tl.FPS
+                k = next((c for c in cards if c["t0"] <= ft < c["t1"]), None)
+                if k is not None:
+                    im = ov.card(im, k["text"], ft - k["t0"])
+                im.save(out / f"frame_{f + 1:04d}.png")
+                frames[f] = fr
+    if sorted(frames) != list(range(n)):
+        missing = sorted(set(range(n)) - set(frames))
+        raise SystemExit(f"rendered {len(frames)} frames, expected exactly frames 0..{n - 1} (missing {missing[:10]})")
+    return [frames[i] for i in range(n)], shas
+
+
+def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
+    """Every frame was drawn at the model time, set, shot, overlay and card its timeline gives it."""
+    problems = []
+    for fr in frames:
+        f, p = fr["frame"], fr["parts"][0]
+        st = tl.frame_state(f, segs)
+        want = st["foot"]["t"] if st["set"] == "foot" else st["t"]
+        t_ok = abs(p["t"] - round(max(0.0, want), 5)) <= 2e-5
+        bad = (fr["segment"] != st["segment"] or not t_ok or p["set"] != st["set"] or p["overlay"] != st["overlay"] or
+               p["card"] != st["card"] or (st["set"] == "foot" and p["case"] != st["foot"]["case"]))
+        if bad:
+            problems.append(f"frame {f}: drawn as {fr['segment']} at t={p['t']}, the timeline gives {st['segment']} at t={st['t']}")
+        if len(problems) > 5:
+            break
+    return {"status": "FAIL" if problems else "PASS", "problems": problems}
+
+
+def physics() -> dict:
+    """The model's claims: a dry pad holds, a soapy one slides up and wedges, holding the pedal down; a riveted one cannot move; with
+    the brake down a stuck accelerator does not lengthen the stop (pedal_model.gate)."""
+    return pm.gate()
+
+
+def part_closeup(frames: list[dict], segs: list[dict]) -> dict:
+    shots = [{"label": s["label"], "part": s["part"],
+              "boxes": [fr["parts"][0]["part_box"] for fr in frames if fr["segment"] == s["label"]]} for s in segs if s["part"]]
+    return hook_gate.part_closeup(shots)
+
+
+def visible_action(frames: list[dict]) -> dict:
+    """Owner rule 2026-12-07: what is said is what is on screen. Each shot's frames must show the thing its words name."""
+    by = {}
+    for fr in frames:
+        by.setdefault(fr["segment"], []).append(fr["parts"][0])
+    problems = []
+
+    def need(label, ok, what):
+        if not by.get(label) or not ok(by[label]):
+            problems.append(f"{label} does not show {what}")
+
+    need("A1-truck", lambda ps: all(p["set"] == "truck" and not p["lot"] for p in ps), "the truck, whole")
+    need("A2-lot", lambda ps: all(p["lot"] for p in ps), "the rows of trucks")
+    need("A3-lot-high", lambda ps: all(p["lot"] for p in ps) and any(p["card"] == "3,878" for p in ps), "the rows with the 3,878 card")
+    need("A4-stuck", lambda ps: all(p["wedged"] and p["travel"] > 0.9 for p in ps) and ps[-1]["lifted"], "the foot off, the pedal held down")
+    need("B1-pad", lambda ps: all(p["case"] == "dry" and p["slide_m"] == 0 for p in ps), "the pad on the pedal, in place")
+    need("B2-push", lambda ps: any(p["pressed"] and p["force_n"] > 300 for p in ps), "a hard push")
+    need("B3-slide", lambda ps: ps[-1]["slide_m"] - ps[0]["slide_m"] > 0.015, "the pad sliding up")
+    need("B4-wedge", lambda ps: not ps[0]["wedged"] and ps[-1]["wedged"], "the pad wedging under the trim")
+    need("B5-held", lambda ps: ps[-1]["lifted"] and ps[-1]["wedged"] and ps[-1]["travel"] > 0.9, "the foot off, the pedal held down")
+    need("C1-soap", lambda ps: all(p["set"] == "bench" and p["foam"] for p in ps), "the soap at the factory bench")
+    need("C2-slide-on", lambda ps: ps[0]["slide_on"] < 0.2 and ps[-1]["slide_on"] > 0.95 and all(p["foam"] for p in ps), "the pad slid on over the soap")
+    need("C3-unapproved", lambda ps: all(p["overlay"] == "reject" for p in ps), "the soap crossed out")
+    need("D1-film", lambda ps: all(p["soap"] for p in ps), "the soap film on the pad")
+    need("D2-barely", lambda ps: all(p["soap"] for p in ps) and max(p["slide_m"] for p in ps) > 0.004, "the pad shifting")
+    need("E1-brake", lambda ps: ps[0]["brake"] < 0.2 and ps[-1]["brake"] > 0.95 and ps[-1]["foot_pose"] == "brake", "the brake pressed")
+    need("E2-power", lambda ps: ps[0]["power"] > 0.9 and ps[-1]["power"] < 0.05, "the motors' power cut")
+    need("E3-both", lambda ps: all(p["brake"] > 0.95 and p["travel"] > 0.9 for p in ps), "both pedals down")
+    need("E4-stops", lambda ps: ps[0]["v"] > 5 and ps[-1]["v"] < 0.1, "the truck stopping")
+    need("F1-calm", lambda ps: all(p["v"] > 5 for p in ps), "the truck driving")
+    need("F2-rivet", lambda ps: ps[0]["rivet"] < 0.1 and ps[-1]["rivet"] > 0.95, "the rivet going in")
+    need("F3-holds", lambda ps: any(p["pressed"] for p in ps) and all(p["case"] == "riveted" and p["slide_m"] == 0 for p in ps), "a hard push, the pad staying put")
+    need("G1-stuck", lambda ps: all(p["wedged"] and p["travel"] > 0.9 for p in ps), "the pedal stuck down")
+    need("G2-brake", lambda ps: ps[-1]["brake"] > 0.95, "the brake pressed")
+    return {"status": "FAIL" if problems else "PASS", "problems": problems}
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--panels", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--frames-dir", type=Path, default=None)
+    a = p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    frames_dir = a.frames_dir or (a.out / "frames")
+    segs = tl.segments()
+    n = tl.frame_count()
+    frames, shas = compose(a.panels, frames_dir, n)
+    audio = json.loads((AUDIO_DIR / "audio-validation.json").read_text())
+    narration_sha = hashlib.sha256((AUDIO_DIR / "narration.wav").read_bytes()).hexdigest()
+    if narration_sha != audio["narration_sha256"]:
+        raise SystemExit("narration.wav differs from the frozen audio")
+    seconds = n / tl.FPS
+    levels = sfx.build(AUDIO_DIR / "narration.wav", a.out, seconds)
+    ass = a.out / "film.ass"
+    ass_text = caption_style((AUDIO_DIR / "film.ass").read_text(encoding="utf8"))
+    ass.write_text(ass_text, encoding="utf8")
+    size = captions.SIZE
+    captions.SIZE = CAPTION_SIZE
+    widest = captions.widest_line_px(ass_text)
+    captions.SIZE = size
+    video = a.out / "pedal-film-1080x1920.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-framerate", str(tl.FPS), "-i", str(frames_dir / "frame_%04d.png"), "-i", str(a.out / "mix.wav"),
+         "-vf", f"setpts=N/({tl.FPS}*TB),{captions.ass_filter(ass)}", "-af", "apad", "-map", "0:v:0", "-map", "1:a:0", "-t", f"{seconds}", "-r", str(tl.FPS),
+         "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", video])
+    info = probe_video(video)
+    vs = next(s for s in info["streams"] if s["codec_type"] == "video")
+    problems = []
+    if (vs["width"], vs["height"], int(vs["nb_read_frames"])) != (W, H, n):
+        problems.append(f"video is {vs['width']}x{vs['height']} with {vs['nb_read_frames']} frames, expected {n}")
+    cues = [c for c in audio["cues"] if c["end"] <= seconds - 0.1]
+    cap = verify_captions_over_picture(video, frames_dir, [((c["start"] + c["end"]) / 2, CAPTION_BAND) for c in cues], a.out, fps=tl.FPS)
+    if widest > captions.MAX_LINE_PX:
+        cap = {"status": "FAIL", "reason": f"a caption line is {widest:.0f} px wide (max {captions.MAX_LINE_PX})", **cap}
+    cap["widest_line_px"] = round(widest)
+    events = json.loads((a.out / "sfx-events.json").read_text())
+    sting = [e for e in events if e["sound"] == "signature reveal sting"]
+    report = {
+        "physics": physics(),
+        "part_closeup": part_closeup(frames, segs),
+        "pace": tl.pace(segs),
+        "opening_hook": hook_gate.opening_hook(frames, segs, tl.line_starts()[1], tl.FPS),
+        "scene_alignment": tl.scene_alignment(segs),
+        "telemetry_matches_timeline": telemetry_matches_timeline(frames, segs),
+        "visible_action": visible_action(frames),
+        "reveal_sting": {"status": "PASS" if len(sting) == 1 and sting[0]["segment"] == tl.REVEAL else "FAIL", "events": sting},
+        "text_on_screen": text_on_screen(),
+        "smoothness": gates.smoothness(gray_diffs(video)),
+        "black_opening": verify_no_black_opening(video, (0, 1440), a.out),
+        "captions_visible": cap,
+        "audio_mix": audio_mix(levels),
+    }
+    report["preview_status"] = "PASS" if not problems and all(v["status"] in ("PASS", "AUTO_PASS_HUMAN_REVIEW_PENDING") for v in report.values() if isinstance(v, dict) and "status" in v) else "FAIL"
+    report.update(problems=problems, renderer_source_sha256=shas, frames=n, seconds=round(seconds, 3), narration_sha256=narration_sha,
+                  loop="none", format="real case: what happened, why, the fix; part close-ups; every shot shows its line; centred captions, a number card, glowing force lines",
+                  segments=[{k: s[k] for k in ("label", "t0", "t1")} for s in segs],
+                  note="preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED")
+    (a.out / "pedal-film-report.json").write_text(json.dumps(report, indent=1, default=str))
+    print("PEDAL_FILM_REPORT " + json.dumps({k: (v["status"] if isinstance(v, dict) and "status" in v else v) for k, v in report.items() if k != "segments"}, default=str), flush=True)
+    print("PEDAL_FILM_DETAIL " + json.dumps({k: v for k, v in report.items() if isinstance(v, dict) and v.get("status") not in ("PASS", None)}, default=str), flush=True)
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", "scale=540:960", "-c:v", "libx264", "-crf", "26", "-preset", "fast", "-c:a", "aac", "-b:a", "128k", a.out / "pedal-film-540x960-review.mp4"])
+    if report["preview_status"] != "PASS":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

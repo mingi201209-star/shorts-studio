@@ -52,15 +52,16 @@ def materials(M: dict) -> dict:
         "sole_w": R.micro(R.pbr("Sneaker sole", (0.78, 0.77, 0.74), 0.6), 900.0, 0.08, 0.2, 0.4),
         "lace": R.micro(R.pbr("Lace", (0.85, 0.85, 0.85), 0.6, Sheen_Weight=0.5), 2500.0, 0.1),
         "soap": R.pbr("Soap", (0.9, 0.55, 0.15), 0.04, Transmission_Weight=1.0, IOR=1.36),
-        "foam": R.pbr("Foam bubble", (1.0, 1.0, 1.0), 0.0, Transmission_Weight=1.0, IOR=1.33, Thin_Film_Thickness=420.0,
+        "foam": R.pbr("Foam bubble", (0.95, 0.95, 0.93), 0.08, Transmission_Weight=0.55, IOR=1.33, Thin_Film_Thickness=420.0,
                       Thin_Film_IOR=1.33),
-        "soap_film": R.pbr("Soap film", (0.95, 0.9, 0.8), 0.02, Transmission_Weight=1.0, IOR=1.34, Thin_Film_Thickness=600.0,
+        "soap_film": R.pbr("Soap film", (0.95, 0.72, 0.3), 0.03, Transmission_Weight=0.7, IOR=1.4, Thin_Film_Thickness=600.0,
                            Thin_Film_IOR=1.34),
         "bottle": R.pbr("Bottle", (0.95, 0.93, 0.88), 0.18, Transmission_Weight=0.85, IOR=1.46),
         "pump": R.micro(R.pbr("Pump", (0.85, 0.85, 0.84), 0.4), 2000.0, 0.02),
         "rivet": R.micro(R.pbr("Rivet", (0.86, 0.87, 0.89), 0.3, 1.0), 4000.0, 0.01, 0.3, 0.3),
         "bench": R.micro(R.pbr("Bench steel", (0.09, 0.095, 0.1), 0.42, 0.85), 700.0, 0.04, 0.35, 1.2),
         "backdrop": R.pbr("Backdrop", (0.025, 0.026, 0.03), 0.75),
+        "strip": emit("Strip light", (1.0, 0.95, 0.85), 8.0),
         "lightbar": emit("Light bar", (1.0, 0.97, 0.92), 6.0),
         "tail": emit("Tail light", (1.0, 0.04, 0.02), 3.0),
         "casting": R.micro(R.pbr("Drive unit casting", (0.55, 0.56, 0.57), 0.45, 1.0), 900.0, 0.05, 0.3, 1.0),
@@ -336,6 +337,12 @@ def footwell(M):
         y0, y1 = (0.019, 0.05) if side > 0 else (-0.05, -0.019)
         trim.append(rbox(f"Trim lip hook {side}", (-0.03, y0, -g.LIP_S - 0.004), (0.011, y1, -g.LIP_S + 0.008), M["plastic"], tf, 0.002))
     p += trim
+    # the cabin around the footwell (the door, the roof, the seat's front): no sky through the gaps
+    p.append(rbox("Cabin door", (-1.2, 0.72, 0.0), (0.9, 0.8, 1.5), M["dash"], root, 0.02))
+    p.append(rbox("Cabin roof", (-1.2, -0.9, 1.2), (0.9, 0.8, 1.26), M["dash"], root, 0.02))
+    p.append(rbox("Cabin front", (0.75, -0.9, 0.0), (0.82, 0.8, 1.2), M["dash"], root, 0.02))
+    p.append(rbox("Cabin console top", (-1.2, -0.9, 0.62), (0.62, -0.42, 0.7), M["dash"], root, 0.02))
+    p.append(rbox("Seat front", (-1.2, -0.4, 0.0), (-0.78, 0.7, 0.55), M["dash"], root, 0.04))
     p.append(rbox("Knee bolster", (0.1, -0.42, 0.52), (0.62, 0.6, 0.66), M["dash"], root, 0.04))
     p.append(rbox("Dash upper", (0.35, -0.42, 0.66), (0.75, 0.6, 0.95), M["dash"], root, 0.04))
     acc = accelerator(M, root)
@@ -351,8 +358,15 @@ def bench(M):
     p = [rbox("Bench top", (-0.8, -0.45, -0.05), (0.8, 0.45, 0.0), M["bench"], root, 0.006)]
     p.append(rbox("Backdrop", (0.9, -3.0, -1.0), (0.95, 3.0, 2.5), M["backdrop"], root, 0.0))
     p.append(rbox("Floor", (-3.0, -3.0, -1.0), (0.95, 3.0, -0.95), M["backdrop"], root, 0.0))
+    p.append(rbox("Back wall", (-3.0, 1.0, -1.0), (0.95, 1.05, 2.5), M["backdrop"], root, 0.0))
+    p.append(rbox("Side wall", (-3.0, -3.0, -1.0), (-2.95, 1.0, 2.5), M["backdrop"], root, 0.0))
+    p.append(rbox("Ceiling", (-3.0, -3.0, 2.5), (0.95, 1.05, 2.55), M["backdrop"], root, 0.0))
+    for k in range(5):                                                   # the factory's strip lights, far and soft behind the bench
+        x = -2.4 + k * 0.75
+        p.append(rbox(f"Strip light {k}", (x, 0.9, 1.5), (x + 0.5, 0.98, 1.54), M["strip"], root, 0.0))
+        p.append(rbox(f"Strip light wall {k}", (0.85, -2.2 + k * 0.8, 1.6), (0.9, -1.8 + k * 0.8, 1.64), M["strip"], root, 0.0))
     # a pedal arm lying along x (its pad side up); the pad slides on from the +x end
-    af = empty("Bench arm", root, Matrix.Translation((-0.25, 0.0, 0.012)) @ Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Rotation(math.radians(180), 4, "Z"))
+    af = empty("Bench arm", root, Matrix.Translation((0.25, 0.0, 0.012)) @ Matrix.Rotation(math.radians(90), 4, "Y"))
     p.append(rbox("Bench pedal arm", (-0.006, -0.016, -g.ARM_LEN), (0.006, 0.016, 0.02), M["pedal_arm"], af, 0.003))
     pf = empty("Bench pad frame", af)
     s0, s1 = g.PAD_S
@@ -369,7 +383,7 @@ def bench(M):
             pad.append(rbox(f"Bench clip side {side} {s:.2f}", (-0.008, y0, -s - 0.012), (0.008, y1, -s + 0.012), M["pad"], pf, 0.001))
     p += pad
     # the soap: a pump bottle, a puddle, foam on the arm where the pad goes
-    bx, by = 0.28, 0.22
+    bx, by = 0.22, 0.2
     bottle = [cylinder("Soap bottle", 0.042, 0.19, (bx, by, 0.095), (0, 0, 1), M["bottle"], root, 64, 0.2)]
     bottle.append(cylinder("Soap inside", 0.039, 0.15, (bx, by, 0.078), (0, 0, 1), M["soap"], root, 64, 0.2))
     bottle.append(cylinder("Pump collar", 0.02, 0.025, (bx, by, 0.2), (0, 0, 1), M["pump"], root, 32, 0.3))
@@ -381,9 +395,10 @@ def bench(M):
     foam = []
     for k in range(140):
         r = rnd.uniform(0.0015, 0.006)
-        x = rnd.uniform(-0.12, 0.27)
-        foam.append(ball(f"Foam {k}", r, (x, rnd.gauss(0, 0.012), 0.012 + 0.012 + r * 0.5 + rnd.uniform(0, 0.004)), M["foam"], root))
-    foam.append(rbox("Soap puddle", (0.05, -0.05, 0.0), (0.32, 0.06, 0.0015), M["soap_film"], root, 0.0007))
+        x = rnd.uniform(0.25 - g.PAD_S[1] - 0.02, 0.25 - g.PAD_S[0] + 0.02)
+        foam.append(ball(f"Foam {k}", r, (x, rnd.gauss(0, 0.014), 0.018 + r * 0.6 + rnd.uniform(0, 0.003)), M["foam"], root))
+    foam.append(rbox("Soap smear", (0.25 - g.PAD_S[1] - 0.03, -0.022, 0.017), (0.25 - g.PAD_S[0] + 0.03, 0.022, 0.0195), M["soap_film"], root, 0.001))
+    foam.append(rbox("Soap puddle", (0.12, 0.12, 0.0), (0.33, 0.3, 0.0015), M["soap_film"], root, 0.0007))
     p += foam
     rf = empty("Rivet frame", root)
     rivet = [cylinder("Rivet head", 0.0055, 0.0025, (0, 0, 0.0), (0, 0, 1), M["rivet"], rf, 32, 0.4),
@@ -400,10 +415,11 @@ def bench(M):
 
 def lamps():
     L = {}
-    spec = {"foot_key": (g.world(g.FOOT_ORIGIN, (-0.6, 0.9, 1.0)), 0.9, (1.0, 0.95, 0.88), g.world(g.FOOT_ORIGIN, (0.3, 0.0, 0.2))),
-            "foot_fill": (g.world(g.FOOT_ORIGIN, (-0.7, -0.3, 0.7)), 0.6, (0.9, 0.95, 1.0), g.world(g.FOOT_ORIGIN, (0.3, 0.1, 0.15))),
+    spec = {"foot_key": (g.world(g.FOOT_ORIGIN, (-0.45, 0.55, 1.0)), 0.6, (1.0, 0.95, 0.88), g.world(g.FOOT_ORIGIN, (0.3, 0.0, 0.2))),
+            "foot_fill": (g.world(g.FOOT_ORIGIN, (-0.3, -0.36, 0.55)), 0.4, (0.9, 0.95, 1.0), g.world(g.FOOT_ORIGIN, (0.3, 0.1, 0.15))),
             "bench_key": (g.world(g.BENCH_ORIGIN, (-0.5, 0.6, 0.9)), 0.8, (1.0, 0.96, 0.9), g.world(g.BENCH_ORIGIN, (0.0, 0.0, 0.0))),
-            "bench_rim": (g.world(g.BENCH_ORIGIN, (0.6, -0.5, 0.5)), 0.5, (0.85, 0.92, 1.0), g.world(g.BENCH_ORIGIN, (0.0, 0.0, 0.0)))}
+            "bench_rim": (g.world(g.BENCH_ORIGIN, (0.6, -0.5, 0.5)), 0.5, (0.85, 0.92, 1.0), g.world(g.BENCH_ORIGIN, (0.0, 0.0, 0.0))),
+            "under": (g.world(g.TRUCK_ORIGIN, (-1.0, -1.2, 0.08)), 0.4, (1.0, 0.95, 0.9), g.world(g.TRUCK_ORIGIN, g.DRIVE_UNIT))}
     for name, (loc, size, col, aim) in spec.items():
         bpy.ops.object.light_add(type="AREA", location=loc)
         lo = bpy.context.object
