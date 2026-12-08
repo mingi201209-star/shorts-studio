@@ -1,0 +1,41 @@
+{
+  "text": "Subscribe for more car recalls, explained.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "Subscribe",
+      "start": 0.1,
+      "end": 0.635708
+    },
+    {
+      "text": "for",
+      "start": 0.647625,
+      "end": 0.75475
+    },
+    {
+      "text": "more",
+      "start": 0.766666,
+      "end": 0.945249
+    },
+    {
+      "text": "car",
+      "start": 0.957125,
+      "end": 1.207125
+    },
+    {
+      "text": "recalls",
+      "start": 1.219041,
+      "end": 1.671416
+    },
+    {
+      "text": "explained",
+      "start": 1.861916,
+      "end": 2.373832
+    }
+  ],
+  "duration": 2.736,
+  "audio_sha256": "3af8374807f75bd7a7f8e7fffd2d58eb403513c33646590819f7f8b5153e38e4",
+  "available_seconds": 3,
+  "fits": true
+}

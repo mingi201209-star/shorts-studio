@@ -20,6 +20,14 @@ trim, the pedal held down with no foot on it, a pump bottle of soap on the floor
 Files: `EP55-thumb-1080x1920.png` (the Short's cover), `EP55-thumb-1280x720.png`, and `EP55-thumb-text-1080x1920.png` (with the words
 "SOAP JAMMED THE GAS PEDAL").
 
+## Subscribe tail (owner, 2026-12-08: "add a subscribe prompt")
+
+The delivered film ends with a 3.6 s end card (43.6 s in all, 1047 frames): the hero truck from the opening pushing in, a red
+SUBSCRIBE button with a bell pops up below the captions, is tapped (a click) and turns grey, SUBSCRIBED, while Andrew says "Subscribe
+for more car recalls, explained." (recorded on its own: examples/episodes/ep55-subscribe), captioned in the film's style. The 40.0 s
+film and its gates are unchanged; `benchmarks/pedal/subscribe_tail.py` joins the tail after it (report: subscribe-tail-report.json,
+mix -15.3 LUFS). The pinned comment also asks for the subscription.
+
 ## Title
 
 **Soap Made This Cybertruck's Gas Pedal Stick 😳**
@@ -50,6 +58,7 @@ The 3D scenes come from a simple model of a pedal, its pad and the trim (not a r
 ## Pinned comment
 
 Would you know to stand on the brake if your pedal stuck? 🦶👇
+Subscribe for a new car recall, explained, every few days 🔔
 
 ## Claims check
 
