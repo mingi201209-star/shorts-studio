@@ -1,0 +1,111 @@
+{
+  "text": "And the patch of dots behind your mirror? That's the third visor, filling the gap between your two sun visors.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.1,
+      "end": 0.286166
+    },
+    {
+      "text": "the",
+      "start": 0.299458,
+      "end": 0.379249
+    },
+    {
+      "text": "patch",
+      "start": 0.392541,
+      "end": 0.685082
+    },
+    {
+      "text": "of",
+      "start": 0.698416,
+      "end": 0.778207
+    },
+    {
+      "text": "dots",
+      "start": 0.7915,
+      "end": 1.057458
+    },
+    {
+      "text": "behind",
+      "start": 1.07075,
+      "end": 1.469666
+    },
+    {
+      "text": "your",
+      "start": 1.482958,
+      "end": 1.562749
+    },
+    {
+      "text": "mirror",
+      "start": 1.576083,
+      "end": 1.961708
+    },
+    {
+      "text": "That's",
+      "start": 2.350541,
+      "end": 2.643082
+    },
+    {
+      "text": "the",
+      "start": 2.656375,
+      "end": 2.76275
+    },
+    {
+      "text": "third",
+      "start": 2.776083,
+      "end": 3.108541
+    },
+    {
+      "text": "visor",
+      "start": 3.121791,
+      "end": 3.613832
+    },
+    {
+      "text": "filling",
+      "start": 3.853208,
+      "end": 4.105874
+    },
+    {
+      "text": "the",
+      "start": 4.119166,
+      "end": 4.212249
+    },
+    {
+      "text": "gap",
+      "start": 4.225541,
+      "end": 4.518082
+    },
+    {
+      "text": "between",
+      "start": 4.531375,
+      "end": 4.863833
+    },
+    {
+      "text": "your",
+      "start": 4.877125,
+      "end": 4.9835
+    },
+    {
+      "text": "two",
+      "start": 4.996791,
+      "end": 5.289332
+    },
+    {
+      "text": "sun",
+      "start": 5.302666,
+      "end": 5.581916
+    },
+    {
+      "text": "visors",
+      "start": 5.595208,
+      "end": 6.193624
+    }
+  ],
+  "duration": 6.6,
+  "audio_sha256": "873540a0d39e8dfd72f56d1bde755e4edba962df4f7b6a806ca34138b885e434",
+  "available_seconds": 7,
+  "fits": true
+}

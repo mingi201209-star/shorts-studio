@@ -1,0 +1,413 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 51.195,
+ "cues": [
+  {
+   "start": 0.46,
+   "end": 1.124916,
+   "text": "See the black"
+  },
+  {
+   "start": 1.138208,
+   "end": 1.616916,
+   "text": "dots on the"
+  },
+  {
+   "start": 1.630208,
+   "end": 1.882875,
+   "text": "edge of"
+  },
+  {
+   "start": 1.896166,
+   "end": 2.507874,
+   "text": "your windshield?"
+  },
+  {
+   "start": 2.667874,
+   "end": 3.452457,
+   "text": "They're doing three"
+  },
+  {
+   "start": 3.465749,
+   "end": 4.396582,
+   "text": "jobs at once."
+  },
+  {
+   "start": 4.696542,
+   "end": 5.680583,
+   "text": "That black border"
+  },
+  {
+   "start": 5.693875,
+   "end": 6.146,
+   "text": "is called"
+  },
+  {
+   "start": 6.159292,
+   "end": 6.651333,
+   "text": "the frit."
+  },
+  {
+   "start": 6.811333,
+   "end": 7.808665,
+   "text": "It's ceramic paint,"
+  },
+  {
+   "start": 7.968665,
+   "end": 8.660206,
+   "text": "baked right into"
+  },
+  {
+   "start": 8.673456,
+   "end": 9.338331,
+   "text": "the glass."
+  },
+  {
+   "start": 9.638291,
+   "end": 10.688832,
+   "text": "Your windshield isn't"
+  },
+  {
+   "start": 10.702124,
+   "end": 11.273916,
+   "text": "bolted in."
+  },
+  {
+   "start": 11.433916,
+   "end": 12.444957,
+   "text": "It's glued, with"
+  },
+  {
+   "start": 12.458249,
+   "end": 13.056665,
+   "text": "a thick bead"
+  },
+  {
+   "start": 13.069957,
+   "end": 13.974207,
+   "text": "of urethane all"
+  },
+  {
+   "start": 13.987541,
+   "end": 14.745499,
+   "text": "the way around."
+  },
+  {
+   "start": 15.045458,
+   "end": 15.923124,
+   "text": "But sunlight eats"
+  },
+  {
+   "start": 15.936416,
+   "end": 16.481624,
+   "text": "that glue."
+  },
+  {
+   "start": 16.641624,
+   "end": 17.652248,
+   "text": "Its UV rays"
+  },
+  {
+   "start": 17.66554,
+   "end": 18.410248,
+   "text": "slowly break"
+  },
+  {
+   "start": 18.42354,
+   "end": 18.902249,
+   "text": "it down."
+  },
+  {
+   "start": 19.202209,
+   "end": 19.893709,
+   "text": "So the black"
+  },
+  {
+   "start": 19.907,
+   "end": 20.625084,
+   "text": "band blocks the"
+  },
+  {
+   "start": 20.638375,
+   "end": 21.45,
+   "text": "sun, hides the"
+  },
+  {
+   "start": 21.46325,
+   "end": 22.314749,
+   "text": "glue line, and"
+  },
+  {
+   "start": 22.328041,
+   "end": 22.926416,
+   "text": "gives the glue"
+  },
+  {
+   "start": 22.939749,
+   "end": 23.697708,
+   "text": "a rough surface"
+  },
+  {
+   "start": 23.711041,
+   "end": 24.189749,
+   "text": "to grip."
+  },
+  {
+   "start": 24.489709,
+   "end": 25.167917,
+   "text": "Then why fade"
+  },
+  {
+   "start": 25.181209,
+   "end": 25.806208,
+   "text": "into dots?"
+  },
+  {
+   "start": 25.966208,
+   "end": 26.524707,
+   "text": "Because when the"
+  },
+  {
+   "start": 26.538,
+   "end": 27.282666,
+   "text": "glass is bent"
+  },
+  {
+   "start": 27.296,
+   "end": 27.787999,
+   "text": "in an oven,"
+  },
+  {
+   "start": 27.947999,
+   "end": 28.692665,
+   "text": "the black paint"
+  },
+  {
+   "start": 28.705999,
+   "end": 29.663457,
+   "text": "heats up faster"
+  },
+  {
+   "start": 29.676707,
+   "end": 29.876207,
+   "text": "than the"
+  },
+  {
+   "start": 29.889499,
+   "end": 30.727249,
+   "text": "clear glass."
+  },
+  {
+   "start": 31.027209,
+   "end": 31.599,
+   "text": "A hard edge"
+  },
+  {
+   "start": 31.612334,
+   "end": 32.636666,
+   "text": "between hot and"
+  },
+  {
+   "start": 32.649959,
+   "end": 33.580833,
+   "text": "cooler glass would"
+  },
+  {
+   "start": 33.594125,
+   "end": 34.259041,
+   "text": "warp it into"
+  },
+  {
+   "start": 34.272292,
+   "end": 35.070167,
+   "text": "a wavy line,"
+  },
+  {
+   "start": 35.230167,
+   "end": 35.934959,
+   "text": "like a lens."
+  },
+  {
+   "start": 36.234919,
+   "end": 37.15246,
+   "text": "The shrinking dots"
+  },
+  {
+   "start": 37.165752,
+   "end": 37.84396,
+   "text": "spread that heat"
+  },
+  {
+   "start": 37.857252,
+   "end": 38.402876,
+   "text": "out, so the"
+  },
+  {
+   "start": 38.41621,
+   "end": 39.533209,
+   "text": "glass stays clear"
+  },
+  {
+   "start": 39.546502,
+   "end": 40.105001,
+   "text": "and straight."
+  },
+  {
+   "start": 40.40496,
+   "end": 40.990042,
+   "text": "And the patch"
+  },
+  {
+   "start": 41.003376,
+   "end": 41.774626,
+   "text": "of dots behind"
+  },
+  {
+   "start": 41.787918,
+   "end": 42.266668,
+   "text": "your mirror?"
+  },
+  {
+   "start": 42.426668,
+   "end": 43.184668,
+   "text": "That's the third"
+  },
+  {
+   "start": 43.197918,
+   "end": 44.209,
+   "text": "visor, filling the"
+  },
+  {
+   "start": 44.222292,
+   "end": 44.980251,
+   "text": "gap between your"
+  },
+  {
+   "start": 44.993542,
+   "end": 46.190375,
+   "text": "two sun visors."
+  },
+  {
+   "start": 46.490335,
+   "end": 47.22171,
+   "text": "So those dots"
+  },
+  {
+   "start": 47.235001,
+   "end": 47.860042,
+   "text": "hold the glue,"
+  },
+  {
+   "start": 48.020042,
+   "end": 48.791291,
+   "text": "block the sun,"
+  },
+  {
+   "start": 48.951291,
+   "end": 49.403416,
+   "text": "and keep your"
+  },
+  {
+   "start": 49.416749,
+   "end": 50.05504,
+   "text": "view straight."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0.4,
+   "end": 4.636542,
+   "narration_en": "See the black dots on the edge of your windshield? They're doing three jobs at once.",
+   "source_audio_sha256": "fa31b2e6dae00c626d1e82c7e21076e28f93a01b6c4fc5bd6e9ccb8e1778670d"
+  },
+  {
+   "start": 4.636542,
+   "end": 9.578291,
+   "narration_en": "That black border is called the frit. It's ceramic paint, baked right into the glass.",
+   "source_audio_sha256": "9f6649823a2c2e8f0bf4dbb3750d9d532b8afd321e5abc50404494d1c9eff929"
+  },
+  {
+   "start": 9.578291,
+   "end": 14.985458,
+   "narration_en": "Your windshield isn't bolted in. It's glued, with a thick bead of urethane all the way around.",
+   "source_audio_sha256": "97474c0001d2c064c43cc8f8806fa8e65f01a6e23de3c71ed433eee53017f9eb"
+  },
+  {
+   "start": 14.985458,
+   "end": 19.142209,
+   "narration_en": "But sunlight eats that glue. Its UV rays slowly break it down.",
+   "source_audio_sha256": "d665cf47497b900b50c337ca72f58cd4eb4df467594763a578486bc2448b761d"
+  },
+  {
+   "start": 19.142209,
+   "end": 24.429709,
+   "narration_en": "So the black band blocks the sun, hides the glue line, and gives the glue a rough surface to grip.",
+   "source_audio_sha256": "5362d47f210abceda8f698d0c3fb843db74ecb63edb61c0bd16572a788b95c2d"
+  },
+  {
+   "start": 24.429709,
+   "end": 30.967209,
+   "narration_en": "Then why fade into dots? Because when the glass is bent in an oven, the black paint heats up faster than the clear glass.",
+   "source_audio_sha256": "71115eeb1dd22b3f84f39165d4309a1d857deadd266b37ad031e8648f72534b1"
+  },
+  {
+   "start": 30.967209,
+   "end": 36.174919,
+   "narration_en": "A hard edge between hot and cooler glass would warp it into a wavy line, like a lens.",
+   "source_audio_sha256": "9eb96f7d0eb79f4b6cc058de2d866b38780116f1b11dfdd85ccd91e247594971"
+  },
+  {
+   "start": 36.174919,
+   "end": 40.34496,
+   "narration_en": "The shrinking dots spread that heat out, so the glass stays clear and straight.",
+   "source_audio_sha256": "40f724fd9fa947a4fc1cd5291b4a5146e2f532fce3f6048808e26a80f6e090bf"
+  },
+  {
+   "start": 40.34496,
+   "end": 46.430335,
+   "narration_en": "And the patch of dots behind your mirror? That's the third visor, filling the gap between your two sun visors.",
+   "source_audio_sha256": "23e594eec2cbac6db09a1b2c6e655477ef8e6f8a16f0a3b9c6d8bcf64eef611e"
+  },
+  {
+   "start": 46.430335,
+   "end": 50.295,
+   "narration_en": "So those dots hold the glue, block the sun, and keep your view straight.",
+   "source_audio_sha256": "368754137de1ab390a05d564a9d8ef7ee759339baf8df7c96940bc2207d8fdfa"
+  }
+ ],
+ "silence_gaps": [
+  0.466625,
+  0.445646,
+  0.456125,
+  0.385958,
+  0.41425,
+  0.309104,
+  0.4185,
+  0.434125,
+  0.451479,
+  0.312188,
+  0.420083
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 1.6,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.3,
+   -15.8,
+   -16.1,
+   -16.1,
+   -16.4,
+   -16.7,
+   -16.3,
+   -16.0,
+   -16.1
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "2380fd25db8ce9274d6891cd8ef60165ca920c5ee756d8e7317ddcc3ad3e569a",
+ "lead_in_s": 0.4,
+ "tail_hold_s": 0.9
+}

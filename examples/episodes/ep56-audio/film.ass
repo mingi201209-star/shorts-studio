@@ -1,0 +1,73 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.46,0:00:01.12,Caption,,0,0,0,,See the black
+Dialogue: 0,0:00:01.14,0:00:01.62,Caption,,0,0,0,,dots on the
+Dialogue: 0,0:00:01.63,0:00:01.88,Caption,,0,0,0,,edge of
+Dialogue: 0,0:00:01.90,0:00:02.51,Caption,,0,0,0,,your windshield?
+Dialogue: 0,0:00:02.67,0:00:03.45,Caption,,0,0,0,,They're doing three
+Dialogue: 0,0:00:03.47,0:00:04.40,Caption,,0,0,0,,jobs at once.
+Dialogue: 0,0:00:04.70,0:00:05.68,Caption,,0,0,0,,That black border
+Dialogue: 0,0:00:05.69,0:00:06.15,Caption,,0,0,0,,is called
+Dialogue: 0,0:00:06.16,0:00:06.65,Caption,,0,0,0,,the frit.
+Dialogue: 0,0:00:06.81,0:00:07.81,Caption,,0,0,0,,It's ceramic paint,
+Dialogue: 0,0:00:07.97,0:00:08.66,Caption,,0,0,0,,baked right into
+Dialogue: 0,0:00:08.67,0:00:09.34,Caption,,0,0,0,,the glass.
+Dialogue: 0,0:00:09.64,0:00:10.69,Caption,,0,0,0,,Your windshield isn't
+Dialogue: 0,0:00:10.70,0:00:11.27,Caption,,0,0,0,,bolted in.
+Dialogue: 0,0:00:11.43,0:00:12.44,Caption,,0,0,0,,It's glued, with
+Dialogue: 0,0:00:12.46,0:00:13.06,Caption,,0,0,0,,a thick bead
+Dialogue: 0,0:00:13.07,0:00:13.97,Caption,,0,0,0,,of urethane all
+Dialogue: 0,0:00:13.99,0:00:14.75,Caption,,0,0,0,,the way around.
+Dialogue: 0,0:00:15.05,0:00:15.92,Caption,,0,0,0,,But sunlight eats
+Dialogue: 0,0:00:15.94,0:00:16.48,Caption,,0,0,0,,that glue.
+Dialogue: 0,0:00:16.64,0:00:17.65,Caption,,0,0,0,,Its UV rays
+Dialogue: 0,0:00:17.67,0:00:18.41,Caption,,0,0,0,,slowly break
+Dialogue: 0,0:00:18.42,0:00:18.90,Caption,,0,0,0,,it down.
+Dialogue: 0,0:00:19.20,0:00:19.89,Caption,,0,0,0,,So the black
+Dialogue: 0,0:00:19.91,0:00:20.63,Caption,,0,0,0,,band blocks the
+Dialogue: 0,0:00:20.64,0:00:21.45,Caption,,0,0,0,,sun, hides the
+Dialogue: 0,0:00:21.46,0:00:22.31,Caption,,0,0,0,,glue line, and
+Dialogue: 0,0:00:22.33,0:00:22.93,Caption,,0,0,0,,gives the glue
+Dialogue: 0,0:00:22.94,0:00:23.70,Caption,,0,0,0,,a rough surface
+Dialogue: 0,0:00:23.71,0:00:24.19,Caption,,0,0,0,,to grip.
+Dialogue: 0,0:00:24.49,0:00:25.17,Caption,,0,0,0,,Then why fade
+Dialogue: 0,0:00:25.18,0:00:25.81,Caption,,0,0,0,,into dots?
+Dialogue: 0,0:00:25.97,0:00:26.52,Caption,,0,0,0,,Because when the
+Dialogue: 0,0:00:26.54,0:00:27.28,Caption,,0,0,0,,glass is bent
+Dialogue: 0,0:00:27.30,0:00:27.79,Caption,,0,0,0,,in an oven,
+Dialogue: 0,0:00:27.95,0:00:28.69,Caption,,0,0,0,,the black paint
+Dialogue: 0,0:00:28.71,0:00:29.66,Caption,,0,0,0,,heats up faster
+Dialogue: 0,0:00:29.68,0:00:29.88,Caption,,0,0,0,,than the
+Dialogue: 0,0:00:29.89,0:00:30.73,Caption,,0,0,0,,clear glass.
+Dialogue: 0,0:00:31.03,0:00:31.60,Caption,,0,0,0,,A hard edge
+Dialogue: 0,0:00:31.61,0:00:32.64,Caption,,0,0,0,,between hot and
+Dialogue: 0,0:00:32.65,0:00:33.58,Caption,,0,0,0,,cooler glass would
+Dialogue: 0,0:00:33.59,0:00:34.26,Caption,,0,0,0,,warp it into
+Dialogue: 0,0:00:34.27,0:00:35.07,Caption,,0,0,0,,a wavy line,
+Dialogue: 0,0:00:35.23,0:00:35.93,Caption,,0,0,0,,like a lens.
+Dialogue: 0,0:00:36.23,0:00:37.15,Caption,,0,0,0,,The shrinking dots
+Dialogue: 0,0:00:37.17,0:00:37.84,Caption,,0,0,0,,spread that heat
+Dialogue: 0,0:00:37.86,0:00:38.40,Caption,,0,0,0,,out, so the
+Dialogue: 0,0:00:38.42,0:00:39.53,Caption,,0,0,0,,glass stays clear
+Dialogue: 0,0:00:39.55,0:00:40.11,Caption,,0,0,0,,and straight.
+Dialogue: 0,0:00:40.40,0:00:40.99,Caption,,0,0,0,,And the patch
+Dialogue: 0,0:00:41.00,0:00:41.77,Caption,,0,0,0,,of dots behind
+Dialogue: 0,0:00:41.79,0:00:42.27,Caption,,0,0,0,,your mirror?
+Dialogue: 0,0:00:42.43,0:00:43.18,Caption,,0,0,0,,That's the third
+Dialogue: 0,0:00:43.20,0:00:44.21,Caption,,0,0,0,,visor, filling the
+Dialogue: 0,0:00:44.22,0:00:44.98,Caption,,0,0,0,,gap between your
+Dialogue: 0,0:00:44.99,0:00:46.19,Caption,,0,0,0,,two sun visors.
+Dialogue: 0,0:00:46.49,0:00:47.22,Caption,,0,0,0,,So those dots
+Dialogue: 0,0:00:47.24,0:00:47.86,Caption,,0,0,0,,hold the glue,
+Dialogue: 0,0:00:48.02,0:00:48.79,Caption,,0,0,0,,block the sun,
+Dialogue: 0,0:00:48.95,0:00:49.40,Caption,,0,0,0,,and keep your
+Dialogue: 0,0:00:49.42,0:00:50.06,Caption,,0,0,0,,view straight.

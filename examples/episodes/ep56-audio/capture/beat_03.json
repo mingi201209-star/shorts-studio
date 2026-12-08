@@ -1,0 +1,96 @@
+{
+  "text": "Your windshield isn't bolted in. It's glued, with a thick bead of urethane all the way around.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.1,
+      "end": 0.339375
+    },
+    {
+      "text": "windshield",
+      "start": 0.352666,
+      "end": 0.831374
+    },
+    {
+      "text": "isn't",
+      "start": 0.897875,
+      "end": 1.150541
+    },
+    {
+      "text": "bolted",
+      "start": 1.163833,
+      "end": 1.509583
+    },
+    {
+      "text": "in",
+      "start": 1.522875,
+      "end": 1.735625
+    },
+    {
+      "text": "It's",
+      "start": 2.124458,
+      "end": 2.363833
+    },
+    {
+      "text": "glued",
+      "start": 2.377125,
+      "end": 2.842541
+    },
+    {
+      "text": "with",
+      "start": 3.161708,
+      "end": 3.294666
+    },
+    {
+      "text": "a",
+      "start": 3.307958,
+      "end": 3.361166
+    },
+    {
+      "text": "thick",
+      "start": 3.374458,
+      "end": 3.706916
+    },
+    {
+      "text": "bead",
+      "start": 3.720208,
+      "end": 3.906374
+    },
+    {
+      "text": "of",
+      "start": 3.919666,
+      "end": 3.999457
+    },
+    {
+      "text": "urethane",
+      "start": 4.01275,
+      "end": 4.611166
+    },
+    {
+      "text": "all",
+      "start": 4.63775,
+      "end": 4.823916
+    },
+    {
+      "text": "the",
+      "start": 4.83725,
+      "end": 4.917041
+    },
+    {
+      "text": "way",
+      "start": 4.930333,
+      "end": 5.076624
+    },
+    {
+      "text": "around",
+      "start": 5.089875,
+      "end": 5.595208
+    }
+  ],
+  "duration": 6.0,
+  "audio_sha256": "c04b8e8f0a1200b5b10ef3aedf4c02e02103cb61e2fdc0285eff3240d05c302d",
+  "available_seconds": 5,
+  "fits": false
+}

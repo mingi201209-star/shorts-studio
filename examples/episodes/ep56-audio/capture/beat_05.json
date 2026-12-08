@@ -1,0 +1,111 @@
+{
+  "text": "So the black band blocks the sun, hides the glue line, and gives the glue a rough surface to grip.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.326083
+    },
+    {
+      "text": "the",
+      "start": 0.339375,
+      "end": 0.432458
+    },
+    {
+      "text": "black",
+      "start": 0.44575,
+      "end": 0.7915
+    },
+    {
+      "text": "band",
+      "start": 0.804791,
+      "end": 1.057457
+    },
+    {
+      "text": "blocks",
+      "start": 1.07075,
+      "end": 1.403208
+    },
+    {
+      "text": "the",
+      "start": 1.4165,
+      "end": 1.522875
+    },
+    {
+      "text": "sun",
+      "start": 1.536166,
+      "end": 1.895207
+    },
+    {
+      "text": "hides",
+      "start": 2.334041,
+      "end": 2.546791
+    },
+    {
+      "text": "the",
+      "start": 2.560125,
+      "end": 2.626625
+    },
+    {
+      "text": "glue",
+      "start": 2.639875,
+      "end": 2.865958
+    },
+    {
+      "text": "line",
+      "start": 2.87925,
+      "end": 3.278166
+    },
+    {
+      "text": "and",
+      "start": 3.703708,
+      "end": 3.756916
+    },
+    {
+      "text": "gives",
+      "start": 3.770208,
+      "end": 4.036166
+    },
+    {
+      "text": "the",
+      "start": 4.049458,
+      "end": 4.142541
+    },
+    {
+      "text": "glue",
+      "start": 4.155833,
+      "end": 4.368583
+    },
+    {
+      "text": "a",
+      "start": 4.381916,
+      "end": 4.435124
+    },
+    {
+      "text": "rough",
+      "start": 4.448416,
+      "end": 4.740957
+    },
+    {
+      "text": "surface",
+      "start": 4.75425,
+      "end": 5.139875
+    },
+    {
+      "text": "to",
+      "start": 5.153208,
+      "end": 5.246291
+    },
+    {
+      "text": "grip",
+      "start": 5.259583,
+      "end": 5.631916
+    }
+  ],
+  "duration": 6.024,
+  "audio_sha256": "e1516cd237ee97399182720fea44804d3ee244a80f1e10883ebaa945cd352566",
+  "available_seconds": 6,
+  "fits": false
+}

@@ -1,0 +1,81 @@
+{
+  "text": "So those dots hold the glue, block the sun, and keep your view straight.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.326083
+    },
+    {
+      "text": "those",
+      "start": 0.339375,
+      "end": 0.538833
+    },
+    {
+      "text": "dots",
+      "start": 0.552125,
+      "end": 0.831375
+    },
+    {
+      "text": "hold",
+      "start": 0.844666,
+      "end": 1.057416
+    },
+    {
+      "text": "the",
+      "start": 1.07075,
+      "end": 1.13725
+    },
+    {
+      "text": "glue",
+      "start": 1.150541,
+      "end": 1.469707
+    },
+    {
+      "text": "block",
+      "start": 1.76225,
+      "end": 2.0415
+    },
+    {
+      "text": "the",
+      "start": 2.054791,
+      "end": 2.147874
+    },
+    {
+      "text": "sun",
+      "start": 2.161166,
+      "end": 2.533499
+    },
+    {
+      "text": "and",
+      "start": 2.985625,
+      "end": 3.065416
+    },
+    {
+      "text": "keep",
+      "start": 3.078708,
+      "end": 3.318083
+    },
+    {
+      "text": "your",
+      "start": 3.331375,
+      "end": 3.43775
+    },
+    {
+      "text": "view",
+      "start": 3.451083,
+      "end": 3.637249
+    },
+    {
+      "text": "straight",
+      "start": 3.650541,
+      "end": 4.089374
+    }
+  ],
+  "duration": 4.488,
+  "audio_sha256": "b2413a350f6e16fc17f9ecefe1907c3abda2a64e6b2b2809e6e935f7392c9f89",
+  "available_seconds": 4,
+  "fits": false
+}

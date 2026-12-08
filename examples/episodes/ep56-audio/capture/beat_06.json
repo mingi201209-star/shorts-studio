@@ -1,0 +1,131 @@
+{
+  "text": "Then why fade into dots? Because when the glass is bent in an oven, the black paint heats up faster than the clear glass.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "Then",
+      "start": 0.1,
+      "end": 0.352666
+    },
+    {
+      "text": "why",
+      "start": 0.365958,
+      "end": 0.538833
+    },
+    {
+      "text": "fade",
+      "start": 0.552125,
+      "end": 0.778208
+    },
+    {
+      "text": "into",
+      "start": 0.7915,
+      "end": 0.937791
+    },
+    {
+      "text": "dots",
+      "start": 0.951083,
+      "end": 1.416499
+    },
+    {
+      "text": "Because",
+      "start": 1.805333,
+      "end": 2.151083
+    },
+    {
+      "text": "when",
+      "start": 2.164375,
+      "end": 2.27075
+    },
+    {
+      "text": "the",
+      "start": 2.284041,
+      "end": 2.363832
+    },
+    {
+      "text": "glass",
+      "start": 2.377125,
+      "end": 2.749458
+    },
+    {
+      "text": "is",
+      "start": 2.76275,
+      "end": 2.895708
+    },
+    {
+      "text": "bent",
+      "start": 2.909041,
+      "end": 3.121791
+    },
+    {
+      "text": "in",
+      "start": 3.135125,
+      "end": 3.228208
+    },
+    {
+      "text": "an",
+      "start": 3.2415,
+      "end": 3.321291
+    },
+    {
+      "text": "oven",
+      "start": 3.334583,
+      "end": 3.627124
+    },
+    {
+      "text": "the",
+      "start": 3.893083,
+      "end": 3.986166
+    },
+    {
+      "text": "black",
+      "start": 3.999458,
+      "end": 4.358499
+    },
+    {
+      "text": "paint",
+      "start": 4.371791,
+      "end": 4.637749
+    },
+    {
+      "text": "heats",
+      "start": 4.651083,
+      "end": 4.983541
+    },
+    {
+      "text": "up",
+      "start": 4.996791,
+      "end": 5.103166
+    },
+    {
+      "text": "faster",
+      "start": 5.1165,
+      "end": 5.608541
+    },
+    {
+      "text": "than",
+      "start": 5.621791,
+      "end": 5.728166
+    },
+    {
+      "text": "the",
+      "start": 5.7415,
+      "end": 5.821291
+    },
+    {
+      "text": "clear",
+      "start": 5.834583,
+      "end": 6.113833
+    },
+    {
+      "text": "glass",
+      "start": 6.127125,
+      "end": 6.672333
+    }
+  ],
+  "duration": 7.08,
+  "audio_sha256": "3cbc4fd0ee916d2542fb5505a792f3cb4a37c998e7873a1873df7ffcaae79680",
+  "available_seconds": 7,
+  "fits": false
+}

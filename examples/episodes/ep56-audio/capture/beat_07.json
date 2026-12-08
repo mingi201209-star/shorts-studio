@@ -1,0 +1,101 @@
+{
+  "text": "A hard edge between hot and cooler glass would warp it into a wavy line, like a lens.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.232958
+    },
+    {
+      "text": "hard",
+      "start": 0.246291,
+      "end": 0.525541
+    },
+    {
+      "text": "edge",
+      "start": 0.538833,
+      "end": 0.671791
+    },
+    {
+      "text": "between",
+      "start": 0.685125,
+      "end": 1.044166
+    },
+    {
+      "text": "hot",
+      "start": 1.057458,
+      "end": 1.429791
+    },
+    {
+      "text": "and",
+      "start": 1.602666,
+      "end": 1.722332
+    },
+    {
+      "text": "cooler",
+      "start": 1.735625,
+      "end": 2.107958
+    },
+    {
+      "text": "glass",
+      "start": 2.121291,
+      "end": 2.506916
+    },
+    {
+      "text": "would",
+      "start": 2.520208,
+      "end": 2.666499
+    },
+    {
+      "text": "warp",
+      "start": 2.679791,
+      "end": 2.985624
+    },
+    {
+      "text": "it",
+      "start": 2.998916,
+      "end": 3.078707
+    },
+    {
+      "text": "into",
+      "start": 3.092041,
+      "end": 3.344707
+    },
+    {
+      "text": "a",
+      "start": 3.357958,
+      "end": 3.424458
+    },
+    {
+      "text": "wavy",
+      "start": 3.43775,
+      "end": 3.770208
+    },
+    {
+      "text": "line",
+      "start": 3.7835,
+      "end": 4.155833
+    },
+    {
+      "text": "like",
+      "start": 4.554791,
+      "end": 4.674457
+    },
+    {
+      "text": "a",
+      "start": 4.68775,
+      "end": 4.727625
+    },
+    {
+      "text": "lens",
+      "start": 4.740958,
+      "end": 5.259583
+    }
+  ],
+  "duration": 5.664,
+  "audio_sha256": "5ff2794d90b015a526ce707caa7ebbbb06b8943f64b0dd4f8b02ae1d7c56bf42",
+  "available_seconds": 6,
+  "fits": true
+}

@@ -1,0 +1,968 @@
+{
+  "variant": "b",
+  "beats": [
+    {
+      "text": "See the black dots on the edge of your windshield? They're doing three jobs at once.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "See",
+          "start": 0.1,
+          "end": 0.339375
+        },
+        {
+          "text": "the",
+          "start": 0.352666,
+          "end": 0.432457
+        },
+        {
+          "text": "black",
+          "start": 0.44575,
+          "end": 0.764916
+        },
+        {
+          "text": "dots",
+          "start": 0.778208,
+          "end": 1.057458
+        },
+        {
+          "text": "on",
+          "start": 1.07075,
+          "end": 1.13725
+        },
+        {
+          "text": "the",
+          "start": 1.150541,
+          "end": 1.256916
+        },
+        {
+          "text": "edge",
+          "start": 1.270208,
+          "end": 1.443083
+        },
+        {
+          "text": "of",
+          "start": 1.456375,
+          "end": 1.522875
+        },
+        {
+          "text": "your",
+          "start": 1.536166,
+          "end": 1.655832
+        },
+        {
+          "text": "windshield",
+          "start": 1.669166,
+          "end": 2.147874
+        },
+        {
+          "text": "They're",
+          "start": 2.536708,
+          "end": 2.776083
+        },
+        {
+          "text": "doing",
+          "start": 2.789375,
+          "end": 3.042041
+        },
+        {
+          "text": "three",
+          "start": 3.055333,
+          "end": 3.321291
+        },
+        {
+          "text": "jobs",
+          "start": 3.334583,
+          "end": 3.746833
+        },
+        {
+          "text": "at",
+          "start": 3.760125,
+          "end": 3.853208
+        },
+        {
+          "text": "once",
+          "start": 3.8665,
+          "end": 4.265416
+        }
+      ],
+      "duration": 4.656,
+      "audio_sha256": "5dfaf00fe17478bb7739d6e805d3724eb560a7823fe933a7d86ab6b09d7d1506",
+      "available_seconds": 5,
+      "fits": true
+    },
+    {
+      "text": "That black border is called the frit. It's ceramic paint, baked right into the glass.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "That",
+          "start": 0.1,
+          "end": 0.365958
+        },
+        {
+          "text": "black",
+          "start": 0.37925,
+          "end": 0.725
+        },
+        {
+          "text": "border",
+          "start": 0.738291,
+          "end": 1.084041
+        },
+        {
+          "text": "is",
+          "start": 1.097333,
+          "end": 1.230291
+        },
+        {
+          "text": "called",
+          "start": 1.243625,
+          "end": 1.549458
+        },
+        {
+          "text": "the",
+          "start": 1.56275,
+          "end": 1.615958
+        },
+        {
+          "text": "frit",
+          "start": 1.62925,
+          "end": 2.054791
+        },
+        {
+          "text": "It's",
+          "start": 2.443625,
+          "end": 2.656375
+        },
+        {
+          "text": "ceramic",
+          "start": 2.669666,
+          "end": 3.108499
+        },
+        {
+          "text": "paint",
+          "start": 3.121791,
+          "end": 3.440957
+        },
+        {
+          "text": "baked",
+          "start": 3.839875,
+          "end": 4.119125
+        },
+        {
+          "text": "right",
+          "start": 4.14575,
+          "end": 4.371833
+        },
+        {
+          "text": "into",
+          "start": 4.385125,
+          "end": 4.531416
+        },
+        {
+          "text": "the",
+          "start": 4.544666,
+          "end": 4.624457
+        },
+        {
+          "text": "glass",
+          "start": 4.63775,
+          "end": 5.209541
+        }
+      ],
+      "duration": 5.616,
+      "audio_sha256": "c4d219a702fc051e95f417df13a96195f498fb1081b89591d7cb2164d323254d",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "Your windshield isn't bolted in. It's glued, with a thick bead of urethane all the way around.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "Your",
+          "start": 0.1,
+          "end": 0.339375
+        },
+        {
+          "text": "windshield",
+          "start": 0.352666,
+          "end": 0.831374
+        },
+        {
+          "text": "isn't",
+          "start": 0.897875,
+          "end": 1.150541
+        },
+        {
+          "text": "bolted",
+          "start": 1.163833,
+          "end": 1.509583
+        },
+        {
+          "text": "in",
+          "start": 1.522875,
+          "end": 1.735625
+        },
+        {
+          "text": "It's",
+          "start": 2.124458,
+          "end": 2.363833
+        },
+        {
+          "text": "glued",
+          "start": 2.377125,
+          "end": 2.842541
+        },
+        {
+          "text": "with",
+          "start": 3.161708,
+          "end": 3.294666
+        },
+        {
+          "text": "a",
+          "start": 3.307958,
+          "end": 3.361166
+        },
+        {
+          "text": "thick",
+          "start": 3.374458,
+          "end": 3.706916
+        },
+        {
+          "text": "bead",
+          "start": 3.720208,
+          "end": 3.906374
+        },
+        {
+          "text": "of",
+          "start": 3.919666,
+          "end": 3.999457
+        },
+        {
+          "text": "urethane",
+          "start": 4.01275,
+          "end": 4.611166
+        },
+        {
+          "text": "all",
+          "start": 4.63775,
+          "end": 4.823916
+        },
+        {
+          "text": "the",
+          "start": 4.83725,
+          "end": 4.917041
+        },
+        {
+          "text": "way",
+          "start": 4.930333,
+          "end": 5.076624
+        },
+        {
+          "text": "around",
+          "start": 5.089875,
+          "end": 5.595208
+        }
+      ],
+      "duration": 6.0,
+      "audio_sha256": "c04b8e8f0a1200b5b10ef3aedf4c02e02103cb61e2fdc0285eff3240d05c302d",
+      "available_seconds": 5,
+      "fits": false
+    },
+    {
+      "text": "But sunlight eats that glue. Its UV rays slowly break it down.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.299458
+        },
+        {
+          "text": "sunlight",
+          "start": 0.31275,
+          "end": 0.778166
+        },
+        {
+          "text": "eats",
+          "start": 0.7915,
+          "end": 0.977666
+        },
+        {
+          "text": "that",
+          "start": 0.990958,
+          "end": 1.150541
+        },
+        {
+          "text": "glue",
+          "start": 1.163833,
+          "end": 1.536166
+        },
+        {
+          "text": "Its",
+          "start": 1.925,
+          "end": 2.177666
+        },
+        {
+          "text": "UV",
+          "start": 2.190958,
+          "end": 2.563291
+        },
+        {
+          "text": "rays",
+          "start": 2.576583,
+          "end": 2.935624
+        },
+        {
+          "text": "slowly",
+          "start": 2.948916,
+          "end": 3.387749
+        },
+        {
+          "text": "break",
+          "start": 3.401083,
+          "end": 3.693624
+        },
+        {
+          "text": "it",
+          "start": 3.706916,
+          "end": 3.786707
+        },
+        {
+          "text": "down",
+          "start": 3.8,
+          "end": 4.185625
+        }
+      ],
+      "duration": 4.584,
+      "audio_sha256": "18a96c6def6702f120a1c7f81f69e5ee38b4bd635c2a420d8dc6294b9e33a806",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "So the black band blocks the sun, hides the glue line, and gives the glue a rough surface to grip.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.326083
+        },
+        {
+          "text": "the",
+          "start": 0.339375,
+          "end": 0.432458
+        },
+        {
+          "text": "black",
+          "start": 0.44575,
+          "end": 0.7915
+        },
+        {
+          "text": "band",
+          "start": 0.804791,
+          "end": 1.057457
+        },
+        {
+          "text": "blocks",
+          "start": 1.07075,
+          "end": 1.403208
+        },
+        {
+          "text": "the",
+          "start": 1.4165,
+          "end": 1.522875
+        },
+        {
+          "text": "sun",
+          "start": 1.536166,
+          "end": 1.895207
+        },
+        {
+          "text": "hides",
+          "start": 2.334041,
+          "end": 2.546791
+        },
+        {
+          "text": "the",
+          "start": 2.560125,
+          "end": 2.626625
+        },
+        {
+          "text": "glue",
+          "start": 2.639875,
+          "end": 2.865958
+        },
+        {
+          "text": "line",
+          "start": 2.87925,
+          "end": 3.278166
+        },
+        {
+          "text": "and",
+          "start": 3.703708,
+          "end": 3.756916
+        },
+        {
+          "text": "gives",
+          "start": 3.770208,
+          "end": 4.036166
+        },
+        {
+          "text": "the",
+          "start": 4.049458,
+          "end": 4.142541
+        },
+        {
+          "text": "glue",
+          "start": 4.155833,
+          "end": 4.368583
+        },
+        {
+          "text": "a",
+          "start": 4.381916,
+          "end": 4.435124
+        },
+        {
+          "text": "rough",
+          "start": 4.448416,
+          "end": 4.740957
+        },
+        {
+          "text": "surface",
+          "start": 4.75425,
+          "end": 5.139875
+        },
+        {
+          "text": "to",
+          "start": 5.153208,
+          "end": 5.246291
+        },
+        {
+          "text": "grip",
+          "start": 5.259583,
+          "end": 5.631916
+        }
+      ],
+      "duration": 6.024,
+      "audio_sha256": "e1516cd237ee97399182720fea44804d3ee244a80f1e10883ebaa945cd352566",
+      "available_seconds": 6,
+      "fits": false
+    },
+    {
+      "text": "Then why fade into dots? Because when the glass is bent in an oven, the black paint heats up faster than the clear glass.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "Then",
+          "start": 0.1,
+          "end": 0.352666
+        },
+        {
+          "text": "why",
+          "start": 0.365958,
+          "end": 0.538833
+        },
+        {
+          "text": "fade",
+          "start": 0.552125,
+          "end": 0.778208
+        },
+        {
+          "text": "into",
+          "start": 0.7915,
+          "end": 0.937791
+        },
+        {
+          "text": "dots",
+          "start": 0.951083,
+          "end": 1.416499
+        },
+        {
+          "text": "Because",
+          "start": 1.805333,
+          "end": 2.151083
+        },
+        {
+          "text": "when",
+          "start": 2.164375,
+          "end": 2.27075
+        },
+        {
+          "text": "the",
+          "start": 2.284041,
+          "end": 2.363832
+        },
+        {
+          "text": "glass",
+          "start": 2.377125,
+          "end": 2.749458
+        },
+        {
+          "text": "is",
+          "start": 2.76275,
+          "end": 2.895708
+        },
+        {
+          "text": "bent",
+          "start": 2.909041,
+          "end": 3.121791
+        },
+        {
+          "text": "in",
+          "start": 3.135125,
+          "end": 3.228208
+        },
+        {
+          "text": "an",
+          "start": 3.2415,
+          "end": 3.321291
+        },
+        {
+          "text": "oven",
+          "start": 3.334583,
+          "end": 3.627124
+        },
+        {
+          "text": "the",
+          "start": 3.893083,
+          "end": 3.986166
+        },
+        {
+          "text": "black",
+          "start": 3.999458,
+          "end": 4.358499
+        },
+        {
+          "text": "paint",
+          "start": 4.371791,
+          "end": 4.637749
+        },
+        {
+          "text": "heats",
+          "start": 4.651083,
+          "end": 4.983541
+        },
+        {
+          "text": "up",
+          "start": 4.996791,
+          "end": 5.103166
+        },
+        {
+          "text": "faster",
+          "start": 5.1165,
+          "end": 5.608541
+        },
+        {
+          "text": "than",
+          "start": 5.621791,
+          "end": 5.728166
+        },
+        {
+          "text": "the",
+          "start": 5.7415,
+          "end": 5.821291
+        },
+        {
+          "text": "clear",
+          "start": 5.834583,
+          "end": 6.113833
+        },
+        {
+          "text": "glass",
+          "start": 6.127125,
+          "end": 6.672333
+        }
+      ],
+      "duration": 7.08,
+      "audio_sha256": "3cbc4fd0ee916d2542fb5505a792f3cb4a37c998e7873a1873df7ffcaae79680",
+      "available_seconds": 7,
+      "fits": false
+    },
+    {
+      "text": "A hard edge between hot and cooler glass would warp it into a wavy line, like a lens.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.232958
+        },
+        {
+          "text": "hard",
+          "start": 0.246291,
+          "end": 0.525541
+        },
+        {
+          "text": "edge",
+          "start": 0.538833,
+          "end": 0.671791
+        },
+        {
+          "text": "between",
+          "start": 0.685125,
+          "end": 1.044166
+        },
+        {
+          "text": "hot",
+          "start": 1.057458,
+          "end": 1.429791
+        },
+        {
+          "text": "and",
+          "start": 1.602666,
+          "end": 1.722332
+        },
+        {
+          "text": "cooler",
+          "start": 1.735625,
+          "end": 2.107958
+        },
+        {
+          "text": "glass",
+          "start": 2.121291,
+          "end": 2.506916
+        },
+        {
+          "text": "would",
+          "start": 2.520208,
+          "end": 2.666499
+        },
+        {
+          "text": "warp",
+          "start": 2.679791,
+          "end": 2.985624
+        },
+        {
+          "text": "it",
+          "start": 2.998916,
+          "end": 3.078707
+        },
+        {
+          "text": "into",
+          "start": 3.092041,
+          "end": 3.344707
+        },
+        {
+          "text": "a",
+          "start": 3.357958,
+          "end": 3.424458
+        },
+        {
+          "text": "wavy",
+          "start": 3.43775,
+          "end": 3.770208
+        },
+        {
+          "text": "line",
+          "start": 3.7835,
+          "end": 4.155833
+        },
+        {
+          "text": "like",
+          "start": 4.554791,
+          "end": 4.674457
+        },
+        {
+          "text": "a",
+          "start": 4.68775,
+          "end": 4.727625
+        },
+        {
+          "text": "lens",
+          "start": 4.740958,
+          "end": 5.259583
+        }
+      ],
+      "duration": 5.664,
+      "audio_sha256": "5ff2794d90b015a526ce707caa7ebbbb06b8943f64b0dd4f8b02ae1d7c56bf42",
+      "available_seconds": 6,
+      "fits": true
+    },
+    {
+      "text": "The shrinking dots spread that heat out, so the glass stays clear and straight.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.259583
+        },
+        {
+          "text": "shrinking",
+          "start": 0.272875,
+          "end": 0.711708
+        },
+        {
+          "text": "dots",
+          "start": 0.725,
+          "end": 1.017541
+        },
+        {
+          "text": "spread",
+          "start": 1.030833,
+          "end": 1.349999
+        },
+        {
+          "text": "that",
+          "start": 1.363291,
+          "end": 1.469666
+        },
+        {
+          "text": "heat",
+          "start": 1.482958,
+          "end": 1.709041
+        },
+        {
+          "text": "out",
+          "start": 1.722333,
+          "end": 1.908499
+        },
+        {
+          "text": "so",
+          "start": 2.267541,
+          "end": 2.360624
+        },
+        {
+          "text": "the",
+          "start": 2.373916,
+          "end": 2.466999
+        },
+        {
+          "text": "glass",
+          "start": 2.480333,
+          "end": 2.799499
+        },
+        {
+          "text": "stays",
+          "start": 2.81275,
+          "end": 3.1585
+        },
+        {
+          "text": "clear",
+          "start": 3.171791,
+          "end": 3.597332
+        },
+        {
+          "text": "and",
+          "start": 3.610625,
+          "end": 3.690416
+        },
+        {
+          "text": "straight",
+          "start": 3.703708,
+          "end": 4.169124
+        }
+      ],
+      "duration": 4.56,
+      "audio_sha256": "675d584adc7ec970306bfc69e55f9f0b77bc881bdc64adcf1e34ba26fafd8d9d",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "And the patch of dots behind your mirror? That's the third visor, filling the gap between your two sun visors.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.1,
+          "end": 0.286166
+        },
+        {
+          "text": "the",
+          "start": 0.299458,
+          "end": 0.379249
+        },
+        {
+          "text": "patch",
+          "start": 0.392541,
+          "end": 0.685082
+        },
+        {
+          "text": "of",
+          "start": 0.698416,
+          "end": 0.778207
+        },
+        {
+          "text": "dots",
+          "start": 0.7915,
+          "end": 1.057458
+        },
+        {
+          "text": "behind",
+          "start": 1.07075,
+          "end": 1.469666
+        },
+        {
+          "text": "your",
+          "start": 1.482958,
+          "end": 1.562749
+        },
+        {
+          "text": "mirror",
+          "start": 1.576083,
+          "end": 1.961708
+        },
+        {
+          "text": "That's",
+          "start": 2.350541,
+          "end": 2.643082
+        },
+        {
+          "text": "the",
+          "start": 2.656375,
+          "end": 2.76275
+        },
+        {
+          "text": "third",
+          "start": 2.776083,
+          "end": 3.108541
+        },
+        {
+          "text": "visor",
+          "start": 3.121791,
+          "end": 3.613832
+        },
+        {
+          "text": "filling",
+          "start": 3.853208,
+          "end": 4.105874
+        },
+        {
+          "text": "the",
+          "start": 4.119166,
+          "end": 4.212249
+        },
+        {
+          "text": "gap",
+          "start": 4.225541,
+          "end": 4.518082
+        },
+        {
+          "text": "between",
+          "start": 4.531375,
+          "end": 4.863833
+        },
+        {
+          "text": "your",
+          "start": 4.877125,
+          "end": 4.9835
+        },
+        {
+          "text": "two",
+          "start": 4.996791,
+          "end": 5.289332
+        },
+        {
+          "text": "sun",
+          "start": 5.302666,
+          "end": 5.581916
+        },
+        {
+          "text": "visors",
+          "start": 5.595208,
+          "end": 6.193624
+        }
+      ],
+      "duration": 6.6,
+      "audio_sha256": "873540a0d39e8dfd72f56d1bde755e4edba962df4f7b6a806ca34138b885e434",
+      "available_seconds": 7,
+      "fits": true
+    },
+    {
+      "text": "So those dots hold the glue, block the sun, and keep your view straight.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-6%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.326083
+        },
+        {
+          "text": "those",
+          "start": 0.339375,
+          "end": 0.538833
+        },
+        {
+          "text": "dots",
+          "start": 0.552125,
+          "end": 0.831375
+        },
+        {
+          "text": "hold",
+          "start": 0.844666,
+          "end": 1.057416
+        },
+        {
+          "text": "the",
+          "start": 1.07075,
+          "end": 1.13725
+        },
+        {
+          "text": "glue",
+          "start": 1.150541,
+          "end": 1.469707
+        },
+        {
+          "text": "block",
+          "start": 1.76225,
+          "end": 2.0415
+        },
+        {
+          "text": "the",
+          "start": 2.054791,
+          "end": 2.147874
+        },
+        {
+          "text": "sun",
+          "start": 2.161166,
+          "end": 2.533499
+        },
+        {
+          "text": "and",
+          "start": 2.985625,
+          "end": 3.065416
+        },
+        {
+          "text": "keep",
+          "start": 3.078708,
+          "end": 3.318083
+        },
+        {
+          "text": "your",
+          "start": 3.331375,
+          "end": 3.43775
+        },
+        {
+          "text": "view",
+          "start": 3.451083,
+          "end": 3.637249
+        },
+        {
+          "text": "straight",
+          "start": 3.650541,
+          "end": 4.089374
+        }
+      ],
+      "duration": 4.488,
+      "audio_sha256": "b2413a350f6e16fc17f9ecefe1907c3abda2a64e6b2b2809e6e935f7392c9f89",
+      "available_seconds": 4,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 55.272,
+  "target_seconds": 30,
+  "production_approved": false
+}

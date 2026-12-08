@@ -1,0 +1,86 @@
+{
+  "text": "That black border is called the frit. It's ceramic paint, baked right into the glass.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "That",
+      "start": 0.1,
+      "end": 0.365958
+    },
+    {
+      "text": "black",
+      "start": 0.37925,
+      "end": 0.725
+    },
+    {
+      "text": "border",
+      "start": 0.738291,
+      "end": 1.084041
+    },
+    {
+      "text": "is",
+      "start": 1.097333,
+      "end": 1.230291
+    },
+    {
+      "text": "called",
+      "start": 1.243625,
+      "end": 1.549458
+    },
+    {
+      "text": "the",
+      "start": 1.56275,
+      "end": 1.615958
+    },
+    {
+      "text": "frit",
+      "start": 1.62925,
+      "end": 2.054791
+    },
+    {
+      "text": "It's",
+      "start": 2.443625,
+      "end": 2.656375
+    },
+    {
+      "text": "ceramic",
+      "start": 2.669666,
+      "end": 3.108499
+    },
+    {
+      "text": "paint",
+      "start": 3.121791,
+      "end": 3.440957
+    },
+    {
+      "text": "baked",
+      "start": 3.839875,
+      "end": 4.119125
+    },
+    {
+      "text": "right",
+      "start": 4.14575,
+      "end": 4.371833
+    },
+    {
+      "text": "into",
+      "start": 4.385125,
+      "end": 4.531416
+    },
+    {
+      "text": "the",
+      "start": 4.544666,
+      "end": 4.624457
+    },
+    {
+      "text": "glass",
+      "start": 4.63775,
+      "end": 5.209541
+    }
+  ],
+  "duration": 5.616,
+  "audio_sha256": "c4d219a702fc051e95f417df13a96195f498fb1081b89591d7cb2164d323254d",
+  "available_seconds": 5,
+  "fits": false
+}

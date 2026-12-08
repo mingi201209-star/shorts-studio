@@ -1,0 +1,91 @@
+{
+  "text": "See the black dots on the edge of your windshield? They're doing three jobs at once.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "See",
+      "start": 0.1,
+      "end": 0.339375
+    },
+    {
+      "text": "the",
+      "start": 0.352666,
+      "end": 0.432457
+    },
+    {
+      "text": "black",
+      "start": 0.44575,
+      "end": 0.764916
+    },
+    {
+      "text": "dots",
+      "start": 0.778208,
+      "end": 1.057458
+    },
+    {
+      "text": "on",
+      "start": 1.07075,
+      "end": 1.13725
+    },
+    {
+      "text": "the",
+      "start": 1.150541,
+      "end": 1.256916
+    },
+    {
+      "text": "edge",
+      "start": 1.270208,
+      "end": 1.443083
+    },
+    {
+      "text": "of",
+      "start": 1.456375,
+      "end": 1.522875
+    },
+    {
+      "text": "your",
+      "start": 1.536166,
+      "end": 1.655832
+    },
+    {
+      "text": "windshield",
+      "start": 1.669166,
+      "end": 2.147874
+    },
+    {
+      "text": "They're",
+      "start": 2.536708,
+      "end": 2.776083
+    },
+    {
+      "text": "doing",
+      "start": 2.789375,
+      "end": 3.042041
+    },
+    {
+      "text": "three",
+      "start": 3.055333,
+      "end": 3.321291
+    },
+    {
+      "text": "jobs",
+      "start": 3.334583,
+      "end": 3.746833
+    },
+    {
+      "text": "at",
+      "start": 3.760125,
+      "end": 3.853208
+    },
+    {
+      "text": "once",
+      "start": 3.8665,
+      "end": 4.265416
+    }
+  ],
+  "duration": 4.656,
+  "audio_sha256": "5dfaf00fe17478bb7739d6e805d3724eb560a7823fe933a7d86ab6b09d7d1506",
+  "available_seconds": 5,
+  "fits": true
+}

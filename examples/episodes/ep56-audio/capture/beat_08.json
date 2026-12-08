@@ -1,0 +1,81 @@
+{
+  "text": "The shrinking dots spread that heat out, so the glass stays clear and straight.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.259583
+    },
+    {
+      "text": "shrinking",
+      "start": 0.272875,
+      "end": 0.711708
+    },
+    {
+      "text": "dots",
+      "start": 0.725,
+      "end": 1.017541
+    },
+    {
+      "text": "spread",
+      "start": 1.030833,
+      "end": 1.349999
+    },
+    {
+      "text": "that",
+      "start": 1.363291,
+      "end": 1.469666
+    },
+    {
+      "text": "heat",
+      "start": 1.482958,
+      "end": 1.709041
+    },
+    {
+      "text": "out",
+      "start": 1.722333,
+      "end": 1.908499
+    },
+    {
+      "text": "so",
+      "start": 2.267541,
+      "end": 2.360624
+    },
+    {
+      "text": "the",
+      "start": 2.373916,
+      "end": 2.466999
+    },
+    {
+      "text": "glass",
+      "start": 2.480333,
+      "end": 2.799499
+    },
+    {
+      "text": "stays",
+      "start": 2.81275,
+      "end": 3.1585
+    },
+    {
+      "text": "clear",
+      "start": 3.171791,
+      "end": 3.597332
+    },
+    {
+      "text": "and",
+      "start": 3.610625,
+      "end": 3.690416
+    },
+    {
+      "text": "straight",
+      "start": 3.703708,
+      "end": 4.169124
+    }
+  ],
+  "duration": 4.56,
+  "audio_sha256": "675d584adc7ec970306bfc69e55f9f0b77bc881bdc64adcf1e34ba26fafd8d9d",
+  "available_seconds": 4,
+  "fits": false
+}

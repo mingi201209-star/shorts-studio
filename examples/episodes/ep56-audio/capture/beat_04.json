@@ -1,0 +1,71 @@
+{
+  "text": "But sunlight eats that glue. Its UV rays slowly break it down.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.299458
+    },
+    {
+      "text": "sunlight",
+      "start": 0.31275,
+      "end": 0.778166
+    },
+    {
+      "text": "eats",
+      "start": 0.7915,
+      "end": 0.977666
+    },
+    {
+      "text": "that",
+      "start": 0.990958,
+      "end": 1.150541
+    },
+    {
+      "text": "glue",
+      "start": 1.163833,
+      "end": 1.536166
+    },
+    {
+      "text": "Its",
+      "start": 1.925,
+      "end": 2.177666
+    },
+    {
+      "text": "UV",
+      "start": 2.190958,
+      "end": 2.563291
+    },
+    {
+      "text": "rays",
+      "start": 2.576583,
+      "end": 2.935624
+    },
+    {
+      "text": "slowly",
+      "start": 2.948916,
+      "end": 3.387749
+    },
+    {
+      "text": "break",
+      "start": 3.401083,
+      "end": 3.693624
+    },
+    {
+      "text": "it",
+      "start": 3.706916,
+      "end": 3.786707
+    },
+    {
+      "text": "down",
+      "start": 3.8,
+      "end": 4.185625
+    }
+  ],
+  "duration": 4.584,
+  "audio_sha256": "18a96c6def6702f120a1c7f81f69e5ee38b4bd635c2a420d8dc6294b9e33a806",
+  "available_seconds": 4,
+  "fits": false
+}
