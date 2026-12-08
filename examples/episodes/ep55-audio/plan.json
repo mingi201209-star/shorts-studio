@@ -1,8 +1,9 @@
 {"variants": [{"id": "b", "beats": [
- {"narration_en": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, because the accelerator could get stuck pressed down.", "start": 0, "end": 6},
- {"narration_en": "Its pedal has a long metal pad on top, and a hard push could slide that pad off and wedge it into the trim above, holding the pedal down.", "start": 6, "end": 12},
- {"narration_en": "The cause was soap, used to help slide the pad onto the pedal in a change that was never approved.", "start": 12, "end": 17},
- {"narration_en": "The leftover soap made the pad slippery, so it barely held on.", "start": 17, "end": 20},
- {"narration_en": "The good news is that pressing the brake cuts the motors' power even with both pedals down, so the truck still stops.", "start": 20, "end": 25},
- {"narration_en": "No crashes were reported, and the fix is a rivet that pins the pad on for good.", "start": 25, "end": 29},
- {"narration_en": "So if a pedal ever sticks, stand on the brake.", "start": 29, "end": 32}]}]}
+ {"narration_en": "This Cybertruck gas pedal could jam pressed down, and the cause was soap.", "start": 0, "end": 4},
+ {"narration_en": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, to fix it.", "start": 4, "end": 9},
+ {"narration_en": "A hard push could slide the pedal's long metal pad up and wedge it under the trim above, holding the pedal down.", "start": 9, "end": 15},
+ {"narration_en": "The soap had been used to help slide the pad on, in a change that was never approved.", "start": 15, "end": 20},
+ {"narration_en": "The leftover soap made the pad slippery, so it barely held on.", "start": 20, "end": 23},
+ {"narration_en": "The good news is that pressing the brake cuts the motors' power even with both pedals down, so the truck still stops.", "start": 23, "end": 28},
+ {"narration_en": "No crashes were reported, and the fix is a rivet that pins the pad on for good.", "start": 28, "end": 32},
+ {"narration_en": "So if a pedal ever sticks, stand on the brake.", "start": 32, "end": 35}]}]}
