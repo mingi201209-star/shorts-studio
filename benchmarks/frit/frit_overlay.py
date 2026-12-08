@@ -4,7 +4,8 @@
 - "uv_block": the same rays stopped at the black band, a short orange flash where each one lands on it.
 - "ring": an orange ring round the patch of dots behind the mirror (the third visor).
 - "trace_band": a glowing orange line drawn round the glass along the black band, growing over the shot (what "the frit" is).
-- "trace_bead": a glowing yellow line drawn round the glass along the hidden glue bead under the band (what the band holds)."""
+- "trace_bead": a glowing yellow line drawn round the glass along the hidden glue bead under the band (what the band holds).
+- "fade_bead": the same yellow line, fading out as the band is painted over it (the band hides the glue)."""
 from __future__ import annotations
 
 from PIL import Image, ImageDraw
@@ -50,6 +51,12 @@ def draw(im: Image.Image, p: dict) -> Image.Image:
         for a, b in zip(line[:k - 1], line[1:k]):
             if a is not None and b is not None:
                 d.line([tuple(a), tuple(b)], fill=col, width=int(16 * s))
+    elif ov == "fade_bead":
+        a = int(255 * max(0.0, 1.0 - 1.3 * p.get("frit", 1.0)))
+        line = pts.get("rim_bead", [])
+        for q, r in zip(line, line[1:]):
+            if a and q is not None and r is not None:
+                d.line([tuple(q), tuple(r)], fill=YELLOW + (a,), width=int(16 * s))
     elif ov == "ring":
         c = pts.get("patch")
         if c is not None:

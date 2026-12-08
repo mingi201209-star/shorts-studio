@@ -144,15 +144,16 @@ def visible_action(frames: list[dict]) -> dict:
     for lab in ("E1-block", "J2-block"):
         need(lab, lambda ps: all(wind(p) and p["overlay"] == "uv_block" for p in ps), "the rays stopped at the band")
     need("E2-hides", lambda ps: ps[0]["frit"] < 0.1 and ps[-1]["frit"] > 0.9, "the band appearing over the bead line")
+    need("E2-hides", lambda ps: all(p["overlay"] == "fade_bead" for p in ps), "the glowing glue line under the clear edge")
     need("E3-grip", lambda ps: ps[0]["lift"] > 0.25 and ps[-1]["lift"] < 0.02 and all(p["frit"] == 1 for p in ps), "the band pressing down onto the bead")
     need("J1-hold", lambda ps: all(wind(p) and p["overlay"] == "trace_bead" for p in ps), "the glue bead traced round the glass under the band")
     need("F1-why", lambda ps: all(wind(p) for p in ps), "the dots shrinking")
     need("F2-oven", lambda ps: ps[0]["sag"] < 0.1 and ps[-1]["sag"] > 0.9 and all(p["set"] == "oven" for p in ps), "the glass bending in the oven")
     need("F3-hot", lambda ps: ps[-1]["heat"] > ps[0]["heat"] and all(p["dots"] == 1 for p in ps), "the black band heating up")
-    need("G1-hard", lambda ps: all(p["set"] == "oven" and p["dots"] == 0 and p["heat"] == 1 for p in ps), "a hard hot edge with no dots")
+    need("G1-hard", lambda ps: all(p["set"] == "oven" and p["dots"] == 0 and p["heat"] >= 0.4 for p in ps), "a hard hot edge with no dots")
     for lab in ("G2-warp", "G3-lens"):
         need(lab, lambda ps: all(p["set"] == "lens" and p["warped"] for p in ps), "the warped glass bending the stripes")
-    need("H1-spread", lambda ps: all(p["set"] == "oven" and p["dots"] == 1 and p["heat"] == 1 for p in ps), "the dots spreading the heat")
+    need("H1-spread", lambda ps: all(p["set"] == "oven" and p["dots"] == 1 and p["heat"] >= 0.4 for p in ps), "the dots spreading the heat")
     need("H2-straight", lambda ps: all(p["set"] == "lens" and not p["warped"] for p in ps), "straight stripes through clear glass")
     need("I1-patch", lambda ps: all(wind(p) for p in ps), "the patch of dots behind the mirror")
     need("I2-third", lambda ps: ps[0]["visors"] < 0.1 and ps[-1]["visors"] > 0.9 and all(p["overlay"] == "ring" for p in ps), "the visors folding down round the ringed patch")

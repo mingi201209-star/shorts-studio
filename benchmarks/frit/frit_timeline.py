@@ -15,7 +15,7 @@ Lines and shots:
 4. But sunlight eats that glue. | Its UV rays | slowly break it down.
    D1 the sun's rays shining down onto the bare bead.  D2 the rays, close ("UV").  D3 the bead turning chalky and cracking.
 5. So the black band blocks the sun, | hides the glue line, | and gives the glue a rough surface to grip.
-   E1 the glass back on: the rays stop at the band.  E2 from outside, the band hides the bead.  E3 the glass pressing down onto the bead (a yellow line traces it).
+   E1 the glass back on: the rays stop at the band.  E2 from outside, the glowing glue line vanishes as the band covers it.  E3 the glass pressing down onto the bead (a yellow line traces it).
 6. Then why fade into dots? | Because when the glass is bent in an oven, | the black paint heats up faster than the clear glass.
    F1 the dots shrinking, close.  F2 (reveal) the furnace: the glass sags over the bending ring ("OVEN").  F3 the band glowing hotter.
 7. A hard edge between hot and cooler glass | would warp it into a wavy line, | like a lens.
@@ -27,7 +27,7 @@ Lines and shots:
    I1 outside: the patch of dots behind the mirror.  I2 the driver looking up: the two visors folding down, the patch between them ("THIRD VISOR").  I3 the
    low sun in the gap between the visors, dimmed by the dots.
 10. So those dots hold the glue, | block the sun, | and keep your view straight.
-   J1 the whole glass, a yellow line tracing the glue bead hidden under the band.  J2 the rays stopped at the band.  J3 the driver's view again: the corner, the dots, the street.
+   J1 the lower corner, a yellow line tracing the glue bead hidden under the band.  J2 the rays stopped at the band.  J3 the driver's view again: the corner, the dots, the street.
 
 Sets: "wind" (the car's windshield; cameras in world metres, "g" cameras in the glass's own coordinates), "oven", "lens"."""
 from __future__ import annotations
@@ -94,7 +94,7 @@ SHOTS = [
     ("B1-band", 2, gcam((-0.15, 0.2, 1.45), (0.0, 0.46, 0.0), 26.0), gcam((-0.12, 0.22, 1.32), (0.0, 0.46, 0.0), 27.0),
      dict(WIND, overlay="trace_band"), (2,), gbox("band", -0.7, 0.7, 0.0, H)),
     ("B2-frit", (2, "frit"), gcam((0.32, 0.1, -0.06), (0.0, 0.085, 0.0), 40.0), gcam((0.3, 0.1, -0.055), (0.0, 0.085, 0.0), 44.0),
-     dict(WIND), (2,), gbox("band", 0.05, 0.25, 0.04, BAND + FADE)),
+     dict(WIND), (2,), gbox("band", 0.05, 0.17, 0.04, BAND + FADE)),
     ("B2b-paint", (2, "ceramic"), ocam((-0.08, -0.78, 0.92), (-0.05, -0.42, 0.56), 32.0), ocam((-0.04, -0.76, 0.9), (-0.02, -0.42, 0.56), 34.0),
      dict(OVEN, heat=0.0, sag=0.0, dots=1, paint=(0.3, 0.65)), (2,), part("band", "o", [(x, y, 0.57) for x in (-0.2, 0.15) for y in (-0.48, -0.38)])),
     ("B3-baked", (2, "baked"), ocam((-0.3, -2.3, 0.95), (0.0, 0.0, 0.56), 34.0), ocam((-0.25, -2.15, 0.93), (0.0, 0.0, 0.56), 35.0),
@@ -114,8 +114,8 @@ SHOTS = [
      dict(WIND, lift=1.0, frit=0, age=(0.0, 1.0), beam=True), (4,), gbox("bead", -0.62, -0.508, BEAD_IN - 0.008, BEAD_IN + 0.008, -0.017, -0.005)),
     ("E1-block", 5, gcam((-0.38, -0.04, 0.2), (-0.46, 0.04, 0.0), 40.0), gcam((-0.4, -0.03, 0.18), (-0.46, 0.04, 0.0), 44.0),
      dict(WIND, overlay="uv_block"), (5,), gbox("band", -0.638, -0.44, 0.0, BAND)),
-    ("E2-hides", (5, "hides"), gcam((0.42, 0.1, 0.45), (0.45, 0.04, 0.0), 40.0), gcam((0.43, 0.1, 0.42), (0.45, 0.04, 0.0), 43.0),
-     dict(WIND, frit=(0.0, 1.0)), (5,), gbox("band", 0.36, 0.56, 0.0, BAND)),
+    ("E2-hides", (5, "hides"), gcam((-0.42, 0.16, 0.58), (-0.5, 0.06, 0.0), 34.0), gcam((-0.43, 0.15, 0.54), (-0.5, 0.06, 0.0), 37.0),
+     dict(WIND, frit=(0.0, 1.0), overlay="fade_bead"), (5,), gbox("band", -0.64, -0.36, 0.0, BAND)),
     ("E3-grip", (5, "gives"), gcam((-0.42, -0.16, 0.3), (-0.55, 0.035, 0.0), 36.0), gcam((-0.43, -0.15, 0.28), (-0.55, 0.035, 0.0), 40.0),
      dict(WIND, lift=(0.3, 0.0), overlay="trace_bead"), (5,), gbox("bead", -0.66, -0.46, BEAD_IN - 0.008, BEAD_IN + 0.008, -0.017, -0.005)),
     ("F1-why", 6, gcam((0.35, H - 0.13, -0.07), (0.35, H - BAND_TOP - 0.01, 0.0), 46.0), gcam((0.37, H - 0.13, -0.07), (0.37, H - BAND_TOP - 0.01, 0.0), 52.0),
@@ -123,29 +123,29 @@ SHOTS = [
     ("F2-oven", (6, "bent"), ocam((1.3, -1.7, 1.35), (0.0, 0.0, 0.5), 28.0), ocam((1.1, -1.5, 1.2), (0.0, 0.0, 0.5), 30.0),
      dict(OVEN, heat=0.8, sag=(0.0, 1.0), dots=1), (6,), part("sheet", "o", [(x, y, z) for x in (-0.7, 0.7) for y in (-0.48, 0.48) for z in (0.45, 0.57)])),
     ("F3-hot", (6, "black"), ocam((-0.36, -0.43, 1.0), (-0.36, -0.41, 0.5), 34.0), ocam((-0.34, -0.43, 0.95), (-0.34, -0.41, 0.5), 38.0),
-     dict(OVEN, heat=(0.6, 1.0), sag=1.0, dots=1), (6,), part("band", "o", [(x, y, z) for x in (-0.46, -0.18) for y in (-0.48, -0.36) for z in (0.46, 0.52)])),
+     dict(OVEN, heat=(0.2, 1.0), sag=1.0, dots=1), (6,), part("band", "o", [(x, y, z) for x in (-0.46, -0.18) for y in (-0.48, -0.36) for z in (0.46, 0.52)])),
     # 7
-    ("G1-hard", 7, ocam((-0.3, -0.7, 0.82), (-0.32, -0.42, 0.5), 42.0), ocam((-0.28, -0.66, 0.8), (-0.32, -0.42, 0.5), 46.0),
-     dict(OVEN, heat=1.0, sag=1.0, dots=0), (7,), part("band", "o", [(x, y, z) for x in (-0.46, -0.18) for y in (-0.48, -0.36) for z in (0.46, 0.52)])),
+    ("G1-hard", 7, ocam((-0.32, -0.43, 0.88), (-0.32, -0.395, 0.5), 60.0), ocam((-0.32, -0.43, 0.86), (-0.32, -0.395, 0.5), 66.0),
+     dict(OVEN, heat=1.0, sag=1.0, dots=0), (7,), part("band", "o", [(x, y, z) for x in (-0.37, -0.27) for y in (-0.42, -0.37) for z in (0.48, 0.5)])),
     ("G2-warp", (7, "would"), lcam((0.0, -0.5, BAND + 0.01), (0.0, 0.6, BAND), 40.0), lcam((0.0, -0.46, BAND + 0.01), (0.0, 0.6, BAND), 42.0),
      dict(LENS, warped=True, dots=0), (7,), WAVE),
     ("G3-lens", (7, "wavy"), lcam((0.05, -0.3, BAND + 0.025), (0.05, 0.6, BAND + 0.025), 50.0), lcam((0.05, -0.28, BAND + 0.025), (0.05, 0.6, BAND + 0.025), 54.0),
      dict(LENS, warped=True, dots=0), (7,), part("waves", "l", [(x, y, 0.0) for x in (-0.05, 0.15) for y in (BAND - 0.01, BAND + 0.06)])),
     # 8
-    ("H1-spread", 8, ocam((0.3, -0.7, 0.82), (0.32, -0.42, 0.5), 42.0), ocam((0.28, -0.66, 0.8), (0.32, -0.42, 0.5), 46.0),
-     dict(OVEN, heat=1.0, sag=1.0, dots=1), (8,), part("band", "o", [(x, y, z) for x in (0.18, 0.46) for y in (-0.48, -0.36) for z in (0.46, 0.52)])),
+    ("H1-spread", 8, ocam((0.32, -0.43, 0.88), (0.32, -0.395, 0.5), 60.0), ocam((0.32, -0.43, 0.86), (0.32, -0.395, 0.5), 66.0),
+     dict(OVEN, heat=1.0, sag=1.0, dots=1), (8,), part("band", "o", [(x, y, z) for x in (0.27, 0.37) for y in (-0.42, -0.37) for z in (0.48, 0.5)])),
     ("H2-straight", (8, "so"), lcam((0.0, -0.5, BAND + 0.01), (0.0, 0.6, BAND), 40.0), lcam((0.0, -0.46, BAND + 0.01), (0.0, 0.6, BAND), 42.0),
      dict(LENS, warped=False, dots=1), (8,), WAVE),
     # 9
-    ("I1-patch", 9, gcam((0.17, 0.66, -0.34), (0.16, H - 0.1, 0.0), 30.0), gcam((0.17, 0.68, -0.32), (0.16, H - 0.1, 0.0), 34.0),
-     dict(WIND), (9,), gbox("patch", 0.0, 0.2, 0.78, 0.9)),
+    ("I1-patch", 9, gcam((-0.12, 0.5, -0.3), (0.0, H - 0.11, 0.0), 32.0), gcam((-0.1, 0.52, -0.28), (0.0, H - 0.11, 0.0), 36.0),
+     dict(WIND, overlay="ring"), (9,), gbox("patch", -0.12, 0.12, 0.78, 0.9)),
     ("I2-third", (9, "that's"), wcam(EYE, (0.1, 0.62, 1.4), 24.0), wcam(EYE, (0.12, 0.64, 1.42), 27.0),
      dict(WIND, overlay="ring", visors=(0.0, 1.0)), (9,), PATCH),
     ("I3-gap", (9, "filling"), wcam(EYE, (0.17, 0.66, 1.42), 30.0), wcam(EYE, (0.17, 0.68, 1.43), 34.0),
      dict(WIND, sun=True, visors=True), (9,), PATCH),
     # 10
-    ("J1-hold", 10, gcam((0.35, -0.05, 1.5), (0.0, 0.45, 0.0), 25.0), gcam((0.3, -0.02, 1.38), (0.0, 0.45, 0.0), 26.0),
-     dict(WIND, overlay="trace_bead"), (10,), gbox("band", -0.7, 0.7, 0.0, H)),
+    ("J1-hold", 10, gcam((0.62, -0.22, 0.5), (0.42, 0.12, 0.0), 30.0), gcam((0.6, -0.2, 0.46), (0.42, 0.12, 0.0), 33.0),
+     dict(WIND, overlay="trace_bead"), (10,), gbox("band", 0.3, 0.68, 0.0, 0.3)),
     ("J2-block", (10, "block"), gcam((-0.85, 0.02, 0.2), (-0.5, 0.04, 0.0), 34.0), gcam((-0.83, 0.02, 0.18), (-0.5, 0.04, 0.0), 37.0),
      dict(WIND, overlay="uv_block"), (10,), gbox("band", -0.66, -0.44, 0.0075, BAND)),
     ("J3-view", (10, "keep"), wcam(EYE, (-0.25, -1.0, 1.0), 20.0), wcam(EYE, (-0.25, -1.0, 1.0), 23.0),

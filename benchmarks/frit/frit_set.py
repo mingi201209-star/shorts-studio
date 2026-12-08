@@ -143,8 +143,9 @@ def frit_material(name="Frit enamel"):
     b.inputs["Roughness"].default_value = 0.18
     b.inputs["Specular IOR Level"].default_value = 0.25
     heat = _value(nt, "Heat", 0.0)
-    b.inputs["Emission Color"].default_value = (1.0, 0.32, 0.06, 1)
-    nt.links.new(_math(nt, "MULTIPLY", heat, 40.0), b.inputs["Emission Strength"])
+    b.inputs["Emission Color"].default_value = (1.0, 0.06, 0.01, 1)     # red-hot, not white: the band must still read as a band
+    nt.links.new(_math(nt, "MULTIPLY", heat, 2.5), b.inputs["Emission Strength"])
+    b.inputs["Roughness"].default_value = 0.6
     cover, _band = frit_mask(nt)
     tr = nt.nodes.new("ShaderNodeBsdfTransparent")
     mx = nt.nodes.new("ShaderNodeMixShader")
