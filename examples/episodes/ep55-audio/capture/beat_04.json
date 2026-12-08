@@ -1,71 +1,101 @@
 {
-  "text": "The leftover soap made the pad slippery, so it barely held on.",
+  "text": "The soap had been used to help slide the pad on, in a change that was never approved.",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
   "words": [
     {
       "text": "The",
       "start": 0.1,
-      "end": 0.278583
-    },
-    {
-      "text": "leftover",
-      "start": 0.290458,
-      "end": 0.730916
+      "end": 0.266666
     },
     {
       "text": "soap",
-      "start": 0.742875,
-      "end": 1.028583
+      "start": 0.278583,
+      "end": 0.564291
     },
     {
-      "text": "made",
-      "start": 1.040458,
-      "end": 1.207124
+      "text": "had",
+      "start": 0.576208,
+      "end": 0.671458
+    },
+    {
+      "text": "been",
+      "start": 0.683333,
+      "end": 0.826208
+    },
+    {
+      "text": "used",
+      "start": 0.838083,
+      "end": 1.076166
+    },
+    {
+      "text": "to",
+      "start": 1.088083,
+      "end": 1.159499
+    },
+    {
+      "text": "help",
+      "start": 1.171416,
+      "end": 1.409499
+    },
+    {
+      "text": "slide",
+      "start": 1.421416,
+      "end": 1.778541
     },
     {
       "text": "the",
-      "start": 1.219041,
-      "end": 1.290457
+      "start": 1.790458,
+      "end": 1.861874
     },
     {
       "text": "pad",
-      "start": 1.302375,
-      "end": 1.576166
-    },
-    {
-      "text": "slippery",
-      "start": 1.588083,
-      "end": 2.111874
-    },
-    {
-      "text": "so",
-      "start": 2.397625,
-      "end": 2.50475
-    },
-    {
-      "text": "it",
-      "start": 2.516666,
-      "end": 2.611916
-    },
-    {
-      "text": "barely",
-      "start": 2.623791,
-      "end": 2.921416
-    },
-    {
-      "text": "held",
-      "start": 2.933333,
-      "end": 3.195249
+      "start": 1.873791,
+      "end": 2.171416
     },
     {
       "text": "on",
-      "start": 3.207125,
+      "start": 2.183333,
+      "end": 2.480958
+    },
+    {
+      "text": "in",
+      "start": 2.742875,
+      "end": 2.838125
+    },
+    {
+      "text": "a",
+      "start": 2.85,
+      "end": 2.885708
+    },
+    {
+      "text": "change",
+      "start": 2.897625,
+      "end": 3.314291
+    },
+    {
+      "text": "that",
+      "start": 3.326208,
+      "end": 3.409541
+    },
+    {
+      "text": "was",
+      "start": 3.421416,
       "end": 3.528541
+    },
+    {
+      "text": "never",
+      "start": 3.540458,
+      "end": 3.909499
+    },
+    {
+      "text": "approved",
+      "start": 3.921416,
+      "end": 4.361874
     }
   ],
-  "duration": 3.888,
-  "audio_sha256": "0e13806fd94abfe36dfde9137680c1e6fcfb169391e8f847810e2e5febba5d16",
-  "available_seconds": 3,
-  "fits": false
+  "duration": 4.704,
+  "audio_sha256": "9b6f0a0ea97a0b10000caa578040af16820b3ff61d4db0af5f542c4501c4bc40",
+  "available_seconds": 5,
+  "fits": true
 }

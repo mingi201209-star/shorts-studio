@@ -21,7 +21,7 @@ from benchmarks.pedal import pedal_timeline as tl
 
 W, H, FPS = 1080, 1920, tl.FPS
 LEAD, HOLD = 0.15, 0.7                       # silence before the line; the button's hold after it
-HERO_FRAME = 45                              # A1-truck, late in its push-in
+HERO_FRAME = 150                             # A1-truck (v2: 4.46-6.64 s), late in its push-in
 CAPTION_SIZE, CAPTION_BOTTOM = 92, 1180      # the film's caption look (assemble_pedal_film.caption_style)
 YELLOW = (255, 214, 0)
 RED = (230, 33, 23)

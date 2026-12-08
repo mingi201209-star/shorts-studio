@@ -96,6 +96,26 @@ def build(source: Path, samples: int):
     ctx["foot_objs"] = [o for o in S["foot"]["root"].children_recursive if o.type in ("MESH", "CURVE")]
     ctx["bench_objs"] = [o for o in S["bench"]["root"].children_recursive if o.type in ("MESH", "CURVE")]
     ctx["ground_mat"] = ctx["ground"][0].data.materials[0]
+    # v2's opening (the thumbnail's picture): a copy of the soap bottle on the footwell's floor mat, and a red warning glow under
+    # the dash aimed at the jam; both off except in the shots that ask for them
+    F = S["foot"]
+    holder = PS.empty("Footwell bottle", F["root"], Matrix.Translation((0.1, 0.06, 0.012)) @ Matrix.Diagonal((1.1, 1.1, 1.1, 1.0)) @
+                      Matrix.Rotation(0.5, 4, "Z") @ Matrix.Translation((-0.22, -0.2, 0.0)))
+    ctx["foot_bottle"] = []
+    for o in S["bench"]["bottle"]:
+        cp = o.copy()
+        bpy.context.collection.objects.link(cp)
+        cp.parent = holder
+        cp.matrix_parent_inverse = Matrix.Identity(4)
+        cp.matrix_basis = o.matrix_basis.copy()
+        ctx["foot_bottle"].append(cp)
+    bpy.ops.object.light_add(type="AREA", location=g.world(g.FOOT_ORIGIN, (0.45, -0.25, 0.42)))
+    red = bpy.context.object
+    red.name = "Lamp warning glow"
+    red.data.size, red.data.energy, red.data.color = 0.15, 0.0, (1.0, 0.08, 0.03)
+    red.visible_camera = red.visible_glossy = red.visible_transmission = False
+    red.rotation_euler = (Vector(g.world(g.FOOT_ORIGIN, g.along(g.LIP_S))) - red.location).to_track_quat("-Z", "Y").to_euler()
+    ctx["red"] = red
     return ctx
 
 
@@ -214,6 +234,8 @@ def place_foot(ctx, st) -> dict:
         ball = inv @ (B["bf"].matrix_world @ Vector((-0.028, 0.0, -B["len"] + 0.045)))
         _shoe_pose(sh, ball, 1.0 - min(1.0, bk / 0.3) if isinstance(bk, float) and bk < 0.3 else 0.0, g.BRAKE_Y)
     _lamps(ctx, "foot")
+    c.show(ctx["foot_bottle"], bool(st.get("bottle")))
+    ctx["red"].data.energy = 6.0 if st.get("glow") else 0.0
     cam = _dof(st["cam"])
     c.apply_cam(ctx["cam"], cam, clip=(0.003, 50.0))
     bpy.context.view_layer.update()
@@ -221,10 +243,10 @@ def place_foot(ctx, st) -> dict:
     s0, s1 = g.PAD_S
     face = lambda s: px(ctx, P @ Vector((-0.02, 0.0, -s)))
     parts = {"pedal": A["arm"] + A["pad"], "pad": A["pad"][:1], "lip": F["trim"][1:], "brake": B["parts"],
-             "pedals": A["pad"][:1] + B["parts"]}
+             "pedals": A["pad"][:1] + B["parts"], "bottle": ctx["foot_bottle"][:1]}
     info = {"set": "foot", "case": d["case"], "t": round(d["t"], 5), "travel": travel, "pedal_deg": d["pedal_deg"], "slide_m": round(slide, 5),
             "wedged": d["wedged"], "pressed": d["pressed"], "lifted": d["lifted"], "force_n": d["force_n"], "brake": bk, "foot_pose": pose,
-            "soap": soapy, "subject_box": union_box(ctx, A["pad"][:1] + A["arm"][:1]), "card": st["card"], "overlay": st["overlay"],
+            "soap": soapy, "bottle": bool(st.get("bottle")), "glow": bool(st.get("glow")), "subject_box": union_box(ctx, A["pad"][:1] + A["arm"][:1]), "card": st["card"], "overlay": st["overlay"],
             "fstop": cam["fstop"],
             "points": {"pad_top": face(s0), "pad_mid": face((s0 + s1) / 2), "pad_bottom": face(s1), "contact": face(g.CONTACT_S),
                        "push_from": px(ctx, P @ Vector((-0.22, 0.0, -g.CONTACT_S - 0.05))),
@@ -273,6 +295,7 @@ def place(ctx, st) -> dict:
     c.show(ctx["ground"], s == "truck")
     c.show(ctx["S"]["lot"], s == "truck" and st["lot"])
     c.show(ctx["foot_objs"], s == "foot")
+    c.show(ctx["foot_bottle"], s == "foot" and bool(st.get("bottle")))
     c.show(ctx["bench_objs"], s == "bench")
     if s == "truck":
         _lamps(ctx, "under" if st["part"] == "motor" else "none")

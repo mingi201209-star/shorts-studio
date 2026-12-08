@@ -1,6 +1,6 @@
 """EP.55: composes the accelerator pad film (every frame from render_pedal_film.py on pedal_timeline), draws the glowing push, slide,
 jam, brake and power lines, the red ring over the soap and the number card over it, builds the sound mix (the frozen narration in
-Andrew's voice after frame 0's 0.4 s of the lot's wind, + pedal_sfx, with the channel's reveal sting), burns in the captions bigger and
+Andrew's voice after frame 0's 0.4 s of the cabin's hum, + pedal_sfx, with the channel's reveal sting), burns in the captions bigger and
 a little below the middle of the frame, and runs every gate that can be decided from the clip.
 
 Gates: physics, pace, part close-ups (the owner's rule of 2026-12-05), opening hook, line alignment (the owner's rule of 2026-12-07:
@@ -136,11 +136,13 @@ def visible_action(frames: list[dict]) -> dict:
         if not by.get(label) or not ok(by[label]):
             problems.append(f"{label} does not show {what}")
 
+    need("A0-hook", lambda ps: all(p["wedged"] and p["travel"] > 0.9 and p["bottle"] and p["glow"] and p["foot_pose"] == "off" for p in ps),
+         "the pedal jammed down with no foot on it, the soap beside it")
+    need("A0-soap", lambda ps: all(p["bottle"] for p in ps), "the soap")
     need("A1-truck", lambda ps: all(p["set"] == "truck" and not p["lot"] for p in ps), "the truck, whole")
     need("A2-lot", lambda ps: all(p["lot"] for p in ps), "the rows of trucks")
     need("A3-lot-high", lambda ps: all(p["lot"] for p in ps) and any(p["card"] == "3,878" for p in ps), "the rows with the 3,878 card")
-    need("A4-stuck", lambda ps: all(p["wedged"] and p["travel"] > 0.9 for p in ps) and ps[-1]["lifted"], "the foot off, the pedal held down")
-    need("B1-pad", lambda ps: all(p["case"] == "dry" and p["slide_m"] == 0 for p in ps), "the pad on the pedal, in place")
+    need("B1-pad", lambda ps: all(p["slide_m"] == 0 for p in ps), "the pad on the pedal, in place")
     need("B2-push", lambda ps: any(p["pressed"] and p["force_n"] > 300 for p in ps), "a hard push")
     need("B3-slide", lambda ps: ps[-1]["slide_m"] - ps[0]["slide_m"] > 0.015, "the pad sliding up")
     need("B4-wedge", lambda ps: not ps[0]["wedged"] and ps[-1]["wedged"], "the pad wedging under the trim")

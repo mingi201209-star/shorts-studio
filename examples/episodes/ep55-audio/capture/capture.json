@@ -2,372 +2,378 @@
   "variant": "b",
   "beats": [
     {
-      "text": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, because the accelerator could get stuck pressed down.",
+      "text": "This Cybertruck gas pedal could jam pressed down, and the cause was soap.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+5%",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "Cybertruck",
+          "start": 0.361916,
+          "end": 0.933332
+        },
+        {
+          "text": "gas",
+          "start": 0.94525,
+          "end": 1.254791
+        },
+        {
+          "text": "pedal",
+          "start": 1.266666,
+          "end": 1.564291
+        },
+        {
+          "text": "could",
+          "start": 1.576208,
+          "end": 1.730958
+        },
+        {
+          "text": "jam",
+          "start": 1.742875,
+          "end": 2.016666
+        },
+        {
+          "text": "pressed",
+          "start": 2.028583,
+          "end": 2.314291
+        },
+        {
+          "text": "down",
+          "start": 2.326208,
+          "end": 2.623833
+        },
+        {
+          "text": "and",
+          "start": 2.921416,
+          "end": 2.980957
+        },
+        {
+          "text": "the",
+          "start": 2.992875,
+          "end": 3.064291
+        },
+        {
+          "text": "cause",
+          "start": 3.076208,
+          "end": 3.397624
+        },
+        {
+          "text": "was",
+          "start": 3.409541,
+          "end": 3.528582
+        },
+        {
+          "text": "soap",
+          "start": 3.540458,
+          "end": 3.921416
+        }
+      ],
+      "duration": 4.272,
+      "audio_sha256": "86f13d8d4cbfcf7cbc3de3d7a702093f353be0169cf40b3fb46473eee719dce5",
+      "available_seconds": 4,
+      "fits": false
+    },
+    {
+      "text": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, to fix it.",
       "voice": "en-US-AndrewNeural",
       "rate": "+5%",
       "words": [
         {
           "text": "In 2024",
           "start": 0.1,
-          "end": 1.159541
+          "end": 1.147624
         },
         {
           "text": "Tesla",
-          "start": 1.326208,
-          "end": 1.695249
+          "start": 1.314291,
+          "end": 1.671416
         },
         {
           "text": "recalled",
-          "start": 1.707125,
-          "end": 2.135708
+          "start": 1.683333,
+          "end": 2.099999
         },
         {
           "text": "every",
-          "start": 2.230958,
-          "end": 2.433333
+          "start": 2.19525,
+          "end": 2.397625
         },
         {
           "text": "Cybertruck",
-          "start": 2.44525,
-          "end": 3.088125
+          "start": 2.409541,
+          "end": 3.040499
         },
         {
           "text": "built",
-          "start": 3.1,
-          "end": 3.338083
+          "start": 3.052375,
+          "end": 3.278583
         },
         {
           "text": "so",
-          "start": 3.35,
-          "end": 3.564291
+          "start": 3.290458,
+          "end": 3.504749
         },
         {
           "text": "far",
-          "start": 3.576208,
-          "end": 3.933333
+          "start": 3.516666,
+          "end": 3.849999
         },
         {
           "text": "3,878",
-          "start": 4.25475,
-          "end": 5.9333329
+          "start": 4.207125,
+          "end": 5.8262079
         },
         {
           "text": "trucks",
-          "start": 5.94525,
-          "end": 6.409541
+          "start": 5.838083,
+          "end": 6.254749
         },
         {
-          "text": "because",
-          "start": 6.671416,
-          "end": 6.921416
+          "text": "to",
+          "start": 6.302375,
+          "end": 6.397625
         },
         {
-          "text": "the",
-          "start": 6.933333,
-          "end": 6.992874
+          "text": "fix",
+          "start": 6.409541,
+          "end": 6.695249
         },
         {
-          "text": "accelerator",
-          "start": 7.00475,
-          "end": 7.671416
-        },
-        {
-          "text": "could",
-          "start": 7.707125,
-          "end": 7.861875
-        },
-        {
-          "text": "get",
-          "start": 7.873791,
-          "end": 8.028541
-        },
-        {
-          "text": "stuck",
-          "start": 8.040458,
-          "end": 8.290458
-        },
-        {
-          "text": "pressed",
-          "start": 8.302375,
-          "end": 8.576166
-        },
-        {
-          "text": "down",
-          "start": 8.588083,
-          "end": 8.849999
+          "text": "it",
+          "start": 6.707125,
+          "end": 6.85
         }
       ],
-      "duration": 9.192,
-      "audio_sha256": "4cbe17b249c3e0494a6ccfa7ba1c204634c91cce6704798dbf92d13cf90be28e",
-      "available_seconds": 6,
+      "duration": 7.2,
+      "audio_sha256": "5dee970d6e0d16c113d224253265b72b4b55c3fd1db40a5398a543084fcedab9",
+      "available_seconds": 5,
       "fits": false
     },
     {
-      "text": "Its pedal has a long metal pad on top, and a hard push could slide that pad off and wedge it into the trim above, holding the pedal down.",
+      "text": "A hard push could slide the pedal's long metal pad up and wedge it under the trim above, holding the pedal down.",
       "voice": "en-US-AndrewNeural",
       "rate": "+5%",
       "words": [
         {
-          "text": "Its",
+          "text": "A",
           "start": 0.1,
-          "end": 0.290458
-        },
-        {
-          "text": "pedal",
-          "start": 0.302375,
-          "end": 0.576166
-        },
-        {
-          "text": "has",
-          "start": 0.588083,
-          "end": 0.742833
-        },
-        {
-          "text": "a",
-          "start": 0.75475,
-          "end": 0.814291
-        },
-        {
-          "text": "long",
-          "start": 0.826208,
-          "end": 1.242874
-        },
-        {
-          "text": "metal",
-          "start": 1.25475,
-          "end": 1.528541
-        },
-        {
-          "text": "pad",
-          "start": 1.540458,
-          "end": 1.814249
-        },
-        {
-          "text": "on",
-          "start": 1.826208,
-          "end": 1.957166
-        },
-        {
-          "text": "top",
-          "start": 1.969041,
-          "end": 2.349999
-        },
-        {
-          "text": "and",
-          "start": 2.683333,
-          "end": 2.754749
-        },
-        {
-          "text": "a",
-          "start": 2.766666,
-          "end": 2.790457
+          "end": 0.230958
         },
         {
           "text": "hard",
-          "start": 2.802375,
-          "end": 3.123791
+          "start": 0.242875,
+          "end": 0.5405
         },
         {
           "text": "push",
-          "start": 3.135708,
-          "end": 3.349999
+          "start": 0.552375,
+          "end": 0.766666
         },
         {
           "text": "could",
-          "start": 3.361916,
-          "end": 3.516666
+          "start": 0.778583,
+          "end": 0.933333
         },
         {
           "text": "slide",
-          "start": 3.528583,
-          "end": 3.969041
+          "start": 0.94525,
+          "end": 1.302375
         },
         {
-          "text": "that",
-          "start": 3.980958,
-          "end": 4.111916
+          "text": "the",
+          "start": 1.314291,
+          "end": 1.385707
+        },
+        {
+          "text": "pedal's",
+          "start": 1.397625,
+          "end": 1.766666
+        },
+        {
+          "text": "long",
+          "start": 1.778583,
+          "end": 2.135708
+        },
+        {
+          "text": "metal",
+          "start": 2.147625,
+          "end": 2.421416
         },
         {
           "text": "pad",
-          "start": 4.123791,
-          "end": 4.409499
+          "start": 2.433333,
+          "end": 2.695249
         },
         {
-          "text": "off",
-          "start": 4.421416,
-          "end": 4.766666
+          "text": "up",
+          "start": 2.707125,
+          "end": 2.873791
         },
         {
           "text": "and",
-          "start": 4.861916,
-          "end": 4.980957
+          "start": 3.016666,
+          "end": 3.135707
         },
         {
           "text": "wedge",
-          "start": 4.992875,
-          "end": 5.219083
+          "start": 3.147625,
+          "end": 3.35
         },
         {
           "text": "it",
-          "start": 5.230958,
-          "end": 5.302374
+          "start": 3.361916,
+          "end": 3.445249
         },
         {
-          "text": "into",
-          "start": 5.314291,
-          "end": 5.469041
+          "text": "under",
+          "start": 3.457125,
+          "end": 3.635708
         },
         {
           "text": "the",
-          "start": 5.480958,
-          "end": 5.576208
+          "start": 3.647625,
+          "end": 3.719041
         },
         {
           "text": "trim",
-          "start": 5.588083,
-          "end": 5.826166
+          "start": 3.730958,
+          "end": 3.980958
         },
         {
           "text": "above",
-          "start": 5.838083,
-          "end": 6.195208
+          "start": 3.992875,
+          "end": 4.338125
         },
         {
           "text": "holding",
-          "start": 6.552375,
-          "end": 6.802375
+          "start": 4.69525,
+          "end": 4.933333
         },
         {
           "text": "the",
-          "start": 6.814291,
-          "end": 6.885707
+          "start": 4.94525,
+          "end": 5.016666
         },
         {
           "text": "pedal",
-          "start": 6.897625,
-          "end": 7.171416
+          "start": 5.028583,
+          "end": 5.314291
         },
         {
           "text": "down",
-          "start": 7.183333,
-          "end": 7.516666
+          "start": 5.326208,
+          "end": 5.659541
         }
       ],
-      "duration": 7.872,
-      "audio_sha256": "82a4bb6e2517c5abb22cddeadb34c910643965b985b507647ac7caa820a5867c",
+      "duration": 6.024,
+      "audio_sha256": "92d07528bf8f11851c46a9b1aa13180c430707672879dc2cd74a186ae2f69c51",
       "available_seconds": 6,
       "fits": false
     },
     {
-      "text": "The cause was soap, used to help slide the pad onto the pedal in a change that was never approved.",
+      "text": "The soap had been used to help slide the pad on, in a change that was never approved.",
       "voice": "en-US-AndrewNeural",
       "rate": "+5%",
       "words": [
         {
           "text": "The",
           "start": 0.1,
-          "end": 0.25475
-        },
-        {
-          "text": "cause",
-          "start": 0.266666,
-          "end": 0.516666
-        },
-        {
-          "text": "was",
-          "start": 0.528583,
-          "end": 0.659541
+          "end": 0.266666
         },
         {
           "text": "soap",
-          "start": 0.671416,
-          "end": 0.969041
+          "start": 0.278583,
+          "end": 0.564291
+        },
+        {
+          "text": "had",
+          "start": 0.576208,
+          "end": 0.671458
+        },
+        {
+          "text": "been",
+          "start": 0.683333,
+          "end": 0.826208
         },
         {
           "text": "used",
-          "start": 1.266666,
-          "end": 1.457124
+          "start": 0.838083,
+          "end": 1.076166
         },
         {
           "text": "to",
-          "start": 1.469041,
-          "end": 1.528582
+          "start": 1.088083,
+          "end": 1.159499
         },
         {
           "text": "help",
-          "start": 1.540458,
-          "end": 1.766666
+          "start": 1.171416,
+          "end": 1.409499
         },
         {
           "text": "slide",
-          "start": 1.778583,
-          "end": 2.147624
+          "start": 1.421416,
+          "end": 1.778541
         },
         {
           "text": "the",
-          "start": 2.159541,
-          "end": 2.230957
+          "start": 1.790458,
+          "end": 1.861874
         },
         {
           "text": "pad",
-          "start": 2.242875,
-          "end": 2.564291
+          "start": 1.873791,
+          "end": 2.171416
         },
         {
-          "text": "onto",
-          "start": 2.576208,
-          "end": 2.814291
-        },
-        {
-          "text": "the",
-          "start": 2.826208,
-          "end": 2.921458
-        },
-        {
-          "text": "pedal",
-          "start": 2.933333,
-          "end": 3.254749
+          "text": "on",
+          "start": 2.183333,
+          "end": 2.480958
         },
         {
           "text": "in",
-          "start": 3.266666,
-          "end": 3.385707
+          "start": 2.742875,
+          "end": 2.838125
         },
         {
           "text": "a",
-          "start": 3.397625,
-          "end": 3.433333
+          "start": 2.85,
+          "end": 2.885708
         },
         {
           "text": "change",
-          "start": 3.44525,
-          "end": 3.933333
+          "start": 2.897625,
+          "end": 3.314291
         },
         {
           "text": "that",
-          "start": 3.94525,
-          "end": 4.0405
+          "start": 3.326208,
+          "end": 3.409541
         },
         {
           "text": "was",
-          "start": 4.052375,
-          "end": 4.1595
+          "start": 3.421416,
+          "end": 3.528541
         },
         {
           "text": "never",
-          "start": 4.171416,
-          "end": 4.564291
+          "start": 3.540458,
+          "end": 3.909499
         },
         {
           "text": "approved",
-          "start": 4.576208,
-          "end": 5.004791
+          "start": 3.921416,
+          "end": 4.361874
         }
       ],
-      "duration": 5.352,
-      "audio_sha256": "c2f1703e6a047b9cd4fa868fbf905f7469ff7ef864794d940684c8ea99be866c",
+      "duration": 4.704,
+      "audio_sha256": "9b6f0a0ea97a0b10000caa578040af16820b3ff61d4db0af5f542c4501c4bc40",
       "available_seconds": 5,
-      "fits": false
+      "fits": true
     },
     {
       "text": "The leftover soap made the pad slippery, so it barely held on.",
@@ -436,7 +442,7 @@
         }
       ],
       "duration": 3.888,
-      "audio_sha256": "0e13806fd94abfe36dfde9137680c1e6fcfb169391e8f847810e2e5febba5d16",
+      "audio_sha256": "e9a63f0eb7e0ed24201ac7c916d3278cf1d7d6b84d7bad29834a74366e0696f2",
       "available_seconds": 3,
       "fits": false
     },
@@ -557,7 +563,7 @@
         }
       ],
       "duration": 6.096,
-      "audio_sha256": "89813ce33c4f5eb77b31c7ff9d369d5d3b5def23eb6c311e8c66d38c9eff7312",
+      "audio_sha256": "8a37943f12bfb46e945582e90e77657c8a5debfcc5eacb886b9b0407d9476ff6",
       "available_seconds": 5,
       "fits": false
     },
@@ -653,7 +659,7 @@
         }
       ],
       "duration": 4.584,
-      "audio_sha256": "a3f2757c70d08a93e3f930df1e5fe26ac38d6b61dee4338758542d62a46be40e",
+      "audio_sha256": "aa18e5220459f6a8d0cb841482589317f4b09c57a29cb89caea86683c5dd7599",
       "available_seconds": 4,
       "fits": false
     },
@@ -714,12 +720,12 @@
         }
       ],
       "duration": 2.808,
-      "audio_sha256": "2e3c636bb0305495d66b4c54d096a0ae6bbac4fc936976d7d34e288fe50bfd67",
+      "audio_sha256": "918248cf205f8eb734f757b32fa20de864dc6a040d2a550979d878434335987e",
       "available_seconds": 3,
       "fits": true
     }
   ],
-  "total_speech_seconds": 39.792,
+  "total_speech_seconds": 39.576,
   "target_seconds": 30,
   "production_approved": false
 }

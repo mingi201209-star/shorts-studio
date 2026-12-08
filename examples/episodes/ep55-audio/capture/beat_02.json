@@ -1,156 +1,76 @@
 {
-  "text": "Its pedal has a long metal pad on top, and a hard push could slide that pad off and wedge it into the trim above, holding the pedal down.",
+  "text": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, to fix it.",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
   "words": [
     {
-      "text": "Its",
+      "text": "In 2024",
       "start": 0.1,
-      "end": 0.290458
+      "end": 1.147624
     },
     {
-      "text": "pedal",
-      "start": 0.302375,
-      "end": 0.576166
+      "text": "Tesla",
+      "start": 1.314291,
+      "end": 1.671416
     },
     {
-      "text": "has",
-      "start": 0.588083,
-      "end": 0.742833
+      "text": "recalled",
+      "start": 1.683333,
+      "end": 2.099999
     },
     {
-      "text": "a",
-      "start": 0.75475,
-      "end": 0.814291
+      "text": "every",
+      "start": 2.19525,
+      "end": 2.397625
     },
     {
-      "text": "long",
-      "start": 0.826208,
-      "end": 1.242874
+      "text": "Cybertruck",
+      "start": 2.409541,
+      "end": 3.040499
     },
     {
-      "text": "metal",
-      "start": 1.25475,
-      "end": 1.528541
+      "text": "built",
+      "start": 3.052375,
+      "end": 3.278583
     },
     {
-      "text": "pad",
-      "start": 1.540458,
-      "end": 1.814249
+      "text": "so",
+      "start": 3.290458,
+      "end": 3.504749
     },
     {
-      "text": "on",
-      "start": 1.826208,
-      "end": 1.957166
+      "text": "far",
+      "start": 3.516666,
+      "end": 3.849999
     },
     {
-      "text": "top",
-      "start": 1.969041,
-      "end": 2.349999
+      "text": "3,878",
+      "start": 4.207125,
+      "end": 5.8262079
     },
     {
-      "text": "and",
-      "start": 2.683333,
-      "end": 2.754749
+      "text": "trucks",
+      "start": 5.838083,
+      "end": 6.254749
     },
     {
-      "text": "a",
-      "start": 2.766666,
-      "end": 2.790457
+      "text": "to",
+      "start": 6.302375,
+      "end": 6.397625
     },
     {
-      "text": "hard",
-      "start": 2.802375,
-      "end": 3.123791
-    },
-    {
-      "text": "push",
-      "start": 3.135708,
-      "end": 3.349999
-    },
-    {
-      "text": "could",
-      "start": 3.361916,
-      "end": 3.516666
-    },
-    {
-      "text": "slide",
-      "start": 3.528583,
-      "end": 3.969041
-    },
-    {
-      "text": "that",
-      "start": 3.980958,
-      "end": 4.111916
-    },
-    {
-      "text": "pad",
-      "start": 4.123791,
-      "end": 4.409499
-    },
-    {
-      "text": "off",
-      "start": 4.421416,
-      "end": 4.766666
-    },
-    {
-      "text": "and",
-      "start": 4.861916,
-      "end": 4.980957
-    },
-    {
-      "text": "wedge",
-      "start": 4.992875,
-      "end": 5.219083
+      "text": "fix",
+      "start": 6.409541,
+      "end": 6.695249
     },
     {
       "text": "it",
-      "start": 5.230958,
-      "end": 5.302374
-    },
-    {
-      "text": "into",
-      "start": 5.314291,
-      "end": 5.469041
-    },
-    {
-      "text": "the",
-      "start": 5.480958,
-      "end": 5.576208
-    },
-    {
-      "text": "trim",
-      "start": 5.588083,
-      "end": 5.826166
-    },
-    {
-      "text": "above",
-      "start": 5.838083,
-      "end": 6.195208
-    },
-    {
-      "text": "holding",
-      "start": 6.552375,
-      "end": 6.802375
-    },
-    {
-      "text": "the",
-      "start": 6.814291,
-      "end": 6.885707
-    },
-    {
-      "text": "pedal",
-      "start": 6.897625,
-      "end": 7.171416
-    },
-    {
-      "text": "down",
-      "start": 7.183333,
-      "end": 7.516666
+      "start": 6.707125,
+      "end": 6.85
     }
   ],
-  "duration": 7.872,
-  "audio_sha256": "82a4bb6e2517c5abb22cddeadb34c910643965b985b507647ac7caa820a5867c",
-  "available_seconds": 6,
+  "duration": 7.2,
+  "audio_sha256": "5dee970d6e0d16c113d224253265b72b4b55c3fd1db40a5398a543084fcedab9",
+  "available_seconds": 5,
   "fits": false
 }

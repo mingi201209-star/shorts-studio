@@ -1,101 +1,76 @@
 {
-  "text": "In 2024, Tesla recalled every Cybertruck built so far, 3,878 trucks, because the accelerator could get stuck pressed down.",
+  "text": "This Cybertruck gas pedal could jam pressed down, and the cause was soap.",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
   "words": [
     {
-      "text": "In 2024",
+      "text": "This",
       "start": 0.1,
-      "end": 1.159541
-    },
-    {
-      "text": "Tesla",
-      "start": 1.326208,
-      "end": 1.695249
-    },
-    {
-      "text": "recalled",
-      "start": 1.707125,
-      "end": 2.135708
-    },
-    {
-      "text": "every",
-      "start": 2.230958,
-      "end": 2.433333
+      "end": 0.35
     },
     {
       "text": "Cybertruck",
-      "start": 2.44525,
-      "end": 3.088125
+      "start": 0.361916,
+      "end": 0.933332
     },
     {
-      "text": "built",
-      "start": 3.1,
-      "end": 3.338083
+      "text": "gas",
+      "start": 0.94525,
+      "end": 1.254791
     },
     {
-      "text": "so",
-      "start": 3.35,
-      "end": 3.564291
-    },
-    {
-      "text": "far",
-      "start": 3.576208,
-      "end": 3.933333
-    },
-    {
-      "text": "3,878",
-      "start": 4.25475,
-      "end": 5.9333329
-    },
-    {
-      "text": "trucks",
-      "start": 5.94525,
-      "end": 6.409541
-    },
-    {
-      "text": "because",
-      "start": 6.671416,
-      "end": 6.921416
-    },
-    {
-      "text": "the",
-      "start": 6.933333,
-      "end": 6.992874
-    },
-    {
-      "text": "accelerator",
-      "start": 7.00475,
-      "end": 7.671416
+      "text": "pedal",
+      "start": 1.266666,
+      "end": 1.564291
     },
     {
       "text": "could",
-      "start": 7.707125,
-      "end": 7.861875
+      "start": 1.576208,
+      "end": 1.730958
     },
     {
-      "text": "get",
-      "start": 7.873791,
-      "end": 8.028541
-    },
-    {
-      "text": "stuck",
-      "start": 8.040458,
-      "end": 8.290458
+      "text": "jam",
+      "start": 1.742875,
+      "end": 2.016666
     },
     {
       "text": "pressed",
-      "start": 8.302375,
-      "end": 8.576166
+      "start": 2.028583,
+      "end": 2.314291
     },
     {
       "text": "down",
-      "start": 8.588083,
-      "end": 8.849999
+      "start": 2.326208,
+      "end": 2.623833
+    },
+    {
+      "text": "and",
+      "start": 2.921416,
+      "end": 2.980957
+    },
+    {
+      "text": "the",
+      "start": 2.992875,
+      "end": 3.064291
+    },
+    {
+      "text": "cause",
+      "start": 3.076208,
+      "end": 3.397624
+    },
+    {
+      "text": "was",
+      "start": 3.409541,
+      "end": 3.528582
+    },
+    {
+      "text": "soap",
+      "start": 3.540458,
+      "end": 3.921416
     }
   ],
-  "duration": 9.192,
-  "audio_sha256": "4cbe17b249c3e0494a6ccfa7ba1c204634c91cce6704798dbf92d13cf90be28e",
-  "available_seconds": 6,
+  "duration": 4.272,
+  "audio_sha256": "86f13d8d4cbfcf7cbc3de3d7a702093f353be0169cf40b3fb46473eee719dce5",
+  "available_seconds": 4,
   "fits": false
 }

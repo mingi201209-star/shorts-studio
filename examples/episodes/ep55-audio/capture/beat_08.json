@@ -1,0 +1,61 @@
+{
+  "text": "So if a pedal ever sticks, stand on the brake.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "if",
+      "start": 0.361916,
+      "end": 0.433332
+    },
+    {
+      "text": "a",
+      "start": 0.44525,
+      "end": 0.504791
+    },
+    {
+      "text": "pedal",
+      "start": 0.516666,
+      "end": 0.814291
+    },
+    {
+      "text": "ever",
+      "start": 0.826208,
+      "end": 0.969083
+    },
+    {
+      "text": "sticks",
+      "start": 0.980958,
+      "end": 1.373833
+    },
+    {
+      "text": "stand",
+      "start": 1.588083,
+      "end": 1.897624
+    },
+    {
+      "text": "on",
+      "start": 1.909541,
+      "end": 1.992874
+    },
+    {
+      "text": "the",
+      "start": 2.00475,
+      "end": 2.076166
+    },
+    {
+      "text": "brake",
+      "start": 2.088083,
+      "end": 2.445208
+    }
+  ],
+  "duration": 2.808,
+  "audio_sha256": "918248cf205f8eb734f757b32fa20de864dc6a040d2a550979d878434335987e",
+  "available_seconds": 3,
+  "fits": true
+}

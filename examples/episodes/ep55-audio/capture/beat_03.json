@@ -1,111 +1,121 @@
 {
-  "text": "The cause was soap, used to help slide the pad onto the pedal in a change that was never approved.",
+  "text": "A hard push could slide the pedal's long metal pad up and wedge it under the trim above, holding the pedal down.",
   "voice": "en-US-AndrewNeural",
   "rate": "+5%",
   "words": [
     {
-      "text": "The",
+      "text": "A",
       "start": 0.1,
-      "end": 0.25475
+      "end": 0.230958
     },
     {
-      "text": "cause",
-      "start": 0.266666,
-      "end": 0.516666
+      "text": "hard",
+      "start": 0.242875,
+      "end": 0.5405
     },
     {
-      "text": "was",
-      "start": 0.528583,
-      "end": 0.659541
+      "text": "push",
+      "start": 0.552375,
+      "end": 0.766666
     },
     {
-      "text": "soap",
-      "start": 0.671416,
-      "end": 0.969041
-    },
-    {
-      "text": "used",
-      "start": 1.266666,
-      "end": 1.457124
-    },
-    {
-      "text": "to",
-      "start": 1.469041,
-      "end": 1.528582
-    },
-    {
-      "text": "help",
-      "start": 1.540458,
-      "end": 1.766666
+      "text": "could",
+      "start": 0.778583,
+      "end": 0.933333
     },
     {
       "text": "slide",
-      "start": 1.778583,
-      "end": 2.147624
+      "start": 0.94525,
+      "end": 1.302375
     },
     {
       "text": "the",
-      "start": 2.159541,
-      "end": 2.230957
+      "start": 1.314291,
+      "end": 1.385707
+    },
+    {
+      "text": "pedal's",
+      "start": 1.397625,
+      "end": 1.766666
+    },
+    {
+      "text": "long",
+      "start": 1.778583,
+      "end": 2.135708
+    },
+    {
+      "text": "metal",
+      "start": 2.147625,
+      "end": 2.421416
     },
     {
       "text": "pad",
-      "start": 2.242875,
-      "end": 2.564291
+      "start": 2.433333,
+      "end": 2.695249
     },
     {
-      "text": "onto",
-      "start": 2.576208,
-      "end": 2.814291
+      "text": "up",
+      "start": 2.707125,
+      "end": 2.873791
+    },
+    {
+      "text": "and",
+      "start": 3.016666,
+      "end": 3.135707
+    },
+    {
+      "text": "wedge",
+      "start": 3.147625,
+      "end": 3.35
+    },
+    {
+      "text": "it",
+      "start": 3.361916,
+      "end": 3.445249
+    },
+    {
+      "text": "under",
+      "start": 3.457125,
+      "end": 3.635708
     },
     {
       "text": "the",
-      "start": 2.826208,
-      "end": 2.921458
+      "start": 3.647625,
+      "end": 3.719041
+    },
+    {
+      "text": "trim",
+      "start": 3.730958,
+      "end": 3.980958
+    },
+    {
+      "text": "above",
+      "start": 3.992875,
+      "end": 4.338125
+    },
+    {
+      "text": "holding",
+      "start": 4.69525,
+      "end": 4.933333
+    },
+    {
+      "text": "the",
+      "start": 4.94525,
+      "end": 5.016666
     },
     {
       "text": "pedal",
-      "start": 2.933333,
-      "end": 3.254749
+      "start": 5.028583,
+      "end": 5.314291
     },
     {
-      "text": "in",
-      "start": 3.266666,
-      "end": 3.385707
-    },
-    {
-      "text": "a",
-      "start": 3.397625,
-      "end": 3.433333
-    },
-    {
-      "text": "change",
-      "start": 3.44525,
-      "end": 3.933333
-    },
-    {
-      "text": "that",
-      "start": 3.94525,
-      "end": 4.0405
-    },
-    {
-      "text": "was",
-      "start": 4.052375,
-      "end": 4.1595
-    },
-    {
-      "text": "never",
-      "start": 4.171416,
-      "end": 4.564291
-    },
-    {
-      "text": "approved",
-      "start": 4.576208,
-      "end": 5.004791
+      "text": "down",
+      "start": 5.326208,
+      "end": 5.659541
     }
   ],
-  "duration": 5.352,
-  "audio_sha256": "c2f1703e6a047b9cd4fa868fbf905f7469ff7ef864794d940684c8ea99be866c",
-  "available_seconds": 5,
+  "duration": 6.024,
+  "audio_sha256": "92d07528bf8f11851c46a9b1aa13180c430707672879dc2cd74a186ae2f69c51",
+  "available_seconds": 6,
   "fits": false
 }

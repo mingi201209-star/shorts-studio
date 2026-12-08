@@ -4,7 +4,7 @@ pedal's press and the truck's two-pedal alert chime (the recall report: an audib
 tyres' roll, the motors' whine, which drops out as the brake cuts their power, the brakes' hiss to a stop; at the bench the soap
 pump's squirt and the foam's crackle, the pad sliding on, the riveter's bang. Outdoors a light wind and far traffic, inside a muffled
 cabin, a factory's hum at the bench. The channel's reveal sting on the reveal, a low pulse and drone under it all. Frame 0 carries
-the first 0.4 s alone: the lot's wind and far traffic."""
+the first 0.4 s alone: the cabin's low hum."""
 from __future__ import annotations
 
 import json
@@ -111,7 +111,10 @@ def render(n_samples: int) -> tuple[np.ndarray, list]:
         else:
             bed[i0:i1] += db(-40) * _band_noise(n, 80, 900, rng) + db(-46) * np.sin(2 * np.pi * 120 * t_film[i0:i1])
         if s["t0"] == 0.0:
-            ev(0.0, "frame 0: the lot's wind and far traffic (alone for the first 0.4 s)", s)
+            ev(0.0, "frame 0: the cabin's low hum (alone for the first 0.4 s)", s)
+            if s["label"] == "A0-hook":                                  # the hook: a warning chime over the jammed pedal
+                _place(fx, 0.15, _chime(), db(-20))
+                ev(0.15, "a warning chime over the jammed pedal", s)
         if sc["set"] == "truck":
             dr = sc.get("drive")
             if dr is not None:

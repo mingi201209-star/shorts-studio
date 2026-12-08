@@ -28,22 +28,23 @@ def test_pace_voice_and_card():
 def test_every_part_line_has_a_close_up():
     """The owner's rule (2026-12-05): the lines that explain a part have a shot that names it (checked on the pictures in assembly)."""
     parts = {s["label"]: s["part"] for s in tl.segments() if s["part"]}
-    assert {"pedal", "pad", "lip", "soap", "brake", "motor", "rivet"} <= set(parts.values())
+    assert {"pedal", "bottle", "pad", "lip", "soap", "brake", "motor", "rivet"} <= set(parts.values())
 
 
 def test_the_words_land_on_their_shots():
     """The owner's rule (2026-12-07): what is said is on screen. Key words fall inside the shot that shows them."""
     segs = {s["label"]: s for s in tl.segments()}
-    for label, (line, word) in {"A3-lot-high": (1, "3,878"), "B2-push": (2, "push"), "B3-slide": (2, "that"), "B4-wedge": (2, "wedge"),
-                                "C1-soap": (3, "soap,"), "E2-power": (5, "power"), "F2-rivet": (6, "rivet"),
-                                "G2-brake": (7, "brake.")}.items():
+    for label, (line, word) in {"A0-soap": (1, "soap."), "A3-lot-high": (2, "3,878"), "B2-push": (3, "push"), "B3-slide": (3, "up"),
+                                "B4-wedge": (3, "wedge"), "C1-soap": (4, "soap"), "E2-power": (6, "power"), "F2-rivet": (7, "rivet"),
+                                "G2-brake": (8, "brake.")}.items():
         t = tl.word_at(line, word.strip(".,"))
         assert segs[label]["t0"] <= t < segs[label]["t1"], (label, word, t)
 
 
-def test_frame_zero_shows_the_whole_truck():
+def test_frame_zero_is_the_thumbnail_picture():
+    """v2 (owner: the hook is weak): frame 0 is the thumbnail's picture, the pedal jammed down with no foot, the soap beside it."""
     st = tl.frame_state(0)
-    assert st["segment"] == "A1-truck" and st["set"] == "truck" and not st["lot"]
+    assert st["segment"] == "A0-hook" and st["set"] == "foot" and st["bottle"] and st["glow"] and st["foot"]["wedged"]
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
