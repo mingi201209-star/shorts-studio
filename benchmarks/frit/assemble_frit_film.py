@@ -103,7 +103,7 @@ def telemetry_matches_timeline(frames: list[dict], segs: list[dict]) -> dict:
         st = tl.frame_state(f, segs)
         t_ok = abs(p["t"] - st["t"]) <= 2e-5
         bad = (fr["segment"] != st["segment"] or not t_ok or p["set"] != st["set"] or p["overlay"] != st["overlay"] or
-               p["card"] != st["card"] or any(p[k] != st[k] for k in ("lift", "frit", "dots", "age", "heat", "sag", "warped", "sun", "visors", "off")))
+               p["card"] != st["card"] or any(p[k] != st[k] for k in ("lift", "frit", "dots", "age", "heat", "sag", "warped", "sun", "visors", "off", "paint", "bead", "beam")))
         if bad:
             problems.append(f"frame {f}: drawn as {fr['segment']} at t={p['t']}, the timeline gives {st['segment']} at t={st['t']}")
         if len(problems) > 5:
@@ -131,20 +131,21 @@ def visible_action(frames: list[dict]) -> dict:
     wind = lambda p: p["set"] == "wind" and p["frit"] == 1 and p["dots"] == 1 and p["lift"] == 0
     need("A0-hook", lambda ps: all(wind(p) and p["cam_mode"] == "g" for p in ps), "the band and its dots on the glass, from inside")
     need("A1-dots", lambda ps: all(wind(p) for p in ps), "the dots, close")
-    need("B1-band", lambda ps: all(wind(p) for p in ps), "the black band")
+    need("B1-band", lambda ps: all(wind(p) and p["overlay"] == "trace_band" for p in ps), "the black band, traced round the glass")
     need("B2-frit", lambda ps: all(wind(p) for p in ps), "the band's edge, close")
     need("B3-baked", lambda ps: all(p["set"] == "oven" and p["heat"] > 0.5 and p["sag"] == 0 for p in ps), "the flat glass baking in the furnace")
     need("C1-corner", lambda ps: all(wind(p) for p in ps), "the glass on the body")
     need("C2-lift", lambda ps: ps[0]["lift"] < 0.05 and ps[-1]["lift"] > 0.95, "the glass lifting off its bead")
-    need("C4-around", lambda ps: all(p["lift"] == 1 and p["off"] for p in ps), "the whole bead, the glass set aside")
+    need("B2b-paint", lambda ps: ps[-1]["paint"] - ps[0]["paint"] > 0.25 and all(p["set"] == "oven" for p in ps), "the squeegee printing the paint on")
+    need("C4-around", lambda ps: ps[-1]["bead"] - ps[0]["bead"] > 0.08 and all(p["off"] and p["bead"] < 1 for p in ps), "the nozzle laying the bead along the edge")
     for lab in ("D1-sun", "D2-uv"):
-        need(lab, lambda ps: all(p["lift"] == 1 and p["frit"] == 0 and p["overlay"] == "uv" for p in ps), "the rays on the bare bead")
-    need("D3-age", lambda ps: ps[0]["age"] < 0.1 and ps[-1]["age"] > 0.9 and all(p["overlay"] == "uv" for p in ps), "the bead ageing in the rays")
+        need(lab, lambda ps: all(p["lift"] == 1 and p["frit"] == 0 and p["beam"] for p in ps), "the sun's rays shining on the bare bead")
+    need("D3-age", lambda ps: ps[0]["age"] < 0.1 and ps[-1]["age"] > 0.9 and all(p["beam"] for p in ps), "the bead ageing in the rays")
     for lab in ("E1-block", "J2-block"):
         need(lab, lambda ps: all(wind(p) and p["overlay"] == "uv_block" for p in ps), "the rays stopped at the band")
-    need("E2-hides", lambda ps: all(wind(p) for p in ps), "the band over the bead line")
-    for lab in ("E3-grip", "J1-hold"):
-        need(lab, lambda ps: all(0 < p["lift"] < 0.2 and p["frit"] == 1 for p in ps), "the band's underside on the bead")
+    need("E2-hides", lambda ps: ps[0]["frit"] < 0.1 and ps[-1]["frit"] > 0.9, "the band appearing over the bead line")
+    need("E3-grip", lambda ps: ps[0]["lift"] > 0.25 and ps[-1]["lift"] < 0.02 and all(p["frit"] == 1 for p in ps), "the band pressing down onto the bead")
+    need("J1-hold", lambda ps: all(wind(p) and p["overlay"] == "trace_bead" for p in ps), "the glue bead traced round the glass under the band")
     need("F1-why", lambda ps: all(wind(p) for p in ps), "the dots shrinking")
     need("F2-oven", lambda ps: ps[0]["sag"] < 0.1 and ps[-1]["sag"] > 0.9 and all(p["set"] == "oven" for p in ps), "the glass bending in the oven")
     need("F3-hot", lambda ps: ps[-1]["heat"] > ps[0]["heat"] and all(p["dots"] == 1 for p in ps), "the black band heating up")
@@ -154,8 +155,8 @@ def visible_action(frames: list[dict]) -> dict:
     need("H1-spread", lambda ps: all(p["set"] == "oven" and p["dots"] == 1 and p["heat"] == 1 for p in ps), "the dots spreading the heat")
     need("H2-straight", lambda ps: all(p["set"] == "lens" and not p["warped"] for p in ps), "straight stripes through clear glass")
     need("I1-patch", lambda ps: all(wind(p) for p in ps), "the patch of dots behind the mirror")
-    need("I2-third", lambda ps: all(p["visors"] and p["overlay"] == "ring" and p["cam_mode"] == "w" for p in ps), "the visors and the ringed patch")
-    need("I3-gap", lambda ps: all(p["visors"] and p["sun"] for p in ps), "the sun in the gap between the visors")
+    need("I2-third", lambda ps: ps[0]["visors"] < 0.1 and ps[-1]["visors"] > 0.9 and all(p["overlay"] == "ring" for p in ps), "the visors folding down round the ringed patch")
+    need("I3-gap", lambda ps: all(p["visors"] == 1 and p["sun"] for p in ps), "the sun in the gap between the visors")
     need("J3-view", lambda ps: all(wind(p) for p in ps), "the band and its dots again")
     return {"status": "FAIL" if problems else "PASS", "problems": problems}
 

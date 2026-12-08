@@ -100,6 +100,7 @@ def build(samples: int):
     ctx["flat"] = {o.name: [v.co.copy() for v in o.data.vertices] for o in S["oven"]["glass"] + S["oven"]["frit"]}
     M = S["M"]
     ctx["vals"] = {"frit": FS.node(M["frit"], "Frit"), "dots": FS.node(M["frit"], "Dots"), "heat": FS.node(M["frit"], "Heat"),
+                   "paint": FS.node(M["frit"], "Paint"),
                    "age": FS.node(M["urethane"], "Age"), "glow": FS.node(M["brick"], "Glow")}
     for lo, tgt in ((S["lamps"]["oven_key"], FS.OVEN_ORIGIN + Vector((0.0, 0.0, 0.5))), (S["lamps"]["lens_key"], FS.LENS_ORIGIN + Vector((0.0, 0.6, 0.3))),
                     (S["lamps"]["cabin_fill"], FS.on_glass(0.0, 0.6, -0.3))):
@@ -181,6 +182,7 @@ def place(ctx, st) -> dict:
     V["dots"].default_value = float(st["dots"])
     V["heat"].default_value = st["heat"] if s == "oven" else 0.0
     V["age"].default_value = st["age"]
+    V["paint"].default_value = st["paint"]
     cm = st["cam"]
     cam = {"loc": tuple(to_world(ctx, cm["mode"], cm["loc"])), "target": tuple(to_world(ctx, cm["mode"], cm["target"])), "lens": cm["lens"],
            "fstop": cm["fstop"]}
@@ -193,7 +195,27 @@ def place(ctx, st) -> dict:
         c.show(_mesh(Wd["lift"].children_recursive), not st["off"])     # "off": the glass set aside, the whole bead in view
         inside = cm["mode"] == "w"
         for v in Wd["visors"]:
-            v.matrix_basis = Matrix(v["down"] if st["visors"] else v["up"])
+            v.matrix_basis = Matrix(v["up"]).lerp(Matrix(v["down"]), st["visors"])
+        laid = Wd["laid"]
+        laying = 0.0 < st["bead"] < 1.0
+        laid.data.bevel_factor_end = max(0.002, st["bead"])
+        c.show(Wd["bead"], not laying)                                   # while it is being laid, the open copy grows instead
+        c.show([laid] + Wd["nozzle_parts"], laying)
+        if laying:                                                      # the nozzle rides the growing end of the bead
+            pts = [Vector(p) for p in laid["pts"]]                     # the bead's end, by length along its path (as Blender cuts it)
+            segs = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]
+            left = st["bead"] * sum(segs)
+            i = 0
+            while i < len(segs) - 1 and left > segs[i]:
+                left -= segs[i]
+                i += 1
+            a, b2 = pts[i], pts[i + 1]
+            pos = a.lerp(b2, min(1.0, left / segs[i]))
+            along = (b2 - a).normalized()
+            tilt = Matrix.Rotation(0.45, 4, along.cross(Vector((0, 0, 1))).normalized()) if along.length > 0 else Matrix.Identity(4)
+            Wd["nozzle"].matrix_basis = Matrix.Translation(pos + Vector((0, 0, 0.004))) @ tilt
+        c.show(Wd["beams"], st["beam"])
+        Wd["uv_lamp"].data.energy = 60.0 if st["beam"] else 0.0
         _lamps(ctx, {"cabin_fill": 3.0 if inside else 0.0})
         subject = Wd["glass"]
     elif s == "oven":
@@ -205,6 +227,11 @@ def place(ctx, st) -> dict:
                 v.co = Vector((base.x, base.y, base.z - 0.11 * sag * (1.0 - 0.85 * x * x) * (1.0 - 0.3 * y * y)))
             o.data.update()
         V["glow"].default_value = 0.15 + 0.35 * st["heat"]
+        printing = st["paint"] < 1.0
+        c.show(O["squeegee_parts"] + O["table"], printing)
+        c.show(O["ring"], not printing)                                  # printed flat on a table, before it goes on the bending ring
+        if printing:
+            O["squeegee"].location = (-FS.W / 2 + st["paint"] * FS.W * 1.02, 0.0, 0.004)
         _lamps(ctx, {"oven_key": 6.0})
         subject = O["glass"]
     else:
@@ -220,9 +247,11 @@ def place(ctx, st) -> dict:
         lift_m = S["wind"]["lift"].matrix_world @ FS.glass_frame().inverted()
         pts = {"bead": [px(ctx, FS.on_glass(u, FS.BEAD_IN, -0.011)) for u in us],
                "band": [px(ctx, lift_m @ FS.on_glass(u, FS.BEAD_IN, 0.0)) for u in us],
-               "patch": px(ctx, FS.on_glass(0.0, FS.H - FS.BAND_TOP - 0.075, 0.0))}
-    info = {"set": s, "t": st["t"], "lift": st["lift"], "frit": st["frit"], "dots": st["dots"], "age": st["age"], "heat": st["heat"],
-            "sag": st["sag"], "warped": st["warped"], "sun": st["sun"], "visors": st["visors"], "off": st["off"], "overlay": st["overlay"], "card": st["card"], "fstop": cam["fstop"],
+               "patch": px(ctx, FS.on_glass(0.0, FS.H - FS.BAND_TOP - 0.075, 0.0)),
+               "rim_band": [px(ctx, lift_m @ FS.on_glass(u, v, 0.0)) for u, v in FS.rim(FS.BEAD_IN)],
+               "rim_bead": [px(ctx, FS.on_glass(u, v, -0.011)) for u, v in FS.rim(FS.BEAD_IN)]}
+    info = {"set": s, "t": st["t"], "u": st["u"], "lift": st["lift"], "frit": st["frit"], "dots": st["dots"], "age": st["age"], "heat": st["heat"],
+            "sag": st["sag"], "warped": st["warped"], "sun": st["sun"], "visors": st["visors"], "off": st["off"], "paint": st["paint"], "bead": st["bead"], "beam": st["beam"], "overlay": st["overlay"], "card": st["card"], "fstop": cam["fstop"],
             "cam_mode": cm["mode"], "subject_box": union_box(ctx, subject), "points": pts}
     if st["part"]:
         info["part"] = st["part"]["name"]

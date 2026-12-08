@@ -70,9 +70,21 @@ def render(n_samples: int) -> tuple[np.ndarray, list]:
             _place(fx, s["t0"] + 0.1 * dur, _peel(k, rng), db(-16))
             _place(fx, s["t0"] + 0.15 * dur, _knock(rng, 110, 0.06, 0.3), db(-18))
             ev(s["t0"] + 0.1 * dur, "the glass peeling off its bead, a creak", s)
-        if sc.get("overlay") == "uv":
+        if sc.get("beam"):
             _place(fx, s["t0"], _shimmer(n, rng), db(-26))
             ev(s["t0"], "the sun's rays: a thin shimmer", s)
+        if isinstance(sc.get("bead"), tuple):                            # the nozzle squeezing the bead out: a wet, ribbed squelch
+            k = int(0.9 * dur * SR)
+            _place(fx, s["t0"] + 0.05 * dur, _peel(k, rng) * 0.8 + 0.4 * _band_noise(k, 80, 400, rng) * _env(k, 0.05, 0.1), db(-16))
+            ev(s["t0"] + 0.05 * dur, "the nozzle squeezing out the bead", s)
+        if isinstance(sc.get("paint"), tuple):                           # the squeegee dragging the enamel across the glass
+            k = int(0.85 * dur * SR)
+            _place(fx, s["t0"] + 0.05 * dur, _band_noise(k, 600, 5000, rng) * _env(k, 0.04, 0.12), db(-18))
+            ev(s["t0"] + 0.05 * dur, "the squeegee sweeping the paint on", s)
+        if sc.get("visors") and isinstance(sc.get("visors"), tuple):
+            for k in range(2):
+                _place(fx, s["t0"] + 0.25 * dur + 0.15 * k, _knock(rng, 160, 0.03, 0.15), db(-18))
+            ev(s["t0"] + 0.25 * dur, "the sun visors flipping down", s)
         if isinstance(sc.get("age"), tuple):
             fx[i0:i1] += db(-26) * _crackle(n, rng, 60.0) * np.linspace(0.2, 1.0, n)
             ev(s["t0"], "the bead drying and cracking", s)

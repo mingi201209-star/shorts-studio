@@ -2,7 +2,9 @@
 
 - "uv": the sun's UV rays, violet arrows coming down onto the bare urethane bead.
 - "uv_block": the same rays stopped at the black band, a short orange flash where each one lands on it.
-- "ring": an orange ring round the patch of dots behind the mirror (the third visor)."""
+- "ring": an orange ring round the patch of dots behind the mirror (the third visor).
+- "trace_band": a glowing orange line drawn round the glass along the black band, growing over the shot (what "the frit" is).
+- "trace_bead": a glowing yellow line drawn round the glass along the hidden glue bead under the band (what the band holds)."""
 from __future__ import annotations
 
 from PIL import Image, ImageDraw
@@ -11,7 +13,8 @@ from benchmarks.elk_test.elk_overlay import ORANGE, _glow
 from benchmarks.ignition.ignition_overlay import card  # noqa: F401  (re-exported for the assembler)
 from benchmarks.pedal.pedal_overlay import arrow
 
-VIOLET = (190, 110, 255)
+VIOLET = (205, 120, 255)
+YELLOW = (255, 214, 60)
 RAY = (-0.45, 1.0)                     # the rays' screen direction: down and to the left, the way the sun's light falls on the glass
 
 
@@ -21,10 +24,10 @@ def _rays(d, targets, s, col, stop=False):
             continue
         if k % 2:                          # every other point: a ray each 8 cm along the edge
             continue
-        a = (b[0] - RAY[0] * 260 * s, b[1] - RAY[1] * 260 * s)
-        arrow(d, a, b, col, int(12 * s), 220 * s, int(32 * s))
+        a = (b[0] - RAY[0] * 330 * s, b[1] - RAY[1] * 330 * s)
+        arrow(d, a, b, col, int(22 * s), 330 * s, int(56 * s))
         if stop:
-            r = 26 * s
+            r = 40 * s
             d.ellipse([b[0] - r, b[1] - r, b[0] + r, b[1] + r], fill=ORANGE + (230,))
 
 
@@ -40,6 +43,13 @@ def draw(im: Image.Image, p: dict) -> Image.Image:
         _rays(d, pts.get("bead", []), s, VIOLET)
     elif ov == "uv_block":
         _rays(d, pts.get("band", []), s, VIOLET, stop=True)
+    elif ov in ("trace_band", "trace_bead"):
+        line = pts.get("rim_band" if ov == "trace_band" else "rim_bead", [])
+        k = max(2, int(len(line) * min(1.0, 0.15 + 1.4 * p.get("u", 1.0))))      # the line draws itself round the glass
+        col = (ORANGE if ov == "trace_band" else YELLOW) + (255,)
+        for a, b in zip(line[:k - 1], line[1:k]):
+            if a is not None and b is not None:
+                d.line([tuple(a), tuple(b)], fill=col, width=int(16 * s))
     elif ov == "ring":
         c = pts.get("patch")
         if c is not None:

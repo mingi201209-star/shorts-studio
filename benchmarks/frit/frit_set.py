@@ -47,6 +47,13 @@ def glass_frame() -> Matrix:
     return Matrix.Translation(WIND_ORIGIN) @ Matrix.Rotation(RAKE, 4, "X")
 
 
+def rim(inset: float, n: int = 24) -> list[tuple[float, float]]:
+    """(u, v) round the glass, `inset` in from its edge: bottom left to right, up, across the top, down; closed."""
+    a, b, t = -W / 2 + inset, W / 2 - inset, H - inset
+    seg = lambda p, q: [(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n) for i in range(n)]
+    return seg((a, inset), (b, inset)) + seg((b, inset), (b, t)) + seg((b, t), (a, t)) + seg((a, t), (a, inset)) + [(a, inset)]
+
+
 def bow(u: float) -> float:
     return -BOW * (u / (W / 2)) ** 2
 
@@ -119,6 +126,9 @@ def frit_mask(nt, size=(W, H)):
     in_patch = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", du, VISOR_W / 2), _math(nt, "GREATER_THAN", dv, 0.0))
     vis = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", in_patch, _math(nt, "LESS_THAN", dist, r_vis)), dots_on)
     cover = _math(nt, "MAXIMUM", band, _math(nt, "MAXIMUM", dots, vis))
+    # "Paint" (0..1): how far the printing squeegee has swept across from the left edge (1: all printed)
+    painted = _math(nt, "LESS_THAN", um, _math(nt, "MULTIPLY", _value(nt, "Paint", 1.0), w * 1.02))
+    cover = _math(nt, "MULTIPLY", cover, painted)
     return _math(nt, "MULTIPLY", cover, _value(nt, "Frit", 1.0)), band
 
 
@@ -180,6 +190,9 @@ def materials() -> dict:
         "dash": R.textured("Dash", "fabric_leather_01", 0.3, (0.035, 0.035, 0.04), 1.0, 0.25),
         "plastic": R.micro(R.pbr("Mirror housing", (0.02, 0.02, 0.022), 0.42), 3000.0, 0.03),
         "mirror": R.pbr("Mirror glass", (0.9, 0.9, 0.9), 0.02, 1.0),
+        "cartridge": R.pbr("Cartridge", (0.86, 0.85, 0.8), 0.45, 0.0),
+        "table": R.pbr("Print table", (0.82, 0.83, 0.85), 0.6, 0.0),
+        "uvray": uvray_material(),
         "visor": R.textured("Sun visor", "polar_fleece", 0.18, (0.42, 0.4, 0.36), 1.0, 0.7, sheen=0.3),
         "headliner": R.textured("Headliner", "polar_fleece", 0.25, (0.5, 0.48, 0.44), 1.0, 0.7, sheen=0.3),
         "wiper": R.micro(R.pbr("Wiper arm", (0.015, 0.015, 0.017), 0.45, 0.3), 2500.0, 0.03),
@@ -284,6 +297,51 @@ def ring_curve(name, inset, w_off, r, mat, parent, flat=1.0):
     return o
 
 
+def _cone(name, r_tip, r_base, length, mat, parent, cut=0.0):
+    """A nozzle's cone: tip at the local origin, opening up along +Z."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=r_tip, radius2=r_base, depth=length)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.0, 0.0, length / 2))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    o.data.materials.append(mat)
+    for f in o.data.polygons:
+        f.use_smooth = True
+    bpy.context.scene.collection.objects.link(o)
+    o.parent = parent
+    return o
+
+
+def _shaft(name, p0, p1, r0, r1, mat, parent):
+    """A light shaft: a cone from p0 (narrow, where it lands) to p1 (wide, toward the sun)."""
+    d = p1 - p0
+    o = _cone(name, r0, r1, d.length, mat, parent)
+    o.matrix_basis = Matrix.Translation(p0) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    o.visible_shadow = False
+    return o
+
+
+def uvray_material():
+    mt = bpy.data.materials.new("UV ray")
+    mt.use_nodes = True
+    nt = mt.node_tree
+    for n in list(nt.nodes):
+        if n.name != "Material Output":
+            nt.nodes.remove(n)
+    out = nt.nodes["Material Output"]
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.62, 0.32, 1.0, 1.0)
+    em.inputs["Strength"].default_value = 1.6
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(tr.outputs[0], add.inputs[0])
+    nt.links.new(em.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], out.inputs["Surface"])
+    return mt
+
+
 def wind(M) -> dict:
     root = empty("Wind set", None, glass_frame())
     lift = empty("Glass lift", root)
@@ -295,7 +353,7 @@ def wind(M) -> dict:
     flange = []
     for nm, (u0, u1, v0, v1) in {"bottom": (-W / 2 - 0.02, W / 2 + 0.02, -0.02, 0.06), "top": (-W / 2 - 0.02, W / 2 + 0.02, H - 0.06, H + 0.02),
                                  "left": (-W / 2 - 0.02, -W / 2 + 0.06, -0.02, H + 0.02), "right": (W / 2 - 0.06, W / 2 + 0.02, -0.02, H + 0.02)}.items():
-        o = sheet(f"Flange {nm}", M["primer"], root, -0.0052 - 0.0115, nu=24, nv=4, size=(u1 - u0, v1 - v0), curved=False)
+        o = sheet(f"Flange {nm}", M["paint"], root, -0.0052 - 0.0115, nu=24, nv=4, size=(u1 - u0, v1 - v0), curved=False)
         o.data.transform(Matrix.Translation(((u0 + u1) / 2, v0, 0.0)))
         for v in o.data.vertices:
             v.co.z += bow(v.co.x)
@@ -344,7 +402,34 @@ def wind(M) -> dict:
         v.co = Vector((v.co.x, -0.42 - y, 0.95 - 0.06 * (y / 1.6) ** 1.5 - 0.06 * (v.co.x / 0.95) ** 2))
     sides = [R.rbox(f"Body side {sx}", (sx * 0.95 - 0.03, -2.0, 0.35), (sx * 0.95 + 0.03, 2.4, 0.98), M["paint"], None, r=0.02) for sx in (-1, 1)]
     body += [bonnet] + sides
+    # the bead is laid by a nozzle: the curve grows along its points ("bead" 0..1), the nozzle riding its end
+    pts = [tuple(p.co[:3]) for p in bead.data.splines[0].points]
+    laid = R.curve("Urethane bead laid", pts + [pts[0]], 0.0075, M["urethane"], root, closed=False)
+    laid.data.splines[0].order_u = 2                                     # straight segments, so a fraction of the points is a fraction of the path
+    laid.data.bevel_factor_mapping_end = "SPLINE"
+    laid["pts"] = [list(p) for p in pts + [pts[0]]]
+    nozzle = empty("Nozzle", root)
+    tip = _cone("Nozzle tip", 0.003, 0.011, 0.07, M["plastic"], nozzle, 0.006)
+    cart = R.rbox("Nozzle cartridge", (-0.028, -0.028, 0.075), (0.028, 0.028, 0.32), M["cartridge"], nozzle, r=0.012, subsurf=1)
+    gun = R.rbox("Nozzle gun", (-0.012, -0.05, 0.2), (0.012, 0.0, 0.34), M["steel"], nozzle, r=0.004)
+    nozzle_parts = [tip, cart, gun]
+    # the sun's UV rays: glowing shafts coming down onto the bead along the bottom-left edge
+    sun_dir = Vector((-0.25, 0.45, 1.0)).normalized()
+    beams = []
+    for k, u in enumerate((-0.66, -0.6, -0.54, -0.48, -0.42)):
+        p0 = Vector((u, BEAD_IN, bow(u) - 0.004))
+        beams.append(_shaft(f"UV ray {k}", p0, p0 + 1.1 * sun_dir, 0.006, 0.05, M["uvray"], root))
+    bpy.ops.object.light_add(type="SPOT", location=(0, 0, 0))
+    uv_lamp = bpy.context.object
+    uv_lamp.name = "UV lamp"
+    uv_lamp.parent = root
+    uv_lamp.location = Vector((-0.54, BEAD_IN, 0.0)) + 0.6 * sun_dir
+    uv_lamp.rotation_euler = (-sun_dir).to_track_quat("-Z", "Y").to_euler()
+    uv_lamp.data.energy, uv_lamp.data.color, uv_lamp.data.spot_size = 0.0, (0.62, 0.38, 1.0), math.radians(30)
+    uv_lamp.data.shadow_soft_size = 0.02
+    uv_lamp.visible_camera = uv_lamp.visible_glossy = uv_lamp.visible_transmission = False
     return {"root": root, "lift": lift, "glass": [glass], "frit": [frit], "mould": [mould], "bead": [bead], "flange": flange,
+            "laid": laid, "nozzle": nozzle, "nozzle_parts": nozzle_parts, "beams": beams, "uv_lamp": uv_lamp,
             "body": body, "inside": [dash, head, mount, stem, mhouse, mglass] + visors + cabin, "mirror": [mount, stem, mhouse, mglass],
             "visors": visors}
 
@@ -365,7 +450,15 @@ def oven(M) -> dict:
     holder = empty("Oven sheet", root, Matrix.Translation((0.0, -H / 2, 0.565)))
     glass = sheet("Oven glass", M["glass"], holder, 0.0, nu=40, nv=26, curved=False, thick=0.0052)
     frit = sheet("Oven frit", M["frit"], holder, -0.0023, nu=40, nv=26, curved=False)
-    return {"root": root, "walls": walls, "ring": ring, "holder": holder, "glass": [glass], "frit": [frit]}
+    # the printing squeegee: a rubber blade across the sheet on an aluminium bar, sweeping the black enamel on ("Paint")
+    table = R.rbox("Print table", (-0.85, -0.6, 0.47), (0.85, 0.6, 0.556), M["table"], root, r=0.004)
+    squeegee = empty("Squeegee", holder)
+    blade = R.rbox("Squeegee blade", (-0.006, -0.05, 0.0), (0.006, H + 0.05, 0.035), M["rubber"], squeegee, r=0.003)
+    bar = R.rbox("Squeegee bar", (-0.025, -0.07, 0.035), (0.025, H + 0.07, 0.07), M["steel"], squeegee, r=0.006)
+    grips = [R.rbox(f"Squeegee grip {k}", (-0.018, y - 0.04, 0.07), (0.018, y + 0.04, 0.16), M["plastic"], squeegee, r=0.01)
+             for k, y in enumerate((0.2, H - 0.2))]
+    return {"root": root, "walls": walls, "ring": ring, "holder": holder, "glass": [glass], "frit": [frit], "squeegee": squeegee,
+            "squeegee_parts": [blade, bar] + grips, "table": [table]}
 
 
 def lens(M) -> dict:
