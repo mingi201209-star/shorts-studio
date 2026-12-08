@@ -57,6 +57,10 @@ See `examples/episodes/ep56-facts/README.md` (The Drive, SlashGear, Yahoo Autos,
 
 ## Gates
 
-Checked before the CI render on the full telemetry (all 1229 frames): part_closeup, opening_hook, pace, scene_alignment,
-telemetry_matches_timeline, visible_action (all 28 shots), text_on_screen PASS; sound: speech 19.7 dB over effects, -15.1 LUFS.
-CI film results are added below when the run finishes.
+All 12 gates PASS on the CI film (1080x1920, 1229 frames, 51.2 s; run 48064188790; mp4 sha256 c56ad3e10af884e4...): part_closeup,
+pace (32.8 cuts/min, 199 wpm), opening_hook (held 2.86 s, the dots 58% of the width), scene_alignment, telemetry_matches_timeline,
+visible_action (all 28 shots), reveal_sting (F2-oven), text_on_screen (the 7 keyword cards), smoothness, black_opening,
+captions_visible, audio_mix (-15.1 LUFS, speech 19.7 dB over effects). Full report: film-report.json.
+
+Known weak spots (from the contact sheet): I1 ("the patch of dots behind your mirror") is seen from outside over the roof and the
+patch is blurred, not crisp; the UV ray arrows (D1-D3, E1, J2) are thin at phone size; C2 shows mostly the bonnet as the glass lifts.
