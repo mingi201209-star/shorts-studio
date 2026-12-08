@@ -51,11 +51,16 @@ Do you know where your car's manual door release is? 🚪👇
 
 ## Gates
 
-All 13 gates PASS on the CI film (1080x1920, 1001 frames, 41.7 s; run 47656270772):
-physics, part_closeup (A3-latch-shut latch 39%, A4-child child 47%, B1-handle handle 95%, B2-switch switch 43%, B3-motor motor 43%,
-B4-latch latch 69%, C1-battery battery 49%, C2-drain battery 72%, D1-stall latch 64%, D2-child child 59%, D3-smash window 75%,
-E1-inside trim 97%, E2-pocket release 40%, F1-handle handle 43%, F3-cables cable 58%, F4-cable-opens latch 69%, G1-pull release 39%),
-pace (33.1 cuts/min, 187 wpm), opening_hook (held 3.53 s, subject 89% wide), scene_alignment, telemetry_matches_timeline,
-visible_action, reveal_sting, text_on_screen (174,000, 2027), smoothness, black_opening, captions_visible,
-audio_mix (speech over effects 15.8 dB, -15.1 LUFS).
-Full report: film-report.json. Not uploaded; first human view pending.
+v3 (photoreal, every shot matched to its line), all 13 gates PASS on the CI film (1080x1920, 1001 frames, 41.7 s; run 47919677743):
+physics, part_closeup, pace (33.1 cuts/min, 187 wpm), opening_hook, scene_alignment, telemetry_matches_timeline, visible_action,
+reveal_sting, text_on_screen (174,000, 2027), smoothness, black_opening, captions_visible, audio_mix. Full report: film-report.json.
+
+What v3 changed (owner, 2026-12-07: "what is said must be what is on screen"):
+- v2 made the film photoreal: a real place (CC0 HDRI), real-shaped parts with PBR materials, cutaways, real depth of field.
+- "174,000 Teslas" shows our red car's side with the child in the window (v2: a stranger's car in a photo).
+- "couldn't open the door" and "the handle did nothing" show the handle pressed and the door staying shut.
+- "no warning at all" shows the parked car looking normal (v2: an empty street); "every door" shows both doors (v2: trees).
+- "a mechanical release inside" shows the red release strap uncovered, cable glowing; "tucked away", the mat back over it.
+- "a small child can't find it or pull it" shows the child in the seat, the release low on the door.
+- the switch close-up is tighter (v2 failed part_closeup at 33%).
+Not uploaded; first human view pending.

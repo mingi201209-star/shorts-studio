@@ -37,105 +37,111 @@
   "problems": [],
   "shots": [
    {
-    "label": "A3-latch-shut",
-    "part": "latch",
-    "size_min": 0.392,
+    "label": "A3-handle-stuck",
+    "part": "handle",
+    "size_min": 0.533,
     "inside_min": 1.0
    },
    {
     "label": "A4-child",
     "part": "child",
-    "size_min": 0.47,
+    "size_min": 0.5,
     "inside_min": 1.0
    },
    {
     "label": "B1-handle",
     "part": "handle",
-    "size_min": 0.946,
-    "inside_min": 0.736
+    "size_min": 0.896,
+    "inside_min": 0.833
    },
    {
     "label": "B2-switch",
     "part": "switch",
-    "size_min": 0.428,
-    "inside_min": 1.0
+    "size_min": 0.463,
+    "inside_min": 0.895
    },
    {
     "label": "B3-motor",
     "part": "motor",
-    "size_min": 0.426,
+    "size_min": 0.414,
     "inside_min": 1.0
    },
    {
     "label": "B4-latch",
     "part": "latch",
     "size_min": 0.691,
-    "inside_min": 0.933
+    "inside_min": 0.944
    },
    {
     "label": "C1-battery",
     "part": "battery",
-    "size_min": 0.493,
+    "size_min": 0.505,
     "inside_min": 1.0
    },
    {
     "label": "C2-drain",
     "part": "battery",
-    "size_min": 0.721,
+    "size_min": 0.74,
     "inside_min": 1.0
    },
    {
-    "label": "D1-stall",
-    "part": "latch",
-    "size_min": 0.643,
-    "inside_min": 0.983
+    "label": "D1-handle-dead",
+    "part": "handle",
+    "size_min": 0.497,
+    "inside_min": 1.0
    },
    {
     "label": "D2-child",
     "part": "child",
-    "size_min": 0.592,
+    "size_min": 0.627,
     "inside_min": 1.0
    },
    {
     "label": "D3-smash",
     "part": "window",
-    "size_min": 0.749,
-    "inside_min": 0.869
+    "size_min": 0.73,
+    "inside_min": 0.886
    },
    {
-    "label": "E1-inside",
-    "part": "trim",
-    "size_min": 0.966,
-    "inside_min": 0.941
+    "label": "E1-release",
+    "part": "release",
+    "size_min": 0.432,
+    "inside_min": 1.0
    },
    {
     "label": "E2-pocket",
     "part": "release",
-    "size_min": 0.401,
+    "size_min": 0.386,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E3-child-view",
+    "part": "child",
+    "size_min": 0.462,
     "inside_min": 1.0
    },
    {
     "label": "F1-handle",
     "part": "handle",
-    "size_min": 0.426,
+    "size_min": 0.408,
     "inside_min": 1.0
    },
    {
     "label": "F3-cables",
     "part": "cable",
-    "size_min": 0.579,
+    "size_min": 0.578,
     "inside_min": 1.0
    },
    {
     "label": "F4-cable-opens",
     "part": "latch",
     "size_min": 0.691,
-    "inside_min": 0.926
+    "inside_min": 0.937
    },
    {
     "label": "G1-pull",
     "part": "release",
-    "size_min": 0.39,
+    "size_min": 0.47,
     "inside_min": 1.0
    }
   ]
@@ -151,8 +157,8 @@
   "status": "PASS",
   "problems": [],
   "opening_shot_s": 3.53,
-  "subject_in_frame_min": 0.845,
-  "subject_width_min": 0.886
+  "subject_in_frame_min": 0.872,
+  "subject_width_min": 0.897
  },
  "scene_alignment": {
   "status": "PASS",
@@ -176,12 +182,12 @@
    {
     "line": 4,
     "cue_s": 19.65,
-    "segment": "D1-stall"
+    "segment": "D1-handle-dead"
    },
    {
     "line": 5,
     "cue_s": 24.77,
-    "segment": "E1-inside"
+    "segment": "E1-release"
    },
    {
     "line": 6,
@@ -226,12 +232,12 @@
   "problems": [],
   "frozen_frames": 0,
   "frozen_frame_numbers": [],
-  "median_diff": 0.755
+  "median_diff": 0.911
  },
  "black_opening": {
   "status": "PASS",
   "evidence": {
-   "media_mean": 68.5668074845679,
+   "media_mean": 66.24590406378601,
    "media_is_black": false,
    "has_bright_text": true
   }
@@ -257,21 +263,21 @@
    {
     "t": 4.0730825,
     "rows_in_band": [
-     1105,
-     1184
+     1106,
+     1176
     ]
    },
    {
     "t": 5.9183330000000005,
     "rows_in_band": [
-     1015,
+     1014,
      1176
     ]
    },
    {
     "t": 6.983812,
     "rows_in_band": [
-     1099,
+     1106,
      1176
     ]
    },
@@ -279,14 +285,14 @@
     "t": 7.5552495,
     "rows_in_band": [
      1106,
-     1176
+     1177
     ]
    },
    {
     "t": 8.138562,
     "rows_in_band": [
      1106,
-     1171
+     1162
     ]
    },
    {
@@ -300,48 +306,48 @@
     "t": 10.158746,
     "rows_in_band": [
      1106,
-     1162
+     1169
     ]
    },
    {
     "t": 10.807538000000001,
     "rows_in_band": [
-     1106,
+     1104,
      1176
     ]
    },
    {
     "t": 11.444454499999999,
     "rows_in_band": [
-     1098,
-     1184
+     1106,
+     1181
     ]
    },
    {
     "t": 12.474225,
     "rows_in_band": [
-     1104,
-     1161
+     1098,
+     1169
     ]
    },
    {
     "t": 13.408767000000001,
     "rows_in_band": [
-     1107,
-     1187
+     1099,
+     1176
     ]
    },
    {
     "t": 14.009933499999999,
     "rows_in_band": [
-     1098,
-     1171
+     1099,
+     1169
     ]
    },
    {
     "t": 14.934869,
     "rows_in_band": [
-     1107,
+     1106,
      1171
     ]
    },
@@ -349,13 +355,13 @@
     "t": 15.5658265,
     "rows_in_band": [
      1106,
-     1162
+     1169
     ]
    },
    {
     "t": 16.4824935,
     "rows_in_band": [
-     1106,
+     1100,
      1176
     ]
    },
@@ -363,7 +369,7 @@
     "t": 17.3872645,
     "rows_in_band": [
      1106,
-     1161
+     1168
     ]
    },
    {
@@ -376,42 +382,42 @@
    {
     "t": 18.672973,
     "rows_in_band": [
-     1104,
-     1185
+     1106,
+     1177
     ]
    },
    {
     "t": 19.2027225,
     "rows_in_band": [
      1106,
-     1169
+     1161
     ]
    },
    {
     "t": 20.0026565,
     "rows_in_band": [
-     1100,
-     1172
+     1106,
+     1161
     ]
    },
    {
     "t": 20.764553,
     "rows_in_band": [
-     1098,
-     1176
+     1102,
+     1177
     ]
    },
    {
     "t": 21.574094,
     "rows_in_band": [
-     1099,
-     1162
+     1098,
+     1163
     ]
    },
    {
     "t": 22.514573,
     "rows_in_band": [
-     1106,
+     1099,
      1173
     ]
    },
@@ -419,83 +425,83 @@
     "t": 23.413386,
     "rows_in_band": [
      1098,
-     1176
+     1184
     ]
    },
    {
     "t": 24.1276565,
     "rows_in_band": [
      1098,
-     1170
+     1162
     ]
    },
    {
     "t": 25.0109245,
-    "rows_in_band": [
-     1098,
-     1172
-    ]
-   },
-   {
-    "t": 25.9037785,
-    "rows_in_band": [
-     1006,
-     1181
-    ]
-   },
-   {
-    "t": 27.1537785,
-    "rows_in_band": [
-     1098,
-     1170
-    ]
-   },
-   {
-    "t": 27.802591,
-    "rows_in_band": [
-     1099,
-     1184
-    ]
-   },
-   {
-    "t": 28.707362,
-    "rows_in_band": [
-     1106,
-     1161
-    ]
-   },
-   {
-    "t": 29.4990285,
     "rows_in_band": [
      1106,
      1162
     ]
    },
    {
-    "t": 30.0109455,
+    "t": 25.9037785,
+    "rows_in_band": [
+     1014,
+     1173
+    ]
+   },
+   {
+    "t": 27.1537785,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 27.802591,
     "rows_in_band": [
      1106,
      1176
     ]
    },
    {
+    "t": 28.707362,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 29.4990285,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 30.0109455,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
     "t": 30.900172,
     "rows_in_band": [
      1106,
-     1161
+     1162
     ]
    },
    {
     "t": 31.810859,
     "rows_in_band": [
-     1014,
-     1161
+     1007,
+     1162
     ]
    },
    {
     "t": 33.4596925,
     "rows_in_band": [
-     1014,
+     1007,
      1176
     ]
    },
@@ -503,42 +509,42 @@
     "t": 34.7632555,
     "rows_in_band": [
      1106,
-     1176
+     1184
     ]
    },
    {
     "t": 35.6263385,
     "rows_in_band": [
-     1098,
-     1173
+     1099,
+     1181
     ]
    },
    {
     "t": 36.513255,
     "rows_in_band": [
-     1106,
+     1098,
      1176
     ]
    },
    {
     "t": 37.485795,
     "rows_in_band": [
-     1098,
-     1169
+     1106,
+     1161
     ]
    },
    {
     "t": 38.2357945,
     "rows_in_band": [
-     1099,
-     1184
+     1106,
+     1176
     ]
    },
    {
     "t": 39.313190500000005,
     "rows_in_band": [
-     1098,
-     1181
+     1106,
+     1173
     ]
    },
    {
@@ -552,7 +558,7 @@
     "t": 40.4084405,
     "rows_in_band": [
      1106,
-     1161
+     1162
     ]
    }
   ],
@@ -562,15 +568,15 @@
   "status": "PASS",
   "problems": [],
   "events": 26,
-  "speech_over_effects_db_min": 15.8,
+  "speech_over_effects_db_min": 17.2,
   "mix_lufs": -15.1,
-  "mix_true_peak_dbfs": -1.6,
+  "mix_true_peak_dbfs": -1.7,
   "mix_peak_dbfs": -2.0
  },
  "preview_status": "PASS",
  "problems": [],
  "renderer_source_sha256": {
-  "film": "739feabff1eb3730f2197cd12e8d0d1ef0f9c637af541e1998b4686be5856765"
+  "film": "73566566ab32e6cfb6f0f4c80f2ca051422f05993cfdcd6b56df5eb25c372108"
  },
  "frames": 1001,
  "seconds": 41.708,
@@ -589,7 +595,7 @@
    "t1": 5.896208000000001
   },
   {
-   "label": "A3-latch-shut",
+   "label": "A3-handle-stuck",
    "t0": 5.896208000000001,
    "t1": 7.5033330000000005
   },
@@ -634,7 +640,7 @@
    "t1": 19.585053000000002
   },
   {
-   "label": "D1-stall",
+   "label": "D1-handle-dead",
    "t0": 19.585053000000002,
    "t1": 21.069803000000004
   },
@@ -649,7 +655,7 @@
    "t1": 24.706404000000003
   },
   {
-   "label": "E1-inside",
+   "label": "E1-release",
    "t0": 24.706404000000003,
    "t1": 27.155445000000004
   },
@@ -669,7 +675,7 @@
    "t1": 32.479214
   },
   {
-   "label": "F2-car",
+   "label": "F2-doors",
    "t0": 32.479214,
    "t1": 34.717297
   },
