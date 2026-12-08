@@ -1,0 +1,59 @@
+{
+ "variants": [
+  {
+   "id": "b",
+   "beats": [
+    {
+     "narration_en": "See the black dots on the edge of your windshield? They're doing three jobs at once.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "narration_en": "That black border is called the frit. It's ceramic paint, baked right into the glass.",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "narration_en": "Your windshield isn't bolted in. It's glued, with a thick bead of urethane all the way around.",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "narration_en": "But sunlight eats that glue. Its UV rays slowly break it down.",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "narration_en": "So the black band blocks the sun, hides the glue line, and gives the glue a rough surface to grip.",
+     "start": 19,
+     "end": 25
+    },
+    {
+     "narration_en": "Then why fade into dots? Because when the glass is bent in an oven, the black paint heats up faster than the clear glass.",
+     "start": 25,
+     "end": 32
+    },
+    {
+     "narration_en": "A hard edge between hot and cooler glass would warp it into a wavy line, like a lens.",
+     "start": 32,
+     "end": 38
+    },
+    {
+     "narration_en": "The shrinking dots spread that heat out, so the glass stays clear and straight.",
+     "start": 38,
+     "end": 42
+    },
+    {
+     "narration_en": "And the patch of dots behind your mirror? That's the third visor, filling the gap between your two sun visors.",
+     "start": 42,
+     "end": 49
+    },
+    {
+     "narration_en": "So those dots hold the glue, block the sun, and keep your view straight.",
+     "start": 49,
+     "end": 53
+    }
+   ]
+  }
+ ]
+}
