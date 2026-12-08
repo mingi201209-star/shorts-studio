@@ -29,7 +29,6 @@ cd video-splitter && python3 -m http.server 8000
 | `ca-pub-XXXXXXXXXXXXXXXX` | 모든 `.html` | AdSense 게시자 ID |
 | `pub-XXXXXXXXXXXXXXXX` | `ads.txt` | 같은 ID (`ca-` 없이) |
 | `data-ad-slot="1111111111"` 등 | `index.html`, `en/index.html` | AdSense에서 만든 광고 단위 슬롯 ID |
-| `YOUR-DOMAIN.com` | 모든 `.html`, `robots.txt`, `sitemap.xml` | 실제 도메인 |
 | `CONTACT-EMAIL` | `about.html`, `privacy.html` (`en/` 포함) | 문의 이메일 |
 | `EFFECTIVE-DATE` | `privacy.html`, `terms.html` (`en/` 포함) | 시행일 |
 
