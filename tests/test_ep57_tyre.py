@@ -1,0 +1,64 @@
+"""EP.57: the parts never pass through each other (owner, 2026-12-09), checked on the numbers the renderer builds from."""
+import math
+
+import numpy as np
+
+from benchmarks.tyre_hairs import hair_geom as G
+
+
+def _surface_r(theta, x):
+    return G.crown_r(x) - G.tread_depth(theta, x)
+
+
+def test_tread_is_real_size():
+    assert abs(G.R - 0.3172) < 0.0005                       # 225/45 R17: 634 mm across
+    d = G.tread_depth(0.0, np.linspace(-G.CROWN_HALF, G.CROWN_HALF, 2000))
+    assert 0.0075 <= d.max() <= G.DEPTH + 1e-9               # the grooves are full depth
+    assert (d < 1e-4).mean() > 0.45                          # and most of the crown is block top (rubber on the road)
+
+
+def test_hairs_stand_clear_of_the_tread():
+    for h in G.hair_paths():
+        for k, p in enumerate(h["pts"][2:], 2):              # past the root
+            th = math.atan2(p[0], p[2]) % (2 * math.pi)
+            r = math.hypot(p[0], p[2])
+            if abs(p[1]) <= G.CROWN_HALF:
+                assert r > _surface_r(th, p[1]) + G.HAIR_R0 * 0.9, (h["theta"], h["x"], k)
+
+
+def test_mould_closes_just_clear_of_the_rubber():
+    V, Q, _ = G.segment_mesh(3, 60, 120)
+    face = V[: len(V) // 2]
+    th = np.arctan2(face[:, 0], face[:, 2]) % (2 * math.pi)
+    x = np.clip(face[:, 1], -G.CROWN_HALF, G.CROWN_HALF)
+    r = np.hypot(face[:, 0], face[:, 2])
+    clear = r - _surface_r(th, x)
+    assert clear.min() > 0.0002 and clear.max() < 0.0006
+
+
+def test_rubber_never_enters_the_steel():
+    xs = np.linspace(*G.SEC_X, 3000)
+    for level in np.linspace(-0.012, 0.004, 40):
+        assert (G.mould_face(xs) - G.rubber_top(xs, level) >= G.GAP - 1e-12).all()
+    assert G.air_pockets(-0.012) and not G.air_pockets(0.004)
+
+
+def test_spring_vent_clears_its_neighbours():
+    V = G.Valve
+    for closed in (0.0, 0.5, 1.0):
+        c = V.coil(closed)
+        rad = np.hypot(c[:, 0], c[:, 1])
+        assert (rad - V.WIRE_R > V.STEM_R + 0.00005).all()            # round the stem, not through it
+        above = c[:, 2] > V.HEAD_T                                     # inside the bore above the seat
+        assert (rad[above] + V.WIRE_R < V.BORE_R - 0.00005).all()
+        through = (c[:, 2] > 0) & (c[:, 2] <= V.HEAD_T)                # passing the seat
+        assert (rad[through] + V.WIRE_R < V.SEAT_R).all()
+        assert c[0, 2] - V.WIRE_R >= V.head_bottom(closed) + V.HEAD_T  # sits on the head
+        assert c[-1, 2] + V.WIRE_R <= V.SHOULDER_Z                      # and under the shoulder
+    assert V.HEAD_R > V.SEAT_R and V.HEAD_R < V.COUNTER_R
+
+
+def test_road_contact_flattens_instead_of_passing_through():
+    v = np.array([[0.0, 0.0, -G.R], [0.0, 0.0, G.R], [0.2, 0.0, -0.25]])
+    out = G.roll_clamp(v, 0.3, -G.R + 0.012)
+    assert (out[:, 2] >= -G.R + 0.012 - 1e-12).all()

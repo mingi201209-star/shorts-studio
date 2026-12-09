@@ -1,0 +1,116 @@
+{
+  "text": "A tire is baked inside a hot steel mold, while a rubber bladder inflates and presses it into the tread pattern.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.269291
+    },
+    {
+      "text": "tire",
+      "start": 0.282291,
+      "end": 0.659916
+    },
+    {
+      "text": "is",
+      "start": 0.672916,
+      "end": 0.803124
+    },
+    {
+      "text": "baked",
+      "start": 0.816166,
+      "end": 1.063582
+    },
+    {
+      "text": "inside",
+      "start": 1.076583,
+      "end": 1.506291
+    },
+    {
+      "text": "a",
+      "start": 1.519291,
+      "end": 1.558374
+    },
+    {
+      "text": "hot",
+      "start": 1.571375,
+      "end": 1.870875
+    },
+    {
+      "text": "steel",
+      "start": 1.883875,
+      "end": 2.222416
+    },
+    {
+      "text": "mold",
+      "start": 2.235416,
+      "end": 2.573957
+    },
+    {
+      "text": "while",
+      "start": 2.951583,
+      "end": 3.094833
+    },
+    {
+      "text": "a",
+      "start": 3.107833,
+      "end": 3.146916
+    },
+    {
+      "text": "rubber",
+      "start": 3.159916,
+      "end": 3.446374
+    },
+    {
+      "text": "bladder",
+      "start": 3.459375,
+      "end": 3.863041
+    },
+    {
+      "text": "inflates",
+      "start": 3.876041,
+      "end": 4.422916
+    },
+    {
+      "text": "and",
+      "start": 4.435958,
+      "end": 4.566166
+    },
+    {
+      "text": "presses",
+      "start": 4.579166,
+      "end": 5.021874
+    },
+    {
+      "text": "it",
+      "start": 5.034916,
+      "end": 5.126082
+    },
+    {
+      "text": "into",
+      "start": 5.139083,
+      "end": 5.308374
+    },
+    {
+      "text": "the",
+      "start": 5.321375,
+      "end": 5.3995
+    },
+    {
+      "text": "tread",
+      "start": 5.4125,
+      "end": 5.738041
+    },
+    {
+      "text": "pattern",
+      "start": 5.751041,
+      "end": 6.206791
+    }
+  ],
+  "duration": 6.6,
+  "audio_sha256": "26075d0e25479e8c6085542c1bdbe609fae41954e4bcbc503a37df3bd4acbbd9",
+  "available_seconds": 6.5,
+  "fits": false
+}

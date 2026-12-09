@@ -1,0 +1,116 @@
+{
+  "text": "But air gets trapped between the rubber and the steel. Left there, the tread would come out full of air pockets.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.308333
+    },
+    {
+      "text": "air",
+      "start": 0.347416,
+      "end": 0.529707
+    },
+    {
+      "text": "gets",
+      "start": 0.542708,
+      "end": 0.751041
+    },
+    {
+      "text": "trapped",
+      "start": 0.764083,
+      "end": 1.128666
+    },
+    {
+      "text": "between",
+      "start": 1.141666,
+      "end": 1.454166
+    },
+    {
+      "text": "the",
+      "start": 1.467208,
+      "end": 1.571374
+    },
+    {
+      "text": "rubber",
+      "start": 1.584375,
+      "end": 1.975
+    },
+    {
+      "text": "and",
+      "start": 2.001041,
+      "end": 2.079166
+    },
+    {
+      "text": "the",
+      "start": 2.092208,
+      "end": 2.157333
+    },
+    {
+      "text": "steel",
+      "start": 2.170333,
+      "end": 2.626083
+    },
+    {
+      "text": "Left",
+      "start": 3.00575,
+      "end": 3.344291
+    },
+    {
+      "text": "there",
+      "start": 3.357291,
+      "end": 3.656791
+    },
+    {
+      "text": "the",
+      "start": 3.852083,
+      "end": 3.943249
+    },
+    {
+      "text": "tread",
+      "start": 3.95625,
+      "end": 4.294791
+    },
+    {
+      "text": "would",
+      "start": 4.307833,
+      "end": 4.411999
+    },
+    {
+      "text": "come",
+      "start": 4.425,
+      "end": 4.633333
+    },
+    {
+      "text": "out",
+      "start": 4.646375,
+      "end": 4.802625
+    },
+    {
+      "text": "full",
+      "start": 4.815625,
+      "end": 5.076041
+    },
+    {
+      "text": "of",
+      "start": 5.089083,
+      "end": 5.180249
+    },
+    {
+      "text": "air",
+      "start": 5.19325,
+      "end": 5.323458
+    },
+    {
+      "text": "pockets",
+      "start": 5.336458,
+      "end": 5.909374
+    }
+  ],
+  "duration": 6.288,
+  "audio_sha256": "05695fcf852241f80db0d80c17a95631005393187ed3dcb25db0e5aa70598a82",
+  "available_seconds": 6.6,
+  "fits": true
+}

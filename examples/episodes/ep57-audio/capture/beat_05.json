@@ -1,0 +1,126 @@
+{
+  "text": "But the soft rubber chases the air into every hole. When it cures, it sets into a thin hair. They're called vent spews.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.282291
+    },
+    {
+      "text": "the",
+      "start": 0.295333,
+      "end": 0.386499
+    },
+    {
+      "text": "soft",
+      "start": 0.3995,
+      "end": 0.738041
+    },
+    {
+      "text": "rubber",
+      "start": 0.751041,
+      "end": 1.011457
+    },
+    {
+      "text": "chases",
+      "start": 1.0245,
+      "end": 1.49325
+    },
+    {
+      "text": "the",
+      "start": 1.50625,
+      "end": 1.597416
+    },
+    {
+      "text": "air",
+      "start": 1.610416,
+      "end": 1.831791
+    },
+    {
+      "text": "into",
+      "start": 1.844791,
+      "end": 2.040124
+    },
+    {
+      "text": "every",
+      "start": 2.053125,
+      "end": 2.300541
+    },
+    {
+      "text": "hole",
+      "start": 2.313541,
+      "end": 2.756249
+    },
+    {
+      "text": "When",
+      "start": 3.135958,
+      "end": 3.344291
+    },
+    {
+      "text": "it",
+      "start": 3.357291,
+      "end": 3.435416
+    },
+    {
+      "text": "cures",
+      "start": 3.448458,
+      "end": 3.969291
+    },
+    {
+      "text": "it",
+      "start": 4.25575,
+      "end": 4.320875
+    },
+    {
+      "text": "sets",
+      "start": 4.333875,
+      "end": 4.607333
+    },
+    {
+      "text": "into",
+      "start": 4.620333,
+      "end": 4.828666
+    },
+    {
+      "text": "a",
+      "start": 4.841666,
+      "end": 4.919791
+    },
+    {
+      "text": "thin",
+      "start": 4.932833,
+      "end": 5.180249
+    },
+    {
+      "text": "hair",
+      "start": 5.19325,
+      "end": 5.583875
+    },
+    {
+      "text": "They're",
+      "start": 5.961458,
+      "end": 6.195833
+    },
+    {
+      "text": "called",
+      "start": 6.208875,
+      "end": 6.508375
+    },
+    {
+      "text": "vent",
+      "start": 6.521375,
+      "end": 6.729708
+    },
+    {
+      "text": "spews",
+      "start": 6.742708,
+      "end": 7.263541
+    }
+  ],
+  "duration": 7.656,
+  "audio_sha256": "671e34cbf57264f525fee8ed41475f869f471e12c33946ecbc803c2217943ea0",
+  "available_seconds": 7.199999999999999,
+  "fits": false
+}

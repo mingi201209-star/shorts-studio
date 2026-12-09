@@ -1,0 +1,340 @@
+"""EP.57 geometry (numpy only, no Blender): a real-size 225/45 R17 tyre with a moulded tread, its vent spews (the hairs), the
+segmented mould that closes round it, and the 2-D profiles of the macro cutaways (mould, rubber, bladder; the spring vent).
+
+Every moving part is built so it cannot pass through its neighbour (owner, 2026-12-09: "fewer parts overlapping"):
+- the mould's tread face IS the tyre's tread surface pushed out by GAP, so closed it sits just clear of the rubber everywhere;
+- the rubber's top in the cutaway is min(mould face - GAP, the rising level), so it can fill a cavity but never enter the steel;
+- a hair is part of the tyre's own mesh (rooted in it), bends away from the surface, and is flattened (never pushed through) at the
+  road by the contact clamp;
+- the spring vent's coil wraps the stem with clearance and ends on the head and the shoulder.
+tests/test_ep57_tyre.py checks these numerically.
+
+Tyre frame: the axle is the y axis, the tyre turns in the x-z plane; theta = 0 at the top (+z), increasing towards +x.
+Units: metres."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+# ---------------------------------------------------------------- the tyre: 225/45 R17
+WIDTH = 0.225
+BEAD_R = 0.4318 / 2                      # 17 in rim seat
+R = BEAD_R + 0.45 * WIDTH                # 0.3172 m: outer radius at the crown centre
+CROWN_HALF = 0.098                       # the tread runs to +-98 mm
+CROWN_DROP = 0.0035                      # the crown falls this much from centre to tread edge
+DEPTH = 0.0078                           # new tread depth (8 mm class)
+PITCHES = 64                             # tread pitches round the tyre
+GAP = 0.0004                             # the mould's clearance from the rubber when closed
+
+GROOVES = [(-0.068, 0.0095), (-0.026, 0.0115), (0.026, 0.0115), (0.068, 0.0095)]   # circumferential grooves: centre, width
+EDGE = 0.0007                            # groove wall rounding (smoothstep width)
+
+
+def _s(t):
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _band(dist, half):
+    """1 inside a band of half-width `half` (distance `dist` from its centre line), 0 outside, with a rounded wall."""
+    return _s((half - np.abs(dist)) / EDGE + 0.5)
+
+
+def tread_depth(theta, x):
+    """How far (m) the surface is cut below the crown at (theta, x): the grooves, the shoulder slots and the rib notches."""
+    theta = np.asarray(theta, float)
+    x = np.asarray(x, float)
+    d = np.zeros(np.broadcast(theta, x).shape)
+    for xc, w in GROOVES:
+        d = np.maximum(d, DEPTH * _band(x - xc, w / 2))
+    p = 2 * math.pi / PITCHES
+    ax = np.abs(x)
+    # shoulder slots: from the outer groove out over the shoulder, slanted, 5 mm wide, getting shallower outward
+    slant = 0.35 * (ax - 0.073) / R
+    ph = ((theta - slant * np.sign(x) + 0.5 * p) % p) - 0.5 * p
+    slot = _band(ph * R, 0.0025) * _s((ax - 0.073) / 0.002) * (1.0 - 0.45 * _s((ax - 0.095) / 0.012))
+    d = np.maximum(d, DEPTH * 0.92 * slot)
+    # middle-rib notches: from the outer groove inward 14 mm, 4 mm wide, offset half a pitch
+    ph2 = ((theta + 0.5 * p - 0.5 * p + 0.25 * (ax - 0.047) / R * np.sign(x)) % p) - 0.5 * p
+    notch = _band(ph2 * R, 0.002) * _s((ax - 0.046) / 0.0015) * _s((0.0635 - ax) / 0.0015)
+    d = np.maximum(d, DEPTH * 0.8 * notch)
+    return d
+
+
+# ---------------------------------------------------------------- the cross-section profile (x lateral, r radius)
+
+def _catmull(pts, n_per):
+    pts = np.asarray(pts, float)
+    out = []
+    for i in range(len(pts) - 1):
+        p0 = pts[max(i - 1, 0)]
+        p1, p2 = pts[i], pts[i + 1]
+        p3 = pts[min(i + 2, len(pts) - 1)]
+        for t in np.linspace(0, 1, n_per, endpoint=False):
+            t2, t3 = t * t, t * t * t
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    out.append(pts[-1])
+    return np.array(out)
+
+
+def crown_r(x):
+    return R - CROWN_DROP * (np.asarray(x) / CROWN_HALF) ** 2
+
+
+def outer_profile(n_crown=200):
+    """The outer surface from the left bead, up the left sidewall, across the crown, down to the right bead: (x, r, is_crown)."""
+    side = [(-0.1005, BEAD_R - 0.002), (-0.1075, BEAD_R + 0.008), (-0.1115, BEAD_R + 0.022), (-0.1145, 0.262), (-0.1150, 0.276),
+            (-0.1125, 0.291), (-0.1070, 0.3035), (-0.1015, 0.3105)]
+    left = _catmull(side + [(-CROWN_HALF, float(crown_r(-CROWN_HALF)))], 8)
+    xs = np.linspace(-CROWN_HALF, CROWN_HALF, n_crown)
+    crown = np.stack([xs, crown_r(xs)], 1)
+    right = left[::-1].copy()
+    right[:, 0] *= -1
+    prof = np.concatenate([left[:-1], crown, right[1:]])
+    is_crown = np.concatenate([np.zeros(len(left) - 1, bool), np.ones(n_crown, bool), np.zeros(len(right) - 1, bool)])
+    return prof, is_crown
+
+
+def inner_profile():
+    """The inner liner, right bead back to the left bead (closes the outer profile into a loop): (x, r)."""
+    pts = [(0.0985, BEAD_R - 0.002), (0.0935, BEAD_R + 0.004), (0.0985, BEAD_R + 0.030), (0.1005, 0.268), (0.0965, 0.290),
+           (0.0870, 0.2995), (0.060, 0.3022), (0.0, 0.3035)]
+    half = _catmull(pts, 7)
+    other = half[::-1][1:].copy()
+    other[:, 0] *= -1
+    return np.concatenate([half, other])
+
+
+def tyre_mesh(n_theta=1536, n_crown=200):
+    """The tyre as one closed mesh: (verts (N, 3), quads (M, 4) as vertex indices, per-vertex tread depth (N,))."""
+    prof, is_crown = outer_profile(n_crown)
+    inner = inner_profile()
+    loop_x = np.concatenate([prof[:, 0], inner[1:-1, 0]])
+    loop_r = np.concatenate([prof[:, 1], inner[1:-1, 1]])
+    crown = np.concatenate([is_crown, np.zeros(len(inner) - 2, bool)])
+    th = np.arange(n_theta) * (2 * math.pi / n_theta)
+    T, X = np.meshgrid(th, loop_x, indexing="ij")
+    Rr = np.broadcast_to(loop_r, T.shape).copy()
+    dep = np.where(crown[None, :], tread_depth(T, X), 0.0)
+    Rr = Rr - dep
+    verts = np.stack([Rr * np.sin(T), X, Rr * np.cos(T)], -1).reshape(-1, 3)
+    m = len(loop_x)
+    i = np.arange(n_theta)[:, None]
+    j = np.arange(m)[None, :]
+    a = i * m + j
+    b = i * m + (j + 1) % m
+    c = ((i + 1) % n_theta) * m + (j + 1) % m
+    d = ((i + 1) % n_theta) * m + j
+    quads = np.stack([a, d, c, b], -1).reshape(-1, 4)
+    return verts, quads, dep.reshape(-1)
+
+
+def surface_point(theta, x):
+    """A point on the tread surface and its outward normal (crown only)."""
+    r = float(crown_r(x) - tread_depth(theta, x))
+    p = np.array([r * math.sin(theta), x, r * math.cos(theta)])
+    e = 1e-4
+    dr_dt = (float(crown_r(x) - tread_depth(theta + e, x)) - r) / e
+    dr_dx = (float(crown_r(x + e) - tread_depth(theta, x + e)) - r) / e
+    radial = np.array([math.sin(theta), 0.0, math.cos(theta)])
+    tang = np.array([math.cos(theta), 0.0, -math.sin(theta)])
+    n = radial - dr_dt / max(r, 1e-6) * tang - dr_dx * np.array([0.0, 1.0, 0.0])
+    return p, n / np.linalg.norm(n)
+
+
+# ---------------------------------------------------------------- the vents (one per block top) and the hairs
+
+VENT_X = (-0.091, -0.049, 0.0, 0.049, 0.091)
+
+
+def vents(seed=57):
+    """(theta, x) of every vent: the centre of a block top in each pitch, on each rib; a little scatter like a real mould."""
+    rng = np.random.default_rng(seed)
+    p = 2 * math.pi / PITCHES
+    out = []
+    for k in range(PITCHES):
+        for j, x in enumerate(VENT_X):
+            if j in (1, 3) and k % 2:             # the middle ribs carry a vent every other pitch
+                continue
+            if j in (0, 4):                        # shoulder blocks: between two slots (a slot's centre is at k p + its slant)
+                th = k * p + 0.35 * (abs(x) - 0.073) / R * math.copysign(1.0, x) + 0.5 * p
+            else:
+                th = k * p
+            th += rng.uniform(-0.04, 0.04) * p
+            out.append((th, x + rng.uniform(-0.0012, 0.0012)))
+    return out
+
+
+HAIR_R0, HAIR_R1 = 0.00042, 0.00016       # a hair's radius at its root and near its tip (the vents are about 0.8 mm)
+HAIR_SIDES, HAIR_RINGS = 6, 7
+
+
+def hair_paths(seed=58):
+    """For each vent: the hair's centre line (HAIR_RINGS points from the root, which sits 0.3 mm inside the rubber) and its theta."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for th, x in vents():
+        p, n = surface_point(th, x)
+        L = rng.uniform(0.0065, 0.0125)
+        side = np.cross(n, [0.0, 1.0, 0.0])
+        side = side / (np.linalg.norm(side) + 1e-9)
+        bend = rng.uniform(-0.45, 0.45) * side + rng.uniform(-0.3, 0.3) * np.array([0.0, 1.0, 0.0])
+        pts = []
+        for k in range(HAIR_RINGS):
+            s = k / (HAIR_RINGS - 1)
+            pts.append(p - 0.0003 * n + (L * s + 0.0003) * n + L * (s * s) * bend)
+        out.append({"theta": th, "x": x, "pts": np.array(pts), "len": L, "n": n})
+    return out
+
+
+def hair_mesh(paths, scale_len=None):
+    """Tubes along the hair paths: (verts, quads, tris). scale_len[i] in 0..1 shortens hair i from its tip (wear, trimming);
+    a hair at 0 collapses into its root."""
+    V, Q, T = [], [], []
+    ang = np.arange(HAIR_SIDES) * 2 * math.pi / HAIR_SIDES
+    for i, h in enumerate(paths):
+        k = 1.0 if scale_len is None else float(scale_len[i])
+        pts = h["pts"]
+        root = pts[0]
+        pts = root + (pts - root) * max(k, 0.03)
+        base = len(V)
+        for r_i, c in enumerate(pts):
+            s = r_i / (len(pts) - 1)
+            t = pts[min(r_i + 1, len(pts) - 1)] - pts[max(r_i - 1, 0)]
+            t = t / (np.linalg.norm(t) + 1e-12)
+            u = np.cross(t, [0.0, 1.0, 0.0])
+            if np.linalg.norm(u) < 1e-6:
+                u = np.cross(t, [1.0, 0.0, 0.0])
+            u = u / np.linalg.norm(u)
+            v = np.cross(t, u)
+            rad = HAIR_R0 + (HAIR_R1 - HAIR_R0) * s
+            for a in ang:
+                V.append(c + rad * (math.cos(a) * u + math.sin(a) * v))
+        for r_i in range(len(pts) - 1):
+            for a in range(HAIR_SIDES):
+                p0 = base + r_i * HAIR_SIDES + a
+                p1 = base + r_i * HAIR_SIDES + (a + 1) % HAIR_SIDES
+                Q.append((p0, p1, p1 + HAIR_SIDES, p0 + HAIR_SIDES))
+        tip = len(V)
+        V.append(pts[-1] + 0.6 * HAIR_R1 * (pts[-1] - pts[-2]) / (np.linalg.norm(pts[-1] - pts[-2]) + 1e-12))
+        top = base + (len(pts) - 1) * HAIR_SIDES
+        for a in range(HAIR_SIDES):
+            T.append((top + a, top + (a + 1) % HAIR_SIDES, tip))
+    return np.array(V), np.array(Q, int), np.array(T, int)
+
+
+def roll_clamp(verts, angle, ground_z):
+    """The tyre turned by `angle` about its axle (centre at the origin) and pressed onto the road at z = ground_z: whatever would go
+    below the road is laid flat on it (the contact patch), never through it."""
+    c, s = math.cos(angle), math.sin(angle)
+    x = c * verts[:, 0] + s * verts[:, 2]
+    z = -s * verts[:, 0] + c * verts[:, 2]
+    z = np.maximum(z, ground_z)
+    return np.stack([x, verts[:, 1], z], 1)
+
+
+# ---------------------------------------------------------------- the segmented mould round the tyre
+
+SEGMENTS = 9
+MOULD_OUT = 0.372                        # the segments' outer radius
+
+
+def segment_mesh(k, n_theta=170, n_x=200):
+    """Segment k's tread face (the tyre's crown surface pushed out by GAP) closed into a block out to MOULD_OUT: (verts, quads)."""
+    t0 = k * 2 * math.pi / SEGMENTS
+    t1 = (k + 1) * 2 * math.pi / SEGMENTS
+    th = np.linspace(t0 + 0.0004, t1 - 0.0004, n_theta)          # a hair-line between neighbouring segments
+    xs = np.linspace(-CROWN_HALF - 0.004, CROWN_HALF + 0.004, n_x)
+    T, X = np.meshgrid(th, xs, indexing="ij")
+    rin = crown_r(np.clip(X, -CROWN_HALF, CROWN_HALF)) - tread_depth(T, np.clip(X, -CROWN_HALF, CROWN_HALF)) + GAP
+    face = np.stack([rin * np.sin(T), X, rin * np.cos(T)], -1)
+    back = np.stack([MOULD_OUT * np.sin(T), X, MOULD_OUT * np.cos(T)], -1)
+    V = np.concatenate([face.reshape(-1, 3), back.reshape(-1, 3)])
+    nf = n_theta * n_x
+    Q = []
+    idx = lambda i, j, b=0: b * nf + i * n_x + j
+    for i in range(n_theta - 1):
+        for j in range(n_x - 1):
+            Q.append((idx(i, j), idx(i, j + 1), idx(i + 1, j + 1), idx(i + 1, j)))
+            Q.append((idx(i, j, 1), idx(i + 1, j, 1), idx(i + 1, j + 1, 1), idx(i, j + 1, 1)))
+    for i in range(n_theta - 1):                                    # the two flat sides (facing the side plates)
+        Q.append((idx(i, 0), idx(i + 1, 0), idx(i + 1, 0, 1), idx(i, 0, 1)))
+        Q.append((idx(i, n_x - 1), idx(i, n_x - 1, 1), idx(i + 1, n_x - 1, 1), idx(i + 1, n_x - 1)))
+    for j in range(n_x - 1):                                        # the two ends (facing the next segments)
+        Q.append((idx(0, j), idx(0, j, 1), idx(0, j + 1, 1), idx(0, j + 1)))
+        Q.append((idx(n_theta - 1, j), idx(n_theta - 1, j + 1), idx(n_theta - 1, j + 1, 1), idx(n_theta - 1, j, 1)))
+    return V, np.array(Q, int), 0.5 * (t0 + t1)
+
+
+# ---------------------------------------------------------------- the macro cutaway across the tread (section at theta = SEC_T)
+
+SEC_T = 0.5 * 2 * math.pi / PITCHES      # mid-pitch: the section passes through the centre-rib vent
+SEC_X = (-0.062, 0.062)                  # the cutaway's lateral window
+VENT_R = 0.0004                          # a vent's bore radius (0.8 mm)
+SEC_VENTS = (0.0,)                       # the vents the section cuts through (lateral positions)
+
+
+def mould_face(x):
+    """Height of the mould's tread face in the cutaway (z = 0 at the crown centre, up = out of the tyre)."""
+    x = np.asarray(x, float)
+    return (crown_r(x) - R) - tread_depth(SEC_T, x) + GAP
+
+
+def rubber_top(x, level, gap=GAP):
+    """The rubber's top: its rising level (domed between the steel ribs, the way it flows), but never closer than `gap` to the steel."""
+    x = np.asarray(x, float)
+    face = mould_face(x)
+    ribs = np.array([xc for xc, _ in GROOVES])
+    near = np.min(np.abs(x[..., None] - ribs), axis=-1) if x.ndim else min(abs(x - r) for r in ribs)
+    dome = 0.0012 * _s(near / 0.012)
+    return np.minimum(face - gap, level + dome)
+
+
+def air_pockets(level, xs=None):
+    """The gaps still holding air (lateral spans where the rubber has not reached the steel by more than 0.25 mm)."""
+    xs = np.linspace(*SEC_X, 600) if xs is None else xs
+    open_ = (mould_face(xs) - rubber_top(xs, level)) > 0.00025 + GAP
+    spans, start = [], None
+    for x, o in zip(xs, open_):
+        if o and start is None:
+            start = x
+        if not o and start is not None:
+            spans.append((start, x))
+            start = None
+    if start is not None:
+        spans.append((start, xs[-1]))
+    return spans
+
+
+# ---------------------------------------------------------------- the spring vent (valve) in its bore
+
+class Valve:
+    """A spring vent in section (z up out of the tyre, the mould face at z = 0), dimensions of the patent drawings' order (mm class).
+    closed = 0: the head stands HEAD_DROP proud of the face, the air passes round it; closed = 1: rubber has pushed it flush."""
+    BORE_R = 0.0016            # the insert's bore (above the seat)
+    SEAT_R = 0.0010            # the seat's opening: narrower than the head, so the head closes on it
+    COUNTER_R = 0.00135        # the counterbore the head sits in, flush with the face, when closed
+    HEAD_R = 0.00125
+    HEAD_T = 0.0004
+    HEAD_DROP = 0.0007         # open: the head hangs this far below the mould face
+    STEM_R = 0.00035
+    STEM_L = 0.0050
+    COIL_R = 0.00075           # the spring's mean radius (it sits on the head's top, round the stem)
+    WIRE_R = 0.00011
+    SHOULDER_Z = 0.0058        # the spring's upper seat (a shoulder in the bore)
+    INSERT_TOP = 0.0080
+
+    @classmethod
+    def head_bottom(cls, closed: float) -> float:
+        """The head's bottom face height (the mould face is z = 0): -HEAD_DROP open, 0 (flush) closed."""
+        return -cls.HEAD_DROP * (1.0 - closed)
+
+    @classmethod
+    def coil(cls, closed: float, turns: float = 6.0, n: int = 360):
+        """The spring's centre line from the head's top (above the seat, inside the bore) to the shoulder."""
+        z0 = cls.head_bottom(closed) + cls.HEAD_T + cls.WIRE_R + 0.00004
+        z1 = cls.SHOULDER_Z - cls.WIRE_R - 0.00004
+        t = np.linspace(0, 1, n)
+        a = t * turns * 2 * math.pi
+        return np.stack([cls.COIL_R * np.cos(a), cls.COIL_R * np.sin(a), z0 + (z1 - z0) * t], 1)

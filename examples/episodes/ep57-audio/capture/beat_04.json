@@ -1,0 +1,86 @@
+{
+  "text": "So the mold is drilled with tiny vent holes, and the air escapes through them.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.321375
+    },
+    {
+      "text": "the",
+      "start": 0.334375,
+      "end": 0.4125
+    },
+    {
+      "text": "mold",
+      "start": 0.425541,
+      "end": 0.751082
+    },
+    {
+      "text": "is",
+      "start": 0.764083,
+      "end": 0.868249
+    },
+    {
+      "text": "drilled",
+      "start": 0.88125,
+      "end": 1.206791
+    },
+    {
+      "text": "with",
+      "start": 1.219791,
+      "end": 1.336999
+    },
+    {
+      "text": "tiny",
+      "start": 1.35,
+      "end": 1.727625
+    },
+    {
+      "text": "vent",
+      "start": 1.740625,
+      "end": 1.922916
+    },
+    {
+      "text": "holes",
+      "start": 1.935958,
+      "end": 2.495874
+    },
+    {
+      "text": "and",
+      "start": 2.717208,
+      "end": 2.834416
+    },
+    {
+      "text": "the",
+      "start": 2.847416,
+      "end": 2.951582
+    },
+    {
+      "text": "air",
+      "start": 2.964583,
+      "end": 3.146874
+    },
+    {
+      "text": "escapes",
+      "start": 3.159916,
+      "end": 3.563582
+    },
+    {
+      "text": "through",
+      "start": 3.576583,
+      "end": 3.706791
+    },
+    {
+      "text": "them",
+      "start": 3.719791,
+      "end": 3.915124
+    }
+  ],
+  "duration": 4.296,
+  "audio_sha256": "53f15ded2ed821a54daac98f3c6326c6379582a13d2eba4da87ea5ec3c6a2f5a",
+  "available_seconds": 4.699999999999999,
+  "fits": true
+}

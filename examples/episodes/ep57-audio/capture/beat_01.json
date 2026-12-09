@@ -1,0 +1,121 @@
+{
+  "text": "Those tiny rubber hairs on a new tire? They don't add grip. They're scars from air the tire had to squeeze out.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "words": [
+    {
+      "text": "Those",
+      "start": 0.1,
+      "end": 0.386458
+    },
+    {
+      "text": "tiny",
+      "start": 0.3995,
+      "end": 0.751083
+    },
+    {
+      "text": "rubber",
+      "start": 0.764083,
+      "end": 1.011499
+    },
+    {
+      "text": "hairs",
+      "start": 1.0245,
+      "end": 1.271916
+    },
+    {
+      "text": "on",
+      "start": 1.284916,
+      "end": 1.376082
+    },
+    {
+      "text": "a",
+      "start": 1.389083,
+      "end": 1.415124
+    },
+    {
+      "text": "new",
+      "start": 1.428125,
+      "end": 1.571375
+    },
+    {
+      "text": "tire",
+      "start": 1.584375,
+      "end": 1.988041
+    },
+    {
+      "text": "They",
+      "start": 2.367708,
+      "end": 2.549999
+    },
+    {
+      "text": "don't",
+      "start": 2.563041,
+      "end": 2.784416
+    },
+    {
+      "text": "add",
+      "start": 2.797416,
+      "end": 2.940666
+    },
+    {
+      "text": "grip",
+      "start": 2.953666,
+      "end": 3.292207
+    },
+    {
+      "text": "They're",
+      "start": 3.669791,
+      "end": 3.917207
+    },
+    {
+      "text": "scars",
+      "start": 3.930208,
+      "end": 4.320833
+    },
+    {
+      "text": "from",
+      "start": 4.333875,
+      "end": 4.490125
+    },
+    {
+      "text": "air",
+      "start": 4.503125,
+      "end": 4.685416
+    },
+    {
+      "text": "the",
+      "start": 4.698458,
+      "end": 4.776583
+    },
+    {
+      "text": "tire",
+      "start": 4.789583,
+      "end": 5.115124
+    },
+    {
+      "text": "had",
+      "start": 5.128125,
+      "end": 5.284375
+    },
+    {
+      "text": "to",
+      "start": 5.297416,
+      "end": 5.349499
+    },
+    {
+      "text": "squeeze",
+      "start": 5.3625,
+      "end": 5.740125
+    },
+    {
+      "text": "out",
+      "start": 5.753125,
+      "end": 5.9745
+    }
+  ],
+  "duration": 6.36,
+  "audio_sha256": "ebbf041669993e81cdce70dee1a9b9ff16431dd7f92679350d5615ee173d1c9a",
+  "available_seconds": 6.9,
+  "fits": true
+}

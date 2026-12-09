@@ -1,0 +1,397 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 47.631,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.9714989999999999,
+   "text": "Those tiny rubber"
+  },
+  {
+   "start": 0.9844999999999999,
+   "end": 1.375124,
+   "text": "hairs on a"
+  },
+  {
+   "start": 1.388125,
+   "end": 1.948041,
+   "text": "new tire?"
+  },
+  {
+   "start": 2.108041,
+   "end": 2.524749,
+   "text": "They don't"
+  },
+  {
+   "start": 2.537749,
+   "end": 3.03254,
+   "text": "add grip."
+  },
+  {
+   "start": 3.19254,
+   "end": 4.012874,
+   "text": "They're scars from"
+  },
+  {
+   "start": 4.025874,
+   "end": 4.637873,
+   "text": "air the tire"
+  },
+  {
+   "start": 4.650874,
+   "end": 4.872248,
+   "text": "had to"
+  },
+  {
+   "start": 4.885249,
+   "end": 5.497249,
+   "text": "squeeze out."
+  },
+  {
+   "start": 5.79724025,
+   "end": 6.50036425,
+   "text": "A tire is"
+  },
+  {
+   "start": 6.51340625,
+   "end": 7.25561425,
+   "text": "baked inside a"
+  },
+  {
+   "start": 7.26861525,
+   "end": 8.27119725,
+   "text": "hot steel mold,"
+  },
+  {
+   "start": 8.43119725,
+   "end": 8.925988250000001,
+   "text": "while a rubber"
+  },
+  {
+   "start": 8.93898925,
+   "end": 10.04578025,
+   "text": "bladder inflates and"
+  },
+  {
+   "start": 10.058780250000002,
+   "end": 10.787988250000001,
+   "text": "presses it into"
+  },
+  {
+   "start": 10.80098925,
+   "end": 11.68640525,
+   "text": "the tread pattern."
+  },
+  {
+   "start": 11.9863965,
+   "end": 12.6374375,
+   "text": "But air gets"
+  },
+  {
+   "start": 12.6504795,
+   "end": 13.4577705,
+   "text": "trapped between the"
+  },
+  {
+   "start": 13.4707715,
+   "end": 13.9655625,
+   "text": "rubber and"
+  },
+  {
+   "start": 13.9786045,
+   "end": 14.5124795,
+   "text": "the steel."
+  },
+  {
+   "start": 14.6724795,
+   "end": 15.5746865,
+   "text": "Left there, the"
+  },
+  {
+   "start": 15.5876875,
+   "end": 16.2647705,
+   "text": "tread would come"
+  },
+  {
+   "start": 16.2778125,
+   "end": 16.8116865,
+   "text": "out full of"
+  },
+  {
+   "start": 16.8246875,
+   "end": 17.5408115,
+   "text": "air pockets."
+  },
+  {
+   "start": 17.84080275,
+   "end": 18.49188475,
+   "text": "So the mold"
+  },
+  {
+   "start": 18.50488575,
+   "end": 19.07780175,
+   "text": "is drilled with"
+  },
+  {
+   "start": 19.09080275,
+   "end": 20.23667675,
+   "text": "tiny vent holes,"
+  },
+  {
+   "start": 20.39667675,
+   "end": 20.826342750000002,
+   "text": "and the air"
+  },
+  {
+   "start": 20.83938475,
+   "end": 21.59459275,
+   "text": "escapes through them."
+  },
+  {
+   "start": 21.894584000000002,
+   "end": 22.532625,
+   "text": "But the soft"
+  },
+  {
+   "start": 22.545625,
+   "end": 23.392,
+   "text": "rubber chases the"
+  },
+  {
+   "start": 23.405,
+   "end": 23.834708,
+   "text": "air into"
+  },
+  {
+   "start": 23.847709000000002,
+   "end": 24.550833,
+   "text": "every hole."
+  },
+  {
+   "start": 24.710833,
+   "end": 25.544166,
+   "text": "When it cures,"
+  },
+  {
+   "start": 25.704166,
+   "end": 26.277082,
+   "text": "it sets into"
+  },
+  {
+   "start": 26.290082,
+   "end": 27.032291,
+   "text": "a thin hair."
+  },
+  {
+   "start": 27.192291,
+   "end": 27.739208,
+   "text": "They're called"
+  },
+  {
+   "start": 27.752208,
+   "end": 28.494374,
+   "text": "vent spews."
+  },
+  {
+   "start": 28.794365250000002,
+   "end": 29.41940625,
+   "text": "They don't help"
+  },
+  {
+   "start": 29.43240625,
+   "end": 29.94023925,
+   "text": "grip or"
+  },
+  {
+   "start": 29.95324025,
+   "end": 30.65636425,
+   "text": "cut noise."
+  },
+  {
+   "start": 30.81636425,
+   "end": 31.50648925,
+   "text": "They just prove"
+  },
+  {
+   "start": 31.51948925,
+   "end": 32.07940625,
+   "text": "the mold let"
+  },
+  {
+   "start": 32.09240625,
+   "end": 32.61328125,
+   "text": "the air out,"
+  },
+  {
+   "start": 32.773281250000004,
+   "end": 33.15086425,
+   "text": "and they wear"
+  },
+  {
+   "start": 33.163906250000004,
+   "end": 33.56753025,
+   "text": "off in your"
+  },
+  {
+   "start": 33.58057325,
+   "end": 34.62223925,
+   "text": "first few miles."
+  },
+  {
+   "start": 34.922230500000005,
+   "end": 35.37798050000001,
+   "text": "Then why do"
+  },
+  {
+   "start": 35.390980500000005,
+   "end": 36.120146500000004,
+   "text": "some new tires"
+  },
+  {
+   "start": 36.1331885,
+   "end": 36.6149375,
+   "text": "have none?"
+  },
+  {
+   "start": 36.7749375,
+   "end": 37.5561875,
+   "text": "Some molds use"
+  },
+  {
+   "start": 37.569187500000005,
+   "end": 38.5364785,
+   "text": "spring vents: a"
+  },
+  {
+   "start": 38.549478500000006,
+   "end": 39.369811500000004,
+   "text": "tiny valve that"
+  },
+  {
+   "start": 39.3828115,
+   "end": 39.9296865,
+   "text": "lets the air"
+  },
+  {
+   "start": 39.9427285,
+   "end": 40.80585250000001,
+   "text": "out, then snaps"
+  },
+  {
+   "start": 40.8188535,
+   "end": 41.222519500000004,
+   "text": "shut when the"
+  },
+  {
+   "start": 41.2355195,
+   "end": 42.081894500000004,
+   "text": "rubber arrives."
+  },
+  {
+   "start": 42.38188575,
+   "end": 43.25430175,
+   "text": "Others just trim"
+  },
+  {
+   "start": 43.26730175,
+   "end": 44.02255175,
+   "text": "the hairs off."
+  },
+  {
+   "start": 44.18255175,
+   "end": 44.72942675,
+   "text": "Hairs or no"
+  },
+  {
+   "start": 44.74242675,
+   "end": 45.74879975,
+   "text": "hairs, the tire"
+  },
+  {
+   "start": 45.76184275,
+   "end": 46.49100875,
+   "text": "grips the same."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.73724025,
+   "narration_en": "Those tiny rubber hairs on a new tire? They don't add grip. They're scars from air the tire had to squeeze out.",
+   "source_audio_sha256": "e98d5f20b0839b513166c9db3c2194bd835c4d7123c18d6bdb9a5c787e4fdad0"
+  },
+  {
+   "start": 5.73724025,
+   "end": 11.9263965,
+   "narration_en": "A tire is baked inside a hot steel mold, while a rubber bladder inflates and presses it into the tread pattern.",
+   "source_audio_sha256": "fcb73a38707ed50ed115e654b3d5e112b19a239749aa2dfa2e5b5fce4642f375"
+  },
+  {
+   "start": 11.9263965,
+   "end": 17.78080275,
+   "narration_en": "But air gets trapped between the rubber and the steel. Left there, the tread would come out full of air pockets.",
+   "source_audio_sha256": "3a584ae4e63af42a9c8ec274a89b4245511c085429bc1d92c2b39ee24c3b3ddc"
+  },
+  {
+   "start": 17.78080275,
+   "end": 21.834584,
+   "narration_en": "So the mold is drilled with tiny vent holes, and the air escapes through them.",
+   "source_audio_sha256": "a7209254c020e96af46671e8bdad3ee5020fca27ec44332f2f55ca589b0a9133"
+  },
+  {
+   "start": 21.834584,
+   "end": 28.73436525,
+   "narration_en": "But the soft rubber chases the air into every hole. When it cures, it sets into a thin hair. They're called vent spews.",
+   "source_audio_sha256": "cd5d14282df884186350d698306fd7d36dddba93e2ea24c35d9836400f1d4776"
+  },
+  {
+   "start": 28.73436525,
+   "end": 34.8622305,
+   "narration_en": "They don't help grip or cut noise. They just prove the mold let the air out, and they wear off in your first few miles.",
+   "source_audio_sha256": "c947272b8cd8385701f1bba6ba8c01fee19c62aeb95a790cd600a28f4267830b"
+  },
+  {
+   "start": 34.8622305,
+   "end": 42.32188575,
+   "narration_en": "Then why do some new tires have none? Some molds use spring vents: a tiny valve that lets the air out, then snaps shut when the rubber arrives.",
+   "source_audio_sha256": "7ec44d49f1b7b0afafe0fa67672ba4c3e96255906b5a325b94e66827b722f50d"
+  },
+  {
+   "start": 42.32188575,
+   "end": 46.731,
+   "narration_en": "Others just trim the hairs off. Hairs or no hairs, the tire grips the same.",
+   "source_audio_sha256": "c8c2d9798c87263fb290ace5ea477540bd79671fb738d2640d12f08c08de6811"
+  }
+ ],
+ "silence_gaps": [
+  0.303479,
+  0.426021,
+  0.411958,
+  0.439188,
+  0.396854,
+  0.4345,
+  0.410292,
+  0.406604
+ ],
+ "loudness": {
+  "integrated_lufs": -16.0,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -15.4,
+   -16.4,
+   -17.0,
+   -16.0,
+   -15.4,
+   -16.1,
+   -15.6,
+   -15.6,
+   -16.2
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "4707c8ce83bcf0b4217ec730d46b4ebf4b6cd7070bd8df66df8b2bc417cc1f68",
+ "tail_hold_s": 0.9
+}
