@@ -6,7 +6,9 @@ Every moving part is built so it cannot pass through its neighbour (owner, 2026-
 - the rubber's top in the cutaway is min(mould face - GAP, the rising level), so it can fill a cavity but never enter the steel;
 - a hair is part of the tyre's own mesh (rooted in it), bends away from the surface, and is flattened (never pushed through) at the
   road by the contact clamp;
-- the spring vent's coil wraps the stem with clearance and ends on the head and the shoulder.
+- the spring vent's coil wraps the stem with clearance and ends on the head and the shoulder; shut, the head stops just short of
+  its seat;
+- on the trimmer a hair is cut (and drawn sunk into the rubber) before any part of it reaches the blade or its holder.
 tests/test_ep57_tyre.py checks these numerically.
 
 Tyre frame: the axle is the y axis, the tyre turns in the x-z plane; theta = 0 at the top (+z), increasing towards +x.
@@ -169,6 +171,7 @@ def vents(seed=57):
 
 HAIR_R0, HAIR_R1 = 0.00042, 0.00016       # a hair's radius at its root and near its tip (the vents are about 0.8 mm)
 HAIR_SIDES, HAIR_RINGS = 6, 7
+SINK = 0.0002                             # a cut hair is drawn this far under its root (inside the rubber)
 
 
 def hair_paths(seed=58):
@@ -189,15 +192,28 @@ def hair_paths(seed=58):
     return out
 
 
-def hair_mesh(paths, scale_len=None):
-    """Tubes along the hair paths: (verts, quads, tris). scale_len[i] in 0..1 shortens hair i from its tip (wear, trimming);
-    a hair at 0 collapses into its root."""
+def hair_mesh(paths, scale_len=None, sink=None):
+    """Tubes along the hair paths: (verts, quads, tris). scale_len[i] in 0..1 shortens hair i from its tip (wear); a hair at 0
+    collapses into its root. sink[i] True: hair i is gone (the trimmer cut it): all its points sit SINK below its root, inside
+    the rubber, so nothing is left standing for the blade to touch."""
     V, Q, T = [], [], []
     ang = np.arange(HAIR_SIDES) * 2 * math.pi / HAIR_SIDES
     for i, h in enumerate(paths):
         k = 1.0 if scale_len is None else float(scale_len[i])
         pts = h["pts"]
         root = pts[0]
+        if sink is not None and sink[i]:
+            base = len(V)
+            V.extend([root - SINK * h["n"]] * (HAIR_RINGS * HAIR_SIDES + 1))
+            for r_i in range(HAIR_RINGS - 1):
+                for a in range(HAIR_SIDES):
+                    p0 = base + r_i * HAIR_SIDES + a
+                    p1 = base + r_i * HAIR_SIDES + (a + 1) % HAIR_SIDES
+                    Q.append((p0, p1, p1 + HAIR_SIDES, p0 + HAIR_SIDES))
+            top = base + (HAIR_RINGS - 1) * HAIR_SIDES
+            for a in range(HAIR_SIDES):
+                T.append((top + a, top + (a + 1) % HAIR_SIDES, top + HAIR_SIDES))
+            continue
         pts = root + (pts - root) * max(k, 0.03)
         base = len(V)
         for r_i, c in enumerate(pts):
@@ -227,15 +243,80 @@ def hair_mesh(paths, scale_len=None):
 
 TRIM_CUT = -0.022            # the trimmer cuts a hair once its root comes this close before the top (the blade's leading edge, with margin)
 TRIM_PAST = 0.17             # the hairs under and just past the blade and its holder (out to x = 54 mm) were cut before the shot starts
+TRIM_EDGE = 0.00025          # the blade's edge over the block tops at the top of the tyre
+# outlines in the plane the tyre turns in, hub-centred, z measured from R + TRIM_EDGE: the ground steel bar (its edge leads, at
+# x = -4 mm) and the holder it is clamped in; both run right across the tread (the set extrudes them along the axle)
+TRIM_BLADE = ((-0.004, 0.0), (0.018, 0.0015), (0.022, 0.012), (-0.002, 0.012))
+TRIM_HOLDER = ((0.006, 0.012), (0.05, 0.012), (0.05, 0.04), (0.006, 0.04))
+TRIM_CLEAR = HAIR_R0 + 0.0002   # a hair is cut before any point of its centre line comes this close to the steel (its radius + margin)
+TRIM_STEP = 0.0005              # the turn steps the cut is checked at (0.16 mm of tread: under the margin)
+
+
+def _outline_gap(P, poly):
+    """A lower bound of the distance from points P (..., 2) to a convex outline (negative inside): the largest signed distance
+    to its edge lines."""
+    poly = np.asarray(poly, float)
+    c = poly.mean(0)
+    d = np.full(P.shape[:-1], -np.inf)
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        e = b - a
+        nrm = np.array([e[1], -e[0]]) / np.linalg.norm(e)
+        if np.dot(c - a, nrm) > 0:
+            nrm = -nrm
+        d = np.maximum(d, (P - a) @ nrm)
+    return d
+
+
+def hair_line(h, m=48):
+    """m points along hair h's full centre line, root to the tip of its end cone (as hair_mesh draws it)."""
+    pts = h["pts"]
+    tip = pts[-1] + 0.6 * HAIR_R1 * (pts[-1] - pts[-2]) / (np.linalg.norm(pts[-1] - pts[-2]) + 1e-12)
+    pts = np.vstack([pts, tip])
+    u = np.linspace(0, len(pts) - 1, m)
+    i0 = np.minimum(u.astype(int), len(pts) - 2)
+    f = (u - i0)[:, None]
+    return pts[i0] * (1 - f) + pts[i0 + 1] * f
+
+
+def trim_gap(h, phi):
+    """The smallest gap between hair h at full length, its root turned to `phi` (0 under the blade's edge line, negative before
+    it), and the blade or its holder; negative: inside the steel."""
+    P = hair_line(h)
+    a = np.atleast_1d(np.asarray(phi, float))[:, None] - h["theta"]
+    c, s = np.cos(a), np.sin(a)
+    x = c * P[None, :, 0] + s * P[None, :, 2]
+    z = -s * P[None, :, 0] + c * P[None, :, 2] - (R + TRIM_EDGE)
+    Q = np.stack([x, z], -1)
+    return np.minimum(_outline_gap(Q, TRIM_BLADE).min(1), _outline_gap(Q, TRIM_HOLDER).min(1))
+
+
+_CUT_PHI = {}
+
+
+def trim_cut_phi(paths) -> np.ndarray:
+    """For each hair, the turn (its root's angle from the top, negative before it) at which the trimmer cuts it: the first step at
+    which the whole hair at full length would come within TRIM_CLEAR of the blade or its holder, and no later than TRIM_CUT."""
+    key = id(paths)
+    if key not in _CUT_PHI:
+        phis = np.arange(-0.12, TRIM_CUT, TRIM_STEP)
+        out = np.full(len(paths), TRIM_CUT)
+        for i, h in enumerate(paths):
+            near = np.nonzero(trim_gap(h, phis) < TRIM_CLEAR)[0]
+            if len(near):
+                out[i] = phis[max(near[0] - 1, 0)]
+        _CUT_PHI[key] = (paths, out)
+    return _CUT_PHI[key][1]
 
 
 def trim_scale(paths, spin: float) -> np.ndarray:
     """Hair lengths on the trimming spindle after it has turned the tyre from 0 to `spin` (phi = theta + spin; the blade sits over
-    phi = 0): 1 for a hair the blade has not reached, 0 (a stub flush with the rubber) for one it has cut."""
+    phi = 0): 1 for a hair the blade has not reached, 0 for one it has cut (drawn sunk: hair_mesh(..., sink=scale == 0))."""
+    cut = trim_cut_phi(paths)
     out = np.ones(len(paths))
     for i, h in enumerate(paths):
         th = h["theta"] % (2 * math.pi)
-        if th + spin >= 2 * math.pi + TRIM_CUT or th <= TRIM_PAST:
+        if th + spin >= 2 * math.pi + cut[i] or th <= TRIM_PAST:
             out[i] = 0.0
     return out
 
@@ -391,7 +472,8 @@ def air_pockets(level, xs=None):
 
 class Valve:
     """A spring vent in section (z up out of the tyre, the mould face at z = 0), dimensions of the patent drawings' order (mm class).
-    closed = 0: the head stands HEAD_DROP proud of the face, the air passes round it; closed = 1: rubber has pushed it flush."""
+    closed = 0: the head stands HEAD_DROP proud of the face, the air passes round it; closed = 1: rubber has pushed it flush (its top
+    SEAT_CLEAR short of the seat)."""
     BORE_R = 0.0016            # the insert's bore (above the seat)
     SEAT_R = 0.0010            # the seat's opening: narrower than the head, so the head closes on it
     COUNTER_R = 0.00135        # the counterbore the head sits in, flush with the face, when closed
@@ -405,10 +487,23 @@ class Valve:
     SHOULDER_Z = 0.0058        # the spring's upper seat (a shoulder in the bore)
     INSERT_TOP = 0.0080
 
+    SEAT_CLEAR = 0.00002       # shut, the head's top stops this short of the seat (a contact the clip check would count)
+
     @classmethod
     def head_bottom(cls, closed: float) -> float:
-        """The head's bottom face height (the mould face is z = 0): -HEAD_DROP open, 0 (flush) closed."""
-        return -cls.HEAD_DROP * (1.0 - closed)
+        """The head's bottom face height (the mould face is z = 0): -HEAD_DROP open, -SEAT_CLEAR (flush to the eye) closed."""
+        return -cls.SEAT_CLEAR - (cls.HEAD_DROP - cls.SEAT_CLEAR) * (1.0 - closed)
+
+    RIDE = 0.00005             # once the rubber arrives, the head rides this far over it
+
+    @classmethod
+    def closed_at(cls, head_bottom: float) -> float:
+        return (head_bottom + cls.HEAD_DROP) / (cls.HEAD_DROP - cls.SEAT_CLEAR)
+
+    @classmethod
+    def head_on(cls, level: float) -> float:
+        """The head's bottom over a rubber `level`: hanging open until the rubber arrives, then riding on it up to its stop."""
+        return max(-cls.HEAD_DROP, min(-cls.SEAT_CLEAR, level + cls.RIDE))
 
     @classmethod
     def coil(cls, closed: float, turns: float = 6.0, n: int = 360):

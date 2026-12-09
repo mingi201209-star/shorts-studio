@@ -65,31 +65,43 @@ def text_on_screen() -> dict:
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "cards": cards}
 
 
-def compose(panels: Path, out: Path, n: int) -> tuple[list[dict], dict]:
+def compose(panels: Path, out: Path, n: int, patch: tuple[Path, int, int] | None = None) -> tuple[list[dict], dict]:
+    """Overlays and cards on every rendered frame. With a patch (its shards' folder and the frames a..b it re-renders), frames
+    a..b come from the patch's shards and every other frame from `panels`; each side must be one renderer version."""
     out.mkdir(parents=True, exist_ok=True)
     frames, shas = {}, {}
     cards = tl.cards()
-    for pattern, kind in RECORDS.items():
-        for js in sorted(panels.rglob(pattern)):
-            rec = json.loads(js.read_text())
-            if shas.setdefault(kind, rec["renderer_source_sha256"]) != rec["renderer_source_sha256"]:
-                raise SystemExit(f"mixed {kind} renderer versions across shards")
-            for fr in rec["frames"]:
-                f = fr["frame"]
-                path = js.parent / f"frame_{f:05d}.png"
-                if hashlib.sha256(path.read_bytes()).hexdigest() != fr["parts"][0]["sha256"]:
-                    raise SystemExit(f"hash mismatch {path}")
-                im = Image.open(path).convert("RGB")
-                im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
-                p = dict(fr["parts"][0])
-                p["points"] = {k: _pts(v) for k, v in p["points"].items()}
-                im = ov.draw(im, p)
-                ft = f / tl.FPS
-                k = next((c for c in cards if c["t0"] <= ft < c["t1"]), None)
-                if k is not None:
-                    im = ov.card(im, k["text"], ft - k["t0"])
-                im.save(out / f"frame_{f + 1:04d}.png")
-                frames[f] = fr
+    sources = [(panels, "", lambda f: True)]
+    if patch is not None:
+        pdir, a, b = patch
+        sources = [(panels, "", lambda f: not a <= f <= b), (pdir, " patch", lambda f: a <= f <= b)]
+    for root, tag, takes in sources:
+        for pattern, kind in RECORDS.items():
+            for js in sorted(root.rglob(pattern)):
+                rec = json.loads(js.read_text())
+                use = [fr for fr in rec["frames"] if takes(fr["frame"])]
+                if not use:
+                    continue
+                if shas.setdefault(kind + tag, rec["renderer_source_sha256"]) != rec["renderer_source_sha256"]:
+                    raise SystemExit(f"mixed {kind + tag} renderer versions across shards")
+                for fr in use:
+                    f = fr["frame"]
+                    if f in frames:
+                        raise SystemExit(f"frame {f} rendered twice")
+                    path = js.parent / f"frame_{f:05d}.png"
+                    if hashlib.sha256(path.read_bytes()).hexdigest() != fr["parts"][0]["sha256"]:
+                        raise SystemExit(f"hash mismatch {path}")
+                    im = Image.open(path).convert("RGB")
+                    im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
+                    p = dict(fr["parts"][0])
+                    p["points"] = {k: _pts(v) for k, v in p["points"].items()}
+                    im = ov.draw(im, p)
+                    ft = f / tl.FPS
+                    k = next((c for c in cards if c["t0"] <= ft < c["t1"]), None)
+                    if k is not None:
+                        im = ov.card(im, k["text"], ft - k["t0"])
+                    im.save(out / f"frame_{f + 1:04d}.png")
+                    frames[f] = fr
     if sorted(frames) != list(range(n)):
         missing = sorted(set(range(n)) - set(frames))
         raise SystemExit(f"rendered {len(frames)} frames, expected exactly frames 0..{n - 1} (missing {missing[:10]})")
@@ -182,7 +194,8 @@ def subject_is_part(frames: list[dict]) -> list[dict]:
 
 
 def no_clipping(frames: list[dict]) -> dict:
-    """Owner's EP.57 note (fewer parts through each other): every frame was rendered with the BVH check, and none crossed."""
+    """Owner's EP.57 note (fewer parts through each other): every frame was rendered with the BVH check, and none crossed. Every
+    frame is checked; the report lists the first six and counts them all."""
     problems = []
     for fr in frames:
         p = fr["parts"][0]
@@ -190,9 +203,8 @@ def no_clipping(frames: list[dict]) -> dict:
             problems.append(f"frame {fr['frame']}: no clip check recorded")
         elif p["clips"]:
             problems.append(f"frame {fr['frame']} ({fr['segment']}): {p['clips'][:3]}")
-        if len(problems) > 5:
-            break
-    return {"status": "FAIL" if problems else "PASS", "problems": problems}
+    return {"status": "FAIL" if problems else "PASS", "frames_with_problems": len(problems), "problems": problems[:6],
+            "frames_checked": len(frames)}
 
 
 def main():
@@ -200,12 +212,18 @@ def main():
     p.add_argument("--panels", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--frames-dir", type=Path, default=None)
+    p.add_argument("--patch-panels", type=Path, default=None, help="shards that re-render --patch-frames (the rest from --panels)")
+    p.add_argument("--patch-frames", default="", help="a-b: the frames the patch shards replace")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     frames_dir = a.frames_dir or (a.out / "frames")
     segs = tl.segments()
     n = tl.frame_count()
-    frames, shas = compose(a.panels, frames_dir, n)
+    patch = None
+    if a.patch_frames:
+        pa, pb = (int(v) for v in a.patch_frames.split("-"))
+        patch = (a.patch_panels, pa, pb)
+    frames, shas = compose(a.panels, frames_dir, n, patch)
     audio = json.loads((AUDIO_DIR / "audio-validation.json").read_text())
     narration_sha = hashlib.sha256((AUDIO_DIR / "narration.wav").read_bytes()).hexdigest()
     if narration_sha != audio["narration_sha256"]:
@@ -252,6 +270,8 @@ def main():
         "audio_mix": audio_mix(levels),
     }
     report["preview_status"] = "PASS" if not problems and all(v["status"] in ("PASS", "AUTO_PASS_HUMAN_REVIEW_PENDING") for v in report.values() if isinstance(v, dict) and "status" in v) else "FAIL"
+    if patch is not None:
+        report["patched_frames"] = a.patch_frames
     report.update(problems=problems, renderer_source_sha256=shas, frames=n, seconds=round(seconds, 3), narration_sha256=narration_sha,
                   loop="none", format="an everyday thing's secret (the reference format): a card from frame 0 and the voice at once, keyword cards, part close-ups; every shot shows its line; centred captions, glowing lines",
                   segments=[{k: s[k] for k in ("label", "t0", "t1")} for s in segs],

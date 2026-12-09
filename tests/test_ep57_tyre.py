@@ -86,17 +86,59 @@ def test_segments_stop_short_of_the_side_plates():
 
 
 def test_trimmer_cuts_a_hair_before_the_blade_reaches_it():
+    from benchmarks.tyre_hairs import hair_timeline as tl
     paths = G.hair_paths()
-    k0 = G.trim_scale(paths, 0.0)                                    # before it turns, only a hair already under the blade is cut
-    for h, s in zip(paths, k0):
+    cut = G.trim_cut_phi(paths)
+    assert (cut <= G.TRIM_CUT).all()
+    k0 = G.trim_scale(paths, 0.0)                                    # before it turns, only a hair already at the blade is cut
+    for h, s, c in zip(paths, k0, cut):
         th = h["theta"] % (2 * math.pi)
-        assert (s == 0.0) == (th > 2 * math.pi + G.TRIM_CUT or th <= G.TRIM_PAST)
-    k = G.trim_scale(paths, 1.0)
-    for h, s in zip(paths, k):
-        phi = h["theta"] % (2 * math.pi) + 1.0
-        if phi > 2 * math.pi - 0.0126:                              # past the blade's leading edge (x = -4 mm at the top)
-            assert s == 0.0
+        assert (s == 0.0) == (th >= 2 * math.pi + c or th <= G.TRIM_PAST)
+    segs = tl.segments()
+    spins = [tl.frame_state(f, segs)["spin"] for f in range(tl.frame_count()) if tl.frame_state(f, segs)["set"] == "trim"]
+    assert len(spins) > 40
+    for spin in spins:                                               # every frame on the spindle: a standing hair is clear of the steel
+        for h, s in zip(paths, G.trim_scale(paths, spin)):
+            phi = (h["theta"] + spin) % (2 * math.pi)
+            phi = phi - 2 * math.pi if phi > math.pi else phi
+            if s > 0 and abs(phi) < 0.3:
+                assert G.trim_gap(h, phi)[0] > G.HAIR_R0 + 0.0001
+            if -0.0126 < phi < G.TRIM_PAST:                          # under the blade (its leading edge is at x = -4 mm): cut
+                assert s == 0.0
+    sunk = np.ones(len(paths), bool)                                 # a cut hair is drawn under its root, inside the rubber
+    V, _Q, _T = G.hair_mesh(paths, np.zeros(len(paths)), sunk)
+    per = G.HAIR_RINGS * G.HAIR_SIDES + 1
+    assert len(V) == per * len(paths) == len(G.hair_mesh(paths)[0])  # the same vertices as a standing hair (the mesh is reused)
+    for i, h in enumerate(paths):
+        root = h["pts"][0]
+        assert np.allclose(V[i * per:(i + 1) * per], root - G.SINK * h["n"])
+        assert np.hypot(*V[i * per, [0, 2]]) < np.hypot(root[0], root[2])
     assert G.trim_scale(paths, 2 * math.pi + 0.1).max() == 0.0     # one full turn shaves them all
+
+
+def test_spring_vent_shuts_just_short_of_its_seat():
+    V = G.Valve
+    assert V.head_bottom(0.0) == -V.HEAD_DROP and abs(V.closed_at(V.head_bottom(0.37)) - 0.37) < 1e-12
+    top = V.head_bottom(1.0) + V.HEAD_T                              # the head's top face, shut ...
+    assert V.HEAD_T - top >= V.SEAT_CLEAR - 1e-12 > 0                # ... under the seat's underside (z = HEAD_T), not on it
+    assert -V.head_bottom(1.0) <= 0.00003                            # and flush with the mould face to the eye
+    assert V.head_on(-0.004) == -V.HEAD_DROP and V.head_on(0.0) == -V.SEAT_CLEAR and V.closed_at(V.head_on(0.0)) == 1.0
+    assert V.head_on(-0.0003) == -0.0003 + V.RIDE                    # in between it rides on the rubber
+
+
+def test_valve_head_moves_and_trimmer_turns_only_in_their_own_shots():
+    """The spring vent's head leaves its open stop only in G4-shut, and the trimming spindle is seen only in H1/H2: a fix to either
+    changes no other shot's frames (so those shots alone can be re-rendered)."""
+    from benchmarks.tyre_hairs import hair_timeline as tl
+    segs = tl.segments()
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f, segs)
+        if st["set"] == "valve" and G.Valve.head_on(st["level"]) > -G.Valve.HEAD_DROP:
+            assert st["segment"] == "G4-shut", f
+        if st["set"] == "trim":
+            assert st["segment"] in ("H1-trim", "H2-side"), f
+    span = [f for f in range(tl.frame_count()) if tl.frame_state(f, segs)["segment"] in ("G4-shut", "H1-trim", "H2-side")]
+    assert 1016 <= span[0] and span[-1] <= 1167                     # inside the shards re-rendered for the fix (frames 1016-1167)
 
 
 def test_timeline_rules():

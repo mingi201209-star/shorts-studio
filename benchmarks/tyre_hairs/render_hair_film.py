@@ -211,7 +211,8 @@ def place(ctx, st) -> dict:
         T = S["trim"]
         a = st["spin"]
         T["spin"].matrix_basis = Matrix.Translation((0.0, 0.0, G.R + 0.24)) @ Matrix.Rotation(a, 4, "Y")
-        HS.set_hairs(T["tyre"], G.trim_scale(T["tyre"]["paths"], a))
+        cut = G.trim_scale(T["tyre"]["paths"], a)
+        HS.set_hairs(T["tyre"], cut, sink=cut == 0.0)                    # a cut hair is gone (nothing left for the blade to touch)
         subject = [T["tyre"]["rubber"], T["blade"]]
     elif s == "sect":
         HS.update_sect(S, st["level"], st["spew"])

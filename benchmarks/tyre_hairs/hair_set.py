@@ -252,8 +252,8 @@ def tyre(name, M, mb, n_theta=1536, n_crown=200):
     return {"root": base, "rubber": t, "hairs": h, "base_verts": V, "paths": paths}
 
 
-def set_hairs(ty, scale_len):
-    hv, hq, ht = G.hair_mesh(ty["paths"], scale_len)
+def set_hairs(ty, scale_len, sink=None):
+    hv, hq, ht = G.hair_mesh(ty["paths"], scale_len, sink)
     set_verts(ty["hairs"], hv)
     return hv
 
@@ -362,11 +362,13 @@ def trimmer(M):
         R.rbox(f"Upright {sgn}", (-0.07, sgn * 0.31 - 0.03, 0.0), (0.07, sgn * 0.31 + 0.03, hub_z + 0.06), M["machine"], parent=root, r=0.008)
     R.rbox("Trimmer base", (-0.45, -0.4, 0.0), (0.45, 0.4, 0.05), M["machine"], parent=root, r=0.008)
     # the blade: a ground steel bar across the tread on an arm, its edge 0.25 mm clear of the block tops at the top of the tyre
+    # (outlines from hair_geom, which also decides when each hair is cut)
     arm = empty("Blade arm", parent=root)
-    edge_z = hub_z + G.R + 0.00025
-    blade = [(-0.004, edge_z), (0.018, edge_z + 0.0015), (0.022, edge_z + 0.012), (-0.002, edge_z + 0.012)]
+    edge_z = hub_z + G.R + G.TRIM_EDGE
+    blade = [(x, edge_z + z) for x, z in G.TRIM_BLADE]
     R_bar = extrude_xz("Trim blade", blade, -0.118, 0.118, M["tool"], parent=arm)
-    R.rbox("Blade holder", (0.006, -0.13, edge_z + 0.012), (0.05, 0.13, edge_z + 0.04), M["steel"], parent=arm, r=0.002)   # machined, bolted to the arm
+    (hx0, hz0), (hx1, hz1) = G.TRIM_HOLDER[0], G.TRIM_HOLDER[2]
+    R.rbox("Blade holder", (hx0, -0.13, edge_z + hz0), (hx1, 0.13, edge_z + hz1), M["steel"], parent=arm, r=0.002)   # machined, bolted to the arm
     R.rbox("Arm post", (0.10, 0.27, 0.05), (0.14, 0.31, edge_z + 0.0199), M["machine"], parent=arm, r=0.004)
     R.rbox("Arm beam", (0.05, 0.13, edge_z + 0.02), (0.14, 0.31, edge_z + 0.04), M["machine"], parent=arm, r=0.004)
     return {"root": root, "spin": spin, "tyre": ty, "blade": R_bar}
@@ -585,8 +587,8 @@ def update_valve(S, level):
     """The spring vent at a rubber `level` (z of its free surface; the mould face is 0): the head rides on the rubber once it
     arrives, the spring squeezes. Returns how shut the vent is (0..1)."""
     Vv = G.Valve
-    hb = max(-Vv.HEAD_DROP, min(0.0, level + 0.00005))
-    closed = (hb + Vv.HEAD_DROP) / Vv.HEAD_DROP
+    hb = Vv.head_on(level)
+    closed = Vv.closed_at(hb)
     o = S["valve"]
     o["head"].location = (0.0, 0.0, hb)
     sp = o["spring"]
