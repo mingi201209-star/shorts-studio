@@ -55,6 +55,9 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
 - [ ] Opening framing: the whole car (or machine) in the middle of the event, hero 3/4 or mid-wide, readable at phone size; never an
       extreme close-up or an abstract top-down view as frame 1. The renderer reports "subject_box"; the assembly's opening_hook gate
       checks the first second.
+- [ ] An everyday part (EP.56-59) opens in its most dramatic state from the story, not at rest (owner's Studio 2026-12-10: EP.57,
+      hairs on a tread at rest, 52.7 % stayed; EP.21, the boulder already deep in the net, 73 %). EP.59 v2 opens on the disc glowing
+      after hard stops, hot air leaving its edge; check its stayed-to-watch number before making this a gate.
 - [ ] The last shot runs into the first frame's moment from the first frame's camera (loop), with no read-outs at the seam.
 
 ## 5. Storyboard review (where the quality comes from)

@@ -21,8 +21,9 @@ Owner notes that still apply: fewer parts passing through each other, nothing cr
   cut like a workshop's sectioned display part, each cut face showing its material: machined grey iron (disc, caliper), the pads'
   dark compound, bright steel (backing plates, shims, piston), black rubber (the boot).
 
-- 8 lines, 49.0 s, 193 wpm; 26 shots, 31.8 cuts/min. Frame 0: the car's front corner with the wheel off, the disc turning and air
-  leaving its edge, "WHY HOLLOW?".
+- 8 lines, 49.0 s, 193 wpm; 26 shots, 31.8 cuts/min. Frame 0 (v2): the car's front corner with the wheel off, the disc glowing from
+  hard stops, turning, hot air leaving its edge, "WHY HOLLOW?" (v1 opened on the same disc cold; changed after EP.57's numbers, see
+  examples/episodes/ep57-publish-kit/README.md).
 - Sets: the front corner (vented disc on its hub, floating caliper and bracket, knuckle, strut, wheel arch); the cutaway studio
   (the disc with a piece of its outboard plate lifted off, a quarter cut out, the disc and caliper cut through the caliper's middle,
   a solid rear disc); the bench with the curved-vane left and right discs.
