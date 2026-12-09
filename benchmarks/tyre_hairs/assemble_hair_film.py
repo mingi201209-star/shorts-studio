@@ -119,9 +119,10 @@ def part_closeup(frames: list[dict], segs: list[dict]) -> dict:
 
 
 def _pts(v):
-    """A point [x, y], or a list of them (the traced lines), as plain lists; off-camera points stay None."""
-    if v is None:
-        return None
+    """A point [x, y], or a list of them (the traced lines), as plain lists; off-camera points stay None; a number (the spring
+    vent's "closed") passes through."""
+    if v is None or isinstance(v, (int, float)):
+        return v
     if v and isinstance(v[0], (int, float)):
         return [v[0], v[1]]
     return [None if q is None else [q[0], q[1]] for q in v]
@@ -166,6 +167,18 @@ def visible_action(frames: list[dict]) -> dict:
     need("H2-side", lambda ps: all(p["set"] == "trim" for p in ps), "shaved and hairy tread side by side")
     need("H3-roll", lambda ps: all(yard(p) and p["wear"] == 1 for p in ps) and ps[-1]["roll"] > ps[0]["roll"], "the tyre rolling on")
     return {"status": "FAIL" if problems else "PASS", "problems": problems}
+
+
+def subject_is_part(frames: list[dict]) -> list[dict]:
+    """On the yard tyre a close shot's subject is the part its line is about (the hairs on the tread), not the whole tyre, whose box
+    always overfills a macro shot (EP.56 did the same for the windshield)."""
+    out = []
+    for fr in frames:
+        p = fr["parts"][0]
+        if p["set"] == "yard" and "part_box" in p:
+            fr = dict(fr, parts=[dict(p, subject_box=p["part_box"])])
+        out.append(fr)
+    return out
 
 
 def no_clipping(frames: list[dict]) -> dict:
@@ -225,7 +238,7 @@ def main():
     report = {
         "part_closeup": part_closeup(frames, segs),
         "pace": tl.pace(segs),
-        "opening_hook": hook_gate.opening_hook(frames, segs, tl.line_starts()[1], tl.FPS),
+        "opening_hook": hook_gate.opening_hook(subject_is_part(frames), segs, tl.line_starts()[1], tl.FPS),
         "first_second": hook_gate.first_second(tl.cards(), tl.first_word_s()),
         "no_clipping": no_clipping(frames),
         "scene_alignment": tl.scene_alignment(segs),

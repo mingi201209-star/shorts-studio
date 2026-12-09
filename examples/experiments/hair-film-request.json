@@ -3,5 +3,6 @@
   "res_scale": 1.0,
   "samples": 32,
   "film": true,
-  "note": "EP.57 tyre hairs: first full render (every frame with its no-clip check)"
+  "note": "EP.57: re-assemble run 48243450184's frames (the assembler read the spring vent's 'closed' number as a point list); a gate dry run before the camera fixes",
+  "frames_run": "48243450184"
 }
