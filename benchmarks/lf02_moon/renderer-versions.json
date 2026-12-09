@@ -10,7 +10,8 @@
   "assemble.py",
   "common.py",
   "sets_skip.py",
-  "sets_space.py"
+  "sets_space.py",
+  "thumbnail_v2.py"
  ],
  "rerendered_shots": [
   "024-space-inbound",
