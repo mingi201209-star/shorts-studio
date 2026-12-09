@@ -81,7 +81,7 @@ def compose(panels: Path, out: Path, n: int) -> tuple[list[dict], dict]:
                 im = Image.open(path).convert("RGB")
                 im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
                 p = dict(fr["parts"][0])
-                p["points"] = {k: (None if v is None else [v[0], v[1]]) for k, v in p["points"].items()}
+                p["points"] = {k: _pts(v) for k, v in p["points"].items()}
                 im = ov.draw(im, p)
                 ft = f / tl.FPS
                 k = next((c for c in cards if c["t0"] <= ft < c["t1"]), None)
@@ -115,6 +115,15 @@ def part_closeup(frames: list[dict], segs: list[dict]) -> dict:
     shots = [{"label": s["label"], "part": s["part"],
               "boxes": [fr["parts"][0]["part_box"] for fr in frames if fr["segment"] == s["label"]]} for s in segs if s["part"]]
     return hook_gate.part_closeup(shots)
+
+
+def _pts(v):
+    """A point [x, y], or a list of them (the traced lines), as plain lists; off-camera points stay None."""
+    if v is None:
+        return None
+    if v and isinstance(v[0], (int, float)):
+        return [v[0], v[1]]
+    return [None if q is None else [q[0], q[1]] for q in v]
 
 
 def visible_action(frames: list[dict]) -> dict:

@@ -3,5 +3,6 @@
   "res_scale": 1.0,
   "samples": 32,
   "film": true,
-  "note": "EP.56 v2: every shot readable at a glance - literal action per keyword (squeegee prints, nozzle squeezes glue, UV light shafts, visors fold), traced band/bead lines, red-hot oven band"
+  "note": "EP.56 v2 re-assembly: keep every point of the traced lines and ray rows (the assembler had cut each list to its first two points)",
+  "frames_run": "48167212245"
 }
