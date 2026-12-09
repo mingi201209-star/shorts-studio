@@ -5,16 +5,28 @@ the feed): a card ("WHY HAIRS?") from the first frame and the voice from the fir
 grip. They're scars from air the tire had to squeeze out."). Keyword cards (MOLD, AIR, VENTS, VENT SPEWS, NO GRIP, SPRING VENT,
 TRIMMED), Andrew's narrator voice, captions big and a little below the middle, glowing lines for the air. No mascot, no teaser.
 
-Owner notes for this episode: fewer parts passing through each other, nothing crude or AI-looking. Every frame was rendered with a
-BVH check that no two parts cross (the side plates, the segments, the tyre, the hairs, the trimmer's blade, the spring vent's head and
-spring); the check found two real faults in the first build (the side plates wound backwards through the tyre, the segments overlapping
-the plates' faces), fixed before the render. The hairs grow only as far as the mould has pulled back, and the trimmer cuts each one
-before it reaches the blade.
+Owner notes for this episode: fewer parts passing through each other, nothing crude or AI-looking.
+
+- No clipping: every frame is rendered with a BVH check that no two parts cross (the side plates, the nine segments, the tyre, the
+  hairs, the trimmer's blade and holder, the spring vent's head, stem and spring); one crossing in any frame fails the film (the
+  no_clipping gate). The check found real faults, all fixed before the render: the side plates' profile wound backwards through the
+  tyre; the segments overlapped the plates' faces by 3.6 mm; hairs just behind the trimmer's edge passed through the blade; the tyre
+  and the segments, sampled on different grids, crossed where the steel slid out. The segment faces are now built on the tyre's own
+  grid, a hair grows only as far as the steel above it has lifted, and the trimmer cuts each hair before it reaches the blade.
+- Look: a plant bay (concrete floor, painted walls and ceiling) round the press and the trimmer instead of sky; the press in a dark
+  machine grey-green with chamfered platens and black-oxide cap screws; bead-blasted mould aluminium; ground-steel streaks on the
+  cutaways' cut faces, with a grey card behind them and the lights set so the black rubber reads as rubber, not paper; about 500
+  hairs on the new tyre (one per vent), backlit by a low sun in the opening.
 
 - 8 lines, 50.3 s, 199 wpm; 24 shots, 28.6 cuts/min. Frame 0: the low sun through the hairs standing up on a new tyre's tread.
 - Sets: a new 225/45 R17 tyre on asphalt (about 500 hairs, one per vent); the curing press (nine tread segments, two side plates);
   a cutaway across the tread (mould steel, rubber, bladder, a vent bore with the rubber thread rising in it); a spring vent in
   cutaway (valve head, stem, spring); the trimming spindle with its fixed blade.
+
+## Thumbnail
+
+`EP57-thumb-1080x1920.png`: a row of hairs standing on the new tyre's tread against a low sun, with "WHY THE / RUBBER HAIRS?".
+`EP57-thumb-photo-1080x1920.png` without words.
 
 ## Title
 
