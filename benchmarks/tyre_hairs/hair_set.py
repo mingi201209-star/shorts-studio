@@ -175,7 +175,7 @@ def materials() -> dict:
     M["rubber"] = rub
     hair = R.pbr("Vent spew", (0.024, 0.024, 0.026), 0.38, 0.0, coat_weight=0.2, coat_roughness=0.3)
     M["hair"] = hair
-    green = R.pbr("Uncured rubber", (0.03, 0.029, 0.028), 0.42, 0.0)          # the green tyre's cut face in the cutaway
+    green = R.pbr("Uncured rubber", (0.05, 0.048, 0.046), 0.42, 0.0)          # the green tyre's cut face in the cutaway
     _noise_bump(green, 9000.0, 0.08, 0.00002)
     M["green"] = green
     bl = R.pbr("Bladder", (0.012, 0.010, 0.010), 0.28, 0.0, coat_weight=0.3, coat_roughness=0.18)
@@ -203,6 +203,7 @@ def materials() -> dict:
     M["floor"] = floor
     back = R.pbr("Backdrop", (0.035, 0.037, 0.04), 0.8, 0.0)
     M["backdrop"] = back
+    M["backdrop_macro"] = R.pbr("Macro backdrop", (0.16, 0.165, 0.17), 0.9, 0.0)      # a grey card behind the cutaways (dark rubber reads on it)
     return M
 
 
@@ -482,7 +483,7 @@ def build() -> dict:
     for name, at in (("press", PRESS), ("trim", TRIM)):
         R.rbox(f"{name} backdrop", (at.x - 6, at.y + 2.2, 0.0), (at.x + 6, at.y + 2.3, 4.0), M["backdrop"], r=0.0)
     for name, at in (("sect", SECT), ("valve", VALVE)):
-        R.rbox(f"{name} backdrop", (at.x - 1, at.y + 0.25, at.z - 1), (at.x + 1, at.y + 0.26, at.z + 1), M["backdrop"], r=0.0)
+        R.rbox(f"{name} backdrop", (at.x - 1, at.y + 0.25, at.z - 1), (at.x + 1, at.y + 0.26, at.z + 1), M["backdrop_macro"], r=0.0)
     return S
 
 

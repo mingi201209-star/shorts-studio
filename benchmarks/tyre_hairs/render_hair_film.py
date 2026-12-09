@@ -38,9 +38,9 @@ HERE = Path(__file__).resolve().parent
 SUN_FROM = Vector((-0.7, -1.0, 0.0))
 LIGHT = {                    # per set: lamp energies (W) and the HDRI's strength (the macro lamps sit 5-15 cm off their subject)
     "yard": ({}, 1.0),
-    "press": ({"press_key": 140.0, "press_rim": 120.0, "press_fill": 25.0}, 0.05),
-    "trim": ({"trim_key": 90.0, "trim_rim": 70.0}, 0.05),
-    "sect": ({"sect_key": 0.35, "sect_fill": 0.12}, 0.0),
+    "press": ({"press_key": 140.0, "press_rim": 120.0, "press_fill": 25.0}, 0.02),
+    "trim": ({"trim_key": 90.0, "trim_rim": 70.0}, 0.02),
+    "sect": ({"sect_key": 0.35, "sect_fill": 0.25}, 0.0),
     "valve": ({"valve_key": 0.07, "valve_fill": 0.025}, 0.0),
 }
 
@@ -168,7 +168,7 @@ def place(ctx, st) -> dict:
         c.show(objs, k == s)
     energies, world = LIGHT[s]
     for k, lo in S["lamps"].items():
-        lo.data.energy = energies.get(k, 0.0)
+        lo.data.energy = energies.get(k, 0.0) * st.get("dim", 1.0)      # a close look at bright aluminium: the lamps turned down
     ctx["wbg"].inputs["Strength"].default_value = world
     pts = {}
     if s == "yard":

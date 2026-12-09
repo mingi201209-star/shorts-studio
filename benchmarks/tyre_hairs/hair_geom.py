@@ -145,20 +145,21 @@ def surface_point(theta, x):
 
 # ---------------------------------------------------------------- the vents (one per block top) and the hairs
 
-VENT_X = (-0.091, -0.049, 0.0, 0.049, 0.091)
+VENT_X = (-0.091, -0.079, -0.049, -0.006, 0.006, 0.049, 0.079, 0.091)   # shoulder (2 lanes), middle rib, centre rib (2 lanes)
 
 
 def vents(seed=57):
-    """(theta, x) of every vent: the centre of a block top in each pitch, on each rib; a little scatter like a real mould."""
+    """(theta, x) of every vent: block tops on every rib, every pitch (the centre rib's two lanes staggered half a pitch); a little
+    scatter like a real mould. About 500 round the tyre, 15-30 mm apart, as on a new tyre."""
     rng = np.random.default_rng(seed)
     p = 2 * math.pi / PITCHES
     out = []
     for k in range(PITCHES):
-        for j, x in enumerate(VENT_X):
-            if j in (1, 3) and k % 2:             # the middle ribs carry a vent every other pitch
-                continue
-            if j in (0, 4):                        # shoulder blocks: between two slots (a slot's centre is at k p + its slant)
+        for x in VENT_X:
+            if abs(x) > 0.07:                     # shoulder blocks: between two slots (a slot's centre is at k p + its slant)
                 th = k * p + 0.35 * (abs(x) - 0.073) / R * math.copysign(1.0, x) + 0.5 * p
+            elif abs(x) < 0.01:
+                th = k * p + (0.5 * p if x > 0 else 0.0)
             else:
                 th = k * p
             th += rng.uniform(-0.04, 0.04) * p
