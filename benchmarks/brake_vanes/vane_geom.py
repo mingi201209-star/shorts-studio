@@ -309,6 +309,15 @@ def pin_bore_profile() -> list[tuple[float, float]]:
     return [(r0, z0), (0.0105, z0), (0.0115, z0 + 0.001), (0.0115, z1), (r0, z1)]
 
 
+def arm_pin_hole(d: Disc, sgn: int) -> tuple[float, float, float, float, float]:
+    """The hole drilled through the bracket's arm where the slide pin passes (x, y, r, z0, z1): the arm reaches out to ARM_R1, past
+    the pin's inner side (PIN_RC - PIN_R), so the pin needs a way through it."""
+    a = PHI_C + sgn * PIN_A
+    z0 = arm_profile(d)[1][1]
+    z1 = arm_profile(d)[4][1]
+    return PIN_RC * math.cos(a), PIN_RC * math.sin(a), PIN_R + PIN_CLEAR, z0 - 0.002, z1 + 0.002
+
+
 def pin_z() -> tuple[float, float]:
     """The slide pin (fixed in the caliper's ear) reaches into the bracket's bore."""
     return EAR_Z[1] - 0.004, BORE_Z0 + 0.026
@@ -341,11 +350,18 @@ def shield_profile() -> list[tuple[float, float]]:
 # ---------------------------------------------------------------- heat
 
 def heat_glow(heat: float) -> tuple[float, float]:
-    """(blackbody temperature in K, emission strength) of the friction faces for heat in [0, 1]: nothing below ~0.15, a dull red,
-    then orange as it climbs (iron glows from about 800 K)."""
+    """(glow colour position in [0, 1], emission strength) of the friction faces for heat in [0, 1]: nothing below ~0.15, a dull
+    cherry red, then orange as it climbs (iron starts to glow at about 500 C). The strength stays under ~1 (the tone curve takes an
+    orange brighter than that toward peach, so it reads as paint); the hot iron under it darkens and the lights come down as it heats
+    (light_dim), so the glow is still the brightest thing in the picture."""
     h = max(0.0, min(1.0, heat))
     k = max(0.0, (h - 0.15) / 0.85)
-    return 760.0 + 520.0 * k, 9.0 * k ** 1.6
+    return k, 0.9 * k ** 0.75
+
+
+def light_dim(heat: float) -> float:
+    """The scale on the lamps and the sky as the disc heats: the shot exposes for the glow, as a camera does at a hot brake."""
+    return 1.0 - 0.7 * heat_glow(heat)[0]
 
 
 # ---------------------------------------------------------------- gaps (for the tests)

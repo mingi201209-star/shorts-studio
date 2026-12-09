@@ -117,3 +117,15 @@ def test_shield_clears_the_disc_the_caliper_and_the_air():
 
 def test_solid_disc_has_no_vent():
     assert G.SOLID.solid and G.SOLID.vanes == 0 and G.SOLID.thick == pytest.approx(0.010)
+
+
+def test_slide_pins_pass_through_holes_in_the_bracket_arms():
+    for sgn in (-1, 1):
+        x, y, r, z0, z1 = G.arm_pin_hole(G.FRONT, sgn)
+        a = G.PHI_C + sgn * G.PIN_A
+        assert abs(math.hypot(x, y) - G.PIN_RC) < 1e-12 and abs(math.atan2(y, x) - math.atan2(math.sin(a), math.cos(a))) < 1e-12
+        assert r - G.PIN_R >= G.PIN_CLEAR - 1e-12                       # the pin clears the hole's wall
+        p0, p1 = G.pin_z()
+        prof = G.arm_profile(G.FRONT)
+        assert z0 < min(z for _, z in prof) and z1 > max(z for _, z in prof)   # the hole goes right through the arm
+        assert p1 > min(z for _, z in prof)                                  # (the pin does reach into the arm's thickness)

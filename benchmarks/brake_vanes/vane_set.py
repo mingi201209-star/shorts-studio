@@ -40,6 +40,7 @@ CUT = Vector((0.0, 8.0, 1.0))
 BENCH = Vector((0.0, 16.0, 0.0))
 BENCH_Z = 0.90                           # the bench top
 PAIR_X = 0.205                           # the curved pair's centres either side of the bench's middle
+REAR_X = 0.33                            # the solid rear disc's centre beside the cut set's front disc
 DISC_TO_WORLD = Matrix.Rotation(-math.pi / 2, 4, "X")     # disc z (outboard) -> world +y, disc y -> world -z
 
 
@@ -228,19 +229,20 @@ def _band(mt, rad, r0, r1, soft):
 
 
 def friction_iron(name, heat=True):
-    """Machined grey cast iron: concentric turning marks (anisotropic highlights across them), the pads' darker track, fine pitting;
-    the track glows when hot (blackbody colour and strength from two value nodes the renderer sets per frame)."""
-    mt = R.pbr(name, (0.40, 0.40, 0.41), 0.24, 1.0)
+    """Machined grey cast iron: concentric turning marks (anisotropic highlights across them), the pads' darker track, fine pitting.
+    Hot, the track darkens (oxide) and glows from a dull cherry red to orange, brightest mid-track and in blotches that turn with the
+    disc. "Heat K" (0..1) picks the colour and how dark the iron gets, "Heat S" the strength; the renderer sets both per frame."""
+    mt = R.pbr(name, (0.33, 0.33, 0.34), 0.26, 1.0)
     b = R.bsdf(mt)
     rad, tc = _radius(mt)
     tg = _n(mt, "ShaderNodeTangent")
     tg.direction_type, tg.axis = "RADIAL", "Z"
     _l(mt, tg.outputs["Tangent"], b.inputs["Tangent"])
     b.inputs["Anisotropic"].default_value = 0.75
-    rings = _n(mt, "ShaderNodeTexWave", Scale=2600.0, Distortion=0.6, Detail=3.0)
+    rings = _n(mt, "ShaderNodeTexWave", Scale=2600.0, Distortion=0.0, Detail=0.0)
     rings.wave_type, rings.rings_direction = "RINGS", "Z"
     _l(mt, tc.outputs["Object"], rings.inputs["Vector"])
-    bp = _n(mt, "ShaderNodeBump", Strength=0.08, Distance=0.00004)
+    bp = _n(mt, "ShaderNodeBump", Strength=0.018, Distance=0.00003)
     _l(mt, rings.outputs["Fac"], bp.inputs["Height"])
     _l(mt, bp.outputs["Normal"], b.inputs["Normal"])
     track = _band(mt, rad, G.PAD_R0, G.PAD_R1, 0.002)
@@ -253,35 +255,105 @@ def friction_iron(name, heat=True):
     _l(mt, streak.outputs["Fac"], k.inputs[1])
     col = _n(mt, "ShaderNodeMix")
     col.data_type = "RGBA"
-    col.inputs[6].default_value = (0.42, 0.42, 0.43, 1)
-    col.inputs[7].default_value = (0.25, 0.245, 0.245, 1)
+    col.inputs[6].default_value = (0.34, 0.34, 0.35, 1)
+    col.inputs[7].default_value = (0.22, 0.215, 0.215, 1)
     _l(mt, k.outputs[0], col.inputs[0])
-    _l(mt, col.outputs[2], b.inputs["Base Color"])
     rr = _n(mt, "ShaderNodeMapRange")
-    rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = 0.2, 0.34
+    rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = 0.24, 0.38
     _l(mt, rings.outputs["Fac"], rr.inputs["Value"])
-    _l(mt, rr.outputs["Result"], b.inputs["Roughness"])
-    if heat:
-        t = _n(mt, "ShaderNodeValue")
-        t.name = t.label = "Heat T"
-        t.outputs[0].default_value = 900.0
-        s = _n(mt, "ShaderNodeValue")
-        s.name = s.label = "Heat S"
-        s.outputs[0].default_value = 0.0
-        bb = _n(mt, "ShaderNodeBlackbody")
-        _l(mt, t.outputs[0], bb.inputs["Temperature"])
-        _l(mt, bb.outputs["Color"], b.inputs["Emission Color"])
-        hot = _band(mt, rad, G.PAD_R0 - 0.004, G.PAD_R1 + 0.002, 0.012)       # hottest under the pads, fading in and out
-        m = _n(mt, "ShaderNodeMath")
-        m.operation = "MULTIPLY"
-        _l(mt, s.outputs[0], m.inputs[0])
-        _l(mt, hot, m.inputs[1])
-        _l(mt, m.outputs[0], b.inputs["Emission Strength"])
+    if not heat:
+        _l(mt, col.outputs[2], b.inputs["Base Color"])
+        _l(mt, rr.outputs["Result"], b.inputs["Roughness"])
+        return mt
+    hk = _n(mt, "ShaderNodeValue")
+    hk.name = hk.label = "Heat K"
+    hk.outputs[0].default_value = 0.0
+    hs = _n(mt, "ShaderNodeValue")
+    hs.name = hs.label = "Heat S"
+    hs.outputs[0].default_value = 0.0
+    wide = _band(mt, rad, G.PAD_R0 - 0.004, G.PAD_R1 + 0.002, 0.012)       # the whole track, fading in and out
+    mid = _band(mt, rad, G.PAD_R0 + 0.008, G.PAD_R1 - 0.008, 0.012)        # hottest in its middle
+    m1 = _n(mt, "ShaderNodeMath")
+    m1.operation = "MULTIPLY"
+    m1.inputs[1].default_value = 0.35
+    _l(mt, wide, m1.inputs[0])
+    prof = _n(mt, "ShaderNodeMath")
+    prof.operation = "MULTIPLY_ADD"
+    prof.inputs[1].default_value = 0.65
+    _l(mt, mid, prof.inputs[0])
+    _l(mt, m1.outputs[0], prof.inputs[2])
+    blot = _n(mt, "ShaderNodeTexNoise", Scale=28.0, Detail=3.0, Roughness=0.5)  # hot spots (object space: they turn with the disc)
+    _l(mt, tc.outputs["Object"], blot.inputs["Vector"])
+    br = _n(mt, "ShaderNodeMapRange")
+    br.inputs["From Min"].default_value, br.inputs["From Max"].default_value = 0.35, 0.65
+    br.inputs["To Min"].default_value, br.inputs["To Max"].default_value = 0.75, 1.2
+    _l(mt, blot.outputs["Fac"], br.inputs["Value"])
+    hot = _n(mt, "ShaderNodeTexWave", Scale=24.0, Distortion=4.0, Detail=2.0)   # uneven hot rings where the pads bear hardest
+    hot.wave_type, hot.rings_direction = "RINGS", "Z"
+    _l(mt, tc.outputs["Object"], hot.inputs["Vector"])
+    hr = _n(mt, "ShaderNodeMapRange")
+    hr.inputs["To Min"].default_value, hr.inputs["To Max"].default_value = 0.88, 1.1
+    _l(mt, hot.outputs["Fac"], hr.inputs["Value"])
+    l1 = _n(mt, "ShaderNodeMath")
+    l1.operation = "MULTIPLY"
+    _l(mt, prof.outputs[0], l1.inputs[0])
+    _l(mt, br.outputs["Result"], l1.inputs[1])
+    loc = _n(mt, "ShaderNodeMath")                                       # how hot this spot is against the track's mean (0..~1.4)
+    loc.operation = "MULTIPLY"
+    _l(mt, l1.outputs[0], loc.inputs[0])
+    _l(mt, hr.outputs["Result"], loc.inputs[1])
+    ramp = _n(mt, "ShaderNodeValToRGB")                                  # dull cherry red -> red-orange -> orange (no blue: the tone
+    el = ramp.color_ramp.elements                                       # curve would take a blue-tinged red toward pink)
+    el[0].position, el[0].color = 0.0, (0.42, 0.04, 0.0, 1)
+    el[1].position, el[1].color = 1.0, (1.0, 0.30, 0.0, 1)
+    for pos, c in ((0.35, (0.75, 0.09, 0.0, 1)), (0.7, (0.95, 0.18, 0.0, 1))):
+        e = el.new(pos)
+        e.color = c
+    cf = _n(mt, "ShaderNodeMapRange")                                    # the hotter spots run ahead in colour, the track's edges lag
+    cf.inputs["From Min"].default_value, cf.inputs["From Max"].default_value = 0.0, 1.2
+    cf.inputs["To Min"].default_value, cf.inputs["To Max"].default_value = 0.35, 1.0
+    _l(mt, loc.outputs[0], cf.inputs["Value"])
+    fac = _n(mt, "ShaderNodeMath")
+    fac.operation = "MULTIPLY"
+    _l(mt, hk.outputs[0], fac.inputs[0])
+    _l(mt, cf.outputs["Result"], fac.inputs[1])
+    _l(mt, fac.outputs[0], ramp.inputs["Fac"])
+    _l(mt, ramp.outputs["Color"], b.inputs["Emission Color"])
+    pw = _n(mt, "ShaderNodeMath")
+    pw.operation = "POWER"
+    pw.inputs[1].default_value = 1.6
+    _l(mt, loc.outputs[0], pw.inputs[0])
+    g2 = _n(mt, "ShaderNodeMath")
+    g2.operation = "MULTIPLY"
+    _l(mt, hs.outputs[0], g2.inputs[0])
+    _l(mt, pw.outputs[0], g2.inputs[1])
+    _l(mt, g2.outputs[0], b.inputs["Emission Strength"])
+    dk0 = _n(mt, "ShaderNodeMath")                                        # how far the hot iron has darkened
+    dk0.operation = "MULTIPLY"
+    dk0.use_clamp = True
+    dk0.inputs[1].default_value = 2.2
+    _l(mt, hk.outputs[0], dk0.inputs[0])
+    dk = _n(mt, "ShaderNodeMath")
+    dk.operation = "MULTIPLY"
+    _l(mt, dk0.outputs[0], dk.inputs[0])
+    _l(mt, wide, dk.inputs[1])
+    dark = _n(mt, "ShaderNodeMix")
+    dark.data_type = "RGBA"
+    dark.inputs[7].default_value = (0.055, 0.05, 0.05, 1)
+    _l(mt, dk.outputs[0], dark.inputs[0])
+    _l(mt, col.outputs[2], dark.inputs[6])
+    _l(mt, dark.outputs[2], b.inputs["Base Color"])
+    rh = _n(mt, "ShaderNodeMix")
+    rh.data_type = "FLOAT"
+    rh.inputs[3].default_value = 0.55
+    _l(mt, dk.outputs[0], rh.inputs[0])
+    _l(mt, rr.outputs["Result"], rh.inputs[2])
+    _l(mt, rh.outputs[0], b.inputs["Roughness"])
     return mt
 
 
-def cast_iron(name, base=(0.15, 0.145, 0.14), rust=0.55, heat_from=None):
-    """Raw sand-cast iron: a grainy surface, rust bloom in patches (the vents, the edges)."""
+def cast_iron(name, base=(0.13, 0.127, 0.123), rust=0.35, rust_col=(0.10, 0.052, 0.03), heat_from=None):
+    """Raw sand-cast iron: a grainy dark grey surface with a soft brown bloom of surface rust in places (never a full cover)."""
     mt = R.pbr(name, base, 0.62, 0.8)
     b = R.bsdf(mt)
     rad, tc = _radius(mt)
@@ -290,23 +362,24 @@ def cast_iron(name, base=(0.15, 0.145, 0.14), rust=0.55, heat_from=None):
     bp = _n(mt, "ShaderNodeBump", Strength=0.35, Distance=0.00012)
     _l(mt, grain.outputs["Fac"], bp.inputs["Height"])
     _l(mt, bp.outputs["Normal"], b.inputs["Normal"])
-    patch = _n(mt, "ShaderNodeTexNoise", Scale=90.0, Detail=8.0, Roughness=0.65)
+    patch = _n(mt, "ShaderNodeTexNoise", Scale=150.0, Detail=10.0, Roughness=0.6)
     _l(mt, tc.outputs["Object"], patch.inputs["Vector"])
     mr = _n(mt, "ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.62 - 0.25 * rust, 0.7 - 0.2 * rust
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.66 - 0.3 * rust, 0.84 - 0.3 * rust
+    mr.inputs["To Max"].default_value = 0.35 + 0.6 * rust
     _l(mt, patch.outputs["Fac"], mr.inputs["Value"])
     col = _n(mt, "ShaderNodeMix")
     col.data_type = "RGBA"
     col.inputs[6].default_value = (*base, 1)
-    col.inputs[7].default_value = (0.19, 0.075, 0.03, 1)
+    col.inputs[7].default_value = (*rust_col, 1)
     _l(mt, mr.outputs["Result"], col.inputs[0])
     _l(mt, col.outputs[2], b.inputs["Base Color"])
     met = _n(mt, "ShaderNodeMapRange")
-    met.inputs["To Min"].default_value, met.inputs["To Max"].default_value = 0.8, 0.05
+    met.inputs["To Min"].default_value, met.inputs["To Max"].default_value = 0.8, 0.1
     _l(mt, mr.outputs["Result"], met.inputs["Value"])
     _l(mt, met.outputs["Result"], b.inputs["Metallic"])
     ro = _n(mt, "ShaderNodeMapRange")
-    ro.inputs["To Min"].default_value, ro.inputs["To Max"].default_value = 0.55, 0.9
+    ro.inputs["To Min"].default_value, ro.inputs["To Max"].default_value = 0.58, 0.85
     _l(mt, mr.outputs["Result"], ro.inputs["Value"])
     _l(mt, ro.outputs["Result"], b.inputs["Roughness"])
     return mt
@@ -373,13 +446,20 @@ def materials() -> dict:
     M = {}
     M["friction"] = friction_iron("Disc friction face")
     M["friction_cold"] = friction_iron("Disc friction face (bench)", heat=False)
+    M["friction_rear"] = friction_iron("Rear disc friction face")
     M["cast"] = cast_iron("Disc cast iron")
     M["hat"] = coated("Disc hat coating", (0.075, 0.077, 0.082))
-    M["cut"] = R.pbr("Section face", (0.66, 0.66, 0.68), 0.2, 1.0)
-    R.micro(M["cut"], scale=2400.0, bump=0.03, rough_var=0.2, smudge=0.1)
+    # cut faces show what each part is made of, as on a sectioned display part: machined grey iron, the pads' dark compound, bright
+    # steel for the backing plates, the shims and the piston
+    M["cut"] = R.pbr("Section face iron", (0.24, 0.24, 0.245), 0.42, 0.55)
+    R.micro(M["cut"], scale=2400.0, bump=0.04, rough_var=0.25, smudge=0.15)
+    M["cut_pad"] = R.pbr("Section face pad", (0.06, 0.055, 0.05), 0.9, 0.0)
+    R.micro(M["cut_pad"], scale=3500.0, bump=0.6, rough_var=0.1, smudge=0.1)
+    M["cut_steel"] = R.pbr("Section face steel", (0.5, 0.5, 0.52), 0.26, 1.0)
+    R.micro(M["cut_steel"], scale=3000.0, bump=0.02, rough_var=0.2, smudge=0.1)
     M["caliper"] = painted_casting("Caliper black paint", (0.022, 0.022, 0.024), 0.42, 0.25)
     M["caliper_red"] = painted_casting("Caliper red paint", (0.42, 0.012, 0.01), 0.3, 1.0)
-    M["bracket"] = cast_iron("Bracket cast iron", (0.24, 0.24, 0.245), rust=0.35)
+    M["bracket"] = cast_iron("Bracket cast iron", (0.17, 0.17, 0.175), rust=0.25, rust_col=(0.12, 0.065, 0.04))
     M["pad_fm"] = R.pbr("Pad friction material", (0.075, 0.068, 0.062), 0.88, 0.0)
     R.micro(M["pad_fm"], scale=3000.0, bump=0.5, rough_var=0.1, smudge=0.2)
     M["pad_bp"] = coated("Pad backing plate", (0.018, 0.018, 0.02), 0.5, 0.2, flake=False)
@@ -387,20 +467,20 @@ def materials() -> dict:
     M["chrome"] = R.pbr("Piston chrome", (0.9, 0.9, 0.92), 0.06, 1.0)
     M["rubber"] = R.pbr("Rubber", (0.012, 0.012, 0.013), 0.55, 0.0, sheen_weight=0.2)
     R.micro(M["rubber"], scale=1500.0, bump=0.05, rough_var=0.15, smudge=0.3)
-    M["hub"] = R.pbr("Hub steel", (0.5, 0.51, 0.53), 0.34, 1.0)
+    M["hub"] = R.pbr("Hub steel", (0.27, 0.275, 0.28), 0.4, 1.0)
     R.micro(M["hub"], scale=1200.0, bump=0.03, rough_var=0.3, smudge=0.5)
-    M["zinc"] = R.pbr("Zinc plated steel", (0.72, 0.73, 0.75), 0.28, 1.0)
+    M["zinc"] = R.pbr("Zinc plated steel", (0.5, 0.505, 0.52), 0.34, 1.0)
     R.micro(M["zinc"], scale=1600.0, bump=0.02, rough_var=0.3, smudge=0.4)
-    M["knuckle"] = cast_iron("Knuckle casting", (0.32, 0.325, 0.33), rust=0.15)
+    M["knuckle"] = cast_iron("Knuckle casting", (0.075, 0.075, 0.078), rust=0.15, rust_col=(0.065, 0.04, 0.026))
     M["shield"] = painted_casting("Dust shield paint", (0.02, 0.02, 0.022), 0.5, 0.0)
-    M["car"] = R.car_paint("Car paint", (0.02, 0.045, 0.12))
+    M["car"] = R.car_paint("Car paint", (0.012, 0.035, 0.11))       # deep blue metallic
     M["liner"] = R.pbr("Wheel arch liner", (0.018, 0.018, 0.019), 0.78, 0.0)
     R.micro(M["liner"], scale=700.0, bump=0.3, rough_var=0.1, smudge=0.3)
     M["damper"] = R.pbr("Damper paint", (0.02, 0.02, 0.021), 0.35, 0.0, coat_weight=0.4, coat_roughness=0.2)
     M["spring"] = R.pbr("Spring powder coat", (0.03, 0.03, 0.032), 0.42, 0.0)
     M["bench"] = R.textured("Bench plywood", "plywood", 1.2, tint=(0.95, 0.92, 0.88), rough_mul=1.0, bump=0.25)
     M["bench_frame"] = painted_casting("Bench frame paint", (0.05, 0.07, 0.09), 0.45, 0.2)
-    M["air"] = emitter("Air streak", (0.3, 0.85, 1.0), 7.0, attr="air_col")
+    M["air"] = emitter("Air streak", (0.3, 0.85, 1.0), 10.0, attr="air_col")
     M["arrow"] = emitter("Spin arrow", (0.45, 0.9, 1.0), 6.0)
     M["mirror"] = emitter("Mirror line", (0.9, 0.97, 1.0), 9.0)
     M["backdrop"] = R.pbr("Studio backdrop", (0.11, 0.115, 0.12), 0.85, 0.0)
@@ -422,11 +502,13 @@ def _plate_in(d):
                  (d.r_in + c, t, C), (d.r_in, t - c, C), (d.r_in, c, F)])
 
 
-def _plate_out(d):
+def _plate_out(d, ri=None):
+    """The outboard plate; ri: its inner edge (default: inside the hat's wall, one casting with it; the window's lid starts 0.4 mm
+    outside the wall so it can lift off past it)."""
     c = G.CHAMFER
     T, z1 = d.thick, d.z_vent1
     g0, g1 = d.hat_r_out + 0.0008, d.hat_r_out + 0.0042
-    ri = d.hat_r_in + 0.002
+    ri = d.hat_r_in + 0.002 if ri is None else ri
     F, C, H = 0, 1, 2
     return _seg([(ri, z1, C), (d.r_out - 0.0004, z1, C), (d.r_out, z1 + 0.0004, C), (d.r_out, T - c, F), (d.r_out - c, T, F),
                  (g1, T, C), (g1 - 0.0004, T - 0.0012, C), (g0 + 0.0004, T - 0.0012, C), (g0, T, H), (ri, T, C)])
@@ -460,9 +542,12 @@ def _in_range(a, rng):
     return (a - a0) % (2 * math.pi) <= (a1 - a0) % (2 * math.pi) + 1e-12
 
 
-def disc(name, d: G.Disc, M, parent, part="disc", wedge=None, window=None, friction=None, n=192):
+def disc(name, d: G.Disc, M, parent, part="disc", wedge=None, window=None, friction=None, n=192, fixed=None):
     """The disc's pieces under `parent` (the disc frame). wedge=(a0, a1): everything between those angles taken out (sections show
-    bright); window=(a0, a1): only the outboard plate opened there, so the vanes and channels show from outside."""
+    bright); window=(a0, a1): only the outboard plate opened there, so the vanes and channels show from outside. A windowed disc's
+    outboard plate (smooth all round, so it looks the same turned or not) hangs on `fixed`, so the window stays where the camera looks
+    while the vanes, the inboard plate and the hat turn under it; every vane's top then stops 2 EMBED under the plate, drawn as a cut
+    face, and the window's own piece of plate (the lid, hidden unless a shot lifts it off) hangs on `fixed` too."""
     fr = friction or M["friction"]
     mats = [fr, M["cast"], M["hat"], M["cut"]]
     objs = []
@@ -474,16 +559,23 @@ def disc(name, d: G.Disc, M, parent, part="disc", wedge=None, window=None, frict
         prof, sm = _plate_in(d)
         objs.append(lathe(f"{name} inboard plate", prof, mats, sm, n, *keep, cap_mat=3, parent=parent, part=part))
         okeep = keep
+        prof, sm = _plate_out(d)
         if window:
             okeep = _complement(window)
-        prof, sm = _plate_out(d)
-        objs.append(lathe(f"{name} outboard plate", prof, mats, sm, n, *okeep, cap_mat=3, parent=parent, part=part))
+            lp, lm = _plate_out(d, ri=d.hat_r_out + 0.0004)
+            inset = 0.0006                                               # 50-90 um short of the plate's cut faces at either side
+            lid = lathe(f"{name} lid", lp, mats, lm, n, window[0] + inset, window[1] - inset, cap_mat=3, parent=fixed or parent,
+                        part="lid")
+            lid.hide_render = True
+            objs.append(lid)
+        objs.append(lathe(f"{name} outboard plate", prof, mats, sm, n, *okeep, cap_mat=3, parent=(fixed if window else None) or parent,
+                          part=part))
         z0, z1 = G.vane_z(d)
         for i in range(d.vanes):
             a = G.vane_angle(d, i)
             if wedge and _in_range(a, wedge):
                 continue
-            opened = window is not None and _in_range(float(G.vane_centre(d, i, 0.5 * (d.vane_r0 + d.r_out))), window)
+            opened = window is not None
             objs.append(prism(f"{name} vane {i:02d}", G.vane_outline(d, i), z0, z1 + (0.0 if not opened else -2 * G.EMBED), mats,
                               side_mat=1, top_mat=3 if opened else 1, bottom_mat=1, parent=parent, part=part))
     prof, sm = _hat(d)
@@ -536,7 +628,7 @@ def _piston_axis():
 
 def caliper(name, d, M, paint, parents, half=False):
     """The floating caliper. parents: {"body", "piston", "pad_in", "pad_out"} empties (the renderer moves them along z). half: only
-    the half below the caliper's middle plane (y >= 0 in the disc frame), its cut faces bright, for the squeeze close-up."""
+    the half below the caliper's middle plane (y >= 0 in the disc frame), its cut faces showing what each part is made of."""
     pc = _piston_axis()
     objs = {"body": [], "piston": [], "pad_in": [], "pad_out": []}
     pb, pp = parents["body"], parents["piston"]
@@ -577,19 +669,15 @@ def caliper(name, d, M, paint, parents, half=False):
         objs["body"].append(bleed)
         objs["body"].append(tube(f"{name} bleed cap", [(bx, by - 0.012, zb), (bx, by - 0.019, zb)], 0.0048, [M["rubber"]], parent=pb,
                                  part="caliper"))
-        # the brake hose: off the housing's back, up toward the strut
-        hp = [(pc[0], pc[1] - 0.012, G.HOUSING_BACK + 0.004), (pc[0], pc[1] - 0.012, G.HOUSING_BACK - 0.016),
-              (pc[0] + 0.006, pc[1] - 0.06, G.HOUSING_BACK - 0.03), (pc[0] + 0.02, pc[1] - 0.16, G.HOUSING_BACK - 0.045),
-              (pc[0] + 0.035, pc[1] - 0.30, G.HOUSING_BACK - 0.055), (pc[0] + 0.045, pc[1] - 0.42, G.HOUSING_BACK - 0.06)]
     if not half:
-        pts = _smooth_path(hp, 40)
+        pts = hose_path()
         objs["body"].append(tube(f"{name} hose", pts, 0.0052, [M["rubber"]], parent=pb, part="caliper", sides=16))
         objs["body"].append(lathe(f"{name} banjo", [(0.0006, G.HOUSING_BACK - 0.0001), (0.009, G.HOUSING_BACK - 0.0001),
                                                      (0.009, G.HOUSING_BACK - 0.012), (0.0006, G.HOUSING_BACK - 0.012)],
                                   [M["zinc"]], parent=pb, part="caliper", n=6, centre=(pc[0], pc[1] - 0.012), sharp=20.0))
-    objs["body"].append(lathe(f"{name} boot", G.boot_profile(d), [M["rubber"], M["cut"]], None, 64, *pa, cap_mat=1, parent=pb,
+    objs["body"].append(lathe(f"{name} boot", G.boot_profile(d), [M["rubber"], M["rubber"]], None, 64, *pa, cap_mat=1, parent=pb,
                               part="caliper", centre=pc, sharp=60.0))
-    objs["piston"].append(lathe(f"{name} piston", G.piston_profile(d), [M["chrome"], M["cut"]], None, 96, *pa, cap_mat=1, parent=pp,
+    objs["piston"].append(lathe(f"{name} piston", G.piston_profile(d), [M["chrome"], M["cut_steel"]], None, 96, *pa, cap_mat=1, parent=pp,
                                 part="piston", centre=pc))
     # pads: two friction blocks (a centre groove between) on a backing plate with an anti-squeal shim
     pz = G.pad_z(d, G.GAP_REL)
@@ -604,18 +692,27 @@ def caliper(name, d, M, paint, parents, half=False):
             c = 0.0012
             fm = [(G.PAD_R0, fz0 + c), (G.PAD_R0 + c, fz0), (G.PAD_R1 - c, fz0), (G.PAD_R1, fz0 + c), (G.PAD_R1, fz1 - c), (G.PAD_R1 - c, fz1),
                   (G.PAD_R0 + c, fz1), (G.PAD_R0, fz1 - c)]
-            objs[f"pad_{side}"].append(lathe(f"{name} pad {side} block {j}", fm, [M["pad_fm"], M["cut"]], None, 96, a0, a1,
+            objs[f"pad_{side}"].append(lathe(f"{name} pad {side} block {j}", fm, [M["pad_fm"], M["cut_pad"]], None, 96, a0, a1,
                                              cap_mat=0 if not (half and a1 >= G.PHI_C - 1e-9) else 1, parent=par, part=f"pad_{side}"))
         a0, a1 = (G.PHI_C - G.BP_A, G.PHI_C) if half else (G.PHI_C - G.BP_A, G.PHI_C + G.BP_A)
         bp = [(G.BP_R0, bz0), (G.BP_R1, bz0), (G.BP_R1, bz1), (G.BP_R0, bz1)]
-        objs[f"pad_{side}"].append(lathe(f"{name} pad {side} backing", bp, [M["pad_bp"], M["cut"]], None, 96, a0, a1,
+        objs[f"pad_{side}"].append(lathe(f"{name} pad {side} backing", bp, [M["pad_bp"], M["cut_steel"]], None, 96, a0, a1,
                                          cap_mat=1 if half else 0, parent=par, part=f"pad_{side}"))
         sz = (bz0 - 0.00002, bz0 + 0.0006) if side == "in" else (bz1 - 0.0006, bz1 + 0.00002)   # proud of the plate by 20 um
         shim = [(G.BP_R0 + 0.006, sz[0]), (G.BP_R1 - 0.004, sz[0]), (G.BP_R1 - 0.004, sz[1]), (G.BP_R0 + 0.006, sz[1])]
         sa = (G.PHI_C - G.PAD_A + 0.02, G.PHI_C) if half else (G.PHI_C - G.PAD_A + 0.02, G.PHI_C + G.PAD_A - 0.02)
-        objs[f"pad_{side}"].append(lathe(f"{name} pad {side} shim", shim, [M["shim"], M["cut"]], None, 96, *sa,
+        objs[f"pad_{side}"].append(lathe(f"{name} pad {side} shim", shim, [M["shim"], M["cut_steel"]], None, 96, *sa,
                                          cap_mat=1 if half else 0, parent=par, part=f"pad_{side}"))
     return objs
+
+
+def hose_path() -> np.ndarray:
+    """The brake hose's centre line (disc frame): off the housing's back, up toward the strut."""
+    pc = _piston_axis()
+    hp = [(pc[0], pc[1] - 0.012, G.HOUSING_BACK + 0.004), (pc[0], pc[1] - 0.012, G.HOUSING_BACK - 0.016),
+          (pc[0] + 0.006, pc[1] - 0.06, G.HOUSING_BACK - 0.03), (pc[0] + 0.02, pc[1] - 0.16, G.HOUSING_BACK - 0.045),
+          (pc[0] + 0.035, pc[1] - 0.30, G.HOUSING_BACK - 0.055), (pc[0] + 0.045, pc[1] - 0.42, G.HOUSING_BACK - 0.06)]
+    return _smooth_path(hp, 40)
 
 
 def _smooth_path(pts, n):
@@ -638,8 +735,10 @@ def bracket(name, d, M, parent, half=False):
         if half and sgn > 0:
             continue
         a0, a1 = G.PHI_C + sgn * G.ARM_A0, G.PHI_C + sgn * G.ARM_A1
-        objs.append(lathe(f"{name} arm {sgn:+d}", G.arm_profile(d), [M["bracket"]], None, 160, min(a0, a1), max(a0, a1), parent=parent,
-                          part="bracket"))
+        arm = lathe(f"{name} arm {sgn:+d}", G.arm_profile(d), [M["bracket"]], None, 160, min(a0, a1), max(a0, a1), parent=parent,
+                    part="bracket")
+        cut_holes(arm, [G.arm_pin_hole(d, sgn)], M["bracket"])
+        objs.append(arm)
         pa_ = G.PHI_C + sgn * G.PIN_A
         objs.append(lathe(f"{name} pin bore {sgn:+d}", G.pin_bore_profile(), [M["bracket"]], None, 40, parent=parent, part="bracket",
                           centre=(G.PIN_RC * math.cos(pa_), G.PIN_RC * math.sin(pa_))))
@@ -684,6 +783,15 @@ def knuckle(name, d, M, parent):
         p = seat + axis * s + (u * math.cos(a) + v * math.sin(a)) * 0.072
         pts.append(tuple(p))
     objs.append(tube(f"{name} coil spring", pts, 0.0065, [M["spring"]], parent=parent, part="knuckle", sides=14, cap=True))
+    # the strut tower the damper rises into (the body's, dark; open below, closed at the top), so the slots in the wheel house's
+    # top show its inside, not the workshop's ceiling
+    tw = tube(f"{name} strut tower", [ax0 + axis * 0.20, ax0 + axis * 0.86], 0.095, [M["liner"]], parent=parent, part="body",
+              sides=40, cap=False)
+    sol = tw.modifiers.new("thick", "SOLIDIFY")
+    sol.thickness, sol.offset = 0.002, 1.0
+    objs.append(tw)
+    top = ax0 + axis * 0.86                                              # past the spring's last coil (s = 0.79)
+    objs.append(tube(f"{name} strut tower top", [top, top + axis * 0.004], 0.097, [M["liner"]], parent=parent, part="body", sides=40))
     # the dust shield, open where the caliper and bracket sit
     objs.append(lathe(f"{name} dust shield", G.shield_profile(), [M["shield"]], None, 192, G.PHI_C + G.SHIELD_NOTCH,
                       G.PHI_C - G.SHIELD_NOTCH + 2 * math.pi, cap_mat=0, parent=parent, part="knuckle"))
@@ -691,31 +799,39 @@ def knuckle(name, d, M, parent):
 
 
 def arch(name, M, parent):
-    """The wing round the wheel arch (painted, bulging out a little, tucking in toward the sill) and the black liner inside it. Disc
-    frame: up is -y, outboard +z. theta is measured from straight down, round over the top; the opening's bottom is the sill."""
+    """The wing round the wheel arch and the black liner inside it. Disc frame: up is -y, outboard +z; theta is measured from straight
+    down, round over the top; the opening's bottom is the sill. The wing's edge rolls over (a 6 mm radius) into a flange that turns in
+    toward the car, the way a pressed steel wing does; the panel crowns a little and curves in toward the front and back."""
     objs = []
     cy = -0.02                                                          # the arch's centre, a little above the hub
     R0, zf, sill = 0.365, 0.165, 0.30
-    th = np.linspace(math.radians(40), math.radians(320), 141)
+    edge = [(0.008, -0.035), (0.008, -0.022), (0.0083, -0.010), (0.0092, 0.0), (0.0115, 0.0085), (0.0155, 0.0145), (0.0205, 0.0182),
+            (0.026, 0.0198)]                                            # (dr, dz) from (R0, zf): flange, then the roll
+    panel = [0.034 + 0.62 * (j / 14) ** 1.35 for j in range(15)]
+    th = np.linspace(math.radians(40), math.radians(320), 161)
     V, F = [], []
-    nR = 16
-    for i, t in enumerate(th):
+    for t in th:
         dx, dy = math.sin(t), math.cos(t)
-        for j in range(nR + 1):
-            rr = R0 + 0.010 + 0.62 * (j / nR) ** 1.3
+        ring = []
+        for dr, dz in edge:
+            rr = R0 + dr
+            ring.append((rr * dx, min(sill, cy + rr * dy), zf + dz))
+        for dr in panel:
+            rr = R0 + dr
             x, y = rr * dx, min(sill, cy + rr * dy)
-            bulge = 0.026 * (1 - min(1.0, abs(x) / 1.0) ** 2) - 0.035 * max(0.0, (y - 0.16) / 0.14) ** 2
-            V.append((x, y, zf + bulge))
+            crown = 0.0198 + 0.006 * (1.0 - math.exp(-(dr - 0.026) / 0.05))
+            z = zf + crown - 0.04 * (x / 1.0) ** 2 - 0.035 * max(0.0, (y - 0.16) / 0.14) ** 2
+            ring.append((x, y, z))
+        V += ring
+    m = len(edge) + len(panel)
     for i in range(len(th) - 1):
-        for j in range(nR):
-            a, b = i * (nR + 1) + j, (i + 1) * (nR + 1) + j
+        for j in range(m - 1):
+            a, b = i * m + j, (i + 1) * m + j
             F.append((a, b, b + 1, a + 1))
     wing = mesh_obj(f"{name} wing", V, F, [M["car"]], parent=parent, part="body", sharp=70.0)
     sol = wing.modifiers.new("thick", "SOLIDIFY")
-    sol.thickness, sol.offset = 0.0012, -1.0
+    sol.thickness, sol.offset = 0.0009, -1.0
     objs.append(wing)
-    lip = [((R0 + 0.004) * math.sin(t), cy + (R0 + 0.004) * math.cos(t), zf - 0.004) for t in th]
-    objs.append(tube(f"{name} lip", lip, 0.0055, [M["car"]], parent=parent, part="body", sides=12))
     V, F = [], []
     nZ = 10
     th2 = np.linspace(math.radians(46), math.radians(314), 121)
@@ -733,12 +849,36 @@ def arch(name, M, parent):
     sol = liner.modifiers.new("thick", "SOLIDIFY")
     sol.thickness, sol.offset = 0.0025, 1.0
     objs.append(liner)
+    # the wheel house runs on inboard (the liner, then the inner wing as a shallow dish behind the suspension), so nothing of the
+    # workshop shows through the car; slots at the top where the strut (175-183 deg) and the brake hose (~192 deg) go up
+    zb = -0.235
+    for k_, (t0, t1) in enumerate(((46.0, 174.5), (183.5, 190.5), (193.5, 314.0))):
+        V, F = [], []
+        th3 = np.linspace(math.radians(t0), math.radians(t1), 61)
+        nZ = 6
+        for t in th3:
+            dx, dy = math.sin(t), math.cos(t)
+            rr = R0 + 0.024
+            for j in range(nZ + 1):
+                V.append((rr * dx, cy + rr * dy, zb + (-0.055 - zb) * j / nZ))
+        for i in range(len(th3) - 1):
+            for j in range(nZ):
+                a, b = i * (nZ + 1) + j, (i + 1) * (nZ + 1) + j
+                F.append((a, a + 1, b + 1, b))
+        well = mesh_obj(f"{name} well {k_}", V, F, [M["liner"]], parent=parent, part="body", sharp=80.0)
+        sol = well.modifiers.new("thick", "SOLIDIFY")
+        sol.thickness, sol.offset = 0.0025, 1.0
+        objs.append(well)
+    prof = [(0.4 * j / 12, -0.30 + 0.06 * (j / 12) ** 2) for j in range(13)]
+    prof = prof + [(r, z - 0.003) for r, z in prof[::-1]]
+    prof = [(max(r, 0.0006), z) for r, z in prof]
+    objs.append(lathe(f"{name} inner wing", prof, [M["liner"]], None, 160, parent=parent, part="body", centre=(0.0, cy), sharp=80.0))
     return objs
 
 
 # ---------------------------------------------------------------- air, arrows
 
-def air_mesh(o, dashes, radius=0.0009, sides=6):
+def air_mesh(o, dashes, radius=0.0015, sides=8):
     """Replace o's mesh with tubes along each dash [(points (k,3), colours (k,3))], colours in the "air_col" attribute."""
     me = o.data
     me.clear_geometry()
@@ -809,12 +949,13 @@ def lamps() -> dict:
     c = CORNER
     area("corner_key", c + Vector((0.55, 0.95, 0.75)), c, 0.9)                 # a work lamp in front of the arch, high
     area("corner_rim", c + Vector((-0.75, 0.35, 0.55)), c + Vector((-0.1, 0.0, 0.0)), 0.5, (0.86, 0.91, 1.0))
-    area("corner_back", c + Vector((-0.05, -0.30, -0.10)), c + Vector((0.0, 0.02, 0.0)), 0.25, (1.0, 0.95, 0.88))   # through the vents
+    area("corner_back", c + Vector((-0.05, -0.20, -0.10)), c + Vector((0.0, 0.02, 0.0)), 0.25, (1.0, 0.95, 0.88))   # through the vents
     area("corner_fill", c + Vector((0.9, 0.8, -0.2)), c, 1.2)
     k = CUT
     area("cut_key", k + Vector((0.45, 0.65, 0.6)), k, 0.7)
     area("cut_rim", k + Vector((-0.6, -0.2, 0.5)), k, 0.5, (0.85, 0.9, 1.0))
     area("cut_fill", k + Vector((0.6, 0.4, -0.4)), k, 0.9)
+    area("cut_back", k + Vector((0.15, -0.55, 0.25)), k + Vector((0.03, 0.0, 0.03)), 0.6, (1.0, 0.96, 0.9))   # the inboard side
     b = BENCH + Vector((0.0, 0.0, BENCH_Z))
     area("bench_key", b + Vector((0.5, -0.6, 0.9)), b, 1.0)
     area("bench_rim", b + Vector((-0.6, 0.7, 0.5)), b, 0.7, (0.86, 0.91, 1.0))
@@ -862,31 +1003,97 @@ def corner(M) -> dict:
     discs = {"front": disc("Corner disc", G.FRONT, M, spin), "curved": disc("Corner curved disc", G.CURVED_L, M, spin)}
     hubs = hub("Corner hub", G.FRONT, M, spin)
     air = mesh_obj("Corner air", [], [], [M["air"]], parent=spin, part="air")
-    groups = {}
-    for key in ("whole", "half"):
-        par = {k: empty(f"Corner {key} {k}", parent=root) for k in ("body", "piston", "pad_in", "pad_out")}
-        groups[key] = {"parents": par, "objs": caliper(f"Caliper {key}", G.FRONT, M, M["caliper"], par, half=key == "half")}
+    par = {k: empty(f"Corner caliper {k}", parent=root) for k in ("body", "piston", "pad_in", "pad_out")}
+    groups = {"whole": {"parents": par, "objs": caliper("Caliper", G.FRONT, M, M["caliper"], par)}}
     brk = bracket("Bracket", G.FRONT, M, root)
-    brk_half = bracket("Bracket half", G.FRONT, M, root, half=True)
     kn = knuckle("Knuckle", G.FRONT, M, root)
     body = arch("Arch", M, root)
-    return {"root": root, "spin": spin, "discs": discs, "hub": hubs, "air": air, "caliper": groups, "bracket": brk,
-            "bracket_half": brk_half, "knuckle": kn, "body": body}
+    arrow = spin_arrow("Corner arrow", M, root, 0.215, 0.095, True)     # seen from outside, the left wheel turns anticlockwise
+    return {"root": root, "spin": spin, "discs": discs, "hub": hubs, "air": air, "caliper": groups, "bracket": brk, "knuckle": kn,
+            "body": body, "arrow": arrow}
 
 
 def cut(M) -> dict:
     root = empty("Cut", mb=Matrix.Translation(CUT) @ DISC_TO_WORLD)
     spin = empty("Cut spin", parent=root)
+    fixed = empty("Cut fixed", parent=root)
     w = 2 * math.pi / G.FRONT.vanes
     wedge = (-9.5 * w, -0.5 * w)                                         # a quarter out (cut between vanes): the upper front quarter
     window = (math.radians(-110), math.radians(-10))
-    discs = {"wedge": disc("Cut wedge disc", G.FRONT, M, spin, wedge=wedge, friction=M["friction_cold"]),
-             "window": disc("Cut window disc", G.FRONT, M, spin, window=window, friction=M["friction_cold"]),
-             "curved": disc("Cut curved disc", G.CURVED_L, M, spin, window=window, friction=M["friction_cold"])}
+    discs = {"wedge": disc("Cut wedge disc", G.FRONT, M, spin, wedge=wedge),
+             "window": disc("Cut window disc", G.FRONT, M, spin, window=window, fixed=fixed),
+             "curved": disc("Cut curved disc", G.CURVED_L, M, spin, window=window, fixed=fixed),
+             "full": disc("Cut full disc", G.FRONT, M, spin)}
     air = mesh_obj("Cut air", [], [], [M["air"]], parent=spin, part="air")
+    rear_root = empty("Cut rear", mb=Matrix.Translation(CUT + Vector((REAR_X, 0.0, 0.0))) @ DISC_TO_WORLD)
+    discs["rear"] = disc("Cut rear disc", G.SOLID, M, rear_root, part="disc_rear", friction=M["friction_rear"])
+    discs["rear_wedge"] = disc("Cut rear wedge disc", G.SOLID, M, rear_root, part="disc_rear", wedge=wedge, friction=M["friction_rear"])
     back = R.rbox("Cut backdrop", (-3.0, -1.2, -3.0), (3.0, -1.19, 3.0), M["backdrop"], r=0.0)
     back.matrix_world = Matrix.Translation(CUT) @ back.matrix_world
-    return {"root": root, "spin": spin, "discs": discs, "air": air, "wedge": wedge, "window": window, "backdrop": back}
+    # the squeeze, in section: the front disc and its caliper cut through the caliper's middle (the plane y = 0 of the disc frame;
+    # the half on y >= 0 kept, as caliper(half=True) keeps). The plates and the hat are smooth all round, so a fixed half of each
+    # looks the same turned; the vanes are cut again every frame as the disc turns (section_vanes).
+    d = G.FRONT
+    sec = empty("Cut section", parent=root)
+    mats = [M["friction"], M["cast"], M["hat"], M["cut"]]
+    pieces = []
+    for nm, (prof, sm) in (("inboard plate", _plate_in(d)), ("outboard plate", _plate_out(d)), ("hat", _hat(d))):
+        pieces.append(lathe(f"Section {nm}", prof, mats, sm, 192, 0.0, math.pi, cap_mat=3, parent=sec, part="disc"))
+    vanes = mesh_obj("Section vanes", [], [], mats, parent=sec, part="disc")
+    par = {k: empty(f"Cut caliper {k}", parent=root) for k in ("body", "piston", "pad_in", "pad_out")}
+    section = {"root": sec, "pieces": pieces, "vanes": vanes, "parents": par,
+               "caliper": caliper("Section caliper", d, M, M["caliper"], par, half=True),
+               "bracket": bracket("Section bracket", d, M, root, half=True)}
+    return {"root": root, "spin": spin, "fixed": fixed, "discs": discs, "air": air, "wedge": wedge, "window": window, "backdrop": back,
+            "rear_root": rear_root, "section": section}
+
+
+def _clip_y(P):
+    """The part of the closed outline P (k, 2) with y >= 0, and for each of its edges whether it runs along y = 0 (the cut)."""
+    out, cut_pt = [], []
+    n = len(P)
+    for j in range(n):
+        a, b = P[j], P[(j + 1) % n]
+        ina, inb = a[1] > 1e-12, b[1] > 1e-12
+        if ina:
+            out.append((float(a[0]), float(a[1])))
+            cut_pt.append(False)
+        if ina != inb:
+            t = a[1] / (a[1] - b[1])
+            out.append((float(a[0] + t * (b[0] - a[0])), 0.0))
+            cut_pt.append(True)
+    m = len(out)
+    return out, [cut_pt[j] and cut_pt[(j + 1) % m] for j in range(m)]
+
+
+def section_vanes(o, d: G.Disc, spin: float) -> None:
+    """Rebuild o's mesh: the vanes turned by `spin` and cut by the plane y = 0 (the half on y >= 0 kept), the cut faces bright."""
+    z0, z1 = G.vane_z(d)
+    ca, sa = math.cos(spin), math.sin(spin)
+    V, F, FM = [], [], []
+    for i in range(d.vanes):
+        P = G.vane_outline(d, i)
+        P = np.stack([P[:, 0] * ca - P[:, 1] * sa, P[:, 0] * sa + P[:, 1] * ca], 1)
+        Q, on = _clip_y(P)
+        if len(Q) < 3:
+            continue
+        m, base = len(Q), len(V)
+        V += [(x, y, z0) for x, y in Q] + [(x, y, z1) for x, y in Q]
+        for j in range(m):
+            F.append((base + j, base + (j + 1) % m, base + m + (j + 1) % m, base + m + j))
+            FM.append(3 if on[j] else 1)
+        F.append(tuple(base + j for j in range(m))[::-1])
+        FM.append(1)
+        F.append(tuple(base + m + j for j in range(m)))
+        FM.append(1)
+    me = o.data
+    me.clear_geometry()
+    if V:
+        me.from_pydata(V, [], F)
+        me.polygons.foreach_set("material_index", np.asarray(FM, np.int32))
+        me.shade_smooth()
+        me.set_sharp_from_angle(angle=math.radians(35.0))
+    me.update()
 
 
 def bench(M) -> dict:
@@ -906,16 +1113,16 @@ def bench(M) -> dict:
     def lay(key, d, x, y, wnd, spin_sign, turn=0.0):
         e = empty(f"Bench {key}", parent=root, mb=Matrix.Translation((x, y, top_z + rest)))
         s = empty(f"Bench {key} spin", parent=e, mb=Matrix.Rotation(turn, 4, "Z"))
-        objs_ = disc(f"Bench {key} disc", d, M, s, part=f"disc_{key}", window=wnd, friction=M["friction_cold"])
+        fx = empty(f"Bench {key} fixed", parent=e, mb=Matrix.Rotation(turn, 4, "Z"))
+        objs_ = disc(f"Bench {key} disc", d, M, s, part=f"disc_{key}", window=wnd, friction=M["friction_cold"], fixed=fx)
         air = mesh_obj(f"Bench {key} air", [], [], [M["air"]], parent=s, part="air")
         arrow = spin_arrow(f"Bench {key} arrow", M, e, 0.172, d.hat_top + 0.012, spin_sign > 0)
-        D[key] = {"root": e, "spin": s, "objs": objs_, "air": air, "arrow": arrow, "disc": d, "sign": spin_sign, "turn": turn}
+        D[key] = {"root": e, "spin": s, "fixed": fx, "objs": objs_, "air": air, "arrow": arrow, "disc": d, "sign": spin_sign,
+                  "turn": turn}
     lay("left", G.CURVED_L, -PAIR_X, 0.02, window, +1)
     # the right disc is the left one's mirror image across the bench's middle: its own vanes mirrored across its x axis, turned half
     # a turn (so its window, in its own frame, is the mirrored window less half a turn), and it spins the other way
     lay("right", G.CURVED_R, PAIR_X, 0.02, (-window[1], -window[0]), -1, turn=math.pi)
-    lay("front", G.FRONT, -0.17, -0.02, None, +1)
-    lay("solid", G.SOLID, 0.17, -0.02, None, +1)
     mirror = R.rbox("Bench mirror line", (-0.0012, -0.30, top_z + 0.0003), (0.0012, 0.34, top_z + 0.0009), M["mirror"], parent=root, r=0.0)
     mirror["part"] = "graphic"
     return {"root": root, "objs": objs, "discs": D, "mirror": mirror}

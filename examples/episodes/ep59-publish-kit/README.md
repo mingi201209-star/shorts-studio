@@ -1,0 +1,77 @@
+# EP.59 publish kit: why a brake disc is hollow (vented discs)
+
+Format: an everyday thing's secret, with the hook rules from EP.56's numbers: a card ("WHY HOLLOW?") and the voice from the first
+frame, line 1 states the surprise ("This brake disc isn't solid. It's hollow, and the vanes inside turn it into a fan."). Keyword
+cards (HEAT, 80%, BRAKE FADE, 2 PLATES, VANES, CURVED, MIRROR IMAGES, SOLID), Andrew's narrator voice, captions big and a little
+below the middle, glowing lines for the brake pressure, the pads' force, the grip and the traced sections. No mascot, no teaser.
+
+Owner notes that still apply: fewer parts passing through each other, nothing crude or AI-looking.
+
+- No clipping: every frame is rendered with a BVH check that no two parts cross (the disc's plates, vanes and hat; the hub and its
+  studs; the caliper body, piston and pads; the bracket and its slide pins; the knuckle, strut and spring; the wheel arch, its
+  liner and the wheel house behind it). One crossing in any frame fails the film (the no_clipping gate). Before the render the check
+  found the slide pins running through the bracket's solid arms (the arms are now drilled for them) and the coil spring's top coil
+  touching the strut tower's cap (the cap is now past the last coil).
+- Look: the car's corner in a real workshop (HDRI), the wheel off: the disc in a dark wheel house under a deep-blue wing, the strut
+  rising into its tower. Machined friction faces (fine turning marks, the pads' darker track), plain dark cast iron for the vanes and
+  the hat's inside, black-painted caliper over a sand-cast texture. Hot, the iron darkens and glows from a dull red to orange,
+  hottest in uneven rings mid-track and in spots that turn with the disc, the hotter spots further along in colour. The glow stays
+  under the level where the tone curve turns orange pale (it read as orange paint in the first storyboard); instead the lights come
+  down as the disc heats, the way a camera exposes for a hot brake, so the glow is the brightest thing in the shot. The cutaways are
+  cut like a workshop's sectioned display part, each cut face showing its material: machined grey iron (disc, caliper), the pads'
+  dark compound, bright steel (backing plates, shims, piston), black rubber (the boot).
+
+- 8 lines, 49.0 s, 193 wpm; 26 shots, 31.8 cuts/min. Frame 0: the car's front corner with the wheel off, the disc turning and air
+  leaving its edge, "WHY HOLLOW?".
+- Sets: the front corner (vented disc on its hub, floating caliper and bracket, knuckle, strut, wheel arch); the cutaway studio
+  (the disc with a piece of its outboard plate lifted off, a quarter cut out, the disc and caliper cut through the caliper's middle,
+  a solid rear disc); the bench with the curved-vane left and right discs.
+
+## Title
+
+**Why Your Brake Discs Are Hollow 🤔**
+
+Alternatives:
+- Your Brake Disc Has a Fan Inside 🤯
+- The Hidden Fan in Your Brakes 🌀
+
+## Description
+
+This brake disc isn't solid. It's two iron plates held apart by rows of vanes, and when it spins, those vanes work like a fan.
+
+When you brake, the pads squeeze the spinning disc and your car's speed turns into heat, and more than 80% of that heat goes into
+the disc. Brake hard again and again and the heat builds up until the pads start to lose their grip: that's brake fade.
+
+The vanes keep it cooler. As the disc spins, they fling hot air out of its edge while cool air rushes in near the center. On some
+fast cars the vanes curve like a fan's blades to pump more air, so those discs come as a left and a right: mirror images. The rear
+brakes do less of the stopping, so many cars just use plain, solid discs back there.
+
+The 3D scenes come from a simple model of a brake corner, a vented disc and a solid disc (not any carmaker's parts).
+
+#shorts #cars #brakes #engineering #howitworks #carfacts
+
+## Pinned comment
+
+Did you know your brakes had a fan inside? 👀 Which car part should we explain next? 👇
+Subscribe for a new everyday car secret every few days 🔔
+
+## Claims check
+
+See `examples/episodes/ep59-facts/README.md` (Brembo, US patents 6119820, 6796405, 5878848, 7950505, Wikipedia on brake fade and
+brake bias, The Autopian, buybrakes.com, Optima).
+
+| Claim in the narration | Source |
+|---|---|
+| a vented disc is two plates held apart by vanes, with air channels between | US 6119820, 6796405; Brembo |
+| braking turns the car's speed (energy) into heat; over 80% of it goes into the disc | Brembo ("more than 80% of the heat generated is absorbed by the brake rotor") |
+| too hot, the pads lose friction: brake fade | Wikipedia, Brake fade; Jalopnik |
+| spinning, the vanes pump air out of the edge, in near the centre | US 6119820 / 7950505; US 6796405; Brembo |
+| on some fast cars the vanes curve to pump more air | US 6796405; US 5878848; buybrakes.com / Optima |
+| seen from outside, left and right wheels turn opposite ways; curved-vane discs come as a left and a right (mirror images) | Brembo; US 6796405 |
+| the rear brakes do less of the stopping; many cars use solid rear discs | Brembo; The Autopian; Wikipedia, Brake bias |
+
+Not claimed: that a disc on the wrong side cools worse, any disc temperature, that most cars have curved vanes.
+
+## Gates
+
+Pending: the CI film (1080x1920, 1176 frames, every frame with the BVH clip check).
