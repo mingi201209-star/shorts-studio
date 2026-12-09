@@ -1,0 +1,7 @@
+{
+  "shard": 8,
+  "res_scale": 1.0,
+  "samples": 32,
+  "film": true,
+  "note": "EP.59 vented brake discs: every frame at 1080x1920 with its BVH no-clip check, then the overlays, cards, captions, sound and every gate. Storyboard fixes in this version: the glow (dull red to orange, the hot iron darkening under it), plain cast iron instead of rust blotches, the wheel house and strut tower behind the suspension, a blue wing, B2 as a true section (disc and caliper cut through the caliper's middle, the vanes re-cut every frame), D1 and H3 as the front and rear discs' cut faces traced"
+}
