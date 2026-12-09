@@ -3,9 +3,16 @@
 Format: learned from the owner's reference Short (an everyday thing's secret). A big keyword card at each new idea (3 JOBS, FRIT,
 GLUE, UV, OVEN, LENS, THIRD VISOR), a re-hook every few lines ("But sunlight eats that glue", "Then why fade into dots?", "And the
 patch of dots behind your mirror?"), a closing summary. Andrew's narrator voice, captions big and a little below the middle, glowing
-lines (the sun's UV rays on the glue, the rays stopped at the band, a ring round the third visor). No mascot, no teaser.
+lines (the sun's UV rays stopped at the band, an orange line tracing the black band, a yellow line tracing the hidden glue bead, a ring
+round the third visor). No mascot, no teaser.
 
-- 10 lines, 51.2 s, 199 wpm; 28 shots, 33 cuts/min. Frame 0 is the windshield's corner from the driver's seat, its black band
+v2 (owner: "less repetition, clear at a glance; when it says GLUE show the glue being squeezed, when it says UV shine the light"):
+every keyword is acted out - a squeegee prints the black paint, a nozzle squeezes the glue bead round the frame, glowing shafts of
+light fall on the bare glue and it cracks, the two sun visors fold down round the third-visor patch, the glue line glows and then
+vanishes as the band covers it, the glass presses down onto its bead, and in the furnace the band glows red-hot with a hard edge
+(G1) beside the same band fading into dots (H1).
+
+- 10 lines, 51.2 s, 199 wpm; 29 shots, 34 cuts/min. Frame 0 is the windshield's corner from the driver's seat, its black band
   fading into dots against the sky.
 - Sets: the car (the windshield, its frit band and dots, the urethane bead and the flange under it, the cabin, the sun visors and
   mirror); the bending furnace (a flat windshield sagging over its ring, the black band glowing hotter than the clear glass); a
@@ -57,10 +64,13 @@ See `examples/episodes/ep56-facts/README.md` (The Drive, SlashGear, Yahoo Autos,
 
 ## Gates
 
-All 12 gates PASS on the CI film (1080x1920, 1229 frames, 51.2 s; run 48064188790; mp4 sha256 c56ad3e10af884e4...): part_closeup,
-pace (32.8 cuts/min, 199 wpm), opening_hook (held 2.86 s, the dots 58% of the width), scene_alignment, telemetry_matches_timeline,
-visible_action (all 28 shots), reveal_sting (F2-oven), text_on_screen (the 7 keyword cards), smoothness, black_opening,
-captions_visible, audio_mix (-15.1 LUFS, speech 19.7 dB over effects). Full report: film-report.json.
+v2: all 12 gates PASS on the CI film (1080x1920, 1229 frames, 51.2 s; frames from run 48167212245, assembled by run 48200098348;
+mp4 sha256 f5c007766be36fb6...): part_closeup, pace (34.0 cuts/min, 199 wpm), opening_hook (held 2.86 s, the dots 58% of the width),
+scene_alignment, telemetry_matches_timeline, visible_action (all 29 shots, each checked for its keyword's action), reveal_sting,
+text_on_screen (the 7 keyword cards), smoothness, black_opening, captions_visible, audio_mix (-15.1 LUFS, speech 19.7 dB over
+effects). Full report: film-report.json.
 
-Known weak spots (from the contact sheet): I1 ("the patch of dots behind your mirror") is seen from outside over the roof and the
-patch is blurred, not crisp; the UV ray arrows (D1-D3, E1, J2) are thin at phone size; C2 shows mostly the bonnet as the glass lifts.
+Fixed in v2: the assembler had cut each overlay's point list to its first two points, so v1's ray rows showed one or two arrows.
+
+Known weak spots: the furnace close-ups (F3, G1, H1) read best side by side; on its own one is a glowing strip on brick. The lens
+shots (G2, G3, H2) repeat one board on purpose (wavy, wavier, straight). Nobody has watched the film or listened to the mix yet.
