@@ -1,86 +1,86 @@
 {
   "text": "So the mold is drilled with tiny vent holes, and the air escapes through them.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "So",
       "start": 0.1,
-      "end": 0.321375
+      "end": 0.33875
     },
     {
       "text": "the",
-      "start": 0.334375,
-      "end": 0.4125
+      "start": 0.352791,
+      "end": 0.437041
     },
     {
       "text": "mold",
-      "start": 0.425541,
-      "end": 0.751082
+      "start": 0.451125,
+      "end": 0.80225
     },
     {
       "text": "is",
-      "start": 0.764083,
-      "end": 0.868249
+      "start": 0.816291,
+      "end": 0.928666
     },
     {
       "text": "drilled",
-      "start": 0.88125,
-      "end": 1.206791
+      "start": 0.942708,
+      "end": 1.293833
     },
     {
       "text": "with",
-      "start": 1.219791,
-      "end": 1.336999
+      "start": 1.307875,
+      "end": 1.434291
     },
     {
       "text": "tiny",
-      "start": 1.35,
-      "end": 1.727625
+      "start": 1.448333,
+      "end": 1.855624
     },
     {
       "text": "vent",
-      "start": 1.740625,
-      "end": 1.922916
+      "start": 1.869666,
+      "end": 2.066291
     },
     {
       "text": "holes",
-      "start": 1.935958,
-      "end": 2.495874
+      "start": 2.080333,
+      "end": 2.684249
     },
     {
       "text": "and",
-      "start": 2.717208,
-      "end": 2.834416
+      "start": 2.923041,
+      "end": 3.049457
     },
     {
       "text": "the",
-      "start": 2.847416,
-      "end": 2.951582
+      "start": 3.0635,
+      "end": 3.175875
     },
     {
       "text": "air",
-      "start": 2.964583,
-      "end": 3.146874
+      "start": 3.189875,
+      "end": 3.3865
     },
     {
       "text": "escapes",
-      "start": 3.159916,
-      "end": 3.563582
+      "start": 3.400541,
+      "end": 3.835916
     },
     {
       "text": "through",
-      "start": 3.576583,
-      "end": 3.706791
+      "start": 3.85,
+      "end": 3.990458
     },
     {
       "text": "them",
-      "start": 3.719791,
-      "end": 3.915124
+      "start": 4.0045,
+      "end": 4.215166
     }
   ],
-  "duration": 4.296,
-  "audio_sha256": "53f15ded2ed821a54daac98f3c6326c6379582a13d2eba4da87ea5ec3c6a2f5a",
+  "duration": 4.632,
+  "audio_sha256": "f2eacb68b05ad09da52ac33485ac50f822780b0e0f90eb6ce72a8a4f83eaf51d",
   "available_seconds": 4.699999999999999,
-  "fits": true
+  "fits": false
 }

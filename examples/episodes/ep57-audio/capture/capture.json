@@ -4,943 +4,928 @@
     {
       "text": "Those tiny rubber hairs on a new tire? They don't add grip. They're scars from air the tire had to squeeze out.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "Those",
           "start": 0.1,
-          "end": 0.386458
+          "end": 0.409
         },
         {
           "text": "tiny",
-          "start": 0.3995,
-          "end": 0.751083
+          "start": 0.423041,
+          "end": 0.802249
         },
         {
           "text": "rubber",
-          "start": 0.764083,
-          "end": 1.011499
+          "start": 0.816291,
+          "end": 1.083124
         },
         {
           "text": "hairs",
-          "start": 1.0245,
-          "end": 1.271916
+          "start": 1.097208,
+          "end": 1.364041
         },
         {
           "text": "on",
-          "start": 1.284916,
-          "end": 1.376082
+          "start": 1.378083,
+          "end": 1.476416
         },
         {
           "text": "a",
-          "start": 1.389083,
-          "end": 1.415124
+          "start": 1.490458,
+          "end": 1.518541
         },
         {
           "text": "new",
-          "start": 1.428125,
-          "end": 1.571375
+          "start": 1.532583,
+          "end": 1.687083
         },
         {
           "text": "tire",
-          "start": 1.584375,
-          "end": 1.988041
+          "start": 1.701125,
+          "end": 2.1365
         },
         {
           "text": "They",
-          "start": 2.367708,
-          "end": 2.549999
+          "start": 2.55,
+          "end": 2.746625
         },
         {
           "text": "don't",
-          "start": 2.563041,
-          "end": 2.784416
+          "start": 2.760666,
+          "end": 2.999416
         },
         {
           "text": "add",
-          "start": 2.797416,
-          "end": 2.940666
+          "start": 3.0135,
+          "end": 3.168
         },
         {
           "text": "grip",
-          "start": 2.953666,
-          "end": 3.292207
+          "start": 3.182041,
+          "end": 3.547207
         },
         {
           "text": "They're",
-          "start": 3.669791,
-          "end": 3.917207
+          "start": 3.9545,
+          "end": 4.221333
         },
         {
           "text": "scars",
-          "start": 3.930208,
-          "end": 4.320833
+          "start": 4.235375,
+          "end": 4.656708
         },
         {
           "text": "from",
-          "start": 4.333875,
-          "end": 4.490125
+          "start": 4.670791,
+          "end": 4.839332
         },
         {
           "text": "air",
-          "start": 4.503125,
-          "end": 4.685416
+          "start": 4.853375,
+          "end": 5.05
         },
         {
           "text": "the",
-          "start": 4.698458,
-          "end": 4.776583
+          "start": 5.064041,
+          "end": 5.148291
         },
         {
           "text": "tire",
-          "start": 4.789583,
-          "end": 5.115124
+          "start": 5.162375,
+          "end": 5.5135
         },
         {
           "text": "had",
-          "start": 5.128125,
-          "end": 5.284375
+          "start": 5.527541,
+          "end": 5.696082
         },
         {
           "text": "to",
-          "start": 5.297416,
-          "end": 5.349499
+          "start": 5.710125,
+          "end": 5.766291
         },
         {
           "text": "squeeze",
-          "start": 5.3625,
-          "end": 5.740125
+          "start": 5.780333,
+          "end": 6.187624
         },
         {
           "text": "out",
-          "start": 5.753125,
-          "end": 5.9745
+          "start": 6.201666,
+          "end": 6.440416
         }
       ],
-      "duration": 6.36,
-      "audio_sha256": "ebbf041669993e81cdce70dee1a9b9ff16431dd7f92679350d5615ee173d1c9a",
+      "duration": 6.864,
+      "audio_sha256": "a51ad31ba13613a0b7f42cf74aa2e8d5bc75fb5577e45fad978bde427329d0d2",
       "available_seconds": 6.9,
-      "fits": true
+      "fits": false
     },
     {
-      "text": "A tire is baked inside a hot steel mold, while a rubber bladder inflates and presses it into the tread pattern.",
+      "text": "A tire is baked in a hot steel mold, while a rubber bladder inflates and presses it into the tread.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "A",
           "start": 0.1,
-          "end": 0.269291
+          "end": 0.282583
         },
         {
           "text": "tire",
-          "start": 0.282291,
-          "end": 0.659916
+          "start": 0.296625,
+          "end": 0.689875
         },
         {
           "text": "is",
-          "start": 0.672916,
-          "end": 0.803124
+          "start": 0.703916,
+          "end": 0.830332
         },
         {
           "text": "baked",
-          "start": 0.816166,
-          "end": 1.063582
+          "start": 0.844375,
+          "end": 1.125291
         },
         {
-          "text": "inside",
-          "start": 1.076583,
-          "end": 1.506291
+          "text": "in",
+          "start": 1.139333,
+          "end": 1.209541
         },
         {
           "text": "a",
-          "start": 1.519291,
-          "end": 1.558374
+          "start": 1.223583,
+          "end": 1.265708
         },
         {
           "text": "hot",
-          "start": 1.571375,
-          "end": 1.870875
+          "start": 1.279791,
+          "end": 1.616874
         },
         {
           "text": "steel",
-          "start": 1.883875,
-          "end": 2.222416
+          "start": 1.630916,
+          "end": 1.982041
         },
         {
           "text": "mold",
-          "start": 2.235416,
-          "end": 2.573957
+          "start": 1.996083,
+          "end": 2.361249
         },
         {
           "text": "while",
-          "start": 2.951583,
-          "end": 3.094833
+          "start": 2.740458,
+          "end": 2.880916
         },
         {
           "text": "a",
-          "start": 3.107833,
-          "end": 3.146916
+          "start": 2.894958,
+          "end": 2.937083
         },
         {
           "text": "rubber",
-          "start": 3.159916,
-          "end": 3.446374
+          "start": 2.951125,
+          "end": 3.246083
         },
         {
           "text": "bladder",
-          "start": 3.459375,
-          "end": 3.863041
+          "start": 3.260125,
+          "end": 3.6955
         },
         {
           "text": "inflates",
-          "start": 3.876041,
-          "end": 4.422916
+          "start": 3.709541,
+          "end": 4.313457
         },
         {
           "text": "and",
-          "start": 4.435958,
-          "end": 4.566166
+          "start": 4.327541,
+          "end": 4.453957
         },
         {
           "text": "presses",
-          "start": 4.579166,
-          "end": 5.021874
+          "start": 4.467958,
+          "end": 4.931458
         },
         {
           "text": "it",
-          "start": 5.034916,
-          "end": 5.126082
+          "start": 4.9455,
+          "end": 5.015708
         },
         {
           "text": "into",
-          "start": 5.139083,
-          "end": 5.308374
+          "start": 5.029791,
+          "end": 5.198332
         },
         {
           "text": "the",
-          "start": 5.321375,
-          "end": 5.3995
+          "start": 5.212375,
+          "end": 5.282583
         },
         {
           "text": "tread",
-          "start": 5.4125,
-          "end": 5.738041
-        },
-        {
-          "text": "pattern",
-          "start": 5.751041,
-          "end": 6.206791
+          "start": 5.296625,
+          "end": 5.774166
         }
       ],
-      "duration": 6.6,
-      "audio_sha256": "26075d0e25479e8c6085542c1bdbe609fae41954e4bcbc503a37df3bd4acbbd9",
+      "duration": 6.192,
+      "audio_sha256": "0bad923df3c37575318e21561845aca46ab4ec06bff7592abf86e2aa03baaab7",
       "available_seconds": 6.5,
-      "fits": false
+      "fits": true
     },
     {
-      "text": "But air gets trapped between the rubber and the steel. Left there, the tread would come out full of air pockets.",
+      "text": "But air gets trapped between the rubber and the steel, and the tread would come out full of air pockets.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "But",
           "start": 0.1,
-          "end": 0.308333
+          "end": 0.324708
         },
         {
           "text": "air",
-          "start": 0.347416,
-          "end": 0.529707
+          "start": 0.33875,
+          "end": 0.507291
         },
         {
           "text": "gets",
-          "start": 0.542708,
-          "end": 0.751041
+          "start": 0.521333,
+          "end": 0.746041
         },
         {
           "text": "trapped",
-          "start": 0.764083,
-          "end": 1.128666
+          "start": 0.760125,
+          "end": 1.125291
         },
         {
           "text": "between",
-          "start": 1.141666,
-          "end": 1.454166
+          "start": 1.139333,
+          "end": 1.476416
         },
         {
           "text": "the",
-          "start": 1.467208,
-          "end": 1.571374
+          "start": 1.490458,
+          "end": 1.602833
         },
         {
           "text": "rubber",
-          "start": 1.584375,
-          "end": 1.975
+          "start": 1.616833,
+          "end": 2.066291
         },
         {
           "text": "and",
-          "start": 2.001041,
-          "end": 2.079166
+          "start": 2.094375,
+          "end": 2.192708
         },
         {
           "text": "the",
-          "start": 2.092208,
-          "end": 2.157333
+          "start": 2.20675,
+          "end": 2.291
         },
         {
           "text": "steel",
-          "start": 2.170333,
-          "end": 2.626083
+          "start": 2.305041,
+          "end": 2.782582
         },
         {
-          "text": "Left",
-          "start": 3.00575,
-          "end": 3.344291
-        },
-        {
-          "text": "there",
-          "start": 3.357291,
-          "end": 3.656791
+          "text": "and",
+          "start": 3.077541,
+          "end": 3.133707
         },
         {
           "text": "the",
-          "start": 3.852083,
-          "end": 3.943249
+          "start": 3.14775,
+          "end": 3.217958
         },
         {
           "text": "tread",
-          "start": 3.95625,
-          "end": 4.294791
+          "start": 3.232041,
+          "end": 3.597207
         },
         {
           "text": "would",
-          "start": 4.307833,
-          "end": 4.411999
+          "start": 3.61125,
+          "end": 3.723625
         },
         {
           "text": "come",
-          "start": 4.425,
-          "end": 4.633333
+          "start": 3.737625,
+          "end": 3.948291
         },
         {
           "text": "out",
-          "start": 4.646375,
-          "end": 4.802625
+          "start": 3.962375,
+          "end": 4.116875
         },
         {
           "text": "full",
-          "start": 4.815625,
-          "end": 5.076041
+          "start": 4.130916,
+          "end": 4.425874
         },
         {
           "text": "of",
-          "start": 5.089083,
-          "end": 5.180249
+          "start": 4.439875,
+          "end": 4.55225
         },
         {
           "text": "air",
-          "start": 5.19325,
-          "end": 5.323458
+          "start": 4.566291,
+          "end": 4.706749
         },
         {
           "text": "pockets",
-          "start": 5.336458,
-          "end": 5.909374
+          "start": 4.720791,
+          "end": 5.352832
         }
       ],
-      "duration": 6.288,
-      "audio_sha256": "05695fcf852241f80db0d80c17a95631005393187ed3dcb25db0e5aa70598a82",
+      "duration": 5.784,
+      "audio_sha256": "612ad994f8e4cf05d6aa230a02f4b2700e5246d4e86e05d0a67a5199ff848e4a",
       "available_seconds": 6.6,
       "fits": true
     },
     {
       "text": "So the mold is drilled with tiny vent holes, and the air escapes through them.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "So",
           "start": 0.1,
-          "end": 0.321375
+          "end": 0.33875
         },
         {
           "text": "the",
-          "start": 0.334375,
-          "end": 0.4125
+          "start": 0.352791,
+          "end": 0.437041
         },
         {
           "text": "mold",
-          "start": 0.425541,
-          "end": 0.751082
+          "start": 0.451125,
+          "end": 0.80225
         },
         {
           "text": "is",
-          "start": 0.764083,
-          "end": 0.868249
+          "start": 0.816291,
+          "end": 0.928666
         },
         {
           "text": "drilled",
-          "start": 0.88125,
-          "end": 1.206791
+          "start": 0.942708,
+          "end": 1.293833
         },
         {
           "text": "with",
-          "start": 1.219791,
-          "end": 1.336999
+          "start": 1.307875,
+          "end": 1.434291
         },
         {
           "text": "tiny",
-          "start": 1.35,
-          "end": 1.727625
+          "start": 1.448333,
+          "end": 1.855624
         },
         {
           "text": "vent",
-          "start": 1.740625,
-          "end": 1.922916
+          "start": 1.869666,
+          "end": 2.066291
         },
         {
           "text": "holes",
-          "start": 1.935958,
-          "end": 2.495874
+          "start": 2.080333,
+          "end": 2.684249
         },
         {
           "text": "and",
-          "start": 2.717208,
-          "end": 2.834416
+          "start": 2.923041,
+          "end": 3.049457
         },
         {
           "text": "the",
-          "start": 2.847416,
-          "end": 2.951582
+          "start": 3.0635,
+          "end": 3.175875
         },
         {
           "text": "air",
-          "start": 2.964583,
-          "end": 3.146874
+          "start": 3.189875,
+          "end": 3.3865
         },
         {
           "text": "escapes",
-          "start": 3.159916,
-          "end": 3.563582
+          "start": 3.400541,
+          "end": 3.835916
         },
         {
           "text": "through",
-          "start": 3.576583,
-          "end": 3.706791
+          "start": 3.85,
+          "end": 3.990458
         },
         {
           "text": "them",
-          "start": 3.719791,
-          "end": 3.915124
+          "start": 4.0045,
+          "end": 4.215166
         }
       ],
-      "duration": 4.296,
-      "audio_sha256": "53f15ded2ed821a54daac98f3c6326c6379582a13d2eba4da87ea5ec3c6a2f5a",
+      "duration": 4.632,
+      "audio_sha256": "f2eacb68b05ad09da52ac33485ac50f822780b0e0f90eb6ce72a8a4f83eaf51d",
       "available_seconds": 4.699999999999999,
-      "fits": true
+      "fits": false
     },
     {
       "text": "But the soft rubber chases the air into every hole. When it cures, it sets into a thin hair. They're called vent spews.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "But",
           "start": 0.1,
-          "end": 0.282291
+          "end": 0.296625
         },
         {
           "text": "the",
-          "start": 0.295333,
-          "end": 0.386499
+          "start": 0.310666,
+          "end": 0.408999
         },
         {
           "text": "soft",
-          "start": 0.3995,
-          "end": 0.738041
+          "start": 0.423041,
+          "end": 0.788207
         },
         {
           "text": "rubber",
-          "start": 0.751041,
-          "end": 1.011457
+          "start": 0.80225,
+          "end": 1.083166
         },
         {
           "text": "chases",
-          "start": 1.0245,
-          "end": 1.49325
+          "start": 1.097208,
+          "end": 1.602833
         },
         {
           "text": "the",
-          "start": 1.50625,
-          "end": 1.597416
+          "start": 1.616833,
+          "end": 1.715166
         },
         {
           "text": "air",
-          "start": 1.610416,
-          "end": 1.831791
+          "start": 1.729208,
+          "end": 1.967958
         },
         {
           "text": "into",
-          "start": 1.844791,
-          "end": 2.040124
+          "start": 1.982041,
+          "end": 2.192707
         },
         {
           "text": "every",
-          "start": 2.053125,
-          "end": 2.300541
+          "start": 2.20675,
+          "end": 2.473583
         },
         {
           "text": "hole",
-          "start": 2.313541,
-          "end": 2.756249
+          "start": 2.487625,
+          "end": 2.965166
         },
         {
           "text": "When",
-          "start": 3.135958,
-          "end": 3.344291
+          "start": 3.378666,
+          "end": 3.603374
         },
         {
           "text": "it",
-          "start": 3.357291,
-          "end": 3.435416
+          "start": 3.617416,
+          "end": 3.701666
         },
         {
           "text": "cures",
-          "start": 3.448458,
-          "end": 3.969291
+          "start": 3.71575,
+          "end": 4.277541
         },
         {
           "text": "it",
-          "start": 4.25575,
-          "end": 4.320875
+          "start": 4.5865,
+          "end": 4.656708
         },
         {
           "text": "sets",
-          "start": 4.333875,
-          "end": 4.607333
+          "start": 4.670791,
+          "end": 4.965749
         },
         {
           "text": "into",
-          "start": 4.620333,
-          "end": 4.828666
+          "start": 4.979791,
+          "end": 5.204499
         },
         {
           "text": "a",
-          "start": 4.841666,
-          "end": 4.919791
+          "start": 5.218541,
+          "end": 5.302791
         },
         {
           "text": "thin",
-          "start": 4.932833,
-          "end": 5.180249
+          "start": 5.316875,
+          "end": 5.583708
         },
         {
           "text": "hair",
-          "start": 5.19325,
-          "end": 5.583875
+          "start": 5.59775,
+          "end": 6.019083
         },
         {
           "text": "They're",
-          "start": 5.961458,
-          "end": 6.195833
+          "start": 6.426416,
+          "end": 6.679207
         },
         {
           "text": "called",
-          "start": 6.208875,
-          "end": 6.508375
+          "start": 6.69325,
+          "end": 7.016291
         },
         {
           "text": "vent",
-          "start": 6.521375,
-          "end": 6.729708
+          "start": 7.030333,
+          "end": 7.255041
         },
         {
           "text": "spews",
-          "start": 6.742708,
-          "end": 7.263541
+          "start": 7.269083,
+          "end": 7.830874
         }
       ],
-      "duration": 7.656,
-      "audio_sha256": "671e34cbf57264f525fee8ed41475f869f471e12c33946ecbc803c2217943ea0",
+      "duration": 8.256,
+      "audio_sha256": "9714538d76501c6acc17c4cd532d0961cbe84563ec2d746ab2b21aa8a17b6c36",
       "available_seconds": 7.199999999999999,
       "fits": false
     },
     {
       "text": "They don't help grip or cut noise. They just prove the mold let the air out, and they wear off in your first few miles.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "They",
           "start": 0.1,
-          "end": 0.282291
+          "end": 0.296625
         },
         {
           "text": "don't",
-          "start": 0.295333,
-          "end": 0.490666
+          "start": 0.310666,
+          "end": 0.521332
         },
         {
           "text": "help",
-          "start": 0.503666,
-          "end": 0.725041
+          "start": 0.535375,
+          "end": 0.774125
         },
         {
           "text": "grip",
-          "start": 0.738041,
-          "end": 1.024499
+          "start": 0.788208,
+          "end": 1.097208
         },
         {
           "text": "or",
-          "start": 1.154708,
-          "end": 1.245874
+          "start": 1.237625,
+          "end": 1.335958
         },
         {
           "text": "cut",
-          "start": 1.258875,
-          "end": 1.519291
+          "start": 1.35,
+          "end": 1.630916
         },
         {
           "text": "noise",
-          "start": 1.532291,
-          "end": 1.961999
+          "start": 1.644958,
+          "end": 2.108458
         },
         {
           "text": "They",
-          "start": 2.341666,
-          "end": 2.523957
+          "start": 2.521916,
+          "end": 2.718541
         },
         {
           "text": "just",
-          "start": 2.537,
-          "end": 2.784416
+          "start": 2.732583,
+          "end": 2.999416
         },
         {
           "text": "prove",
-          "start": 2.797416,
-          "end": 3.031791
+          "start": 3.0135,
+          "end": 3.266291
         },
         {
           "text": "the",
-          "start": 3.044791,
-          "end": 3.109916
+          "start": 3.280333,
+          "end": 3.350541
         },
         {
           "text": "mold",
-          "start": 3.122916,
-          "end": 3.435416
+          "start": 3.364625,
+          "end": 3.701708
         },
         {
           "text": "let",
-          "start": 3.448458,
-          "end": 3.604708
+          "start": 3.71575,
+          "end": 3.884291
         },
         {
           "text": "the",
-          "start": 3.617708,
-          "end": 3.708874
+          "start": 3.898333,
+          "end": 3.996666
         },
         {
           "text": "air",
-          "start": 3.721875,
-          "end": 3.930208
+          "start": 4.010666,
+          "end": 4.235374
         },
         {
           "text": "out",
-          "start": 3.94325,
-          "end": 4.138583
+          "start": 4.249458,
+          "end": 4.460124
         },
         {
           "text": "and",
-          "start": 4.464083,
-          "end": 4.516166
+          "start": 4.81125,
+          "end": 4.867416
         },
         {
           "text": "they",
-          "start": 4.529166,
-          "end": 4.620332
+          "start": 4.881458,
+          "end": 4.979791
         },
         {
           "text": "wear",
-          "start": 4.633333,
-          "end": 4.841666
+          "start": 4.993833,
+          "end": 5.218541
         },
         {
           "text": "off",
-          "start": 4.854708,
-          "end": 5.063041
+          "start": 5.232583,
+          "end": 5.457291
         },
         {
           "text": "in",
-          "start": 5.076041,
-          "end": 5.141166
+          "start": 5.471333,
+          "end": 5.541541
         },
         {
           "text": "your",
-          "start": 5.154166,
-          "end": 5.258332
+          "start": 5.555625,
+          "end": 5.668
         },
         {
           "text": "first",
-          "start": 5.271375,
-          "end": 5.635958
+          "start": 5.682041,
+          "end": 6.075291
         },
         {
           "text": "few",
-          "start": 5.648958,
-          "end": 5.792208
+          "start": 6.089333,
+          "end": 6.243833
         },
         {
           "text": "miles",
-          "start": 5.805208,
-          "end": 6.313041
+          "start": 6.257875,
+          "end": 6.805625
         }
       ],
-      "duration": 6.696,
-      "audio_sha256": "33cd205b3b9f3e300f7017bbb7b9e6f0e7e643caf6dffae29300a45eba44328d",
+      "duration": 7.224,
+      "audio_sha256": "2ecf141c512ff8e13e631a6da24a6adcf5bc0610e930222f619651b8e8702903",
       "available_seconds": 7.800000000000004,
       "fits": true
     },
     {
-      "text": "Then why do some new tires have none? Some molds use spring vents: a tiny valve that lets the air out, then snaps shut when the rubber arrives.",
+      "text": "Then why do some new tires have none? Some molds use spring vents: a tiny valve that lets air out, then snaps shut when the rubber arrives.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "Then",
           "start": 0.1,
-          "end": 0.334375
+          "end": 0.352791
         },
         {
           "text": "why",
-          "start": 0.347416,
-          "end": 0.477624
+          "start": 0.366833,
+          "end": 0.507291
         },
         {
           "text": "do",
-          "start": 0.490625,
-          "end": 0.55575
+          "start": 0.521333,
+          "end": 0.591541
         },
         {
           "text": "some",
-          "start": 0.56875,
-          "end": 0.712
+          "start": 0.605625,
+          "end": 0.760125
         },
         {
           "text": "new",
-          "start": 0.725,
-          "end": 0.894291
+          "start": 0.774166,
+          "end": 0.956749
         },
         {
           "text": "tires",
-          "start": 0.907291,
-          "end": 1.297916
+          "start": 0.970791,
+          "end": 1.392124
         },
         {
           "text": "have",
-          "start": 1.310958,
-          "end": 1.519291
+          "start": 1.406166,
+          "end": 1.630874
         },
         {
           "text": "none",
-          "start": 1.532291,
-          "end": 1.792707
+          "start": 1.644958,
+          "end": 1.925874
         },
         {
           "text": "Some",
-          "start": 2.172416,
-          "end": 2.484916
+          "start": 2.339333,
+          "end": 2.676416
         },
         {
           "text": "molds",
-          "start": 2.497916,
-          "end": 2.797416
+          "start": 2.690458,
+          "end": 3.013499
         },
         {
           "text": "use",
-          "start": 2.810416,
-          "end": 2.953666
+          "start": 3.027541,
+          "end": 3.182041
         },
         {
           "text": "spring",
-          "start": 2.966666,
-          "end": 3.266166
+          "start": 3.196083,
+          "end": 3.533166
         },
         {
           "text": "vents",
-          "start": 3.279166,
-          "end": 3.721874
+          "start": 3.547208,
+          "end": 4.024749
         },
         {
           "text": "a",
-          "start": 4.021375,
-          "end": 4.073458
+          "start": 4.34775,
+          "end": 4.403916
         },
         {
           "text": "tiny",
-          "start": 4.086458,
-          "end": 4.424999
+          "start": 4.417958,
+          "end": 4.783124
         },
         {
           "text": "valve",
-          "start": 4.438041,
-          "end": 4.763582
+          "start": 4.797208,
+          "end": 5.134291
         },
         {
           "text": "that",
-          "start": 4.776583,
-          "end": 4.906791
+          "start": 5.148333,
+          "end": 5.288791
         },
         {
           "text": "lets",
-          "start": 4.919791,
-          "end": 5.128124
-        },
-        {
-          "text": "the",
-          "start": 5.141166,
-          "end": 5.245332
+          "start": 5.302791,
+          "end": 5.555582
         },
         {
           "text": "air",
-          "start": 5.258333,
-          "end": 5.466666
+          "start": 5.569666,
+          "end": 5.752249
         },
         {
           "text": "out",
-          "start": 5.479708,
-          "end": 5.635958
+          "start": 5.766291,
+          "end": 5.962916
         },
         {
           "text": "then",
-          "start": 5.9745,
-          "end": 6.104708
+          "start": 6.314041,
+          "end": 6.454499
         },
         {
           "text": "snaps",
-          "start": 6.117708,
-          "end": 6.521374
+          "start": 6.468541,
+          "end": 6.917999
         },
         {
           "text": "shut",
-          "start": 6.534375,
-          "end": 6.729708
+          "start": 6.932041,
+          "end": 7.156749
         },
         {
           "text": "when",
-          "start": 6.742708,
-          "end": 6.833874
+          "start": 7.170791,
+          "end": 7.269124
         },
         {
           "text": "the",
-          "start": 6.846875,
-          "end": 6.938041
+          "start": 7.283166,
+          "end": 7.381499
         },
         {
           "text": "rubber",
-          "start": 6.951041,
-          "end": 7.237499
+          "start": 7.3955,
+          "end": 7.690458
         },
         {
           "text": "arrives",
-          "start": 7.250541,
-          "end": 7.797416
+          "start": 7.7045,
+          "end": 8.294375
         }
       ],
-      "duration": 8.184,
-      "audio_sha256": "ae658e5d8924ed2c78fd33921e942dcb695a2911c2a7017d23d8083be2f926d9",
+      "duration": 8.712,
+      "audio_sha256": "aff482350592a9ab85ae2b2304f2aa155f96a20f5f59839b2fa4481d7520bd48",
       "available_seconds": 8.699999999999996,
-      "fits": true
+      "fits": false
     },
     {
       "text": "Others just trim the hairs off. Hairs or no hairs, the tire grips the same.",
       "voice": "en-US-AndrewNeural",
-      "rate": "-4%",
+      "rate": "-11%",
       "words": [
         {
           "text": "Others",
           "start": 0.1,
-          "end": 0.503666
+          "end": 0.535375
         },
         {
           "text": "just",
-          "start": 0.529708,
-          "end": 0.751083
+          "start": 0.5635,
+          "end": 0.80225
         },
         {
           "text": "trim",
-          "start": 0.764083,
-          "end": 0.972416
+          "start": 0.816291,
+          "end": 1.040999
         },
         {
           "text": "the",
-          "start": 0.985416,
-          "end": 1.037499
+          "start": 1.055041,
+          "end": 1.111207
         },
         {
           "text": "hairs",
-          "start": 1.050541,
-          "end": 1.376082
+          "start": 1.125291,
+          "end": 1.476416
         },
         {
           "text": "off",
-          "start": 1.389083,
-          "end": 1.740666
+          "start": 1.490458,
+          "end": 1.869666
         },
         {
           "text": "Hairs",
-          "start": 2.120333,
-          "end": 2.432833
+          "start": 2.283166,
+          "end": 2.620249
         },
         {
           "text": "or",
-          "start": 2.445833,
-          "end": 2.510958
+          "start": 2.63425,
+          "end": 2.704458
         },
         {
           "text": "no",
-          "start": 2.523958,
-          "end": 2.667208
+          "start": 2.718541,
+          "end": 2.873041
         },
         {
           "text": "hairs",
-          "start": 2.680208,
-          "end": 3.083874
+          "start": 2.887083,
+          "end": 3.322458
         },
         {
           "text": "the",
-          "start": 3.33125,
-          "end": 3.422416
+          "start": 3.589333,
+          "end": 3.687666
         },
         {
           "text": "tire",
-          "start": 3.435416,
-          "end": 3.773957
+          "start": 3.701666,
+          "end": 4.066832
         },
         {
           "text": "grips",
-          "start": 3.787,
-          "end": 4.034416
+          "start": 4.080916,
+          "end": 4.347749
         },
         {
           "text": "the",
-          "start": 4.047416,
-          "end": 4.125541
+          "start": 4.361791,
+          "end": 4.446041
         },
         {
           "text": "same",
-          "start": 4.138541,
-          "end": 4.516166
+          "start": 4.460125,
+          "end": 4.867416
         }
       ],
-      "duration": 4.896,
-      "audio_sha256": "254c762a5e6778d7c21f756e44c57359ba565733b3ca3c79ad7b8cba4351eaac",
+      "duration": 5.28,
+      "audio_sha256": "8ea39637d15504de01974f44d768b55a30a6a7210bf4b523f49115b99d8a2717",
       "available_seconds": 4.700000000000003,
       "fits": false
     }
   ],
-  "total_speech_seconds": 50.976,
+  "total_speech_seconds": 52.944,
   "target_seconds": 30,
   "production_approved": false
 }

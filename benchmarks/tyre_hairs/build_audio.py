@@ -15,7 +15,7 @@ from benchmarks.road_safety import curious_mechanics_audio as cma
 
 OUT = Path(__file__).resolve().parents[2] / "examples/episodes/ep57-audio"
 GAP_S = 0.22
-TAIL_S = 0.9
+TAIL_S = 1.2
 
 
 JOIN = "~"

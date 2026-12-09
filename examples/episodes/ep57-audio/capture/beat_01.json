@@ -1,121 +1,121 @@
 {
   "text": "Those tiny rubber hairs on a new tire? They don't add grip. They're scars from air the tire had to squeeze out.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "Those",
       "start": 0.1,
-      "end": 0.386458
+      "end": 0.409
     },
     {
       "text": "tiny",
-      "start": 0.3995,
-      "end": 0.751083
+      "start": 0.423041,
+      "end": 0.802249
     },
     {
       "text": "rubber",
-      "start": 0.764083,
-      "end": 1.011499
+      "start": 0.816291,
+      "end": 1.083124
     },
     {
       "text": "hairs",
-      "start": 1.0245,
-      "end": 1.271916
+      "start": 1.097208,
+      "end": 1.364041
     },
     {
       "text": "on",
-      "start": 1.284916,
-      "end": 1.376082
+      "start": 1.378083,
+      "end": 1.476416
     },
     {
       "text": "a",
-      "start": 1.389083,
-      "end": 1.415124
+      "start": 1.490458,
+      "end": 1.518541
     },
     {
       "text": "new",
-      "start": 1.428125,
-      "end": 1.571375
+      "start": 1.532583,
+      "end": 1.687083
     },
     {
       "text": "tire",
-      "start": 1.584375,
-      "end": 1.988041
+      "start": 1.701125,
+      "end": 2.1365
     },
     {
       "text": "They",
-      "start": 2.367708,
-      "end": 2.549999
+      "start": 2.55,
+      "end": 2.746625
     },
     {
       "text": "don't",
-      "start": 2.563041,
-      "end": 2.784416
+      "start": 2.760666,
+      "end": 2.999416
     },
     {
       "text": "add",
-      "start": 2.797416,
-      "end": 2.940666
+      "start": 3.0135,
+      "end": 3.168
     },
     {
       "text": "grip",
-      "start": 2.953666,
-      "end": 3.292207
+      "start": 3.182041,
+      "end": 3.547207
     },
     {
       "text": "They're",
-      "start": 3.669791,
-      "end": 3.917207
+      "start": 3.9545,
+      "end": 4.221333
     },
     {
       "text": "scars",
-      "start": 3.930208,
-      "end": 4.320833
+      "start": 4.235375,
+      "end": 4.656708
     },
     {
       "text": "from",
-      "start": 4.333875,
-      "end": 4.490125
+      "start": 4.670791,
+      "end": 4.839332
     },
     {
       "text": "air",
-      "start": 4.503125,
-      "end": 4.685416
+      "start": 4.853375,
+      "end": 5.05
     },
     {
       "text": "the",
-      "start": 4.698458,
-      "end": 4.776583
+      "start": 5.064041,
+      "end": 5.148291
     },
     {
       "text": "tire",
-      "start": 4.789583,
-      "end": 5.115124
+      "start": 5.162375,
+      "end": 5.5135
     },
     {
       "text": "had",
-      "start": 5.128125,
-      "end": 5.284375
+      "start": 5.527541,
+      "end": 5.696082
     },
     {
       "text": "to",
-      "start": 5.297416,
-      "end": 5.349499
+      "start": 5.710125,
+      "end": 5.766291
     },
     {
       "text": "squeeze",
-      "start": 5.3625,
-      "end": 5.740125
+      "start": 5.780333,
+      "end": 6.187624
     },
     {
       "text": "out",
-      "start": 5.753125,
-      "end": 5.9745
+      "start": 6.201666,
+      "end": 6.440416
     }
   ],
-  "duration": 6.36,
-  "audio_sha256": "ebbf041669993e81cdce70dee1a9b9ff16431dd7f92679350d5615ee173d1c9a",
+  "duration": 6.864,
+  "audio_sha256": "a51ad31ba13613a0b7f42cf74aa2e8d5bc75fb5577e45fad978bde427329d0d2",
   "available_seconds": 6.9,
-  "fits": true
+  "fits": false
 }

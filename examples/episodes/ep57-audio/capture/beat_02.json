@@ -1,116 +1,111 @@
 {
-  "text": "A tire is baked inside a hot steel mold, while a rubber bladder inflates and presses it into the tread pattern.",
+  "text": "A tire is baked in a hot steel mold, while a rubber bladder inflates and presses it into the tread.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "A",
       "start": 0.1,
-      "end": 0.269291
+      "end": 0.282583
     },
     {
       "text": "tire",
-      "start": 0.282291,
-      "end": 0.659916
+      "start": 0.296625,
+      "end": 0.689875
     },
     {
       "text": "is",
-      "start": 0.672916,
-      "end": 0.803124
+      "start": 0.703916,
+      "end": 0.830332
     },
     {
       "text": "baked",
-      "start": 0.816166,
-      "end": 1.063582
+      "start": 0.844375,
+      "end": 1.125291
     },
     {
-      "text": "inside",
-      "start": 1.076583,
-      "end": 1.506291
+      "text": "in",
+      "start": 1.139333,
+      "end": 1.209541
     },
     {
       "text": "a",
-      "start": 1.519291,
-      "end": 1.558374
+      "start": 1.223583,
+      "end": 1.265708
     },
     {
       "text": "hot",
-      "start": 1.571375,
-      "end": 1.870875
+      "start": 1.279791,
+      "end": 1.616874
     },
     {
       "text": "steel",
-      "start": 1.883875,
-      "end": 2.222416
+      "start": 1.630916,
+      "end": 1.982041
     },
     {
       "text": "mold",
-      "start": 2.235416,
-      "end": 2.573957
+      "start": 1.996083,
+      "end": 2.361249
     },
     {
       "text": "while",
-      "start": 2.951583,
-      "end": 3.094833
+      "start": 2.740458,
+      "end": 2.880916
     },
     {
       "text": "a",
-      "start": 3.107833,
-      "end": 3.146916
+      "start": 2.894958,
+      "end": 2.937083
     },
     {
       "text": "rubber",
-      "start": 3.159916,
-      "end": 3.446374
+      "start": 2.951125,
+      "end": 3.246083
     },
     {
       "text": "bladder",
-      "start": 3.459375,
-      "end": 3.863041
+      "start": 3.260125,
+      "end": 3.6955
     },
     {
       "text": "inflates",
-      "start": 3.876041,
-      "end": 4.422916
+      "start": 3.709541,
+      "end": 4.313457
     },
     {
       "text": "and",
-      "start": 4.435958,
-      "end": 4.566166
+      "start": 4.327541,
+      "end": 4.453957
     },
     {
       "text": "presses",
-      "start": 4.579166,
-      "end": 5.021874
+      "start": 4.467958,
+      "end": 4.931458
     },
     {
       "text": "it",
-      "start": 5.034916,
-      "end": 5.126082
+      "start": 4.9455,
+      "end": 5.015708
     },
     {
       "text": "into",
-      "start": 5.139083,
-      "end": 5.308374
+      "start": 5.029791,
+      "end": 5.198332
     },
     {
       "text": "the",
-      "start": 5.321375,
-      "end": 5.3995
+      "start": 5.212375,
+      "end": 5.282583
     },
     {
       "text": "tread",
-      "start": 5.4125,
-      "end": 5.738041
-    },
-    {
-      "text": "pattern",
-      "start": 5.751041,
-      "end": 6.206791
+      "start": 5.296625,
+      "end": 5.774166
     }
   ],
-  "duration": 6.6,
-  "audio_sha256": "26075d0e25479e8c6085542c1bdbe609fae41954e4bcbc503a37df3bd4acbbd9",
+  "duration": 6.192,
+  "audio_sha256": "0bad923df3c37575318e21561845aca46ab4ec06bff7592abf86e2aa03baaab7",
   "available_seconds": 6.5,
-  "fits": false
+  "fits": true
 }

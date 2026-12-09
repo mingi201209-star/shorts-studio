@@ -1,136 +1,136 @@
 {
   "text": "They don't help grip or cut noise. They just prove the mold let the air out, and they wear off in your first few miles.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "They",
       "start": 0.1,
-      "end": 0.282291
+      "end": 0.296625
     },
     {
       "text": "don't",
-      "start": 0.295333,
-      "end": 0.490666
+      "start": 0.310666,
+      "end": 0.521332
     },
     {
       "text": "help",
-      "start": 0.503666,
-      "end": 0.725041
+      "start": 0.535375,
+      "end": 0.774125
     },
     {
       "text": "grip",
-      "start": 0.738041,
-      "end": 1.024499
+      "start": 0.788208,
+      "end": 1.097208
     },
     {
       "text": "or",
-      "start": 1.154708,
-      "end": 1.245874
+      "start": 1.237625,
+      "end": 1.335958
     },
     {
       "text": "cut",
-      "start": 1.258875,
-      "end": 1.519291
+      "start": 1.35,
+      "end": 1.630916
     },
     {
       "text": "noise",
-      "start": 1.532291,
-      "end": 1.961999
+      "start": 1.644958,
+      "end": 2.108458
     },
     {
       "text": "They",
-      "start": 2.341666,
-      "end": 2.523957
+      "start": 2.521916,
+      "end": 2.718541
     },
     {
       "text": "just",
-      "start": 2.537,
-      "end": 2.784416
+      "start": 2.732583,
+      "end": 2.999416
     },
     {
       "text": "prove",
-      "start": 2.797416,
-      "end": 3.031791
+      "start": 3.0135,
+      "end": 3.266291
     },
     {
       "text": "the",
-      "start": 3.044791,
-      "end": 3.109916
+      "start": 3.280333,
+      "end": 3.350541
     },
     {
       "text": "mold",
-      "start": 3.122916,
-      "end": 3.435416
+      "start": 3.364625,
+      "end": 3.701708
     },
     {
       "text": "let",
-      "start": 3.448458,
-      "end": 3.604708
+      "start": 3.71575,
+      "end": 3.884291
     },
     {
       "text": "the",
-      "start": 3.617708,
-      "end": 3.708874
+      "start": 3.898333,
+      "end": 3.996666
     },
     {
       "text": "air",
-      "start": 3.721875,
-      "end": 3.930208
+      "start": 4.010666,
+      "end": 4.235374
     },
     {
       "text": "out",
-      "start": 3.94325,
-      "end": 4.138583
+      "start": 4.249458,
+      "end": 4.460124
     },
     {
       "text": "and",
-      "start": 4.464083,
-      "end": 4.516166
+      "start": 4.81125,
+      "end": 4.867416
     },
     {
       "text": "they",
-      "start": 4.529166,
-      "end": 4.620332
+      "start": 4.881458,
+      "end": 4.979791
     },
     {
       "text": "wear",
-      "start": 4.633333,
-      "end": 4.841666
+      "start": 4.993833,
+      "end": 5.218541
     },
     {
       "text": "off",
-      "start": 4.854708,
-      "end": 5.063041
+      "start": 5.232583,
+      "end": 5.457291
     },
     {
       "text": "in",
-      "start": 5.076041,
-      "end": 5.141166
+      "start": 5.471333,
+      "end": 5.541541
     },
     {
       "text": "your",
-      "start": 5.154166,
-      "end": 5.258332
+      "start": 5.555625,
+      "end": 5.668
     },
     {
       "text": "first",
-      "start": 5.271375,
-      "end": 5.635958
+      "start": 5.682041,
+      "end": 6.075291
     },
     {
       "text": "few",
-      "start": 5.648958,
-      "end": 5.792208
+      "start": 6.089333,
+      "end": 6.243833
     },
     {
       "text": "miles",
-      "start": 5.805208,
-      "end": 6.313041
+      "start": 6.257875,
+      "end": 6.805625
     }
   ],
-  "duration": 6.696,
-  "audio_sha256": "33cd205b3b9f3e300f7017bbb7b9e6f0e7e643caf6dffae29300a45eba44328d",
+  "duration": 7.224,
+  "audio_sha256": "2ecf141c512ff8e13e631a6da24a6adcf5bc0610e930222f619651b8e8702903",
   "available_seconds": 7.800000000000004,
   "fits": true
 }

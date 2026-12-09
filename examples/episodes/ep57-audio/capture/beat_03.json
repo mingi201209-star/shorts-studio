@@ -1,116 +1,111 @@
 {
-  "text": "But air gets trapped between the rubber and the steel. Left there, the tread would come out full of air pockets.",
+  "text": "But air gets trapped between the rubber and the steel, and the tread would come out full of air pockets.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "But",
       "start": 0.1,
-      "end": 0.308333
+      "end": 0.324708
     },
     {
       "text": "air",
-      "start": 0.347416,
-      "end": 0.529707
+      "start": 0.33875,
+      "end": 0.507291
     },
     {
       "text": "gets",
-      "start": 0.542708,
-      "end": 0.751041
+      "start": 0.521333,
+      "end": 0.746041
     },
     {
       "text": "trapped",
-      "start": 0.764083,
-      "end": 1.128666
+      "start": 0.760125,
+      "end": 1.125291
     },
     {
       "text": "between",
-      "start": 1.141666,
-      "end": 1.454166
+      "start": 1.139333,
+      "end": 1.476416
     },
     {
       "text": "the",
-      "start": 1.467208,
-      "end": 1.571374
+      "start": 1.490458,
+      "end": 1.602833
     },
     {
       "text": "rubber",
-      "start": 1.584375,
-      "end": 1.975
+      "start": 1.616833,
+      "end": 2.066291
     },
     {
       "text": "and",
-      "start": 2.001041,
-      "end": 2.079166
+      "start": 2.094375,
+      "end": 2.192708
     },
     {
       "text": "the",
-      "start": 2.092208,
-      "end": 2.157333
+      "start": 2.20675,
+      "end": 2.291
     },
     {
       "text": "steel",
-      "start": 2.170333,
-      "end": 2.626083
+      "start": 2.305041,
+      "end": 2.782582
     },
     {
-      "text": "Left",
-      "start": 3.00575,
-      "end": 3.344291
-    },
-    {
-      "text": "there",
-      "start": 3.357291,
-      "end": 3.656791
+      "text": "and",
+      "start": 3.077541,
+      "end": 3.133707
     },
     {
       "text": "the",
-      "start": 3.852083,
-      "end": 3.943249
+      "start": 3.14775,
+      "end": 3.217958
     },
     {
       "text": "tread",
-      "start": 3.95625,
-      "end": 4.294791
+      "start": 3.232041,
+      "end": 3.597207
     },
     {
       "text": "would",
-      "start": 4.307833,
-      "end": 4.411999
+      "start": 3.61125,
+      "end": 3.723625
     },
     {
       "text": "come",
-      "start": 4.425,
-      "end": 4.633333
+      "start": 3.737625,
+      "end": 3.948291
     },
     {
       "text": "out",
-      "start": 4.646375,
-      "end": 4.802625
+      "start": 3.962375,
+      "end": 4.116875
     },
     {
       "text": "full",
-      "start": 4.815625,
-      "end": 5.076041
+      "start": 4.130916,
+      "end": 4.425874
     },
     {
       "text": "of",
-      "start": 5.089083,
-      "end": 5.180249
+      "start": 4.439875,
+      "end": 4.55225
     },
     {
       "text": "air",
-      "start": 5.19325,
-      "end": 5.323458
+      "start": 4.566291,
+      "end": 4.706749
     },
     {
       "text": "pockets",
-      "start": 5.336458,
-      "end": 5.909374
+      "start": 4.720791,
+      "end": 5.352832
     }
   ],
-  "duration": 6.288,
-  "audio_sha256": "05695fcf852241f80db0d80c17a95631005393187ed3dcb25db0e5aa70598a82",
+  "duration": 5.784,
+  "audio_sha256": "612ad994f8e4cf05d6aa230a02f4b2700e5246d4e86e05d0a67a5199ff848e4a",
   "available_seconds": 6.6,
   "fits": true
 }

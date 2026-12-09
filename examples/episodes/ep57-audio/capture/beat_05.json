@@ -1,126 +1,126 @@
 {
   "text": "But the soft rubber chases the air into every hole. When it cures, it sets into a thin hair. They're called vent spews.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "But",
       "start": 0.1,
-      "end": 0.282291
+      "end": 0.296625
     },
     {
       "text": "the",
-      "start": 0.295333,
-      "end": 0.386499
+      "start": 0.310666,
+      "end": 0.408999
     },
     {
       "text": "soft",
-      "start": 0.3995,
-      "end": 0.738041
+      "start": 0.423041,
+      "end": 0.788207
     },
     {
       "text": "rubber",
-      "start": 0.751041,
-      "end": 1.011457
+      "start": 0.80225,
+      "end": 1.083166
     },
     {
       "text": "chases",
-      "start": 1.0245,
-      "end": 1.49325
+      "start": 1.097208,
+      "end": 1.602833
     },
     {
       "text": "the",
-      "start": 1.50625,
-      "end": 1.597416
+      "start": 1.616833,
+      "end": 1.715166
     },
     {
       "text": "air",
-      "start": 1.610416,
-      "end": 1.831791
+      "start": 1.729208,
+      "end": 1.967958
     },
     {
       "text": "into",
-      "start": 1.844791,
-      "end": 2.040124
+      "start": 1.982041,
+      "end": 2.192707
     },
     {
       "text": "every",
-      "start": 2.053125,
-      "end": 2.300541
+      "start": 2.20675,
+      "end": 2.473583
     },
     {
       "text": "hole",
-      "start": 2.313541,
-      "end": 2.756249
+      "start": 2.487625,
+      "end": 2.965166
     },
     {
       "text": "When",
-      "start": 3.135958,
-      "end": 3.344291
+      "start": 3.378666,
+      "end": 3.603374
     },
     {
       "text": "it",
-      "start": 3.357291,
-      "end": 3.435416
+      "start": 3.617416,
+      "end": 3.701666
     },
     {
       "text": "cures",
-      "start": 3.448458,
-      "end": 3.969291
+      "start": 3.71575,
+      "end": 4.277541
     },
     {
       "text": "it",
-      "start": 4.25575,
-      "end": 4.320875
+      "start": 4.5865,
+      "end": 4.656708
     },
     {
       "text": "sets",
-      "start": 4.333875,
-      "end": 4.607333
+      "start": 4.670791,
+      "end": 4.965749
     },
     {
       "text": "into",
-      "start": 4.620333,
-      "end": 4.828666
+      "start": 4.979791,
+      "end": 5.204499
     },
     {
       "text": "a",
-      "start": 4.841666,
-      "end": 4.919791
+      "start": 5.218541,
+      "end": 5.302791
     },
     {
       "text": "thin",
-      "start": 4.932833,
-      "end": 5.180249
+      "start": 5.316875,
+      "end": 5.583708
     },
     {
       "text": "hair",
-      "start": 5.19325,
-      "end": 5.583875
+      "start": 5.59775,
+      "end": 6.019083
     },
     {
       "text": "They're",
-      "start": 5.961458,
-      "end": 6.195833
+      "start": 6.426416,
+      "end": 6.679207
     },
     {
       "text": "called",
-      "start": 6.208875,
-      "end": 6.508375
+      "start": 6.69325,
+      "end": 7.016291
     },
     {
       "text": "vent",
-      "start": 6.521375,
-      "end": 6.729708
+      "start": 7.030333,
+      "end": 7.255041
     },
     {
       "text": "spews",
-      "start": 6.742708,
-      "end": 7.263541
+      "start": 7.269083,
+      "end": 7.830874
     }
   ],
-  "duration": 7.656,
-  "audio_sha256": "671e34cbf57264f525fee8ed41475f869f471e12c33946ecbc803c2217943ea0",
+  "duration": 8.256,
+  "audio_sha256": "9714538d76501c6acc17c4cd532d0961cbe84563ec2d746ab2b21aa8a17b6c36",
   "available_seconds": 7.199999999999999,
   "fits": false
 }

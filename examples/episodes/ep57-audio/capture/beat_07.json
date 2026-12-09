@@ -1,151 +1,146 @@
 {
-  "text": "Then why do some new tires have none? Some molds use spring vents: a tiny valve that lets the air out, then snaps shut when the rubber arrives.",
+  "text": "Then why do some new tires have none? Some molds use spring vents: a tiny valve that lets air out, then snaps shut when the rubber arrives.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-4%",
+  "rate": "-11%",
   "words": [
     {
       "text": "Then",
       "start": 0.1,
-      "end": 0.334375
+      "end": 0.352791
     },
     {
       "text": "why",
-      "start": 0.347416,
-      "end": 0.477624
+      "start": 0.366833,
+      "end": 0.507291
     },
     {
       "text": "do",
-      "start": 0.490625,
-      "end": 0.55575
+      "start": 0.521333,
+      "end": 0.591541
     },
     {
       "text": "some",
-      "start": 0.56875,
-      "end": 0.712
+      "start": 0.605625,
+      "end": 0.760125
     },
     {
       "text": "new",
-      "start": 0.725,
-      "end": 0.894291
+      "start": 0.774166,
+      "end": 0.956749
     },
     {
       "text": "tires",
-      "start": 0.907291,
-      "end": 1.297916
+      "start": 0.970791,
+      "end": 1.392124
     },
     {
       "text": "have",
-      "start": 1.310958,
-      "end": 1.519291
+      "start": 1.406166,
+      "end": 1.630874
     },
     {
       "text": "none",
-      "start": 1.532291,
-      "end": 1.792707
+      "start": 1.644958,
+      "end": 1.925874
     },
     {
       "text": "Some",
-      "start": 2.172416,
-      "end": 2.484916
+      "start": 2.339333,
+      "end": 2.676416
     },
     {
       "text": "molds",
-      "start": 2.497916,
-      "end": 2.797416
+      "start": 2.690458,
+      "end": 3.013499
     },
     {
       "text": "use",
-      "start": 2.810416,
-      "end": 2.953666
+      "start": 3.027541,
+      "end": 3.182041
     },
     {
       "text": "spring",
-      "start": 2.966666,
-      "end": 3.266166
+      "start": 3.196083,
+      "end": 3.533166
     },
     {
       "text": "vents",
-      "start": 3.279166,
-      "end": 3.721874
+      "start": 3.547208,
+      "end": 4.024749
     },
     {
       "text": "a",
-      "start": 4.021375,
-      "end": 4.073458
+      "start": 4.34775,
+      "end": 4.403916
     },
     {
       "text": "tiny",
-      "start": 4.086458,
-      "end": 4.424999
+      "start": 4.417958,
+      "end": 4.783124
     },
     {
       "text": "valve",
-      "start": 4.438041,
-      "end": 4.763582
+      "start": 4.797208,
+      "end": 5.134291
     },
     {
       "text": "that",
-      "start": 4.776583,
-      "end": 4.906791
+      "start": 5.148333,
+      "end": 5.288791
     },
     {
       "text": "lets",
-      "start": 4.919791,
-      "end": 5.128124
-    },
-    {
-      "text": "the",
-      "start": 5.141166,
-      "end": 5.245332
+      "start": 5.302791,
+      "end": 5.555582
     },
     {
       "text": "air",
-      "start": 5.258333,
-      "end": 5.466666
+      "start": 5.569666,
+      "end": 5.752249
     },
     {
       "text": "out",
-      "start": 5.479708,
-      "end": 5.635958
+      "start": 5.766291,
+      "end": 5.962916
     },
     {
       "text": "then",
-      "start": 5.9745,
-      "end": 6.104708
+      "start": 6.314041,
+      "end": 6.454499
     },
     {
       "text": "snaps",
-      "start": 6.117708,
-      "end": 6.521374
+      "start": 6.468541,
+      "end": 6.917999
     },
     {
       "text": "shut",
-      "start": 6.534375,
-      "end": 6.729708
+      "start": 6.932041,
+      "end": 7.156749
     },
     {
       "text": "when",
-      "start": 6.742708,
-      "end": 6.833874
+      "start": 7.170791,
+      "end": 7.269124
     },
     {
       "text": "the",
-      "start": 6.846875,
-      "end": 6.938041
+      "start": 7.283166,
+      "end": 7.381499
     },
     {
       "text": "rubber",
-      "start": 6.951041,
-      "end": 7.237499
+      "start": 7.3955,
+      "end": 7.690458
     },
     {
       "text": "arrives",
-      "start": 7.250541,
-      "end": 7.797416
+      "start": 7.7045,
+      "end": 8.294375
     }
   ],
-  "duration": 8.184,
-  "audio_sha256": "ae658e5d8924ed2c78fd33921e942dcb695a2911c2a7017d23d8083be2f926d9",
+  "duration": 8.712,
+  "audio_sha256": "aff482350592a9ab85ae2b2304f2aa155f96a20f5f59839b2fa4481d7520bd48",
   "available_seconds": 8.699999999999996,
-  "fits": true
+  "fits": false
 }
