@@ -92,3 +92,11 @@ Known weak spots: the mould cutaways (B2, B3) are a thin strip of steel and rubb
 with its vent holes, which reads as a pattern more than a part; the press is simpler than a real curing press (seen close, it reads
 as the mould). Nobody has watched the film through or listened to the mix yet.
 
+## Audience data
+
+- Owner's Studio, 2026-12-10 05:38 KST (about 7 h after posting): 52.7 % viewed rather than swiped away (47.3 % swiped); average
+  view duration 0:31 of 50.3 s (62 %), 0:01 above the channel's usual.
+- Against EP.56 (48.2 % / 0:45 of 51.2 s, 88 %), the first upload without the first-second rule: 4.5 points more viewers stayed, but
+  those who stayed left earlier. One episode, a different topic and 7 hours of data, so not yet proof that the rule did it. The best
+  uploads stay well ahead: EP.21 73 % / 93 %, EP.13 69.2 % / 90 %; EP.21's frame 1 is the event already happening (a boulder deep in
+  a bagging net), EP.56's and EP.57's are a part at rest (dots on glass, hairs on a tread).

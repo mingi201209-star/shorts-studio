@@ -74,3 +74,8 @@ Fixed in v2: the assembler had cut each overlay's point list to its first two po
 
 Known weak spots: the furnace close-ups (F3, G1, H1) read best side by side; on its own one is a glowing strip on brick. The lens
 shots (G2, G3, H2) repeat one board on purpose (wavy, wavier, straight). Nobody has watched the film or listened to the mix yet.
+
+## Audience data
+
+- Owner's Studio, 2026-12-09: 48.2 % viewed rather than swiped away (51.8 % swiped); average view duration 0:45 of 51.2 s (88 %),
+  0:17 above the channel's usual. The swipe rate led to the first-second rule (docs/episode-playbook.md, benchmarks/hook_gate.py).
