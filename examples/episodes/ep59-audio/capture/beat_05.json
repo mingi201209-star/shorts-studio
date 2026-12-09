@@ -1,111 +1,171 @@
 {
-  "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center.",
+  "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center. That pulls the heat out, so the brakes can keep their grip.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
+  "rate": "-11%",
   "words": [
     {
       "text": "As",
       "start": 0.1,
-      "end": 0.331958
+      "end": 0.352791
     },
     {
       "text": "it",
-      "start": 0.344833,
-      "end": 0.409249
+      "start": 0.366833,
+      "end": 0.437041
     },
     {
       "text": "spins",
-      "start": 0.422166,
-      "end": 0.976291
+      "start": 0.451125,
+      "end": 1.055041
     },
     {
       "text": "the",
-      "start": 1.156708,
-      "end": 1.246916
+      "start": 1.251666,
+      "end": 1.349999
     },
     {
       "text": "vanes",
-      "start": 1.259791,
-      "end": 1.556166
+      "start": 1.364041,
+      "end": 1.687082
     },
     {
       "text": "fling",
-      "start": 1.569083,
-      "end": 1.852583
+      "start": 1.701125,
+      "end": 2.010125
     },
     {
       "text": "hot",
-      "start": 1.865458,
-      "end": 2.161833
+      "start": 2.024166,
+      "end": 2.347207
     },
     {
       "text": "air",
-      "start": 2.17475,
-      "end": 2.368041
+      "start": 2.36125,
+      "end": 2.571916
     },
     {
       "text": "out",
-      "start": 2.380916,
-      "end": 2.509791
+      "start": 2.585958,
+      "end": 2.726416
     },
     {
       "text": "of",
-      "start": 2.522666,
-      "end": 2.587082
+      "start": 2.740458,
+      "end": 2.810666
     },
     {
       "text": "the",
-      "start": 2.6,
-      "end": 2.690208
+      "start": 2.824708,
+      "end": 2.923041
     },
     {
       "text": "edge",
-      "start": 2.703083,
-      "end": 3.128333
+      "start": 2.937083,
+      "end": 3.400583
     },
     {
       "text": "and",
-      "start": 3.411875,
-      "end": 3.502083
+      "start": 3.709541,
+      "end": 3.807874
     },
     {
       "text": "cool",
-      "start": 3.514958,
-      "end": 3.849999
+      "start": 3.821916,
+      "end": 4.187082
     },
     {
       "text": "air",
-      "start": 3.862875,
-      "end": 4.081958
+      "start": 4.201125,
+      "end": 4.439875
     },
     {
       "text": "rushes",
-      "start": 4.094833,
-      "end": 4.429874
+      "start": 4.453916,
+      "end": 4.819082
     },
     {
       "text": "in",
-      "start": 4.442791,
-      "end": 4.520124
+      "start": 4.833166,
+      "end": 4.917416
     },
     {
       "text": "near",
-      "start": 4.533,
-      "end": 4.726291
+      "start": 4.931458,
+      "end": 5.142124
     },
     {
       "text": "the",
-      "start": 4.739166,
-      "end": 4.803582
+      "start": 5.156166,
+      "end": 5.226374
     },
     {
       "text": "center",
-      "start": 4.8165,
-      "end": 5.203083
+      "start": 5.240458,
+      "end": 5.661791
+    },
+    {
+      "text": "That",
+      "start": 6.075291,
+      "end": 6.328082
+    },
+    {
+      "text": "pulls",
+      "start": 6.342125,
+      "end": 6.651125
+    },
+    {
+      "text": "the",
+      "start": 6.665166,
+      "end": 6.749416
+    },
+    {
+      "text": "heat",
+      "start": 6.7635,
+      "end": 7.044416
+    },
+    {
+      "text": "out",
+      "start": 7.058416,
+      "end": 7.226957
+    },
+    {
+      "text": "so",
+      "start": 7.592125,
+      "end": 7.7045
+    },
+    {
+      "text": "the",
+      "start": 7.718541,
+      "end": 7.816874
+    },
+    {
+      "text": "brakes",
+      "start": 7.830916,
+      "end": 8.238207
+    },
+    {
+      "text": "can",
+      "start": 8.25225,
+      "end": 8.392708
+    },
+    {
+      "text": "keep",
+      "start": 8.40675,
+      "end": 8.659541
+    },
+    {
+      "text": "their",
+      "start": 8.673583,
+      "end": 8.828083
+    },
+    {
+      "text": "grip",
+      "start": 8.842125,
+      "end": 9.179208
     }
   ],
-  "duration": 5.592,
-  "audio_sha256": "57aa334d98fa3c38a26c21e4ff36558843b763fb6aaff43d84738237cc277670",
-  "available_seconds": 6.199999999999999,
+  "duration": 9.6,
+  "audio_sha256": "1b911c9f162249fd9607666ef38aed233a9f714206f43ee8269e51b27940996c",
+  "available_seconds": 9.700000000000003,
   "fits": true
 }

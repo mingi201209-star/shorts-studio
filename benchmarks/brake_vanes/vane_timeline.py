@@ -12,11 +12,14 @@ Lines and shots:
 3. Brake hard again and again, | and that heat builds up | until the pads start to | lose their grip. That's brake fade.
    C1 three hard stops: the pads clamp three times, the glow steps up.  C2 the friction face, close, glowing orange.  C3 the pads
    pushing on the glowing disc.  C4 the grip arrows shrink ("BRAKE FADE").
-4. So the disc is really two plates, | held apart by rows of vanes, | with air channels in between.
+4. That's why the disc is hollow: two plates, | held apart by rows of vanes, | with air channels in between.
+   (v3, owner 2026-12-10: the film never said why the disc is made this way; line 4 now answers the title's question.)
    D1 the section of a disc with a quarter cut out (its top cut face, seen from the front), the two plates traced ("2 PLATES").  D2 the vanes under the opening ("VANES").
    D3 one channel, close, the air flowing through it.
-5. As it spins, | the vanes fling hot air out of the edge, | and cool air rushes in near the center.
+5. As it spins, | the vanes fling hot air out of the edge, | and cool air rushes in near the center. | That pulls the heat out, | so the brakes can keep their grip.
    E1 the disc starts turning under the opening.  E2 the edge: the air leaves hot.  E3 the inboard side: cool air dives in round the hat.
+   E4 the opening's view again: the glowing disc cools as the hot air pours out of its edge, the lights coming back up ("COOLING").
+   E5 C4's view again: the pads clamped on the cooler disc, the grip arrow growing back.
 6. On some fast cars, | the vanes even curve, | like a fan's blades, to pump more air.
    F1 a fast car's corner: the curved-vane disc, a red caliper.  F2 the curved vanes under the opening ("CURVED").  F3 it turns: more air.
 7. But seen from outside, | your left and right wheels spin opposite ways. | So those discs come in a left and a right: mirror images.
@@ -36,10 +39,10 @@ from pathlib import Path
 
 FPS = 24
 AUDIO_DIR = Path(__file__).resolve().parents[2] / "examples/episodes/ep59-audio"
-END = 48.95
+END = 53.16
 CARDS = [("WHY HOLLOW?", 0.0, (1, "hollow")), ("HEAT", (2, "heat"), (2, "over")), ("80%", (2, "80"), (3,)),
          ("BRAKE FADE", (3, "that's"), (4,)), ("2 PLATES", (4, "two"), (4, "held")), ("VANES", (4, "vanes"), (4, "with")),
-         ("CURVED", (6, "curve"), (6, "like")), ("MIRROR IMAGES", (7, "mirror"), (8, "brakes")), ("SOLID", (8, "solid"), END)]
+         ("COOLING", (5, "that"), (6,)), ("CURVED", (6, "curve"), (6, "like")), ("MIRROR IMAGES", (7, "mirror"), (8, "brakes")), ("SOLID", (8, "solid"), END)]
 REVEAL = "G3-mirror"
 
 R_OUT, THICK = 0.148, 0.028     # vane_geom.FRONT (repeated so the timeline stays pure data)
@@ -143,6 +146,10 @@ SHOTS = [
      dict(CUT, disc="window", spin=(0.0, 2.26 * W), air=1.0, warm=True), (5,), EDGE),
     ("E3-in", (5, "and"), k((0.12, -0.30, 0.16), (0.035, -0.02, 0.04), 42.0), k((0.118, -0.29, 0.155), (0.035, -0.02, 0.04), 43.0),
      dict(CUT, disc="window", spin=(0.0, 1.98 * W), air=1.0, warm=True, light={"cut_back": 40.0}), (5,), INLET),
+    ("E4-cools", (5, "that"), c((0.29, 0.32, 0.083), (0.015, 0.015, 0.0), 41.0, 16.0), c((0.275, 0.305, 0.078), (0.015, 0.015, 0.0), 43.0, 16.0),
+     dict(CORNER, spin=(0.0, 1.5 * W), air=1.0, warm=True, heat=(1.0, 0.5)), (5,), DISC),
+    ("E5-grip", (5, "so"), c((-0.18, 0.34, 0.07), (-0.10, 0.02, 0.0), 42.0, 16.0), c((-0.175, 0.33, 0.068), (-0.10, 0.02, 0.0), 43.0, 16.0),
+     dict(CORNER, spin=(0.0, 1.3 * W), squeeze=1.0, heat=(0.5, 0.3), grip=(0.25, 1.0), overlay="grip", air=1.0, warm=True), (5,), GRIP),
     # 6
     ("F1-fast", 6, c((-0.24, 0.30, 0.12), (-0.11, 0.015, 0.0), 40.0, 16.0), c((-0.235, 0.29, 0.117), (-0.11, 0.015, 0.0), 41.0, 16.0),
      dict(CORNER, disc="curved", paint="red", spin=(0.0, 1.49 * W)), (6,), CALIPER),

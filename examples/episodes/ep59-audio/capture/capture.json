@@ -1,881 +1,946 @@
 {
-  "variant": "a",
-  "beats": [
+ "variant": "a",
+ "beats": [
+  {
+   "text": "This brake disc isn't solid. It's hollow, and the vanes inside turn it into a fan.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-3%",
+   "words": [
     {
-      "text": "This brake disc isn't solid. It's hollow, and the vanes inside turn it into a fan.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "This",
-          "start": 0.1,
-          "end": 0.35775
-        },
-        {
-          "text": "brake",
-          "start": 0.370625,
-          "end": 0.654125
-        },
-        {
-          "text": "disc",
-          "start": 0.667,
-          "end": 1.002041
-        },
-        {
-          "text": "isn't",
-          "start": 1.027833,
-          "end": 1.259791
-        },
-        {
-          "text": "solid",
-          "start": 1.272666,
-          "end": 1.736582
-        },
-        {
-          "text": "It's",
-          "start": 2.111875,
-          "end": 2.330958
-        },
-        {
-          "text": "hollow",
-          "start": 2.343833,
-          "end": 2.769083
-        },
-        {
-          "text": "and",
-          "start": 2.988125,
-          "end": 3.091208
-        },
-        {
-          "text": "the",
-          "start": 3.104125,
-          "end": 3.168541
-        },
-        {
-          "text": "vanes",
-          "start": 3.181458,
-          "end": 3.464958
-        },
-        {
-          "text": "inside",
-          "start": 3.477833,
-          "end": 3.993291
-        },
-        {
-          "text": "turn",
-          "start": 4.006166,
-          "end": 4.263916
-        },
-        {
-          "text": "it",
-          "start": 4.276791,
-          "end": 4.341207
-        },
-        {
-          "text": "into",
-          "start": 4.354125,
-          "end": 4.573208
-        },
-        {
-          "text": "a",
-          "start": 4.586083,
-          "end": 4.650499
-        },
-        {
-          "text": "fan",
-          "start": 4.663416,
-          "end": 5.101541
-        }
-      ],
-      "duration": 5.496,
-      "audio_sha256": "4b86221bf6b3d46a6fb775e59abd604d31a757ab8047fd2dcd4719c8811a1f87",
-      "available_seconds": 5.0,
-      "fits": false
+     "text": "This",
+     "start": 0.1,
+     "end": 0.35775
     },
     {
-      "text": "When you brake, the pads squeeze the spinning disc, and your car's speed turns into heat. Over 80 percent of it soaks into the disc.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "When",
-          "start": 0.1,
-          "end": 0.293291
-        },
-        {
-          "text": "you",
-          "start": 0.306166,
-          "end": 0.370582
-        },
-        {
-          "text": "brake",
-          "start": 0.3835,
-          "end": 0.770083
-        },
-        {
-          "text": "the",
-          "start": 1.040708,
-          "end": 1.130916
-        },
-        {
-          "text": "pads",
-          "start": 1.143833,
-          "end": 1.478874
-        },
-        {
-          "text": "squeeze",
-          "start": 1.49175,
-          "end": 1.77525
-        },
-        {
-          "text": "the",
-          "start": 1.788125,
-          "end": 1.878333
-        },
-        {
-          "text": "spinning",
-          "start": 1.89125,
-          "end": 2.264958
-        },
-        {
-          "text": "disc",
-          "start": 2.277833,
-          "end": 2.638666
-        },
-        {
-          "text": "and",
-          "start": 2.973708,
-          "end": 3.038124
-        },
-        {
-          "text": "your",
-          "start": 3.051041,
-          "end": 3.167041
-        },
-        {
-          "text": "car's",
-          "start": 3.179916,
-          "end": 3.502082
-        },
-        {
-          "text": "speed",
-          "start": 3.514958,
-          "end": 3.837124
-        },
-        {
-          "text": "turns",
-          "start": 3.85,
-          "end": 4.159291
-        },
-        {
-          "text": "into",
-          "start": 4.172166,
-          "end": 4.288166
-        },
-        {
-          "text": "heat",
-          "start": 4.301041,
-          "end": 4.648999
-        },
-        {
-          "text": "Over",
-          "start": 5.024208,
-          "end": 5.359249
-        },
-        {
-          "text": "80 percent",
-          "start": 5.385041,
-          "end": 5.9262909
-        },
-        {
-          "text": "of",
-          "start": 5.939166,
-          "end": 6.003582
-        },
-        {
-          "text": "it",
-          "start": 6.0165,
-          "end": 6.106708
-        },
-        {
-          "text": "soaks",
-          "start": 6.119583,
-          "end": 6.531958
-        },
-        {
-          "text": "into",
-          "start": 6.544833,
-          "end": 6.699458
-        },
-        {
-          "text": "the",
-          "start": 6.712375,
-          "end": 6.802583
-        },
-        {
-          "text": "disc",
-          "start": 6.815458,
-          "end": 7.240708
-        }
-      ],
-      "duration": 7.632,
-      "audio_sha256": "bb78f664b28fd8997e5e5ffe32620156b3d2efe564036fe1335905dcc8247d27",
-      "available_seconds": 7.800000000000001,
-      "fits": true
+     "text": "brake",
+     "start": 0.370625,
+     "end": 0.654125
     },
     {
-      "text": "Brake hard again and again, and that heat builds up until the pads start to lose their grip. That's brake fade.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "Brake",
-          "start": 0.1,
-          "end": 0.396375
-        },
-        {
-          "text": "hard",
-          "start": 0.409291,
-          "end": 0.602582
-        },
-        {
-          "text": "again",
-          "start": 0.615458,
-          "end": 0.950499
-        },
-        {
-          "text": "and",
-          "start": 0.989166,
-          "end": 1.105166
-        },
-        {
-          "text": "again",
-          "start": 1.118041,
-          "end": 1.530416
-        },
-        {
-          "text": "and",
-          "start": 1.89125,
-          "end": 1.955666
-        },
-        {
-          "text": "that",
-          "start": 1.968541,
-          "end": 2.097416
-        },
-        {
-          "text": "heat",
-          "start": 2.110291,
-          "end": 2.406666
-        },
-        {
-          "text": "builds",
-          "start": 2.419583,
-          "end": 2.715958
-        },
-        {
-          "text": "up",
-          "start": 2.728875,
-          "end": 2.909291
-        },
-        {
-          "text": "until",
-          "start": 2.947958,
-          "end": 3.218583
-        },
-        {
-          "text": "the",
-          "start": 3.231458,
-          "end": 3.308791
-        },
-        {
-          "text": "pads",
-          "start": 3.321666,
-          "end": 3.734041
-        },
-        {
-          "text": "start",
-          "start": 3.746916,
-          "end": 4.081957
-        },
-        {
-          "text": "to",
-          "start": 4.094833,
-          "end": 4.172166
-        },
-        {
-          "text": "lose",
-          "start": 4.185041,
-          "end": 4.455666
-        },
-        {
-          "text": "their",
-          "start": 4.468541,
-          "end": 4.610291
-        },
-        {
-          "text": "grip",
-          "start": 4.623208,
-          "end": 4.971166
-        },
-        {
-          "text": "That's",
-          "start": 5.346375,
-          "end": 5.604125
-        },
-        {
-          "text": "brake",
-          "start": 5.617,
-          "end": 5.861833
-        },
-        {
-          "text": "fade",
-          "start": 5.87475,
-          "end": 6.3
-        }
-      ],
-      "duration": 6.696,
-      "audio_sha256": "80841c4e7c1e7c3c35d49a6f718dbc7ae1fef92edaaf9f20835b2b188c642244",
-      "available_seconds": 6.599999999999998,
-      "fits": false
+     "text": "disc",
+     "start": 0.667,
+     "end": 1.002041
     },
     {
-      "text": "So the disc is really two plates, held apart by rows of vanes, with air channels in between.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "So",
-          "start": 0.1,
-          "end": 0.331958
-        },
-        {
-          "text": "the",
-          "start": 0.344833,
-          "end": 0.447916
-        },
-        {
-          "text": "disc",
-          "start": 0.460833,
-          "end": 0.795874
-        },
-        {
-          "text": "is",
-          "start": 0.80875,
-          "end": 0.963375
-        },
-        {
-          "text": "really",
-          "start": 0.976291,
-          "end": 1.285582
-        },
-        {
-          "text": "two",
-          "start": 1.298458,
-          "end": 1.530416
-        },
-        {
-          "text": "plates",
-          "start": 1.543291,
-          "end": 2.020082
-        },
-        {
-          "text": "held",
-          "start": 2.303625,
-          "end": 2.471166
-        },
-        {
-          "text": "apart",
-          "start": 2.484,
-          "end": 2.819041
-        },
-        {
-          "text": "by",
-          "start": 2.831958,
-          "end": 2.986583
-        },
-        {
-          "text": "rows",
-          "start": 2.9995,
-          "end": 3.347458
-        },
-        {
-          "text": "of",
-          "start": 3.360291,
-          "end": 3.450499
-        },
-        {
-          "text": "vanes",
-          "start": 3.463416,
-          "end": 3.901541
-        },
-        {
-          "text": "with",
-          "start": 4.1335,
-          "end": 4.288125
-        },
-        {
-          "text": "air",
-          "start": 4.301041,
-          "end": 4.404124
-        },
-        {
-          "text": "channels",
-          "start": 4.417,
-          "end": 4.84225
-        },
-        {
-          "text": "in",
-          "start": 4.855166,
-          "end": 4.932499
-        },
-        {
-          "text": "between",
-          "start": 4.945375,
-          "end": 5.447958
-        }
-      ],
-      "duration": 5.832,
-      "audio_sha256": "e8352752dbad41bec6a5499fe2279baecac698cfe9716c6ab0ebc2aa9ce1a958",
-      "available_seconds": 5.600000000000001,
-      "fits": false
+     "text": "isn't",
+     "start": 1.027833,
+     "end": 1.259791
     },
     {
-      "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "As",
-          "start": 0.1,
-          "end": 0.331958
-        },
-        {
-          "text": "it",
-          "start": 0.344833,
-          "end": 0.409249
-        },
-        {
-          "text": "spins",
-          "start": 0.422166,
-          "end": 0.976291
-        },
-        {
-          "text": "the",
-          "start": 1.156708,
-          "end": 1.246916
-        },
-        {
-          "text": "vanes",
-          "start": 1.259791,
-          "end": 1.556166
-        },
-        {
-          "text": "fling",
-          "start": 1.569083,
-          "end": 1.852583
-        },
-        {
-          "text": "hot",
-          "start": 1.865458,
-          "end": 2.161833
-        },
-        {
-          "text": "air",
-          "start": 2.17475,
-          "end": 2.368041
-        },
-        {
-          "text": "out",
-          "start": 2.380916,
-          "end": 2.509791
-        },
-        {
-          "text": "of",
-          "start": 2.522666,
-          "end": 2.587082
-        },
-        {
-          "text": "the",
-          "start": 2.6,
-          "end": 2.690208
-        },
-        {
-          "text": "edge",
-          "start": 2.703083,
-          "end": 3.128333
-        },
-        {
-          "text": "and",
-          "start": 3.411875,
-          "end": 3.502083
-        },
-        {
-          "text": "cool",
-          "start": 3.514958,
-          "end": 3.849999
-        },
-        {
-          "text": "air",
-          "start": 3.862875,
-          "end": 4.081958
-        },
-        {
-          "text": "rushes",
-          "start": 4.094833,
-          "end": 4.429874
-        },
-        {
-          "text": "in",
-          "start": 4.442791,
-          "end": 4.520124
-        },
-        {
-          "text": "near",
-          "start": 4.533,
-          "end": 4.726291
-        },
-        {
-          "text": "the",
-          "start": 4.739166,
-          "end": 4.803582
-        },
-        {
-          "text": "center",
-          "start": 4.8165,
-          "end": 5.203083
-        }
-      ],
-      "duration": 5.592,
-      "audio_sha256": "57aa334d98fa3c38a26c21e4ff36558843b763fb6aaff43d84738237cc277670",
-      "available_seconds": 6.199999999999999,
-      "fits": true
+     "text": "solid",
+     "start": 1.272666,
+     "end": 1.736582
     },
     {
-      "text": "On some fast cars, the vanes even curve, like a fan's blades, to pump more air.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "On",
-          "start": 0.1,
-          "end": 0.306166
-        },
-        {
-          "text": "some",
-          "start": 0.319083,
-          "end": 0.512374
-        },
-        {
-          "text": "fast",
-          "start": 0.52525,
-          "end": 0.860291
-        },
-        {
-          "text": "cars",
-          "start": 0.873208,
-          "end": 1.337124
-        },
-        {
-          "text": "the",
-          "start": 1.504625,
-          "end": 1.594833
-        },
-        {
-          "text": "vanes",
-          "start": 1.60775,
-          "end": 1.89125
-        },
-        {
-          "text": "even",
-          "start": 1.904125,
-          "end": 2.2005
-        },
-        {
-          "text": "curve",
-          "start": 2.213416,
-          "end": 2.715999
-        },
-        {
-          "text": "like",
-          "start": 2.947958,
-          "end": 3.089708
-        },
-        {
-          "text": "a",
-          "start": 3.102583,
-          "end": 3.1541239
-        },
-        {
-          "text": "fan's",
-          "start": 3.167,
-          "end": 3.553583
-        },
-        {
-          "text": "blades",
-          "start": 3.5665,
-          "end": 4.017541
-        },
-        {
-          "text": "to",
-          "start": 4.185041,
-          "end": 4.275249
-        },
-        {
-          "text": "pump",
-          "start": 4.288125,
-          "end": 4.520083
-        },
-        {
-          "text": "more",
-          "start": 4.533,
-          "end": 4.777833
-        },
-        {
-          "text": "air",
-          "start": 4.790708,
-          "end": 5.048458
-        }
-      ],
-      "duration": 5.424,
-      "audio_sha256": "5b54268b5d48ab8dfa2c168e4a2968412ee7d248e0d8d973732a63203cbcdeed",
-      "available_seconds": 5.0000000000000036,
-      "fits": false
+     "text": "It's",
+     "start": 2.111875,
+     "end": 2.330958
     },
     {
-      "text": "But seen from outside, your left and right wheels spin opposite ways. So those discs come in a left and a right: mirror images.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "But",
-          "start": 0.1,
-          "end": 0.293291
-        },
-        {
-          "text": "seen",
-          "start": 0.306166,
-          "end": 0.563916
-        },
-        {
-          "text": "from",
-          "start": 0.576791,
-          "end": 0.744332
-        },
-        {
-          "text": "outside",
-          "start": 0.757208,
-          "end": 1.337124
-        },
-        {
-          "text": "your",
-          "start": 1.594833,
-          "end": 1.697916
-        },
-        {
-          "text": "left",
-          "start": 1.710833,
-          "end": 2.084541
-        },
-        {
-          "text": "and",
-          "start": 2.239166,
-          "end": 2.406707
-        },
-        {
-          "text": "right",
-          "start": 2.419583,
-          "end": 2.677333
-        },
-        {
-          "text": "wheels",
-          "start": 2.690208,
-          "end": 2.922166
-        },
-        {
-          "text": "spin",
-          "start": 2.935041,
-          "end": 3.166999
-        },
-        {
-          "text": "opposite",
-          "start": 3.179916,
-          "end": 3.592291
-        },
-        {
-          "text": "ways",
-          "start": 3.605166,
-          "end": 4.043291
-        },
-        {
-          "text": "So",
-          "start": 4.418541,
-          "end": 4.663374
-        },
-        {
-          "text": "those",
-          "start": 4.676291,
-          "end": 4.882457
-        },
-        {
-          "text": "discs",
-          "start": 4.895375,
-          "end": 5.269083
-        },
-        {
-          "text": "come",
-          "start": 5.281958,
-          "end": 5.436583
-        },
-        {
-          "text": "in",
-          "start": 5.4495,
-          "end": 5.513916
-        },
-        {
-          "text": "a",
-          "start": 5.526791,
-          "end": 5.591207
-        },
-        {
-          "text": "left",
-          "start": 5.604125,
-          "end": 6.068041
-        },
-        {
-          "text": "and",
-          "start": 6.235583,
-          "end": 6.364458
-        },
-        {
-          "text": "a",
-          "start": 6.377333,
-          "end": 6.4159989
-        },
-        {
-          "text": "right",
-          "start": 6.428875,
-          "end": 6.802583
-        },
-        {
-          "text": "mirror",
-          "start": 7.202041,
-          "end": 7.472666
-        },
-        {
-          "text": "images",
-          "start": 7.485583,
-          "end": 8.001041
-        }
-      ],
-      "duration": 8.4,
-      "audio_sha256": "a8b83446d19c15de49c78fdb3d1cb45db290a6d0c2821c4842cd4b0e629100c8",
-      "available_seconds": 7.5,
-      "fits": false
+     "text": "hollow",
+     "start": 2.343833,
+     "end": 2.769083
     },
     {
-      "text": "The rear brakes do less of the stopping, so many cars just use plain, solid discs back there.",
-      "voice": "en-US-AndrewNeural",
-      "rate": "-3%",
-      "words": [
-        {
-          "text": "The",
-          "start": 0.1,
-          "end": 0.293291
-        },
-        {
-          "text": "rear",
-          "start": 0.306166,
-          "end": 0.499457
-        },
-        {
-          "text": "brakes",
-          "start": 0.512375,
-          "end": 0.821666
-        },
-        {
-          "text": "do",
-          "start": 0.834541,
-          "end": 1.002082
-        },
-        {
-          "text": "less",
-          "start": 1.014958,
-          "end": 1.259791
-        },
-        {
-          "text": "of",
-          "start": 1.272666,
-          "end": 1.337082
-        },
-        {
-          "text": "the",
-          "start": 1.35,
-          "end": 1.414416
-        },
-        {
-          "text": "stopping",
-          "start": 1.427333,
-          "end": 1.917041
-        },
-        {
-          "text": "so",
-          "start": 2.277833,
-          "end": 2.380916
-        },
-        {
-          "text": "many",
-          "start": 2.393833,
-          "end": 2.664458
-        },
-        {
-          "text": "cars",
-          "start": 2.677333,
-          "end": 3.038166
-        },
-        {
-          "text": "just",
-          "start": 3.051041,
-          "end": 3.282999
-        },
-        {
-          "text": "use",
-          "start": 3.295875,
-          "end": 3.4505
-        },
-        {
-          "text": "plain",
-          "start": 3.463416,
-          "end": 3.901541
-        },
-        {
-          "text": "solid",
-          "start": 4.27525,
-          "end": 4.636083
-        },
-        {
-          "text": "discs",
-          "start": 4.648958,
-          "end": 4.932458
-        },
-        {
-          "text": "back",
-          "start": 4.945375,
-          "end": 5.177333
-        },
-        {
-          "text": "there",
-          "start": 5.190208,
-          "end": 5.486583
-        }
-      ],
-      "duration": 5.88,
-      "audio_sha256": "138cba0754383369b1862db7acf1e984118b39e9ac4c3eef0987fc28b7b99e6e",
-      "available_seconds": 5.599999999999994,
-      "fits": false
+     "text": "and",
+     "start": 2.988125,
+     "end": 3.091208
+    },
+    {
+     "text": "the",
+     "start": 3.104125,
+     "end": 3.168541
+    },
+    {
+     "text": "vanes",
+     "start": 3.181458,
+     "end": 3.464958
+    },
+    {
+     "text": "inside",
+     "start": 3.477833,
+     "end": 3.993291
+    },
+    {
+     "text": "turn",
+     "start": 4.006166,
+     "end": 4.263916
+    },
+    {
+     "text": "it",
+     "start": 4.276791,
+     "end": 4.341207
+    },
+    {
+     "text": "into",
+     "start": 4.354125,
+     "end": 4.573208
+    },
+    {
+     "text": "a",
+     "start": 4.586083,
+     "end": 4.650499
+    },
+    {
+     "text": "fan",
+     "start": 4.663416,
+     "end": 5.101541
     }
-  ],
-  "total_speech_seconds": 50.952,
-  "target_seconds": 30,
-  "production_approved": false
+   ],
+   "duration": 5.496,
+   "audio_sha256": "4b86221bf6b3d46a6fb775e59abd604d31a757ab8047fd2dcd4719c8811a1f87",
+   "available_seconds": 5.0,
+   "fits": false
+  },
+  {
+   "text": "When you brake, the pads squeeze the spinning disc, and your car's speed turns into heat. Over 80 percent of it soaks into the disc.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-3%",
+   "words": [
+    {
+     "text": "When",
+     "start": 0.1,
+     "end": 0.293291
+    },
+    {
+     "text": "you",
+     "start": 0.306166,
+     "end": 0.370582
+    },
+    {
+     "text": "brake",
+     "start": 0.3835,
+     "end": 0.770083
+    },
+    {
+     "text": "the",
+     "start": 1.040708,
+     "end": 1.130916
+    },
+    {
+     "text": "pads",
+     "start": 1.143833,
+     "end": 1.478874
+    },
+    {
+     "text": "squeeze",
+     "start": 1.49175,
+     "end": 1.77525
+    },
+    {
+     "text": "the",
+     "start": 1.788125,
+     "end": 1.878333
+    },
+    {
+     "text": "spinning",
+     "start": 1.89125,
+     "end": 2.264958
+    },
+    {
+     "text": "disc",
+     "start": 2.277833,
+     "end": 2.638666
+    },
+    {
+     "text": "and",
+     "start": 2.973708,
+     "end": 3.038124
+    },
+    {
+     "text": "your",
+     "start": 3.051041,
+     "end": 3.167041
+    },
+    {
+     "text": "car's",
+     "start": 3.179916,
+     "end": 3.502082
+    },
+    {
+     "text": "speed",
+     "start": 3.514958,
+     "end": 3.837124
+    },
+    {
+     "text": "turns",
+     "start": 3.85,
+     "end": 4.159291
+    },
+    {
+     "text": "into",
+     "start": 4.172166,
+     "end": 4.288166
+    },
+    {
+     "text": "heat",
+     "start": 4.301041,
+     "end": 4.648999
+    },
+    {
+     "text": "Over",
+     "start": 5.024208,
+     "end": 5.359249
+    },
+    {
+     "text": "80 percent",
+     "start": 5.385041,
+     "end": 5.9262909
+    },
+    {
+     "text": "of",
+     "start": 5.939166,
+     "end": 6.003582
+    },
+    {
+     "text": "it",
+     "start": 6.0165,
+     "end": 6.106708
+    },
+    {
+     "text": "soaks",
+     "start": 6.119583,
+     "end": 6.531958
+    },
+    {
+     "text": "into",
+     "start": 6.544833,
+     "end": 6.699458
+    },
+    {
+     "text": "the",
+     "start": 6.712375,
+     "end": 6.802583
+    },
+    {
+     "text": "disc",
+     "start": 6.815458,
+     "end": 7.240708
+    }
+   ],
+   "duration": 7.632,
+   "audio_sha256": "bb78f664b28fd8997e5e5ffe32620156b3d2efe564036fe1335905dcc8247d27",
+   "available_seconds": 7.800000000000001,
+   "fits": true
+  },
+  {
+   "text": "Brake hard again and again, and that heat builds up until the pads start to lose their grip. That's brake fade.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-3%",
+   "words": [
+    {
+     "text": "Brake",
+     "start": 0.1,
+     "end": 0.396375
+    },
+    {
+     "text": "hard",
+     "start": 0.409291,
+     "end": 0.602582
+    },
+    {
+     "text": "again",
+     "start": 0.615458,
+     "end": 0.950499
+    },
+    {
+     "text": "and",
+     "start": 0.989166,
+     "end": 1.105166
+    },
+    {
+     "text": "again",
+     "start": 1.118041,
+     "end": 1.530416
+    },
+    {
+     "text": "and",
+     "start": 1.89125,
+     "end": 1.955666
+    },
+    {
+     "text": "that",
+     "start": 1.968541,
+     "end": 2.097416
+    },
+    {
+     "text": "heat",
+     "start": 2.110291,
+     "end": 2.406666
+    },
+    {
+     "text": "builds",
+     "start": 2.419583,
+     "end": 2.715958
+    },
+    {
+     "text": "up",
+     "start": 2.728875,
+     "end": 2.909291
+    },
+    {
+     "text": "until",
+     "start": 2.947958,
+     "end": 3.218583
+    },
+    {
+     "text": "the",
+     "start": 3.231458,
+     "end": 3.308791
+    },
+    {
+     "text": "pads",
+     "start": 3.321666,
+     "end": 3.734041
+    },
+    {
+     "text": "start",
+     "start": 3.746916,
+     "end": 4.081957
+    },
+    {
+     "text": "to",
+     "start": 4.094833,
+     "end": 4.172166
+    },
+    {
+     "text": "lose",
+     "start": 4.185041,
+     "end": 4.455666
+    },
+    {
+     "text": "their",
+     "start": 4.468541,
+     "end": 4.610291
+    },
+    {
+     "text": "grip",
+     "start": 4.623208,
+     "end": 4.971166
+    },
+    {
+     "text": "That's",
+     "start": 5.346375,
+     "end": 5.604125
+    },
+    {
+     "text": "brake",
+     "start": 5.617,
+     "end": 5.861833
+    },
+    {
+     "text": "fade",
+     "start": 5.87475,
+     "end": 6.3
+    }
+   ],
+   "duration": 6.696,
+   "audio_sha256": "80841c4e7c1e7c3c35d49a6f718dbc7ae1fef92edaaf9f20835b2b188c642244",
+   "available_seconds": 6.599999999999998,
+   "fits": false
+  },
+  {
+   "text": "That's why the disc is hollow: two plates, held apart by rows of vanes, with air channels in between.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-11%",
+   "words": [
+    {
+     "text": "That's",
+     "start": 0.1,
+     "end": 0.394958
+    },
+    {
+     "text": "why",
+     "start": 0.409,
+     "end": 0.535416
+    },
+    {
+     "text": "the",
+     "start": 0.549458,
+     "end": 0.675874
+    },
+    {
+     "text": "disc",
+     "start": 0.689875,
+     "end": 1.012916
+    },
+    {
+     "text": "is",
+     "start": 1.026958,
+     "end": 1.139333
+    },
+    {
+     "text": "hollow",
+     "start": 1.153375,
+     "end": 1.58875
+    },
+    {
+     "text": "two",
+     "start": 1.996083,
+     "end": 2.248874
+    },
+    {
+     "text": "plates",
+     "start": 2.262916,
+     "end": 2.796624
+    },
+    {
+     "text": "held",
+     "start": 3.105625,
+     "end": 3.288208
+    },
+    {
+     "text": "apart",
+     "start": 3.30225,
+     "end": 3.667416
+    },
+    {
+     "text": "by",
+     "start": 3.681458,
+     "end": 3.835958
+    },
+    {
+     "text": "rows",
+     "start": 3.85,
+     "end": 4.215166
+    },
+    {
+     "text": "of",
+     "start": 4.229208,
+     "end": 4.313458
+    },
+    {
+     "text": "vanes",
+     "start": 4.327541,
+     "end": 4.762916
+    },
+    {
+     "text": "with",
+     "start": 5.01575,
+     "end": 5.184291
+    },
+    {
+     "text": "air",
+     "start": 5.198333,
+     "end": 5.324749
+    },
+    {
+     "text": "channels",
+     "start": 5.33875,
+     "end": 5.816291
+    },
+    {
+     "text": "in",
+     "start": 5.830333,
+     "end": 5.914583
+    },
+    {
+     "text": "between",
+     "start": 5.928666,
+     "end": 6.476416
+    }
+   ],
+   "duration": 6.912,
+   "audio_sha256": "f65230a155d6d92bd0bfd5fd4d49c5100947938f0e15a073631cbacb8c5d6683",
+   "available_seconds": 5.600000000000001,
+   "fits": false
+  },
+  {
+   "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center. That pulls the heat out, so the brakes can keep their grip.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-11%",
+   "words": [
+    {
+     "text": "As",
+     "start": 0.1,
+     "end": 0.352791
+    },
+    {
+     "text": "it",
+     "start": 0.366833,
+     "end": 0.437041
+    },
+    {
+     "text": "spins",
+     "start": 0.451125,
+     "end": 1.055041
+    },
+    {
+     "text": "the",
+     "start": 1.251666,
+     "end": 1.349999
+    },
+    {
+     "text": "vanes",
+     "start": 1.364041,
+     "end": 1.687082
+    },
+    {
+     "text": "fling",
+     "start": 1.701125,
+     "end": 2.010125
+    },
+    {
+     "text": "hot",
+     "start": 2.024166,
+     "end": 2.347207
+    },
+    {
+     "text": "air",
+     "start": 2.36125,
+     "end": 2.571916
+    },
+    {
+     "text": "out",
+     "start": 2.585958,
+     "end": 2.726416
+    },
+    {
+     "text": "of",
+     "start": 2.740458,
+     "end": 2.810666
+    },
+    {
+     "text": "the",
+     "start": 2.824708,
+     "end": 2.923041
+    },
+    {
+     "text": "edge",
+     "start": 2.937083,
+     "end": 3.400583
+    },
+    {
+     "text": "and",
+     "start": 3.709541,
+     "end": 3.807874
+    },
+    {
+     "text": "cool",
+     "start": 3.821916,
+     "end": 4.187082
+    },
+    {
+     "text": "air",
+     "start": 4.201125,
+     "end": 4.439875
+    },
+    {
+     "text": "rushes",
+     "start": 4.453916,
+     "end": 4.819082
+    },
+    {
+     "text": "in",
+     "start": 4.833166,
+     "end": 4.917416
+    },
+    {
+     "text": "near",
+     "start": 4.931458,
+     "end": 5.142124
+    },
+    {
+     "text": "the",
+     "start": 5.156166,
+     "end": 5.226374
+    },
+    {
+     "text": "center",
+     "start": 5.240458,
+     "end": 5.661791
+    },
+    {
+     "text": "That",
+     "start": 6.075291,
+     "end": 6.328082
+    },
+    {
+     "text": "pulls",
+     "start": 6.342125,
+     "end": 6.651125
+    },
+    {
+     "text": "the",
+     "start": 6.665166,
+     "end": 6.749416
+    },
+    {
+     "text": "heat",
+     "start": 6.7635,
+     "end": 7.044416
+    },
+    {
+     "text": "out",
+     "start": 7.058416,
+     "end": 7.226957
+    },
+    {
+     "text": "so",
+     "start": 7.592125,
+     "end": 7.7045
+    },
+    {
+     "text": "the",
+     "start": 7.718541,
+     "end": 7.816874
+    },
+    {
+     "text": "brakes",
+     "start": 7.830916,
+     "end": 8.238207
+    },
+    {
+     "text": "can",
+     "start": 8.25225,
+     "end": 8.392708
+    },
+    {
+     "text": "keep",
+     "start": 8.40675,
+     "end": 8.659541
+    },
+    {
+     "text": "their",
+     "start": 8.673583,
+     "end": 8.828083
+    },
+    {
+     "text": "grip",
+     "start": 8.842125,
+     "end": 9.179208
+    }
+   ],
+   "duration": 9.6,
+   "audio_sha256": "1b911c9f162249fd9607666ef38aed233a9f714206f43ee8269e51b27940996c",
+   "available_seconds": 9.700000000000003,
+   "fits": true
+  },
+  {
+   "text": "On some fast cars, the vanes even curve, like a fan's blades, to pump more air.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-3%",
+   "words": [
+    {
+     "text": "On",
+     "start": 0.1,
+     "end": 0.306166
+    },
+    {
+     "text": "some",
+     "start": 0.319083,
+     "end": 0.512374
+    },
+    {
+     "text": "fast",
+     "start": 0.52525,
+     "end": 0.860291
+    },
+    {
+     "text": "cars",
+     "start": 0.873208,
+     "end": 1.337124
+    },
+    {
+     "text": "the",
+     "start": 1.504625,
+     "end": 1.594833
+    },
+    {
+     "text": "vanes",
+     "start": 1.60775,
+     "end": 1.89125
+    },
+    {
+     "text": "even",
+     "start": 1.904125,
+     "end": 2.2005
+    },
+    {
+     "text": "curve",
+     "start": 2.213416,
+     "end": 2.715999
+    },
+    {
+     "text": "like",
+     "start": 2.947958,
+     "end": 3.089708
+    },
+    {
+     "text": "a",
+     "start": 3.102583,
+     "end": 3.1541239
+    },
+    {
+     "text": "fan's",
+     "start": 3.167,
+     "end": 3.553583
+    },
+    {
+     "text": "blades",
+     "start": 3.5665,
+     "end": 4.017541
+    },
+    {
+     "text": "to",
+     "start": 4.185041,
+     "end": 4.275249
+    },
+    {
+     "text": "pump",
+     "start": 4.288125,
+     "end": 4.520083
+    },
+    {
+     "text": "more",
+     "start": 4.533,
+     "end": 4.777833
+    },
+    {
+     "text": "air",
+     "start": 4.790708,
+     "end": 5.048458
+    }
+   ],
+   "duration": 5.424,
+   "audio_sha256": "5b54268b5d48ab8dfa2c168e4a2968412ee7d248e0d8d973732a63203cbcdeed",
+   "available_seconds": 5.0000000000000036,
+   "fits": false
+  },
+  {
+   "text": "But seen from outside, your left and right wheels spin opposite ways. So those discs come in a left and a right: mirror images.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-3%",
+   "words": [
+    {
+     "text": "But",
+     "start": 0.1,
+     "end": 0.293291
+    },
+    {
+     "text": "seen",
+     "start": 0.306166,
+     "end": 0.563916
+    },
+    {
+     "text": "from",
+     "start": 0.576791,
+     "end": 0.744332
+    },
+    {
+     "text": "outside",
+     "start": 0.757208,
+     "end": 1.337124
+    },
+    {
+     "text": "your",
+     "start": 1.594833,
+     "end": 1.697916
+    },
+    {
+     "text": "left",
+     "start": 1.710833,
+     "end": 2.084541
+    },
+    {
+     "text": "and",
+     "start": 2.239166,
+     "end": 2.406707
+    },
+    {
+     "text": "right",
+     "start": 2.419583,
+     "end": 2.677333
+    },
+    {
+     "text": "wheels",
+     "start": 2.690208,
+     "end": 2.922166
+    },
+    {
+     "text": "spin",
+     "start": 2.935041,
+     "end": 3.166999
+    },
+    {
+     "text": "opposite",
+     "start": 3.179916,
+     "end": 3.592291
+    },
+    {
+     "text": "ways",
+     "start": 3.605166,
+     "end": 4.043291
+    },
+    {
+     "text": "So",
+     "start": 4.418541,
+     "end": 4.663374
+    },
+    {
+     "text": "those",
+     "start": 4.676291,
+     "end": 4.882457
+    },
+    {
+     "text": "discs",
+     "start": 4.895375,
+     "end": 5.269083
+    },
+    {
+     "text": "come",
+     "start": 5.281958,
+     "end": 5.436583
+    },
+    {
+     "text": "in",
+     "start": 5.4495,
+     "end": 5.513916
+    },
+    {
+     "text": "a",
+     "start": 5.526791,
+     "end": 5.591207
+    },
+    {
+     "text": "left",
+     "start": 5.604125,
+     "end": 6.068041
+    },
+    {
+     "text": "and",
+     "start": 6.235583,
+     "end": 6.364458
+    },
+    {
+     "text": "a",
+     "start": 6.377333,
+     "end": 6.4159989
+    },
+    {
+     "text": "right",
+     "start": 6.428875,
+     "end": 6.802583
+    },
+    {
+     "text": "mirror",
+     "start": 7.202041,
+     "end": 7.472666
+    },
+    {
+     "text": "images",
+     "start": 7.485583,
+     "end": 8.001041
+    }
+   ],
+   "duration": 8.4,
+   "audio_sha256": "a8b83446d19c15de49c78fdb3d1cb45db290a6d0c2821c4842cd4b0e629100c8",
+   "available_seconds": 7.5,
+   "fits": false
+  },
+  {
+   "text": "The rear brakes do less of the stopping, so many cars just use plain, solid discs back there.",
+   "voice": "en-US-AndrewNeural",
+   "rate": "-3%",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.1,
+     "end": 0.293291
+    },
+    {
+     "text": "rear",
+     "start": 0.306166,
+     "end": 0.499457
+    },
+    {
+     "text": "brakes",
+     "start": 0.512375,
+     "end": 0.821666
+    },
+    {
+     "text": "do",
+     "start": 0.834541,
+     "end": 1.002082
+    },
+    {
+     "text": "less",
+     "start": 1.014958,
+     "end": 1.259791
+    },
+    {
+     "text": "of",
+     "start": 1.272666,
+     "end": 1.337082
+    },
+    {
+     "text": "the",
+     "start": 1.35,
+     "end": 1.414416
+    },
+    {
+     "text": "stopping",
+     "start": 1.427333,
+     "end": 1.917041
+    },
+    {
+     "text": "so",
+     "start": 2.277833,
+     "end": 2.380916
+    },
+    {
+     "text": "many",
+     "start": 2.393833,
+     "end": 2.664458
+    },
+    {
+     "text": "cars",
+     "start": 2.677333,
+     "end": 3.038166
+    },
+    {
+     "text": "just",
+     "start": 3.051041,
+     "end": 3.282999
+    },
+    {
+     "text": "use",
+     "start": 3.295875,
+     "end": 3.4505
+    },
+    {
+     "text": "plain",
+     "start": 3.463416,
+     "end": 3.901541
+    },
+    {
+     "text": "solid",
+     "start": 4.27525,
+     "end": 4.636083
+    },
+    {
+     "text": "discs",
+     "start": 4.648958,
+     "end": 4.932458
+    },
+    {
+     "text": "back",
+     "start": 4.945375,
+     "end": 5.177333
+    },
+    {
+     "text": "there",
+     "start": 5.190208,
+     "end": 5.486583
+    }
+   ],
+   "duration": 5.88,
+   "audio_sha256": "138cba0754383369b1862db7acf1e984118b39e9ac4c3eef0987fc28b7b99e6e",
+   "available_seconds": 5.599999999999994,
+   "fits": false
+  }
+ ],
+ "total_speech_seconds": 56.04,
+ "target_seconds": 30,
+ "production_approved": false
 }

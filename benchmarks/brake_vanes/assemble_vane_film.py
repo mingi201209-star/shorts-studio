@@ -61,7 +61,7 @@ def text_on_screen() -> dict:
     if Path(__file__).read_text().count(".text(") > 1:
         problems.append("assembly draws text of its own")
     cards = [k["text"] for k in tl.cards()]
-    if cards != ["WHY HOLLOW?", "HEAT", "80%", "BRAKE FADE", "2 PLATES", "VANES", "CURVED", "MIRROR IMAGES", "SOLID"]:
+    if cards != ["WHY HOLLOW?", "HEAT", "80%", "BRAKE FADE", "2 PLATES", "VANES", "COOLING", "CURVED", "MIRROR IMAGES", "SOLID"]:
         problems.append(f"unexpected cards {cards}")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "cards": cards}
 
@@ -176,6 +176,10 @@ def visible_action(frames: list[dict]) -> dict:
     need("E1-spins", lambda ps: cut(ps, "window") and ps[0]["spin"] < 0.01 and turns(ps), "the disc starting to turn")
     need("E2-out", lambda ps: cut(ps, "window") and turns(ps) and all(p["warm"] for p in ps), "hot air leaving the edge")
     need("E3-in", lambda ps: cut(ps, "window") and turns(ps) and airy(ps), "cool air going in near the centre")
+    need("E4-cools", lambda ps: corner(ps) and turns(ps) and airy(ps) and all(p["warm"] for p in ps) and ps[0]["heat"] > 0.95
+         and ps[-1]["heat"] < ps[0]["heat"] - 0.3, "the glowing disc cooling as the hot air pours out")
+    need("E5-grip", lambda ps: corner(ps) and all(p["overlay"] == "grip" and p["squeeze"] > 0.99 for p in ps) and ps[0]["grip"] < 0.3
+         and ps[-1]["grip"] > 0.95 and ps[-1]["heat"] < 0.5, "the pads on the cooler disc, the grip coming back")
     need("F1-fast", lambda ps: corner(ps, "curved") and all(p["paint"] == "red" for p in ps), "a fast car's curved-vane disc")
     need("F2-curved", lambda ps: cut(ps, "curved"), "the curved vanes")
     need("F3-pump", lambda ps: cut(ps, "curved") and turns(ps) and airy(ps), "the curved vanes pumping air")
