@@ -33,12 +33,12 @@ async def capture(plan, out, target_seconds=30):
                         if chunk['type']=='audio': data.extend(chunk['data'])
                         elif chunk['type']=='WordBoundary': words.append(dict(text=chunk['text'],start=chunk['offset']/1e7,end=(chunk['offset']+chunk['duration'])/1e7))
                     return data,words
-                for attempt in range(2):
+                for attempt in range(4):   # the free service sometimes answers with no audio for a while: back off and ask again
                     try:
                         data,words=await asyncio.wait_for(request(),timeout=80);break
                     except (edge_tts.exceptions.NoAudioReceived,asyncio.TimeoutError):
-                        if attempt==1: raise
-                        await asyncio.sleep(3)
+                        if attempt==3: raise
+                        await asyncio.sleep((5,20,45)[attempt])
                 audio.write_bytes(data)
             duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(audio)],text=True))
             normalize=lambda s:re.sub('[^a-z0-9]','',s.lower())

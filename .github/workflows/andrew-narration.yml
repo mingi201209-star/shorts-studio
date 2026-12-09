@@ -19,7 +19,7 @@ jobs:
           python-version: '3.12'
       - run: |
           command -v ffprobe || (sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends ffmpeg)
-          python -m pip install edge-tts==7.3.1
+          python -m pip install edge-tts==7.4.2
       - name: Capture
         run: |
           set -euo pipefail

@@ -1,1 +1,1 @@
-{"plan": "examples/episodes/ep59-audio/plan.json", "rate": "-11%", "note": "EP.59 v3 chain script (each fix reveals the next problem): all 8 beats are taken from this capture"}
+{"plan": "examples/episodes/ep59-audio/plan.json", "rate": "-11%", "note": "EP.59 v3 chain script (each fix reveals the next problem): all 8 beats are taken from this capture; edge-tts 7.4.2 (7.3.1 got no audio three times on 2026-12-09)"}
