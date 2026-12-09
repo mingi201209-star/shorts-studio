@@ -1,0 +1,91 @@
+{
+  "text": "This brake disc isn't solid. It's hollow, and the vanes inside turn it into a fan.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-3%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.35775
+    },
+    {
+      "text": "brake",
+      "start": 0.370625,
+      "end": 0.654125
+    },
+    {
+      "text": "disc",
+      "start": 0.667,
+      "end": 1.002041
+    },
+    {
+      "text": "isn't",
+      "start": 1.027833,
+      "end": 1.259791
+    },
+    {
+      "text": "solid",
+      "start": 1.272666,
+      "end": 1.736582
+    },
+    {
+      "text": "It's",
+      "start": 2.111875,
+      "end": 2.330958
+    },
+    {
+      "text": "hollow",
+      "start": 2.343833,
+      "end": 2.769083
+    },
+    {
+      "text": "and",
+      "start": 2.988125,
+      "end": 3.091208
+    },
+    {
+      "text": "the",
+      "start": 3.104125,
+      "end": 3.168541
+    },
+    {
+      "text": "vanes",
+      "start": 3.181458,
+      "end": 3.464958
+    },
+    {
+      "text": "inside",
+      "start": 3.477833,
+      "end": 3.993291
+    },
+    {
+      "text": "turn",
+      "start": 4.006166,
+      "end": 4.263916
+    },
+    {
+      "text": "it",
+      "start": 4.276791,
+      "end": 4.341207
+    },
+    {
+      "text": "into",
+      "start": 4.354125,
+      "end": 4.573208
+    },
+    {
+      "text": "a",
+      "start": 4.586083,
+      "end": 4.650499
+    },
+    {
+      "text": "fan",
+      "start": 4.663416,
+      "end": 5.101541
+    }
+  ],
+  "duration": 5.496,
+  "audio_sha256": "4b86221bf6b3d46a6fb775e59abd604d31a757ab8047fd2dcd4719c8811a1f87",
+  "available_seconds": 5.0,
+  "fits": false
+}

@@ -1,0 +1,131 @@
+{
+  "text": "But seen from outside, your left and right wheels spin opposite ways. So those discs come in a left and a right: mirror images.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-3%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.293291
+    },
+    {
+      "text": "seen",
+      "start": 0.306166,
+      "end": 0.563916
+    },
+    {
+      "text": "from",
+      "start": 0.576791,
+      "end": 0.744332
+    },
+    {
+      "text": "outside",
+      "start": 0.757208,
+      "end": 1.337124
+    },
+    {
+      "text": "your",
+      "start": 1.594833,
+      "end": 1.697916
+    },
+    {
+      "text": "left",
+      "start": 1.710833,
+      "end": 2.084541
+    },
+    {
+      "text": "and",
+      "start": 2.239166,
+      "end": 2.406707
+    },
+    {
+      "text": "right",
+      "start": 2.419583,
+      "end": 2.677333
+    },
+    {
+      "text": "wheels",
+      "start": 2.690208,
+      "end": 2.922166
+    },
+    {
+      "text": "spin",
+      "start": 2.935041,
+      "end": 3.166999
+    },
+    {
+      "text": "opposite",
+      "start": 3.179916,
+      "end": 3.592291
+    },
+    {
+      "text": "ways",
+      "start": 3.605166,
+      "end": 4.043291
+    },
+    {
+      "text": "So",
+      "start": 4.418541,
+      "end": 4.663374
+    },
+    {
+      "text": "those",
+      "start": 4.676291,
+      "end": 4.882457
+    },
+    {
+      "text": "discs",
+      "start": 4.895375,
+      "end": 5.269083
+    },
+    {
+      "text": "come",
+      "start": 5.281958,
+      "end": 5.436583
+    },
+    {
+      "text": "in",
+      "start": 5.4495,
+      "end": 5.513916
+    },
+    {
+      "text": "a",
+      "start": 5.526791,
+      "end": 5.591207
+    },
+    {
+      "text": "left",
+      "start": 5.604125,
+      "end": 6.068041
+    },
+    {
+      "text": "and",
+      "start": 6.235583,
+      "end": 6.364458
+    },
+    {
+      "text": "a",
+      "start": 6.377333,
+      "end": 6.4159989
+    },
+    {
+      "text": "right",
+      "start": 6.428875,
+      "end": 6.802583
+    },
+    {
+      "text": "mirror",
+      "start": 7.202041,
+      "end": 7.472666
+    },
+    {
+      "text": "images",
+      "start": 7.485583,
+      "end": 8.001041
+    }
+  ],
+  "duration": 8.4,
+  "audio_sha256": "a8b83446d19c15de49c78fdb3d1cb45db290a6d0c2821c4842cd4b0e629100c8",
+  "available_seconds": 7.5,
+  "fits": false
+}

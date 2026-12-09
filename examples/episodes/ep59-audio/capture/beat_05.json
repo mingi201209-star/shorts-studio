@@ -1,0 +1,111 @@
+{
+  "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-3%",
+  "words": [
+    {
+      "text": "As",
+      "start": 0.1,
+      "end": 0.331958
+    },
+    {
+      "text": "it",
+      "start": 0.344833,
+      "end": 0.409249
+    },
+    {
+      "text": "spins",
+      "start": 0.422166,
+      "end": 0.976291
+    },
+    {
+      "text": "the",
+      "start": 1.156708,
+      "end": 1.246916
+    },
+    {
+      "text": "vanes",
+      "start": 1.259791,
+      "end": 1.556166
+    },
+    {
+      "text": "fling",
+      "start": 1.569083,
+      "end": 1.852583
+    },
+    {
+      "text": "hot",
+      "start": 1.865458,
+      "end": 2.161833
+    },
+    {
+      "text": "air",
+      "start": 2.17475,
+      "end": 2.368041
+    },
+    {
+      "text": "out",
+      "start": 2.380916,
+      "end": 2.509791
+    },
+    {
+      "text": "of",
+      "start": 2.522666,
+      "end": 2.587082
+    },
+    {
+      "text": "the",
+      "start": 2.6,
+      "end": 2.690208
+    },
+    {
+      "text": "edge",
+      "start": 2.703083,
+      "end": 3.128333
+    },
+    {
+      "text": "and",
+      "start": 3.411875,
+      "end": 3.502083
+    },
+    {
+      "text": "cool",
+      "start": 3.514958,
+      "end": 3.849999
+    },
+    {
+      "text": "air",
+      "start": 3.862875,
+      "end": 4.081958
+    },
+    {
+      "text": "rushes",
+      "start": 4.094833,
+      "end": 4.429874
+    },
+    {
+      "text": "in",
+      "start": 4.442791,
+      "end": 4.520124
+    },
+    {
+      "text": "near",
+      "start": 4.533,
+      "end": 4.726291
+    },
+    {
+      "text": "the",
+      "start": 4.739166,
+      "end": 4.803582
+    },
+    {
+      "text": "center",
+      "start": 4.8165,
+      "end": 5.203083
+    }
+  ],
+  "duration": 5.592,
+  "audio_sha256": "57aa334d98fa3c38a26c21e4ff36558843b763fb6aaff43d84738237cc277670",
+  "available_seconds": 6.199999999999999,
+  "fits": true
+}

@@ -1,0 +1,101 @@
+{
+  "text": "So the disc is really two plates, held apart by rows of vanes, with air channels in between.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-3%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.331958
+    },
+    {
+      "text": "the",
+      "start": 0.344833,
+      "end": 0.447916
+    },
+    {
+      "text": "disc",
+      "start": 0.460833,
+      "end": 0.795874
+    },
+    {
+      "text": "is",
+      "start": 0.80875,
+      "end": 0.963375
+    },
+    {
+      "text": "really",
+      "start": 0.976291,
+      "end": 1.285582
+    },
+    {
+      "text": "two",
+      "start": 1.298458,
+      "end": 1.530416
+    },
+    {
+      "text": "plates",
+      "start": 1.543291,
+      "end": 2.020082
+    },
+    {
+      "text": "held",
+      "start": 2.303625,
+      "end": 2.471166
+    },
+    {
+      "text": "apart",
+      "start": 2.484,
+      "end": 2.819041
+    },
+    {
+      "text": "by",
+      "start": 2.831958,
+      "end": 2.986583
+    },
+    {
+      "text": "rows",
+      "start": 2.9995,
+      "end": 3.347458
+    },
+    {
+      "text": "of",
+      "start": 3.360291,
+      "end": 3.450499
+    },
+    {
+      "text": "vanes",
+      "start": 3.463416,
+      "end": 3.901541
+    },
+    {
+      "text": "with",
+      "start": 4.1335,
+      "end": 4.288125
+    },
+    {
+      "text": "air",
+      "start": 4.301041,
+      "end": 4.404124
+    },
+    {
+      "text": "channels",
+      "start": 4.417,
+      "end": 4.84225
+    },
+    {
+      "text": "in",
+      "start": 4.855166,
+      "end": 4.932499
+    },
+    {
+      "text": "between",
+      "start": 4.945375,
+      "end": 5.447958
+    }
+  ],
+  "duration": 5.832,
+  "audio_sha256": "e8352752dbad41bec6a5499fe2279baecac698cfe9716c6ab0ebc2aa9ce1a958",
+  "available_seconds": 5.600000000000001,
+  "fits": false
+}

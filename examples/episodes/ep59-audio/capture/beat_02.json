@@ -1,0 +1,131 @@
+{
+  "text": "When you brake, the pads squeeze the spinning disc, and your car's speed turns into heat. Over 80 percent of it soaks into the disc.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-3%",
+  "words": [
+    {
+      "text": "When",
+      "start": 0.1,
+      "end": 0.293291
+    },
+    {
+      "text": "you",
+      "start": 0.306166,
+      "end": 0.370582
+    },
+    {
+      "text": "brake",
+      "start": 0.3835,
+      "end": 0.770083
+    },
+    {
+      "text": "the",
+      "start": 1.040708,
+      "end": 1.130916
+    },
+    {
+      "text": "pads",
+      "start": 1.143833,
+      "end": 1.478874
+    },
+    {
+      "text": "squeeze",
+      "start": 1.49175,
+      "end": 1.77525
+    },
+    {
+      "text": "the",
+      "start": 1.788125,
+      "end": 1.878333
+    },
+    {
+      "text": "spinning",
+      "start": 1.89125,
+      "end": 2.264958
+    },
+    {
+      "text": "disc",
+      "start": 2.277833,
+      "end": 2.638666
+    },
+    {
+      "text": "and",
+      "start": 2.973708,
+      "end": 3.038124
+    },
+    {
+      "text": "your",
+      "start": 3.051041,
+      "end": 3.167041
+    },
+    {
+      "text": "car's",
+      "start": 3.179916,
+      "end": 3.502082
+    },
+    {
+      "text": "speed",
+      "start": 3.514958,
+      "end": 3.837124
+    },
+    {
+      "text": "turns",
+      "start": 3.85,
+      "end": 4.159291
+    },
+    {
+      "text": "into",
+      "start": 4.172166,
+      "end": 4.288166
+    },
+    {
+      "text": "heat",
+      "start": 4.301041,
+      "end": 4.648999
+    },
+    {
+      "text": "Over",
+      "start": 5.024208,
+      "end": 5.359249
+    },
+    {
+      "text": "80 percent",
+      "start": 5.385041,
+      "end": 5.9262909
+    },
+    {
+      "text": "of",
+      "start": 5.939166,
+      "end": 6.003582
+    },
+    {
+      "text": "it",
+      "start": 6.0165,
+      "end": 6.106708
+    },
+    {
+      "text": "soaks",
+      "start": 6.119583,
+      "end": 6.531958
+    },
+    {
+      "text": "into",
+      "start": 6.544833,
+      "end": 6.699458
+    },
+    {
+      "text": "the",
+      "start": 6.712375,
+      "end": 6.802583
+    },
+    {
+      "text": "disc",
+      "start": 6.815458,
+      "end": 7.240708
+    }
+  ],
+  "duration": 7.632,
+  "audio_sha256": "bb78f664b28fd8997e5e5ffe32620156b3d2efe564036fe1335905dcc8247d27",
+  "available_seconds": 7.800000000000001,
+  "fits": true
+}

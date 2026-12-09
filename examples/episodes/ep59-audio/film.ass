@@ -1,0 +1,66 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.96,Caption,,0,0,0,,This brake disc
+Dialogue: 0,0:00:00.99,0:00:01.70,Caption,,0,0,0,,isn't solid.
+Dialogue: 0,0:00:01.86,0:00:02.78,Caption,,0,0,0,,It's hollow, and
+Dialogue: 0,0:00:02.79,0:00:03.68,Caption,,0,0,0,,the vanes inside
+Dialogue: 0,0:00:03.69,0:00:04.26,Caption,,0,0,0,,turn it into
+Dialogue: 0,0:00:04.27,0:00:04.79,Caption,,0,0,0,,a fan.
+Dialogue: 0,0:00:05.21,0:00:05.88,Caption,,0,0,0,,When you brake,
+Dialogue: 0,0:00:06.04,0:00:06.77,Caption,,0,0,0,,the pads squeeze
+Dialogue: 0,0:00:06.78,0:00:07.64,Caption,,0,0,0,,the spinning disc,
+Dialogue: 0,0:00:07.80,0:00:08.32,Caption,,0,0,0,,and your car's
+Dialogue: 0,0:00:08.34,0:00:08.98,Caption,,0,0,0,,speed turns
+Dialogue: 0,0:00:08.99,0:00:09.47,Caption,,0,0,0,,into heat.
+Dialogue: 0,0:00:09.63,0:00:10.61,Caption,,0,0,0,,Over 80 percent of
+Dialogue: 0,0:00:10.62,0:00:11.31,Caption,,0,0,0,,it soaks into
+Dialogue: 0,0:00:11.32,0:00:11.85,Caption,,0,0,0,,the disc.
+Dialogue: 0,0:00:12.27,0:00:13.12,Caption,,0,0,0,,Brake hard again
+Dialogue: 0,0:00:13.16,0:00:13.92,Caption,,0,0,0,,and again, and
+Dialogue: 0,0:00:13.93,0:00:14.68,Caption,,0,0,0,,that heat builds
+Dialogue: 0,0:00:14.70,0:00:15.27,Caption,,0,0,0,,up until the
+Dialogue: 0,0:00:15.29,0:00:16.14,Caption,,0,0,0,,pads start to
+Dialogue: 0,0:00:16.15,0:00:16.94,Caption,,0,0,0,,lose their grip.
+Dialogue: 0,0:00:17.10,0:00:18.05,Caption,,0,0,0,,That's brake fade.
+Dialogue: 0,0:00:18.47,0:00:19.17,Caption,,0,0,0,,So the disc
+Dialogue: 0,0:00:19.18,0:00:19.90,Caption,,0,0,0,,is really two
+Dialogue: 0,0:00:19.91,0:00:21.07,Caption,,0,0,0,,plates, held apart
+Dialogue: 0,0:00:21.08,0:00:21.70,Caption,,0,0,0,,by rows of
+Dialogue: 0,0:00:21.71,0:00:22.58,Caption,,0,0,0,,vanes, with air
+Dialogue: 0,0:00:22.59,0:00:23.62,Caption,,0,0,0,,channels in between.
+Dialogue: 0,0:00:24.04,0:00:24.92,Caption,,0,0,0,,As it spins,
+Dialogue: 0,0:00:25.08,0:00:25.78,Caption,,0,0,0,,the vanes fling
+Dialogue: 0,0:00:25.79,0:00:26.43,Caption,,0,0,0,,hot air out
+Dialogue: 0,0:00:26.45,0:00:27.05,Caption,,0,0,0,,of the edge,
+Dialogue: 0,0:00:27.21,0:00:27.88,Caption,,0,0,0,,and cool air
+Dialogue: 0,0:00:27.89,0:00:28.53,Caption,,0,0,0,,rushes in near
+Dialogue: 0,0:00:28.54,0:00:29.00,Caption,,0,0,0,,the center.
+Dialogue: 0,0:00:29.42,0:00:30.18,Caption,,0,0,0,,On some fast
+Dialogue: 0,0:00:30.20,0:00:31.21,Caption,,0,0,0,,cars, the vanes
+Dialogue: 0,0:00:31.22,0:00:32.33,Caption,,0,0,0,,even curve, like
+Dialogue: 0,0:00:32.35,0:00:33.26,Caption,,0,0,0,,a fan's blades,
+Dialogue: 0,0:00:33.42,0:00:33.76,Caption,,0,0,0,,to pump
+Dialogue: 0,0:00:33.77,0:00:34.28,Caption,,0,0,0,,more air.
+Dialogue: 0,0:00:34.70,0:00:35.35,Caption,,0,0,0,,But seen from
+Dialogue: 0,0:00:35.36,0:00:36.59,Caption,,0,0,0,,outside, your left
+Dialogue: 0,0:00:36.75,0:00:37.43,Caption,,0,0,0,,and right wheels
+Dialogue: 0,0:00:37.44,0:00:38.55,Caption,,0,0,0,,spin opposite ways.
+Dialogue: 0,0:00:38.71,0:00:39.56,Caption,,0,0,0,,So those discs
+Dialogue: 0,0:00:39.57,0:00:39.88,Caption,,0,0,0,,come in a
+Dialogue: 0,0:00:39.90,0:00:40.70,Caption,,0,0,0,,left and a
+Dialogue: 0,0:00:40.71,0:00:42.04,Caption,,0,0,0,,right: mirror images.
+Dialogue: 0,0:00:42.46,0:00:43.19,Caption,,0,0,0,,The rear brakes
+Dialogue: 0,0:00:43.20,0:00:43.70,Caption,,0,0,0,,do less of
+Dialogue: 0,0:00:43.71,0:00:44.55,Caption,,0,0,0,,the stopping, so
+Dialogue: 0,0:00:44.56,0:00:45.45,Caption,,0,0,0,,many cars just
+Dialogue: 0,0:00:45.46,0:00:46.59,Caption,,0,0,0,,use plain, solid
+Dialogue: 0,0:00:46.60,0:00:47.44,Caption,,0,0,0,,discs back there.

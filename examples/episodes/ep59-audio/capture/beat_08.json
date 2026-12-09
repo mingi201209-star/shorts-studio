@@ -1,0 +1,101 @@
+{
+  "text": "The rear brakes do less of the stopping, so many cars just use plain, solid discs back there.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-3%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.293291
+    },
+    {
+      "text": "rear",
+      "start": 0.306166,
+      "end": 0.499457
+    },
+    {
+      "text": "brakes",
+      "start": 0.512375,
+      "end": 0.821666
+    },
+    {
+      "text": "do",
+      "start": 0.834541,
+      "end": 1.002082
+    },
+    {
+      "text": "less",
+      "start": 1.014958,
+      "end": 1.259791
+    },
+    {
+      "text": "of",
+      "start": 1.272666,
+      "end": 1.337082
+    },
+    {
+      "text": "the",
+      "start": 1.35,
+      "end": 1.414416
+    },
+    {
+      "text": "stopping",
+      "start": 1.427333,
+      "end": 1.917041
+    },
+    {
+      "text": "so",
+      "start": 2.277833,
+      "end": 2.380916
+    },
+    {
+      "text": "many",
+      "start": 2.393833,
+      "end": 2.664458
+    },
+    {
+      "text": "cars",
+      "start": 2.677333,
+      "end": 3.038166
+    },
+    {
+      "text": "just",
+      "start": 3.051041,
+      "end": 3.282999
+    },
+    {
+      "text": "use",
+      "start": 3.295875,
+      "end": 3.4505
+    },
+    {
+      "text": "plain",
+      "start": 3.463416,
+      "end": 3.901541
+    },
+    {
+      "text": "solid",
+      "start": 4.27525,
+      "end": 4.636083
+    },
+    {
+      "text": "discs",
+      "start": 4.648958,
+      "end": 4.932458
+    },
+    {
+      "text": "back",
+      "start": 4.945375,
+      "end": 5.177333
+    },
+    {
+      "text": "there",
+      "start": 5.190208,
+      "end": 5.486583
+    }
+  ],
+  "duration": 5.88,
+  "audio_sha256": "138cba0754383369b1862db7acf1e984118b39e9ac4c3eef0987fc28b7b99e6e",
+  "available_seconds": 5.599999999999994,
+  "fits": false
+}
