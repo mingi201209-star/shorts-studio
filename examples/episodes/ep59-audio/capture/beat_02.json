@@ -1,131 +1,116 @@
 {
-  "text": "When you brake, the pads squeeze the spinning disc, and your car's speed turns into heat. Over 80 percent of it soaks into the disc.",
+  "text": "When you brake, the pads squeeze the disc, and your car's speed turns into heat. Over 80 percent soaks into the disc.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
+  "rate": "-5%",
   "words": [
     {
       "text": "When",
       "start": 0.1,
-      "end": 0.293291
+      "end": 0.297375
     },
     {
       "text": "you",
-      "start": 0.306166,
-      "end": 0.370582
+      "start": 0.310541,
+      "end": 0.376332
     },
     {
       "text": "brake",
-      "start": 0.3835,
-      "end": 0.770083
+      "start": 0.389458,
+      "end": 0.784208
     },
     {
       "text": "the",
-      "start": 1.040708,
-      "end": 1.130916
+      "start": 1.060541,
+      "end": 1.152666
     },
     {
       "text": "pads",
-      "start": 1.143833,
-      "end": 1.478874
+      "start": 1.165791,
+      "end": 1.507916
     },
     {
       "text": "squeeze",
-      "start": 1.49175,
-      "end": 1.77525
+      "start": 1.521041,
+      "end": 1.823666
     },
     {
       "text": "the",
-      "start": 1.788125,
-      "end": 1.878333
-    },
-    {
-      "text": "spinning",
-      "start": 1.89125,
-      "end": 2.264958
+      "start": 1.836833,
+      "end": 1.955249
     },
     {
       "text": "disc",
-      "start": 2.277833,
-      "end": 2.638666
+      "start": 1.968416,
+      "end": 2.363166
     },
     {
       "text": "and",
-      "start": 2.973708,
-      "end": 3.038124
+      "start": 2.665791,
+      "end": 2.731582
     },
     {
       "text": "your",
-      "start": 3.051041,
-      "end": 3.167041
+      "start": 2.74475,
+      "end": 2.876333
     },
     {
       "text": "car's",
-      "start": 3.179916,
-      "end": 3.502082
+      "start": 2.889458,
+      "end": 3.231583
     },
     {
       "text": "speed",
-      "start": 3.514958,
-      "end": 3.837124
+      "start": 3.24475,
+      "end": 3.573708
     },
     {
       "text": "turns",
-      "start": 3.85,
-      "end": 4.159291
+      "start": 3.586833,
+      "end": 3.915791
     },
     {
       "text": "into",
-      "start": 4.172166,
-      "end": 4.288166
+      "start": 3.928958,
+      "end": 4.047374
     },
     {
       "text": "heat",
-      "start": 4.301041,
-      "end": 4.648999
+      "start": 4.060541,
+      "end": 4.415791
     },
     {
       "text": "Over",
-      "start": 5.024208,
-      "end": 5.359249
+      "start": 4.8,
+      "end": 5.15525
     },
     {
       "text": "80 percent",
-      "start": 5.385041,
-      "end": 5.9262909
-    },
-    {
-      "text": "of",
-      "start": 5.939166,
-      "end": 6.003582
-    },
-    {
-      "text": "it",
-      "start": 6.0165,
-      "end": 6.106708
+      "start": 5.181583,
+      "end": 5.773708
     },
     {
       "text": "soaks",
-      "start": 6.119583,
-      "end": 6.531958
+      "start": 5.786833,
+      "end": 6.181583
     },
     {
       "text": "into",
-      "start": 6.544833,
-      "end": 6.699458
+      "start": 6.19475,
+      "end": 6.352625
     },
     {
       "text": "the",
-      "start": 6.712375,
-      "end": 6.802583
+      "start": 6.365791,
+      "end": 6.471041
     },
     {
       "text": "disc",
-      "start": 6.815458,
-      "end": 7.240708
+      "start": 6.484208,
+      "end": 6.931583
     }
   ],
-  "duration": 7.632,
-  "audio_sha256": "bb78f664b28fd8997e5e5ffe32620156b3d2efe564036fe1335905dcc8247d27",
-  "available_seconds": 7.800000000000001,
-  "fits": true
+  "duration": 7.32,
+  "audio_sha256": "3ce1260640ddf4ccaaa5cb293725d9e3ef93731c6f1031d3b222762e045b034d",
+  "available_seconds": 7.1,
+  "fits": false
 }

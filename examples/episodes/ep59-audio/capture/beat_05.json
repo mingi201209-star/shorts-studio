@@ -1,171 +1,131 @@
 {
-  "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center. That pulls the heat out, so the brakes can keep their grip.",
+  "text": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center, carrying the heat away.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-11%",
+  "rate": "-5%",
   "words": [
     {
       "text": "As",
       "start": 0.1,
-      "end": 0.352791
+      "end": 0.35
     },
     {
       "text": "it",
-      "start": 0.366833,
-      "end": 0.437041
+      "start": 0.363166,
+      "end": 0.442124
     },
     {
       "text": "spins",
-      "start": 0.451125,
-      "end": 1.055041
+      "start": 0.45525,
+      "end": 1.007875
     },
     {
       "text": "the",
-      "start": 1.251666,
-      "end": 1.349999
+      "start": 1.178958,
+      "end": 1.284208
     },
     {
       "text": "vanes",
-      "start": 1.364041,
-      "end": 1.687082
+      "start": 1.297375,
+      "end": 1.626333
     },
     {
       "text": "fling",
-      "start": 1.701125,
-      "end": 2.010125
+      "start": 1.639458,
+      "end": 1.942083
     },
     {
       "text": "hot",
-      "start": 2.024166,
-      "end": 2.347207
+      "start": 1.95525,
+      "end": 2.244708
     },
     {
       "text": "air",
-      "start": 2.36125,
-      "end": 2.571916
+      "start": 2.257875,
+      "end": 2.442083
     },
     {
       "text": "out",
-      "start": 2.585958,
-      "end": 2.726416
+      "start": 2.45525,
+      "end": 2.586833
     },
     {
       "text": "of",
-      "start": 2.740458,
-      "end": 2.810666
+      "start": 2.6,
+      "end": 2.665791
     },
     {
       "text": "the",
-      "start": 2.824708,
-      "end": 2.923041
+      "start": 2.678958,
+      "end": 2.771083
     },
     {
       "text": "edge",
-      "start": 2.937083,
-      "end": 3.400583
+      "start": 2.784208,
+      "end": 3.218416
     },
     {
       "text": "and",
-      "start": 3.709541,
-      "end": 3.807874
+      "start": 3.49475,
+      "end": 3.613166
     },
     {
       "text": "cool",
-      "start": 3.821916,
-      "end": 4.187082
+      "start": 3.626333,
+      "end": 3.981583
     },
     {
       "text": "air",
-      "start": 4.201125,
-      "end": 4.439875
+      "start": 3.99475,
+      "end": 4.205291
     },
     {
       "text": "rushes",
-      "start": 4.453916,
-      "end": 4.819082
+      "start": 4.218416,
+      "end": 4.573666
     },
     {
       "text": "in",
-      "start": 4.833166,
-      "end": 4.917416
+      "start": 4.586833,
+      "end": 4.692083
     },
     {
       "text": "near",
-      "start": 4.931458,
-      "end": 5.142124
+      "start": 4.70525,
+      "end": 4.889458
     },
     {
       "text": "the",
-      "start": 5.156166,
-      "end": 5.226374
+      "start": 4.902625,
+      "end": 4.968416
     },
     {
       "text": "center",
-      "start": 5.240458,
-      "end": 5.661791
+      "start": 4.981583,
+      "end": 5.415791
     },
     {
-      "text": "That",
-      "start": 6.075291,
-      "end": 6.328082
-    },
-    {
-      "text": "pulls",
-      "start": 6.342125,
-      "end": 6.651125
+      "text": "carrying",
+      "start": 5.797375,
+      "end": 6.231583
     },
     {
       "text": "the",
-      "start": 6.665166,
-      "end": 6.749416
+      "start": 6.24475,
+      "end": 6.310541
     },
     {
       "text": "heat",
-      "start": 6.7635,
-      "end": 7.044416
+      "start": 6.323666,
+      "end": 6.521041
     },
     {
-      "text": "out",
-      "start": 7.058416,
-      "end": 7.226957
-    },
-    {
-      "text": "so",
-      "start": 7.592125,
-      "end": 7.7045
-    },
-    {
-      "text": "the",
-      "start": 7.718541,
-      "end": 7.816874
-    },
-    {
-      "text": "brakes",
-      "start": 7.830916,
-      "end": 8.238207
-    },
-    {
-      "text": "can",
-      "start": 8.25225,
-      "end": 8.392708
-    },
-    {
-      "text": "keep",
-      "start": 8.40675,
-      "end": 8.659541
-    },
-    {
-      "text": "their",
-      "start": 8.673583,
-      "end": 8.828083
-    },
-    {
-      "text": "grip",
-      "start": 8.842125,
-      "end": 9.179208
+      "text": "away",
+      "start": 6.534208,
+      "end": 6.863166
     }
   ],
-  "duration": 9.6,
-  "audio_sha256": "1b911c9f162249fd9607666ef38aed233a9f714206f43ee8269e51b27940996c",
-  "available_seconds": 9.700000000000003,
+  "duration": 7.248,
+  "audio_sha256": "b3e94f8eb8424d39813014a420150bbefd6f9c0a193ecdd6ac5d75253136b852",
+  "available_seconds": 7.800000000000001,
   "fits": true
 }

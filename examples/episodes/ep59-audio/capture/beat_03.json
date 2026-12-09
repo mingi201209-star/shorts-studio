@@ -1,116 +1,101 @@
 {
-  "text": "Brake hard again and again, and that heat builds up until the pads start to lose their grip. That's brake fade.",
+  "text": "Brake hard again and again, and the heat builds until the pads lose their grip. That's brake fade.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
+  "rate": "-5%",
   "words": [
     {
       "text": "Brake",
       "start": 0.1,
-      "end": 0.396375
+      "end": 0.415791
     },
     {
       "text": "hard",
-      "start": 0.409291,
-      "end": 0.602582
+      "start": 0.428958,
+      "end": 0.639499
     },
     {
       "text": "again",
-      "start": 0.615458,
-      "end": 0.950499
+      "start": 0.652625,
+      "end": 1.021041
     },
     {
       "text": "and",
-      "start": 0.989166,
-      "end": 1.105166
+      "start": 1.073666,
+      "end": 1.192082
     },
     {
       "text": "again",
-      "start": 1.118041,
-      "end": 1.530416
+      "start": 1.20525,
+      "end": 1.626291
     },
     {
       "text": "and",
-      "start": 1.89125,
-      "end": 1.955666
-    },
-    {
-      "text": "that",
-      "start": 1.968541,
-      "end": 2.097416
-    },
-    {
-      "text": "heat",
-      "start": 2.110291,
-      "end": 2.406666
-    },
-    {
-      "text": "builds",
-      "start": 2.419583,
-      "end": 2.715958
-    },
-    {
-      "text": "up",
-      "start": 2.728875,
-      "end": 2.909291
-    },
-    {
-      "text": "until",
-      "start": 2.947958,
-      "end": 3.218583
+      "start": 1.99475,
+      "end": 2.047375
     },
     {
       "text": "the",
-      "start": 3.231458,
-      "end": 3.308791
+      "start": 2.060541,
+      "end": 2.126332
+    },
+    {
+      "text": "heat",
+      "start": 2.139458,
+      "end": 2.468416
+    },
+    {
+      "text": "builds",
+      "start": 2.481583,
+      "end": 2.784208
+    },
+    {
+      "text": "until",
+      "start": 2.797375,
+      "end": 3.1
+    },
+    {
+      "text": "the",
+      "start": 3.113166,
+      "end": 3.192124
     },
     {
       "text": "pads",
-      "start": 3.321666,
-      "end": 3.734041
-    },
-    {
-      "text": "start",
-      "start": 3.746916,
-      "end": 4.081957
-    },
-    {
-      "text": "to",
-      "start": 4.094833,
-      "end": 4.172166
+      "start": 3.20525,
+      "end": 3.6
     },
     {
       "text": "lose",
-      "start": 4.185041,
-      "end": 4.455666
+      "start": 3.613166,
+      "end": 3.849999
     },
     {
       "text": "their",
-      "start": 4.468541,
-      "end": 4.610291
+      "start": 3.863166,
+      "end": 4.007916
     },
     {
       "text": "grip",
-      "start": 4.623208,
-      "end": 4.971166
+      "start": 4.021041,
+      "end": 4.363166
     },
     {
       "text": "That's",
-      "start": 5.346375,
-      "end": 5.604125
+      "start": 4.747375,
+      "end": 5.010541
     },
     {
       "text": "brake",
-      "start": 5.617,
-      "end": 5.861833
+      "start": 5.023666,
+      "end": 5.273666
     },
     {
       "text": "fade",
-      "start": 5.87475,
-      "end": 6.3
+      "start": 5.286833,
+      "end": 5.721041
     }
   ],
-  "duration": 6.696,
-  "audio_sha256": "80841c4e7c1e7c3c35d49a6f718dbc7ae1fef92edaaf9f20835b2b188c642244",
-  "available_seconds": 6.599999999999998,
+  "duration": 6.12,
+  "audio_sha256": "b1b5dcc46d3f4dee09dfc915f3f67c7c03d0a0a6e21771334a56bf95b73b92e4",
+  "available_seconds": 5.9,
   "fits": false
 }

@@ -1,91 +1,121 @@
 {
-  "text": "On some fast cars, the vanes even curve, like a fan's blades, to pump more air.",
+  "text": "But stopping a fast car makes even more heat. So some use curved vanes, like a fan's blades, to pump more air.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
+  "rate": "-5%",
   "words": [
     {
-      "text": "On",
+      "text": "But",
       "start": 0.1,
-      "end": 0.306166
+      "end": 0.284208
     },
     {
-      "text": "some",
-      "start": 0.319083,
-      "end": 0.512374
-    },
-    {
-      "text": "fast",
-      "start": 0.52525,
-      "end": 0.860291
-    },
-    {
-      "text": "cars",
-      "start": 0.873208,
-      "end": 1.337124
-    },
-    {
-      "text": "the",
-      "start": 1.504625,
-      "end": 1.594833
-    },
-    {
-      "text": "vanes",
-      "start": 1.60775,
-      "end": 1.89125
-    },
-    {
-      "text": "even",
-      "start": 1.904125,
-      "end": 2.2005
-    },
-    {
-      "text": "curve",
-      "start": 2.213416,
-      "end": 2.715999
-    },
-    {
-      "text": "like",
-      "start": 2.947958,
-      "end": 3.089708
+      "text": "stopping",
+      "start": 0.297375,
+      "end": 0.692125
     },
     {
       "text": "a",
-      "start": 3.102583,
-      "end": 3.1541239
+      "start": 0.70525,
+      "end": 0.757875
     },
     {
-      "text": "fan's",
-      "start": 3.167,
-      "end": 3.553583
+      "text": "fast",
+      "start": 0.771041,
+      "end": 1.126291
     },
     {
-      "text": "blades",
-      "start": 3.5665,
-      "end": 4.017541
+      "text": "car",
+      "start": 1.139458,
+      "end": 1.402624
     },
     {
-      "text": "to",
-      "start": 4.185041,
-      "end": 4.275249
+      "text": "makes",
+      "start": 1.415791,
+      "end": 1.665791
     },
     {
-      "text": "pump",
-      "start": 4.288125,
-      "end": 4.520083
+      "text": "even",
+      "start": 1.678958,
+      "end": 1.889499
     },
     {
       "text": "more",
-      "start": 4.533,
-      "end": 4.777833
+      "start": 1.902625,
+      "end": 2.126291
+    },
+    {
+      "text": "heat",
+      "start": 2.139458,
+      "end": 2.507874
+    },
+    {
+      "text": "So",
+      "start": 2.892125,
+      "end": 3.128958
+    },
+    {
+      "text": "some",
+      "start": 3.142125,
+      "end": 3.365791
+    },
+    {
+      "text": "use",
+      "start": 3.378958,
+      "end": 3.602624
+    },
+    {
+      "text": "curved",
+      "start": 3.615791,
+      "end": 3.957916
+    },
+    {
+      "text": "vanes",
+      "start": 3.971041,
+      "end": 4.392082
+    },
+    {
+      "text": "like",
+      "start": 4.523666,
+      "end": 4.655249
+    },
+    {
+      "text": "a",
+      "start": 4.668416,
+      "end": 4.721041
+    },
+    {
+      "text": "fan's",
+      "start": 4.734208,
+      "end": 5.115791
+    },
+    {
+      "text": "blades",
+      "start": 5.128958,
+      "end": 5.563166
+    },
+    {
+      "text": "to",
+      "start": 5.734208,
+      "end": 5.826333
+    },
+    {
+      "text": "pump",
+      "start": 5.839458,
+      "end": 6.076291
+    },
+    {
+      "text": "more",
+      "start": 6.089458,
+      "end": 6.326291
     },
     {
       "text": "air",
-      "start": 4.790708,
-      "end": 5.048458
+      "start": 6.339458,
+      "end": 6.589458
     }
   ],
-  "duration": 5.424,
-  "audio_sha256": "5b54268b5d48ab8dfa2c168e4a2968412ee7d248e0d8d973732a63203cbcdeed",
-  "available_seconds": 5.0000000000000036,
-  "fits": false
+  "duration": 6.984,
+  "audio_sha256": "b0c47d46491d1244e24d4db255482fa21b02deceb116c8aa19db72374f9305b3",
+  "available_seconds": 7.099999999999998,
+  "fits": true
 }

@@ -1,101 +1,126 @@
 {
-  "text": "The rear brakes do less of the stopping, so many cars just use plain, solid discs back there.",
+  "text": "Then why not make every disc hollow? The rear brakes do less of the stopping, so many cars use solid discs back there.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
+  "rate": "-5%",
   "words": [
     {
-      "text": "The",
+      "text": "Then",
       "start": 0.1,
-      "end": 0.293291
+      "end": 0.336833
+    },
+    {
+      "text": "why",
+      "start": 0.35,
+      "end": 0.481583
+    },
+    {
+      "text": "not",
+      "start": 0.49475,
+      "end": 0.731583
+    },
+    {
+      "text": "make",
+      "start": 0.74475,
+      "end": 0.928958
+    },
+    {
+      "text": "every",
+      "start": 0.942125,
+      "end": 1.126333
+    },
+    {
+      "text": "disc",
+      "start": 1.139458,
+      "end": 1.442083
+    },
+    {
+      "text": "hollow",
+      "start": 1.45525,
+      "end": 1.876291
+    },
+    {
+      "text": "The",
+      "start": 2.260541,
+      "end": 2.444749
     },
     {
       "text": "rear",
-      "start": 0.306166,
-      "end": 0.499457
+      "start": 2.457875,
+      "end": 2.65525
     },
     {
       "text": "brakes",
-      "start": 0.512375,
-      "end": 0.821666
+      "start": 2.668416,
+      "end": 2.984207
     },
     {
       "text": "do",
-      "start": 0.834541,
-      "end": 1.002082
+      "start": 2.997375,
+      "end": 3.168416
     },
     {
       "text": "less",
-      "start": 1.014958,
-      "end": 1.259791
+      "start": 3.181583,
+      "end": 3.444749
     },
     {
       "text": "of",
-      "start": 1.272666,
-      "end": 1.337082
+      "start": 3.457875,
+      "end": 3.523666
     },
     {
       "text": "the",
-      "start": 1.35,
-      "end": 1.414416
+      "start": 3.536833,
+      "end": 3.602624
     },
     {
       "text": "stopping",
-      "start": 1.427333,
-      "end": 1.917041
+      "start": 3.615791,
+      "end": 4.115791
     },
     {
       "text": "so",
-      "start": 2.277833,
-      "end": 2.380916
+      "start": 4.484208,
+      "end": 4.589458
     },
     {
       "text": "many",
-      "start": 2.393833,
-      "end": 2.664458
+      "start": 4.602625,
+      "end": 4.892083
     },
     {
       "text": "cars",
-      "start": 2.677333,
-      "end": 3.038166
-    },
-    {
-      "text": "just",
-      "start": 3.051041,
-      "end": 3.282999
+      "start": 4.90525,
+      "end": 5.273666
     },
     {
       "text": "use",
-      "start": 3.295875,
-      "end": 3.4505
-    },
-    {
-      "text": "plain",
-      "start": 3.463416,
-      "end": 3.901541
+      "start": 5.286833,
+      "end": 5.431583
     },
     {
       "text": "solid",
-      "start": 4.27525,
-      "end": 4.636083
+      "start": 5.44475,
+      "end": 5.813166
     },
     {
       "text": "discs",
-      "start": 4.648958,
-      "end": 4.932458
+      "start": 5.826333,
+      "end": 6.115791
     },
     {
       "text": "back",
-      "start": 4.945375,
-      "end": 5.177333
+      "start": 6.128958,
+      "end": 6.378958
     },
     {
       "text": "there",
-      "start": 5.190208,
-      "end": 5.486583
+      "start": 6.392125,
+      "end": 6.681583
     }
   ],
-  "duration": 5.88,
-  "audio_sha256": "138cba0754383369b1862db7acf1e984118b39e9ac4c3eef0987fc28b7b99e6e",
-  "available_seconds": 5.599999999999994,
-  "fits": false
+  "duration": 7.08,
+  "audio_sha256": "31843e1f480e9442b76e04f113e3673540006171382aa6aa0c2aa2b39eaeefe8",
+  "available_seconds": 7.5,
+  "fits": true
 }

@@ -61,7 +61,7 @@ def text_on_screen() -> dict:
     if Path(__file__).read_text().count(".text(") > 1:
         problems.append("assembly draws text of its own")
     cards = [k["text"] for k in tl.cards()]
-    if cards != ["WHY HOLLOW?", "HEAT", "80%", "BRAKE FADE", "2 PLATES", "VANES", "COOLING", "CURVED", "MIRROR IMAGES", "SOLID"]:
+    if cards != ["WHY HOLLOW?", "HEAT", "80%", "BRAKE FADE", "2 PLATES", "VANES", "COOLING", "MORE HEAT", "CURVED", "ONE WAY", "MIRROR IMAGES", "SOLID"]:
         problems.append(f"unexpected cards {cards}")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "cards": cards}
 
@@ -156,8 +156,9 @@ def visible_action(frames: list[dict]) -> dict:
     airy = lambda ps: all(p["air"] > 0 for p in ps)
     need("A0-hook", lambda ps: corner(ps) and turns(ps) and airy(ps) and all(p["heat"] >= 0.9 and p["warm"] for p in ps),
          "the glowing disc on the car turning, hot air leaving its edge")
-    need("A1-hollow", lambda ps: cut(ps, "window") and ps[0]["lid"] < 0.05 and ps[-1]["lid"] > 0.95, "the plate lifting off the hollow inside")
-    need("A2-fan", lambda ps: cut(ps, "window") and turns(ps) and airy(ps), "the vanes pumping air as it turns")
+    need("A1-hollow", lambda ps: cut(ps, "window") and ps[0]["lid"] < 0.05 and ps[-1]["lid"] > 0.95 and all(p["heat"] >= 0.5 for p in ps),
+         "the hot plate lifting off the hollow inside")
+    need("A2-glow", lambda ps: corner(ps) and turns(ps) and all(p["heat"] >= 0.95 for p in ps), "the disc hot enough to glow")
     need("B1-brake", lambda ps: corner(ps) and all(p["overlay"] == "pressure" and any(p["points"].get("hose", [])) for p in ps),
          "the pressure coming down the hose to the caliper")
     need("B2-squeeze", lambda ps: cut(ps, "section") and ps[0]["squeeze"] < 0.05
@@ -167,7 +168,6 @@ def visible_action(frames: list[dict]) -> dict:
     need("C1-again", lambda ps: sum(1 for a, b in zip(ps, ps[1:]) if a["squeeze"] < 0.5 <= b["squeeze"]) >= 2
          and ps[-1]["heat"] > ps[0]["heat"] + 0.15, "hard stops one after another, the heat stepping up")
     need("C2-builds", lambda ps: ps[-1]["heat"] > ps[0]["heat"] and all(p["heat"] >= 0.8 for p in ps), "the heat building up")
-    need("C3-push", lambda ps: all(p["squeeze"] > 0.99 and p["heat"] >= 0.9 for p in ps), "the pads pushing on the glowing disc")
     need("C4-fade", lambda ps: all(p["overlay"] == "grip" for p in ps) and ps[0]["grip"] > 0.95 and ps[-1]["grip"] < 0.3, "the grip fading")
     need("D1-plates", lambda ps: cut(ps, "wedge") and all(p["points"].get("plate_in") and p["points"].get("plate_out") for p in ps),
          "the two plates in section")
@@ -178,17 +178,17 @@ def visible_action(frames: list[dict]) -> dict:
     need("E3-in", lambda ps: cut(ps, "window") and turns(ps) and airy(ps), "cool air going in near the centre")
     need("E4-cools", lambda ps: corner(ps) and turns(ps) and airy(ps) and all(p["warm"] for p in ps) and ps[0]["heat"] > 0.95
          and ps[-1]["heat"] < ps[0]["heat"] - 0.3, "the glowing disc cooling as the hot air pours out")
-    need("E5-grip", lambda ps: corner(ps) and all(p["overlay"] == "grip" and p["squeeze"] > 0.99 for p in ps) and ps[0]["grip"] < 0.3
-         and ps[-1]["grip"] > 0.95 and ps[-1]["heat"] < 0.5, "the pads on the cooler disc, the grip coming back")
-    need("F1-fast", lambda ps: corner(ps, "curved") and all(p["paint"] == "red" for p in ps), "a fast car's curved-vane disc")
+    need("F1-fast", lambda ps: corner(ps, "curved") and all(p["paint"] == "red" for p in ps) and ps[-1]["heat"] >= 0.95
+         and ps[-1]["heat"] > ps[0]["heat"] + 0.3, "a fast car's disc making even more heat")
     need("F2-curved", lambda ps: cut(ps, "curved"), "the curved vanes")
     need("F3-pump", lambda ps: cut(ps, "curved") and turns(ps) and airy(ps), "the curved vanes pumping air")
-    need("G1-outside", lambda ps: corner(ps) and all(p["arrow"] for p in ps) and turns(ps), "the wheel turning, seen from outside")
-    need("G2-opposite", lambda ps: all(p["set"] == "bench" and p["arrows"] for p in ps) and turns(ps), "a left and a right disc turning opposite ways")
-    need("G3-mirror", lambda ps: all(p["set"] == "bench" for p in ps) and ps[0]["mirror"] < 0.05 and ps[-1]["mirror"] > 0.95,
+    need("G1-oneway", lambda ps: all(p["set"] == "bench" and p["arrows"] for p in ps) and turns(ps), "a curved-vane disc turning its one way")
+    need("G2-outside", lambda ps: corner(ps, "curved") and all(p["arrow"] for p in ps) and turns(ps), "the wheel turning, seen from outside")
+    need("G3-opposite", lambda ps: all(p["set"] == "bench" and p["arrows"] for p in ps) and turns(ps), "a left and a right disc turning opposite ways")
+    need("G4-mirror", lambda ps: all(p["set"] == "bench" for p in ps) and ps[0]["mirror"] < 0.05 and ps[-1]["mirror"] > 0.95,
          "the pair as mirror images")
-    need("H1-rear", lambda ps: cut(ps, "pair") and all(p["heat"] > p["heat_rear"] > 0.1 for p in ps), "the front disc hotter than the rear")
-    need("H2-plain", lambda ps: cut(ps, "rear"), "the plain rear disc")
+    need("H1-whynot", lambda ps: cut(ps, "rear"), "the plain rear disc")
+    need("H2-rear", lambda ps: cut(ps, "pair") and all(p["heat"] > p["heat_rear"] > 0.1 for p in ps), "the front disc hotter than the rear")
     need("H3-solid", lambda ps: cut(ps, "rear_wedge") and all(p["points"].get("solid") for p in ps), "a solid disc cut open: one slab, no channels")
     return {"status": "FAIL" if problems else "PASS", "problems": problems}
 

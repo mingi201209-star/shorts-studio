@@ -1,131 +1,156 @@
 {
-  "text": "But seen from outside, your left and right wheels spin opposite ways. So those discs come in a left and a right: mirror images.",
+  "text": "But curved vanes are made to spin one way, and seen from outside, your left and right wheels spin opposite ways. So the discs come in pairs: mirror images.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-3%",
+  "rate": "-5%",
   "words": [
     {
       "text": "But",
       "start": 0.1,
-      "end": 0.293291
+      "end": 0.297375
     },
     {
-      "text": "seen",
-      "start": 0.306166,
-      "end": 0.563916
+      "text": "curved",
+      "start": 0.310541,
+      "end": 0.665791
     },
     {
-      "text": "from",
-      "start": 0.576791,
-      "end": 0.744332
+      "text": "vanes",
+      "start": 0.678958,
+      "end": 0.981583
     },
     {
-      "text": "outside",
-      "start": 0.757208,
-      "end": 1.337124
+      "text": "are",
+      "start": 0.99475,
+      "end": 1.086875
     },
     {
-      "text": "your",
-      "start": 1.594833,
-      "end": 1.697916
+      "text": "made",
+      "start": 1.1,
+      "end": 1.323666
     },
     {
-      "text": "left",
-      "start": 1.710833,
-      "end": 2.084541
-    },
-    {
-      "text": "and",
-      "start": 2.239166,
-      "end": 2.406707
-    },
-    {
-      "text": "right",
-      "start": 2.419583,
-      "end": 2.677333
-    },
-    {
-      "text": "wheels",
-      "start": 2.690208,
-      "end": 2.922166
+      "text": "to",
+      "start": 1.336833,
+      "end": 1.402624
     },
     {
       "text": "spin",
-      "start": 2.935041,
-      "end": 3.166999
+      "start": 1.415791,
+      "end": 1.744749
     },
     {
-      "text": "opposite",
-      "start": 3.179916,
-      "end": 3.592291
+      "text": "one",
+      "start": 1.757875,
+      "end": 1.968416
     },
     {
-      "text": "ways",
-      "start": 3.605166,
-      "end": 4.043291
-    },
-    {
-      "text": "So",
-      "start": 4.418541,
-      "end": 4.663374
-    },
-    {
-      "text": "those",
-      "start": 4.676291,
-      "end": 4.882457
-    },
-    {
-      "text": "discs",
-      "start": 4.895375,
-      "end": 5.269083
-    },
-    {
-      "text": "come",
-      "start": 5.281958,
-      "end": 5.436583
-    },
-    {
-      "text": "in",
-      "start": 5.4495,
-      "end": 5.513916
-    },
-    {
-      "text": "a",
-      "start": 5.526791,
-      "end": 5.591207
-    },
-    {
-      "text": "left",
-      "start": 5.604125,
-      "end": 6.068041
+      "text": "way",
+      "start": 1.981583,
+      "end": 2.257916
     },
     {
       "text": "and",
-      "start": 6.235583,
-      "end": 6.364458
+      "start": 2.521041,
+      "end": 2.652624
     },
     {
-      "text": "a",
-      "start": 6.377333,
-      "end": 6.4159989
+      "text": "seen",
+      "start": 2.665791,
+      "end": 2.942124
+    },
+    {
+      "text": "from",
+      "start": 2.95525,
+      "end": 3.126291
+    },
+    {
+      "text": "outside",
+      "start": 3.139458,
+      "end": 3.744708
+    },
+    {
+      "text": "your",
+      "start": 4.1,
+      "end": 4.20525
+    },
+    {
+      "text": "left",
+      "start": 4.218416,
+      "end": 4.626291
+    },
+    {
+      "text": "and",
+      "start": 4.810541,
+      "end": 4.981582
     },
     {
       "text": "right",
-      "start": 6.428875,
-      "end": 6.802583
+      "start": 4.99475,
+      "end": 5.284208
+    },
+    {
+      "text": "wheels",
+      "start": 5.297375,
+      "end": 5.560541
+    },
+    {
+      "text": "spin",
+      "start": 5.573666,
+      "end": 5.810499
+    },
+    {
+      "text": "opposite",
+      "start": 5.823666,
+      "end": 6.271041
+    },
+    {
+      "text": "ways",
+      "start": 6.284208,
+      "end": 6.718416
+    },
+    {
+      "text": "So",
+      "start": 7.102625,
+      "end": 7.352625
+    },
+    {
+      "text": "the",
+      "start": 7.365791,
+      "end": 7.471041
+    },
+    {
+      "text": "discs",
+      "start": 7.484208,
+      "end": 7.826333
+    },
+    {
+      "text": "come",
+      "start": 7.839458,
+      "end": 7.984208
+    },
+    {
+      "text": "in",
+      "start": 7.997375,
+      "end": 8.115791
+    },
+    {
+      "text": "pairs",
+      "start": 8.128958,
+      "end": 8.602624
     },
     {
       "text": "mirror",
-      "start": 7.202041,
-      "end": 7.472666
+      "start": 8.786833,
+      "end": 9.128958
     },
     {
       "text": "images",
-      "start": 7.485583,
-      "end": 8.001041
+      "start": 9.142125,
+      "end": 9.668458
     }
   ],
-  "duration": 8.4,
-  "audio_sha256": "a8b83446d19c15de49c78fdb3d1cb45db290a6d0c2821c4842cd4b0e629100c8",
-  "available_seconds": 7.5,
+  "duration": 10.056,
+  "audio_sha256": "336e49c6fce22fa0e2feda2ee443696408de5c34d05a97e06486516e0bd4344a",
+  "available_seconds": 9.300000000000004,
   "fits": false
 }

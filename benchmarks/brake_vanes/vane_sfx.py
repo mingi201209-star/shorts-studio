@@ -2,7 +2,7 @@
 room tone and the disc's soft whir while it turns, a hydraulic push when the pressure comes down the hose, the pads' hiss as they
 clamp, three hard stops (each a rising friction rush), the hot disc's ticking and sizzle; in the cutaway a quiet studio, a metal clink
 as the plate's lid lifts off, the air's breathy rush through the channels while the disc turns (brighter when it leaves hot); at the
-bench the pair's whir. The channel's reveal sting on the reveal (G3-mirror), a low pulse and drone under it all. The voice starts at
+bench the pair's whir. The channel's reveal sting on the reveal (G4-mirror), a low pulse and drone under it all. The voice starts at
 once (hook rule 4), so nothing plays alone before it."""
 from __future__ import annotations
 

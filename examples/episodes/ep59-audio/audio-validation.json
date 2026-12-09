@@ -2,388 +2,387 @@
  "status": "PASS",
  "voice": "en-US-AndrewNeural",
  "rate": "+5%",
- "seconds": 53.208,
+ "seconds": 53.775,
  "cues": [
   {
    "start": 0.06,
-   "end": 0.9620409999999999,
+   "end": 0.9810829999999999,
    "text": "This brake disc"
   },
   {
-   "start": 0.987833,
-   "end": 1.696582,
+   "start": 1.007375,
+   "end": 1.731041,
    "text": "isn't solid."
   },
   {
-   "start": 1.856582,
-   "end": 2.776873,
-   "text": "It's hollow, and"
+   "start": 1.891041,
+   "end": 2.93054,
+   "text": "It's hollow, because"
   },
   {
-   "start": 2.78979,
-   "end": 3.678956,
-   "text": "the vanes inside"
+   "start": 2.943666,
+   "end": 3.601582,
+   "text": "brakes can get"
   },
   {
-   "start": 3.691831,
-   "end": 4.258873,
-   "text": "turn it into"
+   "start": 3.6147489999999998,
+   "end": 4.114749,
+   "text": "hot enough"
   },
   {
-   "start": 4.271748,
-   "end": 4.787206,
-   "text": "a fan."
+   "start": 4.127916,
+   "end": 4.575249,
+   "text": "to glow."
   },
   {
-   "start": 5.20722325,
-   "end": 5.87730625,
+   "start": 4.995245125,
+   "end": 5.679453125000001,
    "text": "When you brake,"
   },
   {
-   "start": 6.03730625,
-   "end": 6.771848250000001,
+   "start": 5.839453125,
+   "end": 6.602578125000001,
    "text": "the pads squeeze"
   },
   {
-   "start": 6.784723250000001,
-   "end": 7.6352642500000005,
-   "text": "the spinning disc,"
+   "start": 6.615745125000001,
+   "end": 7.367869125000001,
+   "text": "the disc, and"
   },
   {
-   "start": 7.795264250000001,
-   "end": 8.323638250000002,
-   "text": "and your car's"
+   "start": 7.381037125000001,
+   "end": 8.209995125000003,
+   "text": "your car's speed"
   },
   {
-   "start": 8.33651425,
-   "end": 8.980847250000002,
-   "text": "speed turns"
+   "start": 8.223120125000001,
+   "end": 9.052078125000001,
+   "text": "turns into heat."
   },
   {
-   "start": 8.993722250000001,
-   "end": 9.47055525,
-   "text": "into heat."
+   "start": 9.212078125000001,
+   "end": 10.593661125,
+   "text": "Over 80 percent soaks"
   },
   {
-   "start": 9.63055525,
-   "end": 10.60992925,
-   "text": "Over 80 percent of"
+   "start": 10.606828125000002,
+   "end": 11.343661125,
+   "text": "into the disc."
   },
   {
-   "start": 10.622847250000001,
-   "end": 11.305805250000002,
-   "text": "it soaks into"
-  },
-  {
-   "start": 11.31872225,
-   "end": 11.84705525,
-   "text": "the disc."
-  },
-  {
-   "start": 12.267072500000001,
-   "end": 13.117571500000002,
+   "start": 11.763657250000001,
+   "end": 12.684698250000002,
    "text": "Brake hard again"
   },
   {
-   "start": 13.1562385,
-   "end": 13.921904500000002,
+   "start": 12.737323250000001,
+   "end": 13.502573250000001,
    "text": "and again, and"
   },
   {
-   "start": 13.934779500000001,
-   "end": 14.682196500000002,
-   "text": "that heat builds"
+   "start": 13.515739250000001,
+   "end": 14.239406250000002,
+   "text": "the heat builds"
   },
   {
-   "start": 14.695113500000001,
-   "end": 15.275029500000002,
-   "text": "up until the"
+   "start": 14.252573250000001,
+   "end": 15.055198250000002,
+   "text": "until the pads"
   },
   {
-   "start": 15.287904500000002,
-   "end": 16.1384045,
-   "text": "pads start to"
-  },
-  {
-   "start": 16.1512795,
-   "end": 16.9374045,
+   "start": 15.068364250000002,
+   "end": 15.818364250000002,
    "text": "lose their grip."
   },
   {
-   "start": 17.097404500000003,
-   "end": 18.051029500000002,
+   "start": 15.978364250000002,
+   "end": 16.95203025,
    "text": "That's brake fade."
   },
   {
-   "start": 18.471046750000003,
-   "end": 19.04692075,
-   "text": "That's why the"
+   "start": 17.372026375000004,
+   "end": 18.043067375000003,
+   "text": "So the disc"
   },
   {
-   "start": 19.060921750000002,
-   "end": 19.959796750000002,
-   "text": "disc is hollow:"
+   "start": 18.056234375000003,
+   "end": 18.966234375000003,
+   "text": "is hollow: two"
   },
   {
-   "start": 20.119796750000003,
-   "end": 21.262920750000003,
-   "text": "two plates, held"
+   "start": 18.979401375000002,
+   "end": 20.152567375000004,
+   "text": "plates, held apart"
   },
   {
-   "start": 21.276962750000003,
-   "end": 22.189878750000002,
-   "text": "apart by rows"
+   "start": 20.165692375000003,
+   "end": 20.770984375000005,
+   "text": "by rows of"
   },
   {
-   "start": 22.20392075,
-   "end": 23.06616975,
-   "text": "of vanes, with"
+   "start": 20.784109375000003,
+   "end": 21.641442375000004,
+   "text": "vanes, with air"
   },
   {
-   "start": 23.08021175,
-   "end": 23.69816975,
-   "text": "air channels"
+   "start": 21.654609375000003,
+   "end": 22.720400375000004,
+   "text": "channels in between."
   },
   {
-   "start": 23.71221175,
-   "end": 24.358294750000002,
-   "text": "in between."
-  },
-  {
-   "start": 24.778312000000003,
-   "end": 25.733353,
+   "start": 23.140396500000005,
+   "end": 24.048271500000002,
    "text": "As it spins,"
   },
   {
-   "start": 25.893353,
-   "end": 26.651812000000003,
+   "start": 24.208271500000002,
+   "end": 24.971396500000004,
    "text": "the vanes fling"
   },
   {
-   "start": 26.665853000000002,
-   "end": 27.368103,
+   "start": 24.984563500000004,
+   "end": 25.616146500000003,
    "text": "hot air out"
   },
   {
-   "start": 27.382145,
-   "end": 28.042270000000002,
+   "start": 25.629313500000002,
+   "end": 26.247729500000005,
    "text": "of the edge,"
   },
   {
-   "start": 28.202270000000002,
-   "end": 28.932604,
+   "start": 26.407729500000002,
+   "end": 27.118270500000005,
    "text": "and cool air"
   },
   {
-   "start": 28.946645000000004,
-   "end": 29.634853,
+   "start": 27.131395500000004,
+   "end": 27.802437500000003,
    "text": "rushes in near"
   },
   {
-   "start": 29.648895000000003,
-   "end": 30.15452,
-   "text": "the center."
+   "start": 27.815604500000003,
+   "end": 28.922978500000003,
+   "text": "the center, carrying"
   },
   {
-   "start": 30.31452,
-   "end": 30.988645,
-   "text": "That pulls the"
+   "start": 28.936145500000002,
+   "end": 29.554561500000005,
+   "text": "the heat away."
   },
   {
-   "start": 31.002729000000002,
-   "end": 31.738561,
-   "text": "heat out, so"
+   "start": 29.974557625000006,
+   "end": 30.632432625000003,
+   "text": "But stopping a"
   },
   {
-   "start": 31.752602000000003,
-   "end": 32.426769,
-   "text": "the brakes can"
+   "start": 30.645598625000005,
+   "end": 31.540348625000004,
+   "text": "fast car makes"
   },
   {
-   "start": 32.440811000000004,
-   "end": 33.213269000000004,
-   "text": "keep their grip."
+   "start": 31.553515625000006,
+   "end": 32.382431625,
+   "text": "even more heat."
   },
   {
-   "start": 33.633286250000005,
-   "end": 34.39357725,
-   "text": "On some fast"
+   "start": 32.542431625000006,
+   "end": 33.252930625000005,
+   "text": "So some use"
   },
   {
-   "start": 34.40649425,
-   "end": 35.417035250000005,
-   "text": "cars, the vanes"
+   "start": 33.26609762500001,
+   "end": 34.305555625000004,
+   "text": "curved vanes, like"
   },
   {
-   "start": 35.429910250000006,
-   "end": 36.54353425,
-   "text": "even curve, like"
-  },
-  {
-   "start": 36.55640925,
-   "end": 37.47136725,
+   "start": 34.31872262500001,
+   "end": 35.213472625,
    "text": "a fan's blades,"
   },
   {
-   "start": 37.631367250000004,
-   "end": 37.966409250000005,
+   "start": 35.373472625000005,
+   "end": 35.71555562500001,
    "text": "to pump"
   },
   {
-   "start": 37.97932625000001,
-   "end": 38.49478425,
+   "start": 35.728722625,
+   "end": 36.228722625,
    "text": "more air."
   },
   {
-   "start": 38.9148015,
-   "end": 39.5591335,
-   "text": "But seen from"
+   "start": 36.64871875000001,
+   "end": 37.53030175000001,
+   "text": "But curved vanes"
   },
   {
-   "start": 39.5720095,
-   "end": 40.8016335,
+   "start": 37.54346875000001,
+   "end": 37.95134275000001,
+   "text": "are made to"
+  },
+  {
+   "start": 37.964509750000005,
+   "end": 38.80663475000001,
+   "text": "spin one way,"
+  },
+  {
+   "start": 38.966634750000004,
+   "end": 39.57188475,
+   "text": "and seen from"
+  },
+  {
+   "start": 39.585051750000005,
+   "end": 40.87659275000001,
    "text": "outside, your left"
   },
   {
-   "start": 40.956258500000004,
-   "end": 41.639258500000004,
+   "start": 41.036592750000004,
+   "end": 41.786592750000004,
    "text": "and right wheels"
   },
   {
-   "start": 41.6521335,
-   "end": 42.7603835,
+   "start": 41.799717750000006,
+   "end": 42.94446775000001,
    "text": "spin opposite ways."
   },
   {
-   "start": 42.9203835,
-   "end": 43.770925500000004,
-   "text": "So those discs"
+   "start": 43.104467750000005,
+   "end": 43.82817575000001,
+   "text": "So the discs"
   },
   {
-   "start": 43.783800500000005,
-   "end": 44.0930495,
-   "text": "come in a"
+   "start": 43.84130075000001,
+   "end": 44.60446675000001,
+   "text": "come in pairs:"
   },
   {
-   "start": 44.1059675,
-   "end": 44.9102995,
-   "text": "left and a"
+   "start": 44.764466750000004,
+   "end": 45.646091750000004,
+   "text": "mirror images."
   },
   {
-   "start": 44.9231755,
-   "end": 46.2558835,
-   "text": "right: mirror images."
+   "start": 46.06608787500001,
+   "end": 46.69767087500001,
+   "text": "Then why not"
   },
   {
-   "start": 46.675900750000004,
-   "end": 47.39756675,
+   "start": 46.71083787500001,
+   "end": 47.09242087500001,
+   "text": "make every"
+  },
+  {
+   "start": 47.105545875000004,
+   "end": 47.84237887500001,
+   "text": "disc hollow?"
+  },
+  {
+   "start": 48.002378875000005,
+   "end": 48.72604487500001,
    "text": "The rear brakes"
   },
   {
-   "start": 47.410441750000004,
-   "end": 47.912982750000005,
+   "start": 48.73921287500001,
+   "end": 49.26550387500001,
    "text": "do less of"
   },
   {
-   "start": 47.925900750000004,
-   "end": 48.75602475,
+   "start": 49.27867087500001,
+   "end": 50.122878875000005,
    "text": "the stopping, so"
   },
   {
-   "start": 48.76894175,
-   "end": 49.65810775,
-   "text": "many cars just"
+   "start": 50.13604587500001,
+   "end": 50.96500387500001,
+   "text": "many cars use"
   },
   {
-   "start": 49.670983750000005,
-   "end": 50.79748275,
-   "text": "use plain, solid"
+   "start": 50.978170875,
+   "end": 51.649211875000006,
+   "text": "solid discs"
   },
   {
-   "start": 50.81035775,
-   "end": 51.647982750000004,
-   "text": "discs back there."
+   "start": 51.66237887500001,
+   "end": 52.21500387500001,
+   "text": "back there."
   }
  ],
  "beats": [
   {
    "start": 0,
-   "end": 5.147223250000001,
-   "narration_en": "This brake disc isn't solid. It's hollow, and the vanes inside turn it into a fan.",
-   "source_audio_sha256": "b9b414c1ea778b976fb0e59531b3df4a28aeac56144a85491c408bfbcc5ceafd"
+   "end": 4.935245125000001,
+   "narration_en": "This brake disc isn't solid. It's hollow, because brakes can get hot enough to glow.",
+   "source_audio_sha256": "763c10cd637d99a06bac9485e51ef60b5ebf75329513328c6e098f4a6d65b687"
   },
   {
-   "start": 5.147223250000001,
-   "end": 12.2070725,
-   "narration_en": "When you brake, the pads squeeze the spinning disc, and your car's speed turns into heat. Over 80 percent of it soaks into the disc.",
-   "source_audio_sha256": "02f669e3bf66a2d9a8bf8936e164ff9383ece7c213cfc64fec728977db4cabfd"
+   "start": 4.935245125000001,
+   "end": 11.703657250000001,
+   "narration_en": "When you brake, the pads squeeze the disc, and your car's speed turns into heat. Over 80 percent soaks into the disc.",
+   "source_audio_sha256": "2920f0ddbcb3bff0b90355fa1339c937bde6efd9e178a1ad785ac4cafb62e13f"
   },
   {
-   "start": 12.2070725,
-   "end": 18.41104675,
-   "narration_en": "Brake hard again and again, and that heat builds up until the pads start to lose their grip. That's brake fade.",
-   "source_audio_sha256": "976a21ef288bd0a5ceb5cbb9162a4dc9bb90bc71e39d43f171170a2b40103667"
+   "start": 11.703657250000001,
+   "end": 17.312026375000002,
+   "narration_en": "Brake hard again and again, and the heat builds until the pads lose their grip. That's brake fade.",
+   "source_audio_sha256": "76eec49ede9e8513a6bda114270a46e0005f0e15b4e0cb848d4497fc79538efb"
   },
   {
-   "start": 18.41104675,
-   "end": 24.718312,
-   "narration_en": "That's why the disc is hollow: two plates, held apart by rows of vanes, with air channels in between.",
-   "source_audio_sha256": "5502d11b407be82e211d751a5e7433a8eb979087b720132e218497b70013fd32"
+   "start": 17.312026375000002,
+   "end": 23.080396500000003,
+   "narration_en": "So the disc is hollow: two plates, held apart by rows of vanes, with air channels in between.",
+   "source_audio_sha256": "1a7ab7deaa5659102df30d7437db094ebe59151874f5b1b051e8d8695c5f0bb5"
   },
   {
-   "start": 24.718312,
-   "end": 33.57328625,
-   "narration_en": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center. That pulls the heat out, so the brakes can keep their grip.",
-   "source_audio_sha256": "303c6d17738ca1c8ca74a0e06fb85187a10016f71832e360f9b52253711371db"
+   "start": 23.080396500000003,
+   "end": 29.914557625000004,
+   "narration_en": "As it spins, the vanes fling hot air out of the edge, and cool air rushes in near the center, carrying the heat away.",
+   "source_audio_sha256": "2fd1b956a76ee26d325f6c64dfe68f801f98377d9eb0e097e52b3d2fec7c7b27"
   },
   {
-   "start": 33.57328625,
-   "end": 38.8548015,
-   "narration_en": "On some fast cars, the vanes even curve, like a fan's blades, to pump more air.",
-   "source_audio_sha256": "06efbbeb815ce16430a1d3038c366c203be517ff188895218d00bfafc8b8c39a"
+   "start": 29.914557625000004,
+   "end": 36.588718750000005,
+   "narration_en": "But stopping a fast car makes even more heat. So some use curved vanes, like a fan's blades, to pump more air.",
+   "source_audio_sha256": "c6cbba0178b60cc1880b89831bb650f19f9eea2ca5403d5ff7fb84ec98f6b9d2"
   },
   {
-   "start": 38.8548015,
-   "end": 46.61590075,
-   "narration_en": "But seen from outside, your left and right wheels spin opposite ways. So those discs come in a left and a right: mirror images.",
-   "source_audio_sha256": "35da273bd4290f14dac71d796504a5e199d70eb702973ff63aced4ffa2a52a71"
+   "start": 36.588718750000005,
+   "end": 46.006087875000006,
+   "narration_en": "But curved vanes are made to spin one way, and seen from outside, your left and right wheels spin opposite ways. So the discs come in pairs: mirror images.",
+   "source_audio_sha256": "ac71fb613c2efb688e7ef2a6b6a6d9fe00dad705ecca29ca092766e9e21b259a"
   },
   {
-   "start": 46.61590075,
-   "end": 52.008,
-   "narration_en": "The rear brakes do less of the stopping, so many cars just use plain, solid discs back there.",
-   "source_audio_sha256": "855dbc1bd88bbce26b022fd3db1d07747560ae624e0804e644d5b9d40267859a"
+   "start": 46.006087875000006,
+   "end": 52.575,
+   "narration_en": "Then why not make every disc hollow? The rear brakes do less of the stopping, so many cars use solid discs back there.",
+   "source_audio_sha256": "439de5c19762e63eb5759ecd902f8deac4c56f77d6e1f517159b0563fb8f9fe5"
   }
  ],
  "silence_gaps": [
-  0.516708,
-  0.541937,
-  0.539917,
-  0.540083,
-  0.303187,
-  0.502687,
-  0.555562,
-  0.533646,
-  0.322333
+  0.492542,
+  0.525438,
+  0.525021,
+  0.534687,
+  0.518104,
+  0.559187,
+  0.524417,
+  0.336208
  ],
  "loudness": {
-  "integrated_lufs": -16.5,
-  "loudness_range_lu": 2.5,
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.2,
   "true_peak_dbfs": -1.5,
   "shot_integrated_lufs": [
+   -16.3,
    -15.9,
-   -16.4,
-   -16.1,
-   -17.1,
-   -17.1,
-   -15.9,
+   -16.2,
    -16.5,
-   -16.8,
-   -16.8,
-   -16.2
+   -17.1,
+   -15.8,
+   -15.9,
+   -15.7,
+   -17.3,
+   -15.7
   ]
  },
  "production_approved": false,
- "narration_sha256": "598a84ac833c2168cc9edc88300bf6e7db00fbe064e229a29cdae42d7aa13e90",
+ "narration_sha256": "17c995c95a30fac8acef595d44d7369059ab094409001ab756dd77e38c0a78da",
  "tail_hold_s": 1.2
 }

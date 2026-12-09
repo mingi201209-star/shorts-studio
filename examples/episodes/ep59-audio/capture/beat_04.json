@@ -1,106 +1,101 @@
 {
-  "text": "That's why the disc is hollow: two plates, held apart by rows of vanes, with air channels in between.",
+  "text": "So the disc is hollow: two plates, held apart by rows of vanes, with air channels in between.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-11%",
+  "rate": "-5%",
   "words": [
     {
-      "text": "That's",
+      "text": "So",
       "start": 0.1,
-      "end": 0.394958
-    },
-    {
-      "text": "why",
-      "start": 0.409,
-      "end": 0.535416
+      "end": 0.336833
     },
     {
       "text": "the",
-      "start": 0.549458,
-      "end": 0.675874
+      "start": 0.35,
+      "end": 0.45525
     },
     {
       "text": "disc",
-      "start": 0.689875,
-      "end": 1.012916
+      "start": 0.468416,
+      "end": 0.771041
     },
     {
       "text": "is",
-      "start": 1.026958,
-      "end": 1.139333
+      "start": 0.784208,
+      "end": 0.889458
     },
     {
       "text": "hollow",
-      "start": 1.153375,
-      "end": 1.58875
+      "start": 0.902625,
+      "end": 1.297375
     },
     {
       "text": "two",
-      "start": 1.996083,
-      "end": 2.248874
+      "start": 1.652625,
+      "end": 1.889458
     },
     {
       "text": "plates",
-      "start": 2.262916,
-      "end": 2.796624
+      "start": 1.902625,
+      "end": 2.389458
     },
     {
       "text": "held",
-      "start": 3.105625,
-      "end": 3.288208
+      "start": 2.678958,
+      "end": 2.849999
     },
     {
       "text": "apart",
-      "start": 3.30225,
-      "end": 3.667416
+      "start": 2.863166,
+      "end": 3.205291
     },
     {
       "text": "by",
-      "start": 3.681458,
-      "end": 3.835958
+      "start": 3.218416,
+      "end": 3.363166
     },
     {
       "text": "rows",
-      "start": 3.85,
-      "end": 4.215166
+      "start": 3.376333,
+      "end": 3.718458
     },
     {
       "text": "of",
-      "start": 4.229208,
-      "end": 4.313458
+      "start": 3.731583,
+      "end": 3.823708
     },
     {
       "text": "vanes",
-      "start": 4.327541,
-      "end": 4.762916
+      "start": 3.836833,
+      "end": 4.244708
     },
     {
       "text": "with",
-      "start": 5.01575,
-      "end": 5.184291
+      "start": 4.481583,
+      "end": 4.639458
     },
     {
       "text": "air",
-      "start": 5.198333,
-      "end": 5.324749
+      "start": 4.652625,
+      "end": 4.771041
     },
     {
       "text": "channels",
-      "start": 5.33875,
-      "end": 5.816291
+      "start": 4.784208,
+      "end": 5.231583
     },
     {
       "text": "in",
-      "start": 5.830333,
-      "end": 5.914583
+      "start": 5.24475,
+      "end": 5.323708
     },
     {
       "text": "between",
-      "start": 5.928666,
-      "end": 6.476416
+      "start": 5.336833,
+      "end": 5.849999
     }
   ],
-  "duration": 6.912,
-  "audio_sha256": "f65230a155d6d92bd0bfd5fd4d49c5100947938f0e15a073631cbacb8c5d6683",
-  "available_seconds": 5.600000000000001,
+  "duration": 6.24,
+  "audio_sha256": "0e3b376076e4953b57774582009623fa97a7bfd2fd9ddbf010f54fb1e048bb4a",
+  "available_seconds": 5.899999999999999,
   "fits": false
 }
