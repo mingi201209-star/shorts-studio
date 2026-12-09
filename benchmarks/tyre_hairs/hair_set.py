@@ -186,7 +186,7 @@ def materials() -> dict:
     st = R.pbr("Press steel", (0.42, 0.43, 0.45), 0.36, 1.0)
     R.micro(st, scale=600.0, bump=0.03, rough_var=0.35, smudge=0.6)
     M["steel"] = st
-    paint = R.pbr("Machine paint", (0.09, 0.18, 0.27), 0.42, 0.0, coat_weight=0.4, coat_roughness=0.25)
+    paint = R.pbr("Machine paint", (0.045, 0.055, 0.05), 0.48, 0.0, coat_weight=0.25, coat_roughness=0.3)       # worn plant green-grey
     R.micro(paint, scale=300.0, bump=0.02, rough_var=0.25, smudge=0.4)
     M["machine"] = paint
     cut = R.pbr("Cut steel", (0.74, 0.75, 0.77), 0.2, 1.0)                   # a sectioned face: freshly ground, finer and brighter
@@ -198,7 +198,7 @@ def materials() -> dict:
     M["spring"] = spring
     hole = R.pbr("Vent hole", (0.0, 0.0, 0.0), 0.9, 0.0)
     M["hole"] = hole
-    floor = R.pbr("Workshop floor", (0.16, 0.16, 0.16), 0.7, 0.0)
+    floor = R.pbr("Workshop floor", (0.075, 0.074, 0.07), 0.6, 0.0)                                         # sealed concrete
     R.micro(floor, scale=40.0, bump=0.15, rough_var=0.3, smudge=0.8)
     M["floor"] = floor
     back = R.pbr("Backdrop", (0.035, 0.037, 0.04), 0.8, 0.0)
@@ -238,8 +238,7 @@ def _side_plate_profile():
     """(r, z) outline of a side plate seen in section (z along the tyre's axle, plate on the +z side): its face follows the sidewall
     GAP clear of it, from the bead to the crown's edge, then a flat face up to the segments' outer radius."""
     prof, is_crown = G.outer_profile(40)
-    side = [(x, r) for (x, r), c in zip(prof, is_crown) if not c and x > 0][::-1]      # crown edge -> bead on the +x side
-    side = side[::-1]                                                                    # bead -> crown edge
+    side = [(x, r) for (x, r), c in zip(prof, is_crown) if not c and x > 0][::-1]      # the +x side, bead -> crown edge
     pts = []
     for i, (x, r) in enumerate(side):
         j0, j1 = max(i - 1, 0), min(i + 1, len(side) - 1)

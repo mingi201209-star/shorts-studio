@@ -224,6 +224,21 @@ def hair_mesh(paths, scale_len=None):
     return np.array(V), np.array(Q, int), np.array(T, int)
 
 
+TRIM_CUT = -0.022            # the trimmer cuts a hair once its root comes this close before the top (the blade's leading edge, with margin)
+TRIM_PAST = 0.17             # the hairs under and just past the blade and its holder (out to x = 54 mm) were cut before the shot starts
+
+
+def trim_scale(paths, spin: float) -> np.ndarray:
+    """Hair lengths on the trimming spindle after it has turned the tyre from 0 to `spin` (phi = theta + spin; the blade sits over
+    phi = 0): 1 for a hair the blade has not reached, 0 (a stub flush with the rubber) for one it has cut."""
+    out = np.ones(len(paths))
+    for i, h in enumerate(paths):
+        th = h["theta"] % (2 * math.pi)
+        if th + spin >= 2 * math.pi + TRIM_CUT or th <= TRIM_PAST:
+            out[i] = 0.0
+    return out
+
+
 def roll_clamp(verts, angle, ground_z):
     """The tyre turned by `angle` about its axle (centre at the origin) and pressed onto the road at z = ground_z: whatever would go
     below the road is laid flat on it (the contact patch), never through it."""
@@ -245,7 +260,7 @@ def segment_mesh(k, n_theta=170, n_x=200):
     t0 = k * 2 * math.pi / SEGMENTS
     t1 = (k + 1) * 2 * math.pi / SEGMENTS
     th = np.linspace(t0 + 0.0004, t1 - 0.0004, n_theta)          # a hair-line between neighbouring segments
-    xs = np.linspace(-CROWN_HALF - 0.004, CROWN_HALF + 0.004, n_x)
+    xs = np.linspace(-CROWN_HALF - 0.0002, CROWN_HALF + 0.0002, n_x)   # stops 0.2 mm short of the side plates' faces
     T, X = np.meshgrid(th, xs, indexing="ij")
     rin = crown_r(np.clip(X, -CROWN_HALF, CROWN_HALF)) - tread_depth(T, np.clip(X, -CROWN_HALF, CROWN_HALF)) + GAP
     face = np.stack([rin * np.sin(T), X, rin * np.cos(T)], -1)
@@ -319,7 +334,7 @@ class Valve:
     HEAD_T = 0.0004
     HEAD_DROP = 0.0007         # open: the head hangs this far below the mould face
     STEM_R = 0.00035
-    STEM_L = 0.0050
+    STEM_L = 0.0065
     COIL_R = 0.00075           # the spring's mean radius (it sits on the head's top, round the stem)
     WIRE_R = 0.00011
     SHOULDER_Z = 0.0058        # the spring's upper seat (a shoulder in the bore)

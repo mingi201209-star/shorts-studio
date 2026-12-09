@@ -62,3 +62,32 @@ def test_road_contact_flattens_instead_of_passing_through():
     v = np.array([[0.0, 0.0, -G.R], [0.0, 0.0, G.R], [0.2, 0.0, -0.25]])
     out = G.roll_clamp(v, 0.3, -G.R + 0.012)
     assert (out[:, 2] >= -G.R + 0.012 - 1e-12).all()
+
+
+def test_segments_stop_short_of_the_side_plates():
+    V, _Q, _ = G.segment_mesh(0, 20, 40)
+    assert np.abs(V[:, 1]).max() < G.CROWN_HALF + G.GAP          # the side plates' flat faces sit at CROWN_HALF + GAP
+
+
+def test_trimmer_cuts_a_hair_before_the_blade_reaches_it():
+    paths = G.hair_paths()
+    k0 = G.trim_scale(paths, 0.0)                                    # before it turns, only a hair already under the blade is cut
+    for h, s in zip(paths, k0):
+        th = h["theta"] % (2 * math.pi)
+        assert (s == 0.0) == (th > 2 * math.pi + G.TRIM_CUT or th <= G.TRIM_PAST)
+    k = G.trim_scale(paths, 1.0)
+    for h, s in zip(paths, k):
+        phi = h["theta"] % (2 * math.pi) + 1.0
+        if phi > 2 * math.pi - 0.0126:                              # past the blade's leading edge (x = -4 mm at the top)
+            assert s == 0.0
+    assert G.trim_scale(paths, 2 * math.pi + 0.1).max() == 0.0     # one full turn shaves them all
+
+
+def test_timeline_rules():
+    from benchmarks import hook_gate
+    from benchmarks.tyre_hairs import hair_timeline as tl
+    segs = tl.segments()
+    assert tl.pace(segs)["status"] == "PASS"
+    assert tl.scene_alignment(segs)["status"] == "PASS"
+    assert hook_gate.first_second(tl.cards(), tl.first_word_s())["status"] == "PASS"
+    assert sum(s["reveal"] for s in segs) == 1
