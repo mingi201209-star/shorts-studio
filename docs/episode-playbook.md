@@ -48,6 +48,10 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
       per shot (slow motion where the event is fast).
 - [ ] `pace()` gate passes: the opening shot is HELD through the first line (2-3.6 s; benchmarks/hook_gate.py), at least 18 cuts a
       minute, 160-200 wpm, at most 40 s. (The old "first cut by 1.5 s" cut away from the money shot: EP.14-EP.19, 2026-11-22.)
+- [ ] The first second (owner's Studio 2026-12-09, EP.56: 51.8 % swiped away though viewers who stayed watched 88 %): a keyword or
+      question card on screen from frame 0 through 1.0 s; the narrator's first word by 0.15 s (no scene-sound lead-in; effects play
+      under the voice); line 1 states the stakes or the surprise, not only a question. Gate: `hook_gate.first_second(cards,
+      first_word_s)` in the assembly. The held, readable opening shot (rules 1-2) stays.
 - [ ] Opening framing: the whole car (or machine) in the middle of the event, hero 3/4 or mid-wide, readable at phone size; never an
       extreme close-up or an abstract top-down view as frame 1. The renderer reports "subject_box"; the assembly's opening_hook gate
       checks the first second.

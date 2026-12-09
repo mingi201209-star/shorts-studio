@@ -37,3 +37,15 @@ def test_part_closeup():
     assert hg.part_closeup([{"label": "F2", "part": "brake", "boxes": [small] * 4}])["status"] == "FAIL"
     assert hg.part_closeup([{"label": "F2", "part": "brake", "boxes": [[0.7, 1.6, 0.3, 0.6]] * 4}])["status"] == "FAIL"  # cut off
     assert hg.part_closeup([])["status"] == "FAIL"                     # an explainer with no part close-up at all
+
+
+def test_first_second():
+    from benchmarks.hook_gate import first_second
+    ok = first_second([{"t0": 0.0, "t1": 1.4, "text": "WHY THESE DOTS?"}], 0.05)
+    assert ok["status"] == "PASS", ok
+    late_card = first_second([{"t0": 2.9, "t1": 4.0, "text": "3 JOBS"}], 0.05)
+    assert late_card["status"] == "FAIL"
+    short_card = first_second([{"t0": 0.0, "t1": 0.6, "text": "WHY?"}], 0.0)
+    assert short_card["status"] == "FAIL"
+    lead_in = first_second([{"t0": 0.0, "t1": 1.2, "text": "WHY?"}], 0.4)       # EP.56's 0.4 s of hum before the voice
+    assert lead_in["status"] == "FAIL"

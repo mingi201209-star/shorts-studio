@@ -12,7 +12,15 @@ Rules (gate):
 2. During the first second the subject (the car, or the machine) is in frame and readable: at least 85 % of its projected box inside
    the picture, or, when it fills the picture (at least 70 % of the width), at least 60 % of it inside; and never less than 30 % of
    the width. An extreme close-up (EP.19 v1: one wheel filling the frame) fails: most of the car is outside the picture.
-The renderers report the subject's projected box per frame ("subject_box": [x0, x1, y0, y1] in 0..1 view coordinates)."""
+The renderers report the subject's projected box per frame ("subject_box": [x0, x1, y0, y1] in 0..1 view coordinates).
+
+Added 2026-12-09 (owner's Studio, EP.56): 48.2 % viewed, 51.8 % swiped away, while those who stayed watched 0:45 of 51 s (88 %, 0:17
+above the channel's usual). The film held; the first second did not. EP.56 opened on a quiet held close-up with no words on screen
+until the second shot's "3 JOBS" card and 0.4 s of cabin hum before the first word. Rules 3-4 (gate `first_second`):
+3. A keyword/question card is on screen from frame 0 through at least the first 1.0 s (the feed shows the video, not the thumbnail).
+4. The narrator's first word starts by 0.15 s: no scene-sound lead-in before the voice (effects play under it instead).
+And for the script (checked by hand, docs/episode-playbook.md): the first line states the stakes or the surprise, not only a question
+("Your windshield isn't bolted in - and these dots are why it stays put", not "See the black dots?")."""
 from __future__ import annotations
 
 
@@ -120,6 +128,24 @@ def opening_hook(frames: list[dict], segs: list[dict], line2_start: float, fps: 
         problems.append(f"the subject is too small in the first second ({worst_width:.0%} of the width)")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "opening_shot_s": round(segs[1]["t0"], 2),
             "subject_in_frame_min": round(worst_inside, 3), "subject_width_min": round(worst_width, 3)}
+
+
+FIRST_CARD_S = 1.0             # a card must cover [0, FIRST_CARD_S]
+FIRST_WORD_MAX_S = 0.15        # the first word must start by then
+
+
+def first_second(cards: list[dict], first_word_s: float) -> dict:
+    """Rules 3-4: a card ({"t0", "t1", "text"} in film seconds) covers the first second, and the voice starts at once."""
+    problems = []
+    c = next((c for c in sorted(cards, key=lambda c: c["t0"]) if c["t0"] <= 1e-6), None)
+    if c is None:
+        problems.append("no card on screen at frame 0 (rule: a keyword or question card from the first frame)")
+    elif c["t1"] < FIRST_CARD_S - 1e-6:
+        problems.append(f"the opening card leaves at {c['t1']:.2f} s (rule: on screen through {FIRST_CARD_S:.1f} s)")
+    if first_word_s > FIRST_WORD_MAX_S + 1e-6:
+        problems.append(f"the first word starts at {first_word_s:.2f} s (rule: by {FIRST_WORD_MAX_S:.2f} s, no lead-in)")
+    return {"status": "FAIL" if problems else "PASS", "problems": problems,
+            "opening_card": None if c is None else c["text"], "first_word_s": round(first_word_s, 3)}
 
 
 PART_MIN_SIZE = 0.35          # the part's visible width or height, as a share of the picture's
