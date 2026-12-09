@@ -154,7 +154,8 @@ def visible_action(frames: list[dict]) -> dict:
     cut = lambda ps, disc: all(p["set"] == "cut" and p["disc"] == disc for p in ps)
     turns = lambda ps: ps[-1]["spin"] > ps[0]["spin"] + 0.3
     airy = lambda ps: all(p["air"] > 0 for p in ps)
-    need("A0-hook", lambda ps: corner(ps) and turns(ps) and airy(ps), "the disc on the car turning, the air leaving its edge")
+    need("A0-hook", lambda ps: corner(ps) and turns(ps) and airy(ps) and all(p["heat"] >= 0.9 and p["warm"] for p in ps),
+         "the glowing disc on the car turning, hot air leaving its edge")
     need("A1-hollow", lambda ps: cut(ps, "window") and ps[0]["lid"] < 0.05 and ps[-1]["lid"] > 0.95, "the plate lifting off the hollow inside")
     need("A2-fan", lambda ps: cut(ps, "window") and turns(ps) and airy(ps), "the vanes pumping air as it turns")
     need("B1-brake", lambda ps: corner(ps) and all(p["overlay"] == "pressure" and any(p["points"].get("hose", [])) for p in ps),

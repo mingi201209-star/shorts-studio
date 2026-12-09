@@ -3,7 +3,8 @@ the shot closes in on it (hook_gate.part_closeup). Hook rules 3-4: a card from f
 
 Lines and shots:
 1. This brake disc isn't solid. | It's hollow, | and the vanes inside turn it into a fan.
-   A0 (held) the car's front corner, wheel off, the disc turning, air streaming out of its edge ("WHY HOLLOW?").  A1 the cutaway: a
+   A0 (held) the car's front corner, wheel off, the disc glowing from hard stops and turning, hot air streaming out of its edge
+   ("WHY HOLLOW?"; v2 after EP.57's numbers: frame 1 is the hot brake, not a part at rest).  A1 the cutaway: a
    piece of the outboard plate lifts off, the vanes inside.  A2 the disc turning under the opening, air through the channels.
 2. When you brake, | the pads squeeze the spinning disc, | and your car's speed turns into heat. | Over 80 percent of it soaks into the disc.
    B1 the caliper, the pressure running down the hose.  B2 the disc and the caliper cut through the caliper's middle, seen from
@@ -105,7 +106,7 @@ W = 1.6                         # rad/s: the disc turning slowly enough to follo
 SHOTS = [
     # 1
     ("A0-hook", 0.0, c((0.30, 0.33, 0.085), (0.015, 0.015, 0.0), 40.0, 16.0), c((0.285, 0.315, 0.08), (0.015, 0.015, 0.0), 42.0, 16.0),
-     dict(CORNER, spin=(0.0, 2.26 * W), air=1.0), (1,), DISC),
+     dict(CORNER, spin=(0.0, 2.26 * W), air=1.0, heat=1.0, warm=True), (1,), DISC),
     ("A1-hollow", (1, "hollow"), k((0.21, 0.36, 0.25), (0.05, 0.02, 0.07), 47.0), k((0.2, 0.34, 0.24), (0.05, 0.02, 0.07), 49.0),
      dict(CUT, disc="window", lid=(0.0, 1.0)), (1,), WIN),
     ("A2-fan", (1, "turn"), k((0.25, 0.34, 0.22), (0.05, 0.02, 0.06), 46.0), k((0.24, 0.33, 0.21), (0.05, 0.02, 0.06), 47.0),

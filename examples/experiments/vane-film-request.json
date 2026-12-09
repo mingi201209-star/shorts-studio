@@ -3,5 +3,6 @@
   "res_scale": 1.0,
   "samples": 32,
   "film": true,
-  "note": "EP.59 vented brake discs: every frame at 1080x1920 with its BVH no-clip check, then the overlays, cards, captions, sound and every gate. Storyboard fixes in this version: the glow (dull red to orange, the hot iron darkening under it), plain cast iron instead of rust blotches, the wheel house and strut tower behind the suspension, a blue wing, B2 as a true section (disc and caliper cut through the caliper's middle, the vanes re-cut every frame), D1 and H3 as the front and rear discs' cut faces traced"
+  "patch": {"base_run": "48338543723", "frames": "0-55"},
+  "note": "EP.59 v2: the opening (A0, frames 0-54) re-rendered as the hot brake: the disc glowing from hard stops, turning, hot air leaving its edge (EP.57's numbers: 52.7% stayed; frame 1 of the best uploads is the event already happening). Shards 0-55 at 1080x1920 with the BVH no-clip check; every other frame from run 48338543723; then the overlays, cards, captions, sound and every gate"
 }
