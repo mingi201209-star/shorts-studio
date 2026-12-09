@@ -11,8 +11,8 @@ vanes -> they spin one way -> mirror-image pairs -> why not every disc? -> solid
    B1 the caliper, the pressure running down the hose.  B2 the disc and the caliper cut through the caliper's middle, seen from
    above: the pads close on the turning disc (its vanes passing through the cut).  B3 the track under the pads starts to glow ("HEAT").  B4 the whole ring glowing ("80%").
 3. Brake hard again and again, | and the heat builds until the pads | lose their grip. That's brake fade.
-   C1 three hard stops: the pads clamp three times, the glow steps up.  C2 the friction face, close, the pads on it, glowing orange
-   to its hottest.  C4 the grip arrows shrink ("BRAKE FADE").
+   C1 three hard stops: the pads clamp three times, the glow steps up.  C2 the caliper, its pads on the disc as the disc glows to its
+   hottest (A2 already had the friction face close).  C4 the grip arrows shrink ("BRAKE FADE").
 4. So the disc is hollow: two plates, | held apart by rows of vanes, | with air channels in between.
    D1 the section of a disc with a quarter cut out (its top cut face, seen from the front), the two plates traced ("2 PLATES").  D2 the vanes under the opening ("VANES").
    D3 one channel, close, the air flowing through it.
@@ -130,8 +130,8 @@ SHOTS = [
     # 3
     ("C1-again", 3, c((0.33, 0.36, -0.06), (-0.01, 0.015, 0.01), 40.0, 14.0), c((0.32, 0.35, -0.058), (-0.01, 0.015, 0.01), 41.0, 14.0),
      dict(CORNER, spin=(0.0, 1.9 * W), pulses=3, heat=(0.58, 0.82)), (3,), DISC),
-    ("C2-builds", (3, "and", 2), c((-0.01, 0.20, 0.10), (-0.085, 0.028, 0.035), 45.0, 20.0), c((-0.012, 0.19, 0.096), (-0.085, 0.028, 0.035), 46.0, 20.0),
-     dict(CORNER, spin=(0.0, 1.6 * W), squeeze=1.0, heat=(0.82, 1.0)), (3,), TRACK),
+    ("C2-builds", (3, "and", 2), c((-0.32, 0.20, 0.03), (-0.125, 0.0, 0.0), 45.0, 16.0), c((-0.31, 0.19, 0.03), (-0.125, 0.0, 0.0), 46.0, 16.0),
+     dict(CORNER, spin=(0.0, 1.6 * W), squeeze=1.0, heat=(0.82, 1.0)), (3,), CALIPER),
     ("C4-fade", (3, "lose"), c((-0.18, 0.34, 0.07), (-0.10, 0.02, 0.0), 42.0, 16.0), c((-0.175, 0.33, 0.068), (-0.10, 0.02, 0.0), 43.0, 16.0),
      dict(CORNER, spin=(0.0, 2.04 * W), squeeze=1.0, heat=1.0, grip=(1.0, 0.25), overlay="grip"), (3,), GRIP),
     # 4
