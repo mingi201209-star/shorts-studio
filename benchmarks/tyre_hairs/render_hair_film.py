@@ -38,10 +38,10 @@ HERE = Path(__file__).resolve().parent
 SUN_FROM = Vector((-0.7, -1.0, 0.0))
 LIGHT = {                    # per set: lamp energies (W) and the HDRI's strength (the macro lamps sit 5-15 cm off their subject)
     "yard": ({}, 1.0),
-    "press": ({"press_key": 140.0, "press_rim": 120.0, "press_fill": 25.0}, 0.02),
-    "trim": ({"trim_key": 90.0, "trim_rim": 70.0}, 0.02),
-    "sect": ({"sect_key": 0.35, "sect_fill": 0.25}, 0.0),
-    "valve": ({"valve_key": 0.07, "valve_fill": 0.025}, 0.0),
+    "press": ({"press_key": 140.0, "press_rim": 120.0, "press_fill": 25.0}, 0.0),          # indoors: the plant bay's walls, no sky
+    "trim": ({"trim_key": 90.0, "trim_rim": 70.0}, 0.0),
+    "sect": ({"sect_key": 0.35, "sect_fill": 0.2, "sect_bounce": 0.3}, 0.0),
+    "valve": ({"valve_key": 0.07, "valve_fill": 0.02, "valve_bounce": 0.025}, 0.0),
 }
 
 
@@ -90,9 +90,9 @@ def build(samples: int):
     fd.grade(sc, bloom=(1.0, 0.12, 0.4), dispersion=0.003)
     S = HS.build()
     ctx["S"] = S
-    back = {k: [o for o in bpy.data.objects if o.name.startswith(f"{k} backdrop")] for k in ("press", "trim", "sect", "valve")}
-    ctx["objs"] = {"yard": _tree(S["yard"]["root"]) + list(ctx["ground"]),
-                   "press": _tree(S["press"]["root"]) + back["press"], "trim": _tree(S["trim"]["root"]) + back["trim"],
+    back = {k: [o for o in bpy.data.objects if o.name.startswith(f"{k} backdrop")] for k in ("sect", "valve")}
+    ctx["objs"] = {"yard": _tree(S["yard"]["root"]) + list(ctx["ground"]), "plant": S["plant"],
+                   "press": _tree(S["press"]["root"]), "trim": _tree(S["trim"]["root"]),
                    "sect": [o for o in _tree(S["sect"]["root"]) if not o.name.startswith("Vent cutter")] + back["sect"],
                    "valve": _tree(S["valve"]["root"]) + back["valve"]}
     ctx["wbg"] = sc.world.node_tree.nodes["Background"]
@@ -161,11 +161,25 @@ def _hair_scale(n, k):
     return np.full(n, max(0.0, min(1.0, k)))
 
 
+def _press_hair_scale(paths, travel: float):
+    """How much of each hair has come out of its vent with the segments `travel` m open: never more than the steel has lifted above
+    it (a segment moves out along its centre line, so above a hair off that line the face rises travel * cos(angle off)), less the
+    tip's thickness and a margin, and less the crown's fall where a shoulder hair leans out toward the tread edge."""
+    th = np.array([h["theta"] for h in paths]) % (2 * math.pi)
+    ln = np.array([h["len"] for h in paths])
+    x0 = np.abs(np.array([h["pts"][0][1] for h in paths]))
+    x1 = np.minimum(np.abs(np.array([h["pts"][-1][1] for h in paths])), G.CROWN_HALF)
+    fall = np.maximum(0.0, G.crown_r(x0) - G.crown_r(np.maximum(x0, x1)))
+    w = 2 * math.pi / G.SEGMENTS
+    off = th - (np.floor(th / w) + 0.5) * w
+    return np.clip((travel * np.cos(off) + G.GAP - 0.00036 - fall) / ln, 0.0, 1.0)
+
+
 def place(ctx, st) -> dict:
     S = ctx["S"]
     s = st["set"]
     for k, objs in ctx["objs"].items():
-        c.show(objs, k == s)
+        c.show(objs, k == s or (k == "plant" and s in ("press", "trim")))
     energies, world = LIGHT[s]
     for k, lo in S["lamps"].items():
         lo.data.energy = energies.get(k, 0.0) * st.get("dim", 1.0)      # a close look at bright aluminium: the lamps turned down
@@ -188,10 +202,10 @@ def place(ctx, st) -> dict:
         P["top_slide"].location = (0.0, 0.25 * o, 0.0)                  # the axle frame's y is up
         P["top_platen"].location = (0.0, 0.0, 0.25 * o)
         ty = P["tyre"]
-        grown = min(1.0, 0.09 * o / 0.0125) * st["hairs"]                 # a hair never longer than the gap the segment has opened
-        HS.set_hairs(ty, _hair_scale(len(ty["paths"]), grown))
-        c.show([ty["hairs"]], grown > 0.01)
-        c.show([ty["rubber"]], st["hairs"] > 0.0 or o < 0.999)            # D1: the cured tyre lifted out, the empty mould
+        grown = _press_hair_scale(ty["paths"], 0.09 * o) * st["hairs"]
+        HS.set_hairs(ty, grown)
+        c.show([ty["hairs"]], st["tyre"] > 0.5 and grown.min() >= 0.03)   # (hair_mesh keeps 3 % of a hair: only once all have room)
+        c.show([ty["rubber"]], st["tyre"] > 0.5)                          # D1: the cured tyre lifted out, the empty mould
         subject = [ty["rubber"]] + [x for sg in P["segs"] for x in sg["slide"].children]
     elif s == "trim":
         T = S["trim"]
@@ -243,18 +257,45 @@ def place(ctx, st) -> dict:
 
 # ---------------------------------------------------------------- no part passes through another
 
+_BVH_CACHE: dict = {}
+
+
+def _bvh(o, dg):
+    """The object's surface in world space as a BVH tree (vertex and loop arrays read in bulk: the press tyre has 1.8 M points). A
+    tree is reused while the object has not moved and its points have not changed (the mould standing open for a whole shot)."""
+    from mathutils.bvhtree import BVHTree
+    me = o.evaluated_get(dg).data
+    co = np.empty(3 * len(me.vertices), np.float64)
+    me.vertices.foreach_get("co", co)
+    mw = np.array(o.matrix_world)
+    key = hashlib.blake2b(co.tobytes() + mw.tobytes(), digest_size=16).hexdigest()
+    hit = _BVH_CACHE.get(o.name)
+    if hit and hit[0] == key:
+        return hit[1]
+    co = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+    n = len(me.polygons)
+    start, total = np.empty(n, np.int64), np.empty(n, np.int64)
+    me.polygons.foreach_get("loop_start", start)
+    me.polygons.foreach_get("loop_total", total)
+    loops = np.empty(len(me.loops), np.int64)
+    me.loops.foreach_get("vertex_index", loops)
+    if n and (total == total[0]).all():
+        polys = loops[start[:, None] + np.arange(total[0])[None, :]].tolist()
+    else:
+        polys = [loops[a:a + k].tolist() for a, k in zip(start, total)]
+    tree = BVHTree.FromPolygons(co.tolist(), polys)
+    _BVH_CACHE[o.name] = (key, tree)
+    return tree
+
+
 def clip_check(ctx, s: str) -> list[str]:
     """Pairs of visible meshes in the set whose surfaces cross (BVH overlap), skipping pairs that are meant to touch (a hair rooted in
     its tyre; a bead cone on the bead seat)."""
-    from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get()
     objs = [o for o in ctx["objs"][s] if not o.hide_render and o.type == "MESH" and "floor" not in o.name.lower()
-            and "backdrop" not in o.name and "Asphalt" not in o.name]
-    trees = {}
-    for o in objs:
-        trees[o.name] = BVHTree.FromPolygons([o.matrix_world @ v.co for v in o.evaluated_get(dg).data.vertices],
-                                             [tuple(p.vertices) for p in o.evaluated_get(dg).data.polygons])
-    meant = (("hairs", "rubber"), ("Bead cone", "rubber"), ("Bead cone", "Spindle"), ("Segment", "vents"), ("Valve spring", "Vent body"),
+            and "backdrop" not in o.name and "Asphalt" not in o.name and not o.name.startswith("Plant")]
+    trees = {o.name: _bvh(o, dg) for o in objs}
+    meant = (("hairs", "rubber"), ("Bead cone", "rubber"), ("Bead cone", "Spindle"), ("Segment", "vents"), ("hairs", "vents"), ("Valve spring", "Vent body"),
              ("Valve spring", "Valve head"), ("Section thread", "Section rubber"), ("Column", "Crosshead"), ("Column", "Press bed"),
              ("Upright", "Trimmer base"), ("Upright", "Spindle"), ("Arm post", "Trimmer base"), ("Blade holder", "Trim blade"),
              ("Blade holder", "Arm beam"), ("Arm post", "Arm beam"))

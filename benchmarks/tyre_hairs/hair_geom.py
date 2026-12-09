@@ -256,31 +256,95 @@ SEGMENTS = 9
 MOULD_OUT = 0.372                        # the segments' outer radius
 
 
-def segment_mesh(k, n_theta=170, n_x=200):
-    """Segment k's tread face (the tyre's crown surface pushed out by GAP) closed into a block out to MOULD_OUT: (verts, quads)."""
-    t0 = k * 2 * math.pi / SEGMENTS
-    t1 = (k + 1) * 2 * math.pi / SEGMENTS
-    th = np.linspace(t0 + 0.0004, t1 - 0.0004, n_theta)          # a hair-line between neighbouring segments
-    xs = np.linspace(-CROWN_HALF - 0.0002, CROWN_HALF + 0.0002, n_x)   # stops 0.2 mm short of the side plates' faces
+PRESS_N_THETA = 3072                     # the press tyre's grid round (0.65 mm) ...
+PRESS_N_CROWN = 400                      # ... and across the crown (0.49 mm); the segments' faces are built on the same points
+GAP_MOVING = 0.0002                      # the clearance kept while a segment slides open or shut
+TRAVEL_CHECKED = 0.0105                  # past this the face is clear of the deepest cut whatever its angle
+
+
+def _crown_grid(n_theta, n_crown):
+    """The press tyre's crown as drawn: radius at each grid point (rows round the tyre, columns across), as tyre_mesh builds it."""
+    th = np.arange(n_theta) * (2 * math.pi / n_theta)
+    xs = np.linspace(-CROWN_HALF, CROWN_HALF, n_crown)
     T, X = np.meshgrid(th, xs, indexing="ij")
-    rin = crown_r(np.clip(X, -CROWN_HALF, CROWN_HALF)) - tread_depth(T, np.clip(X, -CROWN_HALF, CROWN_HALF)) + GAP
-    face = np.stack([rin * np.sin(T), X, rin * np.cos(T)], -1)
+    return th, xs, crown_r(X) - tread_depth(T, X)
+
+
+def segment_face(k, n_theta=PRESS_N_THETA, n_crown=PRESS_N_CROWN):
+    """Segment k's tread face on the press tyre's own grid: (row angles, crown xs, face radius per row and column).
+
+    The tyre is drawn as flat facets between its grid points, so every face point sits GAP above the highest tyre point of the
+    facets round it (however a facet is split into triangles, it stays under the steel). The segment opens straight out along its
+    centre line, so away from that line a face point also slides sideways over the rubber; on the wall of a cross slot that would
+    drag steel through the block, so the face is set back there as far as the slide needs (a draft on the leading wall of each
+    cross rib, steeper toward the segment's ends). One grid cell is left between neighbouring segments (the parting line)."""
+    th, xs, tr = _crown_grid(n_theta, n_crown)
+    h = 2 * math.pi / n_theta
+    trx = tr.copy()                                                   # the highest of each point and its neighbours across
+    trx[:, 1:] = np.maximum(trx[:, 1:], tr[:, :-1])
+    trx[:, :-1] = np.maximum(trx[:, :-1], tr[:, 1:])
+    side = shoulder_r(n_crown)                                        # past the crown edge the sidewall's first point (no cuts)
+    trx[:, 0] = np.maximum(trx[:, 0], side)
+    trx[:, -1] = np.maximum(trx[:, -1], side)
+    i0 = int(math.floor(k * n_theta / SEGMENTS)) + 1
+    i1 = int(math.floor((k + 1) * n_theta / SEGMENTS))
+    rows = np.arange(i0, i1 + 1)
+    mid = (k + 0.5) * 2 * math.pi / SEGMENTS
+    phi = rows * h - mid
+
+    def under(f):
+        """Highest tyre point under the face facets round each row once the face has slid f cells back (per row)."""
+        lo = rows - 1 - np.ceil(f).astype(int)
+        hi = rows + 1 - np.floor(f).astype(int)
+        out = np.full((len(rows), len(xs)), -np.inf)
+        for m in range(4):
+            idx = lo + m
+            ok = idx <= hi
+            out[ok] = np.maximum(out[ok], trx[idx[ok] % n_theta])
+        return out
+
+    face = under(np.zeros(len(rows))) + GAP
+    r0 = R - DEPTH - CROWN_DROP
+    for d in np.arange(0.0001, TRAVEL_CHECKED, 0.0001):
+        moved = np.arctan2(r0 * np.sin(rows * h) + d * math.sin(mid), r0 * np.cos(rows * h) + d * math.cos(mid))
+        f = (((rows * h - moved) + math.pi) % (2 * math.pi) - math.pi) / h
+        face = np.maximum(face, under(f) + GAP_MOVING - d * np.cos(phi)[:, None])
+    return rows * h, xs, face
+
+
+def shoulder_r(n_crown=PRESS_N_CROWN) -> float:
+    """Radius of the tyre's first outline point past the crown edge (the slots stop at the crown edge, the shoulder runs on)."""
+    prof, is_crown = outer_profile(n_crown)
+    return float(prof[int(np.argmax(is_crown)) - 1, 1])
+
+
+def segment_mesh(k, n_theta=PRESS_N_THETA, n_crown=PRESS_N_CROWN):
+    """Segment k: its tread face (segment_face) closed into a block out to MOULD_OUT, the face running 0.2 mm past the crown edge
+    toward the side plates: (verts, quads, centre angle)."""
+    th, xs, face = segment_face(k, n_theta, n_crown)
+    xs = np.concatenate([[-CROWN_HALF - 0.0002], xs, [CROWN_HALF + 0.0002]])
+    edge = np.maximum(face[:, :1], shoulder_r(n_crown) + GAP)                      # over the shoulder: clear of its first point
+    face = np.concatenate([edge, face, np.maximum(face[:, -1:], shoulder_r(n_crown) + GAP)], 1)
+    n_t, n_x = face.shape
+    T, X = np.meshgrid(th, xs, indexing="ij")
+    front = np.stack([face * np.sin(T), X, face * np.cos(T)], -1)
     back = np.stack([MOULD_OUT * np.sin(T), X, MOULD_OUT * np.cos(T)], -1)
-    V = np.concatenate([face.reshape(-1, 3), back.reshape(-1, 3)])
-    nf = n_theta * n_x
-    Q = []
-    idx = lambda i, j, b=0: b * nf + i * n_x + j
-    for i in range(n_theta - 1):
-        for j in range(n_x - 1):
-            Q.append((idx(i, j), idx(i, j + 1), idx(i + 1, j + 1), idx(i + 1, j)))
-            Q.append((idx(i, j, 1), idx(i + 1, j, 1), idx(i + 1, j + 1, 1), idx(i, j + 1, 1)))
-    for i in range(n_theta - 1):                                    # the two flat sides (facing the side plates)
-        Q.append((idx(i, 0), idx(i + 1, 0), idx(i + 1, 0, 1), idx(i, 0, 1)))
-        Q.append((idx(i, n_x - 1), idx(i, n_x - 1, 1), idx(i + 1, n_x - 1, 1), idx(i + 1, n_x - 1)))
-    for j in range(n_x - 1):                                        # the two ends (facing the next segments)
-        Q.append((idx(0, j), idx(0, j, 1), idx(0, j + 1, 1), idx(0, j + 1)))
-        Q.append((idx(n_theta - 1, j), idx(n_theta - 1, j + 1), idx(n_theta - 1, j + 1, 1), idx(n_theta - 1, j, 1)))
-    return V, np.array(Q, int), 0.5 * (t0 + t1)
+    V = np.concatenate([front.reshape(-1, 3), back.reshape(-1, 3)])
+    nf = n_t * n_x
+    i = np.arange(n_t - 1)[:, None]
+    j = np.arange(n_x - 1)[None, :]
+    a = i * n_x + j
+    Q = [np.stack([a, a + 1, a + n_x + 1, a + n_x], -1).reshape(-1, 4),                   # the tread face
+         np.stack([a + nf, a + n_x + nf, a + n_x + 1 + nf, a + 1 + nf], -1).reshape(-1, 4)]  # the back
+    ii = np.arange(n_t - 1)
+    for jj, flip in ((0, False), (n_x - 1, True)):                                       # the two flat sides (facing the side plates)
+        q = np.stack([ii * n_x + jj, (ii + 1) * n_x + jj, (ii + 1) * n_x + jj + nf, ii * n_x + jj + nf], -1)
+        Q.append(q[:, ::-1] if flip else q)
+    jj = np.arange(n_x - 1)
+    for i_, flip in ((0, False), (n_t - 1, True)):                                       # the two ends (facing the next segments)
+        q = np.stack([i_ * n_x + jj, i_ * n_x + jj + nf, i_ * n_x + jj + 1 + nf, i_ * n_x + jj + 1], -1)
+        Q.append(q[:, ::-1] if flip else q)
+    return V, np.concatenate(Q), (k + 0.5) * 2 * math.pi / SEGMENTS
 
 
 # ---------------------------------------------------------------- the macro cutaway across the tread (section at theta = SEC_T)

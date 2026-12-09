@@ -1,8 +1,7 @@
 {
-  "shard": 8,
-  "res_scale": 1.0,
-  "samples": 32,
-  "film": true,
-  "note": "EP.57: re-assemble run 48243450184's frames (the assembler read the spring vent's 'closed' number as a point list); a gate dry run before the camera fixes",
-  "frames_run": "48243450184"
+ "shard": 8,
+ "res_scale": 1.0,
+ "samples": 32,
+ "film": true,
+ "note": "EP.57 full render: mould faces on the press tyre's own grid (no rubber through the steel shut or sliding), hairs only as long as the steel has lifted, no hairs on the green tyre, close-ups framed to the part rule, plant bay round the press and trimmer, ground-steel cutaways, chamfered platens with cap screws"
 }

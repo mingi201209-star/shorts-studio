@@ -27,13 +27,29 @@ def test_hairs_stand_clear_of_the_tread():
 
 
 def test_mould_closes_just_clear_of_the_rubber():
-    V, Q, _ = G.segment_mesh(3, 60, 120)
-    face = V[: len(V) // 2]
-    th = np.arctan2(face[:, 0], face[:, 2]) % (2 * math.pi)
-    x = np.clip(face[:, 1], -G.CROWN_HALF, G.CROWN_HALF)
-    r = np.hypot(face[:, 0], face[:, 2])
-    clear = r - _surface_r(th, x)
-    assert clear.min() > 0.0002 and clear.max() < 0.0006
+    th, xs, face = G.segment_face(3, 1536, 200)
+    _th, _xs, tr = G._crown_grid(1536, 200)
+    rows = np.rint(th / (2 * math.pi / 1536)).astype(int)
+    clear = face - tr[rows]
+    assert clear.min() >= G.GAP - 1e-12                                 # shut, the steel is clear of the rubber everywhere
+    assert (clear < G.GAP + 1e-4).mean() > 0.8                          # and hugs it over the block tops and groove floors
+
+
+def test_segment_slides_open_without_touching_the_rubber():
+    n, nc, k = 1536, 200, 3
+    h = 2 * math.pi / n
+    th, xs, face = G.segment_face(k, n, nc)
+    _th, _xs, tr = G._crown_grid(n, nc)
+    mid = (k + 0.5) * 2 * math.pi / G.SEGMENTS
+    T = np.broadcast_to(th[:, None], face.shape)
+    for d in np.linspace(0.0, 0.0105, 85):
+        px, pz = face * np.sin(T) + d * math.sin(mid), face * np.cos(T) + d * math.cos(mid)
+        r = np.hypot(px, pz)
+        cell = np.floor((np.arctan2(px, pz) % (2 * math.pi)) / h).astype(int)
+        cols = np.arange(nc)[None, :]
+        top = np.maximum(tr[cell % n, cols], tr[(cell + 1) % n, cols])  # the highest corner of the tyre facet under each point
+        top[:, 1:] = np.maximum(top[:, 1:], top[:, :-1])
+        assert (r - top).min() > 0.0001, d
 
 
 def test_rubber_never_enters_the_steel():

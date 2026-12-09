@@ -167,6 +167,36 @@ def _noise_bump(mt, scale, strength, dist):
     return nz
 
 
+def _ground(mt):
+    """Surface-grinder marks on a cut face (the cutaways' faces lie in x-z): fine streaks along x that vary the roughness and catch
+    the light, and a faint tone drift over the face."""
+    b = R.bsdf(mt)
+    r0 = b.inputs["Roughness"].default_value
+    tc = R._new(mt, "ShaderNodeTexCoord")
+    mp = R._new(mt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (90.0, 90.0, 9000.0)
+    R._link(mt, tc.outputs["Object"], mp.inputs["Vector"])
+    nz = R._new(mt, "ShaderNodeTexNoise", Scale=1.0, Detail=8.0, Roughness=0.55)
+    R._link(mt, mp.outputs["Vector"], nz.inputs["Vector"])
+    mr = R._new(mt, "ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.3, 0.7
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = r0 * 0.55, r0 * 1.6
+    R._link(mt, nz.outputs["Fac"], mr.inputs["Value"])
+    R._link(mt, mr.outputs["Result"], b.inputs["Roughness"])
+    bp = R._new(mt, "ShaderNodeBump", Strength=0.05, Distance=0.0002)
+    R._link(mt, nz.outputs["Fac"], bp.inputs["Height"])
+    R._link(mt, bp.outputs["Normal"], b.inputs["Normal"])
+    drift = R._new(mt, "ShaderNodeTexNoise", Scale=120.0, Detail=2.0)
+    R._link(mt, tc.outputs["Object"], drift.inputs["Vector"])
+    tone = R._new(mt, "ShaderNodeMix")
+    tone.data_type = "RGBA"
+    tone.inputs[6].default_value = (0.46, 0.47, 0.49, 1.0)
+    tone.inputs[7].default_value = (0.56, 0.57, 0.59, 1.0)
+    R._link(mt, drift.outputs["Fac"], tone.inputs[0])
+    R._link(mt, tone.outputs[2], b.inputs["Base Color"])
+    return mt
+
+
 def materials() -> dict:
     M = {}
     # new tyre rubber: near-black, a soft satin sheen from the mould release, fine grain; the groove floors a touch duller
@@ -175,22 +205,23 @@ def materials() -> dict:
     M["rubber"] = rub
     hair = R.pbr("Vent spew", (0.024, 0.024, 0.026), 0.38, 0.0, coat_weight=0.2, coat_roughness=0.3)
     M["hair"] = hair
-    green = R.pbr("Uncured rubber", (0.05, 0.048, 0.046), 0.42, 0.0)          # the green tyre's cut face in the cutaway
+    green = R.pbr("Uncured rubber", (0.04, 0.039, 0.037), 0.42, 0.0)          # the green tyre's cut face in the cutaway
     _noise_bump(green, 9000.0, 0.08, 0.00002)
     M["green"] = green
     bl = R.pbr("Bladder", (0.012, 0.010, 0.010), 0.28, 0.0, coat_weight=0.3, coat_roughness=0.18)
     M["bladder"] = bl
-    al = R.pbr("Mould aluminium", (0.86, 0.87, 0.88), 0.26, 1.0)
+    al = R.pbr("Mould aluminium", (0.64, 0.65, 0.66), 0.32, 1.0)           # cast and bead-blasted, dulled by the cures
     R.micro(al, scale=1800.0, bump=0.04, rough_var=0.3, smudge=0.35)
     M["mould"] = al
     st = R.pbr("Press steel", (0.42, 0.43, 0.45), 0.36, 1.0)
     R.micro(st, scale=600.0, bump=0.03, rough_var=0.35, smudge=0.6)
     M["steel"] = st
+    M["oxide"] = R.pbr("Black oxide", (0.035, 0.035, 0.037), 0.38, 1.0)
     paint = R.pbr("Machine paint", (0.045, 0.055, 0.05), 0.48, 0.0, coat_weight=0.25, coat_roughness=0.3)       # worn plant green-grey
     R.micro(paint, scale=300.0, bump=0.02, rough_var=0.25, smudge=0.4)
     M["machine"] = paint
-    cut = R.pbr("Cut steel", (0.74, 0.75, 0.77), 0.2, 1.0)                   # a sectioned face: freshly ground, finer and brighter
-    R.micro(cut, scale=5000.0, bump=0.03, rough_var=0.2)
+    cut = R.pbr("Cut steel", (0.52, 0.53, 0.55), 0.26, 1.0)                  # a sectioned face: surface-ground, lighter than the rubber
+    _ground(cut)
     M["cut"] = cut
     tool = R.pbr("Tool steel", (0.7, 0.71, 0.72), 0.18, 1.0)
     M["tool"] = tool
@@ -203,14 +234,15 @@ def materials() -> dict:
     M["floor"] = floor
     back = R.pbr("Backdrop", (0.035, 0.037, 0.04), 0.8, 0.0)
     M["backdrop"] = back
+    M["wall"] = R.pbr("Plant wall paint", (0.075, 0.08, 0.075), 0.75, 0.0)
     M["backdrop_macro"] = R.pbr("Macro backdrop", (0.16, 0.165, 0.17), 0.9, 0.0)      # a grey card behind the cutaways (dark rubber reads on it)
     return M
 
 
 # ---------------------------------------------------------------- the tyre (one mesh) and its hairs (rooted in it)
 
-def tyre(name, M, mb, n_theta=1536):
-    V, Q, _dep = G.tyre_mesh(n_theta)
+def tyre(name, M, mb, n_theta=1536, n_crown=200):
+    V, Q, _dep = G.tyre_mesh(n_theta, n_crown)
     base = empty(name, mb=mb)
     t = mesh_obj(name + " rubber", V, Q, mat=M["rubber"], parent=base)
     t.data.set_sharp_from_angle(angle=math.radians(50))
@@ -258,7 +290,7 @@ def _side_plate_profile():
 def press(M):
     root = empty("Press", PRESS)
     axle = empty("Press axle", (0, 0, 0.62), parent=root, mb=Matrix.Translation((0, 0, 0.62)) @ Matrix.Rotation(math.pi / 2, 4, "X"))
-    ty = tyre("Press tyre", M, Matrix.Identity(4), n_theta=1536)
+    ty = tyre("Press tyre", M, Matrix.Identity(4), n_theta=G.PRESS_N_THETA, n_crown=G.PRESS_N_CROWN)   # on the segments' grid
     ty["root"].parent = axle
     segs = []
     for k in range(G.SEGMENTS):
@@ -292,18 +324,24 @@ def press(M):
     top_slide = empty("Top slide", parent=axle)
     top.parent = top_slide
     # platens, columns, base (machine paint and steel), all clear of the mould parts
-    platen_top = lathe("Top platen", [(0.0, 0.0), (0.46, 0.0), (0.46, 0.07), (0.0, 0.07)], M["steel"], n=128, parent=root)
+    plate = [(0.0, 0.0), (0.455, 0.0), (0.46, 0.005), (0.46, 0.065), (0.455, 0.07), (0.0, 0.07)]     # 5 mm chamfers catch the light
+    platen_top = lathe("Top platen", plate, M["steel"], n=192, parent=root)
     platen_top.location = (0, 0, 0.62 + 0.135 + 0.001)
     top_holder = empty("Top platen slide", parent=root)
     platen_top.parent = top_holder
-    base = lathe("Bottom platen", [(0.0, 0.0), (0.46, 0.0), (0.46, 0.07), (0.0, 0.07)], M["steel"], n=128, parent=root)
+    # a ring of black-oxide socket-head cap screws holding the platen to the press, their heads just clear of its face
+    screw = [(0.0, 0.0), (0.0125, 0.0), (0.0125, 0.0112), (0.0112, 0.0125), (0.0062, 0.0125), (0.0062, 0.0065), (0.0, 0.0065)]
+    for i in range(12):
+        a = 2 * math.pi * (i + 0.5) / 12
+        sc = lathe(f"Platen screw {i}", screw, M["oxide"], n=24, parent=top_holder)
+        sc.location = (0.405 * math.cos(a), 0.405 * math.sin(a), 0.62 + 0.135 + 0.001 + 0.07 + 0.0002)
+    base = lathe("Bottom platen", plate, M["steel"], n=192, parent=root)
     base.location = (0, 0, 0.62 - 0.135 - 0.071)
     R.rbox("Press bed", (-0.7, -0.6, 0.0), (0.7, 0.6, 0.62 - 0.135 - 0.072), M["machine"], parent=root, r=0.01)
     for sx in (-0.62, 0.62):
-        R.cylinder(f"Column {sx}", 0.05, 1.6, (sx, 0.0, 0.42 + 0.8), (0, 0, 1), M["steel"], parent=root)
+        R.cylinder(f"Column {sx}", 0.05, 2.02 - 0.413, (sx, 0.0, 0.5 * (0.413 + 2.02)), (0, 0, 1), M["steel"], parent=root)   # bed top to crosshead
     R.rbox("Crosshead", (-0.72, -0.16, 2.02), (0.72, 0.16, 2.3), M["machine"], parent=root, r=0.01)
-    floor = mesh_obj("Workshop floor", [(-8, -8, 0), (8, -8, 0), (8, 8, 0), (-8, 8, 0)], [(0, 1, 2, 3)], mat=M["floor"], parent=root)
-    return {"root": root, "axle": axle, "tyre": ty, "segs": segs, "top_slide": top_slide, "top_platen": top_holder, "floor": floor}
+    return {"root": root, "axle": axle, "tyre": ty, "segs": segs, "top_slide": top_slide, "top_platen": top_holder}
 
 
 # ---------------------------------------------------------------- the trimming spindle
@@ -328,11 +366,10 @@ def trimmer(M):
     edge_z = hub_z + G.R + 0.00025
     blade = [(-0.004, edge_z), (0.018, edge_z + 0.0015), (0.022, edge_z + 0.012), (-0.002, edge_z + 0.012)]
     R_bar = extrude_xz("Trim blade", blade, -0.118, 0.118, M["tool"], parent=arm)
-    R.rbox("Blade holder", (0.006, -0.13, edge_z + 0.012), (0.05, 0.13, edge_z + 0.04), M["machine"], parent=arm, r=0.004)
+    R.rbox("Blade holder", (0.006, -0.13, edge_z + 0.012), (0.05, 0.13, edge_z + 0.04), M["steel"], parent=arm, r=0.002)   # machined, bolted to the arm
     R.rbox("Arm post", (0.10, 0.27, 0.05), (0.14, 0.31, edge_z + 0.0199), M["machine"], parent=arm, r=0.004)
     R.rbox("Arm beam", (0.05, 0.13, edge_z + 0.02), (0.14, 0.31, edge_z + 0.04), M["machine"], parent=arm, r=0.004)
-    floor = mesh_obj("Trim floor", [(-6, -6, 0), (6, -6, 0), (6, 6, 0), (-6, 6, 0)], [(0, 1, 2, 3)], mat=M["floor"], parent=root)
-    return {"root": root, "spin": spin, "tyre": ty, "blade": R_bar, "floor": floor}
+    return {"root": root, "spin": spin, "tyre": ty, "blade": R_bar}
 
 
 # ---------------------------------------------------------------- the macro cutaway across the tread
@@ -462,9 +499,11 @@ def lamps(M) -> dict:
     s = SECT + Vector((0, 0, 0.0))
     area("sect_key", s + Vector((-0.06, -0.12, 0.09)), s, 0.08)
     area("sect_fill", s + Vector((0.09, -0.1, -0.02)), s, 0.1, (0.9, 0.93, 1.0))
+    area("sect_bounce", s + Vector((-0.06, -0.3, 0.12)), s, 0.45)     # a card behind the camera for the ground steel to mirror
     v = VALVE + Vector((0, 0, 0.003))
     area("valve_key", v + Vector((-0.03, -0.05, 0.04)), v, 0.03)
     area("valve_fill", v + Vector((0.04, -0.04, -0.01)), v, 0.04, (0.9, 0.93, 1.0))
+    area("valve_bounce", v + Vector((-0.02, -0.12, 0.04)), v, 0.15)
     return L
 
 
@@ -479,9 +518,13 @@ def build() -> dict:
     S["sect"] = sect(M)
     S["valve"] = valve(M)
     S["lamps"] = lamps(M)
-    # one backdrop sweep per workshop set, well behind the machines
-    for name, at in (("press", PRESS), ("trim", TRIM)):
-        R.rbox(f"{name} backdrop", (at.x - 6, at.y + 2.2, 0.0), (at.x + 6, at.y + 2.3, 4.0), M["backdrop"], r=0.0)
+    # the plant bay both machines stand in: one concrete floor, painted walls and a ceiling round them (no sky indoors)
+    x0, x1, y0, y1, h = PRESS.x - 8.0, TRIM.x + 8.0, PRESS.y - 6.0, PRESS.y + 2.3, 5.0
+    S["plant"] = [mesh_obj("Plant floor", [(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)], [(0, 1, 2, 3)], mat=M["floor"])]
+    for name, lo, hi in (("back", (x0, y1, 0), (x1, y1 + 0.1, h)), ("front", (x0, y0 - 0.1, 0), (x1, y0, h)),
+                         ("left", (x0 - 0.1, y0, 0), (x0, y1, h)), ("right", (x1, y0, 0), (x1 + 0.1, y1, h)),
+                         ("ceiling", (x0 - 0.1, y0 - 0.1, h), (x1 + 0.1, y1 + 0.1, h + 0.1))):
+        S["plant"].append(R.rbox(f"Plant {name} wall", lo, hi, M["wall"], r=0.0))
     for name, at in (("sect", SECT), ("valve", VALVE)):
         R.rbox(f"{name} backdrop", (at.x - 1, at.y + 0.25, at.z - 1), (at.x + 1, at.y + 0.26, at.z + 1), M["backdrop_macro"], r=0.0)
     return S
