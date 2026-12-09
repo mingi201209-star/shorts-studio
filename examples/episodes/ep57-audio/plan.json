@@ -1,0 +1,49 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Those tiny rubber hairs on a new tire? They don't add grip. They're scars from air the tire had to squeeze out.",
+     "start": 0,
+     "end": 6.9
+    },
+    {
+     "narration_en": "A tire is baked inside a hot steel mold, while a rubber bladder inflates and presses it into the tread pattern.",
+     "start": 6.9,
+     "end": 13.4
+    },
+    {
+     "narration_en": "But air gets trapped between the rubber and the steel. Left there, the tread would come out full of air pockets.",
+     "start": 13.4,
+     "end": 20.0
+    },
+    {
+     "narration_en": "So the mold is drilled with tiny vent holes, and the air escapes through them.",
+     "start": 20.0,
+     "end": 24.7
+    },
+    {
+     "narration_en": "But the soft rubber chases the air into every hole. When it cures, it sets into a thin hair. They're called vent spews.",
+     "start": 24.7,
+     "end": 31.9
+    },
+    {
+     "narration_en": "They don't help grip or cut noise. They just prove the mold let the air out, and they wear off in your first few miles.",
+     "start": 31.9,
+     "end": 39.7
+    },
+    {
+     "narration_en": "Then why do some new tires have none? Some molds use spring vents: a tiny valve that lets the air out, then snaps shut when the rubber arrives.",
+     "start": 39.7,
+     "end": 48.4
+    },
+    {
+     "narration_en": "Others just trim the hairs off. Hairs or no hairs, the tire grips the same.",
+     "start": 48.4,
+     "end": 53.1
+    }
+   ]
+  }
+ ]
+}
