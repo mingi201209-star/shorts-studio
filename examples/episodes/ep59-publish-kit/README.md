@@ -80,16 +80,19 @@ Not claimed: that a disc on the wrong side cools worse, any disc temperature, th
 
 ## Gates
 
-All 14 gates PASS on the CI film (1080x1920, 1176 frames, 49.0 s; mp4 sha256 bb0144f76a4533f1...): part_closeup, pace (31.8
-cuts/min, 193 wpm), opening_hook (held 2.26 s, the disc 66% of the width), first_second ("WHY HOLLOW?" from frame 0, the voice at
-0.06 s), no_clipping (all 1176 frames checked with the BVH test, none crossed), scene_alignment, telemetry_matches_timeline,
-visible_action, reveal_sting (38.98 s, the mirror-image discs in G3), text_on_screen (the 8 keyword cards), smoothness,
-black_opening, captions_visible, audio_mix (-15.2 LUFS, speech 22.6 dB over effects). Full report: film-report.json.
+v2 (upload this one): all 14 gates PASS on the CI film (1080x1920, 1176 frames, 49.0 s; mp4 sha256 d87c157fa8c400fb...):
+part_closeup, pace (31.8 cuts/min, 193 wpm), opening_hook (held 2.26 s, the disc 66% of the width), first_second ("WHY HOLLOW?" from
+frame 0, the voice at 0.06 s), no_clipping (all 1176 frames checked with the BVH test, none crossed), scene_alignment,
+telemetry_matches_timeline, visible_action (A0 now has to show the disc hot with hot air leaving it), reveal_sting (38.98 s, the
+mirror-image discs in G3), text_on_screen (the 8 keyword cards), smoothness, black_opening, captions_visible, audio_mix (-15.2
+LUFS, speech 22.7 dB over effects). Full report: film-report.json.
 
 How it was rendered: run 48338543723 rendered every frame in one pass (147 jobs of 8 frames, 32 samples, the clip check on each
-frame) and assembled the film; no shot needed a re-render. The report's renderer hash matches the committed renderer.
+frame) and assembled v1 (mp4 sha256 bb0144f76a4533f1..., the same gates passed). For v2, run 48402148899 re-rendered frames 0-55
+(the opening, A0, as the hot brake; frame 55 is A1's first) with the same settings and assembled the film with run 48338543723's
+other frames. The report names both renderer versions, and each matches the committed renderer at its commit.
 
 Known weak spots: the caliper is simpler and more angular than a real one, and up close (B3) its cast texture's grey patches read
 more like dust; the section faces in D1 and H3 are plain grey slabs (the yellow outlines say which plate is which); the curved-vane
-discs on the bench (G2, G3) are lit bright. Only still frames were checked: nobody has watched the film through or listened to the
-mix yet.
+discs on the bench (G2, G3) are lit bright; the cut from the hot opening to the cold cutaway (A0 to A1) is a jump in time. Only
+still frames were checked: nobody has watched the film through or listened to the mix yet.

@@ -2161,12 +2161,12 @@
   "problems": [],
   "frozen_frames": 0,
   "frozen_frame_numbers": [],
-  "median_diff": 1.855
+  "median_diff": 1.86
  },
  "black_opening": {
   "status": "PASS",
   "evidence": {
-   "media_mean": 106.52201774691358,
+   "media_mean": 62.098596965020576,
    "media_is_black": false,
    "has_bright_text": true
   }
@@ -2179,14 +2179,14 @@
     "t": 0.5110205,
     "rows_in_band": [
      1098,
-     1170
+     1169
     ]
    },
    {
     "t": 1.3422075,
     "rows_in_band": [
-     1098,
-     1170
+     1106,
+     1169
     ]
    },
    {
@@ -2566,16 +2566,18 @@
  "audio_mix": {
   "status": "PASS",
   "problems": [],
-  "events": 42,
-  "speech_over_effects_db_min": 22.6,
+  "events": 43,
+  "speech_over_effects_db_min": 22.7,
   "mix_lufs": -15.2,
   "mix_true_peak_dbfs": -1.6,
   "mix_peak_dbfs": -2.0
  },
  "preview_status": "PASS",
+ "patched_frames": "0-55",
  "problems": [],
  "renderer_source_sha256": {
-  "film": "100d4470e377b7cba60878eb9dff27d389b7d82c9fe8ac380b08273d900ddbd1"
+  "film": "100d4470e377b7cba60878eb9dff27d389b7d82c9fe8ac380b08273d900ddbd1",
+  "film patch": "2544d75f18661322a6838254f1e82af6f203baf90ea0e3417db7715c4569e121"
  },
  "frames": 1176,
  "seconds": 49.0,
