@@ -79,4 +79,16 @@ Not claimed: that a disc on the wrong side cools worse, any disc temperature, th
 
 ## Gates
 
-Pending: the CI film (1080x1920, 1176 frames, every frame with the BVH clip check).
+All 14 gates PASS on the CI film (1080x1920, 1176 frames, 49.0 s; mp4 sha256 bb0144f76a4533f1...): part_closeup, pace (31.8
+cuts/min, 193 wpm), opening_hook (held 2.26 s, the disc 66% of the width), first_second ("WHY HOLLOW?" from frame 0, the voice at
+0.06 s), no_clipping (all 1176 frames checked with the BVH test, none crossed), scene_alignment, telemetry_matches_timeline,
+visible_action, reveal_sting (38.98 s, the mirror-image discs in G3), text_on_screen (the 8 keyword cards), smoothness,
+black_opening, captions_visible, audio_mix (-15.2 LUFS, speech 22.6 dB over effects). Full report: film-report.json.
+
+How it was rendered: run 48338543723 rendered every frame in one pass (147 jobs of 8 frames, 32 samples, the clip check on each
+frame) and assembled the film; no shot needed a re-render. The report's renderer hash matches the committed renderer.
+
+Known weak spots: the caliper is simpler and more angular than a real one, and up close (B3) its cast texture's grey patches read
+more like dust; the section faces in D1 and H3 are plain grey slabs (the yellow outlines say which plate is which); the curved-vane
+discs on the bench (G2, G3) are lit bright. Only still frames were checked: nobody has watched the film through or listened to the
+mix yet.
