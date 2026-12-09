@@ -73,3 +73,22 @@ See `examples/episodes/ep57-facts/README.md` (Motor1, YourMechanic, Jalopnik/Bri
 | others trim the hairs off; the tire grips the same either way | Motor1; Performance Plus Tire |
 
 Not claimed: which brands use spring vents, how many vents a mold has.
+
+## Gates
+
+All 14 gates PASS on the CI film (1080x1920, 1208 frames, 50.3 s; mp4 sha256 e8cbbf6145a6dce2...): part_closeup, pace (28.6
+cuts/min, 199 wpm), opening_hook (held 2.47 s, the hairs 61% of the width), first_second ("WHY HAIRS?" from frame 0, the voice at
+0.06 s), no_clipping (all 1208 frames checked with the BVH test, none crossed), scene_alignment, telemetry_matches_timeline,
+visible_action, reveal_sting, text_on_screen (the 8 keyword cards), smoothness, black_opening, captions_visible, audio_mix (-15.2
+LUFS, speech 20.7 dB over effects). Full report: film-report.json.
+
+How it was rendered: run 48269955166 rendered every frame; its clip check found 17 frames where parts touched, all in two shots
+(G4: the spring vent's head lay face to face on its seat when shut; H1/H2: the stub a cut hair left brushed the trimmer's blade).
+After the fix (the head stops 0.02 mm short of its seat; a cut hair is gone, cut before any of it reaches the blade) run 48297265632
+re-rendered those shots (frames 1016-1167, the same renderer settings) and assembled the film with run 48269955166's other frames.
+The report names both renderer versions; a test checks that the vent's head moves only in G4 and the trimmer is seen only in H1/H2.
+
+Known weak spots: the mould cutaways (B2, B3) are a thin strip of steel and rubber in a tall frame; D1 shows the mould's face
+with its vent holes, which reads as a pattern more than a part; the press is simpler than a real curing press (seen close, it reads
+as the mould). Nobody has watched the film through or listened to the mix yet.
+
