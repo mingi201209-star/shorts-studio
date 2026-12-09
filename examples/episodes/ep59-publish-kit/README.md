@@ -27,6 +27,11 @@ Owner notes that still apply: fewer parts passing through each other, nothing cr
   (the disc with a piece of its outboard plate lifted off, a quarter cut out, the disc and caliper cut through the caliper's middle,
   a solid rear disc); the bench with the curved-vane left and right discs.
 
+## Thumbnail
+
+`EP59-thumb-1080x1920.png`: the disc glowing red-orange on its hub under the caliper, the wheel house dark around it (a frame of
+C4 from the CI film), with "WHY IS YOUR / DISC HOLLOW?". `EP59-thumb-photo-1080x1920.png` without words.
+
 ## Title
 
 **Why Your Brake Discs Are Hollow 🤔**

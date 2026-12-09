@@ -1,5 +1,5 @@
 """EP.59 thumbnail with words: a full-resolution frame of the glowing disc in the car's corner (render_vane_film.py) with
-"WHY IS IT / HOLLOW?" at the top, in the channel's caption font.
+"WHY IS YOUR / DISC HOLLOW?" at the top, in the channel's caption font.
 
   python -m benchmarks.brake_vanes.thumb_text PHOTO.png OUT.png"""
 from __future__ import annotations
