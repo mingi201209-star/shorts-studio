@@ -77,7 +77,7 @@ VALVES = {"name": "valves", "groups": ["sec_valves"]}
 VALVE_U = {"name": "valve", "groups": ["sec_valve_u"]}
 PIPES = {"name": "fuel lines", "groups": ["pipes"]}
 
-O4 = cam((1.32, -3.6, 1.2), (1.2, -0.5, 1.15), 30.0)                 # the opening: behind the car's right, eye level
+O4 = cam((1.32, -3.6, 1.2), (1.2, -0.5, 1.15), 33.0)                 # the opening: behind the car's right, eye level
 NOZZLE_CU = cam((1.55, -2.35, 1.0), (0.9, -1.55, 0.76), 50.0)        # the nozzle in the car
 RISERS = [[(2.0 + dx, y, 0.152), (2.0 + dx, y, 0.461)] for dx, y in ((-0.06, -1.95), (0.06, -1.62))]   # fuel_set.station
 VALVE_U_OUTLINE = [S(-0.0125, 0.0, 0.0065), S(0.0125, 0.0, 0.0065), S(0.0125, 0.0, 0.0495), S(-0.0125, 0.0, 0.0495),
@@ -91,12 +91,12 @@ SHOTS = [
     # 1
     dict(label="A1-driveoff", cue=0.0, lines=(1,), set="station", kind="main",
          sim=[("start", 0.55), (0.45, 1.0), (0.75, 1.17), (2.30, MAIN_SEP), ("end", 1.575)],
-         cam=[("start", O4), (2.30, cam((1.33, -3.47, 1.2), (1.21, -0.5, 1.16), 32.0))],
+         cam=[("start", O4), (2.30, cam((1.33, -3.47, 1.2), (1.21, -0.5, 1.16), 35.5))],
          fx=[("arrow", 0.12, W(1, "and"), "joint"), ("shake", 2.30, 1.1)], out="flash", part=None),
     dict(label="A2-replay", cue=(1, "snaps"), lines=(1,), set="station", kind="main",
          sim=[("start", 1.488), (2.72, MAIN_SEP), (3.05, 1.548), ("end", 1.68)],
          cam=[("start", cam((1.0, -1.36, 1.58), (1.61, -1.28, 1.615), 110.0)), ("end", cam((1.02, -1.355, 1.585), (1.61, -1.28, 1.61), 118.0))],
-         drift=0.12, fx=[], part=None),        # the lower half leaves the frame: no part box
+         track=("upper", 0.7), drift=0.12, fx=[], part=None),        # the lower half leaves the frame: no part box
     dict(label="A3-purpose", cue=(1, "on"), lines=(1,), set="station", kind="main",
          sim=[("start", 2.25), ("end", 2.70)],
          cam=[("start", cam((0.98, -1.62, 1.52), (1.70, -1.47, 1.66), 55.0)), (W(1, "purpose", 1, -0.06), cam((0.99, -1.62, 1.525), (1.70, -1.47, 1.66), 57.0)),
@@ -111,7 +111,7 @@ SHOTS = [
     dict(label="B2-tugs", cue=(2, "two"), lines=(2,), set="station", kind="tug",
          sim=[("start", 0.0), ("end", 1.25)],
          cam=[("start", cam((1.15, -0.85, 1.72), (1.59, -1.32, 1.625), 85.0)), ("end", cam((1.16, -0.87, 1.715), (1.59, -1.32, 1.625), 90.0))],
-         track=("joint", 0.6), fx=[("tug",)], part=BREAKAWAY),
+         track=("joint", 0.6, (0.0, 0.0, 0.07)), fx=[("tug",)], part=BREAKAWAY),
     dict(label="B3-pull", cue=(2, "but"), lines=(2,), set="station", kind="tug",
          sim=[("start", 1.25), (W(2, "hard"), 1.30), (W(2, "pull"), TUG_SEP), ("end", 1.52)],
          cam=[("start", cam((1.02, -1.62, 1.55), (1.64, -1.38, 1.62), 100.0)), ("end", cam((1.04, -1.61, 1.555), (1.65, -1.40, 1.625), 108.0))],
@@ -141,13 +141,13 @@ SHOTS = [
          cam=[("start", cam((-0.3, -0.2, 1.4), (1.9, -1.6, 1.15), 28.0)), ("end", cam((-0.28, -0.26, 1.38), (1.9, -1.6, 1.12), 29.0))],
          fx=[("grade", "whatif"), ("shake", 20.66, 0.8), ("shake", 21.99, 0.6)], part=None),
     dict(label="D3-lines", cue=(4, "right"), lines=(4,), set="station", kind="whatif", sim=[("start", 2.6), ("end", 3.2)],
-         cam=[("start", cam((2.62, -1.05, 0.62), (2.0, -1.78, 0.30), 45.0)), ("end", cam((2.58, -1.12, 0.60), (2.0, -1.78, 0.30), 50.0))],
+         cam=[("start", cam((2.68, -2.48, 0.56), (2.0, -1.80, 0.32), 38.0)), ("end", cam((2.62, -2.42, 0.54), (2.0, -1.80, 0.32), 42.0))],
          fx=[("grade", "whatif"), ("trace", W(4, "fuel", 1, -0.15), "end", "pipes")], out="whip", part=PIPES),
     # 5
     dict(label="E1-gives", cue=(5,), lines=(5,), set="station", kind="main",
          sim=[("start", 1.38), (W(5, "gives"), MAIN_SEP), ("end", 1.80)],
-         cam=[("start", cam((1.15, -0.55, 2.35), (1.6, -1.3, 1.6), 55.0)), ("end", cam((1.17, -0.6, 2.33), (1.6, -1.3, 1.58), 58.0))],
-         fx=[("flash", W(5, "gives"), 0.5), ("shake", W(5, "gives"), 1.0)], part=None),
+         cam=[("start", cam((0.95, -1.55, 2.30), (1.62, -1.33, 1.60), 60.0)), ("end", cam((0.96, -1.53, 2.29), (1.62, -1.33, 1.59), 62.0))],
+         fx=[("flash", W(5, "gives"), 0.5), ("shake", W(5, "gives"), 1.0)], part=None),     # high, from the nozzle side: the hose pulls the coupling apart
     dict(label="E2-standing", cue=(5, "the", 2), lines=(5,), set="station", kind="main", sim=[("start", 2.0), ("end", 3.4)],
          cam=[("start", cam((1.05, 0.15, 0.55), (1.95, -1.65, 1.35), 26.0)), ("end", cam((1.08, 0.05, 0.56), (1.95, -1.65, 1.38), 28.0))],
          fx=[], part=None),
@@ -366,13 +366,14 @@ def _camera(seg, f: int) -> dict:
     sh = seg["shot"]
     c = _cam_keys(seg, t)
     if sh.get("track"):
-        which, k = sh["track"]
+        which, k = sh["track"][:2]
+        off = np.array(sh["track"][2]) if len(sh["track"]) > 2 else np.zeros(3)
         acc, wsum = np.zeros(3), 0.0
         for j, w in zip(range(-2, 3), (1, 2, 3, 2, 1)):
             tj = min(seg["t1"] - 1e-6, max(seg["t0"], (f + j) / FPS))
             acc += w * np.array(_node(sh["kind"], which, round(sim_time(seg, tj), 6)))
             wsum += w
-        p = acc / wsum
+        p = acc / wsum + off
         c = dict(c, target=tuple(float(a + (b - a) * k) for a, b in zip(c["target"], p)))
     amp = sh.get("drift", DRIFT if sh["set"] == "station" else SEC_DRIFT)
     yaw, pitch, roll = _drift(t, amp)

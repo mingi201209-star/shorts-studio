@@ -169,11 +169,16 @@ def _desat(im: Image.Image, k: float) -> Image.Image:
 
 def grade(im: Image.Image, fx: dict) -> Image.Image:
     if fx.get("grade") == "whatif" and fx.get("grade_k", 0) > 0:
+        # the what-if: nearly black and white, cold, darker and harder, closed in by a heavy vignette (it did not happen)
         k = fx["grade_k"]
-        im = _desat(im, 0.72 * k)
+        im = _desat(im, 0.9 * k)
         a = np.asarray(im).astype(np.float32)
-        a = a * (1 - 0.1 * k) + 0.1 * k * a * np.array([0.88, 0.97, 1.12], np.float32)
-        a = (a - 128.0) * (1 + 0.12 * k) + 128.0
+        a = a * np.array([1 - 0.06 * k, 1 - 0.02 * k, 1 + 0.05 * k], np.float32)
+        a = (a - 118.0) * (1 + 0.28 * k) + 118.0 - 22.0 * k
+        h, w = a.shape[:2]
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+        r = np.sqrt(((x - w / 2) / (w / 2)) ** 2 * 0.7 + ((y - h / 2) / (h / 2)) ** 2)
+        a *= (1.0 - 0.45 * k * np.clip((r - 0.35) / 0.85, 0, 1) ** 1.4)[..., None]
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     if fx.get("freeze", 0) > 0:
         im = ImageEnhance.Brightness(_desat(im, 0.3 * fx["freeze"])).enhance(1.0 + 0.04 * fx["freeze"])
