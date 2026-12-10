@@ -1,6 +1,7 @@
 # EP.60 publish kit: why a fuel hose snaps in two on purpose (the breakaway)
 
-**Draft: the film is not rendered yet.** The file will be `ep05-review/EP60-fuel-breakaway.mp4`.
+**Upload this one: `ep05-review/EP60-fuel-breakaway.mp4`** (1080x1920, 32.0 s, 769 frames; mp4 sha256 051b0acc623e6b57...).
+Full CI render run 48561299417, all 15 gates PASS, 0 clips in 769 frames.
 
 Rules this episode follows (owner, 2026-12-10): car topics only; a Short of 30-36 s (never over 40 s); frame 1 is the problem
 already happening (the car pulling away from the pump, the hose snapping), held, with a card from frame 0 and the voice at once;
@@ -74,4 +75,20 @@ that a drive-off without a breakaway always ends in a fire.
 
 ## Gates
 
-(to be filled from the CI film's report)
+All 15 gates PASS on the CI film (1080x1920, 769 frames, 32.04 s; mp4 sha256 051b0acc623e6b57...): part_closeup, pace (33.7
+cuts/min, 189 wpm), opening_hook (held 2.48 s, the subject fully in frame and at least 31.5 % of the width), first_second ("WATCH
+THE HOSE" from frame 0, the voice at 0.06 s), no_clipping (all 769 frames checked with the BVH test, none crossed), scene_alignment,
+telemetry_matches_timeline, visible_action, reveal_sting, text_on_screen (the 13 keyword cards), smoothness (no frozen frames),
+black_opening, captions_visible (widest caption line 880 px), audio_mix (-15.2 LUFS, true peak -1.6 dBFS, speech at least 12.2 dB
+over the effects, 46 sound events), loop (the step from the last frame into frame 0 is 1.63 against a median frame step of 1.65).
+Full report: film-report.json.
+
+How it was rendered: run 48561299417 rendered every frame in one pass (97 jobs of 8 frames, 1080x1920, 32 samples, the clip check
+on each frame). Its assembly job failed on the first attempt when GitHub answered one shard download with HTTP 503; re-running only
+that job (attempt 2) assembled the film from the same frames, and the workflow now retries those downloads. The low-res preview
+(run 48555366550, 0.3 scale, 12 samples) had passed the same 15 gates.
+
+Known weak spots: the CC0 car is a plain, boxy white sedan; in C3/C4 the "SNAP SHUT" and "NO SPILL" cards cover the top of the
+upper half (the valve closing shows below the card); D3's two fuel-line stubs under the tipped cabinet read a little abstract (the
+"FUEL LINES" card and the glowing lines carry it); the film grain makes the file large (139 MB for 32 s at CRF 17, about four times
+EP.59's rate per second). Only still frames were checked: nobody has watched the film through or listened to the mix yet.

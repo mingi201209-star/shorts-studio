@@ -1,0 +1,577 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A3-purpose",
+    "part": "upper half",
+    "size_min": 0.502,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B1-rewind",
+    "part": "breakaway",
+    "size_min": 0.399,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B2-tugs",
+    "part": "breakaway",
+    "size_min": 0.485,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C1-inside",
+    "part": "valves",
+    "size_min": 0.494,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C2-valve",
+    "part": "valve",
+    "size_min": 0.376,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C3-part",
+    "part": "valves",
+    "size_min": 0.666,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C4-stays",
+    "part": "valves",
+    "size_min": 0.602,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D1-weak",
+    "part": "breakaway",
+    "size_min": 0.374,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D3-lines",
+    "part": "fuel lines",
+    "size_min": 0.611,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E3-click",
+    "part": "breakaway",
+    "size_min": 0.497,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 33.7,
+  "wpm": 189,
+  "seconds": 32.038
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 2.48,
+  "subject_in_frame_min": 1.0,
+  "subject_width_min": 0.315
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "WATCH THE HOSE",
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 769
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0,
+    "segment": "A1-driveoff"
+   },
+   {
+    "line": 2,
+    "cue_s": 5.04,
+    "segment": "B1-rewind"
+   },
+   {
+    "line": 3,
+    "cue_s": 10.88,
+    "segment": "C1-inside"
+   },
+   {
+    "line": 4,
+    "cue_s": 17.51,
+    "segment": "D1-weak"
+   },
+   {
+    "line": 5,
+    "cue_s": 24.56,
+    "segment": "E1-gives"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 13.697,
+    "sound": "signature reveal sting",
+    "segment": "C3-part"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "WATCH THE HOSE",
+   "ON PURPOSE",
+   "BREAKAWAY",
+   "HOLDS",
+   "HARD PULL",
+   "SPRING VALVE",
+   "SNAP SHUT",
+   "NO SPILL",
+   "WEAK SPOT?",
+   "WITHOUT IT",
+   "FUEL LINES",
+   "STAYS STANDING",
+   "CLICK"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 3.198
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 166.62698366769547,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.428416,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 1.1784165,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 1.917104,
+    "rows_in_band": [
+     1098,
+     1181
+    ]
+   },
+   {
+    "t": 2.596583,
+    "rows_in_band": [
+     1097,
+     1187
+    ]
+   },
+   {
+    "t": 3.168916,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 4.2241875,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 5.417650999999999,
+    "rows_in_band": [
+     1096,
+     1187
+    ]
+   },
+   {
+    "t": 6.3470875,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 7.309442,
+    "rows_in_band": [
+     1094,
+     1171
+    ]
+   },
+   {
+    "t": 8.2239205,
+    "rows_in_band": [
+     1006,
+     1187
+    ]
+   },
+   {
+    "t": 9.296295500000001,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 9.723921,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 10.177879,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 11.3318835,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 12.272654,
+    "rows_in_band": [
+     1006,
+     1172
+    ]
+   },
+   {
+    "t": 13.4079245,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 14.3947785,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   },
+   {
+    "t": 15.455840499999999,
+    "rows_in_band": [
+     1107,
+     1184
+    ]
+   },
+   {
+    "t": 16.214257,
+    "rows_in_band": [
+     1100,
+     1187
+    ]
+   },
+   {
+    "t": 16.8524235,
+    "rows_in_band": [
+     1107,
+     1172
+    ]
+   },
+   {
+    "t": 17.848511000000002,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 18.493260999999997,
+    "rows_in_band": [
+     1097,
+     1187
+    ]
+   },
+   {
+    "t": 19.602199,
+    "rows_in_band": [
+     1098,
+     1180
+    ]
+   },
+   {
+    "t": 20.444302999999998,
+    "rows_in_band": [
+     1094,
+     1183
+    ]
+   },
+   {
+    "t": 21.141678,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 21.878511,
+    "rows_in_band": [
+     1096,
+     1184
+    ]
+   },
+   {
+    "t": 22.871928,
+    "rows_in_band": [
+     1098,
+     1177
+    ]
+   },
+   {
+    "t": 23.292990500000002,
+    "rows_in_band": [
+     1103,
+     1161
+    ]
+   },
+   {
+    "t": 23.7732615,
+    "rows_in_band": [
+     1099,
+     1162
+    ]
+   },
+   {
+    "t": 24.9140795,
+    "rows_in_band": [
+     1093,
+     1171
+    ]
+   },
+   {
+    "t": 25.6640795,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 26.624579,
+    "rows_in_band": [
+     1012,
+     1185
+    ]
+   },
+   {
+    "t": 27.6216825,
+    "rows_in_band": [
+     1095,
+     1171
+    ]
+   },
+   {
+    "t": 28.226933000000002,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 28.9243075,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 29.5953705,
+    "rows_in_band": [
+     1090,
+     1170
+    ]
+   },
+   {
+    "t": 30.30587,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   }
+  ],
+  "widest_line_px": 880
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 46,
+  "speech_over_effects_db_min": 12.2,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 1.63,
+  "steps_median": 1.65,
+  "timeline": {
+   "status": "PASS",
+   "sim_end": 0.5083,
+   "sim_before_0": 0.5083,
+   "speed_in": 1.024,
+   "speed_out": 1.024
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "cce372023b1b9f13dd3b456f3b004ac6c8628af532351f8be427d4f29c4138b3"
+ },
+ "frames": 769,
+ "seconds": 32.042,
+ "narration_sha256": "501c1a5a70f08d94bb964e71a015af7a8a8b1253ee4f023b47d28135a408bfcf",
+ "sound": {
+  "events": 46,
+  "speech_over_effects_db_min": 12.2,
+  "worst_line": 1,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": 5.8
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "cut like a person's edit: speed ramps, an instant replay, a rewind into a freeze frame, hand-drawn circles, punch-ins, shakes, zoom and whip cuts, a grey what-if, word-by-word captions; a card from frame 0 and the voice at once",
+ "segments": [
+  {
+   "label": "A1-driveoff",
+   "t0": 0.0,
+   "t1": 2.4842079999999997
+  },
+  {
+   "label": "A2-replay",
+   "t0": 2.4842079999999997,
+   "t1": 3.763125
+  },
+  {
+   "label": "A3-purpose",
+   "t0": 3.763125,
+   "t1": 4.975276
+  },
+  {
+   "label": "B1-rewind",
+   "t0": 4.975276,
+   "t1": 6.677358
+  },
+  {
+   "label": "B2-tugs",
+   "t0": 6.677358,
+   "t1": 8.966817
+  },
+  {
+   "label": "B3-pull",
+   "t0": 8.966817,
+   "t1": 10.823716999999998
+  },
+  {
+   "label": "C1-inside",
+   "t0": 10.823716999999998,
+   "t1": 12.443175
+  },
+  {
+   "label": "C2-valve",
+   "t0": 12.443175,
+   "t1": 13.696883000000001
+  },
+  {
+   "label": "C3-part",
+   "t0": 13.696883000000001,
+   "t1": 15.621632000000002
+  },
+  {
+   "label": "C4-stays",
+   "t0": 15.621632000000002,
+   "t1": 17.452199
+  },
+  {
+   "label": "D1-weak",
+   "t0": 17.452199,
+   "t1": 19.088532
+  },
+  {
+   "label": "D2a-without",
+   "t0": 19.088532,
+   "t1": 20.562199
+  },
+  {
+   "label": "D2b-rip",
+   "t0": 20.562199,
+   "t1": 22.496407
+  },
+  {
+   "label": "D3-lines",
+   "t0": 22.496407,
+   "t1": 24.498017
+  },
+  {
+   "label": "E1-gives",
+   "t0": 24.498017,
+   "t1": 25.972767
+  },
+  {
+   "label": "E2-standing",
+   "t0": 25.972767,
+   "t1": 27.371141
+  },
+  {
+   "label": "E3-click",
+   "t0": 27.371141,
+   "t1": 29.002725
+  },
+  {
+   "label": "E4-loop",
+   "t0": 29.002725,
+   "t1": 32.038
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}
