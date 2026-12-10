@@ -318,8 +318,9 @@ def station(M) -> dict:
         isl.append(cyl(f"Shear valve stub {k}", 0.02, (x, y, D["z0"] + 0.15), (x, y, D["z0"] + 0.25), M["pipe"], "island", bevel=0.0))
         isl.append(cyl(f"Shear valve lever {k}", 0.006, (x + 0.045, y, D["z0"] + 0.12), (x + 0.14, y + 0.02, D["z0"] + 0.13), M["lever"],
                        "island", bevel=0.0))
-    S["island"] = isl
     S["pipes"] = [o for o in isl if o.name.startswith(("Fuel line", "Shear"))]
+    tag(S["pipes"], "pipes")                     # their own part: the tipping cabinet is clip-checked against them
+    S["island"] = [o for o in isl if o not in S["pipes"]]
     # canopy
     can = []
     deck = rb("Canopy deck", (-5.0, -10.0, 4.8), (11.5, 7.0, 5.35), M["deck"], "canopy", r=0.02)
@@ -362,12 +363,26 @@ def outlet(name, at, M, part="dispenser"):
     return out
 
 
+def open_box(o, top=False):
+    """A rounded box without its floor (and its lid): a dispenser is a hollow cabinet standing over its fuel lines."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    zs = [v.co.z for v in bm.verts]
+    lo, hi = min(zs), max(zs)
+    kill = [f for f in bm.faces if abs(f.normal.z) > 0.99 and (abs(f.calc_center_median().z - lo) < 1e-6 or (top and abs(f.calc_center_median().z - hi) < 1e-6))]
+    bmesh.ops.delete(bm, geom=kill, context="FACES_ONLY")
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+    return o
+
+
 def dispenser(M) -> dict:
     """The cabinet in world coordinates at rest; everything that tips is then hung from the pivot."""
     D, P = g.DISP, {}
     x0, x1, y0, y1, z0 = D["x0"], D["x1"], D["y0"], D["y1"], D["z0"]
-    objs = [rb("Cabinet kick plate", (x0, y0, z0), (x1, y1, z0 + 0.09), M["kick"], "dispenser", r=0.004),
-            rb("Cabinet lower", (x0, y0, z0 + 0.09), (x1, y1, 1.05), M["steel"], "dispenser", r=0.008),
+    objs = [open_box(rb("Cabinet kick plate", (x0, y0, z0), (x1, y1, z0 + 0.09), M["kick"], "dispenser", r=0.004), top=True),
+            open_box(rb("Cabinet lower", (x0, y0, z0 + 0.09), (x1, y1, 1.05), M["steel"], "dispenser", r=0.008)),
             rb("Cabinet trim", (x0 - 0.004, y0 - 0.004, 1.05), (x1 + 0.004, y1 + 0.004, 1.13), M["accent"], "dispenser", r=0.01),
             rb("Cabinet head", (x0, y0, 1.13), (x1, y1, 2.05), M["white"], "dispenser", r=0.012),
             rb("Cabinet crown", (x0 - 0.01, y0 - 0.01, 2.05), (x1 + 0.01, y1 + 0.01, D["top"]), M["accent"], "dispenser", r=0.015),

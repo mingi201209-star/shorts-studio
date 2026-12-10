@@ -15,8 +15,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from benchmarks.road_safety import curious_mechanics_audio as cma
-
 OUT = Path(__file__).resolve().parents[2] / "examples/episodes/ep60-audio"
 GAP_S = 0.25
 TAIL_S = 1.0
@@ -27,28 +25,32 @@ MAX_PAUSE = 0.28                      # a pause inside a line longer than this i
 KEEP = {(1, "two"): 0.42, (3, "part"): 0.33}   # (line, the word before the pause): the pause kept, as a deliberate beat
 
 
+def tighten_words(line: int, words: list[dict]) -> tuple[list[dict], list[tuple[float, float]], float]:
+    """The pause cuts of one line (pure: the timeline reads the words' film times from it): the words' new timings, the spans of
+    silence cut out (capture seconds) and the time they add up to. Only silence between two words is cut (the middle of the gap)."""
+    new_words, cuts, shift = [], [], 0.0
+    for j, w in enumerate(words):
+        new_words.append(dict(w, start=round(w["start"] - shift, 6), end=round(w["end"] - shift, 6)))
+        if j + 1 < len(words):
+            gap = words[j + 1]["start"] - w["end"]
+            cap_s = KEEP.get((line, w["text"].strip(".,!?:").lower()), MAX_PAUSE)
+            if gap > cap_s:
+                a, bb = w["end"] + cap_s / 2, words[j + 1]["start"] - cap_s / 2
+                cuts.append((a, bb))
+                shift += bb - a
+    return new_words, cuts, shift
+
+
 def _tighten(cap_dir: Path) -> None:
     """Cut the TTS's long pauses inside a line (after a full stop or comma) down to MAX_PAUSE. Only silence between two words is
     removed (the middle of the gap), so every word keeps its own sound; the word timings move with the cut."""
     cap = json.loads((cap_dir / "capture.json").read_text())
     for i, b in enumerate(cap["beats"], 1):
         mp3 = cap_dir / f"beat_{i:02}.mp3"
-        keep, shift, t0 = [], 0.0, 0.0
-        words = b["words"]
-        new_words = []
-        for j, w in enumerate(words):
-            new_words.append(dict(w, start=round(w["start"] - shift, 6), end=round(w["end"] - shift, 6)))
-            if j + 1 < len(words):
-                gap = words[j + 1]["start"] - w["end"]
-                cap_s = KEEP.get((i, w["text"].strip(".,!?:").lower()), MAX_PAUSE)
-                if gap > cap_s:
-                    a = w["end"] + cap_s / 2
-                    bb = words[j + 1]["start"] - cap_s / 2
-                    keep.append((t0, a))
-                    t0 = bb
-                    shift += bb - a
-        keep.append((t0, b["duration"]))
-        if len(keep) > 1:
+        new_words, cuts, shift = tighten_words(i, b["words"])
+        if cuts:
+            edges = [0.0] + [x for ab in cuts for x in ab] + [b["duration"]]
+            keep = list(zip(edges[::2], edges[1::2]))
             sel = "+".join(f"between(t,{x:.4f},{y:.4f})" for x, y in keep)
             tmp = mp3.with_suffix(".tmp.mp3")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-af", f"aselect='{sel}',asetpts=N/SR/TB",
@@ -77,6 +79,7 @@ def _joined_capture(dst: Path) -> None:
 
 
 def main() -> dict:
+    from benchmarks.road_safety import curious_mechanics_audio as cma
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw"
         _joined_capture(Path(tmp) / "capture")

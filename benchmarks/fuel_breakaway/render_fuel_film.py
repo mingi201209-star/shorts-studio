@@ -38,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 CANOPY_W = 320.0                     # each canopy area light (W)
 SEC_LIGHT = {"sec_key": 26.0, "sec_rim": 20.0, "sec_fill": 7.0}
 ALLOWED = {frozenset(p) for p in (("car", "ground"), ("island", "ground"), ("canopy", "island"), ("bg", "island"), ("bg", "ground"),
-                                   ("canopy", "ground"), ("dispenser", "island"))}
+                                   ("canopy", "ground"), ("dispenser", "island"), ("pipes", "island"))}   # the fuel lines rise out of the island
 DYNAMIC = ("upper", "lower", "nozzle", "car", "dispenser")
 CLEAR = g.HOSE_R + 0.002             # a drawn hose keeps this far from the boxes the sim keeps its nodes out of
 CAVITY_BACK = 0.0125                 # the cavity's fuel lines its wall (r 0.013): the poppet head and spring stand in front of it
@@ -84,7 +84,8 @@ def groups(ctx) -> dict:
         "car": [o for o in car if not o.name.startswith(("Nozzle", "Spout", "Fuel pocket", "Filler", "Fuel door", "Fuel cap"))],
         "pocket": _mesh(C["pocket"]),
         "nozzle": _mesh(C["nozzle"]),
-        "station": _mesh(S["ground"] + S["island"] + S["canopy"] + S["bg"] + S["far"]),
+        "station": _mesh(S["ground"] + S["island"] + S["pipes"] + S["canopy"] + S["bg"] + S["far"]),
+        "pipes": _mesh(S["pipes"]),
         "cabinet": _mesh(P["cabinet"]),
         "hose2": _mesh(P["hose2"]),
         "upper": _mesh(B["upper"]["objs"]),
@@ -93,10 +94,15 @@ def groups(ctx) -> dict:
         "main": [H["main"], H["sock_main"]],
         "line": [H["line"], H["sock_line_a"], H["sock_line_b"]],
         "section": _mesh([o for k in ("upper", "lower") for o in X[k]["objs"]] + [X["fuel"], X["flow"], X["card"]]),
+        "sec_valves": _mesh([X[k][q] for k in ("upper", "lower") for q in ("poppet", "spring")]),
+        "sec_valve_u": _mesh([X["upper"]["poppet"], X["upper"]["spring"]]),
     }
 
 
 def build(source: Path, samples: int) -> dict:
+    from benchmarks.fuel_breakaway import fuel_timeline as tl
+    if max(abs(a - b) for a, b in zip(FS.SEC, tl.SEC)) > 1e-5:
+        raise SystemExit(f"the timeline's section studio {tl.SEC} is not the set's {tuple(FS.SEC)}")
     ctx = FS.build(source, samples)
     ctx["G"] = groups(ctx)
     ctx["all"] = [o for v in ctx["G"].values() for o in v]
@@ -110,6 +116,15 @@ def px(ctx, p) -> list[float] | None:
     if uv.z <= 0:
         return None
     return [round(uv.x * FRAME[0], 1), round((1.0 - uv.y) * FRAME[1], 1)]
+
+
+def _is_point(v) -> bool:
+    return len(v) == 3 and all(isinstance(x, (int, float, np.floating)) for x in v)
+
+
+def proj(ctx, v):
+    """A world point, or polylines of them (nested lists), in picture pixels (None behind the camera)."""
+    return px(ctx, v) if _is_point(v) else [proj(ctx, q) for q in v]
 
 
 def union_box(ctx, objs) -> list[float]:
@@ -276,6 +291,11 @@ def place_hoses(ctx, kind: str, S: dict) -> dict:
     info["joint"] = 0.5 * (ou + ol)
     info["upper_c"] = ou + au * 0.04
     info["lower_c"] = ol + al * 0.04
+    info["cpl_top"] = ou + au * (UL + 0.03)                         # the coupling's ends, its ferrules included (the drawn circle)
+    info["cpl_bot"] = ol + al * (LL + 0.03)
+    pull = _unit(P[m[5]] - P[m[1]])                                  # along the main hose, away from the coupling (the tugs, the pull)
+    info["tug_a"] = ol + al * (LL + 0.03)
+    info["tug_b"] = info["tug_a"] + pull * 0.14
     info["axis"] = au
     info["d"] = d
     info["open"] = opened
@@ -415,7 +435,7 @@ def place(ctx, st) -> dict:
         dv = (tg - lo).normalized()
         ctx["X"]["card"].matrix_world = Matrix.Translation(tg + dv * 0.5) @ dv.to_track_quat("Z", "Y").to_matrix().to_4x4()
     bpy.context.view_layer.update()
-    for k in ("joint", "upper_c", "lower_c", "nozzle_ball"):
+    for k in ("joint", "upper_c", "lower_c", "nozzle_ball", "cpl_top", "cpl_bot", "tug_a", "tug_b"):
         if k in info:
             pts3[k] = info.pop(k)
     for k in ("whip", "main", "line"):
@@ -425,8 +445,10 @@ def place(ctx, st) -> dict:
     for k, v in st.get("points3", {}).items():
         pts3[k] = v
     out = {"set": st["set"], "segment": st.get("segment"), "fstop": cam["fstop"], "subject_box": union_box(ctx, subject),
-           "points": {k: (px(ctx, v) if not (isinstance(v, (list, tuple)) and v and isinstance(v[0], (list, tuple, np.ndarray)))
-                          else [px(ctx, q) for q in v]) for k, v in pts3.items()}}
+           "points": {k: proj(ctx, list(v) if isinstance(v, np.ndarray) else v) for k, v in pts3.items()},
+           "t": st.get("t"), "u": st.get("u"), "card": st.get("card"),
+           "cam": {"loc": [round(x, 5) for x in cam["loc"]], "target": [round(x, 5) for x in cam["target"]], "lens": round(cam["lens"], 4),
+                   "roll": round(cam["roll"], 4)}}
     out.update({k: (round(v, 6) if isinstance(v, float) else v) for k, v in info.items()})
     if st.get("part"):
         out["part"] = st["part"]["name"]
