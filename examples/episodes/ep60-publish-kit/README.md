@@ -15,8 +15,10 @@ breakaway) in a grey, crushed grade with a heavy vignette; a light vignette and 
 out for the freeze and the what-if; the reveal sting as the valves snap shut.
 
 - 5 lines, 32.0 s, 189 wpm; 18 shots, 33.7 cuts/min.
-- Frame 0: behind the car's right at eye level, the nozzle in its filler, the hose already pulling as the car drives off; "WATCH THE
-  HOSE" from frame 0, the voice at 0.06 s. The last shot (the nozzle back in the car) runs into frame 0.
+- Frame 0: behind the car's right at eye level, the car pulling away from the pump with the nozzle still in its filler, the hose
+  running up to the pump's high outlet, the breakaway near the top; "WATCH THE HOSE" from frame 0 with a hand-drawn arrow onto the
+  breakaway, the voice at 0.06 s. The hose comes taut and snaps at 2.3 s. The last shot (the nozzle back in a car, the camera pulling
+  back to the opening's view) runs into frame 0.
 - Sets: a fuel island (dispenser with its hose, breakaway and nozzle; the island's curb; the fuel lines under the cabinet) under a
   canopy, a CC0 car; the section studio (the breakaway cut through its middle, both spring-loaded poppet valves).
 - The hose is simulated (a chain of links with gravity, bending stiffness and collisions with the car, the island and the cabinet):
