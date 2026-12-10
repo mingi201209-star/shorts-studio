@@ -1,0 +1,86 @@
+{
+  "text": "Drive off with the nozzle still in, and this hose snaps in two. On purpose.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Drive",
+      "start": 0.1,
+      "end": 0.521041
+    },
+    {
+      "text": "off",
+      "start": 0.534208,
+      "end": 0.705249
+    },
+    {
+      "text": "with",
+      "start": 0.718416,
+      "end": 0.836832
+    },
+    {
+      "text": "the",
+      "start": 0.85,
+      "end": 0.915791
+    },
+    {
+      "text": "nozzle",
+      "start": 0.928958,
+      "end": 1.336833
+    },
+    {
+      "text": "still",
+      "start": 1.35,
+      "end": 1.586833
+    },
+    {
+      "text": "in",
+      "start": 1.6,
+      "end": 1.823666
+    },
+    {
+      "text": "and",
+      "start": 2.218416,
+      "end": 2.271041
+    },
+    {
+      "text": "this",
+      "start": 2.284208,
+      "end": 2.428958
+    },
+    {
+      "text": "hose",
+      "start": 2.442125,
+      "end": 2.665791
+    },
+    {
+      "text": "snaps",
+      "start": 2.678958,
+      "end": 3.060541
+    },
+    {
+      "text": "in",
+      "start": 3.073666,
+      "end": 3.192082
+    },
+    {
+      "text": "two",
+      "start": 3.20525,
+      "end": 3.573666
+    },
+    {
+      "text": "On",
+      "start": 3.957875,
+      "end": 4.181541
+    },
+    {
+      "text": "purpose",
+      "start": 4.19475,
+      "end": 4.8
+    }
+  ],
+  "duration": 5.184,
+  "audio_sha256": "f7257090f2a72f5eb638947945a5fc6941b532ecab7dd5dbb19a0a239a3f18ce",
+  "available_seconds": 4.7,
+  "fits": false
+}

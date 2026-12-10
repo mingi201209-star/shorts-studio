@@ -1,0 +1,568 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "Drive off with the nozzle still in, and this hose snaps in two. On purpose.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Drive",
+          "start": 0.1,
+          "end": 0.521041
+        },
+        {
+          "text": "off",
+          "start": 0.534208,
+          "end": 0.705249
+        },
+        {
+          "text": "with",
+          "start": 0.718416,
+          "end": 0.836832
+        },
+        {
+          "text": "the",
+          "start": 0.85,
+          "end": 0.915791
+        },
+        {
+          "text": "nozzle",
+          "start": 0.928958,
+          "end": 1.336833
+        },
+        {
+          "text": "still",
+          "start": 1.35,
+          "end": 1.586833
+        },
+        {
+          "text": "in",
+          "start": 1.6,
+          "end": 1.823666
+        },
+        {
+          "text": "and",
+          "start": 2.218416,
+          "end": 2.271041
+        },
+        {
+          "text": "this",
+          "start": 2.284208,
+          "end": 2.428958
+        },
+        {
+          "text": "hose",
+          "start": 2.442125,
+          "end": 2.665791
+        },
+        {
+          "text": "snaps",
+          "start": 2.678958,
+          "end": 3.060541
+        },
+        {
+          "text": "in",
+          "start": 3.073666,
+          "end": 3.192082
+        },
+        {
+          "text": "two",
+          "start": 3.20525,
+          "end": 3.573666
+        },
+        {
+          "text": "On",
+          "start": 3.957875,
+          "end": 4.181541
+        },
+        {
+          "text": "purpose",
+          "start": 4.19475,
+          "end": 4.8
+        }
+      ],
+      "duration": 5.184,
+      "audio_sha256": "f7257090f2a72f5eb638947945a5fc6941b532ecab7dd5dbb19a0a239a3f18ce",
+      "available_seconds": 4.7,
+      "fits": false
+    },
+    {
+      "text": "That joint is a breakaway: two halves that hold through normal tugs, but let go under a hard pull.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "That",
+          "start": 0.1,
+          "end": 0.323666
+        },
+        {
+          "text": "joint",
+          "start": 0.336833,
+          "end": 0.639458
+        },
+        {
+          "text": "is",
+          "start": 0.652625,
+          "end": 0.74475
+        },
+        {
+          "text": "a",
+          "start": 0.757875,
+          "end": 0.8105
+        },
+        {
+          "text": "breakaway",
+          "start": 0.823666,
+          "end": 1.442082
+        },
+        {
+          "text": "two",
+          "start": 1.863166,
+          "end": 2.086832
+        },
+        {
+          "text": "halves",
+          "start": 2.1,
+          "end": 2.363166
+        },
+        {
+          "text": "that",
+          "start": 2.376333,
+          "end": 2.494749
+        },
+        {
+          "text": "hold",
+          "start": 2.507875,
+          "end": 2.8105
+        },
+        {
+          "text": "through",
+          "start": 2.823666,
+          "end": 2.994707
+        },
+        {
+          "text": "normal",
+          "start": 3.007875,
+          "end": 3.376291
+        },
+        {
+          "text": "tugs",
+          "start": 3.389458,
+          "end": 3.915791
+        },
+        {
+          "text": "but",
+          "start": 4.152625,
+          "end": 4.323666
+        },
+        {
+          "text": "let",
+          "start": 4.336833,
+          "end": 4.507874
+        },
+        {
+          "text": "go",
+          "start": 4.521041,
+          "end": 4.731582
+        },
+        {
+          "text": "under",
+          "start": 4.74475,
+          "end": 4.942125
+        },
+        {
+          "text": "a",
+          "start": 4.95525,
+          "end": 4.994708
+        },
+        {
+          "text": "hard",
+          "start": 5.007875,
+          "end": 5.35
+        },
+        {
+          "text": "pull",
+          "start": 5.363166,
+          "end": 5.639499
+        }
+      ],
+      "duration": 6.024,
+      "audio_sha256": "b8062525f33d04e4705b8a86ab5ede6350e49576239afb9d25b1ffacca387ceb",
+      "available_seconds": 5.999999999999999,
+      "fits": false
+    },
+    {
+      "text": "Each half hides a spring-loaded valve. The moment they part, both snap shut, so the fuel stays in the hose.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Each",
+          "start": 0.1,
+          "end": 0.363166
+        },
+        {
+          "text": "half",
+          "start": 0.376333,
+          "end": 0.586874
+        },
+        {
+          "text": "hides",
+          "start": 0.6,
+          "end": 0.876333
+        },
+        {
+          "text": "a",
+          "start": 0.889458,
+          "end": 0.942083
+        },
+        {
+          "text": "spring-loaded",
+          "start": 0.95525,
+          "end": 1.626291
+        },
+        {
+          "text": "valve",
+          "start": 1.639458,
+          "end": 1.968416
+        },
+        {
+          "text": "The",
+          "start": 2.352625,
+          "end": 2.523666
+        },
+        {
+          "text": "moment",
+          "start": 2.536833,
+          "end": 2.865791
+        },
+        {
+          "text": "they",
+          "start": 2.878958,
+          "end": 2.984208
+        },
+        {
+          "text": "part",
+          "start": 2.997375,
+          "end": 3.40525
+        },
+        {
+          "text": "both",
+          "start": 3.734208,
+          "end": 3.984208
+        },
+        {
+          "text": "snap",
+          "start": 3.997375,
+          "end": 4.313166
+        },
+        {
+          "text": "shut",
+          "start": 4.326333,
+          "end": 4.642124
+        },
+        {
+          "text": "so",
+          "start": 5.063166,
+          "end": 5.155291
+        },
+        {
+          "text": "the",
+          "start": 5.168416,
+          "end": 5.247374
+        },
+        {
+          "text": "fuel",
+          "start": 5.260541,
+          "end": 5.549999
+        },
+        {
+          "text": "stays",
+          "start": 5.563166,
+          "end": 5.892124
+        },
+        {
+          "text": "in",
+          "start": 5.90525,
+          "end": 5.971041
+        },
+        {
+          "text": "the",
+          "start": 5.984208,
+          "end": 6.049999
+        },
+        {
+          "text": "hose",
+          "start": 6.063166,
+          "end": 6.523707
+        }
+      ],
+      "duration": 6.912,
+      "audio_sha256": "a2fc0a86ce610cfec58891edaf1a06bc2ebfa4101fc4d637a7968ad0749a47f4",
+      "available_seconds": 6.400000000000002,
+      "fits": false
+    },
+    {
+      "text": "Why build in a weak spot? Without it, the car could rip the whole pump off its base, right on top of the fuel lines.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Why",
+          "start": 0.1,
+          "end": 0.363166
+        },
+        {
+          "text": "build",
+          "start": 0.376333,
+          "end": 0.573708
+        },
+        {
+          "text": "in",
+          "start": 0.586833,
+          "end": 0.652624
+        },
+        {
+          "text": "a",
+          "start": 0.665791,
+          "end": 0.718416
+        },
+        {
+          "text": "weak",
+          "start": 0.731583,
+          "end": 0.928958
+        },
+        {
+          "text": "spot",
+          "start": 0.942125,
+          "end": 1.376333
+        },
+        {
+          "text": "Without",
+          "start": 1.760541,
+          "end": 2.207916
+        },
+        {
+          "text": "it",
+          "start": 2.221041,
+          "end": 2.339457
+        },
+        {
+          "text": "the",
+          "start": 2.602625,
+          "end": 2.707875
+        },
+        {
+          "text": "car",
+          "start": 2.721041,
+          "end": 3.023666
+        },
+        {
+          "text": "could",
+          "start": 3.036833,
+          "end": 3.221041
+        },
+        {
+          "text": "rip",
+          "start": 3.234208,
+          "end": 3.431583
+        },
+        {
+          "text": "the",
+          "start": 3.44475,
+          "end": 3.523708
+        },
+        {
+          "text": "whole",
+          "start": 3.536833,
+          "end": 3.826291
+        },
+        {
+          "text": "pump",
+          "start": 3.839458,
+          "end": 4.102624
+        },
+        {
+          "text": "off",
+          "start": 4.115791,
+          "end": 4.273666
+        },
+        {
+          "text": "its",
+          "start": 4.286833,
+          "end": 4.418416
+        },
+        {
+          "text": "base",
+          "start": 4.431583,
+          "end": 4.905249
+        },
+        {
+          "text": "right",
+          "start": 5.168416,
+          "end": 5.365791
+        },
+        {
+          "text": "on",
+          "start": 5.378958,
+          "end": 5.523708
+        },
+        {
+          "text": "top",
+          "start": 5.536833,
+          "end": 5.839458
+        },
+        {
+          "text": "of",
+          "start": 5.852625,
+          "end": 5.918416
+        },
+        {
+          "text": "the",
+          "start": 5.931583,
+          "end": 5.997374
+        },
+        {
+          "text": "fuel",
+          "start": 6.010541,
+          "end": 6.286874
+        },
+        {
+          "text": "lines",
+          "start": 6.3,
+          "end": 6.8
+        }
+      ],
+      "duration": 7.2,
+      "audio_sha256": "9556d4250783542babc28290c08820c5235c4167a6b856bc1f3e0658cf914306",
+      "available_seconds": 7.799999999999997,
+      "fits": true
+    },
+    {
+      "text": "So the hose gives way, the pump stays standing, and the halves can click back together for the next driver who forgets.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.336833
+        },
+        {
+          "text": "the",
+          "start": 0.35,
+          "end": 0.428958
+        },
+        {
+          "text": "hose",
+          "start": 0.442125,
+          "end": 0.692125
+        },
+        {
+          "text": "gives",
+          "start": 0.70525,
+          "end": 0.968416
+        },
+        {
+          "text": "way",
+          "start": 0.981583,
+          "end": 1.271041
+        },
+        {
+          "text": "the",
+          "start": 1.49475,
+          "end": 1.586875
+        },
+        {
+          "text": "pump",
+          "start": 1.6,
+          "end": 1.810541
+        },
+        {
+          "text": "stays",
+          "start": 1.823666,
+          "end": 2.126291
+        },
+        {
+          "text": "standing",
+          "start": 2.139458,
+          "end": 2.613124
+        },
+        {
+          "text": "and",
+          "start": 2.968416,
+          "end": 3.021041
+        },
+        {
+          "text": "the",
+          "start": 3.034208,
+          "end": 3.099999
+        },
+        {
+          "text": "halves",
+          "start": 3.113166,
+          "end": 3.389499
+        },
+        {
+          "text": "can",
+          "start": 3.402625,
+          "end": 3.547375
+        },
+        {
+          "text": "click",
+          "start": 3.560541,
+          "end": 3.902666
+        },
+        {
+          "text": "back",
+          "start": 3.915791,
+          "end": 4.165791
+        },
+        {
+          "text": "together",
+          "start": 4.178958,
+          "end": 4.586833
+        },
+        {
+          "text": "for",
+          "start": 4.6,
+          "end": 4.70525
+        },
+        {
+          "text": "the",
+          "start": 4.718416,
+          "end": 4.784207
+        },
+        {
+          "text": "next",
+          "start": 4.797375,
+          "end": 5.1
+        },
+        {
+          "text": "driver",
+          "start": 5.113166,
+          "end": 5.507916
+        },
+        {
+          "text": "who",
+          "start": 5.521041,
+          "end": 5.626291
+        },
+        {
+          "text": "forgets",
+          "start": 5.639458,
+          "end": 6.205249
+        }
+      ],
+      "duration": 6.6,
+      "audio_sha256": "ce67d5c27ec70ccdac11caee7056fcfcb965c479de64c470c272cea5b5095978",
+      "available_seconds": 7.0,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 31.92,
+  "target_seconds": 30,
+  "production_approved": false
+}

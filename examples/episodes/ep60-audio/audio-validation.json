@@ -1,0 +1,253 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 32.038,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.796832,
+   "text": "Drive off with"
+  },
+  {
+   "start": 0.8099999999999999,
+   "end": 1.546833,
+   "text": "the nozzle still"
+  },
+  {
+   "start": 1.56,
+   "end": 2.274208,
+   "text": "in, and this"
+  },
+  {
+   "start": 2.287375,
+   "end": 2.905791,
+   "text": "hose snaps"
+  },
+  {
+   "start": 2.918916,
+   "end": 3.418916,
+   "text": "in two."
+  },
+  {
+   "start": 3.803125,
+   "end": 4.64525,
+   "text": "On purpose."
+  },
+  {
+   "start": 5.095275999999999,
+   "end": 5.740025999999999,
+   "text": "That joint is"
+  },
+  {
+   "start": 5.753151,
+   "end": 6.941024,
+   "text": "a breakaway: two"
+  },
+  {
+   "start": 6.954192,
+   "end": 7.664692,
+   "text": "halves that hold"
+  },
+  {
+   "start": 7.677858,
+   "end": 8.769983,
+   "text": "through normal tugs,"
+  },
+  {
+   "start": 9.006817000000002,
+   "end": 9.585774,
+   "text": "but let go"
+  },
+  {
+   "start": 9.598942000000001,
+   "end": 9.8489,
+   "text": "under a"
+  },
+  {
+   "start": 9.862067,
+   "end": 10.493691,
+   "text": "hard pull."
+  },
+  {
+   "start": 10.943717,
+   "end": 11.72005,
+   "text": "Each half hides"
+  },
+  {
+   "start": 11.733175,
+   "end": 12.812133,
+   "text": "a spring-loaded valve."
+  },
+  {
+   "start": 13.092133,
+   "end": 13.723716,
+   "text": "The moment they"
+  },
+  {
+   "start": 13.736882999999999,
+   "end": 15.052674,
+   "text": "part, both snap"
+  },
+  {
+   "start": 15.065840999999999,
+   "end": 15.845839999999999,
+   "text": "shut, so the"
+  },
+  {
+   "start": 15.859007,
+   "end": 16.569507,
+   "text": "fuel stays in"
+  },
+  {
+   "start": 16.582674,
+   "end": 17.122173,
+   "text": "the hose."
+  },
+  {
+   "start": 17.572199,
+   "end": 18.124823,
+   "text": "Why build in"
+  },
+  {
+   "start": 18.13799,
+   "end": 18.848532,
+   "text": "a weak spot?"
+  },
+  {
+   "start": 19.128532,
+   "end": 20.075866,
+   "text": "Without it, the"
+  },
+  {
+   "start": 20.089032,
+   "end": 20.799574,
+   "text": "car could rip"
+  },
+  {
+   "start": 20.812741,
+   "end": 21.470615,
+   "text": "the whole pump"
+  },
+  {
+   "start": 21.483781999999998,
+   "end": 22.27324,
+   "text": "off its base,"
+  },
+  {
+   "start": 22.536407,
+   "end": 23.207449,
+   "text": "right on top"
+  },
+  {
+   "start": 23.220616,
+   "end": 23.365365,
+   "text": "of the"
+  },
+  {
+   "start": 23.378532,
+   "end": 24.167991,
+   "text": "fuel lines."
+  },
+  {
+   "start": 24.618017000000002,
+   "end": 25.210142,
+   "text": "So the hose"
+  },
+  {
+   "start": 25.223267,
+   "end": 26.104892,
+   "text": "gives way, the"
+  },
+  {
+   "start": 26.118017000000002,
+   "end": 27.131141,
+   "text": "pump stays standing,"
+  },
+  {
+   "start": 27.411141,
+   "end": 27.832224,
+   "text": "and the halves"
+  },
+  {
+   "start": 27.84535,
+   "end": 28.608516,
+   "text": "can click back"
+  },
+  {
+   "start": 28.621683,
+   "end": 29.226932,
+   "text": "together for the"
+  },
+  {
+   "start": 29.240099999999998,
+   "end": 29.950641,
+   "text": "next driver"
+  },
+  {
+   "start": 29.963766,
+   "end": 30.647974,
+   "text": "who forgets."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.035276,
+   "narration_en": "Drive off with the nozzle still in, and this hose snaps in two. On purpose.",
+   "source_audio_sha256": "780699a24ba2cbca930215931059bdb29238c530e977270e91978a48d075def7"
+  },
+  {
+   "start": 5.035276,
+   "end": 10.883716999999999,
+   "narration_en": "That joint is a breakaway: two halves that hold through normal tugs, but let go under a hard pull.",
+   "source_audio_sha256": "16ae98b435afef195f2fd110303340b0ff8cfd03a05b75cb4468a8175d25bea1"
+  },
+  {
+   "start": 10.883716999999999,
+   "end": 17.512199,
+   "narration_en": "Each half hides a spring-loaded valve. The moment they part, both snap shut, so the fuel stays in the hose.",
+   "source_audio_sha256": "0b8cf869e9717dd4165577b04cc84a1b72da558c191b70119ace836f2639f28f"
+  },
+  {
+   "start": 17.512199,
+   "end": 24.558017,
+   "narration_en": "Why build in a weak spot? Without it, the car could rip the whole pump off its base, right on top of the fuel lines.",
+   "source_audio_sha256": "a3fcc5070408c5742ece58eab8eb1307042b789d440248c5da7e24319548a29b"
+  },
+  {
+   "start": 24.558017,
+   "end": 31.038,
+   "narration_en": "So the hose gives way, the pump stays standing, and the halves can click back together for the next driver who forgets.",
+   "source_audio_sha256": "5503897df19b379e4af211dcac7bdba994951be2c8267deb4866a2c43634653a"
+  }
+ ],
+ "silence_gaps": [
+  0.487208,
+  0.595667,
+  0.300604,
+  0.561375,
+  0.386333,
+  0.595562,
+  0.416083,
+  0.341146,
+  0.562021,
+  0.349042
+ ],
+ "loudness": {
+  "integrated_lufs": -16.5,
+  "loudness_range_lu": 2.3,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.2,
+   -15.9,
+   -16.6,
+   -16.5,
+   -17.3,
+   -16.8
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "501c1a5a70f08d94bb964e71a015af7a8a8b1253ee4f023b47d28135a408bfcf",
+ "tail_hold_s": 1.0
+}

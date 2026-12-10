@@ -1,0 +1,48 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.80,Caption,,0,0,0,,Drive off with
+Dialogue: 0,0:00:00.81,0:00:01.55,Caption,,0,0,0,,the nozzle still
+Dialogue: 0,0:00:01.56,0:00:02.27,Caption,,0,0,0,,in, and this
+Dialogue: 0,0:00:02.29,0:00:02.91,Caption,,0,0,0,,hose snaps
+Dialogue: 0,0:00:02.92,0:00:03.42,Caption,,0,0,0,,in two.
+Dialogue: 0,0:00:03.80,0:00:04.65,Caption,,0,0,0,,On purpose.
+Dialogue: 0,0:00:05.10,0:00:05.74,Caption,,0,0,0,,That joint is
+Dialogue: 0,0:00:05.75,0:00:06.94,Caption,,0,0,0,,a breakaway: two
+Dialogue: 0,0:00:06.95,0:00:07.66,Caption,,0,0,0,,halves that hold
+Dialogue: 0,0:00:07.68,0:00:08.77,Caption,,0,0,0,,through normal tugs,
+Dialogue: 0,0:00:09.01,0:00:09.59,Caption,,0,0,0,,but let go
+Dialogue: 0,0:00:09.60,0:00:09.85,Caption,,0,0,0,,under a
+Dialogue: 0,0:00:09.86,0:00:10.49,Caption,,0,0,0,,hard pull.
+Dialogue: 0,0:00:10.94,0:00:11.72,Caption,,0,0,0,,Each half hides
+Dialogue: 0,0:00:11.73,0:00:12.81,Caption,,0,0,0,,a spring-loaded valve.
+Dialogue: 0,0:00:13.09,0:00:13.72,Caption,,0,0,0,,The moment they
+Dialogue: 0,0:00:13.74,0:00:15.05,Caption,,0,0,0,,part, both snap
+Dialogue: 0,0:00:15.07,0:00:15.85,Caption,,0,0,0,,shut, so the
+Dialogue: 0,0:00:15.86,0:00:16.57,Caption,,0,0,0,,fuel stays in
+Dialogue: 0,0:00:16.58,0:00:17.12,Caption,,0,0,0,,the hose.
+Dialogue: 0,0:00:17.57,0:00:18.12,Caption,,0,0,0,,Why build in
+Dialogue: 0,0:00:18.14,0:00:18.85,Caption,,0,0,0,,a weak spot?
+Dialogue: 0,0:00:19.13,0:00:20.08,Caption,,0,0,0,,Without it, the
+Dialogue: 0,0:00:20.09,0:00:20.80,Caption,,0,0,0,,car could rip
+Dialogue: 0,0:00:20.81,0:00:21.47,Caption,,0,0,0,,the whole pump
+Dialogue: 0,0:00:21.48,0:00:22.27,Caption,,0,0,0,,off its base,
+Dialogue: 0,0:00:22.54,0:00:23.21,Caption,,0,0,0,,right on top
+Dialogue: 0,0:00:23.22,0:00:23.37,Caption,,0,0,0,,of the
+Dialogue: 0,0:00:23.38,0:00:24.17,Caption,,0,0,0,,fuel lines.
+Dialogue: 0,0:00:24.62,0:00:25.21,Caption,,0,0,0,,So the hose
+Dialogue: 0,0:00:25.22,0:00:26.10,Caption,,0,0,0,,gives way, the
+Dialogue: 0,0:00:26.12,0:00:27.13,Caption,,0,0,0,,pump stays standing,
+Dialogue: 0,0:00:27.41,0:00:27.83,Caption,,0,0,0,,and the halves
+Dialogue: 0,0:00:27.85,0:00:28.61,Caption,,0,0,0,,can click back
+Dialogue: 0,0:00:28.62,0:00:29.23,Caption,,0,0,0,,together for the
+Dialogue: 0,0:00:29.24,0:00:29.95,Caption,,0,0,0,,next driver
+Dialogue: 0,0:00:29.96,0:00:30.65,Caption,,0,0,0,,who forgets.

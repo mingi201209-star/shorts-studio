@@ -1,0 +1,106 @@
+{
+  "text": "That joint is a breakaway: two halves that hold through normal tugs, but let go under a hard pull.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "That",
+      "start": 0.1,
+      "end": 0.323666
+    },
+    {
+      "text": "joint",
+      "start": 0.336833,
+      "end": 0.639458
+    },
+    {
+      "text": "is",
+      "start": 0.652625,
+      "end": 0.74475
+    },
+    {
+      "text": "a",
+      "start": 0.757875,
+      "end": 0.8105
+    },
+    {
+      "text": "breakaway",
+      "start": 0.823666,
+      "end": 1.442082
+    },
+    {
+      "text": "two",
+      "start": 1.863166,
+      "end": 2.086832
+    },
+    {
+      "text": "halves",
+      "start": 2.1,
+      "end": 2.363166
+    },
+    {
+      "text": "that",
+      "start": 2.376333,
+      "end": 2.494749
+    },
+    {
+      "text": "hold",
+      "start": 2.507875,
+      "end": 2.8105
+    },
+    {
+      "text": "through",
+      "start": 2.823666,
+      "end": 2.994707
+    },
+    {
+      "text": "normal",
+      "start": 3.007875,
+      "end": 3.376291
+    },
+    {
+      "text": "tugs",
+      "start": 3.389458,
+      "end": 3.915791
+    },
+    {
+      "text": "but",
+      "start": 4.152625,
+      "end": 4.323666
+    },
+    {
+      "text": "let",
+      "start": 4.336833,
+      "end": 4.507874
+    },
+    {
+      "text": "go",
+      "start": 4.521041,
+      "end": 4.731582
+    },
+    {
+      "text": "under",
+      "start": 4.74475,
+      "end": 4.942125
+    },
+    {
+      "text": "a",
+      "start": 4.95525,
+      "end": 4.994708
+    },
+    {
+      "text": "hard",
+      "start": 5.007875,
+      "end": 5.35
+    },
+    {
+      "text": "pull",
+      "start": 5.363166,
+      "end": 5.639499
+    }
+  ],
+  "duration": 6.024,
+  "audio_sha256": "b8062525f33d04e4705b8a86ab5ede6350e49576239afb9d25b1ffacca387ceb",
+  "available_seconds": 5.999999999999999,
+  "fits": false
+}

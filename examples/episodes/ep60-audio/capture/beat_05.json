@@ -1,0 +1,121 @@
+{
+  "text": "So the hose gives way, the pump stays standing, and the halves can click back together for the next driver who forgets.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.336833
+    },
+    {
+      "text": "the",
+      "start": 0.35,
+      "end": 0.428958
+    },
+    {
+      "text": "hose",
+      "start": 0.442125,
+      "end": 0.692125
+    },
+    {
+      "text": "gives",
+      "start": 0.70525,
+      "end": 0.968416
+    },
+    {
+      "text": "way",
+      "start": 0.981583,
+      "end": 1.271041
+    },
+    {
+      "text": "the",
+      "start": 1.49475,
+      "end": 1.586875
+    },
+    {
+      "text": "pump",
+      "start": 1.6,
+      "end": 1.810541
+    },
+    {
+      "text": "stays",
+      "start": 1.823666,
+      "end": 2.126291
+    },
+    {
+      "text": "standing",
+      "start": 2.139458,
+      "end": 2.613124
+    },
+    {
+      "text": "and",
+      "start": 2.968416,
+      "end": 3.021041
+    },
+    {
+      "text": "the",
+      "start": 3.034208,
+      "end": 3.099999
+    },
+    {
+      "text": "halves",
+      "start": 3.113166,
+      "end": 3.389499
+    },
+    {
+      "text": "can",
+      "start": 3.402625,
+      "end": 3.547375
+    },
+    {
+      "text": "click",
+      "start": 3.560541,
+      "end": 3.902666
+    },
+    {
+      "text": "back",
+      "start": 3.915791,
+      "end": 4.165791
+    },
+    {
+      "text": "together",
+      "start": 4.178958,
+      "end": 4.586833
+    },
+    {
+      "text": "for",
+      "start": 4.6,
+      "end": 4.70525
+    },
+    {
+      "text": "the",
+      "start": 4.718416,
+      "end": 4.784207
+    },
+    {
+      "text": "next",
+      "start": 4.797375,
+      "end": 5.1
+    },
+    {
+      "text": "driver",
+      "start": 5.113166,
+      "end": 5.507916
+    },
+    {
+      "text": "who",
+      "start": 5.521041,
+      "end": 5.626291
+    },
+    {
+      "text": "forgets",
+      "start": 5.639458,
+      "end": 6.205249
+    }
+  ],
+  "duration": 6.6,
+  "audio_sha256": "ce67d5c27ec70ccdac11caee7056fcfcb965c479de64c470c272cea5b5095978",
+  "available_seconds": 7.0,
+  "fits": true
+}
