@@ -5,9 +5,9 @@
   longer in slow motion), the loose half clattering on the concrete, the tugs, the hard pull, the fuel running through the cut-open
   coupling and the two valves clicking shut, the pump's base ripping and the pump groaning over in the what-if, the halves clicking
   back together;
-- the edit's own sounds: a riser into the flash cut, a punch on the punch-in, a tape's rewind and a freeze-frame hit, a marker's
-  squeak as each circle and arrow is drawn, whooshes on the zoom and whip transitions, a sub drop into the grey what-if, the
-  channel's reveal sting on the reveal;
+- the edit's own sounds: a riser into the flash cut, a punch on the punch-in, a tape's rewind and a freeze-frame hit (and a
+  whoosh as the frozen frame zooms in), a marker's squeak as each circle and arrow is drawn, whooshes on the zoom and whip
+  transitions, a sub drop into the grey what-if, the channel's reveal sting on the reveal;
 - a light beat under it all (52 beats over the film, so it loops with the picture), ducked under the voice and dropped out for the
   freeze and the what-if, where a low drone holds instead.
 
@@ -410,6 +410,10 @@ def render(n_samples: int) -> tuple[dict, list]:
             at = tl.word_at(1, "purpose") - 0.06
             _place(fx, at - 0.15, _punch(rng), db(-15))
             ev(at, "the punch-in", s)
+        if lab == "B1-rewind":
+            a, b = tl.FREEZE_ZOOM
+            _place(fx, a, _whoosh(b - a + 0.05, rng, 500, 6000, rise=True), db(-20))
+            ev(a, "the freeze's snap zoom: a rising whoosh", s)
         out = sh.get("out")
         nxt = next((x for x in segs if x["index"] == s["index"] + 1), None)
         if nxt is not None and out == "flash":

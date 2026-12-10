@@ -47,6 +47,7 @@ MAIN_TAUT, MAIN_SEP, TUG_SEP, WHATIF_TILT, CLICK_AT = 1.24375, 1.51806, 1.38889,
 UPPER_L, LOWER_L = 0.080, 0.085        # fuel_geom
 POPPET_STROKE = 0.006
 SHUT_GAP = 2 * POPPET_STROKE           # the halves this far apart: both valves on their seats
+FREEZE_ZOOM = (5.42, 5.82)             # B1: the frozen frame holds wide, then zooms in on the circled joint
 
 CARDS = [("WATCH THE HOSE", 0.0, (1, "and")), ("ON PURPOSE", (1, "on"), (2,)), ("BREAKAWAY", (2, "breakaway"), (2, "two")),
          ("HOLDS", (2, "hold"), (2, "but")), ("HARD PULL", (2, "hard"), (3,)), ("SPRING VALVE", (3, "spring-loaded"), (3, "the")),
@@ -106,7 +107,9 @@ SHOTS = [
     dict(label="B1-rewind", cue=(2,), lines=(2,), set="station", kind="main",
          sim=[("start", 2.70), (5.30, 1.50), ("end", 1.50)],
          cam=[("start", cam((1.26, -1.59, 1.56), (1.70, -1.47, 1.66), 90.0)), (5.30, cam((0.85, -2.0, 1.75), (1.60, -1.31, 1.635), 45.0), "out"),
-              (5.42, cam((0.852, -1.998, 1.75), (1.60, -1.31, 1.635), 46.0)), ("end", cam((1.15, -1.75, 1.70), (1.625, -1.318, 1.645), 95.0))],
+              (FREEZE_ZOOM[0], cam((0.852, -1.998, 1.75), (1.60, -1.31, 1.635), 46.0)),
+              (FREEZE_ZOOM[1], cam((1.10, -1.80, 1.71), (1.625, -1.318, 1.645), 85.0)),       # the freeze's snap zoom onto the joint
+              ("end", cam((1.15, -1.75, 1.70), (1.625, -1.318, 1.645), 100.0))],
          fx=[("rewind", "start", 5.30), ("freeze", 5.30, "end"), ("circle", W(2, "joint", 1, 0.02), "end", "joint")], part=BREAKAWAY),
     dict(label="B2-tugs", cue=(2, "two"), lines=(2,), set="station", kind="tug",
          sim=[("start", 0.0), ("end", 1.25)],
@@ -121,7 +124,7 @@ SHOTS = [
          cam=[("start", cam(S(-0.075, -0.13, 0.045), S(0.0, 0.0, 0.0), 52.0)), ("end", cam(S(-0.07, -0.122, 0.042), S(0.0, 0.0, 0.002), 56.0))],
          drift=SEC_DRIFT, fx=[], part=VALVES),
     dict(label="C2-valve", cue=(3, "valve"), lines=(3,), set="sec", flow=True, sep=[("start", 0.0), ("end", 0.0)],
-         cam=[("start", cam(S(-0.05, -0.085, 0.06), S(0.0, 0.0, 0.028), 60.0)), ("end", cam(S(-0.047, -0.08, 0.058), S(0.0, 0.0, 0.028), 64.0))],
+         cam=[("start", cam(S(-0.05, -0.085, 0.06), S(0.0, 0.0, 0.028), 66.0)), ("end", cam(S(-0.047, -0.08, 0.058), S(0.0, 0.0, 0.028), 70.0))],
          drift=SEC_DRIFT, fx=[("trace", "start", "end", "valve_u")], part=VALVE_U),
     dict(label="C3-part", cue=(3, "part"), lines=(3,), set="sec", flow=True,
          sep=[("start", 0.0), (14.45, 0.003), (W(3, "snap"), SHUT_GAP + 0.0005), ("end", 0.045)],
