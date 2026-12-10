@@ -144,15 +144,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # One transient HTTP 503 on a single shard once failed run 48561299417 after every frame had rendered,
+          # so each download pass is retried from an empty directory.
+          fetch() {
+            for i in 1 2 3 4; do
+              rm -rf "${2:?}"; mkdir -p "$2"
+              gh run download "$1" --repo "$GITHUB_REPOSITORY" --pattern 'fuel-film-panels-*' --dir "$2" && return 0
+              echo "download of run $1 failed (attempt $i); retrying in $((i * 20)) s"; sleep $((i * 20))
+            done
+            return 1
+          }
           mkdir -p "$RUNNER_TEMP/native/film"
           if [ -n "${{ needs.plan.outputs.patch_base }}" ]; then
             mkdir -p "$RUNNER_TEMP/patch/film"
-            gh run download "${{ needs.plan.outputs.patch_base }}" --repo "$GITHUB_REPOSITORY" --pattern 'fuel-film-panels-*' --dir "$RUNNER_TEMP/native/film"
-            gh run download "${{ github.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'fuel-film-panels-*' --dir "$RUNNER_TEMP/patch/film"
+            fetch "${{ needs.plan.outputs.patch_base }}" "$RUNNER_TEMP/native/film"
+            fetch "${{ github.run_id }}" "$RUNNER_TEMP/patch/film"
             echo "base shards: $(ls "$RUNNER_TEMP/native/film" | wc -l); patch shards (frames ${{ needs.plan.outputs.patch_frames }}): $(ls "$RUNNER_TEMP/patch/film" | wc -l)"
             test "$(ls "$RUNNER_TEMP/patch/film" | wc -l)" = "${{ needs.plan.outputs.shards }}"
           else
-            gh run download "${{ needs.plan.outputs.frames_run || github.run_id }}" --repo "$GITHUB_REPOSITORY" --pattern 'fuel-film-panels-*' --dir "$RUNNER_TEMP/native/film"
+            fetch "${{ needs.plan.outputs.frames_run || github.run_id }}" "$RUNNER_TEMP/native/film"
             echo "film shards: $(ls "$RUNNER_TEMP/native/film" | wc -l)"
             test "$(ls "$RUNNER_TEMP/native/film" | wc -l)" = "${{ needs.plan.outputs.shards }}"
           fi
