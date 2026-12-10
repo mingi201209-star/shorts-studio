@@ -80,6 +80,8 @@ def car_boxes(cy: float) -> list:
         for sx in (-1, 1):
             x = sx * g.TRACK_HALF
             out.append(((x - 0.11, ax + cy - g.TYRE_R - 0.02, -1.0), (x + 0.11, ax + cy + g.TYRE_R + 0.02, 2 * g.TYRE_R + 0.02)))
+    fy = g.FUEL_DOOR[1] + cy                       # the nozzle's body, lever and guard (its swivel, above, is where the hose joins)
+    out.append(((0.76, fy - 0.035, 0.645), (0.93, fy + 0.035, 0.75)))
     return out
 
 
@@ -351,7 +353,7 @@ def run(kind: str) -> dict:
         rig.step(t)
         times.append(t)
         states.append(rig.P.astype(np.float32).copy())
-        info.append((rig.sep_t is not None, rig.tilt))
+        info.append((rig.sep_t is not None, rig.tilt, rig.car_y(t) if kind in ("main", "whatif") else 0.0))
     return {"kind": kind, "times": np.array(times), "P": np.array(states), "sep_t": rig.sep_t, "taut_t": rig.taut_t,
             "tilt_t": rig.tilt_t, "info": info, "c": rig.c, "whip": rig.whip, "mid": rig.mid, "main": rig.main, "end": rig.end,
             "n": len(rig.P), "brake_t": (rig.sep_t + g.BRAKE_AFTER) if (kind == "main" and rig.sep_t is not None) else None}
@@ -368,7 +370,7 @@ def state(kind: str, t: float) -> dict:
     P = r["P"][i] * (1 - k) + r["P"][i + 1] * k
     sep_now = r["info"][i + 1][0] if k > 0.5 else r["info"][i][0]
     tilt = r["info"][i][1] * (1 - k) + r["info"][i + 1][1] * k
-    cy = g.car_y(t, r["brake_t"]) if kind in ("main", "whatif") else 0.0
+    cy = r["info"][i][2] * (1 - k) + r["info"][i + 1][2] * k
     return {"P": P.astype(float), "separated": bool(sep_now), "tilt": float(tilt), "car_y": float(cy), "t": float(t)}
 
 
