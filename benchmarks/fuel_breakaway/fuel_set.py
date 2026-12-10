@@ -45,6 +45,8 @@ SOCKET = 0.020                                    # a hose's socket ferrule star
 L_NOSE = 0.00855 + g.POPPET_STROKE - g.STEM_GAP / 2     # a poppet's nose: tip to the head's face
 HEAD_Z0 = 0.0085 + g.SEAT_GAP                     # the head's face when shut (just off the seat)
 NOZZLE_FRAME = None                               # set by nozzle(): the nozzle's local frame in the car's frame
+NOZZLE_EXIT = None                                # set by nozzle(): the hose's way out of the nozzle's swivel (the car only translates)
+EXIT_DOWN = math.radians(15.0)                    # the hose leaves the handle's back end this far below the handle's line
 SOCKET_PROFILE = [(0.0001, 0.0), (0.0105, 0.0), (0.0165, 0.006), (0.0165, 0.030), (0.0136, 0.032), (0.0001, 0.032)]   # a hose end's
 #                                                 crimped socket (z from its ball side; the hose goes on at its far end)
 
@@ -278,10 +280,10 @@ def materials() -> dict:
     M["pipe"] = R.pbr("Fuel line steel", (0.26, 0.26, 0.27), 0.42, 1.0)
     R.micro(M["pipe"], scale=900.0, bump=0.02, rough_var=0.3, smudge=0.6)
     M["valve"] = VS.cast_iron("Shear valve casting", (0.14, 0.135, 0.13), rust=0.4)
-    M["fuel"] = VS.emitter("Fuel", (1.0, 0.55, 0.1), 2.4)
-    M["fuel_dash"] = VS.emitter("Fuel flowing", (1.0, 0.82, 0.4), 7.0)
-    M["backdrop"] = R.pbr("Studio backdrop", (0.1, 0.105, 0.11), 0.85, 0.0)
-    M["cut_alu"] = R.pbr("Section face aluminium", (0.66, 0.66, 0.68), 0.36, 0.8)
+    M["fuel"] = VS.emitter("Fuel", (1.0, 0.42, 0.04), 0.9)
+    M["fuel_dash"] = VS.emitter("Fuel flowing", (1.0, 0.74, 0.28), 2.6)
+    M["backdrop"] = R.pbr("Studio backdrop", (0.018, 0.019, 0.021), 0.9, 0.0)
+    M["cut_alu"] = R.pbr("Section face aluminium", (0.36, 0.37, 0.39), 0.5, 0.5)
     R.micro(M["cut_alu"], scale=2600.0, bump=0.03, rough_var=0.25, smudge=0.15)
     M["cut_rubber"] = R.pbr("Section face rubber", (0.03, 0.03, 0.032), 0.8, 0.0)
     M["spring"] = R.pbr("Spring steel", (0.42, 0.43, 0.45), 0.28, 1.0)
@@ -623,6 +625,8 @@ def nozzle(M, root) -> list:
     up = Vector((-math.sin(g.SPOUT_DOWN), 0.0, math.cos(g.SPOUT_DOWN)))
     m = frame(Vector(g.MOUTH), d, up)
     NOZZLE_FRAME = m
+    global NOZZLE_EXIT
+    NOZZLE_EXIT = (m.to_3x3() @ Vector((-math.cos(EXIT_DOWN), 0.0, -math.sin(EXIT_DOWN)))).normalized()
     meshes = nozzle_parts(M)
     out = []
     for me, _ in meshes:
@@ -842,6 +846,26 @@ def build(source, samples: int) -> dict:
     P["hose2"] = holstered(M, C["nozzle_meshes"], -2.02, g.OUTLET2)
     adopt(P["hose2"], piv)
     P["pivot"] = piv
+    # these dispensers serve both lanes: the far (+x) face carries the same display, keypad, boots, outlets and two holstered hoses,
+    # mirrored across the cabinet's middle (the hose in the near face's empty boot exists only there)
+    hose1 = holstered(M, C["nozzle_meshes"], -1.74, g.OUTLET, name="Hose 1 (far face)")
+    mir = Matrix.Translation((2.0 * PIVOT.x, 0.0, 0.0)) @ Matrix.Scale(-1.0, 4, (1.0, 0.0, 0.0))
+    shell = {"Cabinet kick plate", "Cabinet lower", "Cabinet trim", "Cabinet head", "Cabinet crown"}
+    far_face = []
+    for o in P["cabinet"] + P["hose2"]:
+        if o.name in shell:
+            continue
+        c2 = o.copy()
+        bpy.context.collection.objects.link(c2)
+        c2.parent = None
+        c2.matrix_world = mir @ o.matrix_world
+        c2.name = o.name + " (far face)"
+        far_face.append(c2)
+    for o in hose1:
+        o.matrix_world = mir @ o.matrix_world
+        far_face.append(o)
+    adopt(far_face, piv)
+    P["cabinet"] = P["cabinet"] + far_face
     # the second island's dispenser: the same meshes, moved across
     far = []
     for o in P["cabinet"] + P["hose2"]:
@@ -873,5 +897,5 @@ def build(source, samples: int) -> dict:
     X["card"] = card
     L = lamps()
     Wd = world(sc)
-    fd.grade(sc, bloom=(1.0, 0.1, 0.45), dispersion=0.002, vignette=0.12)
+    fd.grade(sc, bloom=(1.0, 0.1, 0.45), dispersion=0.002)            # the vignette is drawn in post (the overlay)
     return {"sc": sc, "cam": cam, "M": M, "C": C, "S": S, "P": P, "B": B, "H": H, "X": X, "L": L, "W": Wd}

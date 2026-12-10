@@ -279,6 +279,7 @@ class Rig:
                 self.separate(t)
         if self.kind == "whatif":
             self.solve_tilt()
+            self.P[0] = outlet_tilt(self.tilt)                # the recorded outlet sits where the recorded tilt puts it
             if self.tilt > 0 and self.tilt_t is None:
                 self.tilt_t = t
 

@@ -41,6 +41,8 @@ ALLOWED = {frozenset(p) for p in (("car", "ground"), ("island", "ground"), ("can
                                    ("canopy", "ground"), ("dispenser", "island"))}
 DYNAMIC = ("upper", "lower", "nozzle", "car", "dispenser")
 CLEAR = g.HOSE_R + 0.002             # a drawn hose keeps this far from the boxes the sim keeps its nodes out of
+CAVITY_BACK = 0.0125                 # the cavity's fuel lines its wall (r 0.013): the poppet head and spring stand in front of it
+D_LOCK = 0.010                       # once the noses part, the lower half eases from coaxial to its own nodes over this much more gap
 
 
 def arguments():
@@ -162,19 +164,41 @@ def _unit(v):
     return v / (np.linalg.norm(v) + 1e-12)
 
 
+def _bezier(a, ta, b, tb, n=8, k=0.42):
+    """A cubic from a (leaving along ta) to b (arriving along tb): the hose's bend out of a ferrule onto the sim's line, so the drawn
+    hose never folds where the sim's coarse nodes turn sharply next to the coupling."""
+    a, b, ta, tb = (np.asarray(v, float) for v in (a, b, ta, tb))
+    L = float(np.linalg.norm(b - a))
+    p1, p2 = a + ta * L * k, b - tb * L * k
+    u = np.linspace(0.0, 1.0, n)[:, None]
+    return (1 - u) ** 3 * a + 3 * (1 - u) ** 2 * u * p1 + 3 * (1 - u) * u ** 2 * p2 + u ** 3 * b
+
+
 def _socket(o, ball_c, direction):
     """A hose end's crimped socket: its narrow end SOCKET from the ball's centre, along the hose."""
     o.matrix_world = FS.axis_frame(Vector(ball_c) + Vector(direction) * FS.SOCKET, Vector(direction))
 
 
+def _ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
 def coupling_frames(P, r, separated: bool):
-    """(origin, axis) of each half: one rigid piece through the outer nodes while joined, each on its own nodes once parted."""
+    """(origin, axis) of each half: one rigid piece through the outer nodes while joined; once parted the upper half rides its
+    nodes and the lower half stays coaxial with it while their noses still touch (tilted noses would cut into each other), then
+    eases onto its own nodes."""
     c0, c1u, c1l, c2 = (P[i] for i in r["c"])
     if not separated:
         a = _unit(c0 - c2)
         o = 0.5 * (c1u + c1l)
         return (o, a), (o, -a)
-    return (c1u, _unit(c0 - c1u)), (c1l, _unit(c2 - c1l))
+    au = _unit(c0 - c1u)
+    d = float(np.dot(c1u - c1l, au))
+    w = _ease((d - 2 * g.POPPET_STROKE) / D_LOCK)
+    o = (c1u - au * d) * (1 - w) + c1l * w
+    a = _unit(-au * (1 - w) + _unit(c2 - c1l) * w)
+    return (c1u, au), (o, a)
 
 
 def place_hoses(ctx, kind: str, S: dict) -> dict:
@@ -191,11 +215,12 @@ def place_hoses(ctx, kind: str, S: dict) -> dict:
     w = r["whip"]
     ball_out = P[0]
     d0 = _unit(P[1] - P[0])
+    dn = np.array(FS.NOZZLE_EXIT)                     # the hose leaves the nozzle's swivel along the handle, a little down
     if kind == "whatif":
         seq = r["whip"] + r["mid"][1:] + r["main"][1:]
         end = P[r["end"]]
-        de = _unit(P[r["end"] - 1] - end)
-        pts = [ball_out + d0 * 0.04] + [P[i] for i in seq[2:-2]] + [end + de * 0.04]
+        de = dn
+        pts = [ball_out + d0 * 0.04] + [P[i] for i in seq[2:-4]] + [end + dn * 0.12, end + dn * 0.07, end + dn * 0.04]
         pts = _clear(_smooth(pts), boxes, CLEAR)
         pts[0], pts[-1] = ball_out + d0 * 0.04, end + de * 0.04
         FS.set_tube(H["line"], pts, g.HOSE_R)
@@ -204,43 +229,48 @@ def place_hoses(ctx, kind: str, S: dict) -> dict:
         info["line"] = pts
         info["nozzle_ball"] = end
         return info
-    sep = S["separated"]
+    sep = S["separated"] or kind == "click"            # in the click the halves come back together from apart
     (ou, au), (ol, al) = coupling_frames(P, r, sep)
     for key, o_, a_ in (("upper", ou, au), ("lower", ol, al)):
         B[key]["empty"].matrix_world = FS.axis_frame(Vector(o_), Vector(a_))
     d = 0.0 if not sep else float(np.dot(ou - ol, au))
-    if kind == "click" and not sep:
-        d = 0.0
     if kind == "click":
-        d = max(0.0, float(np.linalg.norm(P[r["c"][1]] - P[r["c"][2]])) - g.STEM_GAP)
+        d = max(0.0, d - g.STEM_GAP)
     opened = g.poppet_open(max(0.0, d))
     for key in ("upper", "lower"):
         B[key]["poppet"].location = (0.0, 0.0, FS.nose_z(opened))
-    # the whip hose: the outlet's socket, the nodes, into the upper half's ferrule along its axis
+    # the whip hose: the outlet's socket, the nodes, then a smooth bend into the upper half's ferrule along its axis
     UL, LL = g.UPPER_L, g.LOWER_L
-    pts = [ball_out + d0 * 0.04] + [P[i] for i in w[2:-2]] + [ou + au * (UL + 0.06), ou + au * (UL + 0.025), ou + au * (UL + 0.004)]
+    k = len(w) - 4                                                   # the last node the drawn whip follows (3 segments above c0)
+    ta = _unit(P[w[k + 1]] - P[w[k - 1]])
+    into = ou + au * (UL + 0.025)
+    bend = _bezier(P[w[k]], ta, into, -au, n=7)
+    pts = [ball_out + d0 * 0.04] + [P[i] for i in w[2:k]] + list(bend) + [ou + au * (UL + 0.004)]
     sm = _smooth(pts)
-    keep = len(sm) - 4 * 2 - 1
+    keep = len(sm) - 4 * 3 - 1
     sm[:keep] = _clear(sm[:keep], boxes, CLEAR)
     FS.set_tube(H["whip"], sm, g.HOSE_R)
     _socket(H["sock_whip"], ball_out, d0)
     info["whip"] = sm
-    # the main hose: out of the lower half's ferrule, the nodes, to the nozzle's socket (or the free end)
+    # the main hose: out of the lower half's ferrule along its axis, a smooth bend onto the nodes, to the nozzle's socket (or the end)
     m = r["main"]
-    head = [ol + al * (LL + 0.004), ol + al * (LL + 0.025), ol + al * (LL + 0.06)]
+    out_of = ol + al * (LL + 0.025)
+    j = 3                                                            # the first node the drawn main hose follows
+    tb = _unit(P[m[j + 1]] - P[m[j - 1]])
+    head = [ol + al * (LL + 0.004)] + list(_bezier(out_of, al, P[m[j]], tb, n=7))
     if kind == "main":
         end = P[r["end"]]
-        de = _unit(P[r["end"] - 1] - end)
-        tail = [P[i] for i in m[2:-2]] + [end + de * 0.04]
+        de = dn
+        tail = [P[i] for i in m[j + 1:-4]] + [end + dn * 0.12, end + dn * 0.07, end + dn * 0.04]
         _socket(H["sock_main"], end, de)
         info["nozzle_ball"] = end
     else:
-        tail = [P[i] for i in m[2:]]
+        tail = [P[i] for i in m[j + 1:]]
     pts = head + tail
     sm = _smooth(pts)
-    sm[9:] = _clear(sm[9:], boxes, CLEAR)
+    sm[13:] = _clear(sm[13:], boxes, CLEAR)
     if kind == "main":
-        sm[-1] = end + de * 0.04
+        sm[-1] = end + dn * 0.04
     FS.set_tube(H["main"], sm, g.HOSE_R)
     info["main"] = sm
     info["joint"] = 0.5 * (ou + ol)
@@ -264,8 +294,9 @@ def place_section(ctx, d: float, flow_t: float, flowing: bool, fuel: bool) -> di
     for key in ("upper", "lower"):
         X[key]["poppet"].location = (0.0, 0.0, zh)
         FS.set_spring(X[key]["spring"], zh + 0.003 + 0.0003 + FS.SPRING_WIRE, FS.SPRING_TOP)
-    # the fuel: a glowing fill behind the cut (it shows only through the hollows), from each hose down to the poppet's seat when shut,
-    # through the throats and across the joint while open; dashes run down it while it flows
+    # the fuel: glowing fill seen through the hollows. In the cavity (poppet head, spring, spider) it sits at the cavity's back so
+    # those parts stand in front of it; in the hose and the bore above the spider it sits just behind the cut. Shut, each half's fuel
+    # stops at its poppet's seat; open, it also runs through the throats and across the joint.
     me = X["fuel"].data
     me.clear_geometry()
     V, F = [], []
@@ -275,12 +306,26 @@ def place_section(ctx, d: float, flow_t: float, flowing: bool, fuel: bool) -> di
         V.extend([(zc.x + x0, zc.y + y, zc.z + z0), (zc.x + x1, zc.y + y, zc.z + z0), (zc.x + x1, zc.y + y, zc.z + z1),
                   (zc.x + x0, zc.y + y, zc.z + z1)])
         F.append((b, b + 1, b + 2, b + 3))
+    def shell(r, z0, z1, n=24):
+        """A half cylinder just inside the cavity's wall: looking into the cut cavity, the fuel is behind everything in it."""
+        b = len(V)
+        for i in range(n + 1):
+            a = math.pi * i / n
+            x, y = zc.x + r * math.cos(a), zc.y + r * math.sin(a)
+            V.extend([(x, y, zc.z + z0), (x, y, zc.z + z1)])
+        for i in range(n):
+            F.append((b + 2 * i, b + 2 * i + 2, b + 2 * i + 3, b + 2 * i + 1))
     if fuel:
-        lo = 0.0003 if opened > 0.02 else 0.0088
-        quad(-0.0128, 0.0128, d / 2 + lo, d / 2 + 0.42)
-        quad(-0.0128, 0.0128, -d / 2 - 0.42, -d / 2 - lo)
+        h = d / 2
+        for sgn in (1.0, -1.0):
+            def span(a, b):
+                return (h + a, h + b) if sgn > 0 else (-h - b, -h - a)
+            quad(-0.0128, 0.0128, *span(0.0498, 0.42))                   # above the spider: the bore and the hose
+            shell(CAVITY_BACK, *span(0.0085, 0.0502))                    # the cavity, behind the poppet head and the spring
+            if opened > 0.02:
+                quad(-0.0084, 0.0084, *span(0.0002, 0.0088))             # the throat round the nose
         if opened > 0.02 and d < 0.002:
-            quad(-0.0084, 0.0084, -d / 2 - 0.0004, d / 2 + 0.0004)
+            quad(-0.0084, 0.0084, -h - 0.0004, h + 0.0004)                # across the joint
     me.from_pydata(V, [], F)
     me.update()
     me = X["flow"].data
@@ -386,9 +431,7 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in G[key]]
-        out["part_box"] = union_box(ctx, objs) if objs else [0.0, 0.0, 0.0, 0.0]
-        out["part_box"] = [round(out["part_box"][0] / FRAME[0], 4), round(out["part_box"][1] / FRAME[0], 4),
-                           round(out["part_box"][2] / FRAME[1], 4), round(out["part_box"][3] / FRAME[1], 4)]
+        out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]   # already 0..1
     return out
 
 
