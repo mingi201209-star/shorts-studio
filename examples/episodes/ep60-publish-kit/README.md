@@ -26,7 +26,9 @@ out for the freeze and the what-if; the reveal sting as the valves snap shut.
 
 ## Thumbnail
 
-(to be made from the film's snap frame)
+`EP60-thumb-1080x1920.png`: the instant replay's close-up as the breakaway parts (frame 72 of the CI render, shot A2, before the
+edit layer): the upper half with its red ring and the brass poppet valve, the lower half dropping away below, with "BUILT TO /
+BREAK?". `EP60-thumb-photo-1080x1920.png` is the same frame without words.
 
 ## Title
 
