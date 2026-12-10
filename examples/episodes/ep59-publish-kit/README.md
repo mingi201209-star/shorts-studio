@@ -1,5 +1,10 @@
 # EP.59 publish kit: why a brake disc is hollow (vented discs)
 
+**v3 (upload this one): `ep05-review/EP59-brake-vanes-v3.mp4`**, a problem -> fix -> new problem chain (owner, 2026-12-10):
+heat -> hollow disc (COOLING) -> more heat (MORE HEAT) -> curved vanes -> they spin one way (ONE WAY) -> mirror pairs -> why not
+every disc? -> solid rears. 53.8 s, 191 wpm, 27 shots; full CI render run 48429495322, all 14 gates PASS, 0 clips in 1291 frames.
+Claims for the new lines are in `examples/episodes/ep59-facts/README.md`. The sections below describe v1/v2 where they differ.
+
 Format: an everyday thing's secret, with the hook rules from EP.56's numbers: a card ("WHY HOLLOW?") and the voice from the first
 frame, line 1 states the surprise ("This brake disc isn't solid. It's hollow, and the vanes inside turn it into a fan."). Keyword
 cards (HEAT, 80%, BRAKE FADE, 2 PLATES, VANES, CURVED, MIRROR IMAGES, SOLID), Andrew's narrator voice, captions big and a little
@@ -43,18 +48,21 @@ Alternatives:
 
 ## Description
 
-This brake disc isn't solid. It's two iron plates held apart by rows of vanes, and when it spins, those vanes work like a fan.
+```
+This brake disc isn't solid. It's hollow, because brakes can get hot enough to glow.
 
-When you brake, the pads squeeze the spinning disc and your car's speed turns into heat, and more than 80% of that heat goes into
-the disc. Brake hard again and again and the heat builds up until the pads start to lose their grip: that's brake fade.
+When you brake, the pads squeeze the disc and your car's speed turns into heat, and more than 80% of that heat goes into the disc. Brake hard again and again and the heat builds until the pads lose their grip: that's brake fade.
 
-The vanes keep it cooler. As the disc spins, they fling hot air out of its edge while cool air rushes in near the center. On some
-fast cars the vanes curve like a fan's blades to pump more air, so those discs come as a left and a right: mirror images. The rear
-brakes do less of the stopping, so many cars just use plain, solid discs back there.
+So the disc is hollow: two iron plates held apart by rows of vanes. As it spins, the vanes fling hot air out of its edge while cool air rushes in near the center, carrying the heat away.
+
+But stopping a fast car makes even more heat, so some discs get curved vanes that pump more air, like a fan's blades. But curved vanes are made to spin one way, and seen from outside, your left and right wheels spin opposite ways. So those discs come in pairs: a left and a right, mirror images.
+
+Then why not make every disc hollow? The rear brakes do less of the stopping, so many cars use plain, solid discs back there.
 
 The 3D scenes come from a simple model of a brake corner, a vented disc and a solid disc (not any carmaker's parts).
 
 #shorts #cars #brakes #engineering #howitworks #carfacts
+```
 
 ## Pinned comment
 
