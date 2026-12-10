@@ -49,3 +49,9 @@ def test_first_second():
     assert short_card["status"] == "FAIL"
     lead_in = first_second([{"t0": 0.0, "t1": 1.2, "text": "WHY?"}], 0.4)       # EP.56's 0.4 s of hum before the voice
     assert lead_in["status"] == "FAIL"
+
+
+def test_length_rule():
+    assert hg.length_rule(34.0) == []
+    assert hg.length_rule(40.0) == []
+    assert "at most 40 s" in hg.length_rule(53.8)[0]

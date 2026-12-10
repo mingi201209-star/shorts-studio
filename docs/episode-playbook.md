@@ -7,12 +7,18 @@ glass_sfx, assemble_glass_film; .github/workflows/ep14-film.yml; tests/test_ep14
 structure.
 
 ## 1. Pick the topic (before any code)
-- [ ] An everyday mystery about cars or roads: something people see but cannot explain (glass cubes on the road, the yellow head on a
-      guardrail end). Not a safety lecture.
+- [ ] Car topics only (owner, 2026-12-10, after candidates about fire sprinklers and earthquake-proof buildings): a car or truck, its
+      parts, or what happens to a car on the road (a car hitting road hardware counts). An everyday mystery: something people see
+      but cannot explain (glass cubes on the road, the yellow head on a guardrail end). Not a safety lecture.
 - [ ] Overlap check: the main event and the main mechanism are not an earlier upload's. Done: breakaway road signs, rumble strips, speed
       bump, crumple zone, seatbelt load limiter, ABS, ESC, airbag, hydroplaning, following distance, headrest, guardrail end terminal,
       tempered glass; also made: jersey barrier, sand barrels, road paint, runaway ramp, train wheels. (EP.11 crash speed was shelved
-      because it repeated EP.04.)
+      because it repeated EP.04.) Since then: cable barrier, tire blowout, road zipper, wedge barrier, spike strip, can-opener bridge,
+      rockfall net, runway arrestor, manhole covers, musical road, moveable bridges, roller barrier, parking tower, blade lifter,
+      snow-melting road, truck-mounted attenuator, ship-impact dolphins, arrester net, carrier wire, buffer stop, elevator, coaster
+      brakes, tuned mass damper, bird strike, lightning, space junk, heat shield, launch deluge, SAFER barrier, truck underride, side
+      pole crash, security bollard, rollover, moose collision, one-corner crash test, elk test, ignition switch, door handles, Cybertruck pedal,
+      windshield frit dots, tire vent hairs, vented brake discs.
 - [ ] The first frame can be an outdoor event on a whole car or road hardware, already happening, filling the frame, and it reads as
       violent as a still at phone size: debris or parts in the air, a big deformation, side or high 3/4 view, never head-on (EP.15
       13.7 %: the caught car looked parked). Never a cabin or a
@@ -21,7 +27,10 @@ structure.
 ## 2. Script (one thread)
 - [ ] Line 1 is the question. Every next line is the next step of one cause-and-effect chain. End on the answer, with a "that's why"
       twist if there is one, and loop back to the first frame.
-- [ ] About 100 words, 8-9 lines; target 30-36 s at 160-200 words a minute (speaking rate +3 %).
+- [ ] About 100 words, 8-9 lines; target 30-36 s at 160-200 words a minute (speaking rate +3 %). Never over 40 s: call
+      `hook_gate.length_rule(seconds)` in the episode's pace gate (owner, 2026-12-10, "views are too low": EP.56-EP.57 followed a ~60 s
+      reference format, ran 50-51 s from a part at rest and kept 48-53 % of the feed, against 69-73 % for the 30-35 s event openings
+      of EP.13, EP.21 and Road Signs). One idea and at most one twist; EP.59 v3's problem-fix chain ran 54 s.
 - [ ] Every number comes from the model or from common reference values; write the claims check in the publish kit.
 - [ ] Avoid a comma right after a line's first word ("And close, a..." merged into one word and failed the timing check, EP.12).
 - [ ] Show exactly what each line says (owner rule 2026-11-25, after EP.29: "almost as long as a football field" was shown as the

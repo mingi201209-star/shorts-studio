@@ -148,6 +148,20 @@ def first_second(cards: list[dict], first_word_s: float) -> dict:
             "opening_card": None if c is None else c["text"], "first_word_s": round(first_word_s, 3)}
 
 
+SHORT_TARGET_S = (30.0, 36.0)  # owner, 2026-12-10 ("views are too low"): back to the length of the channel's best Shorts
+SHORT_MAX_S = 40.0
+
+
+def length_rule(seconds: float) -> list[str]:
+    """Rule 5: a Short's narration lasts at most SHORT_MAX_S (target 30-36 s). EP.13, EP.21 and Road Signs (30-35 s) kept 69-73 %
+    of the feed watching and 81-93 % of the length; EP.56 and EP.57 (50-51 s, a part at rest in frame 1) kept 48-53 % and lost
+    viewers midway (EP.57: 62 % of the length). EP.59 v3's problem-fix chain ran 54 s: one idea and at most one twist."""
+    if seconds > SHORT_MAX_S + 1e-6:
+        return [f"narration {seconds:.2f} s long (rule: at most {SHORT_MAX_S:.0f} s; target {SHORT_TARGET_S[0]:.0f}-"
+                f"{SHORT_TARGET_S[1]:.0f} s)"]
+    return []
+
+
 PART_MIN_SIZE = 0.35          # the part's visible width or height, as a share of the picture's
 PART_MIN_INSIDE = 0.70        # how much of the part must be inside the picture
 
