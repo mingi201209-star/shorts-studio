@@ -109,6 +109,10 @@ still frames were checked: nobody has watched the film through or listened to th
 
 - Owner's Studio, 2026-12-10 19:16 KST (v3, about 3 h after posting): 65.0 % viewed rather than swiped away (35.0 % swiped);
   average view duration 0:33 of 53.8 s (61 %), 0:05 above the channel's usual; no Hype yet.
+- Owner's Studio, 2026-12-11 05:52 KST (v3, about 13.5 h after posting): 69.0 % viewed rather than swiped away (31.0 % swiped);
+  average view duration 0:37 of 53.8 s (69 %), 0:07 above the channel's usual; no Hype. The 3 h sign held and grew: level with
+  EP.13 (69.2 %), the channel's second-best, 4 points under EP.21 (73 %). Watch time is the gap left: EP.13 and EP.21, 30-35 s
+  films, were watched to 90-93 %; this 54 s film to 69 %. EP.60 (32 s, the same kind of opening) tests the length.
 - Against EP.57 (52.7 %, 0:31 of 50.3 s, 62 %) and EP.56 (48.2 %, 0:45 of 51.2 s, 88 %): v3's frame 1 is the problem already
   happening (the disc glowing after hard stops, hot air leaving its edge), not a part at rest, and 12.3 points more of the feed
   stayed, close to the best uploads (EP.13 69.2 %, EP.21 73 %). Those who stayed still left around 0:33, as in EP.57: the chain
