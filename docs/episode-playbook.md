@@ -66,7 +66,9 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
       checks the first second.
 - [ ] An everyday part (EP.56-59) opens in its most dramatic state from the story, not at rest (owner's Studio 2026-12-10: EP.57,
       hairs on a tread at rest, 52.7 % stayed; EP.21, the boulder already deep in the net, 73 %). EP.59 v2 opens on the disc glowing
-      after hard stops, hot air leaving its edge; check its stayed-to-watch number before making this a gate.
+      after hard stops, hot air leaving its edge, and v3 kept that opening: 65.0 % stayed at 3 h (EP.57 52.7 %). Required from now
+      on. No generic gate can judge "most dramatic", so the episode's visible_action rule checks that frame 1 shows that state (as
+      EP.59's rule for A1 checks the disc's heat).
 - [ ] The last shot runs into the first frame's moment from the first frame's camera (loop), with no read-outs at the seam.
 
 ## 5. Storyboard review (where the quality comes from)

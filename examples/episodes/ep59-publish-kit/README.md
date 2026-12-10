@@ -88,7 +88,7 @@ Not claimed: that a disc on the wrong side cools worse, any disc temperature, th
 
 ## Gates
 
-v2 (upload this one): all 14 gates PASS on the CI film (1080x1920, 1176 frames, 49.0 s; mp4 sha256 d87c157fa8c400fb...):
+v2 (superseded by v3): all 14 gates PASS on the CI film (1080x1920, 1176 frames, 49.0 s; mp4 sha256 d87c157fa8c400fb...):
 part_closeup, pace (31.8 cuts/min, 193 wpm), opening_hook (held 2.26 s, the disc 66% of the width), first_second ("WHY HOLLOW?" from
 frame 0, the voice at 0.06 s), no_clipping (all 1176 frames checked with the BVH test, none crossed), scene_alignment,
 telemetry_matches_timeline, visible_action (A0 now has to show the disc hot with hot air leaving it), reveal_sting (38.98 s, the
@@ -104,3 +104,13 @@ Known weak spots: the caliper is simpler and more angular than a real one, and u
 more like dust; the section faces in D1 and H3 are plain grey slabs (the yellow outlines say which plate is which); the curved-vane
 discs on the bench (G2, G3) are lit bright; the cut from the hot opening to the cold cutaway (A0 to A1) is a jump in time. Only
 still frames were checked: nobody has watched the film through or listened to the mix yet.
+
+## Audience data
+
+- Owner's Studio, 2026-12-10 19:16 KST (v3, about 3 h after posting): 65.0 % viewed rather than swiped away (35.0 % swiped);
+  average view duration 0:33 of 53.8 s (61 %), 0:05 above the channel's usual; no Hype yet.
+- Against EP.57 (52.7 %, 0:31 of 50.3 s, 62 %) and EP.56 (48.2 %, 0:45 of 51.2 s, 88 %): v3's frame 1 is the problem already
+  happening (the disc glowing after hard stops, hot air leaving its edge), not a part at rest, and 12.3 points more of the feed
+  stayed, close to the best uploads (EP.13 69.2 %, EP.21 73 %). Those who stayed still left around 0:33, as in EP.57: the chain
+  made the film 54 s, and a 30-36 s film would have been watched nearly through. One episode, 3 hours, a different topic: a strong
+  sign, not proof.
