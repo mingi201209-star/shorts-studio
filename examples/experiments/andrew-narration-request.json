@@ -1,1 +1,1 @@
-{"plan": "examples/episodes/ep59-audio/plan.json", "rate": "-5%", "note": "EP.59 v3 chain script, all 8 beats; rate -5%: edge-tts 7.4.2 at -11% came out about 7% slower than 7.3.1 (180 wpm, 56.9 s), -5% brings it back to the channel's ~193 wpm"}
+{"plan": "examples/episodes/ep60-audio/plan.json", "rate": "-5%", "note": "EP.60 fuel-hose breakaway, 5 beats, about 100 words for a 30-36 s Short (40 s gate); rate -5% as EP.59 v3 (edge-tts 7.4.2, ~191 wpm)"}

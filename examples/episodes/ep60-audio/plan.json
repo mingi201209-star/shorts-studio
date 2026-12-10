@@ -1,0 +1,34 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Drive off with the nozzle still in, and this hose snaps in two. On purpose.",
+     "start": 0.0,
+     "end": 4.7
+    },
+    {
+     "narration_en": "That joint is a breakaway: two halves that hold through normal tugs, but let go under a hard pull.",
+     "start": 4.7,
+     "end": 10.7
+    },
+    {
+     "narration_en": "Each half hides a spring-loaded valve. The moment they part, both snap shut, so the fuel stays in the hose.",
+     "start": 10.7,
+     "end": 17.1
+    },
+    {
+     "narration_en": "Why build in a weak spot? Without it, the car could rip the whole pump off its base, right on top of the fuel lines.",
+     "start": 17.1,
+     "end": 24.9
+    },
+    {
+     "narration_en": "So the hose gives way, the pump stays standing, and the halves can click back together for the next driver who forgets.",
+     "start": 24.9,
+     "end": 31.9
+    }
+   ]
+  }
+ ]
+}
