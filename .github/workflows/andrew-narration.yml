@@ -29,6 +29,11 @@ jobs:
           mkdir -p out/speech-new
           PYTHONPATH=. python3 benchmarks/road_safety/curious_mechanics_speech.py --plan "$PLAN" --out out/speech-new
           ls -lR out
+      - name: Capture in the log (base64 tarball; the artifact store's hosts are not all reachable from the dev container)
+        run: |
+          echo "CAPTURE_B64_BEGIN"
+          tar czf - -C out speech-new | base64 -w 120
+          echo "CAPTURE_B64_END"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: andrew-narration
