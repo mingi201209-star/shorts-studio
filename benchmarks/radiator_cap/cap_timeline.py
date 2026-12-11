@@ -99,6 +99,8 @@ CYL = {"name": "cylinder", "groups": ["piston", "liner"]}
 JKT = {"name": "water jacket", "groups": [], "boxes": [[E(0.0, 0.0535, 0.108), E(0.012, 0.0735, 0.2255)],
                                                        [E(0.0, -0.0735, 0.108), E(0.012, -0.0535, 0.2255)]]}
 RAD = {"name": "radiator and hoses", "groups": ["radiator", "hose"]}
+HOSES = {"name": "upper radiator hose", "groups": [], "objects": ["Upper hose"]}   # (from above
+# the radiator hides under its support, the lower hose under the engine: the upper hose carries the hot coolant to the radiator)
 RADIATOR = {"name": "radiator", "groups": ["radiator"]}
 POURP = {"name": "antifreeze jug and filler neck", "groups": ["jug", "neck"]}
 VALVE = {"name": "pressure valve", "groups": ["valve"]}
@@ -117,9 +119,10 @@ A3_END = cam((0.24, 2.10, 1.0), (0.37, 1.70, 0.98), 40.0)
 CAP_CU = cam((0.52, 1.92, 1.02), (NECK[0], NECK[1], NECK[2] + 0.012), 100.0, fstop=8.0)   # the cap from above the front right
 CAP_CU2 = cam((0.515, 1.913, 1.012), (NECK[0], NECK[1], NECK[2] + 0.011), 106.0, fstop=8.0)   # (the bay behind it soft)
 TOP = cam((0.08, 2.52, 1.52), (0.0, 1.50, 0.50), 33.0)           # the bay from above the front
+HOSE_CAM = cam((-0.62, 1.45, 1.30), (-0.36, 1.62, 0.62), 36.0)   # down on the upper hose from over the left fender
 AIR = cam((1.05, 2.75, 1.10), (0.0, 1.85, 0.62), 30.0)           # the nose 3/4: air in at the grille, warm air up out of the bay
-POUR = cam((0.56, 1.95, 1.05), (0.42, 1.65, 0.78), 38.0, fstop=5.6)   # the antifreeze into the neck, from above the front right
-POUR_END = cam((0.55, 1.93, 1.03), (0.42, 1.65, 0.78), 41.0, fstop=5.6)
+POUR = cam((0.04, 2.10, 1.16), (0.23, 1.60, 0.82), 27.0, fstop=5.6)   # the antifreeze into the neck, from above the front left
+POUR_END = cam((0.05, 2.08, 1.14), (0.23, 1.60, 0.82), 29.0, fstop=5.6)   # (the whole jug and the neck; the prop rod off to the right)
 SNOW = cam((2.2, 4.4, 1.15), (0.0, 0.4, 0.75), 30.0)             # the winter car
 # the engine section (the cut faces -x: the cameras stand at x < 30 looking +x)
 # each shot its own angle: the 3/4 views show the cut's depth, the close-ups the jacket's boiling; each pushes in a little
@@ -184,8 +187,8 @@ SHOTS = [
          cam=[("start", EB2), ("end", push(EB2))],
          fx=[("trace", W(2, "water", 1, -0.1), "end", "jacket")], out="whip", part=JKT),
     dict(label="B3-flows", cue=(2, "it"), lines=(2,), set="bay", erupt=None,
-         cam=[("start", TOP), ("end", cam((0.08, 2.47, 1.50), (0.0, 1.50, 0.50), 35.0))],
-         fx=[("trace", W(2, "flows", 1, -0.05), "end", "flow")], part=RAD, subject=["radiator", "hose"]),
+         cam=[("start", HOSE_CAM), ("end", push(HOSE_CAM, 0.06, 2.0))],
+         fx=[("trace", W(2, "flows", 1, -0.05), "end", "flow")], part=HOSES, subject=["radiator", "hose"]),
     dict(label="B4-air", cue=(2, "where"), lines=(2,), set="bay", erupt=None,
          cam=[("start", AIR), ("end", push(AIR, 0.06, 2.0))], fx=[("airflow", "start", "end", "air")], out="zoom", part=None,
          subject=["radiator"]),

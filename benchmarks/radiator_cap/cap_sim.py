@@ -86,7 +86,7 @@ def column(t: float, n: int = 26) -> list:
         s = hb * i / (n - 1)
         wob = 0.004 * rate * (s / hb) * np.array((math.sin(37.0 * t + 21.0 * s), math.cos(29.0 * t + 17.0 * s)))
         c = NECK_TOP + AXIS * s + ua * wob[0] + va * wob[1]
-        r = g.NECK_RI * (0.85 + 3.4 * (s / hb) ** 0.8) * (0.75 + 0.25 * rate) * (1.0 + 0.16 * math.sin(53.0 * t + 40.0 * s)
+        r = g.NECK_RI * (0.85 + 1.7 * (s / hb) ** 0.8) * (0.75 + 0.25 * rate) * (1.0 + 0.16 * math.sin(53.0 * t + 40.0 * s)
                                                                                 + 0.08 * math.sin(91.0 * t + 97.0 * s))
         if i == n - 1:
             r *= 0.4
@@ -219,7 +219,7 @@ def crack(u: float) -> list:
 
 
 # ---------------------------------------------------------------- the jug's pour and the air through the radiator
-JUG_SPOUT = np.array((g.NECK_C[0] + 0.12, g.NECK_C[1] - 0.09, g.SEAT_Z + 0.21))
+JUG_SPOUT = np.array((g.NECK_C[0] - 0.12, g.NECK_C[1] - 0.09, g.SEAT_Z + 0.21))   # from the neck's left: the prop rod stands on its right
 POUR_VZ = -0.28                                  # the stream leaves the tipped jug's neck a little downward (m/s)
 POUR_TARGET = np.array((g.NECK_C[0], g.NECK_C[1], g.SEAT_Z - 0.012))
 
@@ -247,7 +247,7 @@ def pour(u: float, n: int = 22) -> list:
     for i in range(n):
         s = tf * min(u, 1.0) * i / (n - 1)
         c = np.array((JUG_SPOUT[0] + vh[0] * s, JUG_SPOUT[1] + vh[1] * s, JUG_SPOUT[2] + POUR_VZ * s - 0.5 * g.GRAV * s * s))
-        r = 0.0062 * (1.0 - 0.45 * s / tf) * (1.0 + 0.06 * math.sin(60.0 * s + 3.0 * u))
+        r = 0.0085 * (1.0 - 0.45 * s / tf) * (1.0 + 0.06 * math.sin(60.0 * s + 3.0 * u))
         out.append((c, r))
     return out
 

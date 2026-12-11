@@ -110,7 +110,7 @@ def set_mesh(o, V, F, attr: tuple | None = None) -> None:
 
 def _ico():
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
     V = np.array([v.co[:] for v in bm.verts])
     F = np.array([[v.index for v in f.verts] for f in bm.faces])
     bm.free()
@@ -386,6 +386,7 @@ def place_bay(ctx, st) -> dict:
     S.set_mode(ctx, "winter" if winter else "bay")
     hood = st.get("hood", 0.0 if winter else g.HOOD_OPEN)
     S.hood_open(ctx["H"], hood)
+    ctx["hood_angle"] = hood
     show = G["car"] + G["hood"]
     if hood > 0.05:
         show += G["bay"] + G["neck"] + G["fluid_static"] + G["prop"]
@@ -573,6 +574,7 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in G[key]]
+        objs += [o for o in ctx["all"] if o.name in st["part"].get("objects", ())]      # (a part named by its objects)
         boxes = st["part"].get("boxes") or ([st["part"]["box"]] if st["part"].get("box") else [])
         if boxes:
             # a part given as boxes (the cut jacket's two sides): their projections' union; its visibility from points on their fronts
@@ -608,7 +610,7 @@ def _seg_box(o, d, L, lo, hi) -> bool:
     return True
 
 
-def visible_share(ctx, objs, n: int = 40, points=None) -> float:
+def visible_share(ctx, objs, n: int = 160, points=None) -> float:
     """The share of points spread over these meshes (those inside the picture) that no other solid hides from the camera: a ray from the
     camera to each against every other visible solid (not the fluids, the steam or the studio's card). The part may hide its own back."""
     dg = bpy.context.evaluated_depsgraph_get()
@@ -628,7 +630,8 @@ def visible_share(ctx, objs, n: int = 40, points=None) -> float:
             continue
         co = np.empty(3 * nv, np.float64)
         me.vertices.foreach_get("co", co)
-        co = co.reshape(-1, 3)[np.linspace(0, nv - 1, min(nv, n)).astype(int)]
+        # a seeded spread of vertices, not an even stride: a stride can fall in step with a swept tube's rings and sample one side only
+        co = co.reshape(-1, 3)[np.sort(np.random.default_rng(len(x.name)).choice(nv, min(nv, n), replace=False))]
         mw = np.array(x.matrix_world)
         pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
     seen = tot = 0
@@ -721,12 +724,16 @@ def clip_check(ctx, everything: bool = False) -> list[str]:
             and len(o.data.polygons)]
     boxes = {o.name: _aabb(o) for o in objs}
     moving = objs if everything else [o for o in objs if o["part"] in DYNAMIC]
+    # the shut hood's skin was cut out of the body: its edges lie on the body's cut, touching it along the seam by design
+    shut = ctx.get("hood_angle", 1.0) < math.radians(0.5)
     bad = []
     seen = set()
     for a in moving:
         la, ha = boxes[a.name]
         for b in objs:
             if a is b or a["part"] == b["part"] or frozenset((a["part"], b["part"])) in ALLOWED:
+                continue
+            if shut and {a.name, b.name} == {"Hood skin", "Coachwork lower body"}:
                 continue
             key = frozenset((a.name, b.name))
             if key in seen:

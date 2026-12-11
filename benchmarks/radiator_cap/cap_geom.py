@@ -65,7 +65,7 @@ STRUT = {"x": 0.555, "y": 1.087, "r": 0.088, "z0": 0.585, "z1": 0.755}   # (abov
 APRON_X, LEDGE_Z = 0.615, 0.765                    # the inner fender aprons and the ledge under the fenders' cut edges
 FIREWALL_Y, COWL = 0.925, {"y0": 0.862, "y1": 0.925, "z0": 0.792, "z1": 0.842}
 SPLASH_Z = 0.265
-HEADLAMP_BACK = {"x0": 0.345, "x1": 0.690, "y0": 1.735, "y1": 1.845, "z0": 0.585, "z1": 0.715}
+HEADLAMP_BACK = {"x0": 0.345, "x1": 0.690, "y0": 1.735, "y1": 1.845, "z0": 0.575, "z1": 0.668}   # (under the support bar and the prop rod's pivot)
 
 # the hoses' centre lines (rubber): radiator outlet -> engine
 HOSE_R = 0.0175
@@ -88,7 +88,7 @@ JET_V = (3.4, 6.0)                          # the droplets' launch speeds (m/s)
 JET_SPREAD = math.radians(10.0)             # their cone's half-angle
 JET_TILT = (0.05, 0.04)                     # the jet leans a little to the right and forward (x, y per unit up)
 JET_RISE, JET_HOLD, JET_FALL = 0.08, 1.30, 2.6    # the jet's rate: up in 0.08 s, full to 1.3 s, gone by 2.6 s (after the pop)
-N_DROPS = 3600                              # droplets launched over the eruption
+N_DROPS = 5400                              # droplets launched over the eruption
 STEAM_TAU = 2.4                             # the steam keeps coming, dying away this slowly
 
 
