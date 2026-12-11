@@ -52,7 +52,7 @@ class Drops:
         rr = g.NECK_RI * 0.8 * np.sqrt(rng.uniform(0.0, 1.0, n))
         pa = rng.uniform(0.0, 2 * math.pi, n)
         self.p0 = NECK_TOP + (rr * np.cos(pa))[:, None] * ua + (rr * np.sin(pa))[:, None] * va
-        self.r = np.exp(rng.uniform(math.log(0.0026), math.log(0.0075), n))
+        self.r = np.exp(rng.uniform(math.log(0.0016), math.log(0.0060), n))
         self.k = g.GRAV / (4.0 + 1500.0 * self.r)            # drag rate (1/s): g / terminal speed
 
     def at(self, t: float) -> dict:
@@ -79,14 +79,15 @@ def column(t: float, n: int = 26) -> list:
     rate = g.jet_rate(t)
     if rate < 0.03:
         return []
-    hb = 0.10 + 0.42 * rate                                  # the break-up height (m)
+    hb = 0.06 + 0.24 * rate                                  # the break-up height (m): flashing coolant tears apart fast
     out = []
     ua, va = _basis(AXIS)
     for i in range(n):
         s = hb * i / (n - 1)
         wob = 0.004 * rate * (s / hb) * np.array((math.sin(37.0 * t + 21.0 * s), math.cos(29.0 * t + 17.0 * s)))
         c = NECK_TOP + AXIS * s + ua * wob[0] + va * wob[1]
-        r = g.NECK_RI * (0.85 + 2.4 * s / hb) * (0.75 + 0.25 * rate) * (1.0 + 0.12 * math.sin(53.0 * t + 40.0 * s))
+        r = g.NECK_RI * (0.85 + 3.4 * (s / hb) ** 0.8) * (0.75 + 0.25 * rate) * (1.0 + 0.16 * math.sin(53.0 * t + 40.0 * s)
+                                                                                + 0.08 * math.sin(91.0 * t + 97.0 * s))
         if i == n - 1:
             r *= 0.4
         out.append((c, r))
@@ -128,14 +129,14 @@ def puffs(t: float, n_slots: int, seed: int = 7) -> list:
         if s < 0.02:
             continue
         j = jit[k]
-        v0 = (1.2 + 3.0 * s) * (1.0 + 0.35 * j[0])            # up the jet (m/s), braked by the air (tau 0.24 s)
+        v0 = (1.5 + 3.6 * s) * (1.0 + 0.35 * j[0])            # up the jet (m/s), braked by the air (tau 0.24 s)
         tau = 0.24
         rise = v0 * tau * (1.0 - math.exp(-age / tau)) + 0.22 * age     # then buoyancy keeps it going, slowly
         spread = 0.30 * age ** 0.7 * (0.6 + 0.4 * s)             # it billows out sideways from the jet
         side = (ua * j[3] + va * j[4]) * 2.0 * spread
         drift = np.array((BREEZE[0], BREEZE[1], 0.0)) * age ** 1.3     # the breeze bends the plume over (it takes hold slowly)
         c = NECK_TOP + AXIS * rise + side + drift
-        r = 0.035 + 0.30 * age ** 0.6 * (0.8 + 0.4 * s) * (1.0 + 0.25 * j[5])
+        r = 0.045 + 0.40 * age ** 0.6 * (0.8 + 0.4 * s) * (1.0 + 0.25 * j[5])     # flashing coolant makes a lot of steam
         dens = s * math.exp(-age / 1.1) * min(1.0, age / 0.15) ** 1.5
         out.append((c, r, dens, float(j[5] + 0.5)))
     return out
@@ -159,7 +160,7 @@ def bubbles(t: float, boil: float, flash: float = 0.0, seed: int = 11) -> list:
         freq = rng.uniform(1.4, 3.2, N_BUBBLE_SITES)
         ph0 = rng.uniform(0.0, 1.0, N_BUBBLE_SITES)
         thr = rng.uniform(0.0, 1.0, N_BUBBLE_SITES)
-        rmax = rng.uniform(0.0010, 0.0028, N_BUBBLE_SITES)
+        rmax = rng.uniform(0.0014, 0.0036, N_BUBBLE_SITES)
         for i in range(N_BUBBLE_SITES):
             if thr[i] > boil:
                 continue
@@ -177,12 +178,13 @@ def bubbles(t: float, boil: float, flash: float = 0.0, seed: int = 11) -> list:
                 continue
             out.append((side[i] * yy, zz, r))
     if flash > 0.0:
-        n = int(160 * flash)
-        y = rng.uniform(w_in + 0.0015, w_out - 0.0015, 160)[:n]
-        z = rng.uniform(lo + 0.002, hi - 0.003, 160)[:n]
-        sd = np.where(rng.uniform(0, 1, 160) < 0.5, -1.0, 1.0)[:n]
-        r = rng.uniform(0.0008, 0.0030, 160)[:n] * min(1.0, 0.3 + flash)
-        rise = (t * rng.uniform(0.02, 0.06, 160)[:n]) % (hi - lo)
+        N = 260
+        n = int(N * flash)
+        y = rng.uniform(w_in + 0.0015, w_out - 0.0015, N)[:n]
+        z = rng.uniform(lo + 0.002, hi - 0.003, N)[:n]
+        sd = np.where(rng.uniform(0, 1, N) < 0.5, -1.0, 1.0)[:n]
+        r = rng.uniform(0.0012, 0.0042, N)[:n] * min(1.0, 0.3 + flash)
+        rise = (t * rng.uniform(0.02, 0.06, N)[:n]) % (hi - lo)
         zz = lo + (z - lo + rise) % (hi - lo - 0.004) + 0.002
         for yy, z1, rr, s in zip(y, zz, r, sd):
             rr = min(rr, (w_out - w_in) / 2 - 0.0004, hi - 0.001 - z1)
@@ -253,21 +255,32 @@ def pour(u: float, n: int = 22) -> list:
 N_STREAKS = 70
 
 
+AIR_IN, AIR_OUT = 0.85, 0.80                     # the streaks' path: this far ahead of the core, then this far on behind it
+
+
+def air_path(s: float, x0: float, z0: float) -> np.ndarray:
+    """A point on an air streak's path s m from its start: straight in (-y) through the grille to the core at the height it crosses
+    it, then (the fan's air, warmed, with the hood up) back and up out of the bay over the engine."""
+    if s <= AIR_IN:
+        return np.array((x0, g.RAD_Y + AIR_IN - s, z0))
+    d = s - AIR_IN
+    return np.array((x0 * (1.0 + 0.35 * d), g.RAD_Y - 0.6 * d + 0.25 * d * d, z0 + 0.9 * d * d))
+
+
 def air_streaks(t: float, seed: int = 5) -> list:
     """Air through the radiator: streaks (tail, head, warmth 0..1) rushing in from ahead of the car (+y) at 2.6 m/s, through the
-    grille and the core, out behind the fan; cool (blue) until they cross the core, warm (orange) after it. Where the body hides them
-    (inside the nose) they are drawn all the same: the camera sees them only ahead of the car and behind the radiator."""
+    grille and the core, then up out of the open bay; cool (blue) until they cross the core, warm (orange) after it. Inside the nose
+    they are drawn all the same: the camera sees them ahead of the car and rising out of the bay."""
     rng = np.random.default_rng(seed)
     x = rng.uniform(g.CORE["x0"] + 0.03, g.CORE["x1"] - 0.03, N_STREAKS)
     z = rng.uniform(g.CORE["z0"] + 0.03, g.CORE["z1"] - 0.03, N_STREAKS)
     ph = rng.uniform(0.0, 1.0, N_STREAKS)
-    y_in, y_out = g.RAD_Y + 0.85, g.RAD_Y - 0.24
-    span = y_in - y_out
+    span = AIR_IN + AIR_OUT
     out = []
     for i in range(N_STREAKS):
         q = (t * 2.6 / span + ph[i]) % 1.0
-        head = y_in - q * span
-        tail = min(y_in, head + 0.11)
-        warm = min(max((g.RAD_Y - head) / 0.06 + 0.5, 0.0), 1.0)
-        out.append((np.array((x[i], tail, z[i])), np.array((x[i], head, z[i])), warm))
+        head = q * span
+        tail = max(0.0, head - 0.11)
+        warm = min(max((head - AIR_IN) / 0.06 + 0.5, 0.0), 1.0)
+        out.append((air_path(tail, x[i], z[i]), air_path(head, x[i], z[i]), warm))
     return out

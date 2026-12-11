@@ -48,6 +48,7 @@ DYNAMIC = ("cap", "hood", "prop", "jug", "sec_cap", "sec_valve", "sec_seal", "se
 SHUTTER = 0.5 / 24.0                 # a 180-degree shutter (s of film time); the droplets' streaks scale with the slow motion
 # writing in the summer HDRI (its pixel boxes, u and v from the top left): a parking sign and a parked car's number plate. No bay
 # frame may look toward them (rule: no text in the scene but the captions and the cards).
+DRIVE = (-12.0, 12.0, -12.0, 14.0)              # the driveway's extent (x0, x1, y0, y1): cap_set.grounds
 HDRI_TEXT = {"parking sign": (0.136, 0.158, 0.410, 0.450), "number plate": (0.303, 0.328, 0.543, 0.567)}
 
 
@@ -298,6 +299,7 @@ def place_geyser(ctx, t: float | None, blur: float) -> dict:
     else:
         set_mesh(Gy["jet"], [], [])
     _node(M["steam"], "Time").default_value = t
+    _node(M["froth"], "Time").default_value = t
     pf = sim.puffs(t, len(Gy["puffs"]))
     for o, q in zip(Gy["puffs"], pf + [None] * (len(Gy["puffs"]) - len(pf))):
         if q is None:
@@ -457,8 +459,13 @@ def place_eng(ctx, st) -> dict:
     # the bubbles on the cut plane, the crack across the block's wall
     bb = sim.bubbles(e.get("t", 0.0), e.get("boil", 0.0), e.get("flash", 0.0)) if ice < 0.01 else []
     if bb:
-        cen = [o + Vector((-0.0003, y, z)) for y, z, r in bb]
-        blobs(X["bubbles"], [tuple(v) for v in cen], [(1.0, 0.0, 0.0)] * len(bb), [r * 0.45 for _, _, r in bb], [r for _, _, r in bb])
+        # each bubble at its own depth behind the cut (inside the liquid, so the deeper ones dim), kept inside the jacket's ring
+        cen = []
+        for k, (y, z, r) in enumerate(bb):
+            dx = r + 0.0004 + 0.012 * ((k * 0.6180339887) % 1.0)
+            dx = min(dx, math.sqrt(max(0.0, (g.JACKET_RO - r - 0.0003) ** 2 - y * y)))
+            cen.append(o + Vector((max(dx, 0.0), y, z)))
+        blobs(X["bubbles"], [tuple(v) for v in cen], [(1.0, 0.0, 0.0)] * len(bb), [r for _, _, r in bb], [r for _, _, r in bb])
     else:
         blobs(X["bubbles"], [], [], [], [])
     cr = e.get("crack", 0.0)
@@ -517,11 +524,11 @@ def place_capcut(ctx, st) -> dict:
     tint = q.get("tint", (0.15, 0.85, 0.25))
     _node(M["fill"], "Tint").default_value = (*tint, 1.0)
     _node(M["fill"], "Glow").default_value = q.get("glow", 1.2)
-    # the coolant in the neck: a sheet just behind the cut (inside the half neck), up to the seal (pressure) or boiling over (gone)
+    # the coolant in the neck: the half of it behind the cut (a clear, glowing body like the jacket's), up to the seal (pressure) or
+    # boiling over (gone)
     top = -0.0192 if lift < 0.002 else -0.0192 + min(0.012, lift)
-    V = [tuple(base + Vector((0.0012, y, z))) for y, z in ((-g.NECK_RI + 0.0003, -0.0395), (g.NECK_RI - 0.0003, -0.0395),
-                                                          (g.NECK_RI - 0.0003, top), (-g.NECK_RI + 0.0003, top))]
-    set_mesh(K["coolant"], V, [(0, 1, 2, 3)])
+    K["coolant"].location = base
+    half_ring(K["coolant"], 0.0002, g.NECK_RI - 0.0003, -0.0395, top)
     seal_c = base + Vector((-0.001, 0.0, -0.0150 + lift))
     pts = {"seal_l": np.array(base + Vector((-0.001, -0.0115, -0.0150 + lift))), "seal_r": np.array(base + Vector((-0.001, 0.0115, -0.0150 + lift))),
            "seal": np.array(seal_c), "spring": np.array(base + Vector((-0.001, 0.0, -0.004 + lift))),
@@ -568,8 +575,79 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in G[key]]
-        out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
+        if st["part"].get("box"):
+            # a stretch of a part given as a box (one side of the cut jacket): its projection; its visibility from points on its front
+            lo, hi = (tuple(v) for v in st["part"]["box"])
+            out["part_box"] = [round(v, 4) for v in hook_gate.project_box(ctx["sc"], ctx["cam"], Matrix.Identity(4), lo, hi)]
+            pts = [Vector((lo[0], lo[1] + (hi[1] - lo[1]) * a, lo[2] + (hi[2] - lo[2]) * b)) for a in (0.1, 0.5, 0.9)
+                   for b in (0.1, 0.3, 0.5, 0.7, 0.9)]
+            out["part_visible"] = round(visible_share(ctx, [], points=pts), 3)
+        else:
+            out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
+            out["part_visible"] = round(visible_share(ctx, objs), 3) if objs else 0.0
     return out
+
+
+def _seg_box(o, d, L, lo, hi) -> bool:
+    """Whether the segment o + d*s (0 <= s <= L) meets the box [lo, hi] (the slab test)."""
+    t0, t1 = 0.0, L
+    for i in range(3):
+        if abs(d[i]) < 1e-12:
+            if o[i] < lo[i] or o[i] > hi[i]:
+                return False
+            continue
+        a, b = (lo[i] - o[i]) / d[i], (hi[i] - o[i]) / d[i]
+        if a > b:
+            a, b = b, a
+        t0, t1 = max(t0, a), min(t1, b)
+        if t0 > t1:
+            return False
+    return True
+
+
+def visible_share(ctx, objs, n: int = 40, points=None) -> float:
+    """The share of points spread over these meshes (those inside the picture) that no other solid hides from the camera: a ray from the
+    camera to each against every other visible solid (not the fluids, the steam or the studio's card). The part may hide its own back."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    cam, sc = ctx["cam"], ctx["sc"]
+    o = cam.matrix_world.translation.copy()
+    own = {x.name for x in objs}
+    occl = [x for x in ctx["all"] if not x.hide_render and x.type == "MESH" and x.get("part") not in ("fluid", "graphic")
+            and x.name not in own and len(x.data.polygons)]
+    boxes = {x.name: _aabb(x) for x in occl}
+    pts = list(points or [])
+    for x in objs:
+        if x.hide_render or x.type != "MESH":
+            continue
+        me = x.evaluated_get(dg).data
+        nv = len(me.vertices)
+        if not nv:
+            continue
+        co = np.empty(3 * nv, np.float64)
+        me.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)[np.linspace(0, nv - 1, min(nv, n)).astype(int)]
+        mw = np.array(x.matrix_world)
+        pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
+    seen = tot = 0
+    for p in pts:
+        q = world_to_camera_view(sc, cam, p)
+        if q.z <= 0 or not (0.0 <= q.x <= 1.0 and 0.0 <= q.y <= 1.0):
+            continue
+        tot += 1
+        d = p - o
+        L = d.length
+        d.normalize()
+        hidden = False
+        for x in occl:
+            lo, hi = boxes[x.name]
+            if not _seg_box(o, d, L, lo, hi):
+                continue
+            hit = _bvh(x, dg).ray_cast(o, d, L - 0.002)
+            if hit[0] is not None:
+                hidden = True
+                break
+        seen += not hidden
+    return seen / tot if tot else 0.0
 
 
 def hdri_text(ctx) -> list[str]:
@@ -581,7 +659,12 @@ def hdri_text(ctx) -> list[str]:
     for name, (u0, u1, v0, v1) in HDRI_TEXT.items():
         for u in (u0, 0.5 * (u0 + u1), u1):
             for v in (v0, 0.5 * (v0 + v1), v1):
-                q = world_to_camera_view(ctx["sc"], cam, loc + R.plate_dir(ctx["W"]["rot"], u, v) * 5000.0)
+                d = R.plate_dir(ctx["W"]["rot"], u, v)
+                if d.z < 0.0:                                  # below the horizon: the driveway hides it if the ray lands on it
+                    hit = loc + d * (-loc.z / d.z)
+                    if DRIVE[0] <= hit.x <= DRIVE[1] and DRIVE[2] <= hit.y <= DRIVE[3]:
+                        continue
+                q = world_to_camera_view(ctx["sc"], cam, loc + d * 5000.0)
                 if q.z > 0 and -0.02 <= q.x <= 1.02 and -0.02 <= q.y <= 1.02:
                     hits.append(name)
                     break
@@ -690,8 +773,10 @@ def main():
             print("CAP_CLIP " + json.dumps({"frame": f, "segment": st.get("segment"), "clips": info["clips"]}), flush=True)
         if a.telemetry_only:
             out.append({"frame": f, "segment": st.get("segment"), "parts": [info]})
-            print("CAP_TELEMETRY " + json.dumps({"frame": f, "segment": st.get("segment"), "part_box": info.get("part_box"),
-                                                 "subject_box": info["subject_box"], "fstop": info["fstop"]}), flush=True)
+            print("CAP_TELEMETRY " + json.dumps({"frame": f, "segment": st.get("segment"), "name": st.get("name"),
+                                                 "part_box": info.get("part_box"), "part_visible": info.get("part_visible"),
+                                                 "subject_box": info["subject_box"], "hdri_text": info.get("hdri_text"),
+                                                 "fstop": info["fstop"]}), flush=True)
             continue
         path = a.out / (st.get("name") or f"frame_{f:05d}") if a.probe else a.out / f"frame_{f:05d}"
         sc.render.filepath = str(path) + ".png"

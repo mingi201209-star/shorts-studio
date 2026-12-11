@@ -165,7 +165,9 @@ def _liquid(name, colour, emit=0.0, ior=1.36, rough=0.02, absorb=None):
 
 
 def _section_fill(name):
-    """The coolant in the cut jacket, drawn as a glowing fill: its colour and glow come from Value/RGB nodes the renderer sets."""
+    """The coolant in the cut jacket: a clear liquid (it refracts and reflects at the cut) whose body glows its temperature's colour,
+    more where it is thicker (so the jacket reads as a round passage behind the cut, not paint on it) and dimmer deeper in (it absorbs).
+    Its colour and glow come from the Value/RGB nodes "Tint" and "Glow", which the renderer sets."""
     mt = bpy.data.materials.new(name)
     mt.use_nodes = True
     nt = mt.node_tree
@@ -178,29 +180,86 @@ def _section_fill(name):
     stren = nt.nodes.new("ShaderNodeValue")
     stren.name = stren.label = "Glow"
     stren.outputs[0].default_value = 1.6
+    surf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    surf.inputs["Base Color"].default_value = (1.0, 1.0, 1.0, 1)
+    surf.inputs["Roughness"].default_value = 0.04
+    surf.inputs["Transmission Weight"].default_value = 1.0
+    surf.inputs["IOR"].default_value = 1.33
+    nt.links.new(surf.outputs[0], out.inputs["Surface"])
+    # the body: emission (per metre: a 2-5 cm path gives the old fill's brightness) under a little absorption of the same hue
     em = nt.nodes.new("ShaderNodeEmission")
     nt.links.new(col.outputs[0], em.inputs["Color"])
-    nt.links.new(stren.outputs[0], em.inputs["Strength"])
-    # a faint caustic shimmer so the fill reads as liquid, not paint
+    k = nt.nodes.new("ShaderNodeMath")
+    k.operation = "MULTIPLY"
+    k.inputs[1].default_value = 34.0
+    nt.links.new(stren.outputs[0], k.inputs[0])
+    # a slow churn in the glow so the body reads as moving liquid
     co = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 90.0
+    nz.inputs["Scale"].default_value = 60.0
     nz.inputs["Detail"].default_value = 3.0
     nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
     mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.75, 1.15
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.8, 1.15
     nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
     mul = nt.nodes.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    nt.links.new(stren.outputs[0], mul.inputs[0])
+    nt.links.new(k.outputs[0], mul.inputs[0])
     nt.links.new(mr.outputs["Result"], mul.inputs[1])
     nt.links.new(mul.outputs[0], em.inputs["Strength"])
-    glossy = nt.nodes.new("ShaderNodeBsdfGlossy")
-    glossy.inputs["Roughness"].default_value = 0.05
+    ab = nt.nodes.new("ShaderNodeVolumeAbsorption")
+    inv = nt.nodes.new("ShaderNodeMix")
+    inv.data_type = "RGBA"
+    inv.inputs["Factor"].default_value = 0.65
+    inv.inputs[6].default_value = (1.0, 1.0, 1.0, 1)
+    nt.links.new(col.outputs[0], inv.inputs[7])
+    nt.links.new(inv.outputs[2], ab.inputs["Color"])
+    ab.inputs["Density"].default_value = 14.0
     add = nt.nodes.new("ShaderNodeAddShader")
     nt.links.new(em.outputs[0], add.inputs[0])
-    nt.links.new(glossy.outputs[0], add.inputs[1])
-    nt.links.new(add.outputs[0], out.inputs["Surface"])
+    nt.links.new(ab.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], out.inputs["Volume"])
+    return mt
+
+
+def _froth():
+    """The jet's unbroken core: coolant torn into foam by its own steam as it flashes (it leaves the neck boiling): milky green-white,
+    ragged (holes where the noise is low), streaked along the flow (the noise stretched up the jet), churning with the renderer's Time."""
+    mt = bpy.data.materials.new("Coolant froth")
+    mt.use_nodes = True
+    nt = mt.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (0.74, 0.94, 0.66, 1)
+    b.inputs["Roughness"].default_value = 0.30
+    b.inputs["Subsurface Weight"].default_value = 0.5
+    b.inputs["Subsurface Radius"].default_value = (0.01, 0.02, 0.008)
+    b.inputs["Transmission Weight"].default_value = 0.25
+    b.inputs["IOR"].default_value = 1.34
+    co = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (70.0, 70.0, 6.0)             # fast round the jet, slow along it: streaks up the flow
+    nt.links.new(co.outputs["Object"], mp.inputs["Vector"])
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.noise_dimensions = "4D"
+    nz.inputs["Scale"].default_value = 1.0
+    nz.inputs["Detail"].default_value = 6.0
+    nz.inputs["Roughness"].default_value = 0.6
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    tm = nt.nodes.new("ShaderNodeValue")
+    tm.name = tm.label = "Time"
+    tw = nt.nodes.new("ShaderNodeMath")
+    tw.operation = "MULTIPLY"
+    tw.inputs[1].default_value = 7.0
+    nt.links.new(tm.outputs[0], tw.inputs[0])
+    nt.links.new(tw.outputs[0], nz.inputs["W"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.44, 0.60
+    nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], b.inputs["Alpha"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.6
+    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return mt
 
 
@@ -297,7 +356,8 @@ def materials() -> dict:
     M["res"] = R.pbr("Reservoir plastic", (0.82, 0.80, 0.74), 0.35, 0.0, Transmission_Weight=0.55, Subsurface_Weight=0.25)
     R.micro(M["res"], scale=1200.0, bump=0.04, rough_var=0.2, smudge=0.5)
     M["coolant"] = _liquid("Coolant", (0.18, 0.85, 0.22))
-    M["spray"] = R.pbr("Coolant spray", (0.12, 0.72, 0.07), 0.08, 0.0, Transmission_Weight=0.30, IOR=1.34)   # green antifreeze
+    M["spray"] = R.pbr("Coolant spray", (0.52, 0.92, 0.42), 0.02, 0.0, Transmission_Weight=0.90, IOR=1.34)   # green antifreeze drops
+    M["froth"] = _froth()
     M["red"] = R.pbr("Red terminal cover", (0.42, 0.012, 0.012), 0.4, 0.0)
     M["yellow"] = R.pbr("Yellow plastic", (0.75, 0.48, 0.02), 0.4, 0.0)
     M["insulation"] = R.pbr("Hood insulation", (0.028, 0.028, 0.03), 0.95, 0.0)
@@ -691,7 +751,7 @@ def place_prop(o, H, angle) -> None:
 
 def geyser(M) -> dict:
     G = {"drops": FS.empty_mesh("Coolant droplets", M["spray"], "fluid"),
-         "jet": FS.empty_mesh("Coolant jet", M["spray"], "fluid"),
+         "jet": FS.empty_mesh("Coolant jet", M["froth"], "fluid"),
          "pour": FS.empty_mesh("Antifreeze stream", M["coolant"], "fluid"),
          "streaks": FS.empty_mesh("Air streaks", M["streak"], "fluid"),
          "puffs": []}

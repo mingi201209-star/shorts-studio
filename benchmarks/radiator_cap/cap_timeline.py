@@ -78,6 +78,12 @@ def cam(loc, target, lens, roll=0.0, fstop=0.0) -> dict:
             "fstop": float(fstop)}
 
 
+def push(c: dict, k: float = 0.08, lens: float = 3.0) -> dict:
+    """The camera k of the way to its target, with a longer lens: a slow push in."""
+    loc = tuple(a + (b - a) * k for a, b in zip(c["loc"], c["target"]))
+    return cam(loc, c["target"], c["lens"] + lens, c["roll"], c["fstop"])
+
+
 def E(dx, dy, dz) -> tuple:
     """A point in the engine section's studio, from the cylinder's axis at the block's bottom."""
     return (STUDIO[0] + dx, STUDIO[1] + dy, STUDIO[2] + dz)
@@ -96,28 +102,48 @@ RADIATOR = {"name": "radiator", "groups": ["radiator"]}
 NECKP = {"name": "filler neck", "groups": ["neck"]}
 VALVE = {"name": "pressure valve", "groups": ["valve"]}
 CAPSEC = {"name": "radiator cap", "groups": ["capcut_cap"]}
+# one side of the jacket (a close-up's part: the passage in the cut) and the block's wall outside it, as boxes in the studio
+JKT_L = {"name": "water jacket", "groups": [], "box": [E(0.0, 0.0535, 0.108), E(0.012, 0.0735, 0.2255)]}
+JKT_R = {"name": "water jacket", "groups": [], "box": [E(0.0, -0.0735, 0.108), E(0.012, -0.0535, 0.2255)]}
+WALL = {"name": "engine block", "groups": [], "box": [E(0.0, 0.0735, 0.150), E(0.004, 0.104, 0.226)]}
 
 # the bay (world: the car's frame, nose +y, its right +x)
-O_A1 = cam((1.05, 2.85, 0.98), (0.36, 1.72, 1.22), 24.0)        # the opening: the front right, eye level, the hood up
-A1_END = cam((1.02, 2.80, 0.985), (0.36, 1.72, 1.22), 25.0)
+O_A1 = cam((1.00, 2.70, 1.00), (0.40, 1.72, 1.26), 30.0)        # the opening: the front right, eye level, close: the plume fills it
+A1_END = cam((0.975, 2.66, 1.0), (0.40, 1.72, 1.27), 31.0)
 A2_CAM = cam((0.12, 2.42, 1.0), (0.37, 1.70, 0.93), 30.0)        # the replay: low on the left, close
 A2_END = cam((0.13, 2.40, 1.0), (0.37, 1.70, 0.95), 31.0)
 A3_END = cam((0.24, 2.10, 1.0), (0.37, 1.70, 0.98), 40.0)
-CAP_CU = cam((0.56, 1.99, 0.90), (NECK[0], NECK[1], NECK[2] + 0.015), 66.0)    # the cap on its neck, from above the front right
-CAP_CU2 = cam((0.555, 1.985, 0.895), (NECK[0], NECK[1], NECK[2] + 0.013), 72.0)
+CAP_CU = cam((0.52, 1.92, 1.02), (NECK[0], NECK[1], NECK[2] + 0.012), 100.0, fstop=8.0)   # the cap from above the front right
+CAP_CU2 = cam((0.515, 1.913, 1.012), (NECK[0], NECK[1], NECK[2] + 0.011), 106.0, fstop=8.0)   # (the bay behind it soft)
 TOP = cam((0.08, 2.52, 1.52), (0.0, 1.50, 0.50), 33.0)           # the bay from above the front
-AIR = cam((0.0, 2.80, 1.62), (0.0, 1.78, 0.52), 30.0)            # the nose and the radiator from above: the air in and out
-POUR = cam((0.80, 2.10, 1.08), (0.42, 1.66, 0.82), 40.0)
+AIR = cam((1.05, 2.75, 1.10), (0.0, 1.85, 0.62), 30.0)           # the nose 3/4: air in at the grille, warm air up out of the bay
+POUR = cam((0.20, 1.98, 0.98), (0.40, 1.66, 0.80), 45.0, fstop=5.6)   # the antifreeze into the neck, the bay soft behind
 SNOW = cam((2.2, 4.4, 1.15), (0.0, 0.4, 0.75), 30.0)             # the winter car
 # the engine section (the cut faces -x: the cameras stand at x < 30 looking +x)
-ENG_WIDE = cam(E(-0.78, -0.22, 0.26), E(0.02, 0.0, 0.17), 70.0)
-ENG_MID = cam(E(-0.45, -0.16, 0.30), E(0.0, 0.0, 0.21), 60.0)
-ENG_JKT = cam(E(-0.50, -0.10, 0.21), E(0.0, 0.0, 0.17), 62.0)
-ENG_WALL = cam(E(-0.34, 0.02, 0.20), E(0.0, 0.075, 0.18), 64.0)
+# each shot its own angle: the 3/4 views show the cut's depth, the close-ups the jacket's boiling; each pushes in a little
+# (screen left is +y: the cameras look +x)
+
+
+EB1 = cam(E(-0.42, -0.30, 0.20), E(0.0, 0.0, 0.20), 55.0)         # the cylinder from the left, low: the burn
+EB2 = cam(E(-0.40, 0.30, 0.34), E(0.0, 0.02, 0.17), 55.0)         # the jacket round the cylinder, from the right, high
+EC1 = cam(E(-0.17, 0.10, 0.19), E(0.0, 0.064, 0.165), 58.0)       # close on the left jacket: the first bubbles
+EC2 = cam(E(-0.30, -0.18, 0.10), E(0.0, 0.0, 0.17), 50.0)         # the hot cylinder from below on the left
+EC3 = cam(E(-0.40, 0.05, 0.28), E(0.0, 0.0, 0.165), 60.0)         # both jackets seething, from above the front
+ED3 = cam(E(-0.17, -0.11, 0.17), E(0.0, -0.064, 0.165), 58.0)     # close on the right jacket: the boiling stops
+ED4 = cam(E(-0.36, 0.26, 0.36), E(0.0, 0.0, 0.18), 55.0)          # 3/4 high from the right: the coolant turns hot
+EE2 = cam(E(-0.38, -0.30, 0.08), E(0.0, 0.0, 0.17), 55.0)         # low from the left: hotter, still liquid
+EE4 = cam(E(-0.55, 0.0, 0.22), E(0.0, 0.0, 0.17), 50.0)           # the reveal: square on, the whole jacket flashes
+EF2 = cam(E(-0.15, 0.12, 0.30), E(0.0, 0.064, 0.17), 55.0)        # from above, close: the ice grows from the outer wall
+EF3 = cam(E(-0.20, 0.17, 0.21), E(0.0, 0.088, 0.19), 70.0)        # the wall between the jacket and the outside: the crack
+EG2 = cam(E(-0.40, -0.28, 0.34), E(0.0, 0.0, 0.17), 55.0)         # antifreeze, cold: high from the left
+EG3 = cam(E(-0.38, 0.30, 0.10), E(0.0, 0.0, 0.17), 55.0)          # antifreeze, hot: low from the right
 # the cap section (its cut faces -x)
-CC_WIDE = cam(K(-0.20, -0.06, 0.03), K(0.0, 0.0, -0.012), 60.0)
-CC_MID = cam(K(-0.16, -0.05, 0.03), K(0.0, 0.0, -0.010), 60.0)
-CC_VALVE = cam(K(-0.13, -0.04, 0.015), K(0.0, 0.0, -0.012), 64.0)
+CC_WIDE = cam(K(-0.20, -0.06, 0.03), K(0.0, 0.0, -0.012), 75.0)
+CC_MID = cam(K(-0.16, -0.05, 0.03), K(0.0, 0.0, -0.010), 80.0)
+CC_VALVE = cam(K(-0.12, -0.05, -0.005), K(0.0, 0.0, -0.012), 90.0)     # the valve from a little below
+CC_RIGHT = cam(K(-0.19, 0.07, 0.04), K(0.0, 0.0, -0.012), 75.0)       # from the other side, higher
+CC_LOW = cam(K(-0.19, -0.02, -0.01), K(0.0, 0.0, -0.006), 72.0)       # square on, low: the cap lifts off its seal
+CC_TOP = cam(K(-0.15, -0.06, 0.08), K(0.0, 0.0, -0.012), 75.0)        # from above: the pressure eases
 
 DRIFT = 0.22                            # degrees: the hand-held camera's slow wander in the bay
 STUDIO_DRIFT = 0.07
@@ -132,7 +158,7 @@ CRACK_LINE = [[E(-0.001, y, z) for y, z in ((0.104, 0.162), (0.0975, 0.17), (0.1
 # its effects, the cut out of it, the part it closes in on.
 SHOTS = [
     # 1
-    dict(label="A1-geyser", cue=0.0, lines=(1,), set="bay", erupt=[("start", 0.50), ("end", 1.30)],
+    dict(label="A1-geyser", cue=0.0, lines=(1,), set="bay", erupt=[("start", 0.75), ("end", 1.35)], subject=["geyser"],
          cam=[("start", O_A1), ("end", A1_END)], fx=[], out="flash", part=None),
     dict(label="A2-replay", cue=(1, "shoots"), lines=(1,), set="bay", erupt=[("start", -0.12), (W(1, "out", 1, 0.02), 0.0), ("end", 0.30)],
          cam=[("start", A2_CAM), ("end", A2_END)], fx=[("shake", W(1, "out", 1, 0.02), 1.0), ("flash", W(1, "out", 1, 0.02), 0.45),
@@ -146,31 +172,30 @@ SHOTS = [
     # 2
     dict(label="B1-heat", cue=(2,), lines=(2,), set="eng", engine=(0.40, 1.25),
          vals={"flame": [("start", 1.0)], "hot": [("start", 0.55), ("end", 1.0)], "tint": [("start", WATER)], "glow": [("start", 1.0)]},
-         cam=[("start", ENG_WIDE), ("end", cam(E(-0.74, -0.21, 0.26), E(0.02, 0.0, 0.17), 72.0))], fx=[], part=CYL),
+         cam=[("start", EB1), ("end", push(EB1))], fx=[], part=CYL),
     dict(label="B2-water", cue=(2, "so"), lines=(2,), set="eng", engine=(0.40, 1.25),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER)],
                "glow": [("start", 1.0), (W(2, "water"), 1.0), ("end", 1.8)]},
-         cam=[("start", ENG_MID), ("end", cam(E(-0.43, -0.15, 0.29), E(0.0, 0.0, 0.20), 62.0))],
+         cam=[("start", EB2), ("end", push(EB2))],
          fx=[("trace", W(2, "water", 1, -0.1), "end", "jacket")], out="whip", part=JKT),
     dict(label="B3-flows", cue=(2, "it"), lines=(2,), set="bay", erupt=None,
          cam=[("start", TOP), ("end", cam((0.08, 2.47, 1.50), (0.0, 1.50, 0.50), 35.0))],
          fx=[("trace", W(2, "flows", 1, -0.05), "end", "flow")], part=RAD, subject=["radiator", "hose"]),
     dict(label="B4-air", cue=(2, "where"), lines=(2,), set="bay", erupt=None, streaks=True,
-         cam=[("start", AIR), ("end", cam((0.0, 2.76, 1.60), (0.0, 1.78, 0.52), 32.0))], fx=[], out="zoom", part=RADIATOR,
-         subject=["radiator"]),
+         cam=[("start", AIR), ("end", push(AIR, 0.06, 2.0))], fx=[], out="zoom", part=None, subject=["radiator"]),
     # 3
     dict(label="C1-212", cue=(3,), lines=(3,), set="eng", engine=(0.10, 1.25),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER)], "glow": [("start", 1.2)],
                "boil": [("start", 0.0), (W(3, "boils"), 0.15), ("end", 0.55)]},
-         cam=[("start", ENG_JKT), ("end", cam(E(-0.47, -0.095, 0.21), E(0.0, 0.0, 0.17), 64.0))], fx=[], part=JKT),
+         cam=[("start", EC1), ("end", push(EC1, 0.06, 2.0))], fx=[], part=JKT_L),
     dict(label="C2-hard", cue=(3, "and"), lines=(3,), set="eng", engine=(0.60, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER)], "glow": [("start", 1.2)],
                "boil": [("start", 0.55), ("end", 0.7)]},
-         cam=[("start", ENG_WIDE), ("end", cam(E(-0.76, -0.215, 0.26), E(0.02, 0.0, 0.17), 72.0))], fx=[], part=CYL),
+         cam=[("start", EC2), ("end", push(EC2))], fx=[], part=CYL),
     dict(label="C3-seethe", cue=(3, "pushes"), lines=(3,), set="eng", engine=(0.20, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER)], "glow": [("start", 1.25)],
                "boil": [("start", 0.7), (W(3, "against"), 1.0), ("end", 1.0)]},
-         cam=[("start", ENG_MID), ("end", cam(E(-0.42, -0.14, 0.28), E(0.0, 0.0, 0.19), 63.0))], fx=[], out="whip", part=JKT),
+         cam=[("start", EC3), ("end", push(EC3))], fx=[], out="whip", part=JKT),
     # 4
     dict(label="D1-sealed", cue=(4,), lines=(4,), set="capcut",
          vals={"pressure": [("start", 0.0), ("end", 0.12)], "tint": [("start", WATER)], "glow": [("start", 1.0)], "lift": [("start", 0.0)]},
@@ -178,35 +203,34 @@ SHOTS = [
     dict(label="D2-pressure", cue=(4, "as"), lines=(4,), set="capcut",
          vals={"pressure": [("start", 0.12), (W(4, "builds"), 0.55), ("end", 1.0)], "tint": [("start", WATER), ("end", (0.55, 0.40, 0.55))],
                "glow": [("start", 1.0), ("end", 1.3)], "lift": [("start", 0.0)]},
-         cam=[("start", CC_MID), ("end", CC_VALVE)], fx=[], out="whip", part=VALVE),
+         cam=[("start", CC_VALVE), ("end", push(CC_VALVE, 0.06, 4.0))], fx=[], out="whip", part=VALVE),
     dict(label="D3-noboil", cue=(4, "and"), lines=(4,), set="eng", engine=(0.30, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER), ("end", (0.40, 0.40, 0.70))],
                "glow": [("start", 1.25), ("end", 1.4)], "boil": [("start", 1.0), (W(4, "boil"), 0.55), ("end", 0.0)]},
-         cam=[("start", ENG_JKT), ("end", cam(E(-0.47, -0.095, 0.21), E(0.0, 0.0, 0.17), 64.0))], fx=[], part=JKT),
+         cam=[("start", ED3), ("end", push(ED3, 0.06, 2.0))], fx=[], part=JKT_R),
     dict(label="D4-250", cue=(4, "until"), lines=(4,), set="eng", engine=(0.85, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", (0.40, 0.40, 0.70)), (W(4, "250"), HOT), ("end", HOT)],
                "glow": [("start", 1.4), ("end", 1.8)], "boil": [("start", 0.0)]},
-         cam=[("start", ENG_MID), ("end", cam(E(-0.42, -0.15, 0.29), E(0.0, 0.0, 0.20), 63.0))], fx=[], part=JKT),
+         cam=[("start", ED4), ("end", push(ED4))], fx=[], part=JKT),
     # 5
     dict(label="E1-trick", cue=(5,), lines=(5,), set="capcut",
          vals={"pressure": [("start", 1.0)], "tint": [("start", HOT)], "glow": [("start", 1.5)], "lift": [("start", 0.0)]},
-         cam=[("start", CC_WIDE), ("end", cam(K(-0.185, -0.055, 0.028), K(0.0, 0.0, -0.012), 62.0))], fx=[], out="zoom", part=CAPSEC),
+         cam=[("start", CC_RIGHT), ("end", push(CC_RIGHT, 0.06, 3.0))], fx=[], out="zoom", part=CAPSEC),
     dict(label="E2-hotter", cue=(5, "it"), lines=(5,), set="eng", engine=(0.55, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", HOT)], "glow": [("start", 1.8), ("end", 2.0)],
                "boil": [("start", 0.0)]},
-         cam=[("start", ENG_MID), ("end", cam(E(-0.41, -0.145, 0.28), E(0.0, 0.0, 0.19), 64.0))],
+         cam=[("start", EE2), ("end", push(EE2))],
          fx=[("trace", W(5, "hotter", 1, -0.1), "end", "jacket")], out="whip", part=JKT),
     dict(label="E3-pop", cue=(5, "pop"), lines=(5,), set="capcut",
          vals={"pressure": [("start", 1.0), (W(5, "cap"), 1.0), (W(5, "gone"), 0.0), ("end", 0.0)], "tint": [("start", HOT)],
                "glow": [("start", 1.5)], "lift": [("start", 0.0), (W(5, "cap", 1, -0.05), 0.0), (W(5, "cap", 1, 0.25), 0.014), ("end", 0.016)]},
-         cam=[("start", CC_MID), ("end", cam(K(-0.17, -0.055, 0.035), K(0.0, 0.0, -0.006), 60.0))],
+         cam=[("start", CC_LOW), ("end", push(CC_LOW, 0.05, 2.0))],
          fx=[("shake", W(5, "cap", 1, 0.05), 0.6), ("ring", W(5, "cap", 1, 0.05), "seal")], out="zoom", part=CAPSEC),
     dict(label="E4-flash", cue=(5, "and"), lines=(5,), set="eng", engine=None, piston=0.3,
          vals={"flame": [("start", 0.0)], "hot": [("start", 1.0)], "tint": [("start", HOT)], "glow": [("start", 2.0)],
                "boil": [("start", 0.0), (W(5, "boils", 1, -0.04), 0.0), (W(5, "boils", 1, 0.10), 1.0), ("end", 1.0)],
                "flash": [("start", 0.0), (W(5, "boils", 1, -0.04), 0.0), (W(5, "boils", 1, 0.10), 1.0), ("end", 1.0)]},
-         cam=[("start", ENG_JKT), (W(5, "boils"), cam(E(-0.50, -0.10, 0.21), E(0.0, 0.0, 0.17), 62.0)),
-              ("end", cam(E(-0.44, -0.088, 0.21), E(0.0, 0.0, 0.17), 66.0), "out")],
+         cam=[("start", EE4), (W(5, "boils"), push(EE4, 0.02, 1.0)), ("end", push(EE4, 0.14, 5.0), "out")],
          fx=[("flash", W(5, "boils"), 0.6), ("shake", W(5, "boils"), 0.9)], out="whip", part=JKT),
     # 6
     dict(label="F1-winter", cue=(6,), lines=(6,), set="winter", erupt=None,
@@ -214,12 +238,12 @@ SHOTS = [
     dict(label="F2-freeze", cue=(6, "water"), lines=(6,), set="eng", engine=None, piston=0.3,
          vals={"flame": [("start", 0.0)], "hot": [("start", 0.0)], "tint": [("start", WATER)], "glow": [("start", 0.9)],
                "ice": [("start", 0.0), (W(6, "freezes"), 0.05), (W(6, "expands", 1, 0.3), 1.0), ("end", 1.0)]},
-         cam=[("start", ENG_MID), ("end", cam(E(-0.43, -0.15, 0.29), E(0.0, 0.0, 0.20), 62.0))], fx=[], part=JKT),
+         cam=[("start", EF2), ("end", push(EF2, 0.06, 2.0))], fx=[], part=JKT_L),
     dict(label="F3-crack", cue=(6, "and"), lines=(6,), set="eng", engine=None, piston=0.3,
          vals={"flame": [("start", 0.0)], "hot": [("start", 0.0)], "tint": [("start", WATER)], "glow": [("start", 0.9)],
                "ice": [("start", 1.0)], "crack": [("start", 0.0), (W(6, "crack", 1, -0.04), 0.0), (W(6, "crack", 1, 0.28), 1.0), ("end", 1.0)]},
-         cam=[("start", ENG_WALL), ("end", cam(E(-0.32, 0.025, 0.20), E(0.0, 0.078, 0.185), 66.0))],
-         fx=[("shake", W(6, "crack"), 0.8), ("trace", W(6, "crack", 1, 0.3), "end", "crack")], out="whip", part=JKT),
+         cam=[("start", EF3), ("end", push(EF3, 0.06, 2.0))],
+         fx=[("shake", W(6, "crack"), 0.8), ("trace", W(6, "crack", 1, 0.3), "end", "crack")], out="whip", part=WALL),
     # 7
     dict(label="G1-pour", cue=(7,), lines=(7,), set="bay", erupt=None, cap="off", pour=[("start", 0.0), ("end", 1.0)],
          cam=[("start", POUR), ("end", cam((0.79, 2.08, 1.07), (0.42, 1.66, 0.82), 42.0))], fx=[], out="zoom", part=NECKP,
@@ -227,11 +251,11 @@ SHOTS = [
     dict(label="G2-cold", cue=(7, "it"), lines=(7,), set="eng", engine=None, piston=0.3,
          vals={"flame": [("start", 0.0)], "hot": [("start", 0.0)], "tint": [("start", GREEN)], "glow": [("start", 1.1)],
                "ice": [("start", 0.0)]},
-         cam=[("start", ENG_MID), ("end", cam(E(-0.43, -0.15, 0.29), E(0.0, 0.0, 0.20), 62.0))], fx=[], part=JKT),
+         cam=[("start", EG2), ("end", push(EG2))], fx=[], part=JKT),
     dict(label="G3-hot", cue=(7, "and"), lines=(7,), set="eng", engine=(0.25, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 0.5), ("end", 1.0)], "tint": [("start", GREEN)], "glow": [("start", 1.4)],
                "boil": [("start", 0.0)]},
-         cam=[("start", ENG_WIDE), ("end", cam(E(-0.74, -0.21, 0.26), E(0.02, 0.0, 0.17), 72.0))],
+         cam=[("start", EG3), ("end", push(EG3))],
          fx=[("trace", W(7, "boiling", 1, -0.1), "end", "jacket")], out="whip", part=JKT),
     # 8
     dict(label="H1-never", cue=(8,), lines=(8,), set="bay", erupt=None,
@@ -240,10 +264,9 @@ SHOTS = [
     dict(label="H2-wait", cue=(8, "wait"), lines=(8,), set="capcut",
          vals={"pressure": [("start", 1.0), ("end", 0.05)], "tint": [("start", HOT), ("end", GREEN)], "glow": [("start", 1.5), ("end", 1.0)],
                "lift": [("start", 0.0)]},
-         cam=[("start", CC_MID), ("end", CC_WIDE)], fx=[], part=CAPSEC),
+         cam=[("start", CC_TOP), ("end", push(CC_TOP, 0.06, 3.0))], fx=[], part=CAPSEC),
     dict(label="H3-loop", cue=(8, "because"), lines=(8,), set="bay", erupt=[("start", -1.0), (W(8, "geyser", 1, 0.02), 0.0)], loop=True,
-         cam=[("start", cam((0.60, 2.04, 0.92), (NECK[0], NECK[1], NECK[2] + 0.015), 62.0)), (52.70, cam((0.62, 2.08, 0.93), (NECK[0], NECK[1], NECK[2] + 0.02), 56.0)),
-              (54.70, O_A1, "out")],
+         cam=[("start", CAP_CU2), (52.70, cam((0.53, 1.94, 1.03), (NECK[0], NECK[1], NECK[2] + 0.02), 80.0)), (54.70, O_A1, "out")],
          fx=[("shake", W(8, "geyser", 1, 0.02), 0.9), ("ring", W(8, "geyser", 1, 0.02), "neck")], part=None),
 ]
 
@@ -367,7 +390,14 @@ def _knots(seg, pts_spec) -> tuple[list[float], list]:
 def _erupt_knots(seg) -> tuple[list[float], list[float]]:
     xs, ys = _knots(seg, seg["shot"]["erupt"])
     if seg["shot"].get("loop"):
+        # the last second runs at the opening's own speed (so the seam does not jump), then the frame before frame 0
         lx, ly = loop_knot()
+        a1 = segments()[0]
+        ax, ay = _knots(a1, a1["shot"]["erupt"])
+        rate = (_pchip(ax, ay, 0.0) - _pchip(ax, ay, -1.0 / FPS, extrapolate=True)) * FPS
+        mx = lx - 0.9
+        if xs[-1] < mx - 0.3:
+            xs, ys = xs + [mx], ys + [ly - rate * 0.9]
         xs, ys = xs + [lx], ys + [ly]
     return xs, ys
 
@@ -556,6 +586,10 @@ def frame_state(f: int, segs=None) -> dict:
         st["erupt"] = None if e is None else round(e, 6)
         if e is not None:
             speed = abs(erupt_time(seg, ft + 0.5 / FPS) - erupt_time(seg, ft - 0.5 / FPS)) * FPS
+            if speed < 1e-6 and i > 0 and segs[i - 1]["shot"]["set"] == "bay":
+                # a freeze frame is a frame of the footage before it, so it keeps that frame's motion blur
+                pt = segs[i - 1]["t1"] - 1.0 / FPS
+                speed = abs(erupt_time(segs[i - 1], pt + 0.5 / FPS) - erupt_time(segs[i - 1], pt - 0.5 / FPS)) * FPS
             st["blur"] = round(SHUTTER * speed, 6)
         st["cap"] = sh.get("cap", "flight" if e is not None else "neck")
         if sh.get("pour"):

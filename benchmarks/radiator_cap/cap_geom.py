@@ -88,7 +88,7 @@ JET_V = (3.4, 6.0)                          # the droplets' launch speeds (m/s)
 JET_SPREAD = math.radians(10.0)             # their cone's half-angle
 JET_TILT = (0.05, 0.04)                     # the jet leans a little to the right and forward (x, y per unit up)
 JET_RISE, JET_HOLD, JET_FALL = 0.08, 1.30, 2.6    # the jet's rate: up in 0.08 s, full to 1.3 s, gone by 2.6 s (after the pop)
-N_DROPS = 2600                              # droplets launched over the eruption
+N_DROPS = 3600                              # droplets launched over the eruption
 STEAM_TAU = 2.4                             # the steam keeps coming, dying away this slowly
 
 
