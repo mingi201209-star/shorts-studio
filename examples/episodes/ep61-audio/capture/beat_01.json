@@ -1,0 +1,131 @@
+{
+  "text": "Open this cap on a hot engine, and boiling coolant shoots out like a geyser. Weird part? A second ago, it wasn't even boiling.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Open",
+      "start": 0.1,
+      "end": 0.468416
+    },
+    {
+      "text": "this",
+      "start": 0.481583,
+      "end": 0.639458
+    },
+    {
+      "text": "cap",
+      "start": 0.652625,
+      "end": 0.981583
+    },
+    {
+      "text": "on",
+      "start": 0.99475,
+      "end": 1.086875
+    },
+    {
+      "text": "a",
+      "start": 1.1,
+      "end": 1.139458
+    },
+    {
+      "text": "hot",
+      "start": 1.152625,
+      "end": 1.45525
+    },
+    {
+      "text": "engine",
+      "start": 1.468416,
+      "end": 1.797374
+    },
+    {
+      "text": "and",
+      "start": 2.113166,
+      "end": 2.178957
+    },
+    {
+      "text": "boiling",
+      "start": 2.192125,
+      "end": 2.626333
+    },
+    {
+      "text": "coolant",
+      "start": 2.639458,
+      "end": 2.981583
+    },
+    {
+      "text": "shoots",
+      "start": 2.99475,
+      "end": 3.310541
+    },
+    {
+      "text": "out",
+      "start": 3.323666,
+      "end": 3.481541
+    },
+    {
+      "text": "like",
+      "start": 3.49475,
+      "end": 3.6395
+    },
+    {
+      "text": "a",
+      "start": 3.652625,
+      "end": 3.70525
+    },
+    {
+      "text": "geyser",
+      "start": 3.718416,
+      "end": 4.218416
+    },
+    {
+      "text": "Weird",
+      "start": 4.602625,
+      "end": 4.971041
+    },
+    {
+      "text": "part",
+      "start": 4.984208,
+      "end": 5.365791
+    },
+    {
+      "text": "A",
+      "start": 5.747375,
+      "end": 5.918416
+    },
+    {
+      "text": "second",
+      "start": 5.931583,
+      "end": 6.326333
+    },
+    {
+      "text": "ago",
+      "start": 6.339458,
+      "end": 6.694708
+    },
+    {
+      "text": "it",
+      "start": 6.94475,
+      "end": 7.05
+    },
+    {
+      "text": "wasn't",
+      "start": 7.063166,
+      "end": 7.326332
+    },
+    {
+      "text": "even",
+      "start": 7.339458,
+      "end": 7.549999
+    },
+    {
+      "text": "boiling",
+      "start": 7.563166,
+      "end": 8.023707
+    }
+  ],
+  "duration": 8.424,
+  "audio_sha256": "425cfbaff21909c02ce7d274240277f836a0dfb084e1642b1a69ddb7cb008007",
+  "available_seconds": 7.8,
+  "fits": false
+}

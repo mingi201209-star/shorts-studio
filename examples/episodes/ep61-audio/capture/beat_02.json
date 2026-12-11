@@ -1,0 +1,126 @@
+{
+  "text": "Engines make huge heat, so they're cooled with water: it flows through the engine, then the radiator, where air carries the heat away.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Engines",
+      "start": 0.1,
+      "end": 0.534208
+    },
+    {
+      "text": "make",
+      "start": 0.547375,
+      "end": 0.74475
+    },
+    {
+      "text": "huge",
+      "start": 0.757875,
+      "end": 1.086833
+    },
+    {
+      "text": "heat",
+      "start": 1.1,
+      "end": 1.376333
+    },
+    {
+      "text": "so",
+      "start": 1.797375,
+      "end": 1.8895
+    },
+    {
+      "text": "they're",
+      "start": 1.902625,
+      "end": 2.0605
+    },
+    {
+      "text": "cooled",
+      "start": 2.073666,
+      "end": 2.415791
+    },
+    {
+      "text": "with",
+      "start": 2.428958,
+      "end": 2.534208
+    },
+    {
+      "text": "water",
+      "start": 2.547375,
+      "end": 3.007916
+    },
+    {
+      "text": "it",
+      "start": 3.297375,
+      "end": 3.363166
+    },
+    {
+      "text": "flows",
+      "start": 3.376333,
+      "end": 3.810541
+    },
+    {
+      "text": "through",
+      "start": 3.823666,
+      "end": 3.915791
+    },
+    {
+      "text": "the",
+      "start": 3.928958,
+      "end": 4.021083
+    },
+    {
+      "text": "engine",
+      "start": 4.034208,
+      "end": 4.428958
+    },
+    {
+      "text": "then",
+      "start": 4.757875,
+      "end": 4.863125
+    },
+    {
+      "text": "the",
+      "start": 4.876333,
+      "end": 4.955291
+    },
+    {
+      "text": "radiator",
+      "start": 4.968416,
+      "end": 5.573666
+    },
+    {
+      "text": "where",
+      "start": 5.863166,
+      "end": 5.994749
+    },
+    {
+      "text": "air",
+      "start": 6.007875,
+      "end": 6.16575
+    },
+    {
+      "text": "carries",
+      "start": 6.178958,
+      "end": 6.534208
+    },
+    {
+      "text": "the",
+      "start": 6.547375,
+      "end": 6.626333
+    },
+    {
+      "text": "heat",
+      "start": 6.639458,
+      "end": 6.810499
+    },
+    {
+      "text": "away",
+      "start": 6.823666,
+      "end": 7.152624
+    }
+  ],
+  "duration": 7.536,
+  "audio_sha256": "eed8ae3fd49b39f7f496ea8cf08679ea370a93715dd061f365b5dde986ef122b",
+  "available_seconds": 7.500000000000001,
+  "fits": false
+}

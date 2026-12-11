@@ -1,0 +1,131 @@
+{
+  "text": "That's the trick: it gets hotter than boiling water, yet stays liquid. Pop the cap, the pressure's gone, and it boils all at once.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.376333
+    },
+    {
+      "text": "the",
+      "start": 0.389458,
+      "end": 0.481583
+    },
+    {
+      "text": "trick",
+      "start": 0.49475,
+      "end": 0.876333
+    },
+    {
+      "text": "it",
+      "start": 1.218416,
+      "end": 1.310541
+    },
+    {
+      "text": "gets",
+      "start": 1.323666,
+      "end": 1.521041
+    },
+    {
+      "text": "hotter",
+      "start": 1.534208,
+      "end": 1.863166
+    },
+    {
+      "text": "than",
+      "start": 1.876333,
+      "end": 2.021083
+    },
+    {
+      "text": "boiling",
+      "start": 2.034208,
+      "end": 2.428958
+    },
+    {
+      "text": "water",
+      "start": 2.442125,
+      "end": 2.74475
+    },
+    {
+      "text": "yet",
+      "start": 3.113166,
+      "end": 3.231582
+    },
+    {
+      "text": "stays",
+      "start": 3.24475,
+      "end": 3.586875
+    },
+    {
+      "text": "liquid",
+      "start": 3.6,
+      "end": 3.942125
+    },
+    {
+      "text": "Pop",
+      "start": 4.326333,
+      "end": 4.615791
+    },
+    {
+      "text": "the",
+      "start": 4.628958,
+      "end": 4.707916
+    },
+    {
+      "text": "cap",
+      "start": 4.721041,
+      "end": 5.102624
+    },
+    {
+      "text": "the",
+      "start": 5.378958,
+      "end": 5.471083
+    },
+    {
+      "text": "pressure's",
+      "start": 5.484208,
+      "end": 5.944749
+    },
+    {
+      "text": "gone",
+      "start": 5.957875,
+      "end": 6.378916
+    },
+    {
+      "text": "and",
+      "start": 6.747375,
+      "end": 6.826333
+    },
+    {
+      "text": "it",
+      "start": 6.839458,
+      "end": 6.944708
+    },
+    {
+      "text": "boils",
+      "start": 6.957875,
+      "end": 7.392083
+    },
+    {
+      "text": "all",
+      "start": 7.40525,
+      "end": 7.536833
+    },
+    {
+      "text": "at",
+      "start": 7.55,
+      "end": 7.642125
+    },
+    {
+      "text": "once",
+      "start": 7.65525,
+      "end": 8.063125
+    }
+  ],
+  "duration": 8.448,
+  "audio_sha256": "4caf12cfda83debc54d99eaf9a0c430accf1c76fa3b23559f9e7b01f36317d93",
+  "available_seconds": 7.799999999999997,
+  "fits": false
+}

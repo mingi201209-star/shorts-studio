@@ -1,0 +1,86 @@
+{
+  "text": "Then winter brings the opposite problem: water freezes, expands, and can crack the engine itself.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Then",
+      "start": 0.1,
+      "end": 0.363166
+    },
+    {
+      "text": "winter",
+      "start": 0.376333,
+      "end": 0.665791
+    },
+    {
+      "text": "brings",
+      "start": 0.692125,
+      "end": 1.021083
+    },
+    {
+      "text": "the",
+      "start": 1.034208,
+      "end": 1.165791
+    },
+    {
+      "text": "opposite",
+      "start": 1.192125,
+      "end": 1.652666
+    },
+    {
+      "text": "problem",
+      "start": 1.665791,
+      "end": 2.126332
+    },
+    {
+      "text": "water",
+      "start": 2.507875,
+      "end": 2.771041
+    },
+    {
+      "text": "freezes",
+      "start": 2.784208,
+      "end": 3.363166
+    },
+    {
+      "text": "expands",
+      "start": 3.6,
+      "end": 4.24475
+    },
+    {
+      "text": "and",
+      "start": 4.442125,
+      "end": 4.547375
+    },
+    {
+      "text": "can",
+      "start": 4.560541,
+      "end": 4.718416
+    },
+    {
+      "text": "crack",
+      "start": 4.731583,
+      "end": 5.060541
+    },
+    {
+      "text": "the",
+      "start": 5.073666,
+      "end": 5.152624
+    },
+    {
+      "text": "engine",
+      "start": 5.165791,
+      "end": 5.468416
+    },
+    {
+      "text": "itself",
+      "start": 5.481583,
+      "end": 5.981583
+    }
+  ],
+  "duration": 6.384,
+  "audio_sha256": "5abab2e0a7c37509f257f19402c83455669dc98a80125499205511418a0559bd",
+  "available_seconds": 5.0,
+  "fits": false
+}

@@ -1,0 +1,91 @@
+{
+  "text": "But water boils at 212 degrees, and a hot engine pushes its coolant right up against that.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.284208
+    },
+    {
+      "text": "water",
+      "start": 0.297375,
+      "end": 0.573708
+    },
+    {
+      "text": "boils",
+      "start": 0.586833,
+      "end": 0.942083
+    },
+    {
+      "text": "at",
+      "start": 0.95525,
+      "end": 1.047375
+    },
+    {
+      "text": "212 degrees",
+      "start": 1.060541,
+      "end": 2.665791
+    },
+    {
+      "text": "and",
+      "start": 2.889458,
+      "end": 3.021041
+    },
+    {
+      "text": "a",
+      "start": 3.034208,
+      "end": 3.073666
+    },
+    {
+      "text": "hot",
+      "start": 3.086833,
+      "end": 3.415791
+    },
+    {
+      "text": "engine",
+      "start": 3.442125,
+      "end": 3.757916
+    },
+    {
+      "text": "pushes",
+      "start": 3.823666,
+      "end": 4.218416
+    },
+    {
+      "text": "its",
+      "start": 4.231583,
+      "end": 4.363166
+    },
+    {
+      "text": "coolant",
+      "start": 4.376333,
+      "end": 4.771083
+    },
+    {
+      "text": "right",
+      "start": 4.784208,
+      "end": 5.007874
+    },
+    {
+      "text": "up",
+      "start": 5.021041,
+      "end": 5.139457
+    },
+    {
+      "text": "against",
+      "start": 5.152625,
+      "end": 5.49475
+    },
+    {
+      "text": "that",
+      "start": 5.507875,
+      "end": 5.797333
+    }
+  ],
+  "duration": 6.192,
+  "audio_sha256": "5935b53579543b4df9ee9187cc8cd710d851ffff0a5c570fb506a23b9fe69f7e",
+  "available_seconds": 5.599999999999998,
+  "fits": false
+}

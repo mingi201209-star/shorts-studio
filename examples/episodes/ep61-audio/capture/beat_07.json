@@ -1,0 +1,111 @@
+{
+  "text": "So the coolant is half antifreeze: it stays liquid far below freezing, and it raises the boiling point even more.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.336833
+    },
+    {
+      "text": "the",
+      "start": 0.35,
+      "end": 0.45525
+    },
+    {
+      "text": "coolant",
+      "start": 0.468416,
+      "end": 0.849999
+    },
+    {
+      "text": "is",
+      "start": 0.863166,
+      "end": 0.968416
+    },
+    {
+      "text": "half",
+      "start": 0.981583,
+      "end": 1.257916
+    },
+    {
+      "text": "antifreeze",
+      "start": 1.271041,
+      "end": 1.928916
+    },
+    {
+      "text": "it",
+      "start": 2.218416,
+      "end": 2.297374
+    },
+    {
+      "text": "stays",
+      "start": 2.310541,
+      "end": 2.692124
+    },
+    {
+      "text": "liquid",
+      "start": 2.70525,
+      "end": 2.994708
+    },
+    {
+      "text": "far",
+      "start": 3.007875,
+      "end": 3.35
+    },
+    {
+      "text": "below",
+      "start": 3.363166,
+      "end": 3.665791
+    },
+    {
+      "text": "freezing",
+      "start": 3.678958,
+      "end": 4.231583
+    },
+    {
+      "text": "and",
+      "start": 4.547375,
+      "end": 4.613166
+    },
+    {
+      "text": "it",
+      "start": 4.626333,
+      "end": 4.757916
+    },
+    {
+      "text": "raises",
+      "start": 4.771041,
+      "end": 5.178916
+    },
+    {
+      "text": "the",
+      "start": 5.192125,
+      "end": 5.297375
+    },
+    {
+      "text": "boiling",
+      "start": 5.310541,
+      "end": 5.757916
+    },
+    {
+      "text": "point",
+      "start": 5.771041,
+      "end": 6.034207
+    },
+    {
+      "text": "even",
+      "start": 6.047375,
+      "end": 6.271041
+    },
+    {
+      "text": "more",
+      "start": 6.284208,
+      "end": 6.613166
+    }
+  ],
+  "duration": 7.008,
+  "audio_sha256": "1c2415fb0a33fdb67809480c3a46f6446adf40bfae81734274dfeeee0a1cb3c1",
+  "available_seconds": 6.600000000000001,
+  "fits": false
+}

@@ -1,0 +1,380 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-5%",
+ "seconds": 54.995,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.941583,
+   "text": "Open this cap"
+  },
+  {
+   "start": 0.95475,
+   "end": 1.41525,
+   "text": "on a hot"
+  },
+  {
+   "start": 1.428416,
+   "end": 2.430541,
+   "text": "engine, and boiling"
+  },
+  {
+   "start": 2.443666,
+   "end": 3.285749,
+   "text": "coolant shoots out"
+  },
+  {
+   "start": 3.298958,
+   "end": 4.0226239999999995,
+   "text": "like a geyser."
+  },
+  {
+   "start": 4.182624,
+   "end": 4.94579,
+   "text": "Weird part?"
+  },
+  {
+   "start": 5.22579,
+   "end": 6.173123,
+   "text": "A second ago,"
+  },
+  {
+   "start": 6.333123,
+   "end": 6.714705,
+   "text": "it wasn't"
+  },
+  {
+   "start": 6.727831,
+   "end": 7.41208,
+   "text": "even boiling."
+  },
+  {
+   "start": 7.732055624999999,
+   "end": 8.718888625,
+   "text": "Engines make huge"
+  },
+  {
+   "start": 8.732055625000001,
+   "end": 9.431513625000001,
+   "text": "heat, so they're"
+  },
+  {
+   "start": 9.444679625000001,
+   "end": 10.378929625000001,
+   "text": "cooled with water:"
+  },
+  {
+   "start": 10.538929625000002,
+   "end": 11.157345625000001,
+   "text": "it flows through"
+  },
+  {
+   "start": 11.170512625,
+   "end": 11.935762625,
+   "text": "the engine, then"
+  },
+  {
+   "start": 11.948970625000001,
+   "end": 12.937886625,
+   "text": "the radiator, where"
+  },
+  {
+   "start": 12.951012625,
+   "end": 13.569470625000001,
+   "text": "air carries the"
+  },
+  {
+   "start": 13.582595625,
+   "end": 14.095761625000002,
+   "text": "heat away."
+  },
+  {
+   "start": 14.415737250000001,
+   "end": 15.257820250000002,
+   "text": "But water boils"
+  },
+  {
+   "start": 15.270987250000001,
+   "end": 17.273111250000003,
+   "text": "at 212 degrees, and"
+  },
+  {
+   "start": 17.286278250000002,
+   "end": 18.00998625,
+   "text": "a hot engine"
+  },
+  {
+   "start": 18.075736250000002,
+   "end": 19.02315325,
+   "text": "pushes its coolant"
+  },
+  {
+   "start": 19.036278250000002,
+   "end": 19.391527250000003,
+   "text": "right up"
+  },
+  {
+   "start": 19.404695250000003,
+   "end": 20.04940325,
+   "text": "against that."
+  },
+  {
+   "start": 20.369378875000002,
+   "end": 21.014128875,
+   "text": "So the cap"
+  },
+  {
+   "start": 21.027253875,
+   "end": 21.803586875,
+   "text": "seals it shut."
+  },
+  {
+   "start": 21.963586875,
+   "end": 22.647836875000003,
+   "text": "As it heats"
+  },
+  {
+   "start": 22.660961875,
+   "end": 23.886753875,
+   "text": "up, pressure builds,"
+  },
+  {
+   "start": 24.046753875,
+   "end": 24.836210875,
+   "text": "and under pressure,"
+  },
+  {
+   "start": 24.996210875000003,
+   "end": 25.864668875,
+   "text": "water won't boil"
+  },
+  {
+   "start": 25.877793875000002,
+   "end": 28.009376875,
+   "text": "until about 250 degrees."
+  },
+  {
+   "start": 28.329352500000002,
+   "end": 29.1056855,
+   "text": "That's the trick:"
+  },
+  {
+   "start": 29.2656855,
+   "end": 29.910435500000002,
+   "text": "it gets hotter"
+  },
+  {
+   "start": 29.9236025,
+   "end": 30.792019500000002,
+   "text": "than boiling water,"
+  },
+  {
+   "start": 30.952019500000002,
+   "end": 31.7809785,
+   "text": "yet stays liquid."
+  },
+  {
+   "start": 31.9409785,
+   "end": 32.7172695,
+   "text": "Pop the cap,"
+  },
+  {
+   "start": 32.877269500000004,
+   "end": 33.877227500000004,
+   "text": "the pressure's gone,"
+  },
+  {
+   "start": 34.0972275,
+   "end": 34.741935500000004,
+   "text": "and it boils"
+  },
+  {
+   "start": 34.7551025,
+   "end": 35.412977500000004,
+   "text": "all at once."
+  },
+  {
+   "start": 35.732953125,
+   "end": 36.654036125,
+   "text": "Then winter brings"
+  },
+  {
+   "start": 36.667161125,
+   "end": 37.759285125,
+   "text": "the opposite problem:"
+  },
+  {
+   "start": 37.919285125,
+   "end": 39.579326125,
+   "text": "water freezes, expands,"
+  },
+  {
+   "start": 39.739326125,
+   "end": 40.357742125,
+   "text": "and can crack"
+  },
+  {
+   "start": 40.370867125,
+   "end": 41.278784125,
+   "text": "the engine itself."
+  },
+  {
+   "start": 41.59875975,
+   "end": 42.348758749999995,
+   "text": "So the coolant"
+  },
+  {
+   "start": 42.36192575,
+   "end": 43.42767575,
+   "text": "is half antifreeze:"
+  },
+  {
+   "start": 43.587675749999995,
+   "end": 44.36396775,
+   "text": "it stays liquid"
+  },
+  {
+   "start": 44.377134749999996,
+   "end": 45.60084275,
+   "text": "far below freezing,"
+  },
+  {
+   "start": 45.760842749999995,
+   "end": 46.39238375,
+   "text": "and it raises"
+  },
+  {
+   "start": 46.40559275,
+   "end": 47.247674749999995,
+   "text": "the boiling point"
+  },
+  {
+   "start": 47.260842749999995,
+   "end": 47.82663375,
+   "text": "even more."
+  },
+  {
+   "start": 48.146609375,
+   "end": 48.65973437499999,
+   "text": "Which is why"
+  },
+  {
+   "start": 48.672942375,
+   "end": 49.39660837499999,
+   "text": "you never open"
+  },
+  {
+   "start": 49.409775374999995,
+   "end": 49.857150374999996,
+   "text": "it hot."
+  },
+  {
+   "start": 50.117150374999994,
+   "end": 50.80135837499999,
+   "text": "Wait until it"
+  },
+  {
+   "start": 50.814525374999995,
+   "end": 51.948190374999996,
+   "text": "cools, because this"
+  },
+  {
+   "start": 51.961358374999996,
+   "end": 52.711358374999996,
+   "text": "little cap is"
+  },
+  {
+   "start": 52.724524374999994,
+   "end": 53.356066375,
+   "text": "holding back"
+  },
+  {
+   "start": 53.36923337499999,
+   "end": 53.935024375,
+   "text": "a geyser."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 7.672055625,
+   "narration_en": "Open this cap on a hot engine, and boiling coolant shoots out like a geyser. Weird part? A second ago, it wasn't even boiling.",
+   "source_audio_sha256": "ef82bc41c46518e164c0efb5a76f48cf9bdfea004d0c81f5d836daffa6f209de"
+  },
+  {
+   "start": 7.672055625,
+   "end": 14.35573725,
+   "narration_en": "Engines make huge heat, so they're cooled with water: it flows through the engine, then the radiator, where air carries the heat away.",
+   "source_audio_sha256": "f11127ece1991b3ef6492dfa6b1b471c8e1ef0db3e01ec1bd71c60d567ff20db"
+  },
+  {
+   "start": 14.35573725,
+   "end": 20.309378875,
+   "narration_en": "But water boils at 212 degrees, and a hot engine pushes its coolant right up against that.",
+   "source_audio_sha256": "f7c03e288210ea56465c0b0760a48b2c94f5f62c7c38b4f742df68ef5a76908e"
+  },
+  {
+   "start": 20.309378875,
+   "end": 28.2693525,
+   "narration_en": "So the cap seals it shut. As it heats up, pressure builds, and under pressure, water won't boil until about 250 degrees.",
+   "source_audio_sha256": "622d7af2748dc08662916b4c8f5815406a7879019296aa945fa233ab8e910c5e"
+  },
+  {
+   "start": 28.2693525,
+   "end": 35.672953125,
+   "narration_en": "That's the trick: it gets hotter than boiling water, yet stays liquid. Pop the cap, the pressure's gone, and it boils all at once.",
+   "source_audio_sha256": "1dc6d94db84685395c42019bcdddbbf98ccd0ce0fad3cd74e1d17eb0f5784c3a"
+  },
+  {
+   "start": 35.672953125,
+   "end": 41.53875975,
+   "narration_en": "Then winter brings the opposite problem: water freezes, expands, and can crack the engine itself.",
+   "source_audio_sha256": "75c5672b916945ea18369d97f842017c7ce8ed1056e565bed0533bc924a914d4"
+  },
+  {
+   "start": 41.53875975,
+   "end": 48.086609374999995,
+   "narration_en": "So the coolant is half antifreeze: it stays liquid far below freezing, and it raises the boiling point even more.",
+   "source_audio_sha256": "90a4ab2cbc25a215ef8ca04e64a4e3beb014ca17383f927f0013eaf39fdfaf51"
+  },
+  {
+   "start": 48.086609374999995,
+   "end": 54.195,
+   "narration_en": "Which is why you never open it hot. Wait until it cools, because this little cap is holding back a geyser.",
+   "source_audio_sha256": "e11ab62f0cd6a420a12cd1b24883110a9067c2af9ecd6f2600edb6a82d0975a2"
+  }
+ ],
+ "silence_gaps": [
+  0.301833,
+  0.427354,
+  0.396667,
+  0.393958,
+  0.471875,
+  0.442771,
+  0.459312,
+  0.450292,
+  0.476896,
+  0.365729
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.3,
+   -15.4,
+   -16.7,
+   -17.1,
+   -16.5,
+   -17.2,
+   -16.8,
+   -16.4,
+   -16.1,
+   -16.3
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "c746261504108f4420ca0b7d5768108c67b7b8e213519d8e230132e81f45f609",
+ "tail_hold_s": 0.8
+}

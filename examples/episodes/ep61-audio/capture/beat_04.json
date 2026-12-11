@@ -1,0 +1,116 @@
+{
+  "text": "So the cap seals it shut. As it heats up, pressure builds, and under pressure, water won't boil until about 250 degrees.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.336833
+    },
+    {
+      "text": "the",
+      "start": 0.35,
+      "end": 0.428958
+    },
+    {
+      "text": "cap",
+      "start": 0.442125,
+      "end": 0.74475
+    },
+    {
+      "text": "seals",
+      "start": 0.757875,
+      "end": 1.034208
+    },
+    {
+      "text": "it",
+      "start": 1.047375,
+      "end": 1.113166
+    },
+    {
+      "text": "shut",
+      "start": 1.126333,
+      "end": 1.534208
+    },
+    {
+      "text": "As",
+      "start": 1.918416,
+      "end": 2.155249
+    },
+    {
+      "text": "it",
+      "start": 2.168416,
+      "end": 2.247374
+    },
+    {
+      "text": "heats",
+      "start": 2.260541,
+      "end": 2.602666
+    },
+    {
+      "text": "up",
+      "start": 2.615791,
+      "end": 2.813166
+    },
+    {
+      "text": "pressure",
+      "start": 3.076333,
+      "end": 3.484208
+    },
+    {
+      "text": "builds",
+      "start": 3.497375,
+      "end": 3.94475
+    },
+    {
+      "text": "and",
+      "start": 4.142125,
+      "end": 4.260541
+    },
+    {
+      "text": "under",
+      "start": 4.273666,
+      "end": 4.497332
+    },
+    {
+      "text": "pressure",
+      "start": 4.510541,
+      "end": 4.931582
+    },
+    {
+      "text": "water",
+      "start": 5.286833,
+      "end": 5.576291
+    },
+    {
+      "text": "won't",
+      "start": 5.589458,
+      "end": 5.799999
+    },
+    {
+      "text": "boil",
+      "start": 5.813166,
+      "end": 6.155291
+    },
+    {
+      "text": "until",
+      "start": 6.168416,
+      "end": 6.431582
+    },
+    {
+      "text": "about",
+      "start": 6.44475,
+      "end": 6.721083
+    },
+    {
+      "text": "250 degrees",
+      "start": 6.734208,
+      "end": 8.299999
+    }
+  ],
+  "duration": 8.688,
+  "audio_sha256": "0cd2039a7bdfd884be4736112879501e628366e6ef8dfdfa2f3bc6f5fd11bf51",
+  "available_seconds": 7.200000000000003,
+  "fits": false
+}

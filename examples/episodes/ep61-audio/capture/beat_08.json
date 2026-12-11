@@ -1,0 +1,116 @@
+{
+  "text": "Which is why you never open it hot. Wait until it cools, because this little cap is holding back a geyser.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Which",
+      "start": 0.1,
+      "end": 0.336833
+    },
+    {
+      "text": "is",
+      "start": 0.35,
+      "end": 0.442125
+    },
+    {
+      "text": "why",
+      "start": 0.45525,
+      "end": 0.613125
+    },
+    {
+      "text": "you",
+      "start": 0.626333,
+      "end": 0.784208
+    },
+    {
+      "text": "never",
+      "start": 0.797375,
+      "end": 1.073708
+    },
+    {
+      "text": "open",
+      "start": 1.086833,
+      "end": 1.349999
+    },
+    {
+      "text": "it",
+      "start": 1.363166,
+      "end": 1.428957
+    },
+    {
+      "text": "hot",
+      "start": 1.442125,
+      "end": 1.810541
+    },
+    {
+      "text": "Wait",
+      "start": 2.19475,
+      "end": 2.484208
+    },
+    {
+      "text": "until",
+      "start": 2.497375,
+      "end": 2.786833
+    },
+    {
+      "text": "it",
+      "start": 2.8,
+      "end": 2.878958
+    },
+    {
+      "text": "cools",
+      "start": 2.892125,
+      "end": 3.365791
+    },
+    {
+      "text": "because",
+      "start": 3.536833,
+      "end": 3.852624
+    },
+    {
+      "text": "this",
+      "start": 3.865791,
+      "end": 4.036832
+    },
+    {
+      "text": "little",
+      "start": 4.05,
+      "end": 4.326333
+    },
+    {
+      "text": "cap",
+      "start": 4.339458,
+      "end": 4.694708
+    },
+    {
+      "text": "is",
+      "start": 4.707875,
+      "end": 4.8
+    },
+    {
+      "text": "holding",
+      "start": 4.813166,
+      "end": 5.194749
+    },
+    {
+      "text": "back",
+      "start": 5.207875,
+      "end": 5.444708
+    },
+    {
+      "text": "a",
+      "start": 5.457875,
+      "end": 5.5105
+    },
+    {
+      "text": "geyser",
+      "start": 5.523666,
+      "end": 6.023666
+    }
+  ],
+  "duration": 6.408,
+  "audio_sha256": "70a056b51ce632989f730ebe7e418966f369db42cba7e8938582f023d7f1aeae",
+  "available_seconds": 6.899999999999999,
+  "fits": true
+}
