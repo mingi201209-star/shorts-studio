@@ -215,7 +215,8 @@ SHOTS = [
          cam=[("start", CC_VALVE), ("end", push(CC_VALVE, 0.06, 4.0))], fx=[], out="whip", part=VALVE),
     dict(label="D3-noboil", cue=(4, "and"), lines=(4,), set="eng", engine=(0.30, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER), ("end", (0.40, 0.40, 0.70))],
-               "glow": [("start", 1.25), ("end", 1.4)], "boil": [("start", 1.0), (W(4, "boil"), 0.55), ("end", 0.0)]},
+               "glow": [("start", 1.25), ("end", 1.4)],
+               "boil": [("start", 1.0), (W(4, "won't"), 0.55), (W(4, "boil", 1, 0.05), 0.0), ("end", 0.0)]},   # (gone on "boil", still to the cut)
          cam=[("start", ED3), ("end", push(ED3, 0.06, 2.0))], fx=[], part=JKT_R),
     dict(label="D4-250", cue=(4, "until"), lines=(4,), set="eng", engine=(0.85, 1.6),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", (0.40, 0.40, 0.70)), (W(4, "250"), HOT), ("end", HOT)],

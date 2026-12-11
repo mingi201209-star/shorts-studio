@@ -192,7 +192,7 @@ jobs:
         run: |
           set -euo pipefail
           f="$RUNNER_TEMP/final/cap-film-1080x1920.mp4"
-          ffmpeg -v error -i "$f" -vf "fps=1.5,scale=144:256,tile=10x5" -frames:v 1 -q:v 5 "$RUNNER_TEMP/sheet.jpg"
+          ffmpeg -v error -i "$f" -vf "fps=1,scale=144:256,tile=11x5" -frames:v 1 -q:v 5 "$RUNNER_TEMP/sheet.jpg"   # 55 s: one tile a second
           echo "SHEET_B64_START"; base64 -w0 "$RUNNER_TEMP/sheet.jpg"; echo ""; echo "SHEET_B64_END"
           sha256sum "$RUNNER_TEMP"/final/*.mp4
           ls -l "$RUNNER_TEMP"/final/*.mp4
