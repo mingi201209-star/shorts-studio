@@ -81,3 +81,10 @@ least 12.7 dB over the effects), loop.
 The low-res preview (run 48805850361) failed two gates, both fixed before this render: opening_hook measured the eruption by its
 meshes' boxes (now `eruption_box`), and D3 kept one bubble on its last frame (now gone on "boil").
 
+
+## After the upload
+
+- First hour (owner's Studio screenshot, 2026-12-12 06:16 KST, the 60-minute chart): average view duration 0:32 of 55.0 s (about
+  58 %), 0:03 above the channel's usual; viewed vs swiped away 34.8 % / 65.2 % (the labels were cut off in the screenshot; read with
+  Studio's layout, viewed on the left); hype 0. A first-hour sample: judge at 48 h and 7 days (playbook section 8), against EP.59 v3
+  (68.6 % viewed at 24 h) and EP.60 (57.8 % at 2 h).
