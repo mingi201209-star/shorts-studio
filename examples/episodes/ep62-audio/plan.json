@@ -1,0 +1,49 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Almost four hundred pounds of wheels just flew off this truck at highway speed. All that held them on? Ten nuts.",
+     "start": 0.0,
+     "end": 7.0
+    },
+    {
+     "narration_en": "But the nuts don't just grip. Tighten one, and its bolt stretches like a spring, clamping the wheel with fifty thousand pounds.",
+     "start": 7.0,
+     "end": 14.3
+    },
+    {
+     "narration_en": "Here's the catch: that stretch is tiny, about two sheets of paper. Let some paint in the joint squash flat, and the clamp drains away.",
+     "start": 14.3,
+     "end": 22.6
+    },
+    {
+     "narration_en": "The nut never moved, but now the wheel shifts with every turn, working the nuts loose and snapping the bolts.",
+     "start": 22.6,
+     "end": 29.3
+    },
+    {
+     "narration_en": "That's why mechanics tighten wheel nuts again after the first fifty to a hundred miles.",
+     "start": 29.3,
+     "end": 34.4
+    },
+    {
+     "narration_en": "But a big rig has ten hubs and a hundred nuts. Nobody can put a wrench on every one, every morning.",
+     "start": 34.4,
+     "end": 41.4
+    },
+    {
+     "narration_en": "So the nuts wear little orange arrows, pointed at each other. If a nut turns, its arrow breaks the line.",
+     "start": 41.4,
+     "end": 48.1
+    },
+    {
+     "narration_en": "One crooked arrow is all the warning you get, before a wheel does this.",
+     "start": 48.1,
+     "end": 52.9
+    }
+   ]
+  }
+ ]
+}
