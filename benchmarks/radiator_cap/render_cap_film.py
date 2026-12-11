@@ -459,12 +459,9 @@ def place_eng(ctx, st) -> dict:
     # the bubbles on the cut plane, the crack across the block's wall
     bb = sim.bubbles(e.get("t", 0.0), e.get("boil", 0.0), e.get("flash", 0.0)) if ice < 0.01 else []
     if bb:
-        # each bubble at its own depth behind the cut (inside the liquid, so the deeper ones dim), kept inside the jacket's ring
-        cen = []
-        for k, (y, z, r) in enumerate(bb):
-            dx = r + 0.0004 + 0.012 * ((k * 0.6180339887) % 1.0)
-            dx = min(dx, math.sqrt(max(0.0, (g.JACKET_RO - r - 0.0003) ** 2 - y * y)))
-            cen.append(o + Vector((max(dx, 0.0), y, z)))
+        # each bubble on the cut face, bulging out of the liquid by a little under half to almost all of it (the way a cutaway
+        # drawing shows them: white pearls on the coloured water), so none hides behind the liquid's face
+        cen = [o + Vector((r * (0.05 + 0.5 * ((k * 0.6180339887) % 1.0)), y, z)) for k, (y, z, r) in enumerate(bb)]
         blobs(X["bubbles"], [tuple(v) for v in cen], [(1.0, 0.0, 0.0)] * len(bb), [r for _, _, r in bb], [r for _, _, r in bb])
     else:
         blobs(X["bubbles"], [], [], [], [])
@@ -575,12 +572,17 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in G[key]]
-        if st["part"].get("box"):
-            # a stretch of a part given as a box (one side of the cut jacket): its projection; its visibility from points on its front
-            lo, hi = (tuple(v) for v in st["part"]["box"])
-            out["part_box"] = [round(v, 4) for v in hook_gate.project_box(ctx["sc"], ctx["cam"], Matrix.Identity(4), lo, hi)]
-            pts = [Vector((lo[0], lo[1] + (hi[1] - lo[1]) * a, lo[2] + (hi[2] - lo[2]) * b)) for a in (0.1, 0.5, 0.9)
-                   for b in (0.1, 0.3, 0.5, 0.7, 0.9)]
+        boxes = st["part"].get("boxes") or ([st["part"]["box"]] if st["part"].get("box") else [])
+        if boxes:
+            # a part given as boxes (the cut jacket's two sides): their projections' union; its visibility from points on their fronts
+            pbs, pts = [], []
+            for bx in boxes:
+                lo, hi = (tuple(v) for v in bx)
+                pbs.append(hook_gate.project_box(ctx["sc"], ctx["cam"], Matrix.Identity(4), lo, hi))
+                pts += [Vector((lo[0], lo[1] + (hi[1] - lo[1]) * a, lo[2] + (hi[2] - lo[2]) * b)) for a in (0.1, 0.5, 0.9)
+                        for b in (0.1, 0.3, 0.5, 0.7, 0.9)]
+            ub = [min(b[0] for b in pbs), max(b[1] for b in pbs), min(b[2] for b in pbs), max(b[3] for b in pbs)]
+            out["part_box"] = [round(v, 4) for v in ub]
             out["part_visible"] = round(visible_share(ctx, [], points=pts), 3)
         else:
             out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]

@@ -96,10 +96,11 @@ def K(dx, dy, dz) -> tuple:
 
 CAP = {"name": "radiator cap", "groups": ["cap"]}
 CYL = {"name": "cylinder", "groups": ["piston", "liner"]}
-JKT = {"name": "water jacket", "groups": ["jacket"]}
+JKT = {"name": "water jacket", "groups": [], "boxes": [[E(0.0, 0.0535, 0.108), E(0.012, 0.0735, 0.2255)],
+                                                       [E(0.0, -0.0735, 0.108), E(0.012, -0.0535, 0.2255)]]}
 RAD = {"name": "radiator and hoses", "groups": ["radiator", "hose"]}
 RADIATOR = {"name": "radiator", "groups": ["radiator"]}
-NECKP = {"name": "filler neck", "groups": ["neck"]}
+POURP = {"name": "antifreeze jug and filler neck", "groups": ["jug", "neck"]}
 VALVE = {"name": "pressure valve", "groups": ["valve"]}
 CAPSEC = {"name": "radiator cap", "groups": ["capcut_cap"]}
 # one side of the jacket (a close-up's part: the passage in the cut) and the block's wall outside it, as boxes in the studio
@@ -117,7 +118,8 @@ CAP_CU = cam((0.52, 1.92, 1.02), (NECK[0], NECK[1], NECK[2] + 0.012), 100.0, fst
 CAP_CU2 = cam((0.515, 1.913, 1.012), (NECK[0], NECK[1], NECK[2] + 0.011), 106.0, fstop=8.0)   # (the bay behind it soft)
 TOP = cam((0.08, 2.52, 1.52), (0.0, 1.50, 0.50), 33.0)           # the bay from above the front
 AIR = cam((1.05, 2.75, 1.10), (0.0, 1.85, 0.62), 30.0)           # the nose 3/4: air in at the grille, warm air up out of the bay
-POUR = cam((0.20, 1.98, 0.98), (0.40, 1.66, 0.80), 45.0, fstop=5.6)   # the antifreeze into the neck, the bay soft behind
+POUR = cam((0.56, 1.95, 1.05), (0.42, 1.65, 0.78), 38.0, fstop=5.6)   # the antifreeze into the neck, from above the front right
+POUR_END = cam((0.55, 1.93, 1.03), (0.42, 1.65, 0.78), 41.0, fstop=5.6)
 SNOW = cam((2.2, 4.4, 1.15), (0.0, 0.4, 0.75), 30.0)             # the winter car
 # the engine section (the cut faces -x: the cameras stand at x < 30 looking +x)
 # each shot its own angle: the 3/4 views show the cut's depth, the close-ups the jacket's boiling; each pushes in a little
@@ -149,6 +151,9 @@ DRIFT = 0.22                            # degrees: the hand-held camera's slow w
 STUDIO_DRIFT = 0.07
 JACKET_OUTLINE = [[E(-0.001, s * JACKET[0], JACKET[2]), E(-0.001, s * JACKET[1], JACKET[2]), E(-0.001, s * JACKET[1], JACKET[3]),
                    E(-0.001, s * JACKET[0], JACKET[3]), E(-0.001, s * JACKET[0], JACKET[2])] for s in (-1, 1)]
+AIR_IN = [[(x, 2.75 - 0.67 * u, z + 0.03 * math.sin(math.pi * u)) for u in np.linspace(0.0, 1.0, 9)]
+          for x, z in ((-0.24, 0.40), (0.0, 0.50), (0.24, 0.42))]
+AIR_OUT = [[(x + 0.04 * u, 1.55 - 0.32 * u * u, 0.80 + 0.45 * u) for u in np.linspace(0.0, 1.0, 9)] for x in (-0.20, 0.05, 0.30)]
 CAP_LR = [(NECK[0] + 0.045, NECK[1] - 0.02, NECK[2] + 0.004), (NECK[0] - 0.045, NECK[1] + 0.02, NECK[2] + 0.004)]
 CRACK_LINE = [[E(-0.001, y, z) for y, z in ((0.104, 0.162), (0.0975, 0.17), (0.1, 0.18), (0.0915, 0.188), (0.095, 0.196),
                                               (0.0865, 0.203), (0.089, 0.211), (0.0805, 0.218), (0.0735, 0.221))]]
@@ -181,8 +186,9 @@ SHOTS = [
     dict(label="B3-flows", cue=(2, "it"), lines=(2,), set="bay", erupt=None,
          cam=[("start", TOP), ("end", cam((0.08, 2.47, 1.50), (0.0, 1.50, 0.50), 35.0))],
          fx=[("trace", W(2, "flows", 1, -0.05), "end", "flow")], part=RAD, subject=["radiator", "hose"]),
-    dict(label="B4-air", cue=(2, "where"), lines=(2,), set="bay", erupt=None, streaks=True,
-         cam=[("start", AIR), ("end", push(AIR, 0.06, 2.0))], fx=[], out="zoom", part=None, subject=["radiator"]),
+    dict(label="B4-air", cue=(2, "where"), lines=(2,), set="bay", erupt=None,
+         cam=[("start", AIR), ("end", push(AIR, 0.06, 2.0))], fx=[("airflow", "start", "end", "air")], out="zoom", part=None,
+         subject=["radiator"]),
     # 3
     dict(label="C1-212", cue=(3,), lines=(3,), set="eng", engine=(0.10, 1.25),
          vals={"flame": [("start", 1.0)], "hot": [("start", 1.0)], "tint": [("start", WATER)], "glow": [("start", 1.2)],
@@ -245,9 +251,9 @@ SHOTS = [
          cam=[("start", EF3), ("end", push(EF3, 0.06, 2.0))],
          fx=[("shake", W(6, "crack"), 0.8), ("trace", W(6, "crack", 1, 0.3), "end", "crack")], out="whip", part=WALL),
     # 7
-    dict(label="G1-pour", cue=(7,), lines=(7,), set="bay", erupt=None, cap="off", pour=[("start", 0.0), ("end", 1.0)],
-         cam=[("start", POUR), ("end", cam((0.79, 2.08, 1.07), (0.42, 1.66, 0.82), 42.0))], fx=[], out="zoom", part=NECKP,
-         subject=["neck", "jug"]),
+    dict(label="G1-pour", cue=(7,), lines=(7,), set="bay", erupt=None, cap="off",
+         pour=[("start", 0.55), (W(7, "so", 1, 0.30), 1.0), ("end", 1.0)],
+         cam=[("start", POUR), ("end", POUR_END)], fx=[], out="zoom", part=POURP, subject=["neck", "jug"]),
     dict(label="G2-cold", cue=(7, "it"), lines=(7,), set="eng", engine=None, piston=0.3,
          vals={"flame": [("start", 0.0)], "hot": [("start", 0.0)], "tint": [("start", GREEN)], "glow": [("start", 1.1)],
                "ice": [("start", 0.0)]},
@@ -534,6 +540,10 @@ def _fx(segs, i: int, f: int) -> dict:
             a, b = _t(e[1], seg["t0"], seg["t1"]), _t(e[2], seg["t0"], seg["t1"])
             if a <= t < b + 1e-9:
                 fx["draw"].append({"kind": k, "on": e[3], "progress": round(_ease((t - a) / (0.32 if k != "trace" else 0.6), "out"), 5)})
+        elif k == "airflow":
+            a, b = _t(e[1], seg["t0"], seg["t1"]), _t(e[2], seg["t0"], seg["t1"])
+            if a <= t < b + 1e-9:
+                fx["draw"].append({"kind": "airflow", "on": e[3], "progress": round((t - a) / (b - a), 5)})
         elif k == "ring":
             a = _t(e[1], seg["t0"], seg["t1"])
             if a <= t < a + 0.5:
@@ -558,7 +568,7 @@ def _fx(segs, i: int, f: int) -> dict:
 
 def _points3(seg) -> dict:
     """World points the drawn layer needs (the renderer adds its own: the neck, the cap, the flow's path, the seal's ends)."""
-    want = {d[3] if d[0] in ("arrow", "circle", "trace") else None for d in seg["shot"].get("fx", [])}
+    want = {d[3] if d[0] in ("arrow", "circle", "trace", "airflow") else None for d in seg["shot"].get("fx", [])}
     out = {}
     if "jacket" in want:
         out["jacket"] = JACKET_OUTLINE
@@ -566,6 +576,8 @@ def _points3(seg) -> dict:
         out["cap_lr"] = CAP_LR
     if "crack" in want:
         out["crack"] = CRACK_LINE
+    if "air" in want:
+        out["air_in"], out["air_out"] = AIR_IN, AIR_OUT
     return out
 
 
@@ -672,6 +684,8 @@ def visible_action(segs=None) -> dict:
         problems.append("the rewind does not run the geyser back to the capped neck")
     if not any(d["kind"] == "trace" and d["on"] == "flow" for x in sts("B3-flows") for d in x["fx"]["draw"]):
         problems.append("line 2's path through the engine and the radiator is not traced")
+    if not any(d["kind"] == "airflow" for x in sts("B4-air") for d in x["fx"]["draw"]):
+        problems.append("line 2's air through the radiator is not drawn")
     if max(x["eng"]["boil"] for x in sts("C3-seethe")) < 0.95:
         problems.append("line 3: the water is not seething")
     d3 = [x["eng"]["boil"] for x in sts("D3-noboil")]

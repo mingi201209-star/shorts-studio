@@ -9,8 +9,8 @@ import math
 from PIL import Image, ImageDraw
 
 from benchmarks.elk_test.elk_overlay import _glow
-from benchmarks.fuel_breakaway.fuel_overlay import (AMBER, WHITE, _trace, _xy, finish, flash, grade, hand_circle, rewind, rewind_icon,
-                                                    transition)
+from benchmarks.fuel_breakaway.fuel_overlay import (AMBER, ORANGE, WHITE, _trace, _xy, finish, flash, grade, hand_circle, rewind,
+                                                    rewind_icon, transition)
 from benchmarks.ignition.ignition_overlay import card
 
 
@@ -34,6 +34,43 @@ def _pair(pts: dict, on: str):
     return None, None
 
 
+COOL = (110, 190, 255)                     # the air into the grille
+AIR_DRAW = ((0.0, 0.42), (0.30, 0.78))     # (start, end) of the shot's progress over which the cool, then the warm arrows draw in
+
+
+def _partial(line: list, frac: float) -> list:
+    """The polyline's first `frac` of its length (points behind the camera dropped)."""
+    pts = [q for q in line if q is not None]
+    if len(pts) < 2 or frac <= 0.0:
+        return []
+    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]
+    left = sum(seg) * min(1.0, frac)
+    out = [pts[0]]
+    for (a, b), ln in zip(zip(pts, pts[1:]), seg):
+        if left <= 0:
+            break
+        k = min(1.0, left / ln) if ln > 0 else 1.0
+        out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+        left -= ln
+    return out
+
+
+def flow_arrow(d, line: list, frac: float, col: tuple, s: float) -> None:
+    """An arrow drawn along a path as the air moves: its shaft grows to `frac` of the path, its head rides on the tip."""
+    pts = _partial(line, frac)
+    if len(pts) < 2:
+        return
+    w = int(12 * s)
+    d.line([tuple(q) for q in pts], fill=col + (235,), width=w, joint="curve")
+    d.ellipse([pts[0][0] - w / 2, pts[0][1] - w / 2, pts[0][0] + w / 2, pts[0][1] + w / 2], fill=col + (235,))
+    (x0, y0), (x1, y1) = pts[-2], pts[-1]
+    ang = math.atan2(y1 - y0, x1 - x0)
+    ln = 46 * s * min(1.0, frac / 0.25)
+    for side in (-1, 1):
+        a = ang + math.pi + side * 0.5
+        d.line([(x1, y1), (x1 + ln * math.cos(a), y1 + ln * math.sin(a))], fill=col + (235,), width=w)
+
+
 def draw(im: Image.Image, fx: dict, pts: dict) -> Image.Image:
     """The drawn items of this frame over the picture (pts: the renderer's projected points, in this picture's pixels)."""
     items = fx.get("draw", [])
@@ -53,6 +90,12 @@ def draw(im: Image.Image, fx: dict, pts: dict) -> Image.Image:
         elif k == "trace":
             for line in _lines(pts.get(on)):
                 _trace(dg, [_xy(q) for q in line], p, AMBER, int(11 * s))
+        elif k == "airflow":
+            for key, col, (a, b) in (("air_in", COOL, AIR_DRAW[0]), ("air_out", ORANGE, AIR_DRAW[1])):
+                for j, line in enumerate(_lines(pts.get(key))):
+                    u = (p - a - 0.05 * j) / (b - a)
+                    if u > 0.0:
+                        flow_arrow(dg, [_xy(q) for q in line], 1.0 - (1.0 - min(1.0, u)) ** 2, col, s)
         elif k == "ring":
             c = _xy(pts.get(on))
             if c:
@@ -72,7 +115,9 @@ def frame(im: Image.Image, prev: list[Image.Image], st: dict, pts: dict) -> Imag
     im = draw(im, fx, pts)
     im = transition(im, fx)
     if st.get("card"):
-        im = card(im, st["card"], st["card_age"])
+        # the opening's card is already up on frame 0 (a title slammed on the first frame, not one popping in after it)
+        age = st["card_age"] if st["film_t"] - st["card_age"] > 1e-6 else max(st["card_age"], 0.18)
+        im = card(im, st["card"], age)
     im = rewind_icon(im, fx, st["film_t"])
     im = flash(im, fx)
     return finish(im, st["frame"])
