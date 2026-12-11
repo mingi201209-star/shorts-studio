@@ -92,3 +92,12 @@ Known weak spots: the CC0 car is a plain, boxy white sedan; in C3/C4 the "SNAP S
 upper half (the valve closing shows below the card); D3's two fuel-line stubs under the tipped cabinet read a little abstract (the
 "FUEL LINES" card and the glowing lines carry it); the film grain makes the file large (139 MB for 32 s at CRF 17, about four times
 EP.59's rate per second). Only still frames were checked: nobody has watched the film through or listened to the mix yet.
+
+## Audience data
+
+- Owner's Studio, 2026-12-11 16:27 KST (about 2 h after posting): 57.8 % viewed rather than swiped away (42.2 % swiped); average
+  view duration 0:19 of 32.0 s (59 %), about the channel's usual; no Hype.
+- Against EP.59 at 3 h (65.0 %, 61 % of its length): 7 points fewer stayed; the share of the film watched is about the same.
+  Frame 1 here is the set-up, not the peak: the car pulling away with the hose still whole (the snap comes at 2.3 s), which as a
+  still at phone size reads as a car parked at a pump (EP.15's lesson). EP.59's frame 1 was the problem at its peak (the disc
+  glowing). Better than EP.56 (48.2 %) and EP.57 (52.7 %), whose parts were at rest.
