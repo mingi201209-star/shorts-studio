@@ -148,14 +148,16 @@ def first_second(cards: list[dict], first_word_s: float) -> dict:
             "opening_card": None if c is None else c["text"], "first_word_s": round(first_word_s, 3)}
 
 
-SHORT_TARGET_S = (30.0, 36.0)  # owner, 2026-12-10 ("views are too low"): back to the length of the channel's best Shorts
-SHORT_MAX_S = 40.0
+SHORT_TARGET_S = (45.0, 55.0)  # owner, 2026-12-11 ("짧은 건 실패했으니 길게 가는거 어때?" -> 50 s chain Shorts, EP.59's format)
+SHORT_MAX_S = 60.0
 
 
 def length_rule(seconds: float) -> list[str]:
-    """Rule 5: a Short's narration lasts at most SHORT_MAX_S (target 30-36 s). EP.13, EP.21 and Road Signs (30-35 s) kept 69-73 %
-    of the feed watching and 81-93 % of the length; EP.56 and EP.57 (50-51 s, a part at rest in frame 1) kept 48-53 % and lost
-    viewers midway (EP.57: 62 % of the length). EP.59 v3's problem-fix chain ran 54 s: one idea and at most one twist."""
+    """Rule 5: a Short's narration lasts at most SHORT_MAX_S (target 45-55 s), told as one chain: problem -> fix -> new problem.
+    History: on 2026-12-10 the owner asked for 30-36 s Shorts (EP.13, EP.21 and Road Signs, 30-35 s, had kept 69-73 % of the feed).
+    Then EP.59 v3 (53.8 s, a problem-fix chain opened on the glowing disc) kept 68.6 % of the feed and 76 % of its length at 24 h, and
+    EP.60 (32 s, frame 1 before the event) kept 57.8 % at 2 h; on 2026-12-11 the owner chose ~50 s chains. The first frame, not the
+    length, decides the swipe: frame 1 is the event's peak (see opening_rule and the playbook)."""
     if seconds > SHORT_MAX_S + 1e-6:
         return [f"narration {seconds:.2f} s long (rule: at most {SHORT_MAX_S:.0f} s; target {SHORT_TARGET_S[0]:.0f}-"
                 f"{SHORT_TARGET_S[1]:.0f} s)"]

@@ -27,10 +27,12 @@ structure.
 ## 2. Script (one thread)
 - [ ] Line 1 is the question. Every next line is the next step of one cause-and-effect chain. End on the answer, with a "that's why"
       twist if there is one, and loop back to the first frame.
-- [ ] About 100 words, 8-9 lines; target 30-36 s at 160-200 words a minute (speaking rate +3 %). Never over 40 s: call
-      `hook_gate.length_rule(seconds)` in the episode's pace gate (owner, 2026-12-10, "views are too low": EP.56-EP.57 followed a ~60 s
-      reference format, ran 50-51 s from a part at rest and kept 48-53 % of the feed, against 69-73 % for the 30-35 s event openings
-      of EP.13, EP.21 and Road Signs). One idea and at most one twist; EP.59 v3's problem-fix chain ran 54 s.
+- [ ] About 150-170 words, 8 lines; target 45-55 s at 170-200 words a minute. Never over 60 s: call
+      `hook_gate.length_rule(seconds)` in the episode's pace gate. Tell it as one chain: the problem, the fix, the new problem the fix
+      brings, its fix (owner, 2026-12-11: "길게 가는거 어때?" -> 50 s Shorts in EP.59's format). History: 30-36 s on 2026-12-10 after
+      EP.56-EP.57 (50-51 s, a part at rest in frame 1, 48-53 % of the feed kept); then EP.59 v3 (53.8 s chain, frame 1 the glowing
+      disc) kept 68.6 % of the feed and 76 % of its length at 24 h, and EP.60 (32 s, frame 1 before the event) 57.8 % at 2 h. The
+      swipe is decided by frame 1, not by the length.
 - [ ] Every number comes from the model or from common reference values; write the claims check in the publish kit.
 - [ ] Avoid a comma right after a line's first word ("And close, a..." merged into one word and failed the timing check, EP.12).
 - [ ] Show exactly what each line says (owner rule 2026-11-25, after EP.29: "almost as long as a football field" was shown as the
@@ -56,7 +58,7 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
 - [ ] Timeline: one row per shot, start at the line's cue (or a word's cue for a mid-line cut), knots map film time to simulated time
       per shot (slow motion where the event is fast).
 - [ ] `pace()` gate passes: the opening shot is HELD through the first line (2-3.6 s; benchmarks/hook_gate.py), at least 18 cuts a
-      minute, 160-200 wpm, at most 40 s. (The old "first cut by 1.5 s" cut away from the money shot: EP.14-EP.19, 2026-11-22.)
+      minute, 160-200 wpm, at most 60 s. (The old "first cut by 1.5 s" cut away from the money shot: EP.14-EP.19, 2026-11-22.)
 - [ ] The first second (owner's Studio 2026-12-09, EP.56: 51.8 % swiped away though viewers who stayed watched 88 %): a keyword or
       question card on screen from frame 0 through 1.0 s; the narrator's first word by 0.15 s (no scene-sound lead-in; effects play
       under the voice); line 1 states the stakes or the surprise, not only a question. Gate: `hook_gate.first_second(cards,

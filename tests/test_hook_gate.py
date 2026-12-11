@@ -53,5 +53,6 @@ def test_first_second():
 
 def test_length_rule():
     assert hg.length_rule(34.0) == []
-    assert hg.length_rule(40.0) == []
-    assert "at most 40 s" in hg.length_rule(53.8)[0]
+    assert hg.length_rule(53.8) == []
+    assert hg.length_rule(60.0) == []
+    assert "at most 60 s" in hg.length_rule(61.0)[0]

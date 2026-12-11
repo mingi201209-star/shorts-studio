@@ -62,8 +62,18 @@ def fetch() -> None:
 tag, adopt, rb, cyl = FS.tag, FS.adopt, FS.rb, FS.cyl
 
 
+PROPS = ("operation", "data_type", "blend_type", "clamp_factor", "use_clamp", "noise_dimensions", "noise_type", "feature",
+         "distance", "voronoi_dimensions", "wave_type", "bands_direction", "interpolation_type", "falloff_type")
+
+
 def _n(mt, kind, **kw):
-    return R._new(mt, kind, **kw)
+    """A shader node: its properties (PROPS: operation, data_type...) set first, since they decide its sockets, then its inputs."""
+    n = mt.node_tree.nodes.new(kind)
+    for k in [k for k in kw if k in PROPS]:
+        setattr(n, k, kw.pop(k))
+    for k, v in kw.items():
+        n.inputs[k].default_value = v
+    return n
 
 
 def _l(mt, a, b):
@@ -520,7 +530,7 @@ def bay(M) -> dict:
     E, VC, EC = g.ENGINE, g.VALVE_COVER, g.ENGINE_COVER
     eng = [rb("Engine block", (E["x0"], E["y0"], E["z0"]), (E["x1"], E["y1"], E["z1"]), M["block"], "engine", r=0.012),
            rb("Valve cover", (VC["x0"], VC["y0"], VC["z0"]), (VC["x1"], VC["y1"], VC["z1"]), M["alu"], "engine", r=0.014),
-           rb("Engine cover", (EC["x0"], EC["y0"], EC["z0"]), (EC["x1"], EC["y1"], EC["z1"]), M["cover"], "engine", r=0.03, subsurf=0)]
+           rb("Engine cover", (EC["x0"], EC["y0"], EC["z0"]), (EC["x1"], EC["y1"], EC["z1"]), M["cover"], "engine", r=0.03)]
     for k in range(4):
         x = EC["x0"] + 0.07 + k * 0.1
         eng.append(rb(f"Engine cover rib {k}", (x, EC["y0"] + 0.05, EC["z1"] - 0.0005), (x + 0.045, EC["y1"] - 0.05, EC["z1"] + 0.007),
