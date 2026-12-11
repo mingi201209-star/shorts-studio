@@ -1,0 +1,67 @@
+# EP.61 publish kit: why you never open a hot radiator cap
+
+**Upload file: `ep05-review/EP61-radiator-cap.mp4`** (1080x1920, 55.0 s, 1320 frames). The render run, the gate table and the mp4's
+hash are filled in when the full CI render is done.
+
+Rules this episode follows (owner, 2026-12-11): a chain Short (problem → fix → new problem → its fix, like EP.59 v3), 45-55 s, never
+over 60 s; car topics only; frame 1 is the event's peak (the geyser out of the radiator neck); the last shot loops into frame 1;
+edited like a person would edit it (speed ramps, freeze frames, a rewind, hand-drawn circles, whip and zoom cuts); no parts passing
+through each other (a clip check on every frame).
+
+- 8 lines, 55.0 s, 181 wpm; 28 shots, 30.5 cuts/min.
+- The chain: the geyser (problem) → engines are cooled with water (fix) → water boils at 212 °F (new problem) → the sealed cap raises
+  it to about 250 °F (fix) → open it hot and it all boils at once (the trick, and the reveal) → winter freezes and cracks the block
+  (new problem) → half antifreeze (fix) → never open it hot, the cap holds back a geyser (loop into frame 1).
+- Sets: the summer driveway with the hood up on a CC0 car; the snowy field; the engine cut through one cylinder (the water jacket with
+  its coolant, bubbles, ice and crack); the radiator cap cut in half (its spring, seal and pressure valve).
+
+## Title
+
+**Never Open This Cap When It's Hot 🔥**
+
+Alternatives:
+- Why Radiator Caps Explode Like a Geyser 🌋
+- This Little Cap Is Holding Back a Geyser 😳
+
+## Description
+
+```
+Open the radiator cap on a hot engine, and boiling coolant shoots out like a geyser. A second earlier, it wasn't even boiling.
+
+The cap seals the cooling system, so pressure builds as it heats up. Under about 15 psi, water won't boil until roughly 250°F instead of 212°F. Pop the cap and the pressure is gone, so the overheated coolant boils all at once. Antifreeze (a 50/50 mix) pushes the boiling point higher still and keeps winter ice from cracking the engine.
+
+On many newer cars the pressure cap sits on the coolant reservoir instead of the radiator. Same rule: never open it hot. Wait until the engine has cooled.
+
+The 3D scenes come from a simple model of a cooling system and a radiator cap with a CC0 car (not any carmaker's parts).
+
+#shorts #cars #carfacts #engineering #howitworks #carmaintenance
+```
+
+## Pinned comment
+
+Ever seen steam pour out of a car on the side of the road? 👀 Which car part should we explain next? 👇
+Subscribe for a new everyday car secret every few days 🔔
+
+## Claims check
+
+See `examples/episodes/ep61-facts/README.md` (Caltech, USGS, ALLDATA, MOTOR, Engineering ToolBox, US Navy and US Army manuals,
+Ram, Kia and GM owner's manuals, the Prestone label, AAA): every number and claim, with its quote matched against the source.
+
+| Claim in the narration | Source (facts row) |
+|---|---|
+| engines are cooled with water that flows through the engine, then the radiator, where air carries the heat away | Caltech; US Navy (1) |
+| water boils at 212 degrees | USGS (2) |
+| a hot engine runs its coolant close to that | ALLDATA (3) |
+| the cap seals the system; pressure builds as it heats | US Navy; Ram (4) |
+| under pressure, about 250 degrees before it boils | MOTOR; steam table (5) |
+| pop the cap, the pressure's gone, and it boils all at once | ALLDATA; US Army (6) |
+| freezing water expands (9 %) and can crack the engine | US Army TM 750-254; GM (7) |
+| half antifreeze: liquid far below freezing (-34 °F), boils higher (265 °F) | GM; Prestone (8) |
+| never open it hot; wait until it cools | Ram; Kia; AAA (9) |
+
+Not claimed: an exact operating temperature (it varies by engine), a cap rating for every car, that every overheated engine erupts.
+Noted in the description: many newer cars put the pressure cap on the coolant reservoir.
+
+## Thumbnail
+
+To make from the CI render: the eruption at its peak (shot A1), with 2-4 words ("NEVER OPEN HOT?").
