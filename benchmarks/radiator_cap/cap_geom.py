@@ -65,7 +65,7 @@ STRUT = {"x": 0.555, "y": 1.087, "r": 0.088, "z0": 0.585, "z1": 0.755}   # (abov
 APRON_X, LEDGE_Z = 0.615, 0.765                    # the inner fender aprons and the ledge under the fenders' cut edges
 FIREWALL_Y, COWL = 0.925, {"y0": 0.862, "y1": 0.925, "z0": 0.792, "z1": 0.842}
 SPLASH_Z = 0.265
-HEADLAMP_BACK = {"x0": 0.345, "x1": 0.690, "y0": 1.735, "y1": 1.845, "z0": 0.575, "z1": 0.668}   # (under the support bar and the prop rod's pivot)
+HEADLAMP_BACK = {"x0": 0.345, "x1": 0.690, "y0": 1.737, "y1": 1.845, "z0": 0.575, "z1": 0.668}   # (under the support bar and the prop rod's pivot)
 
 # the hoses' centre lines (rubber): radiator outlet -> engine
 HOSE_R = 0.0175
