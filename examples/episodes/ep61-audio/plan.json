@@ -1,0 +1,49 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Open this cap on a hot engine, and boiling coolant shoots out like a geyser. Weird part? A second ago, it wasn't even boiling.",
+     "start": 0.0,
+     "end": 7.8
+    },
+    {
+     "narration_en": "Engines make huge heat, so they're cooled with water: it flows through the engine, then the radiator, where air carries the heat away.",
+     "start": 7.8,
+     "end": 15.3
+    },
+    {
+     "narration_en": "But water boils at 212 degrees, and a hot engine pushes its coolant right up against that.",
+     "start": 15.3,
+     "end": 20.9
+    },
+    {
+     "narration_en": "So the cap seals it shut. As it heats up, pressure builds, and under pressure, water won't boil until about 250 degrees.",
+     "start": 20.9,
+     "end": 28.1
+    },
+    {
+     "narration_en": "That's the trick: it gets hotter than boiling water, yet stays liquid. Pop the cap, the pressure's gone, and it boils all at once.",
+     "start": 28.1,
+     "end": 35.9
+    },
+    {
+     "narration_en": "Then winter brings the opposite problem: water freezes, expands, and can crack the engine itself.",
+     "start": 35.9,
+     "end": 40.9
+    },
+    {
+     "narration_en": "So the coolant is half antifreeze: it stays liquid far below freezing, and it raises the boiling point even more.",
+     "start": 40.9,
+     "end": 47.5
+    },
+    {
+     "narration_en": "Which is why you never open it hot. Wait until it cools, because this little cap is holding back a geyser.",
+     "start": 47.5,
+     "end": 54.4
+    }
+   ]
+  }
+ ]
+}
