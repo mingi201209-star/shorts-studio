@@ -93,11 +93,15 @@ first handoff's "shard 12, 0.6667, 12" is not what EP.60 used) would take hours 
 
 ## Still to do
 
-1. The full render: started 2026-12-12 01:10 KST at 1080x1920, 16 samples, shards of 2 for frames 0-71, of 4 for 96-127 and
-   1288-1319, of 8 elsewhere (`shard_ranges` in the request; 200 jobs). Measured: frame 60 at 0.6667 scale and 12 samples took
-   397 s here (CI is about 1.7x slower on these frames), so a full-res, 16-sample steam frame is about 38 min on CI. Every gate PASS.
-2. Thumbnail from the eruption; fill the publish kit's gates, run and hash; deliver `ep05-review/EP61-radiator-cap.mp4`.
-3. Nobody has listened to the mix: say so when sending.
+Delivered 2026-12-12 KST: the full render (run 48819928760: 1080x1920, 16 samples; shards of 2 for frames 0-71, of 4 for 96-127
+and 1288-1319, of 8 elsewhere, set by `shard_ranges` in the request; 200 jobs, about 2 h 20 min plus a 30-minute assembly), all 17
+gates PASS; `ep05-review/EP61-radiator-cap.mp4` (sha256 0c3f73d0...), the thumbnail and the publish kit
+(`examples/episodes/ep61-publish-kit/`). The owner uploads.
+
+1. Nobody has listened to the mix: say so when sending, and fix what the owner hears.
+2. The environment now has a setup script (Blender and the car via `scripts/episode/setup_blender.sh`); it is unproven until a
+   fresh session starts on "shorts-studio". Artifact downloads went through productionresultssa32 (allowed); another run's
+   artifact may sit on another storage host.
 
 ## Waiting on the owner
 

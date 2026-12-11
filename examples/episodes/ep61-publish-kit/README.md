@@ -1,7 +1,8 @@
 # EP.61 publish kit: why you never open a hot radiator cap
 
-**Upload file: `ep05-review/EP61-radiator-cap.mp4`** (1080x1920, 55.0 s, 1320 frames). The render run, the gate table and the mp4's
-hash are filled in when the full CI render is done.
+**Upload this one: `ep05-review/EP61-radiator-cap.mp4`** (1080x1920, 24 fps, 55.0 s, 1320 frames; mp4 sha256 0c3f73d0d0e34159...).
+Full CI render run 48819928760 (16 samples a pixel), all 17 gates PASS, 0 clips in 1320 frames. The run's report is
+`film-report.json`. Nobody has listened to the mix yet.
 
 Rules this episode follows (owner, 2026-12-11): a chain Short (problem → fix → new problem → its fix, like EP.59 v3), 45-55 s, never
 over 60 s; car topics only; frame 1 is the event's peak (the geyser out of the radiator neck); the last shot loops into frame 1;
@@ -67,3 +68,16 @@ Noted in the description: many newer cars put the pressure cap on the coolant re
 `EP61-thumb-1080x1920.png`: the geyser over the open hood at its height (frame 60, shot A1, rendered on its own at 1080x1920 with 32
 samples, before the edit layer), with "WHY THE / GEYSER?" (the film's opening card) in the caption font
 (`python -m benchmarks.radiator_cap.thumb_text`). `EP61-thumb-photo-1080x1920.png` is the same frame without words.
+
+## Gates
+
+All 17 gates PASS on the CI film (run 48819928760; 1080x1920, 1320 frames, 55.0 s; mp4 sha256 0c3f73d0d0e341590d2ca1a9fcf278f0...):
+part_closeup, part_visible, pace (30.5 cuts/min, 181 wpm), opening_hook (held 2.76 s; the eruption 99.8 % in frame and at least
+56.7 % of the width in the first second), first_second ("WHY THE GEYSER?" from frame 0, the voice at 0.06 s), no_clipping (all
+1320 frames checked with the BVH test, none crossed), no_sky_writing, scene_alignment, telemetry_matches_timeline, visible_action,
+reveal_sting, text_on_screen, smoothness, black_opening, captions_visible, audio_mix (-15.2 LUFS, true peak -1.5 dBFS, the voice at
+least 12.7 dB over the effects), loop.
+
+The low-res preview (run 48805850361) failed two gates, both fixed before this render: opening_hook measured the eruption by its
+meshes' boxes (now `eruption_box`), and D3 kept one bubble on its last frame (now gone on "boil").
+
