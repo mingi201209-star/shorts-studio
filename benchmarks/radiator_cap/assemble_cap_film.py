@@ -63,6 +63,18 @@ def _style_line() -> str:
             f"{captions.SPACING},0,1,8,3,2,70,70,{CAPTION_MARGIN_V},1")
 
 
+def _wrap(text: str) -> str:
+    """The channel's wrap, with room for the pop: a line breaks when it would pass the margins with its widest word popped (EP.61's
+    three-word chunks such as "up, pressure builds," fit unpopped but not with "pressure" at 114 %)."""
+    widest_word = max(captions.line_px(w) for w in text.split())
+    keep = captions.MAX_LINE_PX
+    captions.MAX_LINE_PX = keep - (POP - 1.0) * widest_word
+    try:
+        return captions.wrap(text)
+    finally:
+        captions.MAX_LINE_PX = keep
+
+
 def word_events(audio: dict) -> list[tuple[float, float, str]]:
     """(start, end, text) for every spoken word: the words of its caption chunk (the narration build's cues), wrapped as the
     channel wraps them, the spoken word yellow and popped, numbers yellow as always. A chunk stays up from its first word to its
@@ -73,7 +85,7 @@ def word_events(audio: dict) -> list[tuple[float, float, str]]:
     try:
         out, j = [], 0
         for c in audio["cues"]:
-            wrapped = captions.wrap(c["text"])
+            wrapped = _wrap(c["text"])
             lines = [ln.split(" ") for ln in wrapped.split(r"\N")]
             toks = [t for ln in lines for t in ln]
             idx = list(range(j, j + len(toks)))

@@ -461,13 +461,14 @@ def place_eng(ctx, st) -> dict:
     if bb:
         # each bubble on the cut face, bulging out of the liquid by a little under half to almost all of it (the way a cutaway
         # drawing shows them: white pearls on the coloured water), so none hides behind the liquid's face
-        cen = [o + Vector((r * (0.05 + 0.5 * ((k * 0.6180339887) % 1.0)), y, z)) for k, (y, z, r) in enumerate(bb)]
+        # (the mesh is a child of the section's root at STUDIO: its vertices are in the section's frame, not the world's)
+        cen = [Vector((r * (0.05 + 0.5 * ((k * 0.6180339887) % 1.0)), y, z)) for k, (y, z, r) in enumerate(bb)]
         blobs(X["bubbles"], [tuple(v) for v in cen], [(1.0, 0.0, 0.0)] * len(bb), [r for _, _, r in bb], [r for _, _, r in bb])
     else:
         blobs(X["bubbles"], [], [], [], [])
     cr = e.get("crack", 0.0)
     if cr > 0.0:
-        pts = [o + Vector((-0.0004, y, z)) for y, z in sim.crack(cr)]
+        pts = [Vector((-0.0004, y, z)) for y, z in sim.crack(cr)]              # (the section's frame, as the bubbles)
         ribbon(X["crack"], [tuple(v) for v in pts], 0.0016, (1.0, 0.0, 0.0))
     else:
         set_mesh(X["crack"], [], [])
@@ -502,7 +503,7 @@ def arrows_mesh(o, base: Vector, strength: float) -> None:
         w, hw, hl = 0.0011, 0.0028, 0.0035
         b = len(V)
         q = [(y - w, z0), (y + w, z0), (y + w, z1 - hl), (y + hw, z1 - hl), (y, z1), (y - hw, z1 - hl), (y - w, z1 - hl)]
-        V += [tuple(base + Vector((-0.0007, a, z))) for a, z in q]
+        V += [(-0.0007, a, z) for a, z in q]                 # (the arrows are a child of the cap section's root: its frame)
         F += [(b, b + 1, b + 2, b + 6), (b + 6, b + 2, b + 3, b + 4, b + 5)]
     set_mesh(o, V, F)
 
@@ -524,7 +525,7 @@ def place_capcut(ctx, st) -> dict:
     # the coolant in the neck: the half of it behind the cut (a clear, glowing body like the jacket's), up to the seal (pressure) or
     # boiling over (gone)
     top = -0.0192 if lift < 0.002 else -0.0192 + min(0.012, lift)
-    K["coolant"].location = base
+    K["coolant"].location = (0.0, 0.0, 0.0)                  # (a child of the cap section's root at CAPCUT: its own frame)
     half_ring(K["coolant"], 0.0002, g.NECK_RI - 0.0003, -0.0395, top)
     seal_c = base + Vector((-0.001, 0.0, -0.0150 + lift))
     pts = {"seal_l": np.array(base + Vector((-0.001, -0.0115, -0.0150 + lift))), "seal_r": np.array(base + Vector((-0.001, 0.0115, -0.0150 + lift))),

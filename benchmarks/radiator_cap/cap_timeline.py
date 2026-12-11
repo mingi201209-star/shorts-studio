@@ -305,7 +305,18 @@ def words(line: int) -> tuple:
     tw, _, _ = tighten_words(line, _capture()["beats"][line - 1]["words"])
     lead = tw[0]["start"] - 0.06
     s = line_starts()[line - 1]
-    return tuple({"text": w["text"], "start": round(s + w["start"] - lead, 6), "end": round(s + w["end"] - lead, 6)} for w in tw)
+    out = []
+    for w in tw:
+        # the voice times a number and its unit as one word ("212 degrees"): split it so each caption word has its own time,
+        # sharing the span by length
+        parts = w["text"].split()
+        a, b = s + w["start"] - lead, s + w["end"] - lead
+        n = sum(len(q) + 1 for q in parts)
+        c = 0
+        for q in parts:
+            out.append({"text": q, "start": round(a + (b - a) * c / n, 6), "end": round(a + (b - a) * (c + len(q) + 1) / n, 6)})
+            c += len(q) + 1
+    return tuple(out)
 
 
 def first_word_s() -> float:

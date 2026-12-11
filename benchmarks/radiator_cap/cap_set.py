@@ -165,9 +165,11 @@ def _liquid(name, colour, emit=0.0, ior=1.36, rough=0.02, absorb=None):
 
 
 def _section_fill(name):
-    """The coolant in the cut jacket: a clear liquid (it refracts and reflects at the cut) whose body glows its temperature's colour,
-    more where it is thicker (so the jacket reads as a round passage behind the cut, not paint on it) and dimmer deeper in (it absorbs).
-    Its colour and glow come from the Value/RGB nodes "Tint" and "Glow", which the renderer sets."""
+    """The coolant in the cut jacket, drawn the way a cutaway drawing paints it: an opaque, lit liquid face in its temperature's
+    colour (no transmission, so the cut shows the coolant and not a mirror of the walls), with a soft inner glow that is strongest
+    where the face looks at the camera and falls off at grazing angles (so the half ring reads round), a thin clear coat for the wet
+    sheen, and a slow churn in the glow so it reads as moving liquid. Its colour and glow come from the RGB/Value nodes "Tint" and
+    "Glow", which the renderer sets."""
     mt = bpy.data.materials.new(name)
     mt.use_nodes = True
     nt = mt.node_tree
@@ -179,46 +181,51 @@ def _section_fill(name):
     col.outputs[0].default_value = (0.12, 0.42, 1.0, 1)
     stren = nt.nodes.new("ShaderNodeValue")
     stren.name = stren.label = "Glow"
-    stren.outputs[0].default_value = 1.6
+    stren.outputs[0].default_value = 1.2
     surf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    surf.inputs["Base Color"].default_value = (1.0, 1.0, 1.0, 1)
-    surf.inputs["Roughness"].default_value = 0.04
-    surf.inputs["Transmission Weight"].default_value = 1.0
-    surf.inputs["IOR"].default_value = 1.33
-    nt.links.new(surf.outputs[0], out.inputs["Surface"])
-    # the body: emission (per metre: a 2-5 cm path gives the old fill's brightness) under a little absorption of the same hue
-    em = nt.nodes.new("ShaderNodeEmission")
-    nt.links.new(col.outputs[0], em.inputs["Color"])
+    # the lit colour: the tint, a little darker (the glow adds the rest)
+    dk = nt.nodes.new("ShaderNodeMix")
+    dk.data_type = "RGBA"
+    dk.blend_type = "MULTIPLY"
+    dk.inputs["Factor"].default_value = 1.0
+    dk.inputs[7].default_value = (0.55, 0.55, 0.55, 1)
+    nt.links.new(col.outputs[0], dk.inputs[6])
+    nt.links.new(dk.outputs[2], surf.inputs["Base Color"])
+    surf.inputs["Roughness"].default_value = 0.35
+    surf.inputs["Coat Weight"].default_value = 0.6
+    surf.inputs["Coat Roughness"].default_value = 0.08
+    surf.inputs["Specular IOR Level"].default_value = 0.3
+    surf.inputs["Subsurface Weight"].default_value = 0.25
+    surf.inputs["Subsurface Radius"].default_value = (0.004, 0.004, 0.004)
+    nt.links.new(col.outputs[0], surf.inputs["Emission Color"])
+    # the glow: Glow x 0.9, x a churn (0.75..1.15), x how squarely the face looks at the camera (0.35 at grazing .. 1 face on)
     k = nt.nodes.new("ShaderNodeMath")
     k.operation = "MULTIPLY"
-    k.inputs[1].default_value = 34.0
+    k.inputs[1].default_value = 0.9
     nt.links.new(stren.outputs[0], k.inputs[0])
-    # a slow churn in the glow so the body reads as moving liquid
     co = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 60.0
+    nz.inputs["Scale"].default_value = 45.0
     nz.inputs["Detail"].default_value = 3.0
     nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
     mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.8, 1.15
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.75, 1.15
     nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
-    mul = nt.nodes.new("ShaderNodeMath")
-    mul.operation = "MULTIPLY"
-    nt.links.new(k.outputs[0], mul.inputs[0])
-    nt.links.new(mr.outputs["Result"], mul.inputs[1])
-    nt.links.new(mul.outputs[0], em.inputs["Strength"])
-    ab = nt.nodes.new("ShaderNodeVolumeAbsorption")
-    inv = nt.nodes.new("ShaderNodeMix")
-    inv.data_type = "RGBA"
-    inv.inputs["Factor"].default_value = 0.65
-    inv.inputs[6].default_value = (1.0, 1.0, 1.0, 1)
-    nt.links.new(col.outputs[0], inv.inputs[7])
-    nt.links.new(inv.outputs[2], ab.inputs["Color"])
-    ab.inputs["Density"].default_value = 14.0
-    add = nt.nodes.new("ShaderNodeAddShader")
-    nt.links.new(em.outputs[0], add.inputs[0])
-    nt.links.new(ab.outputs[0], add.inputs[1])
-    nt.links.new(add.outputs[0], out.inputs["Volume"])
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    fr = nt.nodes.new("ShaderNodeMapRange")
+    fr.inputs["To Min"].default_value, fr.inputs["To Max"].default_value = 1.0, 0.35
+    nt.links.new(lw.outputs["Facing"], fr.inputs["Value"])
+    m1 = nt.nodes.new("ShaderNodeMath")
+    m1.operation = "MULTIPLY"
+    nt.links.new(k.outputs[0], m1.inputs[0])
+    nt.links.new(mr.outputs["Result"], m1.inputs[1])
+    m2 = nt.nodes.new("ShaderNodeMath")
+    m2.operation = "MULTIPLY"
+    nt.links.new(m1.outputs[0], m2.inputs[0])
+    nt.links.new(fr.outputs["Result"], m2.inputs[1])
+    nt.links.new(m2.outputs[0], surf.inputs["Emission Strength"])
+    nt.links.new(surf.outputs[0], out.inputs["Surface"])
     return mt
 
 
@@ -229,11 +236,11 @@ def _froth():
     mt.use_nodes = True
     nt = mt.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.74, 0.94, 0.66, 1)
-    b.inputs["Roughness"].default_value = 0.30
-    b.inputs["Subsurface Weight"].default_value = 0.5
-    b.inputs["Subsurface Radius"].default_value = (0.01, 0.02, 0.008)
-    b.inputs["Transmission Weight"].default_value = 0.25
+    b.inputs["Base Color"].default_value = (0.84, 0.95, 0.78, 1)
+    b.inputs["Roughness"].default_value = 0.62
+    b.inputs["Subsurface Weight"].default_value = 0.7
+    b.inputs["Subsurface Radius"].default_value = (0.012, 0.02, 0.01)
+    b.inputs["Specular IOR Level"].default_value = 0.22
     b.inputs["IOR"].default_value = 1.34
     co = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
@@ -364,7 +371,8 @@ def materials() -> dict:
     R.micro(M["insulation"], scale=1200.0, bump=0.6, rough_var=0.05, smudge=0.2)
     M["shield"] = R.pbr("Heat shield", (0.66, 0.66, 0.68), 0.33, 1.0)
     R.micro(M["shield"], scale=160.0, bump=0.5, rough_var=0.35, smudge=0.4)
-    M["jug"] = R.pbr("Jug plastic", (0.85, 0.85, 0.82), 0.4, 0.0, Subsurface_Weight=0.2)
+    M["jug"] = R.pbr("Jug plastic", (0.88, 0.88, 0.84), 0.5, 0.0, Subsurface_Weight=0.6, Subsurface_Radius=(0.015, 0.015, 0.012),
+                     Specular_IOR_Level=0.35)
     M["jug_band"] = R.pbr("Jug band", (0.05, 0.25, 0.08), 0.45, 0.0)
     M["concrete"] = R.textured("Driveway concrete", "concrete_floor_02", 2.5, (0.9, 0.9, 0.88), 1.0, 0.5)
     M["snow"] = R.textured("Snow", "snow_02", 2.0, (1.0, 1.0, 1.0), 1.0, 0.8)
@@ -390,8 +398,10 @@ def materials() -> dict:
     M["ice"] = R.pbr("Ice", (0.80, 0.90, 1.0), 0.18, 0.0, Transmission_Weight=0.35, Emission_Color=(0.55, 0.75, 1.0, 1),
                      Emission_Strength=0.45)
     R.micro(M["ice"], scale=260.0, bump=0.5, rough_var=0.4, smudge=0.2)
-    M["bubble"] = R.pbr("Bubble", (0.9, 0.95, 1.0), 0.03, 0.0, Transmission_Weight=1.0, IOR=0.75, Emission_Color=(0.8, 0.9, 1.0, 1),
-                        Emission_Strength=0.6)
+    # the bubbles: white pearls on the cut face (a cutaway's convention), opaque, with a wet highlight and a little light of their own
+    # so they stay white over the glowing coolant
+    M["bubble"] = R.pbr("Bubble", (0.93, 0.97, 1.0), 0.18, 0.0, Coat_Weight=1.0, Coat_Roughness=0.04, Emission_Color=(0.9, 0.96, 1.0, 1),
+                        Emission_Strength=0.55)
     M["crack"] = R.pbr("Crack", (0.004, 0.004, 0.004), 0.9, 0.0)
     M["flame"] = VS.emitter("Combustion", (1.0, 0.55, 0.18), 0.0)
     M["heat"] = VS.emitter("Hot wall", (1.0, 0.35, 0.08), 0.0)
@@ -771,13 +781,14 @@ def geyser(M) -> dict:
 
 
 def jug(M) -> list:
-    """A plain one-gallon jug (no label): a rounded body, a handle, a short neck; built upright at the origin, the renderer tips it."""
-    body = rb("Jug body", (-0.075, -0.06, 0.0), (0.075, 0.06, 0.26), M["jug"], "jug", r=0.03)
-    shoulder = rb("Jug shoulder", (-0.06, -0.045, 0.255), (0.04, 0.045, 0.29), M["jug"], "jug", r=0.02)
-    neck = cyl("Jug neck", 0.019, (-0.035, 0.0, 0.289), (-0.035, 0.0, 0.322), M["jug"], "jug", bevel=0.3)
-    band = rb("Jug band", (-0.0762, -0.0612, 0.08), (0.0762, 0.0612, 0.18), M["jug_band"], "jug", r=0.029)
-    handle = VS.tube("Jug handle", [(0.035, 0.0, 0.29), (0.07, 0.0, 0.30), (0.088, 0.0, 0.27), (0.08, 0.0, 0.215)], 0.012, [M["jug"]],
-                     part="jug", sides=14)
+    """A plain one-gallon antifreeze jug (no brand): a rounded body, a shoulder with the spout at the front, and the carry handle
+    moulded across the back of the top (a loop the fingers go through); built upright at the origin, the renderer tips it."""
+    body = rb("Jug body", (-0.075, -0.055, 0.0), (0.075, 0.055, 0.25), M["jug"], "jug", r=0.025)
+    shoulder = rb("Jug shoulder", (-0.066, -0.045, 0.235), (0.012, 0.045, 0.29), M["jug"], "jug", r=0.02)
+    neck = cyl("Jug neck", 0.019, (-0.035, 0.0, 0.285), (-0.035, 0.0, 0.322), M["jug"], "jug", bevel=0.3)
+    band = rb("Jug label", (-0.0762, -0.0562, 0.06), (0.0762, 0.0562, 0.17), M["jug_band"], "jug", r=0.024)
+    handle = VS.tube("Jug handle", [(0.004, 0.0, 0.272), (0.018, 0.0, 0.310), (0.045, 0.0, 0.318), (0.064, 0.0, 0.302),
+                                    (0.070, 0.0, 0.246)], 0.012, [M["jug"]], part="jug", sides=14)
     root = VS.empty("Jug")
     adopt([body, shoulder, neck, band, handle], root)
     return [root, body, shoulder, neck, band, handle]
