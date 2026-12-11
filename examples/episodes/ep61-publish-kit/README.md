@@ -64,4 +64,6 @@ Noted in the description: many newer cars put the pressure cap on the coolant re
 
 ## Thumbnail
 
-To make from the CI render: the eruption at its peak (shot A1), with 2-4 words ("NEVER OPEN HOT?").
+`EP61-thumb-1080x1920.png`: the geyser over the open hood at its height (frame 60, shot A1, rendered on its own at 1080x1920 with 32
+samples, before the edit layer), with "WHY THE / GEYSER?" (the film's opening card) in the caption font
+(`python -m benchmarks.radiator_cap.thumb_text`). `EP61-thumb-photo-1080x1920.png` is the same frame without words.
