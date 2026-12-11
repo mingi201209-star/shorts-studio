@@ -1,0 +1,116 @@
+{
+  "text": "Almost four hundred pounds of wheels just flew off this truck at highway speed. All that held them on? Ten nuts.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Almost",
+      "start": 0.1,
+      "end": 0.560541
+    },
+    {
+      "text": "four",
+      "start": 0.573666,
+      "end": 0.836832
+    },
+    {
+      "text": "hundred",
+      "start": 0.85,
+      "end": 1.126333
+    },
+    {
+      "text": "pounds",
+      "start": 1.139458,
+      "end": 1.534208
+    },
+    {
+      "text": "of",
+      "start": 1.547375,
+      "end": 1.613166
+    },
+    {
+      "text": "wheels",
+      "start": 1.626333,
+      "end": 1.981583
+    },
+    {
+      "text": "just",
+      "start": 1.99475,
+      "end": 2.257916
+    },
+    {
+      "text": "flew",
+      "start": 2.271041,
+      "end": 2.507874
+    },
+    {
+      "text": "off",
+      "start": 2.521041,
+      "end": 2.784207
+    },
+    {
+      "text": "this",
+      "start": 2.797375,
+      "end": 2.942125
+    },
+    {
+      "text": "truck",
+      "start": 2.95525,
+      "end": 3.284208
+    },
+    {
+      "text": "at",
+      "start": 3.297375,
+      "end": 3.376333
+    },
+    {
+      "text": "highway",
+      "start": 3.389458,
+      "end": 3.784208
+    },
+    {
+      "text": "speed",
+      "start": 3.797375,
+      "end": 4.257916
+    },
+    {
+      "text": "All",
+      "start": 4.642125,
+      "end": 4.852666
+    },
+    {
+      "text": "that",
+      "start": 4.865791,
+      "end": 4.984207
+    },
+    {
+      "text": "held",
+      "start": 4.997375,
+      "end": 5.15525
+    },
+    {
+      "text": "them",
+      "start": 5.168416,
+      "end": 5.260541
+    },
+    {
+      "text": "on",
+      "start": 5.273666,
+      "end": 5.563124
+    },
+    {
+      "text": "Ten",
+      "start": 5.94475,
+      "end": 6.273708
+    },
+    {
+      "text": "nuts",
+      "start": 6.286833,
+      "end": 6.694708
+    }
+  ],
+  "duration": 7.08,
+  "audio_sha256": "eaf70af9c2dec684a0aa2bc3b1b4b33b6b97b54f7a46fb934e3c52a19cf511f3",
+  "available_seconds": 7.0,
+  "fits": false
+}

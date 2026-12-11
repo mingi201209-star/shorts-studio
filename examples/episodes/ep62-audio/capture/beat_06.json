@@ -1,0 +1,116 @@
+{
+  "text": "But a big rig has ten hubs and a hundred nuts. Nobody can put a wrench on every one, every morning.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.284208
+    },
+    {
+      "text": "a",
+      "start": 0.297375,
+      "end": 0.35
+    },
+    {
+      "text": "big",
+      "start": 0.363166,
+      "end": 0.626332
+    },
+    {
+      "text": "rig",
+      "start": 0.639458,
+      "end": 0.942083
+    },
+    {
+      "text": "has",
+      "start": 0.95525,
+      "end": 1.178916
+    },
+    {
+      "text": "ten",
+      "start": 1.192125,
+      "end": 1.428958
+    },
+    {
+      "text": "hubs",
+      "start": 1.442125,
+      "end": 1.810541
+    },
+    {
+      "text": "and",
+      "start": 1.823666,
+      "end": 1.942082
+    },
+    {
+      "text": "a",
+      "start": 1.95525,
+      "end": 1.981583
+    },
+    {
+      "text": "hundred",
+      "start": 1.99475,
+      "end": 2.363166
+    },
+    {
+      "text": "nuts",
+      "start": 2.376333,
+      "end": 2.797374
+    },
+    {
+      "text": "Nobody",
+      "start": 3.181583,
+      "end": 3.628958
+    },
+    {
+      "text": "can",
+      "start": 3.642125,
+      "end": 3.8
+    },
+    {
+      "text": "put",
+      "start": 3.813166,
+      "end": 3.944749
+    },
+    {
+      "text": "a",
+      "start": 3.957875,
+      "end": 3.997333
+    },
+    {
+      "text": "wrench",
+      "start": 4.010541,
+      "end": 4.273707
+    },
+    {
+      "text": "on",
+      "start": 4.286833,
+      "end": 4.405249
+    },
+    {
+      "text": "every",
+      "start": 4.418416,
+      "end": 4.655249
+    },
+    {
+      "text": "one",
+      "start": 4.668416,
+      "end": 4.918416
+    },
+    {
+      "text": "every",
+      "start": 5.352625,
+      "end": 5.523666
+    },
+    {
+      "text": "morning",
+      "start": 5.536833,
+      "end": 5.905249
+    }
+  ],
+  "duration": 6.288,
+  "audio_sha256": "95962163755903541c0318d42adc50a55e0e42010f707e995e2bcbb7714131e5",
+  "available_seconds": 7.0,
+  "fits": true
+}

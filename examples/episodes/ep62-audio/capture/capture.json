@@ -1,0 +1,881 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "Almost four hundred pounds of wheels just flew off this truck at highway speed. All that held them on? Ten nuts.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Almost",
+          "start": 0.1,
+          "end": 0.560541
+        },
+        {
+          "text": "four",
+          "start": 0.573666,
+          "end": 0.836832
+        },
+        {
+          "text": "hundred",
+          "start": 0.85,
+          "end": 1.126333
+        },
+        {
+          "text": "pounds",
+          "start": 1.139458,
+          "end": 1.534208
+        },
+        {
+          "text": "of",
+          "start": 1.547375,
+          "end": 1.613166
+        },
+        {
+          "text": "wheels",
+          "start": 1.626333,
+          "end": 1.981583
+        },
+        {
+          "text": "just",
+          "start": 1.99475,
+          "end": 2.257916
+        },
+        {
+          "text": "flew",
+          "start": 2.271041,
+          "end": 2.507874
+        },
+        {
+          "text": "off",
+          "start": 2.521041,
+          "end": 2.784207
+        },
+        {
+          "text": "this",
+          "start": 2.797375,
+          "end": 2.942125
+        },
+        {
+          "text": "truck",
+          "start": 2.95525,
+          "end": 3.284208
+        },
+        {
+          "text": "at",
+          "start": 3.297375,
+          "end": 3.376333
+        },
+        {
+          "text": "highway",
+          "start": 3.389458,
+          "end": 3.784208
+        },
+        {
+          "text": "speed",
+          "start": 3.797375,
+          "end": 4.257916
+        },
+        {
+          "text": "All",
+          "start": 4.642125,
+          "end": 4.852666
+        },
+        {
+          "text": "that",
+          "start": 4.865791,
+          "end": 4.984207
+        },
+        {
+          "text": "held",
+          "start": 4.997375,
+          "end": 5.15525
+        },
+        {
+          "text": "them",
+          "start": 5.168416,
+          "end": 5.260541
+        },
+        {
+          "text": "on",
+          "start": 5.273666,
+          "end": 5.563124
+        },
+        {
+          "text": "Ten",
+          "start": 5.94475,
+          "end": 6.273708
+        },
+        {
+          "text": "nuts",
+          "start": 6.286833,
+          "end": 6.694708
+        }
+      ],
+      "duration": 7.08,
+      "audio_sha256": "eaf70af9c2dec684a0aa2bc3b1b4b33b6b97b54f7a46fb934e3c52a19cf511f3",
+      "available_seconds": 7.0,
+      "fits": false
+    },
+    {
+      "text": "But the nuts don't just grip. Tighten one, and its bolt stretches like a spring, clamping the wheel with fifty thousand pounds.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.284208
+        },
+        {
+          "text": "the",
+          "start": 0.297375,
+          "end": 0.363166
+        },
+        {
+          "text": "nuts",
+          "start": 0.376333,
+          "end": 0.626333
+        },
+        {
+          "text": "don't",
+          "start": 0.639458,
+          "end": 0.849999
+        },
+        {
+          "text": "just",
+          "start": 0.863166,
+          "end": 1.086832
+        },
+        {
+          "text": "grip",
+          "start": 1.1,
+          "end": 1.442125
+        },
+        {
+          "text": "Tighten",
+          "start": 1.826333,
+          "end": 2.260541
+        },
+        {
+          "text": "one",
+          "start": 2.273666,
+          "end": 2.536832
+        },
+        {
+          "text": "and",
+          "start": 2.931583,
+          "end": 3.010541
+        },
+        {
+          "text": "its",
+          "start": 3.023666,
+          "end": 3.155249
+        },
+        {
+          "text": "bolt",
+          "start": 3.168416,
+          "end": 3.444749
+        },
+        {
+          "text": "stretches",
+          "start": 3.457875,
+          "end": 3.892083
+        },
+        {
+          "text": "like",
+          "start": 3.90525,
+          "end": 4.036833
+        },
+        {
+          "text": "a",
+          "start": 4.05,
+          "end": 4.102625
+        },
+        {
+          "text": "spring",
+          "start": 4.115791,
+          "end": 4.642124
+        },
+        {
+          "text": "clamping",
+          "start": 4.892125,
+          "end": 5.3395
+        },
+        {
+          "text": "the",
+          "start": 5.352625,
+          "end": 5.457875
+        },
+        {
+          "text": "wheel",
+          "start": 5.471041,
+          "end": 5.786832
+        },
+        {
+          "text": "with",
+          "start": 5.8,
+          "end": 5.931583
+        },
+        {
+          "text": "fifty",
+          "start": 5.94475,
+          "end": 6.3
+        },
+        {
+          "text": "thousand",
+          "start": 6.313166,
+          "end": 6.707916
+        },
+        {
+          "text": "pounds",
+          "start": 6.721041,
+          "end": 7.260499
+        }
+      ],
+      "duration": 7.656,
+      "audio_sha256": "ba980c4e93bd9cba17f43eb49aef20aaaf88ce46a0258c0379607af524cde888",
+      "available_seconds": 7.300000000000001,
+      "fits": false
+    },
+    {
+      "text": "Here's the catch: that stretch is tiny, about two sheets of paper. Let some paint in the joint squash flat, and the clamp drains away.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Here's",
+          "start": 0.1,
+          "end": 0.389458
+        },
+        {
+          "text": "the",
+          "start": 0.402625,
+          "end": 0.507875
+        },
+        {
+          "text": "catch",
+          "start": 0.521041,
+          "end": 1.034207
+        },
+        {
+          "text": "that",
+          "start": 1.271041,
+          "end": 1.402624
+        },
+        {
+          "text": "stretch",
+          "start": 1.415791,
+          "end": 1.731582
+        },
+        {
+          "text": "is",
+          "start": 1.74475,
+          "end": 1.863166
+        },
+        {
+          "text": "tiny",
+          "start": 1.876333,
+          "end": 2.323708
+        },
+        {
+          "text": "about",
+          "start": 2.560541,
+          "end": 2.810541
+        },
+        {
+          "text": "two",
+          "start": 2.823666,
+          "end": 3.047332
+        },
+        {
+          "text": "sheets",
+          "start": 3.060541,
+          "end": 3.389499
+        },
+        {
+          "text": "of",
+          "start": 3.402625,
+          "end": 3.481583
+        },
+        {
+          "text": "paper",
+          "start": 3.49475,
+          "end": 3.955291
+        },
+        {
+          "text": "Let",
+          "start": 4.339458,
+          "end": 4.563124
+        },
+        {
+          "text": "some",
+          "start": 4.576333,
+          "end": 4.747374
+        },
+        {
+          "text": "paint",
+          "start": 4.760541,
+          "end": 5.049999
+        },
+        {
+          "text": "in",
+          "start": 5.063166,
+          "end": 5.115791
+        },
+        {
+          "text": "the",
+          "start": 5.128958,
+          "end": 5.207916
+        },
+        {
+          "text": "joint",
+          "start": 5.221041,
+          "end": 5.536832
+        },
+        {
+          "text": "squash",
+          "start": 5.55,
+          "end": 5.931583
+        },
+        {
+          "text": "flat",
+          "start": 5.94475,
+          "end": 6.352625
+        },
+        {
+          "text": "and",
+          "start": 6.721041,
+          "end": 6.773666
+        },
+        {
+          "text": "the",
+          "start": 6.786833,
+          "end": 6.865791
+        },
+        {
+          "text": "clamp",
+          "start": 6.878958,
+          "end": 7.221083
+        },
+        {
+          "text": "drains",
+          "start": 7.234208,
+          "end": 7.510541
+        },
+        {
+          "text": "away",
+          "start": 7.523666,
+          "end": 7.826291
+        }
+      ],
+      "duration": 8.208,
+      "audio_sha256": "59efac24d322474da6cf4349252069841618ffe2e638342291629a00030529b3",
+      "available_seconds": 8.3,
+      "fits": false
+    },
+    {
+      "text": "The nut never moved, but now the wheel shifts with every turn, working the nuts loose and snapping the bolts.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.257875
+        },
+        {
+          "text": "nut",
+          "start": 0.271041,
+          "end": 0.455249
+        },
+        {
+          "text": "never",
+          "start": 0.468416,
+          "end": 0.692082
+        },
+        {
+          "text": "moved",
+          "start": 0.70525,
+          "end": 1.113125
+        },
+        {
+          "text": "but",
+          "start": 1.389458,
+          "end": 1.534208
+        },
+        {
+          "text": "now",
+          "start": 1.547375,
+          "end": 1.757916
+        },
+        {
+          "text": "the",
+          "start": 1.771041,
+          "end": 1.863166
+        },
+        {
+          "text": "wheel",
+          "start": 1.876333,
+          "end": 2.060541
+        },
+        {
+          "text": "shifts",
+          "start": 2.073666,
+          "end": 2.376291
+        },
+        {
+          "text": "with",
+          "start": 2.389458,
+          "end": 2.560499
+        },
+        {
+          "text": "every",
+          "start": 2.586833,
+          "end": 2.836833
+        },
+        {
+          "text": "turn",
+          "start": 2.85,
+          "end": 3.24475
+        },
+        {
+          "text": "working",
+          "start": 3.6,
+          "end": 3.928958
+        },
+        {
+          "text": "the",
+          "start": 3.942125,
+          "end": 4.021083
+        },
+        {
+          "text": "nuts",
+          "start": 4.034208,
+          "end": 4.297374
+        },
+        {
+          "text": "loose",
+          "start": 4.310541,
+          "end": 4.744749
+        },
+        {
+          "text": "and",
+          "start": 4.757875,
+          "end": 4.889458
+        },
+        {
+          "text": "snapping",
+          "start": 4.902625,
+          "end": 5.376291
+        },
+        {
+          "text": "the",
+          "start": 5.389458,
+          "end": 5.468416
+        },
+        {
+          "text": "bolts",
+          "start": 5.481583,
+          "end": 5.955249
+        }
+      ],
+      "duration": 6.36,
+      "audio_sha256": "86f3b15735ebf14f373ee114e5308351438962de6a9919df7b63e30bbb4166dd",
+      "available_seconds": 6.699999999999999,
+      "fits": true
+    },
+    {
+      "text": "That's why mechanics tighten wheel nuts again after the first fifty to a hundred miles.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.363166
+        },
+        {
+          "text": "why",
+          "start": 0.376333,
+          "end": 0.507916
+        },
+        {
+          "text": "mechanics",
+          "start": 0.521041,
+          "end": 1.099999
+        },
+        {
+          "text": "tighten",
+          "start": 1.113166,
+          "end": 1.481582
+        },
+        {
+          "text": "wheel",
+          "start": 1.49475,
+          "end": 1.665791
+        },
+        {
+          "text": "nuts",
+          "start": 1.678958,
+          "end": 1.902624
+        },
+        {
+          "text": "again",
+          "start": 1.915791,
+          "end": 2.231582
+        },
+        {
+          "text": "after",
+          "start": 2.24475,
+          "end": 2.481583
+        },
+        {
+          "text": "the",
+          "start": 2.49475,
+          "end": 2.573708
+        },
+        {
+          "text": "first",
+          "start": 2.586833,
+          "end": 3.047374
+        },
+        {
+          "text": "fifty",
+          "start": 3.060541,
+          "end": 3.389499
+        },
+        {
+          "text": "to",
+          "start": 3.402625,
+          "end": 3.534208
+        },
+        {
+          "text": "a",
+          "start": 3.547375,
+          "end": 3.6
+        },
+        {
+          "text": "hundred",
+          "start": 3.613166,
+          "end": 3.928957
+        },
+        {
+          "text": "miles",
+          "start": 3.942125,
+          "end": 4.455291
+        }
+      ],
+      "duration": 4.848,
+      "audio_sha256": "6d965a6272698ed4d81c61ef0d8df933e0084ad78c132115667e41b1966a3f75",
+      "available_seconds": 5.099999999999998,
+      "fits": true
+    },
+    {
+      "text": "But a big rig has ten hubs and a hundred nuts. Nobody can put a wrench on every one, every morning.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.284208
+        },
+        {
+          "text": "a",
+          "start": 0.297375,
+          "end": 0.35
+        },
+        {
+          "text": "big",
+          "start": 0.363166,
+          "end": 0.626332
+        },
+        {
+          "text": "rig",
+          "start": 0.639458,
+          "end": 0.942083
+        },
+        {
+          "text": "has",
+          "start": 0.95525,
+          "end": 1.178916
+        },
+        {
+          "text": "ten",
+          "start": 1.192125,
+          "end": 1.428958
+        },
+        {
+          "text": "hubs",
+          "start": 1.442125,
+          "end": 1.810541
+        },
+        {
+          "text": "and",
+          "start": 1.823666,
+          "end": 1.942082
+        },
+        {
+          "text": "a",
+          "start": 1.95525,
+          "end": 1.981583
+        },
+        {
+          "text": "hundred",
+          "start": 1.99475,
+          "end": 2.363166
+        },
+        {
+          "text": "nuts",
+          "start": 2.376333,
+          "end": 2.797374
+        },
+        {
+          "text": "Nobody",
+          "start": 3.181583,
+          "end": 3.628958
+        },
+        {
+          "text": "can",
+          "start": 3.642125,
+          "end": 3.8
+        },
+        {
+          "text": "put",
+          "start": 3.813166,
+          "end": 3.944749
+        },
+        {
+          "text": "a",
+          "start": 3.957875,
+          "end": 3.997333
+        },
+        {
+          "text": "wrench",
+          "start": 4.010541,
+          "end": 4.273707
+        },
+        {
+          "text": "on",
+          "start": 4.286833,
+          "end": 4.405249
+        },
+        {
+          "text": "every",
+          "start": 4.418416,
+          "end": 4.655249
+        },
+        {
+          "text": "one",
+          "start": 4.668416,
+          "end": 4.918416
+        },
+        {
+          "text": "every",
+          "start": 5.352625,
+          "end": 5.523666
+        },
+        {
+          "text": "morning",
+          "start": 5.536833,
+          "end": 5.905249
+        }
+      ],
+      "duration": 6.288,
+      "audio_sha256": "95962163755903541c0318d42adc50a55e0e42010f707e995e2bcbb7714131e5",
+      "available_seconds": 7.0,
+      "fits": true
+    },
+    {
+      "text": "So the nuts wear little orange arrows, pointed at each other. If a nut turns, its arrow breaks the line.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.323666
+        },
+        {
+          "text": "the",
+          "start": 0.336833,
+          "end": 0.415791
+        },
+        {
+          "text": "nuts",
+          "start": 0.428958,
+          "end": 0.678958
+        },
+        {
+          "text": "wear",
+          "start": 0.692125,
+          "end": 0.836875
+        },
+        {
+          "text": "little",
+          "start": 0.85,
+          "end": 1.139458
+        },
+        {
+          "text": "orange",
+          "start": 1.152625,
+          "end": 1.49475
+        },
+        {
+          "text": "arrows",
+          "start": 1.521041,
+          "end": 2.007874
+        },
+        {
+          "text": "pointed",
+          "start": 2.165791,
+          "end": 2.547374
+        },
+        {
+          "text": "at",
+          "start": 2.560541,
+          "end": 2.652666
+        },
+        {
+          "text": "each",
+          "start": 2.665791,
+          "end": 2.836832
+        },
+        {
+          "text": "other",
+          "start": 2.85,
+          "end": 3.152625
+        },
+        {
+          "text": "If",
+          "start": 3.536833,
+          "end": 3.721041
+        },
+        {
+          "text": "a",
+          "start": 3.734208,
+          "end": 3.773666
+        },
+        {
+          "text": "nut",
+          "start": 3.786833,
+          "end": 4.010499
+        },
+        {
+          "text": "turns",
+          "start": 4.023666,
+          "end": 4.497332
+        },
+        {
+          "text": "its",
+          "start": 4.721041,
+          "end": 4.852624
+        },
+        {
+          "text": "arrow",
+          "start": 4.931583,
+          "end": 5.221041
+        },
+        {
+          "text": "breaks",
+          "start": 5.234208,
+          "end": 5.576333
+        },
+        {
+          "text": "the",
+          "start": 5.589458,
+          "end": 5.681583
+        },
+        {
+          "text": "line",
+          "start": 5.69475,
+          "end": 6.036875
+        }
+      ],
+      "duration": 6.432,
+      "audio_sha256": "c36c70f4350e495e5e81c18270a080459c9c46d64b03cf051b35175ffb78ba3d",
+      "available_seconds": 6.700000000000003,
+      "fits": true
+    },
+    {
+      "text": "One crooked arrow may be the only warning, before a wheel does this.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "One",
+          "start": 0.1,
+          "end": 0.389458
+        },
+        {
+          "text": "crooked",
+          "start": 0.402625,
+          "end": 0.784208
+        },
+        {
+          "text": "arrow",
+          "start": 0.810541,
+          "end": 1.073707
+        },
+        {
+          "text": "may",
+          "start": 1.086833,
+          "end": 1.284208
+        },
+        {
+          "text": "be",
+          "start": 1.297375,
+          "end": 1.428958
+        },
+        {
+          "text": "the",
+          "start": 1.442125,
+          "end": 1.573708
+        },
+        {
+          "text": "only",
+          "start": 1.6,
+          "end": 1.928958
+        },
+        {
+          "text": "warning",
+          "start": 1.942125,
+          "end": 2.415791
+        },
+        {
+          "text": "before",
+          "start": 2.678958,
+          "end": 3.007916
+        },
+        {
+          "text": "a",
+          "start": 3.021041,
+          "end": 3.086832
+        },
+        {
+          "text": "wheel",
+          "start": 3.1,
+          "end": 3.376333
+        },
+        {
+          "text": "does",
+          "start": 3.389458,
+          "end": 3.599999
+        },
+        {
+          "text": "this",
+          "start": 3.613166,
+          "end": 3.994749
+        }
+      ],
+      "duration": 4.392,
+      "audio_sha256": "f7e4403d6668f1d95962714f4aa3f3a9fc60f48ce0276bdf4618c05e546b50f2",
+      "available_seconds": 4.799999999999997,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 51.264,
+  "target_seconds": 30,
+  "production_approved": false
+}

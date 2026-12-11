@@ -1,0 +1,136 @@
+{
+  "text": "Here's the catch: that stretch is tiny, about two sheets of paper. Let some paint in the joint squash flat, and the clamp drains away.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Here's",
+      "start": 0.1,
+      "end": 0.389458
+    },
+    {
+      "text": "the",
+      "start": 0.402625,
+      "end": 0.507875
+    },
+    {
+      "text": "catch",
+      "start": 0.521041,
+      "end": 1.034207
+    },
+    {
+      "text": "that",
+      "start": 1.271041,
+      "end": 1.402624
+    },
+    {
+      "text": "stretch",
+      "start": 1.415791,
+      "end": 1.731582
+    },
+    {
+      "text": "is",
+      "start": 1.74475,
+      "end": 1.863166
+    },
+    {
+      "text": "tiny",
+      "start": 1.876333,
+      "end": 2.323708
+    },
+    {
+      "text": "about",
+      "start": 2.560541,
+      "end": 2.810541
+    },
+    {
+      "text": "two",
+      "start": 2.823666,
+      "end": 3.047332
+    },
+    {
+      "text": "sheets",
+      "start": 3.060541,
+      "end": 3.389499
+    },
+    {
+      "text": "of",
+      "start": 3.402625,
+      "end": 3.481583
+    },
+    {
+      "text": "paper",
+      "start": 3.49475,
+      "end": 3.955291
+    },
+    {
+      "text": "Let",
+      "start": 4.339458,
+      "end": 4.563124
+    },
+    {
+      "text": "some",
+      "start": 4.576333,
+      "end": 4.747374
+    },
+    {
+      "text": "paint",
+      "start": 4.760541,
+      "end": 5.049999
+    },
+    {
+      "text": "in",
+      "start": 5.063166,
+      "end": 5.115791
+    },
+    {
+      "text": "the",
+      "start": 5.128958,
+      "end": 5.207916
+    },
+    {
+      "text": "joint",
+      "start": 5.221041,
+      "end": 5.536832
+    },
+    {
+      "text": "squash",
+      "start": 5.55,
+      "end": 5.931583
+    },
+    {
+      "text": "flat",
+      "start": 5.94475,
+      "end": 6.352625
+    },
+    {
+      "text": "and",
+      "start": 6.721041,
+      "end": 6.773666
+    },
+    {
+      "text": "the",
+      "start": 6.786833,
+      "end": 6.865791
+    },
+    {
+      "text": "clamp",
+      "start": 6.878958,
+      "end": 7.221083
+    },
+    {
+      "text": "drains",
+      "start": 7.234208,
+      "end": 7.510541
+    },
+    {
+      "text": "away",
+      "start": 7.523666,
+      "end": 7.826291
+    }
+  ],
+  "duration": 8.208,
+  "audio_sha256": "59efac24d322474da6cf4349252069841618ffe2e638342291629a00030529b3",
+  "available_seconds": 8.3,
+  "fits": false
+}

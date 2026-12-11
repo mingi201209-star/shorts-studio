@@ -1,0 +1,76 @@
+{
+  "text": "One crooked arrow may be the only warning, before a wheel does this.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "One",
+      "start": 0.1,
+      "end": 0.389458
+    },
+    {
+      "text": "crooked",
+      "start": 0.402625,
+      "end": 0.784208
+    },
+    {
+      "text": "arrow",
+      "start": 0.810541,
+      "end": 1.073707
+    },
+    {
+      "text": "may",
+      "start": 1.086833,
+      "end": 1.284208
+    },
+    {
+      "text": "be",
+      "start": 1.297375,
+      "end": 1.428958
+    },
+    {
+      "text": "the",
+      "start": 1.442125,
+      "end": 1.573708
+    },
+    {
+      "text": "only",
+      "start": 1.6,
+      "end": 1.928958
+    },
+    {
+      "text": "warning",
+      "start": 1.942125,
+      "end": 2.415791
+    },
+    {
+      "text": "before",
+      "start": 2.678958,
+      "end": 3.007916
+    },
+    {
+      "text": "a",
+      "start": 3.021041,
+      "end": 3.086832
+    },
+    {
+      "text": "wheel",
+      "start": 3.1,
+      "end": 3.376333
+    },
+    {
+      "text": "does",
+      "start": 3.389458,
+      "end": 3.599999
+    },
+    {
+      "text": "this",
+      "start": 3.613166,
+      "end": 3.994749
+    }
+  ],
+  "duration": 4.392,
+  "audio_sha256": "f7e4403d6668f1d95962714f4aa3f3a9fc60f48ce0276bdf4618c05e546b50f2",
+  "available_seconds": 4.799999999999997,
+  "fits": true
+}

@@ -1,0 +1,373 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-5%",
+ "seconds": 48.449,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 1.086333,
+   "text": "Almost four hundred"
+  },
+  {
+   "start": 1.099458,
+   "end": 1.941583,
+   "text": "pounds of wheels"
+  },
+  {
+   "start": 1.95475,
+   "end": 2.744207,
+   "text": "just flew off"
+  },
+  {
+   "start": 2.757375,
+   "end": 3.3363329999999998,
+   "text": "this truck at"
+  },
+  {
+   "start": 3.349458,
+   "end": 4.217916,
+   "text": "highway speed."
+  },
+  {
+   "start": 4.517916,
+   "end": 5.031041,
+   "text": "All that held"
+  },
+  {
+   "start": 5.044207,
+   "end": 5.438915,
+   "text": "them on?"
+  },
+  {
+   "start": 5.818915,
+   "end": 6.568873,
+   "text": "Ten nuts."
+  },
+  {
+   "start": 6.94889,
+   "end": 7.475223,
+   "text": "But the nuts"
+  },
+  {
+   "start": 7.488348,
+   "end": 8.291015000000002,
+   "text": "don't just grip."
+  },
+  {
+   "start": 8.431015,
+   "end": 9.360472000000001,
+   "text": "Tighten one, and"
+  },
+  {
+   "start": 9.373597,
+   "end": 10.242014000000001,
+   "text": "its bolt stretches"
+  },
+  {
+   "start": 10.255181,
+   "end": 10.992055,
+   "text": "like a spring,"
+  },
+  {
+   "start": 11.132055000000001,
+   "end": 12.026762000000002,
+   "text": "clamping the wheel"
+  },
+  {
+   "start": 12.039930000000002,
+   "end": 12.539930000000002,
+   "text": "with fifty"
+  },
+  {
+   "start": 12.553096,
+   "end": 13.500429,
+   "text": "thousand pounds."
+  },
+  {
+   "start": 13.880446000000001,
+   "end": 14.814653000000002,
+   "text": "Here's the catch:"
+  },
+  {
+   "start": 14.954653,
+   "end": 15.546778000000002,
+   "text": "that stretch is"
+  },
+  {
+   "start": 15.559945,
+   "end": 16.634111,
+   "text": "tiny, about two"
+  },
+  {
+   "start": 16.64732,
+   "end": 17.542070000000002,
+   "text": "sheets of paper."
+  },
+  {
+   "start": 17.682070000000003,
+   "end": 18.392611000000002,
+   "text": "Let some paint"
+  },
+  {
+   "start": 18.405778,
+   "end": 18.879444,
+   "text": "in the joint"
+  },
+  {
+   "start": 18.892612,
+   "end": 19.887862000000002,
+   "text": "squash flat, and"
+  },
+  {
+   "start": 19.901029,
+   "end": 20.335279,
+   "text": "the clamp"
+  },
+  {
+   "start": 20.348404000000002,
+   "end": 20.940487,
+   "text": "drains away."
+  },
+  {
+   "start": 21.320504000000003,
+   "end": 21.912586,
+   "text": "The nut never"
+  },
+  {
+   "start": 21.925754,
+   "end": 22.842087000000003,
+   "text": "moved, but now"
+  },
+  {
+   "start": 22.855212,
+   "end": 23.460462000000003,
+   "text": "the wheel shifts"
+  },
+  {
+   "start": 23.473629000000003,
+   "end": 24.328921,
+   "text": "with every turn,"
+  },
+  {
+   "start": 24.468921,
+   "end": 25.166295,
+   "text": "working the nuts"
+  },
+  {
+   "start": 25.179462,
+   "end": 26.245212000000002,
+   "text": "loose and snapping"
+  },
+  {
+   "start": 26.258379,
+   "end": 26.824170000000002,
+   "text": "the bolts."
+  },
+  {
+   "start": 27.204187000000005,
+   "end": 28.204186000000004,
+   "text": "That's why mechanics"
+  },
+  {
+   "start": 28.217353000000003,
+   "end": 29.006811000000003,
+   "text": "tighten wheel nuts"
+  },
+  {
+   "start": 29.019978000000002,
+   "end": 29.677895000000003,
+   "text": "again after the"
+  },
+  {
+   "start": 29.69102,
+   "end": 30.638395000000003,
+   "text": "first fifty to"
+  },
+  {
+   "start": 30.651562000000002,
+   "end": 31.559478000000002,
+   "text": "a hundred miles."
+  },
+  {
+   "start": 31.939495000000004,
+   "end": 32.465827000000004,
+   "text": "But a big"
+  },
+  {
+   "start": 32.478953000000004,
+   "end": 33.268453,
+   "text": "rig has ten"
+  },
+  {
+   "start": 33.281620000000004,
+   "end": 33.821078,
+   "text": "hubs and a"
+  },
+  {
+   "start": 33.834245,
+   "end": 34.636869000000004,
+   "text": "hundred nuts."
+  },
+  {
+   "start": 34.776869000000005,
+   "end": 35.540035,
+   "text": "Nobody can put"
+  },
+  {
+   "start": 35.553161,
+   "end": 36.000535000000006,
+   "text": "a wrench on"
+  },
+  {
+   "start": 36.013702,
+   "end": 36.513702,
+   "text": "every one,"
+  },
+  {
+   "start": 36.653702,
+   "end": 37.206326000000004,
+   "text": "every morning."
+  },
+  {
+   "start": 37.58634300000001,
+   "end": 38.16530100000001,
+   "text": "So the nuts"
+  },
+  {
+   "start": 38.178468,
+   "end": 38.98109300000001,
+   "text": "wear little orange"
+  },
+  {
+   "start": 39.007384,
+   "end": 40.121092000000004,
+   "text": "arrows, pointed at"
+  },
+  {
+   "start": 40.13421700000001,
+   "end": 40.621051,
+   "text": "each other."
+  },
+  {
+   "start": 40.761051,
+   "end": 41.234717,
+   "text": "If a nut"
+  },
+  {
+   "start": 41.247884000000006,
+   "end": 42.36155,
+   "text": "turns, its arrow"
+  },
+  {
+   "start": 42.374717000000004,
+   "end": 43.177384,
+   "text": "breaks the line."
+  },
+  {
+   "start": 43.557401000000006,
+   "end": 44.531108,
+   "text": "One crooked arrow"
+  },
+  {
+   "start": 44.544234,
+   "end": 45.03110900000001,
+   "text": "may be the"
+  },
+  {
+   "start": 45.057401000000006,
+   "end": 46.342150000000004,
+   "text": "only warning, before"
+  },
+  {
+   "start": 46.355275000000006,
+   "end": 46.710567000000005,
+   "text": "a wheel"
+  },
+  {
+   "start": 46.72369200000001,
+   "end": 47.328983,
+   "text": "does this."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 6.88889,
+   "narration_en": "Almost four hundred pounds of wheels just flew off this truck at highway speed. All that held them on? Ten nuts.",
+   "source_audio_sha256": "6d279540cf1dd35ff5098a55eef381161726fdd659178554414ae9695b0bc863"
+  },
+  {
+   "start": 6.88889,
+   "end": 13.820446,
+   "narration_en": "But the nuts don't just grip. Tighten one, and its bolt stretches like a spring, clamping the wheel with fifty thousand pounds.",
+   "source_audio_sha256": "fc481ca96bff08e61718b985bebf1e143c50ac2c0c646079da0e6d6686358aa8"
+  },
+  {
+   "start": 13.820446,
+   "end": 21.260504,
+   "narration_en": "Here's the catch: that stretch is tiny, about two sheets of paper. Let some paint in the joint squash flat, and the clamp drains away.",
+   "source_audio_sha256": "44066bdb7cabaabe1c8bc1c6fd9c2fa57e95a001cf2a74fafc3f1eec01701d05"
+  },
+  {
+   "start": 21.260504,
+   "end": 27.144187000000002,
+   "narration_en": "The nut never moved, but now the wheel shifts with every turn, working the nuts loose and snapping the bolts.",
+   "source_audio_sha256": "50a887986daddd14435ce424bbf9dd32dcaaa3877566c49a8197cdde879e25f6"
+  },
+  {
+   "start": 27.144187000000002,
+   "end": 31.879495000000002,
+   "narration_en": "That's why mechanics tighten wheel nuts again after the first fifty to a hundred miles.",
+   "source_audio_sha256": "6d965a6272698ed4d81c61ef0d8df933e0084ad78c132115667e41b1966a3f75"
+  },
+  {
+   "start": 31.879495000000002,
+   "end": 37.526343000000004,
+   "narration_en": "But a big rig has ten hubs and a hundred nuts. Nobody can put a wrench on every one, every morning.",
+   "source_audio_sha256": "19de4e4152d962141258485b76a76283aebf918879d8cde392567f89de0d73af"
+  },
+  {
+   "start": 37.526343000000004,
+   "end": 43.497401,
+   "narration_en": "So the nuts wear little orange arrows, pointed at each other. If a nut turns, its arrow breaks the line.",
+   "source_audio_sha256": "1d2e88b3f7f5615bbf30366afaba562705da611040a882a398f297a07d8b9855"
+  },
+  {
+   "start": 43.497401,
+   "end": 47.649,
+   "narration_en": "One crooked arrow may be the only warning, before a wheel does this.",
+   "source_audio_sha256": "6f840fdad68baeeba2742b521d2a075cc109e4f982b4b5de912449bc957db457"
+  }
+ ],
+ "silence_gaps": [
+  0.419208,
+  0.504188,
+  0.522167,
+  0.490646,
+  0.468687,
+  0.493583,
+  0.494479,
+  0.490417,
+  0.468312
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.2,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.5,
+   -16.8,
+   -16.7,
+   -16.3,
+   -15.6,
+   -16.8,
+   -16.7,
+   -15.6,
+   -15.8
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "c735f39a2e03325c9049ab17ba928c6c479781aa73cfe7fda48325164699a07f",
+ "tail_hold_s": 0.8
+}

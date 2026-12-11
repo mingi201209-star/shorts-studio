@@ -1,0 +1,121 @@
+{
+  "text": "But the nuts don't just grip. Tighten one, and its bolt stretches like a spring, clamping the wheel with fifty thousand pounds.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.284208
+    },
+    {
+      "text": "the",
+      "start": 0.297375,
+      "end": 0.363166
+    },
+    {
+      "text": "nuts",
+      "start": 0.376333,
+      "end": 0.626333
+    },
+    {
+      "text": "don't",
+      "start": 0.639458,
+      "end": 0.849999
+    },
+    {
+      "text": "just",
+      "start": 0.863166,
+      "end": 1.086832
+    },
+    {
+      "text": "grip",
+      "start": 1.1,
+      "end": 1.442125
+    },
+    {
+      "text": "Tighten",
+      "start": 1.826333,
+      "end": 2.260541
+    },
+    {
+      "text": "one",
+      "start": 2.273666,
+      "end": 2.536832
+    },
+    {
+      "text": "and",
+      "start": 2.931583,
+      "end": 3.010541
+    },
+    {
+      "text": "its",
+      "start": 3.023666,
+      "end": 3.155249
+    },
+    {
+      "text": "bolt",
+      "start": 3.168416,
+      "end": 3.444749
+    },
+    {
+      "text": "stretches",
+      "start": 3.457875,
+      "end": 3.892083
+    },
+    {
+      "text": "like",
+      "start": 3.90525,
+      "end": 4.036833
+    },
+    {
+      "text": "a",
+      "start": 4.05,
+      "end": 4.102625
+    },
+    {
+      "text": "spring",
+      "start": 4.115791,
+      "end": 4.642124
+    },
+    {
+      "text": "clamping",
+      "start": 4.892125,
+      "end": 5.3395
+    },
+    {
+      "text": "the",
+      "start": 5.352625,
+      "end": 5.457875
+    },
+    {
+      "text": "wheel",
+      "start": 5.471041,
+      "end": 5.786832
+    },
+    {
+      "text": "with",
+      "start": 5.8,
+      "end": 5.931583
+    },
+    {
+      "text": "fifty",
+      "start": 5.94475,
+      "end": 6.3
+    },
+    {
+      "text": "thousand",
+      "start": 6.313166,
+      "end": 6.707916
+    },
+    {
+      "text": "pounds",
+      "start": 6.721041,
+      "end": 7.260499
+    }
+  ],
+  "duration": 7.656,
+  "audio_sha256": "ba980c4e93bd9cba17f43eb49aef20aaaf88ce46a0258c0379607af524cde888",
+  "available_seconds": 7.300000000000001,
+  "fits": false
+}
