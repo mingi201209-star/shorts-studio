@@ -1,0 +1,91 @@
+{
+  "text": "Same road. Same minute. Back there, it's just wet. But up here on the bridge, it's ice.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Same road",
+      "start": 0.1,
+      "end": 0.849999
+    },
+    {
+      "text": "Same",
+      "start": 1.234208,
+      "end": 1.602624
+    },
+    {
+      "text": "minute",
+      "start": 1.615791,
+      "end": 1.918416
+    },
+    {
+      "text": "Back",
+      "start": 2.3,
+      "end": 2.628958
+    },
+    {
+      "text": "there",
+      "start": 2.642125,
+      "end": 2.918458
+    },
+    {
+      "text": "it's",
+      "start": 3.286833,
+      "end": 3.405249
+    },
+    {
+      "text": "just",
+      "start": 3.418416,
+      "end": 3.628957
+    },
+    {
+      "text": "wet",
+      "start": 3.642125,
+      "end": 3.918458
+    },
+    {
+      "text": "But",
+      "start": 4.3,
+      "end": 4.497375
+    },
+    {
+      "text": "up",
+      "start": 4.510541,
+      "end": 4.628957
+    },
+    {
+      "text": "here",
+      "start": 4.642125,
+      "end": 4.773708
+    },
+    {
+      "text": "on",
+      "start": 4.786833,
+      "end": 4.865791
+    },
+    {
+      "text": "the",
+      "start": 4.878958,
+      "end": 4.957916
+    },
+    {
+      "text": "bridge",
+      "start": 4.971041,
+      "end": 5.352624
+    },
+    {
+      "text": "it's",
+      "start": 5.536833,
+      "end": 5.694708
+    },
+    {
+      "text": "ice",
+      "start": 5.707875,
+      "end": 6.128916
+    }
+  ],
+  "duration": 6.528,
+  "audio_sha256": "af33a2a8fdced5f618094fafc98ae0c0b86dc3db841771d755cf19a7fdbc687e",
+  "available_seconds": 5.4,
+  "fits": false
+}

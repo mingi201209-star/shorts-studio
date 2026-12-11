@@ -1,0 +1,81 @@
+{
+  "text": "Because if you slam the brakes up here, you could be the one spinning.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Because",
+      "start": 0.1,
+      "end": 0.442125
+    },
+    {
+      "text": "if",
+      "start": 0.45525,
+      "end": 0.534208
+    },
+    {
+      "text": "you",
+      "start": 0.547375,
+      "end": 0.6395
+    },
+    {
+      "text": "slam",
+      "start": 0.652625,
+      "end": 1.021041
+    },
+    {
+      "text": "the",
+      "start": 1.034208,
+      "end": 1.113166
+    },
+    {
+      "text": "brakes",
+      "start": 1.126333,
+      "end": 1.468458
+    },
+    {
+      "text": "up",
+      "start": 1.481583,
+      "end": 1.599999
+    },
+    {
+      "text": "here",
+      "start": 1.613166,
+      "end": 1.876332
+    },
+    {
+      "text": "you",
+      "start": 2.271041,
+      "end": 2.310499
+    },
+    {
+      "text": "could",
+      "start": 2.323666,
+      "end": 2.442082
+    },
+    {
+      "text": "be",
+      "start": 2.45525,
+      "end": 2.5605
+    },
+    {
+      "text": "the",
+      "start": 2.573666,
+      "end": 2.692082
+    },
+    {
+      "text": "one",
+      "start": 2.70525,
+      "end": 2.915791
+    },
+    {
+      "text": "spinning",
+      "start": 2.928958,
+      "end": 3.336833
+    }
+  ],
+  "duration": 3.72,
+  "audio_sha256": "6b86a77dfbb7b93099acafd3586467acf383c383ffa1b180cee35e1d534c3b52",
+  "available_seconds": 4.399999999999999,
+  "fits": true
+}

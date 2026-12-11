@@ -1,0 +1,71 @@
+{
+  "text": "That's why bridges get their own warning sign: Bridge ices before road.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.363166
+    },
+    {
+      "text": "why",
+      "start": 0.376333,
+      "end": 0.521083
+    },
+    {
+      "text": "bridges",
+      "start": 0.534208,
+      "end": 0.889458
+    },
+    {
+      "text": "get",
+      "start": 0.902625,
+      "end": 1.0605
+    },
+    {
+      "text": "their",
+      "start": 1.073666,
+      "end": 1.231541
+    },
+    {
+      "text": "own",
+      "start": 1.257875,
+      "end": 1.481541
+    },
+    {
+      "text": "warning",
+      "start": 1.49475,
+      "end": 1.797375
+    },
+    {
+      "text": "sign",
+      "start": 1.810541,
+      "end": 2.257916
+    },
+    {
+      "text": "Bridge",
+      "start": 2.639458,
+      "end": 2.876291
+    },
+    {
+      "text": "ices",
+      "start": 2.942125,
+      "end": 3.35
+    },
+    {
+      "text": "before",
+      "start": 3.363166,
+      "end": 3.810541
+    },
+    {
+      "text": "road",
+      "start": 3.823666,
+      "end": 4.205249
+    }
+  ],
+  "duration": 4.608,
+  "audio_sha256": "4674a11f037d3ebdb75fd7c676e598635cbe6bceb764771a1e3302b34cd3043f",
+  "available_seconds": 3.8000000000000007,
+  "fits": false
+}

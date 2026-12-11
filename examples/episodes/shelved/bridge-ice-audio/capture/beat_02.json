@@ -1,0 +1,106 @@
+{
+  "text": "Here's why. The road lies on the ground, and the ground keeps warming it from below, like an electric blanket.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Here's",
+      "start": 0.1,
+      "end": 0.389458
+    },
+    {
+      "text": "why",
+      "start": 0.402625,
+      "end": 0.70525
+    },
+    {
+      "text": "The road",
+      "start": 1.089458,
+      "end": 1.5499989
+    },
+    {
+      "text": "lies",
+      "start": 1.563166,
+      "end": 1.852624
+    },
+    {
+      "text": "on",
+      "start": 1.865791,
+      "end": 1.957916
+    },
+    {
+      "text": "the",
+      "start": 1.971041,
+      "end": 2.049999
+    },
+    {
+      "text": "ground",
+      "start": 2.063166,
+      "end": 2.510541
+    },
+    {
+      "text": "and",
+      "start": 2.8,
+      "end": 2.892125
+    },
+    {
+      "text": "the",
+      "start": 2.90525,
+      "end": 2.984208
+    },
+    {
+      "text": "ground",
+      "start": 2.997375,
+      "end": 3.326333
+    },
+    {
+      "text": "keeps",
+      "start": 3.339458,
+      "end": 3.589458
+    },
+    {
+      "text": "warming",
+      "start": 3.602625,
+      "end": 4.036833
+    },
+    {
+      "text": "it",
+      "start": 4.05,
+      "end": 4.115791
+    },
+    {
+      "text": "from",
+      "start": 4.128958,
+      "end": 4.273708
+    },
+    {
+      "text": "below",
+      "start": 4.286833,
+      "end": 4.655249
+    },
+    {
+      "text": "like",
+      "start": 5.036833,
+      "end": 5.168416
+    },
+    {
+      "text": "an",
+      "start": 5.181583,
+      "end": 5.273708
+    },
+    {
+      "text": "electric",
+      "start": 5.286833,
+      "end": 5.760499
+    },
+    {
+      "text": "blanket",
+      "start": 5.773666,
+      "end": 6.273666
+    }
+  ],
+  "duration": 6.672,
+  "audio_sha256": "348d917970ee57eb8f3c4b3addc00fb5695e3b920abd97e1e7de9f841252957b",
+  "available_seconds": 6.299999999999999,
+  "fits": false
+}

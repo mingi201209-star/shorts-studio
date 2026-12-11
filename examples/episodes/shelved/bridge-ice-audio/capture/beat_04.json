@@ -1,0 +1,101 @@
+{
+  "text": "Worse, you can't see it coming. Black ice is so thin and clear, the bridge just looks wet.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Worse",
+      "start": 0.1,
+      "end": 0.678958
+    },
+    {
+      "text": "you",
+      "start": 1.007875,
+      "end": 1.0605
+    },
+    {
+      "text": "can't",
+      "start": 1.073666,
+      "end": 1.336832
+    },
+    {
+      "text": "see",
+      "start": 1.35,
+      "end": 1.507875
+    },
+    {
+      "text": "it",
+      "start": 1.521041,
+      "end": 1.613166
+    },
+    {
+      "text": "coming",
+      "start": 1.626333,
+      "end": 1.994749
+    },
+    {
+      "text": "Black",
+      "start": 2.378958,
+      "end": 2.786833
+    },
+    {
+      "text": "ice",
+      "start": 2.8,
+      "end": 3.036833
+    },
+    {
+      "text": "is",
+      "start": 3.05,
+      "end": 3.168416
+    },
+    {
+      "text": "so",
+      "start": 3.181583,
+      "end": 3.405249
+    },
+    {
+      "text": "thin",
+      "start": 3.418416,
+      "end": 3.760541
+    },
+    {
+      "text": "and",
+      "start": 3.773666,
+      "end": 3.878916
+    },
+    {
+      "text": "clear",
+      "start": 3.892125,
+      "end": 4.313166
+    },
+    {
+      "text": "the",
+      "start": 4.65525,
+      "end": 4.734208
+    },
+    {
+      "text": "bridge",
+      "start": 4.747375,
+      "end": 5.036833
+    },
+    {
+      "text": "just",
+      "start": 5.05,
+      "end": 5.260541
+    },
+    {
+      "text": "looks",
+      "start": 5.273666,
+      "end": 5.457874
+    },
+    {
+      "text": "wet",
+      "start": 5.471041,
+      "end": 5.773666
+    }
+  ],
+  "duration": 6.168,
+  "audio_sha256": "0d5f5c16662c3ed9a706effb56be3aab4fbb30d88f3109f0275729a54ac9e6eb",
+  "available_seconds": 5.699999999999999,
+  "fits": false
+}

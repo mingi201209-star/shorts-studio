@@ -1,0 +1,136 @@
+{
+  "text": "But you can't count on that. So it's on you: ease off before the bridge, and cross it straight. No hard braking, no sudden steering.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.284208
+    },
+    {
+      "text": "you",
+      "start": 0.297375,
+      "end": 0.376333
+    },
+    {
+      "text": "can't",
+      "start": 0.389458,
+      "end": 0.652624
+    },
+    {
+      "text": "count",
+      "start": 0.665791,
+      "end": 0.902624
+    },
+    {
+      "text": "on",
+      "start": 0.915791,
+      "end": 1.021041
+    },
+    {
+      "text": "that",
+      "start": 1.034208,
+      "end": 1.323666
+    },
+    {
+      "text": "So",
+      "start": 1.707875,
+      "end": 1.984208
+    },
+    {
+      "text": "it's",
+      "start": 1.997375,
+      "end": 2.128958
+    },
+    {
+      "text": "on",
+      "start": 2.142125,
+      "end": 2.326333
+    },
+    {
+      "text": "you",
+      "start": 2.339458,
+      "end": 2.510499
+    },
+    {
+      "text": "ease",
+      "start": 2.984208,
+      "end": 3.102624
+    },
+    {
+      "text": "off",
+      "start": 3.115791,
+      "end": 3.247374
+    },
+    {
+      "text": "before",
+      "start": 3.260541,
+      "end": 3.563166
+    },
+    {
+      "text": "the",
+      "start": 3.576333,
+      "end": 3.655291
+    },
+    {
+      "text": "bridge",
+      "start": 3.668416,
+      "end": 4.102624
+    },
+    {
+      "text": "and",
+      "start": 4.352625,
+      "end": 4.431583
+    },
+    {
+      "text": "cross",
+      "start": 4.44475,
+      "end": 4.813166
+    },
+    {
+      "text": "it",
+      "start": 4.826333,
+      "end": 4.918458
+    },
+    {
+      "text": "straight",
+      "start": 4.931583,
+      "end": 5.339458
+    },
+    {
+      "text": "No",
+      "start": 5.721041,
+      "end": 5.944707
+    },
+    {
+      "text": "hard",
+      "start": 5.957875,
+      "end": 6.234208
+    },
+    {
+      "text": "braking",
+      "start": 6.247375,
+      "end": 6.681583
+    },
+    {
+      "text": "no",
+      "start": 7.05,
+      "end": 7.15525
+    },
+    {
+      "text": "sudden",
+      "start": 7.168416,
+      "end": 7.523666
+    },
+    {
+      "text": "steering",
+      "start": 7.536833,
+      "end": 7.971041
+    }
+  ],
+  "duration": 8.352,
+  "audio_sha256": "a86581a8570701cedf6d51af4e6d19b004a31de00757c7b0c24e2836129117b7",
+  "available_seconds": 7.899999999999999,
+  "fits": false
+}

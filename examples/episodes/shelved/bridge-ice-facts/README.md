@@ -1,4 +1,7 @@
-# EP.61 facts: why a bridge freezes before the road
+# Shelved (2026-12-11): why a bridge freezes before the road
+
+Written as EP.61, then shelved when the owner asked for a car topic ("자동차 관련"): EP.61 became the radiator cap. The script
+is recorded (../bridge-ice-audio, built by benchmarks/bridge_ice/build_audio.py); no scene was made.
 
 | Claim | Source |
 |---|---|

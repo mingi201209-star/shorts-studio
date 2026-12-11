@@ -1,0 +1,131 @@
+{
+  "text": "Some bridges even protect themselves: sensors watch the deck, and when ice is on the way, nozzles spray anti-icing liquid before it can stick.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Some",
+      "start": 0.1,
+      "end": 0.442125
+    },
+    {
+      "text": "bridges",
+      "start": 0.45525,
+      "end": 0.797375
+    },
+    {
+      "text": "even",
+      "start": 0.810541,
+      "end": 1.021082
+    },
+    {
+      "text": "protect",
+      "start": 1.034208,
+      "end": 1.442083
+    },
+    {
+      "text": "themselves",
+      "start": 1.45525,
+      "end": 2.0605
+    },
+    {
+      "text": "sensors",
+      "start": 2.415791,
+      "end": 2.823666
+    },
+    {
+      "text": "watch",
+      "start": 2.836833,
+      "end": 3.139458
+    },
+    {
+      "text": "the",
+      "start": 3.152625,
+      "end": 3.271041
+    },
+    {
+      "text": "deck",
+      "start": 3.284208,
+      "end": 3.613166
+    },
+    {
+      "text": "and",
+      "start": 4.060541,
+      "end": 4.139499
+    },
+    {
+      "text": "when",
+      "start": 4.152625,
+      "end": 4.297375
+    },
+    {
+      "text": "ice",
+      "start": 4.310541,
+      "end": 4.586874
+    },
+    {
+      "text": "is",
+      "start": 4.6,
+      "end": 4.718416
+    },
+    {
+      "text": "on",
+      "start": 4.731583,
+      "end": 4.823708
+    },
+    {
+      "text": "the",
+      "start": 4.836833,
+      "end": 4.928958
+    },
+    {
+      "text": "way",
+      "start": 4.942125,
+      "end": 5.297375
+    },
+    {
+      "text": "nozzles",
+      "start": 5.573666,
+      "end": 5.981541
+    },
+    {
+      "text": "spray",
+      "start": 5.99475,
+      "end": 6.402625
+    },
+    {
+      "text": "anti-icing",
+      "start": 6.428958,
+      "end": 7.257916
+    },
+    {
+      "text": "liquid",
+      "start": 7.271041,
+      "end": 7.573666
+    },
+    {
+      "text": "before",
+      "start": 7.586833,
+      "end": 7.928958
+    },
+    {
+      "text": "it",
+      "start": 7.942125,
+      "end": 8.007916
+    },
+    {
+      "text": "can",
+      "start": 8.021041,
+      "end": 8.126291
+    },
+    {
+      "text": "stick",
+      "start": 8.139458,
+      "end": 8.521041
+    }
+  ],
+  "duration": 8.904,
+  "audio_sha256": "01739ec95c4a05f8acb3f92c8cbb3bd6ed7e6dfec9935e90d032cdbceb29840c",
+  "available_seconds": 7.600000000000001,
+  "fits": false
+}

@@ -1,0 +1,49 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Same road. Same minute. Back there, it's just wet. But up here on the bridge, it's ice.",
+     "start": 0.0,
+     "end": 5.4
+    },
+    {
+     "narration_en": "Here's why. The road lies on the ground, and the ground keeps warming it from below, like an electric blanket.",
+     "start": 5.4,
+     "end": 11.7
+    },
+    {
+     "narration_en": "A bridge has no blanket. Cold air hits it from above and below, so it loses heat from both sides, and freezes first.",
+     "start": 11.7,
+     "end": 19.0
+    },
+    {
+     "narration_en": "Worse, you can't see it coming. Black ice is so thin and clear, the bridge just looks wet.",
+     "start": 19.0,
+     "end": 24.7
+    },
+    {
+     "narration_en": "That's why bridges get their own warning sign: Bridge ices before road.",
+     "start": 24.7,
+     "end": 28.5
+    },
+    {
+     "narration_en": "Some bridges even protect themselves: sensors watch the deck, and when ice is on the way, nozzles spray anti-icing liquid before it can stick.",
+     "start": 28.5,
+     "end": 36.1
+    },
+    {
+     "narration_en": "But you can't count on that. So it's on you: ease off before the bridge, and cross it straight. No hard braking, no sudden steering.",
+     "start": 36.1,
+     "end": 44.0
+    },
+    {
+     "narration_en": "Because if you slam the brakes up here, you could be the one spinning.",
+     "start": 44.0,
+     "end": 48.4
+    }
+   ]
+  }
+ ]
+}

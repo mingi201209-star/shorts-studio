@@ -1,0 +1,126 @@
+{
+  "text": "A bridge has no blanket. Cold air hits it from above and below, so it loses heat from both sides, and freezes first.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.284208
+    },
+    {
+      "text": "bridge",
+      "start": 0.297375,
+      "end": 0.6395
+    },
+    {
+      "text": "has",
+      "start": 0.652625,
+      "end": 0.85
+    },
+    {
+      "text": "no",
+      "start": 0.863166,
+      "end": 1.073707
+    },
+    {
+      "text": "blanket",
+      "start": 1.086833,
+      "end": 1.560499
+    },
+    {
+      "text": "Cold",
+      "start": 1.94475,
+      "end": 2.326333
+    },
+    {
+      "text": "air",
+      "start": 2.339458,
+      "end": 2.444708
+    },
+    {
+      "text": "hits",
+      "start": 2.457875,
+      "end": 2.681541
+    },
+    {
+      "text": "it",
+      "start": 2.69475,
+      "end": 2.773708
+    },
+    {
+      "text": "from",
+      "start": 2.786833,
+      "end": 2.931583
+    },
+    {
+      "text": "above",
+      "start": 2.94475,
+      "end": 3.405291
+    },
+    {
+      "text": "and",
+      "start": 3.484208,
+      "end": 3.563166
+    },
+    {
+      "text": "below",
+      "start": 3.576333,
+      "end": 3.931583
+    },
+    {
+      "text": "so",
+      "start": 4.365791,
+      "end": 4.497374
+    },
+    {
+      "text": "it",
+      "start": 4.510541,
+      "end": 4.642124
+    },
+    {
+      "text": "loses",
+      "start": 4.65525,
+      "end": 4.971041
+    },
+    {
+      "text": "heat",
+      "start": 4.984208,
+      "end": 5.221041
+    },
+    {
+      "text": "from",
+      "start": 5.234208,
+      "end": 5.378958
+    },
+    {
+      "text": "both",
+      "start": 5.392125,
+      "end": 5.655291
+    },
+    {
+      "text": "sides",
+      "start": 5.668416,
+      "end": 6.247374
+    },
+    {
+      "text": "and",
+      "start": 6.471041,
+      "end": 6.563166
+    },
+    {
+      "text": "freezes",
+      "start": 6.576333,
+      "end": 7.063166
+    },
+    {
+      "text": "first",
+      "start": 7.076333,
+      "end": 7.563166
+    }
+  ],
+  "duration": 7.944,
+  "audio_sha256": "bd53ef613fde36af5c34faeebe512e97b0f032d656f3403c355163b2e3812071",
+  "available_seconds": 7.300000000000001,
+  "fits": false
+}

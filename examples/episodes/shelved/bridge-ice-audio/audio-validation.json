@@ -1,0 +1,360 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+5%",
+ "seconds": 48.128,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.8099989999999999,
+   "text": "Same road."
+  },
+  {
+   "start": 0.9699990000000001,
+   "end": 1.654207,
+   "text": "Same minute."
+  },
+  {
+   "start": 1.914207,
+   "end": 2.811081,
+   "text": "Back there, it's"
+  },
+  {
+   "start": 2.824248,
+   "end": 3.32429,
+   "text": "just wet."
+  },
+  {
+   "start": 3.48429,
+   "end": 3.957998,
+   "text": "But up here"
+  },
+  {
+   "start": 3.9711230000000004,
+   "end": 4.536914,
+   "text": "on the bridge,"
+  },
+  {
+   "start": 4.696914,
+   "end": 5.288997,
+   "text": "it's ice."
+  },
+  {
+   "start": 5.609003874999999,
+   "end": 6.214253875,
+   "text": "Here's why."
+  },
+  {
+   "start": 6.374253874999999,
+   "end": 7.2427118749999995,
+   "text": "The road lies on"
+  },
+  {
+   "start": 7.255836874999999,
+   "end": 8.047461875,
+   "text": "the ground, and"
+  },
+  {
+   "start": 8.060586875,
+   "end": 8.744794875,
+   "text": "the ground keeps"
+  },
+  {
+   "start": 8.757961875,
+   "end": 9.429044875,
+   "text": "warming it from"
+  },
+  {
+   "start": 9.442169875000001,
+   "end": 10.207460875,
+   "text": "below, like an"
+  },
+  {
+   "start": 10.220585875000001,
+   "end": 11.207418875,
+   "text": "electric blanket."
+  },
+  {
+   "start": 11.527425749999999,
+   "end": 12.277425749999999,
+   "text": "A bridge has"
+  },
+  {
+   "start": 12.290591749999999,
+   "end": 12.98792475,
+   "text": "no blanket."
+  },
+  {
+   "start": 13.24792475,
+   "end": 13.98471575,
+   "text": "Cold air hits"
+  },
+  {
+   "start": 13.99792475,
+   "end": 14.708465749999998,
+   "text": "it from above"
+  },
+  {
+   "start": 14.787382749999999,
+   "end": 15.52634075,
+   "text": "and below, so"
+  },
+  {
+   "start": 15.539507749999999,
+   "end": 16.250007749999998,
+   "text": "it loses heat"
+  },
+  {
+   "start": 16.263174749999997,
+   "end": 17.27634075,
+   "text": "from both sides,"
+  },
+  {
+   "start": 17.43634075,
+   "end": 18.52846575,
+   "text": "and freezes first."
+  },
+  {
+   "start": 18.848472625,
+   "end": 19.916387625,
+   "text": "Worse, you can't"
+  },
+  {
+   "start": 19.929555625,
+   "end": 20.574304624999996,
+   "text": "see it coming."
+  },
+  {
+   "start": 20.734304624999996,
+   "end": 21.523762624999996,
+   "text": "Black ice is"
+  },
+  {
+   "start": 21.536929625,
+   "end": 22.234262625,
+   "text": "so thin and"
+  },
+  {
+   "start": 22.247471625,
+   "end": 23.210095624999997,
+   "text": "clear, the bridge"
+  },
+  {
+   "start": 23.223262624999997,
+   "end": 23.946928624999998,
+   "text": "just looks wet."
+  },
+  {
+   "start": 24.2669355,
+   "end": 25.0563935,
+   "text": "That's why bridges"
+  },
+  {
+   "start": 25.069560499999998,
+   "end": 25.648476499999997,
+   "text": "get their own"
+  },
+  {
+   "start": 25.661685499999997,
+   "end": 26.821684499999996,
+   "text": "warning sign: Bridge"
+  },
+  {
+   "start": 26.8875185,
+   "end": 28.150642499999996,
+   "text": "ices before road."
+  },
+  {
+   "start": 28.470649374999997,
+   "end": 29.391731374999996,
+   "text": "Some bridges even"
+  },
+  {
+   "start": 29.404857374999995,
+   "end": 30.999024374999998,
+   "text": "protect\\Nthemselves: sensors"
+  },
+  {
+   "start": 31.012191374999997,
+   "end": 31.788524374999994,
+   "text": "watch the deck,"
+  },
+  {
+   "start": 31.948524374999995,
+   "end": 32.47485737499999,
+   "text": "and when ice"
+  },
+  {
+   "start": 32.48798337499999,
+   "end": 32.81694137499999,
+   "text": "is on the"
+  },
+  {
+   "start": 32.830108374999995,
+   "end": 34.174317374999994,
+   "text": "way, nozzles spray"
+  },
+  {
+   "start": 34.200650374999995,
+   "end": 35.700650374999995,
+   "text": "anti-icing liquid before"
+  },
+  {
+   "start": 35.713817375,
+   "end": 36.292733375,
+   "text": "it can stick."
+  },
+  {
+   "start": 36.61274025,
+   "end": 37.16536425,
+   "text": "But you can't"
+  },
+  {
+   "start": 37.17853125,
+   "end": 37.83640625,
+   "text": "count on that."
+  },
+  {
+   "start": 37.99640625,
+   "end": 38.614864250000004,
+   "text": "So it's on"
+  },
+  {
+   "start": 38.62798925,
+   "end": 39.22219625,
+   "text": "you: ease off"
+  },
+  {
+   "start": 39.23536325,
+   "end": 40.07744625,
+   "text": "before the bridge,"
+  },
+  {
+   "start": 40.23744625,
+   "end": 40.697987250000004,
+   "text": "and cross"
+  },
+  {
+   "start": 40.71115425,
+   "end": 41.22427925,
+   "text": "it straight."
+  },
+  {
+   "start": 41.38427925,
+   "end": 42.34482125,
+   "text": "No hard braking,"
+  },
+  {
+   "start": 42.50482125,
+   "end": 43.42586225,
+   "text": "no sudden steering."
+  },
+  {
+   "start": 43.745869125,
+   "end": 44.285369124999995,
+   "text": "Because if you"
+  },
+  {
+   "start": 44.298494125,
+   "end": 45.114327124999996,
+   "text": "slam the brakes"
+  },
+  {
+   "start": 45.127452125,
+   "end": 45.841659125,
+   "text": "up here, you"
+  },
+  {
+   "start": 45.854826124999995,
+   "end": 46.223242125,
+   "text": "could be the"
+  },
+  {
+   "start": 46.236410125,
+   "end": 46.867993125,
+   "text": "one spinning."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.5490038749999995,
+   "narration_en": "Same road. Same minute. Back there, it's just wet. But up here on the bridge, it's ice.",
+   "source_audio_sha256": "d1dc2b4e5e32c5804b2c2380bce727658d68d78c7f09534aa69b5d4d44502ddc"
+  },
+  {
+   "start": 5.5490038749999995,
+   "end": 11.467425749999999,
+   "narration_en": "Here's why. The road lies on the ground, and the ground keeps warming it from below, like an electric blanket.",
+   "source_audio_sha256": "f959b5bb4a50b60e14a09a43876871c7b69c291249a2e5e2b074c11849def7e7"
+  },
+  {
+   "start": 11.467425749999999,
+   "end": 18.788472624999997,
+   "narration_en": "A bridge has no blanket. Cold air hits it from above and below, so it loses heat from both sides, and freezes first.",
+   "source_audio_sha256": "53dcaa530125f02161cf7684bd15b8079ee87e9232bbac0624b6f54a61221898"
+  },
+  {
+   "start": 18.788472624999997,
+   "end": 24.206935499999997,
+   "narration_en": "Worse, you can't see it coming. Black ice is so thin and clear, the bridge just looks wet.",
+   "source_audio_sha256": "a24e0d6a4c9913048995ea07f41e1b5a5d7253802d3fe3b3365922c3aa8075a5"
+  },
+  {
+   "start": 24.206935499999997,
+   "end": 28.410649374999995,
+   "narration_en": "That's why bridges get their own warning sign: Bridge ices before road.",
+   "source_audio_sha256": "d4b1713347d98deae5ac3968f5201341a083360d0508df10af5ac4131b70d906"
+  },
+  {
+   "start": 28.410649374999995,
+   "end": 36.55274025,
+   "narration_en": "Some bridges even protect themselves: sensors watch the deck, and when ice is on the way, nozzles spray anti-icing liquid before it can stick.",
+   "source_audio_sha256": "256d8299ea8b3db6a930322c25fbeb5c3be588369947cbe92d8467159bdf91f3"
+  },
+  {
+   "start": 36.55274025,
+   "end": 43.685869124999996,
+   "narration_en": "But you can't count on that. So it's on you: ease off before the bridge, and cross it straight. No hard braking, no sudden steering.",
+   "source_audio_sha256": "a43fc4f4dfe309abf558b8572511a1fa6b43e3f82dbc81565aa158931c027f44"
+  },
+  {
+   "start": 43.685869124999996,
+   "end": 47.128,
+   "narration_en": "Because if you slam the brakes up here, you could be the one spinning.",
+   "source_audio_sha256": "bd430ee7eed8406e22074325ba9f0d48823227c1792f8a4a0e8480a636140941"
+  }
+ ],
+ "silence_gaps": [
+  0.395083,
+  0.312,
+  0.468146,
+  0.483021,
+  0.394062,
+  0.457021,
+  0.301,
+  0.433417,
+  0.434854,
+  0.426604,
+  0.471896
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.0,
+   -16.0,
+   -16.0,
+   -16.6,
+   -16.7,
+   -16.3,
+   -16.0,
+   -17.4,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "43bae88b9a570c6e628ca6c9ff87fc404b40256435645bcd6eba091f0655af6d",
+ "tail_hold_s": 1.0
+}
