@@ -41,7 +41,23 @@ jobs:
           req = json.load(open("examples/experiments/cap-film-request.json"))
           size = int(req.get("shard", 12))
           n, first, script = v2.frame_count(), 0, "render_cap_film.py"
-          include = [{"start": s, "end": min(s + size - 1, n - 1), "script": script} for s in range(first, n, size)]
+          # smaller shards where frames are slow (the volumetric steam): "shard_ranges": [{"frames": "a-b", "shard": k}, ...];
+          # the frames outside them in shards of `size`
+          ranges = sorted((*(int(v) for v in r["frames"].split("-")), int(r["shard"])) for r in req.get("shard_ranges", []))
+          assert all(0 <= a <= b < n and k > 0 for a, b, k in ranges), "a shard range is outside the film"
+          assert all(p[1] < q[0] for p, q in zip(ranges, ranges[1:])), "shard ranges overlap"
+          include, f = [], first
+          for a, b, k in ranges + [(n, n - 1, size)]:
+              while f < a:
+                  e = min(f + size - 1, a - 1)
+                  include.append({"start": f, "end": e, "script": script})
+                  f = e + 1
+              while f <= b:
+                  e = min(f + k - 1, b)
+                  include.append({"start": f, "end": e, "script": script})
+                  f = e + 1
+          assert [x["start"] for x in include] == sorted({x["start"] for x in include}) and include[-1]["end"] == n - 1
+          assert len(include) <= 256, "a matrix holds at most 256 jobs"
           if req.get("stills"):                                   # quality samples: one frame a job, no assembly
               include = [{"start": f, "end": f, "script": script} for f in req["stills"]]
           patch = req.get("patch") or {}                          # re-render frames a-b only; the rest from base_run's shards
@@ -133,7 +149,7 @@ jobs:
     needs: [plan, frames]
     if: ${{ !cancelled() && needs.plan.outputs.film == 'true' && needs.plan.result == 'success' && (needs.frames.result == 'success' || needs.frames.result == 'skipped') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065

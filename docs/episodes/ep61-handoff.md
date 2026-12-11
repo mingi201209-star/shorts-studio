@@ -63,38 +63,41 @@ Sound: `PYTHONPATH=$PWD python3 -m benchmarks.radiator_cap.cap_sfx <out dir>`. T
 Assembly: `PYTHONPATH=$PWD python3 -m benchmarks.radiator_cap.assemble_cap_film --panels <dir with cap-film-frames-*.json and frames> --out <dir>`.
 It has not been run end to end yet.
 
-## State of the look (latest probe: frames 118, 334, 393, 609, 846, 1032)
+## Second session (2026-12-11 23:00 - 12-12 KST), branch `claude/cool-pascal-2362wg`
 
-- **Fixed, not yet checked by a render:** the bubbles, the crack, the coolant in the cap's neck and the pressure arrows had
-  world coordinates on meshes parented to the section roots, so they were drawn at twice the offset and never showed. Commit
-  6bce870 puts them in their root's frame. Re-render C1 (393), D3 (609), E4 (846, the reveal), D2 (558), E3 (796) and F3 (the
-  crack, frames 953-995) to confirm. The bubbles should show as white pearls on the coloured coolant face.
-- **Airflow (B4, 334):** the overlay arrows read well (cool air in at the grille, warm air up out of the bay).
-- **Section coolant (`cap_set._section_fill`):** now an opaque lit liquid face. It reads as a pale flat panel; try a deeper
-  base and less emission (the factor 0.9 → about 0.5) once the bubbles show.
-- **A3 froth column (118):** still looks like a glass or ice sculpture. It needs to read as foam and spray: more broken up,
-  softer edges, more droplets around it.
-- **G1 pour (1032):** the jug still reads as a white glove. It is cut off at the top left (its part box is 2.04 frames wide) and
-  the hood prop rod crosses the frame. Pull the `POUR`/`POUR_END` cameras back so the whole jug and the neck are in frame, and
-  keep `part_closeup` (the part ≥ 35 % of the frame's width or height, ≥ 70 % of it in frame).
-- **B3:** the radiator is hidden from above (part visibility 0.138); consider making the part the hoses only.
-- **Captions:** a number and its unit come as one timed word from the voice ("212 degrees"); `cap_timeline.words` splits them.
-  The wrap now leaves room for the popped word, so 14 of 58 chunks take two lines.
+Environment: the cloud environment "shorts-studio" (personal, saved for this repository) allows download.blender.org,
+dl.polyhaven.org and two GitHub artifact storage hosts (productionresultssa13/sa30.blob.core.windows.net). GitHub puts each
+artifact on one of many such hosts (run 48805850361's final artifact sat on productionresultssa11, which is not allowed): downloading
+an artifact may need its host added (update_environment, the owner approves). `ep05-review/` is now in .gitignore (it was not).
+
+Done:
+- The look: the bubbles, the crack, the neck's coolant and the pressure arrows render (the 6bce870 fix works); the section coolant is
+  deeper (base x0.38, glow x0.5); the bubbles are smooth (icosphere subdivision 2); the jet is a matte foam whose edge dissolves,
+  narrower (radius growth 1.7), with 5400 droplets; the pour comes from the neck's left and the POUR cameras stand front left, so
+  the whole jug and the neck are in frame and the prop rod is off to the right; B3 is on the upper hose from over the left fender
+  (part HOSES, named by object); the headlamp backs sit under the support bar (the prop rod's pivot was inside one).
+- Measurements fixed: part visibility sampled a stride of a swept tube's vertices (one side of each ring only): now a seeded spread
+  of 160; the opening's subject for an eruption is `eruption_box` (the neck, the jet, the central 90 % of the droplets on screen, each
+  dense puff's core), not the meshes' boxes (droplets landed on the ground by the camera put it 18 % in frame); the shut hood's skin
+  against the body it was cut from is skipped by the clip check (they share the seam).
+- Checks: clip check 0 over 1320 frames; static check: the engine and the cutaways clean, the bay's pairs are the car's solid lower
+  body block and the underbody (as the playbook says). Storyboard of 28 frames sent to the owner (ep05-review/EP61-storyboard.jpg).
+- CI: `.github/workflows/ep61-cap-film.yml` (asset fetch with retries; a 1 fps whole-film contact sheet in the log, decoded from
+  SHEET_B64). Low-res preview run 48805850361: 15 of 17 gates PASS; opening_hook and visible_action (one bubble on D3's last frame)
+  failed and are fixed in b534725 (local telemetry over all frames: both PASS).
+- Publish kit draft: `examples/episodes/ep61-publish-kit/README.md`.
+
+Render cost: the steam is volumetric (46 puffs, volume bounces 3). CI's heaviest shard (frames 56-63, A1) took 21 min at 0.3 scale
+and 12 samples, so 1080x1920 at 32 samples (EP.60's full render: shard 8, res 1.0, 32 samples, per the request file's history; the
+first handoff's "shard 12, 0.6667, 12" is not what EP.60 used) would take hours a frame there.
 
 ## Still to do
 
-1. Finish the look fixes above. Render one frame per shot (about 28) at `--res-scale 0.3` and send the owner a contact sheet
-   with a short Korean summary.
-2. `--telemetry-only` over all 1320 frames (part_closeup, part_visible, sky text), `--static-check`, `--clip-check` (0).
-3. Low-res local frames → `cap_sfx` → `assemble_cap_film`: every gate PASS.
-4. CI: copy `.github/workflows/ep60-fuel-film.yml` to `ep61-cap-film.yml` (request file
-   `examples/experiments/cap-film-request.json`, script `render_cap_film.py`, grep `CAP_FILM_FRAME`, artifacts
-   `cap-film-panels-*`, the final job runs `assemble_cap_film.py`). Add a step that fetches the Poly Haven assets with retries
-   (`cap_set.fetch()` through Blender) before rendering: the download helper `door_real._get` has no retry.
-5. A low-res CI preview, then the full render (EP.60 used shard size 12, `--res-scale 0.6667`, 12 samples).
-6. Thumbnail from the eruption, publish kit `examples/episodes/ep61-publish-kit/README.md` (title, description, pinned comment,
-   claims table; note that many newer cars put the pressure cap on the coolant reservoir instead of the radiator), and deliver
-   `ep05-review/EP61-radiator-cap.mp4` (that folder is git-ignored).
+1. The full render: started 2026-12-12 01:10 KST at 1080x1920, 16 samples, shards of 2 for frames 0-71, of 4 for 96-127 and
+   1288-1319, of 8 elsewhere (`shard_ranges` in the request; 200 jobs). Measured: frame 60 at 0.6667 scale and 12 samples took
+   397 s here (CI is about 1.7x slower on these frames), so a full-res, 16-sample steam frame is about 38 min on CI. Every gate PASS.
+2. Thumbnail from the eruption; fill the publish kit's gates, run and hash; deliver `ep05-review/EP61-radiator-cap.mp4`.
+3. Nobody has listened to the mix: say so when sending.
 
 ## Waiting on the owner
 
