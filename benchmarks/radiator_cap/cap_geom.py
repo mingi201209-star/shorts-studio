@@ -81,21 +81,37 @@ OVERFLOW_HOSE = [OVERFLOW, (OVERFLOW[0] + 0.035, OVERFLOW[1] - 0.005, OVERFLOW[2
 
 # ---------------------------------------------------------------- the geyser (the cap off a hot engine)
 GRAV = 9.81
-CAP_V0 = (0.55, 0.32, 3.30)                 # the cap's take-off (m/s): up, a little out to the right and forward
+CAP_V0 = (1.6, 0.9, 4.6)                    # the cap's take-off (m/s): up, out over the right fender and forward (it clears
+                                            # the open hood, whose front edge stands behind the neck, and lands on the drive)
 CAP_SPIN = (11.0, 15.0, 5.0)                # its tumble (rad/s about x, y, z)
 JET_V = (3.4, 6.0)                          # the droplets' launch speeds (m/s)
 JET_SPREAD = math.radians(10.0)             # their cone's half-angle
 JET_TILT = (0.05, 0.04)                     # the jet leans a little to the right and forward (x, y per unit up)
 JET_RISE, JET_HOLD, JET_FALL = 0.08, 1.30, 2.6    # the jet's rate: up in 0.08 s, full to 1.3 s, gone by 2.6 s (after the pop)
-N_DROPS = 1400                              # droplets launched over the eruption
+N_DROPS = 2600                              # droplets launched over the eruption
 STEAM_TAU = 2.4                             # the steam keeps coming, dying away this slowly
 
 
+def _cap_land() -> float:
+    """When the flying cap comes down to the ground (its outer radius above it)."""
+    a, b, c = 0.5 * GRAV, -CAP_V0[2], CAP_R - SEAT_Z
+    return (-b + math.sqrt(b * b - 4.0 * a * c)) / (2.0 * a)
+
+
 def cap_flight(t: float) -> dict:
-    """The cap blown off the neck at t = 0 (s): its centre and its tumble angles. Before 0 it sits on the neck."""
+    """The cap blown off the neck at t = 0 (s): its centre and its tumble angles. Before 0 it sits on the neck; once it comes down on
+    the drive it lies there flat (whichever way up the tumble left it), where it fell."""
     c0 = (NECK_C[0], NECK_C[1], SEAT_Z)
     if t <= 0.0:
         return {"c": c0, "rot": (0.0, 0.0, 0.0), "flying": False}
+    tl = _cap_land()
+    if t >= tl:
+        rx, ry, rz = (w * tl for w in CAP_SPIN)
+        kx, ky = round(rx / math.pi), round(ry / math.pi)
+        up = (kx + ky) % 2 == 0                              # the shell's skirt (2.5 mm under the seat) or its top (6.2 mm) on the drive
+        z = 0.0026 if up else 0.0063
+        return {"c": (c0[0] + CAP_V0[0] * tl, c0[1] + CAP_V0[1] * tl, z), "rot": (kx * math.pi, ky * math.pi, rz), "flying": False,
+                "landed": True}
     x = c0[0] + CAP_V0[0] * t
     y = c0[1] + CAP_V0[1] * t
     z = c0[2] + CAP_V0[2] * t - 0.5 * GRAV * t * t

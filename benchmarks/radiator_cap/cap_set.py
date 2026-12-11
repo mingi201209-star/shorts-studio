@@ -43,7 +43,9 @@ TEX.update({"snow_02_diff": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb569820
             "snow_02_rough": "9cfa994318ef190d4540875a166c7c745184c1a166e82271bca7c0a628f8820f"})
 WINTER_HDRI = ("birchwood_4k.exr", "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/4k/birchwood_4k.exr",
                "6a9a739c705aa9ffb61ebf2b03425934bac18371259c62569a8cb907475192f3")
-SUN_FROM = Vector((0.62, 0.78, 0.0))               # the sun ahead and to the right of the car: it rims the steam against the hood
+SUN_FROM = Vector((-0.479, 0.878, 0.0))            # the low sun ahead of the car, to its left: behind the opening's camera, so the steam's
+                                                   # near side is sunlit (white), and every bay view looks at the HDRI's hedges and houses,
+                                                   # away from its parking sign and the parked car's plate (the renderer checks)
 STUDIO = Vector(g.STUDIO)
 CAPCUT = Vector(g.CAPCUT)
 CHERRY = (0.30, 0.008, 0.012)                       # the car's paint
@@ -212,8 +214,8 @@ def _steam():
         nt.nodes.remove(nd)
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     vol = nt.nodes.new("ShaderNodeVolumePrincipled")
-    vol.inputs["Color"].default_value = (0.93, 0.95, 0.97, 1)
-    vol.inputs["Anisotropy"].default_value = 0.35
+    vol.inputs["Color"].default_value = (0.96, 0.97, 0.98, 1)
+    vol.inputs["Anisotropy"].default_value = 0.15     # a little forward: sunlit from the camera's side, the steam stays white
     vol.inputs["Absorption Color"].default_value = (0.92, 0.92, 0.94, 1)
     co = nt.nodes.new("ShaderNodeTexCoord")
     info = nt.nodes.new("ShaderNodeObjectInfo")
@@ -267,7 +269,7 @@ def _steam():
     gain.operation = "MULTIPLY"
     gain.name = gain.label = "Density"
     nt.links.new(m2.outputs[0], gain.inputs[0])
-    gain.inputs[1].default_value = 22.0                        # per metre, at a puff's core (its colour's red channel = 1)
+    gain.inputs[1].default_value = 26.0                        # per metre, at a puff's core (its colour's red channel = 1)
     nt.links.new(gain.outputs[0], vol.inputs["Density"])
     nt.links.new(vol.outputs[0], out.inputs["Volume"])
     return mt
@@ -295,7 +297,7 @@ def materials() -> dict:
     M["res"] = R.pbr("Reservoir plastic", (0.82, 0.80, 0.74), 0.35, 0.0, Transmission_Weight=0.55, Subsurface_Weight=0.25)
     R.micro(M["res"], scale=1200.0, bump=0.04, rough_var=0.2, smudge=0.5)
     M["coolant"] = _liquid("Coolant", (0.18, 0.85, 0.22))
-    M["spray"] = R.pbr("Coolant spray", (0.55, 0.95, 0.55), 0.05, 0.0, Transmission_Weight=0.8, IOR=1.34)
+    M["spray"] = R.pbr("Coolant spray", (0.12, 0.72, 0.07), 0.08, 0.0, Transmission_Weight=0.30, IOR=1.34)   # green antifreeze
     M["red"] = R.pbr("Red terminal cover", (0.42, 0.012, 0.012), 0.4, 0.0)
     M["yellow"] = R.pbr("Yellow plastic", (0.75, 0.48, 0.02), 0.4, 0.0)
     M["insulation"] = R.pbr("Hood insulation", (0.028, 0.028, 0.03), 0.95, 0.0)
@@ -309,9 +311,9 @@ def materials() -> dict:
     M["steam"] = _steam()
     M["streak"] = VS.emitter("Air streak", (0.3, 0.85, 1.0), 9.0, attr="air_col")
     # the studio
-    M["cut"] = R.pbr("Section face", (0.30, 0.30, 0.31), 0.38, 0.85)
+    M["cut"] = R.pbr("Section face", (0.34, 0.345, 0.36), 0.36, 0.85)
     R.micro(M["cut"], scale=2400.0, bump=0.04, rough_var=0.25, smudge=0.15)
-    M["cut_iron"] = R.pbr("Section face iron", (0.17, 0.17, 0.175), 0.42, 0.6)
+    M["cut_iron"] = R.pbr("Section face iron", (0.085, 0.082, 0.08), 0.5, 0.55)
     R.micro(M["cut_iron"], scale=3000.0, bump=0.05, rough_var=0.25, smudge=0.1)
     M["liner"] = VS.cast_iron("Liner iron", (0.12, 0.12, 0.125), rust=0.0)
     M["piston"] = R.pbr("Piston", (0.5, 0.5, 0.51), 0.33, 1.0)
@@ -1013,9 +1015,9 @@ def lamps() -> dict:
         L[name] = o
         return o
     s = STUDIO + Vector((0.0, 0.0, 0.18))
-    area("sec_key", s + Vector((-0.55, -0.6, 0.45)), s, 0.7)
-    area("sec_rim", s + Vector((0.5, 0.45, 0.35)), s, 0.5, (0.85, 0.9, 1.0))
-    area("sec_fill", s + Vector((-0.6, 0.55, -0.15)), s, 0.8)
+    area("sec_key", s + Vector((-0.25, -0.75, 0.55)), s, 0.5)               # from the side and above: the cut face shades across
+    area("sec_rim", s + Vector((0.30, 0.65, 0.62)), s, 0.45, (0.85, 0.9, 1.0))     # behind, above: edges and the valvetrain
+    area("sec_fill", s + Vector((-0.7, 0.4, -0.1)), s, 0.8)
     q = CAPCUT
     area("cap_key", q + Vector((-0.25, -0.22, 0.2)), q, 0.25)
     area("cap_rim", q + Vector((0.2, 0.2, 0.18)), q, 0.2, (0.85, 0.9, 1.0))
@@ -1060,7 +1062,7 @@ def world(sc) -> dict:
 
 LAMPS = {"bay": {"bay_fill": 80.0},
          "winter": {"bay_fill": 30.0},
-         "studio": {"sec_key": 30.0, "sec_rim": 26.0, "sec_fill": 7.0, "cap_key": 6.0, "cap_rim": 5.0, "cap_fill": 1.6}}
+         "studio": {"sec_key": 16.0, "sec_rim": 30.0, "sec_fill": 2.5, "cap_key": 6.0, "cap_rim": 5.0, "cap_fill": 1.6}}
 
 
 def set_mode(ctx, mode: str) -> None:
@@ -1111,7 +1113,7 @@ def build(source, samples: int) -> dict:
     sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     sc.cycles.max_bounces = 8
     sc.cycles.transmission_bounces = 8
-    sc.cycles.volume_bounces = 1
+    sc.cycles.volume_bounces = 3                       # light bounces round inside the steam: it turns white
     sc.cycles.volume_step_rate = 2.0
     sc.cycles.volume_max_steps = 256
     sc.cycles.blur_glossy = 0.5

@@ -46,6 +46,9 @@ ALLOWED = {frozenset(p) for p in (
 DYNAMIC = ("cap", "hood", "prop", "jug", "sec_cap", "sec_valve", "sec_seal", "sec_spring", "sec_piston", "eng_pin", "eng_rod",
            "eng_crank", "eng_valve", "eng_vspring", "eng_cam")
 SHUTTER = 0.5 / 24.0                 # a 180-degree shutter (s of film time); the droplets' streaks scale with the slow motion
+# writing in the summer HDRI (its pixel boxes, u and v from the top left): a parking sign and a parked car's number plate. No bay
+# frame may look toward them (rule: no text in the scene but the captions and the cards).
+HDRI_TEXT = {"parking sign": (0.136, 0.158, 0.410, 0.450), "number plate": (0.303, 0.328, 0.543, 0.567)}
 
 
 def arguments():
@@ -548,7 +551,7 @@ def place(ctx, st) -> dict:
     if st["set"] in ("eng", "capcut"):
         lo, tg = Vector(cam["loc"]), Vector(cam["target"])
         dv = (tg - lo).normalized()
-        ctx["card"].matrix_world = Matrix.Translation(tg + dv * (0.5 if st["set"] == "eng" else 0.12)) @ dv.to_track_quat("Z", "Y").to_matrix().to_4x4()
+        ctx["card"].matrix_world = Matrix.Translation(tg + dv * (1.0 if st["set"] == "eng" else 0.12)) @ dv.to_track_quat("Z", "Y").to_matrix().to_4x4()
         ctx["card"].hide_render = False
     bpy.context.view_layer.update()
     for k, v in st.get("points3", {}).items():
@@ -560,11 +563,31 @@ def place(ctx, st) -> dict:
            "cam": {"loc": [round(x, 5) for x in cam["loc"]], "target": [round(x, 5) for x in cam["target"]], "lens": round(cam["lens"], 4),
                    "roll": round(cam["roll"], 4)}}
     out.update({k: (round(v, 6) if isinstance(v, float) else v) for k, v in info.items()})
+    if st["set"] == "bay":
+        out["hdri_text"] = hdri_text(ctx)
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in G[key]]
         out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
     return out
+
+
+def hdri_text(ctx) -> list[str]:
+    """The HDRI's writing that falls inside the picture (its box's corners and middle, seen from the camera, at infinity)."""
+    from benchmarks.doorhandle import door_real as R
+    cam = ctx["cam"]
+    loc = cam.matrix_world.translation
+    hits = []
+    for name, (u0, u1, v0, v1) in HDRI_TEXT.items():
+        for u in (u0, 0.5 * (u0 + u1), u1):
+            for v in (v0, 0.5 * (v0 + v1), v1):
+                q = world_to_camera_view(ctx["sc"], cam, loc + R.plate_dir(ctx["W"]["rot"], u, v) * 5000.0)
+                if q.z > 0 and -0.02 <= q.x <= 1.02 and -0.02 <= q.y <= 1.02:
+                    hits.append(name)
+                    break
+            if hits and hits[-1] == name:
+                break
+    return hits
 
 
 # ---------------------------------------------------------------- no part passes through another

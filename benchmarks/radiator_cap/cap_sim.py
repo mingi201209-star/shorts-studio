@@ -52,7 +52,7 @@ class Drops:
         rr = g.NECK_RI * 0.8 * np.sqrt(rng.uniform(0.0, 1.0, n))
         pa = rng.uniform(0.0, 2 * math.pi, n)
         self.p0 = NECK_TOP + (rr * np.cos(pa))[:, None] * ua + (rr * np.sin(pa))[:, None] * va
-        self.r = np.exp(rng.uniform(math.log(0.0012), math.log(0.0045), n))
+        self.r = np.exp(rng.uniform(math.log(0.0026), math.log(0.0075), n))
         self.k = g.GRAV / (4.0 + 1500.0 * self.r)            # drag rate (1/s): g / terminal speed
 
     def at(self, t: float) -> dict:
@@ -86,7 +86,7 @@ def column(t: float, n: int = 26) -> list:
         s = hb * i / (n - 1)
         wob = 0.004 * rate * (s / hb) * np.array((math.sin(37.0 * t + 21.0 * s), math.cos(29.0 * t + 17.0 * s)))
         c = NECK_TOP + AXIS * s + ua * wob[0] + va * wob[1]
-        r = g.NECK_RI * (0.80 + 1.6 * s / hb) * (0.75 + 0.25 * rate) * (1.0 + 0.12 * math.sin(53.0 * t + 40.0 * s))
+        r = g.NECK_RI * (0.85 + 2.4 * s / hb) * (0.75 + 0.25 * rate) * (1.0 + 0.12 * math.sin(53.0 * t + 40.0 * s))
         if i == n - 1:
             r *= 0.4
         out.append((c, r))
@@ -96,6 +96,7 @@ def column(t: float, n: int = 26) -> list:
 # ---------------------------------------------------------------- the steam
 PUFF_DT = 0.085                     # a puff leaves the neck every PUFF_DT (s), the slots reused round-robin
 PUFF_LIFE = 3.6
+BREEZE = (-0.21, 0.13)              # the breeze (m/s, x and y): toward the car's left front, so the plume leans over the open bay
 
 
 def steam_rate(te: float) -> float:
@@ -106,12 +107,15 @@ def steam_rate(te: float) -> float:
 
 
 def puffs(t: float, n_slots: int, seed: int = 7) -> list:
-    """The steam puffs alive at t: (centre, radius, density 0..1, random). Each slot shows its latest puff; a puff rises fast, slows,
-    drifts with the breeze and swells, thinning as it goes."""
+    """The steam puffs alive at t: (centre, radius, density 0..1, random). Each slot shows its latest puff. A puff is thrown up the
+    jet fast and braked hard by the air (it billows out rather than rising as a column), then buoyancy lifts it slowly while the breeze
+    bends the plume over; it swells and thins as it goes. Steam is clear where it leaves the neck and turns to white mist as it mixes
+    with the air, so a puff fades in over its first 0.15 s (the liquid jet shows through at the neck)."""
     rng = np.random.default_rng(seed)
     jit = rng.uniform(-0.5, 0.5, (n_slots, 6))
     out = []
     period = n_slots * PUFF_DT
+    ua, va = _basis(AXIS)
     for k in range(n_slots):
         if t < k * PUFF_DT:
             continue
@@ -124,14 +128,15 @@ def puffs(t: float, n_slots: int, seed: int = 7) -> list:
         if s < 0.02:
             continue
         j = jit[k]
-        v0 = 1.2 + 2.6 * s + 0.6 * j[0]                      # up (m/s), slowed by the air (tau 0.55 s)
-        tau = 0.55
-        rise = v0 * tau * (1.0 - math.exp(-age / tau)) + 0.32 * age     # then buoyancy keeps it going
-        drift = np.array((0.10 + 0.08 * j[1], 0.22 + 0.10 * j[2], 0.0)) * age       # the breeze (toward the camera side)
-        side = np.array((j[3], j[4], 0.0)) * 0.09 * math.sqrt(age)
-        c = NECK_TOP + AXIS * rise + drift + side
-        r = 0.035 + 0.30 * math.sqrt(age) * (0.8 + 0.4 * s) * (1.0 + 0.25 * j[5])
-        dens = s * math.exp(-age / 1.25) * min(1.0, age / 0.06)
+        v0 = (1.2 + 3.0 * s) * (1.0 + 0.35 * j[0])            # up the jet (m/s), braked by the air (tau 0.24 s)
+        tau = 0.24
+        rise = v0 * tau * (1.0 - math.exp(-age / tau)) + 0.22 * age     # then buoyancy keeps it going, slowly
+        spread = 0.30 * age ** 0.7 * (0.6 + 0.4 * s)             # it billows out sideways from the jet
+        side = (ua * j[3] + va * j[4]) * 2.0 * spread
+        drift = np.array((BREEZE[0], BREEZE[1], 0.0)) * age ** 1.3     # the breeze bends the plume over (it takes hold slowly)
+        c = NECK_TOP + AXIS * rise + side + drift
+        r = 0.035 + 0.30 * age ** 0.6 * (0.8 + 0.4 * s) * (1.0 + 0.25 * j[5])
+        dens = s * math.exp(-age / 1.1) * min(1.0, age / 0.15) ** 1.5
         out.append((c, r, dens, float(j[5] + 0.5)))
     return out
 
@@ -245,23 +250,24 @@ def pour(u: float, n: int = 22) -> list:
     return out
 
 
-N_STREAKS = 44
+N_STREAKS = 70
 
 
 def air_streaks(t: float, seed: int = 5) -> list:
-    """Air through the radiator (from the grille, +y, to the fan, -y): short streaks (tail, head, warmth 0..1) moving at 2.2 m/s,
-    picking up the heat as they cross the core."""
+    """Air through the radiator: streaks (tail, head, warmth 0..1) rushing in from ahead of the car (+y) at 2.6 m/s, through the
+    grille and the core, out behind the fan; cool (blue) until they cross the core, warm (orange) after it. Where the body hides them
+    (inside the nose) they are drawn all the same: the camera sees them only ahead of the car and behind the radiator."""
     rng = np.random.default_rng(seed)
     x = rng.uniform(g.CORE["x0"] + 0.03, g.CORE["x1"] - 0.03, N_STREAKS)
     z = rng.uniform(g.CORE["z0"] + 0.03, g.CORE["z1"] - 0.03, N_STREAKS)
     ph = rng.uniform(0.0, 1.0, N_STREAKS)
-    y_in, y_out = g.RAD_Y + 0.16, g.RAD_Y - 0.20
+    y_in, y_out = g.RAD_Y + 0.85, g.RAD_Y - 0.24
     span = y_in - y_out
     out = []
     for i in range(N_STREAKS):
-        q = (t * 2.2 / span + ph[i]) % 1.0
+        q = (t * 2.6 / span + ph[i]) % 1.0
         head = y_in - q * span
-        tail = min(y_in, head + 0.07)
+        tail = min(y_in, head + 0.11)
         warm = min(max((g.RAD_Y - head) / 0.06 + 0.5, 0.0), 1.0)
         out.append((np.array((x[i], tail, z[i])), np.array((x[i], head, z[i])), warm))
     return out
