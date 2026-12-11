@@ -124,7 +124,7 @@ BORE_R = 0.0405
 LINER_RO = 0.0535                           # the cylinder liner's outside: the water jacket's inner wall
 JACKET_RO = 0.0735                          # the water jacket's outer wall
 JACKET_Z = (0.108, 0.2255)
-BORE_Z0 = 0.03
+BORE_Z0 = 0.09                              # the bore runs down into the crankcase (a round cavity across the block, round the crank)
 DECK_Z = 0.235                              # the block's top (from the section's bottom)
 GASKET = 0.0015
 HEAD_Z1 = 0.355
@@ -132,6 +132,55 @@ HEAD_JACKET = {"ri": 0.052, "ro": 0.085, "z0": 0.262, "z1": 0.287}
 CHAMBER = {"r": 0.040, "h": 0.016}          # the combustion chamber: a shallow dome in the head over the bore
 PISTON_Z = (0.170, 0.234)                   # the piston's skirt bottom and crown (at top dead centre, 1 mm under the deck)
 PISTON_STROKE = 0.060
+# the moving parts that make it read as an engine: the crank, the rod and the pin; two valves worked by two camshafts; the plug.
+# Everything is a half (x >= 0) like the block, cut on the x = 0 plane; the crank's axis and the camshafts run along x.
+ENG = dict(
+    crank_zc=0.060, crank_r=PISTON_STROKE / 2, rod_l=0.108,            # the pin's height at top dead centre: zc + r + l = 0.198
+    pin_r=0.0085, small_r=0.0135, small_bore=0.0088, big_r=0.0145, big_bore=0.0098, rod_t=0.007,
+    crank_pin_r=0.0095, web_r=0.040, web_x=(0.0085, 0.017), journal_r=0.018, cavity_r=0.047,
+    zr=DECK_Z + GASKET + CHAMBER["h"],                                  # the chamber's roof: the closed valves' faces
+    valve_y=0.019, head_r=0.0145, stem_r=0.0035, pocket_r=0.0150, pocket_h=0.008, guide_r=0.0042,
+    ret_z=(0.1265, 0.1295), stem_top=0.1292,                            # the spring retainer and the stem's top (under the cam)
+    cam_rb=0.010, cam_lift=0.006, cam_width=math.radians(100.0), cam_half_w=0.006, cam_x1=0.085,
+    spring_r=0.0085, spring_wire=0.0012, spring_coils=5.0,
+    plug_x=0.022, plug_hole=0.0058,
+    tower_x=(0.045, 0.062), tower_bore=0.0104,
+)
+ENG["cam_z"] = ENG["zr"] + ENG["ret_z"][1] + 0.0002 + ENG["cam_rb"]   # the cam's base circle clears the retainer by 0.2 mm
+ENG["pin_z_tdc"] = ENG["crank_zc"] + ENG["crank_r"] + ENG["rod_l"]
+
+
+def cam_radius(psi: float) -> float:
+    """The cam lobe's radius psi radians off its nose: the base circle with a cosine-squared bump."""
+    w = ENG["cam_width"]
+    psi = (psi + math.pi) % (2 * math.pi) - math.pi
+    bump = ENG["cam_lift"] * math.cos(math.pi * psi / w) ** 2 if abs(psi) < w / 2 else 0.0
+    return ENG["cam_rb"] + bump
+
+
+def cam_follower_lift(phi: float, n: int = 720) -> float:
+    """How far a flat follower under the cam is pushed down when the nose points phi radians off straight down: the profile's
+    support (its farthest reach straight down) less the base circle, so the follower rides the cam without ever cutting into it."""
+    best = 0.0
+    for k in range(n):
+        psi = 2 * math.pi * k / n
+        best = max(best, cam_radius(psi) * math.cos(psi - phi))
+    return best - ENG["cam_rb"]
+
+
+def engine_pose(cycle: float) -> dict:
+    """The engine at a point of its four-stroke cycle (0..1 = 720 crank degrees; 0 = top dead centre on the firing stroke):
+    the crank angle, the pin's height (the exact slider-crank), the rod's tilt, the cams' angles and the valves' lifts."""
+    th = 4.0 * math.pi * cycle
+    r, l, zc = ENG["crank_r"], ENG["rod_l"], ENG["crank_zc"]
+    s = r * math.sin(th)
+    pin_z = zc + r * math.cos(th) + math.sqrt(l * l - s * s)
+    out = {"theta": th, "pin_z": pin_z, "piston_dz": pin_z - ENG["pin_z_tdc"], "rod_tilt": math.asin(s / l),
+           "crank_pin": (s, zc + r * math.cos(th))}
+    for v, peak in (("exhaust", math.radians(270.0)), ("intake", math.radians(450.0))):
+        beta = (th - peak) / 2.0                                       # the camshafts turn at half the crank's speed
+        out[v] = {"cam": beta, "lift": cam_follower_lift(beta)}
+    return out
 CRACK = [(0.104, 0.162), (0.0975, 0.170), (0.1000, 0.180), (0.0915, 0.188), (0.0950, 0.196), (0.0865, 0.203), (0.0890, 0.211),
          (0.0805, 0.218), (0.0735, 0.221)]       # (y, z) on the cut face: from the block's outer wall in to the jacket, where ice splits it
 

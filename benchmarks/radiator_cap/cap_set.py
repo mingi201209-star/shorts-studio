@@ -237,7 +237,19 @@ def _steam():
     nz.inputs["Detail"].default_value = 8.0
     nz.inputs["Roughness"].default_value = 0.62
     nt.links.new(off.outputs[0], nz.inputs["Vector"])
-    nt.links.new(info.outputs["Random"], nz.inputs["W"])
+    tm = nt.nodes.new("ShaderNodeValue")
+    tm.name = tm.label = "Time"
+    tm.outputs[0].default_value = 0.0
+    w = nt.nodes.new("ShaderNodeMath")
+    w.operation = "MULTIPLY_ADD"                               # W = random * 9 + time * 0.8: each puff its own, boiling as it goes
+    nt.links.new(info.outputs["Random"], w.inputs[0])
+    w.inputs[1].default_value = 9.0
+    tw = nt.nodes.new("ShaderNodeMath")
+    tw.operation = "MULTIPLY"
+    nt.links.new(tm.outputs[0], tw.inputs[0])
+    tw.inputs[1].default_value = 0.8
+    nt.links.new(tw.outputs[0], w.inputs[2])
+    nt.links.new(w.outputs[0], nz.inputs["W"])
     sh = nt.nodes.new("ShaderNodeMapRange")
     sh.inputs["From Min"].default_value, sh.inputs["From Max"].default_value = 0.38, 0.72
     nt.links.new(nz.outputs["Fac"], sh.inputs["Value"])
@@ -251,7 +263,12 @@ def _steam():
     m2.operation = "MULTIPLY"
     nt.links.new(m1.outputs[0], m2.inputs[0])
     nt.links.new(sep.outputs[0], m2.inputs[1])
-    nt.links.new(m2.outputs[0], vol.inputs["Density"])
+    gain = nt.nodes.new("ShaderNodeMath")
+    gain.operation = "MULTIPLY"
+    gain.name = gain.label = "Density"
+    nt.links.new(m2.outputs[0], gain.inputs[0])
+    gain.inputs[1].default_value = 22.0                        # per metre, at a puff's core (its colour's red channel = 1)
+    nt.links.new(gain.outputs[0], vol.inputs["Density"])
     nt.links.new(vol.outputs[0], out.inputs["Volume"])
     return mt
 
@@ -300,6 +317,12 @@ def materials() -> dict:
     M["piston"] = R.pbr("Piston", (0.5, 0.5, 0.51), 0.33, 1.0)
     R.micro(M["piston"], scale=2000.0, bump=0.02, rough_var=0.25, smudge=0.45)
     M["gasket"] = R.pbr("Head gasket", (0.25, 0.25, 0.26), 0.35, 1.0)
+    M["steel"] = R.pbr("Forged steel", (0.30, 0.30, 0.31), 0.32, 1.0)
+    R.micro(M["steel"], scale=2200.0, bump=0.05, rough_var=0.3, smudge=0.4)
+    M["cam"] = R.pbr("Ground steel", (0.55, 0.55, 0.56), 0.17, 1.0)
+    R.micro(M["cam"], scale=3000.0, bump=0.01, rough_var=0.2, smudge=0.3)
+    M["spring"] = R.pbr("Spring steel", (0.24, 0.24, 0.26), 0.3, 1.0)
+    M["ceramic"] = R.pbr("Plug ceramic", (0.86, 0.85, 0.80), 0.22, 0.0, coat_weight=0.4, coat_roughness=0.1)
     M["fill"] = _section_fill("Section coolant")
     M["fill_head"] = _section_fill("Section coolant (head)")
     M["ice"] = R.pbr("Ice", (0.80, 0.90, 1.0), 0.18, 0.0, Transmission_Weight=0.35, Emission_Color=(0.55, 0.75, 1.0, 1),
@@ -312,11 +335,28 @@ def materials() -> dict:
     M["heat"] = VS.emitter("Hot wall", (1.0, 0.35, 0.08), 0.0)
     M["sec_tank"] = R.pbr("Section tank nylon", (0.03, 0.03, 0.032), 0.4, 0.0)
     M["arrow"] = VS.emitter("Pressure arrow", (1.0, 0.55, 0.15), 7.0)
-    M["backdrop"] = R.pbr("Studio backdrop", (0.09, 0.095, 0.1), 0.85, 0.0)
+    M["backdrop"] = R.pbr("Studio backdrop", (0.018, 0.019, 0.021), 0.9, 0.0)
     return M
 
 
 # ---------------------------------------------------------------- the car and its hood
+
+def _headlamp(mt):
+    """The CC0 car's flat white headlamps as a faceted chrome reflector under a clear lens (a clear coat over a bumpy mirror)."""
+    b = R.bsdf(mt)
+    b.inputs["Base Color"].default_value = (0.78, 0.79, 0.82, 1)
+    b.inputs["Metallic"].default_value = 1.0
+    b.inputs["Roughness"].default_value = 0.1
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.0
+    b.inputs["Emission Strength"].default_value = 0.0
+    co = R._obj_coords(mt)
+    vo = _n(mt, "ShaderNodeTexVoronoi", Scale=55.0)
+    _l(mt, co, vo.inputs["Vector"])
+    bp = _n(mt, "ShaderNodeBump", Strength=0.45, Distance=0.002)
+    _l(mt, vo.outputs["Distance"], bp.inputs["Height"])
+    _l(mt, bp.outputs["Normal"], b.inputs["Normal"])
+
 
 def car_load(source) -> dict:
     C = FS.car_load(source)
@@ -332,6 +372,13 @@ def car_load(source) -> dict:
     ps.inputs["Roughness"].default_value = 0.3
     ps.inputs["Coat Weight"].default_value = 1.0
     ps.inputs["Coat Roughness"].default_value = 0.03
+    lamp = bpy.data.materials.get("lamp")
+    if lamp is not None and lamp.use_nodes:
+        _headlamp(lamp)
+    black = bpy.data.materials.get("black")
+    for o in C["root"].children_recursive:
+        if o.type == "MESH" and (o.name.startswith("Grille bar") or o.name.startswith("Blank registration panel")):
+            o.data.materials[0] = black                       # (black grille bars; the blank white plates go: a bare plate recess)
     C["snow"] = [_snowy(paint)]
     for nm in ("black", "lamp", "white", "chrome", "steel"):
         m = bpy.data.materials.get(nm)
@@ -682,42 +729,215 @@ def _half_ring(name, ri, ro, z0, z1, mats, part, n=96, seg_mat=None, cap_mat=0):
     return VS.lathe(name, prof, mats, seg_mat=seg_mat, n=n, a0=-math.pi / 2, a1=math.pi / 2, cap_mat=cap_mat, part=part)
 
 
-def engine_section(M) -> dict:
-    X = {}
-    W, D = g.BLOCK_W, g.BLOCK_D
-    # the block: a box behind the cut, the jacket ring and the bore taken out of it (the cut face shows the section)
-    blk = R.rbox("Section block", (0.0, -W, 0.0), (D, W, g.DECK_Z), M["block"], r=0.0)
-    blk.data.materials.append(M["cut"])
-    VS.cut_holes(blk, [(0.0, 0.0, g.JACKET_RO, g.JACKET_Z[0], g.JACKET_Z[1]), (0.0, 0.0, g.BORE_R, g.BORE_Z0, g.DECK_Z + 0.01)])
-    for p in blk.data.polygons:                                   # the cut face (x = 0) in the section material
+def _bool_cut(o, bms) -> None:
+    """Take bmesh solids (in o's own frame) out of o: exact booleans, baked."""
+    cutters = []
+    for i, bm in enumerate(bms):
+        me = bpy.data.meshes.new(f"{o.name} cut {i}")
+        bm.to_mesh(me)
+        bm.free()
+        co = bpy.data.objects.new(me.name, me)
+        bpy.context.collection.objects.link(co)
+        co.parent = o.parent
+        co.matrix_basis = o.matrix_basis
+        cutters.append(co)
+        md = o.modifiers.new(f"cut {i}", "BOOLEAN")
+        md.operation, md.solver, md.object = "DIFFERENCE", "EXACT", co
+    dg = bpy.context.evaluated_depsgraph_get()
+    new = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    old = o.data
+    o.modifiers.clear()
+    o.data = new
+    bpy.data.meshes.remove(old)
+    for co in cutters:
+        bpy.data.objects.remove(co)
+    o.data.shade_smooth()
+    o.data.set_sharp_from_angle(angle=math.radians(35))
+
+
+def _cut_x(o, holes) -> None:
+    """Round holes along x: holes = [(y, z, r, x0, x1)]."""
+    bms = []
+    for y, z, r, x0, x1 in holes:
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=56, radius1=r, radius2=r, depth=x1 - x0)
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0.0, 0.0, 0.0), matrix=Matrix.Rotation(math.pi / 2, 3, "Y"))
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(0.5 * (x0 + x1), y, z))
+        bms.append(bm)
+    _bool_cut(o, bms)
+
+
+def _cut_box(o, lo, hi) -> None:
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector(((lo[i] + hi[i]) / 2 + v.co[i] * (hi[i] - lo[i]) for i in range(3)))
+    _bool_cut(o, [bm])
+
+
+def _cut_face(o, mat_index: int = 1) -> None:
+    """The faces on the cut plane (x = 0, facing the camera) in the section's material."""
+    for p in o.data.polygons:
         if p.center.x < 1e-5 and abs(p.normal.x + 1.0) < 1e-3:
-            p.material_index = 1
+            p.material_index = mat_index
+
+
+def _xprism(name, outline, x0, x1, mats, part, cut_mat=1):
+    """A closed (y, z) outline run along x from x0 (the cut: mats[cut_mat]) to x1."""
+    m = len(outline)
+    V = [(x0, y, z) for y, z in outline] + [(x1, y, z) for y, z in outline]
+    F = [(j, (j + 1) % m, m + (j + 1) % m, m + j) for j in range(m)]
+    FM = [0] * m
+    F.append(tuple(range(m))[::-1])
+    FM.append(cut_mat)
+    F.append(tuple(m + j for j in range(m)))
+    FM.append(0)
+    return VS.mesh_obj(name, V, F, mats, FM, part=part, sharp=35.0)
+
+
+def _circle(cy, cz, r, n=48, a0=0.0, a1=2 * math.pi, endpoint=False):
+    return [(cy + r * math.cos(a), cz + r * math.sin(a)) for a in np.linspace(a0, a1, n, endpoint=endpoint)]
+
+
+def _hull(pts):
+    """Convex hull (monotone chain), counter-clockwise."""
+    P = sorted(set((round(a, 7), round(b, 7)) for a, b in pts))
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for q in P:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
+            lo.pop()
+        lo.append(q)
+    for q in reversed(P):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0:
+            hi.pop()
+        hi.append(q)
+    return lo[:-1] + hi[:-1]
+
+
+def _xcyl(name, y, z, r, x0, x1, mats, part, n=40):
+    return _xprism(name, _circle(y, z, r, n), x0, x1, mats, part)
+
+
+def engine_section(M) -> dict:
+    """One cylinder of an engine cut down its axis (the far half, x >= 0): the iron block with its water jacket, the crankcase
+    and the oil pan under it, the aluminium head with its own jacket, the chamber, two valves in their ports and guides, two
+    camshafts in towers over them, the plug, the head bolts; and the moving parts: piston, pin, rod, crank, valves, cams, springs."""
+    X = {}
+    W, D, E = g.BLOCK_W, g.BLOCK_D, g.ENG
+    zc, zr, vy = E["crank_zc"], E["zr"], E["valve_y"]
+    top = []                                                       # the objects parented straight to the section's root
+    # the block: the jacket ring, the bore, the crankcase across it (round the crank; open below into the pan) and the main
+    # bearing's blind bore in its back wall
+    blk = R.rbox("Section block", (0.0, -W, 0.0), (D, W, g.DECK_Z), M["block"], r=0.0)
+    blk.data.materials.append(M["cut_iron"])
+    VS.cut_holes(blk, [(0.0, 0.0, g.JACKET_RO, g.JACKET_Z[0], g.JACKET_Z[1]), (0.0, 0.0, g.BORE_R, g.BORE_Z0, g.DECK_Z + 0.01),
+                       (0.0, 0.0, 0.030, -0.01, zc)])
+    _cut_x(blk, [(0.0, zc, E["cavity_r"], -0.01, D - 0.012), (0.0, zc, E["journal_r"] + 0.0012, D - 0.016, D - 0.004)])
+    _cut_face(blk)
     blk["part"] = "sec_block"
     liner = _half_ring("Section liner", g.BORE_R, g.LINER_RO, g.JACKET_Z[0], g.JACKET_Z[1], [M["liner"], M["cut_iron"]], "sec_block",
                        cap_mat=1)
-    gasket = _half_ring("Section gasket", g.BORE_R, g.BLOCK_W, g.DECK_Z + 0.0001, g.DECK_Z + g.GASKET - 0.0001, [M["gasket"]], "sec_block",
-                        n=64)
-    # the head: a box above the gasket, the combustion chamber and the head's jacket ring taken out, the jacket's core put back
+    pan = R.rbox("Section oil pan", (0.0, -W + 0.006, -0.044), (D - 0.004, W - 0.006, -0.0004), M["steel_black"], r=0.0)
+    pan.data.materials.append(M["cut_iron"])
+    _cut_box(pan, (-0.01, -W + 0.0095, -0.0405), (D - 0.0075, W - 0.0095, 0.01))
+    _cut_face(pan)
+    pan["part"] = "eng_pan"
+    gasket = R.rbox("Section gasket", (0.0, -W, g.DECK_Z + 0.0001), (D, W, g.DECK_Z + g.GASKET - 0.0001), M["gasket"], r=0.0)
+    gasket.data.materials.append(M["gasket"])
+    VS.cut_holes(gasket, [(0.0, 0.0, g.BORE_R + 0.0015, g.DECK_Z - 0.01, g.DECK_Z + 0.01)])
+    gasket["part"] = "sec_block"
+    # the head: the chamber, its jacket ring (the core put back), the valves' pockets (the ports' throats) and guides, the plug's hole
     head = R.rbox("Section head", (0.0, -W, g.DECK_Z + g.GASKET), (D, W, g.HEAD_Z1), M["alu"], r=0.0)
     head.data.materials.append(M["cut"])
     HJ = g.HEAD_JACKET
-    VS.cut_holes(head, [(0.0, 0.0, HJ["ro"], HJ["z0"], HJ["z1"]), (0.0, 0.0, g.CHAMBER["r"], g.DECK_Z, g.DECK_Z + g.GASKET + g.CHAMBER["h"])])
-    for p in head.data.polygons:
-        if p.center.x < 1e-5 and abs(p.normal.x + 1.0) < 1e-3:
-            p.material_index = 1
+    holes = [(0.0, 0.0, HJ["ro"], HJ["z0"], HJ["z1"]), (0.0, 0.0, g.CHAMBER["r"], g.DECK_Z, zr)]
+    guides = [(0.0, y, E["guide_r"], zr, g.HEAD_Z1 + 0.01) for y in (-vy, vy)] + [(E["plug_x"], 0.0, E["plug_hole"], zr - 0.001,
+                                                                                    g.HEAD_Z1 + 0.01)]
+    holes += [(0.0, y, E["pocket_r"], zr - 0.0005, zr + E["pocket_h"]) for y in (-vy, vy)] + guides
+    VS.cut_holes(head, holes)
+    _cut_face(head)
     head["part"] = "sec_head"
     core = _half_ring("Section head core", 0.0, HJ["ri"], HJ["z0"], HJ["z1"], [M["alu"], M["cut"]], "sec_head", cap_mat=1)
-    # the piston (a half: crown, ring lands, skirt) and the flame in the chamber
+    VS.cut_holes(core, [(x, y, r, HJ["z0"] - 0.01, HJ["z1"] + 0.01) for x, y, r, _, _ in guides])
+    _cut_face(core)
+    top += [blk, liner, pan, gasket, head, core]
+    # the piston (a half: crown, ring lands, a hollow skirt round the pin) with its pin; the flame in the chamber
     pz0, pz1 = g.PISTON_Z
     pr = g.BORE_R - 0.0005
-    prof = [(0.0, pz0 + 0.018), (pr - 0.004, pz0 + 0.018), (pr - 0.004, pz0), (pr, pz0), (pr, pz1 - 0.022), (pr - 0.0012, pz1 - 0.021),
+    prof = [(0.0, pz1 - 0.016), (pr - 0.004, pz1 - 0.016), (pr - 0.004, pz0), (pr, pz0), (pr, pz1 - 0.022), (pr - 0.0012, pz1 - 0.021),
             (pr - 0.0012, pz1 - 0.017), (pr, pz1 - 0.016), (pr, pz1 - 0.012), (pr - 0.0012, pz1 - 0.011), (pr - 0.0012, pz1 - 0.007),
             (pr, pz1 - 0.006), (pr, pz1), (0.0, pz1)]
     piston = VS.lathe("Section piston", prof, [M["piston"], M["cut"]], n=96, a0=-math.pi / 2, a1=math.pi / 2, cap_mat=1, part="sec_piston")
+    pin = _xcyl("Section piston pin", 0.0, E["pin_z_tdc"], E["pin_r"], 0.0, 0.034, [M["steel"], M["cut"]], "eng_pin")
+    pin.parent = piston
     z0 = g.DECK_Z + g.GASKET + 0.0003
     flame = VS.lathe("Section flame", [(0.0, z0 - 0.002), (g.CHAMBER["r"] - 0.0015, z0 - 0.002), (g.CHAMBER["r"] - 0.0015, z0 + 0.010),
                                        (0.0, z0 + 0.0135)], [M["flame"]], n=64, a0=-math.pi / 2, a1=math.pi / 2, part="fluid")
-    # the coolant in the jackets (half rings, just inside the walls), the ice, the bubbles, the crack, the hot liner's glow
+    top += [piston, flame]
+    # the rod (its origin at the pin; the big end l below), turned about x each frame
+    l = E["rod_l"]
+    out = _circle(0.0, 0.0, E["small_r"], 28, math.radians(-50), math.radians(230), True) + \
+        _circle(0.0, -l, E["big_r"], 30, math.radians(130), math.radians(410), True)
+    rod = _xprism("Section connecting rod", out, 0.0, E["rod_t"], [M["steel"], M["cut"]], "eng_rod")
+    _cut_x(rod, [(0.0, 0.0, E["small_bore"], -0.01, 0.02), (0.0, -l, E["big_bore"], -0.01, 0.02)])
+    _cut_face(rod)
+    top.append(rod)
+    # the crank (its origin on its axis): the pin, one web with the counterweight, the main journal into the back wall's bearing
+    crank = VS.empty("Section crank")
+    cr = E["crank_r"]
+    cpin = _xcyl("Section crank pin", 0.0, cr, E["crank_pin_r"], 0.0, E["web_x"][0], [M["steel"], M["cut"]], "eng_crank")
+    web = _xprism("Section crank web", _hull(_circle(0.0, -0.004, E["web_r"], 64) + _circle(0.0, cr, 0.0155, 32)), E["web_x"][0],
+                  E["web_x"][1], [M["steel"], M["steel"]], "eng_crank")
+    journal = _xcyl("Section crank journal", 0.0, 0.0, E["journal_r"], E["web_x"][1], D - 0.006, [M["steel"], M["steel"]], "eng_crank")
+    for o in (cpin, web, journal):
+        o.parent = crank
+    top.append(crank)
+    # the valves (and their retainers) on their seats; the springs; the camshafts in two towers; the plug; the head bolts
+    valves, springs, cams = [], [], []
+    vprof = [(0.0004, 0.0), (E["head_r"], 0.0), (E["head_r"], 0.0012), (0.0125, 0.0024), (0.0062, 0.0045), (0.0042, 0.0072),
+             (E["stem_r"], 0.0105), (E["stem_r"], E["ret_z"][0]), (0.0095, E["ret_z"][0]), (0.0095, E["ret_z"][1] - 0.0008),
+             (0.0087, E["ret_z"][1]), (0.0004, E["ret_z"][1])]
+    nose = [(cam_r * math.sin(a), -cam_r * math.cos(a)) for a in np.linspace(0.0, 2 * math.pi, 180, endpoint=False)
+            for cam_r in [g.cam_radius(a)]]
+    for k, y in enumerate((-vy, vy)):
+        v = VS.lathe(f"Section valve {k}", vprof, [M["steel"], M["cut"]], n=64, a0=-math.pi / 2, a1=math.pi / 2, cap_mat=1,
+                     part="eng_valve", centre=(0.0, y))
+        valves.append(v)
+        springs.append(FS.empty_mesh(f"Section valve spring {k}", M["spring"], "eng_vspring"))
+        lobe = _xprism(f"Section cam lobe {k}", nose, 0.0, E["cam_half_w"], [M["cam"], M["cut"]], "eng_cam")
+        shaft = _xcyl(f"Section camshaft {k}", 0.0, 0.0, 0.0085, E["cam_half_w"], E["cam_x1"], [M["cam"], M["cam"]], "eng_cam")
+        shaft.parent = lobe
+        cams.append(lobe)
+    top += valves + springs + cams
+    tx0, tx1 = E["tower_x"]
+    tower = R.rbox("Section cam tower", (tx0, -0.036, g.HEAD_Z1 + 0.0003), (tx1, 0.036, E["cam_z"] + 0.0175), M["alu"], r=0.0015)
+    _cut_x(tower, [(y, E["cam_z"], E["tower_bore"], tx0 - 0.01, tx1 + 0.01) for y in (-vy, vy)])
+    tower["part"] = "eng_tower"
+    top.append(tower)
+    pc = (E["plug_x"], 0.0)
+    zt = g.HEAD_Z1
+    plug = [VS.lathe("Section plug body", [(0.0004, zr + 0.0008), (0.0040, zr + 0.0008), (0.0040, zr + 0.0030), (0.0055, zr + 0.0036),
+                                           (0.0055, zt - 0.0002), (0.0004, zt - 0.0002)], [M["zinc"]], n=32, centre=pc, part="eng_plug"),
+            VS.lathe("Section plug hex", [(0.0004, zt + 0.0003), (0.0085, zt + 0.0003), (0.0085, zt + 0.0093), (0.0004, zt + 0.0093)],
+                     [M["zinc"]], n=6, centre=pc, part="eng_plug", sharp=20.0),
+            VS.lathe("Section plug insulator", [(0.0004, zt + 0.0093), (0.0050, zt + 0.0093), (0.0050, zt + 0.0300), (0.0046, zt + 0.0330),
+                                                (0.0046, zt + 0.0470), (0.0030, zt + 0.0485), (0.0004, zt + 0.0485)], [M["ceramic"]],
+                     n=40, centre=pc, part="eng_plug"),
+            VS.lathe("Section plug terminal", [(0.0004, zt + 0.0485), (0.0026, zt + 0.0485), (0.0026, zt + 0.0525), (0.0034, zt + 0.0530),
+                                               (0.0034, zt + 0.0555), (0.0004, zt + 0.0555)], [M["zinc"]], n=24, centre=pc, part="eng_plug")]
+    bolts = []
+    for bx in (0.030, 0.082):
+        for by in (-0.088, 0.088):
+            bolts.append(VS.lathe("Section head bolt washer", [(0.0004, zt + 0.0003), (0.0105, zt + 0.0003), (0.0105, zt + 0.0013),
+                                                               (0.0004, zt + 0.0013)], [M["zinc"]], n=32, centre=(bx, by), part="eng_bolt"))
+            bolts.append(VS.lathe("Section head bolt", [(0.0004, zt + 0.0013), (0.0080, zt + 0.0013), (0.0080, zt + 0.0083),
+                                                        (0.0004, zt + 0.0083)], [M["steel_black"]], n=6, centre=(bx, by), part="eng_bolt",
+                                  sharp=20.0))
+    top += plug + bolts
+    # the coolant in the jackets (half rings, just inside the walls), the ice, the bubbles, the crack, the hot bore's glow
     fill = _half_ring("Section coolant", g.LINER_RO + 0.0002, g.JACKET_RO - 0.0002, g.JACKET_Z[0] + 0.0002, g.JACKET_Z[1] - 0.0002,
                       [M["fill"]], "fluid")
     fill_h = _half_ring("Section coolant (head)", HJ["ri"] + 0.0002, HJ["ro"] - 0.0002, HJ["z0"] + 0.0002, HJ["z1"] - 0.0002,
@@ -725,15 +945,19 @@ def engine_section(M) -> dict:
     ice = FS.empty_mesh("Section ice", M["ice"], "fluid")
     bubbles = FS.empty_mesh("Section bubbles", M["bubble"], "fluid")
     crack = FS.empty_mesh("Section crack", M["crack"], "fluid")
-    glow = _half_ring("Section hot bore", g.BORE_R - 0.0003, g.BORE_R - 0.0001, g.BORE_Z0 + 0.06, g.DECK_Z, [M["heat"]], "fluid", n=64)
-    objs = [blk, liner, gasket, head, core, piston, flame, fill, fill_h, ice, bubbles, crack, glow]
+    glow = _half_ring("Section hot bore", g.BORE_R - 0.0003, g.BORE_R - 0.0001, g.JACKET_Z[0] + 0.01, g.DECK_Z, [M["heat"]], "fluid", n=64)
+    top += [fill, fill_h, ice, bubbles, crack, glow]
     root = VS.empty("Engine section")
     root.location = STUDIO
     bpy.context.view_layer.update()
-    for o in objs:
+    for o in top:
         o.parent = root
-    X.update(root=root, block=blk, liner=liner, gasket=gasket, head=head, core=core, piston=piston, flame=flame, fill=fill, fill_h=fill_h,
-             ice=ice, bubbles=bubbles, crack=crack, glow=glow, objs=objs)
+    crank.location = (0.0, 0.0, zc)
+    meshes = [o for o in top if o.type == "MESH"] + [pin, cpin, web, journal] + [c.children[0] for c in cams]
+    X.update(root=root, block=blk, liner=liner, gasket=gasket, head=head, core=core, piston=piston, pin=pin, flame=flame, fill=fill,
+             fill_h=fill_h, ice=ice, bubbles=bubbles, crack=crack, glow=glow, pan=pan, rod=rod, crank=crank, valves=valves,
+             springs=springs, cams=cams, tower=tower, plug=plug, bolts=bolts, objs=meshes,
+             solid=[blk, liner, pan, gasket, head, core, piston, pin, rod, cpin, web, journal, tower] + valves + cams + plug)
     return X
 
 
@@ -834,10 +1058,27 @@ def world(sc) -> dict:
     return {"bg": bg, "sun": sun, "sun_dir": sun_dir, "winter_sun_dir": wsun, "mix": mix, "rot": rot}
 
 
-def set_world(W, winter: bool) -> None:
+LAMPS = {"bay": {"bay_fill": 80.0},
+         "winter": {"bay_fill": 30.0},
+         "studio": {"sec_key": 30.0, "sec_rim": 26.0, "sec_fill": 7.0, "cap_key": 6.0, "cap_rim": 5.0, "cap_fill": 1.6}}
+
+
+def set_mode(ctx, mode: str) -> None:
+    """A shot's set: "bay" (the summer driveway: the HDRI and the sun), "winter" (the snowy field, its low sun, snow on the car) or
+    "studio" (the cutaways: the world turned almost off and the sun out, lit by the area lamps over a dark card)."""
+    W, L, Gd = ctx["W"], ctx["L"], ctx["Gd"]
+    winter, studio = mode == "winter", mode == "studio"
     W["mix"].inputs["Factor"].default_value = 1.0 if winter else 0.0
-    fd._aim_sun(W["sun"], W["winter_sun_dir"] if winter else W["sun_dir"], 2.4 if winter else 3.2)
+    W["bg"].inputs["Strength"].default_value = 0.035 if studio else 1.0
+    fd._aim_sun(W["sun"], W["winter_sun_dir"] if winter else W["sun_dir"], 0.0 if studio else (2.4 if winter else 3.2))
     W["sun"].data.color = (1.0, 0.8, 0.62) if winter else (1.0, 0.9, 0.78)
+    for nm, lo in L.items():
+        lo.data.energy = LAMPS[mode].get(nm, 0.0)
+    Gd["drive"].hide_render = mode != "bay"
+    Gd["snow"].hide_render = not winter
+    for amt in ctx["C"]["snow"]:
+        amt.outputs[0].default_value = 1.0 if winter else 0.0
+    ctx["card"].hide_render = not studio
 
 
 def grounds(M) -> dict:
