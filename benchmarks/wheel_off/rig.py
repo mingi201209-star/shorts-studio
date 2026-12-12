@@ -474,8 +474,8 @@ def tractor(M, parent=None, mb=None, wheel_ends=True) -> dict:
     # the headlamps at the nose's corners: a chrome bowl behind a clear lens
     for s in (-1, 1):
         xc = s * 0.79
-        boxes(f"Headlamp bowl {s}", [((xc - 0.13, 1.22, 1.05), (xc + 0.13, 1.28, 1.20))], M["chrome"], "lamp", root, r=0.03)
-        boxes(f"Headlamp lens {s}", [((xc - 0.135, 1.245, 1.045), (xc + 0.135, 1.315, 1.205))], M["clear_lens"], "lamp", root, r=0.035,
+        boxes(f"Headlamp bowl {s}", [((xc - 0.13, 1.27, 1.05), (xc + 0.13, 1.33, 1.20))], M["chrome"], "lamp", root, r=0.03)
+        boxes(f"Headlamp lens {s}", [((xc - 0.135, 1.29, 1.045), (xc + 0.135, 1.345, 1.205))], M["clear_lens"], "lamp", root, r=0.035,
               seg=4)
     # the bumper: the front bar and its wrapped ends
     boxes("Bumper", [((-1.10, 1.32, 0.44), (1.10, 1.52, 0.90))], M["polished"], "tractor", root, r=0.06, seg=4)

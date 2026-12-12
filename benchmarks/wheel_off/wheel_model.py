@@ -86,8 +86,12 @@ def paint_settle_m() -> float:
 # --- the flight: the dual pair after the last nut spins off (left side, the forensic pattern) ---
 E_BOUNCE = 0.42                      # a truck tire at 110 psi on asphalt (vertical restitution)
 MU_ROLL = 0.012                      # rolling resistance of the freed wheel
-LEAN_RATE = math.radians(14.0)       # rad/s: the pair tips outward once nothing holds it upright
-OUT_V = 1.9                          # m/s: the sideways throw as the pair comes off the studs (lateral, away from the trailer)
+LEAN_RATE = math.radians(14.0)       # rad/s: the inner wheel tips outward once nothing holds it upright
+LEAN_MAX, LEAN_TAU = math.radians(35.0), 0.28   # the outer wheel, kicked at its inner edge by the drum's lip, tips fast toward 35 deg
+YAW_RATE = (math.radians(20.0), math.radians(6.0))   # rad/s: a leaning wheel steers toward its lean (outer, inner)
+BACK_V = (0.25, 2.2)                 # m/s: each wheel's loss of speed as it leaves (the inner one drags its bore over the drum's lip)
+OUT_V = (2.8, 1.3)                   # m/s: the sideways throw as each wheel comes off (outer, inner; away from the trailer)
+VZ0 = (3.4, 1.4)                     # m/s up as each wheel leaves (outer, inner): see flight
 
 
 def flight(t: float, which: int = 0) -> dict:
@@ -95,7 +99,9 @@ def flight(t: float, which: int = 0) -> dict:
     frame: x out to the left of the trailer, y back along the road from the hub (the truck pulls away at V while the wheel slows a
     little), z up. Returns the wheel centre, its spin angle and its lean. A simple ballistic hop with restitution: the outer wheel
     leaves with an upward kick from the hub's lip (the inner one rolls), each landing loses height by E_BOUNCE squared."""
-    vz0 = 2.6 if which == 0 else 1.1                 # m/s up as the tire climbs off the drum's lip
+    # m/s up: the tyres' own spring-back as the load comes off them (half the loaded deflection's energy, ~2.4 m/s) plus the kick of
+    # the dropping drum's lip on the inner wheel's bore as the pair leaves it
+    vz0 = VZ0[which]
     z0 = R_LOADED
     x0 = (DUAL_SPACING / 2) * (1 if which == 0 else -1) + 0.05
     # vertical: a chain of parabolas
@@ -110,12 +116,16 @@ def flight(t: float, which: int = 0) -> dict:
         if vz < 0.25:
             zc = R_LOADED
             break
-    v_wheel = V * (1.0 - MU_ROLL * t)                # the freed wheel keeps nearly road speed
-    back = V * t - (V * t - 0.5 * MU_ROLL * V * t * t)   # how far the truck has pulled ahead of it
-    lat = x0 + OUT_V * t * (1.0 if which == 0 else 0.7)
-    lean = min(LEAN_RATE * t, math.radians(35.0))
+    v_wheel = V * (1.0 - MU_ROLL * t) - BACK_V[which]     # the freed wheel keeps nearly road speed
+    back = BACK_V[which] * t + 0.5 * MU_ROLL * V * t * t     # how far the truck has pulled ahead of it
+    lat = x0 + OUT_V[which] * t
+    if which == 0:                                           # kicked at its inner edge: it tips fast, then less, and steers out
+        lean = LEAN_MAX * (1.0 - math.exp(-t / LEAN_TAU))
+    else:
+        lean = min(LEAN_RATE * t, LEAN_MAX)
+    yaw = min(YAW_RATE[which] * t, math.radians(60.0))
     spin = v_wheel * t / R_TIRE
-    return {"x": lat, "y": back, "z": zc, "spin": spin, "lean": lean}
+    return {"x": lat, "y": back, "z": zc, "spin": spin, "lean": lean, "yaw": yaw}
 
 
 AXLE_DROOP = 0.05                    # m: how far the bare axle end sags once its wheels are gone (the tandem's other axle carries the

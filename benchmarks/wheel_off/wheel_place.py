@@ -1,0 +1,129 @@
+"""EP.62: puts the rig where wheel_sim's clock says (Blender). One call a frame: every wheel end rolls, and the subject (the trailer's
+rear left end) loses its nuts, its studs snap, its pair slides off and flies; the shed nuts and stud ends tumble down the road.
+
+Frames: the rig's root sits at world (0, y, 0) on the road (its own frame is wheel_geom's); the subject end's root is the rig's
+(-HUB_X, AX_TRAILER[0], R_LOADED) turned half round about z (its local x points out of the rig's left side)."""
+from __future__ import annotations
+
+import math
+
+from mathutils import Matrix, Vector
+
+from benchmarks.wheel_off import wheel_geom as g
+from benchmarks.wheel_off import wheel_model as wm
+from benchmarks.wheel_off import wheel_set as S
+from benchmarks.wheel_off import wheel_sim as ws
+
+
+def _stud_end_mesh(M):
+    """The outer part of a snapped stud (the fracture face to the threaded tip), its own origin on the stud's axis at u = 0."""
+    face = 2 * wm.DISC
+    tip = face + g.WASHER_T + g.NUT_H + 0.0075
+    shank = g.revolve([(0.0001, 0.0105), (0.0094, 0.0098), (0.0109, 0.0112), (0.0109, face + g.WASHER_T + g.NUT_H - 0.004),
+                       (0.0001, face + g.WASHER_T + g.NUT_H - 0.004)], n=40)
+    thr = g.thread_mesh(face + g.WASHER_T + g.NUT_H - 0.004, tip - 0.0012)
+    end = g.revolve([(0.0101, tip - 0.0012), (0.0094, tip), (0.0001, tip)], n=40)
+    return S.obj("Stud end", g.merge(shank, thr, end), [M["stud"]], "stud", sharp=60.0)
+
+
+def prepare(rig: dict, M: dict) -> dict:
+    """The subject's extra pieces: a broken stub for each stud that snaps, the outer end of it (it flies with its nut)."""
+    e = rig["ends"][ws.SUBJECT]
+    sub = {"end": e, "stubs": {}, "tips": {}}
+    for k in ws.SNAP:
+        y, z = g.stud_xy(k)
+        stub = S._inst(f"Subject stub {k}", "stud_broken", lambda: S._stud_mesh(M, broken=True), e["spin"],
+                       Matrix.Translation((0.0, y, z)), "stud")
+        tip = S._inst(f"Subject stud end {k}", "stud_end", lambda: _stud_end_mesh(M), e["spin"], Matrix.Translation((0.0, y, z)),
+                      "stud")
+        stub.hide_render = tip.hide_render = True
+        sub["stubs"][k], sub["tips"][k] = stub, tip
+    rig["subject"] = sub
+    return sub
+
+
+def _rot_x(a):
+    return Matrix.Rotation(a, 4, "X")
+
+
+def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False, intact: bool = False) -> dict:
+    """Everything at tau: the rig's root at world y (world_y + V * tau if the caller passes it so), all ends rolled, the subject's
+    state from wheel_sim (intact=True: the subject stays whole and only rolls, for shots of the rig before or without the failure)."""
+    st = ws.state(tau)
+    rig["root"].matrix_basis = Matrix.Translation((0.0, world_y, 0.0))
+    roll = st["roll"]
+    for name, e in rig["ends"].items():
+        side = -1 if name.endswith("L") else 1
+        e["spin"].matrix_basis = _rot_x(roll if side < 0 else -roll)
+        for o in e["inds"] + e["ptrs"]:
+            o.hide_render = not indicators
+    sub = rig.get("subject")
+    if sub is None:
+        return st
+    e = sub["end"]
+    spin_inv = e["spin"].matrix_basis.inverted()
+    end_inv = (Matrix.Translation(ws.SUBJECT_C) @ Matrix.Rotation(math.pi, 4, "Z")).inverted()
+    # the hub's droop (the bare axle end sags once the pair is gone)
+    e["root"].matrix_basis = Matrix.Translation(Vector(ws.SUBJECT_C) + Vector((0.0, 0.0, 0.0 if intact else st["droop"]))) @ \
+        Matrix.Rotation(math.pi, 4, "Z")
+    # nuts, studs
+    for k in range(wm.STUDS):
+        y, z = g.stud_xy(k)
+        nut, stud = e["nuts"][k], e["studs"][k]
+        stud.hide_render = False
+        if k in sub["stubs"]:
+            sub["stubs"][k].hide_render = sub["tips"][k].hide_render = True
+        ns = st["nuts"][k]
+        if intact or ns["on"]:
+            b = 0.0 if intact else ns["backoff"]
+            t = 0.0 if intact else ns["turn"]
+            nut.hide_render = False
+            nut.matrix_basis = Matrix.Translation((e["nut_u"] + b, y, z)) @ _rot_x(t)
+            continue
+        p = ns.get("piece")
+        if k in ws.SNAP:                                         # snapped: the stub stays, the end flies with its nut
+            stud.hide_render = True
+            sub["stubs"][k].hide_render = False
+            tip = sub["tips"][k]
+            if p is None:
+                nut.hide_render = tip.hide_render = True
+                continue
+            tip.hide_render = nut.hide_render = False
+            m = _piece_matrix(p, end_inv, spin_inv, k)
+            tip.matrix_basis = m @ Matrix.Translation((-0.020, 0.0, 0.0))
+            nut.matrix_basis = m @ Matrix.Translation((e["nut_u"] - 0.020 + ws.LOOSE, 0.0, 0.0))
+        else:
+            if p is None:
+                nut.hide_render = True
+                continue
+            nut.hide_render = False
+            nut.matrix_basis = _piece_matrix(p, end_inv, spin_inv, k) @ Matrix.Translation((-0.0128, 0.0, 0.0))
+    # the pair
+    pr = st["pair"]
+    for which, key in ((0, "outer"), (1, "inner")):
+        w = e[key]["root"]
+        flipped = which == 1
+        u0 = wm.DISC + (0.0001 if flipped else 0.0002)
+        base = Matrix.Translation((u0, 0.0, 0.0)) @ (Matrix.Rotation(math.pi, 4, "Z") if flipped else Matrix.Identity(4))
+        if intact:
+            w.matrix_basis = base
+            continue
+        if pr["attached"]:
+            w.matrix_basis = Matrix.Translation((pr["slide"], 0.0, 0.0)) @ spin_inv @ Matrix.Rotation(pr["wobble"], 4, "Z") @ \
+                e["spin"].matrix_basis @ base
+            continue
+        ws_ = pr["wheels"][which]
+        c_local = end_inv @ Vector(ws_["c"])
+        c_local.z -= st["droop"]                                 # the end's root sank with the droop; the wheels did not
+        m = (Matrix.Translation(c_local) @ Matrix.Rotation(ws_["yaw"], 4, "Z") @ Matrix.Rotation(ws_["lean"], 4, "Y") @
+             _rot_x(ws_["spin"]) @
+             (Matrix.Rotation(math.pi, 4, "Z") if flipped else Matrix.Identity(4)) @ Matrix.Translation((-g.OFFSET, 0.0, 0.0)))
+        w.matrix_basis = spin_inv @ m
+    return st
+
+
+def _piece_matrix(p, end_inv, spin_inv, k):
+    """A shed piece's frame inside the subject's spin empty: at p (rig frame), tumbling about an axis of its own."""
+    loc = end_inv @ Vector(p["p"])
+    ax = Vector((0.3 + 0.1 * (k % 3), 1.0, 0.45 - 0.1 * (k % 2))).normalized()
+    return spin_inv @ Matrix.Translation(loc) @ Matrix.Rotation(p["tumble"], 4, ax)

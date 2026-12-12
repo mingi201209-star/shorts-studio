@@ -151,17 +151,18 @@ def wheel_state(which: int, tau: float) -> dict:
     f = wm.flight(max(tau, 0.0), which)
     u_rim = g.RIM_C_OUT if which == 0 else g.RIM_C_IN
     x = SUBJECT_C[0] - (u_rim + SLIDE) - (f["x"] - (wm.DUAL_SPACING / 2 * (1 if which == 0 else -1) + 0.05))
-    return {"c": (x, SUBJECT_C[1] - f["y"], f["z"]), "spin": roll(0.0) + f["spin"], "lean": f["lean"]}
+    return {"c": (x, SUBJECT_C[1] - f["y"], f["z"]), "spin": roll(0.0) + f["spin"], "lean": f["lean"], "yaw": f["yaw"]}
 
 
 def landings(which: int, tau_max: float = TAU_MAX) -> list[float]:
-    """The moments a wheel of the pair comes down on the road (for the dust and the thumps)."""
-    out, prev = [], None
-    for t in np.arange(0.0, tau_max, 0.002):
-        z = wm.flight(float(t), which)["z"]
-        if prev is not None and prev > wm.R_LOADED + 1e-4 and z <= wm.R_LOADED + 1e-4:
-            out.append(round(float(t), 3))
-        prev = z
+    """The moments a wheel of the pair comes down on the road (for the dust and the thumps): the ends of wheel_model.flight's hops."""
+    vz, t, out = wm.VZ0[which], 0.0, []
+    while vz >= 0.25:
+        t += 2 * vz / G
+        if t > tau_max:
+            break
+        out.append(round(t, 3))
+        vz *= wm.E_BOUNCE
     return out
 
 
