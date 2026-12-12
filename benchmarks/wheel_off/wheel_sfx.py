@@ -188,7 +188,7 @@ def _paper(rng, n_s: float = 0.45) -> np.ndarray:
     """Two sheets of paper sliding in: a soft dry swish."""
     n = int(n_s * SR)
     t = np.arange(n) / SR
-    return _band_noise(n, 1800, 9000, rng) * np.sin(np.pi * t / t[-1]) ** 1.5 * (0.7 + 0.3 * np.sin(2 * np.pi * 17 * t))
+    return _band_noise(n, 1800, 9000, rng) * np.clip(np.sin(np.pi * t / t[-1]), 0.0, None) ** 1.5 * (0.7 + 0.3 * np.sin(2 * np.pi * 17 * t))
 
 
 def _squelch(n: int, rng) -> np.ndarray:
@@ -239,11 +239,20 @@ def render(n_samples: int) -> tuple[dict, list]:
         lab = s["label"]
         tt = t_film[i0:i1]
         if sh["set"] == "road":
-            tau, rate = _track(lambda x: float(tl.tau_at(s, x)), i0, i1, s["t1"])
+            strobe = sh.get("strobe") is not None or not sh.get("tau")
+            if strobe:                                           # the strobe time-lapse: real time, no flight
+                tau, rate = np.zeros(n), np.ones(n)
+            else:
+                tau, rate = _track(lambda x: float(tl.tau_at(s, x)), i0, i1, s["t1"])
             amb[i0:i1] += db(-27) * _rig(n, rng, rate) * _hold(n, 0.004, 0.004)
             ev(s["t0"], "the rig at 60 mph" + (" (slowed)" if float(np.median(np.abs(rate))) < 0.5 else ""), s)
-            intact = sh.get("intact", False)
-            if not intact:
+            if strobe:
+                at = s["t0"] + 0.12
+                while at < s["t1"] - 0.1:                        # each strobe step: a nut's thread creeping round (a dry metal tick)
+                    _place(scene, at, _knock(rng, rng.uniform(1900, 2600), 0.004, 0.05), db(-26))
+                    at += rng.uniform(0.16, 0.24)
+                ev(s["t0"], "the strobe time-lapse: the nuts creeping loose, tick by tick", s)
+            else:
                 for k, tg in zip(ws.GONE, ws.T_GONE):
                     for at, r in _crossings(tau, rate, i0, tg):
                         _place(scene, at, _ting(rng, pitch(r)), db(-26))
@@ -266,11 +275,9 @@ def render(n_samples: int) -> tuple[dict, list]:
                 if rolling.any():
                     scene[i0:i1] += db(-30) * _rolling(n, rng, rolling)
                     ev(s["t0"], "the loose pair rumbling on the road", s)
-            if sh.get("strobe") is not None:
-                ev(s["t0"], "the strobe time-lapse: the nuts working off one by one", s)
         elif sh["set"] == "yard":
             amb[i0:i1] += _lot(n, rng, tt) * _hold(n, 0.01, 0.01)
-            vals = sh["vals"]
+            vals = sh.get("vals", {})
 
             def tr(name):
                 if name not in vals:
@@ -298,7 +305,7 @@ def render(n_samples: int) -> tuple[dict, list]:
                 ev((i0 + j0) / SR, "the nut turning with a creak", s)
         else:                                                    # the cut joint's studio
             amb[i0:i1] += db(-54) * _band_noise(n, 70, 900, rng)
-            vals = sh["vals"]
+            vals = sh.get("vals", {})
 
             def tr(name):
                 if name not in vals:

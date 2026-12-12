@@ -53,7 +53,8 @@ ALLOWED = {frozenset(p) for p in (
     ("nut", "stud"), ("stud", "hub"), ("stud", "drum"), ("stud", "wheel_out"), ("stud", "wheel_in"), ("ind", "nut"),
     ("wheel_in", "wheel_out"), ("wheel_in", "drum"), ("hub", "drum"), ("hub", "wheel_in"), ("hub", "cap"), ("axle", "hub"),
     ("wrench", "nut"), ("sec_stud", "sec_hub"), ("sec_stud", "sec_nut"), ("sec_paint", "sec_disc"), ("sec_paint", "sec_drum"),
-    ("sec_nut", "sec_paint"), ("sec_nut", "sec_disc"), ("sec_hub", "sec_drum"), ("sec_rim", "sec_disc"), ("sec_rim", "sec_tyre"))}
+    ("sec_nut", "sec_paint"), ("sec_nut", "sec_disc"), ("sec_hub", "sec_drum"), ("sec_rim", "sec_disc"), ("sec_rim", "sec_tyre"),
+    ("sec_paint", "sec_hub"))}
 TYRES = ("wheel_out", "wheel_in")
 
 
@@ -174,6 +175,8 @@ def build(samples: int, trees: bool = True) -> dict:
     ctx["movers"] = movers
     ctx["groups"] = groups(ctx)
     ctx["all"] = [o for o in bpy.data.objects if o.type == "MESH"]
+    ctx["studio_mesh"] = [o for o in studio if o.type == "MESH"]
+    ctx["outdoor_mesh"] = [o for o in ctx["outdoor"] if o.type == "MESH"]
     print("WHEEL_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects)}), flush=True)
     return ctx
 
@@ -408,6 +411,70 @@ def _aabb(o):
     return bb.min(0), bb.max(0)
 
 
+def _seg_box(o, d, L, lo, hi) -> bool:
+    """Whether the segment o + d*s (0 <= s <= L) meets the box [lo, hi] (the slab test)."""
+    t0, t1 = 0.0, L
+    for i in range(3):
+        if abs(d[i]) < 1e-12:
+            if o[i] < lo[i] or o[i] > hi[i]:
+                return False
+            continue
+        a, b = (lo[i] - o[i]) / d[i], (hi[i] - o[i]) / d[i]
+        if a > b:
+            a, b = b, a
+        t0, t1 = max(t0, a), min(t1, b)
+        if t0 > t1:
+            return False
+    return True
+
+
+def visible_share(ctx, objs, n: int = 160, points=None) -> float:
+    """The share of points spread over these meshes (those inside the picture) that no other solid hides from the camera (EP.61's
+    check): a ray from the camera to each against every other visible solid of the set in view (not the drawn-in-3D graphics, the
+    templates or the trees far off). The part may hide its own back."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    cam, sc = ctx["cam"], ctx["sc"]
+    o = cam.matrix_world.translation.copy()
+    own = {x.name for x in objs}
+    pool = ctx["studio_mesh"] if not ctx["studio_col"].hide_render else ctx["outdoor_mesh"]
+    occl = [x for x in pool if not x.hide_render and x.get("part") not in ("graphic", "template", "tree") and x.name not in own
+            and len(x.data.polygons)]
+    boxes = {x.name: _aabb(x) for x in occl}
+    pts = list(points or [])
+    for x in objs:
+        if x.hide_render or x.type != "MESH":
+            continue
+        me = x.evaluated_get(dg).data
+        nv = len(me.vertices)
+        if not nv:
+            continue
+        co = np.empty(3 * nv, np.float64)
+        me.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)[np.sort(np.random.default_rng(len(x.name)).choice(nv, min(nv, n), replace=False))]
+        mw = np.array(x.matrix_world)
+        pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
+    seen = tot = 0
+    for p in pts:
+        q = world_to_camera_view(sc, cam, p)
+        if q.z <= 0 or not (0.0 <= q.x <= 1.0 and 0.0 <= q.y <= 1.0):
+            continue
+        tot += 1
+        d = p - o
+        L = d.length
+        d.normalize()
+        hidden = False
+        for x in occl:
+            lo, hi = boxes[x.name]
+            if not _seg_box(o, d, L, lo, hi):
+                continue
+            hit = _bvh(x, dg).ray_cast(o, d, L - 0.002 * min(1.0, L))
+            if hit[0] is not None:
+                hidden = True
+                break
+        seen += not hidden
+    return seen / tot if tot else 0.0
+
+
 def clip_check(ctx, st) -> list[str]:
     """Pairs of visible meshes of different parts whose surfaces cross, where one can move: on the road the subject's pieces in
     flight (nuts, stud ends, the two wheels) against the rig and the road; in the studio the rebuilt stud and nut against the stack.
@@ -486,9 +553,14 @@ def place(ctx, st) -> dict:
         if st["part"].get("box"):
             lo, hi = st["part"]["box"]
             out["part_box"] = [round(v, 4) for v in hook_gate.project_box(sc, ctx["cam"], Matrix.Identity(4), lo, hi)]
+            # (the cut joint's regions: points just in front of the cut face, over the box's face toward the camera)
+            pts = [Vector((lo[0] + (hi[0] - lo[0]) * a, lo[1] - 0.0003, lo[2] + (hi[2] - lo[2]) * b)) for a in (0.1, 0.3, 0.5, 0.7, 0.9)
+                   for b in (0.1, 0.3, 0.5, 0.7, 0.9)]
+            out["part_visible"] = round(visible_share(ctx, [], points=pts), 3)
         else:
             objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, [])]
             out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
+            out["part_visible"] = round(visible_share(ctx, objs), 3) if objs else 0.0
     return out
 
 
@@ -512,7 +584,7 @@ def main():
         if a.telemetry_only:
             out.append({"frame": f, "segment": st.get("segment"), "parts": [info]})
             print("WHEEL_TELEMETRY " + json.dumps({"frame": f, "segment": st.get("segment"), "part_box": info.get("part_box"),
-                                                   "subject_box": info["subject_box"], "fstop": info["fstop"]}), flush=True)
+                                                   "subject_box": info["subject_box"], "fstop": info["fstop"], "part_visible": info.get("part_visible")}), flush=True)
             continue
         path = a.out / f"frame_{f:05d}.png"
         sc.render.filepath = str(path)

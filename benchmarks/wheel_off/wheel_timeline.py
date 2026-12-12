@@ -116,8 +116,8 @@ def Sc(dx, dy, dz) -> tuple:
 # the road (rig frame unless "world")
 O_A1 = cam(Rg(-4.0, -2.6, 0.55), Rg(-0.85, 0.15, 0.37), 24.0, roll=-2.0, fstop=5.6)  # the opening: close and low, rear left: the pair
 A1_END = cam(Rg(-4.1, -2.7, 0.55), Rg(-2.0, 0.3, 0.42), 24.0, roll=-1.5, fstop=5.6)  # in the air, coming at the camera; the pan follows
-A2_CAM = cam(Rg(-6.6, 4.2, 0.45), Rg(-4.0, -0.9, 0.35), 28.0, fstop=5.6)          # a camera car ahead on the left, low: the pair
-A2_END = cam(Rg(-7.0, 3.8, 0.42), Rg(-5.0, -1.4, 0.30), 30.0, fstop=5.6)           # tumbling at 60 mph, the road streaking under it
+A2_CAM = cam(Rg(-6.6, 4.2, 1.10), Rg(-4.0, -0.9, 0.25), 28.0, fstop=5.6)          # a camera car ahead on the left, low: the pair
+A2_END = cam(Rg(-7.0, 3.8, 1.05), Rg(-5.0, -1.4, 0.22), 30.0, fstop=5.6)           # tumbling at 60 mph, the road streaking under it
 A3_CAM = cam(Rg(-7.0, -6.0, 1.8), Rg(-2.4, 0.4, 0.3), 24.0)                         # the rewind: from wide to the hub
 HUB_CU = cam(Rg(-2.25, -1.25, 0.32), Rg(-0.25, 0.0, 0.0), 40.0, fstop=4.0)          # the hub's face, its ten nuts
 HUB_CU2 = cam(Rg(-2.05, -1.12, 0.30), Rg(-0.25, 0.0, 0.0), 44.0, fstop=4.0)
@@ -151,7 +151,8 @@ SB5 = cam(Sc(0.25, -0.75, 0.10), Sc(0.0, 0.0, -0.05), 36.0, fstop=11.0)         
 SC1 = cam(Sc(0.115, -0.13, 0.05), Sc(0.058, 0.0, 0.003), 60.0, fstop=11.0)       # the stud's end past the nut
 SC2 = cam(Sc(0.0750, -0.062, 0.0100), Sc(U_TIP - 0.0020, 0.0, 0.0040), 100.0, fstop=16.0)   # macro: the tip's top corner, its
 SC2_END = cam(Sc(0.0690, -0.034, 0.0120), Sc(U_TIP + 0.0002, 0.0, 0.0085), 100.0, fstop=22.0)  # crests and its ghost (3 mm across)
-SC3 = cam(Sc(0.0685, -0.030, 0.0150), Sc(U_TIP + 0.0005, 0.0, 0.0105), 100.0, fstop=22.0)  # the papers, a little from above
+SC3 = cam(Sc(0.0712, -0.029, 0.0150), Sc(U_TIP + 0.0005, 0.0, 0.0105), 100.0, fstop=22.0)  # the papers, a little from above
+SC4_WIDE = cam(Sc(0.020, -0.20, 0.010), Sc(0.014, 0.0, 0.006), 60.0, fstop=11.0)    # the stack edge on: the paint's seams glow
 SC4 = cam(Sc(U_DISC2, -0.058, 0.0195), Sc(U_DISC2, 0.0, 0.0190), 100.0, fstop=16.0)  # the stack over the hole, square on: the layers edge on
 SC5 = cam(Sc(0.03, -0.38, 0.12), Sc(0.008, 0.0, -0.012), 44.0, fstop=11.0)
 SD1 = cam(Sc(0.12, -0.20, 0.08), Sc(0.040, 0.0, 0.004), 50.0, fstop=11.0)        # the nut where it was
@@ -220,7 +221,7 @@ SHOTS = [
     dict(label="C4-paint", cue=(3, "let"), lines=(3,), set="sec",
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.0), (W(3, "squash", 1, -0.1), 0.0), (W(3, "flat", 1, 0.25), 0.10),
                                                        ("end", 0.10)], "paint_glow": [("start", 0.0), (W(3, "paint"), 1.0), ("end", 1.0)]},
-         cam=[("start", SC4), ("end", push(SC4, 0.10, 8.0))], fx=[],
+         cam=[("start", SC4_WIDE), (W(3, "squash", 1, -0.25), SC4, "io"), ("end", push(SC4, 0.10, 8.0))], fx=[],
          part=None, subject=["sec_disc"]),
     dict(label="C5-drain", cue=(3, "and"), lines=(3,), set="sec",
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.10), (W(3, "drains", 1, -0.05), 0.12), (W(3, "away", 1, 0.25), 0.30),

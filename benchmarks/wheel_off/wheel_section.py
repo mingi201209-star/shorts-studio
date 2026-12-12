@@ -279,6 +279,10 @@ def half_nut(stretch: float, x0: float, turn_deg: float, n=72):
 
 # ---------------------------------------------------------------- the plates (boolean halves)
 
+STUD_AXES = ((0.0, 0.0), (0.0, 2 * AX_Z)) + tuple((g.BC_R * math.sin(math.radians(phi)), AX_Z + g.BC_R * math.cos(math.radians(phi)))
+                                                 for phi in (36.0, 72.0, 108.0, 144.0))   # (y, z) of every stud in the half (the paint's holes)
+
+
 def _bool_half(name, prof, mats, part, parent, holes=((0.0, 0.0), (0.0, 2 * AX_Z)), hole_r=HOLE_R, n=192, u_span=(-0.4, 0.4)):
     """A plate of revolution about the axle (its (r, u) profile, a closed loop) cut in half at y = 0 with its bolt holes at the cut
     (holes: (y, z) of their axes); the cut faces take material 1."""
@@ -308,7 +312,8 @@ def _bool_half(name, prof, mats, part, parent, holes=((0.0, 0.0), (0.0, 2 * AX_Z
         bpy.context.collection.objects.link(co)
         co.matrix_world = Matrix.Translation(((u_span[0] + u_span[1]) / 2, y, z)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
         cutters.append(co)
-    o.matrix_world = Matrix.Identity(4)
+    o.parent = None                                             # (cut at the world's origin, where the cutters are: a new parent's
+    o.matrix_basis = Matrix.Identity(4)                         # world matrix is not evaluated yet, and the cut would miss it)
     for co in cutters:
         md = o.modifiers.new(co.name, "BOOLEAN")
         md.operation, md.solver, md.object = "DIFFERENCE", "EXACT", co
@@ -400,7 +405,7 @@ def build(M: dict, X: dict | None = None) -> dict:
     for k in range(4):
         e = S.empty(f"Section paint {k}", parent=root)
         p = _bool_half(f"Section paint layer {k}", _pad(0.0, 1.0, g.PILOT_R + 0.0005, 0.176), [X["paint"], X["paint"]], "sec_paint", e,
-                       u_span=(-0.5, 1.5))
+                       holes=STUD_AXES, u_span=(-0.5, 1.5))
         p.parent = e
         out["paint"].append(e)
     # the top and bottom studs and nuts, rebuilt each frame; the four whole ones behind the cut
@@ -421,7 +426,7 @@ def build(M: dict, X: dict | None = None) -> dict:
     out["spring"] = _new_obj("Section ghost spring", [X["spring"]], "graphic", root)
     out["papers"] = []
     for k in range(2):
-        pv, pf = _box((0.0, -0.0012, 0.0), (0.0001, 0.0025, 0.012))           # (thin in y: inside the macro's depth of field)
+        pv, pf = _box((0.0, -0.0004, 0.0), (0.0001, 0.0004, 0.012))           # (thin in y: inside the macro's depth of field)
         o = _new_obj(f"Section paper {k}", [X["paper"]], "graphic", root)
         set_mesh(o, pv, pf)
         out["papers"].append(o)
