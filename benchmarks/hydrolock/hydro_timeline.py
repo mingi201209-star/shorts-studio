@@ -109,7 +109,7 @@ KNEE = cam((-4.3, 0.6, 0.62), (0.0, 0.5, 0.42), 32.0)                 # the dead
 F3_SIDE = cam((8.5, 3.6, 1.7), (0.0, 0.5, 0.95), 30.0)               # the bow wave over the hood: ahead on the right, the whole car, the spray lit through
 WALK_Q = cam((-3.3, 5.0, 1.25), (0.0, 1.2, 0.55), 30.0)               # wading, 3/4 front left
 WAVE_LOW = cam((-3.2, 5.6, 3.4), (0.25, 1.3, 0.3), 26.0)             # from high ahead on the left: the V of the wave the bumper pushes
-DIP_SIDE = cam((-3.9, 1.3, 0.52), (0.0, 1.2, 0.38), 32.0)             # the front's side, square on, low: the water drawn down
+DIP_SIDE = cam((-3.0, 1.85, 1.15), (0.0, 1.45, 0.30), 30.0)           # the front's side from a little above: the waterline over the dashed still level at the bumper, under it at the wheel
 CHASE = cam((-2.6, -7.5, 1.35), (0.0, 3.0, 0.65), 28.0)               # behind on the left, chasing
 H2_MID = cam((-3.6, 3.6, 1.05), (0.0, 1.0, 0.85), 22.0)
 # the road, fixed in the world

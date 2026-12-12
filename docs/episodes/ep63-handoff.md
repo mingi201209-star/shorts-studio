@@ -68,6 +68,10 @@ fixed and checked again on probe renders at 0.3 scale:
 - F3 ("the bow wave towers over the hood"): the car was cut off at the frame's edge. Now from ahead on the right, the whole car,
   the plume over the hood.
 - G2 ("a gentle wave ahead"): the swell (13 cm) is invisible on mirror water from low angles; a line drawn on it read as a bumper
-  underline. See below for what was kept.
+  underline. Now from high ahead on the left (`WAVE_LOW`): the wave's V shows in the sky's reflection, the crest is traced in
+  white across the bumper (`crest_line`) and a red arrow points at it.
+- G3 ("behind it, over the engine, the water dips"): from 0.2 m over the water the still water nearer the camera hid the trough
+  (10 cm) behind it. Now from 0.85 m up at the side (`DIP_SIDE`): the waterline runs over the dashed still level at the bumper's
+  corner (+13 cm) and under it at the front wheel (-10 cm).
 
 Tried and dropped: foam on the water where it heaps up (made the fast shots' water look like gravel).
