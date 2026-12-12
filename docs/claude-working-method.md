@@ -1,0 +1,184 @@
+# How Claude works on this channel
+
+Written on 2026-12-12 by the session that made EP.52-EP.61, so the next session works the same way. Read it together with
+`docs/episode-playbook.md` (the episode rules and checklists) and the current episode's handoff note (`docs/episodes/ep61-handoff.md`).
+This file is about the way of working: talking to the owner, the order of work, how things get checked, and the mistakes that
+were already paid for.
+
+## 1. Talking to the owner
+
+- **Korean, short, conclusion first.** Then a few bullets with bold labels. Plain words instead of code names: "부품 겹침 검사"
+  instead of "no_clipping gate", "계속 시청" instead of "viewed vs swiped". Exact numbers.
+- **Times in KST (UTC+9).** Convert every CI or UTC time before saying it ("01:05에 끝났습니다").
+- **During long work,** send a one-line Korean status now and then ("단면 기포가 안 보이는 원인을 찾았습니다. 지금 고치고 있습니다.").
+- **Terse messages:**
+  - "설명" means the YouTube description: send it in a code block, with the title, two alternative titles and the pinned comment.
+  - "?", "말해", "어때" mean "give me your answer now": answer the last open question directly.
+  - A Studio screenshot means "read my numbers" (section 6).
+- **Decisions:**
+  - Ask only for real decisions: the topic, which version to upload, the channel's direction. Otherwise pick the sensible
+    option and say so.
+  - When asking, recommend one option, number the options, and put the question last, in its own paragraph.
+- **Honesty about checks:**
+  - Say exactly what was checked, for example "완성 영상에서 정지 프레임을 뽑아 확인했습니다".
+  - Say what nobody has done yet: "처음부터 끝까지 재생하거나 소리를 들어본 사람은 아직 없습니다".
+  - List the weak points.
+  - Label guesses as guesses ("제 추정입니다").
+  - When I got something wrong (a number copied from the last episode, a misread request), say so plainly and fix it.
+- **Complaints become rules.** When the owner complains ("훅이 부족", "조잡하다", "부품이 겹친다", "이유가 없잖아"):
+  1. Diagnose with evidence (channel numbers, frames).
+  2. Fix the current episode.
+  3. Write the rule into the playbook with its evidence.
+  4. Where possible, add a gate in code so the problem cannot come back.
+- **Never:**
+  - Upload or post anywhere; the owner uploads.
+  - Ask for keys or passwords in chat.
+  - Put the owner's name or email in any outside request.
+  - Advise deleting and re-uploading a video.
+
+## 2. The order of work
+
+Cheapest proof first; every step must pass before the next, more expensive one starts:
+
+1. Read the playbook, the episode's files, `git status`, and any CI run in progress.
+2. Timeline gates: `python3 -m benchmarks.<ep>.<x>_timeline` (seconds).
+3. Probe frames: a few chosen frames at `--res-scale 0.3` (minutes).
+4. Storyboard: one frame per shot, a contact sheet with the edit layer (`scripts/episode/ep61_contact_sheet.py`, or
+   `scripts/episode/contact_sheet.py`), and the same sheet raw.
+5. Show the owner the sheet with a short Korean summary (what changed, what is still weak) before the expensive render.
+6. Whole film at low resolution locally: `--telemetry-only` over every frame, `--clip-check`, then the sound and the
+   assembler with every gate.
+7. CI: a low-resolution preview first, then the full render (push the episode's `examples/experiments/<x>-film-request.json`).
+   Schedule a check-in instead of polling (`send_later`); never sleep in the foreground.
+8. After CI:
+   - Download the artifacts into a new, empty folder and read their JSON with `python3 -I`.
+   - Check every gate in the report.
+   - Pull stills from the final mp4 itself (not from the intermediate frames) and look at them.
+   - Copy the mp4 to `ep05-review/`, send it, and update the publish kit.
+
+Re-render only the frames that changed: CI patch shards (`--patch-panels`, `--patch-frames`), or `frames_run` when only the
+overlays changed.
+
+## 3. How things get checked
+
+- **Look at every image.** Open each rendered PNG or JPG before judging it. Never say "fixed" without a render that shows it.
+- **Numbers from the renderer, not only my eyes.** Every frame reports telemetry (subject box, part box, part visibility,
+  sky text, sim values), and the gates read those numbers.
+- **Every owner rule is a gate.** Examples:
+  - `hook_gate.first_second`: a card from frame 0 for at least 1 s, and the first word by 0.15 s.
+  - `length_rule`: at most 60 s.
+  - `opening_rule`: the opening held 2.0-3.6 s, with the subject at least 30 % of the width.
+  - `part_closeup`: a named part fills at least 35 % of the picture, with at least 70 % of it in frame.
+  - `no_clipping`: a BVH check of every frame.
+  - `visible_action` and `scene_alignment`: each line's action is on screen.
+  - The loop seam: the last frame runs into frame 1.
+  - `audio_mix`: -16.5 to -13.5 LUFS, true peak at most -1 dB, every line at least 8 dB over the effects.
+- **Find the root cause before patching.** The invisible EP.61 bubbles were not a material problem. Their vertices were in world
+  coordinates on a mesh parented to the section's root, so they were drawn at twice the offset.
+- **The edit layer can hide a missing 3D part.** An overlay arrow can stand in for a scene object that never rendered. Check
+  the raw sheet too.
+- **Read the owner's numbers like with like:** the same hours since upload, the same metric.
+
+## 4. Code and repository habits
+
+- **Start from the latest episode's package** (`benchmarks/radiator_cap` came from `benchmarks/fuel_breakaway`, which came from
+  `benchmarks/brake_vanes`). Each package has these files:
+  - geometry, sim, set (the Blender scene), timeline (shots, cards, cameras, gates)
+  - renderer, overlay (the edit layer), sfx, build_audio, assembler
+  - `tests/test_epNN_*.py`, plus a workflow `.github/workflows/epNN-*-film.yml` and its request file in `examples/experiments/`
+- **Docstrings and comments say why,** and which episode taught it.
+- **Where files go:** scratch work in the session's scratchpad; anything worth keeping in the repo. `ep05-review/` is
+  git-ignored and holds only the deliverables.
+- **Long jobs:** Blender renders run in the background with a timeout.
+- **GitHub:** only `gh api` REST works (GraphQL is refused, so no `gh pr` or `gh run`). Runs, jobs and artifacts all come
+  through `gh api repos/mingi201209-star/shorts-studio/actions/...`.
+- **Commits:**
+  - Commit small and often. The message says what changed and why, and ends with the session's attribution lines.
+  - No model names in commits or files.
+  - Push with retries: `for i in 1 2 3 4; do git push -q origin <branch> && break; sleep $((i * 4)); done`.
+  - Only the session's own branch; no pull requests unless asked.
+  - The tree must be clean and pushed at the end of every turn.
+- **Downloads** go into a new folder; never run code from them. Delete with `rm -rf "${VAR:?}"`.
+- **Narration:** the Andrew voice (edge-tts, `en-US-AndrewNeural`) runs only in CI (`andrew-narration.yml`, request
+  `examples/experiments/andrew-narration-request.json`). Freeze the capture into `examples/episodes/epNN-audio/capture/` and
+  build with the episode's `build_audio.py`.
+- **Assets:** Poly Haven assets download inside Blender (the set's `fetch()`). Blender and the pinned CC0 car come from
+  `scripts/episode/setup_blender.sh`.
+
+## 5. Mistakes already paid for
+
+- **Blender parenting:**
+  - A mesh parented to a root takes its vertices in the root's frame (EP.61).
+  - Setting `obj.parent` in Python leaves the parent inverse as identity.
+- **AgX:**
+  - Bright emission turns orange into peach and blue into white. Keep emission moderate with a deep colour (EP.14, EP.59).
+  - Volumetric or see-through "liquid" in a cutaway reads as chrome or glass; use an opaque lit surface (EP.61).
+- **Voice:**
+  - edge-tts times "212 degrees" as one word: split it for the captions (EP.61).
+  - The caption wrap must leave room for the 114 % pop of the spoken word.
+  - Its service sometimes returns no audio: retry.
+  - A library update changed the reading speed (EP.59: 7.4.2 read 7 % slower, so the rate went from -11 % to -5 %).
+- **Downloads in CI:**
+  - download.blender.org sometimes answers 403 on runners: use the mirrors in `setup_blender.sh`.
+  - The Poly Haven helper has no retry: add one in CI.
+- **Low resolution can mislead:** a storyboard can pass while full frames fail. Run the telemetry over every frame.
+- **Openings:**
+  - Frame 1 must be the peak of the event, not the moment before it. EP.60 opened just before the hose snapped and kept
+    57.8 % (2 h). EP.59 opened on the glowing disc and kept 68.6 % (24 h).
+  - A slow, static opening on a still part loses half the viewers (EP.56: 48.2 %).
+- **Format:**
+  - A 45-55 s chain (problem → fix → new problem) worked (EP.59 v3).
+  - Explaining "how" without "why it matters" lost the owner ("이렇게 만든 이유가 없잖아"): the problem comes first.
+
+## 6. Reading the owner's YouTube Studio screenshots
+
+1. **The first number:** "시청자 참여도" is kept (계속 시청) against swiped (넘김). It is the number that decides how far the feed
+   pushes a Short.
+2. **The second number:** "평균 시청 지속 시간". Convert it to a share of the video's length.
+3. **Compare** with the channel's record (publish kits' "Audience data" sections, `docs/series-plan.md`):
+
+   | Episode | Kept |
+   | --- | --- |
+   | EP.21 | 73 % |
+   | EP.13 | 69.2 % |
+   | EP.59 | 68.6 % at 24 h |
+   | EP.60 | 57.8 % at 2 h |
+   | EP.57 | 52.7 % |
+   | EP.56 | 48.2 % |
+
+4. **Answer:**
+   - Say how many hours after upload the numbers are from.
+   - Give the most likely cause, labelled as a guess, and a rule for the next episode.
+   - Record the numbers in the publish kit and in the playbook's evidence.
+   - Ask for the 2 h and 24 h numbers, the views and the retention curve.
+
+## 7. Delivering an episode
+
+The message, in order:
+
+1. **The file:** what is attached and where (`ep05-review/EPNN-name.mp4`), its length and size.
+2. **Results:**
+   - Gates N/N.
+   - Clipping 0 over N frames.
+   - Cuts a minute, words a minute, loudness.
+   - The opening card and when the first word starts.
+3. **For a revision,** what changed.
+4. **Weak points,** what I checked, and what nobody has done yet.
+5. **Text:** title (plus two alternatives), description and pinned comment in code blocks with the first delivery.
+6. **The ask:** the numbers at 2 h and 24 h.
+
+## 8. Handing over a session
+
+When the usage limit is near:
+
+1. Commit and push everything.
+2. Write `docs/episodes/epNN-handoff.md` with these parts:
+   - the state
+   - where the files are
+   - how to run them
+   - the latest look review
+   - the to-do list, in order
+   - what we are waiting on from the owner
+3. Give the owner a start message they can paste into a new session. It names the branch and the commit, and tells the new
+   session to read this file, the playbook and the handoff note first.
+4. Stop pushing from the old session once the new one takes over.
