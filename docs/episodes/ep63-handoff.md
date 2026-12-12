@@ -88,7 +88,15 @@ drops (0.6-3.2 mm, 60 % opaque: the splash lost its body, F3's plume all but van
 | --- | --- | --- |
 | 48964603656 | low-res preview of the whole film (0.3 scale, 12 samples), before the step 8 fixes | all 16 gates PASS |
 | 48976755168 | full render (1080x1920, 16 samples, shards of 8) | cancelled after 10 minutes: the full-size probe showed the snowflake spray |
-| 48978013193 | full render again with the streaked spray | (running from 22:08 KST) |
+| 48978013193 | full render again with the streaked spray (22:08-23:51 KST) | all 16 gates PASS, 1131 frames, 47.125 s, 222 MB |
+| 49034805825 | the assembly only, from 48978013193's frames (`frames_run`), with the lower captions | (running from 07:31 KST 12-13) |
+
+The final film's stills (1 a second, and the marked shots at full size) showed the captions on top of the drawn marks in B2 (the
+circled slot), B3 (the slot as the water reaches it), C3 (the water's bracket), D2 (the bent rod) and G3 (the dashed level and
+the arrow). Those shots are listed in `hydro_timeline.CAPTION_LOW`: their captions sit lower (bottom at 1460 px instead of
+1180 px, `assemble_hydro_film.CAPTION_MARGIN_V_LOW`), a caption that runs over the cut moves with it (without a second pop),
+and the caption check looks for them in their own band. Checked first by burning the new captions onto composed frames of
+the five shots. Downloading the final artifact needed one more storage host (`productionresultssa11`), allowed by the owner.
 
 The guide's step 9 (the whole film low-res on this machine) was covered by the CI preview, which renders every frame, assembles
 the film with sound and runs every gate; this machine ran the telemetry and the clip check over every frame after each change.

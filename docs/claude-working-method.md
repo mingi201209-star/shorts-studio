@@ -122,6 +122,11 @@ overlays changed.
   - download.blender.org sometimes answers 403 on runners: use the mirrors in `setup_blender.sh`.
   - The Poly Haven helper has no retry: add one in CI.
 - **Low resolution can mislead:** a storyboard can pass while full frames fail. Run the telemetry over every frame.
+  - At 0.3 scale EP.63's spray read as a splash; at 1080x1920 its drops were snowflakes (sharp points). Render one frame of each
+    effect at full size before the CI render.
+  - A storyboard without the captions hides where they land: in EP.63 they covered the circled slot, the water's bracket, the
+    bent rod and the dashed level (B2, B3, C3, D2, G3), found only on the final film's stills. Burn the captions into the
+    storyboard, or look at the marked shots' stills with captions before the full render.
 - **Openings:**
   - Frame 1 must be the peak of the event, not the moment before it. EP.60 opened just before the hose snapped and kept
     57.8 % (2 h). EP.59 opened on the glowing disc and kept 68.6 % (24 h).
