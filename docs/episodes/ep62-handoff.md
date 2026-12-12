@@ -67,6 +67,22 @@ frame: 8-15 s a frame on one core, about a minute for D3 (586-613). Road frames 
 - Part checks: the nut's bore round its stud counted as hidden (touching-by-design parts are now not occluders); spun-off nuts counted
   as "the nuts" (now left out); D3 was too far (21 % of the picture), B4a just under the rule (33 %).
 
+## CI runs (2026-12-12 KST)
+
+- Stills 48922244485 (frames 0, 12, 24, 278, 432, 600, 925 at 1080x1920, 32 samples): they look right; frame 12 is the thumbnail.
+- Low-res preview 48922369904 (0.3 scale, 12 samples, the whole film assembled): every gate PASS but part_closeup (A4, E1, H2) and
+  no_clipping (frames 623-628 met the trees' source mesh, which sits at the world's origin outside the scene). Fixed in af021a3,
+  checked locally with the same telemetry (and D4 with the trees built).
+- Full render 48942449481 (1080x1920, 16 samples, shards of 8, 146 jobs).
+
+Downloading artifacts: GitHub stores each on one of many hosts (productionresultssaN.blob.core.windows.net). The environment allows
+sa5, sa13, sa30 and sa32; the preview's film sat on sa19. Add a host with update_environment (the owner approves) when a download is
+refused. The final job's log carries a 1 fps contact sheet of the whole film (between SHEET_B64_START and SHEET_B64_END) and the
+gates (WHEEL_FILM_REPORT; WHEEL_FILM_DETAIL holds only the failing ones), which need no artifact download.
+
+Sound (local build, `PYTHONPATH=$PWD python3 -m benchmarks.wheel_off.wheel_sfx <dir>`): 77 events, the voice at least 11.0 dB over the
+effects, -15.2 LUFS, true peak -1.7 dBFS, loop level jump -0.8 dB.
+
 ## Still to do
 
 See the publish kit (`examples/episodes/ep62-publish-kit/README.md`) for what was delivered. Nobody has listened to the mix or
