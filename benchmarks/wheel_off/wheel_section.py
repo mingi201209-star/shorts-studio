@@ -104,7 +104,7 @@ def _glow_cut(name):
     b.inputs["Emission Color"].default_value = (*GLOW, 1.0)
     m = nt.nodes.new("ShaderNodeMath")
     m.operation = "MULTIPLY"
-    m.inputs[1].default_value = 0.4
+    m.inputs[1].default_value = 0.25
     nt.links.new(v.outputs[0], m.inputs[0])
     nt.links.new(m.outputs[0], b.inputs["Emission Strength"])
     return mt
@@ -421,7 +421,7 @@ def build(M: dict, X: dict | None = None) -> dict:
     out["spring"] = _new_obj("Section ghost spring", [X["spring"]], "graphic", root)
     out["papers"] = []
     for k in range(2):
-        pv, pf = _box((0.0, -0.005, 0.0), (0.0001, 0.007, 0.012))
+        pv, pf = _box((0.0, -0.0012, 0.0), (0.0001, 0.0025, 0.012))           # (thin in y: inside the macro's depth of field)
         o = _new_obj(f"Section paper {k}", [X["paper"]], "graphic", root)
         set_mesh(o, pv, pf)
         out["papers"].append(o)

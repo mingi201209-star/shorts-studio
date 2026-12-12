@@ -114,10 +114,10 @@ def Sc(dx, dy, dz) -> tuple:
 
 
 # the road (rig frame unless "world")
-O_A1 = cam(Rg(-5.4, -4.0, 1.40), Rg(0.4, 4.0, 0.40), 21.0, roll=-2.0, fstop=5.6)   # the opening: rear left, a little high: the pair
-A1_END = cam(Rg(-5.0, -3.6, 1.30), Rg(0.3, 4.0, 0.38), 23.0, roll=-1.5, fstop=5.6)  # in the air between the camera and the trailer
-A2_CAM = cam(Rg(-8.6, 6.0, 0.55), Rg(-4.4, -0.4, 0.05), 28.0, fstop=5.6)          # a camera car ahead on the left, low: the pair
-A2_END = cam(Rg(-8.9, 5.6, 0.50), Rg(-5.6, -1.0, 0.02), 30.0, fstop=5.6)           # tumbling at 60 mph, the road streaking under it
+O_A1 = cam(Rg(-4.0, -2.6, 0.55), Rg(-0.85, 0.15, 0.37), 24.0, roll=-2.0, fstop=5.6)  # the opening: close and low, rear left: the pair
+A1_END = cam(Rg(-4.1, -2.7, 0.55), Rg(-2.0, 0.3, 0.42), 24.0, roll=-1.5, fstop=5.6)  # in the air, coming at the camera; the pan follows
+A2_CAM = cam(Rg(-6.6, 4.2, 0.45), Rg(-4.0, -0.9, 0.35), 28.0, fstop=5.6)          # a camera car ahead on the left, low: the pair
+A2_END = cam(Rg(-7.0, 3.8, 0.42), Rg(-5.0, -1.4, 0.30), 30.0, fstop=5.6)           # tumbling at 60 mph, the road streaking under it
 A3_CAM = cam(Rg(-7.0, -6.0, 1.8), Rg(-2.4, 0.4, 0.3), 24.0)                         # the rewind: from wide to the hub
 HUB_CU = cam(Rg(-2.25, -1.25, 0.32), Rg(-0.25, 0.0, 0.0), 40.0, fstop=4.0)          # the hub's face, its ten nuts
 HUB_CU2 = cam(Rg(-2.05, -1.12, 0.30), Rg(-0.25, 0.0, 0.0), 44.0, fstop=4.0)
@@ -137,25 +137,25 @@ DOLLY_END = cam(Yd(-1.45, 0.6, 0.02), Yd(0.1, 5.5, 0.05), 26.0, fstop=4.0)
 WIDE_END = cam(Yr(-24.0, -16.0, 9.0), Yr(0.0, 9.0, 1.0), 28.0)                      # pulling back over the parked rig
 ARROWS = cam(Yd(-1.05, -0.50, 0.22), Yd(-0.08, 0.0, 0.02), 46.0, fstop=4.0)         # the hub's face, square-ish: the arrows
 ARROWS2 = cam(Yd(-0.78, -0.30, 0.24), Yd(-0.08, 0.0, 0.08), 52.0, fstop=4.0)        # two pairs, closer
-TURN_CU = cam(Yd(-0.60, -0.05, 0.40), Yd(-0.06, 0.042, 0.13), 85.0, fstop=4.0)      # the top nut and its partner, filling it
+TURN_CU = cam(Yd(-0.60, -0.05, 0.40), Yd(-0.06, 0.042, 0.13), 72.0, fstop=4.0)      # the top nut and its partner, close
 WALK = cam(Yd(-2.1, -3.2, 1.15), Yd(-0.6, 1.5, 0.35), 30.0)                         # eye level, walking along the wheels
 WALK_END = cam(Yd(-2.0, -1.6, 1.10), Yd(-0.5, 1.8, 0.35), 32.0)
 CROOK = cam(Yd(-0.85, -0.45, 0.55), Yd(-0.05, 0.04, 0.13), 50.0, fstop=4.0)          # the crooked pair at the top
 # the cut joint (world)
 SB1_WIDE = cam(Sc(0.62, -1.30, 0.30), Sc(0.02, 0.0, -0.15), 35.0, fstop=8.0)   # the whole dual wheel cut in half, 3/4 from outboard
-SB1 = cam(Sc(0.13, -0.30, 0.10), Sc(0.012, 0.0, -0.004), 50.0)       # the joint: the stud through the stack, the nut
-SB2 = cam(Sc(0.13, -0.17, 0.075), Sc(0.042, 0.0, 0.002), 50.0)       # the nut, from outboard above: it turns
-SB3 = cam(Sc(0.012, -0.31, 0.05), Sc(0.010, 0.0, 0.0), 45.0)         # the stud along its length: the spring
-SB4 = cam(Sc(0.03, -0.40, 0.14), Sc(0.005, 0.0, -0.02), 42.0)        # the clamp's arrows on the stack
-SB5 = cam(Sc(0.25, -0.75, 0.10), Sc(0.0, 0.0, -0.05), 36.0)          # wider: the joint in its wheel
-SC1 = cam(Sc(0.115, -0.13, 0.05), Sc(0.058, 0.0, 0.003), 60.0)       # the stud's end past the nut
-SC2 = cam(Sc(0.0700, -0.030, 0.0120), Sc(U_TIP + 0.0003, 0.0, 0.0090), 100.0, fstop=22.0)   # macro: the tip's top corner, its
-SC2_END = cam(Sc(0.0685, -0.024, 0.0115), Sc(U_TIP + 0.0004, 0.0, 0.0092), 110.0, fstop=22.0)  # crests and its ghost (6 mm across)
-SC3 = cam(Sc(0.0690, -0.028, 0.0160), Sc(U_TIP + 0.0006, 0.0, 0.0105), 100.0, fstop=22.0)  # the papers, a little from above
-SC4 = cam(Sc(0.020, -0.058, 0.024), Sc(U_DISC2, 0.0, 0.0190), 100.0, fstop=16.0)  # the stack's faces over the hole (12 mm across)
-SC5 = cam(Sc(0.03, -0.38, 0.12), Sc(0.008, 0.0, -0.012), 44.0)
-SD1 = cam(Sc(0.12, -0.20, 0.08), Sc(0.040, 0.0, 0.004), 50.0)        # the nut where it was
-SD2 = cam(Sc(0.02, -0.14, 0.03), Sc(0.012, 0.0, 0.012), 70.0)        # the holes' edges over the stud: the discs sliding on it
+SB1 = cam(Sc(0.13, -0.30, 0.10), Sc(0.012, 0.0, -0.004), 50.0, fstop=11.0)       # the joint: the stud through the stack, the nut
+SB2 = cam(Sc(0.13, -0.17, 0.075), Sc(0.042, 0.0, 0.002), 50.0, fstop=11.0)       # the nut, from outboard above: it turns
+SB3 = cam(Sc(0.012, -0.31, 0.05), Sc(0.010, 0.0, 0.0), 45.0, fstop=11.0)         # the stud along its length: the spring
+SB4 = cam(Sc(0.03, -0.40, 0.14), Sc(0.005, 0.0, -0.02), 42.0, fstop=11.0)        # the clamp's arrows on the stack
+SB5 = cam(Sc(0.25, -0.75, 0.10), Sc(0.0, 0.0, -0.05), 36.0, fstop=11.0)          # wider: the joint in its wheel
+SC1 = cam(Sc(0.115, -0.13, 0.05), Sc(0.058, 0.0, 0.003), 60.0, fstop=11.0)       # the stud's end past the nut
+SC2 = cam(Sc(0.0750, -0.062, 0.0100), Sc(U_TIP - 0.0020, 0.0, 0.0040), 100.0, fstop=16.0)   # macro: the tip's top corner, its
+SC2_END = cam(Sc(0.0690, -0.034, 0.0120), Sc(U_TIP + 0.0002, 0.0, 0.0085), 100.0, fstop=22.0)  # crests and its ghost (3 mm across)
+SC3 = cam(Sc(0.0685, -0.030, 0.0150), Sc(U_TIP + 0.0005, 0.0, 0.0105), 100.0, fstop=22.0)  # the papers, a little from above
+SC4 = cam(Sc(U_DISC2, -0.058, 0.0195), Sc(U_DISC2, 0.0, 0.0190), 100.0, fstop=16.0)  # the stack over the hole, square on: the layers edge on
+SC5 = cam(Sc(0.03, -0.38, 0.12), Sc(0.008, 0.0, -0.012), 44.0, fstop=11.0)
+SD1 = cam(Sc(0.12, -0.20, 0.08), Sc(0.040, 0.0, 0.004), 50.0, fstop=11.0)        # the nut where it was
+SD2 = cam(Sc(0.022, -0.26, 0.004), Sc(0.022, 0.0, 0.0), 70.0, fstop=11.0)        # square on: the stud through the discs' holes, the play
 # parts that are a region of a big part (the stack round the top stud, not the whole half discs): world boxes (lo, hi)
 STACK_BOX = (Sc(U_HUB0, 0.0, -0.03), Sc(U_FACE + 0.002, 0.03, 0.03))
 STUD_END_BOX = (Sc(U_NUT1 - 0.008, 0.0, -0.012), Sc(U_TIP + 0.001, 0.012, 0.012))
@@ -480,6 +480,13 @@ def _ease(u: float, kind: str = "io") -> float:
     return u * u * (3 - 2 * u)
 
 
+def _fstop_mix(fa: float, fb: float, u: float) -> float:
+    """Between two f-numbers the aperture (1/f) moves, not the f-number: no depth of field (0) is an aperture of nothing, so a key
+    with none and one at f/4 pass through f/8 halfway (a straight blend of the numbers went through f/0.4: all blur)."""
+    a = (1.0 / fa if fa > 0 else 0.0) * (1.0 - u) + (1.0 / fb if fb > 0 else 0.0) * u
+    return 1.0 / a if a > 1e-6 else 0.0
+
+
 def _cam_keys(seg, t: float) -> dict:
     keys = [(_t(k[0], seg["t0"], seg["t1"]), k[1], k[2] if len(k) > 2 else "io") for k in seg["shot"]["cam"]]
     if t <= keys[0][0]:
@@ -490,7 +497,7 @@ def _cam_keys(seg, t: float) -> dict:
             return {"loc": tuple(a + (b - a) * u for a, b in zip(ca["loc"], cb["loc"])),
                     "target": tuple(a + (b - a) * u for a, b in zip(ca["target"], cb["target"])),
                     "lens": ca["lens"] + (cb["lens"] - ca["lens"]) * u, "roll": ca["roll"] + (cb["roll"] - ca["roll"]) * u,
-                    "fstop": ca["fstop"] + (cb["fstop"] - ca["fstop"]) * u}
+                    "fstop": _fstop_mix(ca["fstop"], cb["fstop"], u)}
     return dict(keys[-1][1])
 
 
