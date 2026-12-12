@@ -2,6 +2,8 @@
 
 Handed over on 2026-12-11 (KST) because the first session ran low on its usage limit. Start from branch
 `claude/focused-ptolemy-6o7vl9` at commit 6bce870 or later; push your work to the branch your own session is given.
+Read `docs/claude-working-method.md` first: it says how the first session worked (talking to the owner, the order of work,
+how things get checked, mistakes already paid for).
 
 ## What the owner asked for
 
