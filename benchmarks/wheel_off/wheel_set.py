@@ -228,7 +228,7 @@ def _disc_obj(M):
     return o
 
 
-def wheel(name, M, parent, flipped: bool, part: str) -> dict:
+def wheel(name, M, parent, flipped: bool, part: str, drive: bool = False) -> dict:
     """One steel wheel and its tyre under an empty at the wheel's disc back face (u = g.DISC in the wheel end), its x along the
     wheel's rim side (the outer wheel: +u; the inner, flipped: -u). Returns the empty, the disc-and-rim mesh and the tyre."""
     u0 = wm.DISC + (0.0001 if flipped else 0.0002)                    # 0.1 mm between the stacked faces (they are clamped, not one)
@@ -236,72 +236,110 @@ def wheel(name, M, parent, flipped: bool, part: str) -> dict:
     disc = _inst(f"{name} disc", "disc", lambda: _disc_obj(M), root, Matrix.Identity(4), part)
     rim = _inst(f"{name} rim", "rim", lambda: lathe_x("Rim", g.rim_profile(), [M["wheel"]], "wheel", n=160), root,
                 Matrix.Translation((g.OFFSET, 0.0, 0.0)), part)
-    tyre = _inst(f"{name} tyre", "tyre", lambda: obj("Tyre", g.tyre_mesh(), [M["tyre"]], "wheel", sharp=50.0), root,
-                 Matrix.Translation((g.OFFSET, 0.0, 0.0)), part)
+    if drive:
+        tyre = _inst(f"{name} tyre", "tyre_drive", lambda: obj("Drive tyre", g.tyre_mesh_drive(), [M["tyre"]], "wheel", sharp=50.0), root,
+                     Matrix.Translation((g.OFFSET, 0.0, 0.0)), part)
+    else:
+        tyre = _inst(f"{name} tyre", "tyre", lambda: obj("Tyre", g.tyre_mesh(), [M["tyre"]], "wheel", sharp=50.0), root,
+                     Matrix.Translation((g.OFFSET, 0.0, 0.0)), part)
     rings = _inst(f"{name} sidewall", "rings", lambda: obj("Rings", g.sidewall_rings(), [M["tyre"]], "wheel", sharp=80.0), root,
                   Matrix.Translation((g.OFFSET, 0.0, 0.0)), part)
     return {"root": root, "parts": [disc, rim, tyre, rings]}
 
 
-def _stud_mesh(M, broken=False):
+def _stud_mesh(M, broken=False, discs=2):
     """A stud: the knurled head behind the hub flange, the shank, the threads past the nut (to the tip); a broken one ends in a
-    fracture face a little past the drum."""
+    fracture face a little past the drum. discs: the wheels it clamps (2 on a dual end, 1 on a steer end)."""
+    face = discs * wm.DISC
+    tip = face + g.WASHER_T + g.NUT_H + 0.0075
     if broken:
         shank = g.revolve([(0.0001, g.STUD_HEAD), (0.0125, g.STUD_HEAD), (0.0125, g.U_HUB[0]), (0.0109, g.U_HUB[0]),
                            (0.0109, 0.006), (0.0001, 0.009)], n=40)
         return obj("Stud broken", shank, [M["stud"]], "stud", sharp=40.0)
     shank = g.revolve([(0.0001, g.STUD_HEAD), (0.0125, g.STUD_HEAD), (0.0125, g.U_HUB[0]), (0.0109, g.U_HUB[0]),
-                       (0.0109, g.U_FACE + g.WASHER_T + g.NUT_H - 0.004)], n=40)
-    thr = g.thread_mesh(g.U_FACE + g.WASHER_T + g.NUT_H - 0.004, g.STUD_TIP - 0.0012)
-    tip = g.revolve([(0.0101, g.STUD_TIP - 0.0012), (0.0094, g.STUD_TIP), (0.0001, g.STUD_TIP)], n=40)
-    return obj("Stud", g.merge(shank, thr, tip), [M["stud"]], "stud", sharp=60.0)
+                       (0.0109, face + g.WASHER_T + g.NUT_H - 0.004)], n=40)
+    thr = g.thread_mesh(face + g.WASHER_T + g.NUT_H - 0.004, tip - 0.0012)
+    end = g.revolve([(0.0101, tip - 0.0012), (0.0094, tip), (0.0001, tip)], n=40)
+    return obj("Stud", g.merge(shank, thr, end), [M["stud"]], "stud", sharp=60.0)
 
 
-def wheel_end(name, M, parent, mb, side: int = 1, indicators=True, detail=True) -> dict:
-    """A trailer's dual wheel end under an empty at the drum flange's outer face; side +1: its outboard is the parent's +x, -1: -x.
-    Everything that moves with the wheels (the wheels, the nuts, the indicators) hangs from "spin" (it turns about x); the studs, the
-    hub, the drum and the cap turn with it on the bearings (one rigid unit on a rolling truck), so they hang from "spin" too, and the
-    axle stub stays with the root."""
+def _axle_flange(M):
+    """A drive axle's shaft flange in place of the trailer's oil cap: a dished disc on the hub's nose, eight nuts on it."""
+    u0 = g.HUBCAP_U[0] + 0.0001
+    prof = [(0.0001, u0), (0.106, u0), (0.106, u0 + 0.009), (0.098, u0 + 0.012), (0.070, u0 + 0.014), (0.056, u0 + 0.030),
+            (0.040, u0 + 0.034), (0.0001, u0 + 0.034)]
+    V, F = g.revolve(prof + [prof[0]], n=96)
+    parts = [(V, F)]
+    for k in range(8):
+        a = 2 * math.pi * (k + 0.5) / 8
+        nv, nf = g.nut_mesh(n_theta=24, chamfer=True)
+        nv = nv * np.array([0.55, 0.55, 0.55])
+        nv[:, 0] += u0 + 0.009
+        nv[:, 1] += 0.086 * math.cos(a)
+        nv[:, 2] += 0.086 * math.sin(a)
+        parts.append((nv, nf))
+    return obj("Axle flange", g.merge(*parts), [M["hub"]], "cap", sharp=40.0)
+
+
+def wheel_end(name, M, parent, mb, side: int = 1, indicators=True, detail=True, kind: str = "trailer", axle_len: float = 1.0) -> dict:
+    """A wheel end under an empty at the drum flange's outer face; side +1: its outboard is the parent's +x, -1: -x. kind "trailer"
+    (dual wheels, the oil-bath cap), "drive" (dual wheels with lug tyres, the axle shaft's flange) or "steer" (one wheel, its dish
+    out, the oil cap). Everything that turns (the hub, the drum, the studs, the wheels, the nuts, the indicators) hangs from "spin"
+    (it turns about x); the axle stub stays with the root."""
     root = empty(name, parent=parent, mb=mb @ (Matrix.Rotation(math.pi, 4, "Z") if side < 0 else Matrix.Identity(4)))
     spin = empty(f"{name} spin", parent=root)
-    out = {"root": root, "spin": spin, "studs": [], "nuts": [], "inds": [], "ptrs": []}
+    discs = 1 if kind == "steer" else 2
+    nut_u = discs * wm.DISC + 0.0005 if discs == 2 else wm.DISC + 0.0003
+    out = {"root": root, "spin": spin, "studs": [], "nuts": [], "inds": [], "ptrs": [], "kind": kind, "nut_u": nut_u}
     out["hub"] = _inst(f"{name} hub", "hub", lambda: lathe_x("Hub", g.hub_profile() + [(0.0001, g.HUBCAP_U[0]), (0.0001, -0.30)],
                                                               [M["hub"]], "hub", n=128), spin, Matrix.Identity(4), "hub")
     out["drum"] = _inst(f"{name} drum", "drum", lambda: lathe_x("Drum", g.drum_profile(), [M["drum"]], "drum", n=160), spin,
                         Matrix.Identity(4), "drum")
-    out["cap"] = _inst(f"{name} cap", "cap", lambda: lathe_x("Cap", g.hubcap_profile() + [(0.040, g.HUBCAP_U[1] - 0.014), (0.0001, g.HUBCAP_U[1] - 0.014),
-                                                                                (0.0001, g.HUBCAP_U[0])],
-                                                              [M["cap"]], "cap", n=96), spin, Matrix.Identity(4), "cap")
-    w_u = g.HUBCAP_U[1]
-    out["window"] = _inst(f"{name} window", "window", lambda: lathe_x("Window", [(0.0001, w_u + 0.0008), (0.0395, w_u + 0.0008),
-                                                                               (0.0399, w_u - 0.0004), (0.0399, w_u - 0.003),
-                                                                               (0.0001, w_u - 0.003)],
-                                                                       [M["window"]], "cap", n=64), spin, Matrix.Identity(4), "cap")
-    out["oil"] = _inst(f"{name} oil", "oil", lambda: lathe_x("Oil", [(0.0001, w_u - 0.0060), (0.0398, w_u - 0.0060),
-                                                                      (0.0398, w_u - 0.0139), (0.0001, w_u - 0.0139)],
-                                                              [M["oil"]], "cap", n=64), spin, Matrix.Identity(4), "cap")
-    out["plug"] = _inst(f"{name} plug", "plug", lambda: lathe_x("Plug", [(0.0001, w_u + 0.0009), (0.0095, w_u + 0.0009),
-                                                                          (0.0095, w_u + 0.0035), (0.0080, w_u + 0.0048),
-                                                                          (0.0001, w_u + 0.0048)], [M["plug"]], "cap", n=48),
-                        spin, Matrix.Identity(4), "cap")
+    if kind == "drive":
+        out["cap"] = _inst(f"{name} flange", "axle_flange", lambda: _axle_flange(M), spin, Matrix.Identity(4), "cap")
+    else:
+        out["cap"] = _inst(f"{name} cap", "cap", lambda: lathe_x("Cap", g.hubcap_profile() + [(0.040, g.HUBCAP_U[1] - 0.014),
+                                                                                    (0.0001, g.HUBCAP_U[1] - 0.014),
+                                                                                    (0.0001, g.HUBCAP_U[0])],
+                                                                  [M["cap"]], "cap", n=96), spin, Matrix.Identity(4), "cap")
+        w_u = g.HUBCAP_U[1]
+        out["window"] = _inst(f"{name} window", "window", lambda: lathe_x("Window", [(0.0001, w_u + 0.0008), (0.0395, w_u + 0.0008),
+                                                                                   (0.0399, w_u - 0.0004), (0.0399, w_u - 0.003),
+                                                                                   (0.0001, w_u - 0.003)],
+                                                                           [M["window"]], "cap", n=64), spin, Matrix.Identity(4), "cap")
+        out["oil"] = _inst(f"{name} oil", "oil", lambda: lathe_x("Oil", [(0.0001, w_u - 0.0060), (0.0398, w_u - 0.0060),
+                                                                          (0.0398, w_u - 0.0139), (0.0001, w_u - 0.0139)],
+                                                                  [M["oil"]], "cap", n=64), spin, Matrix.Identity(4), "cap")
+        out["plug"] = _inst(f"{name} plug", "plug", lambda: lathe_x("Plug", [(0.0001, w_u + 0.0009), (0.0095, w_u + 0.0009),
+                                                                              (0.0095, w_u + 0.0035), (0.0080, w_u + 0.0048),
+                                                                              (0.0001, w_u + 0.0048)], [M["plug"]], "cap", n=48),
+                            spin, Matrix.Identity(4), "cap")
+    skey = "stud" if discs == 2 else "stud1"
     for k in range(wm.STUDS):
         y, z = g.stud_xy(k)
         mb_k = Matrix.Translation((0.0, y, z))
-        out["studs"].append(_inst(f"{name} stud {k}", "stud", lambda: _stud_mesh(M), spin, mb_k, "stud"))
+        out["studs"].append(_inst(f"{name} stud {k}", skey, lambda: _stud_mesh(M, discs=discs), spin, mb_k, "stud"))
         out["nuts"].append(_inst(f"{name} nut {k}", "nut", lambda: obj("Nut", g.nut_mesh(), [M["nut"]], "nut", sharp=25.0), spin,
-                                 Matrix.Translation((NUT_U, y, z)), "nut"))
+                                 Matrix.Translation((nut_u, y, z)), "nut"))
         if indicators:
             ang = g.indicator_angle(k)
-            ind_mb = Matrix.Translation((NUT_U, y, z)) @ Matrix.Rotation(ang, 4, "X")
+            ind_mb = Matrix.Translation((nut_u, y, z)) @ Matrix.Rotation(ang, 4, "X")
             sl, pt = g.indicator_mesh()
             out["inds"].append(_inst(f"{name} indicator {k}", "ind", lambda: obj("Indicator", sl, [M["orange"]], "ind", sharp=25.0),
                                      spin, ind_mb, "ind"))
             out["ptrs"].append(_inst(f"{name} pointer {k}", "ptr", lambda: obj("Pointer", pt, [M["orange"]], "ind", sharp=25.0, weld=False),
                                      spin, ind_mb, "ind"))
-    out["inner"] = wheel(f"{name} inner wheel", M, spin, True, "wheel_in")
-    out["outer"] = wheel(f"{name} outer wheel", M, spin, False, "wheel_out")
-    out["axle"] = VS.mesh_obj(f"{name} axle", *g.revolve([(0.0001, -1.0), (0.0635, -1.0), (0.0635, -0.30), (0.0001, -0.30)], n=40),
-                              [M["black"]], parent=root, part="axle")
+    if kind == "steer":
+        out["inner"] = wheel(f"{name} wheel", M, spin, True, "wheel_in")
+        out["outer"] = None
+    else:
+        out["inner"] = wheel(f"{name} inner wheel", M, spin, True, "wheel_in", drive=kind == "drive")
+        out["outer"] = wheel(f"{name} outer wheel", M, spin, False, "wheel_out", drive=kind == "drive")
+    out["axle"] = None
+    if axle_len > 0.30:                    # the axle beam from the hub's inboard end to axle_len in (the rig's beam ends meet mid-track)
+        out["axle"] = VS.mesh_obj(f"{name} axle", *g.revolve([(0.0001, -axle_len), (0.0635, -axle_len), (0.0635, -0.3001),
+                                                              (0.0001, -0.3001), (0.0001, -axle_len)], n=40),
+                                  [M["black"]], parent=root, part="axle")
     return out
 
 

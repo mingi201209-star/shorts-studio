@@ -287,3 +287,54 @@ def indicator_angle(k: int) -> float:
     j = k ^ 1
     (y0, z0), (y1, z1) = stud_xy(k), stud_xy(j)
     return math.atan2(z1 - z0, y1 - y0)
+
+
+# ------------------------------------------------------------------------------------------------ the rig's layout (metres)
+# The rig's frame: x across (+x its right side), y forward (the trailer's rear doors at y = 0), z up from the road. A wheel end's
+# origin is its drum flange's outer face (wheel_set.wheel_end), on the axle at the loaded radius.
+
+TRAILER_L = 16.154                      # 53 ft
+TRAILER_W = 2.591                       # 102 in
+TRAILER_H = 4.115                       # 13 ft 6 in
+FLOOR_Z = 1.22                          # the deck's top (48 in)
+KINGPIN_Y = TRAILER_L - 0.914           # 36 in back from the front wall
+AX_TRAILER = (3.05, 3.05 + 1.245)       # the sliding tandem's axles (49 in spread): the rear one 10 ft from the doors
+HUB_X = 0.965                           # a dual wheel end's mounting face from the centre line: the outer sidewalls 2.59 m across
+TRACTOR_FIFTH = -5.85                   # the fifth wheel's centre in the tractor's frame (its origin: the steer axle on the road)
+TRACTOR_Y = KINGPIN_Y - TRACTOR_FIFTH   # the tractor's origin in the rig's frame
+AX_DRIVE = (-5.40, -6.70)               # the drive tandem in the tractor's frame
+STEER_HUB_X = 1.19                      # the steer wheel's mounting face (its rim centre 0.155 m inboard of it)
+
+
+def hubs() -> list[dict]:
+    """Every wheel end of the rig: name, kind, side (-1 left, +1 right) and its centre (the mounting face) in the rig's frame."""
+    out = [{"name": "steer", "kind": "steer", "side": s, "c": (s * STEER_HUB_X, TRACTOR_Y, wm.R_LOADED)} for s in (-1, 1)]
+    for k, y in enumerate(AX_DRIVE):
+        out += [{"name": f"drive{k + 1}", "kind": "drive", "side": s, "c": (s * HUB_X, TRACTOR_Y + y, wm.R_LOADED)} for s in (-1, 1)]
+    for k, y in enumerate(sorted(AX_TRAILER, reverse=True)):
+        out += [{"name": f"trailer{k + 1}", "kind": "trailer", "side": s, "c": (s * HUB_X, y, wm.R_LOADED)} for s in (-1, 1)]
+    return out
+
+
+def tyre_mesh_drive(n_theta=768):
+    """A drive tyre: deep lugs across each shoulder (40 a turn, alternating sides) and a centre groove; same section as the rib
+    tyre."""
+    prof = tyre_profile()
+    th = np.linspace(0.0, 2 * math.pi, n_theta, endpoint=False)
+    m = len(prof)
+    P = np.zeros((m, n_theta, 3))
+    n_lug = 40
+    ph = (th * n_lug / (2 * math.pi)) % 1.0
+    for i, (r, w) in enumerate(prof):
+        rr = np.full(n_theta, r)
+        if abs(w) <= 0.107:
+            side = 1.0 if w > 0 else -1.0
+            shift = 0.0 if side > 0 else 0.5
+            q = (ph + shift + 0.18 * (abs(w) - 0.03) / 0.08 * side) % 1.0          # the lugs lean a little
+            gap = np.clip((0.22 - np.abs(q - 0.5) * 2 * 0.5) / 0.04, 0.0, 1.0)       # a groove 22 % of the pitch
+            reach = np.clip((abs(w) - 0.030) / 0.012, 0.0, 1.0)                      # from the shoulder to near the centre
+            rr = rr - 0.019 * gap * reach
+            d = abs(w)
+            rr = rr - 0.010 * np.clip((0.007 - d) / 0.0025, 0.0, 1.0)              # the centre groove
+        P[i] = np.stack([np.full(n_theta, w), rr * np.cos(th), rr * np.sin(th)], 1)
+    return grid_surface(P)
