@@ -1,5 +1,5 @@
 """EP.62 numbers: every number the narration says, from common reference values (examples/episodes/ep62-facts/README.md), and the
-wheel-off itself (the dual pair leaving the hub, rolling, hopping, the bare drum scraping the road).
+wheel-off itself (the dual pair leaving the hub, rolling and hopping away; the bare hub sags a little, its drum well off the road).
 
 Units: SI inside; pounds and inches only where the narration says them. `wheel_physics()` is the gate."""
 from __future__ import annotations
@@ -118,9 +118,8 @@ def flight(t: float, which: int = 0) -> dict:
     return {"x": lat, "y": back, "z": zc, "spin": spin, "lean": lean}
 
 
-def drum_drop() -> float:
-    """How far the bare hub falls until its drum rubs the road (m)."""
-    return R_LOADED - R_DRUM
+AXLE_DROOP = 0.05                    # m: how far the bare axle end sags once its wheels are gone (the tandem's other axle carries the
+                                     # corner, so the drum stays well clear of the road: R_LOADED - R_DRUM is 0.27 m)
 
 
 def wheel_physics() -> dict:
@@ -140,7 +139,7 @@ def wheel_physics() -> dict:
         "a_hundred_nuts": nuts == 100,
         "retorque_50_100_miles": RETORQUE_MILES == (50, 100),
         "wheel_hops_off": f0["z"] > R_LOADED + 0.2,
-        "drum_on_the_road": 0.2 < drum_drop() < 0.35,
+        "drum_clear_of_the_road": R_LOADED - AXLE_DROOP - (R_DRUM + 0.012 + 0.009) > 0.15,
     }
     return {"pair_lb": PAIR_LB, "stud_stretch_mm": round(s * 1e3, 3), "joint_squeeze_mm": round(j * 1e3, 3),
             "stretch_in_sheets": round(s * 1e3 / COPY_PAPER_MM, 2), "stress_mpa": round(CLAMP_N / AS_THREAD / 1e6, 1),

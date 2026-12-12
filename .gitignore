@@ -9,5 +9,6 @@ examples/longform/lf02-audio/narration.wav
 .cache/
 assets/polyhaven/*.exr
 assets/polyhaven/tex/
+assets/polyhaven/models/
 # local review copies (storyboards, the delivered mp4s): never committed
 ep05-review/
