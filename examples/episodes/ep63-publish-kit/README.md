@@ -73,7 +73,14 @@ figure.
 
 ## Thumbnail
 
-(filled in after the full render: frame 0 of the hook at 1080x1920 with "KILLED BY / 1/4 CUP", `benchmarks/hydrolock/thumb_text.py`)
+`EP63-thumb-1080x1920.png` (and `EP63-thumb-photo-1080x1920.png` without words): frame 0 of the hook, the car ploughing into the
+flood with the water thrown white over its nose, rendered at 1080x1920 with 48 samples and no edit layer, cropped to 88 % (the car
+bigger, the splash kept), "KILLED BY" in white and "1/4 CUP" in yellow over the sky (one hero object, four words, one a number).
+
+```bash
+blender -b --factory-startup -P benchmarks/hydrolock/render_hydro_film.py -- --list 0 --res-scale 1.0 --samples 48 --out /tmp/th
+PYTHONPATH=$PWD python3 -m benchmarks.hydrolock.thumb_text /tmp/th/frame_00000.png examples/episodes/ep63-publish-kit 0.12,0.10,1.0
+```
 
 ## Gates
 
