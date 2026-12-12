@@ -89,7 +89,7 @@ drops (0.6-3.2 mm, 60 % opaque: the splash lost its body, F3's plume all but van
 | 48964603656 | low-res preview of the whole film (0.3 scale, 12 samples), before the step 8 fixes | all 16 gates PASS |
 | 48976755168 | full render (1080x1920, 16 samples, shards of 8) | cancelled after 10 minutes: the full-size probe showed the snowflake spray |
 | 48978013193 | full render again with the streaked spray (22:08-23:51 KST) | all 16 gates PASS, 1131 frames, 47.125 s, 222 MB |
-| 49034805825 | the assembly only, from 48978013193's frames (`frames_run`), with the lower captions | (running from 07:31 KST 12-13) |
+| 49034805825 | the assembly only, from 48978013193's frames (`frames_run`), with the lower captions | all 16 gates PASS; the delivered film (222.1 MB, sha256 ba439849...) |
 
 The final film's stills (1 a second, and the marked shots at full size) showed the captions on top of the drawn marks in B2 (the
 circled slot), B3 (the slot as the water reaches it), C3 (the water's bracket), D2 (the bent rod) and G3 (the dashed level and
@@ -100,3 +100,19 @@ the five shots. Downloading the final artifact needed one more storage host (`pr
 
 The guide's step 9 (the whole film low-res on this machine) was covered by the CI preview, which renders every frame, assembles
 the film with sound and runs every gate; this machine ran the telemetry and the clip check over every frame after each change.
+
+## Delivered (2026-12-13 KST)
+
+`ep05-review/EP63-hydrolock.mp4` (local only) and the thumbnail, with the publish kit
+(`examples/episodes/ep63-publish-kit/`). Looked at: the film's stills one a second, and at full size the opening, the spray
+shots (A1, B3, F3, H2) and the five shots with lower captions.
+
+Still to do:
+
+- The owner's Studio numbers at 2 h and 24 h, into the kit's "Audience data" (EP.62's too, still owed).
+- Nobody has played the film end to end or listened to it yet (the mix passed its gate only).
+- Known weak spots: A1's slow-motion drops still read as specks up close; F2's car is small; "knee-deep" is loose (0.34 m is
+  mid-shin); G2's swell is subtle (13 cm), carried by the traced crest.
+- Each CI run's files may sit on a storage host this environment does not allow yet (sa0 and sa11 were added this episode);
+  the owner approves each one.
+

@@ -1,6 +1,8 @@
 # EP.63 publish kit: why a quarter cup of water can kill an engine (hydrolock)
 
-**Upload this one: (filled in after the full render)**
+**Upload this one: `ep05-review/EP63-hydrolock.mp4`** (local, not in git: 1080x1920, 24 fps, 47.125 s, 222.1 MB, sha256
+ba439849bbcff3bdfd42144b9301a4d0...; CI run 49034805825, the assembly of run 48978013193's frames). Thumbnail
+`EP63-thumb-1080x1920.png` (below).
 
 Rules this episode follows (owner, 2026-12-12: "다음 영상은 좀더 흥미로운 주제로 만들어", topic 3 picked; then the production guide,
 followed step by step): a chain Short (problem → fix → new problem → its fix), 45-55 s, never over 60 s; car topics only; frame 1 is
@@ -84,7 +86,18 @@ PYTHONPATH=$PWD python3 -m benchmarks.hydrolock.thumb_text /tmp/th/frame_00000.p
 
 ## Gates
 
-(filled in after the full render)
+All 16 gates PASS on the CI film (run 49034805825, the assembly of run 48978013193's 1080x1920 frames at 16 samples; 1131 frames,
+47.125 s; report `film-report.json`): part_closeup (8 shots; the smallest part D2's rod at 41.6 % of the picture, the least in
+frame E2's snorkel at 87.8 %), part_visible (the lowest D1's crank: median 82.2 %, lowest 81.5 %; rule 60 % and 40 %), pace
+(30.6 cuts/min, 191 wpm), opening_hook (held 2.05 s; the car at least 96 % in frame and 77 % of the width), first_second
+("1/4 CUP" from frame 0, the voice at 0.06 s), no_clipping (all 1131 frames checked with the BVH test, none crossed),
+scene_alignment (8 lines), telemetry_matches_timeline, visible_action, reveal_sting (the rod's bend at 21.2 s),
+text_on_screen (15 cards), smoothness (0 frozen frames), black_opening, captions_visible (54 samples, each in its band; the
+widest line 874 px with its word popped), audio_mix (-15.2 LUFS, true peak -1.6 dBFS, the voice at least 11.7 dB over the
+effects, 56 sound events), loop (the seam's step 1.31 against a median 1.64; the clock 0.4679 at both ends).
+
+Before it: the low-res preview of the whole film (48964603656, all 16 PASS), a full render cancelled for the spray
+(48976755168), the full render (48978013193, all 16 PASS; its stills showed the captions over five shots' marks).
 
 ## Audience data
 
