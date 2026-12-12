@@ -111,9 +111,23 @@ def water(Wm, parent=None):
     return o, X, Y
 
 
+def _no_tar(W) -> None:
+    """No sealed cracks on this road: from the snorkel shot's low 3/4 view one ran out from under the parked car like a dropped hose
+    (the owner's 'nothing crude'). Their patches' mask (wheel_world._tar: a smoothstep of a slow noise from 0.56 to 0.62) is moved
+    out of the noise's range."""
+    for mt in W.values():
+        if not getattr(mt, "node_tree", None):
+            continue
+        for n in mt.node_tree.nodes:
+            if (n.bl_idname == "ShaderNodeMapRange" and abs(n.inputs["From Min"].default_value - 0.56) < 1e-6
+                    and abs(n.inputs["From Max"].default_value - 0.62) < 1e-6):
+                n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = 2.0, 2.1
+
+
 def build(water_mat, W=None, parent=None, with_trees=True) -> dict:
     WW.fetch()
     W = W or WW.world_materials()
+    _no_tar(W)
     root = WW.S.empty("World", parent=parent)
     out = {"root": root, "W": W, "road": road(W, root), "ground": ground(W, root), "hills": WW.hills(W, root)}
     WW.fence(W, 30.0, root)

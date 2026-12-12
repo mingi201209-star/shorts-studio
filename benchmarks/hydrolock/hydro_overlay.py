@@ -161,6 +161,9 @@ def draw(im: Image.Image, fx: dict, pts: dict) -> Image.Image:
             spin_arc(dm, pts.get("crank"), p, age, s)
         elif k == "depth":
             bracket(dg, pts.get("depth"), p, s, side=-1)
+        elif k == "wave":
+            line = [q for q in (pts.get("crest_line") or []) if _ok(q)]
+            _trace(dg, [_xy(q) for q in line], p, WHITE, max(3, int(9 * s)))
         elif k == "arrow":
             c = pts.get("crest")
             if _ok(c):

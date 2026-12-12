@@ -322,10 +322,38 @@ def materials() -> dict:
 
 # ---------------------------------------------------------------- the car, its intake and its snorkel
 
+def _lamp_lens():
+    """The headlamps' faces as an 80s lamp's glass: a clear coat over a chrome reflector seen through a regular grid of small
+    rectangular prisms (EP.61's Voronoi bumps read as crumpled foil this close: the owner's 'nothing crude')."""
+    mt = bpy.data.materials.get("lamp")
+    if mt is None or not mt.use_nodes:
+        return
+    nt = mt.node_tree
+    for n in [n for n in nt.nodes if n.bl_idname in ("ShaderNodeTexVoronoi", "ShaderNodeBump")]:
+        nt.nodes.remove(n)
+    b = R.bsdf(mt)
+    b.inputs["Roughness"].default_value = 0.16
+    co = R._obj_coords(mt)
+    br = _n(mt, "ShaderNodeTexBrick")
+    for k, v in (("Scale", 1.0), ("Mortar Size", 0.0018), ("Mortar Smooth", 0.6), ("Bias", 0.0), ("Brick Width", 0.016), ("Row Height", 0.011)):
+        br.inputs[k].default_value = v
+    br.offset = 0.0
+    sw = _n(mt, "ShaderNodeSeparateXYZ")
+    cmb = _n(mt, "ShaderNodeCombineXYZ")
+    _l(mt, co, sw.inputs["Vector"])
+    _l(mt, sw.outputs["X"], cmb.inputs["X"])                         # (the lamp's face: x across, z up)
+    _l(mt, sw.outputs["Z"], cmb.inputs["Y"])
+    _l(mt, cmb.outputs["Vector"], br.inputs["Vector"])
+    bp = _n(mt, "ShaderNodeBump", Strength=0.35, Distance=0.0015)
+    _l(mt, br.outputs["Fac"], bp.inputs["Height"])
+    _l(mt, bp.outputs["Normal"], b.inputs["Normal"])
+
+
 def load(source):
     """The cherry sedan (EP.61's car_load: it opens the car's file, so it comes first, before any material), then the materials, its
     intake's slot on the panel under the right headlamp and the snorkel (hidden unless a shot fits it). Returns (car, materials)."""
     C = CS.car_load(source)
+    _lamp_lens()
     M = materials()
     I = g.INTAKE
     x0, x1, z0, z1 = I["x"] - I["w"] / 2, I["x"] + I["w"] / 2, I["z"] - I["h"] / 2, I["z"] + I["h"] / 2

@@ -218,6 +218,9 @@ def road_points(ctx, st) -> dict:
     xw = -(g.HALF_W + 0.12)
     out["depth"] = [(xw, yw, g.WATER_Z), (xw, yw, float(g.road_z(yw)))]
     out["crest"] = (0.0, c["y"] + g.NOSE + 0.30, hs.crest_z(run, t))
+    xc = np.linspace(-(g.HALF_W - 0.05), g.HALF_W - 0.05, 9)            # the swell's crest line across the bumper's face, on the water
+    yc = np.full(xc.shape, c["y"] + g.NOSE + 0.10)
+    out["crest_line"] = [(float(x), float(y), float(z)) for x, y, z in zip(xc, yc, hs.surface(run, t, xc, yc))]
     xs = -(g.HALF_W + 0.04)
     out["level"] = [(xs, c["y"] + g.NOSE + 0.45, g.WATER_Z), (xs, c["y"] + g.NOSE - 1.65, g.WATER_Z)]
     out["dip"] = (xs, c["y"] + g.NOSE - 0.80, hs.bay_z(run, t))

@@ -99,17 +99,17 @@ SLOT_CU2 = cam((-1.55, 2.85, 0.60), (-0.48, 1.86, 0.56), 38.0, fstop=4.0)
 DEAD_WIDE = cam((-7.5, -5.5, 3.6), (0.0, 1.2, 0.4), 30.0)               # the car dead in the flood, from high behind on the left
 PARK_Q = cam((-2.3, 4.7, 1.05), (-0.25, 1.5, 0.55), 30.0)              # the parked car's nose, 3/4
 SLOT_LOW = cam((-0.84, 2.51, 0.465), (-0.47, 1.86, 0.52), 45.0, fstop=4.0)   # low on the slot, the bumper under it
-SLOT_HIT = cam((-2.6, 4.2, 1.5), (-0.3, 1.7, 0.45), 30.0)              # the water arriving at the bumper, from ahead on the left, high
-NOSE_SIDE = cam((-3.2, 2.6, 0.85), (0.0, 1.5, 0.55), 32.0)            # the nose buried in the water, from its left side
-SNORK_Q = cam((2.7, 4.6, 1.75), (0.35, 0.9, 0.95), 30.0)              # the snorkel car, 3/4 front right, high
+SLOT_HIT = cam((-2.3, 3.9, 1.25), (-0.4, 1.8, 0.5), 32.0)              # the water arriving at the slot, from ahead on the left
+NOSE_SIDE = cam((-4.4, 3.3, 1.2), (0.0, 1.4, 0.6), 30.0)              # the nose buried in the water, from ahead on its left, back
+SNORK_Q = cam((3.2, 4.2, 1.45), (0.3, 0.6, 1.0), 32.0)               # the snorkel car, 3/4 front right (lower: less road behind it)
 PIPE_LO = cam((1.75, 2.2, 0.95), (0.80, 1.05, 0.82), 36.0, fstop=4.0)    # up the pipe: from its foot...
 PIPE_HI = cam((1.75, 2.1, 1.55), (0.66, 0.62, 1.38), 36.0, fstop=4.0)    # ...to its head
 WADE_SNK = cam((3.0, 5.2, 1.5), (0.25, 0.9, 0.95), 30.0)              # wading, the snorkel's head over the roof
 KNEE = cam((-4.3, 0.6, 0.62), (0.0, 0.5, 0.42), 32.0)                 # the dead car, square on its side, low over the still water
-F3_SIDE = cam((6.5, 2.4, 1.4), (0.0, 0.9, 0.95), 30.0)               # the bow wave over the hood: the right side, the spray lit through
+F3_SIDE = cam((8.5, 3.6, 1.7), (0.0, 0.5, 0.95), 30.0)               # the bow wave over the hood: ahead on the right, the whole car, the spray lit through
 WALK_Q = cam((-3.3, 5.0, 1.25), (0.0, 1.2, 0.55), 30.0)               # wading, 3/4 front left
-WAVE_LOW = cam((-1.6, 4.6, 0.75), (-0.1, 1.6, 0.45), 28.0)            # low on the water ahead: the wave the bumper pushes
-DIP_SIDE = cam((-4.4, 1.5, 0.9), (0.0, 1.0, 0.45), 30.0)              # the front's side, square on: the water drawn down
+WAVE_LOW = cam((-3.2, 5.6, 3.4), (0.25, 1.3, 0.3), 26.0)             # from high ahead on the left: the V of the wave the bumper pushes
+DIP_SIDE = cam((-3.9, 1.3, 0.52), (0.0, 1.2, 0.38), 32.0)             # the front's side, square on, low: the water drawn down
 CHASE = cam((-2.6, -7.5, 1.35), (0.0, 3.0, 0.65), 28.0)               # behind on the left, chasing
 H2_MID = cam((-3.6, 3.6, 1.05), (0.0, 1.0, 0.85), 22.0)
 # the road, fixed in the world
@@ -139,7 +139,7 @@ SHOTS = [
     # 1
     dict(label="A1-splash", cue=0.0, lines=(1,), set="road", run="fast", clock=[("start", 0.47), (1.5, 0.545), ("end", 0.66)],
          cam=[("start", O_A1), ("end", A1_END)], fx=[], out="whip", part=None, subject=["car", "spray"]),
-    dict(label="A2-nose", cue=2.05, lines=(1,), set="road", run="fast", clock=[("start", 0.08), ("end", 0.30)],
+    dict(label="A2-nose", cue=2.05, lines=(1,), set="road", run="fast", clock=[("start", 0.12), ("end", 0.34)],
          cam=[("start", NOSE_SIDE), ("end", push(NOSE_SIDE, 0.06, 2.0))], fx=[], part=None, subject=["car"]),
     dict(label="A3-dead", cue=(1, "split"), lines=(1,), set="road", run="fast", clock=[("start", 2.4), ("end", 3.6)],
          cam=[("start", DEAD_WIDE), ("end", push(DEAD_WIDE, 0.05, 2.0))], fx=[], out="zoom", part=None, subject=["car"]),
@@ -150,8 +150,8 @@ SHOTS = [
     dict(label="B2-low", cue=(2, "often"), lines=(2,), set="road", run="parked", clock=[("start", 0.0)],
          cam=[("start", SLOT_LOW), ("end", push(SLOT_LOW, 0.08, 3.0))], fx=[("circle", W(2, "low", 1, 0.0), "end", "slot")],
          out="whip", part={"name": "the intake's slot", "groups": ["slot"]}, subject=["car"]),
-    dict(label="B3-reaches", cue=(2, "when"), lines=(2,), set="road", run="fast", clock=[("start", -0.10), ("end", 0.15)],
-         cam=[("start", SLOT_HIT), ("end", push(SLOT_HIT, 0.06, 2.0))], fx=[], out="zoom", part=None, subject=["car"]),
+    dict(label="B3-reaches", cue=(2, "when"), lines=(2,), set="road", run="fast", clock=[("start", 0.12), ("end", 0.30)],
+         cam=[("start", SLOT_HIT), ("end", push(SLOT_HIT, 0.06, 2.0))], fx=[("circle", W(2, "reaches", 1, 0.0), "end", "slot")], out="zoom", part=None, subject=["car"]),
     dict(label="B4-gulps", cue=(2, "the", 2), lines=(2,), set="sec",
          vals={"cycle": [("start", 0.52), ("end", 0.74)], "stream": [("start", 0.0), (W(2, "gulps", 1, 0.1), 0.35), ("end", 1.0)],
                "water": [("start", 0.0), (W(2, "water", 2, 0.0), 0.0), ("end", 1.0)], "air": [("start", 0.35)]},
@@ -206,7 +206,7 @@ SHOTS = [
     dict(label="G1-walk", cue=(7,), lines=(7,), set="road", run="wade", clock=[("start", -1.6), ("end", 0.9)],
          cam=[("start", WALK_Q), ("end", push(WALK_Q, 0.06, 2.0))], fx=[], part=None, subject=["car"]),
     dict(label="G2-wave", cue=(7, "the"), lines=(7,), set="road", run="wade", clock=[("start", 0.9), ("end", 3.3)],
-         cam=[("start", WAVE_LOW), ("end", push(WAVE_LOW, 0.05, 2.0))], fx=[("arrow", W(7, "wave", 1, 0.0), "end", "crest")],
+         cam=[("start", WAVE_LOW), ("end", push(WAVE_LOW, 0.05, 2.0))], fx=[("wave", W(7, "gentle", 1, 0.0), "end", "crest_line"), ("arrow", W(7, "wave", 1, 0.0), "end", "crest")],
          part=None, subject=["car"]),
     dict(label="G3-dips", cue=(7, "behind"), lines=(7,), set="road", run="wade", clock=[("start", 3.3), ("end", 5.95)],
          cam=[("start", DIP_SIDE), ("end", push(DIP_SIDE, 0.05, 2.0))], fx=[("level", W(7, "over", 1, 0.0), "end", "dip")],
@@ -423,10 +423,10 @@ def _fx(segs, i: int, f: int) -> dict:
         k = e[0]
         if k == "flash":
             flash(_t(e[1], seg["t0"], seg["t1"]), e[2] if len(e) > 2 else 0.8)
-        elif k in ("circle", "trace", "bracket", "airflow", "spin", "depth", "arrow", "level"):
+        elif k in ("circle", "trace", "bracket", "airflow", "spin", "depth", "arrow", "level", "wave"):
             a, b = _t(e[1], seg["t0"], seg["t1"]), _t(e[2], seg["t0"], seg["t1"])
             if a <= t < b + 1e-9:
-                dur = {"trace": 0.6, "airflow": 0.5, "depth": 0.4, "level": 0.45}.get(k, 0.32)
+                dur = {"trace": 0.6, "airflow": 0.5, "depth": 0.4, "level": 0.45, "wave": 0.45}.get(k, 0.32)
                 fx["draw"].append({"kind": k, "on": e[3], "progress": round(_ease((t - a) / dur, "out"), 5), "age": round(t - a, 4)})
     if i + 1 < len(segs) and sh.get("out") in ("zoom", "whip"):
         n_out = int(math.floor(segs[i + 1]["t0"] * FPS - 1e-9))
