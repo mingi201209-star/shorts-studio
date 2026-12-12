@@ -74,4 +74,21 @@ fixed and checked again on probe renders at 0.3 scale:
   (10 cm) behind it. Now from 0.85 m up at the side (`DIP_SIDE`): the waterline runs over the dashed still level at the bumper's
   corner (+13 cm) and under it at the front wheel (-10 cm).
 
-Tried and dropped: foam on the water where it heaps up (made the fast shots' water look like gravel).
+- The spray, at full size (frame 0 at 1080x1920, 48 samples, for the thumbnail): the drops were sharp white points, snowflakes
+  over the car's side. Each drop now carries a "velocity" attribute (its path over the exposure), so Cycles' motion blur streaks it
+  (`hydro_set.place_spray`; a one-point test showed Cycles reads the attribute in m/s). At full speed (F3) the plume reads as flying
+  water; in A1's 20x slow motion the drops barely move in an exposure and still read as specks up close (fine at phone size).
+
+Tried and dropped: foam on the water where it heaps up (made the fast shots' water look like gravel); smaller, part see-through
+drops (0.6-3.2 mm, 60 % opaque: the splash lost its body, F3's plume all but vanished).
+
+## CI runs
+
+| Run | What | Result |
+| --- | --- | --- |
+| 48964603656 | low-res preview of the whole film (0.3 scale, 12 samples), before the step 8 fixes | all 16 gates PASS |
+| 48976755168 | full render (1080x1920, 16 samples, shards of 8) | cancelled after 10 minutes: the full-size probe showed the snowflake spray |
+| 48978013193 | full render again with the streaked spray | (running from 22:08 KST) |
+
+The guide's step 9 (the whole film low-res on this machine) was covered by the CI preview, which renders every frame, assembles
+the film with sound and runs every gate; this machine ran the telemetry and the clip check over every frame after each change.
