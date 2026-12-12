@@ -73,7 +73,8 @@ frame: 8-15 s a frame on one core, about a minute for D3 (586-613). Road frames 
 - Low-res preview 48922369904 (0.3 scale, 12 samples, the whole film assembled): every gate PASS but part_closeup (A4, E1, H2) and
   no_clipping (frames 623-628 met the trees' source mesh, which sits at the world's origin outside the scene). Fixed in af021a3,
   checked locally with the same telemetry (and D4 with the trees built).
-- Full render 48942449481 (1080x1920, 16 samples, shards of 8, 146 jobs).
+- Full render 48942449481 (1080x1920, 16 samples, shards of 8, 146 jobs; 15:36-17:49 KST, shards 9-19 min each): all 16 gates PASS,
+  0 clips in 1163 frames; mp4 sha256 d98145b72bcd4d8c..., 215.6 MB, delivered as `ep05-review/EP62-wheel-arrows.mp4` (2026-12-12).
 
 Downloading artifacts: GitHub stores each on one of many hosts (productionresultssaN.blob.core.windows.net). The environment allows
 sa5, sa7, sa13, sa30 and sa32; the preview's film sat on sa19. Every artifact of one run sits on the same host, so the first shard's
@@ -86,5 +87,5 @@ effects, -15.2 LUFS, true peak -1.7 dBFS, loop level jump -0.8 dB.
 
 ## Still to do
 
-See the publish kit (`examples/episodes/ep62-publish-kit/README.md`) for what was delivered. Nobody has listened to the mix or
-watched the film end to end: say so when sending.
+Delivered 2026-12-12 (see `examples/episodes/ep62-publish-kit/README.md`). Nobody has listened to the mix or watched the film end to
+end: say so when sending. Next: the owner's numbers at 2 h and 24 h after the upload (the kit's "After the upload" section, as EP.61's).
