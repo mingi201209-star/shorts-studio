@@ -7,8 +7,9 @@ Before any work, read:
 
 1. `docs/claude-working-method.md`: how to talk to the owner, the order of work, how things get checked, mistakes already paid
    for.
-2. `docs/episode-playbook.md`: the episode rules and checklists.
-3. The current episode's handoff note in `docs/episodes/` (now `docs/episodes/ep62-handoff.md`).
+2. `docs/episode-production-guide.md`: every production step in order, with commands. Follow it step by step.
+3. `docs/episode-playbook.md`: the episode rules and checklists.
+4. The current episode's handoff note in `docs/episodes/` (now `docs/episodes/ep62-handoff.md`).
 
 The rules that matter most:
 
