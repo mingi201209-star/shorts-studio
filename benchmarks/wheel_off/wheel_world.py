@@ -814,6 +814,7 @@ def grade(sc, haze=((0.80, 0.70, 0.58), 250.0, 9000.0, 0.26), bloom=(1.5, 0.22, 
     rl = N.new("CompositorNodeRLayers")
     f = N.new("ShaderNodeMath")
     f.operation = "MULTIPLY"
+    f.name = "Haze amount"
     f.inputs[1].default_value = amount
     L.new(rl.outputs["Mist"], f.inputs[0])
     hcol = N.new("ShaderNodeMix")

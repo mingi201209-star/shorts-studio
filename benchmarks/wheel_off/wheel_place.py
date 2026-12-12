@@ -39,6 +39,7 @@ def prepare(rig: dict, M: dict) -> dict:
         stub.hide_render = tip.hide_render = True
         sub["stubs"][k], sub["tips"][k] = stub, tip
     rig["subject"] = sub
+    rig["ind_base"] = {o.name: o.matrix_basis.copy() for en in rig["ends"].values() for o in en["inds"] + en["ptrs"]}
     return sub
 
 
@@ -46,17 +47,28 @@ def _rot_x(a):
     return Matrix.Rotation(a, 4, "X")
 
 
-def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False, intact: bool = False) -> dict:
-    """Everything at tau: the rig's root at world y (world_y + V * tau if the caller passes it so), all ends rolled, the subject's
-    state from wheel_sim (intact=True: the subject stays whole and only rolls, for shots of the rig before or without the failure)."""
+CROOK_NUT = 2                       # the yard's crooked nut: the subject's top one (its arrow points at nut 3)
+CROOK_DEG = 38.0                    # how far it has turned back (degrees, unscrewing)
+
+
+def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False, intact: bool = False, world_x: float = 0.0,
+          roll: float | None = None, ind_scale: float = 1.0, crook: float = 0.0) -> dict:
+    """Everything at tau: the rig's root at world (world_x, world_y) (world_y = V * tau on the road if the caller passes it so), all
+    ends rolled (roll: the turn instead of the clock's, the parked rig's), the subject's state from wheel_sim (intact=True: the subject
+    stays whole and only rolls, for shots of the rig before or without the failure). The yard's extras: the indicators grown to
+    ind_scale (they pop on), the subject's top nut turned back by crook * CROOK_DEG with its indicator."""
     st = ws.state(tau)
-    rig["root"].matrix_basis = Matrix.Translation((0.0, world_y, 0.0))
-    roll = st["roll"]
+    rig["root"].matrix_basis = Matrix.Translation((world_x, world_y, 0.0))
+    roll = st["roll"] if roll is None else roll
+    base = rig.get("ind_base", {})
+    s = max(1e-4, ind_scale)
     for name, e in rig["ends"].items():
         side = -1 if name.endswith("L") else 1
         e["spin"].matrix_basis = _rot_x(roll if side < 0 else -roll)
         for o in e["inds"] + e["ptrs"]:
             o.hide_render = not indicators
+            if o.name in base:
+                o.matrix_basis = base[o.name] @ Matrix.Diagonal((s, s, s, 1.0))
     sub = rig.get("subject")
     if sub is None:
         return st
@@ -77,6 +89,13 @@ def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False,
         if intact or ns["on"]:
             b = 0.0 if intact else ns["backoff"]
             t = 0.0 if intact else ns["turn"]
+            if k == CROOK_NUT and crook:
+                t += math.radians(CROOK_DEG) * crook
+                b += ws.PITCH * math.radians(CROOK_DEG) * crook / (2 * math.pi)
+                for o in e["inds"][k:k + 1] + e["ptrs"][k:k + 1]:
+                    o.matrix_basis = Matrix.Translation((b, 0.0, 0.0)) @ Matrix.Translation((e["nut_u"], y, z)) @ \
+                        _rot_x(math.radians(CROOK_DEG) * crook) @ Matrix.Translation((-e["nut_u"], -y, -z)) @ \
+                        base.get(o.name, o.matrix_basis) @ Matrix.Diagonal((s, s, s, 1.0))
             nut.hide_render = False
             nut.matrix_basis = Matrix.Translation((e["nut_u"] + b, y, z)) @ _rot_x(t)
             continue
