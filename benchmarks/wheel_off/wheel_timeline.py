@@ -121,7 +121,7 @@ A2_END = cam(Rg(-7.0, 3.8, 1.05), Rg(-5.0, -1.4, 0.22), 30.0, fstop=5.6)        
 A3_CAM = cam(Rg(-7.0, -6.0, 1.8), Rg(-2.4, 0.4, 0.3), 24.0)                         # the rewind: from wide to the hub
 HUB_CU = cam(Rg(-2.25, -1.25, 0.32), Rg(-0.25, 0.0, 0.0), 40.0, fstop=4.0)          # the hub's face, its ten nuts
 HUB_CU2 = cam(Rg(-2.05, -1.12, 0.30), Rg(-0.25, 0.0, 0.0), 44.0, fstop=4.0)
-D3_CAM = cam(Rg(-1.95, -1.45, 0.48), Rg(-0.22, 0.05, 0.0), 36.0, fstop=4.0)         # the strobe time-lapse
+D3_CAM = cam(Rg(-1.03, -0.655, 0.226), Rg(-0.05, 0.0, 0.0), 45.0, fstop=5.6)        # the strobe time-lapse, close on the nuts
 D4_CAM = cam(Rg(-2.4, -1.5, 0.20), Rg(-0.35, 0.1, 0.05), 30.0, fstop=4.0)           # the snap, low
 D4_END = cam(Rg(-3.1, -2.2, 0.35), Rg(-0.6, 0.2, 0.15), 28.0, fstop=4.0)
 E2_CAM = cam(Rg(-9.5, -1.0, 1.7), Rg(0.0, 7.0, 1.3), 24.0)                          # the rig at speed, the camera car beside it
@@ -146,7 +146,7 @@ SB1_WIDE = cam(Sc(0.62, -1.30, 0.30), Sc(0.02, 0.0, -0.15), 35.0, fstop=8.0)   #
 SB1 = cam(Sc(0.13, -0.30, 0.10), Sc(0.012, 0.0, -0.004), 50.0, fstop=11.0)       # the joint: the stud through the stack, the nut
 SB2 = cam(Sc(0.13, -0.17, 0.075), Sc(0.042, 0.0, 0.002), 50.0, fstop=11.0)       # the nut, from outboard above: it turns
 SB3 = cam(Sc(0.012, -0.31, 0.05), Sc(0.010, 0.0, 0.0), 45.0, fstop=11.0)         # the stud along its length: the spring
-SB4 = cam(Sc(0.03, -0.40, 0.14), Sc(0.005, 0.0, -0.02), 42.0, fstop=11.0)        # the clamp's arrows on the stack
+SB4 = cam(Sc(0.03, -0.40, 0.14), Sc(0.005, 0.0, -0.02), 47.0, fstop=11.0)        # the clamp's arrows on the stack
 SB5 = cam(Sc(0.25, -0.75, 0.10), Sc(0.0, 0.0, -0.05), 36.0, fstop=11.0)          # wider: the joint in its wheel
 SC1 = cam(Sc(0.115, -0.13, 0.05), Sc(0.058, 0.0, 0.003), 60.0, fstop=11.0)       # the stud's end past the nut
 SC2 = cam(Sc(0.0750, -0.062, 0.0100), Sc(U_TIP - 0.0020, 0.0, 0.0040), 100.0, fstop=16.0)   # macro: the tip's top corner, its
@@ -172,7 +172,7 @@ SPRING_ON = [("start", 0.0), ("end", 1.0)]
 # ease])], its effects, the cut out of it, the part it closes in on, the subject (the opening's box).
 SHOTS = [
     # 1
-    dict(label="A1-flight", cue=0.0, lines=(1,), set="road", tau=[("start", 0.40), (1.75, 0.47), (2.85, 0.69), ("end", 0.98)],
+    dict(label="A1-flight", cue=0.0, lines=(1,), set="road", tau=[("start", 0.40), (1.75, 0.47), (2.85, 0.763), ("end", 0.98)],
          cam=[("start", O_A1), ("end", A1_END)], fx=[("shake", 2.86, 0.5)], out="whip", part=None, subject=["pair"]),
     dict(label="A2-speed", cue=(1, "at"), lines=(1,), set="road", tau=[("start", 0.98), ("end", 1.95)],
          cam=[("start", A2_CAM), ("end", A2_END)], fx=[], part=None, subject=["rig", "pair"]),
@@ -238,7 +238,7 @@ SHOTS = [
                "shift": [("start", 0.0), (W(4, "shifts", 1, -0.1), 0.0), (W(4, "shifts", 1, 0.25), 1.0), ("end", 1.0)]},
          cam=[("start", SD2), ("end", push(SD2, 0.08, 4.0))], fx=[("updown", W(4, "shifts", 1, 0.0), "end", "discs")], out="whip",
          part={"name": "the wheels' discs", "box": HOLE_EDGE_BOX}, subject=["sec_disc"]),
-    dict(label="D3-loose", cue=(4, "working"), lines=(4,), set="road", shutter=0.04 / FPS, strobe=-3.4, tau=[], cam=[("start", D3_CAM), ("end", push(D3_CAM, 0.05, 2.0))], fx=[],
+    dict(label="D3-loose", cue=(4, "working"), lines=(4,), set="road", shutter=0.01 / FPS, strobe=-3.4, tau=[], cam=[("start", D3_CAM), ("end", push(D3_CAM, 0.05, 2.0))], fx=[],
          part={"name": "the nuts", "groups": ["nuts"]}, subject=["hub"]),
     dict(label="D4-snap", cue=(4, "and"), lines=(4,), set="road",
          tau=[("start", -0.24), (W(4, "snapping", 1, 0.06), -0.15), (W(4, "bolts", 1, 0.05), -0.05), ("end", 0.16)],

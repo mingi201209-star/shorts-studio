@@ -94,9 +94,29 @@ def droop(tau: float) -> float:
 
 # ---------------------------------------------------------------- the shed pieces
 
-CUP_U = g.RIM_C_OUT + 0.117 + 0.02    # the outer wheel's cup (its disc and rim round the nuts) out to the rim's outer flange (u, m),
-CUP_R = 0.2308 - 0.022                # and its narrowest inside (the rim's well) less a nut's half size: a shed nut bounces off it
-CUP_E = 0.3                           # (restitution) and leaves the cup outward; it cannot pass through the rim
+# the outer wheel's cup round the nuts, seated: its inside radius r at u (m out from the hub's flange face), from the disc's flat pad
+# up its cone to the lip in the rim's well (wheel_geom.disc_profile's front face), then the rim's inside out to the outer flange
+# (rim_profile less its 5 mm of steel). A shed nut bounces off it and leaves the cup outward: it cannot pass through the disc or rim
+# (with one radius for the whole cup, a nut flung off its stud's tip went through the cone).
+CUP_PROFILE = ((g.U_FACE, 0.174), (wm.DISC + 0.0155, 0.1855), (wm.DISC + 0.100, 0.2305), (wm.DISC + 0.128, 0.2305),
+               (g.RIM_C_OUT - 0.030, g.R_BEAD - 0.051), (g.RIM_C_OUT + 0.050, g.R_BEAD - 0.015),
+               (g.RIM_C_OUT + g.RIM_HALF - 0.028, g.R_BEAD - 0.005), (g.RIM_C_OUT + g.RIM_HALF, g.R_BEAD - 0.001))
+PIECE_R = {"nut": 0.029, "end": 0.02}  # a piece's reach from where it is placed, any way it tumbles (the nut's washer and hex run
+                                       # from 12.8 mm behind that point to 16.9 mm in front, 22.5 mm round), and 1 mm to spare
+CUP_U = g.RIM_C_OUT + g.RIM_HALF + 0.012 + PIECE_R["nut"]     # past the outer flange: out of the cup
+CUP_E = 0.3                           # restitution off the steel
+
+
+def _cup(u: float, reach: float) -> tuple[float, float]:
+    """The largest radius a piece's centre can have at u without its body (reach) touching the cup, and the wall's slope dr/du
+    there. The cup only widens outward, so the narrowest place under the body is at its inner end."""
+    us = [q[0] for q in CUP_PROFILE]
+    rs = [q[1] for q in CUP_PROFILE]
+    ui = u - reach
+    r_in = float(np.interp(ui, us, rs))
+    i = int(np.clip(np.searchsorted(us, ui) - 1, 0, len(us) - 2))
+    slope = (rs[i + 1] - rs[i]) / (us[i + 1] - us[i]) if us[0] <= ui <= us[-1] else 0.0
+    return r_in - reach - 0.001, slope
 
 
 def _release_state(k: int, t_rel: float, kind: str) -> tuple[np.ndarray, np.ndarray, float]:
@@ -126,12 +146,15 @@ def _piece_path(k: int, kind: str) -> tuple:
     while t < TAU_MAX:
         v[2] -= G * dt
         p = p + v * dt
-        if t < T_SLIDE and SUBJECT_C[0] - p[0] < CUP_U:     # still in the outer wheel's cup: it bounces off the rim's inside
+        if t < T_SLIDE and SUBJECT_C[0] - p[0] < CUP_U:     # still in the outer wheel's cup: it bounces off the disc and the rim
             d = np.array([0.0, p[1] - SUBJECT_C[1], p[2] - SUBJECT_C[2]])
             rr = float(np.linalg.norm(d))
-            if rr > CUP_R:
-                n = d / rr
-                p = p - n * (rr - CUP_R)
+            r_max, slope = _cup(SUBJECT_C[0] - p[0], PIECE_R[kind])
+            if rr > r_max:
+                radial = d / rr
+                p = p - radial * (rr - r_max)
+                n = radial + np.array([slope, 0.0, 0.0])         # the wall's normal (into the steel): out, and back toward the hub
+                n = n / float(np.linalg.norm(n))                 # where the cone leans (u runs along the rig's -x on the left side)
                 vn = float(v @ n)
                 if vn > 0.0:
                     v = v - (1.0 + CUP_E) * vn * n
@@ -177,7 +200,7 @@ def wheel_state(which: int, tau: float) -> dict:
 
 def landings(which: int, tau_max: float = TAU_MAX) -> list[float]:
     """The moments a wheel of the pair comes down on the road (for the dust and the thumps): the ends of wheel_model.flight's hops."""
-    vz, t, out = wm.VZ0[which], 0.0, []
+    vz, t, out = wm.VZ0[which], wm.T_HOP[which], []
     while vz >= 0.25:
         t += 2 * vz / G
         if t > tau_max:

@@ -567,7 +567,7 @@ def place(ctx, st) -> dict:
                    for b in (0.1, 0.3, 0.5, 0.7, 0.9)]
             out["part_visible"] = round(visible_share(ctx, [], points=pts), 3)
         else:
-            objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, [])]
+            objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, []) if not o.get("shed")]
             out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
             out["part_visible"] = round(visible_share(ctx, objs), 3) if objs else 0.0
     return out

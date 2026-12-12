@@ -98,6 +98,7 @@ def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False,
                         _rot_x(math.radians(CROOK_DEG) * crook) @ Matrix.Translation((-e["nut_u"], -y, -z)) @ \
                         base.get(o.name, o.matrix_basis) @ Matrix.Diagonal((s, s, s, 1.0))
             nut.hide_render = False
+            nut["shed"] = False
             nut.matrix_basis = Matrix.Translation((e["nut_u"] + b, y, z)) @ _rot_x(t)
             continue
         p = ns.get("piece")
@@ -105,8 +106,10 @@ def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False,
             stud.hide_render = True                              # wheel's holes, held by its nut, and leaves with the pair (placed
             sub["stubs"][k].hide_render = False                  # below, once the outer wheel is)
             sub["tips"][k].hide_render = nut.hide_render = False
+            nut["shed"] = False
             riders.append((k, y, z))
         else:
+            nut["shed"] = True                                   # (flying or gone: not "the nuts" a shot's words point at)
             if p is None:
                 nut.hide_render = True
                 continue

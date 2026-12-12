@@ -95,6 +95,8 @@ OUT_V = (3.4, 2.2)                   # m/s: the sideways throw as each wheel com
                                      # through the inner one for half a second); the inner one, shoved out by the drum's lip behind the
                                      # outer one, clears the mud flap 0.68 m behind the axle (at 1.3 out and 2.2 back it went through)
 VZ0 = (3.4, 1.4)                     # m/s up as each wheel leaves (outer, inner): see flight
+T_HOP = (0.07, 0.0)                  # s: the outer wheel rolls out from under the trailer's side rail (0.11 m over its tyre) before
+                                     # its spring-back lifts it (hopping at once it went up into the rail)
 
 
 def flight(t: float, which: int = 0) -> dict:
@@ -107,8 +109,8 @@ def flight(t: float, which: int = 0) -> dict:
     vz0 = VZ0[which]
     z0 = R_LOADED
     x0 = (DUAL_SPACING / 2) * (1 if which == 0 else -1) + 0.05
-    # vertical: a chain of parabolas
-    z, vz, tt = z0, vz0, t
+    # vertical: a chain of parabolas, from T_HOP
+    z, vz, tt = z0, vz0, max(t - T_HOP[which], 0.0)
     while True:
         t_land = (vz + math.sqrt(vz * vz + 2 * G * max(z - R_LOADED, 0.0))) / G
         if tt <= t_land:
