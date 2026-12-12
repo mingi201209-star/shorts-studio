@@ -37,6 +37,8 @@ W, H = 1080, 1920
 CAPTION_SIZE = 92
 CAPTION_MARGIN_V = 740                    # the captions' bottom at 1180 px: a little below the middle (the reference look)
 CAPTION_BAND = (880, 1200)
+CAPTION_MARGIN_V_LOW = 460                # tl.CAPTION_LOW's shots: the bottom at 1460 px, under the mark drawn there (above the app's title)
+CAPTION_BAND_LOW = (1160, 1480)
 POP = 1.14                                # the spoken word's pop (scaled up, settling to 100 % over POP_MS)
 POP_MS = 100
 RECORDS = {"hydro-film-frames-*.json": "film"}
@@ -116,14 +118,42 @@ def word_events(audio: dict) -> list[tuple[float, float, str]]:
         captions.SIZE = size
 
 
+_POP_TAG = rf"\fscx{POP * 100:.0f}\fscy{POP * 100:.0f}\t(0,{POP_MS},\fscx100\fscy100)"
+
+
+def low_caption(t: float) -> bool:
+    """Whether the caption at film time t goes low: its shot is one of tl.CAPTION_LOW."""
+    return any(sg["t0"] <= t < sg["t1"] and sg["label"] in tl.CAPTION_LOW for sg in tl.segments())
+
+
+def caption_events(audio: dict) -> list[tuple[float, float, str, bool]]:
+    """word_events, each split where it crosses a cut into or out of a low shot (the caption moves with the cut), with its place."""
+    cuts = sorted({sg[k] for sg in tl.segments() for k in ("t0", "t1")})
+    out = []
+    for s, e, txt in word_events(audio):
+        edges = [s] + [c for c in cuts if s < c < e and low_caption(c) != low_caption(c - 1e-6)] + [e]
+        for k, (a, b) in enumerate(zip(edges, edges[1:])):
+            out.append((a, b, txt if k == 0 else txt.replace(_POP_TAG, ""), low_caption(a)))   # (no second pop at the cut)
+    return out
+
+
+def caption_band(t: float, audio: dict) -> tuple[int, int]:
+    """The rows the caption on the frame at film time t should fill (the frame's own time decides, as the burn-in does)."""
+    tf = round(t * tl.FPS) / tl.FPS
+    low = [lo for s, e, _, lo in caption_events(audio) if s <= tf < e]
+    return CAPTION_BAND_LOW if low and low[0] else CAPTION_BAND
+
+
 def captions_ass(audio: dict, film_ass: str) -> str:
-    """The narration build's film.ass header with the channel's caption style, and the word-by-word events."""
+    """The narration build's film.ass header with the channel's caption style, and the word-by-word events (a low shot's words with
+    their own bottom margin)."""
     head = []
     for ln in film_ass.splitlines():
         if ln.startswith("Dialogue:"):
             continue
         head.append(_style_line() if ln.startswith("Style: Caption,") else ln)
-    ev = [f"Dialogue: 0,{_ass_time(s)},{_ass_time(e)},Caption,,0,0,0,,{txt}" for s, e, txt in word_events(audio)]
+    ev = [f"Dialogue: 0,{_ass_time(s)},{_ass_time(e)},Caption,,0,0,{CAPTION_MARGIN_V_LOW if lo else 0},,{txt}"
+          for s, e, txt, lo in caption_events(audio)]
     return "\n".join(head + ev) + "\n"
 
 
@@ -135,7 +165,7 @@ def widest_popped_px(ass_text: str) -> float:
     for ln in ass_text.splitlines():
         if not ln.startswith("Dialogue:"):
             continue
-        for row in ln.split(",,0,0,0,,", 1)[1].split(r"\N"):
+        for row in ln.split(",", 9)[9].split(r"\N"):            # (the text: after the 9th comma, whatever the margins)
             popped = re.findall(r"\\fscx\d+\\fscy\d+\\t\([^)]*\)\}([^{]*)\{", row)
             plain = re.sub(r"\{[^}]*\}", "", row)
             w = font.getlength(plain) + captions.SPACING * max(0, len(plain) - 1)
@@ -356,7 +386,8 @@ def main():
     if (vs["width"], vs["height"], int(vs["nb_read_frames"])) != (W, H, n):
         problems.append(f"video is {vs['width']}x{vs['height']} with {vs['nb_read_frames']} frames, expected {n}")
     cues = [c for c in audio["cues"] if c["end"] <= seconds - 0.1]
-    cap = verify_captions_over_picture(video, frames_dir, [((c["start"] + c["end"]) / 2, CAPTION_BAND) for c in cues], a.out, fps=tl.FPS)
+    mids = [(c["start"] + c["end"]) / 2 for c in cues]
+    cap = verify_captions_over_picture(video, frames_dir, [(t, caption_band(t, audio)) for t in mids], a.out, fps=tl.FPS)
     if widest > captions.MAX_LINE_PX:
         cap = {"status": "FAIL", "reason": f"a caption line is {widest:.0f} px wide with its word popped (max {captions.MAX_LINE_PX})", **cap}
     cap["widest_line_px"] = round(widest)

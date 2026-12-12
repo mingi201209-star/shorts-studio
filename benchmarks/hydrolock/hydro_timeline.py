@@ -51,6 +51,9 @@ STRAW_AT = (0.0, 0.40, 0.0)            # hydro_geom.STRAW["at"]
 SHUTTER = 0.5 / FPS                    # a 180-degree shutter (film s)
 EDGE_Y = -32.77                        # hydro_geom.EDGE_Y (a test checks)
 LOCK = 0.9607                          # hydro_sim.lock_cycle() (a test checks): the piston meets the water
+# shots whose drawn mark sits where the captions go (the slot circled, the water's bracket, the rod's bend, the dashed level): their
+# captions go lower (assemble_hydro_film.CAPTION_MARGIN_V_LOW), found on the full render's stills
+CAPTION_LOW = ("B2-low", "B3-reaches", "C3-water", "D2-rod", "G3-dips")
 
 CARDS = [("1/4 CUP", 0.0, (1, "killed")), ("SPLIT SECOND", (1, "split"), (2,)),
          ("AIR INTAKE", (2, "opening"), (2, "when")),
