@@ -78,3 +78,7 @@ figure.
 ## Gates
 
 (filled in after the full render)
+
+## Audience data
+
+(the owner's Studio numbers at 2 h and 24 h: views, average view duration, viewed vs swiped away, likes, subscribers; asked for at delivery)

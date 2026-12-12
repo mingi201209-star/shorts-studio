@@ -93,3 +93,7 @@ low-res preview of the whole film (48922369904). The preview failed two gates, b
 before this render: part_closeup (A4's ten nuts 26 % of the picture, E1's wrench 42 % in frame, H2's arrow just under 35 %: new
 cameras, and E1's part is now the wrench's drive end on its nut) and no_clipping (frames 623-628: the inner tyre met the trees'
 source mesh, which sits at the world's origin outside the scene; the clip check now looks only at the scene's own meshes).
+
+## Audience data
+
+(the owner's Studio numbers at 2 h and 24 h: views, average view duration, viewed vs swiped away, likes, subscribers; asked for at delivery)

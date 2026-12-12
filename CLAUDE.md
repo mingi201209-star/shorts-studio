@@ -9,7 +9,7 @@ Before any work, read:
    for.
 2. `docs/episode-production-guide.md`: every production step in order, with commands. Follow it step by step.
 3. `docs/episode-playbook.md`: the episode rules and checklists.
-4. The current episode's handoff note in `docs/episodes/` (now `docs/episodes/ep62-handoff.md`).
+4. The current episode's handoff note in `docs/episodes/` (now `docs/episodes/ep63-handoff.md`).
 
 The rules that matter most:
 
