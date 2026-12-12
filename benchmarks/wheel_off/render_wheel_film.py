@@ -53,7 +53,7 @@ ALLOWED = {frozenset(p) for p in (
     ("nut", "stud"), ("stud", "hub"), ("stud", "drum"), ("stud", "wheel_out"), ("stud", "wheel_in"), ("ind", "nut"),
     ("wheel_in", "wheel_out"), ("wheel_in", "drum"), ("hub", "drum"), ("hub", "wheel_in"), ("hub", "cap"), ("axle", "hub"),
     ("wrench", "nut"), ("sec_stud", "sec_hub"), ("sec_stud", "sec_nut"), ("sec_paint", "sec_disc"), ("sec_paint", "sec_drum"),
-    ("sec_nut", "sec_paint"), ("sec_nut", "sec_disc"), ("sec_hub", "sec_drum"))}
+    ("sec_nut", "sec_paint"), ("sec_nut", "sec_disc"), ("sec_hub", "sec_drum"), ("sec_rim", "sec_disc"), ("sec_rim", "sec_tyre"))}
 TYRES = ("wheel_out", "wheel_in")
 
 
@@ -114,32 +114,18 @@ def build_wrench(M: dict, parent) -> dict:
 
 
 def place_wrench(Wr: dict, sub_end: dict, on: float, turn: float) -> None:
-    """On the subject's top nut (wheel_place.CROOK_NUT's stud, at the top), its handle down and back; turned clockwise (tightening)
-    by up to 12 degrees as it clicks."""
+    """On the subject's top nut (wheel_place.CROOK_NUT's stud, at the top), its handle level and forward (local -y: the truck's
+    front); turned clockwise as seen from outside (tightening: the handle pulled up) by up to 12 degrees as it clicks."""
     for o in Wr["parts"]:
         o.hide_render = on < 0.5
     k = WP.CROOK_NUT
     y, z = g.stud_xy(k)
     Wr["root"].parent = sub_end["spin"]
     Wr["root"].matrix_basis = (Matrix.Translation((sub_end["nut_u"], y, z)) @ Matrix.Rotation(-math.radians(12.0) * turn, 4, "X") @
-                               Matrix.Rotation(math.radians(-35.0), 4, "X"))
+                               Matrix.Rotation(math.radians(-90.0), 4, "X"))
 
 
 # ---------------------------------------------------------------- build
-
-def _studio_switch(sc) -> None:
-    """A switch in the world's shader: the golden-hour sky (0) or the studio's near-black (1)."""
-    nt = sc.world.node_tree
-    bg = nt.nodes["Background"]
-    env = next(n for n in nt.nodes if n.type == "TEX_ENVIRONMENT")
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.name = "Studio switch"
-    mix.inputs["Factor"].default_value = 0.0
-    mix.inputs[7].default_value = (0.004, 0.0042, 0.005, 1.0)
-    nt.links.new(env.outputs["Color"], mix.inputs[6])
-    nt.links.new(mix.outputs[2], bg.inputs["Color"])
-
 
 def build(samples: int, trees: bool = True) -> dict:
     for o in list(bpy.data.objects):
@@ -153,7 +139,6 @@ def build(samples: int, trees: bool = True) -> dict:
     t0 = time.time()
     wd = S.world(sc, Vector((SUN_FROM[0], SUN_FROM[1], 0.0)), sun_elev_deg=SUN_ELEV, strength=0.75, sun_strength=6.0)
     wd["sun"].data.color = SUN_COLOUR
-    _studio_switch(sc)
     M = S.materials()
     RG.rig_materials(M)
     r = RG.rig(M, indicators=True)
@@ -176,6 +161,7 @@ def build(samples: int, trees: bool = True) -> dict:
             c.objects.unlink(o)
         col.objects.link(o)
     ctx = {"sc": sc, "cam": cam, "M": M, "rig": r, "W": W, "Sx": Sx, "Wr": Wr, "sun": wd["sun"], "studio_col": col,
+           "world_strength": sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value,
            "outdoor": [o for o in outdoor if o.type != "LIGHT"] + Wr["parts"], "build_s": round(time.time() - t0, 1)}
     sub = r["ends"][ws.SUBJECT]
     movers = [r["root"]] + [e["spin"] for e in r["ends"].values()] + [sub["root"], sub["outer"]["root"], sub["inner"]["root"]]
@@ -276,7 +262,7 @@ def _show_set(ctx, setname: str) -> None:
     for o in ctx["outdoor"]:
         o.hide_render = studio
     ctx["sun"].hide_render = studio
-    sc.world.node_tree.nodes["Studio switch"].inputs["Factor"].default_value = 1.0 if studio else 0.0
+    sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.025 if studio else ctx["world_strength"]
     sc.compositing_node_group.nodes["Haze amount"].inputs[1].default_value = 0.0 if studio else 0.26
 
 
@@ -497,8 +483,12 @@ def place(ctx, st) -> dict:
                    "lens": round(st["cam"]["lens"], 3), "roll": round(st["cam"]["roll"], 3)}}
     if st.get("part"):
         out["part"] = st["part"]["name"]
-        objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, [])]
-        out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
+        if st["part"].get("box"):
+            lo, hi = st["part"]["box"]
+            out["part_box"] = [round(v, 4) for v in hook_gate.project_box(sc, ctx["cam"], Matrix.Identity(4), lo, hi)]
+        else:
+            objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, [])]
+            out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
     return out
 
 

@@ -40,24 +40,30 @@ HEAD_R = 0.0165
 U_HEAD0 = g.STUD_HEAD                  # the stud head's back face
 THREAD0 = 0.004                        # where the threads start (u)
 STRETCH_A = g.U_HUB[0]                 # the stretched length runs from under the head to the nut's engagement
-GLOW = (1.0, 0.34, 0.04)
+GLOW = (1.0, 0.24, 0.02)
 
 
 # ---------------------------------------------------------------- materials
 
 def materials(M: dict) -> dict:
+    """EP.61's studio look: the parts' own surfaces (white wheel paint, dark iron, steel, zinc, rubber), every cut face a flat
+    machined grey that reads against them (iron's a darker grey, the tyre's a matte black), the stud's cut face a little brighter:
+    the joint's protagonist. Glows are a deep orange at a moderate strength (AgX turns a bright orange into peach: EP.59, EP.61)."""
     X = {}
-    X["cut"] = R.pbr("Section cut", (0.62, 0.61, 0.58), 0.22, 1.0)
-    R.micro(X["cut"], scale=900.0, bump=0.03, rough_var=0.2)
-    X["cut_iron"] = R.pbr("Section cut iron", (0.40, 0.39, 0.37), 0.30, 1.0)
-    R.micro(X["cut_iron"], scale=700.0, bump=0.05, rough_var=0.3)
+    X["cut"] = R.pbr("Section face", (0.34, 0.345, 0.36), 0.36, 0.85)
+    R.micro(X["cut"], scale=2400.0, bump=0.04, rough_var=0.25, smudge=0.15)
+    X["cut_iron"] = R.pbr("Section face iron", (0.20, 0.195, 0.19), 0.45, 0.6)
+    R.micro(X["cut_iron"], scale=3000.0, bump=0.05, rough_var=0.25, smudge=0.1)
+    X["tyre_cut"] = R.pbr("Section face rubber", (0.032, 0.032, 0.034), 0.85, 0.0)
+    R.micro(X["tyre_cut"], scale=1800.0, bump=0.15, rough_var=0.1, smudge=0.1)
     X["paint"] = R.pbr("Section paint", (0.80, 0.80, 0.77), 0.30, 0.0, Coat_Weight=0.4, Coat_Roughness=0.2)
+    R.bsdf(X["paint"]).inputs["Emission Color"].default_value = (1.0, 0.62, 0.10, 1.0)
     X["stud_cut"] = _glow_cut("Stud cut")
-    X["arrow"] = _emit("Clamp arrow", GLOW, 4.0, alpha=1.0)
-    X["spring"] = _emit("Ghost spring", (1.0, 0.45, 0.08), 3.0, alpha=0.85)
+    X["arrow"] = _emit("Clamp arrow", GLOW, 2.2, alpha=1.0)
+    X["spring"] = _emit("Ghost spring", GLOW, 1.4, alpha=0.85)
     X["paper"] = R.pbr("Paper", (0.92, 0.91, 0.88), 0.55, 0.0, Subsurface_Weight=0.3, Subsurface_Radius=(0.0006, 0.0006, 0.0005))
-    X["backdrop"] = R.pbr("Studio backdrop", (0.018, 0.019, 0.022), 0.65, 0.0)
-    for k in ("hub", "drum", "stud", "nut", "wheel"):
+    X["backdrop"] = R.pbr("Studio backdrop", (0.09, 0.092, 0.10), 0.8, 0.0)       # mid-dark: the black tyres stand out against it
+    for k in ("hub", "drum", "stud", "nut", "wheel", "tyre"):
         X[k] = M[k]
     return X
 
@@ -88,7 +94,8 @@ def _emit(name, col, strength, alpha=1.0):
 
 def _glow_cut(name):
     """The stud's cut face: machined steel that glows orange with the strain (a value node "Strain", 0..1), brightest mid-shank."""
-    mt = R.pbr(name, (0.66, 0.64, 0.60), 0.2, 1.0)
+    mt = R.pbr(name, (0.52, 0.51, 0.49), 0.24, 0.9)
+    R.micro(mt, scale=2400.0, bump=0.03, rough_var=0.2, smudge=0.1)
     b = R.bsdf(mt)
     nt = mt.node_tree
     v = nt.nodes.new("ShaderNodeValue")
@@ -97,7 +104,7 @@ def _glow_cut(name):
     b.inputs["Emission Color"].default_value = (*GLOW, 1.0)
     m = nt.nodes.new("ShaderNodeMath")
     m.operation = "MULTIPLY"
-    m.inputs[1].default_value = 2.2
+    m.inputs[1].default_value = 0.4
     nt.links.new(v.outputs[0], m.inputs[0])
     nt.links.new(m.outputs[0], b.inputs["Emission Strength"])
     return mt
@@ -331,6 +338,29 @@ def _bool_half(name, prof, mats, part, parent, holes=((0.0, 0.0), (0.0, 2 * AX_Z
     return o
 
 
+def tyre_section():
+    """The tyre's section as a closed loop (r, w): the outer skin (wheel_geom.tyre_profile, its four grooves cut into the tread as
+    rings) and the inner liner under it: 26 mm under the tread, 11 mm in the sidewalls, 24 mm at the beads. The liner is the skin
+    pulled in toward the section's middle (the section is star-shaped round it), so it can never cross itself as an offset along
+    the normals did at the tread's shoulders."""
+    P = np.array(g.tyre_profile(), float)
+    C = np.array([0.40, 0.0])
+    inner = []
+    for q in P:
+        d = np.linalg.norm(q - C)
+        th = float(np.interp(q[0], [g.R_BEAD, g.R_BEAD + 0.05, 0.44, 0.48, 0.51], [0.024, 0.012, 0.011, 0.024, 0.026]))
+        inner.append(C + (q - C) * (1.0 - th / d))
+    outer = []
+    for r, w in P:
+        if abs(w) <= 0.107:
+            for gc in g.GROOVES:
+                cut = min(1.0, max(0.0, (g.GROOVE_W / 2 + 0.0012 - abs(w - gc)) / 0.0024))
+                r -= g.GROOVE_D * cut
+        outer.append((float(r), float(w)))
+    loop = outer + [(float(r), float(w)) for r, w in reversed(inner)]
+    return loop + [loop[0]]
+
+
 def _pad(lo, hi, r0, r1):
     """A paint layer's ring (r, u) from lo to hi (a closed loop)."""
     return [(r0, lo), (r1, lo), (r1, hi), (r0, hi), (r0, lo)]
@@ -354,6 +384,17 @@ def build(M: dict, X: dict | None = None) -> dict:
     dout = _bool_half("Section outer disc mesh", [(r, w) for r, w in disc], [X["wheel"], cut_steel], "sec_disc", root)
     din.parent, dout.parent = out["disc_in_e"], out["disc_out_e"]
     out["disc_in"], out["disc_out"] = din, dout
+    # the rims and the tyres (the whole dual wheel cut in half: the wide shot reads as a wheel), each on its disc's empty: the outer
+    # wheel's rim centre OFFSET outboard of its disc's back face, the flipped inner wheel's OFFSET inboard of its back face
+    tyre = tyre_section()
+    for e, side, u0 in ((out["disc_out_e"], 1.0, g.OFFSET), (out["disc_in_e"], -1.0, T_DISC - g.OFFSET)):
+        nm = "outer" if side > 0 else "inner"
+        rim = _bool_half(f"Section {nm} rim", [(r, u0 + side * w) for r, w in g.rim_profile()], [X["wheel"], cut_steel], "sec_rim",
+                         root, holes=())
+        ty = _bool_half(f"Section {nm} tyre", [(r, u0 + side * w) for r, w in tyre], [X["tyre"], X["tyre_cut"]], "sec_tyre", root,
+                        holes=())
+        rim.parent, ty.parent = e, e
+        out[f"rim_{nm}"], out[f"tyre_{nm}"] = rim, ty
     # the paint: four layers, one on each disc face in the stack (scaled in u each frame from their inner faces)
     out["paint"] = []
     for k in range(4):
@@ -399,12 +440,14 @@ def _box(lo, hi):
 
 
 def studio_lights(root) -> list:
-    """A warm key from the front left above, a cool rim from behind the right, a soft fill low in front: none seen by the camera."""
+    """A warm key from the front left above, a cool rim from behind the right, a soft fill low in front, a top light: none seen by
+    the camera. Far enough (1.2-1.8 m) to light the whole cut wheel evenly; about 5 W/m2 of key on it (EP.61's studio)."""
     out = []
-    for name, loc, size, energy, col in (("Key", (-0.25, -0.45, 0.40), 0.35, 7.0, (1.0, 0.90, 0.80)),      # ~5 W/m2 on the joint
-                                         ("Rim", (0.40, 0.25, 0.35), 0.25, 4.0, (0.75, 0.85, 1.0)),
-                                         ("Fill", (0.10, -0.60, -0.15), 0.6, 1.5, (0.95, 0.95, 1.0)),
-                                         ("Top", (0.03, -0.10, 0.45), 0.3, 1.2, (1.0, 0.97, 0.92))):
+    aim = Vector((0.0, 0.0, -0.08))
+    for name, loc, size, energy, col in (("Key", (-0.9, -1.2, 0.9), 0.9, 48.0, (1.0, 0.92, 0.84)),
+                                         ("Rim", (1.1, 0.9, 0.8), 0.7, 34.0, (0.78, 0.86, 1.0)),
+                                         ("Fill", (0.4, -1.5, -0.5), 1.4, 7.0, (0.95, 0.96, 1.0)),
+                                         ("Top", (0.05, -0.35, 1.2), 0.8, 6.0, (1.0, 0.97, 0.92))):
         L = bpy.data.lights.new(f"Section {name}", "AREA")
         L.size = size
         L.energy = energy
@@ -414,7 +457,7 @@ def studio_lights(root) -> list:
         o.parent = root
         o.location = loc
         o.rotation_mode = "QUATERNION"
-        o.rotation_quaternion = (Vector((0.01, 0.05, -0.01)) - Vector(loc)).to_track_quat("-Z", "Y")
+        o.rotation_quaternion = (aim - Vector(loc)).to_track_quat("-Z", "Y")
         o.visible_camera = False
         out.append(o)
     return out
@@ -423,7 +466,7 @@ def studio_lights(root) -> list:
 def backdrop(root, X):
     """A dark cyclorama round the joint (a sphere, inside out), far enough to stay soft behind the depth of field."""
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=1.6)
+    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=3.2)
     bmesh.ops.reverse_faces(bm, faces=bm.faces)
     me = bpy.data.meshes.new("Section backdrop")
     bm.to_mesh(me)
@@ -499,7 +542,7 @@ def place(sec: dict, Sx: dict) -> dict:
     p = st["p"]
     Sx["disc_in_e"].matrix_basis = Matrix.Translation((st["disc_in"] - 0.0, 0.0, 0.0))
     Sx["disc_out_e"].matrix_basis = Matrix.Translation((st["disc_out"], 0.0, 0.0))
-    shift = sec.get("shift", 0.0) * 0.0012                      # the discs sliding on their studs (m, up and down)
+    shift = sec.get("shift", 0.0) * 0.0015                      # the discs sliding on their studs (m, up and down: the holes' 1.9 mm play)
     for e in (Sx["disc_in_e"], Sx["disc_out_e"]):
         e.matrix_basis = Matrix.Translation((0.0, 0.0, shift)) @ e.matrix_basis
     for e, (lo, hi) in zip(Sx["paint"], st["paint"]):
@@ -519,6 +562,7 @@ def place(sec: dict, Sx: dict) -> dict:
     for stud, nut, y, z in Sx["whole"]:
         nut.matrix_basis = Matrix.Translation((st["washer"], y, z))
     Sx["X"]["stud_cut"].node_tree.nodes["Strain"].outputs[0].default_value = sec["clamp"]
+    R.bsdf(Sx["X"]["paint"]).inputs["Emission Strength"].default_value = 1.1 * sec.get("paint_glow", 0.0)
     V, F = _arrows(st, sec["arrows"])
     set_mesh(Sx["arrows"], V, F)
     Sx["arrows"].hide_render = not F

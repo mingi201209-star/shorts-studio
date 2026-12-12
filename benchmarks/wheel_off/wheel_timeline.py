@@ -116,8 +116,8 @@ def Sc(dx, dy, dz) -> tuple:
 # the road (rig frame unless "world")
 O_A1 = cam(Rg(-5.4, -4.0, 1.40), Rg(0.4, 4.0, 0.40), 21.0, roll=-2.0, fstop=5.6)   # the opening: rear left, a little high: the pair
 A1_END = cam(Rg(-5.0, -3.6, 1.30), Rg(0.3, 4.0, 0.38), 23.0, roll=-1.5, fstop=5.6)  # in the air between the camera and the trailer
-A2_CAM = cam((-10.5, 66.0, 1.05), (-3.6, 40.0, 1.1), 30.0)                          # (world) the median, low: the rig whooshes by
-A2_END = cam((-10.4, 65.6, 1.0), (-4.2, 44.0, 0.9), 32.0)
+A2_CAM = cam(Rg(-8.6, 6.0, 0.55), Rg(-4.4, -0.4, 0.05), 28.0, fstop=5.6)          # a camera car ahead on the left, low: the pair
+A2_END = cam(Rg(-8.9, 5.6, 0.50), Rg(-5.6, -1.0, 0.02), 30.0, fstop=5.6)           # tumbling at 60 mph, the road streaking under it
 A3_CAM = cam(Rg(-7.0, -6.0, 1.8), Rg(-2.4, 0.4, 0.3), 24.0)                         # the rewind: from wide to the hub
 HUB_CU = cam(Rg(-2.25, -1.25, 0.32), Rg(-0.25, 0.0, 0.0), 40.0, fstop=4.0)          # the hub's face, its ten nuts
 HUB_CU2 = cam(Rg(-2.05, -1.12, 0.30), Rg(-0.25, 0.0, 0.0), 44.0, fstop=4.0)
@@ -137,24 +137,29 @@ DOLLY_END = cam(Yd(-1.45, 0.6, 0.02), Yd(0.1, 5.5, 0.05), 26.0, fstop=4.0)
 WIDE_END = cam(Yr(-24.0, -16.0, 9.0), Yr(0.0, 9.0, 1.0), 28.0)                      # pulling back over the parked rig
 ARROWS = cam(Yd(-1.05, -0.50, 0.22), Yd(-0.08, 0.0, 0.02), 46.0, fstop=4.0)         # the hub's face, square-ish: the arrows
 ARROWS2 = cam(Yd(-0.78, -0.30, 0.24), Yd(-0.08, 0.0, 0.08), 52.0, fstop=4.0)        # two pairs, closer
-TURN_CU = cam(Yd(-0.62, -0.22, 0.30), Yd(-0.07, 0.0, 0.12), 60.0, fstop=4.0)        # the top nut and its partner
+TURN_CU = cam(Yd(-0.60, -0.05, 0.40), Yd(-0.06, 0.042, 0.13), 85.0, fstop=4.0)      # the top nut and its partner, filling it
 WALK = cam(Yd(-2.1, -3.2, 1.15), Yd(-0.6, 1.5, 0.35), 30.0)                         # eye level, walking along the wheels
 WALK_END = cam(Yd(-2.0, -1.6, 1.10), Yd(-0.5, 1.8, 0.35), 32.0)
-CROOK = cam(Yd(-0.70, -0.40, 0.35), Yd(-0.07, 0.0, 0.12), 55.0, fstop=4.0)
+CROOK = cam(Yd(-0.85, -0.45, 0.55), Yd(-0.05, 0.04, 0.13), 50.0, fstop=4.0)          # the crooked pair at the top
 # the cut joint (world)
-SB1 = cam(Sc(0.020, -0.30, 0.075), Sc(0.012, 0.0, -0.004), 48.0)     # the joint, 3/4 from above: the stud through the stack, the nut
-SB2 = cam(Sc(0.075, -0.20, 0.050), Sc(0.040, 0.0, 0.002), 52.0)      # the nut, from outboard: it turns
-SB3 = cam(Sc(-0.010, -0.26, 0.030), Sc(0.008, 0.0, 0.0), 50.0)       # the stud along its length: the spring
-SB4 = cam(Sc(0.000, -0.34, 0.110), Sc(0.010, 0.0, -0.012), 44.0)     # the clamp's arrows on the stack
-SB5 = cam(Sc(-0.080, -0.33, -0.030), Sc(0.012, 0.0, 0.002), 38.0)    # the whole joint, low from inboard
-SC1 = cam(Sc(0.090, -0.12, 0.035), Sc(0.058, 0.0, 0.002), 60.0)      # the stud's end past the nut
-SC2 = cam(Sc(0.0690, -0.034, 0.0045), Sc(U_TIP - 0.0002, 0.0, 0.0050), 100.0, fstop=22.0)   # macro: the tip's edge and its ghost
-SC2_END = cam(Sc(0.0668, -0.024, 0.0040), Sc(U_TIP - 0.0001, 0.0, 0.0052), 110.0, fstop=22.0)
-SC3 = cam(Sc(0.0700, -0.030, 0.0090), Sc(U_TIP - 0.0001, 0.0, 0.0052), 100.0, fstop=22.0)  # the papers, a little from above
-SC4 = cam(Sc(0.0175, -0.040, 0.0200), Sc(U_DISC2, 0.0, 0.0160), 100.0, fstop=22.0)  # macro: the discs' faces at the hole's edge
-SC5 = cam(Sc(0.010, -0.32, 0.080), Sc(0.010, 0.0, -0.008), 46.0)
-SD1 = cam(Sc(0.085, -0.21, 0.070), Sc(0.038, 0.0, 0.004), 50.0)      # the nut where it was
-SD2 = cam(Sc(-0.020, -0.22, 0.020), Sc(0.006, 0.0, 0.004), 46.0)     # the stack sliding on the stud
+SB1_WIDE = cam(Sc(0.62, -1.30, 0.30), Sc(0.02, 0.0, -0.15), 35.0, fstop=8.0)   # the whole dual wheel cut in half, 3/4 from outboard
+SB1 = cam(Sc(0.13, -0.30, 0.10), Sc(0.012, 0.0, -0.004), 50.0)       # the joint: the stud through the stack, the nut
+SB2 = cam(Sc(0.13, -0.17, 0.075), Sc(0.042, 0.0, 0.002), 50.0)       # the nut, from outboard above: it turns
+SB3 = cam(Sc(0.012, -0.31, 0.05), Sc(0.010, 0.0, 0.0), 45.0)         # the stud along its length: the spring
+SB4 = cam(Sc(0.03, -0.40, 0.14), Sc(0.005, 0.0, -0.02), 42.0)        # the clamp's arrows on the stack
+SB5 = cam(Sc(0.25, -0.75, 0.10), Sc(0.0, 0.0, -0.05), 36.0)          # wider: the joint in its wheel
+SC1 = cam(Sc(0.115, -0.13, 0.05), Sc(0.058, 0.0, 0.003), 60.0)       # the stud's end past the nut
+SC2 = cam(Sc(0.0700, -0.030, 0.0120), Sc(U_TIP + 0.0003, 0.0, 0.0090), 100.0, fstop=22.0)   # macro: the tip's top corner, its
+SC2_END = cam(Sc(0.0685, -0.024, 0.0115), Sc(U_TIP + 0.0004, 0.0, 0.0092), 110.0, fstop=22.0)  # crests and its ghost (6 mm across)
+SC3 = cam(Sc(0.0690, -0.028, 0.0160), Sc(U_TIP + 0.0006, 0.0, 0.0105), 100.0, fstop=22.0)  # the papers, a little from above
+SC4 = cam(Sc(0.020, -0.058, 0.024), Sc(U_DISC2, 0.0, 0.0190), 100.0, fstop=16.0)  # the stack's faces over the hole (12 mm across)
+SC5 = cam(Sc(0.03, -0.38, 0.12), Sc(0.008, 0.0, -0.012), 44.0)
+SD1 = cam(Sc(0.12, -0.20, 0.08), Sc(0.040, 0.0, 0.004), 50.0)        # the nut where it was
+SD2 = cam(Sc(0.02, -0.14, 0.03), Sc(0.012, 0.0, 0.012), 70.0)        # the holes' edges over the stud: the discs sliding on it
+# parts that are a region of a big part (the stack round the top stud, not the whole half discs): world boxes (lo, hi)
+STACK_BOX = (Sc(U_HUB0, 0.0, -0.03), Sc(U_FACE + 0.002, 0.03, 0.03))
+STUD_END_BOX = (Sc(U_NUT1 - 0.008, 0.0, -0.012), Sc(U_TIP + 0.001, 0.012, 0.012))
+HOLE_EDGE_BOX = (Sc(-0.002, 0.0, 0.006), Sc(U_FACE + 0.002, 0.01, 0.024))
 
 DRIFT = 0.20                            # degrees: the hand-held camera's slow wander outdoors
 STUDIO_DRIFT = 0.06
@@ -168,7 +173,7 @@ SHOTS = [
     # 1
     dict(label="A1-flight", cue=0.0, lines=(1,), set="road", tau=[("start", 0.40), (1.75, 0.47), (2.85, 0.69), ("end", 0.98)],
          cam=[("start", O_A1), ("end", A1_END)], fx=[("shake", 2.86, 0.5)], out="whip", part=None, subject=["pair"]),
-    dict(label="A2-speed", cue=(1, "at"), lines=(1,), set="road", frame="world", tau=[("start", 0.98), ("end", 1.95)],
+    dict(label="A2-speed", cue=(1, "at"), lines=(1,), set="road", tau=[("start", 0.98), ("end", 1.95)],
          cam=[("start", A2_CAM), ("end", A2_END)], fx=[], part=None, subject=["rig", "pair"]),
     dict(label="A3-rewind", cue=(1, "all"), lines=(1,), set="road", tau=[("start", 1.95), (W(1, "on", 1, 0.32), -3.2), ("end", -3.2)],
          cam=[("start", A3_CAM), (W(1, "on", 1, 0.32), HUB_CU, "out"), ("end", HUB_CU)],
@@ -178,8 +183,8 @@ SHOTS = [
          out="zoom", part={"name": "the ten nuts", "groups": ["nuts"]}, subject=["hub"]),
     # 2
     dict(label="B1-grip", cue=(2,), lines=(2,), set="sec", vals={"turn": [("start", 0.0)], "settle": [("start", 0.0)]},
-         cam=[("start", SB1), ("end", push(SB1, 0.05, 2.0))], fx=[("trace", W(2, "grip", 1, -0.15), "end", "threads")],
-         part={"name": "the nut on its stud", "groups": ["sec_nut", "sec_stud"]}, subject=["sec_nut", "sec_stud"]),
+         cam=[("start", SB1_WIDE), (W(2, "just", 1, -0.05), push(SB1_WIDE, 0.05, 1.0), "lin"), ("end", SB1, "io")],
+         fx=[("trace", W(2, "grip", 1, -0.10), "end", "threads")], part=None, subject=["sec_nut", "sec_stud"]),
     dict(label="B2-tighten", cue=(2, "tighten"), lines=(2,), set="sec",
          vals={"turn": [("start", 0.0), (W(2, "one", 1, 0.05), 0.0), (W(2, "bolt", 1, 0.15), T_SNUG), ("end", T_SNUG)],
                "settle": [("start", 0.0)]},
@@ -193,7 +198,7 @@ SHOTS = [
     dict(label="B4a-clamp", cue=(2, "clamping"), lines=(2,), set="sec",
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.0)], "arrows": [("start", 0.0), (W(2, "the", 2, 0.25), 1.0), ("end", 1.0)]},
          cam=[("start", SB4), ("end", push(SB4, 0.05, 2.0))], fx=[], out="zoom",
-         part={"name": "the clamped stack", "groups": ["sec_disc", "sec_drum"]}, subject=["sec_disc", "sec_drum"]),
+         part={"name": "the clamped stack", "box": STACK_BOX}, subject=["sec_disc", "sec_drum"]),
     dict(label="B4b-50k", cue=(2, "fifty"), lines=(2,), set="sec",
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.0)], "arrows": [("start", 1.0)]},
          cam=[("start", SB5), ("end", push(SB5, 0.07, 3.0))], fx=[("shake", W(2, "pounds", 1, 0.0), 0.35)], out="whip",
@@ -203,7 +208,7 @@ SHOTS = [
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.0)], "arrows": [("start", 1.0)]},
          cam=[("start", SC1), (W(3, "catch", 1, 0.1), push(SC1, 0.25, 12.0), "out"), ("end", push(SC1, 0.27, 13.0))],
          fx=[("flash", W(3, "catch", 1, 0.0), 0.35)], out="zoom",
-         part={"name": "the stud's end", "groups": ["sec_stud"]}, subject=["sec_stud"]),
+         part={"name": "the stud's end", "box": STUD_END_BOX}, subject=["sec_stud"]),
     dict(label="C2-tiny", cue=(3, "that"), lines=(3,), set="sec",
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.0)], "ghost": [("start", 0.0), (W(3, "stretch", 1, 0.2), 1.0), ("end", 1.0)]},
          cam=[("start", SC2), ("end", SC2_END)], fx=[("bracket", W(3, "tiny", 1, -0.05), "end", "gap")],
@@ -221,7 +226,7 @@ SHOTS = [
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.10), (W(3, "drains", 1, -0.05), 0.12), (W(3, "away", 1, 0.25), 0.30),
                                                        ("end", 0.30)], "arrows": [("start", 1.0)]},
          cam=[("start", SC5), ("end", push(SC5, 0.05, 2.0))], fx=[], out="zoom",
-         part={"name": "the clamped stack", "groups": ["sec_disc", "sec_drum"]}, subject=["sec_all"]),
+         part={"name": "the clamped stack", "box": STACK_BOX}, subject=["sec_all"]),
     # 4
     dict(label="D1-never", cue=(4,), lines=(4,), set="sec",
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.30)], "arrows": [("start", 1.0)]},
@@ -231,7 +236,7 @@ SHOTS = [
          vals={"turn": [("start", T_SNUG)], "settle": [("start", 0.30)], "arrows": [("start", 1.0)],
                "shift": [("start", 0.0), (W(4, "shifts", 1, -0.1), 0.0), (W(4, "shifts", 1, 0.25), 1.0), ("end", 1.0)]},
          cam=[("start", SD2), ("end", push(SD2, 0.08, 4.0))], fx=[("updown", W(4, "shifts", 1, 0.0), "end", "discs")], out="whip",
-         part={"name": "the wheels' discs", "groups": ["sec_disc"]}, subject=["sec_disc"]),
+         part={"name": "the wheels' discs", "box": HOLE_EDGE_BOX}, subject=["sec_disc"]),
     dict(label="D3-loose", cue=(4, "working"), lines=(4,), set="road", shutter=0.04 / FPS, strobe=-3.4, tau=[], cam=[("start", D3_CAM), ("end", push(D3_CAM, 0.05, 2.0))], fx=[],
          part={"name": "the nuts", "groups": ["nuts"]}, subject=["hub"]),
     dict(label="D4-snap", cue=(4, "and"), lines=(4,), set="road",
