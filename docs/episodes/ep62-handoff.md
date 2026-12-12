@@ -76,7 +76,8 @@ frame: 8-15 s a frame on one core, about a minute for D3 (586-613). Road frames 
 - Full render 48942449481 (1080x1920, 16 samples, shards of 8, 146 jobs).
 
 Downloading artifacts: GitHub stores each on one of many hosts (productionresultssaN.blob.core.windows.net). The environment allows
-sa5, sa13, sa30 and sa32; the preview's film sat on sa19. Add a host with update_environment (the owner approves) when a download is
+sa5, sa7, sa13, sa30 and sa32; the preview's film sat on sa19. Every artifact of one run sits on the same host, so the first shard's
+artifact shows where the film will be (`curl -w '%{redirect_url}'` on the artifact's zip URL with `gh auth token`): ask for it then. Add a host with update_environment (the owner approves) when a download is
 refused. The final job's log carries a 1 fps contact sheet of the whole film (between SHEET_B64_START and SHEET_B64_END) and the
 gates (WHEEL_FILM_REPORT; WHEEL_FILM_DETAIL holds only the failing ones), which need no artifact download.
 
