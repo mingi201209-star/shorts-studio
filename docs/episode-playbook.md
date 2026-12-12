@@ -18,7 +18,12 @@ structure.
       snow-melting road, truck-mounted attenuator, ship-impact dolphins, arrester net, carrier wire, buffer stop, elevator, coaster
       brakes, tuned mass damper, bird strike, lightning, space junk, heat shield, launch deluge, SAFER barrier, truck underride, side
       pole crash, security bollard, rollover, moose collision, one-corner crash test, elk test, ignition switch, door handles, Cybertruck pedal,
-      windshield frit dots, tire vent hairs, vented brake discs.
+      windshield frit dots, tire vent hairs, vented brake discs, fuel hose breakaway, radiator cap, loose wheel nut indicators.
+- [ ] Interesting to most viewers (owner, 2026-12-12, after EP.62's orange arrows on truck wheel nuts: "다음 영상은 좀더 흥미로운
+      주제로"): something most people have met themselves (a sound every driver hears, a line on every road, a part on every car)
+      behind an event most have never seen. My guess at the cause, not yet backed by EP.62's numbers: a truck mechanic's indicator
+      is a trade detail, and the two hits (EP.21, EP.13) were huge events on hardware everyone drives past. Offer the owner numbered
+      candidates with one recommended (the topic is the owner's decision).
 - [ ] The first frame can be an outdoor event on a whole car or road hardware, already happening, filling the frame, and it reads as
       violent as a still at phone size: debris or parts in the air, a big deformation, side or high 3/4 view, never head-on (EP.15
       13.7 %: the caught car looked parked). Never a cabin or a
