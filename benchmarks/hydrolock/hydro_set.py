@@ -519,10 +519,23 @@ def spray_objects(M) -> dict:
     return {"sheet": points_obj("Spray sheet", M["sheet"], "spray"), "drops": points_obj("Spray drops", M["spray"], "spray")}
 
 
+FILM_SHUTTER_S = 0.5 / 24.0                   # the road's exposure in the film's seconds (motion_blur_shutter 0.5 at 24 fps)
+
+
 def place_spray(S, t: float, shutter: float) -> dict:
+    """The thrown water at clock t. Each drop carries its "velocity" (m/s of the film's time: its path over the exposure, along u,
+    over FILM_SHUTTER_S), which Cycles' motion blur draws as a streak, as a camera's exposure does: at full speed a drop flies
+    about 20 cm in it. Drawn as sharp points they read as snowflakes at 1080x1920."""
     sp = hs.spray(t, shutter)
     set_mesh(S["sheet"], sp["pc"], [], ("radius", sp["pr"]))
     set_mesh(S["drops"], sp["c"], [], ("radius", sp["r"]))
+    me = S["drops"].data
+    if len(sp["c"]):
+        streak = 2.0 * (np.asarray(sp["hl"], np.float32) - np.asarray(sp["r"], np.float32))      # (hl: the radius plus half the path)
+        vel = np.asarray(sp["u"], np.float32) * streak[:, None] / FILM_SHUTTER_S
+        a = me.attributes.get("velocity") or me.attributes.new("velocity", "FLOAT_VECTOR", "POINT")
+        a.data.foreach_set("vector", vel.astype(np.float32).ravel())
+        me.update()
     return {"drops": len(sp["c"]), "sheet": len(sp["pc"])}
 
 
