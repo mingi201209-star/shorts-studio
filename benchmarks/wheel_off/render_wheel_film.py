@@ -174,7 +174,9 @@ def build(samples: int, trees: bool = True) -> dict:
             o.cycles.motion_steps = 3
     ctx["movers"] = movers
     ctx["groups"] = groups(ctx)
-    ctx["all"] = [o for o in bpy.data.objects if o.type == "MESH"]
+    # (only what stands in the scene: the trees' source meshes sit at the world's origin in a collection kept out of it, to be
+    # instanced, and the clip check met one there as the rig passed y = 0 in D4)
+    ctx["all"] = [o for o in sc.objects if o.type == "MESH"]
     ctx["studio_mesh"] = [o for o in studio if o.type == "MESH"]
     ctx["outdoor_mesh"] = [o for o in ctx["outdoor"] if o.type == "MESH"]
     print("WHEEL_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects)}), flush=True)
@@ -199,6 +201,8 @@ def groups(ctx) -> dict:
                            for o in w["root"].children_recursive])
     G["rig"] = _meshes(list(r["root"].children_recursive))
     G["wrench"] = _meshes(Wr["parts"])
+    G["wrench_drive"] = _meshes(Wr["parts"][:3])         # the socket on the nut, the extension and the head (the handle runs out of
+                                                           # a close shot, as a long wrench does)
     G["sec_nut"] = _meshes([Sx["nut"]])
     G["sec_stud"] = _meshes([Sx["stud"]])
     G["sec_disc"] = _meshes(list(Sx["disc_in_e"].children) + list(Sx["disc_out_e"].children))
@@ -428,6 +432,25 @@ def _seg_box(o, d, L, lo, hi) -> bool:
     return True
 
 
+def _seg_boxes(o, D, L, lo, hi) -> np.ndarray:
+    """_seg_box for many segments at once (from o along the unit rows of D, lengths L) against many boxes (rows of lo, hi): an
+    (M, N) array of whether each segment meets each box."""
+    o = np.asarray(o, float)
+    t0 = np.zeros((len(D), len(lo)))
+    t1 = np.repeat(np.asarray(L, float)[:, None], len(lo), axis=1)
+    ok = np.ones_like(t0, dtype=bool)
+    for i in range(3):
+        di = D[:, i][:, None]
+        flat = np.abs(di) < 1e-12
+        ok &= ~(flat & ((o[i] < lo[None, :, i]) | (o[i] > hi[None, :, i])))
+        safe = np.where(flat, 1.0, di)
+        a, b = (lo[None, :, i] - o[i]) / safe, (hi[None, :, i] - o[i]) / safe
+        a, b = np.minimum(a, b), np.maximum(a, b)
+        t0 = np.where(flat, t0, np.maximum(t0, a))
+        t1 = np.where(flat, t1, np.minimum(t1, b))
+    return ok & (t0 <= t1)
+
+
 def visible_share(ctx, objs, n: int = 160, points=None) -> float:
     """The share of points spread over these meshes (those inside the picture) that no other solid hides from the camera (EP.61's
     check): a ray from the camera to each against every other visible solid of the set in view (not the drawn-in-3D graphics, the
@@ -457,26 +480,38 @@ def visible_share(ctx, objs, n: int = 160, points=None) -> float:
         co = co.reshape(-1, 3)[np.sort(np.random.default_rng(len(x.name)).choice(nv, min(nv, n), replace=False))]
         mw = np.array(x.matrix_world)
         pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
-    seen = tot = 0
+    vis = []
     for p in pts:
         q = world_to_camera_view(sc, cam, p)
-        if q.z <= 0 or not (0.0 <= q.x <= 1.0 and 0.0 <= q.y <= 1.0):
-            continue
-        tot += 1
+        if q.z > 0 and 0.0 <= q.x <= 1.0 and 0.0 <= q.y <= 1.0:
+            vis.append(p)
+    if not vis:
+        return 0.0
+    # every ray against every occluder's box at once (numpy), then the mesh test only where a box is met; each occluder's tree
+    # fetched once a call (the same answers as testing box by box, ray by ray: D3 and G1 took a minute a frame that way)
+    P = np.array([tuple(p) for p in vis])
+    D = P - np.array(tuple(o))
+    Ls = np.linalg.norm(D, axis=1)
+    D = D / Ls[:, None]
+    cand = _seg_boxes(tuple(o), D, Ls, np.array([boxes[x.name][0] for x in occl]).reshape(-1, 3),
+                      np.array([boxes[x.name][1] for x in occl]).reshape(-1, 3))
+    trees = {}
+    seen = 0
+    for m, p in enumerate(vis):
         d = p - o
         L = d.length
         d.normalize()
         hidden = False
-        for x in occl:
-            lo, hi = boxes[x.name]
-            if not _seg_box(o, d, L, lo, hi):
-                continue
-            hit = _bvh(x, dg).ray_cast(o, d, L - 0.002 * min(1.0, L))
+        for j in np.flatnonzero(cand[m]):
+            x = occl[j]
+            if x.name not in trees:
+                trees[x.name] = _bvh(x, dg)
+            hit = trees[x.name].ray_cast(o, d, L - 0.002 * min(1.0, L))
             if hit[0] is not None:
                 hidden = True
                 break
         seen += not hidden
-    return seen / tot if tot else 0.0
+    return seen / len(vis)
 
 
 def clip_check(ctx, st) -> list[str]:

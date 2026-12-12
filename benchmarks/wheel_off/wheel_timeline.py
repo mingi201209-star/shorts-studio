@@ -119,8 +119,8 @@ A1_END = cam(Rg(-4.1, -2.7, 0.55), Rg(-2.0, 0.3, 0.42), 24.0, roll=-1.5, fstop=5
 A2_CAM = cam(Rg(-6.6, 4.2, 1.10), Rg(-4.0, -0.9, 0.25), 28.0, fstop=5.6)          # a camera car ahead on the left, low: the pair
 A2_END = cam(Rg(-7.0, 3.8, 1.05), Rg(-5.0, -1.4, 0.22), 30.0, fstop=5.6)           # tumbling at 60 mph, the road streaking under it
 A3_CAM = cam(Rg(-7.0, -6.0, 1.8), Rg(-2.4, 0.4, 0.3), 24.0)                         # the rewind: from wide to the hub
-HUB_CU = cam(Rg(-2.25, -1.25, 0.32), Rg(-0.25, 0.0, 0.0), 40.0, fstop=4.0)          # the hub's face, its ten nuts
-HUB_CU2 = cam(Rg(-2.05, -1.12, 0.30), Rg(-0.25, 0.0, 0.0), 44.0, fstop=4.0)
+HUB_CU = cam(Rg(-1.55, -0.86, 0.27), Rg(-0.06, 0.0, 0.0), 45.0, fstop=4.0)          # the hub's face, its ten nuts (aimed at the
+HUB_CU2 = cam(Rg(-1.35, -0.74, 0.25), Rg(-0.06, 0.0, 0.0), 50.0, fstop=4.0)         # nuts' ring: they were 26 % of the picture)
 D3_CAM = cam(Rg(-1.03, -0.655, 0.226), Rg(-0.05, 0.0, 0.0), 45.0, fstop=5.6)        # the strobe time-lapse, close on the nuts
 D4_CAM = cam(Rg(-2.4, -1.5, 0.20), Rg(-0.35, 0.1, 0.05), 30.0, fstop=4.0)           # the snap, low
 D4_END = cam(Rg(-3.1, -2.2, 0.35), Rg(-0.6, 0.2, 0.15), 28.0, fstop=4.0)
@@ -140,7 +140,7 @@ ARROWS2 = cam(Yd(-0.78, -0.30, 0.24), Yd(-0.08, 0.0, 0.08), 52.0, fstop=4.0)    
 TURN_CU = cam(Yd(-0.60, -0.05, 0.40), Yd(-0.06, 0.042, 0.13), 72.0, fstop=4.0)      # the top nut and its partner, close
 WALK = cam(Yd(-2.1, -3.2, 1.15), Yd(-0.6, 1.5, 0.35), 30.0)                         # eye level, walking along the wheels
 WALK_END = cam(Yd(-2.0, -1.6, 1.10), Yd(-0.5, 1.8, 0.35), 32.0)
-CROOK = cam(Yd(-0.85, -0.45, 0.55), Yd(-0.05, 0.04, 0.13), 50.0, fstop=4.0)          # the crooked pair at the top
+CROOK = cam(Yd(-0.85, -0.45, 0.55), Yd(-0.05, 0.04, 0.13), 56.0, fstop=4.0)          # the crooked pair at the top
 # the cut joint (world)
 SB1_WIDE = cam(Sc(0.62, -1.30, 0.30), Sc(0.02, 0.0, -0.15), 35.0, fstop=8.0)   # the whole dual wheel cut in half, 3/4 from outboard
 SB1 = cam(Sc(0.13, -0.30, 0.10), Sc(0.012, 0.0, -0.004), 50.0, fstop=11.0)       # the joint: the stud through the stack, the nut
@@ -250,7 +250,7 @@ SHOTS = [
          vals={"ind": [("start", 0.0)], "wrench": [("start", 1.0)],
                "wrench_turn": [("start", 0.0), (W(5, "tighten", 1, 0.0), 0.0), (W(5, "nuts", 1, 0.1), 1.0), ("end", 1.0)]},
          cam=[("start", WRENCH_CU), ("end", WRENCH_CU2)], fx=[], out="whip",
-         part={"name": "the wrench on a nut", "groups": ["wrench", "nut_top"]}, subject=["wrench"]),
+         part={"name": "the wrench on a nut", "groups": ["wrench_drive", "nut_top"]}, subject=["wrench"]),
     dict(label="E2-miles", cue=(5, "after"), lines=(5,), set="road", intact=True, tau=[("start", -30.0), ("end", -28.8)],
          cam=[("start", E2_CAM), ("end", push(E2_CAM, 0.04, 1.0))], fx=[], part=None, subject=["rig"]),
     dict(label="E3-hundred", cue=(5, "to"), lines=(5,), set="road", intact=True, tau=[("start", -28.8), ("end", -27.4)],
