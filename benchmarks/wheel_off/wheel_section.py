@@ -567,7 +567,7 @@ def place(sec: dict, Sx: dict) -> dict:
     for stud, nut, y, z in Sx["whole"]:
         nut.matrix_basis = Matrix.Translation((st["washer"], y, z))
     Sx["X"]["stud_cut"].node_tree.nodes["Strain"].outputs[0].default_value = sec["clamp"]
-    R.bsdf(Sx["X"]["paint"]).inputs["Emission Strength"].default_value = 1.1 * sec.get("paint_glow", 0.0)
+    R.bsdf(Sx["X"]["paint"]).inputs["Emission Strength"].default_value = 0.5 * sec.get("paint_glow", 0.0)   # (AgX keeps it orange)
     V, F = _arrows(st, sec["arrows"])
     set_mesh(Sx["arrows"], V, F)
     Sx["arrows"].hide_render = not F
