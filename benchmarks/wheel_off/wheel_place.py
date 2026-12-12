@@ -79,6 +79,7 @@ def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False,
     e["root"].matrix_basis = Matrix.Translation(Vector(ws.SUBJECT_C) + Vector((0.0, 0.0, 0.0 if intact else st["droop"]))) @ \
         Matrix.Rotation(math.pi, 4, "Z")
     # nuts, studs
+    riders = []
     for k in range(wm.STUDS):
         y, z = g.stud_xy(k)
         nut, stud = e["nuts"][k], e["studs"][k]
@@ -100,23 +101,17 @@ def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False,
             nut.matrix_basis = Matrix.Translation((e["nut_u"] + b, y, z)) @ _rot_x(t)
             continue
         p = ns.get("piece")
-        if k in ws.SNAP:                                         # snapped: the stub stays, the end flies with its nut
-            stud.hide_render = True
-            sub["stubs"][k].hide_render = False
-            tip = sub["tips"][k]
-            if p is None:
-                nut.hide_render = tip.hide_render = True
-                continue
-            tip.hide_render = nut.hide_render = False
-            m = _piece_matrix(p, end_inv, spin_inv, k)
-            tip.matrix_basis = m @ Matrix.Translation((-0.020, 0.0, 0.0))
-            nut.matrix_basis = m @ Matrix.Translation((e["nut_u"] - 0.020 + ws.LOOSE, 0.0, 0.0))
+        if k in ws.SNAP:                                         # snapped: the stub stays on the hub; the outer end stays in the
+            stud.hide_render = True                              # wheel's holes, held by its nut, and leaves with the pair (placed
+            sub["stubs"][k].hide_render = False                  # below, once the outer wheel is)
+            sub["tips"][k].hide_render = nut.hide_render = False
+            riders.append((k, y, z))
         else:
             if p is None:
                 nut.hide_render = True
                 continue
             nut.hide_render = False
-            nut.matrix_basis = _piece_matrix(p, end_inv, spin_inv, k) @ Matrix.Translation((-0.0128, 0.0, 0.0))
+            nut.matrix_basis = _piece_matrix(p, end_inv, spin_inv, k, 0.0 if intact else st["droop"]) @ Matrix.Translation((-0.0128, 0.0, 0.0))
     # the pair
     pr = st["pair"]
     for which, key in ((0, "outer"), (1, "inner")):
@@ -138,11 +133,18 @@ def place(rig: dict, tau: float, world_y: float = 0.0, indicators: bool = False,
              _rot_x(ws_["spin"]) @
              (Matrix.Rotation(math.pi, 4, "Z") if flipped else Matrix.Identity(4)) @ Matrix.Translation((-g.OFFSET, 0.0, 0.0)))
         w.matrix_basis = spin_inv @ m
+    if riders:                                                   # the snapped ends and their nuts ride in the outer wheel
+        ride = e["outer"]["root"].matrix_basis @ Matrix.Translation((wm.DISC + 0.0002, 0.0, 0.0)).inverted()
+        for k, y, z in riders:
+            sub["tips"][k].matrix_basis = ride @ Matrix.Translation((0.0, y, z))
+            e["nuts"][k].matrix_basis = ride @ Matrix.Translation((e["nut_u"] + ws.LOOSE, y, z)) @ _rot_x(2 * math.pi * ws.LOOSE / ws.PITCH)
     return st
 
 
-def _piece_matrix(p, end_inv, spin_inv, k):
-    """A shed piece's frame inside the subject's spin empty: at p (rig frame), tumbling about an axis of its own."""
+def _piece_matrix(p, end_inv, spin_inv, k, droop=0.0):
+    """A shed piece's frame inside the subject's spin empty: at p (rig frame), tumbling about an axis of its own. The end's root sank
+    with the droop; a piece on the road did not (as the wheels: without this the pieces lay 5 cm into the road)."""
     loc = end_inv @ Vector(p["p"])
+    loc.z -= droop
     ax = Vector((0.3 + 0.1 * (k % 3), 1.0, 0.45 - 0.1 * (k % 2))).normalized()
     return spin_inv @ Matrix.Translation(loc) @ Matrix.Rotation(p["tumble"], 4, ax)

@@ -89,8 +89,11 @@ MU_ROLL = 0.012                      # rolling resistance of the freed wheel
 LEAN_RATE = math.radians(14.0)       # rad/s: the inner wheel tips outward once nothing holds it upright
 LEAN_MAX, LEAN_TAU = math.radians(35.0), 0.28   # the outer wheel, kicked at its inner edge by the drum's lip, tips fast toward 35 deg
 YAW_RATE = (math.radians(20.0), math.radians(6.0))   # rad/s: a leaning wheel steers toward its lean (outer, inner)
-BACK_V = (0.25, 2.2)                 # m/s: each wheel's loss of speed as it leaves (the inner one drags its bore over the drum's lip)
-OUT_V = (2.8, 1.3)                   # m/s: the sideways throw as each wheel comes off (outer, inner; away from the trailer)
+BACK_V = (0.25, 0.35)                # m/s: each wheel's loss of speed as it leaves (the inner one drags its bore over the drum's lip)
+OUT_V = (3.4, 2.2)                   # m/s: the sideways throw as each wheel comes off (outer, inner; away from the trailer). The two
+                                     # part at 1.2 m/s, faster than the outer one's lean brings its lower half in (at 0.3 m/s it cut
+                                     # through the inner one for half a second); the inner one, shoved out by the drum's lip behind the
+                                     # outer one, clears the mud flap 0.68 m behind the axle (at 1.3 out and 2.2 back it went through)
 VZ0 = (3.4, 1.4)                     # m/s up as each wheel leaves (outer, inner): see flight
 
 

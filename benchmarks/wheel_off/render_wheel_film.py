@@ -436,9 +436,13 @@ def visible_share(ctx, objs, n: int = 160, points=None) -> float:
     cam, sc = ctx["cam"], ctx["sc"]
     o = cam.matrix_world.translation.copy()
     own = {x.name for x in objs}
+    # parts that touch the part by design (ALLOWED: the stud through a nut's bore, the disc under its flange) do not hide it: only
+    # what stands between it and the camera does
+    own_parts = {x.get("part") for x in objs}
+    touching = {q for pair in ALLOWED if pair & own_parts for q in pair} - own_parts
     pool = ctx["studio_mesh"] if not ctx["studio_col"].hide_render else ctx["outdoor_mesh"]
     occl = [x for x in pool if not x.hide_render and x.get("part") not in ("graphic", "template", "tree") and x.name not in own
-            and len(x.data.polygons)]
+            and x.get("part") not in touching and len(x.data.polygons)]
     boxes = {x.name: _aabb(x) for x in occl}
     pts = list(points or [])
     for x in objs:
@@ -507,11 +511,16 @@ def clip_check(ctx, st) -> list[str]:
             continue
         boxes[o.name] = (la, ha)
         near.append(o)
+    pair_names = {o.name for o in ctx["groups"]["pair"]}
     bad, seen = [], set()
     for a in moving:
         la, ha = boxes[a.name]
         for b in near:
-            if a is b or a["part"] == b["part"] or frozenset((a["part"], b["part"])) in ALLOWED:
+            if a is b or a["part"] == b["part"]:
+                continue
+            pair_apart = (st["set"] == "road" and (st.get("tau") or 0.0) > 0.0 and not st.get("intact")
+                          and a.name in pair_names and b.name in pair_names)     # (the pair's two wheels, once they are free)
+            if frozenset((a["part"], b["part"])) in ALLOWED and not pair_apart:
                 continue
             key = frozenset((a.name, b.name))
             if key in seen:

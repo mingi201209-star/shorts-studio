@@ -4,7 +4,8 @@ Phases (the rig at 60 mph all along; the rig's frame is inertial, so everything 
 - tau <= T_TIGHT: all ten nuts tight.
 - T_TIGHT .. T_SLIDE: the loosening, time-lapsed (hundreds of miles in three seconds of this clock): six nuts work loose and spin
   off the studs one by one (24 turns each at 1.5 mm a turn) and fly off; the other four back off part way.
-- T_SLIDE .. 0: the four loose studs snap one after another (their outer ends fly with their nuts), the pair slides off and wobbles.
+- T_SLIDE .. 0: the four loose studs snap one after another (their outer ends ride out in the wheel with their nuts), the pair rides
+  out to the loose nuts, and once the last stud lets go it is thrown off the studs and wobbles.
 - tau >= 0: the pair's two wheels in flight (wheel_model.flight: the outer one hops, the inner one rolls), the bare hub sags a
   little on its axle.
 
@@ -32,6 +33,7 @@ T_GONE = (-2.55, -2.20, -1.85, -1.50, -1.15, -0.80)   # when each of GONE leaves
 TURNS_OFF = 1.4                                    # seconds of this clock a nut takes to spin from seated to the tip
 T_SNAP = (-0.15, -0.115, -0.08, -0.05)
 T_SLIDE = -0.12
+T_FREE = T_SNAP[-1]                                # the last stud lets go
 SLIDE = 0.072                                      # m: seated to clear of the studs' tips
 LOOSE = 0.006                                      # m: how far the four last nuts have backed off before their studs snap
 PITCH = 0.0015
@@ -73,8 +75,13 @@ def pair_offset(tau: float) -> dict:
     if tau < T_SLIDE:
         play = 0.0035 * _smooth((tau - (T_TIGHT + 1.0)) / 1.6)       # the loose nuts let it rock a little
         return {"slide": 0.0, "wobble": play * math.sin(roll(tau))}
-    u = _smooth((tau - T_SLIDE) / (0.0 - T_SLIDE))
-    return {"slide": SLIDE * u, "wobble": (0.0035 + 0.05 * u) * math.sin(roll(tau))}
+    # until the last stud snaps it can only ride out to the backed-off nuts (it slid through them when it went the whole way from
+    # T_SLIDE); then nothing holds it and it is thrown off, gathering speed (2.7 m/s by tau 0, between the two wheels' throws)
+    ride = (LOOSE - 0.0015) * _smooth((tau - T_SLIDE) / (T_FREE - T_SLIDE))
+    if tau < T_FREE:
+        return {"slide": ride, "wobble": 0.0035 * math.sin(roll(tau))}
+    u = (tau - T_FREE) / (0.0 - T_FREE)
+    return {"slide": ride + (SLIDE - ride) * u * u, "wobble": (0.0035 + 0.05 * u * u) * math.sin(roll(tau))}
 
 
 def snapped(k: int, tau: float) -> bool:
@@ -86,6 +93,11 @@ def droop(tau: float) -> float:
 
 
 # ---------------------------------------------------------------- the shed pieces
+
+CUP_U = g.RIM_C_OUT + 0.117 + 0.02    # the outer wheel's cup (its disc and rim round the nuts) out to the rim's outer flange (u, m),
+CUP_R = 0.2308 - 0.022                # and its narrowest inside (the rim's well) less a nut's half size: a shed nut bounces off it
+CUP_E = 0.3                           # (restitution) and leaves the cup outward; it cannot pass through the rim
+
 
 def _release_state(k: int, t_rel: float, kind: str) -> tuple[np.ndarray, np.ndarray, float]:
     """Where piece k (a nut or a stud end) leaves the wheel and how fast, in the rig's frame; its spin rate."""
@@ -114,6 +126,15 @@ def _piece_path(k: int, kind: str) -> tuple:
     while t < TAU_MAX:
         v[2] -= G * dt
         p = p + v * dt
+        if t < T_SLIDE and SUBJECT_C[0] - p[0] < CUP_U:     # still in the outer wheel's cup: it bounces off the rim's inside
+            d = np.array([0.0, p[1] - SUBJECT_C[1], p[2] - SUBJECT_C[2]])
+            rr = float(np.linalg.norm(d))
+            if rr > CUP_R:
+                n = d / rr
+                p = p - n * (rr - CUP_R)
+                vn = float(v @ n)
+                if vn > 0.0:
+                    v = v - (1.0 + CUP_E) * vn * n
         if p[2] < r:                                     # the road: it slides back at V under the rig's frame
             p[2] = r
             if v[2] < 0:
