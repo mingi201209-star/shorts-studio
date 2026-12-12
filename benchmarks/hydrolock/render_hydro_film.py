@@ -121,7 +121,16 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
 
 
 def _meshes(objs):
-    return [o for o in objs if o is not None and o.type == "MESH"]
+    """The meshes among objs, an empty standing for the meshes under it (the section's crank, piston...)."""
+    out = []
+    for o in objs:
+        if o is None:
+            continue
+        if o.type == "MESH":
+            out.append(o)
+        elif o.type == "EMPTY":
+            out += [c for c in o.children_recursive if c.type == "MESH"]
+    return out
 
 
 def groups(ctx) -> dict:
@@ -187,7 +196,7 @@ def place_road(ctx, st) -> dict:
         HS.set_mesh(ctx["Sp"]["sheet"], [], [])
         HS.set_mesh(ctx["Sp"]["drops"], [], [])
     ctx["spray_info"] = info
-    return road_points(ctx, st)
+    return {}
 
 
 def road_points(ctx, st) -> dict:
@@ -450,6 +459,8 @@ def place(ctx, st) -> dict:
     lens = apply_cam(ctx, st["cam"], st["set"])
     sc.frame_set(KEY_FRAME)
     bpy.context.view_layer.update()
+    if st["set"] == "road":
+        pts3 = road_points(ctx, st)                     # (the car's matrices as posed: after the frame is set)
     out = {"set": st["set"], "segment": st.get("segment"), "fstop": lens["fstop"],
            "subject_box": [round(v, 4) for v in subject_box(ctx, st.get("subject") or ["car"])],
            "points": {k: proj(ctx, v) for k, v in pts3.items()},

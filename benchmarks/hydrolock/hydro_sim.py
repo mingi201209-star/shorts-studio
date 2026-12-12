@@ -31,7 +31,8 @@ from benchmarks.hydrolock import hydro_geom as g
 GRAV = g.GRAV
 V0 = 15.6                                     # m/s: 35 mph into the flood
 WADE_V = 1.6                                  # m/s: 3.6 mph, a walking pace (3-4 mph: Parkers, facts row 10)
-Y_WADE = -8.0                                 # the wading run's reference point at its t = 0
+Y_WADE = -24.0                                # the wading run's reference point at its t = 0: knee-deep water (0.22-0.36 m at
+#                                               the nose over the shots), where its bow wave stays under the intake
 Y_PARK = g.EDGE_Y - g.NOSE - 2.5              # parked 2.5 m short of the water
 MASS = 1300.0
 DRAG_K = 0.5 * 1000.0 * 0.9 * 1.55 / MASS     # 1/m per metre of depth: half rho Cd (0.9) times the front's width (1.55 m), over m

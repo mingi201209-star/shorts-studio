@@ -362,10 +362,12 @@ def snorkel_path(C, clear: float = 0.005):
     """The snorkel's centreline: the guide points (hydro_geom.SNORKEL) smoothed, then pushed out from every panel and the mirror
     until the pipe clears them by `clear`, and smoothed again (three rounds)."""
     bv = _car_bvh(C)
-    P = catmull(g.SNORKEL, 10)
+    q, nrm = _fender_at(bv, g.SNORKEL[0])
+    foot = [q + nrm * 0.006, q + nrm * 0.050]                       # out of the fender square to it, then up along the guides
+    P = catmull([tuple(foot[0]), tuple(foot[1])] + g.SNORKEL[1:], 10)
     need = g.SNORKEL_R + clear
     for _ in range(4):
-        for i in range(len(P)):
+        for i in range(12, len(P)):                                 # (the foot stays square to the fender, on its flange)
             for t in bv:
                 hit = t.find_nearest(Vector(P[i]))
                 if hit[0] is None:
@@ -376,10 +378,53 @@ def snorkel_path(C, clear: float = 0.005):
                     nrm = away / (np.linalg.norm(away) + 1e-9) if d > 1e-6 else np.asarray(hit[1])
                     P[i] = np.asarray(hit[0]) + nrm * (need + 0.0005)
         Q = P.copy()
-        Q[1:-1] = 0.25 * P[:-2] + 0.5 * P[1:-1] + 0.25 * P[2:]
+        Q[12:-1] = 0.25 * P[11:-2] + 0.5 * P[12:-1] + 0.25 * P[13:]
         P = Q
-    worst = min(min(t.find_nearest(Vector(p))[3] for t in bv) for p in P)
+    worst = min(min(t.find_nearest(Vector(p))[3] for t in bv) for p in P[12:])
     return P, worst - g.SNORKEL_R
+
+
+def _fender_at(bv, p):
+    """The car's surface nearest p, and its outward normal there (toward p)."""
+    hits = [h for h in (t.find_nearest(Vector(p)) for t in bv) if h[0] is not None]
+    h = min(hits, key=lambda h: h[3])
+    q, nrm = np.asarray(h[0], float), np.asarray(h[1], float)
+    if np.dot(np.asarray(p, float) - q, nrm) < 0:
+        nrm = -nrm
+    return q, nrm / np.linalg.norm(nrm)
+
+
+def flange_mesh(C, q, nrm, r: float, gap: float = 0.0025, thick: float = 0.006, rings: int = 10, sides: int = 48):
+    """A plate that follows the fender round the snorkel's foot: points over a disc square to the normal, each cast back onto the
+    car's surface, the plate's underside `gap` off it and its top `thick` above that; verts and faces (top, underside, rim)."""
+    bv = _car_bvh(C, with_mirror=False)
+    e1 = np.cross(nrm, [0.0, 0.0, 1.0])
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(nrm, e1)
+    V_in, V_out = [], []
+    grid = [(0.0, 0.0)] + [(r * (k / rings), 2 * math.pi * j / sides) for k in range(1, rings + 1) for j in range(sides)]
+    for rad, a in grid:
+        o = q + nrm * 0.08 + e1 * rad * math.cos(a) + e2 * rad * math.sin(a)
+        best = None
+        for t in bv:
+            h = t.ray_cast(Vector(o), Vector(-nrm), 0.2)
+            if h[0] is not None and (best is None or h[3] < best[3]):
+                best = h
+        hit = np.asarray(best[0], float) if best is not None else o - nrm * 0.08
+        V_in.append(hit + nrm * gap)
+        V_out.append(hit + nrm * (gap + thick))
+    n = len(grid)
+    V = V_out + V_in
+    F = []
+    ring = lambda k, j: 1 + (k - 1) * sides + (j % sides)      # noqa: E731
+    for j in range(sides):
+        F.append([0, ring(1, j), ring(1, j + 1)])
+        F.append([n, n + ring(1, j + 1), n + ring(1, j)])
+        for k in range(1, rings):
+            F.append([ring(k, j), ring(k + 1, j), ring(k + 1, j + 1), ring(k, j + 1)])
+            F.append([n + ring(k, j), n + ring(k, j + 1), n + ring(k + 1, j + 1), n + ring(k + 1, j)])
+        F.append([ring(rings, j), n + ring(rings, j), n + ring(rings, j + 1), ring(rings, j + 1)])
+    return np.asarray(V), F
 
 
 def snorkel(C, M) -> dict:
@@ -390,11 +435,9 @@ def snorkel(C, M) -> dict:
     root.parent = C["body"]
     V, F = tube(P, g.SNORKEL_R, 28)
     pipe = mesh_obj("Snorkel pipe", V, F, [M["black"]], "snorkel", root)
-    # the flange: a flat ring round the pipe's foot, 3 mm off the fender
-    t0 = P[1] - P[0]
-    t0 /= np.linalg.norm(t0)
-    fl = [P[0] - t0 * 0.004, P[0] + t0 * 0.004]
-    V, F = tube(fl, g.SNORKEL_R + 0.022, 28)
+    # the flange: a plate round the pipe's foot that follows the fender, 2.5 mm off it (the pipe's end sits in it)
+    q, nrm = _fender_at(_car_bvh(C), g.SNORKEL[0])
+    V, F = flange_mesh(C, q, nrm, g.SNORKEL_R + 0.022)
     flange = mesh_obj("Snorkel flange", V, F, [M["black"]], "snorkel", root)
     # the head: a drum along y (its mouth forward), its middle on the pipe's top
     top = P[-1]

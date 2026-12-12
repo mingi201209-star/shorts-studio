@@ -98,27 +98,28 @@ SLOT_CU = cam((-1.75, 3.05, 0.62), (-0.48, 1.86, 0.56), 34.0, fstop=4.0)    # th
 SLOT_CU2 = cam((-1.55, 2.85, 0.60), (-0.48, 1.86, 0.56), 38.0, fstop=4.0)
 DEAD_WIDE = cam((-7.5, -5.5, 3.6), (0.0, 1.2, 0.4), 30.0)               # the car dead in the flood, from high behind on the left
 PARK_Q = cam((-2.3, 4.7, 1.05), (-0.25, 1.5, 0.55), 30.0)              # the parked car's nose, 3/4
-SLOT_LOW = cam((-1.15, 3.05, 0.42), (-0.47, 1.86, 0.52), 42.0, fstop=4.0)   # low on the slot, the bumper under it
-SLOT_HIT = cam((-1.9, 3.3, 0.55), (-0.45, 1.85, 0.62), 30.0, fstop=5.6)    # the water arriving over the slot
+SLOT_LOW = cam((-0.84, 2.51, 0.465), (-0.47, 1.86, 0.52), 45.0, fstop=4.0)   # low on the slot, the bumper under it
+SLOT_HIT = cam((-2.6, 4.2, 1.5), (-0.3, 1.7, 0.45), 30.0)              # the water arriving at the bumper, from ahead on the left, high
+NOSE_SIDE = cam((-3.2, 2.6, 0.85), (0.0, 1.5, 0.55), 32.0)            # the nose buried in the water, from its left side
 SNORK_Q = cam((2.7, 4.6, 1.75), (0.35, 0.9, 0.95), 30.0)              # the snorkel car, 3/4 front right, high
 PIPE_LO = cam((1.75, 2.2, 0.95), (0.80, 1.05, 0.82), 36.0, fstop=4.0)    # up the pipe: from its foot...
 PIPE_HI = cam((1.75, 2.1, 1.55), (0.66, 0.62, 1.38), 36.0, fstop=4.0)    # ...to its head
 WADE_SNK = cam((3.0, 5.2, 1.5), (0.25, 0.9, 0.95), 30.0)              # wading, the snorkel's head over the roof
 KNEE = cam((-4.3, 0.6, 0.62), (0.0, 0.5, 0.42), 32.0)                 # the dead car, square on its side, low over the still water
-F3_SIDE = cam((-4.2, 5.0, 1.0), (0.0, 1.2, 1.1), 24.0)               # the bow wave over the hood, low from ahead on the left
+F3_SIDE = cam((6.5, 2.4, 1.4), (0.0, 0.9, 0.95), 30.0)               # the bow wave over the hood: the right side, the spray lit through
 WALK_Q = cam((-3.3, 5.0, 1.25), (0.0, 1.2, 0.55), 30.0)               # wading, 3/4 front left
-WAVE_LOW = cam((-2.2, 4.4, 0.52), (0.1, 2.3, 0.42), 30.0)             # low on the water: the wave ahead of the bumper
-DIP_SIDE = cam((-3.1, 1.35, 0.62), (0.0, 1.35, 0.42), 40.0)           # the front's side, square on: the water drawn down
+WAVE_LOW = cam((-1.6, 4.6, 0.75), (-0.1, 1.6, 0.45), 28.0)            # low on the water ahead: the wave the bumper pushes
+DIP_SIDE = cam((-4.4, 1.5, 0.9), (0.0, 1.0, 0.45), 30.0)              # the front's side, square on: the water drawn down
 CHASE = cam((-2.6, -7.5, 1.35), (0.0, 3.0, 0.65), 28.0)               # behind on the left, chasing
 H2_MID = cam((-3.6, 3.6, 1.05), (0.0, 1.0, 0.85), 22.0)
 # the road, fixed in the world
-ROADSIDE = cam((-5.2, EDGE_Y - 9.0, 0.45), (0.0, EDGE_Y - 1.0, 0.35), 24.0)   # by the road short of the water: the car whooshes by
-ROADSIDE_END = cam((-5.2, EDGE_Y - 9.0, 0.45), (0.0, EDGE_Y + 3.0, 0.25), 24.0)
+ROADSIDE = cam((-4.6, EDGE_Y - 1.5, 0.55), (0.0, EDGE_Y - 1.926 - 15.6 * 1.55, 0.6), 40.0)   # at the water's edge, the car racing at
+ROADSIDE_END = cam((-4.6, EDGE_Y - 1.5, 0.55), (0.0, EDGE_Y - 1.926 - 15.6 * 0.05, 0.55), 24.0)  # it, the pan following it past
 # the engine (world: the studio)
 ENG_ALL = cam(Sc(-0.66, -0.12, 0.23), Sc(0.0, 0.02, 0.19), 50.0, fstop=11.0)          # the whole section, 3/4 from the left
 ENG_ALL2 = cam(Sc(-0.60, -0.10, 0.24), Sc(0.0, 0.02, 0.19), 52.0, fstop=11.0)
-PORT = cam(Sc(-0.36, 0.20, 0.34), Sc(0.0, 0.085, 0.255), 50.0, fstop=11.0)            # the runner, the port, the valve, from above right
-PORT2 = cam(Sc(-0.33, 0.18, 0.32), Sc(0.0, 0.07, 0.25), 54.0, fstop=11.0)
+PORT = cam(Sc(-0.484, 0.20, 0.359), Sc(0.0, 0.046, 0.245), 50.0, fstop=11.0)          # the runner, the port, the valve, from above right
+PORT2 = cam(Sc(-0.437, 0.186, 0.348), Sc(0.0, 0.046, 0.245), 50.0, fstop=11.0)
 TOP_CU = cam(Sc(-0.27, -0.06, 0.27), Sc(0.0, 0.0, 0.228), 55.0, fstop=11.0)           # the cylinder's top: the air, the water
 TOP_CU2 = cam(Sc(-0.24, -0.05, 0.265), Sc(0.0, 0.0, 0.228), 60.0, fstop=11.0)
 CRANK = cam(Sc(-0.36, -0.14, 0.04), Sc(0.0, 0.0, 0.10), 48.0, fstop=11.0)              # low: the crank and the rod's big end
@@ -138,9 +139,8 @@ SHOTS = [
     # 1
     dict(label="A1-splash", cue=0.0, lines=(1,), set="road", run="fast", clock=[("start", 0.47), (1.5, 0.545), ("end", 0.66)],
          cam=[("start", O_A1), ("end", A1_END)], fx=[], out="whip", part=None, subject=["car", "spray"]),
-    dict(label="A2-slot", cue=2.05, lines=(1,), set="road", run="fast", clock=[("start", 0.30), ("end", 0.42)],
-         cam=[("start", SLOT_CU), ("end", SLOT_CU2)], fx=[("circle", W(1, "engine", 1, 0.0), "end", "slot")],
-         part={"name": "the intake's slot", "groups": ["slot"], "through": ["water"]}, subject=["car"]),
+    dict(label="A2-nose", cue=2.05, lines=(1,), set="road", run="fast", clock=[("start", 0.08), ("end", 0.30)],
+         cam=[("start", NOSE_SIDE), ("end", push(NOSE_SIDE, 0.06, 2.0))], fx=[], part=None, subject=["car"]),
     dict(label="A3-dead", cue=(1, "split"), lines=(1,), set="road", run="fast", clock=[("start", 2.4), ("end", 3.6)],
          cam=[("start", DEAD_WIDE), ("end", push(DEAD_WIDE, 0.05, 2.0))], fx=[], out="zoom", part=None, subject=["car"]),
     # 2
@@ -150,14 +150,13 @@ SHOTS = [
     dict(label="B2-low", cue=(2, "often"), lines=(2,), set="road", run="parked", clock=[("start", 0.0)],
          cam=[("start", SLOT_LOW), ("end", push(SLOT_LOW, 0.08, 3.0))], fx=[("circle", W(2, "low", 1, 0.0), "end", "slot")],
          out="whip", part={"name": "the intake's slot", "groups": ["slot"]}, subject=["car"]),
-    dict(label="B3-reaches", cue=(2, "when"), lines=(2,), set="road", run="fast", clock=[("start", 0.26), ("end", 0.40)],
-         cam=[("start", SLOT_HIT), ("end", push(SLOT_HIT, 0.06, 2.0))], fx=[], out="zoom",
-         part={"name": "the intake's slot", "groups": ["slot"], "through": ["water"]}, subject=["car"]),
+    dict(label="B3-reaches", cue=(2, "when"), lines=(2,), set="road", run="fast", clock=[("start", -0.10), ("end", 0.15)],
+         cam=[("start", SLOT_HIT), ("end", push(SLOT_HIT, 0.06, 2.0))], fx=[], out="zoom", part=None, subject=["car"]),
     dict(label="B4-gulps", cue=(2, "the", 2), lines=(2,), set="sec",
          vals={"cycle": [("start", 0.52), ("end", 0.74)], "stream": [("start", 0.0), (W(2, "gulps", 1, 0.1), 0.35), ("end", 1.0)],
                "water": [("start", 0.0), (W(2, "water", 2, 0.0), 0.0), ("end", 1.0)], "air": [("start", 0.35)]},
          cam=[("start", PORT), ("end", PORT2)], fx=[], out="whip",
-         part={"name": "the port and the cylinder's top", "box": (Sc(0.0, -0.045, 0.17), Sc(0.0, 0.20, 0.30))}, subject=["sec_all"]),
+         part={"name": "the port and the cylinder's top", "box": (Sc(0.0, -0.042, 0.19), Sc(0.0, 0.135, 0.29))}, subject=["sec_all"]),
     # 3
     dict(label="C1-cycle", cue=(3,), lines=(3,), set="sec",
          vals={"cycle": [("start", 0.58), ("end", 0.80)], "water": [("start", 0.0)], "air": [("start", 1.0)]},
@@ -199,7 +198,7 @@ SHOTS = [
          cam=[("start", KNEE), ("end", push(KNEE, 0.06, 2.0))], fx=[("depth", W(6, "only", 1, 0.0), "end", "depth")],
          part=None, subject=["car"]),
     dict(label="F2-speed", cue=(6, "the"), lines=(6,), set="road", run="fast", frame="world", clock=[("start", -1.55), ("end", -0.05)],
-         cam=[("start", ROADSIDE), ("end", ROADSIDE_END)], fx=[], part=None, subject=["car"]),
+         cam=[("start", ROADSIDE), ("end", ROADSIDE_END, "lin")], fx=[], part=None, subject=["car"]),
     dict(label="F3-bow", cue=(6, "hit"), lines=(6,), set="road", run="fast",
          clock=[("start", 0.02), (W(6, "bow", 1, 0.0), 0.26), ("end", 0.62)],
          cam=[("start", F3_SIDE), ("end", push(F3_SIDE, 0.06, 2.0))], fx=[], out="whip", part=None, subject=["car", "spray"]),
