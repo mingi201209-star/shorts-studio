@@ -1,0 +1,106 @@
+{
+  "text": "That's why off-roaders fit a snorkel, a pipe up the windshield pillar, so the engine breathes at roof height.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.363166
+    },
+    {
+      "text": "why",
+      "start": 0.376333,
+      "end": 0.547374
+    },
+    {
+      "text": "off-roaders",
+      "start": 0.560541,
+      "end": 1.126332
+    },
+    {
+      "text": "fit",
+      "start": 1.139458,
+      "end": 1.284208
+    },
+    {
+      "text": "a",
+      "start": 1.297375,
+      "end": 1.35
+    },
+    {
+      "text": "snorkel",
+      "start": 1.363166,
+      "end": 1.902624
+    },
+    {
+      "text": "a",
+      "start": 2.257875,
+      "end": 2.297333
+    },
+    {
+      "text": "pipe",
+      "start": 2.310541,
+      "end": 2.613166
+    },
+    {
+      "text": "up",
+      "start": 2.626333,
+      "end": 2.692124
+    },
+    {
+      "text": "the",
+      "start": 2.70525,
+      "end": 2.797375
+    },
+    {
+      "text": "windshield",
+      "start": 2.810541,
+      "end": 3.363166
+    },
+    {
+      "text": "pillar",
+      "start": 3.376333,
+      "end": 3.757916
+    },
+    {
+      "text": "so",
+      "start": 4.113166,
+      "end": 4.205291
+    },
+    {
+      "text": "the",
+      "start": 4.218416,
+      "end": 4.336832
+    },
+    {
+      "text": "engine",
+      "start": 4.35,
+      "end": 4.665791
+    },
+    {
+      "text": "breathes",
+      "start": 4.678958,
+      "end": 5.113166
+    },
+    {
+      "text": "at",
+      "start": 5.126333,
+      "end": 5.231583
+    },
+    {
+      "text": "roof",
+      "start": 5.24475,
+      "end": 5.481583
+    },
+    {
+      "text": "height",
+      "start": 5.49475,
+      "end": 5.823708
+    }
+  ],
+  "duration": 6.216,
+  "audio_sha256": "0a2f9b475eab414ac4d750233cdf27121c13386692f6bdb04567ee066b5412ea",
+  "available_seconds": 6.299999999999997,
+  "fits": false
+}

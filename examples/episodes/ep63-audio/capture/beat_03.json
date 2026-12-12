@@ -1,0 +1,101 @@
+{
+  "text": "Every cycle, the piston squeezes air into a space ten times smaller. But water won't squeeze at all.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Every",
+      "start": 0.1,
+      "end": 0.442125
+    },
+    {
+      "text": "cycle",
+      "start": 0.45525,
+      "end": 0.942083
+    },
+    {
+      "text": "the",
+      "start": 1.1,
+      "end": 1.20525
+    },
+    {
+      "text": "piston",
+      "start": 1.218416,
+      "end": 1.599999
+    },
+    {
+      "text": "squeezes",
+      "start": 1.613166,
+      "end": 2.218416
+    },
+    {
+      "text": "air",
+      "start": 2.231583,
+      "end": 2.481583
+    },
+    {
+      "text": "into",
+      "start": 2.49475,
+      "end": 2.731583
+    },
+    {
+      "text": "a",
+      "start": 2.74475,
+      "end": 2.823708
+    },
+    {
+      "text": "space",
+      "start": 2.836833,
+      "end": 3.323666
+    },
+    {
+      "text": "ten",
+      "start": 3.336833,
+      "end": 3.573666
+    },
+    {
+      "text": "times",
+      "start": 3.586833,
+      "end": 3.928958
+    },
+    {
+      "text": "smaller",
+      "start": 3.942125,
+      "end": 4.481583
+    },
+    {
+      "text": "But",
+      "start": 4.865791,
+      "end": 5.063166
+    },
+    {
+      "text": "water",
+      "start": 5.076333,
+      "end": 5.378958
+    },
+    {
+      "text": "won't",
+      "start": 5.392125,
+      "end": 5.576333
+    },
+    {
+      "text": "squeeze",
+      "start": 5.589458,
+      "end": 5.944708
+    },
+    {
+      "text": "at",
+      "start": 5.957875,
+      "end": 6.05
+    },
+    {
+      "text": "all",
+      "start": 6.063166,
+      "end": 6.392124
+    }
+  ],
+  "duration": 6.792,
+  "audio_sha256": "80669c142e1b079ffcc99090b627b6783619a8b165e24a98068ac9b29e45d2a1",
+  "available_seconds": 6.000000000000002,
+  "fits": false
+}

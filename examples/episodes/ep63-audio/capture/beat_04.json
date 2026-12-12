@@ -1,0 +1,101 @@
+{
+  "text": "And the crank is still spinning, so something has to give: the rod. It buckles like a straw.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.1,
+      "end": 0.271041
+    },
+    {
+      "text": "the",
+      "start": 0.284208,
+      "end": 0.376333
+    },
+    {
+      "text": "crank",
+      "start": 0.389458,
+      "end": 0.718416
+    },
+    {
+      "text": "is",
+      "start": 0.731583,
+      "end": 0.849999
+    },
+    {
+      "text": "still",
+      "start": 0.863166,
+      "end": 1.139499
+    },
+    {
+      "text": "spinning",
+      "start": 1.152625,
+      "end": 1.6
+    },
+    {
+      "text": "so",
+      "start": 1.99475,
+      "end": 2.086875
+    },
+    {
+      "text": "something",
+      "start": 2.1,
+      "end": 2.468416
+    },
+    {
+      "text": "has",
+      "start": 2.481583,
+      "end": 2.678958
+    },
+    {
+      "text": "to",
+      "start": 2.692125,
+      "end": 2.78425
+    },
+    {
+      "text": "give",
+      "start": 2.797375,
+      "end": 3.152625
+    },
+    {
+      "text": "the",
+      "start": 3.534208,
+      "end": 3.626333
+    },
+    {
+      "text": "rod",
+      "start": 3.639458,
+      "end": 4.073666
+    },
+    {
+      "text": "It",
+      "start": 4.457875,
+      "end": 4.668416
+    },
+    {
+      "text": "buckles",
+      "start": 4.681583,
+      "end": 5.010541
+    },
+    {
+      "text": "like",
+      "start": 5.023666,
+      "end": 5.142082
+    },
+    {
+      "text": "a",
+      "start": 5.15525,
+      "end": 5.207875
+    },
+    {
+      "text": "straw",
+      "start": 5.221041,
+      "end": 5.707874
+    }
+  ],
+  "duration": 6.096,
+  "audio_sha256": "f3b26be5e454f4ad396705ea88aa8f14a3569f8e3153bdc7939ed4cc593a4bcf",
+  "available_seconds": 6.0,
+  "fits": false
+}

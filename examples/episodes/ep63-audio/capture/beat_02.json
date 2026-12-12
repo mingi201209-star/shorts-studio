@@ -1,0 +1,126 @@
+{
+  "text": "Engines breathe through an opening up front, often low behind the bumper. When water reaches it, the engine gulps water instead of air.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Engines",
+      "start": 0.1,
+      "end": 0.534208
+    },
+    {
+      "text": "breathe",
+      "start": 0.547375,
+      "end": 0.8895
+    },
+    {
+      "text": "through",
+      "start": 0.902625,
+      "end": 1.034208
+    },
+    {
+      "text": "an",
+      "start": 1.047375,
+      "end": 1.178958
+    },
+    {
+      "text": "opening",
+      "start": 1.20525,
+      "end": 1.5605
+    },
+    {
+      "text": "up",
+      "start": 1.573666,
+      "end": 1.665791
+    },
+    {
+      "text": "front",
+      "start": 1.678958,
+      "end": 2.047374
+    },
+    {
+      "text": "often",
+      "start": 2.468416,
+      "end": 2.810541
+    },
+    {
+      "text": "low",
+      "start": 2.823666,
+      "end": 2.994707
+    },
+    {
+      "text": "behind",
+      "start": 3.007875,
+      "end": 3.442083
+    },
+    {
+      "text": "the",
+      "start": 3.45525,
+      "end": 3.521041
+    },
+    {
+      "text": "bumper",
+      "start": 3.534208,
+      "end": 3.981583
+    },
+    {
+      "text": "When",
+      "start": 4.365791,
+      "end": 4.589457
+    },
+    {
+      "text": "water",
+      "start": 4.602625,
+      "end": 4.918416
+    },
+    {
+      "text": "reaches",
+      "start": 4.931583,
+      "end": 5.286833
+    },
+    {
+      "text": "it",
+      "start": 5.3,
+      "end": 5.418416
+    },
+    {
+      "text": "the",
+      "start": 5.681583,
+      "end": 5.760541
+    },
+    {
+      "text": "engine",
+      "start": 5.773666,
+      "end": 6.076291
+    },
+    {
+      "text": "gulps",
+      "start": 6.089458,
+      "end": 6.444708
+    },
+    {
+      "text": "water",
+      "start": 6.457875,
+      "end": 6.826291
+    },
+    {
+      "text": "instead",
+      "start": 6.839458,
+      "end": 7.221041
+    },
+    {
+      "text": "of",
+      "start": 7.234208,
+      "end": 7.339458
+    },
+    {
+      "text": "air",
+      "start": 7.365791,
+      "end": 7.681582
+    }
+  ],
+  "duration": 8.064,
+  "audio_sha256": "0ec33ced2b425b2cc5bab39dd263878781f84fdfa0177919d422834011aa5f27",
+  "available_seconds": 7.6,
+  "fits": false
+}

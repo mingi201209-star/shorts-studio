@@ -1,0 +1,131 @@
+{
+  "text": "So off-roaders cross at a walking pace. The car pushes a gentle wave ahead, and right behind it, over the engine, the water dips.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.415791
+    },
+    {
+      "text": "off-roaders",
+      "start": 0.428958,
+      "end": 0.955291
+    },
+    {
+      "text": "cross",
+      "start": 0.968416,
+      "end": 1.336832
+    },
+    {
+      "text": "at",
+      "start": 1.35,
+      "end": 1.428958
+    },
+    {
+      "text": "a",
+      "start": 1.442125,
+      "end": 1.49475
+    },
+    {
+      "text": "walking",
+      "start": 1.507875,
+      "end": 1.902625
+    },
+    {
+      "text": "pace",
+      "start": 1.915791,
+      "end": 2.442124
+    },
+    {
+      "text": "The",
+      "start": 2.826333,
+      "end": 2.997374
+    },
+    {
+      "text": "car",
+      "start": 3.010541,
+      "end": 3.247374
+    },
+    {
+      "text": "pushes",
+      "start": 3.260541,
+      "end": 3.576332
+    },
+    {
+      "text": "a",
+      "start": 3.589458,
+      "end": 3.642083
+    },
+    {
+      "text": "gentle",
+      "start": 3.668416,
+      "end": 4.076291
+    },
+    {
+      "text": "wave",
+      "start": 4.089458,
+      "end": 4.286833
+    },
+    {
+      "text": "ahead",
+      "start": 4.3,
+      "end": 4.681583
+    },
+    {
+      "text": "and",
+      "start": 5.063166,
+      "end": 5.221041
+    },
+    {
+      "text": "right",
+      "start": 5.234208,
+      "end": 5.457874
+    },
+    {
+      "text": "behind",
+      "start": 5.471041,
+      "end": 5.944707
+    },
+    {
+      "text": "it",
+      "start": 5.957875,
+      "end": 6.063125
+    },
+    {
+      "text": "over",
+      "start": 6.457875,
+      "end": 6.642083
+    },
+    {
+      "text": "the",
+      "start": 6.65525,
+      "end": 6.734208
+    },
+    {
+      "text": "engine",
+      "start": 6.747375,
+      "end": 7.102625
+    },
+    {
+      "text": "the",
+      "start": 7.457875,
+      "end": 7.523666
+    },
+    {
+      "text": "water",
+      "start": 7.536833,
+      "end": 7.852624
+    },
+    {
+      "text": "dips",
+      "start": 7.865791,
+      "end": 8.260541
+    }
+  ],
+  "duration": 8.664,
+  "audio_sha256": "285e057e9099d9c17fa0ce1258f5a558b6859e6afd35377ddadfa1e9f3f8c259",
+  "available_seconds": 7.899999999999999,
+  "fits": false
+}

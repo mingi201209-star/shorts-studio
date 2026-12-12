@@ -1,0 +1,121 @@
+{
+  "text": "But this water was only knee-deep. The real killer was speed: hit it fast, and the bow wave towers over the hood.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.297375
+    },
+    {
+      "text": "this",
+      "start": 0.310541,
+      "end": 0.468416
+    },
+    {
+      "text": "water",
+      "start": 0.481583,
+      "end": 0.810541
+    },
+    {
+      "text": "was",
+      "start": 0.823666,
+      "end": 1.034207
+    },
+    {
+      "text": "only",
+      "start": 1.047375,
+      "end": 1.336833
+    },
+    {
+      "text": "knee-deep",
+      "start": 1.35,
+      "end": 1.928958
+    },
+    {
+      "text": "The",
+      "start": 2.313166,
+      "end": 2.510541
+    },
+    {
+      "text": "real",
+      "start": 2.523666,
+      "end": 2.813124
+    },
+    {
+      "text": "killer",
+      "start": 2.826333,
+      "end": 3.142124
+    },
+    {
+      "text": "was",
+      "start": 3.15525,
+      "end": 3.286833
+    },
+    {
+      "text": "speed",
+      "start": 3.3,
+      "end": 3.747375
+    },
+    {
+      "text": "hit",
+      "start": 4.128958,
+      "end": 4.221083
+    },
+    {
+      "text": "it",
+      "start": 4.234208,
+      "end": 4.313166
+    },
+    {
+      "text": "fast",
+      "start": 4.326333,
+      "end": 4.786874
+    },
+    {
+      "text": "and",
+      "start": 5.05,
+      "end": 5.089458
+    },
+    {
+      "text": "the",
+      "start": 5.102625,
+      "end": 5.181583
+    },
+    {
+      "text": "bow",
+      "start": 5.19475,
+      "end": 5.431583
+    },
+    {
+      "text": "wave",
+      "start": 5.44475,
+      "end": 5.760541
+    },
+    {
+      "text": "towers",
+      "start": 5.773666,
+      "end": 6.247332
+    },
+    {
+      "text": "over",
+      "start": 6.260541,
+      "end": 6.457916
+    },
+    {
+      "text": "the",
+      "start": 6.471041,
+      "end": 6.536832
+    },
+    {
+      "text": "hood",
+      "start": 6.55,
+      "end": 6.918416
+    }
+  ],
+  "duration": 7.32,
+  "audio_sha256": "f7867f7ef3386edee4ef6af2d9f9d88ea13fa651a0c58e133d914df63a3d398e",
+  "available_seconds": 7.200000000000003,
+  "fits": false
+}

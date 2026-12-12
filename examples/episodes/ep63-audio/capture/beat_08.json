@@ -1,0 +1,66 @@
+{
+  "text": "Go in too fast, and a car makes its own flood.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Go",
+      "start": 0.1,
+      "end": 0.284208
+    },
+    {
+      "text": "in",
+      "start": 0.297375,
+      "end": 0.376333
+    },
+    {
+      "text": "too",
+      "start": 0.389458,
+      "end": 0.573666
+    },
+    {
+      "text": "fast",
+      "start": 0.586833,
+      "end": 1.086833
+    },
+    {
+      "text": "and",
+      "start": 1.35,
+      "end": 1.415791
+    },
+    {
+      "text": "a",
+      "start": 1.428958,
+      "end": 1.494749
+    },
+    {
+      "text": "car",
+      "start": 1.507875,
+      "end": 1.784208
+    },
+    {
+      "text": "makes",
+      "start": 1.797375,
+      "end": 2.021041
+    },
+    {
+      "text": "its",
+      "start": 2.034208,
+      "end": 2.178958
+    },
+    {
+      "text": "own",
+      "start": 2.192125,
+      "end": 2.35
+    },
+    {
+      "text": "flood",
+      "start": 2.363166,
+      "end": 2.771041
+    }
+  ],
+  "duration": 3.168,
+  "audio_sha256": "924a5ab643e662b220e3bc57eebb3162a1e82f3a7c79ecac149a8cab58a140c0",
+  "available_seconds": 3.700000000000003,
+  "fits": true
+}
