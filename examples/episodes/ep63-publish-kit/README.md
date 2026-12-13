@@ -101,4 +101,13 @@ Before it: the low-res preview of the whole film (48964603656, all 16 PASS), a f
 
 ## Audience data
 
-(the owner's Studio numbers at 2 h and 24 h: views, average view duration, viewed vs swiped away, likes, subscribers; asked for at delivery)
+- About 4 h after the upload (owner's Studio screenshot, 2026-12-13 13:16 KST, the engagement tab; its chart runs 0 to about
+  3.7 h): viewed vs swiped away 57.5 % / 42.5 % since the upload; average view duration 0:49 of 47.1 s (about 104 %), "평소 대비
+  0:16 높음" (16 s over the channel's usual); hype 0. The hourly line, read off the chart: about 0:30, 0:26, then about 1:52 in
+  the third hour, then about 0:28; the usual band about 0:10-0:39. Views, likes and the retention curve not seen yet.
+- Against the channel: kept below EP.62 (64.4 % at about 15 h), level with EP.60 (57.8 % at 2 h). The 0:49 headline comes from
+  one hour; the other hours sit at 0:26-0:30 (55-64 % of the length), the usual. A guess: while the views were few, one or two
+  viewers let it loop many times. A guess at the swipes: frame 1 shows the cause (the car ploughing into the flood, white water
+  over its nose), not the failure, which happens inside the engine; at phone size it can read as an ordinary flood-driving clip.
+  Rule for the next: frame 1 shows the failure itself, on the whole vehicle.
+- Still wanted: the 24 h numbers, views, the retention curve.

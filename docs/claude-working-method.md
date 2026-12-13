@@ -139,7 +139,9 @@ overlays changed.
 
 1. **The first number:** "시청자 참여도" is kept (계속 시청) against swiped (넘김). It is the number that decides how far the feed
    pushes a Short.
-2. **The second number:** "평균 시청 지속 시간". Convert it to a share of the video's length.
+2. **The second number:** "평균 시청 지속 시간". Convert it to a share of the video's length. Read the hourly line under it too:
+   one hour can carry the headline (EP.63 at about 4 h: 0:49 headline, longer than the 47.1 s film, but the hours read about
+   0:30, 0:26, 1:52, 0:28; only the third hour was high).
 3. **Compare** with the channel's record (publish kits' "Audience data" sections, `docs/series-plan.md`):
 
    | Episode | Kept |
@@ -149,6 +151,7 @@ overlays changed.
    | EP.59 | 68.6 % at 24 h |
    | EP.62 | 64.4 % at about 15 h |
    | EP.60 | 57.8 % at 2 h |
+   | EP.63 | 57.5 % at about 4 h |
    | EP.57 | 52.7 % |
    | EP.56 | 48.2 % |
    | EP.61 | 34.8 % in the first hour |
