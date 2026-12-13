@@ -236,9 +236,36 @@ def materials() -> dict:
     M["led_red"] = _emissive("LED red", (1.0, 0.03, 0.01), base=(0.08, 0.0, 0.0))
     M["led_green"] = _emissive("LED green", (0.05, 1.0, 0.25), base=(0.0, 0.05, 0.0))
     M["knob"] = VS.coated("Lever grey", (0.30, 0.30, 0.32), rough=0.35, metal=0.4, flake=False)
-    for k in ("crate", "frame", "galv", "steel", "tyre", "wheel", "floor", "cabinet", "cushion", "propane", "well"):
-        pass
+    M["stab_galv"] = VS.coated("Coupling galvanised", (0.55, 0.56, 0.56), rough=0.45, metal=0.85, flake=False)
+    for k in range(5):                               # the controller's lamps, each its own (they light one after another)
+        M[f"led_{k}"] = _emissive(f"Controller lamp {k}", (0.05, 1.0, 0.25) if k < 4 else (1.0, 0.03, 0.01),
+                                  base=(0.0, 0.05, 0.0) if k < 4 else (0.08, 0.0, 0.0))
+    M["dash"] = dash_mat()
+    # what turns to glass with the shell (its roof unit, vents and lamps) or with the coupling's head (H1: the pads seen inside)
+    for k in ("ac", "grille", "tail", "amber", "head", "stab_galv"):
+        _xray(M[k], R.bsdf(M[k]))
     return M
+
+
+def dash_mat(name="Dash plastic"):
+    """A car's lower dash: dark grey plastic with a fine grain."""
+    mt = R.pbr(name, (0.030, 0.030, 0.032), 0.55, 0.0)
+    b = R.bsdf(mt)
+    co = R._obj_coords(mt)
+    nz = _n(mt, "ShaderNodeTexNoise", Scale=900.0, Detail=4.0)
+    _l(mt, co, nz.inputs["Vector"])
+    bp = _n(mt, "ShaderNodeBump", Strength=0.18, Distance=0.0004)
+    _l(mt, nz.outputs["Fac"], bp.inputs["Height"])
+    _l(mt, bp.outputs["Normal"], b.inputs["Normal"])
+    return mt
+
+
+def set_xray_all(M, shell: float, head: float) -> None:
+    """The shell and what sits on it to glass by `shell`, the coupling's head by `head`."""
+    for k in ("shell", "ac", "grille", "tail", "amber"):
+        set_xray(M[k], shell)
+    for k in ("head", "stab_galv"):
+        set_xray(M[k], head)
 
 
 # ------------------------------------------------------------------------------------------------ the shell
@@ -357,6 +384,34 @@ def running_gear(M, parent) -> list:
     return parts
 
 
+def _socket_cutter(parent, cz: float):
+    """The coupler's socket: the ball a little bigger (1.2 mm clear), and the room for its neck below it."""
+    sock = bpy.data.objects.new("Socket cutter", bpy.data.meshes.new("Socket cutter"))
+    bpy.context.collection.objects.link(sock)
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=g.BALL_R + 0.0012)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.0, 0.0, cz))
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.019, radius2=0.019, depth=0.06,
+                          matrix=Matrix.Translation((0.0, 0.0, cz - 0.03)))
+    bm.to_mesh(sock.data)
+    bm.free()
+    sock.parent = parent
+    bpy.context.view_layer.update()
+    return sock
+
+
+def _rrect(w, zb, zt, rc, y, n_arc=6) -> list:
+    """A cross-section across x at y: flat underneath, its top corners rounded by rc (16 points, the same for every w)."""
+    pts = [(-w, y, zb), (w, y, zb)]
+    for k in range(n_arc + 1):
+        a = k / n_arc * math.pi / 2
+        pts.append((w - rc + rc * math.cos(a), y, zt - rc + rc * math.sin(a)))
+    for k in range(n_arc + 1):
+        a = math.pi / 2 + k / n_arc * math.pi / 2
+        pts.append((-w + rc + rc * math.cos(a), y, zt - rc + rc * math.sin(a)))
+    return pts
+
+
 def tongue(M, parent) -> dict:
     """The A-frame (two channels from the frame's front to the coupler), the coupler on the ball, the jack, two propane bottles."""
     parts = []
@@ -375,27 +430,36 @@ def tongue(M, parent) -> dict:
     parts.append(RG.boxes("A-frame plates", [((-0.30, -0.62, 0.43), (0.30, -0.50, 0.445)),        # the jack's plate
                                               ((-0.38, -1.20, 0.43), (0.38, -0.82, 0.445))],        # the bottles' tray
                           M["frame"], "trailer", parent, r=0.003))
-    # the coupler: a cast housing over the ball (its socket clear of the ball by a millimetre), its latch lever on top
+    # the coupler: a pressed-steel body bolted over the A-frame's tip, narrowing forwards into a dome over the ball (its socket clear
+    # of the ball by a millimetre); on top the latch handle on its pivot, a safety pin through its tail
     cz = g.BALL[2]
-    housing = RG.boxes("Coupler housing", [((-0.058, COUPLER_Y[0], cz - 0.012), (0.058, COUPLER_Y[1] - 0.04, cz + 0.055))],
-                       M["galv"], "coupler", parent, r=0.012, seg=3)
-    nose = RG.cyls("Coupler nose", [((0.0, COUPLER_Y[1] - 0.045, cz + 0.022), (0, 0, 1), 0.050, 0.066)], M["galv"], "coupler", parent,
-                   seg=40, r_bevel=0.008)
-    sock = bpy.data.objects.new("Socket cutter", bpy.data.meshes.new("Socket cutter"))
-    bpy.context.collection.objects.link(sock)
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=g.BALL_R + 0.0012)
-    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.0, 0.0, cz))
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.019, radius2=0.019, depth=0.06,
-                          matrix=Matrix.Translation((0.0, 0.0, cz - 0.03)))
-    bm.to_mesh(sock.data)
-    bm.free()
-    sock.parent = parent
-    nose.data.materials.append(M["galv"])
-    bpy.context.view_layer.update()
-    RG.boolean_cut(nose, [sock])
-    lever = RG.boxes("Coupler latch", [((-0.016, -0.17, cz + 0.055), (0.016, -0.02, cz + 0.075))], M["steel"], "coupler", parent, r=0.006)
-    parts += [housing, nose, lever]
+    yn = COUPLER_Y[1] - 0.045                                         # the dome's axis (over the ball: y 0 within its socket)
+    secs = []
+    for u in np.linspace(0.0, 1.0, 9):
+        y = -0.26 + (yn + 0.26) * u
+        e = u * u * (3 - 2 * u)
+        w, zb, zt = 0.112 + (0.054 - 0.112) * e, cz - 0.034 + 0.020 * e, cz + 0.040 + 0.012 * e
+        secs.append(_rrect(w, zb, zt, 0.026 + 0.018 * e, y))
+    housing = RG.loft("Coupler body", secs, [M["galv"]], "coupler", parent, sharp=60.0)
+    prof = [(0.0, cz - 0.016), (0.050, cz - 0.016), (0.053, cz - 0.011), (0.053, cz + 0.016)] + \
+        [(0.053 * math.cos(f), cz + 0.016 + 0.046 * math.sin(f)) for f in np.linspace(0.18, math.pi / 2, 9)]
+    V, F = WG.revolve(prof, n=48)
+    V = np.stack([V[:, 1], yn + V[:, 2], V[:, 0]], 1)
+    nose = S.obj("Coupler nose", (V, F), [M["galv"]], "coupler", parent, sharp=50.0)
+    for o in (housing, nose):                                         # the socket: through the dome and the body's front
+        RG.boolean_cut(o, [_socket_cutter(parent, cz)])
+    lever = RG.boxes("Coupler latch", [((-0.014, -0.165, cz + 0.047), (0.014, -0.028, cz + 0.060)),
+                                       ((-0.014, -0.19, cz + 0.047), (0.014, -0.163, cz + 0.082))], M["steel"], "coupler", parent, r=0.005)
+    pins = RG.cyls("Coupler pins", [((0.0, -0.034, cz + 0.053), (1, 0, 0), 0.0075, 0.052),       # the latch's pivot
+                                    ((0.0, -0.148, cz + 0.053), (1, 0, 0), 0.0032, 0.064)],      # the safety pin
+                   M["ball"], "coupler", parent, seg=16)
+
+    def half_w(y):
+        u = (y + 0.26) / (yn + 0.26)
+        return 0.112 + (0.054 - 0.112) * u * u * (3 - 2 * u)
+    bolts = RG.cyls("Coupler bolts", [((sx * (half_w(by) + 0.004), by, cz - 0.004), (1, 0, 0), 0.011, 0.010) for sx in (-1, 1)
+                                      for by in (-0.225, -0.165)], M["galv"], "coupler", parent, seg=6)
+    parts += [housing, nose, lever, pins, bolts]
     # the tongue jack: a tube on the plate, its crank on top, a small foot (raised for the road)
     jy = -0.56
     parts.append(RG.cyls("Tongue jack", [((0.0, jy, 0.62), (0, 0, 1), 0.032, 0.40), ((0.0, jy, 0.33), (0, 0, 1), 0.024, 0.24),
@@ -414,7 +478,7 @@ def tongue(M, parent) -> dict:
                              parent))
         parts.append(RG.cyls(f"Propane collar {sx}", [((sx * 0.175, -1.01, 1.0), (0, 0, 1), 0.075, 0.012)], M["propane"], "trailer",
                              parent))
-    return {"parts": parts, "coupler": [housing, nose, lever]}
+    return {"parts": parts, "coupler": [housing, nose, lever, pins, bolts]}
 
 
 def lamps(M, parent) -> dict:
@@ -480,8 +544,12 @@ def crate(M, parent) -> dict:
     return {"node": node, "parts": [body, battens]}
 
 
+FLOOR_TOP = ZB + 0.06                              # the floor's top (the interior's floor slab)
+
+
 def place_box(T, box_y: float) -> None:
-    T["box"]["node"].matrix_basis = Matrix.Translation((0.0, box_y, g.BOX_Z - g.BOX[2] / 2))
+    """The crate's node: its bottom on the floor (half a millimetre over it), its centre at box_y."""
+    T["box"]["node"].matrix_basis = Matrix.Translation((0.0, box_y, FLOOR_TOP + 0.0005))
 
 
 # ------------------------------------------------------------------------------------------------ the friction-pad coupling
@@ -508,9 +576,10 @@ def stabiliser(M, parent) -> dict:
     sock.parent = parent
     bpy.context.view_layer.update()
     RG.boolean_cut(nose, [sock])
-    lever = RG.boxes("Stabiliser lever", [((-0.02, -0.30, cz + 0.062), (0.02, -0.04, cz + 0.088))], M["galv"], "pads", parent, r=0.009)
+    lever = RG.boxes("Stabiliser lever", [((-0.02, -0.30, cz + 0.062), (0.02, -0.04, cz + 0.088))], M["stab_galv"], "pads", parent,
+                     r=0.009)
     pods = RG.cyls("Pad housings", [((sx * 0.066, COUPLER_Y[1] - 0.045, cz + 0.005), (1, 0, 0), 0.03, 0.03) for sx in (-1, 1)],
-                   M["galv"], "pads", parent, seg=32, r_bevel=0.004)
+                   M["stab_galv"], "pads", parent, seg=32, r_bevel=0.004)
     pads = []
     for ang in (0.0, 90.0, 180.0, 270.0):            # the pads: curved shoes round the ball's equator
         a = math.radians(ang)
@@ -585,13 +654,63 @@ def controller(M, parent=None) -> dict:
                       r=0.003)]
     leds = []
     for k in range(5):
-        mt = M["led_green"] if k < 4 else M["led_red"]
+        mt = M[f"led_{k}"]
         leds.append(RG.cyls(f"Controller lamp {k}", [((-0.04 + 0.02 * k, 0.0035, 0.008), (0, 1, 0), 0.004, 0.002)], mt, "controller",
                             root, seg=16))
     parts.append(RG.boxes("Lever slot", [((-0.06, -0.004, -0.024), (0.06, 0.001, -0.016))], M["grille"], "controller", root))
     lever = VS.empty("Controller lever", parent=root)
     knob = RG.boxes("Lever knob", [((-0.008, -0.010, -0.034), (0.008, 0.012, -0.012))], M["knob"], "controller", lever, r=0.004)
     return {"root": root, "parts": parts + leds + [knob], "lever": lever, "leds": leds}
+
+
+def studio(M, origin) -> dict:
+    """The controller's set (line 10), its own frame at origin (high over the world, out of every road shot): the unit hangs
+    under a car's lower dash on a steel bracket, facing the driver (+y), its cable into the dash; behind it the knee panel, over
+    it the dash's underside and its rounded lip. A soft key from above the windscreen's side, a warm rim from the door's window,
+    a faint fill. Returns the controller (its lever node, its lamps) and the lamps' objects."""
+    root = VS.empty("Studio root", mb=Matrix.Translation(origin))
+    X = {"root": root}
+    ct = controller(M, root)
+    X.update(ct)
+    objs = list(ct["parts"])
+    # the dash: the knee panel (its face 5 mm behind the unit), the underside over it, the rounded lip towards the driver
+    objs.append(RG.boxes("Knee panel", [((-0.60, -0.075, -0.40), (0.60, -0.065, 0.075))], M["dash"], "dash", root, r=0.004))
+    objs.append(RG.boxes("Dash underside", [((-0.60, -0.075, 0.042), (0.60, 0.13, 0.054))], M["dash"], "dash", root, r=0.004))
+    objs.append(RG.cyls("Dash lip", [((0.0, 0.13, 0.085), (1, 0, 0), 0.043, 1.20)], M["dash"], "dash", root, seg=48))
+    objs.append(RG.boxes("Dash face", [((-0.60, 0.10, 0.12), (0.60, 0.16, 0.45))], M["dash"], "dash", root, r=0.03))
+    # the bracket: two straps from the unit's top to the dash's underside, their screws
+    objs.append(RG.boxes("Controller bracket", [((sx * 0.055 - 0.008, -0.045, 0.025), (sx * 0.055 + 0.008, -0.015, 0.042))
+                                                for sx in (-1, 1)], M["steel"], "controller", root, r=0.002))
+    objs.append(RG.cyls("Bracket screws", [((sx * 0.055, -0.030, 0.040), (0, 0, 1), 0.004, 0.006) for sx in (-1, 1)], M["galv"],
+                        "controller", root, seg=12))
+    # the cable out of its back into the knee panel
+    objs.append(RG.cyls("Controller cable", [((0.050, -0.0675, -0.012), (0, 1, 0), 0.0035, 0.015)], M["plastic"], "controller", root,
+                        seg=12))
+    X["objs"] = objs
+    lamps = {}
+    for name, loc, energy, size, colour in (("Studio key", (-0.30, 0.55, 0.45), 26.0, 0.45, (1.0, 0.97, 0.92)),
+                                            ("Studio rim", (0.55, -0.05, 0.10), 9.0, 0.25, (1.0, 0.78, 0.55)),
+                                            ("Studio fill", (0.15, 0.60, -0.10), 4.0, 0.50, (0.85, 0.90, 1.0))):
+        lt = bpy.data.lights.new(name, "AREA")
+        lt.energy, lt.size, lt.color = energy, size, colour
+        o = bpy.data.objects.new(name, lt)
+        bpy.context.collection.objects.link(o)
+        o.parent = root
+        o.location = loc
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = (Vector((0.0, 0.0, -0.005)) - Vector(loc)).to_track_quat("-Z", "Y")
+        lamps[name] = o
+    X["lamps"] = lamps
+    return X
+
+
+def place_controller(X, lever: float, lamp: float) -> None:
+    """The lever's knob slid lever (0..1) along its slot; the lamps lit one after another as `lamp` rises (the last, red, at the
+    top)."""
+    X["lever"].matrix_basis = Matrix.Translation((-0.045 + 0.09 * min(1.0, max(0.0, lever)), 0.0, 0.0))
+    for k in range(5):
+        on = min(1.0, max(0.0, (lamp * 5.0 - k)))
+        set_emission(X["leds"][k].data.materials[0], 14.0 * on)
 
 
 # ------------------------------------------------------------------------------------------------ the whole trailer
