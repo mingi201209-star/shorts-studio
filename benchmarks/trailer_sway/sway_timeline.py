@@ -61,7 +61,12 @@ STUDIO = (0.0, 0.0, 400.0)             # the controller's studio (high over the 
 FRONT_Y, BACK_Y = round(_g.BOX_FRONT, 4), round(_g.BOX_BACK, 4)        # the crate's two places (sway_geom)
 FRONT_LB = round(_g.trailer_mass_props(_g.BOX_FRONT)["tongue_lb"], 2)  # the ball's load with it in front (about a tenth)
 BACK_LB = round(_g.trailer_mass_props(_g.BOX_BACK)["tongue_lb"], 2)    # and at the back (about nothing)
-CAPTION_LOW = ("E2-lever", "E3-zero", "F2-tenth", "I3-shove")
+# shots whose captions sit low (assemble_hydro_film.CAPTION_MARGIN_V_LOW: the bottom at 1460 px), under what is drawn mid-frame.
+# The preview's stills (run 49094661517) showed the middle captions on the crate's circle (B1), the ball's (D1), the axle's line
+# (E1), the fulcrum (F1), the air (G1), the pads' circle (H1), the brake lamps' circle (I2), the knob's (J1), the drag arrows (J2).
+# Not the top views with the swing's dots at the trailer's tail (low captions would land on them).
+CAPTION_LOW = ("B1-box", "D1-ball", "E1-behind", "E2-lever", "E3-zero", "F1-move", "F2-tenth", "G1-semi", "H1-pads", "I2-brakes",
+               "I3-shove", "J1-lever", "J2-anchor")
 
 CARDS = [("ONE BOX", 0.0, (2,)), ("WRONG SPOT", (2, "wrong"), (3,)),
          ("60 MPH", (3, "sixty"), (4,)), ("BIGGER", (4, "bigger"), (5,)),
