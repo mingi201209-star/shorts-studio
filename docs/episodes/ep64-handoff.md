@@ -108,7 +108,8 @@ those pairs are skipped now (`NOT_PARTS`, `ALLOWED`), and a test keeps the semi 
 
 | Run | What | Result |
 | --- | --- | --- |
-| 49094661517 | low-res preview of the whole film (0.3 scale, 12 samples), before the clip fixes | (filled in when read) |
+| 49094661517 | low-res preview of the whole film (0.3 scale, 12 samples), before the clip fixes | 15 of 16 gates PASS; no_clipping FAIL on 1264 frames (the old geometry, fixed since); 55.833 s, 1340 frames; the 1 fps sheet reads line by line |
+| 49099402725 | full render (1080x1920, 16 samples, shards of 10: a patch can cover any frames) | (filled in when read) |
 
 ## Delivered
 
