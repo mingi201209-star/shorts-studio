@@ -1,0 +1,51 @@
+{
+  "text": "This trailer just flipped the car towing it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.323666
+    },
+    {
+      "text": "trailer",
+      "start": 0.336833,
+      "end": 0.784208
+    },
+    {
+      "text": "just",
+      "start": 0.823666,
+      "end": 1.073666
+    },
+    {
+      "text": "flipped",
+      "start": 1.086833,
+      "end": 1.336833
+    },
+    {
+      "text": "the",
+      "start": 1.35,
+      "end": 1.428958
+    },
+    {
+      "text": "car",
+      "start": 1.442125,
+      "end": 1.678958
+    },
+    {
+      "text": "towing",
+      "start": 1.692125,
+      "end": 2.03425
+    },
+    {
+      "text": "it",
+      "start": 2.047375,
+      "end": 2.165791
+    }
+  ],
+  "duration": 2.568,
+  "audio_sha256": "edd0ceae4f7601672145fde92b231edd1d3dcca710a0ed168bcafa24fa7aa1fd",
+  "available_seconds": 2.6,
+  "fits": false
+}

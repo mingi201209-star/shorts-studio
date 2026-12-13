@@ -1,0 +1,1034 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "This trailer just flipped the car towing it.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.1,
+          "end": 0.323666
+        },
+        {
+          "text": "trailer",
+          "start": 0.336833,
+          "end": 0.784208
+        },
+        {
+          "text": "just",
+          "start": 0.823666,
+          "end": 1.073666
+        },
+        {
+          "text": "flipped",
+          "start": 1.086833,
+          "end": 1.336833
+        },
+        {
+          "text": "the",
+          "start": 1.35,
+          "end": 1.428958
+        },
+        {
+          "text": "car",
+          "start": 1.442125,
+          "end": 1.678958
+        },
+        {
+          "text": "towing",
+          "start": 1.692125,
+          "end": 2.03425
+        },
+        {
+          "text": "it",
+          "start": 2.047375,
+          "end": 2.165791
+        }
+      ],
+      "duration": 2.568,
+      "audio_sha256": "edd0ceae4f7601672145fde92b231edd1d3dcca710a0ed168bcafa24fa7aa1fd",
+      "available_seconds": 2.6,
+      "fits": false
+    },
+    {
+      "text": "It all started with one heavy box in the wrong spot.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.1,
+          "end": 0.297375
+        },
+        {
+          "text": "all",
+          "start": 0.310541,
+          "end": 0.455291
+        },
+        {
+          "text": "started",
+          "start": 0.468416,
+          "end": 0.810541
+        },
+        {
+          "text": "with",
+          "start": 0.823666,
+          "end": 0.955249
+        },
+        {
+          "text": "one",
+          "start": 0.968416,
+          "end": 1.152624
+        },
+        {
+          "text": "heavy",
+          "start": 1.165791,
+          "end": 1.455249
+        },
+        {
+          "text": "box",
+          "start": 1.468416,
+          "end": 1.863166
+        },
+        {
+          "text": "in",
+          "start": 1.876333,
+          "end": 1.942124
+        },
+        {
+          "text": "the",
+          "start": 1.95525,
+          "end": 2.047375
+        },
+        {
+          "text": "wrong",
+          "start": 2.060541,
+          "end": 2.336874
+        },
+        {
+          "text": "spot",
+          "start": 2.35,
+          "end": 2.797375
+        }
+      ],
+      "duration": 3.192,
+      "audio_sha256": "f8d30aff4f90647880567f83e2490d76191168b3568a9d1e028424eda9bb91fd",
+      "available_seconds": 3.4999999999999996,
+      "fits": true
+    },
+    {
+      "text": "Ten seconds earlier, it was just a little wiggle at sixty miles an hour.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Ten",
+          "start": 0.1,
+          "end": 0.402625
+        },
+        {
+          "text": "seconds",
+          "start": 0.415791,
+          "end": 0.849999
+        },
+        {
+          "text": "earlier",
+          "start": 0.863166,
+          "end": 1.363166
+        },
+        {
+          "text": "it",
+          "start": 1.49475,
+          "end": 1.573708
+        },
+        {
+          "text": "was",
+          "start": 1.586833,
+          "end": 1.692083
+        },
+        {
+          "text": "just",
+          "start": 1.70525,
+          "end": 1.915791
+        },
+        {
+          "text": "a",
+          "start": 1.928958,
+          "end": 1.968416
+        },
+        {
+          "text": "little",
+          "start": 1.981583,
+          "end": 2.284208
+        },
+        {
+          "text": "wiggle",
+          "start": 2.297375,
+          "end": 2.6395
+        },
+        {
+          "text": "at",
+          "start": 2.652625,
+          "end": 2.731583
+        },
+        {
+          "text": "sixty",
+          "start": 2.74475,
+          "end": 3.178958
+        },
+        {
+          "text": "miles",
+          "start": 3.192125,
+          "end": 3.547375
+        },
+        {
+          "text": "an",
+          "start": 3.560541,
+          "end": 3.639499
+        },
+        {
+          "text": "hour",
+          "start": 3.652625,
+          "end": 3.99475
+        }
+      ],
+      "duration": 4.392,
+      "audio_sha256": "d54cf666f0179115db3dcedeb9a0a6bb46395128af2582a1dce9170bf007c19c",
+      "available_seconds": 4.4,
+      "fits": false
+    },
+    {
+      "text": "A trailer hangs on the hitch ball like a pendulum, and with its weight too far back, every swing comes back bigger.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.257875
+        },
+        {
+          "text": "trailer",
+          "start": 0.271041,
+          "end": 0.652624
+        },
+        {
+          "text": "hangs",
+          "start": 0.665791,
+          "end": 0.968416
+        },
+        {
+          "text": "on",
+          "start": 0.981583,
+          "end": 1.073708
+        },
+        {
+          "text": "the",
+          "start": 1.086833,
+          "end": 1.152624
+        },
+        {
+          "text": "hitch",
+          "start": 1.165791,
+          "end": 1.428957
+        },
+        {
+          "text": "ball",
+          "start": 1.442125,
+          "end": 1.705291
+        },
+        {
+          "text": "like",
+          "start": 1.718416,
+          "end": 1.876291
+        },
+        {
+          "text": "a",
+          "start": 1.889458,
+          "end": 1.942083
+        },
+        {
+          "text": "pendulum",
+          "start": 1.95525,
+          "end": 2.468416
+        },
+        {
+          "text": "and",
+          "start": 2.823666,
+          "end": 2.902624
+        },
+        {
+          "text": "with",
+          "start": 2.915791,
+          "end": 3.047374
+        },
+        {
+          "text": "its",
+          "start": 3.060541,
+          "end": 3.205291
+        },
+        {
+          "text": "weight",
+          "start": 3.218416,
+          "end": 3.481582
+        },
+        {
+          "text": "too",
+          "start": 3.49475,
+          "end": 3.74475
+        },
+        {
+          "text": "far",
+          "start": 3.757875,
+          "end": 4.0605
+        },
+        {
+          "text": "back",
+          "start": 4.073666,
+          "end": 4.428916
+        },
+        {
+          "text": "every",
+          "start": 4.915791,
+          "end": 5.126332
+        },
+        {
+          "text": "swing",
+          "start": 5.139458,
+          "end": 5.521041
+        },
+        {
+          "text": "comes",
+          "start": 5.534208,
+          "end": 5.823666
+        },
+        {
+          "text": "back",
+          "start": 5.836833,
+          "end": 6.086833
+        },
+        {
+          "text": "bigger",
+          "start": 6.1,
+          "end": 6.49475
+        }
+      ],
+      "duration": 6.888,
+      "audio_sha256": "b936af5c35521bfe297f30087b7071a060ca4a2357e2c4bd13132ddf112ce8f7",
+      "available_seconds": 6.800000000000001,
+      "fits": false
+    },
+    {
+      "text": "Here's the box: behind the wheels, it lifts weight off the trailer's nose, so almost nothing presses down on the ball.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Here's",
+          "start": 0.1,
+          "end": 0.389458
+        },
+        {
+          "text": "the",
+          "start": 0.402625,
+          "end": 0.507875
+        },
+        {
+          "text": "box",
+          "start": 0.521041,
+          "end": 1.047374
+        },
+        {
+          "text": "behind",
+          "start": 1.323666,
+          "end": 1.718416
+        },
+        {
+          "text": "the",
+          "start": 1.731583,
+          "end": 1.810541
+        },
+        {
+          "text": "wheels",
+          "start": 1.823666,
+          "end": 2.244707
+        },
+        {
+          "text": "it",
+          "start": 2.49475,
+          "end": 2.6
+        },
+        {
+          "text": "lifts",
+          "start": 2.613166,
+          "end": 2.889499
+        },
+        {
+          "text": "weight",
+          "start": 2.902625,
+          "end": 3.113166
+        },
+        {
+          "text": "off",
+          "start": 3.126333,
+          "end": 3.257916
+        },
+        {
+          "text": "the",
+          "start": 3.271041,
+          "end": 3.349999
+        },
+        {
+          "text": "trailer's",
+          "start": 3.363166,
+          "end": 3.784207
+        },
+        {
+          "text": "nose",
+          "start": 3.797375,
+          "end": 4.178958
+        },
+        {
+          "text": "so",
+          "start": 4.481583,
+          "end": 4.639458
+        },
+        {
+          "text": "almost",
+          "start": 4.652625,
+          "end": 5.007875
+        },
+        {
+          "text": "nothing",
+          "start": 5.021041,
+          "end": 5.323666
+        },
+        {
+          "text": "presses",
+          "start": 5.336833,
+          "end": 5.718416
+        },
+        {
+          "text": "down",
+          "start": 5.731583,
+          "end": 5.981583
+        },
+        {
+          "text": "on",
+          "start": 5.99475,
+          "end": 6.073708
+        },
+        {
+          "text": "the",
+          "start": 6.086833,
+          "end": 6.178958
+        },
+        {
+          "text": "ball",
+          "start": 6.192125,
+          "end": 6.53425
+        }
+      ],
+      "duration": 6.936,
+      "audio_sha256": "2f516e3e896e967521b05617e509fb52d5a6be2cfe41ae40f620ffecf83c1655",
+      "available_seconds": 6.5,
+      "fits": false
+    },
+    {
+      "text": "Load it ahead of the axle instead, so about a tenth of the trailer's weight presses on the ball, and every swing dies out.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Load",
+          "start": 0.1,
+          "end": 0.389458
+        },
+        {
+          "text": "it",
+          "start": 0.402625,
+          "end": 0.481583
+        },
+        {
+          "text": "ahead",
+          "start": 0.49475,
+          "end": 0.731583
+        },
+        {
+          "text": "of",
+          "start": 0.74475,
+          "end": 0.810541
+        },
+        {
+          "text": "the",
+          "start": 0.823666,
+          "end": 0.902624
+        },
+        {
+          "text": "axle",
+          "start": 0.915791,
+          "end": 1.310541
+        },
+        {
+          "text": "instead",
+          "start": 1.323666,
+          "end": 1.823666
+        },
+        {
+          "text": "so",
+          "start": 2.192125,
+          "end": 2.336875
+        },
+        {
+          "text": "about",
+          "start": 2.35,
+          "end": 2.573666
+        },
+        {
+          "text": "a",
+          "start": 2.586833,
+          "end": 2.639458
+        },
+        {
+          "text": "tenth",
+          "start": 2.652625,
+          "end": 2.968416
+        },
+        {
+          "text": "of",
+          "start": 2.981583,
+          "end": 3.073708
+        },
+        {
+          "text": "the",
+          "start": 3.086833,
+          "end": 3.165791
+        },
+        {
+          "text": "trailer's",
+          "start": 3.178958,
+          "end": 3.665791
+        },
+        {
+          "text": "weight",
+          "start": 3.678958,
+          "end": 3.942124
+        },
+        {
+          "text": "presses",
+          "start": 3.95525,
+          "end": 4.363125
+        },
+        {
+          "text": "on",
+          "start": 4.376333,
+          "end": 4.468458
+        },
+        {
+          "text": "the",
+          "start": 4.481583,
+          "end": 4.573708
+        },
+        {
+          "text": "ball",
+          "start": 4.586833,
+          "end": 4.942083
+        },
+        {
+          "text": "and",
+          "start": 5.20525,
+          "end": 5.3105
+        },
+        {
+          "text": "every",
+          "start": 5.323666,
+          "end": 5.547332
+        },
+        {
+          "text": "swing",
+          "start": 5.560541,
+          "end": 5.928957
+        },
+        {
+          "text": "dies",
+          "start": 5.942125,
+          "end": 6.28425
+        },
+        {
+          "text": "out",
+          "start": 6.297375,
+          "end": 6.547375
+        }
+      ],
+      "duration": 6.936,
+      "audio_sha256": "06f34b72bed7dd80576a598b226b23ec98317518fd8a73de40e16feff4eb8812",
+      "available_seconds": 7.399999999999999,
+      "fits": true
+    },
+    {
+      "text": "But a passing semi shoves a wall of air into even a well-loaded trailer.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.271041
+        },
+        {
+          "text": "a",
+          "start": 0.284208,
+          "end": 0.336833
+        },
+        {
+          "text": "passing",
+          "start": 0.35,
+          "end": 0.823666
+        },
+        {
+          "text": "semi",
+          "start": 0.836833,
+          "end": 1.192083
+        },
+        {
+          "text": "shoves",
+          "start": 1.218416,
+          "end": 1.547374
+        },
+        {
+          "text": "a",
+          "start": 1.560541,
+          "end": 1.626332
+        },
+        {
+          "text": "wall",
+          "start": 1.639458,
+          "end": 2.034208
+        },
+        {
+          "text": "of",
+          "start": 2.047375,
+          "end": 2.178958
+        },
+        {
+          "text": "air",
+          "start": 2.192125,
+          "end": 2.415791
+        },
+        {
+          "text": "into",
+          "start": 2.428958,
+          "end": 2.639499
+        },
+        {
+          "text": "even",
+          "start": 2.652625,
+          "end": 2.915791
+        },
+        {
+          "text": "a",
+          "start": 2.928958,
+          "end": 2.994749
+        },
+        {
+          "text": "well-loaded",
+          "start": 3.007875,
+          "end": 3.534208
+        },
+        {
+          "text": "trailer",
+          "start": 3.547375,
+          "end": 4.034208
+        }
+      ],
+      "duration": 4.44,
+      "audio_sha256": "743f25fb67bf70b645fb825f66b4a414600c3a4d73b05b6b147a7dcafce637f5",
+      "available_seconds": 4.400000000000002,
+      "fits": false
+    },
+    {
+      "text": "That's why many hitches clamp the ball between friction pads: the trailer still turns, but every swing gets braked.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "why",
+          "start": 0.363166,
+          "end": 0.481582
+        },
+        {
+          "text": "many",
+          "start": 0.49475,
+          "end": 0.863166
+        },
+        {
+          "text": "hitches",
+          "start": 0.876333,
+          "end": 1.271083
+        },
+        {
+          "text": "clamp",
+          "start": 1.284208,
+          "end": 1.626333
+        },
+        {
+          "text": "the",
+          "start": 1.639458,
+          "end": 1.718416
+        },
+        {
+          "text": "ball",
+          "start": 1.731583,
+          "end": 2.060541
+        },
+        {
+          "text": "between",
+          "start": 2.073666,
+          "end": 2.481541
+        },
+        {
+          "text": "friction",
+          "start": 2.49475,
+          "end": 2.968416
+        },
+        {
+          "text": "pads",
+          "start": 2.981583,
+          "end": 3.468416
+        },
+        {
+          "text": "the",
+          "start": 3.74475,
+          "end": 3.823708
+        },
+        {
+          "text": "trailer",
+          "start": 3.836833,
+          "end": 4.231583
+        },
+        {
+          "text": "still",
+          "start": 4.24475,
+          "end": 4.521083
+        },
+        {
+          "text": "turns",
+          "start": 4.534208,
+          "end": 5.086833
+        },
+        {
+          "text": "but",
+          "start": 5.402625,
+          "end": 5.573666
+        },
+        {
+          "text": "every",
+          "start": 5.652625,
+          "end": 5.889458
+        },
+        {
+          "text": "swing",
+          "start": 5.902625,
+          "end": 6.257875
+        },
+        {
+          "text": "gets",
+          "start": 6.271041,
+          "end": 6.481582
+        },
+        {
+          "text": "braked",
+          "start": 6.49475,
+          "end": 6.981583
+        }
+      ],
+      "duration": 7.368,
+      "audio_sha256": "53b83ac7de218d75f10a81f51ff49053082a8c8a73bc95671d3d792a15b64520",
+      "available_seconds": 5.899999999999999,
+      "fits": false
+    },
+    {
+      "text": "And if it sways anyway, don't hit the car's brakes: the trailer keeps coming and shoves the car sideways.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.1,
+          "end": 0.297375
+        },
+        {
+          "text": "if",
+          "start": 0.310541,
+          "end": 0.402666
+        },
+        {
+          "text": "it",
+          "start": 0.415791,
+          "end": 0.494749
+        },
+        {
+          "text": "sways",
+          "start": 0.507875,
+          "end": 0.902625
+        },
+        {
+          "text": "anyway",
+          "start": 0.915791,
+          "end": 1.455249
+        },
+        {
+          "text": "don't",
+          "start": 1.547375,
+          "end": 1.771041
+        },
+        {
+          "text": "hit",
+          "start": 1.784208,
+          "end": 1.928958
+        },
+        {
+          "text": "the",
+          "start": 1.942125,
+          "end": 2.03425
+        },
+        {
+          "text": "car's",
+          "start": 2.047375,
+          "end": 2.3895
+        },
+        {
+          "text": "brakes",
+          "start": 2.402625,
+          "end": 2.915791
+        },
+        {
+          "text": "the",
+          "start": 3.192125,
+          "end": 3.297375
+        },
+        {
+          "text": "trailer",
+          "start": 3.310541,
+          "end": 3.718416
+        },
+        {
+          "text": "keeps",
+          "start": 3.731583,
+          "end": 3.981583
+        },
+        {
+          "text": "coming",
+          "start": 3.99475,
+          "end": 4.455291
+        },
+        {
+          "text": "and",
+          "start": 4.547375,
+          "end": 4.6
+        },
+        {
+          "text": "shoves",
+          "start": 4.613166,
+          "end": 4.968416
+        },
+        {
+          "text": "the",
+          "start": 4.981583,
+          "end": 5.073708
+        },
+        {
+          "text": "car",
+          "start": 5.086833,
+          "end": 5.336833
+        },
+        {
+          "text": "sideways",
+          "start": 5.35,
+          "end": 6.1
+        }
+      ],
+      "duration": 6.504,
+      "audio_sha256": "007e8a862568ace63c6ee391c30d07b4d0446525f379a5f1181ce76f4dc5c612",
+      "available_seconds": 5.899999999999999,
+      "fits": false
+    },
+    {
+      "text": "Brake only the trailer, with the lever on the brake controller: it drags behind like an anchor and pulls itself straight.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Brake",
+          "start": 0.1,
+          "end": 0.468416
+        },
+        {
+          "text": "only",
+          "start": 0.49475,
+          "end": 0.678958
+        },
+        {
+          "text": "the",
+          "start": 0.692125,
+          "end": 0.771083
+        },
+        {
+          "text": "trailer",
+          "start": 0.784208,
+          "end": 1.257874
+        },
+        {
+          "text": "with",
+          "start": 1.49475,
+          "end": 1.652625
+        },
+        {
+          "text": "the",
+          "start": 1.665791,
+          "end": 1.757916
+        },
+        {
+          "text": "lever",
+          "start": 1.771041,
+          "end": 2.099999
+        },
+        {
+          "text": "on",
+          "start": 2.113166,
+          "end": 2.178957
+        },
+        {
+          "text": "the",
+          "start": 2.192125,
+          "end": 2.271083
+        },
+        {
+          "text": "brake",
+          "start": 2.284208,
+          "end": 2.573666
+        },
+        {
+          "text": "controller",
+          "start": 2.586833,
+          "end": 3.178958
+        },
+        {
+          "text": "it",
+          "start": 3.507875,
+          "end": 3.586833
+        },
+        {
+          "text": "drags",
+          "start": 3.6,
+          "end": 4.007875
+        },
+        {
+          "text": "behind",
+          "start": 4.021041,
+          "end": 4.521041
+        },
+        {
+          "text": "like",
+          "start": 4.534208,
+          "end": 4.665791
+        },
+        {
+          "text": "an",
+          "start": 4.678958,
+          "end": 4.823708
+        },
+        {
+          "text": "anchor",
+          "start": 4.85,
+          "end": 5.310541
+        },
+        {
+          "text": "and",
+          "start": 5.415791,
+          "end": 5.507916
+        },
+        {
+          "text": "pulls",
+          "start": 5.521041,
+          "end": 5.849999
+        },
+        {
+          "text": "itself",
+          "start": 5.863166,
+          "end": 6.218416
+        },
+        {
+          "text": "straight",
+          "start": 6.231583,
+          "end": 6.692124
+        }
+      ],
+      "duration": 7.08,
+      "audio_sha256": "30d08b028d2880c3f97cc7656126acffaca58ec6f919753f78d976653d4e1c72",
+      "available_seconds": 6.5,
+      "fits": false
+    },
+    {
+      "text": "Brake the car instead, and the trailer wins.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-5%",
+      "words": [
+        {
+          "text": "Brake",
+          "start": 0.1,
+          "end": 0.363166
+        },
+        {
+          "text": "the",
+          "start": 0.376333,
+          "end": 0.468458
+        },
+        {
+          "text": "car",
+          "start": 0.481583,
+          "end": 0.678958
+        },
+        {
+          "text": "instead",
+          "start": 0.692125,
+          "end": 1.231583
+        },
+        {
+          "text": "and",
+          "start": 1.49475,
+          "end": 1.586875
+        },
+        {
+          "text": "the",
+          "start": 1.6,
+          "end": 1.665791
+        },
+        {
+          "text": "trailer",
+          "start": 1.678958,
+          "end": 2.047374
+        },
+        {
+          "text": "wins",
+          "start": 2.060541,
+          "end": 2.455291
+        }
+      ],
+      "duration": 2.856,
+      "audio_sha256": "7629c66fdeaf87e19669e5b459e9d75a86dd94623f8f3fd594974196dd7c4ee9",
+      "available_seconds": 2.6000000000000014,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 59.160000000000004,
+  "target_seconds": 30,
+  "production_approved": false
+}

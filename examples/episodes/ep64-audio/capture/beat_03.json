@@ -1,0 +1,81 @@
+{
+  "text": "Ten seconds earlier, it was just a little wiggle at sixty miles an hour.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Ten",
+      "start": 0.1,
+      "end": 0.402625
+    },
+    {
+      "text": "seconds",
+      "start": 0.415791,
+      "end": 0.849999
+    },
+    {
+      "text": "earlier",
+      "start": 0.863166,
+      "end": 1.363166
+    },
+    {
+      "text": "it",
+      "start": 1.49475,
+      "end": 1.573708
+    },
+    {
+      "text": "was",
+      "start": 1.586833,
+      "end": 1.692083
+    },
+    {
+      "text": "just",
+      "start": 1.70525,
+      "end": 1.915791
+    },
+    {
+      "text": "a",
+      "start": 1.928958,
+      "end": 1.968416
+    },
+    {
+      "text": "little",
+      "start": 1.981583,
+      "end": 2.284208
+    },
+    {
+      "text": "wiggle",
+      "start": 2.297375,
+      "end": 2.6395
+    },
+    {
+      "text": "at",
+      "start": 2.652625,
+      "end": 2.731583
+    },
+    {
+      "text": "sixty",
+      "start": 2.74475,
+      "end": 3.178958
+    },
+    {
+      "text": "miles",
+      "start": 3.192125,
+      "end": 3.547375
+    },
+    {
+      "text": "an",
+      "start": 3.560541,
+      "end": 3.639499
+    },
+    {
+      "text": "hour",
+      "start": 3.652625,
+      "end": 3.99475
+    }
+  ],
+  "duration": 4.392,
+  "audio_sha256": "d54cf666f0179115db3dcedeb9a0a6bb46395128af2582a1dce9170bf007c19c",
+  "available_seconds": 4.4,
+  "fits": false
+}

@@ -1,0 +1,106 @@
+{
+  "text": "That's why many hitches clamp the ball between friction pads: the trailer still turns, but every swing gets braked.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "why",
+      "start": 0.363166,
+      "end": 0.481582
+    },
+    {
+      "text": "many",
+      "start": 0.49475,
+      "end": 0.863166
+    },
+    {
+      "text": "hitches",
+      "start": 0.876333,
+      "end": 1.271083
+    },
+    {
+      "text": "clamp",
+      "start": 1.284208,
+      "end": 1.626333
+    },
+    {
+      "text": "the",
+      "start": 1.639458,
+      "end": 1.718416
+    },
+    {
+      "text": "ball",
+      "start": 1.731583,
+      "end": 2.060541
+    },
+    {
+      "text": "between",
+      "start": 2.073666,
+      "end": 2.481541
+    },
+    {
+      "text": "friction",
+      "start": 2.49475,
+      "end": 2.968416
+    },
+    {
+      "text": "pads",
+      "start": 2.981583,
+      "end": 3.468416
+    },
+    {
+      "text": "the",
+      "start": 3.74475,
+      "end": 3.823708
+    },
+    {
+      "text": "trailer",
+      "start": 3.836833,
+      "end": 4.231583
+    },
+    {
+      "text": "still",
+      "start": 4.24475,
+      "end": 4.521083
+    },
+    {
+      "text": "turns",
+      "start": 4.534208,
+      "end": 5.086833
+    },
+    {
+      "text": "but",
+      "start": 5.402625,
+      "end": 5.573666
+    },
+    {
+      "text": "every",
+      "start": 5.652625,
+      "end": 5.889458
+    },
+    {
+      "text": "swing",
+      "start": 5.902625,
+      "end": 6.257875
+    },
+    {
+      "text": "gets",
+      "start": 6.271041,
+      "end": 6.481582
+    },
+    {
+      "text": "braked",
+      "start": 6.49475,
+      "end": 6.981583
+    }
+  ],
+  "duration": 7.368,
+  "audio_sha256": "53b83ac7de218d75f10a81f51ff49053082a8c8a73bc95671d3d792a15b64520",
+  "available_seconds": 5.899999999999999,
+  "fits": false
+}

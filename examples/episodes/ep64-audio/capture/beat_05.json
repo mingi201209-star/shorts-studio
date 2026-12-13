@@ -1,0 +1,116 @@
+{
+  "text": "Here's the box: behind the wheels, it lifts weight off the trailer's nose, so almost nothing presses down on the ball.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Here's",
+      "start": 0.1,
+      "end": 0.389458
+    },
+    {
+      "text": "the",
+      "start": 0.402625,
+      "end": 0.507875
+    },
+    {
+      "text": "box",
+      "start": 0.521041,
+      "end": 1.047374
+    },
+    {
+      "text": "behind",
+      "start": 1.323666,
+      "end": 1.718416
+    },
+    {
+      "text": "the",
+      "start": 1.731583,
+      "end": 1.810541
+    },
+    {
+      "text": "wheels",
+      "start": 1.823666,
+      "end": 2.244707
+    },
+    {
+      "text": "it",
+      "start": 2.49475,
+      "end": 2.6
+    },
+    {
+      "text": "lifts",
+      "start": 2.613166,
+      "end": 2.889499
+    },
+    {
+      "text": "weight",
+      "start": 2.902625,
+      "end": 3.113166
+    },
+    {
+      "text": "off",
+      "start": 3.126333,
+      "end": 3.257916
+    },
+    {
+      "text": "the",
+      "start": 3.271041,
+      "end": 3.349999
+    },
+    {
+      "text": "trailer's",
+      "start": 3.363166,
+      "end": 3.784207
+    },
+    {
+      "text": "nose",
+      "start": 3.797375,
+      "end": 4.178958
+    },
+    {
+      "text": "so",
+      "start": 4.481583,
+      "end": 4.639458
+    },
+    {
+      "text": "almost",
+      "start": 4.652625,
+      "end": 5.007875
+    },
+    {
+      "text": "nothing",
+      "start": 5.021041,
+      "end": 5.323666
+    },
+    {
+      "text": "presses",
+      "start": 5.336833,
+      "end": 5.718416
+    },
+    {
+      "text": "down",
+      "start": 5.731583,
+      "end": 5.981583
+    },
+    {
+      "text": "on",
+      "start": 5.99475,
+      "end": 6.073708
+    },
+    {
+      "text": "the",
+      "start": 6.086833,
+      "end": 6.178958
+    },
+    {
+      "text": "ball",
+      "start": 6.192125,
+      "end": 6.53425
+    }
+  ],
+  "duration": 6.936,
+  "audio_sha256": "2f516e3e896e967521b05617e509fb52d5a6be2cfe41ae40f620ffecf83c1655",
+  "available_seconds": 6.5,
+  "fits": false
+}
