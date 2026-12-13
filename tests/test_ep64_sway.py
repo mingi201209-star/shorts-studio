@@ -69,6 +69,9 @@ def test_the_model_says_what_the_narration_says():
 def test_the_semi_stays_clear_of_the_rig():
     gap = tl.semi_gap()
     assert gap["metres"] >= 0.25, gap
+    lane = (g.LEFT_LANE_X - 3.66 / 2, g.LEFT_LANE_X + 3.66 / 2)    # wheel_world.X_LL (that module needs Blender)
+    lo, hi = g.SEMI_LANE_X - g.SEMI_HALF_W, g.SEMI_LANE_X + g.SEMI_HALF_W
+    assert lane[0] < lo and hi < lane[1]                          # inside its lane: the clip check leaves the semi off the grass
 
 
 def test_holding_the_lane_leaves_the_swings_alone(monkeypatch):

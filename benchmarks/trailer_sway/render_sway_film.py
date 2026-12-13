@@ -68,13 +68,16 @@ TAIL_ON = 7.0                                       # brake lamps' emission when
 # the A-frame they are bolted to; the semi on its road
 ALLOWED = {frozenset(p) for p in (
     ("car", "road"), ("car", "line"), ("car", "verge"), ("wheel", "road"), ("wheel", "line"), ("wheel", "verge"),
-    ("coupler", "trailer"), ("pads", "trailer"), ("semi", "road"), ("semi", "line"), ("controller", "dash"))}
+    ("coupler", "trailer"), ("pads", "trailer"), ("semi", "road"), ("semi", "line"), ("controller", "dash"),
+    # the semi rolls straight down its lane on the flat road (a test keeps its footprint inside the lane, the ground 3 cm under
+    # the asphalt there): checking its hundreds of parts against the grass each frame took 25 s a frame
+    ("semi", "verge"))}
 # in the crash (from the trailer's first tip-up): the bodies on the ground, and the coupler jammed on the ball: the trailer rolls up
 # to 48 degrees against the car, past what a coupler turns on a ball, so its lip bears on the ball's neck and collar (a few mm of
 # overlap at the 2 in ball, measured; the steel bends there) and that is what rolls the car
 CRASH_ALLOWED = {frozenset(p) for p in (("trailer", "road"), ("trailer", "line"), ("trailer", "verge"), ("hitch", "road"),
                                         ("hitch", "verge"), ("coupler", "road"), ("coupler", "verge"), ("hitch", "coupler"))}
-NOT_PARTS = (None, "graphic", "tree", "fx", "backdrop")
+NOT_PARTS = (None, "graphic", "tree", "fx", "backdrop", "hill")          # (the hills: 1.5 km out and more, 8 m down at their foot)
 
 
 def arguments():
