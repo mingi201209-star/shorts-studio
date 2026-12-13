@@ -18,10 +18,11 @@ it, and the car tips the same way.
 Runs (each its own clock t, s; RUNS):
 - "flip" (in the left lane): the box at the back wall, 60 mph, a gust at t = 0 starts a wiggle; every swing comes back bigger; at T_BRAKE the driver
   stands on the car's brakes and the trailer comes round; it rolls, and drags the car over. T_PEAK: frame 1.
-- "front": the box in the front locker, the same gust: the swings die out.
+- "front": the box in the front locker, a harder gust: the swings die out.
 - "semi": the box in front, a semi passes at 72 mph and its bow wave shoves the trailer; "pads": the same with friction pads.
 - "carbrake": the "semi" sway, then the car's brakes alone at its peak; "trailerbrake": the trailer's brakes alone instead.
-- "turn": the box in front with the pads, a lane change: the trailer follows."""
+- "turn": the box in front with the pads, a lane change: the trailer follows.
+- "steady": nothing disturbs it (straight at 60 mph: the cutaways of the box, wherever it is drawn)."""
 from __future__ import annotations
 
 import functools
@@ -252,6 +253,7 @@ T_BRAKE = 8.3                                     # s on the flip run's clock: t
 T_FLIP_END = 13.5
 T_SEMI = 1.0                                      # the semi's nose passes the trailer's flank
 FLIP_GUST = 3000.0                                # N for half a second: the flip run's first nudge (a gust, a rut)
+FRONT_GUST = 9000.0                               # the "front" run's nudge: three times as hard, so the dying swings show
 SEMI_PUSH = 5500.0                                # N: the bow wave's peak on the flank (a semi close by in a crosswind; the
 #                                                   model's number)
 T_REACT = 2.6                                     # s: the driver brakes (the car's, or the trailer's alone) in the semi's sway
@@ -262,7 +264,7 @@ def run_inputs(run: str) -> tuple[Inputs, float]:
     if run == "flip":
         return Inputs(g.BOX_BACK, gust=_gust(0.0, FLIP_GUST, 0.5), car_brake=_ramp(T_BRAKE, 0.80, 0.3)), T_FLIP_END
     if run == "front":
-        return Inputs(g.BOX_FRONT, gust=_gust(0.0, FLIP_GUST, 0.5)), 10.0
+        return Inputs(g.BOX_FRONT, gust=_gust(0.0, FRONT_GUST, 0.5)), 10.0
     if run == "back":
         return Inputs(g.BOX_BACK, gust=_gust(0.0, FLIP_GUST, 0.5)), 8.4
     if run == "semi":
@@ -273,6 +275,8 @@ def run_inputs(run: str) -> tuple[Inputs, float]:
         return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), car_brake=_ramp(T_REACT, 0.75, 0.3)), 7.0
     if run == "trailerbrake":
         return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), trailer_brake=_ramp(T_REACT, 0.30, 0.3), cruise_off=T_REACT), 7.0
+    if run == "steady":
+        return Inputs(g.BOX_BACK), 8.0
     if run == "turn":
         def steer(t):                                              # a lane change to the left, 4 s (one lane over)
             if 0.5 <= t <= 4.5:
@@ -282,7 +286,7 @@ def run_inputs(run: str) -> tuple[Inputs, float]:
     raise KeyError(run)
 
 
-RUNS = ("flip", "front", "back", "semi", "pads", "carbrake", "trailerbrake", "turn")
+RUNS = ("flip", "front", "back", "semi", "pads", "carbrake", "trailerbrake", "turn", "steady")
 RUN_X = {"flip": g.LEFT_LANE_X}                   # world x of a run's start line (the rest start in our right lane, x = 0)
 
 
@@ -349,6 +353,14 @@ def table_uncached(run: str) -> dict:
         _roll_step(roll, info, float(s[2] - s[3]), P["m"], DT)
     T = {k: np.asarray(v) for k, v in out.items()}
     T["hitch"] = T["p1"] - T["p2"]
+    # the distance each body's wheels have rolled (their spin): the car's centre of mass, the trailer's axle
+    n1 = np.stack([-np.sin(T["p1"]), np.cos(T["p1"])], 1)
+    n2 = np.stack([-np.sin(T["p2"]), np.cos(T["p2"])], 1)
+    hd = np.stack([T["Xd"], T["Yd"]], 1)
+    v1 = np.linalg.norm(hd + CAR_C * T["w1"][:, None] * n1, axis=1)
+    v2 = np.linalg.norm(hd - g.AXLE_E * T["w2"][:, None] * n2, axis=1)
+    T["dist1"] = np.concatenate([[0.0], np.cumsum(0.5 * (v1[1:] + v1[:-1]) * SAVE)])
+    T["dist2"] = np.concatenate([[0.0], np.cumsum(0.5 * (v2[1:] + v2[:-1]) * SAVE)])
     T["props"] = P
     return T
 
@@ -361,7 +373,8 @@ def at(run: str, t: float) -> dict:
     i = min(int(t / SAVE + 1e-9), len(T["t"]) - 2)
     f = (t - T["t"][i]) / SAVE
     v = {k: float(T[k][i] * (1 - f) + T[k][i + 1] * f) for k in ("X", "Y", "p1", "p2", "roll1", "roll2", "speed", "w1", "w2",
-                                                                  "car_brake", "trailer_brake", "Xd", "Yd", "f_car", "f_tr", "slip_tr", "coupler")}
+                                                                  "car_brake", "trailer_brake", "Xd", "Yd", "f_car", "f_tr", "slip_tr", "coupler", "dist1",
+                                                                  "dist2")}
     x0 = RUN_X.get(run, 0.0)
     ball = (x0 - v["Y"], v["X"])                                    # world (x, y)
     cx = x0 - (v["Y"] + CAR_C * math.sin(v["p1"]))
@@ -369,7 +382,8 @@ def at(run: str, t: float) -> dict:
     return {"t": t, "ball": ball, "car_xy": (cx, cy), "car_yaw": v["p1"], "trailer_yaw": v["p2"],
             "hitch_deg": math.degrees(v["p1"] - v["p2"]), "car_roll": v["roll1"], "trailer_roll": v["roll2"],
             "speed": v["speed"], "car_brake": v["car_brake"], "trailer_brake": v["trailer_brake"], "w2": v["w2"], "w1": v["w1"],
-            "f_car": v["f_car"], "f_tr": v["f_tr"], "slip_tr": v["slip_tr"], "coupler": v["coupler"]}
+            "f_car": v["f_car"], "f_tr": v["f_tr"], "slip_tr": v["slip_tr"], "coupler": v["coupler"], "dist1": v["dist1"],
+            "dist2": v["dist2"]}
 
 
 def linear_sway(box_y: float, speed: float) -> dict:
