@@ -73,13 +73,14 @@ class Inputs:
     """What acts on a run: the box's place, the pads, the cruise speed, and four time profiles (callables of t)."""
 
     def __init__(self, box_y: float, pads: bool = False, speed: float = g.CRUISE, gust=None, steer=None, car_brake=None,
-                 trailer_brake=None, cruise_off=None):
+                 trailer_brake=None, cruise_off=None, hold_lane=False):
         self.box_y, self.pads, self.speed = box_y, pads, speed
         self.gust = gust or (lambda t: 0.0)                       # N, sideways on the trailer's flank (+Y: to the left)
         self.steer = steer or (lambda t: 0.0)                     # rad, the front wheels
         self.car_brake = car_brake or (lambda t: 0.0)             # g, the car's own deceleration demand
         self.trailer_brake = trailer_brake or (lambda t: 0.0)     # g, the trailer's brakes (of its weight)
         self.cruise_off = cruise_off if cruise_off is not None else math.inf   # the driver lifts off from here
+        self.hold_lane = hold_lane                                # the rig's slow drift across the lane taken out (_hold_lane)
 
 
 def _deriv(s: np.ndarray, t: float, P: dict, U: Inputs, roll: dict, info: dict | None = None) -> np.ndarray:
@@ -245,7 +246,7 @@ def _semi_wave(t_pass: float):
     right, -Y, then the low pressure along its side draws it back): a shove as its nose comes by, a pull after."""
     def wave(t):
         x = t - t_pass
-        return SEMI_PUSH * (-math.exp(-(x / 0.45) ** 2) + 0.41 * math.exp(-((x - 1.3) / 0.7) ** 2))
+        return SEMI_PUSH * (-math.exp(-(x / 0.45) ** 2) + SEMI_PULL * math.exp(-((x - 1.3) / 0.7) ** 2))
     return wave
 
 
@@ -255,6 +256,7 @@ T_SEMI = 1.0                                      # the semi's nose passes the t
 FLIP_GUST = 3000.0                                # N for half a second: the flip run's first nudge (a gust, a rut)
 FRONT_GUST = 9000.0                               # the "front" run's nudge: three times as hard, so the dying swings show
 SEMI_PUSH = 5500.0                                # N: the bow wave's peak on the flank (a semi close by in a crosswind; the
+SEMI_PULL = 0.41                                  # the pull's peak against the shove's
 #                                                   model's number)
 T_REACT = 2.6                                     # s: the driver brakes (the car's, or the trailer's alone) in the semi's sway
 
@@ -264,17 +266,18 @@ def run_inputs(run: str) -> tuple[Inputs, float]:
     if run == "flip":
         return Inputs(g.BOX_BACK, gust=_gust(0.0, FLIP_GUST, 0.5), car_brake=_ramp(T_BRAKE, 0.80, 0.3)), T_FLIP_END
     if run == "front":
-        return Inputs(g.BOX_FRONT, gust=_gust(0.0, FRONT_GUST, 0.5)), 10.0
+        return Inputs(g.BOX_FRONT, gust=_gust(0.0, FRONT_GUST, 0.5), hold_lane=True), 10.0
     if run == "back":
         return Inputs(g.BOX_BACK, gust=_gust(0.0, FLIP_GUST, 0.5)), 8.4
     if run == "semi":
-        return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI)), 7.0
+        return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), hold_lane=True), 7.0
     if run == "pads":
-        return Inputs(g.BOX_FRONT, pads=True, gust=_semi_wave(T_SEMI)), 7.0
+        return Inputs(g.BOX_FRONT, pads=True, gust=_semi_wave(T_SEMI), hold_lane=True), 7.0
     if run == "carbrake":
-        return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), car_brake=_ramp(T_REACT, 0.75, 0.3)), 7.0
+        return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), car_brake=_ramp(T_REACT, 0.75, 0.3), hold_lane=True), 7.0
     if run == "trailerbrake":
-        return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), trailer_brake=_ramp(T_REACT, 0.30, 0.3), cruise_off=T_REACT), 7.0
+        return Inputs(g.BOX_FRONT, gust=_semi_wave(T_SEMI), trailer_brake=_ramp(T_REACT, 0.30, 0.3), cruise_off=T_REACT,
+                      hold_lane=True), 7.0
     if run == "steady":
         return Inputs(g.BOX_BACK), 8.0
     if run == "turn":
@@ -317,6 +320,27 @@ def table(run: str) -> dict:
     return T
 
 
+def _hold_lane(T: dict, box_y: float, speed: float) -> None:
+    """The driver's part, idealised: a shove leaves the rig a few degrees off the lane's heading, and with the wheel held it would
+    drift across the road; a driver steers that out over a few seconds. Here the slow part is taken out of the poses instead of
+    steered: the car's heading and the sideways place of its centre of mass, each averaged over one cycle of the sway (centred:
+    the swings average out exactly), are turned and moved back to the lane. The swings themselves, the hitch angle and every
+    force, are the model's with the wheel held (a driver steering in the loop changes them: the guides' advice is not to)."""
+    w = int(round(1.0 / (linear_sway(box_y, speed)["hz"] * SAVE)))
+
+    def slow(v):
+        return np.convolve(np.pad(v, (w // 2, w - 1 - w // 2), mode="edge"), np.ones(w) / w, mode="valid")
+    p1 = T["p1"]
+    xc, yc = T["X"] + CAR_C * np.cos(p1), T["Y"] + CAR_C * np.sin(p1)
+    phi, drift = slow(p1), slow(yc)
+    c, s = np.cos(phi), np.sin(phi)
+    dx, dy = T["X"] - xc, T["Y"] - yc                       # the ball from the car's centre, turned back by phi about it
+    T["X"] = xc + c * dx + s * dy
+    T["Y"] = yc - s * dx + c * dy - drift
+    T["p1"] = p1 - phi
+    T["p2"] = T["p2"] - phi
+
+
 def table_uncached(run: str) -> dict:
     """The run integrated once (RK4, DT), saved every SAVE seconds: t, the ball (X, Y), both headings and rates, both rolls, the
     hitch angle, the speed, the brakes, the side forces."""
@@ -352,6 +376,8 @@ def table_uncached(run: str) -> dict:
         info = _side_force(s, t + DT, P, U, roll)
         _roll_step(roll, info, float(s[2] - s[3]), P["m"], DT)
     T = {k: np.asarray(v) for k, v in out.items()}
+    if U.hold_lane:
+        _hold_lane(T, U.box_y, U.speed)
     T["hitch"] = T["p1"] - T["p2"]
     # the distance each body's wheels have rolled (their spin): the car's centre of mass, the trailer's axle
     n1 = np.stack([-np.sin(T["p1"]), np.cos(T["p1"])], 1)

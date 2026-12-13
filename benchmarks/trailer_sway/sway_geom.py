@@ -91,4 +91,6 @@ def lever_lb(box_y: float) -> float:
 # ---------------------------------------------------------------- the semi that passes (EP.62's rig: wheel_off.wheel_geom)
 SEMI_SPEED = 72.0 * MPH
 LEFT_LANE_X = -3.66                              # the left lane's centre (world x; ours, the right lane, at x = 0)
-SEMI_LANE_X = LEFT_LANE_X
+SEMI_LANE_X = LEFT_LANE_X - 0.40                 # it keeps to the far side of its lane going by the swaying trailer
+SEMI_HALF_W = 2.591 / 2                          # its trailer's 102 in
+SEMI_LEN = 22.6                                  # its nose to its tail
