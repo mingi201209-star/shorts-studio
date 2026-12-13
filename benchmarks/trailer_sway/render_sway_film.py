@@ -584,9 +584,9 @@ def road_points(ctx, st, P) -> dict:
     f1 = Vector((-math.sin(r["car_yaw"]), math.cos(r["car_yaw"]), 0.0))
     left1 = Vector((-f1.y, f1.x, 0.0))
     lat = f2.dot(left1)
-    out["push"] = [tuple(ball), tuple(ball + f2 * 1.6)]
+    out["push"] = [tuple(ball), tuple(ball + f2 * 2.6)]
     tail = Vector(out["car_tail"])
-    out["shove"] = [tuple(tail), tuple(tail + left1 * (1.0 if lat >= 0 else -1.0) * 1.3)]
+    out["shove"] = [tuple(tail), tuple(tail + left1 * (1.0 if lat >= 0 else -1.0) * 2.2)]
     out["shove_side"] = round(lat, 4)
     if "semi_nose_y" in r:
         out["semi_nose"] = (g.SEMI_LANE_X, round(r["semi_nose_y"], 4), 1.6)

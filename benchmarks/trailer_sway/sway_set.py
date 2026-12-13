@@ -666,8 +666,8 @@ def controller(M, parent=None) -> dict:
 def studio(M, origin) -> dict:
     """The controller's set (line 10), its own frame at origin (high over the world, out of every road shot): the unit hangs
     under a car's lower dash on a steel bracket, facing the driver (+y), its cable into the dash; behind it the knee panel, over
-    it the dash's underside and its rounded lip. A soft key from above the windscreen's side, a warm rim from the door's window,
-    a faint fill. Returns the controller (its lever node, its lamps) and the lamps' objects."""
+    it the dash's underside and its rounded lip. A soft key from in front under the lip, a softer one from above the windscreen's
+    side, a warm rim from the door's window, a faint fill. Returns the controller (its lever node, its lamps) and the lamps' objects."""
     root = VS.empty("Studio root", mb=Matrix.Translation(origin))
     X = {"root": root}
     ct = controller(M, root)
@@ -688,7 +688,9 @@ def studio(M, origin) -> dict:
                         seg=12))
     X["objs"] = objs
     lamps = {}
-    for name, loc, energy, size, colour in (("Studio key", (-0.30, 0.55, 0.45), 26.0, 0.45, (1.0, 0.97, 0.92)),
+    # (the key from in front and a little left, under the dash's lip: from above, the lip shaded the unit's face)
+    for name, loc, energy, size, colour in (("Studio key", (-0.28, 0.62, 0.02), 16.0, 0.50, (1.0, 0.97, 0.92)),
+                                            ("Studio top", (-0.30, 0.55, 0.45), 10.0, 0.45, (1.0, 0.97, 0.92)),
                                             ("Studio rim", (0.55, -0.05, 0.10), 9.0, 0.25, (1.0, 0.78, 0.55)),
                                             ("Studio fill", (0.15, 0.60, -0.10), 4.0, 0.50, (0.85, 0.90, 1.0))):
         lt = bpy.data.lights.new(name, "AREA")

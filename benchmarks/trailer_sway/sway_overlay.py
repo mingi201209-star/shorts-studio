@@ -13,8 +13,8 @@ What is drawn (a red marker's hand-drawn strokes; amber, white and cyan lines wi
 - force: what presses down on the ball (an amber arrow, its length the tongue's load, 200 lb full);
 - air: the wall of air from the passing semi, cyan wavy arrows streaming into the trailer's flank;
 - pads: the pads clamping the ball (two amber jaws closing either side of it);
-- push: the trailer still coming, a red arrow from the ball along it;
-- shove: the car's tail shoved sideways, a red arrow;
+- push: the trailer still coming, an amber arrow from the ball along it (red is lost on the red car);
+- shove: the car's tail shoved sideways, an amber arrow;
 - anchor: the trailer's braked wheels dragging, amber arrows trailing back from their contacts."""
 from __future__ import annotations
 
@@ -93,10 +93,10 @@ def circle(dm, pts: dict, on: str, progress: float, size, s):
         elif len(q) == 1:
             small_circle(dm, q[0], 90 * s, progress, s)
         return
-    if on == "lever":
-        q = _pts(pts.get("slot"))
-        if len(q) == 2:
-            hand_circle(dm, q[0], q[1], progress, s)
+    if on == "lever":                                           # the knob itself (the slot runs past the frame once pushed in)
+        q = _pts([pts.get("lever")])
+        if q:
+            small_circle(dm, q[0], 105 * s, progress, s)
         return
     v = pts.get(on)
     v = _pts(v) if v and isinstance(v[0], (list, tuple)) else _pts([v])
@@ -314,11 +314,11 @@ def draw(im: Image.Image, fx: dict, pts: dict, st: dict | None = None) -> Image.
         elif k == "push":
             q = _pts(pts.get("push"))
             if len(q) == 2:
-                hand_arrow(dm, q[1], p, s, frm=q[0])
+                hand_arrow(dm, q[1], p, s, frm=q[0], col=AMBER)        # amber: a red arrow is lost on the red car
         elif k == "shove":
             q = _pts(pts.get("shove"))
             if len(q) == 2:
-                hand_arrow(dm, q[1], p, s, frm=q[0], seed=5)
+                hand_arrow(dm, q[1], p, s, frm=q[0], seed=5, col=AMBER)
         elif k == "anchor":
             anchor(dm, pts, age, p, s)
     out = _glow(im, glow) if glow.getbbox() else im.convert("RGBA")

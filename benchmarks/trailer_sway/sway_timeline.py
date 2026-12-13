@@ -117,9 +117,10 @@ TOP_R = cam((1.5, -9.6, 25.0), (1.2, -4.6, 0.0), 52.0)               # TOP a lit
 BALL_CU = cam((0.95, -2.55, 0.78), (0.0, -2.25, 0.45), 40.0, fstop=5.6)   # (car frame) on the right, just behind the ball
 BALL_SIDE = cam((1.05, -2.62, 0.62), (0.0, -2.30, 0.47), 40.0, fstop=5.6)
 PADS_CU = cam((0.42, -2.78, 0.78), (0.0, -2.22, 0.46), 60.0, fstop=8.0)
+PADS_WIDE = cam((0.85, -3.15, 1.00), (0.0, -2.26, 0.46), 42.0, fstop=5.6)   # the coupling on the ball, the car's tail over it
 # the controller's studio (world)
 CTRL = cam(Su(0.10, 0.36, 0.08), Su(0.0, 0.0, -0.004), 40.0, fstop=4.0)
-CTRL2 = cam(Su(0.06, 0.30, 0.05), Su(-0.01, 0.0, -0.012), 58.0, fstop=4.0)
+CTRL2 = cam(Su(0.09, 0.30, 0.05), Su(0.015, 0.0, -0.012), 58.0, fstop=4.0)    # (towards the knob's end of the slot)
 
 DRIFT = 0.20                            # degrees: the hand-held camera's slow wander outdoors
 STUDIO_DRIFT = 0.05
@@ -204,7 +205,8 @@ SHOTS = [
          vals={"xray": [("start", 0.0), (W(8, "clamp", 1, -0.1), 0.0), (W(8, "clamp", 1, 0.4), 1.0)],
                "pads": [("start", 0.0), (W(8, "friction", 1, 0.0), 0.0), (W(8, "pads", 1, 0.0), 1.0)],
                "clamp": [("start", 0.0), (W(8, "clamp", 1, 0.0), 0.0), (W(8, "clamp", 1, 0.3), 1.0)]},
-         cam=[("start", PADS_CU), ("end", push(PADS_CU, 0.08, 6.0))], fx=[("circle", W(8, "pads", 1, 0.0), "end", "pads")],
+         cam=[("start", PADS_WIDE), (W(8, "clamp", 1, -0.1), PADS_CU), ("end", push(PADS_CU, 0.08, 6.0))],
+         fx=[("circle", W(8, "pads", 1, 0.0), "end", "pads")],
          part={"name": "the friction pads", "groups": ["pads"]}, subject=["car", "trailer"]),
     dict(label="H2-turns", cue=(8, "the", 2), lines=(8,), set="road", run="turn", stab=True, box_y=-1.61,
          clock=[("start", 0.6), ("end", 4.6)], cam=[("start", TURN_34), ("end", push(TURN_34, 0.05, 2.0))], fx=[], part=None,
