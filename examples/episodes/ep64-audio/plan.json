@@ -1,0 +1,64 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This trailer just flipped the car towing it.",
+     "start": 0.0,
+     "end": 2.6
+    },
+    {
+     "narration_en": "It all started with one heavy box in the wrong spot.",
+     "start": 2.6,
+     "end": 6.1
+    },
+    {
+     "narration_en": "Ten seconds earlier, it was just a little wiggle at sixty miles an hour.",
+     "start": 6.1,
+     "end": 10.5
+    },
+    {
+     "narration_en": "A trailer hangs on the hitch ball like a pendulum, and with its weight too far back, every swing comes back bigger.",
+     "start": 10.5,
+     "end": 17.3
+    },
+    {
+     "narration_en": "Here's the box: behind the wheels, it lifts weight off the trailer's nose, so almost nothing presses down on the ball.",
+     "start": 17.3,
+     "end": 23.8
+    },
+    {
+     "narration_en": "Load it ahead of the axle instead, so about a tenth of the trailer's weight presses on the ball, and every swing dies out.",
+     "start": 23.8,
+     "end": 31.2
+    },
+    {
+     "narration_en": "But a passing semi shoves a wall of air into even a well-loaded trailer.",
+     "start": 31.2,
+     "end": 35.6
+    },
+    {
+     "narration_en": "That's why many hitches clamp the ball between friction pads: the trailer still turns, but every swing gets braked.",
+     "start": 35.6,
+     "end": 41.5
+    },
+    {
+     "narration_en": "And if it sways anyway, don't hit the car's brakes: the trailer keeps coming and shoves the car sideways.",
+     "start": 41.5,
+     "end": 47.4
+    },
+    {
+     "narration_en": "Brake only the trailer, with the lever on the brake controller: it drags behind like an anchor and pulls itself straight.",
+     "start": 47.4,
+     "end": 53.9
+    },
+    {
+     "narration_en": "Brake the car instead, and the trailer wins.",
+     "start": 53.9,
+     "end": 56.5
+    }
+   ]
+  }
+ ]
+}
