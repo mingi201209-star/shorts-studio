@@ -82,6 +82,12 @@ Fixed: the receiver 4.5 cm lower (`sway_geom.RECEIVER`); the floor in five piece
 in front 8 cm further back (`BOX_FRONT`: 196 lb on the ball, 9.8 %; the empty trailer's centre of mass left as it was so the
 crash run is unchanged; the facts updated); the tongue holds the car's tail up in the crash.
 
+The same check over the pads shots (H1-H3) then found the whole ball inside the friction-pad head: its box was never cut, and
+the nose's socket cutter (the ball and the neck's room as one mesh, two closed surfaces crossing) cut only the neck's room. Now
+each is cut with two separate cutters (`sway_set._socket_cutters`); a mesh probe shows the socket in both (closest point 26.5 mm
+from the ball's centre, the ball 25.4 mm). The probe that measures which vertices are inside which part (ray parity) found it
+in seconds; the touch test alone only says that two surfaces cross.
+
 Allowed, in the crash only (from the trailer's first tip-up, `sway_timeline.CRASH_FROM`): the coupler jammed on the ball's neck and
 collar. The trailer rolls up to 48 degrees against the car, past what a coupler turns on a ball: a few mm of overlap at the 2 in
 ball (measured), too small to see in those wide shots; that bind is what rolls the car.

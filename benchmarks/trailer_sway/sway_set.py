@@ -400,6 +400,28 @@ def _socket_cutter(parent, cz: float):
     return sock
 
 
+def _socket_cutters(parent, cz: float, neck_r: float = 0.02) -> list:
+    """The friction-pad head's socket as two closed cutters, each cut on its own: the ball a little bigger (1.2 mm clear), and the
+    room for its neck below it (a cylinder up to the ball's centre)."""
+    out = []
+    for name in ("Stab socket ball", "Stab socket neck"):
+        o = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+        bpy.context.collection.objects.link(o)
+        bm = bmesh.new()
+        if name.endswith("ball"):
+            bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=g.BALL_R + 0.0012)
+            bmesh.ops.translate(bm, verts=bm.verts, vec=(0.0, 0.0, cz))
+        else:
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=neck_r, radius2=neck_r, depth=0.08,
+                                  matrix=Matrix.Translation((0.0, 0.0, cz - 0.04)))
+        bm.to_mesh(o.data)
+        bm.free()
+        o.parent = parent
+        out.append(o)
+    bpy.context.view_layer.update()
+    return out
+
+
 def _rrect(w, zb, zt, rc, y, n_arc=6) -> list:
     """A cross-section across x at y: flat underneath, its top corners rounded by rc (16 points, the same for every w)."""
     pts = [(-w, y, zb), (w, y, zb)]
@@ -570,18 +592,10 @@ def stabiliser(M, parent) -> dict:
                     "pads", parent, r=0.018, seg=3)
     nose = RG.cyls("Stabiliser nose", [((0.0, COUPLER_Y[1] - 0.045, cz + 0.022), (0, 0, 1), 0.056, 0.08)], M["head"], "pads", parent,
                    seg=40, r_bevel=0.01)
-    sock = bpy.data.objects.new("Stab socket cutter", bpy.data.meshes.new("Stab socket cutter"))
-    bpy.context.collection.objects.link(sock)
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=g.BALL_R + 0.0012)
-    bmesh.ops.translate(bm, verts=bm.verts, vec=(0.0, 0.0, cz))
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.02, radius2=0.02, depth=0.08,
-                          matrix=Matrix.Translation((0.0, 0.0, cz - 0.04)))
-    bm.to_mesh(sock.data)
-    bm.free()
-    sock.parent = parent
-    bpy.context.view_layer.update()
-    RG.boolean_cut(nose, [sock])
+    # the socket through both (the head's box reaches over the ball too). The sphere and the neck's room are two cutters: as one
+    # mesh (two closed surfaces crossing) the exact boolean cut only the neck's room, and the whole ball sat inside the head.
+    for o in (head, nose):
+        RG.boolean_cut(o, _socket_cutters(parent, cz))
     lever = RG.boxes("Stabiliser lever", [((-0.02, -0.30, cz + 0.062), (0.02, -0.04, cz + 0.088))], M["stab_galv"], "pads", parent,
                      r=0.009)
     pods = RG.cyls("Pad housings", [((sx * 0.066, COUPLER_Y[1] - 0.045, cz + 0.005), (1, 0, 0), 0.03, 0.03) for sx in (-1, 1)],
