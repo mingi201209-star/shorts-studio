@@ -110,8 +110,13 @@ those pairs are skipped now (`NOT_PARTS`, `ALLOWED`), and a test keeps the semi 
 | --- | --- | --- |
 | 49094661517 | low-res preview of the whole film (0.3 scale, 12 samples), before the clip fixes | 15 of 16 gates PASS; no_clipping FAIL on 1264 frames (the old geometry, fixed since); 55.833 s, 1340 frames; the 1 fps sheet reads line by line |
 | 49099402725 | full render (1080x1920, 16 samples, shards of 10: a patch can cover any frames) | cancelled after 8 minutes: the preview's captioned stills showed the middle captions on drawn marks in nine shots (now in `sway_timeline.CAPTION_LOW`) |
-| 49100174514 | full render again, with the lower captions | (filled in when read) |
+| 49100174514 | full render again, with the lower captions | all 16 gates PASS (no_clipping: 0 of 1340 frames); 55.833 s; mp4 250,097,785 bytes, sha256 220bf572...; the sheet and 12 full-size stills looked at |
 
 ## Delivered
 
-(filled in at delivery)
+2026-12-13 about 22:30 KST: `ep05-review/EP64-trailer-sway.mp4` (run 49100174514) sent to the owner with the thumbnail (sent
+earlier). Kit: `examples/episodes/ep64-publish-kit/` (title "How One Box Flipped This Car 📦", gates, `film-report.json`).
+Told the owner nobody has played the whole film at full size or listened to it, that the coupler's jam on the ball is allowed in
+the crash frames only, and that the owner uploads.
+
+Next: the owner's Studio numbers for EP.64 (2 h, 24 h) into the kit's "Audience data"; EP.62's and EP.63's 24 h numbers too.

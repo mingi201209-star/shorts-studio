@@ -1,7 +1,7 @@
 # EP.64 publish kit: why one box in the wrong spot can make a trailer flip the car towing it (trailer sway)
 
-**Upload this one: `ep05-review/EP64-trailer-sway.mp4`** (local, not in git; the final file's size, hash and CI run go here once
-the full render is in). Thumbnail `EP64-thumb-1080x1920.png` (below).
+**Upload this one: `ep05-review/EP64-trailer-sway.mp4`** (local, not in git: 1080x1920, 24 fps, 55.833 s, 250.1 MB, sha256
+220bf572e2d756bd1ea68daadbc686594341461b1837593bf3ae9dde04928dfb; CI run 49100174514). Thumbnail `EP64-thumb-1080x1920.png` (below).
 
 Rules this episode follows (owner, 2026-12-13: "이번엔 영상 지속시간을 길게 끌어봐. 차 주제로", topic 1 picked; then the production
 guide, followed step by step): a chain Short (problem → fix → new problem → fix → new problem → fix), longer than the last ones but
@@ -88,7 +88,20 @@ PYTHONPATH=$PWD python3 -m benchmarks.trailer_sway.thumb_text /tmp/th/frame_0000
 
 ## Gates
 
-(the full render's results go here)
+All 16 gates PASS on the CI film (run 49100174514: 1080x1920, 16 samples, shards of 10; 1340 frames, 55.833 s; report
+`film-report.json`, problems none): part_closeup (7 shots; the smallest part B1's box at 46.1 % of the picture, the least in
+frame J1's lever at 73.9 %), part_visible (the lowest H1's pads through the glass head: median 75.6 %, lowest 75.0 %; rule 60 %
+and 40 %), pace (27.9 cuts/min, 194 wpm), opening_hook (held 2.31 s; the rig at least 91.9 % in frame and 74 % of the width),
+first_second ("ONE BOX" from frame 0, the voice at 0.06 s), no_clipping (all 1340 frames checked with the BVH test, none
+crossed; the coupler jammed on the ball is allowed in the crash frames only, see the handoff), scene_alignment (11 lines),
+telemetry_matches_timeline, visible_action, reveal_sting (the box behind the wheels at 17.0 s), text_on_screen (15 cards),
+smoothness (0 frozen frames), black_opening, captions_visible (64 samples, each in its band; the widest line 874 px),
+audio_mix (94 events; speech over effects at least 8.4 dB; -15.2 LUFS, true peak -1.7 dBFS), loop (the last frame runs into
+the first: seam step 3.35, the median step 3.35; the sim clock 10.437 s both sides).
+
+Looked at: the CI's 1 fps contact sheet (56 stills) and full-size stills from the final mp4 at frames 0, 95, 250, 400, 545,
+700, 830, 1000, 1135, 1195, 1330 and 1339 (the low captions clear of the drawn marks; the last frame matches the first).
+Nobody has yet: played the whole film start to finish at full size, or listened to it with sound.
 
 ## Audience data
 
