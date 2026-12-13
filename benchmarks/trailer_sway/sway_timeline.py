@@ -226,7 +226,7 @@ SHOTS = [
          part=None, subject=["car"]),
     dict(label="I3-shove", cue=(9, "the", 2), lines=(9,), set="road", run="carbrake", box_y=-1.61, clock=[("start", 3.1), ("end", 5.6)],
          cam=[("start", TOP_R), ("end", push(TOP_R, 0.04, 2.0))], fx=[("push", W(9, "keeps", 1, 0.0), "end", "ball"),
-                                                                 ("shove", W(9, "shoves", 1, 0.0), "end", "car_tail")],
+                                                                 ("shove", W(9, "sideways", 1, 0.0), "end", "car_tail")],
          out="whip", part=None, subject=["car", "trailer"]),
     # 10
     dict(label="J1-lever", cue=(10,), lines=(10,), set="studio",
@@ -658,6 +658,10 @@ def visible_action(segs=None) -> dict:
     cb, se = ss.swing_peaks("carbrake"), ss.swing_peaks("semi")
     if not abs(cb[2][1]) > abs(se[2][1]) + 1.0:
         problems.append("line 9: braking the car does not make the next swing bigger")
+    i3 = [x for x in _sts(segs, "I3-shove") if any(d["kind"] == "shove" for d in x["fx"]["draw"])]
+    sides = {math.copysign(1.0, math.sin(r["trailer_yaw"] - r["car_yaw"])) for r in (rig_at(x["run"], x["clock"]) for x in i3)}
+    if len(sides) != 1:                                         # the arrow would jump from one side of the car to the other
+        problems.append("line 9: the trailer's sideways push changes side while the shove arrow is drawn")
     j1 = [x["studio"] for x in _sts(segs, "J1-lever")]
     if not (j1[0]["lever"] < 0.01 and j1[-1]["lever"] > 0.99):
         problems.append("line 10: the controller's lever does not slide")
