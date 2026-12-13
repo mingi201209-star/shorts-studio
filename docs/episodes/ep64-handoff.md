@@ -88,6 +88,15 @@ each is cut with two separate cutters (`sway_set._socket_cutters`); a mesh probe
 from the ball's centre, the ball 25.4 mm). The probe that measures which vertices are inside which part (ray parity) found it
 in seconds; the touch test alone only says that two surfaces cross.
 
+The whole-film check also found the car and the trailer running through a whole semi wheel end (tyre, rim, drum, hub) in F3 (frames 660-662). Those
+are the semi's mesh templates (`wheel_set._mesh_cache`): hidden when built, at the world's origin, half in the road. But
+`_show_set` sets every outdoor object visible on every road frame, so they were in every road frame: hundreds of metres off in
+most shots, about 25 m from the camera in F3 and 120 m in G1. The renderer's outdoor list leaves them out now; F3 re-checked
+(frames 655-668, 0 clips). EP.62's renderer (`render_wheel_film.py`) built its outdoor list the same way; whether its delivered
+film shows them was not checked here.
+
+The whole film after these fixes: 0 clips (H1-H3 and F3 re-checked after the fixes, the rest unchanged by them).
+
 Allowed, in the crash only (from the trailer's first tip-up, `sway_timeline.CRASH_FROM`): the coupler jammed on the ball's neck and
 collar. The trailer rolls up to 48 degrees against the car, past what a coupler turns on a ball: a few mm of overlap at the 2 in
 ball (measured), too small to see in those wide shots; that bind is what rolls the car.

@@ -251,7 +251,9 @@ def build(source: Path, samples: int, trees: bool = True, fx: bool = True) -> di
     bpy.context.view_layer.update()
     tails = [o for o in C["root"].children_recursive if o.type == "MESH" and o.name.startswith("Tail lamp")]
     ctx = {"sc": sc, "cam": cam, "C": C, "M": M, "T": T, "X": X, "W": W, "semi": semi, "Fx": Fx, "sun": wd["sun"], "studio_col": col,
-           "movers": movers, "car_tails": tails, "outdoor": [o for o in outdoor if o.name in bpy.data.objects],
+           # (not the semi's wheel-end templates: hidden for good, at the world's origin; _show_set un-hid them on every road frame)
+           "movers": movers, "car_tails": tails,
+           "outdoor": [o for o in outdoor if o.name in bpy.data.objects and o.get("part") != "template"],
            "world_strength": sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value,
            "build_s": round(time.time() - t0, 1)}
     # the bodies' hulls (their rest frames): the car's (with its hitch) under its root, the trailer's under its own
