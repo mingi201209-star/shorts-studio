@@ -96,4 +96,10 @@ source mesh, which sits at the world's origin outside the scene; the clip check 
 
 ## Audience data
 
-(the owner's Studio numbers at 2 h and 24 h: views, average view duration, viewed vs swiped away, likes, subscribers; asked for at delivery)
+- About 15 h after the upload (owner's Studio screenshot, 2026-12-13 09:56 KST, the engagement tab; its chart runs 0-15 h):
+  viewed vs swiped away 64.4 % / 35.6 % since the upload (the labels were cut off; read with Studio's layout, viewed on the left);
+  average view duration 0:28 of 48.5 s (about 58 %), "평소와 거의 비슷함" (about the channel's usual); hype 0. Views, likes and the
+  retention curve not seen yet.
+- Against the channel: the most kept since EP.59 v3 (68.6 % at 24 h); EP.60 57.8 % at 2 h, EP.61 34.8 % in its first hour,
+  EP.57 52.7 %. A guess: frame 1 was the event's peak on a whole vehicle (the dual pair leaving the trailer at highway speed, the
+  outer wheel in the air) with a number card from frame 0 ("ALMOST 400 LB") and the voice at 0.06 s.

@@ -21,8 +21,8 @@ structure.
       windshield frit dots, tire vent hairs, vented brake discs, fuel hose breakaway, radiator cap, loose wheel nut indicators.
 - [ ] Interesting to most viewers (owner, 2026-12-12, after EP.62's orange arrows on truck wheel nuts: "다음 영상은 좀더 흥미로운
       주제로"): something most people have met themselves (a sound every driver hears, a line on every road, a part on every car)
-      behind an event most have never seen. My guess at the cause, not yet backed by EP.62's numbers: a truck mechanic's indicator
-      is a trade detail, and the two hits (EP.21, EP.13) were huge events on hardware everyone drives past. Offer the owner numbered
+      behind an event most have never seen. My guess at the cause, not yet backed by EP.62's numbers (64.4 % kept at about 15 h,
+      the swipe held; its views not seen yet): a truck mechanic's indicator is a trade detail, and the two hits (EP.21, EP.13) were huge events on hardware everyone drives past. Offer the owner numbered
       candidates with one recommended (the topic is the owner's decision).
 - [ ] The first frame can be an outdoor event on a whole car or road hardware, already happening, filling the frame, and it reads as
       violent as a still at phone size: debris or parts in the air, a big deformation, side or high 3/4 view, never head-on (EP.15
@@ -37,7 +37,8 @@ structure.
       brings, its fix (owner, 2026-12-11: "길게 가는거 어때?" -> 50 s Shorts in EP.59's format). History: 30-36 s on 2026-12-10 after
       EP.56-EP.57 (50-51 s, a part at rest in frame 1, 48-53 % of the feed kept); then EP.59 v3 (53.8 s chain, frame 1 the glowing
       disc) kept 68.6 % of the feed and 76 % of its length at 24 h, and EP.60 (32 s, frame 1 before the event) 57.8 % at 2 h. The
-      swipe is decided by frame 1, not by the length.
+      swipe is decided by frame 1, not by the length. EP.62 (48.5 s chain, frame 1 the wheels leaving a trailer at 60 mph, a
+      number card from frame 0) kept 64.4 % at about 15 h, average view 0:28 (58 % of its length).
 - [ ] Every number comes from the model or from common reference values; write the claims check in the publish kit.
 - [ ] Avoid a comma right after a line's first word ("And close, a..." merged into one word and failed the timing check, EP.12).
 - [ ] Show exactly what each line says (owner rule 2026-11-25, after EP.29: "almost as long as a football field" was shown as the

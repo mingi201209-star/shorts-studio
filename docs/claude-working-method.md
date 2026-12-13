@@ -147,9 +147,11 @@ overlays changed.
    | EP.21 | 73 % |
    | EP.13 | 69.2 % |
    | EP.59 | 68.6 % at 24 h |
+   | EP.62 | 64.4 % at about 15 h |
    | EP.60 | 57.8 % at 2 h |
    | EP.57 | 52.7 % |
    | EP.56 | 48.2 % |
+   | EP.61 | 34.8 % in the first hour |
 
 4. **Answer:**
    - Say how many hours after upload the numbers are from.
