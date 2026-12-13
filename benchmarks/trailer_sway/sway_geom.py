@@ -37,7 +37,8 @@ CF, CR = 90e3, 100e3                             # N/rad: the front and rear axl
 # the hitch: a 2 in square receiver under the bumper, a ball mount with a short drop, a 2 in ball (the US class for this size)
 BALL_R = 1.0 * IN                                # the ball: 2 in across
 BALL = (0.0, -(TAIL + 0.115), 0.445)             # its centre in the car's frame (17.5 in over the road)
-RECEIVER = {"y0": -1.86, "y1": -(TAIL + 0.03), "z": 0.335, "half": 1.0 * IN + 0.003}   # the receiver tube's mouth just under the bumper
+RECEIVER = {"y0": -1.86, "y1": -(TAIL + 0.03), "z": 0.29, "half": 1.0 * IN + 0.003}    # the receiver tube under the car's floor pan
+#   (its underside 0.340 m up there), its mouth under the bumper: the tube, its collar and the crossbar a centimetre clear of both
 HITCH_O = -BALL[1] - REAR_AXLE                   # m: the ball behind the rear axle
 
 # ---------------------------------------------------------------- the trailer (its frame: the ball's centre at the origin)
@@ -54,11 +55,13 @@ TRAILER_TYRE_R = 0.333                           # ST205/75R14
 TRAILER_TRACK = 0.84                             # m: each wheel's centre out from the middle
 TRAILER_TYRE_W = 0.205
 EMPTY_D = 3.8211                                 # m: the empty trailer's centre of mass behind the ball (worked out: the loaded
-#                                                  trailer with the box in front puts 10.0 % on the ball)
+#                                                  trailer with the box 6 cm behind the front wall put 10.0 % on the ball; moved back
+#                                                  to clear the shell's rounded corner it puts 9.8 %, the crash run unchanged)
 EMPTY_K = 1.75                                   # m: the empty trailer's yaw radius of gyration (its 6.15 m length, the furniture at the ends)
 BOX = (0.60, 0.60, 0.55)                         # m: the crate's width (x), length (y), height (z)
 BOX_K = 0.25                                     # m: the crate's own yaw radius
-BOX_FRONT = -(TONGUE_L + 0.06 + BOX[1] / 2)      # the crate's centre in the front locker, just behind the front wall
+BOX_FRONT = -(TONGUE_L + 0.14 + BOX[1] / 2)      # the crate's centre in the front locker: its front face on the floor's front edge,
+#                                                  behind the shell's rounded front-bottom corner
 BOX_BACK = BODY_Y1 + 0.06 + BOX[1] / 2           # at the back wall
 BOX_Z = BODY_Z0 + 0.08 + BOX[2] / 2              # on the floor
 TRAILER_H = 1.10                                 # m: the loaded trailer's centre of mass over the road

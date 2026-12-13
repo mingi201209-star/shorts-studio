@@ -508,7 +508,13 @@ def interior(M, parent) -> list:
     """What the glass shell shows: the floor, the front locker (a bench box), the galley along the left side, the bed's base at
     the back. The centre aisle is left clear for the box at either end."""
     fz = ZB + 0.06
-    parts = [RG.boxes("Floor", [((-0.88, Y1 + 0.20, ZB + 0.02), (0.88, Y0 - 0.20, fz))], M["floor"], "interior", parent)]
+    # the floor from just behind the shell's rounded front-bottom corner to just ahead of its back one, narrowed between the
+    # wheel arches (their inner walls at 0.675 m out, from 3.66 to 4.34 m behind the ball) so the tyres stay under it
+    wa0, wa1 = -(g.AXLE_E - 0.38), -(g.AXLE_E + 0.38)
+    parts = [RG.boxes("Floor", [((-0.80, Y0 - 0.20, ZB + 0.02), (0.80, Y0 - 0.14, fz)),            # (the corners round in plan too)
+                                ((-0.88, wa0, ZB + 0.02), (0.88, Y0 - 0.20, fz)), ((-0.65, wa1, ZB + 0.02), (0.65, wa0, fz)),
+                                ((-0.88, Y1 + 0.20, ZB + 0.02), (0.88, wa1, fz)), ((-0.80, Y1 + 0.14, ZB + 0.02), (0.80, Y1 + 0.20, fz))],
+                      M["floor"], "interior", parent)]
     parts.append(RG.boxes("Galley", [((-0.92, -3.55, fz), (-0.40, -2.30, 0.95))], M["cabinet"], "interior", parent, r=0.01))
     parts.append(RG.boxes("Bench left", [((-0.90, -2.05, fz), (-0.42, -1.45, 0.98))], M["cabinet"], "interior", parent, r=0.01))
     parts.append(RG.boxes("Bench right", [((0.42, -2.05, fz), (0.90, -1.45, 0.98))], M["cabinet"], "interior", parent, r=0.01))

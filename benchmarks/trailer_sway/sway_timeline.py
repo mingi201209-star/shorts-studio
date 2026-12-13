@@ -45,6 +45,7 @@ from pathlib import Path
 
 import numpy as np
 
+from benchmarks.trailer_sway import sway_geom as _g
 from benchmarks.wheel_off.wheel_timeline import _ease, _fstop_mix, _pchip, _shake, _turn
 
 FPS = 24
@@ -55,7 +56,11 @@ T_PEAK = 10.45                         # the flip run's frame 1 (a test checks: 
 RUN_Y0 = {"flip": -700.0, "back": -700.0, "front": -60.0, "steady": -380.0, "semi": 120.0, "pads": 120.0, "carbrake": 120.0,
           "trailerbrake": 120.0, "turn": -520.0}             # world y of each run's start (EP.62's road; x: sway_sim.RUN_X)
 SEMI_RUNS = ("semi", "pads", "carbrake", "trailerbrake")
+CRASH_FROM = 8.0                       # the flip run from its first tip-up (the trailer onto two wheels, back, then over)
 STUDIO = (0.0, 0.0, 400.0)             # the controller's studio (high over the world's origin, out of every road shot)
+FRONT_Y, BACK_Y = round(_g.BOX_FRONT, 4), round(_g.BOX_BACK, 4)        # the crate's two places (sway_geom)
+FRONT_LB = round(_g.trailer_mass_props(_g.BOX_FRONT)["tongue_lb"], 2)  # the ball's load with it in front (about a tenth)
+BACK_LB = round(_g.trailer_mass_props(_g.BOX_BACK)["tongue_lb"], 2)    # and at the back (about nothing)
 CAPTION_LOW = ("E2-lever", "E3-zero", "F2-tenth", "I3-shove")
 
 CARDS = [("ONE BOX", 0.0, (2,)), ("WRONG SPOT", (2, "wrong"), (3,)),
@@ -175,32 +180,32 @@ SHOTS = [
          cam=[("start", LEVER_34), ("end", push(LEVER_34, 0.04, 2.0))], fx=[("lever", W(5, "lifts", 1, -0.1), "end", "back")],
          part=None, subject=["trailer"]),
     dict(label="E3-zero", cue=(5, "so"), lines=(5,), set="road", run="steady", frame="car", clock=[("start", 4.7), ("end", 7.1)],
-         vals={"tongue_lb": [("start", 200.0), (W(5, "nothing", 1, -0.4), 200.0), (W(5, "presses", 1, 0.1), -9.0)]},
+         vals={"tongue_lb": [("start", FRONT_LB), (W(5, "nothing", 1, -0.4), FRONT_LB), (W(5, "presses", 1, 0.1), BACK_LB)]},
          cam=[("start", BALL_SIDE), ("end", push(BALL_SIDE, 0.06, 3.0))], fx=[("force", "start", "end", "ball")], out="whip",
          part={"name": "the ball", "groups": ["coupler"]}, subject=["car", "trailer"]),
     # 6
     dict(label="F1-move", cue=(6,), lines=(6,), set="road", run="steady", clock=[("start", 0.6), ("end", 2.6)],
          vals={"xray": [("start", 1.0)], "glow": [("start", 1.0)],
-               "box_y": [("start", -5.79), (W(6, "ahead", 1, -0.05), -5.79), (W(6, "instead", 1, 0.0), -1.61)]},
+               "box_y": [("start", BACK_Y), (W(6, "ahead", 1, -0.05), BACK_Y), (W(6, "instead", 1, 0.0), FRONT_Y)]},
          cam=[("start", SIDE_BOX), ("end", slide(SIDE_BOX, dy=2.6, lens=-2.0))], fx=[("lever", W(6, "axle", 1, 0.0), "end", "front"),
                                                                             ("axle", "start", "end", "axle")],
          part=None, subject=["trailer"]),
-    dict(label="F2-tenth", cue=(6, "so"), lines=(6,), set="road", run="steady", frame="car", box_y=-1.61, clock=[("start", 2.6), ("end", 5.5)],
-         vals={"tongue_lb": [("start", -9.0), (W(6, "tenth", 1, -0.3), -9.0), (W(6, "presses", 1, 0.0), 200.0)]},
+    dict(label="F2-tenth", cue=(6, "so"), lines=(6,), set="road", run="steady", frame="car", box_y=FRONT_Y, clock=[("start", 2.6), ("end", 5.5)],
+         vals={"tongue_lb": [("start", BACK_LB), (W(6, "tenth", 1, -0.3), BACK_LB), (W(6, "presses", 1, 0.0), FRONT_LB)]},
          cam=[("start", BALL_SIDE), ("end", push(BALL_SIDE, 0.06, 3.0))], fx=[("force", "start", "end", "ball")],
          part={"name": "the ball", "groups": ["coupler"]}, subject=["car", "trailer"]),
     dict(label="F3-dies", cue=(6, "and"), lines=(6,), set="road", run="front", clock=[("start", 0.55), ("end", 4.9)],
          cam=[("start", TOP), ("end", push(TOP, 0.04, 2.0))], fx=[("swing", "start", "end", "tail")], out="zoom", part=None,
          subject=["car", "trailer"]),
     # 7
-    dict(label="G1-semi", cue=(7,), lines=(7,), set="road", run="semi", box_y=-1.61, clock=[("start", -1.3), ("end", 1.0)],
+    dict(label="G1-semi", cue=(7,), lines=(7,), set="road", run="semi", box_y=FRONT_Y, clock=[("start", -1.3), ("end", 1.0)],
          cam=[("start", SEMI_VIEW), ("end", push(SEMI_VIEW, 0.04, 2.0))], fx=[("air", W(7, "shoves", 1, 0.0), "end", "flank")],
          part=None, subject=["trailer"]),
-    dict(label="G2-shove", cue=(7, "into"), lines=(7,), set="road", run="semi", box_y=-1.61, clock=[("start", 1.0), ("end", 2.95)],
+    dict(label="G2-shove", cue=(7, "into"), lines=(7,), set="road", run="semi", box_y=FRONT_Y, clock=[("start", 1.0), ("end", 2.95)],
          cam=[("start", TOP), ("end", push(TOP, 0.04, 2.0))], fx=[("swing", "start", "end", "tail")], out="whip", part=None,
          subject=["car", "trailer"]),
     # 8
-    dict(label="H1-pads", cue=(8,), lines=(8,), set="road", run="pads", frame="car", stab=True, box_y=-1.61,
+    dict(label="H1-pads", cue=(8,), lines=(8,), set="road", run="pads", frame="car", stab=True, box_y=FRONT_Y,
          clock=[("start", 3.4), ("end", 7.0)],
          vals={"xray": [("start", 0.0), (W(8, "clamp", 1, -0.1), 0.0), (W(8, "clamp", 1, 0.4), 1.0)],
                "pads": [("start", 0.0), (W(8, "friction", 1, 0.0), 0.0), (W(8, "pads", 1, 0.0), 1.0)],
@@ -208,23 +213,23 @@ SHOTS = [
          cam=[("start", PADS_WIDE), (W(8, "clamp", 1, -0.1), PADS_CU), ("end", push(PADS_CU, 0.08, 6.0))],
          fx=[("circle", W(8, "pads", 1, 0.0), "end", "pads")],
          part={"name": "the friction pads", "groups": ["pads"]}, subject=["car", "trailer"]),
-    dict(label="H2-turns", cue=(8, "the", 2), lines=(8,), set="road", run="turn", stab=True, box_y=-1.61,
+    dict(label="H2-turns", cue=(8, "the", 2), lines=(8,), set="road", run="turn", stab=True, box_y=FRONT_Y,
          clock=[("start", 0.6), ("end", 4.6)], cam=[("start", TURN_34), ("end", push(TURN_34, 0.05, 2.0))], fx=[], part=None,
          subject=["car", "trailer"]),
-    dict(label="H3-braked", cue=(8, "but"), lines=(8,), set="road", run="pads", stab=True, box_y=-1.61,
+    dict(label="H3-braked", cue=(8, "but"), lines=(8,), set="road", run="pads", stab=True, box_y=FRONT_Y,
          clock=[("start", 1.5), ("end", 5.3)],
          vals={"pads": [("start", 1.0)]},
          cam=[("start", TOP), ("end", push(TOP, 0.04, 2.0))], fx=[("swing", "start", "end", "tail"), ("pads", "start", "end", "ball")],
          part=None, subject=["car", "trailer"]),
     # 9
-    dict(label="I1-sways", cue=(9,), lines=(9,), set="road", run="carbrake", box_y=-1.61, clock=[("start", 1.0), ("end", 2.55)],
+    dict(label="I1-sways", cue=(9,), lines=(9,), set="road", run="carbrake", box_y=FRONT_Y, clock=[("start", 1.0), ("end", 2.55)],
          cam=[("start", CHASE_RHI), ("end", push(CHASE_RHI, 0.05, 2.0))], fx=[("swing", "start", "end", "tail")], part=None,
          subject=["car", "trailer"]),
-    dict(label="I2-brakes", cue=(9, "don't"), lines=(9,), set="road", run="carbrake", box_y=-1.61, frame="car",
+    dict(label="I2-brakes", cue=(9, "don't"), lines=(9,), set="road", run="carbrake", box_y=FRONT_Y, frame="car",
          clock=[("start", 2.45), ("end", 3.1)],
          cam=[("start", TAIL_HI), ("end", push(TAIL_HI, 0.06, 3.0))], fx=[("circle", W(9, "brakes", 1, 0.0), "end", "lamps")],
          part=None, subject=["car"]),
-    dict(label="I3-shove", cue=(9, "the", 2), lines=(9,), set="road", run="carbrake", box_y=-1.61, clock=[("start", 3.1), ("end", 5.6)],
+    dict(label="I3-shove", cue=(9, "the", 2), lines=(9,), set="road", run="carbrake", box_y=FRONT_Y, clock=[("start", 3.1), ("end", 5.6)],
          cam=[("start", TOP_R), ("end", push(TOP_R, 0.04, 2.0))], fx=[("push", W(9, "keeps", 1, 0.0), "end", "ball"),
                                                                  ("shove", W(9, "sideways", 1, 0.0), "end", "car_tail")],
          out="whip", part=None, subject=["car", "trailer"]),
@@ -234,11 +239,11 @@ SHOTS = [
                "lamp": [("start", 0.0), (W(10, "lever", 1, 0.15), 0.0), (W(10, "lever", 1, 0.5), 1.0)]},
          cam=[("start", CTRL), ("end", CTRL2)], fx=[("circle", W(10, "lever", 1, 0.2), "end", "lever")],
          part={"name": "the controller's lever", "groups": ["controller"]}, subject=["controller"]),
-    dict(label="J2-anchor", cue=(10, "it"), lines=(10,), set="road", run="trailerbrake", box_y=-1.61,
+    dict(label="J2-anchor", cue=(10, "it"), lines=(10,), set="road", run="trailerbrake", box_y=FRONT_Y,
          clock=[("start", 2.95), ("end", 4.3)],
          cam=[("start", WHEELS_HI), ("end", push(WHEELS_HI, 0.06, 2.0))], fx=[("anchor", W(10, "drags", 1, 0.0), "end", "tail")],
          part=None, subject=["trailer"]),
-    dict(label="J3-straight", cue=(10, "and"), lines=(10,), set="road", run="trailerbrake", box_y=-1.61,
+    dict(label="J3-straight", cue=(10, "and"), lines=(10,), set="road", run="trailerbrake", box_y=FRONT_Y,
          clock=[("start", 4.3), ("end", 6.9)],
          cam=[("start", TOP), ("end", push(TOP, 0.04, 2.0))], fx=[("swing", "start", "end", "tail")], part=None,
          subject=["car", "trailer"]),
@@ -537,7 +542,7 @@ def frame_state(f: int, segs=None) -> dict:
         st["semi"] = run in SEMI_RUNS
         cb, tb = _brakes(run, st["clock"])
         st["car_brake"], st["trailer_brake"] = round(cb, 4), round(tb, 4)
-        st["crash"] = run == "flip" and st["clock"] > 9.6
+        st["crash"] = run == "flip" and st["clock"] > CRASH_FROM
     else:
         st["studio"] = {k: round(float(_value(seg, k, ft, 0.0)), 6) for k in ("lever", "lamp")}
     return st

@@ -10,8 +10,9 @@ blur as film does.
 The rig on the road: the car's centre of mass where the run puts it, turned to its heading; its body leans with the tyres' side force
 and dives when it brakes; in the crash it rolls about its outer tyres' edge (sway_sim's pivot) and, once over, rests on whatever of
 it touches the ground. The trailer hangs on the posed ball at its own heading and roll, pitched so its wheels (or, on its side, its
-shell) meet the ground; if the ground holds its front higher than the ball (both bodies on their sides) the coupler lifts off the ball
-(the gap is in the frame's record). The verge beside the crash is kept shallow (no ditch under the bodies).
+shell) meet the ground; if the ground holds its front higher than the ball (both bodies on their sides) the coupler stays on the ball
+and the tongue holds the car's tail up (the car turned about its front's lowest point: tail_lift in the frame's record, and the
+leftover coupler_gap, which the clip check would catch). The verge beside the crash is kept shallow (no ditch under the bodies).
 
 Each frame's record carries the projected boxes of the subject and of the part its line explains (hook_gate.part_closeup), the
 overlay's points and, with --clip-check, every pair of parts whose surfaces cross where they must not.
@@ -68,8 +69,11 @@ TAIL_ON = 7.0                                       # brake lamps' emission when
 ALLOWED = {frozenset(p) for p in (
     ("car", "road"), ("car", "line"), ("car", "verge"), ("wheel", "road"), ("wheel", "line"), ("wheel", "verge"),
     ("coupler", "trailer"), ("pads", "trailer"), ("semi", "road"), ("semi", "line"), ("controller", "dash"))}
+# in the crash (from the trailer's first tip-up): the bodies on the ground, and the coupler jammed on the ball: the trailer rolls up
+# to 48 degrees against the car, past what a coupler turns on a ball, so its lip bears on the ball's neck and collar (a few mm of
+# overlap at the 2 in ball, measured; the steel bends there) and that is what rolls the car
 CRASH_ALLOWED = {frozenset(p) for p in (("trailer", "road"), ("trailer", "line"), ("trailer", "verge"), ("hitch", "road"),
-                                        ("hitch", "verge"), ("coupler", "road"), ("coupler", "verge"))}
+                                        ("hitch", "verge"), ("coupler", "road"), ("coupler", "verge"), ("hitch", "coupler"))}
 NOT_PARTS = (None, "graphic", "tree", "fx", "backdrop")
 
 
@@ -378,6 +382,9 @@ def pose(ctx, run: str, clock: float) -> dict:
         root = Matrix.Translation((0.0, 0.0, lift)) @ root
     ball_w = root @ body @ BALL
     tm, theta, gap = trailer_matrix(ctx, ball_w, yaw2, roll2)
+    tail = 0.0
+    if gap > 1e-4:
+        root, ball_w, tm, theta, gap, tail = _tongue_holds_tail(ctx, root, body, yaw1, yaw2, roll2, gap)
     out = {C["root"].name: root, C["body"].name: body, T["root"].name: tm}
     for w in C["wheels"].values():
         out[w["node"].name] = Matrix.Translation(w["base"]) @ _rx(-r["dist1"] / g.TYRE_R)
@@ -392,7 +399,34 @@ def pose(ctx, run: str, clock: float) -> dict:
         roll_s = 0.0
     for name, e in semi["ends"].items():
         out[e["spin"].name] = _rx(roll_s if name.endswith("L") else -roll_s)
-    return {"mats": out, "ball": ball_w, "rig": r, "pitch": theta, "coupler_gap": gap, "car_lift": lift, "lean": lean, "dive": dive}
+    return {"mats": out, "ball": ball_w, "rig": r, "pitch": theta, "coupler_gap": gap, "car_lift": lift, "tail_lift": tail, "lean": lean,
+            "dive": dive}
+
+
+def _tongue_holds_tail(ctx, root: Matrix, body: Matrix, yaw1: float, yaw2: float, roll2: float, gap: float) -> tuple:
+    """Both bodies on their sides with the trailer's front held higher than the car holds the ball: the coupler stays on the ball
+    and the tongue holds the car's tail up. The car turns about a level axis across it through the lowest point of its front half
+    (resting again on whatever of it then touches the ground) until the trailer, hung on the raised ball, no longer needs lifting.
+    Returns the car's root, the ball, the trailer's matrix, pitch and leftover gap, and the car's tail-up angle (rad)."""
+    H = ctx["hull_car"]
+    A = np.array(root)
+    W = H @ A[:3, :3].T + A[:3, 3]
+    front = H[:, 1] > 0.0
+    k = int(np.argmin(np.where(front, W[:, 2] - surface_h(W[:, 0], W[:, 1]), np.inf)))
+    pv = Vector(W[k])
+    axis = Vector((math.cos(yaw1), math.sin(yaw1), 0.0))
+    ball0 = root @ body @ BALL
+    reach = max(0.5, math.hypot(ball0.x - pv.x, ball0.y - pv.y))
+    phi = 0.0
+    for _ in range(12):
+        phi -= gap / reach                                           # tail up: about this axis a negative turn lowers the nose
+        turned = Matrix.Translation(pv) @ Matrix.Rotation(phi, 4, axis) @ Matrix.Translation(-pv) @ root
+        turned = Matrix.Translation((0.0, 0.0, -_clear(H, turned))) @ turned
+        ball_w = turned @ body @ BALL
+        tm, theta, gap = trailer_matrix(ctx, ball_w, yaw2, roll2)
+        if gap <= 1e-4:
+            break
+    return turned, ball_w, tm, theta, gap, -phi
 
 
 def place_road(ctx, st) -> dict:
@@ -684,6 +718,7 @@ def place(ctx, st) -> dict:
                    "lens": round(st["cam"]["lens"], 3), "roll": round(st["cam"]["roll"], 3)}}
     if st["set"] == "road":
         out["rig"] = {k: round(float(v), 5) for k, v in (("pitch", P["pitch"]), ("coupler_gap", P["coupler_gap"]), ("car_lift", P["car_lift"]),
+                                                          ("tail_lift", P["tail_lift"]),
                                                           ("lean", P["lean"]), ("dive", P["dive"]))}
         for k in ("xray", "glow", "box_y", "tongue_lb", "pads", "clamp", "car_brake", "trailer_brake", "stab", "semi", "crash"):
             out[k] = st.get(k)
