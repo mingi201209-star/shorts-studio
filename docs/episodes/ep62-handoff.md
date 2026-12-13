@@ -88,4 +88,9 @@ effects, -15.2 LUFS, true peak -1.7 dBFS, loop level jump -0.8 dB.
 ## Still to do
 
 Delivered 2026-12-12 (see `examples/episodes/ep62-publish-kit/README.md`). Nobody has listened to the mix or watched the film end to
-end: say so when sending. Next: the owner's numbers at 2 h and 24 h after the upload (the kit's "After the upload" section, as EP.61's).
+end: say so when sending.
+
+Found later (2026-12-13, during EP.64): the delivered film shows a stray tyre far down the road in A2 (frames 78-105, 3.3-4.4 s,
+about 15 px wide at 1080x1920, 35-55 m from the camera): the semi's wheel-end mesh templates, meant to stay hidden at the world's
+origin, were made visible by `_show_set` on every road frame. In D4 and H3 they were within 3-6 m of the camera but hidden behind
+the trailer's wheels (frames 616, 622, 628, 1106, 1112 and 1121 of the delivered film looked at: clean). Told to the owner; nothing re-rendered. Next: the owner's numbers at 2 h and 24 h after the upload (the kit's "After the upload" section, as EP.61's).

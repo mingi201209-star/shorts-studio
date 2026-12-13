@@ -127,6 +127,13 @@ overlays changed.
   - A storyboard without the captions hides where they land: in EP.63 they covered the circled slot, the water's bracket, the
     bent rod and the dashed level (B2, B3, C3, D2, G3), found only on the final film's stills. Burn the captions into the
     storyboard, or look at the marked shots' stills with captions before the full render.
+- **Hidden objects come back:** a renderer's `_show_set` that sets `hide_render` on every outdoor object each frame also shows the
+  objects meant to stay hidden. The semi's wheel-end mesh templates (`wheel_set._mesh_cache`, at the world's origin, half in the
+  road) were in every road frame of EP.62 (a small tyre far down the road at 3.3-4.4 s of the delivered film) and EP.64 (found by
+  the clip check, fixed before the full render). Leave such objects out of the list, and list what is hidden at build time.
+- **A boolean cutter of two crossing closed meshes** (a ball and a neck's room as one object) can cut only one of them with the
+  exact solver: EP.64's friction-pad head kept the whole ball inside. Cut with one cutter per closed shape, then check the
+  socket's distance from the ball's centre in the mesh.
 - **Openings:**
   - Frame 1 must be the peak of the event, not the moment before it. EP.60 opened just before the hose snapped and kept
     57.8 % (2 h). EP.59 opened on the glowing disc and kept 68.6 % (24 h).
