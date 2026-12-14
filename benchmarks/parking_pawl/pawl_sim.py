@@ -164,8 +164,14 @@ SHARD_SOURCES = {
     "red_grille": ("red", (0.0, 1.90, 0.58), "black"),
     "white_tail_r": ("white", (0.52, -2.01, 0.655), "red"), "white_tail_l": ("white", (-0.52, -2.01, 0.655), "red"),
     "white_bumper": ("white", (0.0, -2.03, 0.42), "black"),
+    # bigger pieces (bumper covers split at their corners, a tail lamp's housing): the ones that read on a phone
+    # (painted the cars' colours, as most bumper covers are)
+    "red_bumper_r": ("red", (0.62, 1.90, 0.42), "red_paint"), "red_bumper_l": ("red", (-0.62, 1.90, 0.42), "red_paint"),
+    "white_bumper_r": ("white", (0.62, -2.03, 0.42), "white_paint"), "white_bumper_l": ("white", (-0.62, -2.03, 0.42), "white_paint"),
 }
-SHARD_N = {"clear": 26, "red": 26, "black": 10}
+SHARD_N = {"clear": 26, "red": 26, "black": 16, "red_paint": 3, "white_paint": 3}
+SHARD_SIZE = {"clear": (0.015, 0.040), "red": (0.015, 0.040), "black": (0.030, 0.060), "red_paint": (0.050, 0.100),
+              "white_paint": (0.050, 0.100)}          # m: a plate's radius
 
 
 def car_world(which: str, t: float):
@@ -204,8 +210,7 @@ def shards() -> list[dict]:
             up = np.array((0.0, 0.0, rng.uniform(0.6, 2.6)))
             back = -dirn * rng.uniform(-1.2, 1.6)
             v = dirn * v_car * rng.uniform(0.55, 1.0) + side + up + back
-            out.append({"t0": tb, "p0": q, "v0": v, "size": float(rng.uniform(0.008, 0.026) if kind != "black" else
-                                                                   rng.uniform(0.015, 0.035)),
+            out.append({"t0": tb, "p0": q, "v0": v, "size": float(rng.uniform(*SHARD_SIZE[kind])),
                         "kind": kind, "seed": int(rng.integers(0, 1 << 30)), "axis": rng.normal(0, 1, 3), "spin": rng.uniform(10, 34)})
     # integrate all together (240 Hz), bouncing on the street's surface (z = road_z(y): the shards stay over the road)
     dt = 1.0 / 240.0

@@ -141,8 +141,11 @@ def RN(dx, dy, dz) -> tuple:
 
 # the hit and the slide after it: carried with the red car (the two go on down the hill together, about 9 m); the last shot's camera
 # ends where the opening's was a frame before it ("opening": the loop)
-A1_START = cam(RN(2.9, -1.9, 0.2), RN(-0.6, 0.35, 0.0), 25.0)          # low on the street side, close: the red nose folded into the tail
-A1_END = cam(RN(3.4, -2.7, 0.45), RN(-0.5, 0.3, -0.05), 26.0)          # easing back as the two slide on down together
+# A1: above the street side, square to the hit and tilted (the two cars run up the picture's diagonal): the red hood folded up into the
+# white boot lid, both crush zones whole (subject "red_front", "white_rear"). A low view showed two cars touching; a view along the
+# line hid the hit behind the near car.
+A1_START = cam(RN(3.0, -0.25, 3.0), RN(-0.25, 0.1, 0.35), 17.0, roll=-9.0)
+A1_END = cam(RN(3.3, -0.45, 3.2), RN(-0.25, 0.1, 0.3), 17.5, roll=-7.5)          # easing back as the two slide on down together
 A2_TOP = cam(RN(3.0, 2.2, 3.6), RN(-0.4, -0.8, -0.3), 22.0)            # from above: the two locked together, the bits round them
 J4_IN = cam(N(2.9, -1.9, 0.2), N(-0.4, 9.0, 1.2), 22.0)                # (world) the opening's place, looking up the hill at the car coming
 
@@ -181,7 +184,7 @@ SHOTS = [
     # 1
     dict(label="A1-crash", cue=0.0, lines=(1,), set="street", frame="red",
          clock=[("start", T_PEAK), (1.0, T_PEAK + 0.22), ("end", T_PEAK + 0.95)],
-         cam=[("start", A1_START), ("end", A1_END)], fx=[("shake", 0.0, 0.35)], part=None, subject=["red", "white"]),
+         cam=[("start", A1_START), ("end", A1_END)], fx=[("shake", 0.0, 0.35)], part=None, subject=["red_front", "white_rear"]),
     dict(label="A2-wreck", cue=(1, "smashed"), lines=(1,), set="street", frame="red", clock=[("start", T_PEAK + 0.95), ("end", T_PEAK + 2.6)],
          cam=[("start", A2_TOP), ("end", push(A2_TOP, 0.06, 2.0))], part=None, subject=["red", "white"]),
     dict(label="A3-park", cue=(1, "and", 2), lines=(1,), set="cabin",

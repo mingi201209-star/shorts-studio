@@ -18,13 +18,16 @@ from benchmarks.parking_pawl import pawl_sim as ps
 from benchmarks.trailer_sway import sway_fx as SF
 
 KINDS = ("clear", "red", "black")
-DUST = (0.56, 0.54, 0.51)
+MATERIAL = {"clear": 0, "red": 1, "black": 2, "red_paint": 3, "white_paint": 4}    # a shard kind's material (KINDS order)
+DUST = (0.70, 0.67, 0.62)
 
 
 def build() -> dict:
     mats = [R.pbr("Shard lens", (0.85, 0.87, 0.9), 0.03, 0.0, Transmission_Weight=0.9, Coat_Weight=1.0, Coat_Roughness=0.0),
             R.pbr("Shard tail lens", (0.55, 0.02, 0.015), 0.06, 0.0, Transmission_Weight=0.6, Coat_Weight=1.0),
-            R.pbr("Shard plastic", (0.025, 0.025, 0.027), 0.5, 0.0)]
+            R.pbr("Shard plastic", (0.025, 0.025, 0.027), 0.5, 0.0),
+            R.pbr("Shard red paint", (0.45, 0.02, 0.02), 0.25, 0.0, Coat_Weight=1.0, Coat_Roughness=0.05),
+            R.pbr("Shard white paint", (0.80, 0.80, 0.78), 0.25, 0.0, Coat_Weight=1.0, Coat_Roughness=0.05)]
     Fx = {"shards": SF._mesh_obj("FX shards", mats), "puffs": SF._mesh_obj("FX dust", [SF.puff_mat()])}
     Fx["shards"].visible_shadow = True
     Fx["tracks"] = ps.shards()
@@ -40,13 +43,13 @@ def _puffs() -> list:
     a = ps.at(t0)
     y_meet = g.RED_Y - (a["s1"] + g.NOSE) * math.cos(g.THETA)        # about where the red car's nose is
     out = []
-    for j in range(16):
-        x = g.PARK_X + rng.uniform(-0.8, 0.8)
+    for j in range(24):
+        x = g.PARK_X + rng.uniform(-0.6, 1.5)           # (more of it out on the street side, where the opening looks from)
         y = y_meet + rng.uniform(-0.4, 0.4)
-        z = g.road_z(y) + rng.uniform(0.05, 0.25)
-        v = (rng.normal(0, 0.9), rng.normal(0, 0.6) - 0.6, rng.uniform(0.2, 0.9))
-        out.append((t0 + rng.uniform(0.0, 0.12), (x, y, z), v, rng.uniform(0.10, 0.18), rng.uniform(0.25, 0.45),
-                    rng.uniform(1.2, 2.2), DUST, rng.uniform(0.18, 0.32), float(rng.uniform(0, 100)), rng.uniform(1.5, 3.0),
+        z = g.road_z(y) + rng.uniform(0.15, 0.55)
+        v = (rng.normal(0.6, 0.9), rng.normal(0, 0.6) - 0.6, rng.uniform(0.2, 0.9))
+        out.append((t0 + rng.uniform(0.0, 0.12), (x, y, z), v, rng.uniform(0.14, 0.26), rng.uniform(0.30, 0.55),
+                    rng.uniform(1.4, 2.4), DUST, rng.uniform(0.30, 0.48), float(rng.uniform(0, 100)), rng.uniform(1.5, 3.0),
                     rng.uniform(0.04, 0.12)))
     return out
 
@@ -77,7 +80,7 @@ def _place_shards(Fx, t):
         base = len(V)
         V += list(shape @ R3.T + p)
         F += [tuple(base + q for q in f) for f in faces]
-        FM += [KINDS.index(s["kind"])] * len(faces)
+        FM += [MATERIAL[s["kind"]]] * len(faces)
     SF._set(Fx["shards"], V, F, fmat=FM)
 
 

@@ -105,6 +105,23 @@ While the first CI preview rendered (2026-12-15 about 06:30 KST):
 - Left as they are: the cabin's wide shots from the driver's seat (F3, H1, J1) are darker than the rest (mean level about 50 of
   255, like the mechanism shots); the part they show is lit, and the dark top holds the card.
 
+Taken over by the first session (branch `claude/focused-ptolemy-6o7vl9`, 2026-12-15 about 07:20 KST; the owner: "이제 너가 해").
+The first CI preview (49396810224) failed only `opening_hook` ("the subject is cut off in the first second, 13 % of it in frame"):
+the low view on the street side showed two whole cars side on, far wider than a portrait picture, and read as two parked cars
+touching. Tried at 0.25 scale (frames 0 and 24): a low view along the line from downhill (the white car hid the hit), a high view
+down the line (the same), the old A2 view from uphill (the red car cut in half), then square to the hit from above the street side.
+Now:
+
+- A1 is above the street side, square to the hit, tilted 9 degrees so the cars run up the diagonal: the red hood folded up into the
+  white boot lid. Its subject is the two crush zones (`render_pawl_film.SUBJECT_HALVES`: the red car's front half, the white car's
+  rear half, from their vertices in each car's frame): 100 % in the picture, 86 % of its width. Two whole cars nose to tail are
+  9 m long; no portrait picture that holds both shows the hit. J4's end follows it (the loop's seam re-checked: frames 1318 and 0).
+- The debris read as nothing on a phone (lens bits of 1.6-5 cm, black plastic on black asphalt). Now: lens bits 3-8 cm, black
+  plastic 6-12 cm (16), and bumper-cover pieces 10-20 cm in each car's paint (`SHARD_SIZE`); the dust is lighter, thicker, born
+  higher and drifts to the street side, where the camera is.
+- The thin bright line on the red car's windscreen pillar (A1, A2) is the low sun on the CC0 model's pillar edge, not the crush
+  (rendered with the crush off: the same line). Left.
+
 ## No parts through each other
 
 Found before the whole-film check: the cone inside the pawl's heel (the bisection above), the drive gear's web and the output shaft
@@ -125,7 +142,7 @@ The tyres on the road.
 
 | Run | What | Result |
 | --- | --- | --- |
-| 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | rendering |
+| 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | failed: `opening_hook` only |
 
 ## Delivered
 

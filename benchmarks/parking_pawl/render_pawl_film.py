@@ -415,10 +415,33 @@ def part_box(ctx, keys) -> list[float]:
     return [float(P[:, 0].min()), float(P[:, 0].max()), float(P[:, 1].min()), float(P[:, 1].max())]
 
 
+# the hit's subject (A1): the red car's front half in the white car's rear half, the two crush zones and their wheels (a car's own
+# frame: +y is its nose). Two whole cars nose to tail are 9 m long; a portrait picture that holds both cannot show the hit.
+SUBJECT_HALVES = {"red_front": ("red", "Cr", lambda y: y >= 0.0), "white_rear": ("white", "Cw", lambda y: y <= 0.0)}
+
+
 def subject_box(ctx, keys) -> list[float]:
     G = ctx["groups"]
+    boxes = []
     objs = [o for k in keys if k in G for o in G[k]]
-    return union_box(ctx, objs) if objs else [0.0, 0.0, 0.0, 0.0]
+    if objs:
+        boxes.append(union_box(ctx, objs))
+    dg = bpy.context.evaluated_depsgraph_get()
+    for k in keys:
+        if k not in SUBJECT_HALVES:
+            continue
+        grp, car, keep = SUBJECT_HALVES[k]
+        W = [_world_verts(o, dg) for o in G[grp] if not o.hide_render and o.type == "MESH" and _visible_col(ctx, o)]
+        W = np.concatenate([w for w in W if len(w)])
+        inv = np.array(ctx[car]["root"].matrix_world.inverted())
+        W = W[keep((W @ inv[:3, :3].T + inv[:3, 3])[:, 1])]
+        P = project(ctx, W)
+        if (P[:, 2] <= 0).any():
+            return [-1.0, 2.0, -1.0, 2.0]
+        boxes.append([float(P[:, 0].min()), float(P[:, 0].max()), float(P[:, 1].min()), float(P[:, 1].max())])
+    if not boxes:
+        return [0.0, 0.0, 0.0, 0.0]
+    return [min(b[0] for b in boxes), max(b[1] for b in boxes), min(b[2] for b in boxes), max(b[3] for b in boxes)]
 
 
 def visible_share(ctx, setname: str, objs, n: int = 160, through=(), masks=None) -> float:
