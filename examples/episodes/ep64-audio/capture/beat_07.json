@@ -1,0 +1,81 @@
+{
+  "text": "But a passing semi shoves a wall of air into even a well-loaded trailer.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.271041
+    },
+    {
+      "text": "a",
+      "start": 0.284208,
+      "end": 0.336833
+    },
+    {
+      "text": "passing",
+      "start": 0.35,
+      "end": 0.823666
+    },
+    {
+      "text": "semi",
+      "start": 0.836833,
+      "end": 1.192083
+    },
+    {
+      "text": "shoves",
+      "start": 1.218416,
+      "end": 1.547374
+    },
+    {
+      "text": "a",
+      "start": 1.560541,
+      "end": 1.626332
+    },
+    {
+      "text": "wall",
+      "start": 1.639458,
+      "end": 2.034208
+    },
+    {
+      "text": "of",
+      "start": 2.047375,
+      "end": 2.178958
+    },
+    {
+      "text": "air",
+      "start": 2.192125,
+      "end": 2.415791
+    },
+    {
+      "text": "into",
+      "start": 2.428958,
+      "end": 2.639499
+    },
+    {
+      "text": "even",
+      "start": 2.652625,
+      "end": 2.915791
+    },
+    {
+      "text": "a",
+      "start": 2.928958,
+      "end": 2.994749
+    },
+    {
+      "text": "well-loaded",
+      "start": 3.007875,
+      "end": 3.534208
+    },
+    {
+      "text": "trailer",
+      "start": 3.547375,
+      "end": 4.034208
+    }
+  ],
+  "duration": 4.44,
+  "audio_sha256": "743f25fb67bf70b645fb825f66b4a414600c3a4d73b05b6b147a7dcafce637f5",
+  "available_seconds": 4.400000000000002,
+  "fits": false
+}

@@ -1,0 +1,86 @@
+{
+  "text": "Less than a quarter cup of water just killed this engine, in a split second.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Less",
+      "start": 0.1,
+      "end": 0.389458
+    },
+    {
+      "text": "than",
+      "start": 0.402625,
+      "end": 0.521041
+    },
+    {
+      "text": "a",
+      "start": 0.534208,
+      "end": 0.586833
+    },
+    {
+      "text": "quarter",
+      "start": 0.6,
+      "end": 1.007875
+    },
+    {
+      "text": "cup",
+      "start": 1.021041,
+      "end": 1.244707
+    },
+    {
+      "text": "of",
+      "start": 1.257875,
+      "end": 1.35
+    },
+    {
+      "text": "water",
+      "start": 1.363166,
+      "end": 1.744749
+    },
+    {
+      "text": "just",
+      "start": 1.771041,
+      "end": 2.034207
+    },
+    {
+      "text": "killed",
+      "start": 2.047375,
+      "end": 2.323708
+    },
+    {
+      "text": "this",
+      "start": 2.336833,
+      "end": 2.507874
+    },
+    {
+      "text": "engine",
+      "start": 2.521041,
+      "end": 2.849999
+    },
+    {
+      "text": "in",
+      "start": 3.047375,
+      "end": 3.126333
+    },
+    {
+      "text": "a",
+      "start": 3.139458,
+      "end": 3.192083
+    },
+    {
+      "text": "split",
+      "start": 3.20525,
+      "end": 3.507875
+    },
+    {
+      "text": "second",
+      "start": 3.521041,
+      "end": 3.994707
+    }
+  ],
+  "duration": 4.392,
+  "audio_sha256": "c7dc5047407749c30f3423c8e278e2f96ca51e3cd3f65e6aa3fe21be71f01863",
+  "available_seconds": 5.0,
+  "fits": true
+}

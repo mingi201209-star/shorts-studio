@@ -110,7 +110,7 @@ def set_mesh(o, V, F, attr: tuple | None = None) -> None:
 
 def _ico():
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
     V = np.array([v.co[:] for v in bm.verts])
     F = np.array([[v.index for v in f.verts] for f in bm.faces])
     bm.free()
@@ -239,8 +239,8 @@ def proj(ctx, v):
     return px(ctx, v) if _is_point(v) else [proj(ctx, q) for q in v]
 
 
-def union_box(ctx, objs) -> list[float]:
-    boxes = []
+def union_box(ctx, objs, extra=()) -> list[float]:
+    boxes = [b for b in extra if b is not None]
     for o in objs:
         if o.hide_render or o.type not in ("MESH", "CURVE") or not len(o.data.vertices):
             continue
@@ -253,6 +253,36 @@ def union_box(ctx, objs) -> list[float]:
     if not boxes:
         return [0.0, 0.0, 0.0, 0.0]
     return [min(b[0] for b in boxes), max(b[1] for b in boxes), min(b[2] for b in boxes), max(b[3] for b in boxes)]
+
+
+STRAY_PCT = 5.0            # the droplets' box leaves out this share (%) on each side: a few strays, and the drops that fell past the fender
+STEAM_CORE = 0.5           # a steam puff's dense core, as a share of its radius (its density is full inside 0.25 r and about 3/4 at 0.5 r)
+STEAM_MIN_DENSITY = 0.25   # thinner puffs are fading mist, not the plume
+
+
+def eruption_box(ctx) -> list[float] | None:
+    """The geyser as a viewer reads it, projected like union_box: the neck, the jet's column, the body of the droplet plume (the
+    central 90 % of the droplets on screen) and the dense core of each steam puff. The meshes' own bounding boxes are no measure of
+    it: the droplets that have fallen past the fender onto the ground right by the camera, and each puff's whole fading sphere,
+    stretch them far outside the picture while the eruption itself fills it. None when nothing erupts."""
+    gz = ctx.get("geyser_now")
+    if not gz:
+        return None
+    sc, cam, I = ctx["sc"], ctx["cam"], Matrix.Identity(4)
+    boxes = [hook_gate.project_box(sc, cam, I, tuple(c - r), tuple(c + r))
+             for c, r in [(np.asarray(sim.NECK_TOP, float), 0.0)] + [(np.asarray(c, float), r) for c, r in gz["column"]]]
+    if len(gz["drops"]):
+        uv = np.array([tuple(world_to_camera_view(sc, cam, Vector(p))) for p in gz["drops"]])
+        uv = uv[uv[:, 2] > 0.0]
+        if len(uv):
+            lo, hi = np.percentile(uv[:, :2], STRAY_PCT, axis=0), np.percentile(uv[:, :2], 100.0 - STRAY_PCT, axis=0)
+            boxes.append([float(lo[0]), float(hi[0]), float(lo[1]), float(hi[1])])
+    for c, r, dens, _ in gz["puffs"]:
+        if dens >= STEAM_MIN_DENSITY:
+            h = STEAM_CORE * r
+            boxes.append(hook_gate.project_box(sc, cam, I, tuple(np.asarray(c) - h), tuple(np.asarray(c) + h)))
+    return [round(min(b[0] for b in boxes), 4), round(max(b[1] for b in boxes), 4), round(min(b[2] for b in boxes), 4),
+            round(max(b[3] for b in boxes), 4)]
 
 
 def _dof(cam: dict) -> dict:
@@ -278,6 +308,7 @@ def place_geyser(ctx, t: float | None, blur: float) -> dict:
     """The eruption t s after the pop (None: no eruption). blur: the shutter in sim seconds (the droplets' streak length)."""
     Gy, M = ctx["Gy"], ctx["M"]
     info = {}
+    ctx["geyser_now"] = None
     if t is None or t <= 0.0:
         blobs(Gy["drops"], [], [], [], [])
         set_mesh(Gy["jet"], [], [])
@@ -301,6 +332,7 @@ def place_geyser(ctx, t: float | None, blur: float) -> dict:
     _node(M["steam"], "Time").default_value = t
     _node(M["froth"], "Time").default_value = t
     pf = sim.puffs(t, len(Gy["puffs"]))
+    ctx["geyser_now"] = {"drops": a["p"], "column": col, "puffs": pf}     # (the eruption's subject box: eruption_box)
     for o, q in zip(Gy["puffs"], pf + [None] * (len(Gy["puffs"]) - len(pf))):
         if q is None:
             o.hide_render = True
@@ -386,6 +418,7 @@ def place_bay(ctx, st) -> dict:
     S.set_mode(ctx, "winter" if winter else "bay")
     hood = st.get("hood", 0.0 if winter else g.HOOD_OPEN)
     S.hood_open(ctx["H"], hood)
+    ctx["hood_angle"] = hood
     show = G["car"] + G["hood"]
     if hood > 0.05:
         show += G["bay"] + G["neck"] + G["fluid_static"] + G["prop"]
@@ -539,9 +572,13 @@ def place_capcut(ctx, st) -> dict:
 def place(ctx, st) -> dict:
     G = ctx["G"]
     _show(ctx["all"], False)
+    ctx["geyser_now"] = None
+    erupting = False
     if st["set"] in ("bay", "winter"):
         r = place_bay(ctx, st)
-        subject = [o for k in st.get("subject", ["geyser", "cap"] if st.get("erupt") else ["cap", "neck"]) for o in G[k]]
+        keys = st.get("subject", ["geyser", "cap"] if st.get("erupt") else ["cap", "neck"])
+        erupting = "geyser" in keys
+        subject = [o for k in keys if k != "geyser" for o in G[k]]
     elif st["set"] == "eng":
         r = place_eng(ctx, st)
         subject = G["eng_solid"]
@@ -561,7 +598,7 @@ def place(ctx, st) -> dict:
     bpy.context.view_layer.update()
     for k, v in st.get("points3", {}).items():
         pts3[k] = v
-    out = {"set": st["set"], "segment": st.get("segment"), "fstop": cam["fstop"], "subject_box": union_box(ctx, subject),
+    out = {"set": st["set"], "segment": st.get("segment"), "fstop": cam["fstop"], "subject_box": union_box(ctx, subject, [eruption_box(ctx)] if erupting else []),
            "points": {k: proj(ctx, list(v) if isinstance(v, np.ndarray) else ([list(q) for q in v] if isinstance(v, list) else v))
                       for k, v in pts3.items()},
            "t": st.get("t"), "u": st.get("u"), "card": st.get("card"),
@@ -573,6 +610,7 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in G[key]]
+        objs += [o for o in ctx["all"] if o.name in st["part"].get("objects", ())]      # (a part named by its objects)
         boxes = st["part"].get("boxes") or ([st["part"]["box"]] if st["part"].get("box") else [])
         if boxes:
             # a part given as boxes (the cut jacket's two sides): their projections' union; its visibility from points on their fronts
@@ -608,7 +646,7 @@ def _seg_box(o, d, L, lo, hi) -> bool:
     return True
 
 
-def visible_share(ctx, objs, n: int = 40, points=None) -> float:
+def visible_share(ctx, objs, n: int = 160, points=None) -> float:
     """The share of points spread over these meshes (those inside the picture) that no other solid hides from the camera: a ray from the
     camera to each against every other visible solid (not the fluids, the steam or the studio's card). The part may hide its own back."""
     dg = bpy.context.evaluated_depsgraph_get()
@@ -628,7 +666,8 @@ def visible_share(ctx, objs, n: int = 40, points=None) -> float:
             continue
         co = np.empty(3 * nv, np.float64)
         me.vertices.foreach_get("co", co)
-        co = co.reshape(-1, 3)[np.linspace(0, nv - 1, min(nv, n)).astype(int)]
+        # a seeded spread of vertices, not an even stride: a stride can fall in step with a swept tube's rings and sample one side only
+        co = co.reshape(-1, 3)[np.sort(np.random.default_rng(len(x.name)).choice(nv, min(nv, n), replace=False))]
         mw = np.array(x.matrix_world)
         pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
     seen = tot = 0
@@ -721,12 +760,16 @@ def clip_check(ctx, everything: bool = False) -> list[str]:
             and len(o.data.polygons)]
     boxes = {o.name: _aabb(o) for o in objs}
     moving = objs if everything else [o for o in objs if o["part"] in DYNAMIC]
+    # the shut hood's skin was cut out of the body: its edges lie on the body's cut, touching it along the seam by design
+    shut = ctx.get("hood_angle", 1.0) < math.radians(0.5)
     bad = []
     seen = set()
     for a in moving:
         la, ha = boxes[a.name]
         for b in objs:
             if a is b or a["part"] == b["part"] or frozenset((a["part"], b["part"])) in ALLOWED:
+                continue
+            if shut and {a.name, b.name} == {"Hood skin", "Coachwork lower body"}:
                 continue
             key = frozenset((a.name, b.name))
             if key in seen:

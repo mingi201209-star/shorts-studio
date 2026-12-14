@@ -1,0 +1,101 @@
+{
+  "text": "On a steep hill, the car leans on that tooth with more than half a ton of force.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.319791
+    },
+    {
+      "text": "a",
+      "start": 0.3335,
+      "end": 0.388458
+    },
+    {
+      "text": "steep",
+      "start": 0.402208,
+      "end": 0.704416
+    },
+    {
+      "text": "hill",
+      "start": 0.718125,
+      "end": 1.047791
+    },
+    {
+      "text": "the",
+      "start": 1.281333,
+      "end": 1.391208
+    },
+    {
+      "text": "car",
+      "start": 1.404958,
+      "end": 1.707166
+    },
+    {
+      "text": "leans",
+      "start": 1.720875,
+      "end": 1.954375
+    },
+    {
+      "text": "on",
+      "start": 1.968125,
+      "end": 2.064291
+    },
+    {
+      "text": "that",
+      "start": 2.078041,
+      "end": 2.242874
+    },
+    {
+      "text": "tooth",
+      "start": 2.256583,
+      "end": 2.599999
+    },
+    {
+      "text": "with",
+      "start": 2.61375,
+      "end": 2.751125
+    },
+    {
+      "text": "more",
+      "start": 2.764833,
+      "end": 3.080749
+    },
+    {
+      "text": "than",
+      "start": 3.0945,
+      "end": 3.245583
+    },
+    {
+      "text": "half",
+      "start": 3.259333,
+      "end": 3.492833
+    },
+    {
+      "text": "a",
+      "start": 3.506583,
+      "end": 3.561541
+    },
+    {
+      "text": "ton",
+      "start": 3.575291,
+      "end": 3.767582
+    },
+    {
+      "text": "of",
+      "start": 3.781333,
+      "end": 3.849999
+    },
+    {
+      "text": "force",
+      "start": 3.86375,
+      "end": 4.413208
+    }
+  ],
+  "duration": 4.824,
+  "audio_sha256": "4d6de5c96b428000f6343b720be771553aad539aa2af55d54c91a2badacd8f57",
+  "available_seconds": 6.000000000000002,
+  "fits": true
+}

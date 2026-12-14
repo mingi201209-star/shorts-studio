@@ -188,7 +188,7 @@ def _section_fill(name):
     dk.data_type = "RGBA"
     dk.blend_type = "MULTIPLY"
     dk.inputs["Factor"].default_value = 1.0
-    dk.inputs[7].default_value = (0.55, 0.55, 0.55, 1)
+    dk.inputs[7].default_value = (0.38, 0.38, 0.38, 1)
     nt.links.new(col.outputs[0], dk.inputs[6])
     nt.links.new(dk.outputs[2], surf.inputs["Base Color"])
     surf.inputs["Roughness"].default_value = 0.35
@@ -198,10 +198,10 @@ def _section_fill(name):
     surf.inputs["Subsurface Weight"].default_value = 0.25
     surf.inputs["Subsurface Radius"].default_value = (0.004, 0.004, 0.004)
     nt.links.new(col.outputs[0], surf.inputs["Emission Color"])
-    # the glow: Glow x 0.9, x a churn (0.75..1.15), x how squarely the face looks at the camera (0.35 at grazing .. 1 face on)
+    # the glow: Glow x 0.5, x a churn (0.75..1.15), x how squarely the face looks at the camera (0.35 at grazing .. 1 face on)
     k = nt.nodes.new("ShaderNodeMath")
     k.operation = "MULTIPLY"
-    k.inputs[1].default_value = 0.9
+    k.inputs[1].default_value = 0.5
     nt.links.new(stren.outputs[0], k.inputs[0])
     co = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
@@ -231,26 +231,28 @@ def _section_fill(name):
 
 def _froth():
     """The jet's unbroken core: coolant torn into foam by its own steam as it flashes (it leaves the neck boiling): milky green-white,
-    ragged (holes where the noise is low), streaked along the flow (the noise stretched up the jet), churning with the renderer's Time."""
+    matte (foam scatters light, it does not mirror it), ragged (holes where the noise is low), streaked along the flow (the noise
+    stretched up the jet), its silhouette dissolving (alpha falls off where the surface turns away from the camera, so the column has
+    no hard glassy edge), churning with the renderer's Time."""
     mt = bpy.data.materials.new("Coolant froth")
     mt.use_nodes = True
     nt = mt.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.84, 0.95, 0.78, 1)
-    b.inputs["Roughness"].default_value = 0.62
-    b.inputs["Subsurface Weight"].default_value = 0.7
-    b.inputs["Subsurface Radius"].default_value = (0.012, 0.02, 0.01)
-    b.inputs["Specular IOR Level"].default_value = 0.22
+    b.inputs["Base Color"].default_value = (0.90, 0.97, 0.86, 1)
+    b.inputs["Roughness"].default_value = 0.9
+    b.inputs["Subsurface Weight"].default_value = 0.35
+    b.inputs["Subsurface Radius"].default_value = (0.02, 0.03, 0.015)
+    b.inputs["Specular IOR Level"].default_value = 0.08
     b.inputs["IOR"].default_value = 1.34
     co = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (70.0, 70.0, 6.0)             # fast round the jet, slow along it: streaks up the flow
+    mp.inputs["Scale"].default_value = (110.0, 110.0, 30.0)           # finer round the jet than along it: torn foam, a little streaked
     nt.links.new(co.outputs["Object"], mp.inputs["Vector"])
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.noise_dimensions = "4D"
     nz.inputs["Scale"].default_value = 1.0
-    nz.inputs["Detail"].default_value = 6.0
-    nz.inputs["Roughness"].default_value = 0.6
+    nz.inputs["Detail"].default_value = 8.0
+    nz.inputs["Roughness"].default_value = 0.7
     nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
     tm = nt.nodes.new("ShaderNodeValue")
     tm.name = tm.label = "Time"
@@ -260,11 +262,22 @@ def _froth():
     nt.links.new(tm.outputs[0], tw.inputs[0])
     nt.links.new(tw.outputs[0], nz.inputs["W"])
     mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.44, 0.60
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.40, 0.66
     nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
-    nt.links.new(mr.outputs["Result"], b.inputs["Alpha"])
+    # the soft edge: face on 1, grazing 0
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    ed = nt.nodes.new("ShaderNodeMapRange")
+    ed.interpolation_type = "SMOOTHSTEP"
+    ed.inputs["From Min"].default_value, ed.inputs["From Max"].default_value = 0.92, 0.45
+    nt.links.new(lw.outputs["Facing"], ed.inputs["Value"])
+    al = nt.nodes.new("ShaderNodeMath")
+    al.operation = "MULTIPLY"
+    nt.links.new(mr.outputs["Result"], al.inputs[0])
+    nt.links.new(ed.outputs["Result"], al.inputs[1])
+    nt.links.new(al.outputs[0], b.inputs["Alpha"])
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.6
+    bump.inputs["Strength"].default_value = 0.9
     nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return mt
@@ -641,7 +654,7 @@ def bay(M) -> dict:
     for sgn in (-1, 1):
         xa, xb = sorted((sgn * HB["x0"], sgn * HB["x1"]))
         lb.append(rb(f"Headlamp back {sgn:+d}", (xa, HB["y0"], HB["z0"]), (xb, HB["y1"], HB["z1"]), M["black"], "lampback", r=0.012))
-        lb.append(cyl(f"Headlamp bulb cap {sgn:+d}", 0.032, (sgn * 0.52, HB["y0"] - 0.028, 0.65), (sgn * 0.52, HB["y0"] - 0.0005, 0.65),
+        lb.append(cyl(f"Headlamp bulb cap {sgn:+d}", 0.032, (sgn * 0.52, HB["y0"] - 0.028, 0.622), (sgn * 0.52, HB["y0"] - 0.0005, 0.622),
                       M["black"], "lampback", bevel=0.3))
     B["lampback"] = lb
     # the engine: block and head (cast), the valve cover, the plastic cover with ribs, the intake, the heat shield, the thermostat

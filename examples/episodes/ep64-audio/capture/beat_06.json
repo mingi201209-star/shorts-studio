@@ -1,0 +1,131 @@
+{
+  "text": "Load it ahead of the axle instead, so about a tenth of the trailer's weight presses on the ball, and every swing dies out.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Load",
+      "start": 0.1,
+      "end": 0.389458
+    },
+    {
+      "text": "it",
+      "start": 0.402625,
+      "end": 0.481583
+    },
+    {
+      "text": "ahead",
+      "start": 0.49475,
+      "end": 0.731583
+    },
+    {
+      "text": "of",
+      "start": 0.74475,
+      "end": 0.810541
+    },
+    {
+      "text": "the",
+      "start": 0.823666,
+      "end": 0.902624
+    },
+    {
+      "text": "axle",
+      "start": 0.915791,
+      "end": 1.310541
+    },
+    {
+      "text": "instead",
+      "start": 1.323666,
+      "end": 1.823666
+    },
+    {
+      "text": "so",
+      "start": 2.192125,
+      "end": 2.336875
+    },
+    {
+      "text": "about",
+      "start": 2.35,
+      "end": 2.573666
+    },
+    {
+      "text": "a",
+      "start": 2.586833,
+      "end": 2.639458
+    },
+    {
+      "text": "tenth",
+      "start": 2.652625,
+      "end": 2.968416
+    },
+    {
+      "text": "of",
+      "start": 2.981583,
+      "end": 3.073708
+    },
+    {
+      "text": "the",
+      "start": 3.086833,
+      "end": 3.165791
+    },
+    {
+      "text": "trailer's",
+      "start": 3.178958,
+      "end": 3.665791
+    },
+    {
+      "text": "weight",
+      "start": 3.678958,
+      "end": 3.942124
+    },
+    {
+      "text": "presses",
+      "start": 3.95525,
+      "end": 4.363125
+    },
+    {
+      "text": "on",
+      "start": 4.376333,
+      "end": 4.468458
+    },
+    {
+      "text": "the",
+      "start": 4.481583,
+      "end": 4.573708
+    },
+    {
+      "text": "ball",
+      "start": 4.586833,
+      "end": 4.942083
+    },
+    {
+      "text": "and",
+      "start": 5.20525,
+      "end": 5.3105
+    },
+    {
+      "text": "every",
+      "start": 5.323666,
+      "end": 5.547332
+    },
+    {
+      "text": "swing",
+      "start": 5.560541,
+      "end": 5.928957
+    },
+    {
+      "text": "dies",
+      "start": 5.942125,
+      "end": 6.28425
+    },
+    {
+      "text": "out",
+      "start": 6.297375,
+      "end": 6.547375
+    }
+  ],
+  "duration": 6.936,
+  "audio_sha256": "06f34b72bed7dd80576a598b226b23ec98317518fd8a73de40e16feff4eb8812",
+  "available_seconds": 7.399999999999999,
+  "fits": true
+}

@@ -1,0 +1,51 @@
+{
+  "text": "Brake the car instead, and the trailer wins.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Brake",
+      "start": 0.1,
+      "end": 0.363166
+    },
+    {
+      "text": "the",
+      "start": 0.376333,
+      "end": 0.468458
+    },
+    {
+      "text": "car",
+      "start": 0.481583,
+      "end": 0.678958
+    },
+    {
+      "text": "instead",
+      "start": 0.692125,
+      "end": 1.231583
+    },
+    {
+      "text": "and",
+      "start": 1.49475,
+      "end": 1.586875
+    },
+    {
+      "text": "the",
+      "start": 1.6,
+      "end": 1.665791
+    },
+    {
+      "text": "trailer",
+      "start": 1.678958,
+      "end": 2.047374
+    },
+    {
+      "text": "wins",
+      "start": 2.060541,
+      "end": 2.455291
+    }
+  ],
+  "duration": 2.856,
+  "audio_sha256": "7629c66fdeaf87e19669e5b459e9d75a86dd94623f8f3fd594974196dd7c4ee9",
+  "available_seconds": 2.6000000000000014,
+  "fits": false
+}

@@ -1,0 +1,111 @@
+{
+  "text": "The nut never moved, but now the wheel shifts with every turn, working the nuts loose and snapping the bolts.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.257875
+    },
+    {
+      "text": "nut",
+      "start": 0.271041,
+      "end": 0.455249
+    },
+    {
+      "text": "never",
+      "start": 0.468416,
+      "end": 0.692082
+    },
+    {
+      "text": "moved",
+      "start": 0.70525,
+      "end": 1.113125
+    },
+    {
+      "text": "but",
+      "start": 1.389458,
+      "end": 1.534208
+    },
+    {
+      "text": "now",
+      "start": 1.547375,
+      "end": 1.757916
+    },
+    {
+      "text": "the",
+      "start": 1.771041,
+      "end": 1.863166
+    },
+    {
+      "text": "wheel",
+      "start": 1.876333,
+      "end": 2.060541
+    },
+    {
+      "text": "shifts",
+      "start": 2.073666,
+      "end": 2.376291
+    },
+    {
+      "text": "with",
+      "start": 2.389458,
+      "end": 2.560499
+    },
+    {
+      "text": "every",
+      "start": 2.586833,
+      "end": 2.836833
+    },
+    {
+      "text": "turn",
+      "start": 2.85,
+      "end": 3.24475
+    },
+    {
+      "text": "working",
+      "start": 3.6,
+      "end": 3.928958
+    },
+    {
+      "text": "the",
+      "start": 3.942125,
+      "end": 4.021083
+    },
+    {
+      "text": "nuts",
+      "start": 4.034208,
+      "end": 4.297374
+    },
+    {
+      "text": "loose",
+      "start": 4.310541,
+      "end": 4.744749
+    },
+    {
+      "text": "and",
+      "start": 4.757875,
+      "end": 4.889458
+    },
+    {
+      "text": "snapping",
+      "start": 4.902625,
+      "end": 5.376291
+    },
+    {
+      "text": "the",
+      "start": 5.389458,
+      "end": 5.468416
+    },
+    {
+      "text": "bolts",
+      "start": 5.481583,
+      "end": 5.955249
+    }
+  ],
+  "duration": 6.36,
+  "audio_sha256": "86f3b15735ebf14f373ee114e5308351438962de6a9919df7b63e30bbb4166dd",
+  "available_seconds": 6.699999999999999,
+  "fits": true
+}

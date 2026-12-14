@@ -1,0 +1,430 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-5%",
+ "seconds": 55.854,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 1.033666,
+   "text": "This trailer just"
+  },
+  {
+   "start": 1.046833,
+   "end": 1.638958,
+   "text": "flipped the car"
+  },
+  {
+   "start": 1.652125,
+   "end": 2.125791,
+   "text": "towing it."
+  },
+  {
+   "start": 2.4258220909090915,
+   "end": 3.136363090909091,
+   "text": "It all started"
+  },
+  {
+   "start": 3.1494880909090917,
+   "end": 3.7810710909090917,
+   "text": "with one heavy"
+  },
+  {
+   "start": 3.7942380909090914,
+   "end": 4.373197090909092,
+   "text": "box in the"
+  },
+  {
+   "start": 4.386363090909092,
+   "end": 5.123197090909092,
+   "text": "wrong spot."
+  },
+  {
+   "start": 5.423228181818183,
+   "end": 6.686394181818183,
+   "text": "Ten seconds earlier,"
+  },
+  {
+   "start": 6.817978181818183,
+   "end": 7.2390191818181835,
+   "text": "it was just"
+  },
+  {
+   "start": 7.252186181818183,
+   "end": 7.962728181818183,
+   "text": "a little wiggle"
+  },
+  {
+   "start": 7.9758531818181835,
+   "end": 8.870603181818185,
+   "text": "at sixty miles"
+  },
+  {
+   "start": 8.883769181818185,
+   "end": 9.317978181818184,
+   "text": "an hour."
+  },
+  {
+   "start": 9.618009272727274,
+   "end": 10.486425272727274,
+   "text": "A trailer hangs"
+  },
+  {
+   "start": 10.499592272727275,
+   "end": 10.946966272727275,
+   "text": "on the hitch"
+  },
+  {
+   "start": 10.960134272727275,
+   "end": 11.460092272727275,
+   "text": "ball like a"
+  },
+  {
+   "start": 11.473259272727274,
+   "end": 12.350133272727275,
+   "text": "pendulum, and with"
+  },
+  {
+   "start": 12.363300272727274,
+   "end": 13.047509272727275,
+   "text": "its weight too"
+  },
+  {
+   "start": 13.060634272727274,
+   "end": 14.082216272727274,
+   "text": "far back, every"
+  },
+  {
+   "start": 14.095342272727276,
+   "end": 14.779550272727274,
+   "text": "swing comes"
+  },
+  {
+   "start": 14.792717272727275,
+   "end": 15.450634272727275,
+   "text": "back bigger."
+  },
+  {
+   "start": 15.750665363636365,
+   "end": 16.698039363636365,
+   "text": "Here's the box:"
+  },
+  {
+   "start": 16.974331363636367,
+   "end": 17.895372363636366,
+   "text": "behind the wheels,"
+  },
+  {
+   "start": 18.035372363636366,
+   "end": 18.653788363636366,
+   "text": "it lifts weight"
+  },
+  {
+   "start": 18.666955363636365,
+   "end": 19.324829363636365,
+   "text": "off the trailer's"
+  },
+  {
+   "start": 19.337997363636365,
+   "end": 20.385872363636366,
+   "text": "nose, so almost"
+  },
+  {
+   "start": 20.399038363636365,
+   "end": 21.359580363636365,
+   "text": "nothing presses down"
+  },
+  {
+   "start": 21.372747363636364,
+   "end": 21.912247363636364,
+   "text": "on the ball."
+  },
+  {
+   "start": 22.21227845454546,
+   "end": 22.843861454545458,
+   "text": "Load it ahead"
+  },
+  {
+   "start": 22.857028454545457,
+   "end": 23.422819454545458,
+   "text": "of the axle"
+  },
+  {
+   "start": 23.435944454545456,
+   "end": 24.457485454545456,
+   "text": "instead, so about"
+  },
+  {
+   "start": 24.47065245454546,
+   "end": 24.957527454545456,
+   "text": "a tenth of"
+  },
+  {
+   "start": 24.97065245454546,
+   "end": 25.825943454545456,
+   "text": "the trailer's weight"
+  },
+  {
+   "start": 25.839069454545456,
+   "end": 26.457527454545456,
+   "text": "presses on the"
+  },
+  {
+   "start": 26.47065245454546,
+   "end": 27.30798445454546,
+   "text": "ball, and every"
+  },
+  {
+   "start": 27.321193454545458,
+   "end": 28.308027454545456,
+   "text": "swing dies out."
+  },
+  {
+   "start": 28.60805854545455,
+   "end": 29.33172454545455,
+   "text": "But a passing"
+  },
+  {
+   "start": 29.344891545454548,
+   "end": 30.13439054545455,
+   "text": "semi shoves a"
+  },
+  {
+   "start": 30.14751654545455,
+   "end": 30.923849545454548,
+   "text": "wall of air"
+  },
+  {
+   "start": 30.93701654545455,
+   "end": 31.502807545454548,
+   "text": "into even a"
+  },
+  {
+   "start": 31.515933545454548,
+   "end": 32.542266545454545,
+   "text": "well-loaded trailer."
+  },
+  {
+   "start": 32.84229763636364,
+   "end": 33.60546363636364,
+   "text": "That's why many"
+  },
+  {
+   "start": 33.61863063636364,
+   "end": 34.460713636363636,
+   "text": "hitches clamp the"
+  },
+  {
+   "start": 34.47388063636364,
+   "end": 35.710713636363636,
+   "text": "ball between friction"
+  },
+  {
+   "start": 35.72388063636364,
+   "end": 36.83754663636364,
+   "text": "pads: the trailer"
+  },
+  {
+   "start": 36.850713636363636,
+   "end": 38.003837636363635,
+   "text": "still turns, but"
+  },
+  {
+   "start": 38.08279663636364,
+   "end": 38.68804663636364,
+   "text": "every swing"
+  },
+  {
+   "start": 38.701212636363636,
+   "end": 39.41175463636364,
+   "text": "gets braked."
+  },
+  {
+   "start": 39.71178572727273,
+   "end": 40.10653472727273,
+   "text": "And if it"
+  },
+  {
+   "start": 40.11966072727273,
+   "end": 41.38282672727273,
+   "text": "sways anyway, don't"
+  },
+  {
+   "start": 41.39599372727273,
+   "end": 42.00128572727273,
+   "text": "hit the car's"
+  },
+  {
+   "start": 42.01441072727273,
+   "end": 43.19386772727273,
+   "text": "brakes: the trailer"
+  },
+  {
+   "start": 43.207034727272735,
+   "end": 44.07545172727273,
+   "text": "keeps coming and"
+  },
+  {
+   "start": 44.088617727272734,
+   "end": 44.54915972727273,
+   "text": "shoves the"
+  },
+  {
+   "start": 44.56228472727273,
+   "end": 45.57545172727273,
+   "text": "car sideways."
+  },
+  {
+   "start": 45.87548281818182,
+   "end": 46.54656581818182,
+   "text": "Brake only the"
+  },
+  {
+   "start": 46.55969081818182,
+   "end": 47.43652281818182,
+   "text": "trailer, with the"
+  },
+  {
+   "start": 47.44964781818182,
+   "end": 47.949689818181824,
+   "text": "lever on the"
+  },
+  {
+   "start": 47.96281481818182,
+   "end": 49.07652281818182,
+   "text": "brake controller: it"
+  },
+  {
+   "start": 49.089689818181824,
+   "end": 50.15548081818182,
+   "text": "drags behind like"
+  },
+  {
+   "start": 50.16864781818182,
+   "end": 50.99760581818182,
+   "text": "an anchor and"
+  },
+  {
+   "start": 51.01073081818182,
+   "end": 52.18181381818182,
+   "text": "pulls itself straight."
+  },
+  {
+   "start": 52.48184490909091,
+   "end": 53.06080290909091,
+   "text": "Brake the car"
+  },
+  {
+   "start": 53.073969909090906,
+   "end": 54.024468909090906,
+   "text": "instead, and the"
+  },
+  {
+   "start": 54.03763590909091,
+   "end": 54.81396890909091,
+   "text": "trailer wins."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 2.3658220909090915,
+   "narration_en": "This trailer just flipped the car towing it.",
+   "source_audio_sha256": "edd0ceae4f7601672145fde92b231edd1d3dcca710a0ed168bcafa24fa7aa1fd"
+  },
+  {
+   "start": 2.3658220909090915,
+   "end": 5.363228181818183,
+   "narration_en": "It all started with one heavy box in the wrong spot.",
+   "source_audio_sha256": "f8d30aff4f90647880567f83e2490d76191168b3568a9d1e028424eda9bb91fd"
+  },
+  {
+   "start": 5.363228181818183,
+   "end": 9.558009272727274,
+   "narration_en": "Ten seconds earlier, it was just a little wiggle at sixty miles an hour.",
+   "source_audio_sha256": "d54cf666f0179115db3dcedeb9a0a6bb46395128af2582a1dce9170bf007c19c"
+  },
+  {
+   "start": 9.558009272727274,
+   "end": 15.690665363636365,
+   "narration_en": "A trailer hangs on the hitch ball like a pendulum, and with its weight too far back, every swing comes back bigger.",
+   "source_audio_sha256": "fe5189045929dabc319377b763c340b9dd6ad521b811c3d6056dd5f484f44454"
+  },
+  {
+   "start": 15.690665363636365,
+   "end": 22.152278454545456,
+   "narration_en": "Here's the box: behind the wheels, it lifts weight off the trailer's nose, so almost nothing presses down on the ball.",
+   "source_audio_sha256": "e81bedf73abb2759c40f4a2f8468feacbb066b096adcef49ede36231e5fc5f33"
+  },
+  {
+   "start": 22.152278454545456,
+   "end": 28.54805854545455,
+   "narration_en": "Load it ahead of the axle instead, so about a tenth of the trailer's weight presses on the ball, and every swing dies out.",
+   "source_audio_sha256": "794eb7022c044f599f51c3e15b3b121e1fdcda827249abfc179d45c7fa76e4ce"
+  },
+  {
+   "start": 28.54805854545455,
+   "end": 32.78229763636364,
+   "narration_en": "But a passing semi shoves a wall of air into even a well-loaded trailer.",
+   "source_audio_sha256": "743f25fb67bf70b645fb825f66b4a414600c3a4d73b05b6b147a7dcafce637f5"
+  },
+  {
+   "start": 32.78229763636364,
+   "end": 39.65178572727273,
+   "narration_en": "That's why many hitches clamp the ball between friction pads: the trailer still turns, but every swing gets braked.",
+   "source_audio_sha256": "81c347924ca0ffea83346a041c57f3ffbd43a50d76324d2d4cb1ef44ee0dfbea"
+  },
+  {
+   "start": 39.65178572727273,
+   "end": 45.81548281818182,
+   "narration_en": "And if it sways anyway, don't hit the car's brakes: the trailer keeps coming and shoves the car sideways.",
+   "source_audio_sha256": "97ca31c7c3aaa8c68b7a83e48a2ae6481bca989f6b50250c9b45964444c817d9"
+  },
+  {
+   "start": 45.81548281818182,
+   "end": 52.42184490909091,
+   "narration_en": "Brake only the trailer, with the lever on the brake controller: it drags behind like an anchor and pulls itself straight.",
+   "source_audio_sha256": "2a1aec92ac1260e0518305a823f22790471125df3e6084a2f70ab406f12c6360"
+  },
+  {
+   "start": 52.42184490909091,
+   "end": 55.054,
+   "narration_en": "Brake the car instead, and the trailer wins.",
+   "source_audio_sha256": "110580e2730ffdf4adb9975999f221493131d67ea12f7ce1404bfba46d8f3dbf"
+  }
+ ],
+ "silence_gaps": [
+  0.435104,
+  0.440083,
+  0.431833,
+  0.418771,
+  0.332104,
+  0.419937,
+  0.440521,
+  0.434375,
+  0.455083,
+  0.428167,
+  0.438812
+ ],
+ "loudness": {
+  "integrated_lufs": -16.5,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -15.9,
+   -16.5,
+   -16.6,
+   -17.2,
+   -15.7,
+   -16.3,
+   -15.9,
+   -17.8,
+   -15.9,
+   -16.9,
+   -17.2
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "e0fa090b40600bdeb5556ce76e1274441e37895cc14795a67f94c27b156434e5",
+ "tail_hold_s": 0.8
+}

@@ -1,0 +1,915 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A4-ten",
+    "part": "the ten nuts",
+    "size_min": 0.438,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B2-tighten",
+    "part": "the nut",
+    "size_min": 0.457,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B3-spring",
+    "part": "the stud",
+    "size_min": 0.799,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B4a-clamp",
+    "part": "the clamped stack",
+    "size_min": 0.366,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C1-catch",
+    "part": "the stud's end",
+    "size_min": 0.613,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C5-drain",
+    "part": "the clamped stack",
+    "size_min": 0.363,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D1-never",
+    "part": "the nut",
+    "size_min": 0.401,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D2-shifts",
+    "part": "the wheels' discs",
+    "size_min": 0.415,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D3-loose",
+    "part": "the nuts",
+    "size_min": 0.584,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E1-wrench",
+    "part": "the wrench on a nut",
+    "size_min": 0.637,
+    "inside_min": 0.841
+   },
+   {
+    "label": "G1-arrows",
+    "part": "the hub's face",
+    "size_min": 0.631,
+    "inside_min": 1.0
+   },
+   {
+    "label": "G2-pairs",
+    "part": "two nuts' arrows",
+    "size_min": 0.435,
+    "inside_min": 1.0
+   },
+   {
+    "label": "G3-turns",
+    "part": "the turning nut",
+    "size_min": 0.821,
+    "inside_min": 1.0
+   },
+   {
+    "label": "G4-breaks",
+    "part": "the crooked arrow",
+    "size_min": 0.941,
+    "inside_min": 0.908
+   },
+   {
+    "label": "H2-warning",
+    "part": "the crooked arrow",
+    "size_min": 0.39,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "part_visible": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A4-ten",
+    "median": 0.998,
+    "min": 0.996
+   },
+   {
+    "label": "B2-tighten",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "B3-spring",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "B4a-clamp",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "C1-catch",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "C5-drain",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D1-never",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D2-shifts",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D3-loose",
+    "median": 0.98,
+    "min": 0.973
+   },
+   {
+    "label": "E1-wrench",
+    "median": 0.915,
+    "min": 0.909
+   },
+   {
+    "label": "G1-arrows",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "G2-pairs",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "G3-turns",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "G4-breaks",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "H2-warning",
+    "median": 0.615,
+    "min": 0.609
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 39.6,
+  "wpm": 194,
+  "seconds": 48.449
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 3.22,
+  "subject_in_frame_min": 1.0,
+  "subject_width_min": 0.58
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "ALMOST 400 LB",
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1163
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0,
+    "segment": "A1-flight"
+   },
+   {
+    "line": 2,
+    "cue_s": 6.89,
+    "segment": "B1-grip"
+   },
+   {
+    "line": 3,
+    "cue_s": 13.82,
+    "segment": "C1-catch"
+   },
+   {
+    "line": 4,
+    "cue_s": 21.26,
+    "segment": "D1-never"
+   },
+   {
+    "line": 5,
+    "cue_s": 27.14,
+    "segment": "E1-wrench"
+   },
+   {
+    "line": 6,
+    "cue_s": 31.88,
+    "segment": "F1-hubs"
+   },
+   {
+    "line": 7,
+    "cue_s": 37.53,
+    "segment": "G1-arrows"
+   },
+   {
+    "line": 8,
+    "cue_s": 43.5,
+    "segment": "H1-walk"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 25.832,
+    "sound": "signature reveal sting",
+    "segment": "D4-snap"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "ALMOST 400 LB",
+   "10 NUTS",
+   "LIKE A SPRING",
+   "50,000 LB",
+   "0.24 MM",
+   "2 SHEETS OF PAPER",
+   "PAINT",
+   "CLAMP GONE",
+   "NEVER MOVED",
+   "50-100 MILES",
+   "10 HUBS",
+   "100 NUTS",
+   "EVERY MORNING?",
+   "ORANGE ARROWS",
+   "THE ONLY WARNING"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 3.42
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 148.46230709876542,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.5731665,
+    "rows_in_band": [
+     1010,
+     1172
+    ]
+   },
+   {
+    "t": 1.5205205,
+    "rows_in_band": [
+     1098,
+     1180
+    ]
+   },
+   {
+    "t": 2.3494785,
+    "rows_in_band": [
+     1099,
+     1179
+    ]
+   },
+   {
+    "t": 3.0468539999999997,
+    "rows_in_band": [
+     1104,
+     1169
+    ]
+   },
+   {
+    "t": 3.7836869999999996,
+    "rows_in_band": [
+     1091,
+     1185
+    ]
+   },
+   {
+    "t": 4.7744785,
+    "rows_in_band": [
+     1097,
+     1160
+    ]
+   },
+   {
+    "t": 5.241561,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 6.193894,
+    "rows_in_band": [
+     1097,
+     1171
+    ]
+   },
+   {
+    "t": 7.212056499999999,
+    "rows_in_band": [
+     1099,
+     1171
+    ]
+   },
+   {
+    "t": 7.889681500000001,
+    "rows_in_band": [
+     1106,
+     1184
+    ]
+   },
+   {
+    "t": 8.895743500000002,
+    "rows_in_band": [
+     1098,
+     1181
+    ]
+   },
+   {
+    "t": 9.8078055,
+    "rows_in_band": [
+     1099,
+     1170
+    ]
+   },
+   {
+    "t": 10.623618,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 11.579408500000001,
+    "rows_in_band": [
+     1006,
+     1169
+    ]
+   },
+   {
+    "t": 12.289930000000002,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 13.0267625,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 14.347549500000001,
+    "rows_in_band": [
+     1093,
+     1169
+    ]
+   },
+   {
+    "t": 15.250715500000002,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 16.097028,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   },
+   {
+    "t": 17.094695,
+    "rows_in_band": [
+     1096,
+     1184
+    ]
+   },
+   {
+    "t": 18.037340500000003,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 18.642611000000002,
+    "rows_in_band": [
+     1094,
+     1187
+    ]
+   },
+   {
+    "t": 19.390237,
+    "rows_in_band": [
+     1097,
+     1184
+    ]
+   },
+   {
+    "t": 20.118154,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 20.644445500000003,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 21.616545000000002,
+    "rows_in_band": [
+     1098,
+     1169
+    ]
+   },
+   {
+    "t": 22.383920500000002,
+    "rows_in_band": [
+     1099,
+     1181
+    ]
+   },
+   {
+    "t": 23.157837,
+    "rows_in_band": [
+     1088,
+     1169
+    ]
+   },
+   {
+    "t": 23.901275000000002,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 24.817608,
+    "rows_in_band": [
+     1091,
+     1185
+    ]
+   },
+   {
+    "t": 25.712337,
+    "rows_in_band": [
+     1004,
+     1176
+    ]
+   },
+   {
+    "t": 26.5412745,
+    "rows_in_band": [
+     1098,
+     1161
+    ]
+   },
+   {
+    "t": 27.704186500000006,
+    "rows_in_band": [
+     1003,
+     1172
+    ]
+   },
+   {
+    "t": 28.612082,
+    "rows_in_band": [
+     997,
+     1170
+    ]
+   },
+   {
+    "t": 29.3489365,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 30.164707500000002,
+    "rows_in_band": [
+     1088,
+     1175
+    ]
+   },
+   {
+    "t": 31.105520000000002,
+    "rows_in_band": [
+     1095,
+     1171
+    ]
+   },
+   {
+    "t": 32.202661000000006,
+    "rows_in_band": [
+     1089,
+     1184
+    ]
+   },
+   {
+    "t": 32.873703000000006,
+    "rows_in_band": [
+     1097,
+     1184
+    ]
+   },
+   {
+    "t": 33.551349,
+    "rows_in_band": [
+     1099,
+     1170
+    ]
+   },
+   {
+    "t": 34.235557,
+    "rows_in_band": [
+     1097,
+     1170
+    ]
+   },
+   {
+    "t": 35.158452000000004,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 35.776848,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 36.263702,
+    "rows_in_band": [
+     1114,
+     1181
+    ]
+   },
+   {
+    "t": 36.930014,
+    "rows_in_band": [
+     1095,
+     1184
+    ]
+   },
+   {
+    "t": 37.87582200000001,
+    "rows_in_band": [
+     1097,
+     1171
+    ]
+   },
+   {
+    "t": 38.579780500000005,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 39.564238,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 40.377634,
+    "rows_in_band": [
+     1094,
+     1171
+    ]
+   },
+   {
+    "t": 40.997884,
+    "rows_in_band": [
+     1098,
+     1168
+    ]
+   },
+   {
+    "t": 41.804717000000004,
+    "rows_in_band": [
+     1099,
+     1181
+    ]
+   },
+   {
+    "t": 42.776050500000004,
+    "rows_in_band": [
+     1095,
+     1171
+    ]
+   },
+   {
+    "t": 44.04425450000001,
+    "rows_in_band": [
+     1012,
+     1169
+    ]
+   },
+   {
+    "t": 44.7876715,
+    "rows_in_band": [
+     1093,
+     1185
+    ]
+   },
+   {
+    "t": 45.6997755,
+    "rows_in_band": [
+     1006,
+     1169
+    ]
+   },
+   {
+    "t": 46.532921,
+    "rows_in_band": [
+     1098,
+     1161
+    ]
+   },
+   {
+    "t": 47.026337500000004,
+    "rows_in_band": [
+     1097,
+     1161
+    ]
+   }
+  ],
+  "widest_line_px": 887
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 77,
+  "speech_over_effects_db_min": 11.0,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.7,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 1.98,
+  "steps_median": 1.99,
+  "timeline": {
+   "status": "PASS",
+   "tau_end": 0.3983,
+   "tau_before_0": 0.3983,
+   "speed_in": 0.0366,
+   "speed_out": 0.0392
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "6c97ec933220efcaeb7fca86d92762092575d3c6b5431203cebee74f76bde032"
+ },
+ "frames": 1163,
+ "seconds": 48.458,
+ "narration_sha256": "c735f39a2e03325c9049ab17ba928c6c479781aa73cfe7fda48325164699a07f",
+ "sound": {
+  "events": 77,
+  "speech_over_effects_db_min": 11.0,
+  "worst_line": 1,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.7,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": -0.8
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "cut like a person's edit: a held slow-motion opening on the wheels in the air, a rewind, freeze frames, a punch-in, a cut-open joint with a drawn torque arrow, spring, clamp arrows and a bracketed gap, hand-drawn circles, shakes, a flash on the snap, zoom and whip cuts, word-by-word captions; a card from frame 0 and the voice at once",
+ "segments": [
+  {
+   "label": "A1-flight",
+   "t0": 0.0,
+   "t1": 3.217375
+  },
+  {
+   "label": "A2-speed",
+   "t0": 3.217375,
+   "t1": 4.477916
+  },
+  {
+   "label": "A3-rewind",
+   "t0": 4.477916,
+   "t1": 5.778915
+  },
+  {
+   "label": "A4-ten",
+   "t0": 5.778915,
+   "t1": 6.82889
+  },
+  {
+   "label": "B1-grip",
+   "t0": 6.82889,
+   "t1": 8.391015000000001
+  },
+  {
+   "label": "B2-tighten",
+   "t0": 8.391015000000001,
+   "t1": 9.767806
+  },
+  {
+   "label": "B3-spring",
+   "t0": 9.767806,
+   "t1": 11.092055
+  },
+  {
+   "label": "B4a-clamp",
+   "t0": 11.092055,
+   "t1": 12.144680000000001
+  },
+  {
+   "label": "B4b-50k",
+   "t0": 12.144680000000001,
+   "t1": 13.760446
+  },
+  {
+   "label": "C1-catch",
+   "t0": 13.760446,
+   "t1": 14.914653000000001
+  },
+  {
+   "label": "C2-tiny",
+   "t0": 14.914653000000001,
+   "t1": 16.10732
+  },
+  {
+   "label": "C3-paper",
+   "t0": 16.10732,
+   "t1": 17.64207
+  },
+  {
+   "label": "C4-paint",
+   "t0": 17.64207,
+   "t1": 19.795237
+  },
+  {
+   "label": "C5-drain",
+   "t0": 19.795237,
+   "t1": 21.200504000000002
+  },
+  {
+   "label": "D1-never",
+   "t0": 21.200504000000002,
+   "t1": 22.433629
+  },
+  {
+   "label": "D2-shifts",
+   "t0": 22.433629,
+   "t1": 24.428921000000003
+  },
+  {
+   "label": "D3-loose",
+   "t0": 24.428921000000003,
+   "t1": 25.586796
+  },
+  {
+   "label": "D4-snap",
+   "t0": 25.586796,
+   "t1": 27.084187000000004
+  },
+  {
+   "label": "E1-wrench",
+   "t0": 27.084187000000004,
+   "t1": 29.308937
+  },
+  {
+   "label": "E2-miles",
+   "t0": 29.308937,
+   "t1": 30.466812
+  },
+  {
+   "label": "E3-hundred",
+   "t0": 30.466812,
+   "t1": 31.819495000000003
+  },
+  {
+   "label": "F1-hubs",
+   "t0": 31.819495000000003,
+   "t1": 33.623161
+  },
+  {
+   "label": "F2-nuts",
+   "t0": 33.623161,
+   "t1": 34.736869
+  },
+  {
+   "label": "F3-wrench",
+   "t0": 34.736869,
+   "t1": 35.973702
+  },
+  {
+   "label": "F4-morning",
+   "t0": 35.973702,
+   "t1": 37.466343
+  },
+  {
+   "label": "G1-arrows",
+   "t0": 37.466343,
+   "t1": 39.594217
+  },
+  {
+   "label": "G2-pairs",
+   "t0": 39.594217,
+   "t1": 40.721051
+  },
+  {
+   "label": "G3-turns",
+   "t0": 40.721051,
+   "t1": 41.82155
+  },
+  {
+   "label": "G4-breaks",
+   "t0": 41.82155,
+   "t1": 43.437401
+  },
+  {
+   "label": "H1-walk",
+   "t0": 43.437401,
+   "t1": 44.504234000000004
+  },
+  {
+   "label": "H2-warning",
+   "t0": 44.504234000000004,
+   "t1": 45.973192
+  },
+  {
+   "label": "H3-loop",
+   "t0": 45.973192,
+   "t1": 48.449
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}

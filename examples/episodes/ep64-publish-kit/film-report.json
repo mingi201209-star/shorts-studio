@@ -1,0 +1,861 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "B1-box",
+    "part": "the box",
+    "size_min": 0.461,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D1-ball",
+    "part": "the coupler on the ball",
+    "size_min": 0.749,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E1-behind",
+    "part": "the box behind the wheels",
+    "size_min": 0.712,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E3-zero",
+    "part": "the ball",
+    "size_min": 0.664,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F2-tenth",
+    "part": "the ball",
+    "size_min": 0.665,
+    "inside_min": 1.0
+   },
+   {
+    "label": "H1-pads",
+    "part": "the friction pads",
+    "size_min": 0.667,
+    "inside_min": 0.949
+   },
+   {
+    "label": "J1-lever",
+    "part": "the controller's lever",
+    "size_min": 1.0,
+    "inside_min": 0.739
+   }
+  ]
+ },
+ "part_visible": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "B1-box",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D1-ball",
+    "median": 0.868,
+    "min": 0.866
+   },
+   {
+    "label": "E1-behind",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "E3-zero",
+    "median": 0.858,
+    "min": 0.857
+   },
+   {
+    "label": "F2-tenth",
+    "median": 0.858,
+    "min": 0.857
+   },
+   {
+    "label": "H1-pads",
+    "median": 0.756,
+    "min": 0.75
+   },
+   {
+    "label": "J1-lever",
+    "median": 1.0,
+    "min": 1.0
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 27.9,
+  "wpm": 194,
+  "seconds": 55.854
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 2.31,
+  "subject_in_frame_min": 0.919,
+  "subject_width_min": 0.74
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "ONE BOX",
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1340
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0,
+    "segment": "A1-flip"
+   },
+   {
+    "line": 2,
+    "cue_s": 2.37,
+    "segment": "B1-box"
+   },
+   {
+    "line": 3,
+    "cue_s": 5.36,
+    "segment": "C1-rewind"
+   },
+   {
+    "line": 4,
+    "cue_s": 9.56,
+    "segment": "D1-ball"
+   },
+   {
+    "line": 5,
+    "cue_s": 15.69,
+    "segment": "E1-behind"
+   },
+   {
+    "line": 6,
+    "cue_s": 22.15,
+    "segment": "F1-move"
+   },
+   {
+    "line": 7,
+    "cue_s": 28.55,
+    "segment": "G1-semi"
+   },
+   {
+    "line": 8,
+    "cue_s": 32.78,
+    "segment": "H1-pads"
+   },
+   {
+    "line": 9,
+    "cue_s": 39.65,
+    "segment": "I1-sways"
+   },
+   {
+    "line": 10,
+    "cue_s": 45.82,
+    "segment": "J1-lever"
+   },
+   {
+    "line": 11,
+    "cue_s": 52.42,
+    "segment": "K1-carbrake"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 16.974,
+    "sound": "signature reveal sting",
+    "segment": "E1-behind"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "ONE BOX",
+   "WRONG SPOT",
+   "60 MPH",
+   "BIGGER",
+   "BEHIND THE WHEELS",
+   "0 LB",
+   "1/10",
+   "DIES OUT",
+   "WALL OF AIR",
+   "FRICTION PADS",
+   "BRAKED",
+   "NO CAR BRAKES",
+   "TRAILER BRAKES ONLY",
+   "ANCHOR",
+   "TRAILER WINS"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 3.622
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 105.31533693415638,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.546833,
+    "rows_in_band": [
+     1104,
+     1176
+    ]
+   },
+   {
+    "t": 1.3428955,
+    "rows_in_band": [
+     1099,
+     1174
+    ]
+   },
+   {
+    "t": 1.8889580000000001,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 2.7810925909090916,
+    "rows_in_band": [
+     1368,
+     1447
+    ]
+   },
+   {
+    "t": 3.4652795909090917,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 4.0837175909090915,
+    "rows_in_band": [
+     1378,
+     1449
+    ]
+   },
+   {
+    "t": 4.754780090909092,
+    "rows_in_band": [
+     1381,
+     1465
+    ]
+   },
+   {
+    "t": 6.054811181818183,
+    "rows_in_band": [
+     1006,
+     1181
+    ]
+   },
+   {
+    "t": 7.028498681818183,
+    "rows_in_band": [
+     1095,
+     1186
+    ]
+   },
+   {
+    "t": 7.607457181818183,
+    "rows_in_band": [
+     1088,
+     1187
+    ]
+   },
+   {
+    "t": 8.423228181818184,
+    "rows_in_band": [
+     1106,
+     1184
+    ]
+   },
+   {
+    "t": 9.100873681818184,
+    "rows_in_band": [
+     1098,
+     1171
+    ]
+   },
+   {
+    "t": 10.052217272727274,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 10.723279272727275,
+    "rows_in_band": [
+     1379,
+     1440
+    ]
+   },
+   {
+    "t": 11.210113272727275,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 11.911696272727275,
+    "rows_in_band": [
+     1007,
+     1172
+    ]
+   },
+   {
+    "t": 12.705404772727274,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 13.571425272727275,
+    "rows_in_band": [
+     1099,
+     1182
+    ]
+   },
+   {
+    "t": 14.437446272727275,
+    "rows_in_band": [
+     1100,
+     1186
+    ]
+   },
+   {
+    "t": 15.121675772727276,
+    "rows_in_band": [
+     1100,
+     1187
+    ]
+   },
+   {
+    "t": 16.224352363636363,
+    "rows_in_band": [
+     1380,
+     1440
+    ]
+   },
+   {
+    "t": 17.434851863636368,
+    "rows_in_band": [
+     1288,
+     1462
+    ]
+   },
+   {
+    "t": 18.344580363636368,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 18.995892363636365,
+    "rows_in_band": [
+     1384,
+     1452
+    ]
+   },
+   {
+    "t": 19.861934863636364,
+    "rows_in_band": [
+     1384,
+     1451
+    ]
+   },
+   {
+    "t": 20.879309363636366,
+    "rows_in_band": [
+     1294,
+     1456
+    ]
+   },
+   {
+    "t": 21.642497363636366,
+    "rows_in_band": [
+     1382,
+     1440
+    ]
+   },
+   {
+    "t": 22.528069954545458,
+    "rows_in_band": [
+     1379,
+     1440
+    ]
+   },
+   {
+    "t": 23.13992395454546,
+    "rows_in_band": [
+     1386,
+     1441
+    ]
+   },
+   {
+    "t": 23.946714954545456,
+    "rows_in_band": [
+     1378,
+     1453
+    ]
+   },
+   {
+    "t": 24.714089954545457,
+    "rows_in_band": [
+     1386,
+     1441
+    ]
+   },
+   {
+    "t": 25.398297954545455,
+    "rows_in_band": [
+     1294,
+     1457
+    ]
+   },
+   {
+    "t": 26.148298454545454,
+    "rows_in_band": [
+     1387,
+     1456
+    ]
+   },
+   {
+    "t": 26.88931845454546,
+    "rows_in_band": [
+     1387,
+     1456
+    ]
+   },
+   {
+    "t": 27.81461045454546,
+    "rows_in_band": [
+     1098,
+     1187
+    ]
+   },
+   {
+    "t": 28.96989154545455,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 29.739641045454547,
+    "rows_in_band": [
+     1378,
+     1440
+    ]
+   },
+   {
+    "t": 30.535683045454547,
+    "rows_in_band": [
+     1381,
+     1450
+    ]
+   },
+   {
+    "t": 31.21991204545455,
+    "rows_in_band": [
+     1104,
+     1171
+    ]
+   },
+   {
+    "t": 32.02910004545455,
+    "rows_in_band": [
+     1006,
+     1172
+    ]
+   },
+   {
+    "t": 33.22388063636364,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 34.039672136363635,
+    "rows_in_band": [
+     1377,
+     1456
+    ]
+   },
+   {
+    "t": 35.09229713636364,
+    "rows_in_band": [
+     1294,
+     1441
+    ]
+   },
+   {
+    "t": 36.28071363636364,
+    "rows_in_band": [
+     1384,
+     1456
+    ]
+   },
+   {
+    "t": 37.42727563636363,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 38.38542163636364,
+    "rows_in_band": [
+     1100,
+     1184
+    ]
+   },
+   {
+    "t": 39.05648363636364,
+    "rows_in_band": [
+     1098,
+     1177
+    ]
+   },
+   {
+    "t": 39.909160227272736,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 40.75124372727273,
+    "rows_in_band": [
+     1022,
+     1187
+    ]
+   },
+   {
+    "t": 41.698639727272734,
+    "rows_in_band": [
+     1381,
+     1440
+    ]
+   },
+   {
+    "t": 42.60413922727273,
+    "rows_in_band": [
+     1386,
+     1442
+    ]
+   },
+   {
+    "t": 43.64124322727273,
+    "rows_in_band": [
+     1383,
+     1456
+    ]
+   },
+   {
+    "t": 44.318888727272736,
+    "rows_in_band": [
+     1379,
+     1450
+    ]
+   },
+   {
+    "t": 45.06886822727273,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 46.21102431818182,
+    "rows_in_band": [
+     1387,
+     1456
+    ]
+   },
+   {
+    "t": 46.998106818181824,
+    "rows_in_band": [
+     1386,
+     1453
+    ]
+   },
+   {
+    "t": 47.69966881818182,
+    "rows_in_band": [
+     1387,
+     1441
+    ]
+   },
+   {
+    "t": 48.51966881818182,
+    "rows_in_band": [
+     1287,
+     1441
+    ]
+   },
+   {
+    "t": 49.62258531818182,
+    "rows_in_band": [
+     1379,
+     1456
+    ]
+   },
+   {
+    "t": 50.58312681818182,
+    "rows_in_band": [
+     1379,
+     1451
+    ]
+   },
+   {
+    "t": 51.59627231818182,
+    "rows_in_band": [
+     1006,
+     1187
+    ]
+   },
+   {
+    "t": 52.77132390909091,
+    "rows_in_band": [
+     1091,
+     1170
+    ]
+   },
+   {
+    "t": 53.54921940909091,
+    "rows_in_band": [
+     1098,
+     1173
+    ]
+   },
+   {
+    "t": 54.425802409090906,
+    "rows_in_band": [
+     1106,
+     1170
+    ]
+   }
+  ],
+  "widest_line_px": 874
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 94,
+  "speech_over_effects_db_min": 8.4,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.7,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 3.35,
+  "steps_median": 3.35,
+  "timeline": {
+   "status": "PASS",
+   "clock_end": 10.437,
+   "clock_before_0": 10.437,
+   "speed_in": 0.3099,
+   "speed_out": 0.3082
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "81240f83d67676ceefe05655279a7de97787b4f53abd27a23c4d7cef3b7dfd52"
+ },
+ "frames": 1340,
+ "seconds": 55.833,
+ "narration_sha256": "e0fa090b40600bdeb5556ce76e1274441e37895cc14795a67f94c27b156434e5",
+ "sound": {
+  "events": 94,
+  "speech_over_effects_db_min": 8.4,
+  "worst_line": 1,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.7,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": 14.3
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "cut like a person's edit: a held opening on the trailer going over and dragging the car with it, a glass trailer with the crate glowing inside, the swing's arc and the pendulum's pivot, the floor as a lever on the axle, the ball's load, the semi's wall of air, the pads clamping the ball, the brake lamps, the controller's lever, the anchor's drag, hand-drawn circles and arrows, a rewind, zoom and whip cuts, word-by-word captions; a card from frame 0 and the voice at once",
+ "segments": [
+  {
+   "label": "A1-flip",
+   "t0": 0.0,
+   "t1": 2.3058220909090914
+  },
+  {
+   "label": "B1-box",
+   "t0": 2.3058220909090914,
+   "t1": 5.3032281818181835
+  },
+  {
+   "label": "C1-rewind",
+   "t0": 5.3032281818181835,
+   "t1": 6.777978
+  },
+  {
+   "label": "C2-wiggle",
+   "t0": 6.777978,
+   "t1": 9.498009272727273
+  },
+  {
+   "label": "D1-ball",
+   "t0": 9.498009272727273,
+   "t1": 11.196425000000001
+  },
+  {
+   "label": "D2-pendulum",
+   "t0": 11.196425000000001,
+   "t1": 13.831675
+  },
+  {
+   "label": "D3-bigger",
+   "t0": 13.831675,
+   "t1": 15.630665363636364
+  },
+  {
+   "label": "E1-behind",
+   "t0": 15.630665363636364,
+   "t1": 17.995372
+  },
+  {
+   "label": "E2-lever",
+   "t0": 17.995372,
+   "t1": 19.819580000000002
+  },
+  {
+   "label": "E3-zero",
+   "t0": 19.819580000000002,
+   "t1": 22.092278454545458
+  },
+  {
+   "label": "F1-move",
+   "t0": 22.092278454545458,
+   "t1": 24.035944
+  },
+  {
+   "label": "F2-tenth",
+   "t0": 24.035944,
+   "t1": 26.925902
+  },
+  {
+   "label": "F3-dies",
+   "t0": 26.925902,
+   "t1": 28.48805854545455
+  },
+  {
+   "label": "G1-semi",
+   "t0": 28.48805854545455,
+   "t1": 30.897017
+  },
+  {
+   "label": "G2-shove",
+   "t0": 30.897017,
+   "t1": 32.722297636363635
+  },
+  {
+   "label": "H1-pads",
+   "t0": 32.722297636363635,
+   "t1": 36.310714000000004
+  },
+  {
+   "label": "H2-turns",
+   "t0": 36.310714000000004,
+   "t1": 37.792797
+  },
+  {
+   "label": "H3-braked",
+   "t0": 37.792797,
+   "t1": 39.59178572727273
+  },
+  {
+   "label": "I1-sways",
+   "t0": 39.59178572727273,
+   "t1": 41.119161
+  },
+  {
+   "label": "I2-brakes",
+   "t0": 41.119161,
+   "t1": 42.627577
+  },
+  {
+   "label": "I3-shove",
+   "t0": 42.627577,
+   "t1": 45.75548281818182
+  },
+  {
+   "label": "J1-lever",
+   "t0": 45.75548281818182,
+   "t1": 48.957565
+  },
+  {
+   "label": "J2-anchor",
+   "t0": 48.957565,
+   "t1": 50.865481
+  },
+  {
+   "label": "J3-straight",
+   "t0": 50.865481,
+   "t1": 52.361844909090905
+  },
+  {
+   "label": "K1-carbrake",
+   "t0": 52.361844909090905,
+   "t1": 53.813428
+  },
+  {
+   "label": "K2-loop",
+   "t0": 53.813428,
+   "t1": 55.854
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}

@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:01.03,Caption,,0,0,0,,This trailer just
+Dialogue: 0,0:00:01.05,0:00:01.64,Caption,,0,0,0,,flipped the car
+Dialogue: 0,0:00:01.65,0:00:02.13,Caption,,0,0,0,,towing it.
+Dialogue: 0,0:00:02.43,0:00:03.14,Caption,,0,0,0,,It all started
+Dialogue: 0,0:00:03.15,0:00:03.78,Caption,,0,0,0,,with one heavy
+Dialogue: 0,0:00:03.79,0:00:04.37,Caption,,0,0,0,,box in the
+Dialogue: 0,0:00:04.39,0:00:05.12,Caption,,0,0,0,,wrong spot.
+Dialogue: 0,0:00:05.42,0:00:06.69,Caption,,0,0,0,,Ten seconds earlier,
+Dialogue: 0,0:00:06.82,0:00:07.24,Caption,,0,0,0,,it was just
+Dialogue: 0,0:00:07.25,0:00:07.96,Caption,,0,0,0,,a little wiggle
+Dialogue: 0,0:00:07.98,0:00:08.87,Caption,,0,0,0,,at sixty miles
+Dialogue: 0,0:00:08.88,0:00:09.32,Caption,,0,0,0,,an hour.
+Dialogue: 0,0:00:09.62,0:00:10.49,Caption,,0,0,0,,A trailer hangs
+Dialogue: 0,0:00:10.50,0:00:10.95,Caption,,0,0,0,,on the hitch
+Dialogue: 0,0:00:10.96,0:00:11.46,Caption,,0,0,0,,ball like a
+Dialogue: 0,0:00:11.47,0:00:12.35,Caption,,0,0,0,,pendulum, and with
+Dialogue: 0,0:00:12.36,0:00:13.05,Caption,,0,0,0,,its weight too
+Dialogue: 0,0:00:13.06,0:00:14.08,Caption,,0,0,0,,far back, every
+Dialogue: 0,0:00:14.10,0:00:14.78,Caption,,0,0,0,,swing comes
+Dialogue: 0,0:00:14.79,0:00:15.45,Caption,,0,0,0,,back bigger.
+Dialogue: 0,0:00:15.75,0:00:16.70,Caption,,0,0,0,,Here's the box:
+Dialogue: 0,0:00:16.97,0:00:17.90,Caption,,0,0,0,,behind the wheels,
+Dialogue: 0,0:00:18.04,0:00:18.65,Caption,,0,0,0,,it lifts weight
+Dialogue: 0,0:00:18.67,0:00:19.32,Caption,,0,0,0,,off the trailer's
+Dialogue: 0,0:00:19.34,0:00:20.39,Caption,,0,0,0,,nose, so almost
+Dialogue: 0,0:00:20.40,0:00:21.36,Caption,,0,0,0,,nothing presses down
+Dialogue: 0,0:00:21.37,0:00:21.91,Caption,,0,0,0,,on the ball.
+Dialogue: 0,0:00:22.21,0:00:22.84,Caption,,0,0,0,,Load it ahead
+Dialogue: 0,0:00:22.86,0:00:23.42,Caption,,0,0,0,,of the axle
+Dialogue: 0,0:00:23.44,0:00:24.46,Caption,,0,0,0,,instead, so about
+Dialogue: 0,0:00:24.47,0:00:24.96,Caption,,0,0,0,,a tenth of
+Dialogue: 0,0:00:24.97,0:00:25.83,Caption,,0,0,0,,the trailer's weight
+Dialogue: 0,0:00:25.84,0:00:26.46,Caption,,0,0,0,,presses on the
+Dialogue: 0,0:00:26.47,0:00:27.31,Caption,,0,0,0,,ball, and every
+Dialogue: 0,0:00:27.32,0:00:28.31,Caption,,0,0,0,,swing dies out.
+Dialogue: 0,0:00:28.61,0:00:29.33,Caption,,0,0,0,,But a passing
+Dialogue: 0,0:00:29.34,0:00:30.13,Caption,,0,0,0,,semi shoves a
+Dialogue: 0,0:00:30.15,0:00:30.92,Caption,,0,0,0,,wall of air
+Dialogue: 0,0:00:30.94,0:00:31.50,Caption,,0,0,0,,into even a
+Dialogue: 0,0:00:31.52,0:00:32.54,Caption,,0,0,0,,well-loaded trailer.
+Dialogue: 0,0:00:32.84,0:00:33.61,Caption,,0,0,0,,That's why many
+Dialogue: 0,0:00:33.62,0:00:34.46,Caption,,0,0,0,,hitches clamp the
+Dialogue: 0,0:00:34.47,0:00:35.71,Caption,,0,0,0,,ball between friction
+Dialogue: 0,0:00:35.72,0:00:36.84,Caption,,0,0,0,,pads: the trailer
+Dialogue: 0,0:00:36.85,0:00:38.00,Caption,,0,0,0,,still turns, but
+Dialogue: 0,0:00:38.08,0:00:38.69,Caption,,0,0,0,,every swing
+Dialogue: 0,0:00:38.70,0:00:39.41,Caption,,0,0,0,,gets braked.
+Dialogue: 0,0:00:39.71,0:00:40.11,Caption,,0,0,0,,And if it
+Dialogue: 0,0:00:40.12,0:00:41.38,Caption,,0,0,0,,sways anyway, don't
+Dialogue: 0,0:00:41.40,0:00:42.00,Caption,,0,0,0,,hit the car's
+Dialogue: 0,0:00:42.01,0:00:43.19,Caption,,0,0,0,,brakes: the trailer
+Dialogue: 0,0:00:43.21,0:00:44.08,Caption,,0,0,0,,keeps coming and
+Dialogue: 0,0:00:44.09,0:00:44.55,Caption,,0,0,0,,shoves the
+Dialogue: 0,0:00:44.56,0:00:45.58,Caption,,0,0,0,,car sideways.
+Dialogue: 0,0:00:45.88,0:00:46.55,Caption,,0,0,0,,Brake only the
+Dialogue: 0,0:00:46.56,0:00:47.44,Caption,,0,0,0,,trailer, with the
+Dialogue: 0,0:00:47.45,0:00:47.95,Caption,,0,0,0,,lever on the
+Dialogue: 0,0:00:47.96,0:00:49.08,Caption,,0,0,0,,brake controller: it
+Dialogue: 0,0:00:49.09,0:00:50.16,Caption,,0,0,0,,drags behind like
+Dialogue: 0,0:00:50.17,0:00:51.00,Caption,,0,0,0,,an anchor and
+Dialogue: 0,0:00:51.01,0:00:52.18,Caption,,0,0,0,,pulls itself straight.
+Dialogue: 0,0:00:52.48,0:00:53.06,Caption,,0,0,0,,Brake the car
+Dialogue: 0,0:00:53.07,0:00:54.02,Caption,,0,0,0,,instead, and the
+Dialogue: 0,0:00:54.04,0:00:54.81,Caption,,0,0,0,,trailer wins.

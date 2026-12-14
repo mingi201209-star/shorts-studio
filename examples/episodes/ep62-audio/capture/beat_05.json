@@ -1,0 +1,86 @@
+{
+  "text": "That's why mechanics tighten wheel nuts again after the first fifty to a hundred miles.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.363166
+    },
+    {
+      "text": "why",
+      "start": 0.376333,
+      "end": 0.507916
+    },
+    {
+      "text": "mechanics",
+      "start": 0.521041,
+      "end": 1.099999
+    },
+    {
+      "text": "tighten",
+      "start": 1.113166,
+      "end": 1.481582
+    },
+    {
+      "text": "wheel",
+      "start": 1.49475,
+      "end": 1.665791
+    },
+    {
+      "text": "nuts",
+      "start": 1.678958,
+      "end": 1.902624
+    },
+    {
+      "text": "again",
+      "start": 1.915791,
+      "end": 2.231582
+    },
+    {
+      "text": "after",
+      "start": 2.24475,
+      "end": 2.481583
+    },
+    {
+      "text": "the",
+      "start": 2.49475,
+      "end": 2.573708
+    },
+    {
+      "text": "first",
+      "start": 2.586833,
+      "end": 3.047374
+    },
+    {
+      "text": "fifty",
+      "start": 3.060541,
+      "end": 3.389499
+    },
+    {
+      "text": "to",
+      "start": 3.402625,
+      "end": 3.534208
+    },
+    {
+      "text": "a",
+      "start": 3.547375,
+      "end": 3.6
+    },
+    {
+      "text": "hundred",
+      "start": 3.613166,
+      "end": 3.928957
+    },
+    {
+      "text": "miles",
+      "start": 3.942125,
+      "end": 4.455291
+    }
+  ],
+  "duration": 4.848,
+  "audio_sha256": "6d965a6272698ed4d81c61ef0d8df933e0084ad78c132115667e41b1966a3f75",
+  "available_seconds": 5.099999999999998,
+  "fits": true
+}

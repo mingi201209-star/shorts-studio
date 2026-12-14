@@ -1,0 +1,106 @@
+{
+  "text": "So many newer cars do it for you: the moment you shift into Park, motors clamp the rear brakes.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.34725
+    },
+    {
+      "text": "many",
+      "start": 0.361,
+      "end": 0.622
+    },
+    {
+      "text": "newer",
+      "start": 0.635708,
+      "end": 0.937916
+    },
+    {
+      "text": "cars",
+      "start": 0.951666,
+      "end": 1.322541
+    },
+    {
+      "text": "do",
+      "start": 1.33625,
+      "end": 1.501083
+    },
+    {
+      "text": "it",
+      "start": 1.514833,
+      "end": 1.597249
+    },
+    {
+      "text": "for",
+      "start": 1.611,
+      "end": 1.830791
+    },
+    {
+      "text": "you",
+      "start": 1.8445,
+      "end": 1.995583
+    },
+    {
+      "text": "the",
+      "start": 2.380208,
+      "end": 2.462624
+    },
+    {
+      "text": "moment",
+      "start": 2.476375,
+      "end": 2.8335
+    },
+    {
+      "text": "you",
+      "start": 2.84725,
+      "end": 2.915916
+    },
+    {
+      "text": "shift",
+      "start": 2.929666,
+      "end": 3.300541
+    },
+    {
+      "text": "into",
+      "start": 3.314291,
+      "end": 3.506582
+    },
+    {
+      "text": "Park",
+      "start": 3.520333,
+      "end": 4.014833
+    },
+    {
+      "text": "motors",
+      "start": 4.385708,
+      "end": 4.770333
+    },
+    {
+      "text": "clamp",
+      "start": 4.784083,
+      "end": 5.141208
+    },
+    {
+      "text": "the",
+      "start": 5.154958,
+      "end": 5.237374
+    },
+    {
+      "text": "rear",
+      "start": 5.251083,
+      "end": 5.470874
+    },
+    {
+      "text": "brakes",
+      "start": 5.484625,
+      "end": 5.979125
+    }
+  ],
+  "duration": 6.384,
+  "audio_sha256": "2c7a32fb3b9cd6d62b6e2eb2ee64d3ec0b3d99dc055f14b1702fe8a97f0fb985",
+  "available_seconds": 6.300000000000004,
+  "fits": false
+}

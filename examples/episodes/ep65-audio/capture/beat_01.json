@@ -1,0 +1,96 @@
+{
+  "text": "This empty car rolled down a hill and smashed into another one. And it was in Park.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.402208
+    },
+    {
+      "text": "empty",
+      "start": 0.415916,
+      "end": 0.635707
+    },
+    {
+      "text": "car",
+      "start": 0.649458,
+      "end": 1.061541
+    },
+    {
+      "text": "rolled",
+      "start": 1.075291,
+      "end": 1.336291
+    },
+    {
+      "text": "down",
+      "start": 1.35,
+      "end": 1.542291
+    },
+    {
+      "text": "a",
+      "start": 1.556041,
+      "end": 1.583499
+    },
+    {
+      "text": "hill",
+      "start": 1.59725,
+      "end": 1.995583
+    },
+    {
+      "text": "and",
+      "start": 2.036833,
+      "end": 2.132999
+    },
+    {
+      "text": "smashed",
+      "start": 2.146708,
+      "end": 2.613749
+    },
+    {
+      "text": "into",
+      "start": 2.627458,
+      "end": 2.833499
+    },
+    {
+      "text": "another",
+      "start": 2.84725,
+      "end": 3.218125
+    },
+    {
+      "text": "one",
+      "start": 3.231875,
+      "end": 3.451666
+    },
+    {
+      "text": "And",
+      "start": 3.854958,
+      "end": 4.060999
+    },
+    {
+      "text": "it",
+      "start": 4.074708,
+      "end": 4.143374
+    },
+    {
+      "text": "was",
+      "start": 4.157125,
+      "end": 4.2945
+    },
+    {
+      "text": "in",
+      "start": 4.30825,
+      "end": 4.418125
+    },
+    {
+      "text": "Park",
+      "start": 4.431875,
+      "end": 4.898916
+    }
+  ],
+  "duration": 5.304,
+  "audio_sha256": "414d08f054cb25ad3977b69fc8001c8515a6c4dcc576b75090243d87cedede95",
+  "available_seconds": 5.7,
+  "fits": true
+}

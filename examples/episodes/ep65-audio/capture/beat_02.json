@@ -1,0 +1,86 @@
+{
+  "text": "Because Park is just this: one steel tooth, dropped into a notched wheel inside the transmission.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Because Park",
+      "start": 0.1,
+      "end": 0.882958
+    },
+    {
+      "text": "is",
+      "start": 0.910458,
+      "end": 1.034083
+    },
+    {
+      "text": "just",
+      "start": 1.047791,
+      "end": 1.322499
+    },
+    {
+      "text": "this",
+      "start": 1.33625,
+      "end": 1.762083
+    },
+    {
+      "text": "one",
+      "start": 2.036833,
+      "end": 2.215416
+    },
+    {
+      "text": "steel",
+      "start": 2.229125,
+      "end": 2.545041
+    },
+    {
+      "text": "tooth",
+      "start": 2.558791,
+      "end": 2.957124
+    },
+    {
+      "text": "dropped",
+      "start": 3.176916,
+      "end": 3.492832
+    },
+    {
+      "text": "into",
+      "start": 3.506583,
+      "end": 3.740083
+    },
+    {
+      "text": "a",
+      "start": 3.753833,
+      "end": 3.808791
+    },
+    {
+      "text": "notched",
+      "start": 3.822541,
+      "end": 4.275832
+    },
+    {
+      "text": "wheel",
+      "start": 4.289541,
+      "end": 4.426916
+    },
+    {
+      "text": "inside",
+      "start": 4.440666,
+      "end": 4.893957
+    },
+    {
+      "text": "the",
+      "start": 4.907708,
+      "end": 4.976374
+    },
+    {
+      "text": "transmission",
+      "start": 4.990125,
+      "end": 5.718166
+    }
+  ],
+  "duration": 6.12,
+  "audio_sha256": "419d2f4165728ddf0a6e725b99ded44b49f32946c2921f27403025deb066acac",
+  "available_seconds": 5.3999999999999995,
+  "fits": false
+}

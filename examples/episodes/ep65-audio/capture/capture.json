@@ -1,0 +1,1008 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "This empty car rolled down a hill and smashed into another one. And it was in Park.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.1,
+          "end": 0.402208
+        },
+        {
+          "text": "empty",
+          "start": 0.415916,
+          "end": 0.635707
+        },
+        {
+          "text": "car",
+          "start": 0.649458,
+          "end": 1.061541
+        },
+        {
+          "text": "rolled",
+          "start": 1.075291,
+          "end": 1.336291
+        },
+        {
+          "text": "down",
+          "start": 1.35,
+          "end": 1.542291
+        },
+        {
+          "text": "a",
+          "start": 1.556041,
+          "end": 1.583499
+        },
+        {
+          "text": "hill",
+          "start": 1.59725,
+          "end": 1.995583
+        },
+        {
+          "text": "and",
+          "start": 2.036833,
+          "end": 2.132999
+        },
+        {
+          "text": "smashed",
+          "start": 2.146708,
+          "end": 2.613749
+        },
+        {
+          "text": "into",
+          "start": 2.627458,
+          "end": 2.833499
+        },
+        {
+          "text": "another",
+          "start": 2.84725,
+          "end": 3.218125
+        },
+        {
+          "text": "one",
+          "start": 3.231875,
+          "end": 3.451666
+        },
+        {
+          "text": "And",
+          "start": 3.854958,
+          "end": 4.060999
+        },
+        {
+          "text": "it",
+          "start": 4.074708,
+          "end": 4.143374
+        },
+        {
+          "text": "was",
+          "start": 4.157125,
+          "end": 4.2945
+        },
+        {
+          "text": "in",
+          "start": 4.30825,
+          "end": 4.418125
+        },
+        {
+          "text": "Park",
+          "start": 4.431875,
+          "end": 4.898916
+        }
+      ],
+      "duration": 5.304,
+      "audio_sha256": "414d08f054cb25ad3977b69fc8001c8515a6c4dcc576b75090243d87cedede95",
+      "available_seconds": 5.7,
+      "fits": true
+    },
+    {
+      "text": "Because Park is just this: one steel tooth, dropped into a notched wheel inside the transmission.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Because Park",
+          "start": 0.1,
+          "end": 0.882958
+        },
+        {
+          "text": "is",
+          "start": 0.910458,
+          "end": 1.034083
+        },
+        {
+          "text": "just",
+          "start": 1.047791,
+          "end": 1.322499
+        },
+        {
+          "text": "this",
+          "start": 1.33625,
+          "end": 1.762083
+        },
+        {
+          "text": "one",
+          "start": 2.036833,
+          "end": 2.215416
+        },
+        {
+          "text": "steel",
+          "start": 2.229125,
+          "end": 2.545041
+        },
+        {
+          "text": "tooth",
+          "start": 2.558791,
+          "end": 2.957124
+        },
+        {
+          "text": "dropped",
+          "start": 3.176916,
+          "end": 3.492832
+        },
+        {
+          "text": "into",
+          "start": 3.506583,
+          "end": 3.740083
+        },
+        {
+          "text": "a",
+          "start": 3.753833,
+          "end": 3.808791
+        },
+        {
+          "text": "notched",
+          "start": 3.822541,
+          "end": 4.275832
+        },
+        {
+          "text": "wheel",
+          "start": 4.289541,
+          "end": 4.426916
+        },
+        {
+          "text": "inside",
+          "start": 4.440666,
+          "end": 4.893957
+        },
+        {
+          "text": "the",
+          "start": 4.907708,
+          "end": 4.976374
+        },
+        {
+          "text": "transmission",
+          "start": 4.990125,
+          "end": 5.718166
+        }
+      ],
+      "duration": 6.12,
+      "audio_sha256": "419d2f4165728ddf0a6e725b99ded44b49f32946c2921f27403025deb066acac",
+      "available_seconds": 5.3999999999999995,
+      "fits": false
+    },
+    {
+      "text": "On a steep hill, the car leans on that tooth with more than half a ton of force.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "On",
+          "start": 0.1,
+          "end": 0.319791
+        },
+        {
+          "text": "a",
+          "start": 0.3335,
+          "end": 0.388458
+        },
+        {
+          "text": "steep",
+          "start": 0.402208,
+          "end": 0.704416
+        },
+        {
+          "text": "hill",
+          "start": 0.718125,
+          "end": 1.047791
+        },
+        {
+          "text": "the",
+          "start": 1.281333,
+          "end": 1.391208
+        },
+        {
+          "text": "car",
+          "start": 1.404958,
+          "end": 1.707166
+        },
+        {
+          "text": "leans",
+          "start": 1.720875,
+          "end": 1.954375
+        },
+        {
+          "text": "on",
+          "start": 1.968125,
+          "end": 2.064291
+        },
+        {
+          "text": "that",
+          "start": 2.078041,
+          "end": 2.242874
+        },
+        {
+          "text": "tooth",
+          "start": 2.256583,
+          "end": 2.599999
+        },
+        {
+          "text": "with",
+          "start": 2.61375,
+          "end": 2.751125
+        },
+        {
+          "text": "more",
+          "start": 2.764833,
+          "end": 3.080749
+        },
+        {
+          "text": "than",
+          "start": 3.0945,
+          "end": 3.245583
+        },
+        {
+          "text": "half",
+          "start": 3.259333,
+          "end": 3.492833
+        },
+        {
+          "text": "a",
+          "start": 3.506583,
+          "end": 3.561541
+        },
+        {
+          "text": "ton",
+          "start": 3.575291,
+          "end": 3.767582
+        },
+        {
+          "text": "of",
+          "start": 3.781333,
+          "end": 3.849999
+        },
+        {
+          "text": "force",
+          "start": 3.86375,
+          "end": 4.413208
+        }
+      ],
+      "duration": 4.824,
+      "audio_sha256": "4d6de5c96b428000f6343b720be771553aad539aa2af55d54c91a2badacd8f57",
+      "available_seconds": 6.000000000000002,
+      "fits": true
+    },
+    {
+      "text": "That's why the shifter sticks, then clunks, when you leave Park on a hill. It's called torque lock.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.34725
+        },
+        {
+          "text": "why",
+          "start": 0.361,
+          "end": 0.470875
+        },
+        {
+          "text": "the",
+          "start": 0.484625,
+          "end": 0.567041
+        },
+        {
+          "text": "shifter",
+          "start": 0.58075,
+          "end": 0.992833
+        },
+        {
+          "text": "sticks",
+          "start": 1.006583,
+          "end": 1.556041
+        },
+        {
+          "text": "then",
+          "start": 1.720875,
+          "end": 1.899458
+        },
+        {
+          "text": "clunks",
+          "start": 1.913166,
+          "end": 2.503832
+        },
+        {
+          "text": "when",
+          "start": 2.58625,
+          "end": 2.723625
+        },
+        {
+          "text": "you",
+          "start": 2.737375,
+          "end": 2.84725
+        },
+        {
+          "text": "leave",
+          "start": 2.861,
+          "end": 3.0945
+        },
+        {
+          "text": "Park",
+          "start": 3.10825,
+          "end": 3.451666
+        },
+        {
+          "text": "on",
+          "start": 3.465375,
+          "end": 3.547791
+        },
+        {
+          "text": "a",
+          "start": 3.561541,
+          "end": 3.588999
+        },
+        {
+          "text": "hill",
+          "start": 3.60275,
+          "end": 4.001083
+        },
+        {
+          "text": "It's",
+          "start": 4.404375,
+          "end": 4.624166
+        },
+        {
+          "text": "called",
+          "start": 4.637916,
+          "end": 4.926374
+        },
+        {
+          "text": "torque",
+          "start": 4.940125,
+          "end": 5.214833
+        },
+        {
+          "text": "lock",
+          "start": 5.228583,
+          "end": 5.599458
+        }
+      ],
+      "duration": 6.0,
+      "audio_sha256": "b8f05dbf7b9b1c4539181d7f29e2a3da58a5d2bf3f89fa62e02d1ecc419fad6f",
+      "available_seconds": 6.0,
+      "fits": false
+    },
+    {
+      "text": "And if the tooth doesn't drop all the way in, that force shoves it out, and the car rolls.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "And",
+          "start": 0.1,
+          "end": 0.306041
+        },
+        {
+          "text": "if",
+          "start": 0.319791,
+          "end": 0.402207
+        },
+        {
+          "text": "the",
+          "start": 0.415916,
+          "end": 0.498332
+        },
+        {
+          "text": "tooth",
+          "start": 0.512083,
+          "end": 0.786791
+        },
+        {
+          "text": "doesn't",
+          "start": 0.800541,
+          "end": 1.075249
+        },
+        {
+          "text": "drop",
+          "start": 1.089,
+          "end": 1.418666
+        },
+        {
+          "text": "all",
+          "start": 1.432416,
+          "end": 1.583499
+        },
+        {
+          "text": "the",
+          "start": 1.59725,
+          "end": 1.693416
+        },
+        {
+          "text": "way",
+          "start": 1.707125,
+          "end": 1.913166
+        },
+        {
+          "text": "in",
+          "start": 1.926916,
+          "end": 2.187916
+        },
+        {
+          "text": "that",
+          "start": 2.421416,
+          "end": 2.572499
+        },
+        {
+          "text": "force",
+          "start": 2.58625,
+          "end": 2.970875
+        },
+        {
+          "text": "shoves",
+          "start": 2.984625,
+          "end": 3.273083
+        },
+        {
+          "text": "it",
+          "start": 3.286833,
+          "end": 3.369249
+        },
+        {
+          "text": "out",
+          "start": 3.382958,
+          "end": 3.657666
+        },
+        {
+          "text": "and",
+          "start": 4.014833,
+          "end": 4.069791
+        },
+        {
+          "text": "the",
+          "start": 4.0835,
+          "end": 4.165916
+        },
+        {
+          "text": "car",
+          "start": 4.179666,
+          "end": 4.509332
+        },
+        {
+          "text": "rolls",
+          "start": 4.523083,
+          "end": 4.962624
+        }
+      ],
+      "duration": 5.376,
+      "audio_sha256": "2ec97f8983c9c30fbebd072c166afee1d7f4c48f7a5c85a99bf627982cec5c7d",
+      "available_seconds": 6.299999999999997,
+      "fits": true
+    },
+    {
+      "text": "Just two recalls, about six months apart, covered over a million vehicles that might roll away in Park.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Just",
+          "start": 0.1,
+          "end": 0.415916
+        },
+        {
+          "text": "two",
+          "start": 0.429666,
+          "end": 0.580749
+        },
+        {
+          "text": "recalls",
+          "start": 0.5945,
+          "end": 1.143958
+        },
+        {
+          "text": "about",
+          "start": 1.308791,
+          "end": 1.569791
+        },
+        {
+          "text": "six",
+          "start": 1.5835,
+          "end": 1.954375
+        },
+        {
+          "text": "months",
+          "start": 1.968125,
+          "end": 2.242833
+        },
+        {
+          "text": "apart",
+          "start": 2.256583,
+          "end": 2.723624
+        },
+        {
+          "text": "covered",
+          "start": 3.067041,
+          "end": 3.410457
+        },
+        {
+          "text": "over",
+          "start": 3.437916,
+          "end": 3.726374
+        },
+        {
+          "text": "a",
+          "start": 3.740125,
+          "end": 3.781333
+        },
+        {
+          "text": "million",
+          "start": 3.795041,
+          "end": 4.303291
+        },
+        {
+          "text": "vehicles",
+          "start": 4.317041,
+          "end": 4.852749
+        },
+        {
+          "text": "that",
+          "start": 4.8665,
+          "end": 5.017583
+        },
+        {
+          "text": "might",
+          "start": 5.031333,
+          "end": 5.388458
+        },
+        {
+          "text": "roll",
+          "start": 5.402208,
+          "end": 5.649458
+        },
+        {
+          "text": "away",
+          "start": 5.663166,
+          "end": 5.951624
+        },
+        {
+          "text": "in",
+          "start": 5.965375,
+          "end": 6.089
+        },
+        {
+          "text": "Park",
+          "start": 6.10275,
+          "end": 6.556041
+        }
+      ],
+      "duration": 6.96,
+      "audio_sha256": "7ac86e09d93f5809c0f1c98f40396b1762a5baeb7d4934758dce6760dab65b7a",
+      "available_seconds": 6.0,
+      "fits": false
+    },
+    {
+      "text": "The fix: set the parking brake first. Then the brakes hold the car, not the tooth.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.292291
+        },
+        {
+          "text": "fix",
+          "start": 0.306041,
+          "end": 0.855499
+        },
+        {
+          "text": "set",
+          "start": 1.198916,
+          "end": 1.377499
+        },
+        {
+          "text": "the",
+          "start": 1.391208,
+          "end": 1.487374
+        },
+        {
+          "text": "parking",
+          "start": 1.501083,
+          "end": 1.899416
+        },
+        {
+          "text": "brake",
+          "start": 1.913166,
+          "end": 2.201624
+        },
+        {
+          "text": "first",
+          "start": 2.215375,
+          "end": 2.737333
+        },
+        {
+          "text": "Then",
+          "start": 3.140666,
+          "end": 3.387916
+        },
+        {
+          "text": "the",
+          "start": 3.401666,
+          "end": 3.484082
+        },
+        {
+          "text": "brakes",
+          "start": 3.497791,
+          "end": 3.882416
+        },
+        {
+          "text": "hold",
+          "start": 3.896166,
+          "end": 4.157166
+        },
+        {
+          "text": "the",
+          "start": 4.170875,
+          "end": 4.239541
+        },
+        {
+          "text": "car",
+          "start": 4.253291,
+          "end": 4.637916
+        },
+        {
+          "text": "not",
+          "start": 5.06375,
+          "end": 5.214833
+        },
+        {
+          "text": "the",
+          "start": 5.228583,
+          "end": 5.324749
+        },
+        {
+          "text": "tooth",
+          "start": 5.338458,
+          "end": 5.777999
+        }
+      ],
+      "duration": 6.192,
+      "audio_sha256": "f497981083333b02dd5671cf792a6b78f0890ae6ca29714755a019c95bcaa722",
+      "available_seconds": 5.399999999999999,
+      "fits": false
+    },
+    {
+      "text": "But only in that order. Shift into Park first, and the car has already settled onto the tooth.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.306041
+        },
+        {
+          "text": "only",
+          "start": 0.34725,
+          "end": 0.58075
+        },
+        {
+          "text": "in",
+          "start": 0.5945,
+          "end": 0.690666
+        },
+        {
+          "text": "that",
+          "start": 0.704375,
+          "end": 0.882958
+        },
+        {
+          "text": "order",
+          "start": 0.896708,
+          "end": 1.267583
+        },
+        {
+          "text": "Shift",
+          "start": 1.670875,
+          "end": 2.082958
+        },
+        {
+          "text": "into",
+          "start": 2.096708,
+          "end": 2.261541
+        },
+        {
+          "text": "Park",
+          "start": 2.275291,
+          "end": 2.618707
+        },
+        {
+          "text": "first",
+          "start": 2.632416,
+          "end": 3.099457
+        },
+        {
+          "text": "and",
+          "start": 3.401666,
+          "end": 3.456624
+        },
+        {
+          "text": "the",
+          "start": 3.470333,
+          "end": 3.566499
+        },
+        {
+          "text": "car",
+          "start": 3.580208,
+          "end": 3.896124
+        },
+        {
+          "text": "has",
+          "start": 3.909875,
+          "end": 4.060958
+        },
+        {
+          "text": "already",
+          "start": 4.074708,
+          "end": 4.445583
+        },
+        {
+          "text": "settled",
+          "start": 4.459333,
+          "end": 4.912624
+        },
+        {
+          "text": "onto",
+          "start": 4.926375,
+          "end": 5.132416
+        },
+        {
+          "text": "the",
+          "start": 5.146166,
+          "end": 5.242332
+        },
+        {
+          "text": "tooth",
+          "start": 5.256041,
+          "end": 5.709332
+        }
+      ],
+      "duration": 6.12,
+      "audio_sha256": "bf6c3b0382976248f53d3da6c3fab253fa41b6dedc3865179831814ae88774c4",
+      "available_seconds": 6.0,
+      "fits": false
+    },
+    {
+      "text": "So many newer cars do it for you: the moment you shift into Park, motors clamp the rear brakes.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.34725
+        },
+        {
+          "text": "many",
+          "start": 0.361,
+          "end": 0.622
+        },
+        {
+          "text": "newer",
+          "start": 0.635708,
+          "end": 0.937916
+        },
+        {
+          "text": "cars",
+          "start": 0.951666,
+          "end": 1.322541
+        },
+        {
+          "text": "do",
+          "start": 1.33625,
+          "end": 1.501083
+        },
+        {
+          "text": "it",
+          "start": 1.514833,
+          "end": 1.597249
+        },
+        {
+          "text": "for",
+          "start": 1.611,
+          "end": 1.830791
+        },
+        {
+          "text": "you",
+          "start": 1.8445,
+          "end": 1.995583
+        },
+        {
+          "text": "the",
+          "start": 2.380208,
+          "end": 2.462624
+        },
+        {
+          "text": "moment",
+          "start": 2.476375,
+          "end": 2.8335
+        },
+        {
+          "text": "you",
+          "start": 2.84725,
+          "end": 2.915916
+        },
+        {
+          "text": "shift",
+          "start": 2.929666,
+          "end": 3.300541
+        },
+        {
+          "text": "into",
+          "start": 3.314291,
+          "end": 3.506582
+        },
+        {
+          "text": "Park",
+          "start": 3.520333,
+          "end": 4.014833
+        },
+        {
+          "text": "motors",
+          "start": 4.385708,
+          "end": 4.770333
+        },
+        {
+          "text": "clamp",
+          "start": 4.784083,
+          "end": 5.141208
+        },
+        {
+          "text": "the",
+          "start": 5.154958,
+          "end": 5.237374
+        },
+        {
+          "text": "rear",
+          "start": 5.251083,
+          "end": 5.470874
+        },
+        {
+          "text": "brakes",
+          "start": 5.484625,
+          "end": 5.979125
+        }
+      ],
+      "duration": 6.384,
+      "audio_sha256": "2c7a32fb3b9cd6d62b6e2eb2ee64d3ec0b3d99dc055f14b1702fe8a97f0fb985",
+      "available_seconds": 6.300000000000004,
+      "fits": false
+    },
+    {
+      "text": "Skip both, and one steel tooth is all that holds a ton and a half of car on a hill.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Skip",
+          "start": 0.1,
+          "end": 0.525833
+        },
+        {
+          "text": "both",
+          "start": 0.539541,
+          "end": 0.951624
+        },
+        {
+          "text": "and",
+          "start": 1.157708,
+          "end": 1.295083
+        },
+        {
+          "text": "one",
+          "start": 1.308791,
+          "end": 1.501082
+        },
+        {
+          "text": "steel",
+          "start": 1.514833,
+          "end": 1.844499
+        },
+        {
+          "text": "tooth",
+          "start": 1.85825,
+          "end": 2.187916
+        },
+        {
+          "text": "is",
+          "start": 2.215375,
+          "end": 2.380208
+        },
+        {
+          "text": "all",
+          "start": 2.393958,
+          "end": 2.613749
+        },
+        {
+          "text": "that",
+          "start": 2.627458,
+          "end": 2.764833
+        },
+        {
+          "text": "holds",
+          "start": 2.778583,
+          "end": 3.067041
+        },
+        {
+          "text": "a",
+          "start": 3.08075,
+          "end": 3.149416
+        },
+        {
+          "text": "ton",
+          "start": 3.163166,
+          "end": 3.657666
+        },
+        {
+          "text": "and",
+          "start": 3.753833,
+          "end": 3.877458
+        },
+        {
+          "text": "a",
+          "start": 3.891208,
+          "end": 3.918666
+        },
+        {
+          "text": "half",
+          "start": 3.932416,
+          "end": 4.262082
+        },
+        {
+          "text": "of",
+          "start": 4.275833,
+          "end": 4.385708
+        },
+        {
+          "text": "car",
+          "start": 4.399458,
+          "end": 4.729124
+        },
+        {
+          "text": "on",
+          "start": 4.742875,
+          "end": 4.839041
+        },
+        {
+          "text": "a",
+          "start": 4.85275,
+          "end": 4.880208
+        },
+        {
+          "text": "hill",
+          "start": 4.893958,
+          "end": 5.237374
+        }
+      ],
+      "duration": 5.64,
+      "audio_sha256": "248ef373c8b762d9b8190f64196666d868bc783b02242546d375389f16fa5abb",
+      "available_seconds": 6.699999999999996,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 58.92,
+  "target_seconds": 30,
+  "production_approved": false
+}

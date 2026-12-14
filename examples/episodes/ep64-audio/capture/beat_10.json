@@ -1,0 +1,116 @@
+{
+  "text": "Brake only the trailer, with the lever on the brake controller: it drags behind like an anchor and pulls itself straight.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "Brake",
+      "start": 0.1,
+      "end": 0.468416
+    },
+    {
+      "text": "only",
+      "start": 0.49475,
+      "end": 0.678958
+    },
+    {
+      "text": "the",
+      "start": 0.692125,
+      "end": 0.771083
+    },
+    {
+      "text": "trailer",
+      "start": 0.784208,
+      "end": 1.257874
+    },
+    {
+      "text": "with",
+      "start": 1.49475,
+      "end": 1.652625
+    },
+    {
+      "text": "the",
+      "start": 1.665791,
+      "end": 1.757916
+    },
+    {
+      "text": "lever",
+      "start": 1.771041,
+      "end": 2.099999
+    },
+    {
+      "text": "on",
+      "start": 2.113166,
+      "end": 2.178957
+    },
+    {
+      "text": "the",
+      "start": 2.192125,
+      "end": 2.271083
+    },
+    {
+      "text": "brake",
+      "start": 2.284208,
+      "end": 2.573666
+    },
+    {
+      "text": "controller",
+      "start": 2.586833,
+      "end": 3.178958
+    },
+    {
+      "text": "it",
+      "start": 3.507875,
+      "end": 3.586833
+    },
+    {
+      "text": "drags",
+      "start": 3.6,
+      "end": 4.007875
+    },
+    {
+      "text": "behind",
+      "start": 4.021041,
+      "end": 4.521041
+    },
+    {
+      "text": "like",
+      "start": 4.534208,
+      "end": 4.665791
+    },
+    {
+      "text": "an",
+      "start": 4.678958,
+      "end": 4.823708
+    },
+    {
+      "text": "anchor",
+      "start": 4.85,
+      "end": 5.310541
+    },
+    {
+      "text": "and",
+      "start": 5.415791,
+      "end": 5.507916
+    },
+    {
+      "text": "pulls",
+      "start": 5.521041,
+      "end": 5.849999
+    },
+    {
+      "text": "itself",
+      "start": 5.863166,
+      "end": 6.218416
+    },
+    {
+      "text": "straight",
+      "start": 6.231583,
+      "end": 6.692124
+    }
+  ],
+  "duration": 7.08,
+  "audio_sha256": "30d08b028d2880c3f97cc7656126acffaca58ec6f919753f78d976653d4e1c72",
+  "available_seconds": 6.5,
+  "fits": false
+}

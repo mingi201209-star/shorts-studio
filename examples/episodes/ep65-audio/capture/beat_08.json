@@ -1,0 +1,101 @@
+{
+  "text": "But only in that order. Shift into Park first, and the car has already settled onto the tooth.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.306041
+    },
+    {
+      "text": "only",
+      "start": 0.34725,
+      "end": 0.58075
+    },
+    {
+      "text": "in",
+      "start": 0.5945,
+      "end": 0.690666
+    },
+    {
+      "text": "that",
+      "start": 0.704375,
+      "end": 0.882958
+    },
+    {
+      "text": "order",
+      "start": 0.896708,
+      "end": 1.267583
+    },
+    {
+      "text": "Shift",
+      "start": 1.670875,
+      "end": 2.082958
+    },
+    {
+      "text": "into",
+      "start": 2.096708,
+      "end": 2.261541
+    },
+    {
+      "text": "Park",
+      "start": 2.275291,
+      "end": 2.618707
+    },
+    {
+      "text": "first",
+      "start": 2.632416,
+      "end": 3.099457
+    },
+    {
+      "text": "and",
+      "start": 3.401666,
+      "end": 3.456624
+    },
+    {
+      "text": "the",
+      "start": 3.470333,
+      "end": 3.566499
+    },
+    {
+      "text": "car",
+      "start": 3.580208,
+      "end": 3.896124
+    },
+    {
+      "text": "has",
+      "start": 3.909875,
+      "end": 4.060958
+    },
+    {
+      "text": "already",
+      "start": 4.074708,
+      "end": 4.445583
+    },
+    {
+      "text": "settled",
+      "start": 4.459333,
+      "end": 4.912624
+    },
+    {
+      "text": "onto",
+      "start": 4.926375,
+      "end": 5.132416
+    },
+    {
+      "text": "the",
+      "start": 5.146166,
+      "end": 5.242332
+    },
+    {
+      "text": "tooth",
+      "start": 5.256041,
+      "end": 5.709332
+    }
+  ],
+  "duration": 6.12,
+  "audio_sha256": "bf6c3b0382976248f53d3da6c3fab253fa41b6dedc3865179831814ae88774c4",
+  "available_seconds": 6.0,
+  "fits": false
+}

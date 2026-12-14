@@ -1,0 +1,106 @@
+{
+  "text": "And if it sways anyway, don't hit the car's brakes: the trailer keeps coming and shoves the car sideways.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.1,
+      "end": 0.297375
+    },
+    {
+      "text": "if",
+      "start": 0.310541,
+      "end": 0.402666
+    },
+    {
+      "text": "it",
+      "start": 0.415791,
+      "end": 0.494749
+    },
+    {
+      "text": "sways",
+      "start": 0.507875,
+      "end": 0.902625
+    },
+    {
+      "text": "anyway",
+      "start": 0.915791,
+      "end": 1.455249
+    },
+    {
+      "text": "don't",
+      "start": 1.547375,
+      "end": 1.771041
+    },
+    {
+      "text": "hit",
+      "start": 1.784208,
+      "end": 1.928958
+    },
+    {
+      "text": "the",
+      "start": 1.942125,
+      "end": 2.03425
+    },
+    {
+      "text": "car's",
+      "start": 2.047375,
+      "end": 2.3895
+    },
+    {
+      "text": "brakes",
+      "start": 2.402625,
+      "end": 2.915791
+    },
+    {
+      "text": "the",
+      "start": 3.192125,
+      "end": 3.297375
+    },
+    {
+      "text": "trailer",
+      "start": 3.310541,
+      "end": 3.718416
+    },
+    {
+      "text": "keeps",
+      "start": 3.731583,
+      "end": 3.981583
+    },
+    {
+      "text": "coming",
+      "start": 3.99475,
+      "end": 4.455291
+    },
+    {
+      "text": "and",
+      "start": 4.547375,
+      "end": 4.6
+    },
+    {
+      "text": "shoves",
+      "start": 4.613166,
+      "end": 4.968416
+    },
+    {
+      "text": "the",
+      "start": 4.981583,
+      "end": 5.073708
+    },
+    {
+      "text": "car",
+      "start": 5.086833,
+      "end": 5.336833
+    },
+    {
+      "text": "sideways",
+      "start": 5.35,
+      "end": 6.1
+    }
+  ],
+  "duration": 6.504,
+  "audio_sha256": "007e8a862568ace63c6ee391c30d07b4d0446525f379a5f1181ce76f4dc5c612",
+  "available_seconds": 5.899999999999999,
+  "fits": false
+}

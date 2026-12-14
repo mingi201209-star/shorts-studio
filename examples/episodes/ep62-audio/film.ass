@@ -1,0 +1,68 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:01.09,Caption,,0,0,0,,Almost four hundred
+Dialogue: 0,0:00:01.10,0:00:01.94,Caption,,0,0,0,,pounds of wheels
+Dialogue: 0,0:00:01.95,0:00:02.74,Caption,,0,0,0,,just flew off
+Dialogue: 0,0:00:02.76,0:00:03.34,Caption,,0,0,0,,this truck at
+Dialogue: 0,0:00:03.35,0:00:04.22,Caption,,0,0,0,,highway speed.
+Dialogue: 0,0:00:04.52,0:00:05.03,Caption,,0,0,0,,All that held
+Dialogue: 0,0:00:05.04,0:00:05.44,Caption,,0,0,0,,them on?
+Dialogue: 0,0:00:05.82,0:00:06.57,Caption,,0,0,0,,Ten nuts.
+Dialogue: 0,0:00:06.95,0:00:07.48,Caption,,0,0,0,,But the nuts
+Dialogue: 0,0:00:07.49,0:00:08.29,Caption,,0,0,0,,don't just grip.
+Dialogue: 0,0:00:08.43,0:00:09.36,Caption,,0,0,0,,Tighten one, and
+Dialogue: 0,0:00:09.37,0:00:10.24,Caption,,0,0,0,,its bolt stretches
+Dialogue: 0,0:00:10.26,0:00:10.99,Caption,,0,0,0,,like a spring,
+Dialogue: 0,0:00:11.13,0:00:12.03,Caption,,0,0,0,,clamping the wheel
+Dialogue: 0,0:00:12.04,0:00:12.54,Caption,,0,0,0,,with fifty
+Dialogue: 0,0:00:12.55,0:00:13.50,Caption,,0,0,0,,thousand pounds.
+Dialogue: 0,0:00:13.88,0:00:14.81,Caption,,0,0,0,,Here's the catch:
+Dialogue: 0,0:00:14.95,0:00:15.55,Caption,,0,0,0,,that stretch is
+Dialogue: 0,0:00:15.56,0:00:16.63,Caption,,0,0,0,,tiny, about two
+Dialogue: 0,0:00:16.65,0:00:17.54,Caption,,0,0,0,,sheets of paper.
+Dialogue: 0,0:00:17.68,0:00:18.39,Caption,,0,0,0,,Let some paint
+Dialogue: 0,0:00:18.41,0:00:18.88,Caption,,0,0,0,,in the joint
+Dialogue: 0,0:00:18.89,0:00:19.89,Caption,,0,0,0,,squash flat, and
+Dialogue: 0,0:00:19.90,0:00:20.34,Caption,,0,0,0,,the clamp
+Dialogue: 0,0:00:20.35,0:00:20.94,Caption,,0,0,0,,drains away.
+Dialogue: 0,0:00:21.32,0:00:21.91,Caption,,0,0,0,,The nut never
+Dialogue: 0,0:00:21.93,0:00:22.84,Caption,,0,0,0,,moved, but now
+Dialogue: 0,0:00:22.86,0:00:23.46,Caption,,0,0,0,,the wheel shifts
+Dialogue: 0,0:00:23.47,0:00:24.33,Caption,,0,0,0,,with every turn,
+Dialogue: 0,0:00:24.47,0:00:25.17,Caption,,0,0,0,,working the nuts
+Dialogue: 0,0:00:25.18,0:00:26.25,Caption,,0,0,0,,loose and snapping
+Dialogue: 0,0:00:26.26,0:00:26.82,Caption,,0,0,0,,the bolts.
+Dialogue: 0,0:00:27.20,0:00:28.20,Caption,,0,0,0,,That's why mechanics
+Dialogue: 0,0:00:28.22,0:00:29.01,Caption,,0,0,0,,tighten wheel nuts
+Dialogue: 0,0:00:29.02,0:00:29.68,Caption,,0,0,0,,again after the
+Dialogue: 0,0:00:29.69,0:00:30.64,Caption,,0,0,0,,first fifty to
+Dialogue: 0,0:00:30.65,0:00:31.56,Caption,,0,0,0,,a hundred miles.
+Dialogue: 0,0:00:31.94,0:00:32.47,Caption,,0,0,0,,But a big
+Dialogue: 0,0:00:32.48,0:00:33.27,Caption,,0,0,0,,rig has ten
+Dialogue: 0,0:00:33.28,0:00:33.82,Caption,,0,0,0,,hubs and a
+Dialogue: 0,0:00:33.83,0:00:34.64,Caption,,0,0,0,,hundred nuts.
+Dialogue: 0,0:00:34.78,0:00:35.54,Caption,,0,0,0,,Nobody can put
+Dialogue: 0,0:00:35.55,0:00:36.00,Caption,,0,0,0,,a wrench on
+Dialogue: 0,0:00:36.01,0:00:36.51,Caption,,0,0,0,,every one,
+Dialogue: 0,0:00:36.65,0:00:37.21,Caption,,0,0,0,,every morning.
+Dialogue: 0,0:00:37.59,0:00:38.17,Caption,,0,0,0,,So the nuts
+Dialogue: 0,0:00:38.18,0:00:38.98,Caption,,0,0,0,,wear little orange
+Dialogue: 0,0:00:39.01,0:00:40.12,Caption,,0,0,0,,arrows, pointed at
+Dialogue: 0,0:00:40.13,0:00:40.62,Caption,,0,0,0,,each other.
+Dialogue: 0,0:00:40.76,0:00:41.23,Caption,,0,0,0,,If a nut
+Dialogue: 0,0:00:41.25,0:00:42.36,Caption,,0,0,0,,turns, its arrow
+Dialogue: 0,0:00:42.37,0:00:43.18,Caption,,0,0,0,,breaks the line.
+Dialogue: 0,0:00:43.56,0:00:44.53,Caption,,0,0,0,,One crooked arrow
+Dialogue: 0,0:00:44.54,0:00:45.03,Caption,,0,0,0,,may be the
+Dialogue: 0,0:00:45.06,0:00:46.34,Caption,,0,0,0,,only warning, before
+Dialogue: 0,0:00:46.36,0:00:46.71,Caption,,0,0,0,,a wheel
+Dialogue: 0,0:00:46.72,0:00:47.33,Caption,,0,0,0,,does this.

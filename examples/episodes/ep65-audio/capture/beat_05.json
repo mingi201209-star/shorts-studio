@@ -1,0 +1,106 @@
+{
+  "text": "And if the tooth doesn't drop all the way in, that force shoves it out, and the car rolls.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.1,
+      "end": 0.306041
+    },
+    {
+      "text": "if",
+      "start": 0.319791,
+      "end": 0.402207
+    },
+    {
+      "text": "the",
+      "start": 0.415916,
+      "end": 0.498332
+    },
+    {
+      "text": "tooth",
+      "start": 0.512083,
+      "end": 0.786791
+    },
+    {
+      "text": "doesn't",
+      "start": 0.800541,
+      "end": 1.075249
+    },
+    {
+      "text": "drop",
+      "start": 1.089,
+      "end": 1.418666
+    },
+    {
+      "text": "all",
+      "start": 1.432416,
+      "end": 1.583499
+    },
+    {
+      "text": "the",
+      "start": 1.59725,
+      "end": 1.693416
+    },
+    {
+      "text": "way",
+      "start": 1.707125,
+      "end": 1.913166
+    },
+    {
+      "text": "in",
+      "start": 1.926916,
+      "end": 2.187916
+    },
+    {
+      "text": "that",
+      "start": 2.421416,
+      "end": 2.572499
+    },
+    {
+      "text": "force",
+      "start": 2.58625,
+      "end": 2.970875
+    },
+    {
+      "text": "shoves",
+      "start": 2.984625,
+      "end": 3.273083
+    },
+    {
+      "text": "it",
+      "start": 3.286833,
+      "end": 3.369249
+    },
+    {
+      "text": "out",
+      "start": 3.382958,
+      "end": 3.657666
+    },
+    {
+      "text": "and",
+      "start": 4.014833,
+      "end": 4.069791
+    },
+    {
+      "text": "the",
+      "start": 4.0835,
+      "end": 4.165916
+    },
+    {
+      "text": "car",
+      "start": 4.179666,
+      "end": 4.509332
+    },
+    {
+      "text": "rolls",
+      "start": 4.523083,
+      "end": 4.962624
+    }
+  ],
+  "duration": 5.376,
+  "audio_sha256": "2ec97f8983c9c30fbebd072c166afee1d7f4c48f7a5c85a99bf627982cec5c7d",
+  "available_seconds": 6.299999999999997,
+  "fits": true
+}

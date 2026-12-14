@@ -1,0 +1,49 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Less than a quarter cup of water just killed this engine, in a split second.",
+     "start": 0.0,
+     "end": 5.0
+    },
+    {
+     "narration_en": "Engines breathe through an opening up front, often low behind the bumper. When water reaches it, the engine gulps water instead of air.",
+     "start": 5.0,
+     "end": 12.6
+    },
+    {
+     "narration_en": "Every cycle, the piston squeezes air into a space ten times smaller. But water won't squeeze at all.",
+     "start": 12.6,
+     "end": 18.6
+    },
+    {
+     "narration_en": "And the crank is still spinning, so something has to give: the rod. It buckles like a straw.",
+     "start": 18.6,
+     "end": 24.6
+    },
+    {
+     "narration_en": "That's why off-roaders fit a snorkel, a pipe up the windshield pillar, so the engine breathes at roof height.",
+     "start": 24.6,
+     "end": 30.9
+    },
+    {
+     "narration_en": "But this water was only knee-deep. The real killer was speed: hit it fast, and the bow wave towers over the hood.",
+     "start": 30.9,
+     "end": 38.1
+    },
+    {
+     "narration_en": "So off-roaders cross at a walking pace. The car pushes a gentle wave ahead, and right behind it, over the engine, the water dips.",
+     "start": 38.1,
+     "end": 46.0
+    },
+    {
+     "narration_en": "Go in too fast, and a car makes its own flood.",
+     "start": 46.0,
+     "end": 49.7
+    }
+   ]
+  }
+ ]
+}

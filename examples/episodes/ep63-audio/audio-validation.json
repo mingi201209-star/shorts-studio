@@ -1,0 +1,357 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-5%",
+ "seconds": 47.123,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.546833,
+   "text": "Less than a"
+  },
+  {
+   "start": 0.5599999999999999,
+   "end": 1.31,
+   "text": "quarter cup of"
+  },
+  {
+   "start": 1.323166,
+   "end": 2.283708,
+   "text": "water just killed"
+  },
+  {
+   "start": 2.296833,
+   "end": 3.028957,
+   "text": "this engine, in"
+  },
+  {
+   "start": 3.042082,
+   "end": 3.897331,
+   "text": "a split second."
+  },
+  {
+   "start": 4.2773115,
+   "end": 5.2115195000000005,
+   "text": "Engines breathe through"
+  },
+  {
+   "start": 5.2246865,
+   "end": 5.8431025,
+   "text": "an opening up"
+  },
+  {
+   "start": 5.8562695,
+   "end": 6.8909765,
+   "text": "front, often low"
+  },
+  {
+   "start": 6.9041445,
+   "end": 7.8778525,
+   "text": "behind the bumper."
+  },
+  {
+   "start": 8.0178525,
+   "end": 8.9388945,
+   "text": "When water reaches"
+  },
+  {
+   "start": 8.952061500000001,
+   "end": 9.605185500000001,
+   "text": "it, the engine"
+  },
+  {
+   "start": 9.6183525,
+   "end": 10.749935500000001,
+   "text": "gulps water instead"
+  },
+  {
+   "start": 10.763102500000002,
+   "end": 11.210476500000002,
+   "text": "of air."
+  },
+  {
+   "start": 11.590457,
+   "end": 12.677790000000002,
+   "text": "Every cycle, the"
+  },
+  {
+   "start": 12.690956000000002,
+   "end": 13.954123000000001,
+   "text": "piston squeezes air"
+  },
+  {
+   "start": 13.967290000000002,
+   "end": 14.796206000000002,
+   "text": "into a space"
+  },
+  {
+   "start": 14.809373,
+   "end": 15.954123000000001,
+   "text": "ten times smaller."
+  },
+  {
+   "start": 16.094123,
+   "end": 16.804665,
+   "text": "But water won't"
+  },
+  {
+   "start": 16.817790000000002,
+   "end": 17.620456,
+   "text": "squeeze at all."
+  },
+  {
+   "start": 18.000436500000003,
+   "end": 18.618852500000003,
+   "text": "And the crank"
+  },
+  {
+   "start": 18.632019500000002,
+   "end": 19.500436500000003,
+   "text": "is still spinning,"
+  },
+  {
+   "start": 19.6404365,
+   "end": 20.3246445,
+   "text": "so something has"
+  },
+  {
+   "start": 20.3378115,
+   "end": 20.7983115,
+   "text": "to give:"
+  },
+  {
+   "start": 21.0983115,
+   "end": 21.6377695,
+   "text": "the rod."
+  },
+  {
+   "start": 21.7777695,
+   "end": 22.461976500000002,
+   "text": "It buckles like"
+  },
+  {
+   "start": 22.475144500000003,
+   "end": 23.0277685,
+   "text": "a straw."
+  },
+  {
+   "start": 23.407749000000003,
+   "end": 24.434081000000003,
+   "text": "That's why off-roaders"
+  },
+  {
+   "start": 24.447207000000002,
+   "end": 25.210373,
+   "text": "fit a snorkel,"
+  },
+  {
+   "start": 25.350373,
+   "end": 25.784622000000002,
+   "text": "a pipe up"
+  },
+  {
+   "start": 25.797748000000002,
+   "end": 26.850414,
+   "text": "the windshield pillar,"
+  },
+  {
+   "start": 26.990414,
+   "end": 27.543039,
+   "text": "so the engine"
+  },
+  {
+   "start": 27.556206000000003,
+   "end": 28.108831000000002,
+   "text": "breathes at"
+  },
+  {
+   "start": 28.121998,
+   "end": 28.700956,
+   "text": "roof height."
+  },
+  {
+   "start": 29.080936500000004,
+   "end": 29.791477500000003,
+   "text": "But this water"
+  },
+  {
+   "start": 29.8046025,
+   "end": 30.909894500000004,
+   "text": "was only knee-deep."
+  },
+  {
+   "start": 31.249894500000003,
+   "end": 32.0788525,
+   "text": "The real killer"
+  },
+  {
+   "start": 32.0919785,
+   "end": 32.9162285,
+   "text": "was speed: hit"
+  },
+  {
+   "start": 32.929353500000005,
+   "end": 33.661477500000004,
+   "text": "it fast, and"
+  },
+  {
+   "start": 33.6746445,
+   "end": 34.3325605,
+   "text": "the bow wave"
+  },
+  {
+   "start": 34.3456855,
+   "end": 35.0299355,
+   "text": "towers over"
+  },
+  {
+   "start": 35.0430605,
+   "end": 35.490435500000004,
+   "text": "the hood."
+  },
+  {
+   "start": 35.870416000000006,
+   "end": 37.107248000000006,
+   "text": "So off-roaders cross"
+  },
+  {
+   "start": 37.120416000000006,
+   "end": 37.26516600000001,
+   "text": "at a"
+  },
+  {
+   "start": 37.278291,
+   "end": 38.212540000000004,
+   "text": "walking pace."
+  },
+  {
+   "start": 38.352540000000005,
+   "end": 39.10253900000001,
+   "text": "The car pushes"
+  },
+  {
+   "start": 39.11566500000001,
+   "end": 39.81304000000001,
+   "text": "a gentle wave"
+  },
+  {
+   "start": 39.826207000000004,
+   "end": 40.742498000000005,
+   "text": "ahead, and right"
+  },
+  {
+   "start": 40.755665,
+   "end": 41.671957000000006,
+   "text": "behind it, over"
+  },
+  {
+   "start": 41.685124,
+   "end": 42.33829000000001,
+   "text": "the engine, the"
+  },
+  {
+   "start": 42.351457,
+   "end": 43.075165000000005,
+   "text": "water dips."
+  },
+  {
+   "start": 43.45514550000001,
+   "end": 43.92881150000001,
+   "text": "Go in too"
+  },
+  {
+   "start": 43.941978500000005,
+   "end": 44.7267275,
+   "text": "fast, and a"
+  },
+  {
+   "start": 44.73985350000001,
+   "end": 45.410936500000005,
+   "text": "car makes its"
+  },
+  {
+   "start": 45.42410350000001,
+   "end": 46.00301950000001,
+   "text": "own flood."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.2173115,
+   "narration_en": "Less than a quarter cup of water just killed this engine, in a split second.",
+   "source_audio_sha256": "9f9682dbac11b948ff153405c6ae78c0cb04576c0267aba67edd42a252ef436d"
+  },
+  {
+   "start": 4.2173115,
+   "end": 11.530457,
+   "narration_en": "Engines breathe through an opening up front, often low behind the bumper. When water reaches it, the engine gulps water instead of air.",
+   "source_audio_sha256": "033eae2c0fe67a507365785cfdca82bca1fae13b040c809eff9507339a9b8236"
+  },
+  {
+   "start": 11.530457,
+   "end": 17.9404365,
+   "narration_en": "Every cycle, the piston squeezes air into a space ten times smaller. But water won't squeeze at all.",
+   "source_audio_sha256": "5fbf91fac3fbf3162cfa7a02e67cfec06f5647d5e50b16164ff6cb90c6f86bca"
+  },
+  {
+   "start": 17.9404365,
+   "end": 23.347749,
+   "narration_en": "And the crank is still spinning, so something has to give: the rod. It buckles like a straw.",
+   "source_audio_sha256": "c3eee3a6721b152f887c5c53c430f465d923bc2285e035b7daf1b0d7d17b3e80"
+  },
+  {
+   "start": 23.347749,
+   "end": 29.0209365,
+   "narration_en": "That's why off-roaders fit a snorkel, a pipe up the windshield pillar, so the engine breathes at roof height.",
+   "source_audio_sha256": "91fbcd75e250cef634c657966a060c3a772b80701d8acd8f28b10b710158b6d9"
+  },
+  {
+   "start": 29.0209365,
+   "end": 35.810416000000004,
+   "narration_en": "But this water was only knee-deep. The real killer was speed: hit it fast, and the bow wave towers over the hood.",
+   "source_audio_sha256": "d159d6e5405aa207463113cf2c2bf8df6559fe4df209570fcf666b821ec3ef4c"
+  },
+  {
+   "start": 35.810416000000004,
+   "end": 43.395145500000005,
+   "narration_en": "So off-roaders cross at a walking pace. The car pushes a gentle wave ahead, and right behind it, over the engine, the water dips.",
+   "source_audio_sha256": "a102817be054970e2b2e97683fa5adbee6d35297735487b27793e173aff513db"
+  },
+  {
+   "start": 43.395145500000005,
+   "end": 46.323,
+   "narration_en": "Go in too fast, and a car makes its own flood.",
+   "source_audio_sha256": "e5ad56ae42e5c69073f9dc35492f867312eec61bcb8b118a3a29f24f459dcb87"
+  }
+ ],
+ "silence_gaps": [
+  0.528479,
+  0.498917,
+  0.491771,
+  0.480167,
+  0.519062,
+  0.447021,
+  0.505271,
+  0.543875
+ ],
+ "loudness": {
+  "integrated_lufs": -16.3,
+  "loudness_range_lu": 1.6,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.1,
+   -16.3,
+   -15.9,
+   -15.8,
+   -16.7,
+   -16.9,
+   -16.4,
+   -16.3,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "def970733b0d7d16dd3363cada1e77926735db14aefe88edfe94a52aa239233c",
+ "tail_hold_s": 0.8
+}

@@ -1,0 +1,777 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "B2-low",
+    "part": "the intake's slot",
+    "size_min": 0.455,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B4-gulps",
+    "part": "the port and the cylinder's top",
+    "size_min": 0.861,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C2-ten",
+    "part": "the space over the piston",
+    "size_min": 0.894,
+    "inside_min": 0.984
+   },
+   {
+    "label": "C3-water",
+    "part": "the water on the piston",
+    "size_min": 0.898,
+    "inside_min": 0.987
+   },
+   {
+    "label": "D1-crank",
+    "part": "the crank",
+    "size_min": 0.717,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D2-rod",
+    "part": "the rod",
+    "size_min": 0.416,
+    "inside_min": 1.0
+   },
+   {
+    "label": "D3-straw",
+    "part": "the straw",
+    "size_min": 0.611,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E2-pillar",
+    "part": "the snorkel",
+    "size_min": 0.673,
+    "inside_min": 0.878
+   }
+  ]
+ },
+ "part_visible": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "B2-low",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "B4-gulps",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "C2-ten",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "C3-water",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D1-crank",
+    "median": 0.822,
+    "min": 0.815
+   },
+   {
+    "label": "D2-rod",
+    "median": 0.887,
+    "min": 0.881
+   },
+   {
+    "label": "D3-straw",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "E2-pillar",
+    "median": 1.0,
+    "min": 1.0
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 30.6,
+  "wpm": 191,
+  "seconds": 47.123
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 2.05,
+  "subject_in_frame_min": 0.96,
+  "subject_width_min": 0.77
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "1/4 CUP",
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1131
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0,
+    "segment": "A1-splash"
+   },
+   {
+    "line": 2,
+    "cue_s": 4.22,
+    "segment": "B1-breathe"
+   },
+   {
+    "line": 3,
+    "cue_s": 11.53,
+    "segment": "C1-cycle"
+   },
+   {
+    "line": 4,
+    "cue_s": 17.94,
+    "segment": "D1-crank"
+   },
+   {
+    "line": 5,
+    "cue_s": 23.35,
+    "segment": "E1-snorkel"
+   },
+   {
+    "line": 6,
+    "cue_s": 29.02,
+    "segment": "F1-knee"
+   },
+   {
+    "line": 7,
+    "cue_s": 35.81,
+    "segment": "G1-walk"
+   },
+   {
+    "line": 8,
+    "cue_s": 43.4,
+    "segment": "H1-fast"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 21.204,
+    "sound": "signature reveal sting",
+    "segment": "D2-rod"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "1/4 CUP",
+   "SPLIT SECOND",
+   "AIR INTAKE",
+   "10X SMALLER",
+   "WON'T SQUEEZE",
+   "BENT ROD",
+   "LIKE A STRAW",
+   "SNORKEL",
+   "ROOF HEIGHT",
+   "KNEE-DEEP",
+   "SPEED",
+   "OVER THE HOOD",
+   "WALKING PACE",
+   "WATER DIPS",
+   "ITS OWN FLOOD"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 2.503
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 132.69732381687243,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.3034165,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 0.935,
+    "rows_in_band": [
+     1098,
+     1186
+    ]
+   },
+   {
+    "t": 1.803437,
+    "rows_in_band": [
+     1096,
+     1184
+    ]
+   },
+   {
+    "t": 2.662895,
+    "rows_in_band": [
+     1098,
+     1183
+    ]
+   },
+   {
+    "t": 3.4697065,
+    "rows_in_band": [
+     1093,
+     1174
+    ]
+   },
+   {
+    "t": 4.744415500000001,
+    "rows_in_band": [
+     1007,
+     1177
+    ]
+   },
+   {
+    "t": 5.5338945,
+    "rows_in_band": [
+     1106,
+     1177
+    ]
+   },
+   {
+    "t": 6.373623,
+    "rows_in_band": [
+     1378,
+     1451
+    ]
+   },
+   {
+    "t": 7.3909985,
+    "rows_in_band": [
+     1287,
+     1456
+    ]
+   },
+   {
+    "t": 8.4783735,
+    "rows_in_band": [
+     1294,
+     1441
+    ]
+   },
+   {
+    "t": 9.278623500000002,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 10.184144,
+    "rows_in_band": [
+     1007,
+     1169
+    ]
+   },
+   {
+    "t": 10.986789500000002,
+    "rows_in_band": [
+     1106,
+     1172
+    ]
+   },
+   {
+    "t": 12.134123500000001,
+    "rows_in_band": [
+     1099,
+     1179
+    ]
+   },
+   {
+    "t": 13.322539500000001,
+    "rows_in_band": [
+     1006,
+     1176
+    ]
+   },
+   {
+    "t": 14.381748000000002,
+    "rows_in_band": [
+     1105,
+     1184
+    ]
+   },
+   {
+    "t": 15.381748000000002,
+    "rows_in_band": [
+     1106,
+     1170
+    ]
+   },
+   {
+    "t": 16.449393999999998,
+    "rows_in_band": [
+     1379,
+     1450
+    ]
+   },
+   {
+    "t": 17.219123000000003,
+    "rows_in_band": [
+     1376,
+     1454
+    ]
+   },
+   {
+    "t": 18.309644500000005,
+    "rows_in_band": [
+     1088,
+     1167
+    ]
+   },
+   {
+    "t": 19.066228000000002,
+    "rows_in_band": [
+     1091,
+     1184
+    ]
+   },
+   {
+    "t": 19.9825405,
+    "rows_in_band": [
+     1098,
+     1181
+    ]
+   },
+   {
+    "t": 20.5680615,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 21.3680405,
+    "rows_in_band": [
+     1387,
+     1441
+    ]
+   },
+   {
+    "t": 22.119873000000002,
+    "rows_in_band": [
+     1099,
+     1172
+    ]
+   },
+   {
+    "t": 22.751456500000003,
+    "rows_in_band": [
+     1112,
+     1162
+    ]
+   },
+   {
+    "t": 23.920915,
+    "rows_in_band": [
+     1007,
+     1160
+    ]
+   },
+   {
+    "t": 24.82879,
+    "rows_in_band": [
+     1106,
+     1173
+    ]
+   },
+   {
+    "t": 25.5674975,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 26.324081,
+    "rows_in_band": [
+     1006,
+     1185
+    ]
+   },
+   {
+    "t": 27.2667265,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 27.832518500000003,
+    "rows_in_band": [
+     1107,
+     1172
+    ]
+   },
+   {
+    "t": 28.411477,
+    "rows_in_band": [
+     1100,
+     1176
+    ]
+   },
+   {
+    "t": 29.436207000000003,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   },
+   {
+    "t": 30.357248500000004,
+    "rows_in_band": [
+     1007,
+     1176
+    ]
+   },
+   {
+    "t": 31.664373500000004,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   },
+   {
+    "t": 32.5041035,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 33.295415500000004,
+    "rows_in_band": [
+     1100,
+     1173
+    ]
+   },
+   {
+    "t": 34.0036025,
+    "rows_in_band": [
+     1106,
+     1168
+    ]
+   },
+   {
+    "t": 34.6878105,
+    "rows_in_band": [
+     1112,
+     1168
+    ]
+   },
+   {
+    "t": 35.26674800000001,
+    "rows_in_band": [
+     1099,
+     1168
+    ]
+   },
+   {
+    "t": 36.488832,
+    "rows_in_band": [
+     1014,
+     1162
+    ]
+   },
+   {
+    "t": 37.19279100000001,
+    "rows_in_band": [
+     1111,
+     1161
+    ]
+   },
+   {
+    "t": 37.74541550000001,
+    "rows_in_band": [
+     1105,
+     1176
+    ]
+   },
+   {
+    "t": 38.727539500000006,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 39.464352500000004,
+    "rows_in_band": [
+     1107,
+     1176
+    ]
+   },
+   {
+    "t": 40.284352500000004,
+    "rows_in_band": [
+     1100,
+     1176
+    ]
+   },
+   {
+    "t": 41.21381100000001,
+    "rows_in_band": [
+     1386,
+     1453
+    ]
+   },
+   {
+    "t": 42.011707,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 42.713311000000004,
+    "rows_in_band": [
+     1379,
+     1455
+    ]
+   },
+   {
+    "t": 43.691978500000005,
+    "rows_in_band": [
+     1102,
+     1161
+    ]
+   },
+   {
+    "t": 44.33435300000001,
+    "rows_in_band": [
+     1106,
+     1173
+    ]
+   },
+   {
+    "t": 45.07539500000001,
+    "rows_in_band": [
+     1102,
+     1170
+    ]
+   },
+   {
+    "t": 45.71356150000001,
+    "rows_in_band": [
+     1099,
+     1170
+    ]
+   }
+  ],
+  "widest_line_px": 874
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 56,
+  "speech_over_effects_db_min": 11.7,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 1.31,
+  "steps_median": 1.64,
+  "timeline": {
+   "status": "PASS",
+   "clock_end": 0.4679,
+   "clock_before_0": 0.4679,
+   "speed_in": 0.049,
+   "speed_out": 0.0489
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "745f18ff165fda90470667bc63d4d2d03c4b97ebad88890aa829917e78cd6692"
+ },
+ "frames": 1131,
+ "seconds": 47.125,
+ "narration_sha256": "def970733b0d7d16dd3363cada1e77926735db14aefe88edfe94a52aa239233c",
+ "sound": {
+  "events": 56,
+  "speech_over_effects_db_min": 11.7,
+  "worst_line": 8,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": 0.1
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "cut like a person's edit: a held slow-motion opening on the car ploughing into the flood, a cut-open engine with the water riding in, the air's dots, brackets, a spin arrow, the rod bending on the reveal (a flash, a shake, the sting), a straw buckling, a traced snorkel, the still water's level, hand-drawn circles and arrows, zoom and whip cuts, word-by-word captions; a card from frame 0 and the voice at once",
+ "segments": [
+  {
+   "label": "A1-splash",
+   "t0": 0.0,
+   "t1": 2.05
+  },
+  {
+   "label": "A2-nose",
+   "t0": 2.05,
+   "t1": 3.0678739999999998
+  },
+  {
+   "label": "A3-dead",
+   "t0": 3.0678739999999998,
+   "t1": 4.1573115000000005
+  },
+  {
+   "label": "B1-breathe",
+   "t0": 4.1573115000000005,
+   "t1": 6.324686
+  },
+  {
+   "label": "B2-low",
+   "t0": 6.324686,
+   "t1": 7.9778530000000005
+  },
+  {
+   "label": "B3-reaches",
+   "t0": 7.9778530000000005,
+   "t1": 9.170477
+  },
+  {
+   "label": "B4-gulps",
+   "t0": 9.170477,
+   "t1": 11.470457
+  },
+  {
+   "label": "C1-cycle",
+   "t0": 11.470457,
+   "t1": 14.769373000000002
+  },
+  {
+   "label": "C2-ten",
+   "t0": 14.769373000000002,
+   "t1": 16.054123
+  },
+  {
+   "label": "C3-water",
+   "t0": 16.054123,
+   "t1": 17.880436500000002
+  },
+  {
+   "label": "D1-crank",
+   "t0": 17.880436500000002,
+   "t1": 20.297812
+  },
+  {
+   "label": "D2-rod",
+   "t0": 20.297812,
+   "t1": 21.73777
+  },
+  {
+   "label": "D3-straw",
+   "t0": 21.73777,
+   "t1": 23.287749
+  },
+  {
+   "label": "E1-snorkel",
+   "t0": 23.287749,
+   "t1": 25.310373000000002
+  },
+  {
+   "label": "E2-pillar",
+   "t0": 25.310373000000002,
+   "t1": 26.950414000000002
+  },
+  {
+   "label": "E3-roof",
+   "t0": 26.950414000000002,
+   "t1": 28.960936500000003
+  },
+  {
+   "label": "F1-knee",
+   "t0": 28.960936500000003,
+   "t1": 31.209895
+  },
+  {
+   "label": "F2-speed",
+   "t0": 31.209895,
+   "t1": 32.784103
+  },
+  {
+   "label": "F3-bow",
+   "t0": 32.784103,
+   "t1": 35.750416
+  },
+  {
+   "label": "G1-walk",
+   "t0": 35.750416,
+   "t1": 38.31254
+  },
+  {
+   "label": "G2-wave",
+   "t0": 38.31254,
+   "t1": 40.715665
+  },
+  {
+   "label": "G3-dips",
+   "t0": 40.715665,
+   "t1": 43.3351455
+  },
+  {
+   "label": "H1-fast",
+   "t0": 43.3351455,
+   "t1": 44.699854
+  },
+  {
+   "label": "H2-loop",
+   "t0": 44.699854,
+   "t1": 47.123
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}

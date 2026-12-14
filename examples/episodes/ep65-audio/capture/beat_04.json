@@ -1,0 +1,101 @@
+{
+  "text": "That's why the shifter sticks, then clunks, when you leave Park on a hill. It's called torque lock.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.34725
+    },
+    {
+      "text": "why",
+      "start": 0.361,
+      "end": 0.470875
+    },
+    {
+      "text": "the",
+      "start": 0.484625,
+      "end": 0.567041
+    },
+    {
+      "text": "shifter",
+      "start": 0.58075,
+      "end": 0.992833
+    },
+    {
+      "text": "sticks",
+      "start": 1.006583,
+      "end": 1.556041
+    },
+    {
+      "text": "then",
+      "start": 1.720875,
+      "end": 1.899458
+    },
+    {
+      "text": "clunks",
+      "start": 1.913166,
+      "end": 2.503832
+    },
+    {
+      "text": "when",
+      "start": 2.58625,
+      "end": 2.723625
+    },
+    {
+      "text": "you",
+      "start": 2.737375,
+      "end": 2.84725
+    },
+    {
+      "text": "leave",
+      "start": 2.861,
+      "end": 3.0945
+    },
+    {
+      "text": "Park",
+      "start": 3.10825,
+      "end": 3.451666
+    },
+    {
+      "text": "on",
+      "start": 3.465375,
+      "end": 3.547791
+    },
+    {
+      "text": "a",
+      "start": 3.561541,
+      "end": 3.588999
+    },
+    {
+      "text": "hill",
+      "start": 3.60275,
+      "end": 4.001083
+    },
+    {
+      "text": "It's",
+      "start": 4.404375,
+      "end": 4.624166
+    },
+    {
+      "text": "called",
+      "start": 4.637916,
+      "end": 4.926374
+    },
+    {
+      "text": "torque",
+      "start": 4.940125,
+      "end": 5.214833
+    },
+    {
+      "text": "lock",
+      "start": 5.228583,
+      "end": 5.599458
+    }
+  ],
+  "duration": 6.0,
+  "audio_sha256": "b8f05dbf7b9b1c4539181d7f29e2a3da58a5d2bf3f89fa62e02d1ecc419fad6f",
+  "available_seconds": 6.0,
+  "fits": false
+}

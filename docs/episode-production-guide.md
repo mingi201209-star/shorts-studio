@@ -6,13 +6,15 @@ the way of working in `docs/claude-working-method.md`.
 
 The model for every step is the latest finished episode: EP.60 (`benchmarks/fuel_breakaway/`) and the nearly finished EP.61
 (`benchmarks/radiator_cap/`). When unsure how to do something, open the same file in those packages and copy its pattern.
+On branch `claude/cool-pascal-2362wg` the latest are EP.61 (delivered), EP.62 (`benchmarks/wheel_off/`, delivered) and EP.63
+(`benchmarks/hydrolock/`): open those first.
 
 ---
 
 ## Step 0. Set up the session (every new session)
 
 ```bash
-git fetch origin claude/focused-ptolemy-6o7vl9 && git checkout -B work FETCH_HEAD
+git fetch origin claude/cool-pascal-2362wg && git checkout -B work FETCH_HEAD     # EP.61-EP.63 live on this branch
 scripts/episode/setup_blender.sh /opt/bl
 PYTHONPATH=$PWD python3 -m pytest -q tests/test_ep61_cap.py tests/test_hook_gate.py
 ```

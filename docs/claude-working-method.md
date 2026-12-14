@@ -122,6 +122,18 @@ overlays changed.
   - download.blender.org sometimes answers 403 on runners: use the mirrors in `setup_blender.sh`.
   - The Poly Haven helper has no retry: add one in CI.
 - **Low resolution can mislead:** a storyboard can pass while full frames fail. Run the telemetry over every frame.
+  - At 0.3 scale EP.63's spray read as a splash; at 1080x1920 its drops were snowflakes (sharp points). Render one frame of each
+    effect at full size before the CI render.
+  - A storyboard without the captions hides where they land: in EP.63 they covered the circled slot, the water's bracket, the
+    bent rod and the dashed level (B2, B3, C3, D2, G3), found only on the final film's stills. Burn the captions into the
+    storyboard, or look at the marked shots' stills with captions before the full render.
+- **Hidden objects come back:** a renderer's `_show_set` that sets `hide_render` on every outdoor object each frame also shows the
+  objects meant to stay hidden. The semi's wheel-end mesh templates (`wheel_set._mesh_cache`, at the world's origin, half in the
+  road) were in every road frame of EP.62 (a small tyre far down the road at 3.3-4.4 s of the delivered film) and EP.64 (found by
+  the clip check, fixed before the full render). Leave such objects out of the list, and list what is hidden at build time.
+- **A boolean cutter of two crossing closed meshes** (a ball and a neck's room as one object) can cut only one of them with the
+  exact solver: EP.64's friction-pad head kept the whole ball inside. Cut with one cutter per closed shape, then check the
+  socket's distance from the ball's centre in the mesh.
 - **Openings:**
   - Frame 1 must be the peak of the event, not the moment before it. EP.60 opened just before the hose snapped and kept
     57.8 % (2 h). EP.59 opened on the glowing disc and kept 68.6 % (24 h).
@@ -134,7 +146,9 @@ overlays changed.
 
 1. **The first number:** "시청자 참여도" is kept (계속 시청) against swiped (넘김). It is the number that decides how far the feed
    pushes a Short.
-2. **The second number:** "평균 시청 지속 시간". Convert it to a share of the video's length.
+2. **The second number:** "평균 시청 지속 시간". Convert it to a share of the video's length. Read the hourly line under it too:
+   one hour can carry the headline (EP.63 at about 4 h: 0:49 headline, longer than the 47.1 s film, but the hours read about
+   0:30, 0:26, 1:52, 0:28; only the third hour was high).
 3. **Compare** with the channel's record (publish kits' "Audience data" sections, `docs/series-plan.md`):
 
    | Episode | Kept |
@@ -142,9 +156,12 @@ overlays changed.
    | EP.21 | 73 % |
    | EP.13 | 69.2 % |
    | EP.59 | 68.6 % at 24 h |
+   | EP.62 | 64.4 % at about 15 h |
    | EP.60 | 57.8 % at 2 h |
+   | EP.63 | 57.5 % at about 4 h |
    | EP.57 | 52.7 % |
    | EP.56 | 48.2 % |
+   | EP.61 | 34.8 % in the first hour |
 
 4. **Answer:**
    - Say how many hours after upload the numbers are from.

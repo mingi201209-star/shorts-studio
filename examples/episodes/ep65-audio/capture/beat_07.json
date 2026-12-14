@@ -1,0 +1,91 @@
+{
+  "text": "The fix: set the parking brake first. Then the brakes hold the car, not the tooth.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.292291
+    },
+    {
+      "text": "fix",
+      "start": 0.306041,
+      "end": 0.855499
+    },
+    {
+      "text": "set",
+      "start": 1.198916,
+      "end": 1.377499
+    },
+    {
+      "text": "the",
+      "start": 1.391208,
+      "end": 1.487374
+    },
+    {
+      "text": "parking",
+      "start": 1.501083,
+      "end": 1.899416
+    },
+    {
+      "text": "brake",
+      "start": 1.913166,
+      "end": 2.201624
+    },
+    {
+      "text": "first",
+      "start": 2.215375,
+      "end": 2.737333
+    },
+    {
+      "text": "Then",
+      "start": 3.140666,
+      "end": 3.387916
+    },
+    {
+      "text": "the",
+      "start": 3.401666,
+      "end": 3.484082
+    },
+    {
+      "text": "brakes",
+      "start": 3.497791,
+      "end": 3.882416
+    },
+    {
+      "text": "hold",
+      "start": 3.896166,
+      "end": 4.157166
+    },
+    {
+      "text": "the",
+      "start": 4.170875,
+      "end": 4.239541
+    },
+    {
+      "text": "car",
+      "start": 4.253291,
+      "end": 4.637916
+    },
+    {
+      "text": "not",
+      "start": 5.06375,
+      "end": 5.214833
+    },
+    {
+      "text": "the",
+      "start": 5.228583,
+      "end": 5.324749
+    },
+    {
+      "text": "tooth",
+      "start": 5.338458,
+      "end": 5.777999
+    }
+  ],
+  "duration": 6.192,
+  "audio_sha256": "f497981083333b02dd5671cf792a6b78f0890ae6ca29714755a019c95bcaa722",
+  "available_seconds": 5.399999999999999,
+  "fits": false
+}
