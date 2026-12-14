@@ -163,7 +163,7 @@ MECH_FLANK_IN = cam((0.104, 0.0216, 0.0753), (0.004, -0.002, 0.0535), 85.0, fsto
 
 CAB_DRIVER = cam((-0.40, -0.30, 1.02), (0.0, 0.10, 0.58), 30.0, fstop=2.8)     # (cabin frame) from the driver's seat
 CAB_KNOB = cam((-0.24, 0.04, 0.70), (0.0, 0.19, 0.64), 50.0, fstop=2.8)        # the lever's knob, its button
-CAB_LEVER = cam((-0.33, -0.05, 0.77), (0.0, 0.17, 0.62), 55.0, fstop=4.0)      # the whole lever from the driver's side, its gate
+CAB_LEVER = cam((-0.33, -0.05, 0.795), (0.0, 0.17, 0.645), 55.0, fstop=4.0)     # the whole lever from the driver's side, its gate
 CAB_BRAKE = cam((-0.30, -0.62, 0.70), (0.0, -0.20, 0.52), 32.0, fstop=2.8)     # the hand brake from behind its grip, the lever beyond
 CAB_BOTH = cam((-0.46, -0.42, 0.98), (0.0, -0.02, 0.56), 30.0, fstop=4.0)      # the hand brake and the lever together
 CAB_MODERN = cam((-0.30, -0.05, 0.88), (0.02, -0.10, 0.50), 48.0, fstop=2.8)   # the newer console's switch

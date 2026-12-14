@@ -61,10 +61,12 @@ ALLOWED_NAMES = {frozenset(p) for p in (
 CRASH_ALLOWED = {frozenset(p) for p in (("red", "white"),)}
 NOT_PARTS = (None, "graphic", "tree", "fx", "backdrop", "hill", "xray", "gobo", "window")
 ARROW_X, ARROW_L, ARROW_GAP = 0.0165, 0.05, 0.0045   # the force arrow: in front of the gear's face, its head this far off the tooth
-# a shot's part that is a piece of a group's meshes, as a mask over each mesh's own vertex coordinates: the pawl's tooth (below its
-# arm, between its fillets), the shift lever above the console's top (its pivot and the stalk's foot are inside the console), the
-# lever's knob (its ring, knob, cap and button)
+# a shot's part that is a piece of a group's meshes, as a mask over each mesh's own vertex coordinates: the pawl without its bore
+# (the bore's dense ring of vertices is inside the pin by design: it made the pawl count as half hidden behind its own pin), the
+# pawl's tooth (below its arm, between its fillets), the shift lever above the console's top (its pivot and the stalk's foot are
+# inside the console), the lever's knob (its ring, knob, cap and button)
 PART_REGIONS = {
+    "pawl": ("pawl", lambda co: np.hypot(co[:, 1] - g.PIVOT[0], co[:, 2] - g.PIVOT[1]) > g.PIN_R + 0.0008),
     "pawl_tooth": ("pawl", lambda co: (co[:, 2] <= g.LEVER_V[0] + 0.0002) & (np.abs(co[:, 1]) <= g.TOOTH_HALF + 0.0010)),
     "shift_lever": ("shifter", lambda co: co[:, 2] >= PK.TOP - PK.SHIFT_PIVOT[2] - 0.002),
     "shift_knob": ("shifter", lambda co: co[:, 2] >= 0.147),
