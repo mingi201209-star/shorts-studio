@@ -157,16 +157,16 @@ CHASE = cam((2.2, -5.0, 0.9), (0.0, 0.0, 0.6), 28.0)                    # (frame
 MECH_MID = cam((0.36, 0.06, 0.13), (0.0, -0.005, 0.055), 60.0, fstop=16.0)     # the gear's top, the pawl across it
 MECH_PAWL = cam((0.30, -0.035, 0.15), (0.0, -0.035, 0.062), 55.0, fstop=16.0)  # the pawl whole, its tooth over the notch
 MECH_WIDE = cam((0.62, 0.14, 0.20), (0.0, 0.02, 0.005), 40.0, fstop=16.0)      # the case's window round it all
-MECH_TOOTH = cam((0.16, 0.03, 0.075), (0.0, 0.0, 0.052), 85.0, fstop=22.0)     # the tooth in the notch
-MECH_FLANK = cam((0.22, 0.05, 0.10), (0.0, -0.002, 0.052), 70.0, fstop=22.0)   # the notch's flank against the tooth
 MECH_SPIN = cam((0.45, 0.10, 0.16), (0.0, 0.0, 0.03), 50.0, fstop=16.0)        # the gear whole under the pawl
+MECH_TOOTH_IN = cam((0.106, 0.019, 0.068), (0.004, 0.0, 0.0535), 85.0, fstop=22.0)    # close: the tooth wedged in its notch
+MECH_FLANK_IN = cam((0.104, 0.0216, 0.0753), (0.004, -0.002, 0.0535), 85.0, fstop=22.0)  # close: the tooth and the notch's flanks
 
 CAB_DRIVER = cam((-0.40, -0.30, 1.02), (0.0, 0.10, 0.58), 30.0, fstop=2.8)     # (cabin frame) from the driver's seat
 CAB_KNOB = cam((-0.24, 0.04, 0.70), (0.0, 0.19, 0.64), 50.0, fstop=2.8)        # the lever's knob, its button
-CAB_GATE = cam((-0.17, 0.03, 0.80), (0.02, 0.18, 0.52), 42.0, fstop=4.0)       # the lever and its gate's lamps
+CAB_LEVER = cam((-0.33, -0.05, 0.77), (0.0, 0.17, 0.62), 55.0, fstop=4.0)      # the whole lever from the driver's side, its gate
 CAB_BRAKE = cam((-0.30, -0.62, 0.70), (0.0, -0.20, 0.52), 32.0, fstop=2.8)     # the hand brake from behind its grip, the lever beyond
 CAB_BOTH = cam((-0.46, -0.42, 0.98), (0.0, -0.02, 0.56), 30.0, fstop=4.0)      # the hand brake and the lever together
-CAB_MODERN = cam((-0.30, -0.05, 0.88), (0.02, -0.10, 0.50), 38.0, fstop=2.8)   # the newer console's switch
+CAB_MODERN = cam((-0.30, -0.05, 0.88), (0.02, -0.10, 0.50), 48.0, fstop=2.8)   # the newer console's switch
 CAB_MODERN_BOTH = cam((-0.34, -0.40, 0.92), (0.02, 0.02, 0.50), 30.0, fstop=4.0)  # the newer console: the lever and the switch
 
 BRAKE_MOTOR = cam((-0.40, -0.27, 0.07), (-0.12, -0.095, 0.03), 40.0, fstop=11.0)   # (brake frame) the caliper's motor, gearbox
@@ -186,7 +186,7 @@ SHOTS = [
          cam=[("start", A2_TOP), ("end", push(A2_TOP, 0.06, 2.0))], part=None, subject=["red", "white"]),
     dict(label="A3-park", cue=(1, "and", 2), lines=(1,), set="cabin",
          vals={"shift": [("start", SHIFT["P"])], "lamp_pulse": [("start", 0.0), (W(1, "park", 1, -0.05), 0.0), (W(1, "park", 1, 0.2), 1.0)]},
-         cam=[("start", CAB_DRIVER), ("end", push(CAB_GATE, 0.0, 0.0))], part={"name": "the shift lever", "groups": ["shifter"]},
+         cam=[("start", pull(CAB_LEVER, 0.10, 3.0)), ("end", CAB_LEVER)], part={"name": "the shift lever", "groups": ["shift_lever"]},
          subject=["shifter"]),
     # 2
     dict(label="B1-xray", cue=(2,), lines=(2,), set="street", clock=None,
@@ -211,12 +211,12 @@ SHOTS = [
     dict(label="C2-lean", cue=(3, "the"), lines=(3,), set="mech",
          vals={"beta": [("start", 0.0), (W(3, "leans", 1, -0.05), 0.0), (W(3, "tooth", 1, 0.0), "LOAD")], "rod": [("start", g.ROD_TIP_IN)],
                "load": [("start", 0.0), (W(3, "leans", 1, 0.15), 0.0), (W(3, "tooth", 1, 0.2), 1.0)]},
-         cam=[("start", MECH_FLANK), ("end", push(MECH_FLANK, 0.06, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl"]},
+         cam=[("start", MECH_FLANK_IN), ("end", push(MECH_FLANK_IN, 0.10, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl_tooth"]},
          subject=["pawl", "gear"]),
     dict(label="C3-force", cue=(3, "with"), lines=(3,), set="mech",
          vals={"beta": [("start", "LOAD")], "rod": [("start", g.ROD_TIP_IN)], "load": [("start", 1.0)]},
          cam=[("start", MECH_MID), ("end", push(MECH_MID, 0.10, 4.0))], fx=[("force", W(3, "more", 1, -0.1), "end", "tooth")],
-         part={"name": "the pawl's tooth", "groups": ["pawl"]}, subject=["pawl", "gear"]),
+         part={"name": "the pawl", "groups": ["pawl"]}, subject=["pawl", "gear"]),
     # 4
     dict(label="D1-stick", cue=(4,), lines=(4,), set="cabin",
          vals={"shift": [("start", SHIFT["P"]), (W(4, "sticks", 1, -0.3), SHIFT["P"]), (W(4, "sticks", 1, -0.1), SHIFT["P"] - 1.4),
@@ -224,7 +224,7 @@ SHOTS = [
                          (W(4, "sticks", 1, 0.55), SHIFT["P"] - 0.9)],
                "button": [("start", 0.0), (W(4, "shifter", 1, -0.1), 0.0), (W(4, "shifter", 1, 0.15), 1.0)]},
          cam=[("start", CAB_KNOB), ("end", push(CAB_KNOB, 0.06, 3.0))], fx=[("shake", W(4, "sticks", 1, -0.1), 0.12)],
-         part={"name": "the shift lever", "groups": ["shifter"]}, subject=["shifter"]),
+         part={"name": "the shift lever's knob", "groups": ["shift_knob"]}, subject=["shifter"]),
     dict(label="D2-clunk", cue=(4, "then"), lines=(4,), set="mech",
          vals={"beta": [("start", "LOAD"), (W(4, "clunks", 1, 0.06), "LOAD"), (W(4, "clunks", 1, 0.30), "LOAD-0.07")],
                "rod": [("start", g.ROD_TIP_IN), (0.04, g.ROD_TIP_IN), (0.15, g.ROD_TIP_OUT)],
@@ -234,7 +234,7 @@ SHOTS = [
          part={"name": "the pawl", "groups": ["pawl"]}, subject=["pawl", "gear"]),
     dict(label="D3-lock", cue=(4, "it's"), lines=(4,), set="mech",
          vals={"beta": [("start", "LOAD")], "rod": [("start", g.ROD_TIP_IN)], "load": [("start", 1.0)]},
-         cam=[("start", MECH_TOOTH), ("end", push(MECH_TOOTH, 0.05, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl"]},
+         cam=[("start", MECH_TOOTH_IN), ("end", push(MECH_TOOTH_IN, 0.10, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl_tooth"]},
          subject=["pawl", "gear"]),
     # 5
     dict(label="E1-half", cue=(5,), lines=(5,), set="mech",
@@ -270,7 +270,7 @@ SHOTS = [
          vals={"xray": [("start", 1.0)], "brake_glow": [("start", 0.0), (W(7, "brakes", 1, -0.1), 0.0), (W(7, "brakes", 1, 0.3), 1.0)]},
          cam=[("start", XR_REAR), ("end", push(XR_REAR, 0.06, 2.0))], part=None, subject=["red"]),
     dict(label="G3-free", cue=(7, "not"), lines=(7,), set="mech", vals={"beta": [("start", 0.0)], "rod": [("start", g.ROD_TIP_IN)]},
-         cam=[("start", MECH_FLANK), ("end", push(MECH_FLANK, 0.05, 2.0))], part={"name": "the pawl's tooth", "groups": ["pawl"]},
+         cam=[("start", MECH_FLANK_IN), ("end", push(MECH_FLANK_IN, 0.08, 2.0))], part={"name": "the pawl's tooth", "groups": ["pawl_tooth"]},
          subject=["pawl", "gear"]),
     # 8
     dict(label="H1-order", cue=(8,), lines=(8,), set="cabin", vals={"shift": [("start", SHIFT["P"])], "brake": [("start", 1.0)]},
@@ -281,12 +281,12 @@ SHOTS = [
          vals={"shift": [("start", SHIFT["D"]), (W(8, "into", 1, -0.1), SHIFT["D"]), (W(8, "park", 1, 0.05), SHIFT["P"])],
                "button": [("start", 0.0), (W(8, "shift", 1, 0.15), 1.0), (W(8, "park", 1, 0.1), 1.0), (W(8, "park", 1, 0.3), 0.0)],
                "brake": [("start", 0.0)]},
-         cam=[("start", CAB_GATE), ("end", push(CAB_GATE, 0.05, 2.0))], part={"name": "the shift lever", "groups": ["shifter"]},
+         cam=[("start", CAB_LEVER), ("end", push(CAB_LEVER, 0.06, 2.0))], part={"name": "the shift lever", "groups": ["shift_lever"]},
          subject=["shifter"]),
     dict(label="H3-settle", cue=(8, "and"), lines=(8,), set="mech",
          vals={"beta": [("start", 0.0), (W(8, "settled", 1, -0.15), 0.0), (W(8, "tooth", 1, 0.0), "LOAD")], "rod": [("start", g.ROD_TIP_IN)],
                "load": [("start", 0.0), (W(8, "settled", 1, 0.1), 0.0), (W(8, "tooth", 1, 0.2), 1.0)]},
-         cam=[("start", MECH_FLANK), ("end", push(MECH_FLANK, 0.06, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl"]},
+         cam=[("start", MECH_FLANK_IN), ("end", push(MECH_FLANK_IN, 0.10, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl_tooth"]},
          subject=["pawl", "gear"]),
     # 9
     dict(label="I1-newer", cue=(9,), lines=(9,), set="cabin", modern=True, vals={"shift": [("start", SHIFT["D"])]},
@@ -296,20 +296,20 @@ SHOTS = [
          vals={"shift": [("start", SHIFT["D"]), (W(9, "park", 1, -0.1), SHIFT["D"]), (W(9, "park", 1, 0.15), SHIFT["P"])],
                "epb": [("start", 0.0), (W(9, "park", 1, 0.2), 0.0), (W(9, "park", 1, 0.45), 1.0)]},
          cam=[("start", CAB_MODERN_BOTH), ("end", push(CAB_MODERN_BOTH, 0.06, 3.0))],
-         part={"name": "the shift lever and the switch", "groups": ["shifter", "switch"]},
+         part={"name": "the shift lever and the switch", "groups": ["shift_lever", "switch"]},
          subject=["shifter", "switch"]),
     dict(label="I3-motor", cue=(9, "motors"), lines=(9,), set="brake",
          vals={"xray": [("start", 0.0), (0.12, 0.0), (0.40, 1.0)], "motor_turns": [("start", 0.0), (0.15, 0.0), (W(9, "rear", 1, 0.1), 3.4)],
                "squeeze": [("start", 0.0), (W(9, "clamp", 1, 0.0), 0.0), (W(9, "rear", 1, 0.1), 1.0)],
                "glow": [("start", 0.0), (W(9, "rear", 1, 0.0), 0.0), (W(9, "brakes", 1, 0.2), 1.0)]},
          cam=[("start", BRAKE_MOTOR), ("end", push(BRAKE_MOTOR, 0.08, 3.0))],
-         part={"name": "the caliper's motor", "groups": ["motor", "caliper"]}, subject=["motor", "caliper"]),
+         part={"name": "the caliper's motor", "groups": ["motor"]}, subject=["motor", "caliper"]),
     # 10
     dict(label="J1-skip", cue=(10,), lines=(10,), set="cabin", vals={"shift": [("start", SHIFT["P"])], "brake": [("start", 0.0)]},
          cam=[("start", CAB_BOTH), ("end", push(CAB_BOTH, 0.06, 2.0))], part=None, subject=["shifter", "brake_lever"]),
     dict(label="J2-tooth", cue=(10, "and"), lines=(10,), set="mech",
          vals={"beta": [("start", "LOAD")], "rod": [("start", g.ROD_TIP_IN)], "load": [("start", 0.6), (W(10, "tooth", 1, 0.0), 1.0)]},
-         cam=[("start", MECH_TOOTH), ("end", push(MECH_TOOTH, 0.06, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl"]},
+         cam=[("start", MECH_TOOTH_IN), ("end", push(MECH_TOOTH_IN, 0.10, 3.0))], part={"name": "the pawl's tooth", "groups": ["pawl_tooth"]},
          subject=["pawl", "gear"]),
     dict(label="J3-holds", cue=(10, "holds"), lines=(10,), set="street", clock=None,
          vals={"xray": [("start", 1.0)], "gear_glow": [("start", 1.0)]},

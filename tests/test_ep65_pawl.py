@@ -75,6 +75,21 @@ def test_the_cone_never_enters_the_pawl():
             a += math.radians(0.1)
 
 
+def test_every_mechanism_frame_is_clear():
+    """Every mechanism frame and its shutter's ends: the tooth clear of the gear, the cone clear of the pawl (no margin). The gear's
+    floor alone let a tooth held part way in swing into a passing notch's flank as the gear spun (F2, frames 697 and 720)."""
+    segs = tl.segments()
+    bad = []
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f, segs)
+        if st["set"] != "mech":
+            continue
+        for m in [st["mech"]] + st["mech_sh"]:
+            if ps.clash(m["alpha"], m["beta"], 0.0) or not ps.cone_clear(m["alpha"], m["tip"], 0.0):
+                bad.append(f)
+    assert not bad, sorted(set(bad))[:10]
+
+
 def test_the_order_is_drawn_without_numbers():
     assert A.text_on_screen()["status"] == "PASS"
     steps = [e for s in tl.SHOTS for e in s.get("fx", []) if e[0] == "step"]

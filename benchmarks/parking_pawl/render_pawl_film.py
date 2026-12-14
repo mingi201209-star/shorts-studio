@@ -61,6 +61,14 @@ ALLOWED_NAMES = {frozenset(p) for p in (
 CRASH_ALLOWED = {frozenset(p) for p in (("red", "white"),)}
 NOT_PARTS = (None, "graphic", "tree", "fx", "backdrop", "hill", "xray", "gobo", "window")
 ARROW_X, ARROW_L, ARROW_GAP = 0.0165, 0.05, 0.0045   # the force arrow: in front of the gear's face, its head this far off the tooth
+# a shot's part that is a piece of a group's meshes, as a mask over each mesh's own vertex coordinates: the pawl's tooth (below its
+# arm, between its fillets), the shift lever above the console's top (its pivot and the stalk's foot are inside the console), the
+# lever's knob (its ring, knob, cap and button)
+PART_REGIONS = {
+    "pawl_tooth": ("pawl", lambda co: (co[:, 2] <= g.LEVER_V[0] + 0.0002) & (np.abs(co[:, 1]) <= g.TOOTH_HALF + 0.0010)),
+    "shift_lever": ("shifter", lambda co: co[:, 2] >= PK.TOP - PK.SHIFT_PIVOT[2] - 0.002),
+    "shift_knob": ("shifter", lambda co: co[:, 2] >= 0.147),
+}
 
 
 def arguments():
@@ -177,7 +185,7 @@ def groups(ctx) -> dict:
             "white": [o for o in _meshes(Cw["root"].children_recursive) if o.get("part") in ("white", "white_wheel")],
             "gear": _meshes(X["gear"]["parts"]), "pawl": _meshes([X["pawl"]["pawl"]]),
             "case": _meshes(X["case"]["parts"]), "shifter": _meshes(K["shifter"]["parts"]),
-            "brake_lever": _meshes(K["brake"]["parts"]), "switch": _meshes(K["modern"]["parts"]),
+            "brake_lever": _meshes(K["brake"]["parts"]), "switch": [o for o in _meshes(K["modern"]["parts"]) if o.get("part") == "switch"],
             "motor": _meshes(B["motor"]["parts"]), "caliper": _meshes(B["caliper"]["body"])}
 
 
@@ -356,15 +364,65 @@ def _visible_col(ctx, o) -> bool:
     return not any(c.hide_render for c in o.users_collection)
 
 
+def project(ctx, W: np.ndarray) -> np.ndarray:
+    """World points (n, 3) into the camera's view: (x, y) in 0..1 across the picture and the depth (as world_to_camera_view)."""
+    cam, sc = ctx["cam"], ctx["sc"]
+    M = np.array(cam.matrix_world.normalized().inverted())
+    L = W @ M[:3, :3].T + M[:3, 3]
+    z = -L[:, 2]
+    vf = cam.data.view_frame(scene=sc)
+    vz = -vf[0].z
+    zz = np.where(np.abs(z) < 1e-12, 1e-12, z)
+    x = (L[:, 0] * vz / zz - vf[2].x) / (vf[1].x - vf[2].x)
+    y = (L[:, 1] * vz / zz - vf[1].y) / (vf[0].y - vf[1].y)
+    return np.stack([x, y, z], 1)
+
+
+def part_meshes(ctx, keys) -> list:
+    """(mesh, vertex mask or None) for a shot's part: group keys, or PART_REGIONS keys for a piece of a group's meshes."""
+    G, out = ctx["groups"], []
+    for k in keys:
+        grp, mask = PART_REGIONS.get(k, (k, None))
+        out += [(o, mask) for o in G.get(grp, []) if not o.hide_render and o.type == "MESH" and _visible_col(ctx, o)]
+    return out
+
+
+def _world_verts(o, dg, mask=None) -> np.ndarray:
+    me = o.evaluated_get(dg).data
+    nv = len(me.vertices)
+    co = np.empty(3 * nv, np.float64)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    if mask is not None:
+        co = co[mask(co)]
+    mw = np.array(o.matrix_world)
+    return co @ mw[:3, :3].T + mw[:3, 3]
+
+
+def part_box(ctx, keys) -> list[float]:
+    """The part's projected box [x0, x1, y0, y1] from its own vertices (a bounding box's corners project far wider than the part
+    when the camera is close: EP.42's lesson); any of it behind the camera counts as cut off."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    W = [_world_verts(o, dg, m) for o, m in part_meshes(ctx, keys)]
+    W = np.concatenate([w for w in W if len(w)]) if any(len(w) for w in W) else np.zeros((0, 3))
+    if not len(W):
+        return [0.0, 0.0, 0.0, 0.0]
+    P = project(ctx, W)
+    if (P[:, 2] <= 0).any():
+        return [-1.0, 2.0, -1.0, 2.0]
+    return [float(P[:, 0].min()), float(P[:, 0].max()), float(P[:, 1].min()), float(P[:, 1].max())]
+
+
 def subject_box(ctx, keys) -> list[float]:
     G = ctx["groups"]
     objs = [o for k in keys if k in G for o in G[k]]
     return union_box(ctx, objs) if objs else [0.0, 0.0, 0.0, 0.0]
 
 
-def visible_share(ctx, setname: str, objs, n: int = 160, through=()) -> float:
+def visible_share(ctx, setname: str, objs, n: int = 160, through=(), masks=None) -> float:
     """The share of points spread over these meshes (those inside the picture) that no other solid of the set hides from the
-    camera. `through`: parts the shot looks through on purpose (the red car's glass body over its drivetrain)."""
+    camera. `through`: parts the shot looks through on purpose (the red car's glass body over its drivetrain). `masks`: a mesh's
+    name to a vertex mask (the part is that piece of it; the rest of the mesh does not hide it)."""
     dg = bpy.context.evaluated_depsgraph_get()
     cam, sc = ctx["cam"], ctx["sc"]
     o = cam.matrix_world.translation.copy()
@@ -382,7 +440,12 @@ def visible_share(ctx, setname: str, objs, n: int = 160, through=()) -> float:
             continue
         co = np.empty(3 * nv, np.float64)
         me.vertices.foreach_get("co", co)
-        co = co.reshape(-1, 3)[np.sort(np.random.default_rng(len(x.name)).choice(nv, min(nv, n), replace=False))]
+        co = co.reshape(-1, 3)
+        if masks and masks.get(x.name) is not None:
+            co = co[masks[x.name](co)]
+        if not len(co):
+            continue
+        co = co[np.sort(np.random.default_rng(len(x.name)).choice(len(co), min(len(co), n), replace=False))]
         mw = np.array(x.matrix_world)
         pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
     vis = [p for p in pts if (lambda q: q.z > 0 and 0.0 <= q.x <= 1.0 and 0.0 <= q.y <= 1.0)(world_to_camera_view(sc, cam, p))]
@@ -437,6 +500,8 @@ def points(ctx, st) -> dict:
         out = {}
         for k in ("shifter", "brake_lever"):
             objs = [o for o in G[k] if not o.hide_render]
+            if k == "shifter":                                     # the knob: what the hand moves (the stalk's foot is in the console)
+                objs = [o for o in objs if _base(o.name) in ("Shift knob", "Shift knob cap", "Knob ring")] or objs
             if objs:
                 out[k] = _centre(objs)
         return out
@@ -515,9 +580,10 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         part = st["part"]
         out["part"] = part["name"]
-        objs = [o for key in part.get("groups", []) for o in ctx["groups"].get(key, []) if not o.hide_render]
-        out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
-        out["part_visible"] = round(visible_share(ctx, s, objs), 3) if objs else 0.0
+        pm = part_meshes(ctx, part.get("groups", []))
+        objs = [o for o, _m in pm]
+        out["part_box"] = [round(v, 4) for v in part_box(ctx, part.get("groups", []))] if objs else [0.0, 0.0, 0.0, 0.0]
+        out["part_visible"] = round(visible_share(ctx, s, objs, masks={o.name: m for o, m in pm}), 3) if objs else 0.0
     return out
 
 

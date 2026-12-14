@@ -96,12 +96,9 @@ def compose(panels: Path, out: Path, n: int, patch: tuple[Path, int, int] | None
         if hashlib.sha256(path.read_bytes()).hexdigest() != fr["parts"][0]["sha256"]:
             raise SystemExit(f"hash mismatch {path}")
         raw = Image.open(path).convert("RGB")
-        k = W / raw.size[0]
         raw = raw.resize((W, H), Image.LANCZOS) if raw.size != (W, H) else raw
         st = tl.frame_state(f, segs)
-        pts = {key: base._pts(v) for key, v in fr["parts"][0]["points"].items()}
-        if abs(k - 1.0) > 1e-6:
-            pts = ov.scale_points(pts, k)
+        pts = {key: base._pts(v) for key, v in fr["parts"][0]["points"].items()}   # (already in the 1080x1920 frame's pixels)
         ov.frame(raw, [], st, pts).save(out / f"frame_{f + 1:04d}.png")
         frames.append(fr)
     return frames, shas

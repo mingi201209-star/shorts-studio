@@ -433,6 +433,33 @@ def cone_stop(alpha: float) -> float:
     return hi
 
 
+@functools.lru_cache(maxsize=8192)
+def _clear_above(beta_q: int, alpha_q: int) -> float:
+    beta, alpha = beta_q * 1e-5, alpha_q * 1e-5
+    if not clash(alpha, beta):
+        return alpha
+    a = alpha
+    while a < g.PAWL_UP + math.radians(4.0):
+        b = a + CEIL_STEP
+        if not clash(b, beta):
+            for _ in range(30):
+                mid = 0.5 * (a + b)
+                if clash(mid, beta):
+                    a = mid
+                else:
+                    b = mid
+            return b
+        a = b
+    raise ValueError(f"the pawl cannot clear the gear at beta {beta:.4f} above {math.degrees(alpha):.2f} deg")
+
+
+def clear_above(beta: float, alpha: float) -> float:
+    """The lowest pawl angle at or above alpha at which its tooth clears the gear turned by beta. gear_floor is the lowest clear
+    angle, but not every angle above it is clear: with a notch passing a little off centre, a tooth held part way in swings
+    sideways as it lifts (it turns about its pin) into the notch's flank, which shoves it on up (EP.65's F2, frames 697 and 720)."""
+    return _clear_above(int(round(beta / 1e-5)), int(round(alpha / 1e-5)))
+
+
 def mechanism(beta: float, rod: float, free: float = 1.0) -> dict:
     """The pawl, gear and cone settled: beta the gear's angle, rod the cone's commanded tip (u). The spring lifts the pawl as far as
     the cone lets it; the gear's teeth hold it up when they are under its tooth; a cone that cannot pass the raised pawl stops on it.
@@ -447,6 +474,11 @@ def mechanism(beta: float, rod: float, free: float = 1.0) -> dict:
     else:
         alpha = want
         tip = rod
+    if alpha > 1e-9:
+        lifted = clear_above(beta, alpha)
+        if lifted > alpha + 1e-9:
+            alpha = lifted
+            tip = max(rod, cone_stop(alpha))
     return {"alpha": alpha, "beta": beta, "tip": tip, "rod_cmd": rod, "floor": floor, "ceiling": ceil,
             "loaded": abs(beta) >= g.flank_clear() - 1e-4 and alpha < math.radians(1.0)}
 
