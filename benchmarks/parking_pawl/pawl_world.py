@@ -183,6 +183,15 @@ def _tree_spots(seed=3):
     return spots, rng
 
 
+# the crash and the slide after it stay in the sun: the two street trees down the hill on the right, whose crowns shaded the two cars
+# from the low sun (it comes from there), are left out (their random draws are still made, so no other tree moves)
+SUNLIT_CRASH = ((8.17, 26.01), (7.46, 14.96))
+
+
+def left_out(x, y) -> bool:
+    return any(math.hypot(x - a, y - b) < 0.05 for a, b in SUNLIT_CRASH)
+
+
 def trees(parent=None, seed=3):
     srcs = {k: WW._tree_source(k) for k in WW.TREE_KINDS}
     spots, rng = _tree_spots(seed)
@@ -193,6 +202,9 @@ def trees(parent=None, seed=3):
         if kind == "island_tree_03":
             lo, hi = 1.4, 2.0
         s = rng.uniform(lo, hi) / h
+        if left_out(x, y):
+            rng.uniform(0, 2 * math.pi), rng.uniform(0.9, 1.1)
+            continue
         e = bpy.data.objects.new(f"Tree {i}", None)
         bpy.context.collection.objects.link(e)
         e.instance_type = "COLLECTION"

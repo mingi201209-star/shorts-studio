@@ -71,8 +71,9 @@ def machined(name, colour=(0.56, 0.56, 0.58), rough=0.22, rings=2600.0):
     return mt
 
 
-def _load_glow(mt, mask, colour=(1.0, 0.30, 0.05), peak=2.6):
-    """The material glows (colour) where mask is 1, by a value node named "Load" (0..1)."""
+def _load_glow(mt, mask, colour=(1.0, 0.30, 0.05), peak=1.0):
+    """The material glows (colour) where mask is 1, by a value node named "Load" (0..1). The peak is low enough that the tooth's
+    faces and edges still read through the glow in the close shots (at 2.6 they washed out to a flat orange block)."""
     b = R.bsdf(mt)
     v = _n(mt, "ShaderNodeValue")
     v.name = "Load"
