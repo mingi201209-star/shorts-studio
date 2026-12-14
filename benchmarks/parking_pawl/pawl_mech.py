@@ -71,7 +71,7 @@ def machined(name, colour=(0.56, 0.56, 0.58), rough=0.22, rings=2600.0):
     return mt
 
 
-def _load_glow(mt, mask, colour=(1.0, 0.30, 0.05), peak=5.0):
+def _load_glow(mt, mask, colour=(1.0, 0.30, 0.05), peak=2.6):
     """The material glows (colour) where mask is 1, by a value node named "Load" (0..1)."""
     b = R.bsdf(mt)
     v = _n(mt, "ShaderNodeValue")

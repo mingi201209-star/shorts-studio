@@ -130,14 +130,25 @@ def P0(dx, dy, dz) -> tuple:
     return (_RED0[0] + dx, _RED0[1] + dy, _RED0[2] + dz)
 
 
-O_A1 = cam(N(3.2, -3.4, 0.4), N(-0.6, 0.6, -0.1), 24.0)                 # low on the downhill side: the white tail, the red nose in it
-A1_END = cam(N(3.5, -3.9, 0.55), N(-0.5, 0.7, -0.15), 25.0)
-A2_TOP = cam(N(2.0, 1.5, 5.5), N(-0.4, 0.0, -0.3), 22.0)                # from above: the two cars locked together, the bits around
-J4_IN = cam(N(3.2, -3.4, 0.4), N(-0.4, 9.0, 1.5), 24.0)                 # the same place, looking up the hill at the car coming
+_RED_PK = ps.car_world("red", T_PEAK)          # the red car's reference point at the hit
+
+
+def RN(dx, dy, dz) -> tuple:
+    """N's point in the red car's frame at the hit (a camera carried with the red car: frame "red")."""
+    w = N(dx, dy, dz)
+    return (w[0] - _RED_PK[0], w[1] - _RED_PK[1], w[2] - _RED_PK[2])
+
+
+# the hit and the slide after it: carried with the red car (the two go on down the hill together, about 9 m); the last shot's camera
+# ends where the opening's was a frame before it ("opening": the loop)
+A1_START = cam(RN(2.9, -1.9, 0.2), RN(-0.6, 0.35, 0.0), 22.0)          # low on the street side, close: the red nose folded into the tail
+A1_END = cam(RN(3.4, -2.7, 0.45), RN(-0.5, 0.3, -0.05), 23.0)          # easing back as the two slide on down together
+A2_TOP = cam(RN(3.0, 2.2, 3.6), RN(-0.4, -0.8, -0.3), 22.0)            # from above: the two locked together, the bits round them
+J4_IN = cam(N(2.9, -1.9, 0.2), N(-0.4, 9.0, 1.2), 22.0)                # (world) the opening's place, looking up the hill at the car coming
 
 XR_FRONT = cam(P0(2.9, -4.4, 1.7), P0(0.25, -1.0, 0.45), 30.0)          # the parked red car, its front quarter (the drivetrain)
 XR_GEAR = cam(P0(1.25, -2.35, 0.95), P0(0.36, -1.15, 0.45), 34.0)       # closer on the gearbox and the parking gear in it
-HILL_SIDE = cam(P0(8.0, -3.0, 1.1), P0(-0.5, 1.5, 1.1), 24.0)           # level, across the street: the slope, the car on it
+HILL_SIDE = cam(P0(9.0, -0.4, 0.9), P0(-0.4, -0.4, 0.75), 30.0)        # level, across the street: the slope, the car side on
 XR_REAR = cam(P0(2.6, 4.9, 1.5), P0(0.1, 1.1, 0.35), 30.0)              # behind on the right: the rear wheels, their brakes
 HOLD_WIDE = cam(P0(6.5, -5.5, 2.0), P0(-0.2, 0.4, 0.6), 26.0)            # the car on the hill, its glass body, the gear glowing
 ROLL_START = cam(P0(3.1, -9.0, 1.0), P0(-0.4, 0.0, 0.7), 28.0)           # down the hill on the right: the car starts towards it
@@ -167,9 +178,10 @@ STUDIO_DRIFT = 0.05
 # effects, the cut out of it, the part it closes in on, the subject.
 SHOTS = [
     # 1
-    dict(label="A1-crash", cue=0.0, lines=(1,), set="street", clock=[("start", T_PEAK), (1.0, T_PEAK + 0.22), ("end", T_PEAK + 0.95)],
-         cam=[("start", O_A1), ("end", A1_END)], fx=[("shake", 0.0, 0.35)], part=None, subject=["red", "white"]),
-    dict(label="A2-wreck", cue=(1, "smashed"), lines=(1,), set="street", clock=[("start", T_PEAK + 0.95), ("end", T_PEAK + 2.6)],
+    dict(label="A1-crash", cue=0.0, lines=(1,), set="street", frame="red",
+         clock=[("start", T_PEAK), (1.0, T_PEAK + 0.22), ("end", T_PEAK + 0.95)],
+         cam=[("start", A1_START), ("end", A1_END)], fx=[("shake", 0.0, 0.35)], part=None, subject=["red", "white"]),
+    dict(label="A2-wreck", cue=(1, "smashed"), lines=(1,), set="street", frame="red", clock=[("start", T_PEAK + 0.95), ("end", T_PEAK + 2.6)],
          cam=[("start", A2_TOP), ("end", push(A2_TOP, 0.06, 2.0))], part=None, subject=["red", "white"]),
     dict(label="A3-park", cue=(1, "and", 2), lines=(1,), set="cabin",
          vals={"shift": [("start", SHIFT["P"])], "lamp_pulse": [("start", 0.0), (W(1, "park", 1, -0.05), 0.0), (W(1, "park", 1, 0.2), 1.0)]},
@@ -262,7 +274,7 @@ SHOTS = [
     # 8
     dict(label="H1-order", cue=(8,), lines=(8,), set="cabin", vals={"shift": [("start", SHIFT["P"])], "brake": [("start", 1.0)]},
          cam=[("start", CAB_BOTH), ("end", push(CAB_BOTH, 0.05, 2.0))],
-         fx=[("num", W(8, "only", 1, 0.0), "end", "brake_lever", "1"), ("num", W(8, "order", 1, -0.1), "end", "shifter", "2")],
+         fx=[("step", W(8, "only", 1, 0.0), "end", "brake_lever", 1), ("step", W(8, "order", 1, -0.1), "end", "shifter", 2)],
          part=None, subject=["shifter", "brake_lever"]),
     dict(label="H2-shift", cue=(8, "shift"), lines=(8,), set="cabin",
          vals={"shift": [("start", SHIFT["D"]), (W(8, "into", 1, -0.1), SHIFT["D"]), (W(8, "park", 1, 0.05), SHIFT["P"])],
@@ -301,7 +313,7 @@ SHOTS = [
          vals={"xray": [("start", 1.0)], "gear_glow": [("start", 1.0)]},
          cam=[("start", XR_GEAR), ("end", HOLD_WIDE)], part=None, subject=["red"]),
     dict(label="J4-loop", cue=(10, "on"), lines=(10,), set="street", loop=True, clock=[("start", T_PEAK - 1.30)],
-         cam=[("start", J4_IN), ("last", O_A1)], part=None, subject=["red", "white"]),
+         cam=[("start", J4_IN), ("last", "opening")], part=None, subject=["red", "white"]),
 ]
 
 
@@ -458,8 +470,20 @@ def _value(seg, name: str, t: float, default=None):
     return _pchip(xs, ys, t)
 
 
+@functools.lru_cache(maxsize=None)
+def _opening_cam() -> dict:
+    """The opening's camera (world, without its wander) a frame before frame 0: where the last shot's camera ends (the loop)."""
+    a1 = segments()[0]
+    c = _cam_keys(a1, -1.0 / FPS)
+    if a1["shot"].get("frame") == "red":
+        o = ps.car_world("red", clock_at(a1, -1.0 / FPS))
+        c = dict(c, loc=tuple(a + b for a, b in zip(c["loc"], o)), target=tuple(a + b for a, b in zip(c["target"], o)))
+    return c
+
+
 def _cam_keys(seg, t: float) -> dict:
-    keys = [(_t(k[0], seg["t0"], seg["t1"]), k[1], k[2] if len(k) > 2 else "io") for k in seg["shot"]["cam"]]
+    keys = [(_t(k[0], seg["t0"], seg["t1"]), _opening_cam() if k[1] == "opening" else k[1], k[2] if len(k) > 2 else "io")
+            for k in seg["shot"]["cam"]]
     if t <= keys[0][0]:
         return dict(keys[0][1])
     for (ta, ca, _), (tb, cb, ease) in zip(keys, keys[1:]):
@@ -509,7 +533,7 @@ def _camera(seg, t: float) -> dict:
 # ---------------------------------------------------------------- one frame
 
 TRANS_FRAMES = 3
-DRAWN = ("circle", "force", "num")
+DRAWN = ("circle", "force", "step")
 
 
 def _fx(segs, i: int, f: int) -> dict:
@@ -531,8 +555,8 @@ def _fx(segs, i: int, f: int) -> dict:
             if a <= t < b + 1e-9:
                 dur = {"force": 0.4}.get(k, 0.32)
                 d = {"kind": k, "on": e[3], "progress": round(_ease((t - a) / dur, "out"), 5), "age": round(t - a, 4)}
-                if k == "num":
-                    d["text"] = e[4]
+                if k == "step":
+                    d["step"] = e[4]
                 fx["draw"].append(d)
     if i + 1 < len(segs) and sh.get("out") in ("zoom", "whip"):
         n_out = int(math.floor(segs[i + 1]["t0"] * FPS - 1e-9))

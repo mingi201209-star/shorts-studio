@@ -236,9 +236,10 @@ def lights(root) -> dict:
     sun.rotation_mode = "QUATERNION"
     sun.rotation_quaternion = (-SUN_DIR).to_track_quat("-Z", "Y")
     L["sun"] = sun
-    for name, loc, target, energy, size, colour in (("Cabin sky", (0.1, 0.0, 1.35), (0.0, 0.05, 0.5), 22.0, 1.2, (0.80, 0.88, 1.0)),
-                                                    ("Cabin front", (0.25, 0.95, 1.05), (0.0, 0.1, 0.55), 10.0, 0.8, (1.0, 0.92, 0.82)),
-                                                    ("Cabin rim", (0.85, -0.55, 0.85), (0.0, 0.0, 0.6), 5.0, 0.5, (0.85, 0.9, 1.0))):
+    for name, loc, target, energy, size, colour in (("Cabin sky", (0.1, 0.0, 1.35), (0.0, 0.05, 0.5), 40.0, 1.2, (0.80, 0.88, 1.0)),
+                                                    ("Cabin front", (0.25, 0.95, 1.05), (0.0, 0.1, 0.55), 18.0, 0.8, (1.0, 0.92, 0.82)),
+                                                    ("Cabin rim", (0.85, -0.55, 0.85), (0.0, 0.0, 0.6), 9.0, 0.5, (0.85, 0.9, 1.0)),
+                                                    ("Cabin fill", (-0.70, -0.70, 0.95), (0.0, -0.10, 0.50), 6.0, 0.9, (1.0, 0.95, 0.9))):
         lt = bpy.data.lights.new(name, "AREA")
         lt.energy, lt.size, lt.color = energy, size, colour
         o = bpy.data.objects.new(name, lt)
