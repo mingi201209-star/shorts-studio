@@ -1,0 +1,111 @@
+{
+  "text": "Skip both, and one steel tooth is all that holds a ton and a half of car on a hill.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Skip",
+      "start": 0.1,
+      "end": 0.525833
+    },
+    {
+      "text": "both",
+      "start": 0.539541,
+      "end": 0.951624
+    },
+    {
+      "text": "and",
+      "start": 1.157708,
+      "end": 1.295083
+    },
+    {
+      "text": "one",
+      "start": 1.308791,
+      "end": 1.501082
+    },
+    {
+      "text": "steel",
+      "start": 1.514833,
+      "end": 1.844499
+    },
+    {
+      "text": "tooth",
+      "start": 1.85825,
+      "end": 2.187916
+    },
+    {
+      "text": "is",
+      "start": 2.215375,
+      "end": 2.380208
+    },
+    {
+      "text": "all",
+      "start": 2.393958,
+      "end": 2.613749
+    },
+    {
+      "text": "that",
+      "start": 2.627458,
+      "end": 2.764833
+    },
+    {
+      "text": "holds",
+      "start": 2.778583,
+      "end": 3.067041
+    },
+    {
+      "text": "a",
+      "start": 3.08075,
+      "end": 3.149416
+    },
+    {
+      "text": "ton",
+      "start": 3.163166,
+      "end": 3.657666
+    },
+    {
+      "text": "and",
+      "start": 3.753833,
+      "end": 3.877458
+    },
+    {
+      "text": "a",
+      "start": 3.891208,
+      "end": 3.918666
+    },
+    {
+      "text": "half",
+      "start": 3.932416,
+      "end": 4.262082
+    },
+    {
+      "text": "of",
+      "start": 4.275833,
+      "end": 4.385708
+    },
+    {
+      "text": "car",
+      "start": 4.399458,
+      "end": 4.729124
+    },
+    {
+      "text": "on",
+      "start": 4.742875,
+      "end": 4.839041
+    },
+    {
+      "text": "a",
+      "start": 4.85275,
+      "end": 4.880208
+    },
+    {
+      "text": "hill",
+      "start": 4.893958,
+      "end": 5.237374
+    }
+  ],
+  "duration": 5.64,
+  "audio_sha256": "248ef373c8b762d9b8190f64196666d868bc783b02242546d375389f16fa5abb",
+  "available_seconds": 6.699999999999996,
+  "fits": true
+}

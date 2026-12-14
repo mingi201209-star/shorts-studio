@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:01.02,Caption,,0,0,0,,This empty car
+Dialogue: 0,0:00:01.04,0:00:01.54,Caption,,0,0,0,,rolled down a
+Dialogue: 0,0:00:01.56,0:00:02.57,Caption,,0,0,0,,hill and smashed
+Dialogue: 0,0:00:02.59,0:00:03.41,Caption,,0,0,0,,into another one.
+Dialogue: 0,0:00:03.71,0:00:04.15,Caption,,0,0,0,,And it was
+Dialogue: 0,0:00:04.16,0:00:04.76,Caption,,0,0,0,,in Park.
+Dialogue: 0,0:00:05.04,0:00:06.26,Caption,,0,0,0,,Because Park is just
+Dialogue: 0,0:00:06.27,0:00:07.37,Caption,,0,0,0,,this: one steel
+Dialogue: 0,0:00:07.38,0:00:08.50,Caption,,0,0,0,,tooth, dropped into
+Dialogue: 0,0:00:08.51,0:00:09.19,Caption,,0,0,0,,a notched wheel
+Dialogue: 0,0:00:09.20,0:00:10.48,Caption,,0,0,0,,inside the transmission.
+Dialogue: 0,0:00:10.76,0:00:11.36,Caption,,0,0,0,,On a steep
+Dialogue: 0,0:00:11.38,0:00:12.29,Caption,,0,0,0,,hill, the car
+Dialogue: 0,0:00:12.31,0:00:12.83,Caption,,0,0,0,,leans on that
+Dialogue: 0,0:00:12.84,0:00:13.67,Caption,,0,0,0,,tooth with more
+Dialogue: 0,0:00:13.68,0:00:14.15,Caption,,0,0,0,,than half a
+Dialogue: 0,0:00:14.16,0:00:15.00,Caption,,0,0,0,,ton of force.
+Dialogue: 0,0:00:15.28,0:00:15.75,Caption,,0,0,0,,That's why the
+Dialogue: 0,0:00:15.76,0:00:17.07,Caption,,0,0,0,,shifter sticks, then
+Dialogue: 0,0:00:17.09,0:00:18.02,Caption,,0,0,0,,clunks, when you
+Dialogue: 0,0:00:18.04,0:00:18.72,Caption,,0,0,0,,leave Park on
+Dialogue: 0,0:00:18.74,0:00:19.18,Caption,,0,0,0,,a hill.
+Dialogue: 0,0:00:19.34,0:00:19.86,Caption,,0,0,0,,It's called
+Dialogue: 0,0:00:19.87,0:00:20.53,Caption,,0,0,0,,torque lock.
+Dialogue: 0,0:00:20.81,0:00:21.21,Caption,,0,0,0,,And if the
+Dialogue: 0,0:00:21.22,0:00:22.13,Caption,,0,0,0,,tooth doesn't drop
+Dialogue: 0,0:00:22.14,0:00:22.62,Caption,,0,0,0,,all the way
+Dialogue: 0,0:00:22.64,0:00:23.61,Caption,,0,0,0,,in, that force
+Dialogue: 0,0:00:23.62,0:00:24.29,Caption,,0,0,0,,shoves it out,
+Dialogue: 0,0:00:24.45,0:00:24.61,Caption,,0,0,0,,and the
+Dialogue: 0,0:00:24.62,0:00:25.40,Caption,,0,0,0,,car rolls.
+Dialogue: 0,0:00:25.68,0:00:26.73,Caption,,0,0,0,,Just two recalls,
+Dialogue: 0,0:00:26.89,0:00:27.82,Caption,,0,0,0,,about six months
+Dialogue: 0,0:00:27.83,0:00:29.12,Caption,,0,0,0,,apart, covered over
+Dialogue: 0,0:00:29.13,0:00:30.25,Caption,,0,0,0,,a million vehicles
+Dialogue: 0,0:00:30.26,0:00:31.04,Caption,,0,0,0,,that might roll
+Dialogue: 0,0:00:31.06,0:00:31.95,Caption,,0,0,0,,away in Park.
+Dialogue: 0,0:00:32.23,0:00:33.32,Caption,,0,0,0,,The fix: set
+Dialogue: 0,0:00:33.34,0:00:33.85,Caption,,0,0,0,,the parking
+Dialogue: 0,0:00:33.86,0:00:34.68,Caption,,0,0,0,,brake first.
+Dialogue: 0,0:00:34.84,0:00:35.59,Caption,,0,0,0,,Then the brakes
+Dialogue: 0,0:00:35.60,0:00:36.34,Caption,,0,0,0,,hold the car,
+Dialogue: 0,0:00:36.50,0:00:37.22,Caption,,0,0,0,,not the tooth.
+Dialogue: 0,0:00:37.50,0:00:38.09,Caption,,0,0,0,,But only in
+Dialogue: 0,0:00:38.10,0:00:38.66,Caption,,0,0,0,,that order.
+Dialogue: 0,0:00:38.96,0:00:39.91,Caption,,0,0,0,,Shift into Park
+Dialogue: 0,0:00:39.92,0:00:40.72,Caption,,0,0,0,,first, and the
+Dialogue: 0,0:00:40.73,0:00:41.60,Caption,,0,0,0,,car has already
+Dialogue: 0,0:00:41.61,0:00:42.28,Caption,,0,0,0,,settled onto
+Dialogue: 0,0:00:42.30,0:00:42.86,Caption,,0,0,0,,the tooth.
+Dialogue: 0,0:00:43.14,0:00:43.98,Caption,,0,0,0,,So many newer
+Dialogue: 0,0:00:43.99,0:00:44.64,Caption,,0,0,0,,cars do it
+Dialogue: 0,0:00:44.65,0:00:45.28,Caption,,0,0,0,,for you: the
+Dialogue: 0,0:00:45.29,0:00:46.12,Caption,,0,0,0,,moment you shift
+Dialogue: 0,0:00:46.13,0:00:47.37,Caption,,0,0,0,,into Park, motors
+Dialogue: 0,0:00:47.39,0:00:47.84,Caption,,0,0,0,,clamp the
+Dialogue: 0,0:00:47.85,0:00:48.58,Caption,,0,0,0,,rear brakes.
+Dialogue: 0,0:00:48.86,0:00:50.01,Caption,,0,0,0,,Skip both, and
+Dialogue: 0,0:00:50.03,0:00:50.90,Caption,,0,0,0,,one steel tooth
+Dialogue: 0,0:00:50.93,0:00:51.48,Caption,,0,0,0,,is all that
+Dialogue: 0,0:00:51.50,0:00:52.37,Caption,,0,0,0,,holds a ton
+Dialogue: 0,0:00:52.47,0:00:52.98,Caption,,0,0,0,,and a half
+Dialogue: 0,0:00:52.99,0:00:53.56,Caption,,0,0,0,,of car on
+Dialogue: 0,0:00:53.57,0:00:53.95,Caption,,0,0,0,,a hill.

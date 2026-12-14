@@ -1,0 +1,101 @@
+{
+  "text": "Just two recalls, about six months apart, covered over a million vehicles that might roll away in Park.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Just",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "two",
+      "start": 0.429666,
+      "end": 0.580749
+    },
+    {
+      "text": "recalls",
+      "start": 0.5945,
+      "end": 1.143958
+    },
+    {
+      "text": "about",
+      "start": 1.308791,
+      "end": 1.569791
+    },
+    {
+      "text": "six",
+      "start": 1.5835,
+      "end": 1.954375
+    },
+    {
+      "text": "months",
+      "start": 1.968125,
+      "end": 2.242833
+    },
+    {
+      "text": "apart",
+      "start": 2.256583,
+      "end": 2.723624
+    },
+    {
+      "text": "covered",
+      "start": 3.067041,
+      "end": 3.410457
+    },
+    {
+      "text": "over",
+      "start": 3.437916,
+      "end": 3.726374
+    },
+    {
+      "text": "a",
+      "start": 3.740125,
+      "end": 3.781333
+    },
+    {
+      "text": "million",
+      "start": 3.795041,
+      "end": 4.303291
+    },
+    {
+      "text": "vehicles",
+      "start": 4.317041,
+      "end": 4.852749
+    },
+    {
+      "text": "that",
+      "start": 4.8665,
+      "end": 5.017583
+    },
+    {
+      "text": "might",
+      "start": 5.031333,
+      "end": 5.388458
+    },
+    {
+      "text": "roll",
+      "start": 5.402208,
+      "end": 5.649458
+    },
+    {
+      "text": "away",
+      "start": 5.663166,
+      "end": 5.951624
+    },
+    {
+      "text": "in",
+      "start": 5.965375,
+      "end": 6.089
+    },
+    {
+      "text": "Park",
+      "start": 6.10275,
+      "end": 6.556041
+    }
+  ],
+  "duration": 6.96,
+  "audio_sha256": "7ac86e09d93f5809c0f1c98f40396b1762a5baeb7d4934758dce6760dab65b7a",
+  "available_seconds": 6.0,
+  "fits": false
+}
