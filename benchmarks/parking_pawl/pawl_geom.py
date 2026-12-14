@@ -72,7 +72,7 @@ CURVE_L = 30.0                                   # the vertical curves' length a
 PARK_X = -(ROAD_HALF - 0.25 - HALF_W)            # the parked cars' centre line: 25 cm off the -x kerb
 RED_Y = 70.0                                     # the red car's reference point (parked, facing -y)
 GAP = 30.0                                       # m: the red car's nose to the white car's tail
-WHITE_Y = RED_Y - NOSE - GAP - TAIL              # the white car's reference point
+WHITE_Y = RED_Y - (NOSE + GAP + TAIL) * math.cos(THETA)   # the white car's reference point (GAP measured along the slope)
 
 
 def road_z(y: float) -> float:
