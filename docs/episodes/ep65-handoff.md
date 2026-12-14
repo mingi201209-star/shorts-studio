@@ -143,6 +143,8 @@ The tyres on the road.
 | Run | What | Result |
 | --- | --- | --- |
 | 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | failed: `opening_hook` only |
+| 49415111887 | Preview 2: the opening re-framed, bigger debris | all 16 gates pass; 32 frames of the film checked by eye |
+| (next) | Full render: 1080x1920, 16 samples, shards of 10 | rendering |
 
 ## Delivered
 
