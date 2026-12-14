@@ -141,18 +141,18 @@ def RN(dx, dy, dz) -> tuple:
 
 # the hit and the slide after it: carried with the red car (the two go on down the hill together, about 9 m); the last shot's camera
 # ends where the opening's was a frame before it ("opening": the loop)
-A1_START = cam(RN(2.9, -1.9, 0.2), RN(-0.6, 0.35, 0.0), 22.0)          # low on the street side, close: the red nose folded into the tail
-A1_END = cam(RN(3.4, -2.7, 0.45), RN(-0.5, 0.3, -0.05), 23.0)          # easing back as the two slide on down together
+A1_START = cam(RN(2.9, -1.9, 0.2), RN(-0.6, 0.35, 0.0), 25.0)          # low on the street side, close: the red nose folded into the tail
+A1_END = cam(RN(3.4, -2.7, 0.45), RN(-0.5, 0.3, -0.05), 26.0)          # easing back as the two slide on down together
 A2_TOP = cam(RN(3.0, 2.2, 3.6), RN(-0.4, -0.8, -0.3), 22.0)            # from above: the two locked together, the bits round them
 J4_IN = cam(N(2.9, -1.9, 0.2), N(-0.4, 9.0, 1.2), 22.0)                # (world) the opening's place, looking up the hill at the car coming
 
 XR_FRONT = cam(P0(2.9, -4.4, 1.7), P0(0.25, -1.0, 0.45), 30.0)          # the parked red car, its front quarter (the drivetrain)
 XR_GEAR = cam(P0(1.25, -2.35, 0.95), P0(0.36, -1.15, 0.45), 34.0)       # closer on the gearbox and the parking gear in it
-HILL_SIDE = cam(P0(9.0, -0.4, 0.9), P0(-0.4, -0.4, 0.75), 30.0)        # level, across the street: the slope, the car side on
-XR_REAR = cam(P0(2.6, 4.9, 1.5), P0(0.1, 1.1, 0.35), 30.0)              # behind on the right: the rear wheels, their brakes
-HOLD_WIDE = cam(P0(6.5, -5.5, 2.0), P0(-0.2, 0.4, 0.6), 26.0)            # the car on the hill, its glass body, the gear glowing
+HILL_SIDE = cam(P0(9.0, -0.4, 0.9), P0(-0.4, -0.4, 0.75), 34.0)        # level, across the street: the slope, the car side on
+XR_REAR = cam(P0(2.2, 5.2, 1.4), P0(-0.2, 0.6, 0.45), 30.0)             # behind on the right: the whole car, its rear brakes
+HOLD_WIDE = cam(P0(5.5, -3.5, 1.6), P0(-0.1, 0.1, 0.6), 28.0)            # the car on the hill, its glass body, the gear glowing
 ROLL_START = cam(P0(3.1, -9.0, 1.0), P0(-0.4, 0.0, 0.7), 28.0)           # down the hill on the right: the car starts towards it
-CHASE = cam((3.0, -7.5, 1.1), (0.0, 0.3, 0.65), 26.0)                   # (frame "red") ahead on the right, the car coming at it
+CHASE = cam((2.2, -5.0, 0.9), (0.0, 0.0, 0.6), 28.0)                    # (frame "red") ahead on the right, the car coming at it
 
 MECH_MID = cam((0.36, 0.06, 0.13), (0.0, -0.005, 0.055), 60.0, fstop=16.0)     # the gear's top, the pawl across it
 MECH_PAWL = cam((0.30, -0.035, 0.15), (0.0, -0.035, 0.062), 55.0, fstop=16.0)  # the pawl whole, its tooth over the notch
@@ -164,9 +164,10 @@ MECH_SPIN = cam((0.45, 0.10, 0.16), (0.0, 0.0, 0.03), 50.0, fstop=16.0)        #
 CAB_DRIVER = cam((-0.40, -0.30, 1.02), (0.0, 0.10, 0.58), 30.0, fstop=2.8)     # (cabin frame) from the driver's seat
 CAB_KNOB = cam((-0.24, 0.04, 0.70), (0.0, 0.19, 0.64), 50.0, fstop=2.8)        # the lever's knob, its button
 CAB_GATE = cam((-0.17, 0.03, 0.80), (0.02, 0.18, 0.52), 42.0, fstop=4.0)       # the lever and its gate's lamps
-CAB_BRAKE = cam((-0.42, -0.10, 0.85), (0.0, -0.25, 0.55), 32.0, fstop=2.8)     # the hand brake
+CAB_BRAKE = cam((-0.30, -0.62, 0.70), (0.0, -0.20, 0.52), 32.0, fstop=2.8)     # the hand brake from behind its grip, the lever beyond
 CAB_BOTH = cam((-0.46, -0.42, 0.98), (0.0, -0.02, 0.56), 30.0, fstop=4.0)      # the hand brake and the lever together
 CAB_MODERN = cam((-0.30, -0.05, 0.88), (0.02, -0.10, 0.50), 38.0, fstop=2.8)   # the newer console's switch
+CAB_MODERN_BOTH = cam((-0.34, -0.40, 0.92), (0.02, 0.02, 0.50), 30.0, fstop=4.0)  # the newer console: the lever and the switch
 
 BRAKE_MOTOR = cam((-0.40, -0.27, 0.07), (-0.12, -0.095, 0.03), 40.0, fstop=11.0)   # (brake frame) the caliper's motor, gearbox
 
@@ -239,8 +240,8 @@ SHOTS = [
     dict(label="E1-half", cue=(5,), lines=(5,), set="mech",
          vals={"beta": [("start", 0.0)], "rod": [("start", g.ROD_TIP_OUT), (W(5, "drop", 1, -0.1), g.ROD_TIP_OUT),
                                                  (W(5, "drop", 1, 0.35), TIP_EDGE)]},
-         cam=[("start", MECH_PAWL), ("end", push(MECH_PAWL, 0.08, 4.0))], part={"name": "the pawl", "groups": ["pawl"]},
-         subject=["pawl", "gear"]),
+         cam=[("start", MECH_PAWL), ("end", push(MECH_PAWL, 0.08, 4.0))], fx=[("circle", W(5, "way", 1, 0.0), "end", "tooth")],
+         part={"name": "the pawl", "groups": ["pawl"]}, subject=["pawl", "gear"]),
     dict(label="E2-shove", cue=(5, "that"), lines=(5,), set="mech",
          vals={"beta": [("start", 0.0), (W(5, "force", 1, 0.1), "LOAD"), (W(5, "shoves", 1, 0.0), -0.06),
                         (W(5, "out", 1, 0.1), -0.20), ("end", -0.62)],
@@ -294,8 +295,9 @@ SHOTS = [
     dict(label="I2-shift", cue=(9, "the"), lines=(9,), set="cabin", modern=True,
          vals={"shift": [("start", SHIFT["D"]), (W(9, "park", 1, -0.1), SHIFT["D"]), (W(9, "park", 1, 0.15), SHIFT["P"])],
                "epb": [("start", 0.0), (W(9, "park", 1, 0.2), 0.0), (W(9, "park", 1, 0.45), 1.0)]},
-         cam=[("start", CAB_MODERN), ("end", push(CAB_MODERN, 0.06, 3.0))], part={"name": "the switch", "groups": ["switch"]},
-         subject=["switch"]),
+         cam=[("start", CAB_MODERN_BOTH), ("end", push(CAB_MODERN_BOTH, 0.06, 3.0))],
+         part={"name": "the shift lever and the switch", "groups": ["shifter", "switch"]},
+         subject=["shifter", "switch"]),
     dict(label="I3-motor", cue=(9, "motors"), lines=(9,), set="brake",
          vals={"xray": [("start", 0.0), (0.12, 0.0), (0.40, 1.0)], "motor_turns": [("start", 0.0), (0.15, 0.0), (W(9, "rear", 1, 0.1), 3.4)],
                "squeeze": [("start", 0.0), (W(9, "clamp", 1, 0.0), 0.0), (W(9, "rear", 1, 0.1), 1.0)],
