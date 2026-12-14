@@ -141,6 +141,14 @@ overlays changed.
 - **Format:**
   - A 45-55 s chain (problem → fix → new problem) worked (EP.59 v3).
   - Explaining "how" without "why it matters" lost the owner ("이렇게 만든 이유가 없잖아"): the problem comes first.
+- **CI:**
+  - Every episode's workflow starts when its request file changes on the branch. Merging another branch that brought in other
+    episodes' request files started five old previews at once (EP.61-EP.65, 2026-12-15) and queued the new one behind them. After a
+    merge, list the branch's runs and cancel the ones nobody asked for (`gh api -X POST .../actions/runs/<id>/cancel`).
+- **Two-car crash openings:** two whole cars nose to tail are about 9 m long and do not fit a portrait picture big. Frame the hit
+  itself (square to it, from above, tilted so the cars run up the diagonal) and make the subject the two crush zones (EP.65's
+  `SUBJECT_HALVES`). Debris must be big and bright enough to read on a phone: body-coloured bumper pieces of 10-20 cm, not 2 cm lens
+  bits on black asphalt.
 
 ## 6. Reading the owner's YouTube Studio screenshots
 
