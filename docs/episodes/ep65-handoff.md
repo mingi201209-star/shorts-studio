@@ -77,11 +77,33 @@ First storyboard (32 mid-shot frames, 0.25 scale) and three rounds of camera pro
   discs glowing, the car on the hill closer at the end of J3's pull-back.
 - The cabin was dim: its lights were raised and a fill light added.
 
+The second storyboard (two frames a shot, 0.25 scale, the edit layer drawn on them) and the whole-film telemetry then found:
+
+- The drawn marks were missing on low-resolution frames: the renderer gives the overlay's points in the 1080x1920 frame's pixels
+  already, and the assembly scaled them again by the render's scale (off the picture in a 0.3 preview). Not scaled now.
+- The part close-up gate (the part at least 35 % of the picture, at least 70 % in it, over a shot's last half) failed in 11 shots.
+  The part boxes were wrong: a 3D bounding box's corners project far wider than the part when the camera is close, the "switch"
+  group held the newer console's whole panel, armrest and cup holders, and the shift lever's group held its pivot and the stalk's
+  foot inside the console. Now (`render_pawl_film.part_box`, `PART_REGIONS`) the box is the part's own vertices projected, and a
+  part can be a piece of a mesh: the pawl's tooth (below its arm), the lever above the console, the lever's knob (D1). With true
+  boxes the tooth shots (C2, D3, G3, H3, J2) framed the tooth too small (16-26 % of the picture): they are closer now (the tooth,
+  its notch and both neighbouring gear teeth: `MECH_TOOTH_IN`, `MECH_FLANK_IN`). A first try at the rule's size, closer still,
+  was a flat orange block that did not read as a tooth at all; this distance does. A3 and H2 frame the whole lever from the
+  driver's side (`CAB_LEVER`), low enough that the card does not cover the knob; I1's lens is longer; I3's part is the motor (the
+  caliper round it is the setting); C3's part is the pawl (its arrow needs the pawl and gear round it).
+- H1's second loop (the shift lever) was drawn on the lever's middle; it is on the knob now.
+
 ## No parts through each other
 
 Found before the whole-film check: the cone inside the pawl's heel (the bisection above), the drive gear's web and the output shaft
 inside the shaft's bearing (the bevel above), the carpet flush with the console and the newer console's rear panel flush with the
 switch's bezel (0.4 mm and 0.2 mm gaps now).
+
+The whole-film check (every frame, 2026-12-15 about 06:05 KST) then found the pawl in the parking gear in 2 frames of F2 (697 and
+720), where the gear spins under a tooth held part way in. The gear's floor (the lowest clear angle) was not enough: with a notch
+passing a little off centre, the tooth turns about its pin as it lifts and swings sideways into the notch's flank. The mechanism
+now lifts the pawl to the lowest clear angle above where the cone holds it (`pawl_sim.clear_above`): the flank shoves it on up,
+as a ratchet does. A test walks every mechanism frame and its shutter's ends at zero margin; the whole film re-checked: 0 clips.
 
 Allowed (named pairs in `render_pawl_film.ALLOWED_NAMES`, parts that touch by design): the pawl's pin in its boss and the case, the
 torsion spring's fixed leg on the pin's boss, the rod's collar on its spring, the cone on its rod and spring, the rod in its seal.
