@@ -93,6 +93,18 @@ The second storyboard (two frames a shot, 0.25 scale, the edit layer drawn on th
   caliper round it is the setting); C3's part is the pawl (its arrow needs the pawl and gear round it).
 - H1's second loop (the shift lever) was drawn on the lever's middle; it is on the knob now.
 
+While the first CI preview rendered (2026-12-15 about 06:30 KST):
+
+- The opening was dark: the two cars sat in the shade of two street trees down the hill on the right (the low sun comes from
+  there). Found by tracing rays from the cars to the sun past each tree's crown; those two trees are left out
+  (`pawl_world.SUNLIT_CRASH`; their random draws are still made, so every other tree stays where it was). A1, A2, F1 and J4
+  checked at low resolution: the crash is in the sun, and the last frame still matches the first. Trees are not in the clip check
+  or the visibility rays, so the telemetry does not change.
+- The loaded tooth's glow washed it out to a flat orange block in the close shots (D3, H3, J2). The glow's peak is 1.0 now (was
+  2.6): the tooth's faces and edges read through it, and it still shows clearly in B2, C3 and E2.
+- Left as they are: the cabin's wide shots from the driver's seat (F3, H1, J1) are darker than the rest (mean level about 50 of
+  255, like the mechanism shots); the part they show is lit, and the dark top holds the card.
+
 ## No parts through each other
 
 Found before the whole-film check: the cone inside the pawl's heel (the bisection above), the drive gear's web and the output shaft
@@ -113,6 +125,7 @@ The tyres on the road.
 
 | Run | What | Result |
 | --- | --- | --- |
+| 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | rendering |
 
 ## Delivered
 
