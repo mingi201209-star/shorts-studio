@@ -1,0 +1,59 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This empty car rolled down a hill and smashed into another one. And it was in Park.",
+     "start": 0.0,
+     "end": 5.7
+    },
+    {
+     "narration_en": "Because Park is just this: one steel tooth, dropped into a notched wheel inside the transmission.",
+     "start": 5.7,
+     "end": 11.1
+    },
+    {
+     "narration_en": "On a steep hill, the car leans on that tooth with more than half a ton of force.",
+     "start": 11.1,
+     "end": 17.1
+    },
+    {
+     "narration_en": "That's why the shifter sticks, then clunks, when you leave Park on a hill. It's called torque lock.",
+     "start": 17.1,
+     "end": 23.1
+    },
+    {
+     "narration_en": "And if the tooth doesn't drop all the way in, that force shoves it out, and the car rolls.",
+     "start": 23.1,
+     "end": 29.4
+    },
+    {
+     "narration_en": "Just two recalls, about six months apart, covered over a million vehicles that might roll away in Park.",
+     "start": 29.4,
+     "end": 35.4
+    },
+    {
+     "narration_en": "The fix: set the parking brake first. Then the brakes hold the car, not the tooth.",
+     "start": 35.4,
+     "end": 40.8
+    },
+    {
+     "narration_en": "But only in that order. Shift into Park first, and the car has already settled onto the tooth.",
+     "start": 40.8,
+     "end": 46.8
+    },
+    {
+     "narration_en": "So many newer cars do it for you: the moment you shift into Park, motors clamp the rear brakes.",
+     "start": 46.8,
+     "end": 53.1
+    },
+    {
+     "narration_en": "Skip both, and one steel tooth is all that holds a ton and a half of car on a hill.",
+     "start": 53.1,
+     "end": 59.8
+    }
+   ]
+  }
+ ]
+}
