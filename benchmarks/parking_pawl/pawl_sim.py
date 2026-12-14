@@ -365,7 +365,7 @@ def gear_floor(beta: float) -> float:
 
 def _heel_points(alpha: float) -> np.ndarray:
     """The heel's top (where the cone bears), with the pawl at alpha."""
-    us = np.linspace(g.HEEL_U[0], g.HEEL_U[1], 12)
+    us = np.linspace(g.HEEL_U[0], g.HEEL_U[1], 45)
     P = np.stack([us, np.full_like(us, g.HEEL_TOP)], 1)
     c, s = math.cos(alpha), math.sin(alpha)
     d = P - np.array(g.PIVOT)
@@ -387,22 +387,31 @@ def cone_clear(alpha: float, tip: float, margin: float = 0.0003) -> bool:
     return bool(np.all(~has | (H[:, 1] < under - margin)))
 
 
+CEIL_STEP = math.radians(0.25)
+
+
 @functools.lru_cache(maxsize=4096)
 def _cone_ceiling(tip_q: int) -> float:
+    """The pawl rising from below meets the cone first where its heel first touches it: scanned upward (not a bisection: lifting,
+    the heel's end swings back under the cone's nose and out ahead of it again, so a pawl clear at the top need not be clear on
+    the way up; the renders' clip check caught the cone in the heel)."""
     tip = tip_q * 1e-5
-    hi_lim = g.PAWL_UP
-    if cone_clear(hi_lim, tip):
-        return hi_lim
-    lo, hi = -math.radians(2.0), hi_lim
+    lo = -math.radians(2.0)
     if not cone_clear(lo, tip):
         raise ValueError(f"the cone at {tip:.4f} leaves the pawl no room")
-    for _ in range(34):
-        mid = 0.5 * (lo + hi)
-        if cone_clear(mid, tip):
-            lo = mid
-        else:
-            hi = mid
-    return lo
+    a = lo
+    while a < g.PAWL_UP:
+        b = min(g.PAWL_UP, a + CEIL_STEP)
+        if not cone_clear(b, tip):
+            for _ in range(30):                            # the first touch between a (clear) and b
+                mid = 0.5 * (a + b)
+                if cone_clear(mid, tip):
+                    a = mid
+                else:
+                    b = mid
+            return a
+        a = b
+    return g.PAWL_UP
 
 
 def cone_ceiling(tip: float) -> float:

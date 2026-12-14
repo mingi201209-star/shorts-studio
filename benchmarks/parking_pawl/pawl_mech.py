@@ -311,7 +311,8 @@ def gear(M, parent) -> dict:
     # the hub, the shaft, the nut and its washer in front (+x), the shaft into the case's bearing behind
     parts.append(RG.cyls("Parking gear hub", [((GEAR_X[1] + 0.002, 0.0, 0.0), (1, 0, 0), g.HUB_R, 0.004)], M["gear"], "gear", node,
                          seg=72, r_bevel=0.0006))
-    x0, x1 = g.CASE_BACK + 0.0028, GEAR_X[1] + 0.0155                 # (from 0.3 mm off the bearing's face to past the nut)
+    # (from 0.4 mm off the bearing's face to past the nut; RG.cyls's rounded ends stand r_bevel proud of the length asked for)
+    x0, x1 = g.CASE_BACK + 0.0025 + 0.0004 + 0.0004 + 0.0008, GEAR_X[1] + 0.0155
     parts.append(RG.cyls("Output shaft", [(((x0 + x1) / 2, 0.0, 0.0), (1, 0, 0), g.SHAFT_R, x1 - x0)], M["pin"], "gear", node, seg=64,
                          r_bevel=0.0008))
     hexo = [(0.0208 * math.cos(math.radians(30 + 60 * k)), 0.0208 * math.sin(math.radians(30 + 60 * k))) for k in range(6)]
@@ -322,7 +323,8 @@ def gear(M, parent) -> dict:
                slices=4, sharp=30.0)
     bevel(drv, 0.0003)
     parts.append(drv)
-    parts.append(RG.cyls("Drive gear web", [((DRIVE["x"][0] + 0.0055, 0.0, 0.0), (1, 0, 0), 0.05, 0.013)], M["drive"], "gear", node,
+    w0, w1 = DRIVE["x"][0] + 0.0004, DRIVE["x"][1] + 0.0010             # (its rounded back face 0.7 mm off the bearing's)
+    parts.append(RG.cyls("Drive gear web", [(((w0 + w1) / 2, 0.0, 0.0), (1, 0, 0), 0.05, w1 - w0)], M["drive"], "gear", node,
                          seg=72, r_bevel=0.0008))
     return {"node": node, "parts": parts}
 

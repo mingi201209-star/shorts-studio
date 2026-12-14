@@ -143,7 +143,8 @@ def rear_modern(M, root) -> dict:
                   seg=2),
              _box("Armrest (modern)", (-0.105, -0.62, TOP), (0.105, -0.47, 0.575), M["leather"], "console", root, r=0.025, seg=4)]
     # the parking brake's switch: a satin bezel, the tab (lifts when it sets), its red lamp; a second button beside it (no symbol)
-    parts.append(_box("Switch bezel", (0.022, -0.150, TOP), (0.072, -0.070, TOP + 0.0035), M["satin"], "switch", root, r=0.0015, seg=2))
+    parts.append(_box("Switch bezel", (0.022, -0.150, TOP + 0.0002), (0.072, -0.070, TOP + 0.0035), M["satin"], "switch", root, r=0.0015,
+                      seg=2))
     tab = VS.empty("Switch tab", parent=root)
     parts.append(_box("Switch tab body", (0.030, -0.140, TOP + 0.0036), (0.064, -0.080, TOP + 0.0110), M["dash"], "switch", tab,
                       r=0.003, seg=3))
@@ -161,7 +162,7 @@ def rear_modern(M, root) -> dict:
 
 def surroundings(M, root) -> list:
     parts = []
-    parts.append(_box("Carpet", (-0.95, -1.10, -0.02), (0.95, 0.70, 0.0), M["carpet"], "seat", root, r=0.0))
+    parts.append(_box("Carpet", (-0.95, -1.10, -0.02), (0.95, 0.70, -0.0004), M["carpet"], "seat", root, r=0.0))   # (under the console)
     # the dash's centre stack in front of the console (tilted back): the screen, two vents with slats, three knobs
     st = VS.empty("Centre stack", parent=root, mb=Matrix.Translation((0.0, 0.40, 0.30)) @ Matrix.Rotation(math.radians(-16.0), 4, "X"))
     parts.append(_box("Centre stack body", (-0.17, 0.0, 0.0), (0.17, 0.16, 0.68), M["dash"], "dash", st, r=0.02))
