@@ -43,18 +43,46 @@ GROOVES = g.GROOVES                               # the four grooves' offsets fr
 OMEGA = V / R_LOADED                              # rad/s: the wheels' spin at speed
 
 # --- the hero stone (the one the car meets) ---
-STONE_R = 0.008                                   # m: its equivalent radius (a 16 mm chip: 19 x 14 x 12 mm)
-PSI_HERO = math.radians(14.0)                     # let go just past the patch's trailing edge (the tread peeling up)
-REL_Y = -(PATCH_HALF + 0.005)                     # where the tread lets it go, from the axle (behind it)
-REL_Z = STONE_R
+STONE_R = 0.008                                   # m: its equivalent radius for the glass (a 16 mm chip: 16 x 8.4 x 9 mm)
+PSI_HERO = math.radians(14.0)                     # its velocity leaving the tread: a point 14 deg past the patch (the tread peeling up)
 HERO_SIDE = -1                                    # the left duals (the car follows on the left of the lane)
-HERO_X = HERO_SIDE * (OUTER_C - GROOVES[2])       # -1.121: the outer tyre's inner groove (the camera sees that tyre)
+TYRE_U = wm.DISC + 0.0002 + g.OFFSET              # 0.1803: the outer tyre's centre plane out from its hub flange (wheel_set.wheel)
+HERO_GROOVE = 1                                   # GROOVES[1] = -0.024: the groove 24 mm inboard of the outer tyre's centre
+HERO_X = HERO_SIDE * (HUB_X + TYRE_U + GROOVES[HERO_GROOVE])     # -1.121
+STONE_SEAT = 0.0055                               # its centre this far under the tread's face (wedged in the 10.5 mm groove)
+PHI_REL = math.radians(19.0)                      # its angle behind the bottom when the tread lets go (the patch ends at 18.4)
+LIFT_K = 0.004                                    # m: how round the loaded tread runs into its flat (tread_lift's smooth max)
+
+
+def _tread_r(w: float) -> float:
+    """The tread's face radius at w across it (wheel_geom.tyre_profile)."""
+    prof = sorted((ww, r) for r, ww in g.tyre_profile() if abs(ww) < 0.107)
+    for (w0, r0), (w1, r1) in zip(prof, prof[1:]):
+        if w0 <= w <= w1:
+            return r0 + (r1 - r0) * (w - w0) / (w1 - w0)
+    raise ValueError(w)
+
+
+def tread_lift(phi: float) -> float:
+    """How far the loaded tyre's tread is lifted at phi from straight down: where the rigid tyre would sink into the road its face
+    is held on it (a smooth max of its height and the road's: the tread runs into the flat without a kink)."""
+    z = R_LOADED - R_TIRE * math.cos(phi)
+    return 0.5 * (math.sqrt(z * z + LIFT_K * LIFT_K) - z)
+
+
+R_TREAD = _tread_r(GROOVES[HERO_GROOVE])          # 0.5069: the tread's face over the hero's groove
+R_SEAT = R_TREAD - STONE_SEAT                     # 0.5014: the stone's centre's radius
+REL_Y = -R_SEAT * math.sin(PHI_REL)               # -0.163: where it is let go, from the axle (behind it)
+REL_Z = R_LOADED - R_SEAT * math.cos(PHI_REL) + tread_lift(PHI_REL)     # 0.008: its centre's height then
 
 # --- the car (the pinned CC0 sedan, scaled 0.85: measured, pawl_cars / road_safety.render_jersey_barrier) ---
 WS_NORMAL = (0.0, 0.7291, 0.6844)                 # the windshield's outward normal (car frame; the glass is flat)
 WS_POINT = (0.0, 0.7381, 1.0)                     # a point on its outer face (car frame)
 WS_Z = (0.881, 1.216)                             # its bottom and top edges
 WS_HALF_W = 0.626
+WS_T = 0.00257                                    # its thickness: the inner face this far in along -WS_NORMAL
+WS_OUTLINE = ((-0.6264, 0.0029), (0.6264, 0.0029), (0.5278, 0.46), (-0.5279, 0.46))   # its outer face's corners: (x, up the
+                                                  # glass from its bottom edge's middle), a trapezoid (measured in Blender)
 EYE = (-0.36, 0.06, 1.10)                         # the driver's eye (car frame): 0.36 m left of the middle, 1.10 m up
 CAR_HALF_W = 0.80
 CAR_NOSE, CAR_TAIL = 1.926, -2.065
