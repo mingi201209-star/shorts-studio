@@ -1,0 +1,1002 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A3-park",
+    "part": "the shift lever",
+    "size_min": 0.371,
+    "inside_min": 1.0
+   },
+   {
+    "label": "B2-tooth",
+    "part": "the pawl",
+    "size_min": 0.963,
+    "inside_min": 0.797
+   },
+   {
+    "label": "B3-drop",
+    "part": "the pawl",
+    "size_min": 0.853,
+    "inside_min": 0.837
+   },
+   {
+    "label": "C2-lean",
+    "part": "the pawl's tooth",
+    "size_min": 0.412,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C3-force",
+    "part": "the pawl",
+    "size_min": 0.861,
+    "inside_min": 0.808
+   },
+   {
+    "label": "D1-stick",
+    "part": "the shift lever's knob",
+    "size_min": 0.559,
+    "inside_min": 0.971
+   },
+   {
+    "label": "D2-clunk",
+    "part": "the pawl",
+    "size_min": 0.841,
+    "inside_min": 0.847
+   },
+   {
+    "label": "D3-lock",
+    "part": "the pawl's tooth",
+    "size_min": 0.397,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E1-half",
+    "part": "the pawl",
+    "size_min": 0.957,
+    "inside_min": 0.807
+   },
+   {
+    "label": "E2-shove",
+    "part": "the pawl",
+    "size_min": 0.78,
+    "inside_min": 0.934
+   },
+   {
+    "label": "G1-lever",
+    "part": "the hand brake",
+    "size_min": 0.642,
+    "inside_min": 1.0
+   },
+   {
+    "label": "G3-free",
+    "part": "the pawl's tooth",
+    "size_min": 0.408,
+    "inside_min": 1.0
+   },
+   {
+    "label": "H2-shift",
+    "part": "the shift lever",
+    "size_min": 0.422,
+    "inside_min": 0.999
+   },
+   {
+    "label": "H3-settle",
+    "part": "the pawl's tooth",
+    "size_min": 0.412,
+    "inside_min": 1.0
+   },
+   {
+    "label": "I1-newer",
+    "part": "the switch",
+    "size_min": 0.389,
+    "inside_min": 1.0
+   },
+   {
+    "label": "I2-shift",
+    "part": "the shift lever and the switch",
+    "size_min": 0.677,
+    "inside_min": 1.0
+   },
+   {
+    "label": "I3-motor",
+    "part": "the caliper's motor",
+    "size_min": 0.773,
+    "inside_min": 0.979
+   },
+   {
+    "label": "J2-tooth",
+    "part": "the pawl's tooth",
+    "size_min": 0.398,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "part_visible": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A3-park",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "B2-tooth",
+    "median": 0.893,
+    "min": 0.891
+   },
+   {
+    "label": "B3-drop",
+    "median": 0.899,
+    "min": 0.892
+   },
+   {
+    "label": "C2-lean",
+    "median": 1.0,
+    "min": 0.847
+   },
+   {
+    "label": "C3-force",
+    "median": 0.991,
+    "min": 0.99
+   },
+   {
+    "label": "D1-stick",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D2-clunk",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "D3-lock",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "E1-half",
+    "median": 0.893,
+    "min": 0.893
+   },
+   {
+    "label": "E2-shove",
+    "median": 0.894,
+    "min": 0.781
+   },
+   {
+    "label": "G1-lever",
+    "median": 0.933,
+    "min": 0.873
+   },
+   {
+    "label": "G3-free",
+    "median": 0.847,
+    "min": 0.847
+   },
+   {
+    "label": "H2-shift",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "H3-settle",
+    "median": 1.0,
+    "min": 0.847
+   },
+   {
+    "label": "I1-newer",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "I2-shift",
+    "median": 1.0,
+    "min": 1.0
+   },
+   {
+    "label": "I3-motor",
+    "median": 0.959,
+    "min": 0.959
+   },
+   {
+    "label": "J2-tooth",
+    "median": 1.0,
+    "min": 1.0
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 34.9,
+  "wpm": 195,
+  "seconds": 54.974
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 2.07,
+  "subject_in_frame_min": 1.0,
+  "subject_width_min": 0.857
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "IN PARK",
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1319
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0,
+    "segment": "A1-crash"
+   },
+   {
+    "line": 2,
+    "cue_s": 4.98,
+    "segment": "B1-xray"
+   },
+   {
+    "line": 3,
+    "cue_s": 10.7,
+    "segment": "C1-hill"
+   },
+   {
+    "line": 4,
+    "cue_s": 15.22,
+    "segment": "D1-stick"
+   },
+   {
+    "line": 5,
+    "cue_s": 20.75,
+    "segment": "E1-half"
+   },
+   {
+    "line": 6,
+    "cue_s": 25.62,
+    "segment": "F1-roll"
+   },
+   {
+    "line": 7,
+    "cue_s": 32.17,
+    "segment": "G1-lever"
+   },
+   {
+    "line": 8,
+    "cue_s": 37.44,
+    "segment": "H1-order"
+   },
+   {
+    "line": 9,
+    "cue_s": 43.08,
+    "segment": "I1-newer"
+   },
+   {
+    "line": 10,
+    "cue_s": 48.8,
+    "segment": "J1-skip"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 9.202,
+    "sound": "signature reveal sting",
+    "segment": "B4-case"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "IN PARK",
+   "ONE TOOTH",
+   "1,200 LB",
+   "TORQUE LOCK",
+   "SHOVED OUT",
+   "1,000,000+",
+   "BRAKE FIRST",
+   "WRONG ORDER",
+   "AUTO",
+   "ONE TOOTH"
+  ]
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 3.03
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 77.76909529320987,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.5407705,
+    "rows_in_band": [
+     1098,
+     1176
+    ]
+   },
+   {
+    "t": 1.2893949999999998,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 2.0654995,
+    "rows_in_band": [
+     1097,
+     1161
+    ]
+   },
+   {
+    "t": 2.999562,
+    "rows_in_band": [
+     1105,
+     1169
+    ]
+   },
+   {
+    "t": 3.931437,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 4.460291,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   },
+   {
+    "t": 5.646858,
+    "rows_in_band": [
+     1008,
+     1179
+    ]
+   },
+   {
+    "t": 6.818879,
+    "rows_in_band": [
+     1379,
+     1442
+    ]
+   },
+   {
+    "t": 7.9403995,
+    "rows_in_band": [
+     1276,
+     1456
+    ]
+   },
+   {
+    "t": 8.851441000000001,
+    "rows_in_band": [
+     1378,
+     1451
+    ]
+   },
+   {
+    "t": 9.8404825,
+    "rows_in_band": [
+     1004,
+     1171
+    ]
+   },
+   {
+    "t": 11.061425000000002,
+    "rows_in_band": [
+     1104,
+     1175
+    ]
+   },
+   {
+    "t": 11.8350915,
+    "rows_in_band": [
+     1379,
+     1464
+    ]
+   },
+   {
+    "t": 12.567549500000002,
+    "rows_in_band": [
+     1377,
+     1448
+    ]
+   },
+   {
+    "t": 13.254341000000002,
+    "rows_in_band": [
+     1373,
+     1450
+    ]
+   },
+   {
+    "t": 13.913695500000003,
+    "rows_in_band": [
+     1375,
+     1448
+    ]
+   },
+   {
+    "t": 14.579924500000002,
+    "rows_in_band": [
+     1378,
+     1452
+    ]
+   },
+   {
+    "t": 15.512388000000001,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 16.416554500000004,
+    "rows_in_band": [
+     1014,
+     1173
+    ]
+   },
+   {
+    "t": 17.554241500000003,
+    "rows_in_band": [
+     1378,
+     1456
+    ]
+   },
+   {
+    "t": 18.378429000000004,
+    "rows_in_band": [
+     1378,
+     1450
+    ]
+   },
+   {
+    "t": 18.9553455,
+    "rows_in_band": [
+     1378,
+     1441
+    ]
+   },
+   {
+    "t": 19.596116000000002,
+    "rows_in_band": [
+     1370,
+     1450
+    ]
+   },
+   {
+    "t": 20.200533,
+    "rows_in_band": [
+     1373,
+     1464
+    ]
+   },
+   {
+    "t": 21.009350000000005,
+    "rows_in_band": [
+     1379,
+     1449
+    ]
+   },
+   {
+    "t": 21.6755585,
+    "rows_in_band": [
+     1379,
+     1464
+    ]
+   },
+   {
+    "t": 22.382975000000002,
+    "rows_in_band": [
+     1383,
+     1455
+    ]
+   },
+   {
+    "t": 23.1223295,
+    "rows_in_band": [
+     1375,
+     1460
+    ]
+   },
+   {
+    "t": 23.957829500000003,
+    "rows_in_band": [
+     1377,
+     1452
+    ]
+   },
+   {
+    "t": 24.5298915,
+    "rows_in_band": [
+     1098,
+     1159
+    ]
+   },
+   {
+    "t": 25.010662000000004,
+    "rows_in_band": [
+     1100,
+     1160
+    ]
+   },
+   {
+    "t": 26.204104500000007,
+    "rows_in_band": [
+     1099,
+     1172
+    ]
+   },
+   {
+    "t": 27.353104500000004,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 28.477062500000002,
+    "rows_in_band": [
+     1012,
+     1171
+    ]
+   },
+   {
+    "t": 29.690312500000005,
+    "rows_in_band": [
+     1098,
+     1171
+    ]
+   },
+   {
+    "t": 30.651854500000002,
+    "rows_in_band": [
+     1099,
+     1185
+    ]
+   },
+   {
+    "t": 31.503479000000006,
+    "rows_in_band": [
+     1088,
+     1182
+    ]
+   },
+   {
+    "t": 32.776942000000005,
+    "rows_in_band": [
+     1098,
+     1169
+    ]
+   },
+   {
+    "t": 33.591796,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 34.2717335,
+    "rows_in_band": [
+     1099,
+     1169
+    ]
+   },
+   {
+    "t": 35.214692,
+    "rows_in_band": [
+     1097,
+     1159
+    ]
+   },
+   {
+    "t": 35.970192000000004,
+    "rows_in_band": [
+     1105,
+     1173
+    ]
+   },
+   {
+    "t": 36.858191500000004,
+    "rows_in_band": [
+     1386,
+     1449
+    ]
+   },
+   {
+    "t": 37.790633500000006,
+    "rows_in_band": [
+     1097,
+     1184
+    ]
+   },
+   {
+    "t": 38.381279500000005,
+    "rows_in_band": [
+     1098,
+     1169
+    ]
+   },
+   {
+    "t": 39.436799500000006,
+    "rows_in_band": [
+     1098,
+     1160
+    ]
+   },
+   {
+    "t": 40.320361500000004,
+    "rows_in_band": [
+     1106,
+     1173
+    ]
+   },
+   {
+    "t": 41.16269500000001,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 41.94567400000001,
+    "rows_in_band": [
+     1387,
+     1450
+    ]
+   },
+   {
+    "t": 42.577548500000006,
+    "rows_in_band": [
+     1379,
+     1451
+    ]
+   },
+   {
+    "t": 43.558074000000005,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   },
+   {
+    "t": 44.313573500000004,
+    "rows_in_band": [
+     1098,
+     1170
+    ]
+   },
+   {
+    "t": 44.9636155,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 45.702949000000004,
+    "rows_in_band": [
+     1097,
+     1183
+    ]
+   },
+   {
+    "t": 46.751365500000006,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 47.6143445,
+    "rows_in_band": [
+     1099,
+     1176
+    ]
+   },
+   {
+    "t": 48.218720000000005,
+    "rows_in_band": [
+     1106,
+     1169
+    ]
+   },
+   {
+    "t": 49.43722500000001,
+    "rows_in_band": [
+     1098,
+     1184
+    ]
+   },
+   {
+    "t": 50.46499500000001,
+    "rows_in_band": [
+     1379,
+     1451
+    ]
+   },
+   {
+    "t": 51.20674550000001,
+    "rows_in_band": [
+     1378,
+     1451
+    ]
+   },
+   {
+    "t": 51.93476600000001,
+    "rows_in_band": [
+     1097,
+     1168
+    ]
+   },
+   {
+    "t": 52.72459900000001,
+    "rows_in_band": [
+     1098,
+     1168
+    ]
+   },
+   {
+    "t": 53.27407850000001,
+    "rows_in_band": [
+     1099,
+     1165
+    ]
+   },
+   {
+    "t": 53.76170350000001,
+    "rows_in_band": [
+     1106,
+     1161
+    ]
+   }
+  ],
+  "widest_line_px": 898
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 85,
+  "speech_over_effects_db_min": 17.3,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.5,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 8.64,
+  "steps_median": 8.67,
+  "timeline": {
+   "status": "PASS",
+   "clock_end": 5.8533,
+   "clock_before_0": 5.8533,
+   "speed_in": 0.2047,
+   "speed_out": 0.2156
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "e87dfebc87cd81a8e741ba5d06d133a736a46c3fbfca808cfd6b7e3358b81020"
+ },
+ "frames": 1319,
+ "seconds": 54.958,
+ "narration_sha256": "dcc46f7bd862366b817a12e9a61178edcb3240e2e95d28334af3e21413693c34",
+ "sound": {
+  "events": 85,
+  "speech_over_effects_db_min": 17.3,
+  "worst_line": 1,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.5,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": -0.0
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "cut like a person's edit: a held opening on the hit, an x-ray to the gearbox, the gear and its pawl in a cutaway case (the tooth's load glowing, the force's arrow), the shift lever and the hand brake, the newer switch and the caliper's motor, hand-drawn loops and the order's arrow, zoom and whip cuts, word-by-word captions; a card from frame 0 and the voice at once",
+ "segments": [
+  {
+   "label": "A1-crash",
+   "t0": 0.0,
+   "t1": 2.0667079999999998
+  },
+  {
+   "label": "A2-wreck",
+   "t0": 2.0667079999999998,
+   "t1": 3.671666
+  },
+  {
+   "label": "A3-park",
+   "t0": 3.671666,
+   "t1": 4.9156085
+  },
+  {
+   "label": "B1-xray",
+   "t0": 4.9156085,
+   "t1": 6.817691
+  },
+  {
+   "label": "B2-tooth",
+   "t0": 6.817691,
+   "t1": 7.897982
+  },
+  {
+   "label": "B3-drop",
+   "t0": 7.897982,
+   "t1": 9.161733000000002
+  },
+  {
+   "label": "B4-case",
+   "t0": 9.161733000000002,
+   "t1": 10.639217
+  },
+  {
+   "label": "C1-hill",
+   "t0": 10.639217,
+   "t1": 11.827008000000001
+  },
+  {
+   "label": "C2-lean",
+   "t0": 11.827008000000001,
+   "t1": 13.159425
+  },
+  {
+   "label": "C3-force",
+   "t0": 13.159425,
+   "t1": 15.158867500000001
+  },
+  {
+   "label": "D1-stick",
+   "t0": 15.158867500000001,
+   "t1": 16.854909
+  },
+  {
+   "label": "D2-clunk",
+   "t0": 16.854909,
+   "t1": 19.295117
+  },
+  {
+   "label": "D3-lock",
+   "t0": 19.295117,
+   "t1": 20.690184000000002
+  },
+  {
+   "label": "E1-half",
+   "t0": 20.690184000000002,
+   "t1": 23.0181
+  },
+  {
+   "label": "E2-shove",
+   "t0": 23.0181,
+   "t1": 24.414350000000002
+  },
+  {
+   "label": "E3-rolls",
+   "t0": 24.414350000000002,
+   "t1": 25.562125500000004
+  },
+  {
+   "label": "F1-roll",
+   "t0": 25.562125500000004,
+   "t1": 28.420917
+  },
+  {
+   "label": "F2-spin",
+   "t0": 28.420917,
+   "t1": 30.220376
+  },
+  {
+   "label": "F3-shifter",
+   "t0": 30.220376,
+   "t1": 32.109901
+  },
+  {
+   "label": "G1-lever",
+   "t0": 32.109901,
+   "t1": 34.803817
+  },
+  {
+   "label": "G2-brakes",
+   "t0": 34.803817,
+   "t1": 36.461067
+  },
+  {
+   "label": "G3-free",
+   "t0": 36.461067,
+   "t1": 37.3753005
+  },
+  {
+   "label": "H1-order",
+   "t0": 37.3753005,
+   "t1": 38.922884
+  },
+  {
+   "label": "H2-shift",
+   "t0": 38.922884,
+   "t1": 40.511466
+  },
+  {
+   "label": "H3-settle",
+   "t0": 40.511466,
+   "t1": 43.019116000000004
+  },
+  {
+   "label": "I1-newer",
+   "t0": 43.019116000000004,
+   "t1": 45.154699
+  },
+  {
+   "label": "I2-shift",
+   "t0": 45.154699,
+   "t1": 46.949324000000004
+  },
+  {
+   "label": "I3-motor",
+   "t0": 46.949324000000004,
+   "t1": 48.742725500000006
+  },
+  {
+   "label": "J1-skip",
+   "t0": 48.742725500000006,
+   "t1": 49.83435
+  },
+  {
+   "label": "J2-tooth",
+   "t0": 49.83435,
+   "t1": 51.455225
+  },
+  {
+   "label": "J3-holds",
+   "t0": 51.455225,
+   "t1": 53.419517
+  },
+  {
+   "label": "J4-loop",
+   "t0": 53.419517,
+   "t1": 54.974
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}

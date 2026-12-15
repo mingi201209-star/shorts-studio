@@ -144,8 +144,9 @@ The tyres on the road.
 | --- | --- | --- |
 | 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | failed: `opening_hook` only |
 | 49415111887 | Preview 2: the opening re-framed, bigger debris | all 16 gates pass; 32 frames of the film checked by eye |
-| (next) | Full render: 1080x1920, 16 samples, shards of 10 | rendering |
+| 49424187637 | Full render: 1080x1920, 16 samples, shards of 10 (08:56-11:17 KST) | all 16 gates pass; 0 clips in 1319 frames; delivered |
 
 ## Delivered
 
-Not yet.
+2026-12-15 11:28 KST: `ep05-review/EP65-parking-pawl.mp4` (sha256 f925b71e…) and `EP65-thumb.png`; the kit in
+`examples/episodes/ep65-publish-kit/` (title, description, pinned comment, thumbnail, gates). Waiting on the owner's Studio numbers.
