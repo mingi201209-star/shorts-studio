@@ -46,7 +46,7 @@ AUDIO_DIR = ROOT / "examples/episodes/ep66-audio"
 SHUTTER = 0.5 / FPS
 YARD = (76.0, 348.0, 0.0)                   # the parked rig's origin in the lot (wheel_world.LOT)
 YARD_YAW = 0.0
-T0 = fg.TAU_HIT + 0.006                     # frame 0's clock: the stone 6 ms into the glass, its crack 38 % run out
+T0 = fg.TAU_HIT + 0.004                     # frame 0's clock: the stone 4 ms off the glass (4.5 cm), the star out, the powder bursting
 A1_RATE = 1.0 / 40.0                        # the opening's slow motion
 DRIFT = 0.20
 POV_DRIFT = 0.12
@@ -119,15 +119,15 @@ SLATS_HIT = cam((-2.25, 2.0, 0.55), (-1.0, 2.3, 0.45), 34.0)                    
 WAKE = cam((-0.6, -4.2, 1.05), (-0.2, 2.0, 0.55), 28.0)                              # (rig) behind the trailer: both flaps, the wake
 SLATS_CLOSE = cam((-1.5, 1.05, 0.50), (-0.98, 2.08, 0.45), 40.0)                     # (rig) the slotted flap close
 AWAY = cam((-1.5, -9.0, 2.2), (0.0, 3.0, 1.4), 30.0)                                 # (rig) the rig going away
-TEAR = cam((-2.6, 0.4, 0.80), (-1.0, 2.0, 0.50), 28.0)                               # (rig) a flap tearing off
+TEAR = cam((-3.0, 2.15, 0.62), (-1.0, 2.28, 0.50), 26.0)                             # (rig) beside the tandem: a flap tearing off
 
 # Each shot: label, cue, lines, set ("road": a scenario, its clock as knots, the flaps' state; "yard"), the camera's frame and keys,
 # values, effects, the cut out of it, the part it closes in on, the subject.
 SHOTS = [
     # 1
-    dict(label="A1-hit", cue=0.0, lines=(1,), set="road", scen="hero", frame="car", glass="pov", flaps=None,
+    dict(label="A1-hit", cue=0.0, lines=(1,), set="road", scen="hero", frame="car", glass="pov", flaps=None, shutter=0.15,
          clock=[("start", T0), ("end", T0 + 0.055)], cam=[("start", POV), ("end", push(POV, 0.0, 4.0))],
-         fx=[("shake", 0.0, 0.22)], part=None, subject=["crack"], drift=POV_DRIFT),
+         part=None, subject=["crack"], drift=POV_DRIFT),
     dict(label="A2-tires", cue=(1, "and"), lines=(1,), set="road", scen="hero", frame="rig", flaps=None, spray=True, hero=False,
          clock=[("start", -0.62), ("end", -0.10)], cam=[("start", TANDEM_LOW), ("end", push(TANDEM_LOW, 0.08, 2.0))],
          fx=[("circle", 0.25, "end", "stub")], part={"name": "the torn mud flap", "groups": ["hanger_L", "stub_L"]},
@@ -164,7 +164,7 @@ SHOTS = [
          fx=[("trace", 0.0, "end", "hero")], part=None, subject=["car"]),
     # 4
     dict(label="D1-flap", cue=(4,), lines=(4,), set="road", scen="catch", frame="rig", flaps="hang", hero=False,
-         clock=[("start", 0.0), ("end", 1.7)], vals={"unroll": [("start", 0.0), (0.25, 0.0), (1.15, 1.0)]},
+         clock=[("start", 0.0), ("end", 1.7)], swing=0.0,
          cam=[("start", FLAP_3Q), ("end", push(FLAP_3Q, 0.12, 4.0))], out="zoom",
          part={"name": "the mud flap", "groups": ["flap_L"]}, subject=["flap_L", "duals"]),
     dict(label="D2-curtain", cue=(4, "a"), lines=(4,), set="road", scen="catch", frame="rig", flaps="hang", hero=False,
@@ -184,10 +184,10 @@ SHOTS = [
          clock=[("start", 0.0), ("end", 1.3)], vals={"flap_k": [("start", 0.15), ("end", 1.0)]},
          cam=[("start", SPEED_SIDE), ("end", push(SPEED_SIDE, 0.10, 2.0))], part=None, subject=["duals", "flap_L"]),
     dict(label="F2-air", cue=(6, "the"), lines=(6,), set="road", scen="sail", frame="rig", flaps="sail", hero=False, car=False,
-         air=True, clock=[("start", 1.3), ("end", 2.5)], cam=[("start", AIR_VIEW), ("end", push(AIR_VIEW, 0.06, 2.0))],
+         air="sail", clock=[("start", 1.3), ("end", 2.5)], cam=[("start", AIR_VIEW), ("end", push(AIR_VIEW, 0.06, 2.0))],
          part=None, subject=["flap_L"]),
     dict(label="F3-sail", cue=(6, "blows"), lines=(6,), set="road", scen="sail", frame="rig", flaps="sail", hero=False, car=False,
-         air=True, clock=[("start", 2.5), ("end", 4.4)], cam=[("start", SAIL_SIDE), ("end", push(SAIL_SIDE, 0.08, 3.0))],
+         air="sail", clock=[("start", 2.5), ("end", 4.4)], cam=[("start", SAIL_SIDE), ("end", push(SAIL_SIDE, 0.08, 3.0))],
          fx=[("angle", 0.2, "end", "sail")], part={"name": "the mud flap", "groups": ["flap_L"]}, subject=["flap_L"]),
     dict(label="F4-under", cue=(6, "and"), lines=(6,), set="road", scen="sail", frame="rig", flaps="sail", car=False,
          clock=[("start", -0.012), ("end", 0.092)], cam=[("start", UNDER), ("end", push(UNDER, 0.06, 2.0))],
@@ -201,14 +201,14 @@ SHOTS = [
          clock=[("start", -0.02), ("end", 0.26)], cam=[("start", BRACKET_HIT), ("end", push(BRACKET_HIT, 0.06, 2.0))],
          part={"name": "the mud flap", "groups": ["flap_L"]}, subject=["flap_L", "hero"]),
     dict(label="G3-slats", cue=(7, "or"), lines=(7,), set="road", scen="slots", frame="rig", flaps="slots", hero=False, car=False,
-         air=True, clock=[("start", 0.0), ("end", 1.9)], cam=[("start", SLATS_3Q), ("end", push(SLATS_3Q, 0.10, 3.0))],
+         air="slots", clock=[("start", 0.0), ("end", 1.9)], cam=[("start", SLATS_3Q), ("end", push(SLATS_3Q, 0.10, 3.0))],
          part={"name": "the slotted flap", "groups": ["slots_L"]}, subject=["slots_L"]),
     dict(label="G4-stop", cue=(7, "but"), lines=(7,), set="road", scen="slots", frame="rig", flaps="slots", car=False,
          clock=[("start", -0.012), ("end", 0.20)], cam=[("start", SLATS_HIT), ("end", push(SLATS_HIT, 0.06, 2.0))],
          part={"name": "the slotted flap", "groups": ["slots_L"]}, subject=["slots_L", "hero"]),
     # 8
     dict(label="H1-drag", cue=(8,), lines=(8,), set="road", scen="slots", frame="rig", flaps="slots", hero=False, car=False,
-         air=True, clock=[("start", 0.0), ("end", 1.8)], cam=[("start", WAKE), ("end", push(WAKE, 0.06, 2.0))], part=None,
+         air="slots2", clock=[("start", 0.0), ("end", 1.8)], cam=[("start", WAKE), ("end", push(WAKE, 0.06, 2.0))], part=None,
          subject=["slots_L", "slots_R"]),
     dict(label="H2-verified", cue=(8, "one"), lines=(8,), set="road", scen="slots", frame="rig", flaps="slots", hero=False, car=False,
          clock=[("start", 0.0), ("end", 2.5)], cam=[("start", SLATS_CLOSE), ("end", push(SLATS_CLOSE, 0.08, 3.0))],
@@ -218,8 +218,8 @@ SHOTS = [
          subject=["rig"]),
     # 9
     dict(label="J1-lose", cue=(9,), lines=(9,), set="road", scen="hero", frame="rig", flaps="fall", hero=False, car=False,
-         clock=[("start", 0.0), ("end", 1.2)], vals={"tear": [("start", 0.0), (0.35, 0.0), ("end", 0.75)]},
-         cam=[("start", TEAR), ("end", push(TEAR, 0.08, 2.0))], part=None, subject=["duals", "hangers"]),
+         clock=[("start", 0.12), ("end", 1.2)], cam=[("start", TEAR), ("end", push(TEAR, 0.06, 2.0))], part=None,
+         subject=["duals", "hangers"]),
     dict(label="J2-loop", cue=(9, "and"), lines=(9,), set="road", scen="hero", frame="car", glass="pov", flaps=None, spray=True,
          clock=[("start", fg.TAU_HIT - 0.95), (0.45, fg.TAU_HIT - 0.50)], cam=[("start", POV_WIDE), (1.2, POV_WIDE), ("last", "opening")],
          loop=True, part=None, subject=["rig"], drift=POV_DRIFT),
@@ -458,6 +458,16 @@ def _fx(segs, i: int, f: int) -> dict:
     return fx
 
 
+def _shutter(seg, t: float) -> float:
+    """The shot's shutter (frames); the loop's last shot closes down to the opening's over its last 0.6 s (no change at the seam)."""
+    sh = seg["shot"]
+    if sh.get("loop"):
+        a = SHOTS[0].get("shutter", 0.5)
+        u = min(1.0, max(0.0, (t - (seg["t1"] - 0.6)) / 0.6))
+        return 0.5 + (a - 0.5) * _ease(u, "io")
+    return sh.get("shutter", 0.5)
+
+
 def frame_state(f: int, segs=None) -> dict:
     segs = segs or segments()
     ft = f / FPS
@@ -470,16 +480,18 @@ def frame_state(f: int, segs=None) -> dict:
           "reveal": seg["reveal"], "part": sh.get("part"), "card": kd["text"] if kd else None,
           "card_age": round(ft - kd["t0"], 5) if kd else None, "subject": list(sh.get("subject", [])),
           "cam": _camera(seg, ft), "cam_sh": [_camera(seg, ft - SHUTTER / 2), _camera(seg, ft + SHUTTER / 2)],
-          "fx": _fx(segs, i, f), "caption_low": seg["label"] in CAPTION_LOW}
+          "fx": _fx(segs, i, f), "caption_low": seg["label"] in CAPTION_LOW, "shutter": _shutter(seg, ft)}
     if sh["set"] == "road":
         tau = clock_at(seg, ft)
         st.update({"scen": sh["scen"], "tau": round(tau, 7),
                    "tau_sh": [round(clock_at(seg, ft - SHUTTER / 2), 7), round(clock_at(seg, ft + SHUTTER / 2), 7)],
                    "glass": sh.get("glass", "dark"), "flaps": sh.get("flaps"), "hero": sh.get("hero", True),
                    "car": sh.get("car", sh["scen"] in ("hero", "sail")),
-                   "scene_fx": {"spray": bool(sh.get("spray")), "gravel": bool(sh.get("gravel")), "air": bool(sh.get("air"))},
-                   "flap_k": round(float(_value(seg, "flap_k", ft, 1.0)), 5), "unroll": round(float(_value(seg, "unroll", ft, 1.0)), 5),
-                   "tear": round(float(_value(seg, "tear", ft, 0.0)), 5)})
+                   "scene_fx": {"spray": bool(sh.get("spray")), "gravel": bool(sh.get("gravel")), "air": sh.get("air") or None},
+                   "flap_k": round(float(_value(seg, "flap_k", ft, 1.0)), 5),
+                   "swing": None if sh.get("swing") is None else round(fs.swing_angle(ft - seg["t0"] - sh["swing"]), 6),
+                   "tear_dt": round(tau - fs.TEAR_TAU, 6) if sh.get("flaps") == "fall" else None,
+                   "air_phase": round(2.4 * ft, 5)})
     return st
 
 
@@ -533,8 +545,9 @@ def visible_action(segs=None) -> dict:
         if not ok:
             problems.append(what)
     a1 = _sts(segs, "A1-hit")
-    need(a1[0]["tau"] > fg.TAU_HIT and 0.3 < fs.crack_growth(a1[0]["tau"]) < 0.6 and a1[0]["flaps"] is None,
-         "line 1: frame 0 is not the stone just in the glass behind bare wheels")
+    need(0.0 < a1[0]["tau"] - fg.TAU_HIT < 0.008 and fs.crack_growth(a1[0]["tau"]) > 0.99 and
+         fs.hero(a1[0]["tau"])["phase"] == "bounced" and a1[0]["flaps"] is None,
+         "line 1: frame 0 is not the stone just off the cracked glass behind bare wheels")
     need(all(x["glass"] == "pov" for x in a1), "line 1: the opening is not the driver's view")
     b1 = _sts(segs, "B1-pickup")
     need(b1[0]["tau"] < fs.TAU_CAP < b1[-1]["tau"], "line 2: the groove does not come down on the stone")
@@ -568,7 +581,7 @@ def visible_action(segs=None) -> dict:
     h3 = _sts(segs, "H3-fuel")
     need(any(x["card"] == "1% LESS FUEL" for x in h3), "line 8: no fuel card")
     j1 = _sts(segs, "J1-lose")
-    need(j1[0]["tear"] < 0.01 and j1[-1]["tear"] > 0.5, "line 9: no flap lost")
+    need(j1[0]["tear_dt"] < -0.1 and j1[-1]["tear_dt"] > 0.4, "line 9: no flap lost")
     return {"status": "FAIL" if problems else "PASS", "problems": problems}
 
 

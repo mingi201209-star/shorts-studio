@@ -65,10 +65,20 @@ def glass_pov(name="Windscreen from inside"):
     gl = nt.nodes.new("ShaderNodeBsdfGlossy")
     gl.inputs["Roughness"].default_value = 0.015
     gl.inputs["Color"].default_value = (1, 1, 1, 1)
-    fr = nt.nodes.new("ShaderNodeFresnel")
-    fr.inputs["IOR"].default_value = 1.52
+    # (Schlick's reflectance from the facing angle, 4 % straight on, more toward grazing: not the Fresnel or layer weight nodes,
+    # which flip the index for a back face and reflect everything past 41 deg there, the road gone black under the horizon)
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5                  # facing = 1 - |cos|
+    p5 = nt.nodes.new("ShaderNodeMath")
+    p5.operation = "POWER"
+    p5.inputs[1].default_value = 5.0
+    nt.links.new(lw.outputs["Facing"], p5.inputs[0])
+    fr = nt.nodes.new("ShaderNodeMath")
+    fr.operation = "MULTIPLY_ADD"
+    fr.inputs[1].default_value, fr.inputs[2].default_value = 0.96, 0.04
+    nt.links.new(p5.outputs[0], fr.inputs[0])
     mx = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(fr.outputs["Fac"], mx.inputs["Fac"])
+    nt.links.new(fr.outputs[0], mx.inputs["Fac"])
     nt.links.new(tr.outputs[0], mx.inputs[1])
     nt.links.new(gl.outputs[0], mx.inputs[2])
     # dust and road film: soft blotches, more toward the glass's foot
@@ -333,10 +343,12 @@ class FlapMesh:
         me.vertices.foreach_set("co", P.ravel())
         me.update()
 
-    def place_rigid(self, M: np.ndarray, curve0) -> None:
-        """Lay it on curve0, then move it all by the 4x4 M (rig frame): the flap falling away whole."""
+    def place_rigid(self, M: np.ndarray, curve0, floor: float | None = None) -> None:
+        """Lay it on curve0, then move it all by the 4x4 M (rig frame): the flap falling away whole (kept off a floor at z)."""
         P = self.coords(curve0)
         P = P @ M[:3, :3].T + M[:3, 3]
+        if floor is not None and P[:, 2].min() < floor:
+            P[:, 2] += floor - P[:, 2].min()
         me = self.obj.data
         me.vertices.foreach_set("co", P.ravel())
         me.update()
@@ -389,16 +401,30 @@ def solid_flap_xsn(seed: int = 1):
     return _sheet(xs, rows, -T / 2, T / 2)
 
 
-def stub_xsn(seed: int = 5):
-    """The left flap's torn stub: the clamped top and a ragged strip under it (6-13 cm), the tear's edge jagged."""
+def _tear_edge(seed: int = 5):
     rng = np.random.default_rng(seed)
     xs = np.linspace(-fg.FLAP_W / 2, fg.FLAP_W / 2, 41)
     tear = 0.06 + 0.07 * np.clip(np.cumsum(rng.normal(0, 0.35, len(xs))) / 6 + 0.5, 0, 1)
-    tear = tear + rng.uniform(-0.008, 0.008, len(xs))
+    return xs, tear + rng.uniform(-0.008, 0.008, len(xs))
+
+
+def stub_xsn(seed: int = 5):
+    """The left flap's torn stub: the clamped top and a ragged strip under it (6-13 cm), the tear's edge jagged."""
+    xs, tear = _tear_edge(seed)
     T = fg.FLAP_T
 
     def rows(i):
         return np.linspace(-CLAMP_H, tear[i], 8)
+    return _sheet(xs, rows, -T / 2, T / 2)
+
+
+def torn_xsn(seed: int = 5):
+    """What tore off: the rest of the flap below the stub's ragged edge (the same edge, 1.5 mm apart)."""
+    xs, tear = _tear_edge(seed)
+    T = fg.FLAP_T
+
+    def rows(i):
+        return np.linspace(tear[i] + 0.0015, fg.FLAP_L, 30)
     return _sheet(xs, rows, -T / 2, T / 2)
 
 
@@ -501,6 +527,9 @@ def flaps(M, rig) -> dict:
         if s < 0:
             XSN, F = stub_xsn()
             d["stub"] = FlapMesh(f"Torn flap stub {s}", XSN, F, [M["flap_rubber"]], "flap", tr, s)
+            XSN, F = torn_xsn()
+            d["torn"] = FlapMesh(f"Torn-off flap {s}", XSN, F, [M["flap_rubber"]], "flap", tr, s)
+            d["torn"].obj.hide_render = True
         out[s] = d
     return out
 
@@ -515,6 +544,8 @@ def show_flaps(F: dict, state: str | None, sides=(-1, 1)) -> None:
         d["bracket"].obj.hide_render = not (on and state == "bracket")
         if "stub" in d:
             d["stub"].obj.hide_render = not (on and state is None)
+        if "torn" in d:
+            d["torn"].obj.hide_render = True
 
 
 # ------------------------------------------------------------------------------------------------ stones

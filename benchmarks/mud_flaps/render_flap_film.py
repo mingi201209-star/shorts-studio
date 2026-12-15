@@ -160,6 +160,7 @@ def groups(ctx) -> dict:
         G[f"hanger_{key}"] = _meshes(d["hanger"])
         if "stub" in d:
             G[f"stub_{key}"] = [d["stub"].obj]
+            G[f"torn_{key}"] = [d["torn"].obj]
     G["flaps"] = G["flap_L"] + G["flap_R"]
     G["hangers"] = G["hanger_L"] + G["hanger_R"] + G.get("stub_L", [])
     return G
@@ -225,7 +226,8 @@ def place_road(ctx, st) -> dict:
     scen = st["scen"]
     v = fs.SCENARIOS[scen]["v"]
     car_on = st.get("car", scen in ("hero", "sail"))
-    spray = _spray_for(ctx, scen) if st.get("fx", {}).get("spray") else []
+    sfx = st.get("scene_fx", {})
+    spray = _spray_for(ctx, scen) if sfx.get("spray") else []
     pool = ST["pool"]
     taus = [st["tau_sh"][0], st["tau_sh"][1], st["tau"]]
     cams = [st["cam_sh"][0], st["cam_sh"][1], st["cam"]]
@@ -258,30 +260,44 @@ def place_road(ctx, st) -> dict:
         samples.append(m)
     samples = [samples[0], samples[2], samples[1]]           # (early, centre, late)
     ctx["sc"].render.use_motion_blur = True
+    ctx["sc"].render.motion_blur_shutter = st.get("shutter", 0.5)     # (a fast shutter for the slowed hit: the keys stay at +-1/4)
     key_shutter(ctx, samples, ctx["movers"] + [ctx["cam"]])
     for o in pool:
         o.hide_render = o.name not in shown
     ST["hero"].hide_render = not st.get("hero", True)
     tau = st["tau"]
     # the hero's tyre: bent to its flat while it carries the stone (else its tread would stand in the road, the stone in it)
-    bend = scen != "hero" or phase in ("road", "groove") or st.get("fx", {}).get("bend")
+    bend = scen != "hero" or phase in ("road", "groove") or sfx.get("bend")
     _bend_tyre(ctx, roll=fs.roll(tau, v), on=bool(bend))
     # flaps
     state = st.get("flaps")
-    FSET.show_flaps(ctx["F"], state)
+    FSET.show_flaps(ctx["F"], "sail" if state == "fall" else state)
     if state in ("hang", "sail", "bracket", "slots"):
         k = st.get("flap_k", 1.0)
         for s_, d in ctx["F"].items():
             c = fs.flap_curve(state, tau, s_, v, k)
+            if st.get("swing") is not None:
+                c = fs.flap_swing(c, st["swing"])
             d["solid"].pose(c)
             d["bracket"].pose(c)
             d["slots"].pose(c)
+    elif state == "fall":                                   # line 9: the left flap tears off, the right one sails on
+        dt = st["tear_dt"]
+        for s_, d in ctx["F"].items():
+            d["solid"].pose(fs.flap_curve("sail", tau, s_, v))
+        dl = ctx["F"][-1]
+        if dt >= 0.0:
+            dl["solid"].obj.hide_render = True
+            dl["stub"].obj.hide_render = False
+            dl["stub"].pose(fs.flap_curve("sail", tau, -1, v))
+            dl["torn"].obj.hide_render = dt > 0.32         # (gone out of the side view by then)
+            dl["torn"].place_rigid(fs.torn_motion(dt, -1), fs.flap_curve("sail", fs.TEAR_TAU, -1, v), floor=0.004)
     # the car (or not), its glass and what shows through it
     for o in C["root"].children_recursive:
         if o.type == "MESH" and o not in C["inside"] and o is not ctx["crack"] and o is not ctx["powder"]:
             o.hide_render = not car_on
     FSET.set_glass_view(C, st.get("glass") == "pov" and car_on)
-    fx = st.get("fx", {})
+    fx = sfx
     if car_on and fx.get("crack", True):
         FSET.set_crack(ctx["crack"], tau)
     else:
@@ -291,7 +307,12 @@ def place_road(ctx, st) -> dict:
     else:
         ctx["powder"].hide_render = True
     ctx["gravel"].hide_render = not fx.get("gravel")
-    ctx["air"].hide_render = True
+    air = fx.get("air")
+    if air:
+        kind, sides = ("slots", (-1, 1)) if air == "slots2" else (air, (-1,))
+        FSET.set_air(ctx["air"], fs.air_lines(kind, tau, sides), st.get("air_phase", 0.0))
+    else:
+        ctx["air"].hide_render = True
     return {"phase": phase}
 
 
@@ -411,7 +432,7 @@ def clip_check(ctx, st) -> list[str]:
     dg = bpy.context.evaluated_depsgraph_get()
     G = ctx["groups"]
     moving = G["hero"] + [o for o in ctx["ST"]["pool"]] + G["flaps"] + G["bracket_L"] + G["bracket_R"] + G["slots_L"] + \
-        G["slots_R"] + G.get("stub_L", []) + G["hero_tyre"] + [ctx["crack"], ctx["powder"]]
+        G["slots_R"] + G.get("stub_L", []) + G.get("torn_L", []) + G["hero_tyre"] + [ctx["crack"], ctx["powder"]]
     moving = [o for o in moving if not o.hide_render and len(o.data.polygons)]
     if not moving:
         return []

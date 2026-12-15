@@ -334,7 +334,7 @@ def glass_point(u: float, w: float, lift: float = 0.0) -> np.ndarray:
     return CONTACT_CAR + u * E_X + w * E_UP + lift * N_GLASS
 
 
-CRACK_T = 0.042                                    # s (clock): the crack takes this long to run out (shown slowed: physics is faster)
+CRACK_T = 0.003                                    # s (clock): the star runs out at once (a glass crack runs at ~1.5 km/s): there at the bounce
 
 
 def crack_growth(tau: float) -> float:
@@ -785,3 +785,103 @@ def numbers() -> dict:
 if __name__ == "__main__":
     import json
     print(json.dumps(numbers(), indent=1))
+
+
+# ---------------------------------------------------------------- the flap dropped into place (line 4), torn off (line 9)
+
+def flap_swing(curve: np.ndarray, a: float) -> np.ndarray:
+    """The centreline turned a further a (rad, + = its bottom back) about the clamp line: the same rows, re-laid."""
+    th = curve[:, 2] + a
+    ds = fg.FLAP_L / (len(curve) - 1)
+    y = curve[0, 0] - np.concatenate([[0.0], np.cumsum(np.sin(0.5 * (th[1:] + th[:-1])) * ds)])
+    z = curve[0, 1] - np.concatenate([[0.0], np.cumsum(np.cos(0.5 * (th[1:] + th[:-1])) * ds)])
+    return np.stack([y, z, th], 1)
+
+
+SWING_DEG, SWING_DECAY, SWING_HZ = 62.0, 0.42, 0.68   # let go 62 deg back, it falls and rocks to rest (a 0.8 m slab: 0.68 Hz)
+
+
+def swing_angle(dt: float) -> float:
+    """The dropped flap's extra angle dt after it is let go (rad)."""
+    if dt <= 0:
+        return math.radians(SWING_DEG)
+    return math.radians(SWING_DEG) * math.exp(-dt / SWING_DECAY) * math.cos(2 * math.pi * SWING_HZ * dt)
+
+
+TEAR_TAU = 0.35                                      # line 9: the left flap tears off at its clamp (the stub stays)
+TEAR_S = 0.095                                       # the tear's mean depth below the clamp line (stub_xsn: 6-13 cm)
+TEAR_DRAG = 30.0                                     # m/s^2: the wind takes it back (0.5 rho Cd A v^2 / m, 7 kg of rubber)
+TEAR_UP = 1.2                                        # m/s: the wind under its face lifts it as it goes
+TEAR_PITCH, TEAR_ROLL = -4.0, 2.0                    # rad/s: its bottom keeps going back and up; it rolls a little
+
+
+def torn_motion(dt: float, side: int = -1) -> np.ndarray:
+    """The torn flap's rigid motion (rig frame) dt after it tears, about the tear line's middle (its pose then: the sail at
+    TEAR_TAU): flung back by the wind, lifted a little, falling, pitching and rolling."""
+    c0 = flap_curve("sail", TEAR_TAU, side, V)
+    P0 = flap_to_rig([[0.0, TEAR_S, 0.0]], c0, side)[0]
+    d = np.array([0.0, -0.5 * TEAR_DRAG * dt * dt, TEAR_UP * dt - 0.5 * G * dt * dt])
+    R = (_Rx(TEAR_PITCH * dt) @ _axis_angle(np.array([0.0, 1.0, 0.0]), side * TEAR_ROLL * dt))[:3, :3]
+    M = np.eye(4)
+    M[:3, :3] = R
+    M[:3, 3] = P0 + d - R @ P0
+    return M
+
+
+# ---------------------------------------------------------------- the air (drawn: streaks the dashes run along)
+
+def _face_rows(curve: np.ndarray, side: int, off: float, s0: float) -> np.ndarray:
+    """Points off the flap's front face (off out of it) from s0 down to its bottom edge, then round under it (rig y, z)."""
+    S_ = np.linspace(0.0, fg.FLAP_L, len(curve))
+    ss = np.linspace(s0, fg.FLAP_L, 12)
+    P = flap_to_rig(np.stack([np.zeros_like(ss), ss, np.full_like(ss, fg.FLAP_T / 2 + off)], 1), curve, side)[:, 1:]
+    th = float(np.interp(fg.FLAP_L, S_, curve[:, 2]))
+    yb, zb = P[-1]
+    tail = []
+    for k, a in enumerate(np.linspace(0.0, math.pi / 2 + th, 6)[1:]):     # round its bottom edge, off by off
+        tail.append((yb - off * math.sin(a) * 1.0 - (fg.FLAP_T + off) * (1 - math.cos(a)) * math.sin(th),
+                     zb - off * math.sin(a) * 0.9))
+    return np.vstack([P, np.array(tail)])
+
+
+def air_lines(kind: str, tau: float, sides=(-1,)) -> list[np.ndarray]:
+    """Streamlines (rig frame) for the drawn air: "sail" (it comes back behind the tyres, presses on the plain flap's face, runs
+    down it and out under its bottom edge), "slots" (straight through the louvred flap's gaps, turned down 42 deg)."""
+    out = []
+    for side in sides:
+        xs = side * fg.FLAP_X + side * np.array([-0.21, -0.07, 0.07, 0.21])
+        if kind == "sail":
+            c = flap_curve("sail", tau, side, V)
+            for j, x in enumerate(xs):
+                for k, s0 in enumerate((0.10, 0.30, 0.50)):
+                    off = 0.035 + 0.02 * k
+                    zf = float(np.interp(s0, np.linspace(0, fg.FLAP_L, len(c)), c[:, 1]))
+                    yf = float(np.interp(s0, np.linspace(0, fg.FLAP_L, len(c)), c[:, 0]))
+                    lead = [(2.62 - 0.08 * j, zf + 0.10), (2.38, zf + 0.04), (yf + 0.16, zf + 0.01)]
+                    face = _face_rows(c, side, off, s0 + 0.04)
+                    yb, zb = face[-1]
+                    back = [(yb - 0.35, max(0.06, zb - 0.06)), (yb - 0.9, max(0.08, zb - 0.02)), (yb - 1.6, zb + 0.08)]
+                    yz = np.vstack([lead, face, back])
+                    out.append(np.column_stack([np.full(len(yz), x), yz]))
+        elif kind == "slots":
+            c = flap_curve("slots", tau, side, V)
+            a = math.radians(fg.SLAT_DEG)
+            zs = fg.slat_zs()
+            for j, x in enumerate(xs):
+                for k in (1, 3, 5, 7, 9, 11):
+                    s_m = fg.FLAP_TOP - zs[k] + fg.SLAT_PITCH / 2 + 0.0015
+                    ts = np.linspace(-0.05, fg.SLAT_CHORD + 0.03, 8)
+                    flap_pts = np.stack([np.full_like(ts, x * side - fg.FLAP_X), s_m + ts * math.sin(a),
+                                         fg.FLAP_T / 2 - ts * math.cos(a)], 1)
+                    flap_pts[:, 0] = (x - side * fg.FLAP_X) * side
+                    P = flap_to_rig(flap_pts, c, side)
+                    p_in = P[0]
+                    lead = np.array([[x, 2.62 - 0.07 * (k % 3), p_in[2] + 0.07], [x, 2.36, p_in[2] + 0.02]])
+                    last = P[-1]
+                    d = (P[-1] - P[-2]) / np.linalg.norm(P[-1] - P[-2])
+                    back = [last + d * 0.12, last + np.array([0.0, -0.55, -0.14]), last + np.array([0.0, -1.3, -0.20])]
+                    back = [np.array([b[0], b[1], max(0.05, b[2])]) for b in back]
+                    out.append(np.vstack([lead, P, back]))
+        else:
+            raise ValueError(kind)
+    return out
