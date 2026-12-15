@@ -822,8 +822,8 @@ def air_material():
         nt.nodes.remove(nd)
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Color"].default_value = (0.62, 0.86, 1.0, 1)
-    em.inputs["Strength"].default_value = 2.2
+    em.inputs["Color"].default_value = (0.70, 0.90, 1.0, 1)
+    em.inputs["Strength"].default_value = 3.0
     tr = nt.nodes.new("ShaderNodeBsdfTransparent")
     # dashes running along the streak: the uv's u is the run (m); a value node "Phase" moves them
     uv = nt.nodes.new("ShaderNodeUVMap")
@@ -838,18 +838,27 @@ def air_material():
     nt.links.new(ph.outputs[0], add.inputs[1])
     mul = nt.nodes.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    mul.inputs[1].default_value = 1 / 0.16
+    mul.inputs[1].default_value = 1 / 0.50                # one pulse every half metre
     nt.links.new(add.outputs[0], mul.inputs[0])
     fr = nt.nodes.new("ShaderNodeMath")
     fr.operation = "FRACT"
     nt.links.new(mul.outputs[0], fr.inputs[0])
-    dash = nt.nodes.new("ShaderNodeMapRange")
-    dash.inputs["From Min"].default_value, dash.inputs["From Max"].default_value = 0.0, 1.0
-    dash.interpolation_type = "SMOOTHSTEP"
-    nt.links.new(fr.outputs[0], dash.inputs["Value"])
+    tail = nt.nodes.new("ShaderNodeMapRange")             # the tail brightening to the head at 0.82 of the pulse...
+    tail.inputs["From Min"].default_value, tail.inputs["From Max"].default_value = 0.10, 0.82
+    tail.interpolation_type = "SMOOTHSTEP"
+    nt.links.new(fr.outputs[0], tail.inputs["Value"])
+    front = nt.nodes.new("ShaderNodeMapRange")            # ...and a crisp front just ahead of it
+    front.inputs["From Min"].default_value, front.inputs["From Max"].default_value = 0.83, 0.88
+    front.inputs["To Min"].default_value, front.inputs["To Max"].default_value = 1.0, 0.0
+    front.interpolation_type = "SMOOTHSTEP"
+    nt.links.new(fr.outputs[0], front.inputs["Value"])
+    dash = nt.nodes.new("ShaderNodeMath")
+    dash.operation = "MULTIPLY"
+    nt.links.new(tail.outputs["Result"], dash.inputs[0])
+    nt.links.new(front.outputs["Result"], dash.inputs[1])
     fade = nt.nodes.new("ShaderNodeMath")                 # the fade along a streak (uv v holds it: 0 at its ends)
     fade.operation = "MULTIPLY"
-    nt.links.new(dash.outputs["Result"], fade.inputs[0])
+    nt.links.new(dash.outputs[0], fade.inputs[0])
     nt.links.new(sep.outputs["Y"], fade.inputs[1])
     a = nt.nodes.new("ShaderNodeMath")
     a.operation = "MULTIPLY"
@@ -870,18 +879,21 @@ def air_obj(parent) -> object:
     return o
 
 
-def set_air(o, lines: list, phase: float, r: float = 0.0035) -> None:
-    """Tubes along the streamlines (rig frame), uv u = run along each (m), v = its fade (0 at the ends, 1 along the middle)."""
+def set_air(o, lines: list, phase: float, r: float = 0.0026) -> None:
+    """Thin tubes along the streamlines (rig frame), tapered to their ends; uv u = the run along each (m, each line's pulses offset
+    by its own amount so they do not march in step), v = its fade (0 at the ends, 1 along the middle)."""
     if not lines:
         o.hide_render = True
         return
     o.hide_render = False
     V, F, UV = [], [], []
     sides = 6
+    rng = np.random.default_rng(17)
     for pts in lines:
         P = np.asarray(pts, float)
         if len(P) < 2:
             continue
+        lag = float(rng.uniform(0.0, 0.5))
         run = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
         L = run[-1]
         base = len(V)
@@ -893,11 +905,12 @@ def set_air(o, lines: list, phase: float, r: float = 0.0035) -> None:
                 a = np.cross(t, [1.0, 0.0, 0.0])
             a /= np.linalg.norm(a)
             b = np.cross(t, a)
+            fade = max(0.0, min(1.0, run[k] / 0.25, (L - run[k]) / 0.25))
+            rk = r * (0.25 + 0.75 * fade)
             for j in range(sides):
                 ang = 2 * math.pi * j / sides
-                V.append(p + r * (math.cos(ang) * a + math.sin(ang) * b))
-                fade = min(1.0, run[k] / 0.15, (L - run[k]) / 0.15)
-                UV.append((run[k], max(0.0, fade)))
+                V.append(p + rk * (math.cos(ang) * a + math.sin(ang) * b))
+                UV.append((run[k] + lag, fade))
         for k in range(len(P) - 1):
             for j in range(sides):
                 a0 = base + k * sides + j

@@ -433,7 +433,8 @@ def powder(tau: float) -> dict:
     tr = POWDER["relax"]
     air = AIR_UP * E_UP
     k = tr * (1 - np.exp(-d / tr))
-    P = CONTACT_CAR + (POWDER["v0"] - air) * k[:, None] + air * d[:, None] + 0.0006 * N_GLASS
+    lift = 0.0006 + 1.05 * POWDER["size"]                  # (each grain clear of the glass and the crack by its own size)
+    P = CONTACT_CAR + (POWDER["v0"] - air) * k[:, None] + air * d[:, None] + lift[:, None] * N_GLASS
     return {"p": P, "size": POWDER["size"], "alive": alive, "spin": POWDER["spin"] * d[:, None] * 300.0,
             "flake": np.arange(POWDER["n"]) >= POWDER_N}
 
@@ -616,24 +617,39 @@ def stone_meets_slots(psi: float, v: float = V, x: float = fg.HERO_X, t_rel: flo
         return None
     p0 = (fg.AXLE + fg.REL_Y, fg.REL_Z)
     vb, vz = v * math.cos(psi), v * math.sin(psi)
+
+    def q_at(dt):
+        return np.array([p0[0] - vb * dt, p0[1] + vz * dt - 0.5 * G * dt * dt])
+    prev = 0.0
     for k in range(1, 800):
         dt = k * 0.00025
-        q = np.array([p0[0] - vb * dt, p0[1] + vz * dt - 0.5 * G * dt * dt])
+        q = q_at(dt)
         if q[1] < 0:
             return None
         c = flap_curve("slots", t_rel + dt, side, v)
         for j, (a, b, nrm) in enumerate(louvre_faces(c, side)):
             d, u = _seg_dist(q, a, b)
             if d < rad and np.dot(q - a, nrm) > 0:
-                return {"t": t_rel + dt, "y": float(q[0]), "z": float(q[1]), "louvre": j, "normal": nrm.tolist()}
+                lo, hi = prev, dt                            # (refined: where its centre is rad + 2 mm off that louvre)
+                for _ in range(16):
+                    mid = 0.5 * (lo + hi)
+                    a2, b2, _n = louvre_faces(flap_curve("slots", t_rel + mid, side, v), side)[j]
+                    if _seg_dist(q_at(mid), a2, b2)[0] > rad + 0.002:
+                        lo = mid
+                    else:
+                        hi = mid
+                    a, b, nrm = a2, b2, _n
+                qq = q_at(lo)
+                return {"t": t_rel + lo, "y": float(qq[0]), "z": float(qq[1]), "louvre": j, "normal": nrm.tolist()}
         if q[0] < float(c[:, 0].min()) - 0.1:
             return None
+        prev = dt
     return None
 
 
 FLAP_STATE = {"catch": "hang", "bracket": "bracket", "slots": "slots", "sail": "sail"}
 SCEN_PSI = {"catch": math.radians(17.0), "bracket": fg.PSI_HERO, "slots": math.radians(32.0), "sail": fg.PSI_HERO}
-DROP_V = {"hang": (0.5, -0.6), "bracket": (0.5, -0.6), "slots": (0.8, -6.0)}    # (along the face's normal, down): a dead drop
+DROP_V = {"hang": (0.9, -0.6), "bracket": (0.9, -0.6), "slots": (0.9, -6.0)}    # (along the face's normal, down): a dead drop
 SKID = 12.0                                         # m/s^2: a stone tumbling on the road slows this fast (road frame)
 
 
@@ -725,8 +741,32 @@ def stone_meets_flap(state: str, psi: float, v: float = V, x: float = fg.HERO_X,
     face, or None if it passes under. The flap moves (its flutter): checked on the clock."""
     p0 = (x, fg.AXLE + fg.REL_Y, fg.REL_Z)
     vb, vz = v * math.cos(psi), v * math.sin(psi)
+    prev = 0.0
     for k in range(1, 400):
         dt = k * 0.0005
+        best = _face_near(state, psi, v, x, t_rel, dt)
+        if best[1] < rad and best[0] < rad + 0.01:
+            lo, hi = prev, dt                                # (the step is 13 mm at 65 mph: find where it is rad + 2 mm off)
+            for _ in range(16):
+                mid = 0.5 * (lo + hi)
+                if _face_near(state, psi, v, x, t_rel, mid)[1] > rad + 0.002:
+                    lo = mid
+                else:
+                    hi = mid
+            b = _face_near(state, psi, v, x, t_rel, lo)
+            return {"t": t_rel + lo, "y": p0[1] - vb * lo, "z": p0[2] + vz * lo - 0.5 * G * lo * lo, "seg": b[2]}
+        if best[3] < -0.05:
+            return None
+        prev = dt
+    return None
+
+
+def _face_near(state: str, psi: float, v: float, x: float, t_rel: float, dt: float) -> tuple:
+    """The stone's centre dt after release against the flap's face then: (distance to the nearest face segment, signed distance
+    (+: in front, toward the tyres), that segment, how far it is in front of the face's rearmost point)."""
+    p0 = (x, fg.AXLE + fg.REL_Y, fg.REL_Z)
+    vb, vz = v * math.cos(psi), v * math.sin(psi)
+    if True:
         y, z = p0[1] - vb * dt, p0[2] + vz * dt - 0.5 * G * dt * dt
         c = flap_curve(state, t_rel + dt, -1 if x < 0 else 1, v)
         # the face toward the tyres: the centreline + half the thickness along its normal (+y, -z rotated by theta)
@@ -747,11 +787,7 @@ def stone_meets_flap(state: str, psi: float, v: float = V, x: float = fg.HERO_X,
             dist = float(np.linalg.norm(np.array([y, z]) - q))
             if best is None or dist < best[0]:
                 best = (dist, d, j, u)
-        if best[1] < rad and best[0] < rad + 0.01:
-            return {"t": t_rel + dt, "y": y, "z": z, "seg": best[2]}
-        if y < float(np.min(fy)) - 0.05:
-            return None
-    return None
+        return best[0], best[1], best[2], y - float(np.min(fy))
 
 
 # ---------------------------------------------------------------- the scenarios (each shot names one)
@@ -844,17 +880,32 @@ def _face_rows(curve: np.ndarray, side: int, off: float, s0: float) -> np.ndarra
     return np.vstack([P, np.array(tail)])
 
 
+def _smooth_line(P, iters: int = 3, step: float = 0.012) -> np.ndarray:
+    """A streamline's corners cut (Chaikin, its ends kept) and its points spread evenly along it (step m apart)."""
+    P = np.asarray(P, float)
+    for _ in range(iters):
+        Q = [P[0]]
+        for a, b in zip(P[:-1], P[1:]):
+            Q += [0.75 * a + 0.25 * b, 0.25 * a + 0.75 * b]
+        Q.append(P[-1])
+        P = np.array(Q)
+    run = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    n = max(2, int(run[-1] / step) + 1)
+    u = np.linspace(0.0, run[-1], n)
+    return np.stack([np.interp(u, run, P[:, i]) for i in range(P.shape[1])], 1)
+
+
 def air_lines(kind: str, tau: float, sides=(-1,)) -> list[np.ndarray]:
     """Streamlines (rig frame) for the drawn air: "sail" (it comes back behind the tyres, presses on the plain flap's face, runs
     down it and out under its bottom edge), "slots" (straight through the louvred flap's gaps, turned down 42 deg)."""
     out = []
     for side in sides:
-        xs = side * fg.FLAP_X + side * np.array([-0.21, -0.07, 0.07, 0.21])
+        xs = side * fg.FLAP_X + side * np.array([-0.18, 0.0, 0.18])
         if kind == "sail":
             c = flap_curve("sail", tau, side, V)
             for j, x in enumerate(xs):
-                for k, s0 in enumerate((0.10, 0.30, 0.50)):
-                    off = 0.035 + 0.02 * k
+                for k, s0 in enumerate((0.12, 0.34, 0.56)):
+                    off = 0.045 + 0.025 * k
                     zf = float(np.interp(s0, np.linspace(0, fg.FLAP_L, len(c)), c[:, 1]))
                     yf = float(np.interp(s0, np.linspace(0, fg.FLAP_L, len(c)), c[:, 0]))
                     lead = [(2.62 - 0.08 * j, zf + 0.10), (2.38, zf + 0.04), (yf + 0.16, zf + 0.01)]
@@ -862,13 +913,13 @@ def air_lines(kind: str, tau: float, sides=(-1,)) -> list[np.ndarray]:
                     yb, zb = face[-1]
                     back = [(yb - 0.35, max(0.06, zb - 0.06)), (yb - 0.9, max(0.08, zb - 0.02)), (yb - 1.6, zb + 0.08)]
                     yz = np.vstack([lead, face, back])
-                    out.append(np.column_stack([np.full(len(yz), x), yz]))
+                    out.append(_smooth_line(np.column_stack([np.full(len(yz), x), yz])))
         elif kind == "slots":
             c = flap_curve("slots", tau, side, V)
             a = math.radians(fg.SLAT_DEG)
             zs = fg.slat_zs()
             for j, x in enumerate(xs):
-                for k in (1, 3, 5, 7, 9, 11):
+                for k in (2, 5, 8, 11):
                     s_m = fg.FLAP_TOP - zs[k] + fg.SLAT_PITCH / 2 + 0.0015
                     ts = np.linspace(-0.05, fg.SLAT_CHORD + 0.03, 8)
                     flap_pts = np.stack([np.full_like(ts, x * side - fg.FLAP_X), s_m + ts * math.sin(a),
@@ -881,7 +932,7 @@ def air_lines(kind: str, tau: float, sides=(-1,)) -> list[np.ndarray]:
                     d = (P[-1] - P[-2]) / np.linalg.norm(P[-1] - P[-2])
                     back = [last + d * 0.12, last + np.array([0.0, -0.55, -0.14]), last + np.array([0.0, -1.3, -0.20])]
                     back = [np.array([b[0], b[1], max(0.05, b[2])]) for b in back]
-                    out.append(np.vstack([lead, P, back]))
+                    out.append(_smooth_line(np.vstack([lead, P, back])))
         else:
             raise ValueError(kind)
     return out

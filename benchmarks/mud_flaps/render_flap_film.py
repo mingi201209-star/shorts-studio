@@ -91,6 +91,14 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     sc.render.motion_blur_position = "CENTER"
     wd = S.world(sc, Vector((SUN_FROM[0], SUN_FROM[1], 0.0)), sun_elev_deg=SUN_ELEV, strength=0.75, sun_strength=6.0)
     wd["sun"].data.color = SUN_COLOUR
+    env_map = next(n for n in sc.world.node_tree.nodes if n.bl_idname == "ShaderNodeMapping")
+    fill = bpy.data.objects.new("Fill", bpy.data.lights.new("Fill", "AREA"))
+    sc.collection.objects.link(fill)
+    fill.data.shape, fill.data.size = "DISK", 0.6
+    fill.data.color = (1.0, 0.93, 0.85)
+    fill.data.energy = 0.0
+    fill.visible_camera = False
+    fill.rotation_mode = "QUATERNION"
     M = S.materials()
     RG.rig_materials(M)
     r = RG.rig(M, indicators=False)
@@ -123,7 +131,8 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     sc.cycles.transparent_max_bounces = 24
     bpy.context.view_layer.update()
     ctx = {"sc": sc, "cam": cam, "M": M, "rig": r, "car": C, "F": F, "W": W, "ST": ST, "gravel": grav, "crack": crack,
-           "powder": powder, "air": air, "sun": wd["sun"], "movers": movers, "tyre": tyre, "tyre_co": co.reshape(-1, 3).copy(),
+           "powder": powder, "air": air, "sun": wd["sun"], "env_map": env_map, "env_rot0": wd["rot"], "fill": fill,
+           "ev0": sc.view_settings.exposure, "movers": movers, "tyre": tyre, "tyre_co": co.reshape(-1, 3).copy(),
            "spray": {}, "world_strength": sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value,
            "build_s": round(time.time() - t0, 1)}
     ctx["all"] = [o for o in sc.objects if o.type == "MESH"]
@@ -290,7 +299,7 @@ def place_road(ctx, st) -> dict:
             dl["solid"].obj.hide_render = True
             dl["stub"].obj.hide_render = False
             dl["stub"].pose(fs.flap_curve("sail", tau, -1, v))
-            dl["torn"].obj.hide_render = dt > 0.32         # (gone out of the side view by then)
+            dl["torn"].obj.hide_render = dt > 0.45         # (gone out of the picture's right side by then)
             dl["torn"].place_rigid(fs.torn_motion(dt, -1), fs.flap_curve("sail", fs.TEAR_TAU, -1, v), floor=0.004)
     # the car (or not), its glass and what shows through it
     for o in C["root"].children_recursive:
@@ -344,7 +353,7 @@ def place_yard(ctx, st) -> dict:
         o.hide_render = True
     ctx["crack"].hide_render = ctx["powder"].hide_render = ctx["air"].hide_render = True
     ctx["gravel"].hide_render = True
-    _bend_tyre(ctx, 0.6, on=False)
+    _bend_tyre(ctx, 0.6, on=True)                          # (its flat on the lot: rigid, it would stand 26 mm into it)
     FSET.show_flaps(ctx["F"], "hang")
     for s_, d in ctx["F"].items():
         d["solid"].pose(fs.flap_curve("hang", 0.0, s_, 0.0, 0.0))
@@ -492,11 +501,49 @@ def static_clips(ctx) -> list[str]:
     return out
 
 
+# ---------------------------------------------------------------- the light
+
+def _sun_dir(yaw_deg: float) -> tuple[Vector, float]:
+    """The sun's direction (to it) turned yaw_deg about the vertical from the film's, and the sky's matching turn (radians)."""
+    d = Vector((SUN_FROM[0], SUN_FROM[1], 0.0)).normalized()
+    d = Matrix.Rotation(math.radians(yaw_deg), 3, "Z") @ d
+    el = math.radians(SUN_ELEV)
+    return Vector((d.x * math.cos(el), d.y * math.cos(el), math.sin(el))), math.atan2(d.y, -d.x)
+
+
+def light(ctx, st) -> dict:
+    """The shot's exposure (stops over the film's: a camera under the trailer opens up, as a real one would), the sun cheated round
+    for a close-up (its sky turned with it) and, where a shot asks, a soft fill from beside the lens (a bounce board)."""
+    L = st.get("light") or {}
+    sc = ctx["sc"]
+    sc.view_settings.exposure = ctx["ev0"] + L.get("ev", 0.0)
+    yaw = L.get("sun_yaw", 0.0)
+    to_sun, want = _sun_dir(yaw)
+    _, want0 = _sun_dir(0.0)
+    ctx["sun"].rotation_quaternion = (-to_sun).to_track_quat("-Z", "Y")
+    ctx["env_map"].inputs["Rotation"].default_value = (0.0, 0.0, ctx["env_rot0"] + want0 - want)
+    f = ctx["fill"]
+    fill = L.get("fill")
+    if fill:
+        power, side, up = (list(fill) + [0.35, 0.25])[:3]
+        c = st["cam"]
+        loc, tgt = Vector(c["loc"]), Vector(c["target"])
+        fwd = (tgt - loc).normalized()
+        right = fwd.cross(Vector((0.0, 0.0, 1.0))).normalized()
+        f.location = loc + right * side + Vector((0.0, 0.0, up)) - fwd * 0.2
+        f.rotation_quaternion = (tgt - f.location).to_track_quat("-Z", "Y")
+        f.data.energy = float(power)
+    else:
+        f.data.energy = 0.0
+    return {"ev": round(sc.view_settings.exposure, 3), "sun_yaw": yaw, "fill": fill}
+
+
 # ---------------------------------------------------------------- one frame
 
 def place(ctx, st) -> dict:
     sc = ctx["sc"]
     extra = place_road(ctx, st) if st["set"] == "road" else place_yard(ctx, st)
+    lit = light(ctx, st)
     lens = apply_cam(ctx, st["cam"])
     sc.frame_set(KEY_FRAME)
     bpy.context.view_layer.update()
@@ -505,7 +552,7 @@ def place(ctx, st) -> dict:
            "subject_box": [round(v, 4) for v in subject_box(ctx, st.get("subject") or ["rig"])],
            "points": {k: proj(ctx, [list(q) for q in v] if isinstance(v, list) and v and not _is_point(v) else list(v))
                       for k, v in pts3.items()},
-           "t": st.get("t"), "u": st.get("u"), "card": st.get("card"), "tau": st.get("tau"), "phase": extra.get("phase"),
+           "t": st.get("t"), "u": st.get("u"), "card": st.get("card"), "tau": st.get("tau"), "phase": extra.get("phase"), "light": lit,
            "cam": {"loc": [round(x, 4) for x in st["cam"]["loc"]], "target": [round(x, 4) for x in st["cam"]["target"]],
                    "lens": round(st["cam"]["lens"], 3), "roll": round(st["cam"].get("roll", 0.0), 3)}}
     if st.get("part"):
