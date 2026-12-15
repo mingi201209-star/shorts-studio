@@ -19,6 +19,7 @@ Scenarios: the hero's (65 mph, no flaps), "catch" (a slower rig, the flap hangin
 (65 mph, the flap blown back: the stone goes under), "bracket", "slots" (65 mph: the stone meets the flap or its louvres)."""
 from __future__ import annotations
 
+import functools
 import math
 
 import numpy as np
@@ -846,21 +847,71 @@ def swing_angle(dt: float) -> float:
 
 TEAR_TAU = 0.35                                      # line 9: the left flap tears off at its clamp (the stub stays)
 TEAR_S = 0.095                                       # the tear's mean depth below the clamp line (stub_xsn: 6-13 cm)
-TEAR_DRAG = 30.0                                     # m/s^2: the wind takes it back (0.5 rho Cd A v^2 / m, 7 kg of rubber)
-TEAR_UP = 1.2                                        # m/s: the wind under its face lifts it as it goes
-TEAR_PITCH, TEAR_ROLL = -4.0, 2.0                    # rad/s: its bottom keeps going back and up; it rolls a little
+TEAR_DRAG = 12.0                                     # m/s^2: in the tyres' wake the air takes it back (face-on in open air: ~40)
+TEAR_UP = 0.5                                        # m/s: the air under its face lifts it a little as it goes
+TEAR_PITCH, TEAR_ROLL = -12.0, 1.0                   # rad/s: it flips end over end once (bottom back, over the top) and rolls a little
+SLAP_S = 0.07                                        # s: from its edge touching the road to lying flat (it slaps down)
+SLIDE_DECEL = 12.0                                   # m/s^2: then it skids (rubber on asphalt) and the trailer pulls away from it
+SLIDE_YAW = 1.5                                      # rad/s: it turns slowly as it skids
+
+
+@functools.lru_cache(maxsize=None)
+def _torn_body(side: int = -1):
+    """The torn piece at the tear (both faces, a grid; rig frame, its pose then: the sail at TEAR_TAU), its centroid, its mean
+    angle from straight down there (rad)."""
+    c0 = flap_curve("sail", TEAR_TAU, side, V)
+    xs = np.linspace(-fg.FLAP_W / 2, fg.FLAP_W / 2, 9)
+    ss = np.linspace(TEAR_S + 0.03, fg.FLAP_L, 15)
+    X, S_, N = np.meshgrid(xs, ss, (-fg.FLAP_T / 2, fg.FLAP_T / 2))
+    Q = flap_to_rig(np.stack([X.ravel(), S_.ravel(), N.ravel()], 1), c0, side)
+    th = float(np.interp(ss, np.linspace(0.0, fg.FLAP_L, len(c0)), c0[:, 2]).mean())
+    return Q, Q.mean(0), th
+
+
+def _torn_rot(pitch: float, roll: float, yaw: float, side: int) -> np.ndarray:
+    return (_Rz(yaw) @ _Rx(pitch) @ _axis_angle(np.array([0.0, 1.0, 0.0]), -side * roll))[:3, :3]
+
+
+def _torn_flight(t: float, side: int):
+    Q, C0, _ = _torn_body(side)
+    R = _torn_rot(TEAR_PITCH * t, TEAR_ROLL * t, 0.0, side)
+    p = C0 + np.array([0.0, -0.5 * TEAR_DRAG * t * t, TEAR_UP * t - 0.5 * G * t * t])
+    return R, p
+
+
+@functools.lru_cache(maxsize=None)
+def torn_landing(side: int = -1) -> float:
+    """When the torn flap's lowest point first reaches the road (s after the tear)."""
+    Q, C0, _ = _torn_body(side)
+    for t in np.arange(0.0, 1.5, 0.001):
+        R, p = _torn_flight(float(t), side)
+        if ((Q - C0) @ R.T + p)[:, 2].min() <= 0.004:
+            return float(t)
+    raise ValueError("the torn flap never lands")
 
 
 def torn_motion(dt: float, side: int = -1) -> np.ndarray:
-    """The torn flap's rigid motion (rig frame) dt after it tears, about the tear line's middle (its pose then: the sail at
-    TEAR_TAU): flung back by the wind, lifted a little, falling, pitching and rolling."""
-    c0 = flap_curve("sail", TEAR_TAU, side, V)
-    P0 = flap_to_rig([[0.0, TEAR_S, 0.0]], c0, side)[0]
-    d = np.array([0.0, -0.5 * TEAR_DRAG * dt * dt, TEAR_UP * dt - 0.5 * G * dt * dt])
-    R = (_Rx(TEAR_PITCH * dt) @ _axis_angle(np.array([0.0, 1.0, 0.0]), side * TEAR_ROLL * dt))[:3, :3]
+    """The torn flap's rigid motion (rig frame) dt after it tears, applied to it as it was then (the sail at TEAR_TAU): flung back
+    and lifted a little by the air, it flips end over end once and rolls a little as it falls; its edge meets the road and it slaps
+    down flat; then it skids, turning slowly, while the trailer pulls away from it (in the rig's frame it slides back faster and
+    faster). About its centroid, so it tumbles rather than swinging round its torn edge."""
+    Q, C0, th0 = _torn_body(side)
+    tl_ = torn_landing(side)
+    if dt <= tl_:
+        R, p = _torn_flight(max(dt, 0.0), side)
+    else:
+        u = dt - tl_
+        a_l = TEAR_PITCH * tl_                                      # its pitch as it lands; flat at th0 - a = 90 or 270 deg
+        flat = th0 - math.radians(90.0) - math.pi * round((th0 - a_l - math.radians(90.0)) / math.pi)
+        k = min(1.0, u / SLAP_S) ** 2                               # it falls flat faster and faster, and stops on the road
+        R = _torn_rot(a_l + (flat - a_l) * k, TEAR_ROLL * tl_ * (1.0 - k), side * SLIDE_YAW * u, side)
+        vy = -TEAR_DRAG * tl_
+        y = C0[1] - 0.5 * TEAR_DRAG * tl_ * tl_ + vy * u - 0.5 * SLIDE_DECEL * u * u
+        p = np.array([C0[0], y, 0.0])
+        p[2] = 0.004 - ((Q - C0) @ R.T)[:, 2].min()                 # its lowest point on the road
     M = np.eye(4)
     M[:3, :3] = R
-    M[:3, 3] = P0 + d - R @ P0
+    M[:3, 3] = p - R @ C0
     return M
 
 

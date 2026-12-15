@@ -306,6 +306,51 @@ def flap_rubber(name="Flap rubber"):
     return mt
 
 
+def bracket_steel(name="Bracket stainless"):
+    """The anti-sail bracket: brushed stainless (a common make of these brackets), its grain along the arms, dulled by road film
+    and spray grime from below."""
+    mt = R.pbr(name, (0.56, 0.56, 0.55), 0.34, 1.0, Anisotropic=0.55)
+    b = R.bsdf(mt)
+    co = R._obj_coords(mt)
+    gr = _n(mt, "ShaderNodeTexNoise", Scale=4.0, Detail=2.0)
+    mp = _n(mt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (900.0, 900.0, 6.0)              # long streaks along z: the brushing
+    _l(mt, co, mp.inputs["Vector"])
+    _l(mt, mp.outputs["Vector"], gr.inputs["Vector"])
+    bp = _n(mt, "ShaderNodeBump", Strength=0.06, Distance=0.0002)
+    _l(mt, gr.outputs["Fac"], bp.inputs["Height"])
+    _l(mt, bp.outputs["Normal"], b.inputs["Normal"])
+    sep = _n(mt, "ShaderNodeSeparateXYZ")
+    _l(mt, co, sep.inputs[0])
+    low = _n(mt, "ShaderNodeMapRange")
+    low.inputs["From Min"].default_value, low.inputs["From Max"].default_value = 0.60, 0.20
+    _l(mt, sep.outputs["Z"], low.inputs["Value"])
+    nz = _n(mt, "ShaderNodeTexNoise", Scale=14.0, Detail=8.0, Roughness=0.6)
+    _l(mt, co, nz.inputs["Vector"])
+    mul = _n(mt, "ShaderNodeMath", operation="MULTIPLY")
+    _l(mt, low.outputs["Result"], mul.inputs[0])
+    _l(mt, nz.outputs["Fac"], mul.inputs[1])
+    mr = _n(mt, "ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.10, 0.60
+    mr.inputs["To Max"].default_value = 0.70
+    _l(mt, mul.outputs[0], mr.inputs["Value"])
+    col = _n(mt, "ShaderNodeMix")
+    col.data_type = "RGBA"
+    col.inputs[6].default_value = (0.56, 0.56, 0.55, 1)
+    col.inputs[7].default_value = (0.16, 0.14, 0.11, 1)
+    _l(mt, mr.outputs["Result"], col.inputs[0])
+    _l(mt, col.outputs[2], b.inputs["Base Color"])
+    rr = _n(mt, "ShaderNodeMapRange")
+    rr.inputs["To Min"].default_value, rr.inputs["To Max"].default_value = 0.34, 0.85
+    _l(mt, mr.outputs["Result"], rr.inputs["Value"])
+    _l(mt, rr.outputs["Result"], b.inputs["Roughness"])
+    met = _n(mt, "ShaderNodeMapRange")
+    met.inputs["To Min"].default_value, met.inputs["To Max"].default_value = 1.0, 0.2
+    _l(mt, mr.outputs["Result"], met.inputs["Value"])
+    _l(mt, met.outputs["Result"], b.inputs["Metallic"])
+    return mt
+
+
 class FlapMesh:
     """A mesh in flap space: each vertex (x across from the flap's middle, s down from the clamp line, n out of the front face),
     laid each frame on a centreline (rows of y, z, theta down from s = 0); above s = 0 (the clamped top) it runs straight up."""
@@ -515,6 +560,7 @@ def flaps(M, rig) -> dict:
     """Both sides' assemblies (the trailer's frame): returns {side: {"hanger": [...], "solid", "slots", "bracket", "stub"}}."""
     tr = rig["trailer"]["root"]
     M["flap_rubber"] = flap_rubber()
+    M["bracket_steel"] = bracket_steel()
     out = {}
     for s in (-1, 1):
         d = {"hanger": hanger(M, tr, s)}
@@ -523,7 +569,7 @@ def flaps(M, rig) -> dict:
         XSN, F = slotted_xsn()
         d["slots"] = FlapMesh(f"Slotted flap {s}", XSN, F, [M["flap_rubber"]], "flap", tr, s)
         XSN, F = bracket_xsn()
-        d["bracket"] = FlapMesh(f"Anti-sail bracket {s}", XSN, F, [M["steel"]], "bracket", tr, s)
+        d["bracket"] = FlapMesh(f"Anti-sail bracket {s}", XSN, F, [M["bracket_steel"]], "bracket", tr, s)
         if s < 0:
             XSN, F = stub_xsn()
             d["stub"] = FlapMesh(f"Torn flap stub {s}", XSN, F, [M["flap_rubber"]], "flap", tr, s)

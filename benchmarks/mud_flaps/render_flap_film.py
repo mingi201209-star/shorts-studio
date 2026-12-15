@@ -299,7 +299,7 @@ def place_road(ctx, st) -> dict:
             dl["solid"].obj.hide_render = True
             dl["stub"].obj.hide_render = False
             dl["stub"].pose(fs.flap_curve("sail", tau, -1, v))
-            dl["torn"].obj.hide_render = dt > 0.45         # (gone out of the picture's right side by then)
+            dl["torn"].obj.hide_render = False
             dl["torn"].place_rigid(fs.torn_motion(dt, -1), fs.flap_curve("sail", fs.TEAR_TAU, -1, v), floor=0.004)
     # the car (or not), its glass and what shows through it
     for o in C["root"].children_recursive:
@@ -322,7 +322,8 @@ def place_road(ctx, st) -> dict:
         FSET.set_air(ctx["air"], fs.air_lines(kind, tau, sides), st.get("air_phase", 0.0))
     else:
         ctx["air"].hide_render = True
-    return {"phase": phase}
+    torn = state == "fall" and st["tear_dt"] >= 0.0
+    return {"phase": phase, "flaps": state, "torn": torn, "torn_obj": ctx["F"][-1]["torn"].obj if torn else None}
 
 
 def _bend_tyre(ctx, roll: float, on: bool) -> None:
@@ -479,17 +480,28 @@ def clip_check(ctx, st) -> list[str]:
 
 
 def static_clips(ctx) -> list[str]:
-    """Once: the parts this film adds to the car and the rig (the dash, the frit, the hangers, the flaps hanging) against the rest."""
+    """Once: the parts this film adds to the car and the rig (the dash, the frit, the hangers, the flaps hanging) against the rest of
+    their own vehicle (at the build pose the car and the rig stand in each other: they are never seen so), and the flap kinds never
+    hung together (the anti-sail bracket goes with the plain flap, not the slotted one) are not checked against each other."""
     dg = bpy.context.evaluated_depsgraph_get()
     G = ctx["groups"]
-    added = _meshes(ctx["car"]["inside"]) + G["hangers"] + G["flaps"] + G["bracket_L"] + G["bracket_R"]
+    inside = _meshes(ctx["car"]["inside"])
+    car_objs = {o.name for o in ctx["car"]["root"].children_recursive} | {o.name for o in inside}
+    brackets = {o.name for o in G["bracket_L"] + G["bracket_R"]}
+    slotted = {o.name for o in G["slots_L"] + G["slots_R"]}
+    added = inside + G["hangers"] + G["flaps"] + G["bracket_L"] + G["bracket_R"]
     out = []
     for a in added:
         if not len(a.data.polygons):
             continue
         la, ha = _aabb(a)
+        on_car = a.name in car_objs
         for b in ctx["all"]:
             if a is b or b.get("part") in (None, "graphic", "tree", a.get("part")) or not len(b.data.polygons):
+                continue
+            if on_car != (b.name in car_objs):
+                continue
+            if (a.name in brackets and b.name in slotted) or (a.name in slotted and b.name in brackets):
                 continue
             if frozenset((a["part"], b["part"])) in ALLOWED:
                 continue
@@ -555,6 +567,11 @@ def place(ctx, st) -> dict:
            "t": st.get("t"), "u": st.get("u"), "card": st.get("card"), "tau": st.get("tau"), "phase": extra.get("phase"), "light": lit,
            "cam": {"loc": [round(x, 4) for x in st["cam"]["loc"]], "target": [round(x, 4) for x in st["cam"]["target"]],
                    "lens": round(st["cam"]["lens"], 3), "roll": round(st["cam"].get("roll", 0.0), 3)}}
+    if st["set"] == "road":
+        out["flaps"] = extra.get("flaps")
+        out["torn"] = bool(extra.get("torn"))
+        if extra.get("torn_obj") is not None:
+            out["torn_box"] = [round(v, 4) for v in union_box(ctx, [extra["torn_obj"]])]
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, []) if not o.hide_render]
