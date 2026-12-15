@@ -101,3 +101,4 @@ EP.59's rate per second). Only still frames were checked: nobody has watched the
   Frame 1 here is the set-up, not the peak: the car pulling away with the hose still whole (the snap comes at 2.3 s), which as a
   still at phone size reads as a car parked at a pump (EP.15's lesson). EP.59's frame 1 was the problem at its peak (the disc
   glowing). Better than EP.56 (48.2 %) and EP.57 (52.7 %), whose parts were at rest.
+- Owner's Studio, 2026-12-15 11:05 KST, about 4 days: 63.7 % viewed (36.3 % swiped), average view duration 0:22 of 32.0 s (69 %), "about the usual"; 2.1K views, 16 likes; hype 0.

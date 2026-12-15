@@ -103,3 +103,4 @@ source mesh, which sits at the world's origin outside the scene; the clip check 
 - Against the channel: the most kept since EP.59 v3 (68.6 % at 24 h); EP.60 57.8 % at 2 h, EP.61 34.8 % in its first hour,
   EP.57 52.7 %. A guess: frame 1 was the event's peak on a whole vehicle (the dual pair leaving the trailer at highway speed, the
   outer wheel in the air) with a number card from frame 0 ("ALMOST 400 LB") and the voice at 0.06 s.
+- Owner's Studio, 2026-12-15 11:05 KST, about 3 days: 71.8 % viewed (28.2 % swiped), average view duration 0:34 of 48.5 s (70 %), 0:01 over the usual; 6.4K views, 33 likes; hype 0. The channel's best since EP.21 by views; the playbook's guess that a truck indicator was too much of a trade detail was wrong.

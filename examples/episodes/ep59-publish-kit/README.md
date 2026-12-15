@@ -122,3 +122,4 @@ still frames were checked: nobody has watched the film through or listened to th
   stayed, close to the best uploads (EP.13 69.2 %, EP.21 73 %). Those who stayed still left around 0:33, as in EP.57: the chain
   made the film 54 s, and a 30-36 s film would have been watched nearly through. One episode, 3 hours, a different topic: a strong
   sign, not proof.
+- Owner's Studio, 2026-12-15 11:05 KST, about 5 days after the upload: 3.8K views, 44 likes, 0 comments (the Shorts list).

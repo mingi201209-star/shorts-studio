@@ -116,3 +116,4 @@ Before it: the low-res preview of the whole film (48964603656, all 16 PASS), a f
   2:54 (it read about 1:52 at 4 h: more of that hour's views came in, or the earlier reading was off). The usual band about
   0:10-0:35. So the headline still rests on that one hour; the rest is the channel's usual, a little over half the length.
 - Still wanted: the 24 h numbers, views, the retention curve.
+- Owner's Studio, 2026-12-15 11:05 KST, about 2 days: 60.2 % viewed (39.8 % swiped), average view duration 0:49 of 47.1 s (104 %), 0:14 over the usual (the one looping hour still lifts it); 1.3K views, 14 likes; hype 0.

@@ -88,3 +88,7 @@ meshes' boxes (now `eruption_box`), and D3 kept one bubble on its last frame (no
   58 %), 0:03 above the channel's usual; viewed vs swiped away 34.8 % / 65.2 % (the labels were cut off in the screenshot; read with
   Studio's layout, viewed on the left); hype 0. A first-hour sample: judge at 48 h and 7 days (playbook section 8), against EP.59 v3
   (68.6 % viewed at 24 h) and EP.60 (57.8 % at 2 h).
+
+## Audience data
+
+- Owner's Studio, 2026-12-15 11:05 KST, about 3 days: 49.0 % viewed (51.0 % swiped), average view duration 0:33 of 55.0 s (60 %), "0:00 over the usual"; 1.1K views, 9 likes; hype 0.

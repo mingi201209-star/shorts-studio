@@ -106,3 +106,4 @@ Nobody has yet: played the whole film start to finish at full size, or listened 
 ## Audience data
 
 (after the upload: the owner's Studio numbers)
+- Owner's Studio, 2026-12-15 11:05 KST, about 1 day: 61.4 % viewed (38.6 % swiped), average view duration 0:45 of 55.8 s (81 %), 0:09 over the usual; 1.3K views, 27 likes; hype 0.

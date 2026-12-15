@@ -21,9 +21,16 @@ structure.
       windshield frit dots, tire vent hairs, vented brake discs, fuel hose breakaway, radiator cap, loose wheel nut indicators.
 - [ ] Interesting to most viewers (owner, 2026-12-12, after EP.62's orange arrows on truck wheel nuts: "다음 영상은 좀더 흥미로운
       주제로"): something most people have met themselves (a sound every driver hears, a line on every road, a part on every car)
-      behind an event most have never seen. My guess at the cause, not yet backed by EP.62's numbers (64.4 % kept at about 15 h,
-      the swipe held; its views not seen yet): a truck mechanic's indicator is a trade detail, and the two hits (EP.21, EP.13) were huge events on hardware everyone drives past. Offer the owner numbered
-      candidates with one recommended (the topic is the owner's decision).
+      behind an event most have never seen. Offer the owner numbered candidates with one recommended (the topic is the owner's
+      decision).
+- [ ] The numbers so far (Studio, 2026-12-15): views follow the share kept almost step for step. EP.62 orange wheel-nut arrows
+      71.8 % → 6.4K; EP.59 hollow brake discs 68.6 % → 3.8K; EP.60 fuel hose breakaway 63.7 % → 2.1K; EP.64 trailer flip 61.4 %,
+      EP.63 hydrolock 60.2 % → 1.3K each; EP.61 radiator cap 49.0 % → 1.1K. The three best were all "Why [a thing you have seen]
+      [does this odd thing]": an odd detail people have noticed on real cars and roads (arrows on truck wheels, holes in a brake
+      disc, a joint in a pump hose), opened on that detail's failure at its peak. A crash on its own (EP.64), a hazard
+      warning (EP.61) or a cause you cannot see (EP.63) kept about 60 % or less. Pick the noticed detail first, then its failure
+      for frame 1, and title it "Why ...". (EP.56 frit dots and EP.57 tyre hairs were noticed details too, but opened on parts
+      at rest: 48-53 %.)
 - [ ] The first frame can be an outdoor event on a whole car or road hardware, already happening, filling the frame, and it reads as
       violent as a still at phone size: debris or parts in the air, a big deformation, side or high 3/4 view, never head-on (EP.15
       13.7 %: the caught car looked parked). Never a cabin or a
