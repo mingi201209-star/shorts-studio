@@ -1,0 +1,101 @@
+{
+  "text": "This truck lost its mud flaps, and the car behind it just caught a rock with its windshield.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.361
+    },
+    {
+      "text": "truck",
+      "start": 0.374708,
+      "end": 0.759333
+    },
+    {
+      "text": "lost",
+      "start": 0.773083,
+      "end": 1.130208
+    },
+    {
+      "text": "its",
+      "start": 1.143958,
+      "end": 1.281333
+    },
+    {
+      "text": "mud",
+      "start": 1.295041,
+      "end": 1.556041
+    },
+    {
+      "text": "flaps",
+      "start": 1.569791,
+      "end": 2.174166
+    },
+    {
+      "text": "and",
+      "start": 2.311541,
+      "end": 2.421416
+    },
+    {
+      "text": "the",
+      "start": 2.435166,
+      "end": 2.517582
+    },
+    {
+      "text": "car",
+      "start": 2.531333,
+      "end": 2.819791
+    },
+    {
+      "text": "behind",
+      "start": 2.8335,
+      "end": 3.286791
+    },
+    {
+      "text": "it",
+      "start": 3.300541,
+      "end": 3.382957
+    },
+    {
+      "text": "just",
+      "start": 3.396708,
+      "end": 3.643958
+    },
+    {
+      "text": "caught",
+      "start": 3.657708,
+      "end": 3.932416
+    },
+    {
+      "text": "a",
+      "start": 3.946166,
+      "end": 3.987374
+    },
+    {
+      "text": "rock",
+      "start": 4.001083,
+      "end": 4.371958
+    },
+    {
+      "text": "with",
+      "start": 4.385708,
+      "end": 4.495583
+    },
+    {
+      "text": "its",
+      "start": 4.509333,
+      "end": 4.646708
+    },
+    {
+      "text": "windshield",
+      "start": 4.660458,
+      "end": 5.251124
+    }
+  ],
+  "duration": 5.664,
+  "audio_sha256": "16bdc3c99cd0e739777e78a913a9676625a8a264743dd7ec491884537ca5f8a9",
+  "available_seconds": 5.9,
+  "fits": true
+}

@@ -1,0 +1,66 @@
+{
+  "text": "Lose the flaps, and the car behind becomes the mud flap.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Lose",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "the",
+      "start": 0.429666,
+      "end": 0.539541
+    },
+    {
+      "text": "flaps",
+      "start": 0.553291,
+      "end": 1.116457
+    },
+    {
+      "text": "and",
+      "start": 1.295041,
+      "end": 1.404916
+    },
+    {
+      "text": "the",
+      "start": 1.418666,
+      "end": 1.514832
+    },
+    {
+      "text": "car",
+      "start": 1.528583,
+      "end": 1.817041
+    },
+    {
+      "text": "behind",
+      "start": 1.83075,
+      "end": 2.3115
+    },
+    {
+      "text": "becomes",
+      "start": 2.325291,
+      "end": 2.737374
+    },
+    {
+      "text": "the",
+      "start": 2.751083,
+      "end": 2.833499
+    },
+    {
+      "text": "mud",
+      "start": 2.84725,
+      "end": 3.121958
+    },
+    {
+      "text": "flap",
+      "start": 3.135708,
+      "end": 3.534041
+    }
+  ],
+  "duration": 3.96,
+  "audio_sha256": "12ccc1da965cf65c667c34f6e2cd133870419e85e8af34434d550e8c0888ea3c",
+  "available_seconds": 3.6999999999999957,
+  "fits": false
+}

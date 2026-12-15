@@ -1,0 +1,101 @@
+{
+  "text": "That's the mud flap's job: a heavy rubber curtain right behind the wheels that catches the stone first.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.402208
+    },
+    {
+      "text": "the",
+      "start": 0.415916,
+      "end": 0.512082
+    },
+    {
+      "text": "mud",
+      "start": 0.525833,
+      "end": 0.759333
+    },
+    {
+      "text": "flap's",
+      "start": 0.773083,
+      "end": 1.171416
+    },
+    {
+      "text": "job",
+      "start": 1.185166,
+      "end": 1.638457
+    },
+    {
+      "text": "a",
+      "start": 2.036833,
+      "end": 2.050583
+    },
+    {
+      "text": "heavy",
+      "start": 2.064291,
+      "end": 2.421416
+    },
+    {
+      "text": "rubber",
+      "start": 2.435166,
+      "end": 2.751082
+    },
+    {
+      "text": "curtain",
+      "start": 2.764833,
+      "end": 3.176916
+    },
+    {
+      "text": "right",
+      "start": 3.190666,
+      "end": 3.479124
+    },
+    {
+      "text": "behind",
+      "start": 3.492875,
+      "end": 3.973625
+    },
+    {
+      "text": "the",
+      "start": 3.987375,
+      "end": 4.069791
+    },
+    {
+      "text": "wheels",
+      "start": 4.0835,
+      "end": 4.454375
+    },
+    {
+      "text": "that",
+      "start": 4.468125,
+      "end": 4.619208
+    },
+    {
+      "text": "catches",
+      "start": 4.632958,
+      "end": 5.086249
+    },
+    {
+      "text": "the",
+      "start": 5.1,
+      "end": 5.182416
+    },
+    {
+      "text": "stone",
+      "start": 5.196166,
+      "end": 5.567041
+    },
+    {
+      "text": "first",
+      "start": 5.58075,
+      "end": 6.198875
+    }
+  ],
+  "duration": 6.624,
+  "audio_sha256": "d3f9c676a3785967a2c2b3b12774804be7b7bceeb0d649132ff1f515381e6360",
+  "available_seconds": 5.899999999999999,
+  "fits": false
+}

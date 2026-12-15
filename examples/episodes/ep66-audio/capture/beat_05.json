@@ -1,0 +1,76 @@
+{
+  "text": "In Arizona, a trailer's flaps must reach within eight inches of the road.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "In",
+      "start": 0.1,
+      "end": 0.306041
+    },
+    {
+      "text": "Arizona",
+      "start": 0.319791,
+      "end": 0.965416
+    },
+    {
+      "text": "a",
+      "start": 1.253833,
+      "end": 1.281291
+    },
+    {
+      "text": "trailer's",
+      "start": 1.295041,
+      "end": 1.830749
+    },
+    {
+      "text": "flaps",
+      "start": 1.8445,
+      "end": 2.270333
+    },
+    {
+      "text": "must",
+      "start": 2.284083,
+      "end": 2.531333
+    },
+    {
+      "text": "reach",
+      "start": 2.545041,
+      "end": 2.888457
+    },
+    {
+      "text": "within",
+      "start": 2.902208,
+      "end": 3.231874
+    },
+    {
+      "text": "eight",
+      "start": 3.273083,
+      "end": 3.465374
+    },
+    {
+      "text": "inches",
+      "start": 3.479125,
+      "end": 3.795041
+    },
+    {
+      "text": "of",
+      "start": 3.808791,
+      "end": 3.877457
+    },
+    {
+      "text": "the",
+      "start": 3.891208,
+      "end": 3.987374
+    },
+    {
+      "text": "road",
+      "start": 4.001083,
+      "end": 4.426916
+    }
+  ],
+  "duration": 4.848,
+  "audio_sha256": "ad5fcde3f4281b7e7468c73624d7d4337c64f808f1280cb39809305583b065dc",
+  "available_seconds": 4.399999999999999,
+  "fits": false
+}

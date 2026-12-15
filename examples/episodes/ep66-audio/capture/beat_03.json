@@ -1,0 +1,126 @@
+{
+  "text": "But seen from the road, that stone isn't thrown back at all. It's tossed up, and the car behind drives straight into it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.3335
+    },
+    {
+      "text": "seen",
+      "start": 0.34725,
+      "end": 0.60825
+    },
+    {
+      "text": "from",
+      "start": 0.621958,
+      "end": 0.814249
+    },
+    {
+      "text": "the",
+      "start": 0.828041,
+      "end": 0.937916
+    },
+    {
+      "text": "road",
+      "start": 0.951666,
+      "end": 1.322541
+    },
+    {
+      "text": "that",
+      "start": 1.569791,
+      "end": 1.720874
+    },
+    {
+      "text": "stone",
+      "start": 1.734625,
+      "end": 2.201666
+    },
+    {
+      "text": "isn't",
+      "start": 2.215375,
+      "end": 2.448875
+    },
+    {
+      "text": "thrown",
+      "start": 2.462625,
+      "end": 2.792291
+    },
+    {
+      "text": "back",
+      "start": 2.806041,
+      "end": 3.094499
+    },
+    {
+      "text": "at",
+      "start": 3.10825,
+      "end": 3.204416
+    },
+    {
+      "text": "all",
+      "start": 3.218125,
+      "end": 3.57525
+    },
+    {
+      "text": "It's",
+      "start": 3.978583,
+      "end": 4.198374
+    },
+    {
+      "text": "tossed",
+      "start": 4.212083,
+      "end": 4.582958
+    },
+    {
+      "text": "up",
+      "start": 4.596708,
+      "end": 4.775291
+    },
+    {
+      "text": "and",
+      "start": 5.132416,
+      "end": 5.173624
+    },
+    {
+      "text": "the",
+      "start": 5.187375,
+      "end": 5.283541
+    },
+    {
+      "text": "car",
+      "start": 5.29725,
+      "end": 5.626916
+    },
+    {
+      "text": "behind",
+      "start": 5.640666,
+      "end": 6.052749
+    },
+    {
+      "text": "drives",
+      "start": 6.0665,
+      "end": 6.423625
+    },
+    {
+      "text": "straight",
+      "start": 6.437375,
+      "end": 6.767041
+    },
+    {
+      "text": "into",
+      "start": 6.78075,
+      "end": 7.082958
+    },
+    {
+      "text": "it",
+      "start": 7.096708,
+      "end": 7.234083
+    }
+  ],
+  "duration": 7.632,
+  "audio_sha256": "096d2892bd8e8755fbcff01a5fd59232ad5d8adc31dd3f006e12675bed977a1b",
+  "available_seconds": 7.400000000000002,
+  "fits": false
+}

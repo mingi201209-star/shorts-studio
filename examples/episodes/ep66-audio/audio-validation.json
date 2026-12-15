@@ -1,0 +1,380 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-9%",
+ "seconds": 53.558,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 1.090208,
+   "text": "This truck lost"
+  },
+  {
+   "start": 1.103958,
+   "end": 2.134166,
+   "text": "its mud flaps,"
+  },
+  {
+   "start": 2.271541,
+   "end": 2.779791,
+   "text": "and the car"
+  },
+  {
+   "start": 2.7935,
+   "end": 3.603958,
+   "text": "behind it just"
+  },
+  {
+   "start": 3.617708,
+   "end": 4.331958,
+   "text": "caught a rock"
+  },
+  {
+   "start": 4.345708,
+   "end": 5.211124,
+   "text": "with its windshield."
+  },
+  {
+   "start": 5.4911481111111105,
+   "end": 6.521356111111111,
+   "text": "Truck tires pick"
+  },
+  {
+   "start": 6.535106111111111,
+   "end": 7.112022111111111,
+   "text": "up stones in"
+  },
+  {
+   "start": 7.125773111111111,
+   "end": 7.97739711111111,
+   "text": "their tread grooves,"
+  },
+  {
+   "start": 8.137397111111111,
+   "end": 8.714314111111111,
+   "text": "and fling them"
+  },
+  {
+   "start": 8.728064111111111,
+   "end": 9.263772111111113,
+   "text": "off as the"
+  },
+  {
+   "start": 9.27752211111111,
+   "end": 10.184106111111111,
+   "text": "tread peels away"
+  },
+  {
+   "start": 10.197856111111111,
+   "end": 10.925855111111112,
+   "text": "from the road."
+  },
+  {
+   "start": 11.205879222222222,
+   "end": 11.920128222222223,
+   "text": "But seen from"
+  },
+  {
+   "start": 11.933920222222223,
+   "end": 12.739503222222222,
+   "text": "the road, that"
+  },
+  {
+   "start": 12.753254222222223,
+   "end": 13.810920222222222,
+   "text": "stone isn't thrown"
+  },
+  {
+   "start": 13.824670222222222,
+   "end": 14.593879222222222,
+   "text": "back at all."
+  },
+  {
+   "start": 14.893879222222223,
+   "end": 15.690587222222224,
+   "text": "It's tossed up,"
+  },
+  {
+   "start": 15.850587222222224,
+   "end": 16.345087222222222,
+   "text": "and the car"
+  },
+  {
+   "start": 16.35883722222222,
+   "end": 17.485212222222223,
+   "text": "behind drives straight"
+  },
+  {
+   "start": 17.498921222222222,
+   "end": 17.952254222222223,
+   "text": "into it."
+  },
+  {
+   "start": 18.232278333333333,
+   "end": 18.891611333333334,
+   "text": "That's the mud"
+  },
+  {
+   "start": 18.90536133333333,
+   "end": 19.944485333333333,
+   "text": "flap's job: a"
+  },
+  {
+   "start": 19.95819333333333,
+   "end": 21.07081833333333,
+   "text": "heavy rubber curtain"
+  },
+  {
+   "start": 21.084568333333333,
+   "end": 21.96369333333333,
+   "text": "right behind the"
+  },
+  {
+   "start": 21.97740233333333,
+   "end": 22.980151333333332,
+   "text": "wheels that catches"
+  },
+  {
+   "start": 22.99390233333333,
+   "end": 24.09277733333333,
+   "text": "the stone first."
+  },
+  {
+   "start": 24.372801444444445,
+   "end": 25.425675444444444,
+   "text": "In Arizona, a"
+  },
+  {
+   "start": 25.439425444444442,
+   "end": 26.675717444444444,
+   "text": "trailer's flaps must"
+  },
+  {
+   "start": 26.689425444444442,
+   "end": 27.609758444444445,
+   "text": "reach within eight"
+  },
+  {
+   "start": 27.623509444444444,
+   "end": 28.021841444444444,
+   "text": "inches of"
+  },
+  {
+   "start": 28.035592444444443,
+   "end": 28.571300444444443,
+   "text": "the road."
+  },
+  {
+   "start": 28.851324555555557,
+   "end": 29.538115555555557,
+   "text": "But at highway"
+  },
+  {
+   "start": 29.551865555555555,
+   "end": 30.508573555555557,
+   "text": "speed, the air"
+  },
+  {
+   "start": 30.522282555555556,
+   "end": 31.676156555555554,
+   "text": "rushing past blows"
+  },
+  {
+   "start": 31.689865555555556,
+   "end": 32.445407555555555,
+   "text": "the flap back"
+  },
+  {
+   "start": 32.459115555555556,
+   "end": 33.132198555555554,
+   "text": "like a sail,"
+  },
+  {
+   "start": 33.29219855555556,
+   "end": 34.157572555555554,
+   "text": "and stones shoot"
+  },
+  {
+   "start": 34.17132355555555,
+   "end": 34.95428155555555,
+   "text": "out underneath."
+  },
+  {
+   "start": 35.23430566666667,
+   "end": 36.14088766666667,
+   "text": "So many trucks"
+  },
+  {
+   "start": 36.15463866666667,
+   "end": 37.02001366666667,
+   "text": "bolt their flaps"
+  },
+  {
+   "start": 37.03376366666667,
+   "end": 38.24255566666667,
+   "text": "to stiff anti-sail"
+  },
+  {
+   "start": 38.25626366666667,
+   "end": 39.39151266666667,
+   "text": "brackets, or cut"
+  },
+  {
+   "start": 39.40526366666667,
+   "end": 40.20197166666667,
+   "text": "slats that let"
+  },
+  {
+   "start": 40.21568066666667,
+   "end": 40.83380466666667,
+   "text": "the air through"
+  },
+  {
+   "start": 40.87505566666667,
+   "end": 41.65801366666667,
+   "text": "but still stop"
+  },
+  {
+   "start": 41.67172166666667,
+   "end": 42.33105466666667,
+   "text": "the stones."
+  },
+  {
+   "start": 42.611078777777784,
+   "end": 43.58632877777778,
+   "text": "Those slats even"
+  },
+  {
+   "start": 43.60007877777778,
+   "end": 44.57049477777778,
+   "text": "cut drag: one"
+  },
+  {
+   "start": 44.58424577777778,
+   "end": 45.683161777777784,
+   "text": "slotted design is"
+  },
+  {
+   "start": 45.710620777777784,
+   "end": 47.276578777777786,
+   "text": "EPA-verified to save"
+  },
+  {
+   "start": 47.29028677777778,
+   "end": 48.196869777777785,
+   "text": "about one percent"
+  },
+  {
+   "start": 48.210620777777784,
+   "end": 48.84249477777778,
+   "text": "of the fuel."
+  },
+  {
+   "start": 49.1225188888889,
+   "end": 50.13897588888889,
+   "text": "Lose the flaps,"
+  },
+  {
+   "start": 50.2989758888889,
+   "end": 50.820975888888896,
+   "text": "and the car"
+  },
+  {
+   "start": 50.834684888888894,
+   "end": 51.837433888888896,
+   "text": "behind becomes the"
+  },
+  {
+   "start": 51.851184888888895,
+   "end": 52.537975888888894,
+   "text": "mud flap."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.431148111111111,
+   "narration_en": "This truck lost its mud flaps, and the car behind it just caught a rock with its windshield.",
+   "source_audio_sha256": "16bdc3c99cd0e739777e78a913a9676625a8a264743dd7ec491884537ca5f8a9"
+  },
+  {
+   "start": 5.431148111111111,
+   "end": 11.145879222222222,
+   "narration_en": "Truck tires pick up stones in their tread grooves, and fling them off as the tread peels away from the road.",
+   "source_audio_sha256": "2003104af33bbdc729e3418446cc387254d755de30f0c1eacf4be4dcc8c11708"
+  },
+  {
+   "start": 11.145879222222222,
+   "end": 18.17227833333333,
+   "narration_en": "But seen from the road, that stone isn't thrown back at all. It's tossed up, and the car behind drives straight into it.",
+   "source_audio_sha256": "40374247a9c17866113f016b9ad9bbf4a5ad4252610f438e53bf89871cef6506"
+  },
+  {
+   "start": 18.17227833333333,
+   "end": 24.312801444444442,
+   "narration_en": "That's the mud flap's job: a heavy rubber curtain right behind the wheels that catches the stone first.",
+   "source_audio_sha256": "964a5b12c9a49d9c8e9e5492a45f1148ef69bdc83a53bea0746c09cf7df7741a"
+  },
+  {
+   "start": 24.312801444444442,
+   "end": 28.791324555555555,
+   "narration_en": "In Arizona, a trailer's flaps must reach within eight inches of the road.",
+   "source_audio_sha256": "fb8b281c17afe3ab5cc8f63f17695494cabef82070a665a234c33f66774b052b"
+  },
+  {
+   "start": 28.791324555555555,
+   "end": 35.17430566666667,
+   "narration_en": "But at highway speed, the air rushing past blows the flap back like a sail, and stones shoot out underneath.",
+   "source_audio_sha256": "0554fcbe8b11f8b100382f3eb83b6fd387a9cba25d1738c50af530a5e8117ad7"
+  },
+  {
+   "start": 35.17430566666667,
+   "end": 42.55107877777778,
+   "narration_en": "So many trucks bolt their flaps to stiff anti-sail brackets, or cut slats that let the air through but still stop the stones.",
+   "source_audio_sha256": "2ddfe0e1f5149b097ba3694c590b94246d3f874eb76ec24ca47283d0af4ff984"
+  },
+  {
+   "start": 42.55107877777778,
+   "end": 49.062518888888896,
+   "narration_en": "Those slats even cut drag: one slotted design is EPA-verified to save about one percent of the fuel.",
+   "source_audio_sha256": "e189ff7528e662a521b5b07cf579ad049f464f67000923c7bdf4f97b9c59fd08"
+  },
+  {
+   "start": 49.062518888888896,
+   "end": 52.758,
+   "narration_en": "Lose the flaps, and the car behind becomes the mud flap.",
+   "source_audio_sha256": "3e52aea954197ff8335ba23ee314604212006489bbcb38e242d673004609c2a7"
+  }
+ ],
+ "silence_gaps": [
+  0.391979,
+  0.383354,
+  0.422125,
+  0.417125,
+  0.409687,
+  0.402021,
+  0.434854,
+  0.394625,
+  0.400979
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 1.9,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.3,
+   -16.6,
+   -16.4,
+   -16.1,
+   -17.0,
+   -16.1,
+   -16.2,
+   -16.0,
+   -16.6,
+   -16.5
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "2f0ce6468bde0697fc830c313c343ef86ed8209b4724a5a43869d647c9f41b37",
+ "tail_hold_s": 0.8
+}

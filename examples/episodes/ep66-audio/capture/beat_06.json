@@ -1,0 +1,111 @@
+{
+  "text": "But at highway speed, the air rushing past blows the flap back like a sail, and stones shoot out underneath.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.292291
+    },
+    {
+      "text": "at",
+      "start": 0.306041,
+      "end": 0.374707
+    },
+    {
+      "text": "highway",
+      "start": 0.388458,
+      "end": 0.786791
+    },
+    {
+      "text": "speed",
+      "start": 0.800541,
+      "end": 1.226374
+    },
+    {
+      "text": "the",
+      "start": 1.569791,
+      "end": 1.665957
+    },
+    {
+      "text": "air",
+      "start": 1.679666,
+      "end": 1.940666
+    },
+    {
+      "text": "rushing",
+      "start": 1.954375,
+      "end": 2.3115
+    },
+    {
+      "text": "past",
+      "start": 2.325291,
+      "end": 2.723624
+    },
+    {
+      "text": "blows",
+      "start": 2.778583,
+      "end": 3.108249
+    },
+    {
+      "text": "the",
+      "start": 3.121958,
+      "end": 3.231833
+    },
+    {
+      "text": "flap",
+      "start": 3.245625,
+      "end": 3.60275
+    },
+    {
+      "text": "back",
+      "start": 3.6165,
+      "end": 3.8775
+    },
+    {
+      "text": "like",
+      "start": 3.891208,
+      "end": 4.042291
+    },
+    {
+      "text": "a",
+      "start": 4.056041,
+      "end": 4.097249
+    },
+    {
+      "text": "sail",
+      "start": 4.111,
+      "end": 4.564291
+    },
+    {
+      "text": "and",
+      "start": 4.880208,
+      "end": 4.962624
+    },
+    {
+      "text": "stones",
+      "start": 4.976375,
+      "end": 5.415916
+    },
+    {
+      "text": "shoot",
+      "start": 5.429666,
+      "end": 5.745582
+    },
+    {
+      "text": "out",
+      "start": 5.759333,
+      "end": 5.924166
+    },
+    {
+      "text": "underneath",
+      "start": 5.937916,
+      "end": 6.542291
+    }
+  ],
+  "duration": 6.96,
+  "audio_sha256": "5cff730b9aad72664f1f9f38e36ccc41d915a2ca0dba70377c7118ab2eb8835f",
+  "available_seconds": 6.5,
+  "fits": false
+}

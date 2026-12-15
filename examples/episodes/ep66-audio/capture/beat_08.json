@@ -1,0 +1,101 @@
+{
+  "text": "Those slats even cut drag: one slotted design is EPA-verified to save about one percent of the fuel.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Those",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "slats",
+      "start": 0.429666,
+      "end": 0.827999
+    },
+    {
+      "text": "even",
+      "start": 0.84175,
+      "end": 1.07525
+    },
+    {
+      "text": "cut",
+      "start": 1.089,
+      "end": 1.377458
+    },
+    {
+      "text": "drag",
+      "start": 1.391208,
+      "end": 1.748333
+    },
+    {
+      "text": "one",
+      "start": 2.174166,
+      "end": 2.325249
+    },
+    {
+      "text": "slotted",
+      "start": 2.339,
+      "end": 2.723625
+    },
+    {
+      "text": "design",
+      "start": 2.737375,
+      "end": 3.218125
+    },
+    {
+      "text": "is",
+      "start": 3.245625,
+      "end": 3.437916
+    },
+    {
+      "text": "EPA-verified",
+      "start": 3.465375,
+      "end": 4.632958
+    },
+    {
+      "text": "to",
+      "start": 4.646708,
+      "end": 4.715374
+    },
+    {
+      "text": "save",
+      "start": 4.729125,
+      "end": 5.031333
+    },
+    {
+      "text": "about",
+      "start": 5.045041,
+      "end": 5.347249
+    },
+    {
+      "text": "one",
+      "start": 5.361,
+      "end": 5.539583
+    },
+    {
+      "text": "percent",
+      "start": 5.553291,
+      "end": 5.951624
+    },
+    {
+      "text": "of",
+      "start": 5.965375,
+      "end": 6.034041
+    },
+    {
+      "text": "the",
+      "start": 6.047791,
+      "end": 6.116457
+    },
+    {
+      "text": "fuel",
+      "start": 6.130208,
+      "end": 6.597249
+    }
+  ],
+  "duration": 7.008,
+  "audio_sha256": "d818de3cea1574c270b669e2288921540acc0a815dae9daf7ed80964c2c35c14",
+  "available_seconds": 5.900000000000006,
+  "fits": false
+}

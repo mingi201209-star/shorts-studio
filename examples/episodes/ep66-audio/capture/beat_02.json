@@ -1,0 +1,116 @@
+{
+  "text": "Truck tires pick up stones in their tread grooves, and fling them off as the tread peels away from the road.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Truck",
+      "start": 0.1,
+      "end": 0.457125
+    },
+    {
+      "text": "tires",
+      "start": 0.470875,
+      "end": 0.869208
+    },
+    {
+      "text": "pick",
+      "start": 0.882958,
+      "end": 1.130208
+    },
+    {
+      "text": "up",
+      "start": 1.143958,
+      "end": 1.240124
+    },
+    {
+      "text": "stones",
+      "start": 1.253833,
+      "end": 1.652166
+    },
+    {
+      "text": "in",
+      "start": 1.665916,
+      "end": 1.720874
+    },
+    {
+      "text": "their",
+      "start": 1.734625,
+      "end": 1.85825
+    },
+    {
+      "text": "tread",
+      "start": 1.871958,
+      "end": 2.160416
+    },
+    {
+      "text": "grooves",
+      "start": 2.174166,
+      "end": 2.586249
+    },
+    {
+      "text": "and",
+      "start": 2.806041,
+      "end": 2.943416
+    },
+    {
+      "text": "fling",
+      "start": 2.957125,
+      "end": 3.259333
+    },
+    {
+      "text": "them",
+      "start": 3.273083,
+      "end": 3.382958
+    },
+    {
+      "text": "off",
+      "start": 3.396708,
+      "end": 3.712624
+    },
+    {
+      "text": "as",
+      "start": 3.726375,
+      "end": 3.822541
+    },
+    {
+      "text": "the",
+      "start": 3.83625,
+      "end": 3.932416
+    },
+    {
+      "text": "tread",
+      "start": 3.946166,
+      "end": 4.275832
+    },
+    {
+      "text": "peels",
+      "start": 4.289541,
+      "end": 4.577999
+    },
+    {
+      "text": "away",
+      "start": 4.59175,
+      "end": 4.85275
+    },
+    {
+      "text": "from",
+      "start": 4.8665,
+      "end": 5.045083
+    },
+    {
+      "text": "the",
+      "start": 5.058791,
+      "end": 5.154957
+    },
+    {
+      "text": "road",
+      "start": 5.168666,
+      "end": 5.594499
+    }
+  ],
+  "duration": 6.0,
+  "audio_sha256": "8e3c0fe036a2de6407fc93e43c78f20d7585c27f0e2dfa702c9614c3858378ef",
+  "available_seconds": 6.799999999999999,
+  "fits": true
+}
