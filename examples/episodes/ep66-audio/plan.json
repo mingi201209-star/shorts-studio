@@ -1,0 +1,54 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This truck lost its mud flaps, and the car behind it just caught a rock with its windshield.",
+     "start": 0.0,
+     "end": 5.9
+    },
+    {
+     "narration_en": "Truck tires pick up stones in their tread grooves, and fling them off as the tread peels away from the road.",
+     "start": 5.9,
+     "end": 12.7
+    },
+    {
+     "narration_en": "But seen from the road, that stone isn't thrown back at all. It's tossed up, and the car behind drives straight into it.",
+     "start": 12.7,
+     "end": 20.1
+    },
+    {
+     "narration_en": "That's the mud flap's job: a heavy rubber curtain right behind the wheels that catches the stone first.",
+     "start": 20.1,
+     "end": 26.0
+    },
+    {
+     "narration_en": "In Arizona, a trailer's flaps must reach within eight inches of the road.",
+     "start": 26.0,
+     "end": 30.4
+    },
+    {
+     "narration_en": "But at highway speed, the air rushing past blows the flap back like a sail, and stones shoot out underneath.",
+     "start": 30.4,
+     "end": 36.9
+    },
+    {
+     "narration_en": "So many trucks bolt their flaps to stiff anti-sail brackets, or cut slats that let the air through but still stop the stones.",
+     "start": 36.9,
+     "end": 44.3
+    },
+    {
+     "narration_en": "Those slats even cut drag: one slotted design is EPA-verified to save about one percent of the fuel.",
+     "start": 44.3,
+     "end": 50.2
+    },
+    {
+     "narration_en": "Lose the flaps, and the car behind becomes the mud flap.",
+     "start": 50.2,
+     "end": 53.9
+    }
+   ]
+  }
+ ]
+}
