@@ -810,19 +810,22 @@ def powder_obj(C) -> object:
     b.inputs["Roughness"].default_value = 0.4
     b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
     b.inputs["Emission Strength"].default_value = 0.35
-    fl = bpy.data.materials.new("Glass flake")
+    fl = bpy.data.materials.new("Glass flake")      # glass, not metal: it glints at an angle, it doesn't flash white
     fl.use_nodes = True
     b = fl.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.85, 0.92, 0.90, 1)
-    b.inputs["Roughness"].default_value = 0.03
-    b.inputs["Metallic"].default_value = 0.6
+    b.inputs["Base Color"].default_value = (0.78, 0.85, 0.84, 1)
+    b.inputs["Roughness"].default_value = 0.12
+    b.inputs["Metallic"].default_value = 0.0
     b.inputs["Emission Color"].default_value = (0.9, 0.97, 1, 1)
-    b.inputs["Emission Strength"].default_value = 0.25
+    b.inputs["Emission Strength"].default_value = 0.08
     o = VS.mesh_obj("Glass powder", np.zeros((3, 3)), [[0, 1, 2]], [mt, fl], parent=C["root"], part="powder", smooth=False)
     o.hide_render = True
     return o
 
 
+# the flakes drawn at 0.4 of their simulated size (0.5-1.1 mm): at full size (1.2-2.8 mm) a dozen white triangles 20-40 px across
+# tumbled through the first second of the hook, from the driver's seat (paper confetti, not glass)
+FLAKE_SCALE = 0.4
 _TET = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float) / math.sqrt(3)
 _TET_F = [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]]
 
@@ -836,9 +839,11 @@ def set_powder(o, tau: float) -> None:
     o.hide_render = False
     V, F, M = [], [], []
     for i in np.flatnonzero(alive):
-        sz = st["size"][i]
         flake = st["flake"][i]
-        sh = _TET * sz * (np.array([1.0, 0.35, 1.0]) if flake else 1.0)
+        if flake and i % 2:                 # half the flakes: at 1080x1920 26 of them read as confetti in the hook
+            continue
+        sz = st["size"][i] * (FLAKE_SCALE if flake else 1.0)
+        sh = _TET * sz * (np.array([1.0, 0.55, 1.0]) if flake else 1.0)
         a = st["spin"][i]
         ang = np.linalg.norm(a)
         if ang > 1e-9:
