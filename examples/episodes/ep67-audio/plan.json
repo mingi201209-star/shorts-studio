@@ -1,0 +1,54 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This car tried to slip past a turning truck on the right, and the trailer's wheels just rolled onto its hood.",
+     "start": 0.0,
+     "end": 6.6
+    },
+    {
+     "narration_en": "When a truck turns, its back wheels don't follow the front ones. They cut inside the corner, and the longer the trailer, the more they cut.",
+     "start": 7.1,
+     "end": 15.3
+    },
+    {
+     "narration_en": "It's called off-tracking, and it can roll those wheels right over the curb.",
+     "start": 15.8,
+     "end": 19.9
+    },
+    {
+     "narration_en": "So the driver swings wide, to give the trailer room.",
+     "start": 20.4,
+     "end": 23.5
+    },
+    {
+     "narration_en": "But swing left first, the 'jug handle', and you leave a gap on the right that looks just like a lane.",
+     "start": 24.0,
+     "end": 30.6
+    },
+    {
+     "narration_en": "A car slips in, the truck turns, and the trailer cuts straight across that gap.",
+     "start": 31.1,
+     "end": 35.8
+    },
+    {
+     "narration_en": "So truckers are taught the opposite, the 'button hook': keep the trailer tight to the curb, and swing wide only as you finish the turn.",
+     "start": 36.3,
+     "end": 44.2
+    },
+    {
+     "narration_en": "That's what 'wide right turns' signs mean: that gap is the truck's room. Never pass a turning truck on the right.",
+     "start": 44.7,
+     "end": 51.3
+    },
+    {
+     "narration_en": "Squeeze in anyway, and your car becomes the curb.",
+     "start": 51.8,
+     "end": 54.6
+    }
+   ]
+  }
+ ]
+}
