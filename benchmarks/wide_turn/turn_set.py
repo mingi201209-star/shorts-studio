@@ -23,6 +23,7 @@ from benchmarks.doorhandle import door_real as R
 from benchmarks.fuel_breakaway import fuel_set as FS
 from benchmarks.mud_flaps import flap_set as FSET
 from benchmarks.wheel_off import rig as RG
+from benchmarks.wheel_off import wheel_geom as g
 from benchmarks.wheel_off import wheel_set as S
 from benchmarks.wide_turn import turn_geom as G
 from benchmarks.wide_turn import turn_sim as TS
@@ -59,6 +60,7 @@ def rig(M) -> dict:
         e["mb0"] = e["root"].matrix_basis.copy()
     r["trailer"]["root"].rotation_mode = "QUATERNION"
     r["tractor"]["root"].rotation_mode = "QUATERNION"
+    split_suspension(r)
     return r
 
 
@@ -138,7 +140,124 @@ def place_rig(r: dict, fl: dict, i: int, lift: dict | None = None) -> dict:
         if name in raises:
             mb = Matrix.Translation((0.0, 0.0, raises[name])) @ mb
         e["root"].matrix_basis = mb
+    articulate(r, raises)
     return {"h1": h1, "h2": h2, "steer": (dl, dr), "F": F, "o2": o2}
+
+
+# ------------------------------------------------------------------------------------------------ the trailer's suspension travel
+
+ARM_PIVOT = (0.49, 0.60, 0.70)                                 # a trailing arm's pivot (|x|, y from its axle, z) in the trailer frame
+ARM_AXLE_Z = 0.52                                              # where the arm holds the axle (z, at the axle's y)
+BAG_SEAT = (-0.40, 0.40)                                       # the air spring's seat on the arm's tail (y from the axle, z)
+BAG_TOP_Z = 0.80                                               # the air spring's upper plate (on the frame)
+SHOCK = ((0.60, 0.05, 0.50), (0.60, 0.45, 0.92))               # a shock's lower (on the axle) and upper (on the frame) mounts
+
+
+def _split_mesh(o, keep, name: str):
+    """A copy of o keeping only the faces whose centre passes keep(centre) (local coordinates)."""
+    me = o.data.copy()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    gone = [f for f in bm.faces if not keep(f.calc_center_median())]
+    bmesh.ops.delete(bm, geom=gone, context="FACES")
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+    c = o.copy()
+    c.data = me
+    c.name = name
+    for col in o.users_collection:
+        col.objects.link(c)
+    c.parent = o.parent
+    c.matrix_basis = o.matrix_basis.copy()
+    for k in o.keys():
+        c[k] = o[k]
+    return c
+
+
+def split_suspension(r: dict) -> dict:
+    """Each side of the trailer's suspension as its own meshes (the rig builds an axle's arms, shocks and brake chambers as one mesh,
+    and an air spring's two plates as one), so each side can follow its wheel end up and down: {(axle k, side): {part: obj}}."""
+    out = {}
+    for k in range(len(g.AX_TRAILER)):
+        for base in ("Trailing arms", "Shocks", "Brake chambers"):
+            o = bpy.data.objects[f"{base} {k}"]
+            for side, keep in (("L", lambda c: c.x < 0.0), ("R", lambda c: c.x > 0.0)):
+                out.setdefault((k, side), {})[base] = _split_mesh(o, keep, f"{base} {k}{side}")
+            bpy.data.objects.remove(o, do_unlink=True)
+        for j, side in enumerate(("L", "R")):
+            o = bpy.data.objects[f"Bag plates {k}{j}"]
+            out[(k, side)]["Bag seat"] = _split_mesh(o, lambda c: c.z < 0.6, f"Bag seat {k}{side}")
+            out[(k, side)]["Bag top"] = _split_mesh(o, lambda c: c.z > 0.6, f"Bag top {k}{side}")
+            bpy.data.objects.remove(o, do_unlink=True)
+            out[(k, side)]["Air spring"] = bpy.data.objects[f"Air spring {k}{j}"]
+    for parts in out.values():
+        for o in parts.values():
+            o["mb0"] = [list(row) for row in o.matrix_basis]
+            co = np.empty(len(o.data.vertices) * 3)
+            o.data.vertices.foreach_get("co", co)
+            _REST[o.name] = co.reshape(-1, 3)
+    r["susp"] = out
+    return out
+
+
+_REST = {}                                                     # object name -> its rest vertices (local), for meshes bent in place
+
+
+def _mb0(o) -> Matrix:
+    return Matrix(o["mb0"])
+
+
+def _bend(o, M: Matrix) -> None:
+    """Write M (in the parent's frame; it may shear, which an object's matrix cannot hold) into o's vertices."""
+    mb = _mb0(o)
+    A = np.array(mb.inverted() @ M @ mb)
+    P = _REST[o.name]
+    Q = P @ A[:3, :3].T + A[:3, 3]
+    o.data.vertices.foreach_set("co", Q.ravel())
+    o.data.update()
+
+
+def articulate(r: dict, raises: dict) -> None:
+    """The trailer's arms swing about their pivots to follow their wheel ends' raises (the arm's tail lifts the air spring's seat,
+    the bag squeezes or stretches up to its fixed top plate, the shock shortens or lengthens between its mounts, the brake chamber
+    rides with the axle)."""
+    for (k, side), parts in r.get("susp", {}).items():
+        name = f"trailer{2 - k}{side}"                       # the rig's AX_TRAILER[0] is the rear axle (end "trailer2")
+        dz = float(raises.get(name, 0.0))
+        s = -1.0 if side == "L" else 1.0
+        ya = g.AX_TRAILER[k]
+        pv = Vector((s * ARM_PIVOT[0], ya + ARM_PIVOT[1], ARM_PIVOT[2]))
+        vy, vz = -ARM_PIVOT[1], ARM_AXLE_Z - ARM_PIVOT[2]
+        rho, beta = math.hypot(vy, vz), math.atan2(vz, vy)
+        phi = (math.pi - math.asin(max(-1.0, min(1.0, (vz + dz) / rho)))) - beta
+        phi = (phi + math.pi) % (2 * math.pi) - math.pi
+        Rm = Matrix.Translation(pv) @ Matrix.Rotation(phi, 4, "X") @ Matrix.Translation(-pv)
+        for key in ("Trailing arms", "Bag seat"):
+            parts[key].matrix_basis = Rm @ _mb0(parts[key])
+        parts["Brake chambers"].matrix_basis = Matrix.Translation((0.0, 0.0, dz)) @ _mb0(parts["Brake chambers"])
+        b0 = Vector((s * ARM_PIVOT[0], ya + BAG_SEAT[0], BAG_SEAT[1]))
+        b1 = Rm @ b0
+        k_z = (BAG_TOP_Z - b1.z) / (BAG_TOP_Z - b0.z)
+        dy = b1.y - b0.y
+        Mb = Matrix.Identity(4)
+        Mb[2][2] = k_z
+        Mb[2][3] = BAG_TOP_Z * (1.0 - k_z)
+        Mb[1][2] = -dy / (BAG_TOP_Z - b0.z)                  # the seat end shifted with the arm's tail, the top not
+        Mb[1][3] = dy * BAG_TOP_Z / (BAG_TOP_Z - b0.z)
+        _bend(parts["Air spring"], Mb)
+        lo = Vector((s * SHOCK[0][0], ya + SHOCK[0][1], SHOCK[0][2]))
+        hi = Vector((s * SHOCK[1][0], ya + SHOCK[1][1], SHOCK[1][2]))
+        lo1 = lo + Vector((0.0, 0.0, dz))
+        d0, d1 = (lo - hi), (lo1 - hi)
+        kk = d1.length / d0.length
+        u0 = d0.normalized()
+        Sm = Matrix.Identity(3) + (kk - 1.0) * Matrix(((u0.x * u0.x, u0.x * u0.y, u0.x * u0.z), (u0.y * u0.x, u0.y * u0.y, u0.y * u0.z),
+                                                        (u0.z * u0.x, u0.z * u0.y, u0.z * u0.z)))
+        Rq = u0.rotation_difference(d1.normalized()).to_matrix()
+        Ms = Matrix.Translation(hi) @ (Rq @ Sm).to_4x4() @ Matrix.Translation(-hi)
+        _bend(parts["Shocks"], Ms)
 
 
 def place_car(C: dict, x: float, y: float, h: float, z: float = 0.0, extra: Matrix | None = None) -> None:

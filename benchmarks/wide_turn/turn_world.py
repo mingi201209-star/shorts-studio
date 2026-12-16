@@ -116,7 +116,7 @@ def materials() -> dict:
          "curb": concrete("Curb concrete", 1.1, (0.88, 0.87, 0.84)),
          "walk": concrete("Sidewalk concrete", 2.2, (0.92, 0.91, 0.88), joints=1.5),
          "plaza": concrete("Corner concrete", 2.2, (0.90, 0.89, 0.86)),
-         "grass": lawn(), "white": WW.paint("Line white", (0.82, 0.82, 0.78)), "yellow": WW.paint("Line yellow", (0.80, 0.52, 0.05)),
+         "grass": lawn(), "white": WW.paint("Line white", (0.60, 0.60, 0.56)), "yellow": WW.paint("Line yellow", (0.80, 0.52, 0.05)),
          "tiles": R.pbr("Warning tiles", (0.75, 0.52, 0.06), 0.55),
          "galv": R.pbr("Galvanised steel", (0.52, 0.53, 0.52), 0.42, 1.0),
          "signal": R.pbr("Signal housing", (0.62, 0.46, 0.05), 0.5, 0.0),
