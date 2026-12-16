@@ -1,7 +1,8 @@
 # EP.66 publish kit: why trucks have mud flaps
 
-**Status: draft. The film is not rendered yet** (CI preview 1 running since 2026-12-16 07:22 KST). The upload line, the
-thumbnail and the gate results are filled in from the full render.
+**Upload this one: `ep05-review/EP66-mud-flaps.mp4`** (local, not in git: 1080x1920, 24 fps, 53.542 s, 235.3 MB, sha256
+108d56bacafd20f8314a9147289ab6d4ce7b5592e4d712fda03085a43a382f6b; CI run 49747599550, a patch on the full render 49735799348).
+Thumbnail `EP66-thumb-1080x1920.png` (below).
 
 Rules this episode follows (owner: a chain Short of 45-55 s, never over 60 s; car topics only; frame 1 is the event's peak; the
 last shot loops into frame 1; edited like a person would; no parts through each other; nothing crude or AI-looking).
@@ -63,4 +64,28 @@ are mostly the web search's extracts of each page, so check the page before quot
 
 ## Gates
 
-Filled in from the full render.
+All 16 gates PASS on the CI film (run 49747599550; 1285 frames, 53.542 s; report `film-report.json`, problems none). Its frames
+come from two renders, both at 1080x1920 and 16 samples: the full render (run 49735799348, 129 shards of 10 frames, the renderer
+sources' sha256 70113d39… = commit df356ea) and the patch (frames 0-59, the hook, sha256 e669eae0… = commit 50687b0) that
+re-rendered the windshield's glass flakes smaller and glassier: at full size the old ones read as white paper triangles. The
+same final job mixed the sound with the voice kept clear over the two windshield moments: the hit 5 dB down when it lands
+mid-word (A3's replay, under "windshield") and the car's swell 6 dB under the voice (C4, under "into it.").
+
+part_closeup (16 shots; the smallest part D1's mud flap at 50.9 % of the picture, the least in frame G2's bracket at 72.2 %),
+part_visible (the lowest median G2 at 71.4 %, the lowest frame G2 at 70.6 %), pace (32.5 cuts/min, 185 wpm), opening_hook (held
+2.23 s; the crack 100 % in frame and 67.8 % of the width), first_second ("NO MUD FLAPS" from frame 0, the voice at 0.06 s),
+no_clipping (all 1285 frames checked, none crossed), scene_alignment (9 lines), telemetry_matches_timeline, visible_action,
+reveal_sting (the freeze behind the hanging stone at 13.2 s), text_on_screen (10 cards), smoothness (0 frozen frames, median step
+3.03), black_opening, captions_visible (57 samples, each in its band; the widest line 888 px), audio_mix (88 events; speech over
+effects at least 16.5 dB; -15.1 LUFS, true peak -1.6 dBFS), loop (the last frame runs into the first: seam step 0.61, the median
+step 0.64; the stone's clock 1.267 s both sides).
+
+The voice over the effects, every 50 ms (sfx.wav at its -4 dB in the mix, against narration.wav): "windshield" 11-15 dB over its
+loud part (4.75-4.95 s), "into" 10-13 dB, "it." 4-7 dB, then the hit at 17.90 s after the word.
+
+Looked at: 40 stills from the final mp4 at 0, 0.5, 1.5, 2.5, 3.3, 4.5, 5.6, 7, 8.5, 10 s, every 1.5 s to 53 s, and 53.45 s (cards,
+captions, the drawn circles, arrows and the stone's path in place), the hit and the first two seconds cropped at full size (53.3,
+53.4, 0, 0.125, 0.25, 0.5, 1 and 2 s: the crack runs up the glass in 0.2 s, then holds; the flakes read as fine glass dust), the
+last frame beside the first, and full-size frames from 26 shards of the full render (0 to 1250) and both ends of the patch. The
+decode of the whole mp4 ran clean. Known and left: the anti-sail bracket is a plain light-grey bar; the torn flap lying on the road
+in J1 reads as a brown shape. Nobody has yet: played the whole film start to finish at full size, or listened to it with sound.
