@@ -89,3 +89,17 @@ captions, the drawn circles, arrows and the stone's path in place), the hit and 
 last frame beside the first, and full-size frames from 26 shards of the full render (0 to 1250) and both ends of the patch. The
 decode of the whole mp4 ran clean. Known and left: the anti-sail bracket is a plain light-grey bar; the torn flap lying on the road
 in J1 reads as a brown shape. Nobody has yet: played the whole film start to finish at full size, or listened to it with sound.
+
+## Audience data
+
+- Owner's Studio, 2026-12-16 22:08 KST (about 3 h after posting; its charts run 0 to about 3.3 h): 72.8 % viewed rather than
+  swiped away (27.2 % swiped) since the upload; average view duration 0:41 of 53.5 s (77 %), over the channel's usual (Studio:
+  "평소 대비 0:00회 높음", the green arrow up; the hourly line about 0:38-0:44 over the usual band of about 0:18-0:40); 1,109 views,
+  "평소 조회수(920~1,200)와 비슷"; +2 subscribers; hype 0. The all-time watch-time card and the retention curve not processed yet
+  (up to 2 days).
+- Against the channel: the most kept of any recent upload at this age, level with EP.21 (73 %), the channel's best: EP.59 65.0 %
+  at 3 h (68.6 % at 24 h), EP.60 57.8 % at 2 h, EP.63 57.5 % at 4 h, EP.62 64.4 % at 15 h (71.8 % and 6.4K views at 3 days),
+  EP.64 61.4 % at 1 day. A guess: frame 1 is the event's peak on the whole scene (from the driver's seat, the windshield just
+  cracked, the stone still bouncing off, the trailer without flaps ahead) with "NO MUD FLAPS" from frame 0 and the voice at
+  0.06 s; and the chain held 77 % of a 53.5 s film (EP.59 at 3 h: 61 %). Views are still the usual at 3 h; whether they grow is
+  the 24 h check.
