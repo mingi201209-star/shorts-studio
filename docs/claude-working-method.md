@@ -118,6 +118,11 @@ overlays changed.
   - The caption wrap must leave room for the 114 % pop of the spoken word.
   - Its service sometimes returns no audio: retry.
   - A library update changed the reading speed (EP.59: 7.4.2 read 7 % slower, so the rate went from -11 % to -5 %).
+- **Sound over the voice:** `audio_mix` averages each whole line, so a loud one-shot that lands inside a word passes it. EP.66's
+  preview passed at 15.2 dB while its replayed windshield hit sat up to 9.6 dB over "windshield", and the swelling car in C4 sat
+  level with "into it." (found by measuring the voice and the effects stem every 50 ms around each hit). Check the words around
+  every hit and swell that way; a hit inside a word with more of it to come plays about 5 dB down, a swell rides under the voice.
+  (Per-word times split from the caption chunks include the silence between words: judge only the voiced samples.)
 - **Downloads in CI:**
   - download.blender.org sometimes answers 403 on runners: use the mirrors in `setup_blender.sh`.
   - The Poly Haven helper has no retry: add one in CI.

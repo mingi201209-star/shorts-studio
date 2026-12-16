@@ -111,6 +111,10 @@ summary (changed / still weak) and continue unless they object.
 3. `scripts/episode/lowres_render.sh` for all frames, then `PYTHONPATH=$PWD python3 -m benchmarks.<pkg>.<x>_sfx <dir>` and
    `PYTHONPATH=$PWD python3 -m benchmarks.<pkg>.assemble_<x>_film --panels <dir> --out <dir>/final`.
 4. Every gate PASS in the report. Pull stills at 1 fps from the mp4 and look.
+5. The voice over the effects, word by word: `audio_mix` averages whole lines, so measure the narration and the effects stem
+   (`sfx.wav` times the mix's sfx gain, -4 dB) every 50 ms around each hit and swell in `sfx-events.json`. Over the voiced
+   samples the effects stay at least about 6 dB under the voice; a hit landing inside a word plays about 5 dB down, a swell rides
+   under the voice (EP.66's `_word_left` and `_speaking`).
 
 ## Step 10. CI render
 
