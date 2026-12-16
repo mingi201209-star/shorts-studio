@@ -266,6 +266,31 @@ def _drop_land(scen: str) -> float:
     return float(ts[k[0]]) if len(k) else float("inf")
 
 
+def _speaking(t: np.ndarray, attack: float = 0.03, release: float = 0.15) -> np.ndarray:
+    """1 while the narration speaks (its words' spans), 0 between lines, smoothed (30 ms in, 150 ms out)."""
+    on = np.zeros(len(t))
+    for k in range(1, len(tl._audio()["beats"]) + 1):
+        for w in tl.words(k):
+            on[(t >= w["start"]) & (t < w["end"])] = 1.0
+    g = np.empty_like(on)
+    acc = 0.0
+    dt = float(t[1] - t[0]) if len(t) > 1 else 1.0 / SR
+    a, r = 1 - math.exp(-dt / attack), 1 - math.exp(-dt / release)
+    for i, x in enumerate(on):
+        acc += (a if x > acc else r) * (x - acc)
+        g[i] = acc
+    return g
+
+
+def _word_left(at: float) -> float:
+    """Seconds of the narration's word still to come at film time `at` (0 between words)."""
+    for k in range(1, len(tl._audio()["beats"]) + 1):
+        for w in tl.words(k):
+            if w["start"] <= at < w["end"]:
+                return w["end"] - at
+    return 0.0
+
+
 def _hit_t(scen: str) -> float:
     hit = fs.flap_stone(scen, 0.01)["hit"]
     return float(hit["t"]) if hit else float("inf")
@@ -331,7 +356,8 @@ def render(n_samples: int) -> tuple[dict, list]:
                 if lab == "C4-into":
                     nose = fg.car_y(clk) + fg.CAR_NOSE
                     k = np.clip(3.2 / (np.maximum(sy - nose, 0.3) + 1.6), 0.0, 1.5)
-                    scene[i0:i1] += db(-17) * _car_by(n, rng, p, k) * hold
+                    # the swell rides 6 dB under the voice: at full it sat level with "into it." and buried the line's payoff
+                    scene[i0:i1] += db(-17) * _car_by(n, rng, p, k) * hold * db(-6) ** _speaking(t_film[i0:i1])
                     ev(s["t0"], "the car coming on: its tyres and wind swelling")
                 ev(s["t0"], "riding with the stone: the wind, the rig going away")
             elif scen == "catch":
@@ -400,8 +426,12 @@ def render(n_samples: int) -> tuple[dict, list]:
                 for at, r in (_crossings(clk, rate, i0, fg.TAU_HIT) if car_on else []):
                     inside = sh.get("glass") == "pov"
                     hit = _chip(np.random.default_rng(66), pitch(r), inside)
-                    _place(fx, at, hit, db(-6))
-                    ev(at, "the hit: a thump through the glass, the tock, the crack running, the powder's hiss")
+                    # landing inside a word with more of it to come (A3's replay hits mid-"windshield"), the glass's ring and hiss
+                    # would bury the rest of the word: 5 dB down there; on a word's last sound or in a gap it plays full
+                    mid = _word_left(at) > 0.15
+                    _place(fx, at, hit, db(-11 if mid else -6))
+                    ev(at, "the hit: a thump through the glass, the tock, the crack running, the powder's hiss"
+                       + (" (5 dB down: it lands mid-word)" if mid else ""))
                     if inside:
                         _place(fx, at - 0.9, _whizz(rng, 0.9, 0.8), db(-24))
                         ev(at - 0.9, "the stone's whizz coming")
