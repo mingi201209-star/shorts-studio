@@ -65,8 +65,24 @@ def rig(M) -> dict:
         e["mb0"] = e["root"].matrix_basis.copy()
     r["trailer"]["root"].rotation_mode = "QUATERNION"
     r["tractor"]["root"].rotation_mode = "QUATERNION"
+    for name in ("Stack", "Stack shield"):                     # out of the trailer's swing (its front corners sweep 1.58 m round
+        o = bpy.data.objects[name]                             # the kingpin; EP.62's stack stood 1.51 m from it, behind the sleeper)
+        o.matrix_basis = Matrix.Translation((0.0, STACK_FORWARD, 0.0)) @ o.matrix_basis
+    o = bpy.data.objects["Tractor tail lamps"]                 # onto the flap bar's back face, clear of the trailer's crossmembers
+    o.matrix_basis = Matrix.Translation(TAIL_LAMP_MOVE) @ o.matrix_basis   # (their tops stood at 1.10 m, the trailer's underside)
+    o = bpy.data.objects["Steer axle"]                         # the beam's ends inboard of the kingpins (the knuckles turn there)
+    o.matrix_basis = Matrix.Diagonal((STEER_BEAM_X / 0.88, 1.0, 1.0, 1.0)) @ o.matrix_basis
     split_suspension(r)
     return r
+
+
+TAIL_LAMP_MOVE = (0.0, -0.042, -0.08)
+STEER_BEAM_X = 0.83
+
+
+STACK_FORWARD = 0.33                                           # (m) the stack moved up to 0.16 m behind the sleeper's back wall
+KINGPIN_X = 0.89                                               # (|x|) each steer knuckle's kingpin: at the axle beam's end, inboard
+                                                               # of the drum (the wheel swings round it, not round its hub)
 
 
 def ackermann(fl: dict, i: int) -> tuple[float, float]:
@@ -146,9 +162,12 @@ def place_rig(r: dict, fl: dict, i: float, lift: dict | None = None) -> dict:
     F, h1 = _mix(TS.tractor_origin, fl, i)
     h1, h2 = float(h1), float(h2)
     extra = (lift or {}).get("trailer", Matrix.Identity(4))
-    r["trailer"]["root"].matrix_basis = Matrix.Translation((float(o2[0]), float(o2[1]), 0.0)) @ _rz(-h2) @ extra
+    twist = (lift or {}).get("twist")
+    rear = extra if twist else Matrix.Identity(4)              # (twisted: the rear rolled whole, the root and the front not)
+    r["trailer"]["root"].matrix_basis = Matrix.Translation((float(o2[0]), float(o2[1]), 0.0)) @ _rz(-h2) @ \
+        (Matrix.Identity(4) if twist else extra)
     r["tractor"]["root"].matrix_basis = Matrix.Translation((float(F[0]), float(F[1]), 0.0)) @ _rz(-h1)
-    dl, dr = (float(v) for v in _mix(lambda f, k: tuple(np.array([a]) for a in ackermann(f, k)), fl, i))
+    dl, dr = (float(v) for v in _mix(lambda f, k: tuple(np.float64(a) for a in ackermann(f, k)), fl, i))
     raises = (lift or {}).get("ends", {})
     for name, e in r["ends"].items():
         unit, x, y = _end_spot(name)
@@ -159,12 +178,100 @@ def place_rig(r: dict, fl: dict, i: float, lift: dict | None = None) -> dict:
         if name in STEER_ENDS:
             d = dl if name.endswith("L") else dr
             t = mb.to_translation()
+            t = Vector((math.copysign(KINGPIN_X, t.x), t.y, t.z))
             mb = Matrix.Translation(t) @ _rz(-d) @ Matrix.Translation(-t) @ mb
         if name in raises:
             mb = Matrix.Translation((0.0, 0.0, raises[name])) @ mb
-        e["root"].matrix_basis = mb
+        e["root"].matrix_basis = (rear @ mb) if name.startswith("trailer") else mb
     articulate(r, raises)
+    for parts in r.get("susp", {}).values():
+        for key, o in parts.items():
+            o.matrix_basis = rear @ (o.matrix_basis if key in ARTICULATED else _mb0(o))
+    set_twist(r, twist)
     return {"h1": h1, "h2": h2, "steer": (dl, dr), "F": F, "o2": o2}
+
+
+ARTICULATED = ("Trailing arms", "Bag seat", "Brake chambers")  # (articulate sets these from their rest each call; the rest it bends)
+TWIST_Y = (5.0, 14.0)                                          # the trailer's body: rolled whole behind 5 m (the tandem and its
+                                                               # suspension), not at all ahead of 14 m (the coupler on the fifth
+                                                               # wheel), twisted evenly between (the van's frame and walls flex)
+_TWIST = {"objs": None, "on": None}
+
+
+def _slice_y(o, M: Matrix, ys) -> None:
+    """Cut o's mesh across the trailer's length at each y (trailer frame; M: o's local to the trailer's frame) so it can twist."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    Mi = M.inverted()
+    no = (Mi.to_3x3() @ Vector((0.0, 1.0, 0.0))).normalized()
+    for y in ys:
+        co = Mi @ Vector((0.0, y, 0.0))
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-5, plane_co=co, plane_no=no)
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.update()
+
+
+def twist_prepare(r: dict) -> list:
+    """Once: the trailer's body meshes (not its wheel ends or its suspension, which roll whole), each cut every 0.39 m across the
+    twisting length (at both its ends too: ahead of it nothing turns), with their rest vertices in the trailer's frame."""
+    if _TWIST["objs"] is not None:
+        return _TWIST["objs"]
+    root = r["trailer"]["root"]
+    bpy.context.view_layer.update()
+    skip = {o.name for e in r["ends"].values() for o in e["root"].children_recursive}
+    skip |= {o.name for parts in r.get("susp", {}).values() for o in parts.values()}
+    Rinv = root.matrix_world.inverted()
+    out = []
+    for o in root.children_recursive:
+        if o.type != "MESH" or o.name in skip or not len(o.data.vertices):
+            continue
+        M = Rinv @ o.matrix_world
+        co = np.empty(3 * len(o.data.vertices))
+        o.data.vertices.foreach_get("co", co)
+        P = co.reshape(-1, 3) @ np.array(M.to_3x3()).T + np.array(M.translation)
+        y0, y1 = float(P[:, 1].min()), float(P[:, 1].max())
+        cuts = [y for y in np.linspace(TWIST_Y[0], TWIST_Y[1], 24) if y0 + 0.02 < y < y1 - 0.02]
+        if cuts:
+            if o.data.users > 1:
+                o.data = o.data.copy()
+            _slice_y(o, M, cuts)
+            co = np.empty(3 * len(o.data.vertices))
+            o.data.vertices.foreach_get("co", co)
+        out.append({"obj": o, "M": np.array(M), "co": co.reshape(-1, 3).copy()})
+    _TWIST["objs"] = out
+    return out
+
+
+def _twist_w(y: np.ndarray) -> np.ndarray:
+    u = np.clip((TWIST_Y[1] - y) / (TWIST_Y[1] - TWIST_Y[0]), 0.0, 1.0)
+    return u * u * (3.0 - 2.0 * u) * 0.35 + u * 0.65             # (mostly even, eased at its ends)
+
+
+def set_twist(r: dict, twist) -> None:
+    """The trailer's body twisted by twist = (L, u, angle): each point turned about the roll's axis (through L along u) by the angle
+    times its share (1 behind TWIST_Y[0], 0 ahead of TWIST_Y[1]); None: as built. Written only when it changes."""
+    key = None if not twist else (tuple(round(v, 6) for v in twist[0]), tuple(round(v, 6) for v in twist[1]), round(twist[2], 7))
+    if _TWIST["on"] == key:
+        return
+    objs = twist_prepare(r) if twist else (_TWIST["objs"] or [])
+    for d in objs:
+        o, M, co = d["obj"], d["M"], d["co"]
+        if not twist:
+            Q = co
+        else:
+            L, u, th = (np.asarray(twist[0], float), np.asarray(twist[1], float), float(twist[2]))
+            P = co @ M[:3, :3].T + M[:3, 3]
+            a = th * _twist_w(P[:, 1])
+            v = P - L
+            c, s_ = np.cos(a)[:, None], np.sin(a)[:, None]
+            Pr = v * c + np.cross(u, v) * s_ + np.outer(v @ u, u) * (1.0 - c) + L
+            Mi = np.linalg.inv(M)
+            Q = Pr @ Mi[:3, :3].T + Mi[:3, 3]
+        o.data.vertices.foreach_set("co", np.ascontiguousarray(Q).ravel())
+        o.data.update()
+    _TWIST["on"] = key
 
 
 # ------------------------------------------------------------------------------------------------ the trailer's suspension travel
@@ -316,7 +423,11 @@ def crash_roll(raise_right: float) -> tuple[Matrix, float]:
         else:
             hi = mid
     th = sgn * 0.5 * (lo + hi)
+    CRASH_AXIS.update({"L": tuple(L), "u": tuple(u), "th": th})
     return rot(th), th
+
+
+CRASH_AXIS = {}                                                # the last crash_roll's axis (a point, its direction) and angle
 
 
 def crash_end_raises(roll: Matrix, hub_targets: dict, droop: dict | None = None) -> dict:
@@ -607,7 +718,7 @@ def crash_pose(r: dict, C: dict, fl: dict) -> dict:
         place_rig(r, fl, i, {"trailer": roll})
         bpy.context.view_layer.update()
         raises = crash_end_raises(roll, {"trailer2R": CRASH["hub_z"]}, {"trailer1R": CRASH["droop"]})
-        lift = {"trailer": roll, "ends": raises}
+        lift = {"trailer": roll, "ends": raises, "twist": (CRASH_AXIS["L"], CRASH_AXIS["u"], CRASH_AXIS["th"])}
         place_rig(r, fl, i, lift)
         bpy.context.view_layer.update()
         e = r["ends"]["trailer2R"]["root"].matrix_world
@@ -660,6 +771,26 @@ def curb_raises(fl: dict, i: float) -> dict:
         if best > G.R_LOADED + 1e-4:
             out[name] = best - G.R_LOADED
     return out
+
+
+SUSP_UP = 0.09                                                 # how far a trailer axle can rise into its body (the tyres' tops
+                                                               # clear the crossmembers by 0.11 m at ride height)
+
+
+def curb_lift(fl: dict, i: float) -> dict | None:
+    """The tight turn's lift for place_rig: each wheel end's raise on the curb, and when the trailer's right tandem rises more than
+    its suspension takes, its body lifted the rest (rolled onto its left tandem, twisted so its front stays on the fifth wheel)."""
+    raises = curb_raises(fl, i)
+    if not raises:
+        return None
+    up = max(raises.get("trailer1R", 0.0), raises.get("trailer2R", 0.0))
+    if up <= SUSP_UP:
+        return {"ends": raises}
+    roll, th = crash_roll(up - SUSP_UP)
+    hubs = {k: G.R_LOADED + v for k, v in raises.items() if k.startswith("trailer")}
+    ends = crash_end_raises(roll, hubs)
+    ends.update({k: v for k, v in raises.items() if not k.startswith("trailer")})
+    return {"trailer": roll, "ends": ends, "twist": (CRASH_AXIS["L"], CRASH_AXIS["u"], CRASH_AXIS["th"])}
 
 
 # ------------------------------------------------------------------------------------------------ drawn on the road
