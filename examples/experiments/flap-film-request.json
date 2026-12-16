@@ -1,1 +1,11 @@
-{"shard": 10, "res_scale": 1.0, "samples": 16, "film": true, "note": "EP.66 full render (1080x1920, 16 samples). Preview 1 (run 49662375987) passed 14 of 16 gates; part_closeup (B1, B2, B4, D2, E2, F4, H2) and no_clipping (frames 132, 196, 239) are fixed: the renderer's own telemetry over all 1285 frames passes part_closeup on all 16 part shots and finds no clips."}
+{
+ "shard": 10,
+ "res_scale": 1.0,
+ "samples": 16,
+ "film": true,
+ "patch": {
+  "frames": "0-59",
+  "base_run": 49735799348
+ },
+ "note": "EP.66 patch on the full render (run 49735799348): frames 0-59 (the hook, A1) again with the smaller, glassier flakes (at 1080x1920 the old ones tumbled through its first second as white triangles 20-40 px across); the rest from the full render. Its final job also mixes the sound with the voice kept clear over the two windshield moments."
+}
