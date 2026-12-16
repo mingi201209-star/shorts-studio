@@ -275,9 +275,9 @@ def place_road(ctx, st) -> dict:
         o.hide_render = o.name not in shown
     ST["hero"].hide_render = not st.get("hero", True)
     tau = st["tau"]
-    # the hero's tyre: bent to its flat while it carries the stone (else its tread would stand in the road, the stone in it)
-    bend = scen != "hero" or phase in ("road", "groove") or sfx.get("bend")
-    _bend_tyre(ctx, roll=fs.roll(tau, v), on=bool(bend))
+    # the hero's tyre: always bent to its loaded flat on the road (a rigid one stands 26 mm into it: the stone let go at the patch's
+    # back edge would sit inside its tread for the first frame of its flight, and a close-up of the patch would see the flat pop)
+    _bend_tyre(ctx, roll=fs.roll(tau, v), on=True)
     # flaps
     state = st.get("flaps")
     FSET.show_flaps(ctx["F"], "sail" if state == "fall" else state)
@@ -376,6 +376,44 @@ _aabb = RW._aabb
 def subject_box(ctx, keys) -> list[float]:
     G = ctx["groups"]
     return union_box(ctx, [o for k in keys if k in G for o in G[k]])
+
+
+def points_box(ctx, P) -> list[float]:
+    """World points' box in the picture, [x0, x1, y0, y1] in 0..1 as world_to_camera_view gives them (vectorised); a point behind the
+    camera: the part runs out of the picture (project_box's rule)."""
+    sc, cam = ctx["sc"], ctx["cam"]
+    vf = cam.data.view_frame(scene=sc)
+    d = -vf[0].z
+    x0, x1, y0, y1 = vf[2].x, vf[1].x, vf[1].y, vf[0].y
+    M = np.array(cam.matrix_world.normalized().inverted())
+    P = np.asarray(P, float).reshape(-1, 3)
+    c = P @ M[:3, :3].T + M[:3, 3]
+    z = -c[:, 2]
+    if not len(c) or np.any(z <= 1e-6):
+        return [-1.0, 2.0, -1.0, 2.0]
+    u = (c[:, 0] * d / z - x0) / (x1 - x0)
+    w = (c[:, 1] * d / z - y0) / (y1 - y0)
+    return [round(float(u.min()), 4), round(float(u.max()), 4), round(float(w.min()), 4), round(float(w.max()), 4)]
+
+
+def vert_box(ctx, objs) -> list[float]:
+    """A part's box in the picture from its evaluated vertices: its true outline's bounds. (union_box projects each mesh's 3D bounding
+    box, whose near corners run far wider than the part when the camera is close, and wider still round a curved part, the blown-back
+    flap: hook_gate.silhouette_box's note.)"""
+    dg = bpy.context.evaluated_depsgraph_get()
+    P = []
+    for o in objs:
+        if o.hide_render or o.type != "MESH":
+            continue
+        me = o.evaluated_get(dg).data
+        n = len(me.vertices)
+        if not n:
+            continue
+        co = np.empty(3 * n, np.float64)
+        me.vertices.foreach_get("co", co)
+        mw = np.array(o.matrix_world)
+        P.append(co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3])
+    return points_box(ctx, np.concatenate(P)) if P else [0.0, 0.0, 0.0, 0.0]
 
 
 def visible_share(ctx, objs, n: int = 160) -> float:
@@ -575,7 +613,10 @@ def place(ctx, st) -> dict:
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, []) if not o.hide_render]
-        out["part_box"] = [round(v, 4) for v in union_box(ctx, objs)] if objs else [0.0, 0.0, 0.0, 0.0]
+        if st["part"].get("region"):                    # a region of a mesh (the tyre's patch, its tread round the stone, the gap)
+            out["part_box"] = points_box(ctx, tl.part_region(st))
+        else:
+            out["part_box"] = vert_box(ctx, objs) if objs else [0.0, 0.0, 0.0, 0.0]
         out["part_visible"] = round(visible_share(ctx, objs), 3) if objs else 0.0
     return out
 

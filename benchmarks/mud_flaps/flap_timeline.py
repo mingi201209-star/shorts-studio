@@ -105,7 +105,8 @@ POV_WIDE = cam(fg.EYE, _aim(fg.EYE, 1.2, -0.8), 52.0)                           
 CAR_HIT = cam((-1.45, 2.35, 1.42), (-0.30, 0.55, 1.00), 32.0)                        # (car) outside, front left, above: the glass hit
 TANDEM_LOW = cam((-1.58, 0.55, 0.30), (-0.95, 3.0, 0.42), 24.0)                      # (rig) low behind the bare tandem's left side
 PICKUP = cam((-1.36, 3.98, 0.065), (-1.121, 3.214, 0.006), 45.0, fstop=8.0)          # (rig) at the road, the groove coming down
-GROOVE = cam((-1.58, 2.12, 0.42), (-1.13, 2.63, 0.30), 40.0, fstop=8.0)              # (rig) the tyre's back, the stone riding up
+GROOVE = cam((-1.58, 2.12, 0.40), (-1.15, 2.76, 0.12), 40.0, fstop=8.0)              # (rig) the tyre's back, the stone riding up
+GROOVE_UP = cam((-1.55, 2.15, 0.46), (-1.16, 2.58, 0.52), 42.0, fstop=8.0)           # (rig) tilted up with it (it stays mid-picture)
 FLING = cam((-1.24, 0.95, 0.18), (-1.10, 2.9, 0.16), 26.0)                           # (rig) behind the duals, low: the stone flung at us
 PEEL = cam((-1.43, 2.22, 0.075), (-1.12, 2.86, 0.03), 35.0, fstop=8.0)              # (rig) behind the patch, low: the tread lifting
 ROADSIDE = cam((-6.5, 1.5, 1.15), (-1.2, 2.2, 0.80), 24.0)                           # (world) at the roadside: the rig whooshes past
@@ -117,6 +118,7 @@ INTO_B = hcam((-0.20, 0.55, 0.12), (0.41, -2.32, -0.504), 32.0, 8.0)            
 INTO_C = hcam((-0.22, 0.70, 0.42), (0.331, -1.891, -0.988), 28.0, 8.0)               # (hero) above it, over the roof: the glass arriving
 FLAP_3Q = cam((-1.95, 0.75, 0.80), (-0.95, 2.3, 0.55), 28.0)                         # (rig) behind on the left: the flap, the duals
 FLAP_ALONG0 = cam((-2.05, 1.25, 0.52), (-0.98, 2.1, 0.55), 30.0)                     # (rig) along the flap's back
+FLAP_ALONG1 = cam((-1.62, 1.02, 0.54), (-0.98, 2.1, 0.55), 30.0)                     # (rig) round behind it: the curtain's face
 CATCH = cam((-1.95, 2.95, 0.38), (-0.98, 2.09, 0.36), 30.0)                          # (rig) outside the duals' back: the flap's face
 YARD_WIDE = cam((-8.5, -7.5, 2.2), (-0.5, 4.0, 1.4), 24.0)                           # (yard) the parked rig
 YARD_GAP = cam((-1.75, 0.95, 0.17), (-0.98, 2.09, 0.16), 34.0)                       # (yard) the flap's bottom edge over the lot
@@ -129,7 +131,7 @@ BRACKET_HIT = cam((-2.3, 1.9, 0.35), (-1.0, 2.2, 0.30), 34.0)                   
 SLATS_3Q = cam((-1.9, 0.9, 0.70), (-0.98, 2.05, 0.55), 30.0)                         # (rig) behind on the left: the louvres
 SLATS_HIT = cam((-1.95, 2.95, 0.45), (-0.98, 2.09, 0.45), 30.0)                      # (rig) outside the duals' back: the louvres' face
 WAKE = cam((0.0, -2.6, 0.38), (0.0, 2.1, 0.40), 30.0)                                 # (rig) low behind the trailer: both flaps, the wake
-SLATS_CLOSE = cam((-1.5, 1.05, 0.50), (-0.98, 2.08, 0.45), 40.0)                     # (rig) the slotted flap close
+SLATS_CLOSE = cam((-1.55, 0.98, 0.52), (-0.98, 2.08, 0.47), 34.0)                     # (rig) the slotted flap close
 AWAY = cam((-1.5, -9.0, 2.2), (0.0, 3.0, 1.4), 30.0)                                 # (rig) the rig going away
 TEAR = cam((-2.2, -0.9, 0.40), (-0.9, 2.2, 0.62), 30.0)                              # (rig) low behind on the left: a flap tears off
 
@@ -150,11 +152,11 @@ SHOTS = [
          part={"name": "the windshield", "groups": ["glass"]}, subject=["glass"]),
     # 2
     dict(label="B1-pickup", cue=(2,), lines=(2,), set="road", scen="hero", frame="rig", flaps=None, gravel=True, ev=1.0, sun_yaw=-54,
-         clock=[("start", -0.150), ("end", -0.1125)], cam=[("start", PICKUP), ("end", push(PICKUP, 0.12, 4.0))],
-         part={"name": "the stone", "groups": ["hero_tyre"]}, subject=["hero_tyre", "hero"]),
+         clock=[("start", -0.144), ("end", -0.1125)], cam=[("start", PICKUP), ("end", push(PICKUP, 0.12, 4.0))],
+         part={"name": "the tread on the road", "groups": ["hero_tyre"], "region": "patch"}, subject=["hero_tyre", "hero"]),
     dict(label="B2-groove", cue=(2, "in"), lines=(2,), set="road", scen="hero", frame="rig", flaps=None, ev=1.3,
-         clock=[("start", -0.1045), ("end", -0.080)], cam=[("start", GROOVE), ("end", push(GROOVE, 0.10, 4.0))],
-         fx=[("circle", 0.15, "end", "hero")], part={"name": "the tread grooves", "groups": ["hero_tyre"]},
+         clock=[("start", -0.1045), ("end", -0.080)], cam=[("start", GROOVE), ("end", GROOVE_UP)],
+         fx=[("circle", 0.15, "end", "hero")], part={"name": "the tread grooves", "groups": ["hero_tyre"], "region": "groove"},
          subject=["hero_tyre", "hero"]),
     dict(label="B3-fling", cue=(2, "and"), lines=(2,), set="road", scen="hero", frame="rig", flaps=None, ev=0.5, sun_yaw=60,
          clock=[("start", -0.004), ("end", 0.050)], cam=[("start", FLING), ("end", push(FLING, 0.04, 2.0))],
@@ -162,7 +164,7 @@ SHOTS = [
     dict(label="B4-peel", cue=(2, "as"), lines=(2,), set="road", scen="hero", frame="rig", flaps=None, gravel=True, ev=1.3,
          sun_yaw=45,
          clock=[("start", -0.0035), ("end", 0.0045)], cam=[("start", PEEL), ("end", push(PEEL, 0.10, 5.0))],
-         part={"name": "the tread", "groups": ["hero_tyre"]}, subject=["hero_tyre", "hero"]),
+         part={"name": "the tread", "groups": ["hero_tyre"], "region": "patch"}, subject=["hero_tyre", "hero"]),
     # 3
     dict(label="C1-road", cue=(3,), lines=(3,), set="road", scen="hero", frame="world", flaps=None, spray=True,
          clock=[("start", -0.90), ("end", 0.50)], cam=[("start", ROADSIDE), ("end", slide(ROADSIDE, dy=0.6))], part=None,
@@ -183,7 +185,8 @@ SHOTS = [
          cam=[("start", FLAP_3Q), ("end", push(FLAP_3Q, 0.12, 4.0))], out="zoom",
          part={"name": "the mud flap", "groups": ["flap_L"]}, subject=["flap_L", "duals"]),
     dict(label="D2-curtain", cue=(4, "a"), lines=(4,), set="road", scen="catch", frame="rig", flaps="hang", hero=False, ev=1.0,
-         clock=[("start", 0.0), ("end", 2.4)], cam=[("start", FLAP_ALONG0), ("end", slide(FLAP_ALONG0, dx=0.5, dy=-0.25, dz=0.02))],
+         fill=[30, 0.35, 0.25],
+         clock=[("start", 0.0), ("end", 2.4)], cam=[("start", FLAP_ALONG0), ("end", FLAP_ALONG1)],
          part={"name": "the mud flap", "groups": ["flap_L"]}, subject=["flap_L"]),
     dict(label="D3-catch", cue=(4, "that"), lines=(4,), set="road", scen="catch", frame="rig", flaps="hang", ev=1.0, sun_yaw=-60,
          clock=[("start", -0.03), ("end", 0.30)], cam=[("start", CATCH), ("end", push(CATCH, 0.06, 2.0))],
@@ -193,7 +196,7 @@ SHOTS = [
          cam=[("start", YARD_WIDE), ("end", push(YARD_WIDE, 0.10, 3.0))], part=None, subject=["rig"]),
     dict(label="E2-8in", cue=(5, "must"), lines=(5,), set="yard", frame="yard", ev=0.7,
          cam=[("start", YARD_GAP), ("end", push(YARD_GAP, 0.08, 2.0))], fx=[("dim", 0.2, "end", "gap")],
-         part={"name": "the mud flap's bottom edge", "groups": ["flap_L"]}, subject=["flap_L"]),
+         part={"name": "the mud flap's bottom edge", "groups": ["flap_L"], "region": "gap"}, subject=["flap_L"]),
     # 6
     dict(label="F1-speed", cue=(6,), lines=(6,), set="road", scen="sail", frame="rig", flaps="sail", hero=False, car=False,
          clock=[("start", 0.0), ("end", 1.3)], vals={"flap_k": [("start", 0.15), ("end", 1.0)]},
@@ -227,7 +230,7 @@ SHOTS = [
          subject=["slots_L", "slots_R"]),
     dict(label="H2-verified", cue=(8, "one"), lines=(8,), set="road", scen="slots", frame="rig", flaps="slots", hero=False, car=False,
          ev=1.0, sun_yaw=40,
-         clock=[("start", 0.0), ("end", 2.5)], cam=[("start", SLATS_CLOSE), ("end", push(SLATS_CLOSE, 0.08, 3.0))],
+         clock=[("start", 0.0), ("end", 2.5)], cam=[("start", SLATS_CLOSE), ("end", push(SLATS_CLOSE, 0.06, 2.0))],
          part={"name": "the slotted flap", "groups": ["slots_L"]}, subject=["slots_L"]),
     dict(label="H3-fuel", cue=(8, "to"), lines=(8,), set="road", scen="slots", frame="rig", flaps="slots", hero=False, car=False,
          clock=[("start", 0.0), ("end", 2.2)], cam=[("start", AWAY), ("end", slide(AWAY, dy=-1.2, dz=0.1))], part=None,
@@ -666,6 +669,32 @@ def _trace(scen: str, tau: float, frame: str, start: float = 0.0) -> list:
             y += v * (tau - q)
         out.append((x, y, z))
     return [out]
+
+
+def part_region(st) -> list[tuple]:
+    """World points outlining a part that is a region of a mesh, not a whole one (part_closeup measures their box in the picture):
+    "patch": the hero tyre's tread where it lies on the road (its flat, the tread blocks' height up); "groove": the tread band round
+    the stone (20 deg either side of it) as it rides up the tyre's back; "gap": the parked flap's bottom edge (its lowest 20 cm) and
+    the gap under it down to the lot."""
+    kind = st["part"]["region"]
+    xc, hw = fg.HERO_SIDE * fg.OUTER_C, fg.TYRE_HALF_W
+    if kind == "gap":
+        X, Y, Z = YARD
+        x0, x1 = fg.HERO_SIDE * fg.FLAP_X - fg.FLAP_W / 2, fg.HERO_SIDE * fg.FLAP_X + fg.FLAP_W / 2
+        return [(X + x, Y + y, Z + z) for x in (x0, x1) for y in (fg.FLAP_Y - fg.FLAP_T, fg.FLAP_Y) for z in (0.0, fg.FLAP_BOTTOM + 0.20)]
+    tau = st["tau"]
+    oy = fs.SCENARIOS[st["scen"]]["v"] * tau
+    if kind == "patch":
+        return [(x, oy + y, z) for x in (xc - hw, xc + hw) for y in (fg.AXLE - fg.PATCH_HALF, fg.AXLE + fg.PATCH_HALF)
+                for z in (0.0, 0.03)]
+    if kind == "groove":
+        phi = fs.roll(tau) - fs.roll(fs.TAU_CAP) - fs.PATCH_PHI          # the stone's angle behind the bottom (it rides one turn)
+        out = []
+        for th in (phi + math.radians(5.0 * k) for k in range(-4, 5)):
+            y, z = fg.AXLE - fg.R_TIRE * math.sin(th), max(0.0, fg.R_LOADED - fg.R_TIRE * math.cos(th))
+            out += [(xc - hw, oy + y, z), (xc + hw, oy + y, z)]
+        return out
+    raise ValueError(kind)
 
 
 def points(st, ctx=None) -> dict:

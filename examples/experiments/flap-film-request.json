@@ -1,1 +1,1 @@
-{"shard": 12, "res_scale": 0.5, "samples": 10, "film": true, "note": "EP.66 preview 1 (540x960, 10 samples): every frame with the clip check, the sound, the edit layer and all 16 gates, before the full render."}
+{"shard": 10, "res_scale": 1.0, "samples": 16, "film": true, "note": "EP.66 full render (1080x1920, 16 samples). Preview 1 (run 49662375987) passed 14 of 16 gates; part_closeup (B1, B2, B4, D2, E2, F4, H2) and no_clipping (frames 132, 196, 239) are fixed: the renderer's own telemetry over all 1285 frames passes part_closeup on all 16 part shots and finds no clips."}

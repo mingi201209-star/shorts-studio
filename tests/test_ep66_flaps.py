@@ -58,6 +58,41 @@ def test_opening_is_the_stone_just_off_the_cracked_glass():
     assert all(b > a for a, b in zip(j2, j2[1:]))
 
 
+def test_the_stone_lies_clear_of_the_front_tyre_before_the_pickup():
+    # B1 starts once the front axle's tyre (a rigid mesh standing 26 mm into the road) has rolled off the lying stone: in every road
+    # frame before the pickup the tyre's underside over the stone's nearest end is at least 5 mm above its top
+    lying = fs._lying()
+    top = lying[2, 3] + fs.STONE_SEMI[2]
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f)
+        if st["set"] != "road" or st.get("scen") != "hero" or not tl.SHOTS[[x["label"] for x in tl.SHOTS].index(st["segment"])].get(
+                "hero", True) or fs.hero(st["tau"])["phase"] != "road":
+            continue
+        dy = abs(lying[1, 3] - fg.V * st["tau"] - fg.AXLE_FRONT) - fs.STONE_SEMI[0]
+        under = fg.R_LOADED - math.sqrt(max(fg.R_TIRE ** 2 - dy ** 2, 0.0)) if dy < fg.R_TIRE else 1.0
+        assert under - top >= 0.005, (f, st["segment"], round(under - top, 4))
+
+
+def test_part_regions_follow_their_parts():
+    # the shots that close in on a region of a mesh (the tread on the road, the tread round the stone, the gap under the parked flap)
+    # outline it in every frame; the groove's region rides with the stone
+    regions = {x["label"] for x in tl.SHOTS if (x.get("part") or {}).get("region")}
+    assert {"B1-pickup", "B2-groove", "B4-peel", "E2-8in"} <= regions
+    seen = set()
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f)
+        if st["segment"] not in regions:
+            continue
+        seen.add(st["segment"])
+        pts = np.array(tl.part_region(st))
+        assert len(pts) >= 8 and np.all(np.isfinite(pts)), (st["segment"], f)
+        if st["segment"] == "B2-groove":
+            stone = fs.hero(st["tau"])["M"][:3, 3]
+            assert pts[:, 1].min() - 0.01 <= stone[1] <= pts[:, 1].max() + 0.01, f
+            assert pts[:, 2].min() - 0.01 <= stone[2] <= pts[:, 2].max() + 0.01, f
+    assert seen == regions
+
+
 def test_the_model_says_what_the_narration_says():
     vy, vz = fg.release_velocity(fg.PSI_HERO)[1:]
     assert vz > 5 * abs(vy)                                      # "tossed up", not thrown back, in the road's frame
