@@ -64,8 +64,8 @@ def street_asphalt(name, axis: str):
                                                      WW._math(mt, "SUBTRACT", 1.0, WW._math(mt, "MULTIPLY", wheel_path, 0.16)),
                                                      WW._math(mt, "SUBTRACT", 1.0, WW._math(mt, "MULTIPLY", oil, 0.22))))
     col = WW._scale_rgb(mt, WW._hsv(mt, diff, s=0.5, v=1.85), shade)
-    tar = WW._tar(mt, co)
-    _l(mt, WW._mix(mt, tar, col, (0.010, 0.010, 0.010)), b.inputs["Base Color"])
+    tar = WW._math(mt, "MULTIPLY", WW._tar(mt, co), WW._ramp(mt, WW._noise(mt, co, 0.012, 2.0), 0.55, 0.7, 0.0, 0.55))
+    _l(mt, WW._mix(mt, tar, col, (0.016, 0.016, 0.016)), b.inputs["Base Color"])
     r = WW._math(mt, "MULTIPLY", WW._bw(mt, rough), WW._math(mt, "SUBTRACT", 1.0, WW._math(mt, "MULTIPLY", wheel_path, 0.28)))
     _l(mt, WW._mixf(mt, tar, WW._math(mt, "MULTIPLY", r, 1.05, clamp=True), 0.22), b.inputs["Roughness"])
     _l(mt, WW._bump(mt, tar, 0.25, 0.004, WW._normal_map(mt, nrm, 0.9)), b.inputs["Normal"])
@@ -102,9 +102,9 @@ def lawn(name="Lawn"):
     diff = WW._two_scale(mt, "leafy_grass", "diff", co, 1.6, big)
     nrm = WW._two_scale(mt, "leafy_grass", "nor_gl", co, 1.6, big)
     patch = WW._ramp(mt, WW._noise(mt, co, 0.09, 4.0, 0.6), 0.3, 0.75, 0.75, 1.15)
-    col = WW._scale_rgb(mt, WW._hsv(mt, diff, h=0.49, s=0.85, v=0.95), patch)
-    dry = WW._ramp(mt, WW._noise(mt, co, 0.03, 3.0), 0.55, 0.75)
-    _l(mt, WW._mix(mt, dry, col, (0.20, 0.17, 0.08)), b.inputs["Base Color"])
+    col = WW._scale_rgb(mt, WW._hsv(mt, diff, h=0.545, s=1.35, v=0.85), patch)
+    dry = WW._ramp(mt, WW._noise(mt, co, 0.03, 3.0), 0.66, 0.82, 0.0, 0.55)
+    _l(mt, WW._mix(mt, dry, col, (0.16, 0.15, 0.07)), b.inputs["Base Color"])
     _l(mt, WW._normal_map(mt, nrm, 0.8), b.inputs["Normal"])
     return mt
 
@@ -130,7 +130,7 @@ def materials() -> dict:
          "lamp_lens": R.pbr("Luminaire lens", (0.75, 0.75, 0.72), 0.15),
          "hydrant": R.pbr("Hydrant paint", (0.62, 0.05, 0.03), 0.38),
          "iron": R.pbr("Cast iron", (0.05, 0.05, 0.05), 0.65, 0.6),
-         "stucco": R.textured("Stucco", "concrete_wall_006", 2.5, (0.86, 0.80, 0.70), 1.0, 0.6),
+         "stucco": R.textured("Stucco", "concrete_floor_02", 3.0, (0.86, 0.80, 0.70), 1.0, 0.6),
          "brick": R.pbr("Brick", (0.30, 0.10, 0.06), 0.85),
          "roof": R.pbr("Roof membrane", (0.34, 0.34, 0.33), 0.8),
          "trim": R.pbr("Coping", (0.18, 0.18, 0.18), 0.5, 0.5),
