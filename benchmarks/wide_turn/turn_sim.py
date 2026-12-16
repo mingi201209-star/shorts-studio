@@ -188,6 +188,106 @@ PATHS = {
 }
 
 
+# ------------------------------------------------------------------------------------------------ the film's scenarios
+
+V_TRUCK = 3.0                             # the rig through the turn (m/s: 6.7 mph)
+V_CAR = 3.6                               # the car slipping into the gap (8 mph)
+S_HIT = 124.0                             # the jug path's length when the trailer's tandem first meets the car
+CAR_HIT = (5.015, -18.245)                # the car's reference point then (road)
+CAR_HEADING = math.radians(8.0)           # its heading then (it means to turn right too, inside the truck)
+CAR_FINAL = (5.505, -14.759)              # the car under the tandem (frame 1: turn_set.crash_pose works it out from the rig's pose)
+CRASH = {"s": 128.0, "body_raise": 0.40, "hub_z": 0.98, "droop": 0.10, "contact": (-0.12, 1.50), "crack_origin": (-0.22, 0.035)}
+# each scenario's path and its length at clock 0 (the jug handle's: the hit, so every shot of lines 4-6 runs on one clock; the
+# others': their turn's first curve)
+SCEN = {"crash": ("jug", S_HIT), "jug": ("jug", S_HIT), "tight": ("tight", 84.0), "hook": ("hook", 94.0)}
+SLIP = (-6.0, -3.0)                       # the car's lane change: straight behind the truck before, on its line to the hit after
+
+
+def scen_s(scen: str, tau: float) -> float:
+    return SCEN[scen][1] + V_TRUCK * tau
+
+
+def s_index(fl: dict, s: float) -> float:
+    """The fractional sample at path length s (the samples are DS apart along the path's direction, not along its length: a shift
+    piece's samples are a little further apart)."""
+    return float(np.interp(s, fl["s"], np.arange(len(fl["s"]), dtype=float)))
+
+
+@lru_cache(maxsize=None)
+def _car_track() -> tuple:
+    """The car's path before the hit, integrated back from it (1 ms steps): heading 8 deg from SLIP[1] on, easing down to straight
+    ahead (0) by SLIP[0] (the lane change out from behind the trailer), straight before. Returns (taus, x, y, h, dist), tau <= 0."""
+    dt = 0.001
+    n = int(round(30.0 / dt))
+    taus = -np.arange(n + 1) * dt
+    a, b = SLIP
+
+    def head(t):
+        if t >= b:
+            return CAR_HEADING
+        if t <= a:
+            return 0.0
+        u = (t - a) / (b - a)
+        return CAR_HEADING * u * u * (3 - 2 * u)
+    x = np.empty(n + 1)
+    y = np.empty(n + 1)
+    h = np.array([head(t) for t in taus])
+    x[0], y[0] = CAR_HIT
+    for k in range(n):
+        hm = 0.5 * (h[k] + h[k + 1])
+        x[k + 1] = x[k] - V_CAR * dt * math.sin(hm)
+        y[k + 1] = y[k] - V_CAR * dt * math.cos(hm)
+    return taus[::-1].copy(), x[::-1].copy(), y[::-1].copy(), h[::-1].copy(), (V_CAR * taus)[::-1].copy()
+
+
+def car_pose(tau: float) -> dict:
+    """The car on clock "crash": slipping in before the hit (tau <= 0), under the tandem after it (frame 1's pose)."""
+    if tau > 0.0:
+        return {"x": CAR_FINAL[0], "y": CAR_FINAL[1], "h": CAR_HEADING, "dist": 0.0, "after": True}
+    T, X, Y, H, D = _car_track()
+    t = max(tau, float(T[0]))
+    return {"x": float(np.interp(t, T, X)), "y": float(np.interp(t, T, Y)), "h": float(np.interp(t, T, H)),
+            "dist": float(np.interp(t, T, D)), "after": False}
+
+
+def _rect(x0, x1, y0, y1):
+    return np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], float)
+
+
+def _gap(A, B) -> float:
+    """The smallest gap between two convex polygons along their edges' normals (negative: they overlap)."""
+    best = -1e9
+    for P in (A, B):
+        for k in range(len(P)):
+            e = P[(k + 1) % len(P)] - P[k]
+            nrm = np.array([-e[1], e[0]]) / max(float(np.hypot(*e)), 1e-12)
+            a, b = A @ nrm, B @ nrm
+            best = max(best, float(b.min() - a.max()), float(a.min() - b.max()))
+    return best
+
+
+def car_clearance(tau: float) -> dict:
+    """Plan-view gaps on clock "crash" before the hit: the car's cabin (taller than the trailer's underside) to the trailer's body, the
+    whole car to the trailer's rear guard and to the tandem's right tyres (at the bumper's height)."""
+    from benchmarks.wheel_off import wheel_geom as g
+    fl = path("jug")
+    i = int(round(s_index(fl, scen_s("crash", tau))))
+    o, h = trailer_origin(fl, i)
+    c = car_pose(tau)
+    cs, sn = math.cos(c["h"]), math.sin(c["h"])
+
+    def to_car(P):
+        d = np.asarray(P) - np.array([c["x"], c["y"]])
+        return np.stack([d[:, 0] * cs - d[:, 1] * sn, d[:, 0] * sn + d[:, 1] * cs], axis=-1)
+    body = to_car(to_road(o, h, _rect(-g.TRAILER_W / 2, g.TRAILER_W / 2, 0.0, g.TRAILER_L)))
+    guard = to_car(to_road(o, h, _rect(-1.12, 1.12, 0.14, 0.28)))
+    half = math.sqrt(max(G.R_TIRE ** 2 - (0.45 - G.R_LOADED) ** 2, 0.0))
+    tyres = [to_car(to_road(o, h, _rect(G.DUAL_X[0] - G.TIRE_W / 2, G.OUTER_HALF_W, ay - half, ay + half))) for ay in g.AX_TRAILER]
+    car_all = _rect(-G.CAR_HALF_W, G.CAR_HALF_W, G.CAR_TAIL, G.CAR_NOSE)
+    cabin = _rect(-G.CAR_HALF_W, G.CAR_HALF_W, G.CAR_TAIL, 0.86)
+    return {"cabin_body": _gap(cabin, body), "car_guard": _gap(car_all, guard), "car_tyres": min(_gap(car_all, t) for t in tyres)}
+
+
 def report(name: str) -> dict:
     fl = path(name)
     W = fl["wheels"]

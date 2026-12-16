@@ -3,13 +3,18 @@
 - The rig: EP.62's (wheel_off.rig: a white 53 ft van behind a red sleeper tractor), its tractor and trailer placed apart each frame
   from turn_sim (each at its own heading: the trailer pivots on the kingpin), the steer wheels turned to the path (Ackermann: each
   square to the line from the turn's centre), every wheel rolled by the distance its own contact point has travelled. A "WIDE RIGHT
-  TURNS" sign on the trailer's left rear door.
+  TURNS" sign on the trailer's right rear door; its right-hand lamps blink (the turn signal).
 - The car: the pinned CC0 sedan (scaled 0.85), deep blue metallic.
 - The crash (frame 1 and the shots that lead to it): the trailer's right tandem up on the car's hood, the hood and the front end
   crushed under the duals (the sheet bent down round each tyre's tread and creased round the dent), the windshield cracked, the
   car's front pressed down on its springs, the trailer rolled onto its left duals.
+- The scenarios (each its own clock, seconds): "crash" (the jug handle with the car slipping in; 0 when the tandem first meets the
+  car; after it, the crash as frame 1 shows it), "jug", "tight" (the tandem climbing the curb), "hook".
+- Drawn on the road: each wheel's track (revealed up to where the wheel is), the off-tracking between the steer and the trailer
+  tracks, the gap the jug handle leaves (fading where the rig covers it).
 
-Parts: car, car_wheel, glass, sign (the rest are the rig's own: trailer, tractor, glass, lamp, flap, susp, frame and the wheel ends')."""
+Parts: car, car_wheel, glass, crack, sign, graphic (drawn on the road) and the rig's own (trailer, tractor, glass, lamp, flap, susp,
+frame and the wheel ends')."""
 from __future__ import annotations
 
 import math
@@ -117,19 +122,37 @@ def _end_spot(name: str) -> tuple[str, float, float]:
     return END_SPOTS[name]
 
 
-def place_rig(r: dict, fl: dict, i: int, lift: dict | None = None) -> dict:
-    """The tractor and the trailer at sample i of path fl; lift (the crash) raises and rolls the trailer and its tandem's ends:
-    {"trailer": 4x4 extra transform in the trailer's frame, "ends": {name: z raise}}."""
-    o2, h2 = TS.trailer_origin(fl, i)
-    F, h1 = TS.tractor_origin(fl, i)
+def _mix(fn, fl: dict, i: float):
+    """fn(fl, k) at a fractional sample i: the two samples either side blended (the paths are sampled every 2 cm; a slowed shot
+    moves the rig less than that between frames, and would stutter on whole samples)."""
+    n = len(fl["s"])
+    i = min(max(float(i), 0.0), n - 1.0)
+    a = int(math.floor(i))
+    b = min(a + 1, n - 1)
+    w = i - a
+    va, vb = fn(fl, a), fn(fl, b)
+    if isinstance(va, tuple):
+        return tuple(np.asarray(x) * (1 - w) + np.asarray(y) * w for x, y in zip(va, vb))
+    return va * (1 - w) + vb * w
+
+
+s_index = TS.s_index
+
+
+def place_rig(r: dict, fl: dict, i: float, lift: dict | None = None) -> dict:
+    """The tractor and the trailer at (fractional) sample i of path fl; lift raises and rolls the trailer and its wheel ends (the
+    crash: {"trailer": 4x4 extra transform in the trailer's frame, "ends": {name: z raise}}; a curb: {"ends": ...})."""
+    o2, h2 = _mix(TS.trailer_origin, fl, i)
+    F, h1 = _mix(TS.tractor_origin, fl, i)
+    h1, h2 = float(h1), float(h2)
     extra = (lift or {}).get("trailer", Matrix.Identity(4))
-    r["trailer"]["root"].matrix_basis = Matrix.Translation((o2[0], o2[1], 0.0)) @ _rz(-h2) @ extra
-    r["tractor"]["root"].matrix_basis = Matrix.Translation((F[0], F[1], 0.0)) @ _rz(-h1)
-    dl, dr = ackermann(fl, i)
+    r["trailer"]["root"].matrix_basis = Matrix.Translation((float(o2[0]), float(o2[1]), 0.0)) @ _rz(-h2) @ extra
+    r["tractor"]["root"].matrix_basis = Matrix.Translation((float(F[0]), float(F[1]), 0.0)) @ _rz(-h1)
+    dl, dr = (float(v) for v in _mix(lambda f, k: tuple(np.array([a]) for a in ackermann(f, k)), fl, i))
     raises = (lift or {}).get("ends", {})
     for name, e in r["ends"].items():
         unit, x, y = _end_spot(name)
-        dist = wheel_distance(fl, i, unit, x, y)
+        dist = float(_mix(lambda f, k: wheel_distance(f, k, unit, x, y), fl, i))
         roll = dist / G.R_LOADED
         e["spin"].matrix_basis = _rx(roll if name.endswith("L") else -roll)
         mb = e["mb0"]
@@ -549,3 +572,454 @@ def windshield_crack(C, lines: list, name: str = "Windshield crack") -> object:
     o.parent = C["root"]
     o["part"] = "crack"
     return o
+
+
+def uncrush(cr: dict) -> None:
+    """The car's front back as it was (before the hit)."""
+    for m in cr["meshes"].values():
+        me = m["obj"].data
+        me.vertices.foreach_set("co", m["co"].ravel())
+        me.update()
+        if m["loop_n"] is not None:
+            n = m["loop_n"] / np.maximum(np.linalg.norm(m["loop_n"], axis=1, keepdims=True), 1e-9)
+            me.normals_split_custom_set([tuple(v) for v in n])
+
+
+# ------------------------------------------------------------------------------------------------ the scenarios
+
+V_TRUCK, V_CAR, S_HIT, CAR_HEADING, CRASH, SCEN = TS.V_TRUCK, TS.V_CAR, TS.S_HIT, TS.CAR_HEADING, TS.CRASH, TS.SCEN
+scen_s = TS.scen_s
+
+
+def scen_path(scen: str) -> dict:
+    return TS.path(SCEN[scen][0])
+
+
+_CRASH = {}
+
+
+def crash_pose(r: dict, C: dict, fl: dict) -> dict:
+    """The rig as frame 1 shows it (the tandem's right rear pair up on the hood: the trailer rolled onto its left duals, the rear pair's
+    hub at CRASH["hub_z"], the front pair hanging) and the car placed under it; worked out once (the car's pose, the rig's lift)."""
+    if "lift" not in _CRASH:
+        i = s_index(fl, CRASH["s"])
+        roll, th = crash_roll(CRASH["body_raise"])
+        place_rig(r, fl, i, {"trailer": roll})
+        bpy.context.view_layer.update()
+        raises = crash_end_raises(roll, {"trailer2R": CRASH["hub_z"]}, {"trailer1R": CRASH["droop"]})
+        lift = {"trailer": roll, "ends": raises}
+        place_rig(r, fl, i, lift)
+        bpy.context.view_layer.update()
+        e = r["ends"]["trailer2R"]["root"].matrix_world
+        axis = (e.to_3x3() @ Vector((1, 0, 0))).normalized()
+        pair = e.translation + axis * ((G.DUAL_X[0] + G.DUAL_X[1]) / 2 - 0.965)
+        fwd = Vector((math.sin(CAR_HEADING), math.cos(CAR_HEADING), 0.0))
+        right = Vector((math.cos(CAR_HEADING), -math.sin(CAR_HEADING), 0.0))
+        cx, cy = CRASH["contact"]
+        q = Vector((pair.x, pair.y, 0.0)) - right * cx - fwd * cy
+        _CRASH.update({"i": i, "lift": lift, "roll_deg": math.degrees(th), "car": (q.x, q.y, CAR_HEADING)})
+    place_rig(r, fl, _CRASH["i"], _CRASH["lift"])
+    place_car(C, *_CRASH["car"])
+    bpy.context.view_layer.update()
+    return _CRASH
+
+
+# ------------------------------------------------------------------------------------------------ the ground under a wheel
+
+def ground_z(xy) -> np.ndarray:
+    """The ground's height at road points near the south-east corner: the road (the gutter pan 4 mm up), the curb's face (its
+    profile), its top and the plaza behind it (6 in)."""
+    from benchmarks.wide_turn import turn_world as TW
+    d = TS.corner_dist(np.asarray(xy, float))
+    offs = np.array([q[0] for q in TW.CURB_PROFILE])
+    zs = np.array([q[1] for q in TW.CURB_PROFILE])
+    over = np.interp(np.clip(-d, 0.0, offs[-1]), offs, zs)
+    return np.where(d >= 0.0, np.where(d < G.GUTTER, 0.004, 0.0), np.where(-d > offs[-1], G.CURB_H, over))
+
+
+def curb_raises(fl: dict, i: float) -> dict:
+    """Each wheel end's raise where its tyres meet the curb (the tight turn): a tyre rests where its loaded circle first touches the
+    ground under it (sampled along its rolling line and across its tread), the end at the higher of its two tyres."""
+    o2, h2 = _mix(TS.trailer_origin, fl, i)
+    F, h1 = _mix(TS.tractor_origin, fl, i)
+    out = {}
+    offs = np.linspace(-G.R_LOADED, G.R_LOADED, 21)
+    lift_c = np.sqrt(np.clip(G.R_LOADED ** 2 - offs ** 2, 0.0, None))
+    for name in ("trailer1R", "trailer2R", "drive1R", "drive2R", "steerR"):
+        unit, x, y = _end_spot(name)
+        org, h = (o2, float(h2)) if unit == "trailer" else (F, float(h1))
+        tyres = (G.STEER_X,) if name.startswith("steer") else G.DUAL_X
+        best = G.R_LOADED
+        for xt in tyres:
+            pts = [(xt + a, y + o) for a in (-G.TIRE_W / 2, 0.0, G.TIRE_W / 2) for o in offs]
+            P = TS.to_road(org, h, pts)
+            if float(TS.corner_dist(P).min()) > 0.0:
+                continue
+            z = ground_z(P).reshape(3, -1) + lift_c[None, :]
+            best = max(best, float(z.max()))
+        if best > G.R_LOADED + 1e-4:
+            out[name] = best - G.R_LOADED
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ drawn on the road
+
+TRACK_COLOURS = {"steer_in": (0.08, 0.42, 1.0), "drive_in": (1.0, 0.42, 0.04), "trailer_in": (1.0, 0.05, 0.03)}
+TRACK_W = 0.20
+DRAW_Z = 0.010                                                 # above the gutter pan (4 mm) and the paint (2.5 mm)
+
+
+def _value_node(nt, name: str, v: float):
+    n = nt.nodes.new("ShaderNodeValue")
+    n.name = n.label = name
+    n.outputs[0].default_value = v
+    return n
+
+
+def _math(nt, op: str, a, b=None, clamp=False):
+    n = nt.nodes.new("ShaderNodeMath")
+    n.operation = op
+    n.use_clamp = clamp
+    for k, v in enumerate((a, b)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            n.inputs[k].default_value = float(v)
+        else:
+            nt.links.new(v, n.inputs[k])
+    return n.outputs[0]
+
+
+def _attr(nt, name: str):
+    n = nt.nodes.new("ShaderNodeAttribute")
+    n.attribute_type = "GEOMETRY"
+    n.attribute_name = name
+    return n.outputs["Fac"]
+
+
+def drawn_material(name: str, colour, strength: float, reveal: bool = True, alpha_attr: str | None = None, hatch: bool = False):
+    """A glowing paint-marker line on the road: emission over a transparent ground, soft at its edges ("across": -1..1), drawn up to
+    the value "reveal" of its "s" (and from "start"), brighter at the head; the whole faded by "opacity"."""
+    mt = bpy.data.materials.new(name)
+    mt.use_nodes = True
+    nt = mt.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*colour, 1.0)
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    opacity = _value_node(nt, "opacity", 1.0)
+    edge = _math(nt, "DIVIDE", _math(nt, "SUBTRACT", 1.0, _math(nt, "ABSOLUTE", _attr(nt, "across"))), 0.30, clamp=True)
+    a = _math(nt, "MULTIPLY", edge, opacity.outputs[0])
+    k = _value_node(nt, "strength", strength).outputs[0]
+    if reveal:
+        sv = _attr(nt, "s")
+        rv = _value_node(nt, "reveal", 1e9).outputs[0]
+        st = _value_node(nt, "start", -1e9).outputs[0]
+        shown = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", sv, rv), _math(nt, "GREATER_THAN", sv, st))
+        a = _math(nt, "MULTIPLY", a, shown)
+        head = _math(nt, "EXPONENT", _math(nt, "DIVIDE", _math(nt, "SUBTRACT", sv, rv), 0.9))     # e^((s - reveal) / 0.9)
+        k = _math(nt, "MULTIPLY", k, _math(nt, "ADD", 1.0, _math(nt, "MULTIPLY", head, 1.6)))
+    if alpha_attr:
+        a = _math(nt, "MULTIPLY", a, _attr(nt, alpha_attr))
+    if hatch:                                                  # diagonal stripes (the truck's room: no entry)
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Object"], sep.inputs[0])
+        diag = _math(nt, "ADD", sep.outputs[0], sep.outputs[1])
+        stripe = _math(nt, "SINE", _math(nt, "MULTIPLY", diag, 2 * math.pi / 0.9))
+        stripe = _math(nt, "ADD", 0.45, _math(nt, "MULTIPLY", _math(nt, "GREATER_THAN", stripe, 0.0), 0.55))
+        a = _math(nt, "MULTIPLY", a, stripe)
+    nt.links.new(k, em.inputs["Strength"])
+    nt.links.new(a, mix.inputs["Fac"])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return mt
+
+
+def _set_values(mt, **vals) -> None:
+    for k, v in vals.items():
+        n = mt.node_tree.nodes.get(k)
+        if n is not None:
+            n.outputs[0].default_value = float(v)
+
+
+def _strip(name: str, P: np.ndarray, width: float, mat, s_vals=None, parent=None):
+    """A flat strip along road points P (n, 2), on the ground (the curb's face and top included), each point's "s" and "across"."""
+    P = np.asarray(P, float)
+    d = np.gradient(P, axis=0)
+    d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+    nrm = np.stack([d[:, 1], -d[:, 0]], 1)
+    L, Rr = P - nrm * width / 2, P + nrm * width / 2
+    V = np.concatenate([L, Rr])
+    Z = ground_z(V) + DRAW_Z
+    n = len(P)
+    verts = [(float(x), float(y), float(z)) for (x, y), z in zip(V, Z)]
+    faces = [(k, k + 1, n + k + 1, n + k) for k in range(n - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    if s_vals is not None:
+        a = me.attributes.new("s", "FLOAT", "POINT")
+        a.data.foreach_set("value", np.concatenate([s_vals, s_vals]).astype(np.float32))
+    b = me.attributes.new("across", "FLOAT", "POINT")
+    b.data.foreach_set("value", np.concatenate([-np.ones(n), np.ones(n)]).astype(np.float32))
+    me.materials.append(mat)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    if parent is not None:
+        o.parent = parent
+    o["part"] = "graphic"
+    o.visible_shadow = False
+    return o
+
+
+def _resample(P: np.ndarray, s: np.ndarray, fine: np.ndarray, step: int = 5) -> np.ndarray:
+    """Sample indices: every step-th, and every one where `fine` (near the curb's face: the strip must follow its profile)."""
+    keep = np.zeros(len(P), bool)
+    keep[::step] = True
+    keep[-1] = True
+    keep |= fine
+    return np.flatnonzero(keep)
+
+
+def tracks(path_name: str, which=("steer_in", "drive_in", "trailer_in"), s_from: float = 70.0) -> dict:
+    """The wheels' tracks of one path as glowing strips on the road (each its own material: reveal it with set_track)."""
+    fl = TS.path(path_name)
+    out = {}
+    for k in which:
+        P = fl["wheels"][k]
+        sel = fl["s"] >= s_from
+        P, sv = P[sel], fl["s"][sel]
+        d = TS.corner_dist(P)
+        idx = _resample(P, sv, np.abs(d) < 0.25)
+        mt = drawn_material(f"Track {path_name} {k}", TRACK_COLOURS[k], 7.0)
+        out[k] = _strip(f"Track {path_name} {k}", P[idx], TRACK_W, mt, sv[idx])
+        out[k].hide_render = True
+    return out
+
+
+def set_track(objs: dict, reveal: float | None, start: float = -1e9, opacity: float = 1.0) -> None:
+    for o in objs.values():
+        o.hide_render = reveal is None
+        if reveal is not None:
+            _set_values(o.data.materials[0], reveal=reveal, start=start, opacity=opacity)
+
+
+def offtrack_fill(path_name: str, s_from: float = 80.0, s_to: float | None = None):
+    """The area between the steer axle's inside track and the trailer tandem's (the ground the trailer cuts across that the cab never
+    drove over): a translucent red sheet on the road, revealed like the tracks."""
+    from mathutils.geometry import tessellate_polygon
+    fl = TS.path(path_name)
+    sv = fl["s"]
+    sel = (sv >= s_from) & (sv <= (s_to if s_to is not None else sv[-1]))
+    A, B = fl["wheels"]["steer_in"][sel], fl["wheels"]["trailer_in"][sel]
+    ss = sv[sel]
+    step = 10
+    A, B, ss = A[::step], B[::step], ss[::step]
+    ring = np.concatenate([A, B[::-1]])
+    s_ring = np.concatenate([ss, ss[::-1]])
+    tris = tessellate_polygon([[Vector((float(x), float(y), 0.0)) for x, y in ring]])
+    Z = ground_z(ring) + DRAW_Z - 0.002
+    me = bpy.data.meshes.new("Off-tracking")
+    me.from_pydata([(float(x), float(y), float(z)) for (x, y), z in zip(ring, Z)], [], [tuple(t) for t in tris])
+    a = me.attributes.new("s", "FLOAT", "POINT")
+    a.data.foreach_set("value", s_ring.astype(np.float32))
+    b = me.attributes.new("across", "FLOAT", "POINT")
+    b.data.foreach_set("value", np.zeros(len(ring), np.float32))
+    for f in me.polygons:
+        if f.normal.z < 0:
+            f.flip()
+    mt = drawn_material("Off-tracking", (1.0, 0.10, 0.05), 1.6)
+    me.materials.append(mt)
+    me.update()
+    o = bpy.data.objects.new("Off-tracking", me)
+    bpy.context.collection.objects.link(o)
+    o["part"] = "graphic"
+    o.visible_shadow = False
+    o.hide_render = True
+    return o
+
+
+GAP_X = (G.LANE + 0.18, G.HW - G.GUTTER - 0.06)                # the right lane between its line and the gutter pan
+GAP_Y = (G.STOP_Y - 34.0, G.STOP_Y - 0.10)
+
+
+def gap_sheet(name: str = "Gap", colour=(0.10, 1.0, 0.35), hatch: bool = False):
+    """The right lane beside the jug-handled rig (the gap that looks like a lane): a grid on the road whose vertex "a" (set each frame
+    by set_gap) fades it out where the rig stands on it."""
+    nx, ny = 14, 150
+    xs = np.linspace(*GAP_X, nx + 1)
+    ys = np.linspace(*GAP_Y, ny + 1)
+    X, Y = np.meshgrid(xs, ys)
+    V = np.stack([X.ravel(), Y.ravel()], 1)
+    Z = ground_z(V) + DRAW_Z + 0.001
+    faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i)
+             for j in range(ny) for i in range(nx)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(float(x), float(y), float(z)) for (x, y), z in zip(V, Z)], [], faces)
+    # "across": the sheet's edges soft (-1 at the lane's sides and its ends, 0 inside)
+    ex = np.clip(np.minimum(V[:, 0] - GAP_X[0], GAP_X[1] - V[:, 0]) / 0.45, 0.0, 1.0)
+    ey = np.clip(np.minimum(V[:, 1] - GAP_Y[0], GAP_Y[1] - V[:, 1]) / 2.0, 0.0, 1.0)
+    b = me.attributes.new("across", "FLOAT", "POINT")
+    b.data.foreach_set("value", (1.0 - np.minimum(ex, ey) * 0.7 - 0.3 * (np.minimum(ex, ey) > 0.999)).astype(np.float32))
+    a = me.attributes.new("a", "FLOAT", "POINT")
+    a.data.foreach_set("value", np.ones(len(V), np.float32))
+    mt = drawn_material(name, colour, 1.5, reveal=False, alpha_attr="a", hatch=hatch)
+    me.materials.append(mt)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o["part"] = "graphic"
+    o.visible_shadow = False
+    o.hide_render = True
+    o["xy"] = V.ravel().tolist()
+    return o
+
+
+def _rect_dist(P: np.ndarray, origin, h: float, x0, x1, y0, y1) -> np.ndarray:
+    """Signed distance (+ outside) from road points to a rectangle in a unit's frame (x across, y forward) at origin heading h."""
+    c, sn = math.cos(h), math.sin(h)
+    dx, dy = P[:, 0] - origin[0], P[:, 1] - origin[1]
+    lx, ly = dx * c - dy * sn, dx * sn + dy * c
+    qx = np.maximum(x0 - lx, lx - x1)
+    qy = np.maximum(y0 - ly, ly - y1)
+    out = np.hypot(np.clip(qx, 0, None), np.clip(qy, 0, None))
+    return np.where((qx <= 0) & (qy <= 0), np.maximum(qx, qy), out)
+
+
+def set_gap(o, fl: dict | None, i: float | None, opacity: float = 1.0, car=None) -> None:
+    """Fade the gap's sheet where the rig (and the car, if given: (x, y, h)) stands on it."""
+    if opacity <= 0.0:
+        o.hide_render = True
+        return
+    o.hide_render = False
+    V = np.asarray(o["xy"], float).reshape(-1, 2)
+    dist = np.full(len(V), 99.0)
+    if fl is not None:
+        o2, h2 = _mix(TS.trailer_origin, fl, i)
+        F, h1 = _mix(TS.tractor_origin, fl, i)
+        hw = G.TRAILER_W / 2 + 0.05
+        dist = np.minimum(dist, _rect_dist(V, o2, float(h2), -hw, hw, -0.3, G.TRAILER_L))
+        dist = np.minimum(dist, _rect_dist(V, F, float(h1), -G.TRACTOR_HALF_W, G.TRACTOR_HALF_W, -G.L1 - 1.6, G.TRACTOR_NOSE))
+    if car is not None:
+        dist = np.minimum(dist, _rect_dist(V, car[:2], car[2], -G.CAR_HALF_W, G.CAR_HALF_W, G.CAR_TAIL, G.CAR_NOSE))
+    al = np.clip((dist - 0.10) / 0.55, 0.0, 1.0)
+    o.data.attributes["a"].data.foreach_set("value", al.astype(np.float32))
+    o.data.update()
+    _set_values(o.data.materials[0], opacity=opacity)
+
+
+# ------------------------------------------------------------------------------------------------ the sign and the blinkers
+
+SIGN_BOX = ((0.33, 0.0172, 1.93), (0.83, 0.0194, 2.27))       # the plate on the right rear door (rig frame; the door's face at y 0.02)
+
+
+def door_sign(r: dict) -> list:
+    """A "CAUTION / THIS VEHICLE MAKES / WIDE RIGHT TURNS" plate on the right rear door, between its lock rods: white, a black border,
+    the caution in red, the rest in black (Inter Black), the letters as meshes 0.3 mm proud of the plate."""
+    root = r["trailer"]["root"]
+    white = R.pbr("Sign white", (0.80, 0.80, 0.78), 0.38)
+    R.micro(white, scale=400.0, bump=0.05, rough_var=0.25)
+    black = R.pbr("Sign black", (0.012, 0.012, 0.012), 0.45)
+    red = R.pbr("Sign red", (0.55, 0.015, 0.01), 0.42)
+    (x0, y0, z0), (x1, y1, z1) = SIGN_BOX
+    out = [RG.boxes("Sign plate", [SIGN_BOX], white, "sign", root, r=0.0008, seg=2)]
+    yf = y0 - 0.0003
+    bw = 0.007
+    rim = [((x0 + 0.012, yf, z0 + 0.012), (x1 - 0.012, y0, z0 + 0.012 + bw)),
+           ((x0 + 0.012, yf, z1 - 0.012 - bw), (x1 - 0.012, y0, z1 - 0.012)),
+           ((x0 + 0.012, yf, z0 + 0.012), (x0 + 0.012 + bw, y0, z1 - 0.012)),
+           ((x1 - 0.012 - bw, yf, z0 + 0.012), (x1 - 0.012, y0, z1 - 0.012))]
+    out.append(RG.boxes("Sign border", rim, black, "sign", root))
+    face = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))  # text's x along the door, its up the door's up, facing -y
+    xm = (x0 + x1) / 2
+    width = (x1 - x0) - 0.07
+    for txt, z, size, mat in (("CAUTION", z1 - 0.080, 0.068, red), ("THIS VEHICLE MAKES", z0 + 0.162, 0.040, black),
+                              ("WIDE RIGHT TURNS", z0 + 0.085, 0.052, black)):
+        out.append(_text_mesh(f"Sign {txt.lower()}", txt, size, width, mat, root, Matrix.Translation((xm, yf, z)) @ face))
+    return out
+
+
+def _text_mesh(name, text, size, max_w, mat, parent, mb):
+    from benchmarks.doorhandle import door_real as DR
+    cu = bpy.data.curves.new(name, "FONT")
+    cu.body = text
+    try:
+        cu.font = bpy.data.fonts.load(str(DR.ROOT / "assets/fonts/InterDisplay-Black.otf"), check_existing=True)
+    except RuntimeError:
+        pass
+    cu.size = size
+    cu.align_x, cu.align_y = "CENTER", "CENTER"
+    cu.extrude = 0.00015
+    tmp = bpy.data.objects.new(name + " curve", cu)
+    bpy.context.collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    w = tmp.dimensions.x
+    if w > max_w:
+        cu.size = size * max_w / w
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bpy.data.objects.remove(tmp, do_unlink=True)
+    me.materials.clear()
+    me.materials.append(mat)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.parent = parent
+    o.matrix_basis = mb @ Matrix.Translation((0.0, 0.0, 0.00015))
+    o["part"] = "sign"
+    return o
+
+
+BLINK_HZ = 1.5
+
+
+def blinkers(r: dict) -> dict:
+    """The right-hand turn signal: the trailer's right tail lamps, its right mid-turn lamp and the tractor's right tail lamp as meshes
+    of their own with glowing lenses (their "blink" value set each frame)."""
+    lit = {}
+    red = bpy.data.materials["Red lens"].copy()
+    red.name = "Red lens blinking"
+    amber = bpy.data.materials["Amber lens"].copy()
+    amber.name = "Amber lens blinking"
+    for mt, col in ((red, (1.0, 0.03, 0.01)), (amber, (1.0, 0.38, 0.02))):
+        b = mt.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Emission Color"].default_value = (*col, 1.0)
+        v = _value_node(mt.node_tree, "blink", 0.0)
+        k = _math(mt.node_tree, "MULTIPLY", v.outputs[0], 9.0)
+        mt.node_tree.links.new(k, b.inputs["Emission Strength"])
+        lit[mt.name] = mt
+    for base, keep, mat in (("Tail lamps", lambda c: c.x > 0.0, red), ("Side markers", lambda c: c.x > 0.0 and c.y > 2.0, amber),
+                            ("Tractor tail lamps", lambda c: c.x > 0.0, red)):
+        o = bpy.data.objects[base]
+        on = _split_mesh(o, keep, base + " R blink")
+        rest = _split_mesh(o, lambda c, kp=keep: not kp(c), base)
+        bpy.data.objects.remove(o, do_unlink=True)
+        rest.name = base
+        on.data.materials[0] = mat
+    return lit
+
+
+def set_blink(lit: dict, film_t: float, on: bool = True) -> float:
+    """The blinkers at film time t (1.5 flashes a second, LEDs: on and off within a frame or so)."""
+    ph = (film_t * BLINK_HZ) % 1.0
+    v = (1.0 if ph < 0.5 else 0.0) if on else 0.0
+    for mt in lit.values():
+        _set_values(mt, blink=v)
+    return v
+
+
+def set_brakes(C: dict, on: bool) -> None:
+    tail = bpy.data.materials.get("tail")
+    if tail is not None and tail.use_nodes:
+        tail.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0 if on else 0.0
+
+
+def roll_car_wheels(C: dict, dist: float) -> None:
+    for w in C["wheels"].values():
+        n = w["node"]
+        n.matrix_basis = Matrix.Translation(n.matrix_basis.translation) @ _rx(-dist / G.CAR_TYRE_R)
