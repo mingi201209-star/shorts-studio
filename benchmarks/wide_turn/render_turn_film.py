@@ -83,6 +83,17 @@ def sources_sha() -> str:
 
 # ---------------------------------------------------------------- build
 
+def film_cams() -> list[dict]:
+    """Every shot's camera at five moments (the trees standing in any of them are not planted)."""
+    out = []
+    for seg in tl.segments():
+        for u in (0.0, 0.25, 0.5, 0.75, 1.0):
+            t = seg["t0"] + (seg["t1"] - seg["t0"]) * u - (1e-3 if u == 1.0 else 0.0)
+            c = tl._camera(seg, t)
+            out.append({"loc": c["loc"], "target": c["target"], "lens": c["lens"]})
+    return out
+
+
 def build(source: Path, samples: int, trees: bool = True) -> dict:
     t0 = time.time()
     C = TSET.car(source)                                   # (opens the car's file: first)
@@ -107,7 +118,7 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     r = TSET.rig(M)
     lit = TSET.blinkers(r)
     sign = TSET.door_sign(r)
-    W = TW.build(trees=trees)
+    W = TW.build(trees=trees, clear=film_cams())
     WW.grade(sc)
     cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
     sc.collection.objects.link(cam)
@@ -573,6 +584,57 @@ def light(ctx, st) -> dict:
 
 # ---------------------------------------------------------------- one frame
 
+CLUTTER = ("tree", "pole", "signal", "building", "hydrant", None)      # (None: the trees' instanced meshes carry no part)
+SEE_THROUGH = ("glass", "graphic", "crack")
+
+
+def clutter_hidden(ctx, objs, n: int = 72) -> float:
+    """The share of points spread over these meshes (those in the picture) that the street's furniture hides from the camera:
+    a tree, a pole, a building (the vehicles hiding each other are the story, not clutter). Rays pass through glass, the drawn
+    graphics and whatever this frame hides from the render."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    cam, sc = ctx["cam"], ctx["sc"]
+    o = cam.matrix_world.translation.copy()
+    pts = []
+    for x in objs:
+        if x.hide_render or x.type != "MESH":
+            continue
+        me = x.evaluated_get(dg).data
+        nv = len(me.vertices)
+        if not nv:
+            continue
+        co = np.empty(3 * nv, np.float64)
+        me.vertices.foreach_get("co", co)
+        k = max(1, n // max(1, len(objs)))
+        co = co.reshape(-1, 3)[np.sort(np.random.default_rng(len(x.name)).choice(nv, min(nv, k), replace=False))]
+        mw = np.array(x.matrix_world)
+        pts += [Vector(q) for q in co @ mw[:3, :3].T + mw[:3, 3]]
+    vis = [p for p in pts if (lambda q: q.z > 0 and 0.0 <= q.x <= 1.0 and 0.0 <= q.y <= 1.0)(world_to_camera_view(sc, cam, p))]
+    if not vis:
+        return 0.0
+    hidden = 0
+    for p in vis:
+        start, d = o.copy(), (p - o)
+        L = d.length
+        d.normalize()
+        left = L - 0.02
+        for _ in range(6):
+            hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, start, d, distance=left)
+            if not hit:
+                break
+            part = ob.get("part") if ob is not None else None
+            if part in SEE_THROUGH or ob.hide_render:            # (scene.ray_cast still meets objects hidden from the render)
+                step = (loc - start).length + 0.003
+                start, left = start + d * step, left - step
+                if left <= 0:
+                    break
+                continue
+            if part in CLUTTER:
+                hidden += 1
+            break
+    return round(hidden / len(vis), 3)
+
+
 def place(ctx, st) -> dict:
     sc = ctx["sc"]
     extra = place_scene(ctx, st)
@@ -587,6 +649,8 @@ def place(ctx, st) -> dict:
            "t": st.get("t"), "u": st.get("u"), "card": st.get("card"), "tau": st.get("tau"), "s": st.get("s"), "light": lit,
            "cam": {"loc": [round(x, 4) for x in st["cam"]["loc"]], "target": [round(x, 4) for x in st["cam"]["target"]],
                    "lens": round(st["cam"]["lens"], 3), "roll": round(st["cam"].get("roll", 0.0), 3)}}
+    keys = st.get("subject") or ["rig"]
+    out["subject_clutter"] = clutter_hidden(ctx, [o for k in keys for o in ctx["groups"].get(k, []) if not o.hide_render])
     if st.get("part"):
         out["part"] = st["part"]["name"]
         objs = [o for key in st["part"].get("groups", []) for o in ctx["groups"].get(key, []) if not o.hide_render]

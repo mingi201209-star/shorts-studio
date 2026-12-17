@@ -10,8 +10,8 @@
 - Hardware: a mast-arm signal pole on each corner (the arm over its approach's lanes, three-lens heads with yellow-bordered
   backplates, a street-name sign), a cobra-head street light on each signal pole, a fire hydrant, storm drain grates in the gutters,
   manhole covers.
-- Behind: a one-storey retail block and its lot on the north-west corner, a brick office on the north-east one, houses' hedges and
-  trees elsewhere (Poly Haven trees, CC0), lawns out to the horizon of the sky.
+- Behind: a one-storey retail block and its lot on the north-west corner, a brick office on the north-east one, trees elsewhere
+  (Poly Haven trees, CC0), lawns out to the horizon of the sky.
 
 Every mesh carries "part": road, gutter, curb, walk, grass, paint, pole, signal, building, tree, hydrant."""
 from __future__ import annotations
@@ -109,6 +109,24 @@ def lawn(name="Lawn"):
     return mt
 
 
+def crosswalk_paint(name="Crosswalk white", colour=(0.50, 0.50, 0.46)):
+    """The crosswalk bars and the stop lines: older paint than the lines (WW.paint's wear pushed further), greyed by tyre grime in
+    broad patches and broken to the asphalt's grain at more places, so a lone piece near the camera reads as paint on the road,
+    not a sheet lying on it (A1's foreground: the northbound stop line's end)."""
+    mt = R.pbr(name, colour, 0.5)
+    b = R.bsdf(mt)
+    co = WW._co(mt)
+    wear = WW._math(mt, "MAXIMUM", WW._ramp(mt, WW._noise(mt, co, 3.0, 8.0, 0.7), 0.50, 0.62),
+                    WW._ramp(mt, WW._noise(mt, co, 0.3, 3.0), 0.56, 0.70))
+    grain = WW._two_scale(mt, "asphalt_pit_lane", "diff", co, 2.6, 0.5)
+    dirty = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 0.8, 5.0, 0.6), 0.30, 0.75), colour, (0.25, 0.25, 0.23))
+    S._l(mt, WW._mix(mt, wear, dirty, WW._scale_rgb(mt, grain, 1.6)), b.inputs["Base Color"])
+    S._l(mt, WW._mixf(mt, wear, 0.45, 0.8), b.inputs["Roughness"])
+    S._l(mt, WW._bump(mt, WW._math(mt, "SUBTRACT", 1.0, wear), 0.4, 0.0015,
+                      WW._normal_map(mt, WW._img(mt, "asphalt_pit_lane", "nor_gl", co, 2.6), 0.5)), b.inputs["Normal"])
+    return mt
+
+
 def materials() -> dict:
     W = {"ns": street_asphalt("Main Street asphalt", "y"), "ew": street_asphalt("Cross street asphalt", "x"),
          "box": street_asphalt("Intersection asphalt", ""),
@@ -135,7 +153,7 @@ def materials() -> dict:
          "roof": R.pbr("Roof membrane", (0.34, 0.34, 0.33), 0.8),
          "trim": R.pbr("Coping", (0.18, 0.18, 0.18), 0.5, 0.5),
          "shop_glass": R.pbr("Storefront glass", (0.02, 0.025, 0.03), 0.05, 0.0, Coat_Weight=0.0),
-         "lot": WW.lot_asphalt("Lot asphalt"), "hedge": R.pbr("Hedge", (0.03, 0.08, 0.02), 0.9)}
+         "lot": WW.lot_asphalt("Lot asphalt"), "zebra": crosswalk_paint()}
     for k, col in (("lens_green", (0.15, 1.0, 0.55)), ("lens_red", (1.0, 0.08, 0.03)), ("lens_amber", (1.0, 0.55, 0.05))):
         mt = R.pbr(k, (0.05, 0.05, 0.05), 0.1)
         bb = R.bsdf(mt)
@@ -313,8 +331,8 @@ def paint(W, parent=None) -> list:
             wht.append((a, b, lx - lw / 2, lx + lw / 2))
     # stop lines: northbound (x > 0, y < 0), southbound, eastbound (y < 0, x < 0), westbound
     sw = G.STOP_W
-    wht += [(0.25, hw - 0.35, -stop - sw, -stop), (-hw + 0.35, -0.25, stop, stop + sw),
-            (-stop - sw, -stop, -hw + 0.35, -0.25), (stop, stop + sw, 0.25, hw - 0.35)]
+    stops = [(0.25, hw - 0.35, -stop - sw, -stop), (-hw + 0.35, -0.25, stop, stop + sw),
+             (-stop - sw, -stop, -hw + 0.35, -0.25), (stop, stop + sw, 0.25, hw - 0.35)]
     # crosswalks: bars 0.6 m wide, 0.6 m apart, CROSSWALK_W long, across all four legs
     bars = []
     for k in np.arange(-hw + 0.45, hw - 0.4, 1.2):
@@ -324,7 +342,9 @@ def paint(W, parent=None) -> list:
             bars.append((a, b, k, k + 0.6))
     out = [WW.rects_obj("Yellow lines", yel, 0.0025, [W["yellow"]], "paint", parent),
            WW.rects_obj("White lines", wht, 0.0025, [W["white"]], "paint", parent),
-           WW.rects_obj("Crosswalks", bars, 0.0025, [W["white"]], "paint", parent)]
+           WW.rects_obj("Crosswalks", bars, 0.0025, [W["zebra"]], "paint", parent),
+           # the stop lines in the crosswalks' worn paint: A1's corner of the northbound one, clean, read as a sheet of paper
+           WW.rects_obj("Stop lines", stops, 0.0025, [W["zebra"]], "paint", parent)]
     return out
 
 
@@ -454,7 +474,10 @@ def hardware(W, parent=None) -> list:
     out += mast_pole(W, "Pole SW", (-q, -q), (1.0, 0.0), q - 0.4, [q - 1.83, q - 5.49], math.pi, "green", parent,
                      sign_text="ELM ST")
     # SE pole: arm north over the eastbound lanes (heads face west); NW: arm south over the westbound lanes (heads face east)
-    out += mast_pole(W, "Pole SE", (q, -q), (0.0, 1.0), q - 0.4, [q - 1.83, q - 5.49], -math.pi / 2, "red", parent,
+    # (the SE pole stands past the return on the cross street, not at the corner's apex: the shots from the corner's plaza look
+    # straight through the apex at the trailer's tandem)
+    qe = hw + off
+    out += mast_pole(W, "Pole SE", (hw + R_ + 2.0, -qe), (0.0, 1.0), qe - 0.4, [qe - 1.83, qe - 5.49], -math.pi / 2, "red", parent,
                      sign_text="MAIN ST")
     out += mast_pole(W, "Pole NW", (-q, q), (0.0, -1.0), q - 0.4, [q - 1.83, q - 5.49], math.pi / 2, "red", parent,
                      sign_text="MAIN ST")
@@ -505,18 +528,47 @@ def buildings(W, parent=None) -> list:
                         W["shop_glass"], "building", parent))
     out.append(_box("NE coping", (x0 - 0.12, y0 - 0.12, G.CURB_H + 8.2), (x1 + 0.12, y1 + 0.12, G.CURB_H + 8.4), W["trim"], "building",
                     parent))
-    # hedges along the south blocks' lawns
-    for sx in (-1, 1):
-        y0, y1 = -70.0, -G.HW - G.CURB_R - 6.0
-        xh = sx * (G.HW + 9.5)
-        out.append(_box(f"Hedge {sx}", (min(xh, xh + sx * 1.4), y0, G.CURB_H), (max(xh, xh + sx * 1.4), y1, G.CURB_H + 1.3), W["hedge"],
-                        "building", parent, bevel=0.3))
+    # (no hedges along the south lawns: a smooth box read as a green pipe lying on the grass in every high shot)
     return out
 
 
-def street_trees(parent=None, seed=11) -> list:
+TREE_H = {"tree_small_02": (6.5, 8.5), "island_tree_01": (10.0, 14.0), "island_tree_02": (9.0, 12.0)}
+
+
+def _blocks_a_shot(x: float, y: float, h: float, cams) -> bool:
+    """Whether a tree (trunk at x, y; height h) would stand in any of these shots between the camera and what it looks at: its
+    crown (a ball of 0.36 h round 0.62 h up) or its trunk anywhere in the picture (with a margin), nearer than the camera's
+    target. cams: dicts with loc, target, lens (a 9:16 picture: the 36 mm sensor across its height)."""
+    balls = ((np.array((x, y, G.CURB_H + 0.62 * h)), 0.36 * h + 0.4), (np.array((x, y, G.CURB_H + 0.22 * h)), 0.5),
+             (np.array((x, y, G.CURB_H + 0.05 * h)), 0.5))
+    for c in cams:
+        o = np.asarray(c["loc"], float)
+        f = np.asarray(c["target"], float) - o
+        dist = float(np.linalg.norm(f))
+        f /= dist
+        r = np.cross(f, (0.0, 0.0, 1.0))
+        if np.linalg.norm(r) < 1e-6:
+            r = np.array((1.0, 0.0, 0.0))
+        r /= np.linalg.norm(r)
+        u = np.cross(r, f)
+        tv = 18.0 / c["lens"]
+        th = tv * 9.0 / 16.0
+        for b, R_ in balls:
+            d = b - o
+            if np.linalg.norm(d) < R_ + 0.5:
+                return True
+            z = float(d @ f)
+            if z <= 0.0 or z - R_ > dist:
+                continue
+            if abs(float(d @ r)) < z * th * 1.08 + R_ and abs(float(d @ u)) < z * tv * 1.08 + R_:
+                return True
+    return False
+
+
+def street_trees(parent=None, seed=11, clear=()) -> list:
     """Street trees in the parkways (none near the returns, none where the rig's trailer climbs the south-east curb) and a few
-    bigger trees on the lawns behind."""
+    bigger trees on the lawns behind; none that would stand in a shot (clear: the film's cameras, see _blocks_a_shot). The
+    random draws run the same with or without the clearing, so the trees left are the same trees."""
     srcs = {k: WW._tree_source(k) for k in ("island_tree_01", "island_tree_02", "tree_small_02")}
     rng = np.random.default_rng(seed)
     spots = []
@@ -535,23 +587,29 @@ def street_trees(parent=None, seed=11) -> list:
             continue
         spots.append((x, y, "island_tree_01" if rng.random() < 0.6 else "island_tree_02"))
     out = []
+    cleared = 0
     for i, (x, y, kind) in enumerate(spots):
         col, h = srcs[kind]
-        lo, hi = {"tree_small_02": (6.5, 8.5), "island_tree_01": (10.0, 14.0), "island_tree_02": (9.0, 12.0)}[kind]
-        s = rng.uniform(lo, hi) / h
+        lo, hi = TREE_H[kind]
+        hm = rng.uniform(lo, hi)
+        s = hm / h
+        yaw, sz = rng.uniform(0, 2 * math.pi), rng.uniform(0.9, 1.1)
+        if clear and _blocks_a_shot(x, y, hm * sz, clear):
+            cleared += 1
+            continue
         e = bpy.data.objects.new(f"Tree {i}", None)
         bpy.context.collection.objects.link(e)
         e.instance_type = "COLLECTION"
         e.instance_collection = col
         e.parent = parent
-        e.matrix_basis = (Matrix.Translation((x, y, G.CURB_H)) @ Matrix.Rotation(rng.uniform(0, 2 * math.pi), 4, "Z")
-                          @ Matrix.Diagonal((s, s, s * rng.uniform(0.9, 1.1), 1.0)))
+        e.matrix_basis = (Matrix.Translation((x, y, G.CURB_H)) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Diagonal((s, s, s * sz, 1.0)))
         e["part"] = "tree"
         out.append(e)
+    print(f"TURN_TREES kept {len(out)} cleared {cleared}", flush=True)
     return out
 
 
-def build(trees: bool = True) -> dict:
+def build(trees: bool = True, clear=()) -> dict:
     """The whole intersection under one empty; returns its parts by group and the materials."""
     W = materials()
     root = S.empty("Intersection")
@@ -561,6 +619,6 @@ def build(trees: bool = True) -> dict:
     out["paint"] = paint(W, root)
     out["hardware"] = hardware(W, root)
     out["buildings"] = buildings(W, root)
-    out["trees"] = street_trees(root) if trees else []
+    out["trees"] = street_trees(root, clear=clear) if trees else []
     signal_phase(W, True)
     return out

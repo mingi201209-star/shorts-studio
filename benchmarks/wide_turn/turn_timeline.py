@@ -92,26 +92,28 @@ def _aim(eye, yaw_deg, pitch_deg, dist=30.0):
 # ---------------------------------------------------------------- the cameras (their frames' coordinates)
 
 CRASH_3Q = cam((3.3, 4.0, 2.3), (-0.45, 0.75, 0.9), 23.0)                        # (car) frame 1: front right, above the hood
-CORNER_WIDE = cam((21.5, -27.5, 8.5), (8.0, -11.5, 1.2), 22.0)                   # (world) from the corner's plaza: rig and car
-HOOD = cam((-1.75, 2.55, 1.35), (-0.30, 1.25, 0.85), 30.0)                        # (car) front left: the duals in the hood
+CORNER_TOP = cam((15.5, -27.0, 19.0), (9.5, -9.5, 0.5), 22.0)                     # (world) high over the corner: the rig, the car under it
+HOOD = cam((1.90, 0.90, 1.15), (-0.15, 1.45, 0.92), 27.0)                         # (car) the passenger side: the duals in the hood
 TIGHT_TOP = cam((4.0, -38.0, 30.0), (13.0, -12.0, 0.0), 24.0)                     # (world) high over the corner, from the south
-CORNER_LOW = cam((16.0, -16.2, 1.25), (9.5, -12.0, 0.7), 26.0)                    # (world) on the plaza: the tandem cutting in
+CORNER_LOW = cam((16.0, -16.2, 0.85), (9.5, -12.0, 1.0), 26.0)                    # (world) on the plaza: the tandem cutting in
 TRACKS_TOP = cam((10.0, -30.0, 34.0), (16.0, -10.0, 0.0), 26.0)                   # (world) high: the three tracks
 OFFTRACK_TOP = cam((22.0, -32.0, 28.0), (13.0, -10.0, 0.0), 26.0)                 # (world) high from the south-east
-CURB_LOW = cam((12.2, -15.6, 0.32), (9.2, -11.8, 0.45), 30.0)                     # (world) at the curb: the tandem climbing it
-SWING_BEHIND = cam((6.5, -95.0, 9.0), (3.5, -40.0, 1.0), 40.0)                    # (world) high behind: the rig moving left
+CURB_LOW = cam((3.20, 1.20, 0.42), (1.15, 3.67, 0.50), 30.0)                      # (trailer) low beside the duals: climbing the curb
+SWING_BEHIND = cam((9.0, -88.0, 13.0), (3.0, -40.0, 0.0), 32.0)                   # (world) high behind: the rig moving left
 JUG_TOP = cam((-6.0, -52.0, 40.0), (5.0, -18.0, 0.0), 24.0)                       # (world) high: the jug handle's track
 GAP_HIGH = cam((10.5, -55.0, 7.5), (4.5, -22.0, 0.0), 32.0)                       # (world) behind on the right: the lit gap
-POV_GAP = cam(EYE, _aim(EYE, 9.0, -3.0), 30.0)                                   # (car) the driver's view: the open lane
+DASH = (0.05, 0.56, 1.30)                    # (car) an onboard camera on the roof's front edge, above the windshield (inside,
+                                             # the roof, the frit and the dash filled half the picture)
+POV_GAP = cam(DASH, _aim(DASH, 14.0, -1.5), 28.0)                                 # (car) the onboard camera: the trailer, the open lane
 CHASE = cam((-2.2, -7.5, 2.4), (0.8, 5.0, 0.8), 28.0)                             # (car) behind the car, slipping in
-CORNER_HIGH = cam((20.5, -27.5, 6.5), (6.0, -15.0, 1.5), 24.0)                    # (world) from the corner: the trailer turning
-POV_HIT = cam(EYE, _aim(EYE, -34.0, -3.0), 26.0)                                  # (car) the driver's view: the tandem coming
+DRONE = cam((2.0, -7.0, 7.0), (-0.5, 16.0, 0.0), 26.0)                            # (car) above and behind: the trailer, the cab turning
+POV_HIT = cam(DASH, _aim(DASH, -18.0, -4.0), 26.0)                                # (car) the onboard camera: the tandem coming
 HOOK_TOP = cam((8.0, -36.0, 34.0), (14.0, -10.0, 0.0), 24.0)                      # (world) high: the button hook's tracks
 CAB_WIDE = cam((31.0, 9.0, 6.0), (20.0, -1.0, 1.2), 26.0)                         # (world) from the far corner: the cab swinging
 SIGN = cam((1.05, -2.3, 1.95), (0.58, 0.0, 2.08), 38.0)                           # (trailer) behind the right door: the sign
 ROOM_HIGH = cam((11.5, -48.0, 9.0), (4.5, -20.0, 0.0), 30.0)                      # (world) the gap again
 WAIT_VIEW = cam((9.5, -44.0, 3.0), (5.0, -28.0, 1.2), 30.0)                       # (world) the car waiting behind the truck
-REPLAY = cam((-3.2, 3.8, 0.75), (0.0, 0.6, 0.85), 26.0)                           # (car) low, front left: the hit from outside
+REPLAY = cam((2.60, 3.20, 0.90), (-0.20, 1.20, 0.90), 26.0)                       # (car) low, front right: the hit from outside
 LOOP_WIDE = cam((5.8, 7.4, 3.8), (-0.45, 0.75, 0.9), 22.0)                        # (car) the crash, wider and higher
 
 # Each shot: label, cue, lines, scenario and its clock (knots), the camera's frame and keys, what is drawn (tracks, the off-tracking,
@@ -121,7 +123,7 @@ SHOTS = [
     dict(label="A1-crash", cue=0.0, lines=(1,), scen="crash", frame="car", clock=[("start", AFTER)],
          cam=[("start", CRASH_3Q), ("end", push(CRASH_3Q, 0.06, 2.0))], part=None, subject=["car", "tandem_R"]),
     dict(label="A2-corner", cue=(1, "and"), lines=(1,), scen="crash", frame="world", clock=[("start", AFTER)],
-         cam=[("start", CORNER_WIDE), ("end", push(CORNER_WIDE, 0.06, 2.0))], fx=[("circle", 0.25, "end", "hit")], part=None,
+         cam=[("start", CORNER_TOP), ("end", push(CORNER_TOP, 0.06, 2.0))], fx=[("circle", 0.25, "end", "hit")], part=None,
          subject=["car", "trailer"]),
     dict(label="A3-hood", cue=(1, "rolled"), lines=(1,), scen="crash", frame="car", clock=[("start", AFTER)],
          cam=[("start", HOOD), ("end", push(HOOD, 0.08, 3.0))], part={"name": "the trailer's tyres on the hood", "groups": ["pair_hit"]},
@@ -142,8 +144,8 @@ SHOTS = [
          cam=[("start", OFFTRACK_TOP), ("end", push(OFFTRACK_TOP, 0.05, 2.0))],
          tracks={"path": "tight", "which": ("steer_in", "trailer_in"), "from": 80.0, "full": True}, offtrack=True, part=None,
          subject=["tracks"]),
-    dict(label="C2-curb", cue=(3, "and"), lines=(3,), scen="tight", frame="world", car=False,
-         clock=[("start", 3.9), (1.0, 4.9), ("end", 5.6)], cam=[("start", CURB_LOW), ("end", push(CURB_LOW, 0.06, 2.0))],
+    dict(label="C2-curb", cue=(3, "and"), lines=(3,), scen="tight", frame="trailer", car=False,
+         clock=[("start", 3.9), (1.0, 4.9), ("end", 6.3)], cam=[("start", CURB_LOW), ("end", push(CURB_LOW, 0.06, 2.0))],
          part={"name": "the trailer's tyres on the curb", "groups": ["tandem_R"]}, subject=["tandem_R"]),
     # 4
     dict(label="D1-swing", cue=(4,), lines=(4,), scen="jug", frame="world", car=False, clock=[("start", -20.0), ("end", -11.0)],
@@ -155,19 +157,19 @@ SHOTS = [
     dict(label="E2-gap", cue=(5, "and"), lines=(5,), scen="jug", frame="world", car=False, clock=[("start", -9.0), ("end", -7.6)],
          cam=[("start", GAP_HIGH), ("end", push(GAP_HIGH, 0.05, 2.0))], gap={"kind": "green", "fade": 0.3}, part=None,
          subject=["rig", "gap"]),
-    dict(label="E3-lane", cue=(5, "that"), lines=(5,), scen="crash", frame="car", glass="pov", clock=[("start", -9.4), ("end", -7.9)],
+    dict(label="E3-lane", cue=(5, "that"), lines=(5,), scen="crash", frame="car", onboard=True, clock=[("start", -9.4), ("end", -7.9)],
          cam=[("start", POV_GAP), ("end", push(POV_GAP, 0.0, 3.0))], gap={"kind": "green", "fade": 0.0}, part=None, subject=["trailer"],
          drift=POV_DRIFT),
     # 6
     dict(label="F1-slip", cue=(6,), lines=(6,), scen="crash", frame="car", clock=[("start", -6.2), ("end", -3.6)],
          cam=[("start", CHASE), ("end", push(CHASE, 0.06, 2.0))], part=None, subject=["car", "trailer"]),
-    dict(label="F2-turns", cue=(6, "the"), lines=(6,), scen="crash", frame="world", clock=[("start", -3.6), ("end", -1.5)],
-         cam=[("start", CORNER_HIGH), ("end", push(CORNER_HIGH, 0.05, 2.0))], part=None, subject=["car", "trailer"]),
-    dict(label="F3-pov", cue=(6, "and"), lines=(6,), scen="crash", frame="car", glass="pov", shutter=0.25,
+    dict(label="F2-turns", cue=(6, "the"), lines=(6,), scen="crash", frame="car", clock=[("start", -3.6), ("end", -1.5)],
+         cam=[("start", DRONE), ("end", push(DRONE, 0.05, 2.0))], part=None, subject=["car", "trailer"]),
+    dict(label="F3-pov", cue=(6, "and"), lines=(6,), scen="crash", frame="car", onboard=True, shutter=0.25,
          clock=[("start", -1.5), (1.4, -0.40), ("end", -0.02)], cam=[("start", POV_HIT), ("end", push(POV_HIT, 0.0, 4.0))],
          fx=[("shake", ("end", -0.10), 0.9), ("flash", "end")], part=None, subject=["tandem_R"], drift=POV_DRIFT),
     # 7
-    dict(label="G1-hook", cue=(7,), lines=(7,), scen="hook", frame="world", car=False, clock=[("start", 0.0), ("end", 7.0)],
+    dict(label="G1-hook", cue=("w_end", 6, "gap", 0.03), lines=(7,), scen="hook", frame="world", car=False, clock=[("start", 0.0), ("end", 7.0)],
          cam=[("start", HOOK_TOP), ("end", push(HOOK_TOP, 0.05, 2.0))],
          tracks={"path": "hook", "which": ("steer_in", "trailer_in"), "from": 80.0}, part=None, subject=["rig"]),
     dict(label="G2-tight", cue=(7, "keep"), lines=(7,), scen="hook", frame="world", car=False, clock=[("start", 4.6), ("end", 8.0)],
@@ -186,9 +188,9 @@ SHOTS = [
          cam=[("start", WAIT_VIEW), ("end", push(WAIT_VIEW, 0.05, 2.0))], part=None, subject=["car", "trailer"]),
     # 9
     dict(label="J1-again", cue=(9,), lines=(9,), scen="crash", frame="car", shutter=0.25,
-         clock=[("start", -1.4), (0.66, -0.35), ("end", 0.0)], cam=[("start", REPLAY), ("end", push(REPLAY, 0.06, 3.0))],
+         clock=[("start", -1.0), (0.45, -0.30), ("end", 0.0)], cam=[("start", REPLAY), ("end", push(REPLAY, 0.06, 3.0))],
          fx=[("flash", "end")], part=None, subject=["car", "tandem_R"]),
-    dict(label="J2-loop", cue=(9, "and"), lines=(9,), scen="crash", frame="car", clock=[("start", AFTER)],
+    dict(label="J2-loop", cue=("w_end", 9, "anyway", 0.02), lines=(9,), scen="crash", frame="car", clock=[("start", AFTER)],
          cam=[("start", LOOP_WIDE), (0.6, LOOP_WIDE), ("last", "opening")], fx=[("shake", 0.0, 0.5)], loop=True, part=None,
          subject=["car", "tandem_R"]),
 ]
@@ -253,8 +255,10 @@ def words(line: int) -> tuple:
             out.append({"text": w, "start": a + (e - a) * c / n, "end": a + (e - a) * (c + len(w) + 1) / n})
             c += len(w) + 1
         return tuple(out)
-    from benchmarks.wide_turn.build_audio import tighten_words
+    from benchmarks.wide_turn.build_audio import onset_words, tighten_words
     tw, _, _ = tighten_words(line, _capture()["beats"][line - 1]["words"])
+    onsets = _audio().get("first_word_onsets")
+    tw = onset_words(tw, onsets[line - 1] if onsets else None)
     return _split(tw, s, tw[0]["start"] - 0.06)
 
 
@@ -280,7 +284,16 @@ def at(st) -> float:
         return max(0.0, line_starts()[st - 1] - 0.06)
     if len(st) == 1:
         return max(0.0, line_starts()[st[0] - 1] - 0.06)
+    if st[0] == "w_end":                       # ("w_end", line, word, offset): just after a word ends (a cut in the pause after it)
+        return word_end(st[1], st[2]) + st[3]
     return word_at(*st) - 0.04
+
+
+def word_end(line: int, word: str, k: int = 1) -> float:
+    hits = [w["end"] for w in words(line) if _norm(w["text"]) == word]
+    if len(hits) < k:
+        raise ValueError(f"line {line} has no word {word!r} #{k}")
+    return hits[k - 1]
 
 
 def _t(ref, t0: float, t1: float) -> float:

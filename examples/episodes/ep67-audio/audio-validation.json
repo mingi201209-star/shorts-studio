@@ -6,374 +6,387 @@
  "cues": [
   {
    "start": 0.06,
-   "end": 0.952874,
+   "end": 0.7828740000000001,
    "text": "This car tried"
   },
   {
-   "start": 0.966583,
-   "end": 1.763291,
+   "start": 0.796583,
+   "end": 1.593291,
    "text": "to slip past"
   },
   {
-   "start": 1.7770409999999999,
-   "end": 2.532499,
+   "start": 1.607041,
+   "end": 2.362499,
    "text": "a turning truck"
   },
   {
-   "start": 2.54625,
-   "end": 3.123166,
+   "start": 2.37625,
+   "end": 2.953166,
    "text": "on the right,"
   },
   {
-   "start": 3.283166,
-   "end": 3.928749,
+   "start": 3.113166,
+   "end": 3.758749,
    "text": "and the trailer's"
   },
   {
-   "start": 3.9424989999999998,
-   "end": 4.91779,
+   "start": 3.772499,
+   "end": 4.74779,
    "text": "wheels just rolled"
   },
   {
-   "start": 4.931541,
-   "end": 5.741957,
+   "start": 4.761541,
+   "end": 5.571957,
    "text": "onto its hood."
   },
   {
-   "start": 6.021907222222222,
-   "end": 6.626281222222222,
+   "start": 6.021907222222221,
+   "end": 6.461281222222221,
    "text": "When a truck"
   },
   {
-   "start": 6.640032222222222,
-   "end": 7.725198222222222,
+   "start": 6.475032222222221,
+   "end": 7.560198222222221,
    "text": "turns, its back"
   },
   {
-   "start": 7.738948222222222,
-   "end": 8.686740222222223,
+   "start": 7.573948222222221,
+   "end": 8.52174022222222,
    "text": "wheels don't follow"
   },
   {
-   "start": 8.700490222222223,
-   "end": 9.469698222222224,
+   "start": 8.53549022222222,
+   "end": 9.304698222222221,
    "text": "the front ones."
   },
   {
-   "start": 9.629698222222222,
-   "end": 10.426406222222223,
+   "start": 9.464698222222221,
+   "end": 10.261406222222222,
    "text": "They cut inside"
   },
   {
-   "start": 10.440156222222223,
-   "end": 11.149614222222223,
+   "start": 10.27515622222222,
+   "end": 10.984614222222222,
    "text": "the corner, and"
   },
   {
-   "start": 11.163323222222223,
-   "end": 11.753989222222224,
+   "start": 10.99832322222222,
+   "end": 11.58898922222222,
    "text": "the longer the"
   },
   {
-   "start": 11.767739222222222,
-   "end": 12.710696222222223,
+   "start": 11.60273922222222,
+   "end": 12.54569622222222,
    "text": "trailer, the more"
   },
   {
-   "start": 12.724405222222224,
-   "end": 13.273863222222223,
+   "start": 12.559405222222221,
+   "end": 13.10886322222222,
    "text": "they cut."
   },
   {
-   "start": 13.553813444444446,
-   "end": 14.941187444444445,
+   "start": 13.558813444444441,
+   "end": 14.776187444444442,
    "text": "It's\\Ncalled off-tracking,"
   },
   {
-   "start": 15.078521444444446,
-   "end": 15.449395444444447,
+   "start": 14.913521444444441,
+   "end": 15.284395444444442,
    "text": "and it can"
   },
   {
-   "start": 15.463146444444446,
-   "end": 16.410937444444446,
+   "start": 15.298146444444441,
+   "end": 16.24593744444444,
    "text": "roll those wheels"
   },
   {
-   "start": 16.424688444444445,
-   "end": 16.877979444444446,
+   "start": 16.259688444444443,
+   "end": 16.712979444444443,
    "text": "right over"
   },
   {
-   "start": 16.891729444444447,
-   "end": 17.372521444444445,
+   "start": 16.72672944444444,
+   "end": 17.207521444444442,
    "text": "the curb."
   },
   {
-   "start": 17.65247166666667,
-   "end": 18.36676266666667,
+   "start": 17.657471666666662,
+   "end": 18.201762666666664,
    "text": "So the driver"
   },
   {
-   "start": 18.380512666666668,
-   "end": 19.52059566666667,
+   "start": 18.215512666666662,
+   "end": 19.355595666666662,
    "text": "swings wide, to"
   },
   {
-   "start": 19.534346666666668,
-   "end": 19.781595666666668,
+   "start": 19.36934666666666,
+   "end": 19.61659566666666,
    "text": "give the"
   },
   {
-   "start": 19.79534666666667,
-   "end": 20.48213766666667,
+   "start": 19.630346666666664,
+   "end": 20.317137666666664,
    "text": "trailer room."
   },
   {
-   "start": 20.762087888888892,
-   "end": 21.600003888888892,
+   "start": 20.767087888888884,
+   "end": 21.435003888888886,
    "text": "But swing left"
   },
   {
-   "start": 21.61375388888889,
-   "end": 22.63916988888889,
+   "start": 21.448753888888884,
+   "end": 22.474169888888884,
    "text": "first, the 'jug"
   },
   {
-   "start": 22.65287788888889,
-   "end": 23.54091988888889,
+   "start": 22.487877888888885,
+   "end": 23.375919888888884,
    "text": "handle', and you"
   },
   {
-   "start": 23.55462788888889,
-   "end": 24.17275188888889,
+   "start": 23.389627888888885,
+   "end": 24.007751888888883,
    "text": "leave a gap"
   },
   {
-   "start": 24.186502888888892,
-   "end": 24.70850288888889,
+   "start": 24.021502888888886,
+   "end": 24.543502888888884,
    "text": "on the right"
   },
   {
-   "start": 24.722210888888892,
-   "end": 25.326626888888892,
+   "start": 24.557210888888886,
+   "end": 25.161626888888886,
    "text": "that looks just"
   },
   {
-   "start": 25.34037788888889,
-   "end": 26.05462788888889,
+   "start": 25.175377888888885,
+   "end": 25.889627888888885,
    "text": "like a lane."
   },
   {
-   "start": 26.334578111111114,
-   "end": 27.11753611111111,
+   "start": 26.33957811111111,
+   "end": 26.957536111111107,
    "text": "A car slips"
   },
   {
-   "start": 27.131286111111113,
-   "end": 27.923119111111113,
+   "start": 26.97128611111111,
+   "end": 27.76311911111111,
    "text": "in, the truck"
   },
   {
-   "start": 27.936870111111112,
-   "end": 28.824869111111113,
+   "start": 27.77687011111111,
+   "end": 28.66486911111111,
    "text": "turns, and the"
   },
   {
-   "start": 28.83861911111111,
-   "end": 29.88257711111111,
+   "start": 28.678619111111107,
+   "end": 29.722577111111107,
    "text": "trailer cuts straight"
   },
   {
-   "start": 29.896328111111114,
-   "end": 30.83036911111111,
+   "start": 29.73632811111111,
+   "end": 30.670369111111107,
    "text": "across that gap."
   },
   {
-   "start": 31.110319333333337,
-   "end": 31.975735333333333,
+   "start": 31.120319333333327,
+   "end": 31.81073533333333,
    "text": "So truckers are"
   },
   {
-   "start": 31.98944433333334,
-   "end": 32.937235333333334,
+   "start": 31.82444433333333,
+   "end": 32.77223533333333,
    "text": "taught the opposite,"
   },
   {
-   "start": 33.23723533333334,
-   "end": 34.075152333333335,
+   "start": 33.072235333333325,
+   "end": 33.91015233333333,
    "text": "the 'button hook':"
   },
   {
-   "start": 34.19877733333333,
-   "end": 34.94052633333334,
+   "start": 34.033777333333326,
+   "end": 34.775526333333325,
    "text": "keep the trailer"
   },
   {
-   "start": 34.95427733333334,
-   "end": 35.43502733333334,
+   "start": 34.789277333333324,
+   "end": 35.270027333333324,
    "text": "tight to the"
   },
   {
-   "start": 35.44877733333333,
-   "end": 36.529110333333335,
+   "start": 35.283777333333326,
+   "end": 36.36411033333333,
    "text": "curb, and swing"
   },
   {
-   "start": 36.54281833333334,
-   "end": 37.35327633333333,
+   "start": 36.37781833333332,
+   "end": 37.18827633333333,
    "text": "wide only as"
   },
   {
-   "start": 37.36698533333333,
-   "end": 37.820317333333335,
+   "start": 37.201985333333326,
+   "end": 37.65531733333333,
    "text": "you finish"
   },
   {
-   "start": 37.834026333333334,
-   "end": 38.39719233333334,
+   "start": 37.66902633333333,
+   "end": 38.23219233333332,
    "text": "the turn."
   },
   {
-   "start": 38.677142555555555,
-   "end": 39.62005855555555,
+   "start": 38.68214255555555,
+   "end": 39.455058555555546,
    "text": "That's what 'wide"
   },
   {
-   "start": 39.633808555555554,
-   "end": 40.732724555555556,
+   "start": 39.46880855555555,
+   "end": 40.56772455555555,
    "text": "right turns' signs"
   },
   {
-   "start": 40.746433555555555,
-   "end": 41.854224555555554,
+   "start": 40.58143355555555,
+   "end": 41.68922455555555,
    "text": "mean: that gap"
   },
   {
-   "start": 41.895433555555556,
-   "end": 42.10151555555555,
+   "start": 41.73043355555555,
+   "end": 41.936515555555545,
    "text": "is the"
   },
   {
-   "start": 42.11522455555556,
-   "end": 42.760808555555556,
+   "start": 41.95022455555555,
+   "end": 42.59580855555555,
    "text": "truck's room."
   },
   {
-   "start": 43.06080855555555,
-   "end": 43.83001655555555,
+   "start": 42.89580855555555,
+   "end": 43.665016555555546,
    "text": "Never pass a"
   },
   {
-   "start": 43.843766555555554,
-   "end": 44.66793255555555,
+   "start": 43.67876655555555,
+   "end": 44.502932555555546,
    "text": "turning truck on"
   },
   {
-   "start": 44.68168355555555,
-   "end": 45.16243355555555,
+   "start": 44.516683555555545,
+   "end": 44.997433555555546,
    "text": "the right."
   },
   {
-   "start": 45.44238377777778,
-   "end": 46.51379977777778,
+   "start": 45.447383777777766,
+   "end": 46.34379977777777,
    "text": "Squeeze in anyway,"
   },
   {
-   "start": 46.75379977777778,
-   "end": 47.31700877777778,
+   "start": 46.58379977777777,
+   "end": 47.14700877777777,
    "text": "and your car"
   },
   {
-   "start": 47.330758777777774,
-   "end": 48.25104977777777,
+   "start": 47.160758777777765,
+   "end": 48.081049777777764,
    "text": "becomes the curb."
   }
  ],
  "beats": [
   {
    "start": 0,
-   "end": 5.961907222222222,
+   "end": 5.961907222222221,
    "narration_en": "This car tried to slip past a turning truck on the right, and the trailer's wheels just rolled onto its hood.",
    "source_audio_sha256": "c4a107bbd803209a20eb4e18dcb708eb9d2e2d1cd3fcaa2b157caefa1e2ac570"
   },
   {
-   "start": 5.961907222222222,
-   "end": 13.493813444444445,
+   "start": 5.961907222222221,
+   "end": 13.498813444444442,
    "narration_en": "When a truck turns, its back wheels don't follow the front ones. They cut inside the corner, and the longer the trailer, the more they cut.",
    "source_audio_sha256": "adc804cb8777e415c1781aa659384d9ac3be10af9d8ac3277a157a0e7a53adbd"
   },
   {
-   "start": 13.493813444444445,
-   "end": 17.59247166666667,
+   "start": 13.498813444444442,
+   "end": 17.597471666666664,
    "narration_en": "It's called off-tracking, and it can roll those wheels right over the curb.",
    "source_audio_sha256": "29d01fe1a13c72e29260aa79b9376e9ba665be5ad5fa2adbbcbb790ce3a38d07"
   },
   {
-   "start": 17.59247166666667,
-   "end": 20.70208788888889,
+   "start": 17.597471666666664,
+   "end": 20.707087888888886,
    "narration_en": "So the driver swings wide, to give the trailer room.",
    "source_audio_sha256": "aaf8d2650a1054a153815a192fea902403d3d0dadad494b45ba1769922d23090"
   },
   {
-   "start": 20.70208788888889,
-   "end": 26.27457811111111,
+   "start": 20.707087888888886,
+   "end": 26.279578111111107,
    "narration_en": "But swing left first, the 'jug handle', and you leave a gap on the right that looks just like a lane.",
    "source_audio_sha256": "7f8091e066a48679c2a59e5d91148e4d4a235a5c1ae2cb2c8f74427e03253e94"
   },
   {
-   "start": 26.27457811111111,
-   "end": 31.050319333333334,
+   "start": 26.279578111111107,
+   "end": 31.06031933333333,
    "narration_en": "A car slips in, the truck turns, and the trailer cuts straight across that gap.",
    "source_audio_sha256": "9d6c37ebf04f78ceef28ff72daf0a7e59856f9f39ad6a77b3c34f1b1440de863"
   },
   {
-   "start": 31.050319333333334,
-   "end": 38.61714255555555,
+   "start": 31.06031933333333,
+   "end": 38.62214255555555,
    "narration_en": "So truckers are taught the opposite, the 'button hook': keep the trailer tight to the curb, and swing wide only as you finish the turn.",
    "source_audio_sha256": "5f58aabef0ace528fa17d0fdd979af7acbca8bb8a0564e0a0a6341ee7b816fff"
   },
   {
-   "start": 38.61714255555555,
-   "end": 45.382383777777775,
+   "start": 38.62214255555555,
+   "end": 45.38738377777777,
    "narration_en": "That's what 'wide right turns' signs mean: that gap is the truck's room. Never pass a turning truck on the right.",
    "source_audio_sha256": "b5b51f6558e80e356a0cea7df9f5202f8a54e7049f98a6729080e4d3406f7b2a"
   },
   {
-   "start": 45.382383777777775,
+   "start": 45.38738377777777,
    "end": 48.471,
    "narration_en": "Squeeze in anyway, and your car becomes the curb.",
    "source_audio_sha256": "1f3b089a01ed992b6042d5aa79b103285f2b65db89d1f61efe0c4d92cafcdb45"
   }
  ],
  "silence_gaps": [
-  0.403354,
-  0.399167,
-  0.369104,
+  0.408354,
+  0.399146,
+  0.369,
   0.378771,
-  0.39325,
-  0.407083,
+  0.39825,
+  0.402083,
   0.401375,
-  0.391437,
-  0.439042
+  0.391417,
+  0.434042,
+  0.347125
  ],
  "loudness": {
   "integrated_lufs": -16.2,
   "loudness_range_lu": 2.0,
   "true_peak_dbfs": -1.4,
   "shot_integrated_lufs": [
-   -16.0,
-   -17.1,
-   -16.0,
+   -15.9,
+   -16.9,
+   -16.1,
    -15.5,
    -15.8,
    -16.4,
-   -17.3,
-   -16.3,
-   -16.1
+   -17.1,
+   -16.1,
+   -16.2
   ]
  },
  "production_approved": false,
- "narration_sha256": "910c6b7159aa875fbd5b13d0de7e3c380a27f85258470fc4a1d0feae14576252",
+ "narration_sha256": "781c0106aa85b3b470f6e6b187477d7acbb6221f7e3f20eb87d39c3c4d7524ea",
+ "first_word_onsets": [
+  0.27,
+  0.265,
+  0.27,
+  0.27,
+  0.27,
+  0.265,
+  0.275,
+  0.27,
+  0.275
+ ],
+ "voice_onset_s": 0.055,
  "tail_hold_s": 0.8
 }

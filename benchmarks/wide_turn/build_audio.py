@@ -6,6 +6,11 @@ Edited like a person would: the pauses inside a line are cut down to MAX_PAUSE, 
 (KEEP: the beat before the reveal "the 'button hook'", the one before "Never pass a turning truck on the right." and the
 one before the last line's payoff "and your car becomes the curb.").
 
+Each line's first word is timed from its sound (voice_onset): the service puts every line's first word at 0.10 s, but its sound
+starts about 0.17 s later (EP.67, measured on all nine lines; the words after it are 0.04-0.10 s late at most). Timed from the
+service, the film's first word was heard at 0.23 s while the gate read 0.06 s, and each line's first caption came early. GAP_S
+grows by the same 0.17 s, so the lines keep their pace (about 0.45 s of silence between them).
+
   python3 -m benchmarks.wide_turn.build_audio"""
 from __future__ import annotations
 
@@ -17,7 +22,8 @@ import tempfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "examples/episodes/ep67-audio"
-GAP_S = 0.08                           # (as EP.65: the silence between lines is about 0.47 s each with the voice's own fade)
+GAP_S = 0.25                           # (0.08 in EP.65-66, before the first words were timed from their sound: the same pace)
+ONSET_DB = -45.0                       # a line's sound starts at its first 5 ms frame above this (or 40 dB under its loudest frame)
 TAIL_S = 0.8                           # (the last shot runs into the first frame)
 
 
@@ -64,7 +70,32 @@ def _tighten(cap_dir: Path) -> None:
     (cap_dir / "capture.json").write_text(json.dumps(cap, indent=1))
 
 
-def _joined_capture(dst: Path) -> None:
+def voice_onset(audio: Path) -> float:
+    """Seconds to the first 5 ms frame of the recording louder than ONSET_DB (or 40 dB under its loudest frame, if that is louder)."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ar", "48000", "-ac", "1", "-f", "s16le", "-"],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float64) / 32768.0
+    hop = 240
+    m = len(x) // hop
+    lv = 10 * np.log10(np.mean(x[: m * hop].reshape(m, hop) ** 2, axis=1) + 1e-12)
+    thr = max(ONSET_DB, float(lv.max()) - 40.0)
+    return round(int(np.argmax(lv > thr)) * hop / 48000.0, 4)
+
+
+def onset_words(words: list[dict], onset: float | None) -> list[dict]:
+    """The line's words with the first one starting at its sound (pure: the timeline times the words with it too). A short first word
+    ("A") can be timed as over before its sound starts: it then ends at the next word's start (or 60 ms after its sound starts)."""
+    if onset is None or not words or not (words[0]["start"] < onset < words[0]["end"] + 0.30):
+        return list(words)
+    end = words[0]["end"]
+    if onset >= end:
+        end = min(onset + 0.06, words[1]["start"]) if len(words) > 1 else onset + 0.06
+        end = max(end, onset + 0.005)
+    return [dict(words[0], start=onset, end=round(end, 6))] + list(words[1:])
+
+
+def _joined_capture(dst: Path) -> list[float]:
     """The service can time two words as one ("Same road"); the line's text is joined to match (JOIN, put back as a space in
     the captions after the build), so every caption word keeps the service's own timing."""
     shutil.copytree(OUT / "capture", dst)
@@ -77,13 +108,20 @@ def _joined_capture(dst: Path) -> None:
         b["text"] = text
     (dst / "capture.json").write_text(json.dumps(cap, indent=1))
     _tighten(dst)
+    cap = json.loads((dst / "capture.json").read_text())
+    onsets = []
+    for i, b in enumerate(cap["beats"], 1):
+        onsets.append(voice_onset(dst / f"beat_{i:02}.mp3"))
+        b["words"] = onset_words(b["words"], onsets[-1])
+    (dst / "capture.json").write_text(json.dumps(cap, indent=1))
+    return onsets
 
 
 def main() -> dict:
     from benchmarks.road_safety import curious_mechanics_audio as cma
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw"
-        _joined_capture(Path(tmp) / "capture")
+        onsets = _joined_capture(Path(tmp) / "capture")
         cma.build(Path(tmp) / "capture", raw, 60, trim=True, gap_s=GAP_S)
         for f in (raw / "audio-validation.json", raw / "film.ass"):
             f.write_text(f.read_text().replace(JOIN, " "))
@@ -95,13 +133,15 @@ def main() -> dict:
                         "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(OUT / "narration.wav")], check=True)
         d = json.loads((lead / "audio-validation.json").read_text())
     d["seconds"] = round(d["seconds"] + TAIL_S, 3)
+    d["first_word_onsets"] = onsets                                    # (capture seconds: each line's first word, timed from its sound)
+    d["voice_onset_s"] = voice_onset(OUT / "narration.wav")            # (film seconds: when the narration's sound starts)
     d["tail_hold_s"] = TAIL_S
     d["rate"] = json.loads((OUT / "capture/capture.json").read_text())["beats"][0]["rate"]   # (the shared builder labels every film "+5%")
     d["narration_sha256"] = hashlib.sha256((OUT / "narration.wav").read_bytes()).hexdigest()
     (OUT / "audio-validation.json").write_text(json.dumps(d, indent=1))
     words = sum(len(b["narration_en"].split()) for b in d["beats"])
     return {"seconds": d["seconds"], "wpm": round(60 * words / d["seconds"], 1), "starts": [round(b["start"], 3) for b in d["beats"]],
-            "status": d["status"]}
+            "status": d["status"], "voice_onset_s": d["voice_onset_s"], "first_word_onsets": onsets}
 
 
 if __name__ == "__main__":

@@ -9,60 +9,60 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.06,0:00:00.95,Caption,,0,0,0,,This car tried
-Dialogue: 0,0:00:00.97,0:00:01.76,Caption,,0,0,0,,to slip past
-Dialogue: 0,0:00:01.78,0:00:02.53,Caption,,0,0,0,,a turning truck
-Dialogue: 0,0:00:02.55,0:00:03.12,Caption,,0,0,0,,on the right,
-Dialogue: 0,0:00:03.28,0:00:03.93,Caption,,0,0,0,,and the trailer's
-Dialogue: 0,0:00:03.94,0:00:04.92,Caption,,0,0,0,,wheels just rolled
-Dialogue: 0,0:00:04.93,0:00:05.74,Caption,,0,0,0,,onto its hood.
-Dialogue: 0,0:00:06.02,0:00:06.63,Caption,,0,0,0,,When a truck
-Dialogue: 0,0:00:06.64,0:00:07.73,Caption,,0,0,0,,turns, its back
-Dialogue: 0,0:00:07.74,0:00:08.69,Caption,,0,0,0,,wheels don't follow
-Dialogue: 0,0:00:08.70,0:00:09.47,Caption,,0,0,0,,the front ones.
-Dialogue: 0,0:00:09.63,0:00:10.43,Caption,,0,0,0,,They cut inside
-Dialogue: 0,0:00:10.44,0:00:11.15,Caption,,0,0,0,,the corner, and
-Dialogue: 0,0:00:11.16,0:00:11.75,Caption,,0,0,0,,the longer the
-Dialogue: 0,0:00:11.77,0:00:12.71,Caption,,0,0,0,,trailer, the more
-Dialogue: 0,0:00:12.72,0:00:13.27,Caption,,0,0,0,,they cut.
-Dialogue: 0,0:00:13.55,0:00:14.94,Caption,,0,0,0,,It's\Ncalled off-tracking,
-Dialogue: 0,0:00:15.08,0:00:15.45,Caption,,0,0,0,,and it can
-Dialogue: 0,0:00:15.46,0:00:16.41,Caption,,0,0,0,,roll those wheels
-Dialogue: 0,0:00:16.42,0:00:16.88,Caption,,0,0,0,,right over
-Dialogue: 0,0:00:16.89,0:00:17.37,Caption,,0,0,0,,the curb.
-Dialogue: 0,0:00:17.65,0:00:18.37,Caption,,0,0,0,,So the driver
-Dialogue: 0,0:00:18.38,0:00:19.52,Caption,,0,0,0,,swings wide, to
-Dialogue: 0,0:00:19.53,0:00:19.78,Caption,,0,0,0,,give the
-Dialogue: 0,0:00:19.80,0:00:20.48,Caption,,0,0,0,,trailer room.
-Dialogue: 0,0:00:20.76,0:00:21.60,Caption,,0,0,0,,But swing left
-Dialogue: 0,0:00:21.61,0:00:22.64,Caption,,0,0,0,,first, the 'jug
-Dialogue: 0,0:00:22.65,0:00:23.54,Caption,,0,0,0,,handle', and you
-Dialogue: 0,0:00:23.55,0:00:24.17,Caption,,0,0,0,,leave a gap
-Dialogue: 0,0:00:24.19,0:00:24.71,Caption,,0,0,0,,on the right
-Dialogue: 0,0:00:24.72,0:00:25.33,Caption,,0,0,0,,that looks just
-Dialogue: 0,0:00:25.34,0:00:26.05,Caption,,0,0,0,,like a lane.
-Dialogue: 0,0:00:26.33,0:00:27.12,Caption,,0,0,0,,A car slips
-Dialogue: 0,0:00:27.13,0:00:27.92,Caption,,0,0,0,,in, the truck
-Dialogue: 0,0:00:27.94,0:00:28.82,Caption,,0,0,0,,turns, and the
-Dialogue: 0,0:00:28.84,0:00:29.88,Caption,,0,0,0,,trailer cuts straight
-Dialogue: 0,0:00:29.90,0:00:30.83,Caption,,0,0,0,,across that gap.
-Dialogue: 0,0:00:31.11,0:00:31.98,Caption,,0,0,0,,So truckers are
-Dialogue: 0,0:00:31.99,0:00:32.94,Caption,,0,0,0,,taught the opposite,
-Dialogue: 0,0:00:33.24,0:00:34.08,Caption,,0,0,0,,the 'button hook':
-Dialogue: 0,0:00:34.20,0:00:34.94,Caption,,0,0,0,,keep the trailer
-Dialogue: 0,0:00:34.95,0:00:35.44,Caption,,0,0,0,,tight to the
-Dialogue: 0,0:00:35.45,0:00:36.53,Caption,,0,0,0,,curb, and swing
-Dialogue: 0,0:00:36.54,0:00:37.35,Caption,,0,0,0,,wide only as
-Dialogue: 0,0:00:37.37,0:00:37.82,Caption,,0,0,0,,you finish
-Dialogue: 0,0:00:37.83,0:00:38.40,Caption,,0,0,0,,the turn.
-Dialogue: 0,0:00:38.68,0:00:39.62,Caption,,0,0,0,,That's what 'wide
-Dialogue: 0,0:00:39.63,0:00:40.73,Caption,,0,0,0,,right turns' signs
-Dialogue: 0,0:00:40.75,0:00:41.85,Caption,,0,0,0,,mean: that gap
-Dialogue: 0,0:00:41.90,0:00:42.10,Caption,,0,0,0,,is the
-Dialogue: 0,0:00:42.12,0:00:42.76,Caption,,0,0,0,,truck's room.
-Dialogue: 0,0:00:43.06,0:00:43.83,Caption,,0,0,0,,Never pass a
-Dialogue: 0,0:00:43.84,0:00:44.67,Caption,,0,0,0,,turning truck on
-Dialogue: 0,0:00:44.68,0:00:45.16,Caption,,0,0,0,,the right.
-Dialogue: 0,0:00:45.44,0:00:46.51,Caption,,0,0,0,,Squeeze in anyway,
-Dialogue: 0,0:00:46.75,0:00:47.32,Caption,,0,0,0,,and your car
-Dialogue: 0,0:00:47.33,0:00:48.25,Caption,,0,0,0,,becomes the curb.
+Dialogue: 0,0:00:00.06,0:00:00.78,Caption,,0,0,0,,This car tried
+Dialogue: 0,0:00:00.80,0:00:01.59,Caption,,0,0,0,,to slip past
+Dialogue: 0,0:00:01.61,0:00:02.36,Caption,,0,0,0,,a turning truck
+Dialogue: 0,0:00:02.38,0:00:02.95,Caption,,0,0,0,,on the right,
+Dialogue: 0,0:00:03.11,0:00:03.76,Caption,,0,0,0,,and the trailer's
+Dialogue: 0,0:00:03.77,0:00:04.75,Caption,,0,0,0,,wheels just rolled
+Dialogue: 0,0:00:04.76,0:00:05.57,Caption,,0,0,0,,onto its hood.
+Dialogue: 0,0:00:06.02,0:00:06.46,Caption,,0,0,0,,When a truck
+Dialogue: 0,0:00:06.48,0:00:07.56,Caption,,0,0,0,,turns, its back
+Dialogue: 0,0:00:07.57,0:00:08.52,Caption,,0,0,0,,wheels don't follow
+Dialogue: 0,0:00:08.54,0:00:09.30,Caption,,0,0,0,,the front ones.
+Dialogue: 0,0:00:09.46,0:00:10.26,Caption,,0,0,0,,They cut inside
+Dialogue: 0,0:00:10.28,0:00:10.98,Caption,,0,0,0,,the corner, and
+Dialogue: 0,0:00:11.00,0:00:11.59,Caption,,0,0,0,,the longer the
+Dialogue: 0,0:00:11.60,0:00:12.55,Caption,,0,0,0,,trailer, the more
+Dialogue: 0,0:00:12.56,0:00:13.11,Caption,,0,0,0,,they cut.
+Dialogue: 0,0:00:13.56,0:00:14.78,Caption,,0,0,0,,It's\Ncalled off-tracking,
+Dialogue: 0,0:00:14.91,0:00:15.28,Caption,,0,0,0,,and it can
+Dialogue: 0,0:00:15.30,0:00:16.25,Caption,,0,0,0,,roll those wheels
+Dialogue: 0,0:00:16.26,0:00:16.71,Caption,,0,0,0,,right over
+Dialogue: 0,0:00:16.73,0:00:17.21,Caption,,0,0,0,,the curb.
+Dialogue: 0,0:00:17.66,0:00:18.20,Caption,,0,0,0,,So the driver
+Dialogue: 0,0:00:18.22,0:00:19.36,Caption,,0,0,0,,swings wide, to
+Dialogue: 0,0:00:19.37,0:00:19.62,Caption,,0,0,0,,give the
+Dialogue: 0,0:00:19.63,0:00:20.32,Caption,,0,0,0,,trailer room.
+Dialogue: 0,0:00:20.77,0:00:21.44,Caption,,0,0,0,,But swing left
+Dialogue: 0,0:00:21.45,0:00:22.47,Caption,,0,0,0,,first, the 'jug
+Dialogue: 0,0:00:22.49,0:00:23.38,Caption,,0,0,0,,handle', and you
+Dialogue: 0,0:00:23.39,0:00:24.01,Caption,,0,0,0,,leave a gap
+Dialogue: 0,0:00:24.02,0:00:24.54,Caption,,0,0,0,,on the right
+Dialogue: 0,0:00:24.56,0:00:25.16,Caption,,0,0,0,,that looks just
+Dialogue: 0,0:00:25.18,0:00:25.89,Caption,,0,0,0,,like a lane.
+Dialogue: 0,0:00:26.34,0:00:26.96,Caption,,0,0,0,,A car slips
+Dialogue: 0,0:00:26.97,0:00:27.76,Caption,,0,0,0,,in, the truck
+Dialogue: 0,0:00:27.78,0:00:28.66,Caption,,0,0,0,,turns, and the
+Dialogue: 0,0:00:28.68,0:00:29.72,Caption,,0,0,0,,trailer cuts straight
+Dialogue: 0,0:00:29.74,0:00:30.67,Caption,,0,0,0,,across that gap.
+Dialogue: 0,0:00:31.12,0:00:31.81,Caption,,0,0,0,,So truckers are
+Dialogue: 0,0:00:31.82,0:00:32.77,Caption,,0,0,0,,taught the opposite,
+Dialogue: 0,0:00:33.07,0:00:33.91,Caption,,0,0,0,,the 'button hook':
+Dialogue: 0,0:00:34.03,0:00:34.78,Caption,,0,0,0,,keep the trailer
+Dialogue: 0,0:00:34.79,0:00:35.27,Caption,,0,0,0,,tight to the
+Dialogue: 0,0:00:35.28,0:00:36.36,Caption,,0,0,0,,curb, and swing
+Dialogue: 0,0:00:36.38,0:00:37.19,Caption,,0,0,0,,wide only as
+Dialogue: 0,0:00:37.20,0:00:37.66,Caption,,0,0,0,,you finish
+Dialogue: 0,0:00:37.67,0:00:38.23,Caption,,0,0,0,,the turn.
+Dialogue: 0,0:00:38.68,0:00:39.46,Caption,,0,0,0,,That's what 'wide
+Dialogue: 0,0:00:39.47,0:00:40.57,Caption,,0,0,0,,right turns' signs
+Dialogue: 0,0:00:40.58,0:00:41.69,Caption,,0,0,0,,mean: that gap
+Dialogue: 0,0:00:41.73,0:00:41.94,Caption,,0,0,0,,is the
+Dialogue: 0,0:00:41.95,0:00:42.60,Caption,,0,0,0,,truck's room.
+Dialogue: 0,0:00:42.90,0:00:43.67,Caption,,0,0,0,,Never pass a
+Dialogue: 0,0:00:43.68,0:00:44.50,Caption,,0,0,0,,turning truck on
+Dialogue: 0,0:00:44.52,0:00:45.00,Caption,,0,0,0,,the right.
+Dialogue: 0,0:00:45.45,0:00:46.34,Caption,,0,0,0,,Squeeze in anyway,
+Dialogue: 0,0:00:46.58,0:00:47.15,Caption,,0,0,0,,and your car
+Dialogue: 0,0:00:47.16,0:00:48.08,Caption,,0,0,0,,becomes the curb.
