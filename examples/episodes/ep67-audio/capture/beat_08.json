@@ -1,0 +1,116 @@
+{
+  "text": "That's what 'wide right turns' signs mean: that gap is the truck's room. Never pass a turning truck on the right.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.361
+    },
+    {
+      "text": "what",
+      "start": 0.374708,
+      "end": 0.525791
+    },
+    {
+      "text": "wide",
+      "start": 0.773083,
+      "end": 1.130208
+    },
+    {
+      "text": "right",
+      "start": 1.143958,
+      "end": 1.391208
+    },
+    {
+      "text": "turns'",
+      "start": 1.404958,
+      "end": 1.803291
+    },
+    {
+      "text": "signs",
+      "start": 1.817041,
+      "end": 2.242874
+    },
+    {
+      "text": "mean",
+      "start": 2.256583,
+      "end": 2.627458
+    },
+    {
+      "text": "that",
+      "start": 2.970875,
+      "end": 3.163166
+    },
+    {
+      "text": "gap",
+      "start": 3.176916,
+      "end": 3.547791
+    },
+    {
+      "text": "is",
+      "start": 3.589,
+      "end": 3.685166
+    },
+    {
+      "text": "the",
+      "start": 3.698916,
+      "end": 3.795082
+    },
+    {
+      "text": "truck's",
+      "start": 3.808791,
+      "end": 4.193416
+    },
+    {
+      "text": "room",
+      "start": 4.207125,
+      "end": 4.454375
+    },
+    {
+      "text": "Never",
+      "start": 4.857708,
+      "end": 5.242333
+    },
+    {
+      "text": "pass",
+      "start": 5.256041,
+      "end": 5.544499
+    },
+    {
+      "text": "a",
+      "start": 5.55825,
+      "end": 5.626916
+    },
+    {
+      "text": "turning",
+      "start": 5.640666,
+      "end": 5.970332
+    },
+    {
+      "text": "truck",
+      "start": 5.984083,
+      "end": 6.368708
+    },
+    {
+      "text": "on",
+      "start": 6.382416,
+      "end": 6.464832
+    },
+    {
+      "text": "the",
+      "start": 6.478583,
+      "end": 6.588458
+    },
+    {
+      "text": "right",
+      "start": 6.602208,
+      "end": 6.959333
+    }
+  ],
+  "duration": 7.368,
+  "audio_sha256": "f9a200988d39341374eeb5de42198843925ea0d3bd14d5651f2e54d74f86739c",
+  "available_seconds": 6.599999999999994,
+  "fits": false
+}

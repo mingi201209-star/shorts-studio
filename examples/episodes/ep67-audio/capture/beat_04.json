@@ -1,0 +1,61 @@
+{
+  "text": "So the driver swings wide, to give the trailer room.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.3335
+    },
+    {
+      "text": "the",
+      "start": 0.34725,
+      "end": 0.415916
+    },
+    {
+      "text": "driver",
+      "start": 0.429666,
+      "end": 0.814291
+    },
+    {
+      "text": "swings",
+      "start": 0.828041,
+      "end": 1.240124
+    },
+    {
+      "text": "wide",
+      "start": 1.253833,
+      "end": 1.734583
+    },
+    {
+      "text": "to",
+      "start": 1.885708,
+      "end": 1.968124
+    },
+    {
+      "text": "give",
+      "start": 1.981875,
+      "end": 2.146708
+    },
+    {
+      "text": "the",
+      "start": 2.160458,
+      "end": 2.229124
+    },
+    {
+      "text": "trailer",
+      "start": 2.242875,
+      "end": 2.668708
+    },
+    {
+      "text": "room",
+      "start": 2.682416,
+      "end": 2.929666
+    }
+  ],
+  "duration": 3.336,
+  "audio_sha256": "aaf8d2650a1054a153815a192fea902403d3d0dadad494b45ba1769922d23090",
+  "available_seconds": 3.1000000000000014,
+  "fits": false
+}

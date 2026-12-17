@@ -1,0 +1,379 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-9%",
+ "seconds": 49.271,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.952874,
+   "text": "This car tried"
+  },
+  {
+   "start": 0.966583,
+   "end": 1.763291,
+   "text": "to slip past"
+  },
+  {
+   "start": 1.7770409999999999,
+   "end": 2.532499,
+   "text": "a turning truck"
+  },
+  {
+   "start": 2.54625,
+   "end": 3.123166,
+   "text": "on the right,"
+  },
+  {
+   "start": 3.283166,
+   "end": 3.928749,
+   "text": "and the trailer's"
+  },
+  {
+   "start": 3.9424989999999998,
+   "end": 4.91779,
+   "text": "wheels just rolled"
+  },
+  {
+   "start": 4.931541,
+   "end": 5.741957,
+   "text": "onto its hood."
+  },
+  {
+   "start": 6.021907222222222,
+   "end": 6.626281222222222,
+   "text": "When a truck"
+  },
+  {
+   "start": 6.640032222222222,
+   "end": 7.725198222222222,
+   "text": "turns, its back"
+  },
+  {
+   "start": 7.738948222222222,
+   "end": 8.686740222222223,
+   "text": "wheels don't follow"
+  },
+  {
+   "start": 8.700490222222223,
+   "end": 9.469698222222224,
+   "text": "the front ones."
+  },
+  {
+   "start": 9.629698222222222,
+   "end": 10.426406222222223,
+   "text": "They cut inside"
+  },
+  {
+   "start": 10.440156222222223,
+   "end": 11.149614222222223,
+   "text": "the corner, and"
+  },
+  {
+   "start": 11.163323222222223,
+   "end": 11.753989222222224,
+   "text": "the longer the"
+  },
+  {
+   "start": 11.767739222222222,
+   "end": 12.710696222222223,
+   "text": "trailer, the more"
+  },
+  {
+   "start": 12.724405222222224,
+   "end": 13.273863222222223,
+   "text": "they cut."
+  },
+  {
+   "start": 13.553813444444446,
+   "end": 14.941187444444445,
+   "text": "It's\\Ncalled off-tracking,"
+  },
+  {
+   "start": 15.078521444444446,
+   "end": 15.449395444444447,
+   "text": "and it can"
+  },
+  {
+   "start": 15.463146444444446,
+   "end": 16.410937444444446,
+   "text": "roll those wheels"
+  },
+  {
+   "start": 16.424688444444445,
+   "end": 16.877979444444446,
+   "text": "right over"
+  },
+  {
+   "start": 16.891729444444447,
+   "end": 17.372521444444445,
+   "text": "the curb."
+  },
+  {
+   "start": 17.65247166666667,
+   "end": 18.36676266666667,
+   "text": "So the driver"
+  },
+  {
+   "start": 18.380512666666668,
+   "end": 19.52059566666667,
+   "text": "swings wide, to"
+  },
+  {
+   "start": 19.534346666666668,
+   "end": 19.781595666666668,
+   "text": "give the"
+  },
+  {
+   "start": 19.79534666666667,
+   "end": 20.48213766666667,
+   "text": "trailer room."
+  },
+  {
+   "start": 20.762087888888892,
+   "end": 21.600003888888892,
+   "text": "But swing left"
+  },
+  {
+   "start": 21.61375388888889,
+   "end": 22.63916988888889,
+   "text": "first, the 'jug"
+  },
+  {
+   "start": 22.65287788888889,
+   "end": 23.54091988888889,
+   "text": "handle', and you"
+  },
+  {
+   "start": 23.55462788888889,
+   "end": 24.17275188888889,
+   "text": "leave a gap"
+  },
+  {
+   "start": 24.186502888888892,
+   "end": 24.70850288888889,
+   "text": "on the right"
+  },
+  {
+   "start": 24.722210888888892,
+   "end": 25.326626888888892,
+   "text": "that looks just"
+  },
+  {
+   "start": 25.34037788888889,
+   "end": 26.05462788888889,
+   "text": "like a lane."
+  },
+  {
+   "start": 26.334578111111114,
+   "end": 27.11753611111111,
+   "text": "A car slips"
+  },
+  {
+   "start": 27.131286111111113,
+   "end": 27.923119111111113,
+   "text": "in, the truck"
+  },
+  {
+   "start": 27.936870111111112,
+   "end": 28.824869111111113,
+   "text": "turns, and the"
+  },
+  {
+   "start": 28.83861911111111,
+   "end": 29.88257711111111,
+   "text": "trailer cuts straight"
+  },
+  {
+   "start": 29.896328111111114,
+   "end": 30.83036911111111,
+   "text": "across that gap."
+  },
+  {
+   "start": 31.110319333333337,
+   "end": 31.975735333333333,
+   "text": "So truckers are"
+  },
+  {
+   "start": 31.98944433333334,
+   "end": 32.937235333333334,
+   "text": "taught the opposite,"
+  },
+  {
+   "start": 33.23723533333334,
+   "end": 34.075152333333335,
+   "text": "the 'button hook':"
+  },
+  {
+   "start": 34.19877733333333,
+   "end": 34.94052633333334,
+   "text": "keep the trailer"
+  },
+  {
+   "start": 34.95427733333334,
+   "end": 35.43502733333334,
+   "text": "tight to the"
+  },
+  {
+   "start": 35.44877733333333,
+   "end": 36.529110333333335,
+   "text": "curb, and swing"
+  },
+  {
+   "start": 36.54281833333334,
+   "end": 37.35327633333333,
+   "text": "wide only as"
+  },
+  {
+   "start": 37.36698533333333,
+   "end": 37.820317333333335,
+   "text": "you finish"
+  },
+  {
+   "start": 37.834026333333334,
+   "end": 38.39719233333334,
+   "text": "the turn."
+  },
+  {
+   "start": 38.677142555555555,
+   "end": 39.62005855555555,
+   "text": "That's what 'wide"
+  },
+  {
+   "start": 39.633808555555554,
+   "end": 40.732724555555556,
+   "text": "right turns' signs"
+  },
+  {
+   "start": 40.746433555555555,
+   "end": 41.854224555555554,
+   "text": "mean: that gap"
+  },
+  {
+   "start": 41.895433555555556,
+   "end": 42.10151555555555,
+   "text": "is the"
+  },
+  {
+   "start": 42.11522455555556,
+   "end": 42.760808555555556,
+   "text": "truck's room."
+  },
+  {
+   "start": 43.06080855555555,
+   "end": 43.83001655555555,
+   "text": "Never pass a"
+  },
+  {
+   "start": 43.843766555555554,
+   "end": 44.66793255555555,
+   "text": "turning truck on"
+  },
+  {
+   "start": 44.68168355555555,
+   "end": 45.16243355555555,
+   "text": "the right."
+  },
+  {
+   "start": 45.44238377777778,
+   "end": 46.51379977777778,
+   "text": "Squeeze in anyway,"
+  },
+  {
+   "start": 46.75379977777778,
+   "end": 47.31700877777778,
+   "text": "and your car"
+  },
+  {
+   "start": 47.330758777777774,
+   "end": 48.25104977777777,
+   "text": "becomes the curb."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.961907222222222,
+   "narration_en": "This car tried to slip past a turning truck on the right, and the trailer's wheels just rolled onto its hood.",
+   "source_audio_sha256": "c4a107bbd803209a20eb4e18dcb708eb9d2e2d1cd3fcaa2b157caefa1e2ac570"
+  },
+  {
+   "start": 5.961907222222222,
+   "end": 13.493813444444445,
+   "narration_en": "When a truck turns, its back wheels don't follow the front ones. They cut inside the corner, and the longer the trailer, the more they cut.",
+   "source_audio_sha256": "adc804cb8777e415c1781aa659384d9ac3be10af9d8ac3277a157a0e7a53adbd"
+  },
+  {
+   "start": 13.493813444444445,
+   "end": 17.59247166666667,
+   "narration_en": "It's called off-tracking, and it can roll those wheels right over the curb.",
+   "source_audio_sha256": "29d01fe1a13c72e29260aa79b9376e9ba665be5ad5fa2adbbcbb790ce3a38d07"
+  },
+  {
+   "start": 17.59247166666667,
+   "end": 20.70208788888889,
+   "narration_en": "So the driver swings wide, to give the trailer room.",
+   "source_audio_sha256": "aaf8d2650a1054a153815a192fea902403d3d0dadad494b45ba1769922d23090"
+  },
+  {
+   "start": 20.70208788888889,
+   "end": 26.27457811111111,
+   "narration_en": "But swing left first, the 'jug handle', and you leave a gap on the right that looks just like a lane.",
+   "source_audio_sha256": "7f8091e066a48679c2a59e5d91148e4d4a235a5c1ae2cb2c8f74427e03253e94"
+  },
+  {
+   "start": 26.27457811111111,
+   "end": 31.050319333333334,
+   "narration_en": "A car slips in, the truck turns, and the trailer cuts straight across that gap.",
+   "source_audio_sha256": "9d6c37ebf04f78ceef28ff72daf0a7e59856f9f39ad6a77b3c34f1b1440de863"
+  },
+  {
+   "start": 31.050319333333334,
+   "end": 38.61714255555555,
+   "narration_en": "So truckers are taught the opposite, the 'button hook': keep the trailer tight to the curb, and swing wide only as you finish the turn.",
+   "source_audio_sha256": "5f58aabef0ace528fa17d0fdd979af7acbca8bb8a0564e0a0a6341ee7b816fff"
+  },
+  {
+   "start": 38.61714255555555,
+   "end": 45.382383777777775,
+   "narration_en": "That's what 'wide right turns' signs mean: that gap is the truck's room. Never pass a turning truck on the right.",
+   "source_audio_sha256": "b5b51f6558e80e356a0cea7df9f5202f8a54e7049f98a6729080e4d3406f7b2a"
+  },
+  {
+   "start": 45.382383777777775,
+   "end": 48.471,
+   "narration_en": "Squeeze in anyway, and your car becomes the curb.",
+   "source_audio_sha256": "1f3b089a01ed992b6042d5aa79b103285f2b65db89d1f61efe0c4d92cafcdb45"
+  }
+ ],
+ "silence_gaps": [
+  0.403354,
+  0.399167,
+  0.369104,
+  0.378771,
+  0.39325,
+  0.407083,
+  0.401375,
+  0.391437,
+  0.439042
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.0,
+   -17.1,
+   -16.0,
+   -15.5,
+   -15.8,
+   -16.4,
+   -17.3,
+   -16.3,
+   -16.1
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "910c6b7159aa875fbd5b13d0de7e3c380a27f85258470fc4a1d0feae14576252",
+ "tail_hold_s": 0.8
+}

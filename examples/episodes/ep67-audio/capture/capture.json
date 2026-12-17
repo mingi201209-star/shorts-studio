@@ -1,0 +1,912 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "This car tried to slip past a turning truck on the right, and the trailer's wheels just rolled onto its hood.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.1,
+          "end": 0.361
+        },
+        {
+          "text": "car",
+          "start": 0.374708,
+          "end": 0.676916
+        },
+        {
+          "text": "tried",
+          "start": 0.690666,
+          "end": 0.992874
+        },
+        {
+          "text": "to",
+          "start": 1.006583,
+          "end": 1.075249
+        },
+        {
+          "text": "slip",
+          "start": 1.089,
+          "end": 1.432416
+        },
+        {
+          "text": "past",
+          "start": 1.446166,
+          "end": 1.803291
+        },
+        {
+          "text": "a",
+          "start": 1.817041,
+          "end": 1.871999
+        },
+        {
+          "text": "turning",
+          "start": 1.885708,
+          "end": 2.242833
+        },
+        {
+          "text": "truck",
+          "start": 2.256583,
+          "end": 2.572499
+        },
+        {
+          "text": "on",
+          "start": 2.58625,
+          "end": 2.668666
+        },
+        {
+          "text": "the",
+          "start": 2.682416,
+          "end": 2.792291
+        },
+        {
+          "text": "right",
+          "start": 2.806041,
+          "end": 3.163166
+        },
+        {
+          "text": "and",
+          "start": 3.589,
+          "end": 3.657666
+        },
+        {
+          "text": "the",
+          "start": 3.671416,
+          "end": 3.740082
+        },
+        {
+          "text": "trailer's",
+          "start": 3.753833,
+          "end": 4.234583
+        },
+        {
+          "text": "wheels",
+          "start": 4.248333,
+          "end": 4.577999
+        },
+        {
+          "text": "just",
+          "start": 4.59175,
+          "end": 4.893958
+        },
+        {
+          "text": "rolled",
+          "start": 4.907708,
+          "end": 5.223624
+        },
+        {
+          "text": "onto",
+          "start": 5.237375,
+          "end": 5.553291
+        },
+        {
+          "text": "its",
+          "start": 5.567041,
+          "end": 5.718124
+        },
+        {
+          "text": "hood",
+          "start": 5.731875,
+          "end": 6.047791
+        }
+      ],
+      "duration": 6.456,
+      "audio_sha256": "661ef3fa6b6772b1b9e8e76c65abaa6ff1cde237b2afb0f76e569ad670aba56b",
+      "available_seconds": 6.6,
+      "fits": true
+    },
+    {
+      "text": "When a truck turns, its back wheels don't follow the front ones. They cut inside the corner, and the longer the trailer, the more they cut.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "When",
+          "start": 0.1,
+          "end": 0.306041
+        },
+        {
+          "text": "a",
+          "start": 0.319791,
+          "end": 0.374749
+        },
+        {
+          "text": "truck",
+          "start": 0.388458,
+          "end": 0.704374
+        },
+        {
+          "text": "turns",
+          "start": 0.718125,
+          "end": 1.185166
+        },
+        {
+          "text": "its",
+          "start": 1.322541,
+          "end": 1.473624
+        },
+        {
+          "text": "back",
+          "start": 1.487375,
+          "end": 1.803291
+        },
+        {
+          "text": "wheels",
+          "start": 1.817041,
+          "end": 2.119249
+        },
+        {
+          "text": "don't",
+          "start": 2.132958,
+          "end": 2.393958
+        },
+        {
+          "text": "follow",
+          "start": 2.407708,
+          "end": 2.764833
+        },
+        {
+          "text": "the",
+          "start": 2.778583,
+          "end": 2.860999
+        },
+        {
+          "text": "front",
+          "start": 2.874708,
+          "end": 3.135708
+        },
+        {
+          "text": "ones",
+          "start": 3.149458,
+          "end": 3.547791
+        },
+        {
+          "text": "They",
+          "start": 3.951083,
+          "end": 4.143374
+        },
+        {
+          "text": "cut",
+          "start": 4.157125,
+          "end": 4.335708
+        },
+        {
+          "text": "inside",
+          "start": 4.349458,
+          "end": 4.747791
+        },
+        {
+          "text": "the",
+          "start": 4.761541,
+          "end": 4.830207
+        },
+        {
+          "text": "corner",
+          "start": 4.843958,
+          "end": 5.256041
+        },
+        {
+          "text": "and",
+          "start": 5.585708,
+          "end": 5.640666
+        },
+        {
+          "text": "the",
+          "start": 5.654375,
+          "end": 5.750541
+        },
+        {
+          "text": "longer",
+          "start": 5.764291,
+          "end": 6.162624
+        },
+        {
+          "text": "the",
+          "start": 6.176375,
+          "end": 6.245041
+        },
+        {
+          "text": "trailer",
+          "start": 6.258791,
+          "end": 6.739541
+        },
+        {
+          "text": "the",
+          "start": 7.0555,
+          "end": 7.137916
+        },
+        {
+          "text": "more",
+          "start": 7.151666,
+          "end": 7.357707
+        },
+        {
+          "text": "they",
+          "start": 7.371416,
+          "end": 7.495041
+        },
+        {
+          "text": "cut",
+          "start": 7.508791,
+          "end": 7.920874
+        }
+      ],
+      "duration": 8.328,
+      "audio_sha256": "3421ccfec361a53408718f3dfc82196f8eb0205a2150183d7938e465a725bb4d",
+      "available_seconds": 8.200000000000001,
+      "fits": false
+    },
+    {
+      "text": "It's called off-tracking, and it can roll those wheels right over the curb.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.1,
+          "end": 0.3335
+        },
+        {
+          "text": "called",
+          "start": 0.34725,
+          "end": 0.663166
+        },
+        {
+          "text": "off-tracking",
+          "start": 0.676916,
+          "end": 1.487374
+        },
+        {
+          "text": "and",
+          "start": 1.624708,
+          "end": 1.693374
+        },
+        {
+          "text": "it",
+          "start": 1.707125,
+          "end": 1.789541
+        },
+        {
+          "text": "can",
+          "start": 1.803291,
+          "end": 1.995582
+        },
+        {
+          "text": "roll",
+          "start": 2.009333,
+          "end": 2.297791
+        },
+        {
+          "text": "those",
+          "start": 2.311541,
+          "end": 2.545041
+        },
+        {
+          "text": "wheels",
+          "start": 2.558791,
+          "end": 2.957124
+        },
+        {
+          "text": "right",
+          "start": 2.970875,
+          "end": 3.204375
+        },
+        {
+          "text": "over",
+          "start": 3.218125,
+          "end": 3.424166
+        },
+        {
+          "text": "the",
+          "start": 3.437916,
+          "end": 3.520332
+        },
+        {
+          "text": "curb",
+          "start": 3.534083,
+          "end": 3.918708
+        }
+      ],
+      "duration": 4.344,
+      "audio_sha256": "29d01fe1a13c72e29260aa79b9376e9ba665be5ad5fa2adbbcbb790ce3a38d07",
+      "available_seconds": 4.099999999999998,
+      "fits": false
+    },
+    {
+      "text": "So the driver swings wide, to give the trailer room.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.3335
+        },
+        {
+          "text": "the",
+          "start": 0.34725,
+          "end": 0.415916
+        },
+        {
+          "text": "driver",
+          "start": 0.429666,
+          "end": 0.814291
+        },
+        {
+          "text": "swings",
+          "start": 0.828041,
+          "end": 1.240124
+        },
+        {
+          "text": "wide",
+          "start": 1.253833,
+          "end": 1.734583
+        },
+        {
+          "text": "to",
+          "start": 1.885708,
+          "end": 1.968124
+        },
+        {
+          "text": "give",
+          "start": 1.981875,
+          "end": 2.146708
+        },
+        {
+          "text": "the",
+          "start": 2.160458,
+          "end": 2.229124
+        },
+        {
+          "text": "trailer",
+          "start": 2.242875,
+          "end": 2.668708
+        },
+        {
+          "text": "room",
+          "start": 2.682416,
+          "end": 2.929666
+        }
+      ],
+      "duration": 3.336,
+      "audio_sha256": "aaf8d2650a1054a153815a192fea902403d3d0dadad494b45ba1769922d23090",
+      "available_seconds": 3.1000000000000014,
+      "fits": false
+    },
+    {
+      "text": "But swing left first, the 'jug handle', and you leave a gap on the right that looks just like a lane.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.306041
+        },
+        {
+          "text": "swing",
+          "start": 0.319791,
+          "end": 0.663207
+        },
+        {
+          "text": "left",
+          "start": 0.676916,
+          "end": 0.937916
+        },
+        {
+          "text": "first",
+          "start": 0.951666,
+          "end": 1.418707
+        },
+        {
+          "text": "the",
+          "start": 1.638458,
+          "end": 1.734624
+        },
+        {
+          "text": "jug",
+          "start": 1.775833,
+          "end": 2.036833
+        },
+        {
+          "text": "handle",
+          "start": 2.050541,
+          "end": 2.558791
+        },
+        {
+          "text": "and",
+          "start": 2.888458,
+          "end": 2.970874
+        },
+        {
+          "text": "you",
+          "start": 2.984625,
+          "end": 3.10825
+        },
+        {
+          "text": "leave",
+          "start": 3.121958,
+          "end": 3.314249
+        },
+        {
+          "text": "a",
+          "start": 3.328041,
+          "end": 3.410457
+        },
+        {
+          "text": "gap",
+          "start": 3.424166,
+          "end": 3.740082
+        },
+        {
+          "text": "on",
+          "start": 3.753833,
+          "end": 3.822499
+        },
+        {
+          "text": "the",
+          "start": 3.83625,
+          "end": 3.959875
+        },
+        {
+          "text": "right",
+          "start": 3.973625,
+          "end": 4.275833
+        },
+        {
+          "text": "that",
+          "start": 4.289541,
+          "end": 4.440624
+        },
+        {
+          "text": "looks",
+          "start": 4.454375,
+          "end": 4.674166
+        },
+        {
+          "text": "just",
+          "start": 4.687916,
+          "end": 4.893957
+        },
+        {
+          "text": "like",
+          "start": 4.907708,
+          "end": 5.045083
+        },
+        {
+          "text": "a",
+          "start": 5.058791,
+          "end": 5.113749
+        },
+        {
+          "text": "lane",
+          "start": 5.127458,
+          "end": 5.621958
+        }
+      ],
+      "duration": 6.024,
+      "audio_sha256": "4581f63fc5c1f059d1328577e49e0490f93fc1bca0d4ecb8d463be9eb53826c9",
+      "available_seconds": 6.600000000000001,
+      "fits": true
+    },
+    {
+      "text": "A car slips in, the truck turns, and the trailer cuts straight across that gap.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.264833
+        },
+        {
+          "text": "car",
+          "start": 0.278583,
+          "end": 0.512083
+        },
+        {
+          "text": "slips",
+          "start": 0.525833,
+          "end": 0.882958
+        },
+        {
+          "text": "in",
+          "start": 0.896708,
+          "end": 1.130208
+        },
+        {
+          "text": "the",
+          "start": 1.418666,
+          "end": 1.487332
+        },
+        {
+          "text": "truck",
+          "start": 1.501083,
+          "end": 1.816999
+        },
+        {
+          "text": "turns",
+          "start": 1.83075,
+          "end": 2.366458
+        },
+        {
+          "text": "and",
+          "start": 2.58625,
+          "end": 2.696125
+        },
+        {
+          "text": "the",
+          "start": 2.709875,
+          "end": 2.778541
+        },
+        {
+          "text": "trailer",
+          "start": 2.792291,
+          "end": 3.218124
+        },
+        {
+          "text": "cuts",
+          "start": 3.231875,
+          "end": 3.492875
+        },
+        {
+          "text": "straight",
+          "start": 3.506583,
+          "end": 3.836249
+        },
+        {
+          "text": "across",
+          "start": 3.85,
+          "end": 4.220875
+        },
+        {
+          "text": "that",
+          "start": 4.234625,
+          "end": 4.399458
+        },
+        {
+          "text": "gap",
+          "start": 4.413166,
+          "end": 4.784041
+        }
+      ],
+      "duration": 5.208,
+      "audio_sha256": "cdcd1a7d762a3555b92440277a4ae710728844b25dbb825102ee9fdad8539d96",
+      "available_seconds": 4.699999999999996,
+      "fits": false
+    },
+    {
+      "text": "So truckers are taught the opposite, the 'button hook': keep the trailer tight to the curb, and swing wide only as you finish the turn.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.374708
+        },
+        {
+          "text": "truckers",
+          "start": 0.388458,
+          "end": 0.855499
+        },
+        {
+          "text": "are",
+          "start": 0.86925,
+          "end": 0.965416
+        },
+        {
+          "text": "taught",
+          "start": 0.979125,
+          "end": 1.212625
+        },
+        {
+          "text": "the",
+          "start": 1.226375,
+          "end": 1.36375
+        },
+        {
+          "text": "opposite",
+          "start": 1.377458,
+          "end": 1.926916
+        },
+        {
+          "text": "the",
+          "start": 2.256583,
+          "end": 2.366458
+        },
+        {
+          "text": "button",
+          "start": 2.407708,
+          "end": 2.723624
+        },
+        {
+          "text": "hook",
+          "start": 2.737375,
+          "end": 3.0945
+        },
+        {
+          "text": "keep",
+          "start": 3.218125,
+          "end": 3.465375
+        },
+        {
+          "text": "the",
+          "start": 3.479125,
+          "end": 3.547791
+        },
+        {
+          "text": "trailer",
+          "start": 3.561541,
+          "end": 3.959874
+        },
+        {
+          "text": "tight",
+          "start": 3.973625,
+          "end": 4.234625
+        },
+        {
+          "text": "to",
+          "start": 4.248333,
+          "end": 4.330749
+        },
+        {
+          "text": "the",
+          "start": 4.3445,
+          "end": 4.454375
+        },
+        {
+          "text": "curb",
+          "start": 4.468125,
+          "end": 4.907666
+        },
+        {
+          "text": "and",
+          "start": 5.264833,
+          "end": 5.347249
+        },
+        {
+          "text": "swing",
+          "start": 5.361,
+          "end": 5.745625
+        },
+        {
+          "text": "wide",
+          "start": 5.759333,
+          "end": 6.130208
+        },
+        {
+          "text": "only",
+          "start": 6.157708,
+          "end": 6.459916
+        },
+        {
+          "text": "as",
+          "start": 6.473625,
+          "end": 6.569791
+        },
+        {
+          "text": "you",
+          "start": 6.5835,
+          "end": 6.679666
+        },
+        {
+          "text": "finish",
+          "start": 6.693416,
+          "end": 7.036832
+        },
+        {
+          "text": "the",
+          "start": 7.050541,
+          "end": 7.160416
+        },
+        {
+          "text": "turn",
+          "start": 7.174166,
+          "end": 7.613707
+        }
+      ],
+      "duration": 8.016,
+      "audio_sha256": "069a83176bac34682773ac654c65223568770efa8e7d7e0ee082963ce1491a9c",
+      "available_seconds": 7.900000000000006,
+      "fits": false
+    },
+    {
+      "text": "That's what 'wide right turns' signs mean: that gap is the truck's room. Never pass a turning truck on the right.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.361
+        },
+        {
+          "text": "what",
+          "start": 0.374708,
+          "end": 0.525791
+        },
+        {
+          "text": "wide",
+          "start": 0.773083,
+          "end": 1.130208
+        },
+        {
+          "text": "right",
+          "start": 1.143958,
+          "end": 1.391208
+        },
+        {
+          "text": "turns'",
+          "start": 1.404958,
+          "end": 1.803291
+        },
+        {
+          "text": "signs",
+          "start": 1.817041,
+          "end": 2.242874
+        },
+        {
+          "text": "mean",
+          "start": 2.256583,
+          "end": 2.627458
+        },
+        {
+          "text": "that",
+          "start": 2.970875,
+          "end": 3.163166
+        },
+        {
+          "text": "gap",
+          "start": 3.176916,
+          "end": 3.547791
+        },
+        {
+          "text": "is",
+          "start": 3.589,
+          "end": 3.685166
+        },
+        {
+          "text": "the",
+          "start": 3.698916,
+          "end": 3.795082
+        },
+        {
+          "text": "truck's",
+          "start": 3.808791,
+          "end": 4.193416
+        },
+        {
+          "text": "room",
+          "start": 4.207125,
+          "end": 4.454375
+        },
+        {
+          "text": "Never",
+          "start": 4.857708,
+          "end": 5.242333
+        },
+        {
+          "text": "pass",
+          "start": 5.256041,
+          "end": 5.544499
+        },
+        {
+          "text": "a",
+          "start": 5.55825,
+          "end": 5.626916
+        },
+        {
+          "text": "turning",
+          "start": 5.640666,
+          "end": 5.970332
+        },
+        {
+          "text": "truck",
+          "start": 5.984083,
+          "end": 6.368708
+        },
+        {
+          "text": "on",
+          "start": 6.382416,
+          "end": 6.464832
+        },
+        {
+          "text": "the",
+          "start": 6.478583,
+          "end": 6.588458
+        },
+        {
+          "text": "right",
+          "start": 6.602208,
+          "end": 6.959333
+        }
+      ],
+      "duration": 7.368,
+      "audio_sha256": "f9a200988d39341374eeb5de42198843925ea0d3bd14d5651f2e54d74f86739c",
+      "available_seconds": 6.599999999999994,
+      "fits": false
+    },
+    {
+      "text": "Squeeze in anyway, and your car becomes the curb.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Squeeze",
+          "start": 0.1,
+          "end": 0.525833
+        },
+        {
+          "text": "in",
+          "start": 0.539541,
+          "end": 0.635707
+        },
+        {
+          "text": "anyway",
+          "start": 0.649458,
+          "end": 1.171416
+        },
+        {
+          "text": "and",
+          "start": 1.418666,
+          "end": 1.556041
+        },
+        {
+          "text": "your",
+          "start": 1.569791,
+          "end": 1.707166
+        },
+        {
+          "text": "car",
+          "start": 1.720875,
+          "end": 1.981875
+        },
+        {
+          "text": "becomes",
+          "start": 1.995625,
+          "end": 2.393958
+        },
+        {
+          "text": "the",
+          "start": 2.407708,
+          "end": 2.503874
+        },
+        {
+          "text": "curb",
+          "start": 2.517583,
+          "end": 2.915916
+        }
+      ],
+      "duration": 3.336,
+      "audio_sha256": "516b47a59e1a89fe9175870f8db00c85ba65bfc9e7108d8d156726db32f07e5d",
+      "available_seconds": 2.8000000000000043,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 52.416,
+  "target_seconds": 30,
+  "production_approved": false
+}

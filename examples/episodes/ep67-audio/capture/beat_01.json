@@ -1,0 +1,116 @@
+{
+  "text": "This car tried to slip past a turning truck on the right, and the trailer's wheels just rolled onto its hood.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.361
+    },
+    {
+      "text": "car",
+      "start": 0.374708,
+      "end": 0.676916
+    },
+    {
+      "text": "tried",
+      "start": 0.690666,
+      "end": 0.992874
+    },
+    {
+      "text": "to",
+      "start": 1.006583,
+      "end": 1.075249
+    },
+    {
+      "text": "slip",
+      "start": 1.089,
+      "end": 1.432416
+    },
+    {
+      "text": "past",
+      "start": 1.446166,
+      "end": 1.803291
+    },
+    {
+      "text": "a",
+      "start": 1.817041,
+      "end": 1.871999
+    },
+    {
+      "text": "turning",
+      "start": 1.885708,
+      "end": 2.242833
+    },
+    {
+      "text": "truck",
+      "start": 2.256583,
+      "end": 2.572499
+    },
+    {
+      "text": "on",
+      "start": 2.58625,
+      "end": 2.668666
+    },
+    {
+      "text": "the",
+      "start": 2.682416,
+      "end": 2.792291
+    },
+    {
+      "text": "right",
+      "start": 2.806041,
+      "end": 3.163166
+    },
+    {
+      "text": "and",
+      "start": 3.589,
+      "end": 3.657666
+    },
+    {
+      "text": "the",
+      "start": 3.671416,
+      "end": 3.740082
+    },
+    {
+      "text": "trailer's",
+      "start": 3.753833,
+      "end": 4.234583
+    },
+    {
+      "text": "wheels",
+      "start": 4.248333,
+      "end": 4.577999
+    },
+    {
+      "text": "just",
+      "start": 4.59175,
+      "end": 4.893958
+    },
+    {
+      "text": "rolled",
+      "start": 4.907708,
+      "end": 5.223624
+    },
+    {
+      "text": "onto",
+      "start": 5.237375,
+      "end": 5.553291
+    },
+    {
+      "text": "its",
+      "start": 5.567041,
+      "end": 5.718124
+    },
+    {
+      "text": "hood",
+      "start": 5.731875,
+      "end": 6.047791
+    }
+  ],
+  "duration": 6.456,
+  "audio_sha256": "661ef3fa6b6772b1b9e8e76c65abaa6ff1cde237b2afb0f76e569ad670aba56b",
+  "available_seconds": 6.6,
+  "fits": true
+}

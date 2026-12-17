@@ -1,0 +1,86 @@
+{
+  "text": "A car slips in, the truck turns, and the trailer cuts straight across that gap.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.264833
+    },
+    {
+      "text": "car",
+      "start": 0.278583,
+      "end": 0.512083
+    },
+    {
+      "text": "slips",
+      "start": 0.525833,
+      "end": 0.882958
+    },
+    {
+      "text": "in",
+      "start": 0.896708,
+      "end": 1.130208
+    },
+    {
+      "text": "the",
+      "start": 1.418666,
+      "end": 1.487332
+    },
+    {
+      "text": "truck",
+      "start": 1.501083,
+      "end": 1.816999
+    },
+    {
+      "text": "turns",
+      "start": 1.83075,
+      "end": 2.366458
+    },
+    {
+      "text": "and",
+      "start": 2.58625,
+      "end": 2.696125
+    },
+    {
+      "text": "the",
+      "start": 2.709875,
+      "end": 2.778541
+    },
+    {
+      "text": "trailer",
+      "start": 2.792291,
+      "end": 3.218124
+    },
+    {
+      "text": "cuts",
+      "start": 3.231875,
+      "end": 3.492875
+    },
+    {
+      "text": "straight",
+      "start": 3.506583,
+      "end": 3.836249
+    },
+    {
+      "text": "across",
+      "start": 3.85,
+      "end": 4.220875
+    },
+    {
+      "text": "that",
+      "start": 4.234625,
+      "end": 4.399458
+    },
+    {
+      "text": "gap",
+      "start": 4.413166,
+      "end": 4.784041
+    }
+  ],
+  "duration": 5.208,
+  "audio_sha256": "cdcd1a7d762a3555b92440277a4ae710728844b25dbb825102ee9fdad8539d96",
+  "available_seconds": 4.699999999999996,
+  "fits": false
+}

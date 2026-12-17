@@ -1,0 +1,116 @@
+{
+  "text": "But swing left first, the 'jug handle', and you leave a gap on the right that looks just like a lane.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.306041
+    },
+    {
+      "text": "swing",
+      "start": 0.319791,
+      "end": 0.663207
+    },
+    {
+      "text": "left",
+      "start": 0.676916,
+      "end": 0.937916
+    },
+    {
+      "text": "first",
+      "start": 0.951666,
+      "end": 1.418707
+    },
+    {
+      "text": "the",
+      "start": 1.638458,
+      "end": 1.734624
+    },
+    {
+      "text": "jug",
+      "start": 1.775833,
+      "end": 2.036833
+    },
+    {
+      "text": "handle",
+      "start": 2.050541,
+      "end": 2.558791
+    },
+    {
+      "text": "and",
+      "start": 2.888458,
+      "end": 2.970874
+    },
+    {
+      "text": "you",
+      "start": 2.984625,
+      "end": 3.10825
+    },
+    {
+      "text": "leave",
+      "start": 3.121958,
+      "end": 3.314249
+    },
+    {
+      "text": "a",
+      "start": 3.328041,
+      "end": 3.410457
+    },
+    {
+      "text": "gap",
+      "start": 3.424166,
+      "end": 3.740082
+    },
+    {
+      "text": "on",
+      "start": 3.753833,
+      "end": 3.822499
+    },
+    {
+      "text": "the",
+      "start": 3.83625,
+      "end": 3.959875
+    },
+    {
+      "text": "right",
+      "start": 3.973625,
+      "end": 4.275833
+    },
+    {
+      "text": "that",
+      "start": 4.289541,
+      "end": 4.440624
+    },
+    {
+      "text": "looks",
+      "start": 4.454375,
+      "end": 4.674166
+    },
+    {
+      "text": "just",
+      "start": 4.687916,
+      "end": 4.893957
+    },
+    {
+      "text": "like",
+      "start": 4.907708,
+      "end": 5.045083
+    },
+    {
+      "text": "a",
+      "start": 5.058791,
+      "end": 5.113749
+    },
+    {
+      "text": "lane",
+      "start": 5.127458,
+      "end": 5.621958
+    }
+  ],
+  "duration": 6.024,
+  "audio_sha256": "4581f63fc5c1f059d1328577e49e0490f93fc1bca0d4ecb8d463be9eb53826c9",
+  "available_seconds": 6.600000000000001,
+  "fits": true
+}

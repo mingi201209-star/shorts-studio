@@ -1,0 +1,141 @@
+{
+  "text": "When a truck turns, its back wheels don't follow the front ones. They cut inside the corner, and the longer the trailer, the more they cut.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "When",
+      "start": 0.1,
+      "end": 0.306041
+    },
+    {
+      "text": "a",
+      "start": 0.319791,
+      "end": 0.374749
+    },
+    {
+      "text": "truck",
+      "start": 0.388458,
+      "end": 0.704374
+    },
+    {
+      "text": "turns",
+      "start": 0.718125,
+      "end": 1.185166
+    },
+    {
+      "text": "its",
+      "start": 1.322541,
+      "end": 1.473624
+    },
+    {
+      "text": "back",
+      "start": 1.487375,
+      "end": 1.803291
+    },
+    {
+      "text": "wheels",
+      "start": 1.817041,
+      "end": 2.119249
+    },
+    {
+      "text": "don't",
+      "start": 2.132958,
+      "end": 2.393958
+    },
+    {
+      "text": "follow",
+      "start": 2.407708,
+      "end": 2.764833
+    },
+    {
+      "text": "the",
+      "start": 2.778583,
+      "end": 2.860999
+    },
+    {
+      "text": "front",
+      "start": 2.874708,
+      "end": 3.135708
+    },
+    {
+      "text": "ones",
+      "start": 3.149458,
+      "end": 3.547791
+    },
+    {
+      "text": "They",
+      "start": 3.951083,
+      "end": 4.143374
+    },
+    {
+      "text": "cut",
+      "start": 4.157125,
+      "end": 4.335708
+    },
+    {
+      "text": "inside",
+      "start": 4.349458,
+      "end": 4.747791
+    },
+    {
+      "text": "the",
+      "start": 4.761541,
+      "end": 4.830207
+    },
+    {
+      "text": "corner",
+      "start": 4.843958,
+      "end": 5.256041
+    },
+    {
+      "text": "and",
+      "start": 5.585708,
+      "end": 5.640666
+    },
+    {
+      "text": "the",
+      "start": 5.654375,
+      "end": 5.750541
+    },
+    {
+      "text": "longer",
+      "start": 5.764291,
+      "end": 6.162624
+    },
+    {
+      "text": "the",
+      "start": 6.176375,
+      "end": 6.245041
+    },
+    {
+      "text": "trailer",
+      "start": 6.258791,
+      "end": 6.739541
+    },
+    {
+      "text": "the",
+      "start": 7.0555,
+      "end": 7.137916
+    },
+    {
+      "text": "more",
+      "start": 7.151666,
+      "end": 7.357707
+    },
+    {
+      "text": "they",
+      "start": 7.371416,
+      "end": 7.495041
+    },
+    {
+      "text": "cut",
+      "start": 7.508791,
+      "end": 7.920874
+    }
+  ],
+  "duration": 8.328,
+  "audio_sha256": "3421ccfec361a53408718f3dfc82196f8eb0205a2150183d7938e465a725bb4d",
+  "available_seconds": 8.200000000000001,
+  "fits": false
+}

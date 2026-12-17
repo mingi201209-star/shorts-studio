@@ -1,0 +1,136 @@
+{
+  "text": "So truckers are taught the opposite, the 'button hook': keep the trailer tight to the curb, and swing wide only as you finish the turn.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.374708
+    },
+    {
+      "text": "truckers",
+      "start": 0.388458,
+      "end": 0.855499
+    },
+    {
+      "text": "are",
+      "start": 0.86925,
+      "end": 0.965416
+    },
+    {
+      "text": "taught",
+      "start": 0.979125,
+      "end": 1.212625
+    },
+    {
+      "text": "the",
+      "start": 1.226375,
+      "end": 1.36375
+    },
+    {
+      "text": "opposite",
+      "start": 1.377458,
+      "end": 1.926916
+    },
+    {
+      "text": "the",
+      "start": 2.256583,
+      "end": 2.366458
+    },
+    {
+      "text": "button",
+      "start": 2.407708,
+      "end": 2.723624
+    },
+    {
+      "text": "hook",
+      "start": 2.737375,
+      "end": 3.0945
+    },
+    {
+      "text": "keep",
+      "start": 3.218125,
+      "end": 3.465375
+    },
+    {
+      "text": "the",
+      "start": 3.479125,
+      "end": 3.547791
+    },
+    {
+      "text": "trailer",
+      "start": 3.561541,
+      "end": 3.959874
+    },
+    {
+      "text": "tight",
+      "start": 3.973625,
+      "end": 4.234625
+    },
+    {
+      "text": "to",
+      "start": 4.248333,
+      "end": 4.330749
+    },
+    {
+      "text": "the",
+      "start": 4.3445,
+      "end": 4.454375
+    },
+    {
+      "text": "curb",
+      "start": 4.468125,
+      "end": 4.907666
+    },
+    {
+      "text": "and",
+      "start": 5.264833,
+      "end": 5.347249
+    },
+    {
+      "text": "swing",
+      "start": 5.361,
+      "end": 5.745625
+    },
+    {
+      "text": "wide",
+      "start": 5.759333,
+      "end": 6.130208
+    },
+    {
+      "text": "only",
+      "start": 6.157708,
+      "end": 6.459916
+    },
+    {
+      "text": "as",
+      "start": 6.473625,
+      "end": 6.569791
+    },
+    {
+      "text": "you",
+      "start": 6.5835,
+      "end": 6.679666
+    },
+    {
+      "text": "finish",
+      "start": 6.693416,
+      "end": 7.036832
+    },
+    {
+      "text": "the",
+      "start": 7.050541,
+      "end": 7.160416
+    },
+    {
+      "text": "turn",
+      "start": 7.174166,
+      "end": 7.613707
+    }
+  ],
+  "duration": 8.016,
+  "audio_sha256": "069a83176bac34682773ac654c65223568770efa8e7d7e0ee082963ce1491a9c",
+  "available_seconds": 7.900000000000006,
+  "fits": false
+}

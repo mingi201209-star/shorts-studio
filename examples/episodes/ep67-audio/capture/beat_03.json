@@ -1,0 +1,76 @@
+{
+  "text": "It's called off-tracking, and it can roll those wheels right over the curb.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "It's",
+      "start": 0.1,
+      "end": 0.3335
+    },
+    {
+      "text": "called",
+      "start": 0.34725,
+      "end": 0.663166
+    },
+    {
+      "text": "off-tracking",
+      "start": 0.676916,
+      "end": 1.487374
+    },
+    {
+      "text": "and",
+      "start": 1.624708,
+      "end": 1.693374
+    },
+    {
+      "text": "it",
+      "start": 1.707125,
+      "end": 1.789541
+    },
+    {
+      "text": "can",
+      "start": 1.803291,
+      "end": 1.995582
+    },
+    {
+      "text": "roll",
+      "start": 2.009333,
+      "end": 2.297791
+    },
+    {
+      "text": "those",
+      "start": 2.311541,
+      "end": 2.545041
+    },
+    {
+      "text": "wheels",
+      "start": 2.558791,
+      "end": 2.957124
+    },
+    {
+      "text": "right",
+      "start": 2.970875,
+      "end": 3.204375
+    },
+    {
+      "text": "over",
+      "start": 3.218125,
+      "end": 3.424166
+    },
+    {
+      "text": "the",
+      "start": 3.437916,
+      "end": 3.520332
+    },
+    {
+      "text": "curb",
+      "start": 3.534083,
+      "end": 3.918708
+    }
+  ],
+  "duration": 4.344,
+  "audio_sha256": "29d01fe1a13c72e29260aa79b9376e9ba665be5ad5fa2adbbcbb790ce3a38d07",
+  "available_seconds": 4.099999999999998,
+  "fits": false
+}

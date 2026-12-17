@@ -1,0 +1,56 @@
+{
+  "text": "Squeeze in anyway, and your car becomes the curb.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Squeeze",
+      "start": 0.1,
+      "end": 0.525833
+    },
+    {
+      "text": "in",
+      "start": 0.539541,
+      "end": 0.635707
+    },
+    {
+      "text": "anyway",
+      "start": 0.649458,
+      "end": 1.171416
+    },
+    {
+      "text": "and",
+      "start": 1.418666,
+      "end": 1.556041
+    },
+    {
+      "text": "your",
+      "start": 1.569791,
+      "end": 1.707166
+    },
+    {
+      "text": "car",
+      "start": 1.720875,
+      "end": 1.981875
+    },
+    {
+      "text": "becomes",
+      "start": 1.995625,
+      "end": 2.393958
+    },
+    {
+      "text": "the",
+      "start": 2.407708,
+      "end": 2.503874
+    },
+    {
+      "text": "curb",
+      "start": 2.517583,
+      "end": 2.915916
+    }
+  ],
+  "duration": 3.336,
+  "audio_sha256": "516b47a59e1a89fe9175870f8db00c85ba65bfc9e7108d8d156726db32f07e5d",
+  "available_seconds": 2.8000000000000043,
+  "fits": false
+}
