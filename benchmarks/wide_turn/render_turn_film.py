@@ -168,6 +168,11 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
            "flap_r": bpy.data.objects.get("Mud flap R"), "sun": wd["sun"], "env_map": env_map, "env_rot0": wd["rot"], "fill": fill,
            "ev0": sc.view_settings.exposure, "movers": movers, "build_s": round(time.time() - t0, 1)}
     ctx["all"] = [o for o in sc.objects if o.type == "MESH"]
+    fr = ctx["flap_r"]
+    if fr is not None:                                     # its hinge: the top edge's middle, in the trailer's frame
+        co = np.array([v.co[:] for v in fr.data.vertices])
+        ctx["flap_hinge"] = Vector(((co[:, 0].min() + co[:, 0].max()) / 2, (co[:, 1].min() + co[:, 1].max()) / 2, co[:, 2].max()))
+        ctx["flap_rest"] = fr.matrix_basis.copy()
     ctx["groups"] = groups(ctx)
     print("TURN_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects), "dent_m": dent["deepest"],
                                       "trailer_roll_deg": round(pose["roll_deg"], 2), "car": [round(v, 3) for v in pose["car"]],
@@ -318,7 +323,46 @@ def place_scene(ctx, st) -> dict:
         else:
             o.hide_render = True
     ctx["hit_point"] = _pair_centre(r) if after else None
-    return {"after": after, "car": car_on}
+    flap = push_flap(ctx, st)
+    return {"after": after, "car": car_on, "flap_deg": flap}
+
+
+# degrees about the hanger, the smallest first and forward (toward the tyre, at most 16) before back: the car's nose meets the flap's
+# lower outer corner and a forward swing grows with it a degree or so a frame (1-12 before the hit); the old back-first search
+# had to jump 36 degrees in one frame to lift the flap over the bumper (a visible snap in J1's slow replay)
+FLAP_SWINGS = sorted(range(-60, 17), key=lambda a: (abs(a), a < 0))
+
+
+def push_flap(ctx, st) -> float:
+    """A rubber flap gives way. In the last frames before the hit (F3, J1) the car's nose reaches the trailer's right mud flap: the flap
+    swings about its hanger by the smallest angle that clears every car part it would cross (a degree at a time, forward first, short
+    of the tyre). Elsewhere it hangs straight. Returns the angle in degrees."""
+    fl = ctx["flap_r"]
+    if fl is None:
+        return 0.0
+    fl.matrix_basis = ctx["flap_rest"]
+    if fl.hide_render or st["car"] is None or st["after"]:
+        return 0.0
+    ctx["sc"].frame_set(KEY_FRAME)                         # the centre of the shutter, as the clip check sees it
+    bpy.context.view_layer.update()
+    C = ctx["car"]
+    car = [o for o in C["root"].children_recursive
+           if o.type == "MESH" and not o.hide_render and o.get("part") not in SKIP and len(o.data.polygons)]
+    if not car:
+        return 0.0
+    # the same test as clip_check's (boxes first, then the meshes), against every car part: the old pick of parts near the hinge
+    # left the bumper out, so a swing could clear the headlamp and still cross the bumper below the flap's corner
+    boxes = {o.name: _aabb(o) for o in car}
+    h = ctx["flap_hinge"]
+    T, Ti = Matrix.Translation(h), Matrix.Translation(-h)
+    for deg in FLAP_SWINGS:
+        fl.matrix_basis = ctx["flap_rest"] @ T @ Matrix.Rotation(math.radians(deg), 4, "X") @ Ti
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        boxes[fl.name] = _aabb(fl)
+        if not _overlaps([(fl, o) for o in car], boxes, dg):
+            return float(deg)
+    return float(deg)
 
 
 # ---------------------------------------------------------------- projection, boxes, visibility, clipping
@@ -645,6 +689,7 @@ def place(ctx, st) -> dict:
     bpy.context.view_layer.update()
     pts3 = tl.points(st, ctx)
     out = {"scen": st.get("scen"), "segment": st.get("segment"), "fstop": lens["fstop"], "after": extra["after"],
+           "flap_deg": extra.get("flap_deg", 0.0),
            "subject_box": [round(v, 4) for v in subject_box(ctx, st.get("subject") or ["rig"])],
            "points": {k: proj(ctx, list(v)) for k, v in pts3.items() if v is not None},
            "t": st.get("t"), "u": st.get("u"), "card": st.get("card"), "tau": st.get("tau"), "s": st.get("s"), "light": lit,

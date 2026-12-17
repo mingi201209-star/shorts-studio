@@ -19,10 +19,19 @@ was long). FMCSA's own pages answered 403, so nothing rests on them. Numbers no 
 | 8 | "That's what 'wide right turns' signs mean: that gap is the truck's room. Never pass a turning truck on the right." (8); card "NEVER ON THE RIGHT" | The "CAUTION: THIS VEHICLE MAKES WIDE RIGHT TURNS" sign is a warning to the drivers around the truck that it needs extra room to turn right (sign makers' own descriptions: it "warns other motorists of potential dangers"; it tells nearby drivers the vehicle needs additional space when turning right). Utah: "As a general rule, avoid passing trucks while turning and never pass them on the right side." "Don't try to sneak past the right side and squeeze around them" "it may be the last mistake you'll ever make." California: "Always pass a large vehicle on the left side." | [J.J. Keller: This Vehicle Makes Wide Right Turns sign](https://jjkeller.com/shop/this-vehicle-makes-wide-right-turns-sign); [Utah](https://trucksmart.udot.utah.gov/wide-turns); row 2 (California) |
 | 9 | "Squeeze in anyway, and your car becomes the curb." (9) | Rows 3 and 6: the trailer's rear wheels run over whatever is inside the corner, the curb or a car that squeezed in there. | worked out (rows 3, 6) |
 
-**The model's numbers** (filled in from `benchmarks/wide_turn/turn_sim.py` once the turn is built): the EP.62 rig (53 ft dry van,
-kingpin 40 ft ahead of the rear axle; sleeper tractor, 238 in wheelbase), its steer axle driven round a 90° right turn on the
-film's corner. The off-tracking (how far inside the steer axle's path the trailer tandem's path runs) and the width the rig sweeps
-are printed by the sim and go in the description as "in our model", never in the narration.
+**The model's numbers** (`PYTHONPATH=$PWD python3 -m benchmarks.wide_turn.turn_sim`): the EP.62 rig (a 53 ft dry van, its kingpin
+11.57 m = 38 ft ahead of the tandem's centre, behind a sleeper tractor) on the film's corner (12 ft lanes, a 35 ft curb radius),
+its steer axle driven round a 90° right turn three ways. Off-tracking here is how far inside the steer axle's path the trailer
+tandem's centre path runs, at its worst.
+
+- Tight (the steer axle keeps to its lane, no swing): 19.3 ft (5.89 m), and the tandem's inner tyres run 1.36 m (4.5 ft) over the
+  curb. That is line 3's "right over the curb" (C2: the tandem rolling over the corner).
+- Jug handle (swing left first, then turn): 19.1 ft; the inner tyres stay 0.54 m off the curb, and the gap on the right opens
+  before the turn (line 5).
+- Button hook (the trailer kept close to the curb, wide at the finish): the inner tyres pass 0.13 m from the curb, no room for a
+  car; then the rig moves back into its own lanes. Its 20.8 ft includes that lane change after the turn, so it is not quoted.
+
+The description says "about 19 feet" and "in our model"; the narration gives no number.
 
 Notes kept out of the narration:
 

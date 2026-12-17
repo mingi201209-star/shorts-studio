@@ -119,11 +119,15 @@ def crosswalk_paint(name="Crosswalk white", colour=(0.50, 0.50, 0.46)):
     wear = WW._math(mt, "MAXIMUM", WW._ramp(mt, WW._noise(mt, co, 3.0, 8.0, 0.7), 0.50, 0.62),
                     WW._ramp(mt, WW._noise(mt, co, 0.3, 3.0), 0.56, 0.70))
     grain = WW._two_scale(mt, "asphalt_pit_lane", "diff", co, 2.6, 0.5)
-    dirty = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 0.8, 5.0, 0.6), 0.30, 0.75), colour, (0.25, 0.25, 0.23))
-    S._l(mt, WW._mix(mt, wear, dirty, WW._scale_rgb(mt, grain, 1.6)), b.inputs["Base Color"])
-    S._l(mt, WW._mixf(mt, wear, 0.45, 0.8), b.inputs["Roughness"])
+    # the paint skins over the aggregate's tops and its pits stay dark with grime, so even sound paint shows the road's grain (the
+    # CI preview's frame 1: the stop line's end, flat light grey with brown blotches, still read as a board lying on the road). The
+    # pits come from the same scan, size and place as the normal map below, so the shading and the relief agree.
+    tops = WW._ramp(mt, WW._bw(mt, WW._img(mt, "asphalt_pit_lane", "diff", co, 2.6)), 0.018, 0.065, 0.36, 1.0)
+    dirty = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 0.8, 5.0, 0.6), 0.30, 0.75), colour, (0.31, 0.31, 0.29))
+    S._l(mt, WW._mix(mt, wear, WW._scale_rgb(mt, dirty, tops), WW._scale_rgb(mt, grain, 1.6)), b.inputs["Base Color"])
+    S._l(mt, WW._mixf(mt, wear, 0.5, 0.8), b.inputs["Roughness"])
     S._l(mt, WW._bump(mt, WW._math(mt, "SUBTRACT", 1.0, wear), 0.4, 0.0015,
-                      WW._normal_map(mt, WW._img(mt, "asphalt_pit_lane", "nor_gl", co, 2.6), 0.5)), b.inputs["Normal"])
+                      WW._normal_map(mt, WW._img(mt, "asphalt_pit_lane", "nor_gl", co, 2.6), 1.0)), b.inputs["Normal"])
     return mt
 
 
