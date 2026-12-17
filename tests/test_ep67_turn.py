@@ -97,6 +97,9 @@ def test_the_model_says_what_the_narration_says():
     assert 15.0 < tight["offtrack_ft"] < 25.0                      # "they cut inside the corner" (about 19 ft for this rig)
     assert tight["trailer_in"]["min_to_curb_m"] < -0.5             # "it can roll those wheels right over the curb"
     assert jug["trailer_in"]["min_to_curb_m"] > 0.0 and hook["trailer_in"]["min_to_curb_m"] > 0.0   # swung wide: off the curb
+    # the button hook "swings wide only as it finishes" and then drives on in its own (eastbound) lanes: the cab's left tyres end up
+    # south of the centre line (y = 0), not in the oncoming lanes
+    assert TS.path("hook")["wheels"]["steer_out"][-1, 1] < -0.3
     for tau in np.linspace(-6.0, -0.02, 40):                      # the car slips in and is not passed through before the hit
         c = TS.car_clearance(float(tau))
         assert c["car_tyres"] > -0.01 and c["car_guard"] > -0.01, (tau, c)

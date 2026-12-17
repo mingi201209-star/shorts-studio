@@ -115,6 +115,7 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     fill.rotation_mode = "QUATERNION"
     M = S.materials()
     RG.rig_materials(M)
+    M["van"] = TSET.van_sides()                 # plate joints and rivet lines on the sides
     r = TSET.rig(M)
     lit = TSET.blinkers(r)
     sign = TSET.door_sign(r)

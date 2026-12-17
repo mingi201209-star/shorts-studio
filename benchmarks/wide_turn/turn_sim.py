@@ -172,10 +172,11 @@ def _path(name: str) -> dict:
     return fl
 
 
-def _spec(x0: float, pre: list, arc: tuple, y_turn: float) -> dict:
-    """A path that runs `pre` (straights and shifts) and turns `arc` with its first curve at y_turn (the steer axle's y)."""
+def _spec(x0: float, pre: list, arc: tuple, y_turn: float, post: list | None = None) -> dict:
+    """A path that runs `pre` (straights and shifts) and turns `arc` with its first curve at y_turn (the steer axle's y), then `post`
+    (a straight by default)."""
     L_pre = sum(pc[1] if pc[0] == "line" else pc[2] for pc in pre)
-    return {"x0": x0, "y_start": y_turn - L_pre, "pieces": list(pre) + [arc, ("line", 45.0)]}
+    return {"x0": x0, "y_start": y_turn - L_pre, "pieces": list(pre) + [arc] + (post or [("line", 45.0)])}
 
 
 PATHS = {
@@ -183,8 +184,9 @@ PATHS = {
     "tight": _spec(G.X_RIGHT, [("line", 24.0)], ("arc", 9.5, 90.0, 4.0), -13.5),
     # the jug handle: out to the left lane first, then the turn; the trailer clears the curb (lines 4-6, and 1 and 9 with the car)
     "jug": _spec(G.X_RIGHT, [("line", 6.0), ("shift", -3.4, 24.0), ("line", 14.0)], ("arc", 10.0, 90.0, 5.0), -14.0),
-    # the button hook: straight on in the right lane, tight to the curb, wide only as it finishes (line 7)
-    "hook": _spec(G.X_RIGHT, [("line", 34.0)], ("arc", 9.0, 90.0, 4.0), -10.8),
+    # the button hook: straight on in the right lane, tight to the curb, wide only as it finishes (line 7); then back to the right,
+    # into the eastbound lanes (the turn alone ends with the cab's left tyres 1.5 m over the centre line, in the oncoming lanes)
+    "hook": _spec(G.X_RIGHT, [("line", 34.0)], ("arc", 9.0, 90.0, 4.0), -10.8, [("shift", 2.3, 16.0), ("line", 30.0)]),
 }
 
 

@@ -97,6 +97,8 @@ CORNER_TOP = cam((15.5, -27.0, 19.0), (9.5, -9.5, 0.5), 22.0)                   
 HOOD = cam((1.90, 0.90, 1.15), (-0.15, 1.45, 0.92), 27.0)                         # (car) the passenger side: the duals in the hood
 TIGHT_TOP = cam((4.0, -38.0, 30.0), (13.0, -12.0, 0.0), 24.0)                     # (world) high over the corner, from the south
 CORNER_LOW = cam((16.0, -16.2, 0.85), (9.5, -12.0, 1.0), 26.0)                    # (world) on the plaza: the tandem cutting in
+CURB_HIGH = cam((13.5, -17.5, 7.5), (8.0, -12.0, 0.4), 30.0)                      # (world) over the corner's plaza, close: the
+                                                                                  # tandem rolling a hand's width off the curb (line 7)
 TRACKS_TOP = cam((10.0, -30.0, 34.0), (16.0, -10.0, 0.0), 26.0)                   # (world) high: the three tracks
 OFFTRACK_TOP = cam((22.0, -32.0, 28.0), (13.0, -10.0, 0.0), 26.0)                 # (world) high from the south-east
 CURB_LOW = cam((3.20, 1.20, 0.42), (1.15, 3.67, 0.50), 30.0)                      # (trailer) low beside the duals: climbing the curb
@@ -174,7 +176,7 @@ SHOTS = [
          cam=[("start", HOOK_TOP), ("end", push(HOOK_TOP, 0.05, 2.0))],
          tracks={"path": "hook", "which": ("steer_in", "trailer_in"), "from": 80.0}, part=None, subject=["rig"]),
     dict(label="G2-tight", cue=(7, "keep"), lines=(7,), scen="hook", frame="world", car=False, clock=[("start", 4.6), ("end", 8.0)],
-         cam=[("start", CORNER_LOW), ("end", push(CORNER_LOW, 0.05, 2.0))],
+         cam=[("start", CURB_HIGH), ("end", push(CURB_HIGH, 0.06, 3.0))],
          tracks={"path": "hook", "which": ("trailer_in",), "from": 80.0}, part=None, subject=["tandem_R"]),
     dict(label="G3-finish", cue=(7, "and"), lines=(7,), scen="hook", frame="world", car=False, clock=[("start", 7.5), ("end", 11.0)],
          cam=[("start", CAB_WIDE), ("end", push(CAB_WIDE, 0.05, 2.0))], part=None, subject=["tractor"]),

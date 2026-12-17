@@ -53,6 +53,96 @@ def car(source) -> dict:
     return C
 
 
+# ------------------------------------------------------------------------------------------------ the van's sides
+
+PLATE = 1.2192                            # a composite plate's width along the trailer (48 in): a joint every PLATE
+RIVET_DY, RIVET_DZ, RIVET_R = 0.024, 0.0762, 0.0065    # the two rivet columns' offset from a joint, their pitch (3 in), head radius
+
+
+def van_sides(name: str = "Trailer sides") -> bpy.types.Material:
+    """The van's white composite plate sides as on a real dry van (the storyboard's flat white walls filled half the frame in A1,
+    F3 and G2): a joint every 48 in along the trailer, each a dark hairline with a column of domed aluminium rivets on either side
+    every 3 in, each plate a slightly different white, road grime rising from the bottom rail in streaks. Rivets and joints only on
+    the side faces (the object-space normal across the trailer), so the roof, the front wall and the doors keep the plain satin."""
+    mt = R.pbr(name, (0.80, 0.80, 0.78), 0.33, 0.0, Coat_Weight=0.2, Coat_Roughness=0.2)
+    b = R.bsdf(mt)
+    n, ln = S._n, S._l
+
+    def m(op, a, c=None, clamp=False):
+        node = n(mt, "ShaderNodeMath", operation=op, use_clamp=clamp)
+        for k, v in enumerate((a, c)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                node.inputs[k].default_value = float(v)
+            else:
+                ln(mt, v, node.inputs[k])
+        return node.outputs[0]
+
+    tc = n(mt, "ShaderNodeTexCoord")
+    sep = n(mt, "ShaderNodeSeparateXYZ")
+    ln(mt, tc.outputs["Object"], sep.inputs[0])
+    nrm = n(mt, "ShaderNodeSeparateXYZ")
+    ln(mt, tc.outputs["Normal"], nrm.inputs[0])
+    side = m("GREATER_THAN", m("ABSOLUTE", nrm.outputs["X"]), 0.7)
+    y, z = sep.outputs["Y"], sep.outputs["Z"]
+    dj = m("MULTIPLY", m("PINGPONG", m("FRACT", m("DIVIDE", y, PLATE)), 0.5), PLATE)          # m to the nearest joint
+    joint = m("MULTIPLY", m("LESS_THAN", dj, 0.0022), side)
+    dx = m("ABSOLUTE", m("SUBTRACT", dj, RIVET_DY))
+    dz = m("MULTIPLY", m("PINGPONG", m("FRACT", m("DIVIDE", z, RIVET_DZ)), 0.5), RIVET_DZ)
+    r2 = m("ADD", m("MULTIPLY", dx, dx), m("MULTIPLY", dz, dz))
+    dome = m("SQRT", m("SUBTRACT", 1.0, m("DIVIDE", r2, RIVET_R * RIVET_R)), clamp=False)
+    dome = m("MULTIPLY", m("MAXIMUM", dome, 0.0), side)
+    inside = m("MULTIPLY", m("GREATER_THAN", z, 1.37), m("LESS_THAN", z, 3.95))               # between the rails
+    dome = m("MULTIPLY", dome, inside)
+    rivet = m("GREATER_THAN", dome, 0.0)
+    # each plate its own white (+-2 %)
+    plate_i = m("FLOOR", m("DIVIDE", y, PLATE))
+    wn = n(mt, "ShaderNodeTexWhiteNoise", noise_dimensions="1D")
+    ln(mt, plate_i, wn.inputs["W"])
+    shade = m("ADD", 0.98, m("MULTIPLY", wn.outputs["Value"], 0.04))
+    # grime: noise stretched vertically, stronger low (as rig.trailer_white)
+    co2 = n(mt, "ShaderNodeMapping")
+    co2.inputs["Scale"].default_value = (6.0, 6.0, 0.6)
+    ln(mt, tc.outputs["Object"], co2.inputs["Vector"])
+    streak = n(mt, "ShaderNodeTexNoise", Scale=3.0, Detail=8.0, Roughness=0.6)
+    ln(mt, co2.outputs["Vector"], streak.inputs["Vector"])
+    low = n(mt, "ShaderNodeMapRange")
+    low.inputs["From Min"].default_value, low.inputs["From Max"].default_value = 2.3, 1.3
+    ln(mt, z, low.inputs["Value"])
+    st = n(mt, "ShaderNodeMapRange")
+    st.inputs["From Min"].default_value, st.inputs["From Max"].default_value = 0.45, 0.75
+    ln(mt, streak.outputs["Fac"], st.inputs["Value"])
+    grime = m("MULTIPLY", m("MULTIPLY", low.outputs["Result"], st.outputs["Result"], clamp=True), 0.55)
+    white = n(mt, "ShaderNodeMix", data_type="RGBA")
+    white.inputs[6].default_value = (0.80, 0.80, 0.78, 1)
+    white.inputs[7].default_value = (0.33, 0.29, 0.24, 1)
+    ln(mt, grime, white.inputs[0])
+    tint = n(mt, "ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
+    tint.inputs[0].default_value = 1.0
+    ln(mt, white.outputs[2], tint.inputs[6])
+    sh = n(mt, "ShaderNodeCombineXYZ")
+    for k in ("X", "Y", "Z"):
+        ln(mt, shade, sh.inputs[k])
+    ln(mt, sh.outputs[0], tint.inputs[7])
+    seam = n(mt, "ShaderNodeMix", data_type="RGBA")
+    ln(mt, joint, seam.inputs[0])
+    ln(mt, tint.outputs[2], seam.inputs[6])
+    seam.inputs[7].default_value = (0.30, 0.30, 0.29, 1)
+    col = n(mt, "ShaderNodeMix", data_type="RGBA")
+    ln(mt, rivet, col.inputs[0])
+    ln(mt, seam.outputs[2], col.inputs[6])
+    col.inputs[7].default_value = (0.62, 0.62, 0.60, 1)
+    ln(mt, col.outputs[2], b.inputs["Base Color"])
+    ln(mt, m("MULTIPLY", rivet, 0.7), b.inputs["Metallic"])
+    ln(mt, m("SUBTRACT", 0.33, m("MULTIPLY", rivet, 0.08)), b.inputs["Roughness"])
+    height = m("SUBTRACT", m("MULTIPLY", dome, 0.0016), m("MULTIPLY", joint, 0.0008))
+    bp = n(mt, "ShaderNodeBump", Strength=1.0, Distance=1.0)
+    ln(mt, height, bp.inputs["Height"])
+    ln(mt, bp.outputs["Normal"], b.inputs["Normal"])
+    return mt
+
+
 # ------------------------------------------------------------------------------------------------ the rig
 
 def rig(M) -> dict:
