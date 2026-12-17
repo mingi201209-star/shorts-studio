@@ -166,10 +166,11 @@ overlays changed.
 
    | Episode | Kept |
    | --- | --- |
+   | EP.66 | 77.0 % at about 20 h (7.9K views) |
    | EP.21 | 73 % |
    | EP.13 | 69.2 % |
    | EP.59 | 68.6 % at 24 h |
-   | EP.62 | 64.4 % at about 15 h |
+   | EP.62 | 71.8 % at 3 days (6.4K views) |
    | EP.60 | 57.8 % at 2 h |
    | EP.63 | 57.5 % at about 4 h |
    | EP.57 | 52.7 % |

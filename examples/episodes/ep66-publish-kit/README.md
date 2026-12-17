@@ -97,6 +97,16 @@ in J1 reads as a brown shape. Nobody has yet: played the whole film start to fin
   "평소 대비 0:00회 높음", the green arrow up; the hourly line about 0:38-0:44 over the usual band of about 0:18-0:40); 1,109 views,
   "평소 조회수(920~1,200)와 비슷"; +2 subscribers; hype 0. The all-time watch-time card and the retention curve not processed yet
   (up to 2 days).
+- Owner's Studio, 2026-12-17 15:24 KST (about 20 h after posting; its charts run 0 to about 20 h): 77.0 % viewed rather than
+  swiped away (23.0 % swiped), up from 72.8 % at 3 h; average view duration 0:50 of 53.5 s (93 %), "평소 대비 0:09회 높음"
+  (the hourly line about 0:38-1:13, over the usual band of about 0:15-0:40 every hour); 7.9K views, "평소 대비 6.4천회 높음",
+  and Studio's headline "아주 좋습니다. 조회수가 다른 Shorts 동영상보다 5.3배 더 많고 Shorts 동영상 공유 횟수도 더 많습니다."
+  The views line: about 1K by 2-3 h, a slow climb, steeper from about 10 h, still rising at 20 h. +6 subscribers; hype 0. The
+  all-time watch-time card and the retention curve not processed yet (up to 2 days).
+- At 20 h the channel's most kept Short ever (EP.21 73 %, EP.62 71.8 % at 3 days, EP.59 68.6 % at 24 h) and already more views
+  than EP.62's 6.4K at 3 days. What it repeats from the rules: a detail every driver has seen (flaps on every truck) behind an
+  event few have seen (a stone off a trailer's tyres cracking the windshield), frame 1 at that event's peak from the driver's
+  seat, the card from frame 0, the voice at 0.06 s, and a chain that kept 93 % of a 53.5 s film.
 - Against the channel: the most kept of any recent upload at this age, level with EP.21 (73 %), the channel's best: EP.59 65.0 %
   at 3 h (68.6 % at 24 h), EP.60 57.8 % at 2 h, EP.63 57.5 % at 4 h, EP.62 64.4 % at 15 h (71.8 % and 6.4K views at 3 days),
   EP.64 61.4 % at 1 day. A guess: frame 1 is the event's peak on the whole scene (from the driver's seat, the windshield just

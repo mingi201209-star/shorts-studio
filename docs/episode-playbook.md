@@ -23,7 +23,9 @@ structure.
       주제로"): something most people have met themselves (a sound every driver hears, a line on every road, a part on every car)
       behind an event most have never seen. Offer the owner numbered candidates with one recommended (the topic is the owner's
       decision).
-- [ ] The numbers so far (Studio, 2026-12-15): views follow the share kept almost step for step. EP.62 orange wheel-nut arrows
+- [ ] The numbers so far (Studio, 2026-12-17): views follow the share kept almost step for step. EP.66 truck mud flaps 77.0 %
+      → 7.9K at 20 h and still climbing (the channel's best kept share; frame 1 the windshield just cracked by a stone off the
+      trailer's tyres, seen from the driver's seat); EP.62 orange wheel-nut arrows
       71.8 % → 6.4K; EP.59 hollow brake discs 68.6 % → 3.8K; EP.60 fuel hose breakaway 63.7 % → 2.1K; EP.64 trailer flip 61.4 %,
       EP.63 hydrolock 60.2 % → 1.3K each; EP.61 radiator cap 49.0 % → 1.1K. The three best were all "Why [a thing you have seen]
       [does this odd thing]": an odd detail people have noticed on real cars and roads (arrows on truck wheels, holes in a brake
