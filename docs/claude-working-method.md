@@ -118,11 +118,20 @@ overlays changed.
   - The caption wrap must leave room for the 114 % pop of the spoken word.
   - Its service sometimes returns no audio: retry.
   - A library update changed the reading speed (EP.59: 7.4.2 read 7 % slower, so the rate went from -11 % to -5 %).
+  - Its word times put every line's first word at 0.10 s, but the sound starts about 0.27 s in: up to EP.66 "the voice at
+    0.06 s" was the service's number, and the first sound came at about 0.23 s. Time the first word from the audio itself
+    (`benchmarks/wide_turn/build_audio.py`: `voice_onset` finds the first voiced 5 ms frame, `onset_words` moves the first word there)
+    and trim each line's lead-in to it; EP.67's first word is heard at 0.055 s.
 - **Sound over the voice:** `audio_mix` averages each whole line, so a loud one-shot that lands inside a word passes it. EP.66's
   preview passed at 15.2 dB while its replayed windshield hit sat up to 9.6 dB over "windshield", and the swelling car in C4 sat
   level with "into it." (found by measuring the voice and the effects stem every 50 ms around each hit). Check the words around
   every hit and swell that way; a hit inside a word with more of it to come plays about 5 dB down, a swell rides under the voice.
   (Per-word times split from the caption chunks include the silence between words: judge only the voiced samples.)
+- **A clear-pose search must test what the clip check tests.** EP.67's mud flap was swung clear of the car by a search that only
+  tried car parts whose boxes came near the flap's hinge: the bumper below the flap's corner was left out, the chosen swing
+  cleared the headlamp and still crossed the bumper, and the preview's no_clipping failed. The search also tried 6-degree steps
+  back first and jumped 36 degrees in one frame of a slow replay. Test every candidate with the clip check's own function
+  (`_overlaps`: boxes, then BVH, every part), the smallest angle first, a degree at a time, so the motion grows smoothly.
 - **Downloads in CI:**
   - download.blender.org sometimes answers 403 on runners: use the mirrors in `setup_blender.sh`.
   - The Poly Haven helper has no retry: add one in CI.

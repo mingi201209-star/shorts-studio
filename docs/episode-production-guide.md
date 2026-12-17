@@ -49,10 +49,12 @@ Model: `examples/episodes/ep61-facts/README.md`.
 3. When it finishes, download the artifact into a new folder:
    `gh api repos/mingi201209-star/shorts-studio/actions/runs/<id>/artifacts` then `gh api .../artifacts/<aid>/zip > n.zip`.
 4. Copy the capture into `examples/episodes/epNN-audio/capture/` (capture.json + voice wavs).
-5. Copy `benchmarks/radiator_cap/build_audio.py` into the new package, change paths, run it:
+5. Copy `benchmarks/wide_turn/build_audio.py` (EP.67: it times each line's first word from the audio, `voice_onset`; the
+   service's own word times put it about 0.17 s early) into the new package, change paths, run it:
    `PYTHONPATH=$PWD python3 -m benchmarks.<pkg>.build_audio` → `narration.wav`, `audio-validation.json`, `film.ass`.
 
-Finished when: total 45-55 s, 150-200 wpm, first word by 0.15 s. If a line fails to record, rerun the workflow (retries exist).
+Finished when: total 45-55 s, 150-200 wpm, first word heard by 0.15 s (`voice_onset_s` in `audio-validation.json`, measured from
+the sound, not the service's word time). If a line fails to record, rerun the workflow (retries exist).
 
 ## Step 5. New package
 
