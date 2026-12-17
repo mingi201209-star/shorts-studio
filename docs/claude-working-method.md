@@ -127,6 +127,12 @@ overlays changed.
   level with "into it." (found by measuring the voice and the effects stem every 50 ms around each hit). Check the words around
   every hit and swell that way; a hit inside a word with more of it to come plays about 5 dB down, a swell rides under the voice.
   (Per-word times split from the caption chunks include the silence between words: judge only the voiced samples.)
+  EP.67 added three things (`benchmarks/wide_turn/turn_sfx.py`): the dip starts 70 ms before each word (a look-ahead, or the
+  first word after a hit, "So", lands before the dip is down); it holds over the gaps between words shorter than 0.2 s (a deep dip
+  that rises between words flutters); and each hit dips only for the words after it (`_speaking(after=at)`), because a hit 30 ms
+  after a word was pulled 12 dB down by that word's release. Judge each word by its mean and by its softest 50 ms: EP.67's
+  "the curb" went from 8.4 to 21 dB (mean) and from -2.6 to 9.5 dB (softest). The effects bus is scaled to a -3 dBFS peak, so a
+  louder hit lowers every other effect: re-check the beds' level after changing a hit.
 - **A clear-pose search must test what the clip check tests.** EP.67's mud flap was swung clear of the car by a search that only
   tried car parts whose boxes came near the flap's hinge: the bumper below the flap's corner was left out, the chosen swing
   cleared the headlamp and still crossed the bumper, and the preview's no_clipping failed. The search also tried 6-degree steps
