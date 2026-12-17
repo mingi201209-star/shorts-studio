@@ -1,1 +1,8 @@
-{"shard": 10, "res_scale": 1.0, "samples": 16, "film": true, "note": "EP.67 full render (1080x1920, 16 samples). Preview 1 (run 50003993463) passed 18 of 19 gates; no_clipping failed on 6 frames before the hit (734-736, 1109-1111: the car's bumper through the trailer's right mud flap). Now the flap swings forward about its hanger by the smallest clear angle (0, 2, 4, 7 degrees over those frames, checked with the clip check's own test against every car part; local renders find no clips), and the stop line's paint shows the road's grain (frame 1 read it as a board lying on the road)."}
+{
+ "shard": 10,
+ "res_scale": 1.0,
+ "samples": 16,
+ "film": true,
+ "frames_run": "50016999186",
+ "note": "EP.67 final assembly only: run 50016999186's 1080x1920 frames (all gates passed there) with the new sound mix (each hit dips only for the words after it, the dip holds through phrases, the rig 6 dB under the voice)"
+}
