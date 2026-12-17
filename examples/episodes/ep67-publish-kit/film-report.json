@@ -1,0 +1,780 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A3-hood",
+    "part": "the trailer's tyres on the hood",
+    "size_min": 0.792,
+    "inside_min": 1.0
+   },
+   {
+    "label": "C2-curb",
+    "part": "the trailer's tyres on the curb",
+    "size_min": 0.811,
+    "inside_min": 0.809
+   },
+   {
+    "label": "H1-sign",
+    "part": "the wide right turns sign",
+    "size_min": 0.433,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "part_visible": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "A3-hood",
+    "median": 0.689,
+    "min": 0.688
+   },
+   {
+    "label": "C2-curb",
+    "median": 0.746,
+    "min": 0.726
+   },
+   {
+    "label": "H1-sign",
+    "median": 1.0,
+    "min": 1.0
+   }
+  ]
+ },
+ "subject_clear": {
+  "status": "PASS",
+  "problems": [],
+  "median_hidden": {
+   "A1-crash": 0.0,
+   "A2-corner": 0.0,
+   "A3-hood": 0.0,
+   "B1-tight": 0.0,
+   "B2-inside": 0.0,
+   "B3-longer": 0.0,
+   "C1-offtrack": 0.027,
+   "C2-curb": 0.0,
+   "D1-swing": 0.0,
+   "E1-jug": 0.0,
+   "E2-gap": 0.0,
+   "E3-lane": 0.0,
+   "F1-slip": 0.0,
+   "F2-turns": 0.0,
+   "F3-pov": 0.0,
+   "G1-hook": 0.0,
+   "G2-tight": 0.0,
+   "G3-finish": 0.0,
+   "H1-sign": 0.0,
+   "H2-room": 0.0,
+   "H3-wait": 0.0,
+   "J1-again": 0.0,
+   "J2-loop": 0.0
+  }
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "cuts_per_min": 28.0,
+  "wpm": 196,
+  "seconds": 49.271
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 3.07,
+  "subject_in_frame_min": 0.901,
+  "subject_width_min": 1.0
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "ON THE RIGHT",
+  "first_word_s": 0.06
+ },
+ "voice_onset": {
+  "status": "PASS",
+  "problems": [],
+  "voice_onset_s": 0.055,
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1183
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": [],
+  "lines": [
+   {
+    "line": 1,
+    "cue_s": 0,
+    "segment": "A1-crash"
+   },
+   {
+    "line": 2,
+    "cue_s": 5.96,
+    "segment": "B1-tight"
+   },
+   {
+    "line": 3,
+    "cue_s": 13.5,
+    "segment": "C1-offtrack"
+   },
+   {
+    "line": 4,
+    "cue_s": 17.6,
+    "segment": "D1-swing"
+   },
+   {
+    "line": 5,
+    "cue_s": 20.71,
+    "segment": "E1-jug"
+   },
+   {
+    "line": 6,
+    "cue_s": 26.28,
+    "segment": "F1-slip"
+   },
+   {
+    "line": 7,
+    "cue_s": 31.06,
+    "segment": "G1-hook"
+   },
+   {
+    "line": 8,
+    "cue_s": 38.62,
+    "segment": "H1-sign"
+   },
+   {
+    "line": 9,
+    "cue_s": 45.39,
+    "segment": "J1-again"
+   }
+  ]
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 32.223,
+    "sound": "signature reveal sting",
+    "segment": "G1-hook"
+   }
+  ]
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "ON THE RIGHT",
+   "CUTS INSIDE",
+   "OFF-TRACKING",
+   "SWING WIDE",
+   "JUG HANDLE",
+   "THE GAP",
+   "BUTTON HOOK",
+   "TRUCK'S ROOM",
+   "NEVER ON THE RIGHT"
+  ],
+  "scene_text": {
+   "turn_world.py": [
+    "ELM ST",
+    "MAIN ST"
+   ],
+   "turn_set.py": [
+    "CAUTION",
+    "THIS VEHICLE MAKES",
+    "WIDE RIGHT TURNS"
+   ]
+  }
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 2.654
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 112.78720679012346,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.42143700000000006,
+    "rows_in_band": [
+     1379,
+     1443
+    ]
+   },
+   {
+    "t": 1.194937,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 1.9847700000000001,
+    "rows_in_band": [
+     1386,
+     1458
+    ]
+   },
+   {
+    "t": 2.664708,
+    "rows_in_band": [
+     1382,
+     1456
+    ]
+   },
+   {
+    "t": 3.4359574999999998,
+    "rows_in_band": [
+     1100,
+     1169
+    ]
+   },
+   {
+    "t": 4.2601445,
+    "rows_in_band": [
+     1099,
+     1184
+    ]
+   },
+   {
+    "t": 5.166749,
+    "rows_in_band": [
+     1383,
+     1441
+    ]
+   },
+   {
+    "t": 6.24159422222222,
+    "rows_in_band": [
+     1098,
+     1171
+    ]
+   },
+   {
+    "t": 7.01761522222222,
+    "rows_in_band": [
+     1104,
+     1176
+    ]
+   },
+   {
+    "t": 8.04784422222222,
+    "rows_in_band": [
+     1007,
+     1172
+    ]
+   },
+   {
+    "t": 8.920094222222222,
+    "rows_in_band": [
+     1096,
+     1169
+    ]
+   },
+   {
+    "t": 9.863052222222223,
+    "rows_in_band": [
+     1090,
+     1174
+    ]
+   },
+   {
+    "t": 10.62988522222222,
+    "rows_in_band": [
+     1100,
+     1181
+    ]
+   },
+   {
+    "t": 11.293656222222221,
+    "rows_in_band": [
+     1099,
+     1176
+    ]
+   },
+   {
+    "t": 12.07421772222222,
+    "rows_in_band": [
+     1098,
+     1173
+    ]
+   },
+   {
+    "t": 12.834134222222222,
+    "rows_in_band": [
+     1104,
+     1176
+    ]
+   },
+   {
+    "t": 14.167500444444443,
+    "rows_in_band": [
+     915,
+     1176
+    ]
+   },
+   {
+    "t": 15.098958444444442,
+    "rows_in_band": [
+     1384,
+     1441
+    ]
+   },
+   {
+    "t": 15.77204194444444,
+    "rows_in_band": [
+     1387,
+     1441
+    ]
+   },
+   {
+    "t": 16.486333944444443,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 16.96712544444444,
+    "rows_in_band": [
+     1387,
+     1448
+    ]
+   },
+   {
+    "t": 17.929617166666663,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 18.785554166666664,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   },
+   {
+    "t": 19.492971166666663,
+    "rows_in_band": [
+     1099,
+     1176
+    ]
+   },
+   {
+    "t": 19.973742166666664,
+    "rows_in_band": [
+     1104,
+     1168
+    ]
+   },
+   {
+    "t": 21.101045888888883,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 21.961461888888884,
+    "rows_in_band": [
+     1100,
+     1180
+    ]
+   },
+   {
+    "t": 22.931898888888885,
+    "rows_in_band": [
+     1106,
+     1179
+    ]
+   },
+   {
+    "t": 23.698689888888886,
+    "rows_in_band": [
+     1096,
+     1183
+    ]
+   },
+   {
+    "t": 24.282502888888885,
+    "rows_in_band": [
+     1097,
+     1176
+    ]
+   },
+   {
+    "t": 24.859418888888886,
+    "rows_in_band": [
+     1098,
+     1185
+    ]
+   },
+   {
+    "t": 25.532502888888885,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 26.64855711111111,
+    "rows_in_band": [
+     1102,
+     1176
+    ]
+   },
+   {
+    "t": 27.36720261111111,
+    "rows_in_band": [
+     1090,
+     1176
+    ]
+   },
+   {
+    "t": 28.22086961111111,
+    "rows_in_band": [
+     1104,
+     1173
+    ]
+   },
+   {
+    "t": 29.200598111111105,
+    "rows_in_band": [
+     1291,
+     1457
+    ]
+   },
+   {
+    "t": 30.20334861111111,
+    "rows_in_band": [
+     1377,
+     1456
+    ]
+   },
+   {
+    "t": 31.465527333333327,
+    "rows_in_band": [
+     1098,
+     1172
+    ]
+   },
+   {
+    "t": 32.29833983333333,
+    "rows_in_band": [
+     1011,
+     1176
+    ]
+   },
+   {
+    "t": 33.49119383333333,
+    "rows_in_band": [
+     1098,
+     1171
+    ]
+   },
+   {
+    "t": 34.404651833333325,
+    "rows_in_band": [
+     1097,
+     1174
+    ]
+   },
+   {
+    "t": 35.029652333333324,
+    "rows_in_band": [
+     1098,
+     1182
+    ]
+   },
+   {
+    "t": 35.82394383333333,
+    "rows_in_band": [
+     1098,
+     1180
+    ]
+   },
+   {
+    "t": 36.78304733333333,
+    "rows_in_band": [
+     1096,
+     1176
+    ]
+   },
+   {
+    "t": 37.42865133333333,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 37.950609333333325,
+    "rows_in_band": [
+     1106,
+     1162
+    ]
+   },
+   {
+    "t": 39.06860055555555,
+    "rows_in_band": [
+     1378,
+     1451
+    ]
+   },
+   {
+    "t": 40.01826655555555,
+    "rows_in_band": [
+     1378,
+     1465
+    ]
+   },
+   {
+    "t": 41.135329055555545,
+    "rows_in_band": [
+     1098,
+     1182
+    ]
+   },
+   {
+    "t": 41.83347455555555,
+    "rows_in_band": [
+     1104,
+     1168
+    ]
+   },
+   {
+    "t": 42.27301655555555,
+    "rows_in_band": [
+     1104,
+     1168
+    ]
+   },
+   {
+    "t": 43.28041255555554,
+    "rows_in_band": [
+     1099,
+     1175
+    ]
+   },
+   {
+    "t": 44.09084955555555,
+    "rows_in_band": [
+     1103,
+     1175
+    ]
+   },
+   {
+    "t": 44.757058555555545,
+    "rows_in_band": [
+     1106,
+     1176
+    ]
+   },
+   {
+    "t": 45.89559177777777,
+    "rows_in_band": [
+     1000,
+     1176
+    ]
+   },
+   {
+    "t": 46.86540427777777,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 47.62090427777777,
+    "rows_in_band": [
+     1289,
+     1440
+    ]
+   }
+  ],
+  "widest_line_px": 856
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 57,
+  "speech_over_effects_db_min": 13.0,
+  "mix_lufs": -15.1,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 0.19,
+  "steps_median": 0.59,
+  "timeline": {
+   "status": "PASS",
+   "camera_off": 0.0
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "ea8b5b53638e27f3204cfa31da60df5926702138c57c0ea24b189058ba1cd226"
+ },
+ "frames": 1183,
+ "seconds": 49.292,
+ "narration_sha256": "781c0106aa85b3b470f6e6b187477d7acbb6221f7e3f20eb87d39c3c4d7524ea",
+ "sound": {
+  "events": 57,
+  "speech_over_effects_db_min": 13.0,
+  "worst_line": 6,
+  "mix_lufs": -15.1,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": 18.0
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "cut like a person's edit: a held opening on the car under the trailer's wheels, the corner from above with a hand-drawn loop, the hood close, the tight turn's tracks and its trailer over the curb, the jug handle and the lit gap, an onboard camera into the hit, the button hook, the sign, the replay in slow motion and the loop back into the opening; word-by-word captions; a card from frame 0 and the voice at once",
+ "segments": [
+  {
+   "label": "A1-crash",
+   "t0": 0.0,
+   "t1": 3.073166
+  },
+  {
+   "label": "A2-corner",
+   "t0": 3.073166,
+   "t1": 4.391874
+  },
+  {
+   "label": "A3-hood",
+   "t0": 4.391874,
+   "t1": 5.9019072222222215
+  },
+  {
+   "label": "B1-tight",
+   "t0": 5.9019072222222215,
+   "t1": 9.424698000000001
+  },
+  {
+   "label": "B2-inside",
+   "t0": 9.424698000000001,
+   "t1": 10.889656
+  },
+  {
+   "label": "B3-longer",
+   "t0": 10.889656,
+   "t1": 13.438813444444442
+  },
+  {
+   "label": "C1-offtrack",
+   "t0": 13.438813444444442,
+   "t1": 14.873521
+  },
+  {
+   "label": "C2-curb",
+   "t0": 14.873521,
+   "t1": 17.537471666666665
+  },
+  {
+   "label": "D1-swing",
+   "t0": 17.537471666666665,
+   "t1": 20.647087888888887
+  },
+  {
+   "label": "E1-jug",
+   "t0": 20.647087888888887,
+   "t1": 23.116128
+  },
+  {
+   "label": "E2-gap",
+   "t0": 23.116128,
+   "t1": 24.517211
+  },
+  {
+   "label": "E3-lane",
+   "t0": 24.517211,
+   "t1": 26.219578111111108
+  },
+  {
+   "label": "F1-slip",
+   "t0": 26.219578111111108,
+   "t1": 27.324786
+  },
+  {
+   "label": "F2-turns",
+   "t0": 27.324786,
+   "t1": 28.432578
+  },
+  {
+   "label": "F3-pov",
+   "t0": 28.432578,
+   "t1": 30.700369000000002
+  },
+  {
+   "label": "G1-hook",
+   "t0": 30.700369000000002,
+   "t1": 33.993777
+  },
+  {
+   "label": "G2-tight",
+   "t0": 33.993777,
+   "t1": 35.843318000000004
+  },
+  {
+   "label": "G3-finish",
+   "t0": 35.843318000000004,
+   "t1": 38.562142555555546
+  },
+  {
+   "label": "H1-sign",
+   "t0": 38.562142555555546,
+   "t1": 41.072309000000004
+  },
+  {
+   "label": "H2-room",
+   "t0": 41.072309000000004,
+   "t1": 42.855809
+  },
+  {
+   "label": "H3-wait",
+   "t0": 42.855809,
+   "t1": 45.32738377777777
+  },
+  {
+   "label": "J1-again",
+   "t0": 45.32738377777777,
+   "t1": 46.363800000000005
+  },
+  {
+   "label": "J2-loop",
+   "t0": 46.363800000000005,
+   "t1": 49.271
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}
