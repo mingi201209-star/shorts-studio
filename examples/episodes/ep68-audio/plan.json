@@ -1,0 +1,54 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This trailer just broke loose from its truck, and its brakes slammed on by themselves.",
+     "start": 0.0,
+     "end": 4.6
+    },
+    {
+     "narration_en": "Big rigs brake with air, pumped up to about 125 psi: press the pedal, and air pushes the brakes on.",
+     "start": 5.1,
+     "end": 10.9
+    },
+    {
+     "narration_en": "Let off, and the air rushes out. That's the hiss you hear from trucks in traffic.",
+     "start": 11.4,
+     "end": 16.3
+    },
+    {
+     "narration_en": "But hoses tear and air leaks away, and brakes that need air would just quit.",
+     "start": 16.8,
+     "end": 21.4
+    },
+    {
+     "narration_en": "So the parking and emergency brakes work backwards: powerful springs clamp them on, and air holds them off.",
+     "start": 21.9,
+     "end": 27.4
+    },
+    {
+     "narration_en": "That long hiss when a truck parks? That's the driver letting the air out of the springs, so they hold it.",
+     "start": 27.9,
+     "end": 34.3
+    },
+    {
+     "narration_en": "But if the springs grab at speed, a lightly loaded rig can skid out of control.",
+     "start": 34.8,
+     "end": 39.7
+    },
+    {
+     "narration_en": "So a red light, often with a buzzer, warns the driver before the air drops below 55 psi, while there's still enough to stop.",
+     "start": 40.2,
+     "end": 47.5
+    },
+    {
+     "narration_en": "Rip the hose out, though, and the springs don't wait.",
+     "start": 48.0,
+     "end": 51.1
+    }
+   ]
+  }
+ ]
+}
