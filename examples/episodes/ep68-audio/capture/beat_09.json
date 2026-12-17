@@ -1,0 +1,61 @@
+{
+  "text": "Rip the hose out, though, and the springs don't wait.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Rip",
+      "start": 0.1,
+      "end": 0.361
+    },
+    {
+      "text": "the",
+      "start": 0.374708,
+      "end": 0.443374
+    },
+    {
+      "text": "hose",
+      "start": 0.457125,
+      "end": 0.718125
+    },
+    {
+      "text": "out",
+      "start": 0.731875,
+      "end": 0.937916
+    },
+    {
+      "text": "though",
+      "start": 1.1165,
+      "end": 1.322541
+    },
+    {
+      "text": "and",
+      "start": 1.652208,
+      "end": 1.762083
+    },
+    {
+      "text": "the",
+      "start": 1.775833,
+      "end": 1.844499
+    },
+    {
+      "text": "springs",
+      "start": 1.85825,
+      "end": 2.311541
+    },
+    {
+      "text": "don't",
+      "start": 2.325291,
+      "end": 2.558791
+    },
+    {
+      "text": "wait",
+      "start": 2.572541,
+      "end": 2.902207
+    }
+  ],
+  "duration": 3.312,
+  "audio_sha256": "84fd8b3d0fca12788f4ac5c8d259a2b95c2b6324fcf4a21b28456bcfdd70c682",
+  "available_seconds": 3.1000000000000014,
+  "fits": false
+}

@@ -1,0 +1,384 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-9%",
+ "seconds": 50.561,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.8153329999999999,
+   "text": "This trailer just"
+  },
+  {
+   "start": 0.829083,
+   "end": 1.6257489999999999,
+   "text": "broke loose from"
+  },
+  {
+   "start": 1.6395,
+   "end": 2.458832,
+   "text": "its truck, and"
+  },
+  {
+   "start": 2.4725829999999998,
+   "end": 3.420374,
+   "text": "its brakes slammed"
+  },
+  {
+   "start": 3.4341239999999997,
+   "end": 4.4368739999999995,
+   "text": "on by themselves."
+  },
+  {
+   "start": 4.886879888888888,
+   "end": 5.6422128888888885,
+   "text": "Big rigs brake"
+  },
+  {
+   "start": 5.655962888888888,
+   "end": 6.5164628888888885,
+   "text": "with air, pumped"
+  },
+  {
+   "start": 6.530254888888889,
+   "end": 7.093420888888889,
+   "text": "up to about"
+  },
+  {
+   "start": 7.107170888888889,
+   "end": 9.780879888888888,
+   "text": "125 psi: press the"
+  },
+  {
+   "start": 9.794629888888888,
+   "end": 10.61396188888889,
+   "text": "pedal, and air"
+  },
+  {
+   "start": 10.627712888888889,
+   "end": 11.08104588888889,
+   "text": "pushes the"
+  },
+  {
+   "start": 11.094754888888888,
+   "end": 11.822753888888888,
+   "text": "brakes on."
+  },
+  {
+   "start": 12.272759777777775,
+   "end": 12.908341777777776,
+   "text": "Let off, and"
+  },
+  {
+   "start": 12.922092777777776,
+   "end": 13.279217777777776,
+   "text": "the air"
+  },
+  {
+   "start": 13.292967777777775,
+   "end": 13.924842777777776,
+   "text": "rushes out."
+  },
+  {
+   "start": 14.264842777777776,
+   "end": 14.882966777777776,
+   "text": "That's the hiss"
+  },
+  {
+   "start": 14.896717777777775,
+   "end": 15.363716777777775,
+   "text": "you hear from"
+  },
+  {
+   "start": 15.377467777777776,
+   "end": 16.448883777777777,
+   "text": "trucks in traffic."
+  },
+  {
+   "start": 16.898889666666665,
+   "end": 17.814055666666665,
+   "text": "But hoses tear"
+  },
+  {
+   "start": 17.923930666666667,
+   "end": 18.569514666666667,
+   "text": "and air leaks"
+  },
+  {
+   "start": 18.583264666666665,
+   "end": 19.773471666666666,
+   "text": "away, and brakes"
+  },
+  {
+   "start": 19.787180666666664,
+   "end": 20.364096666666665,
+   "text": "that need air"
+  },
+  {
+   "start": 20.377846666666667,
+   "end": 21.147096666666666,
+   "text": "would just quit."
+  },
+  {
+   "start": 21.597102555555555,
+   "end": 22.319935555555556,
+   "text": "So the parking"
+  },
+  {
+   "start": 22.333685555555554,
+   "end": 23.473768555555555,
+   "text": "and emergency brakes"
+  },
+  {
+   "start": 23.487560555555554,
+   "end": 25.284810555555556,
+   "text": "work backwards: powerful"
+  },
+  {
+   "start": 25.298561555555555,
+   "end": 26.218894555555554,
+   "text": "springs clamp them"
+  },
+  {
+   "start": 26.232602555555555,
+   "end": 27.098185555555556,
+   "text": "on, and air"
+  },
+  {
+   "start": 27.111935555555554,
+   "end": 27.936060555555557,
+   "text": "holds them off."
+  },
+  {
+   "start": 28.386066444444445,
+   "end": 28.939065444444445,
+   "text": "That long hiss"
+  },
+  {
+   "start": 28.952816444444448,
+   "end": 29.131399444444448,
+   "text": "when a"
+  },
+  {
+   "start": 29.145149444444446,
+   "end": 29.996773444444447,
+   "text": "truck parks?"
+  },
+  {
+   "start": 30.296773444444447,
+   "end": 31.079773444444445,
+   "text": "That's the driver"
+  },
+  {
+   "start": 31.093481444444446,
+   "end": 31.739106444444445,
+   "text": "letting the air"
+  },
+  {
+   "start": 31.752814444444446,
+   "end": 32.02752244444444,
+   "text": "out of the"
+  },
+  {
+   "start": 32.04127344444444,
+   "end": 33.02548044444444,
+   "text": "springs, so they"
+  },
+  {
+   "start": 33.039189444444446,
+   "end": 33.54743944444444,
+   "text": "hold it."
+  },
+  {
+   "start": 33.99744533333334,
+   "end": 34.19831933333334,
+   "text": "But if the"
+  },
+  {
+   "start": 34.21207033333334,
+   "end": 35.04998633333334,
+   "text": "springs grab at"
+  },
+  {
+   "start": 35.063695333333335,
+   "end": 36.19894433333334,
+   "text": "speed, a lightly"
+  },
+  {
+   "start": 36.212695333333336,
+   "end": 37.078070333333336,
+   "text": "loaded rig can"
+  },
+  {
+   "start": 37.09182033333334,
+   "end": 37.600070333333335,
+   "text": "skid out"
+  },
+  {
+   "start": 37.613778333333336,
+   "end": 38.231903333333335,
+   "text": "of control."
+  },
+  {
+   "start": 38.681909222222224,
+   "end": 39.15249222222223,
+   "text": "So a red"
+  },
+  {
+   "start": 39.16624222222222,
+   "end": 40.136700222222224,
+   "text": "light, often with"
+  },
+  {
+   "start": 40.150408222222225,
+   "end": 41.17578322222222,
+   "text": "a buzzer, warns"
+  },
+  {
+   "start": 41.189533222222224,
+   "end": 42.13732522222222,
+   "text": "the driver before"
+  },
+  {
+   "start": 42.151075222222225,
+   "end": 42.865367222222226,
+   "text": "the air drops"
+  },
+  {
+   "start": 42.87911722222223,
+   "end": 45.11328322222222,
+   "text": "below 55 psi, while"
+  },
+  {
+   "start": 45.127033222222224,
+   "end": 45.81382422222222,
+   "text": "there's still enough"
+  },
+  {
+   "start": 45.82757522222222,
+   "end": 46.377032222222226,
+   "text": "to stop."
+  },
+  {
+   "start": 46.82703811111112,
+   "end": 47.27516311111112,
+   "text": "Rip the hose"
+  },
+  {
+   "start": 47.28891311111112,
+   "end": 48.230870111111116,
+   "text": "out, though, and"
+  },
+  {
+   "start": 48.24462011111112,
+   "end": 48.78032811111112,
+   "text": "the springs"
+  },
+  {
+   "start": 48.79407811111112,
+   "end": 49.370994111111116,
+   "text": "don't wait."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.826879888888889,
+   "narration_en": "This trailer just broke loose from its truck, and its brakes slammed on by themselves.",
+   "source_audio_sha256": "264fc9d7c8951fde1ebea6bf10d449f24e901a086735e77324216c8cc71eecc4"
+  },
+  {
+   "start": 4.826879888888889,
+   "end": 12.212759777777777,
+   "narration_en": "Big rigs brake with air, pumped up to about 125 psi: press the pedal, and air pushes the brakes on.",
+   "source_audio_sha256": "75735c6a02a451aa68d5eeb4f017d518c69b1676e328319b8f467264d7ce459e"
+  },
+  {
+   "start": 12.212759777777777,
+   "end": 16.838889666666667,
+   "narration_en": "Let off, and the air rushes out. That's the hiss you hear from trucks in traffic.",
+   "source_audio_sha256": "b1d490024dedad01b51b98bf84763d239c00bf25544973c14e999d1b89b9856c"
+  },
+  {
+   "start": 16.838889666666667,
+   "end": 21.537102555555556,
+   "narration_en": "But hoses tear and air leaks away, and brakes that need air would just quit.",
+   "source_audio_sha256": "5e63ceb5a63e86b204a9858f07d6ca7a89bfa46b0c82c62ed7530f7a153168f1"
+  },
+  {
+   "start": 21.537102555555556,
+   "end": 28.326066444444447,
+   "narration_en": "So the parking and emergency brakes work backwards: powerful springs clamp them on, and air holds them off.",
+   "source_audio_sha256": "450f0259818c83f12243c29c6985d54d6e7edb17afc02ffede02fea919d4c272"
+  },
+  {
+   "start": 28.326066444444447,
+   "end": 33.937445333333336,
+   "narration_en": "That long hiss when a truck parks? That's the driver letting the air out of the springs, so they hold it.",
+   "source_audio_sha256": "8ad49fb7e1031326af4ac6b0d6a1f7998304c85e3a7e638d46d78bfdd621a49e"
+  },
+  {
+   "start": 33.937445333333336,
+   "end": 38.62190922222223,
+   "narration_en": "But if the springs grab at speed, a lightly loaded rig can skid out of control.",
+   "source_audio_sha256": "319837ae1916fe501ae72fbaa4ea751224eaf69a65631a7305b611267bead068"
+  },
+  {
+   "start": 38.62190922222223,
+   "end": 46.76703811111112,
+   "narration_en": "So a red light, often with a buzzer, warns the driver before the air drops below 55 psi, while there's still enough to stop.",
+   "source_audio_sha256": "f8c7821d3d737b6e00ba0ec8e2e8f19991a30e479914a8e4f48097ecfb76e83a"
+  },
+  {
+   "start": 46.76703811111112,
+   "end": 49.761,
+   "narration_en": "Rip the hose out, though, and the springs don't wait.",
+   "source_audio_sha256": "1f9bdc6e389e5e6b10c627b4ac193aa5600ff8ca6ee84d69ec023119736c940e"
+  }
+ ],
+ "silence_gaps": [
+  0.413875,
+  0.391375,
+  0.473167,
+  0.42,
+  0.397146,
+  0.337208,
+  0.430458,
+  0.415792,
+  0.419979,
+  0.392146,
+  0.384125,
+  0.360958
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 1.9,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.3,
+   -17.3,
+   -16.0,
+   -16.0,
+   -17.0,
+   -16.2,
+   -16.0,
+   -15.9,
+   -16.1
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "75710d00f99dfa5769228cd09e4a1999fc71cb66d47a6ea22bb935fbc36676ee",
+ "first_word_onsets": [
+  0.265,
+  0.265,
+  0.27,
+  0.27,
+  0.27,
+  0.275,
+  0.27,
+  0.275,
+  0.27
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.8
+}

@@ -1,0 +1,91 @@
+{
+  "text": "Let off, and the air rushes out. That's the hiss you hear from trucks in traffic.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Let",
+      "start": 0.1,
+      "end": 0.3335
+    },
+    {
+      "text": "off",
+      "start": 0.34725,
+      "end": 0.676916
+    },
+    {
+      "text": "and",
+      "start": 0.937916,
+      "end": 1.006582
+    },
+    {
+      "text": "the",
+      "start": 1.020333,
+      "end": 1.130208
+    },
+    {
+      "text": "air",
+      "start": 1.143958,
+      "end": 1.377458
+    },
+    {
+      "text": "rushes",
+      "start": 1.391208,
+      "end": 1.762083
+    },
+    {
+      "text": "out",
+      "start": 1.775833,
+      "end": 2.023083
+    },
+    {
+      "text": "That's",
+      "start": 2.426375,
+      "end": 2.728583
+    },
+    {
+      "text": "the",
+      "start": 2.742291,
+      "end": 2.824707
+    },
+    {
+      "text": "hiss",
+      "start": 2.838458,
+      "end": 3.044499
+    },
+    {
+      "text": "you",
+      "start": 3.05825,
+      "end": 3.154416
+    },
+    {
+      "text": "hear",
+      "start": 3.168125,
+      "end": 3.360416
+    },
+    {
+      "text": "from",
+      "start": 3.374166,
+      "end": 3.525249
+    },
+    {
+      "text": "trucks",
+      "start": 3.539,
+      "end": 3.896125
+    },
+    {
+      "text": "in",
+      "start": 3.909875,
+      "end": 3.992291
+    },
+    {
+      "text": "traffic",
+      "start": 4.006041,
+      "end": 4.610416
+    }
+  ],
+  "duration": 5.016,
+  "audio_sha256": "81d84aa9322ac5f61eabcd13e2c5c16e9658fe2d079a429384bfd9508a2db991",
+  "available_seconds": 4.9,
+  "fits": false
+}

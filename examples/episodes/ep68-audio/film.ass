@@ -1,0 +1,66 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.82,Caption,,0,0,0,,This trailer just
+Dialogue: 0,0:00:00.83,0:00:01.63,Caption,,0,0,0,,broke loose from
+Dialogue: 0,0:00:01.64,0:00:02.46,Caption,,0,0,0,,its truck, and
+Dialogue: 0,0:00:02.47,0:00:03.42,Caption,,0,0,0,,its brakes slammed
+Dialogue: 0,0:00:03.43,0:00:04.44,Caption,,0,0,0,,on by themselves.
+Dialogue: 0,0:00:04.89,0:00:05.64,Caption,,0,0,0,,Big rigs brake
+Dialogue: 0,0:00:05.66,0:00:06.52,Caption,,0,0,0,,with air, pumped
+Dialogue: 0,0:00:06.53,0:00:07.09,Caption,,0,0,0,,up to about
+Dialogue: 0,0:00:07.11,0:00:09.78,Caption,,0,0,0,,125 psi: press the
+Dialogue: 0,0:00:09.79,0:00:10.61,Caption,,0,0,0,,pedal, and air
+Dialogue: 0,0:00:10.63,0:00:11.08,Caption,,0,0,0,,pushes the
+Dialogue: 0,0:00:11.09,0:00:11.82,Caption,,0,0,0,,brakes on.
+Dialogue: 0,0:00:12.27,0:00:12.91,Caption,,0,0,0,,Let off, and
+Dialogue: 0,0:00:12.92,0:00:13.28,Caption,,0,0,0,,the air
+Dialogue: 0,0:00:13.29,0:00:13.92,Caption,,0,0,0,,rushes out.
+Dialogue: 0,0:00:14.26,0:00:14.88,Caption,,0,0,0,,That's the hiss
+Dialogue: 0,0:00:14.90,0:00:15.36,Caption,,0,0,0,,you hear from
+Dialogue: 0,0:00:15.38,0:00:16.45,Caption,,0,0,0,,trucks in traffic.
+Dialogue: 0,0:00:16.90,0:00:17.81,Caption,,0,0,0,,But hoses tear
+Dialogue: 0,0:00:17.92,0:00:18.57,Caption,,0,0,0,,and air leaks
+Dialogue: 0,0:00:18.58,0:00:19.77,Caption,,0,0,0,,away, and brakes
+Dialogue: 0,0:00:19.79,0:00:20.36,Caption,,0,0,0,,that need air
+Dialogue: 0,0:00:20.38,0:00:21.15,Caption,,0,0,0,,would just quit.
+Dialogue: 0,0:00:21.60,0:00:22.32,Caption,,0,0,0,,So the parking
+Dialogue: 0,0:00:22.33,0:00:23.47,Caption,,0,0,0,,and emergency brakes
+Dialogue: 0,0:00:23.49,0:00:25.28,Caption,,0,0,0,,work backwards: powerful
+Dialogue: 0,0:00:25.30,0:00:26.22,Caption,,0,0,0,,springs clamp them
+Dialogue: 0,0:00:26.23,0:00:27.10,Caption,,0,0,0,,on, and air
+Dialogue: 0,0:00:27.11,0:00:27.94,Caption,,0,0,0,,holds them off.
+Dialogue: 0,0:00:28.39,0:00:28.94,Caption,,0,0,0,,That long hiss
+Dialogue: 0,0:00:28.95,0:00:29.13,Caption,,0,0,0,,when a
+Dialogue: 0,0:00:29.15,0:00:30.00,Caption,,0,0,0,,truck parks?
+Dialogue: 0,0:00:30.30,0:00:31.08,Caption,,0,0,0,,That's the driver
+Dialogue: 0,0:00:31.09,0:00:31.74,Caption,,0,0,0,,letting the air
+Dialogue: 0,0:00:31.75,0:00:32.03,Caption,,0,0,0,,out of the
+Dialogue: 0,0:00:32.04,0:00:33.03,Caption,,0,0,0,,springs, so they
+Dialogue: 0,0:00:33.04,0:00:33.55,Caption,,0,0,0,,hold it.
+Dialogue: 0,0:00:34.00,0:00:34.20,Caption,,0,0,0,,But if the
+Dialogue: 0,0:00:34.21,0:00:35.05,Caption,,0,0,0,,springs grab at
+Dialogue: 0,0:00:35.06,0:00:36.20,Caption,,0,0,0,,speed, a lightly
+Dialogue: 0,0:00:36.21,0:00:37.08,Caption,,0,0,0,,loaded rig can
+Dialogue: 0,0:00:37.09,0:00:37.60,Caption,,0,0,0,,skid out
+Dialogue: 0,0:00:37.61,0:00:38.23,Caption,,0,0,0,,of control.
+Dialogue: 0,0:00:38.68,0:00:39.15,Caption,,0,0,0,,So a red
+Dialogue: 0,0:00:39.17,0:00:40.14,Caption,,0,0,0,,light, often with
+Dialogue: 0,0:00:40.15,0:00:41.18,Caption,,0,0,0,,a buzzer, warns
+Dialogue: 0,0:00:41.19,0:00:42.14,Caption,,0,0,0,,the driver before
+Dialogue: 0,0:00:42.15,0:00:42.87,Caption,,0,0,0,,the air drops
+Dialogue: 0,0:00:42.88,0:00:45.11,Caption,,0,0,0,,below 55 psi, while
+Dialogue: 0,0:00:45.13,0:00:45.81,Caption,,0,0,0,,there's still enough
+Dialogue: 0,0:00:45.83,0:00:46.38,Caption,,0,0,0,,to stop.
+Dialogue: 0,0:00:46.83,0:00:47.28,Caption,,0,0,0,,Rip the hose
+Dialogue: 0,0:00:47.29,0:00:48.23,Caption,,0,0,0,,out, though, and
+Dialogue: 0,0:00:48.24,0:00:48.78,Caption,,0,0,0,,the springs
+Dialogue: 0,0:00:48.79,0:00:49.37,Caption,,0,0,0,,don't wait.

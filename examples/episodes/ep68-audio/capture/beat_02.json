@@ -1,0 +1,106 @@
+{
+  "text": "Big rigs brake with air, pumped up to about 125 psi: press the pedal, and air pushes the brakes on.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Big",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "rigs",
+      "start": 0.429666,
+      "end": 0.731874
+    },
+    {
+      "text": "brake",
+      "start": 0.745625,
+      "end": 1.020333
+    },
+    {
+      "text": "with",
+      "start": 1.034083,
+      "end": 1.198916
+    },
+    {
+      "text": "air",
+      "start": 1.212625,
+      "end": 1.501083
+    },
+    {
+      "text": "pumped",
+      "start": 1.871958,
+      "end": 2.105458
+    },
+    {
+      "text": "up",
+      "start": 2.11925,
+      "end": 2.229125
+    },
+    {
+      "text": "to",
+      "start": 2.242875,
+      "end": 2.3665
+    },
+    {
+      "text": "about",
+      "start": 2.380208,
+      "end": 2.682416
+    },
+    {
+      "text": "125 psi",
+      "start": 2.696166,
+      "end": 4.839
+    },
+    {
+      "text": "press",
+      "start": 5.141208,
+      "end": 5.388458
+    },
+    {
+      "text": "the",
+      "start": 5.402208,
+      "end": 5.512083
+    },
+    {
+      "text": "pedal",
+      "start": 5.525833,
+      "end": 5.869249
+    },
+    {
+      "text": "and",
+      "start": 6.171416,
+      "end": 6.281291
+    },
+    {
+      "text": "air",
+      "start": 6.295041,
+      "end": 6.487332
+    },
+    {
+      "text": "pushes",
+      "start": 6.501083,
+      "end": 6.844499
+    },
+    {
+      "text": "the",
+      "start": 6.85825,
+      "end": 6.954416
+    },
+    {
+      "text": "brakes",
+      "start": 6.968125,
+      "end": 7.366458
+    },
+    {
+      "text": "on",
+      "start": 7.380208,
+      "end": 7.696124
+    }
+  ],
+  "duration": 8.112,
+  "audio_sha256": "2b44789233ec54507f669e597e45dc0807018a84b9b71d3c20aa99c2d2fdbe31",
+  "available_seconds": 5.800000000000001,
+  "fits": false
+}

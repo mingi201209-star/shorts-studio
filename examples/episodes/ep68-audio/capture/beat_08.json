@@ -1,0 +1,126 @@
+{
+  "text": "So a red light, often with a buzzer, warns the driver before the air drops below 55 psi, while there's still enough to stop.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.388458
+    },
+    {
+      "text": "a",
+      "start": 0.402208,
+      "end": 0.443416
+    },
+    {
+      "text": "red",
+      "start": 0.457125,
+      "end": 0.745583
+    },
+    {
+      "text": "light",
+      "start": 0.759333,
+      "end": 1.088999
+    },
+    {
+      "text": "often",
+      "start": 1.418666,
+      "end": 1.762082
+    },
+    {
+      "text": "with",
+      "start": 1.775833,
+      "end": 1.899458
+    },
+    {
+      "text": "a",
+      "start": 1.913166,
+      "end": 1.968124
+    },
+    {
+      "text": "buzzer",
+      "start": 1.981875,
+      "end": 2.421416
+    },
+    {
+      "text": "warns",
+      "start": 2.806041,
+      "end": 3.163166
+    },
+    {
+      "text": "the",
+      "start": 3.176916,
+      "end": 3.259332
+    },
+    {
+      "text": "driver",
+      "start": 3.273083,
+      "end": 3.698916
+    },
+    {
+      "text": "before",
+      "start": 3.712625,
+      "end": 4.124708
+    },
+    {
+      "text": "the",
+      "start": 4.138458,
+      "end": 4.248333
+    },
+    {
+      "text": "air",
+      "start": 4.262083,
+      "end": 4.468124
+    },
+    {
+      "text": "drops",
+      "start": 4.481875,
+      "end": 4.85275
+    },
+    {
+      "text": "below",
+      "start": 4.8665,
+      "end": 5.209916
+    },
+    {
+      "text": "55 psi",
+      "start": 5.223625,
+      "end": 6.817041
+    },
+    {
+      "text": "while",
+      "start": 7.270333,
+      "end": 7.393958
+    },
+    {
+      "text": "there's",
+      "start": 7.407708,
+      "end": 7.613749
+    },
+    {
+      "text": "still",
+      "start": 7.627458,
+      "end": 7.860958
+    },
+    {
+      "text": "enough",
+      "start": 7.874708,
+      "end": 8.094499
+    },
+    {
+      "text": "to",
+      "start": 8.10825,
+      "end": 8.176916
+    },
+    {
+      "text": "stop",
+      "start": 8.190666,
+      "end": 8.657707
+    }
+  ],
+  "duration": 9.072,
+  "audio_sha256": "c16b6a98a097e99e5563e2f67b656e7a9fa5a4ccdb10ac21a6ea215ed1ef9b75",
+  "available_seconds": 7.299999999999997,
+  "fits": false
+}

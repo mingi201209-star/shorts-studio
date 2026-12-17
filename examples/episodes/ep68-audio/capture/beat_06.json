@@ -1,0 +1,116 @@
+{
+  "text": "That long hiss when a truck parks? That's the driver letting the air out of the springs, so they hold it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "That",
+      "start": 0.1,
+      "end": 0.3335
+    },
+    {
+      "text": "long",
+      "start": 0.34725,
+      "end": 0.621958
+    },
+    {
+      "text": "hiss",
+      "start": 0.635708,
+      "end": 0.827999
+    },
+    {
+      "text": "when",
+      "start": 0.84175,
+      "end": 0.965375
+    },
+    {
+      "text": "a",
+      "start": 0.979125,
+      "end": 1.020333
+    },
+    {
+      "text": "truck",
+      "start": 1.034083,
+      "end": 1.308791
+    },
+    {
+      "text": "parks",
+      "start": 1.322541,
+      "end": 1.885707
+    },
+    {
+      "text": "That's",
+      "start": 2.289,
+      "end": 2.563708
+    },
+    {
+      "text": "the",
+      "start": 2.577458,
+      "end": 2.673624
+    },
+    {
+      "text": "driver",
+      "start": 2.687375,
+      "end": 3.072
+    },
+    {
+      "text": "letting",
+      "start": 3.085708,
+      "end": 3.360416
+    },
+    {
+      "text": "the",
+      "start": 3.374166,
+      "end": 3.470332
+    },
+    {
+      "text": "air",
+      "start": 3.484083,
+      "end": 3.731333
+    },
+    {
+      "text": "out",
+      "start": 3.745041,
+      "end": 3.868666
+    },
+    {
+      "text": "of",
+      "start": 3.882416,
+      "end": 3.937374
+    },
+    {
+      "text": "the",
+      "start": 3.951083,
+      "end": 4.019749
+    },
+    {
+      "text": "springs",
+      "start": 4.0335,
+      "end": 4.624166
+    },
+    {
+      "text": "so",
+      "start": 4.80275,
+      "end": 4.926375
+    },
+    {
+      "text": "they",
+      "start": 4.940125,
+      "end": 5.036291
+    },
+    {
+      "text": "hold",
+      "start": 5.05,
+      "end": 5.407125
+    },
+    {
+      "text": "it",
+      "start": 5.420875,
+      "end": 5.55825
+    }
+  ],
+  "duration": 5.976,
+  "audio_sha256": "ddbe978d28b36b5b0b847b06454e730e747b73917e83673a9e8011fc3cbc91a7",
+  "available_seconds": 6.399999999999999,
+  "fits": true
+}

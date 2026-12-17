@@ -1,0 +1,86 @@
+{
+  "text": "This trailer just broke loose from its truck, and its brakes slammed on by themselves.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.34725
+    },
+    {
+      "text": "trailer",
+      "start": 0.361,
+      "end": 0.745625
+    },
+    {
+      "text": "just",
+      "start": 0.759333,
+      "end": 1.020333
+    },
+    {
+      "text": "broke",
+      "start": 1.034083,
+      "end": 1.363749
+    },
+    {
+      "text": "loose",
+      "start": 1.377458,
+      "end": 1.652166
+    },
+    {
+      "text": "from",
+      "start": 1.665916,
+      "end": 1.830749
+    },
+    {
+      "text": "its",
+      "start": 1.8445,
+      "end": 1.981875
+    },
+    {
+      "text": "truck",
+      "start": 1.995625,
+      "end": 2.435166
+    },
+    {
+      "text": "and",
+      "start": 2.888458,
+      "end": 2.957124
+    },
+    {
+      "text": "its",
+      "start": 2.970875,
+      "end": 3.10825
+    },
+    {
+      "text": "brakes",
+      "start": 3.121958,
+      "end": 3.492833
+    },
+    {
+      "text": "slammed",
+      "start": 3.506583,
+      "end": 3.918666
+    },
+    {
+      "text": "on",
+      "start": 3.932416,
+      "end": 4.028582
+    },
+    {
+      "text": "by",
+      "start": 4.042291,
+      "end": 4.193374
+    },
+    {
+      "text": "themselves",
+      "start": 4.207125,
+      "end": 4.935166
+    }
+  ],
+  "duration": 5.352,
+  "audio_sha256": "fc6584555ef361e6a738763e4fe21de1c6feafe1f806d01b0af8c7c663e2092f",
+  "available_seconds": 4.6,
+  "fits": false
+}

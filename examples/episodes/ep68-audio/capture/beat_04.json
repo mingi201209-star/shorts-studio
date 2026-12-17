@@ -1,0 +1,86 @@
+{
+  "text": "But hoses tear and air leaks away, and brakes that need air would just quit.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.292291
+    },
+    {
+      "text": "hoses",
+      "start": 0.306041,
+      "end": 0.814291
+    },
+    {
+      "text": "tear",
+      "start": 0.828041,
+      "end": 1.185166
+    },
+    {
+      "text": "and",
+      "start": 1.295041,
+      "end": 1.432416
+    },
+    {
+      "text": "air",
+      "start": 1.446166,
+      "end": 1.693416
+    },
+    {
+      "text": "leaks",
+      "start": 1.707125,
+      "end": 1.940625
+    },
+    {
+      "text": "away",
+      "start": 1.954375,
+      "end": 2.393916
+    },
+    {
+      "text": "and",
+      "start": 2.61375,
+      "end": 2.764833
+    },
+    {
+      "text": "brakes",
+      "start": 2.778583,
+      "end": 3.204416
+    },
+    {
+      "text": "that",
+      "start": 3.218125,
+      "end": 3.369208
+    },
+    {
+      "text": "need",
+      "start": 3.382958,
+      "end": 3.630208
+    },
+    {
+      "text": "air",
+      "start": 3.643958,
+      "end": 3.795041
+    },
+    {
+      "text": "would",
+      "start": 3.808791,
+      "end": 3.932416
+    },
+    {
+      "text": "just",
+      "start": 3.946166,
+      "end": 4.179666
+    },
+    {
+      "text": "quit",
+      "start": 4.193416,
+      "end": 4.578041
+    }
+  ],
+  "duration": 4.992,
+  "audio_sha256": "65289700efc66fb61f37dabf004b08c24a63668217354a94db9bc4f5f099ba43",
+  "available_seconds": 4.599999999999998,
+  "fits": false
+}

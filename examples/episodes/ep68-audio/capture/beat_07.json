@@ -1,0 +1,91 @@
+{
+  "text": "But if the springs grab at speed, a lightly loaded rig can skid out of control.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.292291
+    },
+    {
+      "text": "if",
+      "start": 0.306041,
+      "end": 0.374707
+    },
+    {
+      "text": "the",
+      "start": 0.388458,
+      "end": 0.470874
+    },
+    {
+      "text": "springs",
+      "start": 0.484625,
+      "end": 0.910458
+    },
+    {
+      "text": "grab",
+      "start": 0.924166,
+      "end": 1.226374
+    },
+    {
+      "text": "at",
+      "start": 1.240125,
+      "end": 1.322541
+    },
+    {
+      "text": "speed",
+      "start": 1.33625,
+      "end": 1.83075
+    },
+    {
+      "text": "a",
+      "start": 2.270333,
+      "end": 2.297791
+    },
+    {
+      "text": "lightly",
+      "start": 2.311541,
+      "end": 2.751082
+    },
+    {
+      "text": "loaded",
+      "start": 2.764833,
+      "end": 3.135708
+    },
+    {
+      "text": "rig",
+      "start": 3.149458,
+      "end": 3.451666
+    },
+    {
+      "text": "can",
+      "start": 3.465375,
+      "end": 3.630208
+    },
+    {
+      "text": "skid",
+      "start": 3.643958,
+      "end": 4.001083
+    },
+    {
+      "text": "out",
+      "start": 4.014833,
+      "end": 4.152208
+    },
+    {
+      "text": "of",
+      "start": 4.165916,
+      "end": 4.234582
+    },
+    {
+      "text": "control",
+      "start": 4.248333,
+      "end": 4.784041
+    }
+  ],
+  "duration": 5.208,
+  "audio_sha256": "699bb10573035d310d10a7e542968c9df510c900cfe37539c6958e5615fe0e98",
+  "available_seconds": 4.900000000000006,
+  "fits": false
+}

@@ -1,0 +1,101 @@
+{
+  "text": "So the parking and emergency brakes work backwards: powerful springs clamp them on, and air holds them off.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.34725
+    },
+    {
+      "text": "the",
+      "start": 0.361,
+      "end": 0.457166
+    },
+    {
+      "text": "parking",
+      "start": 0.470875,
+      "end": 0.992833
+    },
+    {
+      "text": "and",
+      "start": 1.006583,
+      "end": 1.116458
+    },
+    {
+      "text": "emergency",
+      "start": 1.130208,
+      "end": 1.775833
+    },
+    {
+      "text": "brakes",
+      "start": 1.789541,
+      "end": 2.146666
+    },
+    {
+      "text": "work",
+      "start": 2.160458,
+      "end": 2.448916
+    },
+    {
+      "text": "backwards",
+      "start": 2.462625,
+      "end": 3.10825
+    },
+    {
+      "text": "powerful",
+      "start": 3.424166,
+      "end": 3.973624
+    },
+    {
+      "text": "springs",
+      "start": 3.987375,
+      "end": 4.413208
+    },
+    {
+      "text": "clamp",
+      "start": 4.426916,
+      "end": 4.770332
+    },
+    {
+      "text": "them",
+      "start": 4.784083,
+      "end": 4.907708
+    },
+    {
+      "text": "on",
+      "start": 4.921416,
+      "end": 5.278541
+    },
+    {
+      "text": "and",
+      "start": 5.731875,
+      "end": 5.84175
+    },
+    {
+      "text": "air",
+      "start": 5.8555,
+      "end": 6.020333
+    },
+    {
+      "text": "holds",
+      "start": 6.034083,
+      "end": 6.308791
+    },
+    {
+      "text": "them",
+      "start": 6.322541,
+      "end": 6.446166
+    },
+    {
+      "text": "off",
+      "start": 6.459875,
+      "end": 6.858208
+    }
+  ],
+  "duration": 7.272,
+  "audio_sha256": "1f8f7e820f0b73d03860dd955711d867d25182ff7abf7781d54ee0c4b0ab0938",
+  "available_seconds": 5.5,
+  "fits": false
+}
