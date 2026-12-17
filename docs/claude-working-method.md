@@ -158,6 +158,10 @@ overlays changed.
   - Frame 1 must be the peak of the event, not the moment before it. EP.60 opened just before the hose snapped and kept
     57.8 % (2 h). EP.59 opened on the glowing disc and kept 68.6 % (24 h).
   - A slow, static opening on a still part loses half the viewers (EP.56: 48.2 %).
+  - The event must read as a still at phone size. EP.67 (18.2 % in its first hour) opened on a car under the trailer's
+    wheels, but the wheels hid the crushed hood: at 270x480 it was a truck beside a parked car (EP.15 again). I had checked that
+    the subject was in frame (part_visible, opening_hook), not that it looked like a crash. EP.66's driver's view of its own
+    cracked windshield kept 78.2 %.
 - **Format:**
   - A 45-55 s chain (problem → fix → new problem) worked (EP.59 v3).
   - Explaining "how" without "why it matters" lost the owner ("이렇게 만든 이유가 없잖아"): the problem comes first.
@@ -191,6 +195,7 @@ overlays changed.
    | EP.57 | 52.7 % |
    | EP.56 | 48.2 % |
    | EP.61 | 34.8 % in the first hour |
+   | EP.67 | 18.2 % at 55 min (average 0:04 of 49.3 s) |
 
 4. **Answer:**
    - Say how many hours after upload the numbers are from.

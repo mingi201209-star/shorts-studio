@@ -97,4 +97,13 @@ start to finish at full size, or listened to it with sound.
 
 ## Audience data
 
-(none yet: the owner's Studio numbers go here after posting)
+- Owner's Studio, 2026-12-17 22:06 KST (about 55 min after posting; its charts run 0-55 min, the engagement tab): 18.2 %
+  viewed rather than swiped away (81.8 % swiped) since the upload; average view duration 0:04 of 49.3 s (8 %), "평소 대비 0:14
+  낮음" (14 s under the usual; the usual band at 55 min about 0:16-0:35); hype 0. Views and the retention curve not seen. The
+  Studio thumbnail is a frame with the "THE GAP" card, not the delivered thumbnail (the feed plays from frame 1 either way).
+- Against the channel: the lowest first hour so far (EP.61 34.8 % in its first hour and 49.0 % at 3 days; EP.66 72.8 % at 3 h).
+  A guess at why, from frame 1 at phone size beside EP.66's: the trailer's dual wheels hide the crushed hood and a blank trailer
+  side fills the top right, so the still reads as a truck beside a parked, unhurt car, with nothing in the air (EP.15's 13.7 %:
+  "the caught car looked parked"); the card "ON THE RIGHT" says nothing on its own; and it is a bystander's view, where EP.66's
+  frame 1 was the viewer's own windshield cracking under "NO MUD FLAPS". The first 3 s are one nearly still shot (the mean
+  change from frame 1 is 13.5 grey levels at 3 s, against EP.65's 34.2).

@@ -27,7 +27,8 @@ structure.
       → 11K at 26 h and still climbing, watched 99 % on average (the channel's best kept share; frame 1 the windshield just cracked by a stone off the
       trailer's tyres, seen from the driver's seat); EP.62 orange wheel-nut arrows
       71.8 % → 6.4K; EP.59 hollow brake discs 68.6 % → 3.8K; EP.60 fuel hose breakaway 63.7 % → 2.1K; EP.64 trailer flip 61.4 %,
-      EP.63 hydrolock 60.2 % → 1.3K each; EP.61 radiator cap 49.0 % → 1.1K. The three best were all "Why [a thing you have seen]
+      EP.63 hydrolock 60.2 % → 1.3K each; EP.61 radiator cap 49.0 % → 1.1K; EP.67 truck wide turns 18.2 % in its first
+      55 min (the lowest first hour: its frame 1 did not read as a crash, see the next rule). The three best were all "Why [a thing you have seen]
       [does this odd thing]": an odd detail people have noticed on real cars and roads (arrows on truck wheels, holes in a brake
       disc, a joint in a pump hose), opened on that detail's failure at its peak. A crash on its own (EP.64), a hazard
       warning (EP.61) or a cause you cannot see (EP.63) kept about 60 % or less. Pick the noticed detail first, then its failure
@@ -35,8 +36,14 @@ structure.
       at rest: 48-53 %.)
 - [ ] The first frame can be an outdoor event on a whole car or road hardware, already happening, filling the frame, and it reads as
       violent as a still at phone size: debris or parts in the air, a big deformation, side or high 3/4 view, never head-on (EP.15
-      13.7 %: the caught car looked parked). Never a cabin or a
-      person (EP.05 23.4 %, EP.12 21.2 % viewed; outdoor events 48-70 %). Show the failure itself, not its cause (a guess from
+      13.7 %: the caught car looked parked; EP.67 18.2 % in its first hour: the trailer's wheels hid the crushed hood, a blank
+      trailer side filled the top, nothing was in the air, and it read as a truck beside a parked car). The damage itself must be
+      in sight, not behind the thing that did it. Never a cabin or a
+      person (EP.05 23.4 %, EP.12 21.2 % viewed; outdoor events 48-70 %). Looking out through the viewer's own windshield at the
+      event is not a cabin shot: EP.66 (78.2 %, the best) opened on the driver's view of the windshield just cracked by a stone
+      off the truck ahead. When the event can happen to the viewer's car, open from that driver's seat.
+- [ ] Before any render past the storyboard, look at frame 1 alone at 270x480 beside EP.66's frame 1 and say in one sentence
+      what a stranger sees in half a second. If the answer is not the event ("a truck parked by a car"), change the shot. Show the failure itself, not its cause (a guess from
       EP.63, 57.5 % at about 4 h against EP.62's 64.4 %: the car ploughing into flood water showed the cause, the damage was
       inside the engine).
 
