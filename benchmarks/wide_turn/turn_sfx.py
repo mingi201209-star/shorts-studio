@@ -395,7 +395,8 @@ def render(n_samples: int) -> tuple[dict, list]:
                 _place(fx, at, _marker(0.34, rng), db(-27))
                 ev(at, "a marker's squeak: the circle")
     _place(fx, t_reveal - RISE_S, reveal_sting(SR), db(-9))
-    events.append({"film_s": round(t_reveal, 3), "sound": "signature reveal sting", "segment": None})
+    events.append({"film_s": round(t_reveal, 3), "sound": "signature reveal sting",
+                   "segment": next(s["label"] for s in segs if s["t0"] <= t_reveal < s["t1"])})
 
     beat = film_s / BEATS
     kn = int(0.32 * SR)

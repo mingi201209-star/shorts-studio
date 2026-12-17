@@ -50,6 +50,7 @@ EYE = fg.EYE                                 # the driver's eye (car frame; the 
 WAIT_CAR = (G.X_RIGHT, -36.8, 0.0)           # (H3) a car stopped 3 m behind the button-hooking trailer's doors
 
 CAPTION_LOW = ("A1-crash", "A3-hood", "C2-curb", "F3-pov", "H1-sign", "J2-loop")
+REVEAL = "G1-hook"                                   # the shot under "truckers are taught the OPPOSITE" (the channel's sting)
 
 CARDS = [("ON THE RIGHT", 0.0, (1, "and")), ("CUTS INSIDE", (2, "they"), (2, "and")), ("OFF-TRACKING", (3, "called"), (3, "and")),
          ("SWING WIDE", (4, "swings"), (5,)), ("JUG HANDLE", (5, "jug"), (5, "gap")), ("THE GAP", (5, "gap"), (6,)),
