@@ -78,13 +78,15 @@ LOCK_LAG = 0.22                                  # s: from the red line torn to 
 
 # ------------------------------------------------------------------------------------------------ our car (flap_geom's CC0 sedan)
 EYE = (-0.36, 0.06, 1.10)                        # the driver's eye (car frame)
-CAR_X = -0.48                                    # the car's line in our lane (a little left: it sees past the trailer's left side)
+CAR_X = -LANE                                    # our car's line: the left lane's middle (it was about to pass the truck: it sees
+                                                 # the trailer's left side, its nose on the road, and the tractor ahead in our lane)
 CAR_NOSE = 1.926                                 # its nose ahead of its reference point
 CAR_TYRE_R = 0.281
 REACT = (0.65, 2.0)                              # s: it eases off at the sparks; brakes hard once the wheels lock (+ about 0.55 s)
 CAR_DECEL = (2.6, 8.2)                           # m/s2: easing off (lift, a touch of brake), then hard (ABS)
 PITCH_PER_G = math.radians(1.25)                 # the body's dive under braking, per g
-EYE_TO_DOORS_AT_PEAK = 18.5                      # m: where the opening wants it (the trailer and the tractor both big enough)
+EYE_TO_DOORS_AT_PEAK = 24.0                      # m: where the opening wants it (the trailer and the tractor both big enough)
+YAW_SLIDE = math.radians(5.5)                    # the slide's turn, nose left (one shoe digs in harder): the nose into our lane
 
 
 def _smooth(u: float) -> float:
@@ -196,7 +198,7 @@ def trailer_yaw(tau: float) -> float:
     """Rad, + nose to the left: the hoses' yank as the tractor pulls across, then the slide's slow turn."""
     if tau <= 0.0:
         return 0.0
-    return math.radians(0.7) * _smooth(tau / 0.9) + math.radians(1.6) * _smooth((tau - tau_lock()) / 2.8)
+    return math.radians(0.7) * _smooth(tau / 0.9) + YAW_SLIDE * _smooth((tau - TAU_LAND) / 2.4)
 
 
 def trailer_x(tau: float) -> float:

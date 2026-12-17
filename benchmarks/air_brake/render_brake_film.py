@@ -102,6 +102,11 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     W = WW.build(with_trees=trees)
     WW.grade(sc)
     Fx = BFX.build()
+    Fx["smoke"] = smoke_volume()
+    Fx["puffs"].hide_render = True
+    sc.cycles.volume_bounces = 0                       # single scattering (the smoke's own shade comes from the sun's shadow in it)
+    sc.cycles.volume_step_rate = 1.0
+    sc.cycles.volume_max_steps = 512
     cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
     sc.collection.objects.link(cam)
     sc.camera = cam
@@ -124,6 +129,52 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     print("BRAKE_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects), "cab_faces_cut": C["cut"]}),
           flush=True)
     return ctx
+
+
+def smoke_volume():
+    """The tyre smoke: a volume object whose grid (brake_fx.smoke_grid, written as OpenVDB) is replaced every frame; white rubber
+    smoke, a little forward-scattering."""
+    vol = bpy.data.volumes.new("EP68 smoke")
+    o = bpy.data.objects.new("FX smoke", vol)
+    bpy.context.collection.objects.link(o)
+    o["part"] = "fx"
+    m = bpy.data.materials.new("EP68 tyre smoke")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    pv = nt.nodes.new("ShaderNodeVolumePrincipled")
+    pv.inputs["Color"].default_value = (0.86, 0.86, 0.85, 1.0)
+    pv.inputs["Density"].default_value = 1.0
+    pv.inputs["Anisotropy"].default_value = 0.30
+    nt.links.new(pv.outputs["Volume"], out.inputs["Volume"])
+    vol.materials.append(m)
+    o.hide_render = True
+    return o
+
+
+def place_smoke(ctx, tau: float, on: bool) -> int:
+    """This frame's smoke grid into the volume (two files in turn: a new path makes Blender load it afresh)."""
+    import openvdb
+    o = ctx["Fx"]["smoke"]
+    res = BFX.smoke_grid(tau) if on else None
+    if res is None:
+        o.hide_render = True
+        return 0
+    D, i0, n = res
+    g = openvdb.FloatGrid()
+    g.copyFromArray(D, ijk=tuple(int(v) for v in i0), tolerance=1e-3)
+    g.transform = openvdb.createLinearTransform(voxelSize=BFX.VOXEL)
+    g.name = "density"
+    g.gridClass = openvdb.GridClass.FOG_VOLUME
+    k = ctx["smoke_k"] = ctx.get("smoke_k", 0) + 1
+    path = ctx["smoke_dir"] / f"smoke_{k % 2}.vdb"
+    openvdb.write(str(path), grids=[g])
+    o.data.filepath = str(path)
+    o.hide_render = False
+    return n
 
 
 def _meshes(objs):
@@ -201,7 +252,7 @@ def place_road(ctx, st) -> dict:
     brk = scen == "break"
     n_sp = BFX.place_sparks(Fx["sparks"], tuple(st["tau_sh"]), (np.array(st["cam_sh"][0]["loc"]), np.array(st["cam_sh"][1]["loc"])),
                             cam_c, on=brk and bool(sfx.get("sparks")))
-    n_sm = BFX.place_smoke(Fx["puffs"], tau, cam_c, on=brk and bool(sfx.get("smoke")))
+    n_sm = place_smoke(ctx, tau, on=brk and bool(sfx.get("smoke")))
     BFX.place_marks(Fx["marks"], tau, on=brk and bool(sfx.get("marks")))
     return {"sparks": n_sp, "puffs": n_sm}
 
@@ -230,13 +281,19 @@ def subject_box(ctx, keys) -> list[float]:
 
 
 def visible_share(ctx, objs, n: int = 160) -> float:
+    """RF's check with this film's touching pairs; the effects (smoke, sparks) hide nothing solid, so they are out of it."""
     saved = RF.ALLOWED
+    fx = [o for o in ctx["all"] if o.get("part") == "fx" and not o.hide_render]
     try:
         RF.ALLOWED = ALLOWED
+        for o in fx:
+            o.hide_render = True
         ctx.setdefault("F", {})
         return RF.visible_share(ctx, objs, n)
     finally:
         RF.ALLOWED = saved
+        for o in fx:
+            o.hide_render = False
 
 
 def clip_check(ctx, st) -> list[str]:
@@ -345,6 +402,8 @@ def main():
     a = arguments()
     a.out.mkdir(parents=True, exist_ok=True)
     ctx = build(a.source, a.samples, trees=not a.no_trees)
+    ctx["smoke_dir"] = a.out / "_smoke"
+    ctx["smoke_dir"].mkdir(exist_ok=True)
     sc = ctx["sc"]
     sc.render.resolution_x, sc.render.resolution_y = round(FRAME[0] * a.res_scale), round(FRAME[1] * a.res_scale)
     segs = tl.segments()

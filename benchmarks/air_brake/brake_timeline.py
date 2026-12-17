@@ -99,8 +99,8 @@ def _aim(eye, yaw_deg, pitch_deg, dist=30.0):
 
 # ---------------------------------------------------------------- the cameras (their frames' coordinates)
 
-POV = cam(EYE, _aim(EYE, 1.2, -1.6), 44.0)                                          # (car) the driver's eye: frame 1
-POV_IN = cam(EYE, _aim(EYE, 1.1, -1.5), 47.0)
+POV = cam(EYE, _aim(EYE, 5.6, -1.8), 70.0)               # (car) the driver's eye: frame 1 (EP.66's lens: the windshield fills the
+POV_IN = cam(EYE, _aim(EYE, 5.2, -1.7), 73.0)             # frame from its frit to the dash, the trailer and the tractor side by side)
 TANDEM_LOW = cam((-2.55, 1.30, 0.45), (-1.05, 4.10, 0.55), 24.0)                    # (trailer) low off the left side, behind the tandem
 TANDEM_LOW2 = cam((-2.35, 2.35, 0.42), (-1.05, 4.40, 0.55), 26.0)
 CHAMBER = cam((-0.05, 2.25, 0.32), (-0.33, 3.33, 0.52), 30.0)                       # (trailer) under the trailer: the left rear chamber

@@ -5,7 +5,8 @@ The breakaway's effects are worked out once, in the road's frame, from brake_geo
   trailer's speed with a spread across and up; they fly with air drag and gravity, bounce on the asphalt, and die in a tyre they meet
   (the tandem stands in line behind the shoes) or when they cool.
 - smoke: puffs from the rear of each locked tyre's patch (from the lock until the trailer stops), dragged a little along, rising and
-  spreading.
+  spreading. The puffs are summed into one density grid each frame (a soft-edged blob per puff, a cloudy noise of its own cutting it
+  into wisps) and rendered as a real volume (OpenVDB), lit and shadowed by the sun like the rest of the world.
 - marks: a black strip under each of the eight tyres from where it locked to where it is.
 
 A spark is drawn as a thin glowing streak over the shutter, relative to the camera, and the streaks' object rides with the camera over
@@ -35,10 +36,16 @@ SPARK_RATE = 1400.0                  # sparks a second from each shoe at full sp
 SPARK_LIFE = (0.45, 1.30)            # s
 SPARK_DRAG = 1.6                     # 1/s
 SPARK_DT = 1.0 / 600.0
-SPARK_R = 0.0032                     # the streak's radius
-SMOKE_RATE = 34.0                    # puffs a second from each locked tyre
+SPARK_R = 0.0045                     # the streak's radius (a hot spark's glow, wider than the grain itself)
+SPARK_TRAIL = 0.018                  # s: a streak spans at least this much of the spark's flight (the opening's slow motion would
+                                     # otherwise shrink them to dots)
+SMOKE_RATE = 22.0                    # puffs a second from each locked pair of tyres (a dual's two plumes are one)
 SMOKE_COL = (0.80, 0.80, 0.79)
+SMOKE_DENS = 9.0                     # a puff's peak density for its opacity (1/m)
+PUFF_SHAPE = (1.0, 1.55, 0.78)       # across, along the road, up: drawn out behind the tyre, squat
+VOXEL = 0.04                         # the smoke grid's voxel (m)
 TYRES = [(s * c, ya) for ya in bg.AXLES for s in (-1, 1) for c in (bg.INNER_C, bg.OUTER_C)]   # (x, y) of the tandem's eight tyres (rig)
+DUALS = [(s * 0.5 * (bg.INNER_C + bg.OUTER_C), ya) for ya in bg.AXLES for s in (-1, 1)]      # the four duals' middles (rig)
 
 
 def build() -> dict:
@@ -169,10 +176,13 @@ def place_sparks(o, tau_sh: tuple[float, float], cam_sh: tuple[np.ndarray, np.nd
         o.hide_render = True
         return 0
     o.hide_render = False
-    a0 = np.maximum(t0 - S["tb"][live], 0.0)
+    span = max(t1 - t0, SPARK_TRAIL)
+    c0, c1 = np.asarray(cam_sh[0], float), np.asarray(cam_sh[1], float)
+    ca = c1 + (c0 - c1) * (span / (t1 - t0)) if t1 - t0 > 1e-6 else c0      # the camera at the tail's time (straight back)
+    a0 = np.maximum(t1 - span - S["tb"][live], 0.0)
     a1 = np.minimum(t1 - S["tb"][live], S["life"][live])
-    q = _spark_at(S, live, a0) - np.asarray(cam_sh[0]) + np.asarray(cam_c)
-    p = _spark_at(S, live, np.maximum(a1, a0 + 1e-4)) - np.asarray(cam_sh[1]) + np.asarray(cam_c)
+    q = _spark_at(S, live, a0) - ca + np.asarray(cam_c)
+    p = _spark_at(S, live, np.maximum(a1, a0 + 1e-4)) - c1 + np.asarray(cam_c)
     u = a_m[live] / S["life"][live]
     d = p - q
     L = np.linalg.norm(d, axis=1)
@@ -212,15 +222,15 @@ def smoke() -> list:
         vt = bg.trailer_v(tau)
         k = min(1.0, vt / 10.0)
         fwd, right = _heading(tau)
-        for x, y in TYRES:
+        for x, y in DUALS:
             if rng.random() > 0.35 + 0.65 * k:
                 continue
             tb = tau + rng.uniform(0, dt)
-            c = bg.trailer_point(tb, (x + rng.uniform(-0.10, 0.10), y - 0.30 - rng.uniform(0.0, 0.18), 0.0))
-            c[2] = rng.uniform(0.05, 0.25)
+            c = bg.trailer_point(tb, (x + rng.uniform(-0.20, 0.20), y - 0.30 - rng.uniform(0.0, 0.18), 0.0))
+            c[2] = rng.uniform(0.08, 0.28)
             v0 = fwd * vt * rng.uniform(0.15, 0.55) + right * (np.sign(x) * rng.uniform(0.2, 1.4) + rng.normal(0, 0.4))
             v0 = v0 + np.array((0.0, 0.0, rng.uniform(0.2, 0.9)))
-            out.append((tb, c, v0, rng.uniform(0.10, 0.20), rng.uniform(0.45, 0.75), rng.uniform(1.6, 3.2),
+            out.append((tb, c, v0, rng.uniform(0.18, 0.30), rng.uniform(0.50, 0.80), rng.uniform(1.6, 3.2),
                         tuple(np.array(SMOKE_COL) * rng.uniform(0.92, 1.04)), rng.uniform(0.22, 0.42) * (0.5 + 0.5 * k),
                         rng.uniform(0, 100), rng.uniform(1.2, 2.0), rng.uniform(0.15, 0.45)))
         tau += dt
@@ -233,27 +243,12 @@ def place_smoke(o, tau: float, cam: np.ndarray, on: bool = True, gain: float = 1
         o.hide_render = True
         return 0
     B = smoke()
-    tb = np.array([b[0] for b in B])
-    life = np.array([b[5] for b in B])
-    a = tau - tb
-    live = np.flatnonzero((a > 0) & (a < life))
+    live, p, rr, op, _ = _puffs_live(tau, gain)
     if not len(live):
         SF._set(o, [], [])
         o.hide_render = True
         return 0
     o.hide_render = False
-    p0 = np.array([B[i][1] for i in live], float)
-    v0 = np.array([B[i][2] for i in live], float)
-    k = np.array([B[i][9] for i in live])
-    rise = np.array([B[i][10] for i in live])
-    aa = a[live]
-    e = np.exp(-k * aa)
-    p = p0 + v0 * ((1 - e) / k)[:, None]
-    p[:, 2] += rise * aa
-    rr = np.array([B[i][3] for i in live]) + np.array([B[i][4] for i in live]) * np.sqrt(aa)
-    u = aa / life[live]
-    op = gain * np.array([B[i][7] for i in live]) * np.clip(aa / 0.10, 0, 1) * (1 - u) ** 1.6
-    p[:, 2] = np.maximum(p[:, 2], 0.45 * rr)
     V, F, C, Sd, UV = [], [], [], [], []
     cam = np.asarray(cam, float)
     for i in np.argsort(-np.linalg.norm(p - cam, axis=1)):
@@ -276,6 +271,102 @@ def place_smoke(o, tau: float, cam: np.ndarray, on: bool = True, gain: float = 1
         Sd += [sd] * 4
     SF._set(o, V, F, {"fx_col": ("CORNER", "FLOAT_COLOR", C), "fx_seed": ("CORNER", "FLOAT", Sd)}, uv=UV)
     return len(live)
+
+
+def _puffs_live(tau: float, gain: float = 1.0):
+    """The puffs alive at tau: centres, radii, opacities, headings (the trailer's at each one's birth), seeds."""
+    B = smoke()
+    tb = np.array([b[0] for b in B])
+    life = np.array([b[5] for b in B])
+    a = tau - tb
+    live = np.flatnonzero((a > 0) & (a < life))
+    if not len(live):
+        return live, None, None, None, None
+    p0 = np.array([B[i][1] for i in live], float)
+    v0 = np.array([B[i][2] for i in live], float)
+    k = np.array([B[i][9] for i in live])
+    rise = np.array([B[i][10] for i in live])
+    aa = a[live]
+    e = np.exp(-k * aa)
+    p = p0 + v0 * ((1 - e) / k)[:, None]
+    p[:, 2] += rise * aa
+    rr = np.array([B[i][3] for i in live]) + np.array([B[i][4] for i in live]) * np.sqrt(aa)
+    u = aa / life[live]
+    op = gain * np.array([B[i][7] for i in live]) * np.clip(aa / 0.10, 0, 1) * (1 - u) ** 1.6
+    p[:, 2] = np.maximum(p[:, 2], 0.42 * rr * PUFF_SHAPE[2])
+    yaw = np.array([bg.trailer_yaw(float(t)) for t in tb[live]])
+    return live, p, rr, op, yaw
+
+
+# --- the smoke's density grid (numpy: no Blender needed)
+
+@functools.lru_cache(maxsize=1)
+def _lattice() -> np.ndarray:
+    return np.random.default_rng(6801).random((64, 64, 64)).astype(np.float32)
+
+
+def _vnoise(P: np.ndarray) -> np.ndarray:
+    """Value noise (0..1) at points P (..., 3) in lattice units (a 64-cell period): smooth, cheap, repeatable."""
+    L = _lattice()
+    f = np.floor(P)
+    t = P - f
+    t = t * t * (3.0 - 2.0 * t)
+    i = f.astype(np.int64) & 63
+    j = (i + 1) & 63
+    x0, y0, z0 = i[..., 0], i[..., 1], i[..., 2]
+    x1, y1, z1 = j[..., 0], j[..., 1], j[..., 2]
+    tx, ty, tz = t[..., 0], t[..., 1], t[..., 2]
+    c00 = L[x0, y0, z0] * (1 - tx) + L[x1, y0, z0] * tx
+    c10 = L[x0, y1, z0] * (1 - tx) + L[x1, y1, z0] * tx
+    c01 = L[x0, y0, z1] * (1 - tx) + L[x1, y0, z1] * tx
+    c11 = L[x0, y1, z1] * (1 - tx) + L[x1, y1, z1] * tx
+    return (c00 * (1 - ty) + c10 * ty) * (1 - tz) + (c01 * (1 - ty) + c11 * ty) * tz
+
+
+def _fbm(P: np.ndarray, octaves: int = 4) -> np.ndarray:
+    s = np.zeros(P.shape[:-1], np.float32)
+    a, tot = 1.0, 0.0
+    for o in range(octaves):
+        s += a * _vnoise(P * (2.0 ** o) + 17.3 * o)
+        tot += a
+        a *= 0.55
+    return s / tot
+
+
+def _smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def smoke_grid(tau: float, gain: float = 1.0, voxel: float = VOXEL):
+    """The smoke's density on a grid at tau (road frame): (array [i, j, k] = x, y, z, the first voxel's index, live puffs), or None.
+    Each puff: an ellipsoid (PUFF_SHAPE times its radius, turned to the trailer's heading at its birth) whose density falls smoothly to
+    nothing at its skin, cut into wisps by a noise in its own frame (it moves and grows with the puff)."""
+    live, p, rr, op, yaw = _puffs_live(tau, gain)
+    if not len(live):
+        return None
+    B = smoke()
+    sx, sy, sz = PUFF_SHAPE
+    half = np.stack([rr * max(sx, sy), rr * max(sx, sy), rr * sz], axis=1)
+    i0 = np.floor((p - half).min(axis=0) / voxel).astype(np.int64) - 1
+    i1 = np.ceil((p + half).max(axis=0) / voxel).astype(np.int64) + 2
+    shape = tuple(int(v) for v in (i1 - i0))
+    D = np.zeros(shape, np.float32)
+    for j in range(len(live)):
+        a = np.maximum(np.floor((p[j] - half[j]) / voxel).astype(np.int64) - i0, 0)
+        b = np.minimum(np.ceil((p[j] + half[j]) / voxel).astype(np.int64) - i0 + 1, shape)
+        if np.any(b <= a):
+            continue
+        xs, ys, zs = ((np.arange(a[k], b[k]) + i0[k]) * voxel - p[j][k] for k in range(3))
+        X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
+        c, s_ = math.cos(yaw[j]), math.sin(yaw[j])
+        q = np.stack([(c * X + s_ * Y) / (rr[j] * sx), (-s_ * X + c * Y) / (rr[j] * sy), Z / (rr[j] * sz)], axis=-1)
+        rad = np.sqrt((q * q).sum(axis=-1))
+        fall = _smoothstep(0.98, 0.15, rad)
+        seed = B[live[j]][8]
+        wisp = _smoothstep(0.36, 0.68, _fbm(q * 1.9 + np.array((seed, 1.7 * seed, 2.9 * seed))))
+        D[a[0]:b[0], a[1]:b[1], a[2]:b[2]] += (SMOKE_DENS * op[j]) * fall * wisp
+    return D, i0, int(len(live))
 
 
 MARK_W = 0.23                         # a truck tyre's print across
