@@ -1,0 +1,7 @@
+{
+ "shard": 12,
+ "res_scale": 0.5,
+ "samples": 10,
+ "film": true,
+ "note": "EP.67 CI preview 1: every frame at 540x960, 10 samples, each with its no-clip check, then the edit layer, word-by-word captions, the sound and every gate."
+}
