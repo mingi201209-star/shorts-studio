@@ -133,6 +133,11 @@ python3 scripts/episode/contact_sheet.py video <dir>/final/<x>-film-1080x1920.mp
 - [ ] Every gate PASS (physics, pace, alignment, telemetry, visible action, no text, loop, smoothness, black opening, captions, audio).
       Frozen frames: keep the camera moving (half-linear ease) where the subject stops (EP.10/EP.12 loop run-ins).
 - [ ] Look at the 1 fps sheet: the story reads without sound, the first frame is the event.
+- [ ] Before the first CI preview, the still check passed and its sheet was looked at (owner, 2026-12-18;
+      `.github/workflows/still-check.yml`, production guide step 10.0).
+      - Frame 1 at 270x480 reads as the event.
+      - Each contact frame's wire views show nothing through anything.
+      - The subject is clear of the caption band and the part is in view.
 - [ ] Commit, then write examples/experiments/<x>-film-request.json and push it (that starts the CI render). Schedule a check in ~40 min.
 - [ ] CI done: download the final artifact, look at the 1 fps sheet and the first frame at full size, copy the mp4 to ep05-review/,
       record the preview in the episode plan, send it with the title and description.
