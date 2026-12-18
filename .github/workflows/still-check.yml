@@ -1,0 +1,193 @@
+name: Still check (key frames at 270x480 from four angles, solid and wireframe, before any preview)
+# The step before an episode's CI preview (docs/episode-production-guide.md, step 10). For frame 1, each contact moment of the
+# timeline (still_frames) and the last frame, one sheet: the shot's camera, front, side and top at 270x480, solid and wireframe,
+# a part that clips in red. Also checked without rendering: no_clipping (the key frames, each shot's first and last frame and
+# every `clip_every` frames), the opening's subject in frame over the first second, each part shot's part in view.
+# About a minute and a half once the caches hold Blender and the assets (the first run on a branch fills them: about 3 min).
+# Starts only when the request file changes. Never uploads anything.
+on:
+  push:
+    branches: ['claude/**']
+    paths:
+      - examples/experiments/still-check-request.json
+permissions:
+  contents: read
+  actions: read
+env:
+  BLENDER_TARBALL_SHA256: 8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09
+  CAR: guardrail-car-cc0-pinned-a82e0582.blend
+  CAR_SHA256: a82e05825f907cc99678ab12855527552e34323b31ae801625af4a0f563ed877
+jobs:
+  still:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # only what a scene build reads: the code, the fonts, the narration's timings (no audio, no kits: 15 MB, not 475 MB)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /benchmarks/
+            /shorts_studio/
+            /assets/fonts/
+            /assets/polyhaven/
+            /examples/experiments/still-check-request.json
+            /examples/episodes/*-audio/*.json
+            /examples/episodes/*-audio/capture/*.json
+      - name: Read the request
+        id: req
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, re
+          r = json.load(open("examples/experiments/still-check-request.json"))
+          ren = r["renderer"]
+          assert re.fullmatch(r"benchmarks/[a-z0-9_]+/render_[a-z0-9_]+\.py", ren) and pathlib.Path(ren).is_file(), f"no renderer {ren}"
+          frames = [int(f) for f in r.get("frames", [])]
+          flags = ([] if r.get("trees", True) else ["--no-trees"]) + ([] if r.get("fx", False) else ["--no-fx"])
+          print(f"renderer={ren}")
+          print("frames=" + ",".join(str(f) for f in frames))
+          print(f"clip_every={int(r.get('clip_every', 24))}")
+          print(f"samples={int(r.get('samples', 8))}")
+          print("flags=" + " ".join(flags))
+          PY
+          cat "$GITHUB_OUTPUT"
+      # the caches are saved as soon as they are filled (a failed check must not leave the next run cold); a branch sees its own
+      # caches and the default branch's
+      - name: Blender 5.0.1 (cache)
+        id: blender
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: ${{ runner.temp }}/blender-5.0.1-linux-x64
+          key: blender-5.0.1-linux-x64-${{ env.BLENDER_TARBALL_SHA256 }}
+      - name: Install hash-pinned Blender 5.0.1 (first run on a branch)
+        if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          # official site first, then public mirrors; whatever the source, the pinned SHA-256 decides
+          got=0
+          for base in https://download.blender.org/release https://ftp.nluug.nl/pub/graphics/blender/release \
+                      https://mirror.clarkson.edu/blender/release https://ftp.halifax.rwth-aachen.de/blender/release; do
+            rm -f "$RUNNER_TEMP/blender.tar.xz"
+            if curl -fLsS --retry 2 --retry-delay 10 --retry-all-errors --max-time 280 "$base/Blender5.0/blender-5.0.1-linux-x64.tar.xz" -o "$RUNNER_TEMP/blender.tar.xz" \
+               && echo "$BLENDER_TARBALL_SHA256  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -; then
+              echo "Blender downloaded from $base"; got=1; break
+            fi
+            echo "download from $base failed or did not match the pinned hash; trying the next source"
+          done
+          test "$got" = 1
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          rm -f "$RUNNER_TEMP/blender.tar.xz"
+      - if: steps.blender.outputs.cache-hit != 'true'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: ${{ runner.temp }}/blender-5.0.1-linux-x64
+          key: blender-5.0.1-linux-x64-${{ env.BLENDER_TARBALL_SHA256 }}
+      - name: Car scene and Poly Haven assets (cache)
+        id: assets
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: |
+            ${{ runner.temp }}/source
+            assets/polyhaven
+          key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+          restore-keys: still-assets-${{ env.CAR_SHA256 }}-
+      - name: Libraries Blender links (only when the image lacks one)
+        run: |
+          missing=$(ldd "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" | awk '/not found/ {print $1}' | tr '\n' ' ')
+          if [ -n "$missing" ]; then
+            echo "missing: $missing"
+            sudo apt-get update -qq || echo "apt-get update reported errors; continuing"
+            sudo apt-get install -y --no-install-recommends libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libgl1 libvulkan1
+          fi
+      - name: Car scene and assets, checked against their pinned hashes (fetched only when missing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/source/$CAR"
+          if ! echo "$CAR_SHA256  $f" | sha256sum -c - >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/source"
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/653734824" > "$f" \
+              || gh release download rumble-episode2-scene-a82e0582-20261018 -R "$GITHUB_REPOSITORY" -p "$CAR" -D "$RUNNER_TEMP/source" --clobber
+            echo "$CAR_SHA256  $f" | sha256sum -c -
+          fi
+          # each file is checked against its pinned hash and downloaded only when missing or different
+          for i in 1 2 3 4; do
+            if "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python-expr \
+                 "import sys; sys.path.insert(0, '.'); from benchmarks.wheel_off import wheel_set, wheel_world; from benchmarks.radiator_cap import cap_set; from benchmarks.brake_vanes import vane_set; wheel_set.fetch(); wheel_world.fetch(); cap_set.fetch(); vane_set.fetch(); print('FETCH_OK')" 2>&1 | grep -q FETCH_OK; then
+              echo "assets in place (attempt $i)"; exit 0
+            fi
+            echo "asset fetch failed (attempt $i); retrying in $((i * 15)) s"; sleep $((i * 15))
+          done
+          exit 1
+      - if: steps.assets.outputs.cache-hit != 'true'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: |
+            ${{ runner.temp }}/source
+            assets/polyhaven
+          key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+      - name: Still check (Blender; the checks without rendering run beside the renders, without trees)
+        env:
+          RENDERER: ${{ steps.req.outputs.renderer }}
+          FRAMES: ${{ steps.req.outputs.frames }}
+          CLIP_EVERY: ${{ steps.req.outputs.clip_every }}
+          SAMPLES: ${{ steps.req.outputs.samples }}
+          FLAGS: ${{ steps.req.outputs.flags }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/still"
+          start=$(date +%s)
+          bl() { "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 -P benchmarks/still_check.py -- \
+                   --renderer "$RENDERER" --source "$RUNNER_TEMP/source/$CAR" --out "$RUNNER_TEMP/still" --frames "$FRAMES" \
+                   --clip-every "$CLIP_EVERY" --samples "$SAMPLES" "$@"; }
+          # shellcheck disable=SC2086
+          bl --part scan --no-trees --no-fx > "$RUNNER_TEMP/still/scan.log" 2>&1 &
+          scan=$!
+          # shellcheck disable=SC2086
+          bl --part render $FLAGS > "$RUNNER_TEMP/still/blender.log" 2>&1 || { tail -60 "$RUNNER_TEMP/still/blender.log"; kill "$scan" || true; exit 1; }
+          wait "$scan" || { tail -60 "$RUNNER_TEMP/still/scan.log"; exit 1; }
+          grep -hE "_BUILD |STILL_" "$RUNNER_TEMP/still/blender.log" "$RUNNER_TEMP/still/scan.log" | cut -c1-400 || true
+          echo "Blender: $(( $(date +%s) - start )) s"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Sheets and verdict
+        id: sheet
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --disable-pip-version-check Pillow==13.0.0
+          cd "$GITHUB_WORKSPACE"
+          python -m benchmarks.still_sheet "$RUNNER_TEMP/still" | tee "$RUNNER_TEMP/still/verdict.txt"
+      - name: Summary and a small copy of the sheet in the log
+        if: always()
+        run: |
+          s="$RUNNER_TEMP/still"
+          [ -f "$s/summary.md" ] && cat "$s/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$s/still-sheet-half.jpg" ]; then
+            python -c "from PIL import Image; im = Image.open('$s/still-sheet-half.jpg'); im.resize((im.width // 2, im.height // 2)).save('$s/still-sheet-quarter.jpg', quality=70)"
+            echo "SHEET_B64_START"; base64 -w0 "$s/still-sheet-quarter.jpg"; echo ""; echo "SHEET_B64_END"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: still-check
+          path: |
+            ${{ runner.temp }}/still/still-sheet*
+            ${{ runner.temp }}/still/*.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/verdict.txt
+            ${{ runner.temp }}/still/blender.log
+            ${{ runner.temp }}/still/scan.log
+            ${{ runner.temp }}/still/panels/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Fail the run if a check failed
+        if: steps.sheet.outcome == 'failure'
+        run: |
+          cat "$RUNNER_TEMP/still/verdict.txt" || true
+          exit 1

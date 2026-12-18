@@ -1,0 +1,9 @@
+{
+  "renderer": "benchmarks/parking_pawl/render_pawl_film.py",
+  "frames": [],
+  "clip_every": 24,
+  "samples": 8,
+  "trees": true,
+  "fx": false,
+  "note": "The still check before any CI preview (owner, 2026-12-18; docs/episode-production-guide.md step 10.0). Its first run: EP.65, whose timeline names the contact frames (still_frames)."
+}
