@@ -1,0 +1,141 @@
+"""The still check's sheets and verdict (benchmarks/still_check.py writes DIR/still-check.json and the panels).
+
+For each key frame one sheet, 1080 wide: a header (the frame, its shot, what it is checked for, the clips, the subject's share in the
+picture, the part's share in view), then two rows of four 270x480 panels: CAMERA, FRONT, SIDE, TOP solid, then the same four in
+wireframe. Drawn on the CAMERA picture: the caption's band (where the words will sit), the subject's box (cyan) and the part's box
+(yellow). Also DIR/still-sheet.png (every key frame, one under another), a half-size JPEG of it, DIR/still-check-report.json and
+DIR/summary.md. Exits 1 when a check fails: no_clipping, opening_hook or part_visible (from DIR/still-scan.json when the checks ran in a
+process of their own).
+
+  python -m benchmarks.still_sheet DIR"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+FONT = ROOT / "assets/fonts/InterDisplay-Black.otf"
+PANEL = (270, 480)
+HEAD = 96
+FILM_H = 1920
+CAPTION_BAND, CAPTION_BAND_LOW = (880, 1200), (1160, 1480)     # assemble_hydro_film's (tests/test_still_check.py keeps them equal)
+ORDER = [("camera_solid", "CAMERA"), ("front_solid", "FRONT"), ("side_solid", "SIDE"), ("top_solid", "TOP"),
+         ("camera_wire", "CAMERA wire"), ("front_wire", "FRONT wire"), ("side_wire", "SIDE wire"), ("top_wire", "TOP wire")]
+GATES = ("no_clipping", "opening_hook", "part_visible")
+RED, GREEN, CYAN, YELLOW, WHITE = (255, 70, 60), (90, 220, 120), (60, 230, 255), (255, 214, 0), (240, 240, 240)
+
+
+def font(px: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONT), px)
+
+
+def _box(d: ImageDraw.ImageDraw, box, colour, x0: int, y0: int) -> None:
+    """A [x0, x1, y0, y1] box in 0..1 view coordinates (y up) on a panel at (x0, y0)."""
+    if not box or box == [0.0, 0.0, 0.0, 0.0]:
+        return
+    bx0, bx1, by0, by1 = box
+    xa, xb = x0 + bx0 * PANEL[0], x0 + bx1 * PANEL[0]
+    ya, yb = y0 + (1 - by1) * PANEL[1], y0 + (1 - by0) * PANEL[1]
+    d.rectangle([max(x0 - 2, xa), max(y0 - 2, ya), min(x0 + PANEL[0] + 1, xb), min(y0 + PANEL[1] + 1, yb)], outline=colour, width=2)
+
+
+def sheet(row: dict, base: Path) -> Image.Image:
+    im = Image.new("RGB", (4 * PANEL[0], HEAD + 2 * PANEL[1]), (12, 12, 14))
+    d = ImageDraw.Draw(im, "RGBA")
+    big, small = font(26), font(17)
+    title = f"frame {row['frame'] + 1} (index {row['frame']})  {row['segment']}  [{row['set']}]"
+    if row.get("card"):
+        title += f"  card {row['card']}"
+    d.text((12, 8), title, font=big, fill=WHITE)
+    d.text((12, 40), row["label"], font=small, fill=(200, 200, 200))
+    bits = [("no clips" if not row["clips"] else "CLIPS: " + ", ".join(row["clips"][:3]), RED if row["clips"] else GREEN)]
+    if row.get("subject_inside") is not None:
+        bits.append((f"subject {row['subject_inside']:.0%} in frame, {row['subject_width']:.0%} wide", CYAN))
+    if row.get("part_visible") is not None:
+        bits.append((f"{row['part']}: {row['part_visible']:.0%} in view", YELLOW))
+    x = 12
+    for text, colour in bits:
+        d.text((x, 66), text, font=small, fill=colour)
+        x += int(d.textlength(text, font=small)) + 24
+    for i, (key, name) in enumerate(ORDER):
+        px, py = (i % 4) * PANEL[0], HEAD + (i // 4) * PANEL[1]
+        path = base / row["panels"][key]
+        if path.exists():
+            im.paste(Image.open(path).convert("RGB").resize(PANEL), (px, py))
+        else:
+            d.text((px + 10, py + 200), "missing", font=big, fill=RED)
+        if key == "camera_solid":
+            lo, hi = CAPTION_BAND_LOW if row.get("caption_low") else CAPTION_BAND
+            d.rectangle([px, py + lo * PANEL[1] / FILM_H, px + PANEL[0] - 1, py + hi * PANEL[1] / FILM_H], fill=(255, 255, 255, 46),
+                        outline=(255, 255, 255, 150))
+            d.text((px + 6, py + lo * PANEL[1] / FILM_H + 2), "captions", font=font(13), fill=(255, 255, 255, 200))
+            _box(d, row.get("subject_box"), CYAN, px, py)
+            _box(d, row.get("part_box"), YELLOW, px, py)
+        d.rectangle([px, py, px + 8 + int(d.textlength(name, font=small)) + 8, py + 24], fill=(0, 0, 0, 150))
+        d.text((px + 8, py + 3), name, font=small, fill=WHITE)
+        d.line([(px, py), (px, py + PANEL[1])], fill=(12, 12, 14), width=2)
+    d.line([(0, HEAD + PANEL[1]), (im.width, HEAD + PANEL[1])], fill=(12, 12, 14), width=2)
+    return im
+
+
+def verdict(rep: dict) -> dict:
+    gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
+    failed = [k for k, v in gates.items() if v.get("status") == "FAIL"]
+    return {"status": "FAIL" if failed else "PASS", "failed": failed, "gates": gates, "seconds": rep.get("seconds"),
+            "key_frames": [{k: r.get(k) for k in ("frame", "label", "segment", "clips", "subject_inside", "part", "part_visible")}
+                           for r in rep["key_frames"]], "warnings": rep.get("warnings", [])}
+
+
+def summary(rep: dict, v: dict) -> str:
+    secs = rep.get("seconds") or {}
+    took = (f"renders {secs['render'].get('total')} s, checks {secs['scan'].get('total')} s at the same time"
+            if isinstance(secs.get("render"), dict) and isinstance(secs.get("scan"), dict) else f"{secs.get('total')} s")
+    lines = [f"## Still check: {v['status']}", "",
+             f"{rep['renderer']}: {len(rep['key_frames'])} key frames at {rep['size'][0]}x{rep['size'][1]}; Blender {took}", "",
+             "| check | status | problems |", "|---|---|---|"]
+    for k, g in v["gates"].items():
+        lines.append(f"| {k} | {g.get('status')} | {'; '.join(g.get('problems', [])[:5]) or '-'} |")
+    lines += ["", "| frame | shot | for | clips | subject in frame | part in view |", "|---|---|---|---|---|---|"]
+    for r in rep["key_frames"]:
+        si = "-" if r.get("subject_inside") is None else f"{r['subject_inside']:.0%}"
+        pv = "-" if r.get("part_visible") is None else f"{r['part']}: {r['part_visible']:.0%}"
+        lines.append(f"| {r['frame']} | {r['segment']} | {r['label']} | {', '.join(r['clips']) or 'none'} | {si} | {pv} |")
+    for w in v["warnings"]:
+        lines += ["", f"warning: {w}"]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str]) -> int:
+    out = Path(argv[0])
+    rep = json.loads((out / "still-check.json").read_text())
+    if (out / "still-scan.json").exists():                    # the checks without rendering, run beside the renders (CI)
+        sc = json.loads((out / "still-scan.json").read_text())
+        rep.update({k: sc[k] for k in GATES if k in sc})
+        rep["seconds"] = {"render": rep.get("seconds"), "scan": sc.get("seconds")}
+    sheets = []
+    for r in rep["key_frames"]:
+        im = sheet(r, out)
+        im.save(out / f"still-sheet-{r['frame']:05d}.png")
+        sheets.append(im)
+    whole = Image.new("RGB", (sheets[0].width, sum(s.height for s in sheets)), (12, 12, 14))
+    y = 0
+    for s in sheets:
+        whole.paste(s, (0, y))
+        y += s.height
+    whole.save(out / "still-sheet.png")
+    whole.resize((whole.width // 2, whole.height // 2), Image.LANCZOS).save(out / "still-sheet-half.jpg", quality=82)
+    v = verdict(rep)
+    (out / "still-check-report.json").write_text(json.dumps(v, indent=1))
+    (out / "summary.md").write_text(summary(rep, v))
+    print(f"STILL_CHECK {v['status']} " + json.dumps({k: g.get("status") for k, g in v["gates"].items()}))
+    for k in v["failed"]:
+        for p in v["gates"][k].get("problems", [])[:10]:
+            print(f"  {k}: {p}")
+    return 1 if v["status"] == "FAIL" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
