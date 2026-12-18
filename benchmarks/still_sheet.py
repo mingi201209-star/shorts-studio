@@ -97,7 +97,8 @@ def scan_report(out: Path) -> dict | None:
                       key=lambda x: int(m.group(1)) if (m := re.match(r"frame (\d+)", x)) else -1)
     merged = {"no_clipping": {"status": "FAIL" if any(g.get("status") == "FAIL" for g in nc) else "PASS",
                               "frames_checked": sum(int(g.get("frames_checked", 0)) for g in nc), "every": nc[0].get("every") if nc else None,
-                              "problems": problems[:20]}}
+                              "left_out_for_time": sum(int(g.get("left_out_for_time", 0)) for g in nc),
+                              "budget": nc[0].get("budget") if nc else None, "problems": problems[:20]}}
     if got != list(range(n)):
         merged["no_clipping"]["status"] = "FAIL"
         merged["no_clipping"]["problems"].insert(0, f"scan shards {got} of {n}: one is missing (its Blender failed?)")
@@ -128,6 +129,12 @@ def summary(rep: dict, v: dict) -> str:
              "| check | status | problems |", "|---|---|---|"]
     for k, g in v["gates"].items():
         lines.append(f"| {k} | {g.get('status')} | {'; '.join(g.get('problems', [])[:5]) or '-'} |")
+    nc = v["gates"].get("no_clipping", {})
+    if nc.get("frames_checked") is not None:
+        lines += ["", f"Clipping checked on {nc['frames_checked']} frames: the key frames, each shot's first and last frame and every "
+                      f"{nc.get('every')} frames" + (f"; {nc['left_out_for_time']} of those left out to keep within "
+                                                     f"{nc.get('budget'):g} s (the full preview checks every frame)"
+                                                     if nc.get("left_out_for_time") else "") + "."]
     lines += ["", "| frame | shot | for | clips | subject in frame | part in view |", "|---|---|---|---|---|---|"]
     for r in rep["key_frames"]:
         si = "-" if r.get("subject_inside") is None else f"{r['subject_inside']:.0%}"

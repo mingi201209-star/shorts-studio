@@ -55,6 +55,7 @@ jobs:
           shards = int(r.get("scan_shards", 3))
           assert 1 <= shards <= 4, f"scan_shards {shards}: 1 to 4 (four vCPUs)"
           print(f"shards={shards}")
+          print(f"budget={float(r.get('scan_budget', 45)):g}")
           print("flags=" + " ".join(flags))
           PY
           cat "$GITHUB_OUTPUT"
@@ -135,7 +136,8 @@ jobs:
             assets/polyhaven
           key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
       # the checks without rendering in SHARDS processes of their own (a renderer's clip check can take most of a second a frame:
-      # EP.64's scan alone took 97 s, in three processes beside the renders 51 s in all)
+      # EP.64's took 97 s in one process); each leaves out the rest of the every-`clip_every` frames after BUDGET seconds (the key
+      # frames, every cut, the opening and the parts' views are always checked), and the summary says how many
       - name: Still check (Blender; the checks without rendering run beside the renders, without trees)
         env:
           RENDERER: ${{ steps.req.outputs.renderer }}
@@ -144,6 +146,7 @@ jobs:
           SAMPLES: ${{ steps.req.outputs.samples }}
           FLAGS: ${{ steps.req.outputs.flags }}
           SHARDS: ${{ steps.req.outputs.shards }}
+          BUDGET: ${{ steps.req.outputs.budget }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/still"
@@ -153,7 +156,7 @@ jobs:
                    --clip-every "$CLIP_EVERY" --samples "$SAMPLES" "$@"; }
           pids=()
           for i in $(seq 0 $((SHARDS - 1))); do
-            bl --part scan --shard "$i/$SHARDS" --no-trees --no-fx > "$RUNNER_TEMP/still/scan-$i.log" 2>&1 &
+            bl --part scan --shard "$i/$SHARDS" --scan-budget "$BUDGET" --no-trees --no-fx > "$RUNNER_TEMP/still/scan-$i.log" 2>&1 &
             pids+=($!)
           done
           # shellcheck disable=SC2086

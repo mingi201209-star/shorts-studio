@@ -94,8 +94,9 @@ def test_sheet_and_verdict(tmp_path):
     assert v["status"] == "FAIL" and v["failed"] == ["no_clipping"]
 
 
-def _shard(tmp: Path, i: int, n: int, status: str, problems: list[str], checked: int, gates: bool) -> None:
-    rep = {"shard": [i, n], "no_clipping": {"status": status, "frames_checked": checked, "every": 24, "problems": problems},
+def _shard(tmp: Path, i: int, n: int, status: str, problems: list[str], checked: int, gates: bool, left_out: int = 0) -> None:
+    rep = {"shard": [i, n], "no_clipping": {"status": status, "frames_checked": checked, "every": 24, "problems": problems,
+                                            "left_out_for_time": left_out, "budget": 45.0},
            "seconds": {"total": 10.0 + i}}
     if gates:
         rep.update({"opening_hook": {"status": "PASS", "problems": []}, "part_visible": {"status": "PASS", "problems": []}})
@@ -106,15 +107,16 @@ def test_scan_shards_merge(tmp_path):
     run = _fake_run(tmp_path / "shards", [], "PASS")
     (run / "still-scan.json").unlink()
     _shard(run, 0, 3, "PASS", [], 40, True)
-    _shard(run, 1, 3, "FAIL", ["frame 480 (C1): Pawl x Gear"], 41, False)
-    _shard(run, 2, 3, "FAIL", ["frame 96 (A3): Body x Bumper"], 40, False)
+    _shard(run, 1, 3, "FAIL", ["frame 480 (C1): Pawl x Gear"], 41, False, left_out=5)
+    _shard(run, 2, 3, "FAIL", ["frame 96 (A3): Body x Bumper"], 40, False, left_out=3)
     merged = still_sheet.scan_report(run)
     nc = merged["no_clipping"]
-    assert nc["status"] == "FAIL" and nc["frames_checked"] == 121
+    assert nc["status"] == "FAIL" and nc["frames_checked"] == 121 and nc["left_out_for_time"] == 8
     assert nc["problems"] == ["frame 96 (A3): Body x Bumper", "frame 480 (C1): Pawl x Gear"]     # in frame order
     assert merged["opening_hook"]["status"] == "PASS" and merged["seconds"] == {"total": 12.0, "shards": [10.0, 11.0, 12.0]}
     assert still_sheet.main([str(run)]) == 1
-    assert "in 3 processes" in (run / "summary.md").read_text()
+    md = (run / "summary.md").read_text()
+    assert "in 3 processes" in md and "Clipping checked on 121 frames" in md and "8 of those left out to keep within 45 s" in md
 
 
 def test_a_missing_scan_shard_fails(tmp_path):
