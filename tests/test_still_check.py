@@ -145,3 +145,81 @@ def test_the_summary_warns_of_words_over_the_subject(tmp_path):
     v = json.loads((run / "still-check-report.json").read_text())
     assert any("caption band covers 42% of the subject's height" in w for w in v["warnings"])
     assert "| 42% of the subject |" in (run / "summary.md").read_text()
+
+
+def _still_check(monkeypatch):
+    """benchmarks/still_check.py with stand-ins for Blender's modules (scan() uses none of Blender) and a clock that ticks one
+    second each time it is read."""
+    import importlib.util
+    import itertools
+    import sys
+    import types
+
+    mathutils = types.ModuleType("mathutils")
+    mathutils.Euler = mathutils.Vector = object
+    monkeypatch.setitem(sys.modules, "bpy", types.ModuleType("bpy"))
+    monkeypatch.setitem(sys.modules, "mathutils", mathutils)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    spec = importlib.util.spec_from_file_location("still_check_under_test", ROOT / "benchmarks/still_check.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    ticks = itertools.count()
+    monkeypatch.setattr(m, "time", types.SimpleNamespace(time=lambda: float(next(ticks))))
+    return m
+
+
+class _Timeline:
+    """4 s at 24 fps: an opening shot (2.5 s), a part shot (1 s), a last shot."""
+    FPS = 24
+    SEGS = [{"label": "A1-open", "t0": 0.0, "t1": 2.5, "shot": {}},
+            {"label": "B1-pawl", "t0": 2.5, "t1": 3.5, "shot": {"part": "pawl"}},
+            {"label": "C1-loop", "t0": 3.5, "t1": 4.0, "shot": {}}]
+
+    def frame_count(self):
+        return 96
+
+    def frame_state(self, f, segs):
+        return {"frame": f, "segment": next(s["label"] for s in segs if f < s["t1"] * self.FPS)}
+
+    def line_starts(self):
+        return [0.0, 2.0]
+
+
+class _Renderer:
+    def __init__(self):
+        self.placed = []
+
+    def place(self, ctx, st):
+        self.placed.append(st["frame"])
+        part = st["segment"] == "B1-pawl"
+        return {"subject_box": [0.1, 0.9, 0.2, 0.8], "part": "pawl" if part else None, "part_visible": 0.9 if part else None}
+
+    def clip_check(self, ctx, st):
+        return []
+
+
+def _scan(monkeypatch, budget):
+    m, tl, R = _still_check(monkeypatch), _Timeline(), _Renderer()
+    out = m.scan(R, {}, tl, tl.SEGS, {0: "frame 1", 95: "last frame"}, 24, {}, (0, 1), budget)
+    return out, R.placed
+
+
+def test_the_scan_time_limit_never_reads_as_a_pass(monkeypatch):
+    out, placed = _scan(monkeypatch, 0.5)           # the clock passes the limit at the first frame after the key frames
+    assert placed == [0, 95]
+    nc = out["no_clipping"]
+    assert (nc["frames_checked"], nc["left_out_for_time"], nc["cuts_left_out"]) == (2, 7, 4)
+    assert out["opening_hook"]["status"] == "PASS"      # frame 1 is a key frame: checked, and the note says on how little
+    assert out["opening_hook"]["note"] == "on 1 of the first second's 24 frames (the time limit)"
+    assert out["part_visible"]["status"] == "SKIP" and "part shots" in out["part_visible"]["problems"][0]
+
+
+def test_a_cut_short_opening_still_spans_the_first_second(monkeypatch):
+    out, placed = _scan(monkeypatch, 6.5)           # six frames after the key frames
+    assert placed[2:] == [16, 8, 4, 20, 12, 2]
+    assert out["opening_hook"]["note"] == "on 7 of the first second's 24 frames (the time limit)"
+    out, placed = _scan(monkeypatch, 0.0)           # no limit: everything, no notes
+    assert out["no_clipping"]["frames_checked"] == 9 and out["no_clipping"]["left_out_for_time"] == 0
+    assert out["opening_hook"]["status"] == "PASS" and "note" not in out["opening_hook"]
+    assert out["part_visible"]["status"] == "PASS" and "note" not in out["part_visible"]
+    assert out["part_visible"]["shots"][0]["frames"] == [72, 78, 83]

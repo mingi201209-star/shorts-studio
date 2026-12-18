@@ -128,15 +128,20 @@ summary (changed / still weak) and continue unless they object.
      (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;
      `scan_budget`: their time limit, 40 s if left out).
    - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`. EP.64's and EP.65's ran as they are
-     (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only.
+     (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only. If the renderer's
+     main() adds to ctx what `place()` needs (EP.68's smoke folder), give the same in `still_setup(ctx, out_dir)`; files a
+     module makes before Blender (EP.68's cab faces) must be made in the workflow first.
    - Measured on EP.65 (2026-12-18): 1 min 52 s on a branch's first run, which fills the caches (Blender, the car, the
      assets), then 1 min 39 s and 1 min 45 s; Blender itself takes 48-76 s, by the runner. Each run waited 1-3 min for a
      runner while EP.65's full render held the others.
    - A renderer's clip check can be slow: EP.64's takes 0.8 s a frame (EP.65's about 0.1 s), 97 s for its 106 frames in one
-     process, and its still check took 2 min 3 s and 2 min 5 s in CI. So the checks run in three processes beside the renders,
-     and each checks the key frames, the opening and the parts' views first, then each shot's first and last frame, then
-     every `clip_every` frames, until 40 s; the summary says how many frames it left out. In CI: EP.64 1 min 22 s (38 of its
-     106 clipping frames), EP.65 1 min 45 s (all 121). Keep a new renderer's clip check fast.
+     process, and its still check took 2 min 3 s and 2 min 5 s in CI. So the checks run in three processes beside the renders.
+     Each checks the key frames first; then, until 40 s, the first second spread over it (0, 16, 8, 4, 20, ...), the part
+     shots a frame a round, each shot's first and last frame, every `clip_every` frames. The summary says how many frames the
+     time left out; a check that got no frame at all reads SKIP, never PASS. In CI: EP.64 1 min 22 s (38 of its 106
+     clipping frames), EP.65 1 min 45 s (all 121). EP.68 locally (2026-12-18): with only the clipping frames under the limit
+     its first process took 401 s (81 opening and part frames); its other two checked 2-3 clipping frames each in 40 s. Keep a
+     new renderer's `place()` and clip check fast.
    - The same locally: `blender -b --factory-startup -P benchmarks/still_check.py -- --renderer <renderer> --out <dir>`, then
      `python3 -m benchmarks.still_sheet <dir>`.
    - Look at the artifact `still-check` before anything else: `still-sheet-NNNNN.png` is one key frame, `still-sheet.png` all

@@ -154,7 +154,8 @@ def summary(rep: dict, v: dict) -> str:
              f"{rep['renderer']}: {len(rep['key_frames'])} key frames at {rep['size'][0]}x{rep['size'][1]}; Blender {took}", "",
              "| check | status | problems |", "|---|---|---|"]
     for k, g in v["gates"].items():
-        lines.append(f"| {k} | {g.get('status')} | {'; '.join(g.get('problems', [])[:5]) or '-'} |")
+        note = f" ({g['note']})" if g.get("note") else ""
+        lines.append(f"| {k} | {g.get('status')}{note} | {'; '.join(g.get('problems', [])[:5]) or '-'} |")
     nc = v["gates"].get("no_clipping", {})
     if nc.get("frames_checked") is not None:
         cuts = f", {nc['cuts_left_out']} of them shots' first or last frames" if nc.get("cuts_left_out") else ""

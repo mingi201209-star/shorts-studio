@@ -5,7 +5,7 @@ or out of the picture (EP.65's first preview failed only its opening, 13 % of th
 
 One Blender run (blender -b, Cycles CPU, no edit layer, no sound):
 - builds the episode's scene with its own renderer (`build`, `place`, `clip_check`: the renderers' shape since EP.63) and timeline
-  (the renderer's `tl`);
+  (the renderer's `tl`); a renderer whose main() adds to ctx what place() needs gives the same in `still_setup(ctx, out_dir)`;
 - picks the key frames: frame 1 (the peak: index 0), the timeline's contact moments (`tl.still_frames()`: each collision and each
   part meeting another, labelled), the last frame (it loops into frame 1), and any asked for with --frames;
 - renders each key frame at 270x480 from four angles: the shot's own CAMERA, FRONT (looking along +Y), SIDE (from +X) and TOP. Each
@@ -13,11 +13,14 @@ One Blender run (blender -b, Cycles CPU, no edit layer, no sound):
   edge, the hidden ones too, so a part inside another shows through). A part that clips is drawn red;
 - checks without rendering: clipping (the renderer's clip_check, the no_clipping gate's test) on the key frames, on each shot's first
   and last frame and every --clip-every frames; the subject in frame over the first second (hook_gate.opening_hook); each part
-  shot's part not hidden (part_visible's rule on three frames of the shot's last half).
+  shot's part not hidden (part_visible's rule on three frames of the shot's last half). All but the key frames within --scan-budget
+  seconds: what the time leaves out is counted, noted beside the status, and a check that got no frame at all reads SKIP, never
+  PASS. CI runs these in --shard processes of their own (--part scan) beside the renders (--part render).
 Writes DIR/still-check.json and DIR/panels/*.png; benchmarks/still_sheet.py draws the sheets and says PASS or FAIL.
 
   blender -b --factory-startup -P benchmarks/still_check.py -- --renderer benchmarks/parking_pawl/render_pawl_film.py \\
-          --source CAR.blend --out DIR [--frames 140,300-302] [--size 270x480] [--samples 8] [--clip-every 24] [--no-trees] [--no-fx]"""
+          --source CAR.blend --out DIR [--frames 140,300-302] [--size 270x480] [--samples 8] [--clip-every 24] [--no-trees] [--no-fx]
+          [--part all|render|scan] [--shard I/N] [--scan-budget 40]"""
 from __future__ import annotations
 
 import argparse
@@ -431,7 +434,8 @@ def part_rule(rows: list[dict]) -> dict:
     problems = []
     for r in rows:
         if r["median"] < VISIBLE_MIN or r["min"] < VISIBLE_FLOOR:
-            problems.append(f"{r['label']}: the {r['part']} is {r['median']:.0%} in view (lowest {r['min']:.0%})")
+            name = r["part"] if str(r["part"]).lower().startswith("the ") else f"the {r['part']}"
+            problems.append(f"{r['label']}: {name} is {r['median']:.0%} in view (lowest {r['min']:.0%})")
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "shots": rows}
 
 
@@ -477,9 +481,10 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
     """The checks without rendering: clipping on the key frames, each shot's first and last frame and every clip_every frames; the
     subject's box over the first second (opening_hook); each part shot's part in view on three frames of its last half.
     shard (I, N): only every N-th clipping frame from the I-th (a renderer's clip check can take most of a second a frame:
-    EP.64's); the opening and the parts' views (place() alone, cheap) on shard 0 only. budget: seconds after which the clipping
-    frames still to check are left out (counted in the report): the key frames, the opening and the parts' views always come
-    first, then each shot's first and last frame, then every clip_every frames."""
+    EP.64's); the opening and the parts' views on shard 0 only. budget: seconds after which the frames still to check are left out
+    (counted in the report): the key frames always; then the first second spread out, the part shots a frame each round, each
+    shot's first and last frame, every clip_every frames. Nothing but the key frames is exempt: with the opening and the parts'
+    views outside the limit, EP.68's first process took 401 s."""
     fps, n = tl.FPS, tl.frame_count()
     must = set(keys)
     cuts = {f for s in segs for f in (seg_frames(s, fps)[:1] + seg_frames(s, fps)[-1:])} - must
@@ -495,12 +500,15 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
             if half:
                 vis_frames[s["label"]] = sorted({half[0], half[len(half) // 2], half[-1]})
     hook_rows, vis, left_out = [], {}, []
-    first = sorted((todo & must) | first_second | {f for v in vis_frames.values() for f in v})
-    always = set(first)
-    then = sorted((todo & cuts) - always) + sorted((todo & extra) - always)
+    # the key frames always; then, while the time lasts: the first second spread out (0, 16, 8, 4, 20, ...: a cut-short opening
+    # still covers the whole second), each part shot's frames a round at a time, each shot's first and last frame, the rest
+    first = sorted(todo & must)
+    opening_order = sorted(first_second, key=lambda f: (_bit_reverse(f, len(first_second)), f))
+    vis_order = [v[j] for j in range(3) for v in vis_frames.values() if j < len(v)]
+    then = list(dict.fromkeys(f for f in opening_order + vis_order + sorted(todo & cuts) + sorted(todo & extra) if f not in first))
     t0 = time.time()
     for f in first + then:
-        if f not in always and budget > 0 and time.time() - t0 > budget:
+        if f not in first and budget > 0 and time.time() - t0 > budget:
             left_out.append(f)
             continue
         st = tl.frame_state(f, segs)
@@ -512,14 +520,33 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
         if f in vis_frames.get(st.get("segment"), ()) and info.get("part_visible") is not None:
             vis.setdefault(st["segment"], {"part": info.get("part"), "values": []})["values"].append(info["part_visible"])
     bad = [r for r in sorted(clip_rows.values(), key=lambda r: r["frame"]) if r["clips"]]
+    gone = set(left_out)
     out = {"no_clipping": {"status": "FAIL" if bad else "PASS", "frames_checked": len(clip_rows), "every": clip_every,
-                           "left_out_for_time": len(left_out), "cuts_left_out": len(set(left_out) & cuts), "budget": budget,
+                           "left_out_for_time": len(gone & todo), "cuts_left_out": len(gone & cuts & todo), "budget": budget,
                            "problems": [f"frame {r['frame']} ({r['segment']}): {', '.join(r['clips'][:4])}" for r in bad[:20]]}}
     if i == 0:
-        out["opening_hook"] = opening(tl, hook_rows, segs)
-        out["part_visible"] = part_rule([{"label": s, "part": v["part"], "median": round(float(np.median(v["values"])), 3),
-                                          "min": round(float(min(v["values"])), 3), "frames": vis_frames[s]} for s, v in vis.items()])
+        if hook_rows:
+            hook = opening(tl, hook_rows, segs)
+            if gone & first_second:
+                hook["note"] = f"on {len(hook_rows)} of the first second's {len(first_second)} frames (the time limit)"
+        else:
+            hook = {"status": "SKIP", "problems": ["the time limit ran out before the first second's frames"]}
+        out["opening_hook"] = hook
+        pv = part_rule([{"label": s, "part": v["part"], "median": round(float(np.median(v["values"])), 3),
+                         "min": round(float(min(v["values"])), 3), "frames": vis_frames[s]} for s, v in vis.items()])
+        missed = [s for s in vis_frames if s not in vis]
+        if missed and not vis:
+            pv = {"status": "SKIP", "problems": [f"the time limit ran out before the {len(vis_frames)} part shots"], "shots": []}
+        elif missed:
+            pv["note"] = f"{len(missed)} of {len(vis_frames)} part shots not reached in the time limit: {', '.join(missed)}"
+        out["part_visible"] = pv
     return out
+
+
+def _bit_reverse(k: int, n: int) -> int:
+    """k's place in a van der Corput order over range(n): 0, n/2, n/4, 3n/4, ... (a prefix of it spreads over the whole range)."""
+    bits = max(1, (n - 1).bit_length())
+    return int(format(k, f"0{bits}b")[::-1], 2)
 
 
 def main():
@@ -530,6 +557,8 @@ def main():
     R = load_renderer(a.renderer)
     tl = R.tl
     ctx = build(R, a)
+    if hasattr(R, "still_setup"):          # what the renderer's own main() adds to ctx for place() (EP.68's smoke folder)
+        R.still_setup(ctx, out)
     sc = ctx["sc"]
     size = tuple(int(v) for v in a.size.lower().split("x"))
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = size[0], size[1], 100
