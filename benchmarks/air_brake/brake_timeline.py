@@ -107,9 +107,11 @@ def _aim(eye, yaw_deg, pitch_deg, dist=30.0):
 
 POV = cam(EYE, _aim(EYE, 4.9, -1.8), 70.0)               # (car) the driver's eye: frame 1 (EP.66's lens: the windshield fills the
 POV_IN = cam(EYE, _aim(EYE, 5.2, -1.7), 73.0)             # frame from its frit to the dash, the trailer and the tractor side by side)
-TANDEM_LOW = cam((-2.55, 1.30, 0.45), (-1.05, 4.10, 0.55), 24.0)                    # (trailer) low off the left side, behind the tandem
-TANDEM_LOW2 = cam((-2.35, 2.35, 0.42), (-1.05, 4.40, 0.55), 26.0)
-CHAMBER = cam((-0.05, 2.25, 0.32), (-0.33, 3.33, 0.52), 30.0)                       # (trailer) under the trailer: the left rear chamber
+TANDEM_LOW = cam((-3.05, 0.70, 0.50), (-1.10, 4.00, 0.55), 22.0)                    # (trailer) low off the left side, behind the tandem
+TANDEM_LOW2 = cam((-3.30, 0.90, 0.55), (-1.10, 4.00, 0.55), 24.0)                   # (both axles' wheels whole in the picture)
+CHAMBER = cam((0.05, 3.85, 0.30), (-0.40, 3.40, 0.50), 24.0)                        # (trailer) under the trailer, between the axles: the
+                                                                                      # left rear chamber, its rod out (lit by a fill: in the
+                                                                                      # trailer's shadow it was a silhouette, the preview)
 CRUISE = cam((-6.5, -9.0, 3.2), (0.0, 9.0, 1.6), 24.0)                              # (chase) behind on the left, high-ish: the rig
 CRUISE2 = cam((-6.0, -2.0, 2.8), (0.0, 12.0, 1.6), 25.0)
 GAUGE = cam((-0.47, -1.62, 2.02), (-0.55, -0.985, 1.80), 30.0, fstop=2.8)           # (tractor) over the wheel: the cluster, the road
@@ -119,16 +121,20 @@ NEEDLE = cam((-0.5688, -1.1229, 1.9124), (-0.5688, -0.9792, 1.8420), 50.0, fstop
 TREADLE = cam((0.08, -1.02, 1.26), (-0.40, -0.96, 1.16), 26.0, fstop=5.6)            # the footwell from the right: boot, treadle, plunger
 CUT = cam((-0.10, 3.70, 0.24), (-0.78, 3.05, 0.46), 20.0)       # (trailer) from between the axles, low: the chamber, its rod, the
 CUT_WIDE = cam((0.25, 3.90, 0.30), (-0.62, 3.10, 0.48), 20.0)   # slack adjuster, the drum's glow and the tyre on the moving road
+CUT_MID = cam((0.075, 3.80, 0.27), (-0.70, 3.075, 0.47), 18.0)   # halfway out to CUT_WIDE: the whole brake in the picture
 CUT_CHAMBER = cam((0.10, 3.75, 0.40), (-0.32, 3.40, 0.55), 28.0)   # the spring brake chamber cut open, its spring and its air
 TRAFFIC_LOW = cam((-3.8, 1.2, 0.55), (-0.6, 4.4, 0.35), 26.0)                        # (trailer) low beside the tandem, in traffic
-HOSE = cam((-1.55, 15.70, 1.75), (-0.55, 16.50, 1.40), 30.0)                         # (trailer) beside the gap between the cab and the box
+HOSE = cam((-1.75, 16.40, 1.70), (-0.45, 16.42, 1.30), 32.0)                         # (trailer) in the gap between the box and the cab, from
+                                                                                      # the left: the coiled lines across it (the box's corner
+                                                                                      # and the cab's extender frame them)
 PARK = cam((-9.0, 2.0, 1.2), (-0.8, 6.5, 0.4), 26.0)                                 # (trailer) the parked rig, low, from the left
 KNOB = cam((-0.148, -1.280, 1.740), (-0.186, -1.040, 1.600), 50.0, fstop=8.0)       # (tractor) the yellow knob, a quarter turned
 SKID_CHASE = cam((-5.5, -14.0, 3.5), (0.0, 8.0, 1.0), 26.0)                          # (world, follows: "chase") the empty rig at speed
 SKID_TOP = cam((-4.0, 30.0, 52.0), (-4.0, 52.0, 0.0), 22.0)                          # (world) high above: the trailer swinging out
-LIGHT = cam((-0.55, -1.257, 2.00), (-0.55, -0.97, 1.86), 45.0, fstop=2.8)           # (tractor) the lamps over the air gauge
+LIGHT = cam((-0.55, -1.257, 2.00), (-0.55, -0.97, 1.86), 60.0, fstop=2.8)           # (tractor) the lamps over the air gauge
 SHOULDER = cam((9.5, 60.0, 4.5), (2.0, 95.0, 1.2), 24.0)                             # (world) ahead on the right: the rig onto the shoulder
-RIP = cam((-1.80, 15.20, 1.60), (-0.45, 17.40, 1.35), 26.0)                          # (trailer) beside the lines as they stretch
+RIP = cam((0.40, 16.45, 2.90), (-1.45, 16.72, 1.30), 22.0)                          # (trailer) over the gap from the right, the tractor
+                                                                                      # pulling away left: the lines stretched taut, torn
 CUT_FILL = (40.0, 0.35, 0.25)                         # the cutaways' work light: power (W), right of the lens, above it (m)
 # the cab's fill (the same light, kept out of every reflection there): power (W), right of the lens, above it (m)
 FILL_DASH, FILL_IN, FILL_MACRO, FILL_KNOB, FILL_FOOT = (6.0, 0.15, 0.10), (4.0, 0.12, 0.10), (3.0, 0.10, 0.10), (8.0, 0.10, 0.10), \
@@ -146,7 +152,7 @@ SHOTS = [
     dict(label="A3-chamber", cue=(1, "by"), lines=(1,), set="road", scen="break", frame="trailer", clock=[("start", 2.75)],
          cam=[("start", CHAMBER), ("end", push(CHAMBER, 0.05, 2.0))], part={"name": "the rear left brake chamber", "groups": ["hero_chamber"]},
          subject=["hero_chamber"], fx={"sparks": False, "smoke": True, "marks": True, "circle": ("start", "end", "chamber")},
-         brake={"spring_air": 0.0, "service": 0.0}),
+         brake={"spring_air": 0.0, "service": 0.0}, fill=(30.0, 0.30, 0.25)),
     # 2
     dict(label="B1-cruise", out="whip", cue=(2,), lines=(2,), set="road", scen="cruise", frame="chase", clock=[("start", 0.0), ("end", 1.5)],
          cam=[("start", CRUISE), ("end", CRUISE2)], part=None, subject=["rig"]),
@@ -158,7 +164,7 @@ SHOTS = [
          cam=[("start", TREADLE), ("end", push(TREADLE, 0.05, 2.0))], part={"name": "the brake treadle", "groups": ["treadle"]},
          subject=["treadle"], pedal=[("start", 0.0), (W(2, "press", 1, 0.0), 0.0), (W(2, "pedal", 1, 0.1), 1.0)], fill=FILL_FOOT),
     dict(label="B5-apply", cue=(2, "and"), lines=(2,), set="brake", scen="roll_stop", frame="trailer", clock={"zero": "brake_on"},
-         cam=[("start", CUT), ("end", push(CUT, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
+         cam=[("start", CUT_MID), ("end", push(CUT_MID, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
          subject=["brake"], brake={"service": [("start", 0.0), (W(2, "pushes", 1, 0.05), 0.0), (W(2, "on", 1, 0.0), 1.0)],
                                    "spring_air": 1.0}, fill=CUT_FILL),
     # 3
@@ -189,7 +195,7 @@ SHOTS = [
          part={"name": "the power spring", "groups": ["chamber"]}, subject=["chamber"], brake={"service": 0.0, "spring_air": 1.0},
          cutaway=[("start", 0.0), (0.45, 1.0)], fill=CUT_FILL),
     dict(label="E3-clamp", cue=(5, "powerful"), lines=(5,), set="brake", scen="roll_stop", frame="trailer", clock={"zero": "brake_on"},
-         cam=[("start", CUT), ("end", push(CUT, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
+         cam=[("start", CUT_MID), ("end", push(CUT_MID, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
          subject=["brake"], brake={"service": 0.0, "spring_air": [("start", 1.0), (W(5, "clamp", 1, 0.0), 0.0)]}, fill=CUT_FILL),
     dict(label="E4-hold", cue=(5, "and", 2), lines=(5,), set="brake", scen="roll_go", frame="trailer", clock={"zero": "brake_off"},
          cam=[("start", CUT_CHAMBER), ("end", push(CUT_CHAMBER, 0.06, 2.0))],
@@ -216,7 +222,7 @@ SHOTS = [
          cam=[("start", LIGHT), ("end", push(LIGHT, 0.05, 2.0))], part={"name": "the low air warning light", "groups": ["lamp"]},
          subject=["lamp"], psi=[("start", 60.7), (W(8, "red", 1, 0.0), 60.0), ("end", 57.8)], fill=FILL_IN),
     dict(label="H2-needle", cue=(8, "warns"), lines=(8,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
-         cam=[("start", NEEDLE), ("end", push(NEEDLE, 0.06, 2.0))], part={"name": "the air gauge's needles", "groups": ["gauge"]},
+         cam=[("start", NEEDLE), ("end", push(NEEDLE, 0.06, 2.0))], part={"name": "the air gauge's needles", "groups": ["needles"]},
          subject=["gauge"], psi=[("start", 57.8), ("end", 56.0)], fill=FILL_MACRO),
     dict(label="H3-55", cue=(8, "below"), lines=(8,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", GAUGE_IN), ("end", push(GAUGE_IN, 0.04, 1.5))], part={"name": "the air gauge", "groups": ["gauge"]},
@@ -580,7 +586,8 @@ def frame_state(f: int, segs=None) -> dict:
           "pedal": round(_curve(seg, sh.get("pedal"), ft), 5), "knob": round(_curve(seg, sh.get("knob"), ft), 5),
           "lamp": bool(sh.get("lamp")) or (sh.get("psi") is not None and _curve(seg, sh.get("psi"), ft) < bg.WARN_ON),
           "exhaust": round(_curve(seg, sh.get("exhaust"), ft), 5), "cutaway": round(_curve(seg, sh.get("cutaway"), ft, 1.0), 5),
-          "noair": bool(sh.get("noair")), "hose": sh.get("hose")}
+          "noair": bool(sh.get("noair")), "hose": sh.get("hose"),
+          "hose_dt": None if not sh.get("hose") else round(ft - _t(sh["hose"]["split"], seg["t0"], seg["t1"]), 5)}
     return st
 
 

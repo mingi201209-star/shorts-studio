@@ -42,3 +42,22 @@ def test_overlay_draws_the_circle():
     bare = ov.frame(im, [], dict(st, fx={"draw": [], "trans": None, "flash": 0.0}), {})
     diff = [abs(a - b) for a, b in zip(out.crop((340, 700, 740, 1100)).tobytes(), bare.crop((340, 700, 740, 1100)).tobytes())]
     assert max(diff) > 80                                                    # the red loop is there
+
+
+def test_air_lines_hang_stretch_and_tear():
+    import numpy as np
+    from benchmarks.air_brake import brake_geom as bg
+    from benchmarks.air_brake import brake_lines as BL
+    a, b = np.array(bg.GLAD_TRAILER["red"]), np.array(bg.LINE_TRACTOR["red"]) + np.array([0.0, bg.TRACTOR_Y, 0.0])
+    whole, _ = BL.merge(BL.line(a, b, (0, 0, -1), None))
+    assert whole[:, 2].min() > 0.9 and np.linalg.norm(whole[:, :2].mean(0) - 0.5 * (a + b)[:2]) < 0.2
+    far = b + np.array([-2.4, 0.6, 0.0])
+    for dt in (0.0, 0.05, 0.2, 0.6):             # each torn half springs back toward its end and droops, well off the road
+        torn, _ = BL.merge(BL.line(a, far, (0, 0, -1), dt, float(np.linalg.norm(far - a))))
+        assert torn[:, 2].min() > 0.6
+        assert np.linalg.norm(torn - a, axis=1).min() < 0.05 and np.linalg.norm(torn - far, axis=1).min() < 0.05
+
+
+def test_hose_tear_on_the_word():
+    st = next(tl.frame_state(f) for f in range(400, 440) if tl.frame_state(f)["segment"] == "D1-hose")
+    assert st["hose_dt"] is not None and st["hose_dt"] < 0          # whole at the shot's start, torn on "tear"

@@ -28,6 +28,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from benchmarks.air_brake import brake_fx as BFX
 from benchmarks.air_brake import brake_geom as bg
+from benchmarks.air_brake import brake_lines as BL
 from benchmarks.air_brake import brake_parts as BP
 from benchmarks.air_brake import brake_sim as bs
 from benchmarks.air_brake import brake_timeline as tl
@@ -54,7 +55,8 @@ ALLOWED = RF.ALLOWED | {frozenset(p) for p in (("fx", "road"), ("fx", "line"), (
                                                  ("wheel_in", "verge"), ("wheel_out", "verge"))} | BP.PARTS_ALLOWED
 # named pairs that touch by design: the kingpin locked in the fifth wheel's jaws (coupled); the landing gear's sand shoes down on the
 # road in the breakaway (they scrape: the sparks)
-NAME_TOUCH = {frozenset(("Kingpin", "Fifth wheel")): None, frozenset(("Landing gear", "Carriageway pavement")): "break"}
+NAME_TOUCH = {frozenset(("Kingpin", "Fifth wheel")): None, frozenset(("Landing gear", "Carriageway pavement")): "break",
+              frozenset(("Landing gear", "Carriageway lane line")): "break"}
 
 
 def arguments():
@@ -112,6 +114,7 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     if tl_lamps is not None:                     # their tops met the trailer's crossmembers (z 1.10) when coupled: 2 cm lower
         tl_lamps.location.z -= 0.02
     Bk = BP.build(M, r)
+    lines = build_lines(M, r)
     work = bpy.data.objects.new("Work light", bpy.data.lights.new("Work light", "SPOT"))
     sc.collection.objects.link(work)
     work.parent = r["trailer"]["root"]
@@ -145,7 +148,7 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     ctx = {"sc": sc, "cam": cam, "M": M, "rig": r, "car": C, "W": W, "Fx": Fx, "sun": wd["sun"], "env_map": env_map,
            "env_rot0": wd["rot"], "fill": fill, "work": work, "ev0": sc.view_settings.exposure, "movers": movers,
            "world_strength": sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value, "points": {},
-           "build_s": round(time.time() - t0, 1), "Bk": Bk, "Cb": Cb}
+           "build_s": round(time.time() - t0, 1), "Bk": Bk, "Cb": Cb, "lines": lines}
     ctx["all"] = [o for o in sc.objects if o.type == "MESH"]
     ctx["groups"] = groups(ctx)
     print("BRAKE_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects), "cab_faces_cut": C["cut"]}),
@@ -215,7 +218,56 @@ def groups(ctx) -> dict:
     G["glass"] = [C["glass"]]
     G.update(BP.groups(ctx["Bk"]))
     G.update(CS.groups(ctx["Cb"]))
+    G["hoses"] = [o for k in ("red", "blue") for o in (ctx["lines"][k], ctx["lines"]["glad_" + k])]
     return G
+
+
+# ---------------------------------------------------------------- the air lines between the tractor and the trailer
+
+LINE_COLOUR = {"red": (0.50, 0.035, 0.03), "blue": (0.03, 0.12, 0.42)}
+
+
+def build_lines(M, r) -> dict:
+    """The two coiled lines (rebuilt each frame, parented to the trailer: they ride its motion blur) and the two gladhands on the
+    trailer's front wall, each line's colour."""
+    root = r["trailer"]["root"]
+    out = {}
+    for k, col in LINE_COLOUR.items():
+        mt = BP.R.pbr(f"Air line {k}", col, 0.42, 0.0, coat_weight=0.4, coat_roughness=0.3)
+        g = np.array(bg.GLAD_TRAILER[k])
+        v, f = BL.cylinder(g + np.array([0.0, -0.045, 0.0]), (0.0, 1.0, 0.0), BL.GLAD["r"], BL.GLAD["l"])
+        out["glad_" + k] = BP.make(f"Gladhand {k}", v, f, [0] * len(f), [mt], "hose", root, sharp=30.0)
+        v, f = BL.merge(BL.line(g, g + np.array([0.0, 0.5, 0.0]), (0.0, 0.0, -1.0), None))
+        out[k] = BP.make(f"Air line {k}", v, f, [0] * len(f), [mt], "hose", root, sharp=60.0)
+    return out
+
+
+def _line_ends(scen: str, tau: float, which: str):
+    p = bs.pose(scen, tau)
+    Ti = np.linalg.inv(np.asarray(p["trailer"], float))
+    Mk = np.asarray(p["tractor"], float)
+    b = (Ti @ Mk @ np.r_[np.array(bg.LINE_TRACTOR[which], float), 1.0])[:3]
+    return np.array(bg.GLAD_TRAILER[which], float), b, Ti[:3, :3] @ np.array([0.0, 0.0, -1.0])
+
+
+def place_lines(ctx, st) -> dict:
+    """The lines at the frame's clock: hanging, stretched (the breakaway, until each tears), torn (the breakaway after bg.torn_at;
+    or a shot's own tear, st["hose_dt"] seconds since it, the blue a beat later)."""
+    scen, tau = st["scen"], st["tau"]
+    rec = {}
+    for k in ("red", "blue"):
+        a, b, down = _line_ends(scen, tau, k)
+        dt, span0 = None, None
+        if scen == "break" and tau >= bg.torn_at(k):
+            dt = tau - bg.torn_at(k)
+            a0, b0, _ = _line_ends(scen, bg.torn_at(k), k)
+            span0 = float(np.linalg.norm(b0 - a0))
+        elif st.get("hose_dt") is not None and st["hose_dt"] - (bg.TEAR_LAG if k == "blue" else 0.0) >= 0.0:
+            dt = st["hose_dt"] - (bg.TEAR_LAG if k == "blue" else 0.0)
+        v, f = BL.merge(BL.line(a, b, down, dt, span0))
+        BP.refill(ctx["lines"][k], v, f, [0] * len(f), sharp=60.0)
+        rec[k] = {"torn": dt is not None, "span": round(float(np.linalg.norm(b - a)), 3)}
+    return rec
 
 
 # ---------------------------------------------------------------- the camera and the shutter
@@ -289,7 +341,7 @@ def place_road(ctx, st) -> dict:
     ctx["work"].data.energy = 0.0
     rec = BP.pose(ctx["Bk"], bg.brake_state(0.0, sa), cutaway=0.0, insides=False)
     ctx["points"] = brake_points(ctx)
-    return {"sparks": n_sp, "puffs": n_sm, "brake": rec}
+    return {"sparks": n_sp, "puffs": n_sm, "brake": rec, "lines": place_lines(ctx, st)}
 
 
 def _key_rig(ctx, st) -> None:
@@ -318,6 +370,7 @@ def _key_rig(ctx, st) -> None:
     Fx["sparks"].hide_render = True
     place_smoke(ctx, st["tau"], on=False)
     BFX.place_marks(Fx["marks"], st["tau"], on=False)
+    place_lines(ctx, st)
 
 
 def place_brake(ctx, st) -> dict:
@@ -400,11 +453,15 @@ def subject_box(ctx, keys) -> list[float]:
 
 
 def visible_share(ctx, objs, n: int = 160) -> float:
-    """RF's check with this film's touching pairs; the effects (smoke, sparks) hide nothing solid, so they are out of it."""
+    """RF's check with this film's touching pairs; the effects (smoke, sparks) and the gauges' glasses hide nothing solid, so they are
+    out of it."""
     saved = RF.ALLOWED
     fx = [o for o in ctx["all"] if o.get("part") == "fx" and not o.hide_render]
+    # the gauges' clear glasses hide nothing behind them (the needles and the dial show through)
+    fx += [g["glass"] for g in ctx["Cb"]["cluster"]["gauges"].values() if g.get("glass") is not None and not g["glass"].hide_render]
     try:
-        RF.ALLOWED = ALLOWED
+        # (the air lines touch the trailer and the tractor at their ends, but either can still hide them: no exemption for them)
+        RF.ALLOWED = {p for p in ALLOWED if "hose" not in p} if any(o.get("part") == "hose" for o in objs) else ALLOWED
         for o in fx:
             o.hide_render = True
         ctx.setdefault("F", {})

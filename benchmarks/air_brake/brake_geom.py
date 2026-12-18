@@ -62,9 +62,18 @@ MU_STEEL = 0.40                                  # steel shoes sliding on asphal
 MU_SKID = 0.70                                   # locked truck tyres sliding on dry asphalt (a common 0.65-0.75)
 A_COAST = MU_STEEL * FEET_SHARE * G              # 1.91 m/s2: the feet's drag alone
 A_SKID = (MU_STEEL * FEET_SHARE + MU_SKID * (1 - FEET_SHARE)) * G    # 5.43 m/s2: feet and locked tandem
+A_SKID_UP = MU_SKID * (1 - FEET_SHARE) * G       # 3.52 m/s2: the locked tandem while the nose still rides the tractor's deck
 I_PIVOT = EMPTY_KG * (L ** 2 / 12 + (CG_Y - TANDEM_Y) ** 2)          # about the tandem (a uniform box)
 ALPHA_DROP = EMPTY_KG * G * (CG_Y - TANDEM_Y) / I_PIVOT              # 1.05 rad/s2: the nose's swing down, free
-TAU_LAND = math.sqrt(2 * PITCH_LAND / ALPHA_DROP)                     # 0.254 s
+NOSE_LIFT = math.atan2(0.12, L - TANDEM_Y)       # 0.0096 rad: the nose rides up 12 cm on the fifth wheel's plate as the tractor slides
+                                                 # out from under it (the front sill and the side rails hang 10 cm under the coupler
+                                                 # plate: level, they ran through the fifth wheel; the second preview's check)
+LIFT_T = 0.28                                    # s: the ride up (done before the fifth wheel reaches the side rail, about 0.3 s)
+TAU_SWING = math.sqrt(2 * (PITCH_LAND + NOSE_LIFT) / ALPHA_DROP)      # 0.29 s: the nose's free swing down onto its feet
+NOSE_CLEAR = 2.65                                # m: the tractor this far to the side of the trailer (half widths 1.27 + 1.30, and a
+                                                 # little) before the nose can drop: until then it rides the tractor's deck. Dropped at
+                                                 # once (the preview, 2026-12-18), it sank 0.4 m into the tractor's frame and drive
+                                                 # tyres at the tear (J1)
 BOUNCE = 0.0045                                  # rad: the nose's hop off its feet (about 4 cm at the kingpin)
 
 V0_MPH = 55.0
@@ -101,6 +110,22 @@ def _smoother(u: float) -> float:
     return u * u * u * (u * (6 * u - 15) + 10)
 
 
+def _tau_drop() -> float:
+    """When the trailer's nose leaves the tractor's deck: the tractor's swerve has taken it NOSE_CLEAR to the side of the trailer
+    (the trailer's own early drift, before the lock, counted)."""
+    t = 0.0
+    while t < 3.0:
+        if (TRACTOR_END_X * _smoother((t - LANE_CHANGE[0]) / (LANE_CHANGE[1] - LANE_CHANGE[0]))
+                - (-0.22 * _smooth((t - 0.3) / 1.5))) <= -NOSE_CLEAR:
+            return round(t, 4)
+        t += 0.001
+    raise ValueError("the tractor never clears the trailer")
+
+
+TAU_DROP = _tau_drop()                           # about 0.93 s: the nose starts its swing
+TAU_LAND = TAU_DROP + TAU_SWING                  # about 1.18 s: on its feet, the sparks begin
+
+
 # ------------------------------------------------------------------------------------------------ the breakaway, integrated
 
 DT = 1.0 / 960.0
@@ -115,7 +140,8 @@ def _run() -> dict:
     # the trailer: coasting on its feet from TAU_LAND, skidding from TAU_LOCK (found below from the tear)
     # first pass without the lock to find the tear
     def trailer_v(tau_lock):
-        a = np.where(t < TAU_LAND, 0.0, np.where(t < tau_lock, A_COAST, A_SKID))
+        a = np.where(t < tau_lock, np.where(t < TAU_LAND, 0.0, A_COAST),
+                     np.where(t < TAU_LAND, A_SKID_UP, A_SKID))      # (locked before the nose is down: the tandem alone skids)
         v = V0 - np.concatenate([[0.0], np.cumsum(0.5 * (a[1:] + a[:-1]) * DT)])
         return np.maximum(v, 0.0)
 
@@ -185,11 +211,14 @@ def trailer_v(tau: float) -> float:
 
 
 def trailer_pitch(tau: float) -> float:
-    """Nose down (rad, positive): the free swing about the tandem, the landing on the feet, a hop, then the scrape's chatter."""
+    """Nose down (rad, positive): the ride up on the fifth wheel's plate while the tractor slides out, the free swing about the tandem
+    once it is clear, the landing on the feet, a hop, then the scrape's chatter."""
     if tau <= 0.0:
         return 0.0
+    if tau <= TAU_DROP:
+        return -NOSE_LIFT * _smooth(tau / LIFT_T)
     if tau < TAU_LAND:
-        return 0.5 * ALPHA_DROP * tau * tau
+        return -NOSE_LIFT + 0.5 * ALPHA_DROP * (tau - TAU_DROP) ** 2
     d = tau - TAU_LAND
     hop = BOUNCE * math.exp(-d / 0.10) * abs(math.sin(math.pi * d / 0.17))
     chatter = 0.00045 * math.sin(2 * math.pi * 13.0 * d) * min(1.0, d / 0.1) * min(1.0, trailer_v(tau) / 8.0)

@@ -691,7 +691,8 @@ def groups(Cb) -> dict:
     lamp = [o for o in Cb["cluster"]["lamp_objs"] if o.name.startswith("Lamp window low_air")]
     knob = [o for o in Cb["wing"]["knobs"]["park"].children_recursive if o.type == "MESH"]
     treadle = [o for o in Cb["treadle"]["parts"]] + Cb["boot"]["parts"]
-    return {"gauge": gauge, "lamp": lamp, "knob": knob, "treadle": treadle, "cab": [o for o in Cb["objs"] if o.type == "MESH"]}
+    return {"gauge": gauge, "needles": g["blades"] + [g["cap"]], "lamp": lamp, "knob": knob, "treadle": treadle,
+            "cab": [o for o in Cb["objs"] if o.type == "MESH"]}
 
 
 def moving_pairs(Cb) -> list:
