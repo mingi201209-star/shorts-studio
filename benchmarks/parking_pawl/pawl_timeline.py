@@ -3,8 +3,8 @@ frame 1 at the event's peak (the runaway red sedan's nose buried in the parked w
 frame 0 and the voice at once, and a last shot that rolls into the first frame (the loop).
 
 Lines and shots:
-1. This empty car rolled down a hill and smashed into another one. | And it was in Park.  A1 (slow motion, then on) the hit
-   ("IN PARK").  A2 the wreck from above.  A3 inside: the empty seats, the lever in P, its lamp lit.
+1. This empty car rolled down a hill and smashed into another one. | And it was in Park.  A1 (slow motion, then on) the hit from
+   high on the street side, both cars whole ("IN PARK").  A2 close on the folded nose.  A3 inside: the lever in P, its lamp lit.
 2. Because Park is just this: | one steel tooth | dropped into a notched wheel | inside the transmission.  B1 the red car parked, its
    body turning to glass: the engine, the gearbox and the parking gear glowing in it.  B2 the pawl, its tooth ("ONE TOOTH").
    B3 the cone pushes it down into a notch.  B4 the camera pulls back: the gearbox's case round them.
@@ -25,8 +25,8 @@ Lines and shots:
 9. So many newer cars do it for you: | the moment you shift into Park, | motors clamp the rear brakes.  I1 a newer console: a
    switch ("AUTO").  I2 P pressed, the parking-brake lamp lights.  I3 the rear caliper's motor: its gears turn, the pads clamp.
 10. Skip both, | and one steel tooth | is all that holds a ton and a half of car | on a hill.  J1 the hand brake down, the lever in P.
-   J2 the loaded tooth ("ONE TOOTH").  J3 the parked car's glass body, the gear glowing.  J4 the red car rolling into the white
-   one, slowing into the first frame (the loop).
+   J2 the loaded tooth ("ONE TOOTH").  J3 the parked car's glass body, the gear glowing.  J4 the red car rolling down into the
+   white one, the camera turning with it into the first frame (the loop).
 
 The crash run's clock (pawl_sim: the red car let go at 0, its hit at 5.81 s) is mapped from film time through knots (monotone
 cubic: slow motion, holds), so nothing jumps; the gear's angle, the cone's place and the controls' are knots too. Street cameras
@@ -141,10 +141,12 @@ def RN(dx, dy, dz) -> tuple:
 
 # the hit and the slide after it: carried with the red car (the two go on down the hill together, about 9 m); the last shot's camera
 # ends where the opening's was a frame before it ("opening": the loop)
-A1_START = cam(RN(2.9, -1.9, 0.2), RN(-0.6, 0.35, 0.0), 25.0)          # low on the street side, close: the red nose folded into the tail
-A1_END = cam(RN(3.4, -2.7, 0.45), RN(-0.5, 0.3, -0.05), 26.0)          # easing back as the two slide on down together
-A2_TOP = cam(RN(3.0, 2.2, 3.6), RN(-0.4, -0.8, -0.3), 22.0)            # from above: the two locked together, the bits round them
-J4_IN = cam(N(2.9, -1.9, 0.2), N(-0.4, 9.0, 1.2), 22.0)                # (world) the opening's place, looking up the hill at the car coming
+A1_START = cam(RN(7.0, -5.5, 4.5), RN(-0.3, 0.0, 2.3), 28.0)          # high on the street side: both cars whole, the red nose in the tail,
+                                                                       # low enough in the picture that the first caption clears them
+A1_END = push(A1_START, 0.06, 1.5)                                     # a slow push in as the two slide on down together
+A2_CLOSE = cam(RN(2.9, -1.9, 0.2), RN(-0.6, 0.35, 0.0), 25.0)          # low and close on "smashed": the red nose folded into the tail
+A2_CLOSE_END = cam(RN(3.4, -2.7, 0.45), RN(-0.5, 0.3, -0.05), 26.0)    # easing back as the two slide on
+J4_IN = cam(N(6.6, -4.8, 4.4), N(-0.3, 12.5, 1.0), 35.0)               # (world) by the opening's place, looking up the hill at the car coming
 
 XR_FRONT = cam(P0(2.9, -4.4, 1.7), P0(0.25, -1.0, 0.45), 30.0)          # the parked red car, its front quarter (the drivetrain)
 XR_GEAR = cam(P0(1.25, -2.35, 0.95), P0(0.36, -1.15, 0.45), 34.0)       # closer on the gearbox and the parking gear in it
@@ -183,7 +185,7 @@ SHOTS = [
          clock=[("start", T_PEAK), (1.0, T_PEAK + 0.22), ("end", T_PEAK + 0.95)],
          cam=[("start", A1_START), ("end", A1_END)], fx=[("shake", 0.0, 0.35)], part=None, subject=["red", "white"]),
     dict(label="A2-wreck", cue=(1, "smashed"), lines=(1,), set="street", frame="red", clock=[("start", T_PEAK + 0.95), ("end", T_PEAK + 2.6)],
-         cam=[("start", A2_TOP), ("end", push(A2_TOP, 0.06, 2.0))], part=None, subject=["red", "white"]),
+         cam=[("start", A2_CLOSE), ("end", A2_CLOSE_END)], part=None, subject=["red", "white"]),
     dict(label="A3-park", cue=(1, "and", 2), lines=(1,), set="cabin",
          vals={"shift": [("start", SHIFT["P"])], "lamp_pulse": [("start", 0.0), (W(1, "park", 1, -0.05), 0.0), (W(1, "park", 1, 0.2), 1.0)]},
          cam=[("start", pull(CAB_LEVER, 0.10, 3.0)), ("end", CAB_LEVER)], part={"name": "the shift lever", "groups": ["shift_lever"]},
