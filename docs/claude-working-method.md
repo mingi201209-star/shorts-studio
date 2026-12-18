@@ -174,6 +174,13 @@ overlays changed.
   `SUBJECT_HALVES`). Debris must be big and bright enough to read on a phone: body-coloured bumper pieces of 10-20 cm, not 2 cm lens
   bits on black asphalt.
 
+- **A whole preview to find one framing fault:** EP.65's first CI preview rendered all 1,319 frames (over an hour) and failed
+  only its opening: 13 % of the two cars were in frame. The still check (production guide step 10.0) renders the key frames and
+  runs the clipping, opening and visibility tests in about a minute and a half. Run it before every preview.
+- **A stale branch re-doing delivered work:** on 2026-12-18 this branch resumed EP.65 from its own three-day-old state and
+  started a second full render. Another session's branch had delivered EP.65 on 2026-12-15, and EP.66-EP.67 had followed there.
+  Before resuming an episode, list the branches and their last commits, and read the newest branch's handoff.
+
 ## 6. Reading the owner's YouTube Studio screenshots
 
 1. **The first number:** "시청자 참여도" is kept (계속 시청) against swiped (넘김). It is the number that decides how far the feed

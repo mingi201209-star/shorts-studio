@@ -102,6 +102,12 @@ While the first CI preview rendered (2026-12-15 about 06:30 KST):
   or the visibility rays, so the telemetry does not change.
 - The loaded tooth's glow washed it out to a flat orange block in the close shots (D3, H3, J2). The glow's peak is 1.0 now (was
   2.6): the tooth's faces and edges read through it, and it still shows clearly in B2, C3 and E2.
+- The preview failed the opening rule: the camera was so close on the folded nose that the two cars ran far off both sides.
+  A1 is now high on the street side (`A1_START`): both cars whole, the red nose in the white tail, low enough in the picture that
+  the first caption sits above the cars and the card over the grass; at least 90 % of the two cars in the picture over the
+  first second. The close view on the folded nose moved to A2 (on "smashed"). J4 (the loop) now starts by the opening's place
+  looking up the hill at the red car coming, and turns with it into the first frame. Checked: every frame gate on the whole
+  film's telemetry (A1, A2, J4 re-measured), the opening rule included this time (my local gate list had left it out), 0 clips.
 - Left as they are: the cabin's wide shots from the driver's seat (F3, H1, J1) are darker than the rest (mean level about 50 of
   255, like the mechanism shots); the part they show is lit, and the dark top holds the card.
 
@@ -145,6 +151,8 @@ The tyres on the road.
 | 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | failed: `opening_hook` only |
 | 49415111887 | Preview 2: the opening re-framed, bigger debris | all 16 gates pass; 32 frames of the film checked by eye |
 | 49424187637 | Full render: 1080x1920, 16 samples, shards of 10 (08:56-11:17 KST) | all 16 gates pass; 0 clips in 1319 frames; delivered |
+| 50257703074, attempt 1 | Full render: 1080x1920, 16 samples, shards of 10 (requested 2026-12-18 17:32 KST) | Cancelled at 18:02 KST at the owner's word: the still check first |
+| 50264003422, 50264869156, 50269871424, 50275103192 | The still check (`.github/workflows/still-check.yml`, new that day) on EP.65 | PASS each time, 1 min 52 s (caches cold), 1 min 39 s, 1 min 45 s, 1 min 51 s; all 121 clipping frames; the sheets show frame 1's caption band over 22 % of the cars' height (the red car's roof) |
 
 ## Delivered
 

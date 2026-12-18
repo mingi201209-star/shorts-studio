@@ -91,6 +91,9 @@ the sound, not the service's word time). If a line fails to record, rerun the wo
 4. Human edit: slow motion ramp on the event, replay, rewind, freeze with a hand-drawn circle, zoom/whip cuts.
 5. Last shot: the opening's scene one frame before frame 0 (loop seam).
 6. Run: `PYTHONPATH=$PWD python3 -m benchmarks.<pkg>.<x>_timeline` → pace, alignment, visible_action, loop all PASS.
+7. Write `still_frames()` in the timeline: `[(frame, "shot: what meets what"), ...]`, one row for each moment two parts meet
+   (a collision, a tooth into its notch, a part pushed out). The still check (step 10.0) renders these with frame 1 and the
+   last frame. Find them from the timeline's own state, not by eye (model: `pawl_timeline.still_frames`).
 
 ## Step 8. Probe and storyboard (look at every frame yourself)
 
@@ -120,6 +123,45 @@ summary (changed / still weak) and continue unless they object.
 
 ## Step 10. CI render
 
+0. **Still check first (owner, 2026-12-18), about a minute and a half, before any preview.** It renders frame 1, each
+   `still_frames()` moment and the last frame at 270x480 from four angles. The angles are the shot's camera, then front, side and
+   top, which aim at where the parts meet (at where they clip, when they do). Each angle comes solid and wireframe; a part that
+   clips shows red. It also runs the no_clipping test (key frames, every cut, every second), opening_hook (the first second) and
+   part_visible (each part shot's last half) without rendering. EP.65's first CI preview took over an hour and failed only its
+   opening (13 % of the cars in frame); this finds that in two minutes.
+   - Write `examples/experiments/still-check-request.json`, then commit and push. That starts `.github/workflows/still-check.yml`:
+     `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
+     (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;
+     `scan_budget`: their time limit, 40 s if left out).
+   - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`; each `clip_check_<name>(ctx[, st])` beside
+     `clip_check` counts too (EP.68's main() adds its brake's and its cab's). EP.64's and EP.65's ran as they are
+     (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only. If the renderer's
+     main() adds to ctx what `place()` needs (EP.68's smoke folder), give the same in `still_setup(ctx, out_dir)`. Files a
+     module makes before Blender go in the request's `prepare`: `["benchmarks.air_brake.cab_faces"]` runs
+     `python -m benchmarks.air_brake.cab_faces` (with Pillow, numpy and the DejaVu fonts) before Blender.
+   - Measured on EP.65 (2026-12-18): 1 min 52 s on a branch's first run, which fills the caches (Blender, the car, the
+     assets), then 1 min 39 s and 1 min 45 s; Blender itself takes 48-76 s, by the runner. Each run waited 1-3 min for a
+     runner while EP.65's full render held the others.
+   - A renderer's clip check can be slow: EP.64's takes 0.8 s a frame (EP.65's about 0.1 s), 97 s for its 106 frames in one
+     process, and its still check took 2 min 3 s and 2 min 5 s in CI. So the checks run in three processes beside the renders.
+     Each checks the key frames first; then, until 40 s, the first second spread over it (0, 16, 8, 4, 20, ...), the part
+     shots a frame a round, each shot's first and last frame, every `clip_every` frames. The summary says how many frames the
+     time left out; a check that got no frame at all reads SKIP, never PASS. In CI: EP.64 1 min 22 s (38 of its 106
+     clipping frames), EP.65 1 min 45 s (all 121). EP.68 locally (2026-12-18): with only the clipping frames under the limit
+     its first process took 401 s (81 opening and part frames); its other two checked 2-3 clipping frames each in 40 s. Keep a
+     new renderer's `place()` and clip check fast.
+   - The same locally: `blender -b --factory-startup -P benchmarks/still_check.py -- --renderer <renderer> --out <dir>`, then
+     `python3 -m benchmarks.still_sheet <dir>`.
+   - Look at the artifact `still-check` before anything else: `still-sheet-NNNNN.png` is one key frame, `still-sheet.png` all
+     of them one under another. The run's log also prints a quarter-size copy between SHEET_B64_START and SHEET_B64_END.
+     - Frame 1 at 270x480 is phone size: say in one sentence what a stranger sees in half a second. If it is not the event,
+       change the shot.
+     - The subject sits clear of the caption band (white box). The header (orange) and the summary's warnings give how much of
+       the subject, or of the part in a part shot, is under the band (two lines' worth). EP.65's frame 1: 22 % of the cars'
+       height, the red car's roof.
+     - In the wire views nothing passes through anything (red = the clip check's pairs).
+     - The part (yellow box) is not hidden.
+   - Fix, push the request again, look again. Only a PASS sheet goes on to the preview.
 1. Copy `.github/workflows/ep60-fuel-film.yml` → `epNN-<x>-film.yml`; change script, grep tag, artifact names, request path.
    Add a retrying asset-fetch step before rendering.
 2. Write `examples/experiments/<x>-film-request.json` (low res first), commit, push. Schedule a check-in (`send_later`), do not
