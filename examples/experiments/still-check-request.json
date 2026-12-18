@@ -5,6 +5,7 @@
   "samples": 8,
   "trees": true,
   "fx": false,
-  "note": "The still check before any CI preview (owner, 2026-12-18; docs/episode-production-guide.md step 10.0). EP.65 passed in 1 min 52 s (runs 50264003422, 50264869156: 1 min 39 s with the caches filled). This run: EP.64, whose clip check is slow (0.8 s a frame), with the checks in three processes beside the renders.",
-  "scan_shards": 3
+  "note": "The still check before any CI preview (owner, 2026-12-18; docs/episode-production-guide.md step 10.0). EP.65 passed in 1 min 52 s (runs 50264003422, 50264869156: 1 min 39 s with the caches filled); EP.64, whose clip check is slow (0.8 s a frame), took 2 min 3 s with the checks in three processes (50267233940). This run: EP.64 with the 45 s limit on the every-second clip checks.",
+  "scan_shards": 3,
+  "scan_budget": 45
 }
