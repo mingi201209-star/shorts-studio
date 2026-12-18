@@ -119,7 +119,7 @@ def test_scan_shards_merge(tmp_path):
     assert merged["opening_hook"]["status"] == "PASS" and merged["seconds"] == {"total": 12.0, "shards": [10.0, 11.0, 12.0]}
     assert still_sheet.main([str(run)]) == 1
     md = (run / "summary.md").read_text()
-    assert "in 3 processes" in md and "Clipping checked on 121 frames" in md and "8 of those left out to keep within 45 s" in md
+    assert "in 3 processes" in md and "Clipping checked on 121 of 129 frames" in md and "8 left out to keep within 45 s" in md
 
 
 def test_a_missing_scan_shard_fails(tmp_path):
@@ -213,16 +213,29 @@ def test_the_scan_time_limit_never_reads_as_a_pass(monkeypatch):
     nc = out["no_clipping"]
     assert (nc["frames_checked"], nc["left_out_for_time"], nc["cuts_left_out"]) == (2, 7, 4)
     assert out["opening_hook"]["status"] == "PASS"      # frame 1 is a key frame: checked, and the note says on how little
-    assert out["opening_hook"]["note"] == "on 1 of the first second's 24 frames (the time limit)"
+    assert out["opening_hook"]["note"] == "on 1 of the first second's 24 frames: the time limit"
     assert out["part_visible"]["status"] == "SKIP" and "part shots" in out["part_visible"]["problems"][0]
 
 
 def test_a_cut_short_opening_still_spans_the_first_second(monkeypatch):
     out, placed = _scan(monkeypatch, 6.5)           # six frames after the key frames
     assert placed[2:] == [16, 8, 4, 20, 12, 2]
-    assert out["opening_hook"]["note"] == "on 7 of the first second's 24 frames (the time limit)"
+    assert out["opening_hook"]["note"] == "on 7 of the first second's 24 frames: the time limit"
     out, placed = _scan(monkeypatch, 0.0)           # no limit: everything, no notes
     assert out["no_clipping"]["frames_checked"] == 9 and out["no_clipping"]["left_out_for_time"] == 0
     assert out["opening_hook"]["status"] == "PASS" and "note" not in out["opening_hook"]
     assert out["part_visible"]["status"] == "PASS" and "note" not in out["part_visible"]
     assert out["part_visible"]["shots"][0]["frames"] == [72, 78, 83]
+
+
+def test_every_clip_check_of_the_renderer_counts(monkeypatch):
+    """A renderer's main() may add more checks to a frame's clips (EP.68: clip_check + clip_check_brake + clip_check_cab)."""
+    import types
+
+    m = _still_check(monkeypatch)
+    R = types.ModuleType("renderer_with_three_checks")
+    R.clip_check = lambda ctx, st: ["Tyre x Road"] if st["frame"] == 5 else []
+    R.clip_check_brake = lambda ctx: ["Pushrod x Chamber"]
+    R.clip_check_cab = lambda ctx, st: []
+    assert m.clips_of(R, {}, {"frame": 5}) == ["Tyre x Road", "Pushrod x Chamber"]
+    assert m.clips_of(R, {}, {"frame": 6}) == ["Pushrod x Chamber"]

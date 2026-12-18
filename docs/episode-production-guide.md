@@ -127,7 +127,8 @@ summary (changed / still weak) and continue unless they object.
      `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
      (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;
      `scan_budget`: their time limit, 40 s if left out).
-   - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`. EP.64's and EP.65's ran as they are
+   - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`; each `clip_check_<name>(ctx[, st])` beside
+     `clip_check` counts too (EP.68's main() adds its brake's and its cab's). EP.64's and EP.65's ran as they are
      (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only. If the renderer's
      main() adds to ctx what `place()` needs (EP.68's smoke folder), give the same in `still_setup(ctx, out_dir)`. Files a
      module makes before Blender go in the request's `prepare`: `["benchmarks.air_brake.cab_faces"]` runs

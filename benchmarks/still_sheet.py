@@ -158,11 +158,14 @@ def summary(rep: dict, v: dict) -> str:
         lines.append(f"| {k} | {g.get('status')}{note} | {'; '.join(g.get('problems', [])[:5]) or '-'} |")
     nc = v["gates"].get("no_clipping", {})
     if nc.get("frames_checked") is not None:
-        cuts = f", {nc['cuts_left_out']} of them shots' first or last frames" if nc.get("cuts_left_out") else ""
-        lines += ["", f"Clipping checked on {nc['frames_checked']} frames: the key frames, each shot's first and last frame and every "
-                      f"{nc.get('every')} frames" + (f"; {nc['left_out_for_time']} of those left out to keep within "
-                                                     f"{nc.get('budget'):g} s{cuts} (the full preview checks every frame)"
-                                                     if nc.get("left_out_for_time") else "") + "."]
+        done, left, every = nc["frames_checked"], nc.get("left_out_for_time") or 0, nc.get("every")
+        if left:
+            cuts = f", {nc['cuts_left_out']} of them shots' first or last frames" if nc.get("cuts_left_out") else ""
+            lines += ["", f"Clipping checked on {done} of {done + left} frames (the key frames, each shot's first and last frame, every "
+                          f"{every} frames): {left} left out to keep within {nc.get('budget'):g} s{cuts}; the full preview checks "
+                          f"every frame."]
+        else:
+            lines += ["", f"Clipping checked on {done} frames: the key frames, each shot's first and last frame and every {every} frames."]
     lines += ["", "| frame | shot | for | clips | subject in frame | part in view | under the captions |", "|---|---|---|---|---|---|---|"]
     for r, k in zip(rep["key_frames"], v["key_frames"]):
         si = "-" if r.get("subject_inside") is None else f"{r['subject_inside']:.0%}"

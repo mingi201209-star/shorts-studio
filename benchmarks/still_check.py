@@ -11,11 +11,12 @@ One Blender run (blender -b, Cycles CPU, no edit layer, no sound):
 - renders each key frame at 270x480 from four angles: the shot's own CAMERA, FRONT (looking along +Y), SIDE (from +X) and TOP. Each
   angle in two looks: solid (the camera's real picture; clay in the other three, one colour a part) and wireframe (x-ray: every
   edge, the hidden ones too, so a part inside another shows through). A part that clips is drawn red;
-- checks without rendering: clipping (the renderer's clip_check, the no_clipping gate's test) on the key frames, on each shot's first
-  and last frame and every --clip-every frames; the subject in frame over the first second (hook_gate.opening_hook); each part
-  shot's part not hidden (part_visible's rule on three frames of the shot's last half). All but the key frames within --scan-budget
-  seconds: what the time leaves out is counted, noted beside the status, and a check that got no frame at all reads SKIP, never
-  PASS. CI runs these in --shard processes of their own (--part scan) beside the renders (--part render).
+- checks without rendering: clipping (the renderer's clip_check and each clip_check_<name> beside it: what its main() puts in a
+  frame's clips, the no_clipping gate's test) on the key frames, on each shot's first and last frame and every --clip-every
+  frames; the subject in frame over the first second (hook_gate.opening_hook); each part shot's part not hidden (part_visible's
+  rule on three frames of the shot's last half). All but the key frames within --scan-budget seconds: what the time leaves out is
+  counted, noted beside the status, and a check that got no frame at all reads SKIP, never PASS. CI runs these in --shard
+  processes of their own (--part scan) beside the renders (--part render).
 Writes DIR/still-check.json and DIR/panels/*.png; benchmarks/still_sheet.py draws the sheets and says PASS or FAIL.
 
   blender -b --factory-startup -P benchmarks/still_check.py -- --renderer benchmarks/parking_pawl/render_pawl_film.py \\
@@ -107,8 +108,15 @@ def build(R, a) -> dict:
 
 
 def clips_of(R, ctx, st) -> list[str]:
-    params = list(inspect.signature(R.clip_check).parameters)
-    return list(R.clip_check(ctx, st) if len(params) > 1 and params[1] == "st" else R.clip_check(ctx))
+    """What the renderer's main() puts in a frame's clips (the no_clipping gate's input): its clip_check, and each
+    clip_check_<name>(ctx[, st]) beside it (EP.68 adds its brake's and its cab's)."""
+    names = ["clip_check"] + sorted(n for n, v in vars(R).items() if n.startswith("clip_check_") and callable(v))
+    out = []
+    for name in names:
+        fn = getattr(R, name)
+        params = list(inspect.signature(fn).parameters)
+        out += list(fn(ctx, st) if len(params) > 1 and params[1] == "st" else fn(ctx))
+    return out
 
 
 def key_frames(tl, extra: list[int]) -> tuple[dict, bool]:
@@ -528,7 +536,7 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
         if hook_rows:
             hook = opening(tl, hook_rows, segs)
             if gone & first_second:
-                hook["note"] = f"on {len(hook_rows)} of the first second's {len(first_second)} frames (the time limit)"
+                hook["note"] = f"on {len(hook_rows)} of the first second's {len(first_second)} frames: the time limit"
         else:
             hook = {"status": "SKIP", "problems": ["the time limit ran out before the first second's frames"]}
         out["opening_hook"] = hook
