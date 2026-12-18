@@ -92,3 +92,36 @@ def test_sheet_and_verdict(tmp_path):
     assert still_sheet.main([str(bad)]) == 1
     v = json.loads((bad / "still-check-report.json").read_text())
     assert v["status"] == "FAIL" and v["failed"] == ["no_clipping"]
+
+
+def _shard(tmp: Path, i: int, n: int, status: str, problems: list[str], checked: int, gates: bool) -> None:
+    rep = {"shard": [i, n], "no_clipping": {"status": status, "frames_checked": checked, "every": 24, "problems": problems},
+           "seconds": {"total": 10.0 + i}}
+    if gates:
+        rep.update({"opening_hook": {"status": "PASS", "problems": []}, "part_visible": {"status": "PASS", "problems": []}})
+    (tmp / f"still-scan-{i}.json").write_text(json.dumps(rep))
+
+
+def test_scan_shards_merge(tmp_path):
+    run = _fake_run(tmp_path / "shards", [], "PASS")
+    (run / "still-scan.json").unlink()
+    _shard(run, 0, 3, "PASS", [], 40, True)
+    _shard(run, 1, 3, "FAIL", ["frame 480 (C1): Pawl x Gear"], 41, False)
+    _shard(run, 2, 3, "FAIL", ["frame 96 (A3): Body x Bumper"], 40, False)
+    merged = still_sheet.scan_report(run)
+    nc = merged["no_clipping"]
+    assert nc["status"] == "FAIL" and nc["frames_checked"] == 121
+    assert nc["problems"] == ["frame 96 (A3): Body x Bumper", "frame 480 (C1): Pawl x Gear"]     # in frame order
+    assert merged["opening_hook"]["status"] == "PASS" and merged["seconds"] == {"total": 12.0, "shards": [10.0, 11.0, 12.0]}
+    assert still_sheet.main([str(run)]) == 1
+    assert "in 3 processes" in (run / "summary.md").read_text()
+
+
+def test_a_missing_scan_shard_fails(tmp_path):
+    run = _fake_run(tmp_path / "gap", [], "PASS")
+    (run / "still-scan.json").unlink()
+    _shard(run, 0, 3, "PASS", [], 40, True)
+    _shard(run, 2, 3, "PASS", [], 40, False)
+    merged = still_sheet.scan_report(run)
+    assert merged["no_clipping"]["status"] == "FAIL" and "missing" in merged["no_clipping"]["problems"][0]
+    assert still_sheet.main([str(run)]) == 1

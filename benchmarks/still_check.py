@@ -64,8 +64,18 @@ def arguments():
     p.add_argument("--no-fx", action="store_true")
     p.add_argument("--part", choices=("all", "render", "scan"), default="all",
                    help="render: the key frames' sheets (still-check.json); scan: the checks without rendering (still-scan.json), "
-                        "which need no trees: CI runs the two at once")
-    return p.parse_args(argv)
+                        "which need no trees: CI runs them at once, the scan split over --shard processes")
+    p.add_argument("--shard", default="0/1",
+                   help="scan only: I/N checks every N-th of the clipping frames from the I-th (still-scan-I.json); shard 0 also "
+                        "runs opening_hook and part_visible. still_sheet merges the shards")
+    a = p.parse_args(argv)
+    i, _, n = a.shard.partition("/")
+    a.shard = (int(i), int(n or 1))
+    if not 0 <= a.shard[0] < a.shard[1]:
+        p.error(f"--shard {a.shard}: I must be in 0..N-1")
+    if a.shard[1] > 1 and a.part != "scan":
+        p.error("--shard splits the scan part only")
+    return a
 
 
 def frame_list(spec: str) -> list[int]:
@@ -459,16 +469,20 @@ def render_keys(R, ctx, tl, segs, keys: dict, out: Path, size: tuple) -> tuple[l
     return [rows[f] for f in sorted(rows)], clip_rows
 
 
-def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict) -> dict:
+def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: tuple = (0, 1)) -> dict:
     """The checks without rendering: clipping on the key frames, each shot's first and last frame and every clip_every frames; the
-    subject's box over the first second (opening_hook); each part shot's part in view on three frames of its last half."""
+    subject's box over the first second (opening_hook); each part shot's part in view on three frames of its last half.
+    shard (I, N): only every N-th clipping frame from the I-th (a renderer's clip check can take most of a second a frame:
+    EP.64's); the opening and the parts' views (place() alone, cheap) on shard 0 only."""
     fps, n = tl.FPS, tl.frame_count()
     todo = set(keys) | {f for s in segs for f in (seg_frames(s, fps)[:1] + seg_frames(s, fps)[-1:])}
     if clip_every > 0:
         todo |= set(range(0, n, clip_every))
-    first_second = set(range(min(n, fps)))
+    i, k = shard
+    todo = set(sorted(todo)[i::k])
+    first_second = set(range(min(n, fps))) if i == 0 else set()
     vis_frames = {}
-    for s in segs:
+    for s in segs if i == 0 else ():
         if s["shot"].get("part"):
             half = seg_frames(s, fps)
             half = half[len(half) // 2:]
@@ -485,11 +499,13 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict) -> dict
         if f in vis_frames.get(st.get("segment"), ()) and info.get("part_visible") is not None:
             vis.setdefault(st["segment"], {"part": info.get("part"), "values": []})["values"].append(info["part_visible"])
     bad = [r for r in sorted(clip_rows.values(), key=lambda r: r["frame"]) if r["clips"]]
-    return {"no_clipping": {"status": "FAIL" if bad else "PASS", "frames_checked": len(clip_rows), "every": clip_every,
-                            "problems": [f"frame {r['frame']} ({r['segment']}): {', '.join(r['clips'][:4])}" for r in bad[:20]]},
-            "opening_hook": opening(tl, hook_rows, segs),
-            "part_visible": part_rule([{"label": k, "part": v["part"], "median": round(float(np.median(v["values"])), 3),
-                                        "min": round(float(min(v["values"])), 3), "frames": vis_frames[k]} for k, v in vis.items()])}
+    out = {"no_clipping": {"status": "FAIL" if bad else "PASS", "frames_checked": len(clip_rows), "every": clip_every,
+                           "problems": [f"frame {r['frame']} ({r['segment']}): {', '.join(r['clips'][:4])}" for r in bad[:20]]}}
+    if i == 0:
+        out["opening_hook"] = opening(tl, hook_rows, segs)
+        out["part_visible"] = part_rule([{"label": s, "part": v["part"], "median": round(float(np.median(v["values"])), 3),
+                                          "min": round(float(min(v["values"])), 3), "frames": vis_frames[s]} for s, v in vis.items()])
+    return out
 
 
 def main():
@@ -524,13 +540,15 @@ def main():
         secs["key_frames"] = round(time.time() - t0, 1)
     if a.part != "render":
         t0 = time.time()
-        report.update(scan(R, ctx, tl, segs, keys, a.clip_every, clip_rows))
+        report.update(scan(R, ctx, tl, segs, keys, a.clip_every, clip_rows, a.shard))
+        report["shard"] = list(a.shard)
         secs["scan"] = round(time.time() - t0, 1)
     secs["total"] = round(time.time() - t_all, 1)
     report["seconds"] = secs
-    name = "still-scan.json" if a.part == "scan" else "still-check.json"
+    name = ("still-check.json" if a.part != "scan" else "still-scan.json" if a.shard[1] == 1 else f"still-scan-{a.shard[0]}.json")
     (out / name).write_text(json.dumps(report, indent=1, default=str))
-    print("STILL_DONE " + json.dumps({"part": a.part, "seconds": secs, **{k: report[k]["status"] for k in
+    print("STILL_DONE " + json.dumps({"part": a.part if a.shard[1] == 1 else f"{a.part} {a.shard[0]}/{a.shard[1]}", "seconds": secs,
+                                      **{k: report[k]["status"] for k in
                                       ("no_clipping", "opening_hook", "part_visible") if k in report}}), flush=True)
 
 

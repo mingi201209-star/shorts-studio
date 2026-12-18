@@ -5,12 +5,13 @@ picture, the part's share in view), then two rows of four 270x480 panels: CAMERA
 wireframe. Drawn on the CAMERA picture: the caption's band (where the words will sit), the subject's box (cyan) and the part's box
 (yellow). Also DIR/still-sheet.png (every key frame, one under another), a half-size JPEG of it, DIR/still-check-report.json and
 DIR/summary.md. Exits 1 when a check fails: no_clipping, opening_hook or part_visible (from DIR/still-scan.json when the checks ran in a
-process of their own).
+process of their own, or merged from DIR/still-scan-I.json when they ran in N: a missing one fails no_clipping).
 
   python -m benchmarks.still_sheet DIR"""
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -81,6 +82,32 @@ def sheet(row: dict, base: Path) -> Image.Image:
     return im
 
 
+def scan_report(out: Path) -> dict | None:
+    """The checks without rendering: DIR/still-scan.json, or its shards DIR/still-scan-I.json merged (clipping over all of them;
+    the opening and the parts' views from shard 0); None when the checks ran inside the render's process."""
+    shards = sorted(out.glob("still-scan-*.json"))
+    if not shards:
+        one = out / "still-scan.json"
+        return json.loads(one.read_text()) if one.exists() else None
+    parts = [json.loads(q.read_text()) for q in shards]
+    n = max(int(q.get("shard", [0, 1])[1]) for q in parts)
+    got = sorted(int(q.get("shard", [-1])[0]) for q in parts)
+    nc = [q["no_clipping"] for q in parts if "no_clipping" in q]
+    problems = sorted((x for g in nc for x in g.get("problems", [])),
+                      key=lambda x: int(m.group(1)) if (m := re.match(r"frame (\d+)", x)) else -1)
+    merged = {"no_clipping": {"status": "FAIL" if any(g.get("status") == "FAIL" for g in nc) else "PASS",
+                              "frames_checked": sum(int(g.get("frames_checked", 0)) for g in nc), "every": nc[0].get("every") if nc else None,
+                              "problems": problems[:20]}}
+    if got != list(range(n)):
+        merged["no_clipping"]["status"] = "FAIL"
+        merged["no_clipping"]["problems"].insert(0, f"scan shards {got} of {n}: one is missing (its Blender failed?)")
+    for k in ("opening_hook", "part_visible"):
+        merged.update({k: q[k] for q in parts if k in q})
+    secs = [q.get("seconds", {}).get("total") for q in parts]
+    merged["seconds"] = {"total": max((x for x in secs if x is not None), default=None), "shards": secs}
+    return merged
+
+
 def verdict(rep: dict) -> dict:
     gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
     failed = [k for k, v in gates.items() if v.get("status") == "FAIL"]
@@ -91,8 +118,11 @@ def verdict(rep: dict) -> dict:
 
 def summary(rep: dict, v: dict) -> str:
     secs = rep.get("seconds") or {}
-    took = (f"renders {secs['render'].get('total')} s, checks {secs['scan'].get('total')} s at the same time"
-            if isinstance(secs.get("render"), dict) and isinstance(secs.get("scan"), dict) else f"{secs.get('total')} s")
+    scan = secs.get("scan")
+    n = len(scan.get("shards") or [None]) if isinstance(scan, dict) else 1
+    took = (f"renders {secs['render'].get('total')} s, checks {scan.get('total')} s at the same time"
+            + (f" (in {n} processes)" if n > 1 else "")
+            if isinstance(secs.get("render"), dict) and isinstance(scan, dict) else f"{secs.get('total')} s")
     lines = [f"## Still check: {v['status']}", "",
              f"{rep['renderer']}: {len(rep['key_frames'])} key frames at {rep['size'][0]}x{rep['size'][1]}; Blender {took}", "",
              "| check | status | problems |", "|---|---|---|"]
@@ -111,8 +141,8 @@ def summary(rep: dict, v: dict) -> str:
 def main(argv: list[str]) -> int:
     out = Path(argv[0])
     rep = json.loads((out / "still-check.json").read_text())
-    if (out / "still-scan.json").exists():                    # the checks without rendering, run beside the renders (CI)
-        sc = json.loads((out / "still-scan.json").read_text())
+    sc = scan_report(out)
+    if sc is not None:                                         # the checks without rendering, run beside the renders (CI)
         rep.update({k: sc[k] for k in GATES if k in sc})
         rep["seconds"] = {"render": rep.get("seconds"), "scan": sc.get("seconds")}
     sheets = []
