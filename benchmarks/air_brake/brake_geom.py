@@ -70,10 +70,11 @@ NOSE_LIFT = math.atan2(0.12, L - TANDEM_Y)       # 0.0096 rad: the nose rides up
                                                  # plate: level, they ran through the fifth wheel; the second preview's check)
 LIFT_T = 0.28                                    # s: the ride up (done before the fifth wheel reaches the side rail, about 0.3 s)
 TAU_SWING = math.sqrt(2 * (PITCH_LAND + NOSE_LIFT) / ALPHA_DROP)      # 0.29 s: the nose's free swing down onto its feet
-NOSE_CLEAR = 2.65                                # m: the tractor this far to the side of the trailer (half widths 1.27 + 1.30, and a
-                                                 # little) before the nose can drop: until then it rides the tractor's deck. Dropped at
-                                                 # once (the preview, 2026-12-18), it sank 0.4 m into the tractor's frame and drive
-                                                 # tyres at the tear (J1)
+TRAILER_HALF = 1.30                              # m: the trailer's half width (its rails)
+NOSE_GAP = 0.05                                  # m: the tractor's right side this far outside the trailer's left before the nose can
+                                                 # drop: until then it rides the tractor's deck. Dropped at once (the first preview,
+                                                 # 2026-12-18), it sank 0.4 m into the tractor's frame and drive tyres at the tear (J1)
+TRACTOR_REAR_Y = 13.74                           # the tractor's rear (its flap bar) in the rig's frame, coupled
 BOUNCE = 0.0045                                  # rad: the nose's hop off its feet (about 4 cm at the kingpin)
 
 V0_MPH = 55.0
@@ -111,12 +112,25 @@ def _smoother(u: float) -> float:
 
 
 def _tau_drop() -> float:
-    """When the trailer's nose leaves the tractor's deck: the tractor's swerve has taken it NOSE_CLEAR to the side of the trailer
-    (the trailer's own early drift, before the lock, counted)."""
+    """When the trailer's nose leaves the tractor's deck: every point of the tractor's right side from its rear (its flap bar) up to
+    the trailer's front wall is NOSE_GAP outside the trailer's left side. The tractor's heading counts (its rear swings right as it
+    swerves left: the second preview found its right fender under the trailer's rails at the drop), and so does the trailer's own
+    early drift and yaw. Before the lock and the landing the trailer rolls on at V0 and the tractor lurches at A_LURCH."""
+    x_side = 1.32                                               # the tractor's fenders, flap bar and drive tyres (half width)
+    ys = np.linspace(TRACTOR_REAR_Y, L + 0.05, 12) - TRACTOR_Y   # its right side, in its own frame, along the trailer's nose
     t = 0.0
     while t < 3.0:
-        if (TRACTOR_END_X * _smoother((t - LANE_CHANGE[0]) / (LANE_CHANGE[1] - LANE_CHANGE[0]))
-                - (-0.22 * _smooth((t - 0.3) / 1.5))) <= -NOSE_CLEAR:
+        e = 0.01
+        def tx(q):
+            return TRACTOR_END_X * _smoother((q - LANE_CHANGE[0]) / (LANE_CHANGE[1] - LANE_CHANGE[0]))
+        ps = math.atan2(-(tx(t + e) - tx(t - e)), 2 * e * (V0 + A_LURCH * max(t, 0.0)))   # the tractor's heading (+ left)
+        gy = 0.5 * A_LURCH * max(t, 0.0) ** 2                                       # its way ahead of the trailer
+        xt = -0.22 * _smooth((t - 0.3) / 1.5)                                       # the trailer's drift
+        yt = math.radians(0.7) * _smooth(t / 0.9)                                   # and its yaw (nose left)
+        px = tx(t) + x_side * math.cos(ps) - ys * math.sin(ps)                      # (road, the trailer's doors at y 0)
+        py = TRACTOR_Y + gy + x_side * math.sin(ps) + ys * math.cos(ps)
+        qx = math.cos(yt) * (px - xt) + math.sin(yt) * py                           # into the trailer's frame
+        if np.all(qx <= -(TRAILER_HALF + NOSE_GAP)):
             return round(t, 4)
         t += 0.001
     raise ValueError("the tractor never clears the trailer")
