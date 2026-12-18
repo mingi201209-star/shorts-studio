@@ -7,6 +7,12 @@ glass_sfx, assemble_glass_film; .github/workflows/ep14-film.yml; tests/test_ep14
 structure.
 
 ## 1. Pick the topic (before any code)
+- [ ] **Topic rule (owner, 2026-12-18, replaces the car-topics rule below): every Short is about a curious part inside a car**
+      ("자동차 속 신기한 부품"): one real part of a car or truck (a valve, a spring, a sensor, a hidden mechanism) that most
+      people own or ride with but cannot explain, its failure or most dramatic moment in frame 1, the part itself named in the
+      title ("Why [cars/trucks] have [part] 🤔") and shown big in its own cut-open reveal. Road hardware (guardrails, nets,
+      barriers), road behaviour (wide turns) and crashes without a part at their centre are out, even if they did well before.
+      EP.68 (the truck's spring brake chamber) already fits.
 - [ ] Car topics only (owner, 2026-12-10, after candidates about fire sprinklers and earthquake-proof buildings): a car or truck, its
       parts, or what happens to a car on the road (a car hitting road hardware counts). An everyday mystery: something people see
       but cannot explain (glass cubes on the road, the yellow head on a guardrail end). Not a safety lecture.

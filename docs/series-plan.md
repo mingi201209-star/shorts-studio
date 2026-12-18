@@ -1,5 +1,8 @@
 # Curious Mechanics series: "One Difference" (2026-11-20)
 
+> **From 2026-12-18 (owner): every topic is a curious part inside a car ("자동차 속 신기한 부품").** The older plans below
+> (road hardware, "Built to Get Hit") are history; see `docs/episode-playbook.md` section 1.
+
 Same situation, two cars, one difference, and the difference decides the outcome in the first second.
 
 ## What the data says (EP.05-EP.09, owner's Studio)

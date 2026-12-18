@@ -14,7 +14,8 @@ Before any work, read:
 The rules that matter most:
 
 - Talk to the owner in short Korean messages, conclusion first, times in KST.
-- Car topics only.
+- Every topic is a curious part inside a car (owner, 2026-12-18: "자동차 속 신기한 부품"): one real part of a car or truck,
+  what it does and why it is built that way. Not road hardware, not driving advice, not a crash on its own.
 - Frame 1 is the event's peak, and the last shot loops into it.
 - 45-55 s, never over 60 s. Problem → fix → new problem.
 - No parts clipping through each other; nothing crude.

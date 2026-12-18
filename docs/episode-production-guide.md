@@ -24,7 +24,7 @@ Then push to your own session's branch.
 
 ## Step 1. Topic (owner decides)
 
-1. Car topics only. Check it was not made: `grep -ril "<keyword>" examples/episodes docs/series-plan.md`.
+1. A curious part inside a car only (owner, 2026-12-18; `docs/episode-playbook.md` section 1). Check it was not made: `grep -ril "<keyword>" examples/episodes docs/series-plan.md`.
 2. Offer the owner 2-3 topics. For each: the frame-1 still (the event at its peak, e.g. coolant geyser out of the neck), the
    chain (problem → fix → new problem → fix), why it is surprising. Recommend one. Wait for the answer.
 
