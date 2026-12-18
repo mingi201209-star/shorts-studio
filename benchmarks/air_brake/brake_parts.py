@@ -1,18 +1,21 @@
 """EP.68's trailer brake corners in detail (Blender): at each of the tandem's four corners a piggyback spring brake chamber
-(non-pressure housing, diaphragm clamp ring, aluminium flange case, spring head with its release bolt), the bracket that holds it,
-its pushrod and clevis, the slack adjuster, the camshaft in its bushing, the spider and the dust shield (the rig's plain cylinders
-are hidden). The hero corner (rear left, brake_geom.HERO_AXLE_Y, SIDE) also carries what is behind its dust shield and inside its
+(non-pressure housing, diaphragm clamp ring, aluminium flange case, spring head with its dust cap), the bracket that holds it,
+its pushrod and clevis, the slack adjuster, the camshaft in its bushing, the axle's brake flange, the spider and the dust shield (the
+rig's plain cylinders are hidden). Every drum takes a deeper profile with a true inner wall (wheel_off's flare cut inside its braking
+surface, which did not matter while the drum was empty). The hero corner (rear left, brake_geom.HERO_AXLE_Y, SIDE) also carries what is behind its dust shield and inside its
 chamber, for the cutaway: the S-head and its rollers, the two shoes with their tables, webs and linings, their anchor pins and
 return spring, the service diaphragm and its push plate and return spring, the spring piston with its adapter rod, the yellow power
 spring, the air (blue, as bright as the chamber's pressure) and the shoes' contact (orange, as hard as they press).
 
 Everything is built in the trailer's frame (the rig's: x right, y forward, z up) and parented to the trailer's root. The axle plane's
-parts are drawn in (y, z) about the axle's centre; the chamber's on its own axis (forward along +y from the mounting face). The S-head's
-two lobes are drawn so that, as the cam turns (counter-clockwise seen from the right, the slack arm swinging back), each roller rides
-out along a rising flank and then onto a dwell: the solver in shoe_turn() finds each shoe's turn about its anchor pin that keeps its
-roller just clear of the lobe, so the rollers never sink into the cam and the linings never reach the drum (0.4 mm short at most)."""
+parts are drawn in (y, z) about the axle's centre; the chamber's on its own axis (forward along +y from the mounting face). The S-head
+is two involute-like lobes half a turn apart, each rising from the throat its roller rests in; where the rollers run, the lobes are
+carved from the rollers' own paths (out on their arcs about the anchor pins until the linings touch, then still), so as the cam turns
+(counter-clockwise seen from the right, the slack arm swinging back) the solver in shoe_turn() finds each shoe's turn that keeps its
+roller just clear of the lobe: the rollers never sink into the cam and the linings never reach the drum (0.4 mm short at most)."""
 from __future__ import annotations
 
+import functools
 import math
 
 import bmesh
@@ -23,6 +26,7 @@ from mathutils import Matrix, Vector
 from benchmarks.air_brake import brake_geom as bg
 from benchmarks.brake_vanes import vane_set as VS
 from benchmarks.doorhandle import door_real as R
+from benchmarks.wheel_off import wheel_set as WS
 
 R_AX = bg.R_LOADED
 CAM = np.array(bg.CAM_C, float)                      # the cam's axis from the axle's, in (y, z)
@@ -34,16 +38,28 @@ PIN_OFF = 0.024                                      # each anchor pin from that
 PIN_R = 0.0125                                       # 1 in anchor pins
 R_ROLLER = 0.016
 ROLLER_GAP = 0.0005                                  # a roller's least clearance to its lobe
-R_CONTACT = 0.026                                    # the lobe's radius where the rollers sit with the brake off
-R_MIN = 0.0135                                       # the lobes' tails
+R_CONTACT = 0.022                                    # the throats' radius (3 mm over the shaft): where the rollers rest
+R_TIP = 0.042                                        # the lobes' tips (the S-head 84 mm across)
+LOBE_RISE = math.radians(150.0)                      # each lobe rises this far round from its throat, then falls to the next
+CARVE = 0.0001                                       # the lobes stand this far inside the rollers' paths (the solver's margin)
+R_CAP = 0.008                                        # the lobes' rounded tips
+D_CAM_MAX = bg.STROKE_MAX / bg.SLACK_ARM + 0.03      # the most the cam turns (a full chamber stroke), with a margin
 LINING_GAP = 0.0004                                  # the lining short of the drum even when pressed
 X_TABLE = bg.SHOE_X                                  # |x| of the shoes' tables
 X_LINING = (bg.SHOE_X[0] + 0.004, bg.SHOE_X[1] - 0.004)
-X_WEBS = ((0.792, 0.800), (0.840, 0.848))            # each shoe's two webs; the S-head, the rollers and the spring's hooks between
-X_HEAD = (0.803, 0.837)                              # the S-head (the rollers ride on its full width)
-X_ROLLER = (0.801, 0.839)
-X_SPIDER = (0.712, 0.726)
-X_SHIELD = (0.704, 0.706)
+X_WEBS = ((0.7645, 0.7725), (0.8125, 0.8205))        # each shoe's two webs, about the table's middle; the S-head and rollers between
+X_HEAD = (0.7755, 0.8095)                            # the S-head (the rollers ride on its full width)
+X_ROLLER = (0.7735, 0.8115)
+X_FLANGE = (0.630, 0.644)                            # the axle's brake flange (welded to the beam)
+X_SHIELD = (0.644, 0.646)                            # the dust shield, bolted between the flange and the spider
+X_SPIDER = (bg.SPIDER_X, bg.SPIDER_X + 0.014)
+PIN_LEN = 0.168                                      # the anchor pins, from the spider's face out past the shoes' outer webs
+DRUM_PROFILE = [(0.113, -0.014), (0.113, 0.0), (0.172, 0.0), (0.176, -0.004), (0.184, -0.016), (0.192, -0.034), (0.200, -0.050),
+                (0.210, -0.066), (0.2185, -0.084), (0.2215, -0.094), (0.2215, -0.239), (0.2255, -0.243), (0.2305, -0.245),
+                (0.2305, -0.267), (0.2285, -0.269), (0.2095, -0.269), (0.2095, -0.082), (0.2045, -0.072), (0.196, -0.062),
+                (0.186, -0.054), (0.178, -0.048), (0.1745, -0.044), (0.1745, -0.014)]
+# (r, u from the wheel end's mounting face, u < 0 inboard): the mounting flange on the hub flange's face, the wall round the hub
+# flange's rim (2.5 mm clear) inside the inner wheel's dished disc (9-10 mm clear), the braking surface from |x| 0.696 to 0.883
 R_TABLE = (bg.DRUM_R - bg.LINING_T - 0.0075, bg.DRUM_R - bg.LINING_T)
 R_LINING = (bg.DRUM_R - bg.LINING_T, bg.DRUM_R - LINING_GAP)
 W = 0.0085                                           # the power spring's wire radius (17 mm wire)
@@ -348,30 +364,88 @@ def eps_full(shoe: str) -> float:
     return bg.CLEARANCE / (float(dr.max()) / e)
 
 
-def lobe(n_pts=220) -> np.ndarray:
-    """The S-head's outline about the cam's axis (y, z), the brake off. Lobe 1 carries the upper shoe's roller at +90 degrees from
-    E_R (along E_T): counter-clockwise of that it falls off to its tail; clockwise of it, it rises (the flank the roller climbs as the
-    cam turns) to a dwell as far out as the pressed roller needs. Lobe 2 is lobe 1 turned half a turn (the lower roller)."""
-    pin_u = _pins()[0]
-    r_rest = _rollers_rest()[0]
-    r_press = _turn_about(r_rest, pin_u, eps_full("U"))
-    lift = float(np.linalg.norm(r_press - CAM) - np.linalg.norm(r_rest - CAM))
-    r_dwell = R_CONTACT + lift + 0.0006
-    th = np.linspace(0.0, math.pi, n_pts)
-    half = math.pi / 2
-    rise_w = math.radians(6.5)                                       # the flank's width (material angle)
-    r = np.empty_like(th)
-    for i, t in enumerate(th):
-        if t >= half:                                                # counter-clockwise of the roller: on to the tail
-            u = min(1.0, (t - half) / (math.pi - half))
-            r[i] = R_CONTACT - (R_CONTACT - R_MIN) * (0.5 - 0.5 * math.cos(math.pi * u)) ** 1.0
-        else:
-            u = min(1.0, max(0.0, (half - 0.012 - t) / rise_w))
-            r[i] = R_CONTACT + (r_dwell - R_CONTACT) * (u * u * (3 - 2 * u))
-    l1 = np.stack([r * np.cos(th), r * np.sin(th)], axis=1)
-    l2 = -l1
-    loc = np.concatenate([l1, l2])                                   # (cos th E_R + sin th E_T) coordinates
-    return loc[:, :1] * E_R + loc[:, 1:] * E_T
+def _roller_paths(deltas):
+    """Both rollers' centres (upper, lower) in the cam's own turning frame, as (E_R, E_T) coordinates about its axis, for cam turns
+    deltas: each roller goes out from rest on its arc about its anchor pin while the cam takes up the clearance (the lining touches at
+    bg.CONTACT_FRAC of the working stroke, easing on as brake_geom's shoe_gap), then stays still while the cam turns on."""
+    d = np.asarray(deltas, float)
+    u = np.clip(d / (bg.CONTACT_FRAC * bg.STROKE_WORK / bg.SLACK_ARM), 0.0, 1.0)
+    frac = 1.0 - (1.0 - u) ** 2
+    out = []
+    for k, shoe in enumerate(("U", "L")):
+        pin, rest = _pins()[k], _rollers_rest()[k]
+        e = (1.0 if shoe == "U" else -1.0) * eps_full(shoe) * frac
+        v = rest - pin
+        P = pin + np.stack([np.cos(e) * v[0] - np.sin(e) * v[1], np.sin(e) * v[0] + np.cos(e) * v[1]], 1) - CAM
+        Q = np.stack([np.cos(d) * P[:, 0] + np.sin(d) * P[:, 1], -np.sin(d) * P[:, 0] + np.cos(d) * P[:, 1]], 1)
+        out.append(np.stack([Q @ E_R, Q @ E_T], 1))
+    return out
+
+
+def _smoothstep(x):
+    x = np.clip(x, 0.0, 1.0)
+    return x * x * (3.0 - 2.0 * x)
+
+
+def _env(th, paths, rho):
+    """For rays at angles th (E_R toward E_T) from the cam's axis: the farthest each may reach and stay rho clear of every point of the
+    rollers' paths (where a ray meets no roller's circle, inf)."""
+    cu, su = np.cos(th), np.sin(th)
+    env = np.full(len(th), np.inf)
+    for P in paths:
+        up = P[:, :1] * cu[None, :] + P[:, 1:] * su[None, :]
+        disc = up ** 2 - (P ** 2).sum(1)[:, None] + rho ** 2
+        t1 = np.where((disc >= 0.0) & (up > 0.0), up - np.sqrt(np.maximum(disc, 0.0)), np.inf)
+        env = np.minimum(env, t1.min(0))
+    return env
+
+
+@functools.lru_cache(maxsize=None)
+def _lobe_cached(n: int):
+    rho = R_ROLLER + ROLLER_GAP + CARVE
+    paths = _roller_paths(np.linspace(0.0, D_CAM_MAX, 700))
+    rest = [P[0] for P in paths]                                     # the rollers' resting centres (E_R, E_T)
+    step = 2 * math.pi / n
+    out = []
+    for k in (0, 1):                     # lobe k rises clockwise from roller k's throat; its tip rounds off by the other's bowl
+        C0, C1 = rest[k], rest[1 - k]
+        th0 = math.atan2(C0[1], C0[0])
+        # the tip: a rounded end (radius R_CAP) whose far side is the tip, just touching the other roller's resting circle
+        a, d1, th1 = R_TIP - R_CAP, float(np.hypot(*C1)), math.atan2(C1[1], C1[0])
+        th_tip = th1 + math.acos((a * a + d1 * d1 - (R_CAP + rho) ** 2) / (2 * a * d1))
+        phi_tip = (th0 - th_tip) % (2 * math.pi)
+        # the rise, as a radius for each angle clockwise from the throat: carved by the roller where it runs, then a smooth climb
+        phi = np.arange(0.0, phi_tip, step)
+        th = th0 - phi
+        env = _env(th, paths, rho)
+        i_dw = int(np.argmin(np.abs(phi - (D_CAM_MAX - 0.03))))
+        r_dw = float(env[i_dw])
+        climb = r_dw + (R_TIP - r_dw) * _smoothstep((phi - D_CAM_MAX) / (phi_tip - D_CAM_MAX))
+        r = np.minimum(np.where(phi <= D_CAM_MAX, 1.0, climb), env)
+        out.append(np.stack([r * np.cos(th), r * np.sin(th)], 1))
+        # the rounded end, from the tip round to where it meets the other roller's resting circle (clockwise about its centre)
+        E = a * np.array([math.cos(th_tip), math.sin(th_tip)])
+        p0 = th_tip
+        p1 = math.atan2(*(C1 - E)[::-1])
+        sweep = (p0 - p1) % (2 * math.pi)
+        ps = p0 - np.linspace(0.0, sweep, max(8, int(sweep / step * 1.5)))
+        out.append(E + R_CAP * np.stack([np.cos(ps), np.sin(ps)], 1))
+        # the bowl: that roller's resting circle (counter-clockwise about it) down to its throat
+        q0 = math.atan2(*(E - C1)[::-1])
+        q1 = math.atan2(-C1[1], -C1[0])
+        sweep = (q1 - q0) % (2 * math.pi)
+        qs = q0 + np.linspace(0.0, sweep, max(8, int(sweep / step * 1.5)))[1:-1]
+        out.append(C1 + rho * np.stack([np.cos(qs), np.sin(qs)], 1))
+    loop = np.concatenate(out)
+    return loop @ np.stack([E_R, E_T])
+
+
+def lobe(n: int = 720) -> np.ndarray:
+    """The S-head's outline about the cam's axis (y, z), the brake off, as a closed loop (clockwise): each lobe from its roller's
+    throat, carved from the roller's path (out until the lining touches, then a dwell as the cam turns on to a full stroke), then a
+    smooth climb to its tip, a rounded end, and the other roller's bowl (its resting circle) down to that roller's throat. Lobe 1 carries
+    the upper shoe's roller (at +90 degrees from E_R, along E_T), lobe 2 the lower's."""
+    return _lobe_cached(int(n)).copy()
 
 
 def _seg_dist(p, poly):
@@ -419,13 +493,28 @@ def _hide_plain_chambers():
             o.hide_viewport = True
 
 
+def _fix_drums() -> int:
+    """Give every drum the deeper profile (DRUM_PROFILE), its material kept; the drums share one mesh, as the wheel ends built them."""
+    drums = [o for o in bpy.data.objects if o.type == "MESH" and o.get("part") == "drum"]
+    if not drums:
+        return 0
+    tmp = WS.lathe_x("Drum EP68", DRUM_PROFILE, list(drums[0].data.materials), "drum", n=160)
+    me = tmp.data
+    bpy.data.objects.remove(tmp)
+    for o in drums:
+        o.data = me
+    return len(drums)
+
+
 def build(M, rig) -> dict:
-    """Every corner's chamber, bracket, rod, slack adjuster, camshaft, spider and shield; the hero's insides. Returns the handles."""
+    """Every corner's chamber, bracket, rod, slack adjuster, camshaft, brake flange, spider and shield; the hero's insides; every drum
+    deepened. Returns the handles."""
     B = materials(M)
     root = rig["trailer"]["root"]
+    n_drums = _fix_drums()
     before = set(bpy.data.objects.keys())
     _hide_plain_chambers()
-    out = {"B": B, "corners": {}, "LOBE": lobe()}
+    out = {"B": B, "corners": {}, "LOBE": lobe(), "drums": n_drums}
     for ya in bg.AXLES:
         for s in (-1, 1):
             hero = abs(ya - bg.HERO_AXLE_Y) < 1e-6 and s == bg.SIDE
@@ -510,14 +599,28 @@ def _corner(B, M, root, ya, s, hero, LOBE) -> dict:
     sp.append((axle_plane(v, ya, s), f, fm))
     spv = merge(*sp)
     make(f"Spider {tag}", spv[0], spv[1], spv[2], [B["iron"]], "brake", root, sharp=30.0)
-    pins = merge(*[_cyl_vf((s * X_SPIDER[1], ya + p[0], R_AX + p[1]), (float(s), 0.0, 0.0), PIN_R, 0.136, 20) for p in _pins()])
+    pins = merge(*[_cyl_vf((s * X_SPIDER[1], ya + p[0], R_AX + p[1]), (float(s), 0.0, 0.0), PIN_R, PIN_LEN, 20) for p in _pins()])
     make(f"Anchor pins {tag}", pins[0], pins[1], pins[2], [B["zinc"]], "brake", root, sharp=30.0)
+    # the axle's brake flange (welded round the beam), the spider bolted to it through the shield: eight nuts on the spider's face,
+    # between the camshaft's boss and the anchor pins
+    v, f, fm = lathe_vf([(0.0636, X_FLANGE[0]), (0.104, X_FLANGE[0]), (0.110, X_FLANGE[0] + 0.004),
+                         (0.110, X_FLANGE[1]), (0.0636, X_FLANGE[1])], n=72)
+    fl = (frame(v, np.array([0.0, ya, R_AX]), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (float(s), 0.0, 0.0)), f, fm)
+    nuts = []
+    phc = math.atan2(CAM[1], CAM[0])
+    for k in range(8):
+        a = phc + math.radians(22.5 + 45.0 * k)
+        y, z = 0.124 * math.cos(a), 0.124 * math.sin(a)
+        nuts.append(_cyl_vf((s * X_SPIDER[1], ya + y, R_AX + z), (float(s), 0.0, 0.0), 0.0105, 0.009, 6))
+        nuts.append(_cyl_vf((s * (X_SPIDER[1] + 0.009), ya + y, R_AX + z), (float(s), 0.0, 0.0), 0.0058, 0.006, 12))
+    nv = merge(fl, *nuts)
+    make(f"Brake flange {tag}", nv[0], nv[1], nv[2], [B["iron"]], "brake", root, sharp=30.0)
     c["shield"] = _shield(B, root, ya, s, tag, None)
     if hero:
         c["shield_cut"] = _shield(B, root, ya, s, tag + " cut", (math.radians(100.0), math.radians(190.0)))
     # the moving parts: the slack adjuster, the camshaft with its S-head, the rod and the clevis
     c["slack"] = _slack(B, root, ya, s, tag)
-    c["cam"] = _camshaft(B, root, ya, s, tag, LOBE if hero else lobe(120))
+    c["cam"] = _camshaft(B, root, ya, s, tag, LOBE)
     c["rod"], c["pin"] = _rod(B, root, tag)
     c["hoses"] = _hoses(B, root, ya, s, tag, c["ports"])
     if hero:
@@ -576,8 +679,9 @@ def _ring_outline(r0, r1, n):
 
 def _shield(B, root, ya, s, tag, keep):
     """The dust shield: a dished sheet about the axle; keep = (phi0, phi1) leaves only that sector (the cutaway's)."""
-    prof = [(0.100, X_SHIELD[0]), (0.205, X_SHIELD[0]), (0.222, 0.7080), (0.232, 0.7200), (0.234, 0.7300), (0.2320, 0.7300),
-            (0.2300, 0.7210), (0.2205, 0.7100), (0.2045, X_SHIELD[1]), (0.100, X_SHIELD[1])]
+    x0 = X_SHIELD[0]                         # the flat sheet, then its lip out toward the drum's open end (12 mm short of it)
+    prof = [(0.100, x0), (0.205, x0), (0.222, x0 + 0.004), (0.232, x0 + 0.016), (0.234, x0 + 0.040), (0.232, x0 + 0.040),
+            (0.230, x0 + 0.017), (0.2205, x0 + 0.006), (0.2045, X_SHIELD[1]), (0.100, X_SHIELD[1])]
     if keep is None:
         a0, a1 = 0.0, 2 * math.pi
     else:                                    # lathe angle a -> direction (0, cos a, s sin a): phi = s * a
@@ -612,7 +716,7 @@ def _camshaft(B, root, ya, s, tag, LOBE):
     cy, cz = ya + CAM[0], R_AX + CAM[1]
     x_in = bg.CAM_X[0]
     shaft = _cyl_vf((s * x_in, cy, cz), (float(s), 0.0, 0.0), 0.019, X_HEAD[0] - x_in + 0.002, 28)
-    collar = _cyl_vf((s * 0.744, cy, cz), (float(s), 0.0, 0.0), 0.026, 0.012, 28)
+    collar = _cyl_vf((s * X_SPIDER[1], cy, cz), (float(s), 0.0, 0.0), 0.026, 0.012, 28)
     v, f, fm = prism_vf([tuple(p) for p in LOBE], *X_HEAD)
     head = (np.c_[s * v[:, 2], cy + v[:, 0], cz + v[:, 1]], f, fm)
     V, F, FM = merge(_with_mat(shaft, 0), _with_mat(collar, 0), _with_mat(head, 1))
@@ -684,7 +788,7 @@ def _hero_insides(B, root, c, LOBE):
         for xw in X_WEBS:
             parts.append(_with_mat(prism_vf(web, *xw), 0))
             parts.append(_with_mat(prism_vf(_circle(pin, 0.0215, 28), *xw), 0))
-            parts.append(_with_mat(prism_vf(_circle(r_press, 0.0185, 28), *xw), 0))
+            parts.append(_with_mat(prism_vf(_circle(r_press, 0.0175, 28), *xw), 0))
         parts.append(_with_mat(prism_vf(_circle(r_press, R_ROLLER, 28), *X_ROLLER), 2))
         parts.append(_with_mat(prism_vf(_circle(r_press, 0.0075, 16), X_WEBS[0][0] - 0.004, X_WEBS[1][1] + 0.004), 2))
         V3, F3, FM3 = merge(*parts)

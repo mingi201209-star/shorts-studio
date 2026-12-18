@@ -370,14 +370,15 @@ CAM_C = (0.115, -0.068)                          # the S-cam's axis from the axl
 CAM_AXIS_R = math.hypot(*CAM_C)                  # 0.134
 SLACK_ARM = 5.5 * INCH                           # 0.1397: the slack adjuster's arm (cam centre to the clevis pin)
 CHAMBER_X = 0.315                                # |x| of the chamber's axis and the slack adjuster's arm (inboard of the beam)
-CAM_X = (CHAMBER_X - 0.035, 0.812)              # |x| along the camshaft: its splined end in the slack adjuster, the S-head
-SPIDER_X = 0.718                                 # |x| of the spider's plate (the dust shield's inner face at 0.708)
-SHOE_X = (0.748, 0.925)                          # |x| of the shoes' tables (7 in wide)
+CAM_X = (CHAMBER_X - 0.035, 0.8095)             # |x| along the camshaft: its splined end in the slack adjuster, the S-head
+SPIDER_X = 0.646                                 # |x| of the spider's plate (on the axle's brake flange, the dust shield between)
+SHOE_X = (0.704, 0.881)                          # |x| of the shoes' tables (7 in wide, inside the drum's braking surface)
 DRUM_R = g.DRUM_R_IN                             # 0.2095
 LINING_T = 0.0195                                # 3/4 in lining
 TABLE_T = 0.006
 WEB_T = 0.012
-CLEARANCE = 0.0030                               # lining to drum, off (3 mm for the film: the real one is under 1 mm)
+CLEARANCE = 0.0008                               # lining to drum, off
+CONTACT_FRAC = 0.42                              # the share of the working stroke that takes up the clearance (the free stroke)
 STROKE_MAX = 2.5 * INCH                          # 0.0635: the chamber's stroke
 STROKE_WORK = 1.75 * INCH                        # 0.0445: a properly adjusted brake's applied stroke at 90-100 psi
 ROD_ANGLE = 0.0                                  # the pushrod runs along -y (rearward), level
@@ -429,9 +430,10 @@ def brake_state(service: float, spring_air: float, *, adjust: float = 1.0) -> di
     piston = SPRING_PISTON_W[1] - (SPRING_PISTON_W[1] - SPRING_PISTON_W[0]) * _smooth(spring_out)
     s_spring = max(0.0, DIAPH_REST_W + DIAPH_T - (piston - ADAPTER_L))   # the piston's rod pushes the diaphragm once it meets it
     stroke = max(s_service, s_spring) * adjust
-    contact = 0.42 * STROKE_WORK                             # the stroke that takes up the clearance
+    contact = CONTACT_FRAC * STROKE_WORK                     # the stroke that takes up the clearance
     press = max(0.0, (stroke - contact) / (STROKE_WORK - contact))
-    return {"stroke": stroke, "slack": slack_angle(stroke), "cam": stroke / SLACK_ARM, "shoe_gap": CLEARANCE * max(0.0, 1 - stroke / contact),
+    gap = CLEARANCE * (1.0 - min(1.0, stroke / contact)) ** 2  # the shoes ease onto the drum (brake_parts' S-cam lifts them so)
+    return {"stroke": stroke, "slack": slack_angle(stroke), "cam": stroke / SLACK_ARM, "shoe_gap": gap,
             "press": min(1.0, press), "diaphragm": DIAPH_REST_W - s_service, "piston": piston, "service_air": service,
             "spring_air": spring_air, "spring_len": SPRING_W[1] - 0.008 - piston}
 
