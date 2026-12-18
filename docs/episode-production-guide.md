@@ -143,7 +143,9 @@ summary (changed / still weak) and continue unless they object.
      of them one under another. The run's log also prints a quarter-size copy between SHEET_B64_START and SHEET_B64_END.
      - Frame 1 at 270x480 is phone size: say in one sentence what a stranger sees in half a second. If it is not the event,
        change the shot.
-     - The subject sits clear of the caption band (white box).
+     - The subject sits clear of the caption band (white box). The header (orange) and the summary's warnings give how much of
+       the subject, or of the part in a part shot, is under the band (two lines' worth). EP.65's frame 1: 22 % of the cars'
+       height, the red car's roof.
      - In the wire views nothing passes through anything (red = the clip check's pairs).
      - The part (yellow box) is not hidden.
    - Fix, push the request again, look again. Only a PASS sheet goes on to the preview.

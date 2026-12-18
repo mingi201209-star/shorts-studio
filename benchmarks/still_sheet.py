@@ -27,6 +27,7 @@ ORDER = [("camera_solid", "CAMERA"), ("front_solid", "FRONT"), ("side_solid", "S
          ("camera_wire", "CAMERA wire"), ("front_wire", "FRONT wire"), ("side_wire", "SIDE wire"), ("top_wire", "TOP wire")]
 GATES = ("no_clipping", "opening_hook", "part_visible")
 RED, GREEN, CYAN, YELLOW, WHITE = (255, 70, 60), (90, 220, 120), (60, 230, 255), (255, 214, 0), (240, 240, 240)
+ORANGE = (255, 150, 40)
 
 
 def font(px: int) -> ImageFont.FreeTypeFont:
@@ -43,6 +44,23 @@ def _box(d: ImageDraw.ImageDraw, box, colour, x0: int, y0: int) -> None:
     d.rectangle([max(x0 - 2, xa), max(y0 - 2, ya), min(x0 + PANEL[0] + 1, xb), min(y0 + PANEL[1] + 1, yb)], outline=colour, width=2)
 
 
+def _box_ok(box) -> bool:
+    return bool(box) and box != [0.0, 0.0, 0.0, 0.0]
+
+
+def under_captions(row: dict) -> tuple[str, float] | None:
+    """What the words could hide: the share of the part's box height (a part shot), else of the subject's box, inside the
+    caption band of the frame's shot, in the film's pixels (boxes [x0, x1, y0, y1] in 0..1, y up). The band is the most two
+    lines take, so this is the worst case; a one-line caption takes its lower half."""
+    key, what = ("part_box", "part") if _box_ok(row.get("part_box")) else ("subject_box", "subject")
+    box = row.get(key)
+    if not _box_ok(box):
+        return None
+    top, bottom = (1 - box[3]) * FILM_H, (1 - box[2]) * FILM_H
+    lo, hi = CAPTION_BAND_LOW if row.get("caption_low") else CAPTION_BAND
+    return what, round(max(0.0, min(bottom, hi) - max(top, lo)) / max(bottom - top, 1e-6), 3)
+
+
 def sheet(row: dict, base: Path) -> Image.Image:
     im = Image.new("RGB", (4 * PANEL[0], HEAD + 2 * PANEL[1]), (12, 12, 14))
     d = ImageDraw.Draw(im, "RGBA")
@@ -57,6 +75,9 @@ def sheet(row: dict, base: Path) -> Image.Image:
         bits.append((f"subject {row['subject_inside']:.0%} in frame, {row['subject_width']:.0%} wide", CYAN))
     if row.get("part_visible") is not None:
         bits.append((f"{row['part']}: {row['part_visible']:.0%} in view", YELLOW))
+    uc = under_captions(row)
+    if uc and uc[1]:
+        bits.append((f"caption band over {uc[1]:.0%} of the {uc[0]}", ORANGE))
     x = 12
     for text, colour in bits:
         d.text((x, 66), text, font=small, fill=colour)
@@ -113,9 +134,13 @@ def scan_report(out: Path) -> dict | None:
 def verdict(rep: dict) -> dict:
     gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
     failed = [k for k, v in gates.items() if v.get("status") == "FAIL"]
+    rows = [{**{k: r.get(k) for k in ("frame", "label", "segment", "clips", "subject_inside", "part", "part_visible")},
+             "under_captions": under_captions(r)} for r in rep["key_frames"]]
+    covered = [f"frame {r['frame'] + 1} (index {r['frame']}, {r['segment']}): the caption band covers {r['under_captions'][1]:.0%} of "
+               f"the {r['under_captions'][0]}'s height (two lines' worth; look at the CAMERA panel)"
+               for r in rows if r["under_captions"] and r["under_captions"][1]]
     return {"status": "FAIL" if failed else "PASS", "failed": failed, "gates": gates, "seconds": rep.get("seconds"),
-            "key_frames": [{k: r.get(k) for k in ("frame", "label", "segment", "clips", "subject_inside", "part", "part_visible")}
-                           for r in rep["key_frames"]], "warnings": rep.get("warnings", [])}
+            "key_frames": rows, "warnings": rep.get("warnings", []) + covered}
 
 
 def summary(rep: dict, v: dict) -> str:
@@ -137,11 +162,12 @@ def summary(rep: dict, v: dict) -> str:
                       f"{nc.get('every')} frames" + (f"; {nc['left_out_for_time']} of those left out to keep within "
                                                      f"{nc.get('budget'):g} s{cuts} (the full preview checks every frame)"
                                                      if nc.get("left_out_for_time") else "") + "."]
-    lines += ["", "| frame | shot | for | clips | subject in frame | part in view |", "|---|---|---|---|---|---|"]
-    for r in rep["key_frames"]:
+    lines += ["", "| frame | shot | for | clips | subject in frame | part in view | under the captions |", "|---|---|---|---|---|---|---|"]
+    for r, k in zip(rep["key_frames"], v["key_frames"]):
         si = "-" if r.get("subject_inside") is None else f"{r['subject_inside']:.0%}"
         pv = "-" if r.get("part_visible") is None else f"{r['part']}: {r['part_visible']:.0%}"
-        lines.append(f"| {r['frame']} | {r['segment']} | {r['label']} | {', '.join(r['clips']) or 'none'} | {si} | {pv} |")
+        uc = f"{k['under_captions'][1]:.0%} of the {k['under_captions'][0]}" if k["under_captions"] and k["under_captions"][1] else "-"
+        lines.append(f"| {r['frame']} | {r['segment']} | {r['label']} | {', '.join(r['clips']) or 'none'} | {si} | {pv} | {uc} |")
     for w in v["warnings"]:
         lines += ["", f"warning: {w}"]
     return "\n".join(lines) + "\n"

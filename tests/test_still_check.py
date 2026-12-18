@@ -127,3 +127,21 @@ def test_a_missing_scan_shard_fails(tmp_path):
     merged = still_sheet.scan_report(run)
     assert merged["no_clipping"]["status"] == "FAIL" and "missing" in merged["no_clipping"]["problems"][0]
     assert still_sheet.main([str(run)]) == 1
+
+
+def test_caption_band_over_the_subject_or_part():
+    row = {"subject_box": [0.1, 0.9, 0.2, 0.6], "part_box": None, "caption_low": False}
+    assert still_sheet.under_captions(row) == ("subject", round(320 / 768, 3))     # film rows 768-1536 under the band 880-1200
+    row["caption_low"] = True                                                          # the low band, 1160-1480
+    assert still_sheet.under_captions(row) == ("subject", round(320 / 768, 3))
+    row.update(part_box=[0.4, 0.6, 0.7, 0.9], caption_low=False)                       # a part shot: the part, rows 192-576
+    assert still_sheet.under_captions(row) == ("part", 0.0)
+    assert still_sheet.under_captions({"subject_box": None, "part_box": None}) is None
+
+
+def test_the_summary_warns_of_words_over_the_subject(tmp_path):
+    run = _fake_run(tmp_path / "words", [], "PASS")
+    assert still_sheet.main([str(run)]) == 0                                           # a warning, not a failure
+    v = json.loads((run / "still-check-report.json").read_text())
+    assert any("caption band covers 42% of the subject's height" in w for w in v["warnings"])
+    assert "| 42% of the subject |" in (run / "summary.md").read_text()
