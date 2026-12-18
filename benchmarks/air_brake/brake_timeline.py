@@ -30,8 +30,13 @@ Lines and shots:
    tearing.  J2 the driver's view again, slowing into the first frame.
 
 Clocks: each shot runs one scenario on its own clock (seconds; the breakaway's 0 is the kingpin out of the jaws) through knots
-(monotone cubic: slow motion, fast forward, freezes). Cameras stand in the world ("world") or ride with the car ("car"), the trailer
-("trailer"), the tractor ("tractor") or a level frame that follows the trailer along the road ("chase"). The hand-held drift is
+(monotone cubic: slow motion, fast forward, freezes), or in real time from a zero: the shot's start, the previous shot's zero (one
+drive across a cut), or the moment the shot's brake shoes meet ("brake_on") or leave ("brake_off") the drums. The cutaways ride
+on a rig that is really moving: it rolls at walking pace, stops only once the shoes bite, and pulls away only once they let go; with
+no air (line 4) it cruises at highway speed, the drum spinning on; parked (line 6) it stands.
+
+Cameras stand in the world ("world") or ride with the car ("car"), the trailer ("trailer"), the tractor ("tractor") or a level frame
+that follows the trailer along the road ("chase"). The hand-held drift is
 periodic over the film, so the loop has no seam."""
 from __future__ import annotations
 
@@ -55,7 +60,6 @@ POV_DRIFT = 0.10
 EYE = bg.EYE
 PEAK = bg.tau_peak()
 SLOW = 0.30                                   # the opening's slow motion (the clock's rate)
-SPIN_W = 2 * math.pi * 1.4                    # rad/s: the cutaway's wheel at full spin (a demonstration: 1.4 turns a second)
 
 CAPTION_LOW = ("A1-pov", "B2-gauge", "D2-gauge", "F2-knob", "H1-light", "H2-needle", "H3-55", "J2-loop")
 
@@ -110,9 +114,9 @@ CRUISE2 = cam((-6.0, -2.0, 2.8), (0.0, 12.0, 1.6), 25.0)
 GAUGE = cam((0.10, -1.30, 1.95), (0.16, -0.98, 1.86), 34.0, fstop=2.8)               # (tractor) the dash's air gauge (placeholder)
 GAUGE_IN = cam((0.13, -1.12, 1.90), (0.16, -0.98, 1.86), 40.0, fstop=2.8)
 TREADLE = cam((-0.20, -1.65, 1.05), (-0.32, -1.05, 0.72), 28.0, fstop=3.5)           # (tractor) the footwell (placeholder)
-CUT = cam((-0.05, 1.55, 0.40), (-0.55, 3.20, 0.52), 26.0, fstop=5.6)                 # (trailer) the brake cut open (placeholder)
-CUT_WIDE = cam((0.25, 1.30, 0.50), (-0.52, 3.25, 0.50), 24.0, fstop=6.3)
-CUT_CHAMBER = cam((0.05, 2.50, 0.42), (-0.32, 3.30, 0.52), 34.0, fstop=5.6)
+CUT = cam((-0.10, 3.70, 0.24), (-0.78, 3.05, 0.46), 20.0)       # (trailer) from between the axles, low: the chamber, its rod, the
+CUT_WIDE = cam((0.25, 3.90, 0.30), (-0.62, 3.10, 0.48), 20.0)   # slack adjuster, the drum's glow and the tyre on the moving road
+CUT_CHAMBER = cam((0.10, 3.75, 0.40), (-0.32, 3.40, 0.55), 28.0)   # the spring brake chamber cut open, its spring and its air
 TRAFFIC_LOW = cam((-3.8, 1.2, 0.55), (-0.6, 4.4, 0.35), 26.0)                        # (trailer) low beside the tandem, in traffic
 HOSE = cam((-1.55, 15.70, 1.75), (-0.55, 16.50, 1.40), 30.0)                         # (trailer) beside the gap between the cab and the box
 PARK = cam((-9.0, 2.0, 1.2), (-0.8, 6.5, 0.4), 26.0)                                 # (trailer) the parked rig, low, from the left
@@ -122,6 +126,7 @@ SKID_TOP = cam((-4.0, 30.0, 52.0), (-4.0, 52.0, 0.0), 22.0)                     
 LIGHT = cam((0.25, -1.40, 1.95), (0.18, -0.98, 1.84), 30.0, fstop=2.8)               # (tractor) the dash: the LOW AIR lamp (placeholder)
 SHOULDER = cam((9.5, 60.0, 4.5), (2.0, 95.0, 1.2), 24.0)                             # (world) ahead on the right: the rig onto the shoulder
 RIP = cam((-1.80, 15.20, 1.60), (-0.45, 17.40, 1.35), 26.0)                          # (trailer) beside the lines as they stretch
+CUT_FILL = (40.0, 0.35, 0.25)                         # the cutaways' work light: power (W), right of the lens, above it (m)
 
 
 SHOTS = [
@@ -145,15 +150,15 @@ SHOTS = [
     dict(label="B4-treadle", cue=("w_end", 2, "125", 0.06), lines=(2,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", TREADLE), ("end", push(TREADLE, 0.05, 2.0))], part={"name": "the brake treadle", "groups": ["treadle"]},
          subject=["treadle"], pedal=[("start", 0.0), (W(2, "press", 1, 0.0), 0.0), (W(2, "pedal", 1, 0.1), 1.0)]),
-    dict(label="B5-apply", cue=(2, "and"), lines=(2,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+    dict(label="B5-apply", cue=(2, "and"), lines=(2,), set="brake", scen="roll_stop", frame="trailer", clock={"zero": "brake_on"},
          cam=[("start", CUT), ("end", push(CUT, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
          subject=["brake"], brake={"service": [("start", 0.0), (W(2, "pushes", 1, 0.05), 0.0), (W(2, "on", 1, 0.0), 1.0)],
-                                   "spring_air": 1.0}, spin=[("start", 1.0), (W(2, "on", 1, 0.0), 1.0), ("end", 0.0)]),
+                                   "spring_air": 1.0}, fill=CUT_FILL),
     # 3
-    dict(label="C1-release", cue=(3,), lines=(3,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+    dict(label="C1-release", cue=(3,), lines=(3,), set="brake", scen="roll_go", frame="trailer", clock={"zero": "brake_off"},
          cam=[("start", push(CUT, 0.06, 2.0)), ("end", CUT_WIDE)], part={"name": "the brake, cut open", "groups": ["brake"]},
          subject=["brake"], brake={"service": [("start", 1.0), (W(3, "and", 1, 0.0), 1.0), (W(3, "out", 1, 0.2), 0.0)],
-                                   "spring_air": 1.0}, exhaust=[(W(3, "and", 1, 0.0), 1.0), (W(3, "out", 1, 0.5), 0.0)]),
+                                   "spring_air": 1.0}, exhaust=[(W(3, "and", 1, 0.0), 1.0), (W(3, "out", 1, 0.5), 0.0)], fill=CUT_FILL),
     dict(label="C2-traffic", cue=(3, "that's"), lines=(3,), set="road", scen="traffic", frame="trailer",
          clock=[("start", 1.95), ("end", 3.05)], cam=[("start", TRAFFIC_LOW), ("end", push(TRAFFIC_LOW, 0.05, 2.0))], part=None,
          subject=["tandem_L"], fx={"dust": "traffic"}),
@@ -164,26 +169,26 @@ SHOTS = [
     dict(label="D2-gauge", cue=(4, "and"), lines=(4,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", GAUGE), ("end", push(GAUGE, 0.05, 2.0))], part={"name": "the air gauge", "groups": ["gauge"]},
          subject=["gauge"], psi=[("start", 118.0), ("end", 62.0)]),
-    dict(label="D3-noair", cue=(4, "and", 2), lines=(4,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+    dict(label="D3-noair", cue=(4, "and", 2), lines=(4,), set="brake", scen="cruise", frame="trailer", clock={"zero": "start"},
          cam=[("start", CUT_WIDE), ("end", push(CUT_WIDE, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
-         subject=["brake"], brake={"service": 0.0, "spring_air": 1.0}, spin=[("start", 1.0), ("end", 1.0)], noair=True),
+         subject=["brake"], brake={"service": 0.0, "spring_air": 1.0}, noair=True, fill=CUT_FILL),
     # 5
-    dict(label="E1-spring", cue=(5,), lines=(5,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+    dict(label="E1-spring", cue=(5,), lines=(5,), set="brake", scen="roll", frame="trailer", clock={"zero": "start"},
          cam=[("start", CUT_CHAMBER), ("end", push(CUT_CHAMBER, 0.06, 2.0))],
          part={"name": "the spring brake chamber", "groups": ["chamber"]}, subject=["chamber"], brake={"service": 0.0, "spring_air": 1.0},
-         cutaway=[("start", 0.0), ("end", 0.0)]),
-    dict(label="E2-cut", cue=(5, "work"), lines=(5,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+         cutaway=[("start", 0.0), ("end", 0.0)], fill=CUT_FILL),
+    dict(label="E2-cut", cue=(5, "work"), lines=(5,), set="brake", scen="roll", frame="trailer", clock={"zero": "prev"},
          cam=[("start", push(CUT_CHAMBER, 0.06, 2.0)), ("end", push(CUT_CHAMBER, 0.12, 4.0))],
          part={"name": "the power spring", "groups": ["chamber"]}, subject=["chamber"], brake={"service": 0.0, "spring_air": 1.0},
-         cutaway=[("start", 0.0), (0.45, 1.0)]),
-    dict(label="E3-clamp", cue=(5, "powerful"), lines=(5,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+         cutaway=[("start", 0.0), (0.45, 1.0)], fill=CUT_FILL),
+    dict(label="E3-clamp", cue=(5, "powerful"), lines=(5,), set="brake", scen="roll_stop", frame="trailer", clock={"zero": "brake_on"},
          cam=[("start", CUT), ("end", push(CUT, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
-         subject=["brake"], brake={"service": 0.0, "spring_air": [("start", 1.0), (W(5, "clamp", 1, 0.0), 0.0)]},
-         spin=[("start", 1.0), (W(5, "clamp", 1, 0.1), 0.0)]),
-    dict(label="E4-hold", cue=(5, "and", 2), lines=(5,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
+         subject=["brake"], brake={"service": 0.0, "spring_air": [("start", 1.0), (W(5, "clamp", 1, 0.0), 0.0)]}, fill=CUT_FILL),
+    dict(label="E4-hold", cue=(5, "and", 2), lines=(5,), set="brake", scen="roll_go", frame="trailer", clock={"zero": "brake_off"},
          cam=[("start", CUT_CHAMBER), ("end", push(CUT_CHAMBER, 0.06, 2.0))],
          part={"name": "the spring brake chamber", "groups": ["chamber"]}, subject=["chamber"],
-         brake={"service": 0.0, "spring_air": [("start", 0.0), (W(5, "holds", 1, 0.0), 0.0), (W(5, "off", 1, 0.1), 1.0)]}),
+         brake={"service": 0.0, "spring_air": [("start", 0.0), (W(5, "holds", 1, 0.0), 0.0), (W(5, "off", 1, 0.1), 1.0)]},
+         fill=CUT_FILL),
     # 6
     dict(label="F1-park", cue=(6,), lines=(6,), set="road", scen="park", frame="trailer", clock=[("start", 0.0), ("end", 2.0)],
          cam=[("start", PARK), ("end", push(PARK, 0.05, 2.0))], part=None, subject=["rig"], fx={"dust": "park"}),
@@ -192,7 +197,7 @@ SHOTS = [
          subject=["knob"], knob=[("start", 0.0), (W(6, "letting", 1, 0.0), 0.0), (W(6, "air", 1, 0.0), 1.0)], psi=125.0),
     dict(label="F3-hold", cue=(6, "out"), lines=(6,), set="brake", scen="park", frame="trailer", clock=[("start", 0.0)],
          cam=[("start", CUT_WIDE), ("end", push(CUT_WIDE, 0.06, 2.0))], part={"name": "the brake, cut open", "groups": ["brake"]},
-         subject=["brake"], brake={"service": 0.0, "spring_air": [("start", 1.0), (W(6, "springs", 1, 0.0), 0.0)]}),
+         subject=["brake"], brake={"service": 0.0, "spring_air": [("start", 1.0), (W(6, "springs", 1, 0.0), 0.0)]}, fill=CUT_FILL),
     # 7
     dict(label="G1-grab", cue=(7,), lines=(7,), set="road", scen="skid", frame="chase", clock=[("start", -0.9), ("end", 0.9)],
          cam=[("start", SKID_CHASE), ("end", push(SKID_CHASE, 0.05, 2.0))], part=None, subject=["rig"],
@@ -202,13 +207,13 @@ SHOTS = [
     # 8
     dict(label="H1-light", cue=(8,), lines=(8,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", LIGHT), ("end", push(LIGHT, 0.05, 2.0))], part={"name": "the low air warning light", "groups": ["lamp"]},
-         subject=["lamp"], psi=[("start", 66.0), ("end", 59.0)], lamp=True),
+         subject=["lamp"], psi=[("start", 60.7), (W(8, "red", 1, 0.0), 60.0), ("end", 57.8)]),
     dict(label="H2-needle", cue=(8, "warns"), lines=(8,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", GAUGE), ("end", push(GAUGE, 0.06, 2.0))], part={"name": "the air gauge", "groups": ["gauge"]},
-         subject=["gauge"], psi=[("start", 59.0), ("end", 56.0)], lamp=True),
+         subject=["gauge"], psi=[("start", 57.8), ("end", 56.0)]),
     dict(label="H3-55", cue=(8, "below"), lines=(8,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", GAUGE_IN), ("end", push(GAUGE_IN, 0.04, 1.5))], part={"name": "the air gauge", "groups": ["gauge"]},
-         subject=["gauge"], psi=[("start", 56.0), (W(8, "55", 1, 0.2), 55.0), ("end", 55.0)], lamp=True,
+         subject=["gauge"], psi=[("start", 56.0), (W(8, "55", 1, 0.2), 55.0), ("end", 55.0)],
          fx={"circle": (W(8, "55", 1, 0.0), "end", "needle")}),
     dict(label="H4-shoulder", cue=(8, "while"), lines=(8,), set="road", scen="pullover", frame="world", clock=[("start", 3.6), ("end", 10.5)],
          cam=[("start", SHOULDER), ("end", push(SHOULDER, 0.05, 2.0))], part=None, subject=["rig"]),
@@ -384,11 +389,37 @@ def _curve(seg, spec, t: float, default: float = 0.0) -> float:
     return _pchip(xs, ys, min(max(t, xs[0]), xs[-1]))
 
 
+_ZEROS: dict = {}
+
+
+def zero_time(seg, zero: str) -> float:
+    """A real-time clock's zero (film time): the shot's start, the previous shot's zero, or the first moment the shot's brake shoes
+    meet ("brake_on") or leave ("brake_off") the drums (its rod's stroke through the clearance's share, found to 2 ms)."""
+    if zero == "start":
+        return seg["t0"]
+    if zero == "prev":
+        prev = segments()[seg["index"] - 1]
+        return zero_time(prev, prev["shot"]["clock"]["zero"])
+    key = (seg["label"], round(seg["t0"], 6), round(seg["t1"], 6), zero)
+    if key not in _ZEROS:
+        contact = bg.CONTACT_FRAC * bg.STROKE_WORK
+        ts = np.arange(seg["t0"] - 0.5, seg["t1"] + 0.5, 0.002)
+        on = np.array([_brake(seg, float(x))["stroke"] >= contact for x in ts])
+        want = zero == "brake_on"
+        hits = np.nonzero((on[1:] == want) & (on[:-1] != want))[0]
+        if not len(hits):
+            raise ValueError(f"{seg['label']}: its shoes never {'meet' if want else 'leave'} the drums")
+        _ZEROS[key] = float(ts[hits[0] + 1])
+    return _ZEROS[key]
+
+
 def clock_at(seg, t: float) -> float:
     sh = seg["shot"]
     spec = sh["clock"]
     if sh["label"] == "A1-pov":                          # the opening: from the peak on, slowed (SLOW)
         return PEAK + SLOW * (t - seg["t0"])
+    if isinstance(spec, dict):                           # real time from a zero (plus "at": the clock's value there)
+        return t - (zero_time(seg, spec["zero"]) + spec.get("lag", 0.0)) + spec.get("at", 0.0)
     spec = [(w, v) for w, v in spec if v is not None]
     xs, ys = _knots(seg, spec)
     if len(xs) == 1:
@@ -517,20 +548,6 @@ def _brake(seg, t: float) -> dict | None:
     return {"service": round(service, 5), "spring_air": round(spring_air, 5), **{k: round(float(v), 6) for k, v in st.items()}}
 
 
-def spin_angle(seg, t: float) -> float:
-    """The cutaway's wheels' angle (rad) at film time t: the shot's spin curve integrated from its start, plus a phase of its own so
-    two shots never open on the same angle."""
-    spec = seg["shot"].get("spin")
-    if spec is None:
-        return 0.0
-    t0 = seg["t0"]
-    n = max(2, int(abs(t - t0) * FPS * 6) + 2)
-    ts = np.linspace(t0, t, n)
-    v = np.array([_curve(seg, spec, x) for x in ts])
-    area = float(np.sum(0.5 * (v[1:] + v[:-1]) * np.diff(ts)))
-    return SPIN_W * area + 0.61 * (seg["index"] % 7)
-
-
 def frame_state(f: int, segs=None) -> dict:
     segs = segs or segments()
     ft = f / FPS
@@ -548,15 +565,15 @@ def frame_state(f: int, segs=None) -> dict:
           "cam_sh": [_camera(seg, ft - SHUTTER / 2), _camera(seg, ft + SHUTTER / 2)], "fx": _fx(segs, i, f),
           "caption_low": seg["label"] in CAPTION_LOW, "shutter": _shutter(seg, ft),
           "light": {"ev": float(sh.get("ev", 0.0)), "sun_yaw": float(sh.get("sun_yaw", 0.0)), "fill": sh.get("fill")},
+          "v": round(float(bs.pose(scen, tau)["v_trailer"]), 4) if sh["set"] in ("brake", "cab") else None,
           "scen": scen, "tau": round(tau, 7), "tau_sh": [round(x, 7) for x in taus], "glass": sh.get("glass", "dark"),
           "scene_fx": dict(sh.get("fx") or {}), "car": sh.get("car", scen == "break"),
           "blink": (ft * blink_hz()) % 1.0 < 0.5, "brake": _brake(seg, ft),
           "psi": None if sh.get("psi") is None else round(_curve(seg, sh.get("psi"), ft), 4),
           "pedal": round(_curve(seg, sh.get("pedal"), ft), 5), "knob": round(_curve(seg, sh.get("knob"), ft), 5),
-          "lamp": bool(sh.get("lamp")), "spin": round(_curve(seg, sh.get("spin"), ft), 5),
+          "lamp": bool(sh.get("lamp")) or (sh.get("psi") is not None and _curve(seg, sh.get("psi"), ft) < bg.WARN_ON),
           "exhaust": round(_curve(seg, sh.get("exhaust"), ft), 5), "cutaway": round(_curve(seg, sh.get("cutaway"), ft, 1.0), 5),
-          "noair": bool(sh.get("noair")), "hose": sh.get("hose"),
-          "spin_ang": [round(spin_angle(seg, x), 6) for x in (ft - SHUTTER / 2, ft, ft + SHUTTER / 2)]}
+          "noair": bool(sh.get("noair")), "hose": sh.get("hose")}
     return st
 
 
@@ -613,16 +630,30 @@ def visible_action(segs=None) -> dict:
     need(all(bg.locked(x["tau"]) for x in a2), "line 1: the tandem is not locked in A2")
     b5 = _sts(segs, "B5-apply")
     need(b5[0]["brake"]["press"] < 0.05 and b5[-1]["brake"]["press"] > 0.9, "line 2: the cutaway's brake does not go on")
+    need(b5[0]["v"] > 2.5 and b5[-1]["v"] == 0.0, "line 2: the cutaway's rig is not rolling, then stopped by its brakes")
+    need(all(x["v"] >= bs.ROLL["v"] - 1e-6 for x in b5 if x["brake"]["shoe_gap"] > 0.0),
+         "line 2: the rig slows before its shoes touch the drums")
     c1 = _sts(segs, "C1-release")
     need(c1[0]["brake"]["press"] > 0.9 and c1[-1]["brake"]["press"] < 0.05, "line 3: the cutaway's brake does not let go")
+    need(all(x["v"] == 0.0 for x in c1 if x["brake"]["shoe_gap"] == 0.0) and c1[-1]["v"] > 0.2,
+         "line 3: the rig moves with its shoes on the drums, or never pulls away")
     d3 = _sts(segs, "D3-noair")
     need(all(x["brake"]["press"] < 0.01 and x["noair"] for x in d3), "line 4: the brake moves without air")
+    need(all(x["v"] > 20.0 for x in d3), "line 4: the drum does not spin on at speed")
+    e12 = _sts(segs, "E1-spring") + _sts(segs, "E2-cut")
+    need(all(abs(x["v"] - bs.ROLL["v"]) < 1e-6 for x in e12), "line 5: the rig is not rolling while the chamber is shown")
+    need(abs((e12[len(_sts(segs, "E1-spring"))]["tau"] - e12[len(_sts(segs, "E1-spring")) - 1]["tau"]) - 1 / FPS) < 1e-4,
+         "line 5: the road jumps between E1 and E2")
     e3 = _sts(segs, "E3-clamp")
     need(e3[0]["brake"]["press"] < 0.05 and e3[-1]["brake"]["press"] > 0.9, "line 5: the spring does not clamp")
+    need(e3[0]["v"] > 2.5 and e3[-1]["v"] == 0.0, "line 5: the spring brake does not stop the rolling rig")
     e4 = _sts(segs, "E4-hold")
     need(e4[0]["brake"]["press"] > 0.9 and e4[-1]["brake"]["press"] < 0.05, "line 5: the air does not hold the spring off")
+    need(all(x["v"] == 0.0 for x in e4 if x["brake"]["shoe_gap"] == 0.0) and e4[-1]["v"] > 0.2,
+         "line 5: the rig moves with the spring on, or never pulls away once air holds it off")
     f3 = _sts(segs, "F3-hold")
     need(f3[-1]["brake"]["press"] > 0.9, "line 6: the springs do not hold the parked brake")
+    need(all(x["v"] == 0.0 for x in f3), "line 6: the parked rig moves")
     g2 = _sts(segs, "G2-swing")
     need(abs(bs.skid_psi(g2[-1]["tau"])) > math.radians(18), "line 7: the empty trailer does not swing out")
     h3 = _sts(segs, "H3-55")

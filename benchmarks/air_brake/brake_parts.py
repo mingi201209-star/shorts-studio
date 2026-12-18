@@ -54,6 +54,7 @@ X_FLANGE = (0.630, 0.644)                            # the axle's brake flange (
 X_SHIELD = (0.644, 0.646)                            # the dust shield, bolted between the flange and the spider
 X_SPIDER = (bg.SPIDER_X, bg.SPIDER_X + 0.014)
 PIN_LEN = 0.168                                      # the anchor pins, from the spider's face out past the shoes' outer webs
+R_BRAKE = 0.2095                     # the drum's braking surface (16.5 in): the linings' outer radius
 DRUM_PROFILE = [(0.113, -0.014), (0.113, 0.0), (0.172, 0.0), (0.176, -0.004), (0.184, -0.016), (0.192, -0.034), (0.200, -0.050),
                 (0.210, -0.066), (0.2185, -0.084), (0.2215, -0.094), (0.2215, -0.239), (0.2255, -0.243), (0.2305, -0.245),
                 (0.2305, -0.267), (0.2285, -0.269), (0.2095, -0.269), (0.2095, -0.082), (0.2045, -0.072), (0.196, -0.062),
@@ -219,7 +220,9 @@ def _with_mat(vf, k):
 
 # ---------------------------------------------------------------- the materials
 
-def _glow(name, colour, alpha):
+def _glow(name, colour, alpha, edge=None):
+    """An emitting, partly transparent surface. edge (0..1): the share of alpha kept where the surface faces the camera (the rest
+    comes in toward its silhouette), so a volume reads as a thin glowing gas rather than a painted part."""
     mt = bpy.data.materials.new(name)
     mt.use_nodes = True
     nt = mt.node_tree
@@ -236,6 +239,14 @@ def _glow(name, colour, alpha):
     nt.links.new(tr.outputs[0], mix.inputs[1])
     nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    if edge is not None:
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.45
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["To Min"].default_value = alpha * edge
+        mr.inputs["To Max"].default_value = alpha
+        nt.links.new(lw.outputs["Facing"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], mix.inputs["Fac"])
     return mt
 
 
@@ -248,13 +259,13 @@ def materials(M) -> dict:
     B["spring"] = R.pbr("Power spring", (0.90, 0.60, 0.05), 0.36, 0.0, coat_weight=0.5, coat_roughness=0.25)
     B["rubber"] = R.pbr("Diaphragm", (0.028, 0.028, 0.028), 0.7)
     B["iron"] = R.pbr("Slack iron", (0.075, 0.072, 0.070), 0.5, 0.6)
-    B["shoe"] = R.pbr("Shoe paint", (0.035, 0.035, 0.037), 0.55)
+    B["shoe"] = R.pbr("Shoe paint", (0.12, 0.16, 0.22), 0.45)        # (a blue-grey primer: the shoes read against the drum)
     B["lining"] = R.pbr("Lining", (0.29, 0.215, 0.15), 0.88)
     B["steel"] = R.pbr("Brake steel", (0.30, 0.30, 0.31), 0.4, 1.0)
     B["cut"] = R.pbr("Cut face", (0.48, 0.035, 0.03), 0.42)              # a cutaway's cut edges, painted red
     B["hose"] = R.pbr("Brake hose", (0.02, 0.02, 0.02), 0.62)
     B["brass"] = R.pbr("Brass fitting", (0.70, 0.52, 0.25), 0.3, 1.0)
-    B["air"] = _glow("Air", (0.18, 0.55, 1.0), 0.55)
+    B["air"] = _glow("Air", (0.30, 0.64, 1.0), 0.50, edge=0.22)
     B["contact"] = _glow("Contact", (1.0, 0.42, 0.08), 0.95)
     M.update({f"bk_{k}": v for k, v in B.items()})
     return B
@@ -501,6 +512,12 @@ def _fix_drums() -> int:
     tmp = WS.lathe_x("Drum EP68", DRUM_PROFILE, list(drums[0].data.materials), "drum", n=160)
     me = tmp.data
     bpy.data.objects.remove(tmp)
+    me.materials.append(R.pbr("Drum machined", (0.40, 0.40, 0.41), 0.30, 1.0))      # the braking surface, turned bright
+    k = len(me.materials) - 1
+    for poly in me.polygons:
+        c = poly.center
+        if abs(math.hypot(c.y, c.z) - R_BRAKE) < 6e-4 and -0.269 < c.x < -0.082:
+            poly.material_index = k
     for o in drums:
         o.data = me
     return len(drums)
@@ -962,6 +979,21 @@ def _pose_hero(Bk, c, st, cutaway, air_gain, glow_gain, exhaust) -> dict:
     set_glow(B["contact"], 9.0 * press)
     return {"stroke": round(st["stroke"], 4), "cam_deg": round(math.degrees(st["cam"]), 2), "press": round(press, 3),
             "shoe_frac": {k: round(turns[k + "_frac"], 3) for k in ("U", "L")}, "cutaway": cut}
+
+
+WORK = {"loc": (0.42, 0.10, -0.10), "target": (0.84, 0.0, 0.0), "power": 12.0, "spot": math.radians(84.0), "blend": 0.45,
+        "radius": 0.03}
+# (|x|, along y from the axle, z from the axle's centre): inboard of the drum's open end, a little ahead and below, into the drum
+
+
+def work_light_matrix(Bk) -> Matrix:
+    """The work light's pose in the trailer's frame, its -z at the hero drum."""
+    c = Bk["hero"]
+    s, ya = c["s"], c["ya"]
+    loc = Vector((s * WORK["loc"][0], ya + WORK["loc"][1], R_AX + WORK["loc"][2]))
+    tgt = Vector((s * WORK["target"][0], ya + WORK["target"][1], R_AX + WORK["target"][2]))
+    q = (tgt - loc).to_track_quat("-Z", "Y")
+    return Matrix.Translation(loc) @ q.to_matrix().to_4x4()
 
 
 def show_hero_detail(Bk, cut_view: bool):

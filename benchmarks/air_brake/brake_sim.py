@@ -1,5 +1,6 @@
 """EP.68 scenarios besides the breakaway (no Blender): the rig cruising, stopping and going in traffic, parking, an empty rig whose
-spring brakes grab at speed (its trailer swings out), and a rig pulling onto the shoulder on its warning.
+spring brakes grab at speed (its trailer swings out), a rig pulling onto the shoulder on its warning, and the cutaways' rig rolling
+slowly, braking to a stop (from the moment its shoes meet the drums) and pulling away again (once they have let go).
 
 Each scenario gives, at its clock (s), the tractor's and the trailer's roots in the road's frame (4x4, as brake_geom's), how far their
 wheels have turned, whether the trailer's wheels are locked, and the brake lamps / hazards. The breakaway itself ("break") is
@@ -85,6 +86,47 @@ def _traffic_s(t: float) -> tuple[float, float]:
     return _integrate(traffic_acc, t, TRAFFIC["v0"])
 
 
+# ------------------------------------------------------------------------------------------------ the cutaways' rig (rolling, stopping, going)
+
+ROLL = {"v": 3.0, "decel": 4.0, "ramp": 0.35, "acc": 1.2, "go_ramp": 0.25}
+# rolling at 6.7 mph; a firm stop (0.4 g) whose deceleration builds over 0.35 s as the shoes bite; pulling away at 0.12 g, its push
+# building over a quarter second
+
+
+def roll_stop_vs(t: float) -> tuple[float, float]:
+    """Speed (m/s) and travel (m, 0 at t = 0) of the rig braking to a stop, its shoes meeting the drums at t = 0."""
+    V, D, T = ROLL["v"], ROLL["decel"], ROLL["ramp"]
+    if t <= 0.0:
+        return V, V * t
+    if t <= T:
+        return V - D * t * t / (2 * T), V * t - D * t ** 3 / (6 * T)
+    vT, sT = V - D * T / 2, V * T - D * T * T / 6
+    tt = min(t - T, vT / D)
+    return max(0.0, vT - D * (t - T)), sT + vT * tt - 0.5 * D * tt * tt
+
+
+def roll_stop_time() -> float:
+    """When the braking rig stands still (s after its shoes meet the drums)."""
+    V, D, T = ROLL["v"], ROLL["decel"], ROLL["ramp"]
+    return T + (V - D * T / 2) / D
+
+
+def roll_go_vs(t: float) -> tuple[float, float]:
+    """Speed and travel of the rig pulling away from a stand at t = 0 (still before), from where the braking rig stopped (so a
+    stop and the pull-away after it are one drive: the road and the wheels carry on across the cut)."""
+    A, T = ROLL["acc"], ROLL["go_ramp"]
+    if t <= 0.0:
+        return 0.0, 0.0
+    if t <= T:
+        return A * t * t / (2 * T), A * t ** 3 / (6 * T)
+    vT, sT = A * T / 2, A * T * T / 6
+    tt = t - T
+    return vT + A * tt, sT + vT * tt + 0.5 * A * tt * tt
+
+
+STOP_S = roll_stop_vs(roll_stop_time() + 1.0)[1]       # where the braking rig stands (m from its shoes' touch)
+
+
 # ------------------------------------------------------------------------------------------------ the skid (the springs grab at speed)
 
 SKID = {"grab": 0.0, "psi_max": math.radians(-30.0), "grow": 1.35, "tractor_decel": 2.4, "v0": V0}
@@ -148,6 +190,15 @@ def pose(scen: str, t: float) -> dict:
         Mt, Mc = coupled(x, s, h)
         return {"trailer": Mt, "tractor": Mc, "roll_trailer": s / R, "roll_tractor": s / R, "locked": False,
                 "brake_lamps": t >= PULL["brake"][0] and v > 0.05, "hazard": True, "v_trailer": v}
+    if scen in ("roll", "roll_stop", "roll_go"):
+        if scen == "roll":
+            v, s = ROLL["v"], ROLL["v"] * t
+        else:
+            v, s = roll_stop_vs(t) if scen == "roll_stop" else roll_go_vs(t)
+            s += STOP_S if scen == "roll_go" else 0.0
+        Mt, Mc = coupled(0.0, s, 0.0)
+        return {"trailer": Mt, "tractor": Mc, "roll_trailer": s / R, "roll_tractor": s / R, "locked": False, "brake_lamps": False,
+                "hazard": False, "v_trailer": v}
     if scen == "park":
         x, y, h = LOT_SPOT
         Mt, Mc = coupled(x, y, h)
@@ -178,4 +229,7 @@ if __name__ == "__main__":
                          "v": round(p["v_trailer"], 2)})
         out[sc] = rows
     out["skid_rear_x_at"] = {t: round(float(point(skid_roots(t)[0], (0, 0, 0))[0]), 2) for t in (1.0, 2.0, 3.0)}
+    out["roll_stop"] = [(t, [round(v, 3) for v in roll_stop_vs(t)]) for t in (-0.5, 0.0, 0.2, 0.35, 0.6, 0.9, 1.2)]
+    out["roll_stop_time"] = round(roll_stop_time(), 3)
+    out["roll_go"] = [(t, [round(v, 3) for v in roll_go_vs(t)]) for t in (-0.2, 0.0, 0.1, 0.25, 0.5, 0.8)]
     print(json.dumps(out, indent=1))

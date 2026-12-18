@@ -31,6 +31,7 @@ from benchmarks.air_brake import brake_geom as bg
 from benchmarks.air_brake import brake_parts as BP
 from benchmarks.air_brake import brake_sim as bs
 from benchmarks.air_brake import brake_timeline as tl
+from benchmarks.air_brake import cab_set as CS
 from benchmarks.mud_flaps import flap_set as FSET
 from benchmarks.mud_flaps import render_flap_film as RF
 from benchmarks.wheel_off import render_wheel_film as RW
@@ -101,6 +102,15 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     RG.rig_materials(M)
     r = RG.rig(M, indicators=False)
     Bk = BP.build(M, r)
+    work = bpy.data.objects.new("Work light", bpy.data.lights.new("Work light", "SPOT"))
+    sc.collection.objects.link(work)
+    work.parent = r["trailer"]["root"]
+    work.matrix_basis = BP.work_light_matrix(Bk)
+    work.data.spot_size, work.data.spot_blend = BP.WORK["spot"], BP.WORK["blend"]
+    work.data.shadow_soft_size = BP.WORK["radius"]
+    work.data.color = (1.0, 0.95, 0.88)
+    work.data.energy = 0.0
+    Cb = CS.build(M, r)
     W = WW.build(with_trees=trees)
     WW.grade(sc)
     Fx = BFX.build()
@@ -123,9 +133,9 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     sc.cycles.transparent_max_bounces = 24
     bpy.context.view_layer.update()
     ctx = {"sc": sc, "cam": cam, "M": M, "rig": r, "car": C, "W": W, "Fx": Fx, "sun": wd["sun"], "env_map": env_map,
-           "env_rot0": wd["rot"], "fill": fill, "ev0": sc.view_settings.exposure, "movers": movers,
+           "env_rot0": wd["rot"], "fill": fill, "work": work, "ev0": sc.view_settings.exposure, "movers": movers,
            "world_strength": sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value, "points": {},
-           "build_s": round(time.time() - t0, 1), "Bk": Bk}
+           "build_s": round(time.time() - t0, 1), "Bk": Bk, "Cb": Cb}
     ctx["all"] = [o for o in sc.objects if o.type == "MESH"]
     ctx["groups"] = groups(ctx)
     print("BRAKE_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects), "cab_faces_cut": C["cut"]}),
@@ -194,6 +204,7 @@ def groups(ctx) -> dict:
     G["car"] = _meshes(list(C["root"].children_recursive))
     G["glass"] = [C["glass"]]
     G.update(BP.groups(ctx["Bk"]))
+    G.update(CS.groups(ctx["Cb"]))
     return G
 
 
@@ -217,6 +228,7 @@ def _np_mat(M) -> Matrix:
 
 def place_road(ctx, st) -> dict:
     r, C, Fx = ctx["rig"], ctx["car"], ctx["Fx"]
+    CS.show(ctx["Cb"], False)
     scen = st["scen"]
     car_on = bool(st.get("car"))
     taus = [st["tau_sh"][0], st["tau_sh"][1], st["tau"]]
@@ -264,25 +276,24 @@ def place_road(ctx, st) -> dict:
     else:
         sa = 1.0
     BP.show_hero_detail(ctx["Bk"], cut_view=False)
+    ctx["work"].data.energy = 0.0
     rec = BP.pose(ctx["Bk"], bg.brake_state(0.0, sa), cutaway=0.0, insides=False)
     ctx["points"] = brake_points(ctx)
     return {"sparks": n_sp, "puffs": n_sm, "brake": rec}
 
 
-def place_brake(ctx, st) -> dict:
-    """The cutaway: the rig parked, the car and the road's effects away; the hero corner's dust shield cut open and its chamber cut as
-    far as the shot says; every corner posed from the shot's brake state (one valve drives them all); the trailer's wheels turning at
-    the shot's spin, their shutter keyed like everything else's."""
-    r, C, Fx, Bk = ctx["rig"], ctx["car"], ctx["Fx"], ctx["Bk"]
-    p = bs.pose(st["scen"], st["tau"])
-    angs = st.get("spin_ang") or [0.0, 0.0, 0.0]
+def _key_rig(ctx, st) -> None:
+    """The rig on the shot's scenario, each shutter sample posed from its own clock (the wheels and the road blur as they really
+    move), the car away, the road's effects off."""
+    r, C, Fx = ctx["rig"], ctx["car"], ctx["Fx"]
     samples = []
-    for c, a in ((st["cam_sh"][0], angs[0]), (st["cam"], angs[1]), (st["cam_sh"][1], angs[2])):
+    for tau, c in ((st["tau_sh"][0], st["cam_sh"][0]), (st["tau"], st["cam"]), (st["tau_sh"][1], st["cam_sh"][1])):
+        p = bs.pose(st["scen"], tau)
         m = {r["trailer"]["root"].name: _np_mat(p["trailer"]), r["tractor"]["root"].name: _np_mat(p["tractor"]),
              C["root"].name: Matrix.Translation((0.0, -900.0, 0.0)), Fx["sparks"].name: Matrix.Identity(4),
              ctx["cam"].name: cam_matrix(c)}
         for name, e in r["ends"].items():
-            roll = a if name.startswith("trailer") else 0.0
+            roll = p["roll_trailer"] if name.startswith("trailer") else p["roll_tractor"]
             m[e["spin"].name] = _rx(roll if name.endswith("L") else -roll)
         for w in C["wheels"].values():
             m[w["node"].name] = Matrix.Translation(w["node"].matrix_basis.translation)
@@ -297,12 +308,47 @@ def place_brake(ctx, st) -> dict:
     Fx["sparks"].hide_render = True
     place_smoke(ctx, st["tau"], on=False)
     BFX.place_marks(Fx["marks"], st["tau"], on=False)
+
+
+def place_brake(ctx, st) -> dict:
+    """The cutaway: the rig on the shot's scenario (rolling, braking to a stop, pulling away, cruising with no air, parked); the
+    hero corner's dust shield cut open and its chamber cut as far as the shot says; every corner posed from the shot's brake state
+    (one valve drives them all)."""
+    Bk = ctx["Bk"]
+    CS.show(ctx["Cb"], False)
+    _key_rig(ctx, st)
     b = st.get("brake") or {"service": 0.0, **bg.brake_state(0.0, 1.0)}
     BP.show_hero_detail(Bk, cut_view=True)
+    ctx["work"].data.energy = BP.WORK["power"] * float(st.get("work", 1.0))
     rec = BP.pose(Bk, b, cutaway=st.get("cutaway", 1.0), air_gain=0.0 if st.get("noair") else 1.0,
                   exhaust=st.get("exhaust", 0.0))
     ctx["points"] = brake_points(ctx)
     return {"brake": rec}
+
+
+MPH = 2.236936
+
+
+def cab_state(st) -> dict:
+    """The cab's instruments from the frame's state: the air (both needles, the secondary a little under the primary), the speed
+    and the engine (idling parked, about 1,350 rpm at 55 mph in top gear), the LOW AIR light, the PARK light with the knob out."""
+    mph = abs(float(st.get("v") or 0.0)) * MPH
+    return {"psi": st.get("psi"), "mph": mph, "rpm": 6.5 + 7.0 * min(1.0, mph / 55.0), "lamp": 1.0 if st.get("lamp") else 0.0,
+            "park_lamp": 1.0 if float(st.get("knob") or 0.0) > 0.6 else 0.0, "knob": st.get("knob"), "pedal": st.get("pedal")}
+
+
+def place_cab(ctx, st) -> dict:
+    """The cab from inside: the rig on the shot's scenario (the road and the world stream past the windows), the cab set in, its
+    gauges, lamps, knob and treadle posed from the shot; the brakes as the shot's air leaves them (parked: the springs on)."""
+    Bk = ctx["Bk"]
+    _key_rig(ctx, st)
+    BP.show_hero_detail(Bk, cut_view=False)
+    ctx["work"].data.energy = 0.0
+    BP.pose(Bk, bg.brake_state(0.0, 0.0 if st.get("scen") == "park" else 1.0), cutaway=0.0, insides=False)
+    CS.show(ctx["Cb"], True)
+    rec = CS.pose(ctx["Cb"], cab_state(st))
+    ctx["points"] = CS.points(ctx["Cb"])
+    return {"cab": rec}
 
 
 def brake_points(ctx) -> dict:
@@ -321,7 +367,9 @@ def place_set(ctx, st) -> dict:
         return place_road(ctx, st)
     if st["set"] == "brake":
         return place_brake(ctx, st)
-    raise NotImplementedError(f"set {st['set']!r} is not built yet")
+    if st["set"] == "cab":
+        return place_cab(ctx, st)
+    raise ValueError(f"no set {st['set']!r}")
 
 
 # ---------------------------------------------------------------- projection, boxes, visibility, clipping
@@ -440,6 +488,25 @@ def clip_check_brake(ctx) -> list[str]:
     return bad
 
 
+def clip_check_cab(ctx) -> list[str]:
+    """The cab set's moving parts (the needles, the knob, the treadle, the boot and the leg) against what they could run into."""
+    Cb = ctx["Cb"]
+    if not Cb["shown"]:
+        return []
+    dg = bpy.context.evaluated_depsgraph_get()
+    bad = []
+    for a, b in CS.moving_pairs(Cb):
+        if a.hide_render or b.hide_render:
+            continue
+        la, ha = _aabb(a)
+        lb, hb = _aabb(b)
+        if np.any(ha < lb - 1e-4) or np.any(hb < la - 1e-4):
+            continue
+        if _bvh(a, dg).overlap(_bvh(b, dg)):
+            bad.append(f"{a.name} x {b.name}")
+    return bad
+
+
 # ---------------------------------------------------------------- the light
 
 def _sun_dir(yaw_deg: float) -> tuple[Vector, float]:
@@ -459,17 +526,23 @@ def light(ctx, st) -> dict:
     ctx["sun"].rotation_quaternion = (-to_sun).to_track_quat("-Z", "Y")
     ctx["env_map"].inputs["Rotation"].default_value = (0.0, 0.0, ctx["env_rot0"] + want0 - want)
     f = ctx["fill"]
+    # (in the cab its 0.6 m disc, a hand's breadth behind the lens, would mirror in the gauges' glass as a grey veil over the dial
+    # and turn every chrome bezel white: there it lights, and is not seen in any reflection)
+    f.visible_glossy = st["set"] != "cab"
     fill = L.get("fill")
     if fill:
         power, side, up = (list(fill) + [0.35, 0.25])[:3]
-        c = st["cam"]
-        loc, tgt = Vector(c["loc"]), Vector(c["target"])
-        fwd = (tgt - loc).normalized()
-        right = fwd.cross(Vector((0.0, 0.0, 1.0))).normalized()
-        f.location = loc + right * side + Vector((0.0, 0.0, up)) - fwd * 0.2
-        f.rotation_quaternion = (tgt - f.location).to_track_quat("-Z", "Y")
+        mats = []
+        for c in (st["cam_sh"][0], st["cam"], st["cam_sh"][1]):
+            loc, tgt = Vector(c["loc"]), Vector(c["target"])
+            fwd = (tgt - loc).normalized()
+            right = fwd.cross(Vector((0.0, 0.0, 1.0))).normalized()
+            p = loc + right * side + Vector((0.0, 0.0, up)) - fwd * 0.2
+            mats.append({f.name: Matrix.LocRotScale(p, (tgt - p).to_track_quat("-Z", "Y"), Vector((1.0, 1.0, 1.0)))})
+        key_shutter(ctx, mats, [f])
         f.data.energy = float(power)
     else:
+        clear_keys([f])
         f.data.energy = 0.0
     return {"ev": round(sc.view_settings.exposure, 3), "sun_yaw": yaw, "fill": fill}
 
@@ -515,7 +588,7 @@ def main():
         st = tl.frame_state(f, segs)
         info = place(ctx, st)
         if a.clip_check:
-            info["clips"] = clip_check(ctx, st) + clip_check_brake(ctx)
+            info["clips"] = clip_check(ctx, st) + clip_check_brake(ctx) + clip_check_cab(ctx)
             print("BRAKE_CLIP " + json.dumps({"frame": f, "segment": st.get("segment"), "clips": info["clips"]}), flush=True)
         if a.telemetry_only:
             out.append({"frame": f, "segment": st.get("segment"), "parts": [info]})
