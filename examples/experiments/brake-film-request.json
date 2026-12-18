@@ -1,0 +1,7 @@
+{
+ "shard": 12,
+ "res_scale": 0.5,
+ "samples": 10,
+ "film": true,
+ "note": "EP.68 CI preview 1 (540x960, 10 samples): every frame with its clip check, the edit layer, the sound and every gate"
+}

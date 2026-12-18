@@ -61,6 +61,7 @@ EYE = bg.EYE
 PEAK = bg.tau_peak()
 SLOW = 0.30                                   # the opening's slow motion (the clock's rate)
 
+REVEAL = "E2-cut"                             # the power spring cut open, under "work BACKWARDS" (the channel's sting)
 CAPTION_LOW = ("A1-pov", "B2-gauge", "D2-gauge", "F2-knob", "H1-light", "H2-needle", "H3-55", "J2-loop")
 
 CARDS = [("WHO BRAKED?", 0.0, (1, "by")), ("AIR BRAKES", (2,), (2, "pumped")), ("125 PSI", (2, "125"), (2, "press")),
@@ -139,7 +140,7 @@ SHOTS = [
     dict(label="A1-pov", cue=0.0, lines=(1,), set="road", scen="break", frame="car", clock=[("start", PEAK), ("end", None)],
          cam=[("start", POV), ("end", POV_IN)], drift=POV_DRIFT, glass="pov", part=None, subject=["trailer", "tractor"],
          fx={"sparks": True, "smoke": True, "marks": True}),
-    dict(label="A2-tandem", cue=(1, "and"), lines=(1,), set="road", scen="break", frame="trailer", clock=[("start", 2.30), ("end", 2.62)],
+    dict(label="A2-tandem", out="zoom", cue=(1, "and"), lines=(1,), set="road", scen="break", frame="trailer", clock=[("start", 2.30), ("end", 2.62)],
          cam=[("start", TANDEM_LOW), ("end", TANDEM_LOW2)], part={"name": "the locked tandem", "groups": ["tandem_L"]},
          subject=["tandem_L"], fx={"sparks": True, "smoke": True, "marks": True}),
     dict(label="A3-chamber", cue=(1, "by"), lines=(1,), set="road", scen="break", frame="trailer", clock=[("start", 2.75)],
@@ -147,7 +148,7 @@ SHOTS = [
          subject=["hero_chamber"], fx={"sparks": False, "smoke": True, "marks": True, "circle": ("start", "end", "chamber")},
          brake={"spring_air": 0.0, "service": 0.0}),
     # 2
-    dict(label="B1-cruise", cue=(2,), lines=(2,), set="road", scen="cruise", frame="chase", clock=[("start", 0.0), ("end", 1.5)],
+    dict(label="B1-cruise", out="whip", cue=(2,), lines=(2,), set="road", scen="cruise", frame="chase", clock=[("start", 0.0), ("end", 1.5)],
          cam=[("start", CRUISE), ("end", CRUISE2)], part=None, subject=["rig"]),
     dict(label="B2-gauge", cue=(2, "pumped"), lines=(2,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", GAUGE), (W(2, "125", 1, 0.0), GAUGE_IN), ("end", push(GAUGE_IN, 0.04, 1.5))],
@@ -165,7 +166,7 @@ SHOTS = [
          cam=[("start", push(CUT, 0.06, 2.0)), ("end", CUT_WIDE)], part={"name": "the brake, cut open", "groups": ["brake"]},
          subject=["brake"], brake={"service": [("start", 1.0), (W(3, "and", 1, 0.0), 1.0), (W(3, "out", 1, 0.2), 0.0)],
                                    "spring_air": 1.0}, exhaust=[(W(3, "and", 1, 0.0), 1.0), (W(3, "out", 1, 0.5), 0.0)], fill=CUT_FILL),
-    dict(label="C2-traffic", cue=(3, "that's"), lines=(3,), set="road", scen="traffic", frame="trailer",
+    dict(label="C2-traffic", out="whip", cue=(3, "that's"), lines=(3,), set="road", scen="traffic", frame="trailer",
          clock=[("start", 1.95), ("end", 3.05)], cam=[("start", TRAFFIC_LOW), ("end", push(TRAFFIC_LOW, 0.05, 2.0))], part=None,
          subject=["tandem_L"], fx={"dust": "traffic"}),
     # 4
@@ -196,7 +197,7 @@ SHOTS = [
          brake={"service": 0.0, "spring_air": [("start", 0.0), (W(5, "holds", 1, 0.0), 0.0), (W(5, "off", 1, 0.1), 1.0)]},
          fill=CUT_FILL),
     # 6
-    dict(label="F1-park", cue=(6,), lines=(6,), set="road", scen="park", frame="trailer", clock=[("start", 0.0), ("end", 2.0)],
+    dict(label="F1-park", out="zoom", cue=(6,), lines=(6,), set="road", scen="park", frame="trailer", clock=[("start", 0.0), ("end", 2.0)],
          cam=[("start", PARK), ("end", push(PARK, 0.05, 2.0))], part=None, subject=["rig"], fx={"dust": "park"}),
     dict(label="F2-knob", cue=(6, "that's"), lines=(6,), set="cab", scen="park", frame="tractor", clock=[("start", 0.0)],
          cam=[("start", KNOB), ("end", push(KNOB, 0.05, 2.0))], part={"name": "the parking brake knob", "groups": ["knob"]},
@@ -208,7 +209,7 @@ SHOTS = [
     dict(label="G1-grab", cue=(7,), lines=(7,), set="road", scen="skid", frame="chase", clock=[("start", -0.9), ("end", 0.9)],
          cam=[("start", SKID_CHASE), ("end", push(SKID_CHASE, 0.05, 2.0))], part=None, subject=["rig"],
          fx={"smoke": "skid", "marks": "skid"}),
-    dict(label="G2-swing", cue=(7, "a"), lines=(7,), set="road", scen="skid", frame="world", clock=[("start", 0.9), ("end", 3.1)],
+    dict(label="G2-swing", out="whip", cue=(7, "a"), lines=(7,), set="road", scen="skid", frame="world", clock=[("start", 0.9), ("end", 3.1)],
          cam=[("start", SKID_TOP), ("end", push(SKID_TOP, 0.05, 1.5))], part=None, subject=["rig"], fx={"smoke": "skid", "marks": "skid"}),
     # 8
     dict(label="H1-light", cue=(8,), lines=(8,), set="cab", scen="cruise", frame="tractor", clock=[("start", 0.0)],
@@ -221,7 +222,7 @@ SHOTS = [
          cam=[("start", GAUGE_IN), ("end", push(GAUGE_IN, 0.04, 1.5))], part={"name": "the air gauge", "groups": ["gauge"]},
          subject=["gauge"], psi=[("start", 56.0), (W(8, "55", 1, 0.2), 55.0), ("end", 55.0)],
          fx={"circle": (W(8, "55", 1, 0.0), "end", "needle")}, fill=FILL_IN),
-    dict(label="H4-shoulder", cue=(8, "while"), lines=(8,), set="road", scen="pullover", frame="world", clock=[("start", 3.6), ("end", 10.5)],
+    dict(label="H4-shoulder", out="whip", cue=(8, "while"), lines=(8,), set="road", scen="pullover", frame="world", clock=[("start", 3.6), ("end", 10.5)],
          cam=[("start", SHOULDER), ("end", push(SHOULDER, 0.05, 2.0))], part=None, subject=["rig"]),
     # 9
     dict(label="J1-rip", cue=(9,), lines=(9,), set="road", scen="break", frame="trailer",
