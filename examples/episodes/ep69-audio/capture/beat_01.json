@@ -1,0 +1,81 @@
+{
+  "text": "Those sparks are steel grinding on steel. This car's brake pads are completely gone.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Those",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "sparks",
+      "start": 0.429666,
+      "end": 0.910416
+    },
+    {
+      "text": "are",
+      "start": 0.924166,
+      "end": 1.061541
+    },
+    {
+      "text": "steel",
+      "start": 1.075291,
+      "end": 1.487374
+    },
+    {
+      "text": "grinding",
+      "start": 1.501083,
+      "end": 1.940624
+    },
+    {
+      "text": "on",
+      "start": 1.954375,
+      "end": 2.06425
+    },
+    {
+      "text": "steel",
+      "start": 2.078041,
+      "end": 2.545082
+    },
+    {
+      "text": "This",
+      "start": 2.948333,
+      "end": 3.209333
+    },
+    {
+      "text": "car's",
+      "start": 3.223083,
+      "end": 3.580208
+    },
+    {
+      "text": "brake",
+      "start": 3.593958,
+      "end": 3.882416
+    },
+    {
+      "text": "pads",
+      "start": 3.896166,
+      "end": 4.253291
+    },
+    {
+      "text": "are",
+      "start": 4.267041,
+      "end": 4.363207
+    },
+    {
+      "text": "completely",
+      "start": 4.376916,
+      "end": 4.940082
+    },
+    {
+      "text": "gone",
+      "start": 4.953833,
+      "end": 5.379666
+    }
+  ],
+  "duration": 5.784,
+  "audio_sha256": "e517f9a63376b1d1e2b8416855c1e140adec89f5d8bf8b74c49321a268b51af4",
+  "available_seconds": 4.6,
+  "fits": false
+}

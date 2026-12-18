@@ -1,0 +1,91 @@
+{
+  "text": "New, they're about half an inch thick. But they hide behind the wheel, where nobody looks.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "New",
+      "start": 0.1,
+      "end": 0.525833
+    },
+    {
+      "text": "they're",
+      "start": 0.965375,
+      "end": 1.089
+    },
+    {
+      "text": "about",
+      "start": 1.10275,
+      "end": 1.322541
+    },
+    {
+      "text": "half",
+      "start": 1.33625,
+      "end": 1.610958
+    },
+    {
+      "text": "an",
+      "start": 1.624708,
+      "end": 1.720874
+    },
+    {
+      "text": "inch",
+      "start": 1.734625,
+      "end": 1.954416
+    },
+    {
+      "text": "thick",
+      "start": 1.968125,
+      "end": 2.339
+    },
+    {
+      "text": "But",
+      "start": 2.742291,
+      "end": 2.948332
+    },
+    {
+      "text": "they",
+      "start": 2.962083,
+      "end": 3.058249
+    },
+    {
+      "text": "hide",
+      "start": 3.071958,
+      "end": 3.387874
+    },
+    {
+      "text": "behind",
+      "start": 3.401666,
+      "end": 3.827499
+    },
+    {
+      "text": "the",
+      "start": 3.841208,
+      "end": 3.909874
+    },
+    {
+      "text": "wheel",
+      "start": 3.923625,
+      "end": 4.253291
+    },
+    {
+      "text": "where",
+      "start": 4.514291,
+      "end": 4.665374
+    },
+    {
+      "text": "nobody",
+      "start": 4.679125,
+      "end": 5.05
+    },
+    {
+      "text": "looks",
+      "start": 5.06375,
+      "end": 5.530791
+    }
+  ],
+  "duration": 5.928,
+  "audio_sha256": "68b4c74ded764a3a5bffdff41c1a2b612052f7dd8f0f9be7c36fee01256657d0",
+  "available_seconds": 5.300000000000001,
+  "fits": false
+}

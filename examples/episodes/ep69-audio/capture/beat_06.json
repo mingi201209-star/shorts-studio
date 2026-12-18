@@ -1,0 +1,96 @@
+{
+  "text": "That high squeal when you brake isn't a broken part. It's your pads asking to be replaced.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "That",
+      "start": 0.1,
+      "end": 0.3335
+    },
+    {
+      "text": "high",
+      "start": 0.34725,
+      "end": 0.58075
+    },
+    {
+      "text": "squeal",
+      "start": 0.5945,
+      "end": 0.979125
+    },
+    {
+      "text": "when",
+      "start": 0.992875,
+      "end": 1.1165
+    },
+    {
+      "text": "you",
+      "start": 1.130208,
+      "end": 1.212624
+    },
+    {
+      "text": "brake",
+      "start": 1.226375,
+      "end": 1.569791
+    },
+    {
+      "text": "isn't",
+      "start": 1.611,
+      "end": 1.830791
+    },
+    {
+      "text": "a",
+      "start": 1.8445,
+      "end": 1.871958
+    },
+    {
+      "text": "broken",
+      "start": 1.885708,
+      "end": 2.256583
+    },
+    {
+      "text": "part",
+      "start": 2.270333,
+      "end": 2.654958
+    },
+    {
+      "text": "It's",
+      "start": 3.05825,
+      "end": 3.31925
+    },
+    {
+      "text": "your",
+      "start": 3.332958,
+      "end": 3.442833
+    },
+    {
+      "text": "pads",
+      "start": 3.456583,
+      "end": 3.786249
+    },
+    {
+      "text": "asking",
+      "start": 3.8,
+      "end": 4.198333
+    },
+    {
+      "text": "to",
+      "start": 4.212083,
+      "end": 4.267041
+    },
+    {
+      "text": "be",
+      "start": 4.28075,
+      "end": 4.431833
+    },
+    {
+      "text": "replaced",
+      "start": 4.445625,
+      "end": 5.118708
+    }
+  ],
+  "duration": 5.52,
+  "audio_sha256": "55e64a0ee8ba2c1a7836203cec9191639710f739b8aa9dbd29b398ad555ca564",
+  "available_seconds": 5.599999999999998,
+  "fits": false
+}

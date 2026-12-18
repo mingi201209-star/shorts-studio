@@ -1,0 +1,91 @@
+{
+  "text": "Ignore it, and the pad runs out, and the steel plate behind it hits the disc.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Ignore",
+      "start": 0.1,
+      "end": 0.553291
+    },
+    {
+      "text": "it",
+      "start": 0.567041,
+      "end": 0.676916
+    },
+    {
+      "text": "and",
+      "start": 1.034083,
+      "end": 1.089041
+    },
+    {
+      "text": "the",
+      "start": 1.10275,
+      "end": 1.185166
+    },
+    {
+      "text": "pad",
+      "start": 1.198916,
+      "end": 1.528582
+    },
+    {
+      "text": "runs",
+      "start": 1.542291,
+      "end": 1.844499
+    },
+    {
+      "text": "out",
+      "start": 1.85825,
+      "end": 2.132958
+    },
+    {
+      "text": "and",
+      "start": 2.558791,
+      "end": 2.613749
+    },
+    {
+      "text": "the",
+      "start": 2.627458,
+      "end": 2.696124
+    },
+    {
+      "text": "steel",
+      "start": 2.709875,
+      "end": 3.108208
+    },
+    {
+      "text": "plate",
+      "start": 3.121958,
+      "end": 3.410416
+    },
+    {
+      "text": "behind",
+      "start": 3.424166,
+      "end": 3.863707
+    },
+    {
+      "text": "it",
+      "start": 3.877458,
+      "end": 3.946124
+    },
+    {
+      "text": "hits",
+      "start": 3.959875,
+      "end": 4.207125
+    },
+    {
+      "text": "the",
+      "start": 4.220875,
+      "end": 4.33075
+    },
+    {
+      "text": "disc",
+      "start": 4.3445,
+      "end": 4.811541
+    }
+  ],
+  "duration": 5.232,
+  "audio_sha256": "ffdfb8a7e86bbb106e6554612b645ba4e272a37a23934eeabe6611e8c5abe6f7",
+  "available_seconds": 5.200000000000003,
+  "fits": false
+}

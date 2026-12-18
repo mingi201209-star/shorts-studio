@@ -1,0 +1,766 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "Those sparks are steel grinding on steel. This car's brake pads are completely gone.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Those",
+          "start": 0.1,
+          "end": 0.415916
+        },
+        {
+          "text": "sparks",
+          "start": 0.429666,
+          "end": 0.910416
+        },
+        {
+          "text": "are",
+          "start": 0.924166,
+          "end": 1.061541
+        },
+        {
+          "text": "steel",
+          "start": 1.075291,
+          "end": 1.487374
+        },
+        {
+          "text": "grinding",
+          "start": 1.501083,
+          "end": 1.940624
+        },
+        {
+          "text": "on",
+          "start": 1.954375,
+          "end": 2.06425
+        },
+        {
+          "text": "steel",
+          "start": 2.078041,
+          "end": 2.545082
+        },
+        {
+          "text": "This",
+          "start": 2.948333,
+          "end": 3.209333
+        },
+        {
+          "text": "car's",
+          "start": 3.223083,
+          "end": 3.580208
+        },
+        {
+          "text": "brake",
+          "start": 3.593958,
+          "end": 3.882416
+        },
+        {
+          "text": "pads",
+          "start": 3.896166,
+          "end": 4.253291
+        },
+        {
+          "text": "are",
+          "start": 4.267041,
+          "end": 4.363207
+        },
+        {
+          "text": "completely",
+          "start": 4.376916,
+          "end": 4.940082
+        },
+        {
+          "text": "gone",
+          "start": 4.953833,
+          "end": 5.379666
+        }
+      ],
+      "duration": 5.784,
+      "audio_sha256": "e517f9a63376b1d1e2b8416855c1e140adec89f5d8bf8b74c49321a268b51af4",
+      "available_seconds": 4.6,
+      "fits": false
+    },
+    {
+      "text": "Every time you brake, the pads squeeze the spinning disc, and they wear a little thinner.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Every",
+          "start": 0.1,
+          "end": 0.415916
+        },
+        {
+          "text": "time",
+          "start": 0.429666,
+          "end": 0.690666
+        },
+        {
+          "text": "you",
+          "start": 0.704375,
+          "end": 0.800541
+        },
+        {
+          "text": "brake",
+          "start": 0.814291,
+          "end": 1.198916
+        },
+        {
+          "text": "the",
+          "start": 1.487375,
+          "end": 1.583541
+        },
+        {
+          "text": "pads",
+          "start": 1.59725,
+          "end": 1.940666
+        },
+        {
+          "text": "squeeze",
+          "start": 1.954375,
+          "end": 2.242833
+        },
+        {
+          "text": "the",
+          "start": 2.256583,
+          "end": 2.338999
+        },
+        {
+          "text": "spinning",
+          "start": 2.35275,
+          "end": 2.723625
+        },
+        {
+          "text": "disc",
+          "start": 2.737375,
+          "end": 3.0945
+        },
+        {
+          "text": "and",
+          "start": 3.396708,
+          "end": 3.451666
+        },
+        {
+          "text": "they",
+          "start": 3.465375,
+          "end": 3.561541
+        },
+        {
+          "text": "wear",
+          "start": 3.575291,
+          "end": 3.740124
+        },
+        {
+          "text": "a",
+          "start": 3.753833,
+          "end": 3.808791
+        },
+        {
+          "text": "little",
+          "start": 3.822541,
+          "end": 4.083541
+        },
+        {
+          "text": "thinner",
+          "start": 4.09725,
+          "end": 4.550541
+        }
+      ],
+      "duration": 4.968,
+      "audio_sha256": "1eb87868e757100ae38bdd8f0af90196c952e4c0afead599908c51c7d2f72c8f",
+      "available_seconds": 5.200000000000001,
+      "fits": true
+    },
+    {
+      "text": "New, they're about half an inch thick. But they hide behind the wheel, where nobody looks.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "New",
+          "start": 0.1,
+          "end": 0.525833
+        },
+        {
+          "text": "they're",
+          "start": 0.965375,
+          "end": 1.089
+        },
+        {
+          "text": "about",
+          "start": 1.10275,
+          "end": 1.322541
+        },
+        {
+          "text": "half",
+          "start": 1.33625,
+          "end": 1.610958
+        },
+        {
+          "text": "an",
+          "start": 1.624708,
+          "end": 1.720874
+        },
+        {
+          "text": "inch",
+          "start": 1.734625,
+          "end": 1.954416
+        },
+        {
+          "text": "thick",
+          "start": 1.968125,
+          "end": 2.339
+        },
+        {
+          "text": "But",
+          "start": 2.742291,
+          "end": 2.948332
+        },
+        {
+          "text": "they",
+          "start": 2.962083,
+          "end": 3.058249
+        },
+        {
+          "text": "hide",
+          "start": 3.071958,
+          "end": 3.387874
+        },
+        {
+          "text": "behind",
+          "start": 3.401666,
+          "end": 3.827499
+        },
+        {
+          "text": "the",
+          "start": 3.841208,
+          "end": 3.909874
+        },
+        {
+          "text": "wheel",
+          "start": 3.923625,
+          "end": 4.253291
+        },
+        {
+          "text": "where",
+          "start": 4.514291,
+          "end": 4.665374
+        },
+        {
+          "text": "nobody",
+          "start": 4.679125,
+          "end": 5.05
+        },
+        {
+          "text": "looks",
+          "start": 5.06375,
+          "end": 5.530791
+        }
+      ],
+      "duration": 5.928,
+      "audio_sha256": "68b4c74ded764a3a5bffdff41c1a2b612052f7dd8f0f9be7c36fee01256657d0",
+      "available_seconds": 5.300000000000001,
+      "fits": false
+    },
+    {
+      "text": "So engineers bend a little steel tab onto the pad, on purpose, pointing at the disc.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.402208
+        },
+        {
+          "text": "engineers",
+          "start": 0.415916,
+          "end": 0.910416
+        },
+        {
+          "text": "bend",
+          "start": 0.924166,
+          "end": 1.130207
+        },
+        {
+          "text": "a",
+          "start": 1.143958,
+          "end": 1.185166
+        },
+        {
+          "text": "little",
+          "start": 1.198916,
+          "end": 1.514832
+        },
+        {
+          "text": "steel",
+          "start": 1.528583,
+          "end": 1.913208
+        },
+        {
+          "text": "tab",
+          "start": 1.926916,
+          "end": 2.242832
+        },
+        {
+          "text": "onto",
+          "start": 2.256583,
+          "end": 2.462624
+        },
+        {
+          "text": "the",
+          "start": 2.476375,
+          "end": 2.572541
+        },
+        {
+          "text": "pad",
+          "start": 2.58625,
+          "end": 3.0945
+        },
+        {
+          "text": "on",
+          "start": 3.465375,
+          "end": 3.57525
+        },
+        {
+          "text": "purpose",
+          "start": 3.589,
+          "end": 4.193375
+        },
+        {
+          "text": "pointing",
+          "start": 4.371958,
+          "end": 4.742833
+        },
+        {
+          "text": "at",
+          "start": 4.756583,
+          "end": 4.825249
+        },
+        {
+          "text": "the",
+          "start": 4.839,
+          "end": 4.921416
+        },
+        {
+          "text": "disc",
+          "start": 4.935166,
+          "end": 5.402207
+        }
+      ],
+      "duration": 5.808,
+      "audio_sha256": "156787831e736ed25136b388a506f365c5944993bc38c75a30b54bc0811ed419",
+      "available_seconds": 5.199999999999999,
+      "fits": false
+    },
+    {
+      "text": "When the pad wears down to about a tenth of an inch, the tab touches the disc first, and it screams.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "When",
+          "start": 0.1,
+          "end": 0.306041
+        },
+        {
+          "text": "the",
+          "start": 0.319791,
+          "end": 0.402207
+        },
+        {
+          "text": "pad",
+          "start": 0.415916,
+          "end": 0.649416
+        },
+        {
+          "text": "wears",
+          "start": 0.663166,
+          "end": 0.896666
+        },
+        {
+          "text": "down",
+          "start": 0.910458,
+          "end": 1.185166
+        },
+        {
+          "text": "to",
+          "start": 1.198916,
+          "end": 1.308791
+        },
+        {
+          "text": "about",
+          "start": 1.322541,
+          "end": 1.569791
+        },
+        {
+          "text": "a",
+          "start": 1.5835,
+          "end": 1.638458
+        },
+        {
+          "text": "tenth",
+          "start": 1.652208,
+          "end": 1.954416
+        },
+        {
+          "text": "of",
+          "start": 1.968125,
+          "end": 2.050541
+        },
+        {
+          "text": "an",
+          "start": 2.064291,
+          "end": 2.201666
+        },
+        {
+          "text": "inch",
+          "start": 2.215375,
+          "end": 2.558791
+        },
+        {
+          "text": "the",
+          "start": 2.764833,
+          "end": 2.874708
+        },
+        {
+          "text": "tab",
+          "start": 2.888458,
+          "end": 3.231874
+        },
+        {
+          "text": "touches",
+          "start": 3.245625,
+          "end": 3.60275
+        },
+        {
+          "text": "the",
+          "start": 3.6165,
+          "end": 3.740125
+        },
+        {
+          "text": "disc",
+          "start": 3.753833,
+          "end": 4.042291
+        },
+        {
+          "text": "first",
+          "start": 4.056041,
+          "end": 4.550541
+        },
+        {
+          "text": "and",
+          "start": 4.893958,
+          "end": 4.962624
+        },
+        {
+          "text": "it",
+          "start": 4.976375,
+          "end": 5.058791
+        },
+        {
+          "text": "screams",
+          "start": 5.072541,
+          "end": 5.663207
+        }
+      ],
+      "duration": 6.072,
+      "audio_sha256": "ba27b73ab8438491fde21eb9b1fde1c30cb03070ff69c3f0598abcaaa52912e2",
+      "available_seconds": 6.899999999999999,
+      "fits": true
+    },
+    {
+      "text": "That high squeal when you brake isn't a broken part. It's your pads asking to be replaced.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "That",
+          "start": 0.1,
+          "end": 0.3335
+        },
+        {
+          "text": "high",
+          "start": 0.34725,
+          "end": 0.58075
+        },
+        {
+          "text": "squeal",
+          "start": 0.5945,
+          "end": 0.979125
+        },
+        {
+          "text": "when",
+          "start": 0.992875,
+          "end": 1.1165
+        },
+        {
+          "text": "you",
+          "start": 1.130208,
+          "end": 1.212624
+        },
+        {
+          "text": "brake",
+          "start": 1.226375,
+          "end": 1.569791
+        },
+        {
+          "text": "isn't",
+          "start": 1.611,
+          "end": 1.830791
+        },
+        {
+          "text": "a",
+          "start": 1.8445,
+          "end": 1.871958
+        },
+        {
+          "text": "broken",
+          "start": 1.885708,
+          "end": 2.256583
+        },
+        {
+          "text": "part",
+          "start": 2.270333,
+          "end": 2.654958
+        },
+        {
+          "text": "It's",
+          "start": 3.05825,
+          "end": 3.31925
+        },
+        {
+          "text": "your",
+          "start": 3.332958,
+          "end": 3.442833
+        },
+        {
+          "text": "pads",
+          "start": 3.456583,
+          "end": 3.786249
+        },
+        {
+          "text": "asking",
+          "start": 3.8,
+          "end": 4.198333
+        },
+        {
+          "text": "to",
+          "start": 4.212083,
+          "end": 4.267041
+        },
+        {
+          "text": "be",
+          "start": 4.28075,
+          "end": 4.431833
+        },
+        {
+          "text": "replaced",
+          "start": 4.445625,
+          "end": 5.118708
+        }
+      ],
+      "duration": 5.52,
+      "audio_sha256": "55e64a0ee8ba2c1a7836203cec9191639710f739b8aa9dbd29b398ad555ca564",
+      "available_seconds": 5.599999999999998,
+      "fits": false
+    },
+    {
+      "text": "Ignore it, and the pad runs out, and the steel plate behind it hits the disc.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Ignore",
+          "start": 0.1,
+          "end": 0.553291
+        },
+        {
+          "text": "it",
+          "start": 0.567041,
+          "end": 0.676916
+        },
+        {
+          "text": "and",
+          "start": 1.034083,
+          "end": 1.089041
+        },
+        {
+          "text": "the",
+          "start": 1.10275,
+          "end": 1.185166
+        },
+        {
+          "text": "pad",
+          "start": 1.198916,
+          "end": 1.528582
+        },
+        {
+          "text": "runs",
+          "start": 1.542291,
+          "end": 1.844499
+        },
+        {
+          "text": "out",
+          "start": 1.85825,
+          "end": 2.132958
+        },
+        {
+          "text": "and",
+          "start": 2.558791,
+          "end": 2.613749
+        },
+        {
+          "text": "the",
+          "start": 2.627458,
+          "end": 2.696124
+        },
+        {
+          "text": "steel",
+          "start": 2.709875,
+          "end": 3.108208
+        },
+        {
+          "text": "plate",
+          "start": 3.121958,
+          "end": 3.410416
+        },
+        {
+          "text": "behind",
+          "start": 3.424166,
+          "end": 3.863707
+        },
+        {
+          "text": "it",
+          "start": 3.877458,
+          "end": 3.946124
+        },
+        {
+          "text": "hits",
+          "start": 3.959875,
+          "end": 4.207125
+        },
+        {
+          "text": "the",
+          "start": 4.220875,
+          "end": 4.33075
+        },
+        {
+          "text": "disc",
+          "start": 4.3445,
+          "end": 4.811541
+        }
+      ],
+      "duration": 5.232,
+      "audio_sha256": "ffdfb8a7e86bbb106e6554612b645ba4e272a37a23934eeabe6611e8c5abe6f7",
+      "available_seconds": 5.200000000000003,
+      "fits": false
+    },
+    {
+      "text": "Now it's metal on metal: the disc gets gouged, the stops get longer, and the sparks start flying.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-9%",
+      "words": [
+        {
+          "text": "Now",
+          "start": 0.1,
+          "end": 0.415916
+        },
+        {
+          "text": "it's",
+          "start": 0.429666,
+          "end": 0.567041
+        },
+        {
+          "text": "metal",
+          "start": 0.58075,
+          "end": 1.020291
+        },
+        {
+          "text": "on",
+          "start": 1.034083,
+          "end": 1.157708
+        },
+        {
+          "text": "metal",
+          "start": 1.171416,
+          "end": 1.501082
+        },
+        {
+          "text": "the",
+          "start": 1.85825,
+          "end": 1.954416
+        },
+        {
+          "text": "disc",
+          "start": 1.968125,
+          "end": 2.215375
+        },
+        {
+          "text": "gets",
+          "start": 2.229125,
+          "end": 2.448916
+        },
+        {
+          "text": "gouged",
+          "start": 2.462625,
+          "end": 3.121958
+        },
+        {
+          "text": "the",
+          "start": 3.382958,
+          "end": 3.479124
+        },
+        {
+          "text": "stops",
+          "start": 3.492875,
+          "end": 3.891208
+        },
+        {
+          "text": "get",
+          "start": 3.904958,
+          "end": 4.124749
+        },
+        {
+          "text": "longer",
+          "start": 4.138458,
+          "end": 4.660416
+        },
+        {
+          "text": "and",
+          "start": 4.976375,
+          "end": 5.031333
+        },
+        {
+          "text": "the",
+          "start": 5.045041,
+          "end": 5.113707
+        },
+        {
+          "text": "sparks",
+          "start": 5.127458,
+          "end": 5.566999
+        },
+        {
+          "text": "start",
+          "start": 5.58075,
+          "end": 5.84175
+        },
+        {
+          "text": "flying",
+          "start": 5.8555,
+          "end": 6.33625
+        }
+      ],
+      "duration": 6.744,
+      "audio_sha256": "05be080a40679c2cb9384f32bcce5f4be12a393dc25ef5c3adbb3fedc29fdc16",
+      "available_seconds": 5.899999999999999,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 46.056,
+  "target_seconds": 30,
+  "production_approved": false
+}

@@ -1,0 +1,116 @@
+{
+  "text": "When the pad wears down to about a tenth of an inch, the tab touches the disc first, and it screams.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "When",
+      "start": 0.1,
+      "end": 0.306041
+    },
+    {
+      "text": "the",
+      "start": 0.319791,
+      "end": 0.402207
+    },
+    {
+      "text": "pad",
+      "start": 0.415916,
+      "end": 0.649416
+    },
+    {
+      "text": "wears",
+      "start": 0.663166,
+      "end": 0.896666
+    },
+    {
+      "text": "down",
+      "start": 0.910458,
+      "end": 1.185166
+    },
+    {
+      "text": "to",
+      "start": 1.198916,
+      "end": 1.308791
+    },
+    {
+      "text": "about",
+      "start": 1.322541,
+      "end": 1.569791
+    },
+    {
+      "text": "a",
+      "start": 1.5835,
+      "end": 1.638458
+    },
+    {
+      "text": "tenth",
+      "start": 1.652208,
+      "end": 1.954416
+    },
+    {
+      "text": "of",
+      "start": 1.968125,
+      "end": 2.050541
+    },
+    {
+      "text": "an",
+      "start": 2.064291,
+      "end": 2.201666
+    },
+    {
+      "text": "inch",
+      "start": 2.215375,
+      "end": 2.558791
+    },
+    {
+      "text": "the",
+      "start": 2.764833,
+      "end": 2.874708
+    },
+    {
+      "text": "tab",
+      "start": 2.888458,
+      "end": 3.231874
+    },
+    {
+      "text": "touches",
+      "start": 3.245625,
+      "end": 3.60275
+    },
+    {
+      "text": "the",
+      "start": 3.6165,
+      "end": 3.740125
+    },
+    {
+      "text": "disc",
+      "start": 3.753833,
+      "end": 4.042291
+    },
+    {
+      "text": "first",
+      "start": 4.056041,
+      "end": 4.550541
+    },
+    {
+      "text": "and",
+      "start": 4.893958,
+      "end": 4.962624
+    },
+    {
+      "text": "it",
+      "start": 4.976375,
+      "end": 5.058791
+    },
+    {
+      "text": "screams",
+      "start": 5.072541,
+      "end": 5.663207
+    }
+  ],
+  "duration": 6.072,
+  "audio_sha256": "ba27b73ab8438491fde21eb9b1fde1c30cb03070ff69c3f0598abcaaa52912e2",
+  "available_seconds": 6.899999999999999,
+  "fits": true
+}

@@ -1,0 +1,91 @@
+{
+  "text": "Every time you brake, the pads squeeze the spinning disc, and they wear a little thinner.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Every",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "time",
+      "start": 0.429666,
+      "end": 0.690666
+    },
+    {
+      "text": "you",
+      "start": 0.704375,
+      "end": 0.800541
+    },
+    {
+      "text": "brake",
+      "start": 0.814291,
+      "end": 1.198916
+    },
+    {
+      "text": "the",
+      "start": 1.487375,
+      "end": 1.583541
+    },
+    {
+      "text": "pads",
+      "start": 1.59725,
+      "end": 1.940666
+    },
+    {
+      "text": "squeeze",
+      "start": 1.954375,
+      "end": 2.242833
+    },
+    {
+      "text": "the",
+      "start": 2.256583,
+      "end": 2.338999
+    },
+    {
+      "text": "spinning",
+      "start": 2.35275,
+      "end": 2.723625
+    },
+    {
+      "text": "disc",
+      "start": 2.737375,
+      "end": 3.0945
+    },
+    {
+      "text": "and",
+      "start": 3.396708,
+      "end": 3.451666
+    },
+    {
+      "text": "they",
+      "start": 3.465375,
+      "end": 3.561541
+    },
+    {
+      "text": "wear",
+      "start": 3.575291,
+      "end": 3.740124
+    },
+    {
+      "text": "a",
+      "start": 3.753833,
+      "end": 3.808791
+    },
+    {
+      "text": "little",
+      "start": 3.822541,
+      "end": 4.083541
+    },
+    {
+      "text": "thinner",
+      "start": 4.09725,
+      "end": 4.550541
+    }
+  ],
+  "duration": 4.968,
+  "audio_sha256": "1eb87868e757100ae38bdd8f0af90196c952e4c0afead599908c51c7d2f72c8f",
+  "available_seconds": 5.200000000000001,
+  "fits": true
+}

@@ -1,0 +1,91 @@
+{
+  "text": "So engineers bend a little steel tab onto the pad, on purpose, pointing at the disc.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.402208
+    },
+    {
+      "text": "engineers",
+      "start": 0.415916,
+      "end": 0.910416
+    },
+    {
+      "text": "bend",
+      "start": 0.924166,
+      "end": 1.130207
+    },
+    {
+      "text": "a",
+      "start": 1.143958,
+      "end": 1.185166
+    },
+    {
+      "text": "little",
+      "start": 1.198916,
+      "end": 1.514832
+    },
+    {
+      "text": "steel",
+      "start": 1.528583,
+      "end": 1.913208
+    },
+    {
+      "text": "tab",
+      "start": 1.926916,
+      "end": 2.242832
+    },
+    {
+      "text": "onto",
+      "start": 2.256583,
+      "end": 2.462624
+    },
+    {
+      "text": "the",
+      "start": 2.476375,
+      "end": 2.572541
+    },
+    {
+      "text": "pad",
+      "start": 2.58625,
+      "end": 3.0945
+    },
+    {
+      "text": "on",
+      "start": 3.465375,
+      "end": 3.57525
+    },
+    {
+      "text": "purpose",
+      "start": 3.589,
+      "end": 4.193375
+    },
+    {
+      "text": "pointing",
+      "start": 4.371958,
+      "end": 4.742833
+    },
+    {
+      "text": "at",
+      "start": 4.756583,
+      "end": 4.825249
+    },
+    {
+      "text": "the",
+      "start": 4.839,
+      "end": 4.921416
+    },
+    {
+      "text": "disc",
+      "start": 4.935166,
+      "end": 5.402207
+    }
+  ],
+  "duration": 5.808,
+  "audio_sha256": "156787831e736ed25136b388a506f365c5944993bc38c75a30b54bc0811ed419",
+  "available_seconds": 5.199999999999999,
+  "fits": false
+}

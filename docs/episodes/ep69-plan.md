@@ -43,7 +43,7 @@ Started 2026-12-19 KST on `claude/great-archimedes-2rofey`, right after EP.68 (a
 ## Status
 
 - [x] Topic, script, facts (from search extracts; to confirm on the pages: see the facts note).
-- [x] Narration request pushed (`examples/experiments/andrew-narration-request.json`; `andrew-narration.yml` now runs on any
+- [x] Narration captured (CI run 50408359471, 8 lines, 42.8 s of speech; frozen in `examples/episodes/ep69-audio/capture/`). Request pushed (`examples/experiments/andrew-narration-request.json`; `andrew-narration.yml` now runs on any
       `claude/**` branch).
 - [ ] Package `benchmarks/brake_squeal/` from `benchmarks/brake_vanes/` (the set) and `benchmarks/air_brake/` (the newest
       assembler, gates, `still_frames()`, build_audio with `voice_onset`).

@@ -1,0 +1,101 @@
+{
+  "text": "Now it's metal on metal: the disc gets gouged, the stops get longer, and the sparks start flying.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Now",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "it's",
+      "start": 0.429666,
+      "end": 0.567041
+    },
+    {
+      "text": "metal",
+      "start": 0.58075,
+      "end": 1.020291
+    },
+    {
+      "text": "on",
+      "start": 1.034083,
+      "end": 1.157708
+    },
+    {
+      "text": "metal",
+      "start": 1.171416,
+      "end": 1.501082
+    },
+    {
+      "text": "the",
+      "start": 1.85825,
+      "end": 1.954416
+    },
+    {
+      "text": "disc",
+      "start": 1.968125,
+      "end": 2.215375
+    },
+    {
+      "text": "gets",
+      "start": 2.229125,
+      "end": 2.448916
+    },
+    {
+      "text": "gouged",
+      "start": 2.462625,
+      "end": 3.121958
+    },
+    {
+      "text": "the",
+      "start": 3.382958,
+      "end": 3.479124
+    },
+    {
+      "text": "stops",
+      "start": 3.492875,
+      "end": 3.891208
+    },
+    {
+      "text": "get",
+      "start": 3.904958,
+      "end": 4.124749
+    },
+    {
+      "text": "longer",
+      "start": 4.138458,
+      "end": 4.660416
+    },
+    {
+      "text": "and",
+      "start": 4.976375,
+      "end": 5.031333
+    },
+    {
+      "text": "the",
+      "start": 5.045041,
+      "end": 5.113707
+    },
+    {
+      "text": "sparks",
+      "start": 5.127458,
+      "end": 5.566999
+    },
+    {
+      "text": "start",
+      "start": 5.58075,
+      "end": 5.84175
+    },
+    {
+      "text": "flying",
+      "start": 5.8555,
+      "end": 6.33625
+    }
+  ],
+  "duration": 6.744,
+  "audio_sha256": "05be080a40679c2cb9384f32bcce5f4be12a393dc25ef5c3adbb3fedc29fdc16",
+  "available_seconds": 5.899999999999999,
+  "fits": false
+}
