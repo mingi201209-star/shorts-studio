@@ -1,7 +1,1 @@
-{
- "shard": 12,
- "res_scale": 0.5,
- "samples": 10,
- "film": true,
- "note": "EP.68 CI preview 2: the coiled air lines built (D1, J1), the cameras on the gap, the tandem, the chamber and the cutaway refit for the close-up gates, the gauge glass out of the visibility check, the nose riding the fifth wheel"
-}
+{"shard": 10, "res_scale": 1.0, "samples": 16, "film": true, "note": "EP.68 full render (1080x1920, 16 samples). Preview 2 (run 50356669579) passed 17 of 18 gates; no_clipping failed on 9 J2 frames (1159-1167: the trailer's rails coming down on the tractor's right rear fender, flap bar and flap as its nose dropped). Now the nose drops only once the tractor's whole right side is clear (its heading counted): the local clip check of J2 finds none."}
