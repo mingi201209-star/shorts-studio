@@ -132,6 +132,8 @@ The tyres on the road.
 | Run | What | Result |
 | --- | --- | --- |
 | 49396810224 | Preview: every frame at 0.3 scale, 12 samples, the film assembled (before the two fixes above) | 15 of 16 gates PASS; opening_hook FAIL: in the first second only 13 % of the two cars' box was in the picture (rule: at least 85 %, or 60 % and 70 % of the width). Every frame rendered, 0 clips |
+| 50257703074, attempt 1 | Full render: 1080x1920, 16 samples, shards of 10 (requested 2026-12-18 17:32 KST) | Cancelled at 18:02 KST at the owner's word: the still check first |
+| 50264003422, 50264869156, 50269871424, 50275103192 | The still check (`.github/workflows/still-check.yml`, new that day) on EP.65 | PASS each time, 1 min 52 s (caches cold), 1 min 39 s, 1 min 45 s, 1 min 51 s; all 121 clipping frames; the sheets show frame 1's caption band over 22 % of the cars' height (the red car's roof) |
 
 ## Delivered
 
