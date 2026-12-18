@@ -1,0 +1,223 @@
+{
+ "made": "2026-12-18T15:55:12+00:00",
+ "days": 365,
+ "queries": [
+  "why trucks have",
+  "why cars have",
+  "why do trucks",
+  "how air brakes work",
+  "truck air brakes",
+  "hidden car feature",
+  "car part you didn't know",
+  "how car parts work animation",
+  "how it works car 3d animation",
+  "car engineering explained",
+  "why semi trucks",
+  "mud flaps truck",
+  "truck wheel",
+  "brake explained",
+  "car mechanism",
+  "engine explained 3d"
+ ],
+ "shorts": 662,
+ "channels": 512,
+ "outliers": 544,
+ "outlier_seconds": {
+  "median": 37.0,
+  "share_45_60": 0.11
+ },
+ "title_words": [
+  [
+   "car",
+   104
+  ],
+  [
+   "trucks",
+   90
+  ],
+  [
+   "truck",
+   85
+  ],
+  [
+   "explained",
+   80
+  ],
+  [
+   "engine",
+   77
+  ],
+  [
+   "works",
+   52
+  ],
+  [
+   "animation",
+   51
+  ],
+  [
+   "brake",
+   44
+  ],
+  [
+   "brakes",
+   41
+  ],
+  [
+   "cars",
+   41
+  ],
+  [
+   "work",
+   34
+  ],
+  [
+   "air",
+   33
+  ],
+  [
+   "mechanism",
+   27
+  ],
+  [
+   "automobile",
+   26
+  ],
+  [
+   "wheels",
+   24
+  ],
+  [
+   "system",
+   24
+  ],
+  [
+   "features",
+   22
+  ],
+  [
+   "working",
+   21
+  ],
+  [
+   "engineering",
+   21
+  ],
+  [
+   "mud",
+   20
+  ],
+  [
+   "hidden",
+   18
+  ],
+  [
+   "monster",
+   16
+  ],
+  [
+   "wheel",
+   16
+  ],
+  [
+   "does",
+   16
+  ],
+  [
+   "inside",
+   15
+  ]
+ ],
+ "title_starts": [
+  [
+   "how a",
+   34
+  ],
+  [
+   "why do",
+   18
+  ],
+  [
+   "",
+   12
+  ],
+  [
+   "how does",
+   11
+  ],
+  [
+   "how to",
+   11
+  ],
+  [
+   "how car",
+   6
+  ],
+  [
+   "how engine",
+   5
+  ],
+  [
+   "how do",
+   5
+  ],
+  [
+   "do you",
+   4
+  ],
+  [
+   "air brake",
+   4
+  ],
+  [
+   "how train",
+   3
+  ],
+  [
+   "why f",
+   3
+  ]
+ ],
+ "title_emoji": [
+  [
+   "️",
+   64
+  ],
+  [
+   "⚙",
+   43
+  ],
+  [
+   "🔥",
+   43
+  ],
+  [
+   "😱",
+   32
+  ],
+  [
+   "🚗",
+   32
+  ],
+  [
+   "🚛",
+   24
+  ],
+  [
+   "🤯",
+   19
+  ],
+  [
+   "🤔",
+   14
+  ],
+  [
+   "💨",
+   9
+  ],
+  [
+   "💀",
+   8
+  ]
+ ]
+}
