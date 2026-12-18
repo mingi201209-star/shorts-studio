@@ -1,11 +1,11 @@
 {
-  "renderer": "benchmarks/trailer_sway/render_sway_film.py",
+  "renderer": "benchmarks/parking_pawl/render_pawl_film.py",
   "frames": [],
   "clip_every": 24,
   "samples": 8,
   "trees": true,
   "fx": false,
-  "note": "The still check before any CI preview (owner, 2026-12-18; docs/episode-production-guide.md step 10.0). EP.65 passed in 1 min 52 s (runs 50264003422, 50264869156: 1 min 39 s with the caches filled); EP.64, whose clip check is slow (0.8 s a frame), took 2 min 3 s and 2 min 5 s (50267233940, 50268075638). This run: EP.64 with the 40 s limit covering the shots' first and last frames too.",
+  "note": "The still check before any CI preview (owner, 2026-12-18; docs/episode-production-guide.md step 10.0), back on EP.65, this branch's episode. Earlier runs: EP.65 1 min 52 s and 1 min 39 s (50264003422, 50264869156); EP.64, whose clip check is slow (0.8 s a frame), 2 min 3 s and 2 min 5 s, then 1 min 22 s with the 40 s limit (50269291660: 38 of its 106 clipping frames checked, the key frames always).",
   "scan_shards": 3,
   "scan_budget": 40
 }
