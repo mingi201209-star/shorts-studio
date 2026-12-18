@@ -47,7 +47,14 @@ KEY_FRAME = RW.KEY_FRAME
 CAR_TYRE_R = bg.CAR_TYRE_R
 HERO_END = "trailer2L"
 ALLOWED = RF.ALLOWED | {frozenset(p) for p in (("fx", "road"), ("fx", "line"), ("hose", "trailer"), ("hose", "tractor"),
-                                                 ("hose", "frame"))} | BP.PARTS_ALLOWED
+                                                 ("hose", "frame"),
+                                                 # the verge's ground runs on under the carriageway, 3 cm down and never seen: a loaded
+                                                 # tyre's flat (2.6 cm, 4.7 cm on the locked front axle as the nose drops) reaches it
+                                                 # through the road it stands on (the preview's first shards, 2026-12-18)
+                                                 ("wheel_in", "verge"), ("wheel_out", "verge"))} | BP.PARTS_ALLOWED
+# named pairs that touch by design: the kingpin locked in the fifth wheel's jaws (coupled); the landing gear's sand shoes down on the
+# road in the breakaway (they scrape: the sparks)
+NAME_TOUCH = {frozenset(("Kingpin", "Fifth wheel")): None, frozenset(("Landing gear", "Carriageway pavement")): "break"}
 
 
 def arguments():
@@ -101,6 +108,9 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     M = S.materials()
     RG.rig_materials(M)
     r = RG.rig(M, indicators=False)
+    tl_lamps = bpy.data.objects.get("Tractor tail lamps")
+    if tl_lamps is not None:                     # their tops met the trailer's crossmembers (z 1.10) when coupled: 2 cm lower
+        tl_lamps.location.z -= 0.02
     Bk = BP.build(M, r)
     work = bpy.data.objects.new("Work light", bpy.data.lights.new("Work light", "SPOT"))
     sc.collection.objects.link(work)
@@ -438,6 +448,8 @@ def clip_check(ctx, st) -> list[str]:
             if frozenset((a["part"], b["part"])) in ALLOWED:
                 continue
             key = frozenset((a.name, b.name))
+            if key in NAME_TOUCH and NAME_TOUCH[key] in (None, st.get("scen")):
+                continue
             if key in seen:
                 continue
             seen.add(key)
