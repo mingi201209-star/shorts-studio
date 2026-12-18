@@ -55,6 +55,7 @@ POV_DRIFT = 0.10
 EYE = bg.EYE
 PEAK = bg.tau_peak()
 SLOW = 0.30                                   # the opening's slow motion (the clock's rate)
+SPIN_W = 2 * math.pi * 1.4                    # rad/s: the cutaway's wheel at full spin (a demonstration: 1.4 turns a second)
 
 CAPTION_LOW = ("A1-pov", "B2-gauge", "D2-gauge", "F2-knob", "H1-light", "H2-needle", "H3-55", "J2-loop")
 
@@ -99,7 +100,7 @@ def _aim(eye, yaw_deg, pitch_deg, dist=30.0):
 
 # ---------------------------------------------------------------- the cameras (their frames' coordinates)
 
-POV = cam(EYE, _aim(EYE, 5.6, -1.8), 70.0)               # (car) the driver's eye: frame 1 (EP.66's lens: the windshield fills the
+POV = cam(EYE, _aim(EYE, 4.9, -1.8), 70.0)               # (car) the driver's eye: frame 1 (EP.66's lens: the windshield fills the
 POV_IN = cam(EYE, _aim(EYE, 5.2, -1.7), 73.0)             # frame from its frit to the dash, the trailer and the tractor side by side)
 TANDEM_LOW = cam((-2.55, 1.30, 0.45), (-1.05, 4.10, 0.55), 24.0)                    # (trailer) low off the left side, behind the tandem
 TANDEM_LOW2 = cam((-2.35, 2.35, 0.42), (-1.05, 4.40, 0.55), 26.0)
@@ -516,6 +517,20 @@ def _brake(seg, t: float) -> dict | None:
     return {"service": round(service, 5), "spring_air": round(spring_air, 5), **{k: round(float(v), 6) for k, v in st.items()}}
 
 
+def spin_angle(seg, t: float) -> float:
+    """The cutaway's wheels' angle (rad) at film time t: the shot's spin curve integrated from its start, plus a phase of its own so
+    two shots never open on the same angle."""
+    spec = seg["shot"].get("spin")
+    if spec is None:
+        return 0.0
+    t0 = seg["t0"]
+    n = max(2, int(abs(t - t0) * FPS * 6) + 2)
+    ts = np.linspace(t0, t, n)
+    v = np.array([_curve(seg, spec, x) for x in ts])
+    area = float(np.sum(0.5 * (v[1:] + v[:-1]) * np.diff(ts)))
+    return SPIN_W * area + 0.61 * (seg["index"] % 7)
+
+
 def frame_state(f: int, segs=None) -> dict:
     segs = segs or segments()
     ft = f / FPS
@@ -540,7 +555,8 @@ def frame_state(f: int, segs=None) -> dict:
           "pedal": round(_curve(seg, sh.get("pedal"), ft), 5), "knob": round(_curve(seg, sh.get("knob"), ft), 5),
           "lamp": bool(sh.get("lamp")), "spin": round(_curve(seg, sh.get("spin"), ft), 5),
           "exhaust": round(_curve(seg, sh.get("exhaust"), ft), 5), "cutaway": round(_curve(seg, sh.get("cutaway"), ft, 1.0), 5),
-          "noair": bool(sh.get("noair")), "hose": sh.get("hose")}
+          "noair": bool(sh.get("noair")), "hose": sh.get("hose"),
+          "spin_ang": [round(spin_angle(seg, x), 6) for x in (ft - SHUTTER / 2, ft, ft + SHUTTER / 2)]}
     return st
 
 

@@ -28,6 +28,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from benchmarks.air_brake import brake_fx as BFX
 from benchmarks.air_brake import brake_geom as bg
+from benchmarks.air_brake import brake_parts as BP
 from benchmarks.air_brake import brake_sim as bs
 from benchmarks.air_brake import brake_timeline as tl
 from benchmarks.mud_flaps import flap_set as FSET
@@ -45,7 +46,7 @@ KEY_FRAME = RW.KEY_FRAME
 CAR_TYRE_R = bg.CAR_TYRE_R
 HERO_END = "trailer2L"
 ALLOWED = RF.ALLOWED | {frozenset(p) for p in (("fx", "road"), ("fx", "line"), ("hose", "trailer"), ("hose", "tractor"),
-                                                 ("hose", "frame"), ("brake", "susp"), ("brake", "wheel_in"), ("brake", "wheel_out"))}
+                                                 ("hose", "frame"))} | BP.PARTS_ALLOWED
 
 
 def arguments():
@@ -99,6 +100,7 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     M = S.materials()
     RG.rig_materials(M)
     r = RG.rig(M, indicators=False)
+    Bk = BP.build(M, r)
     W = WW.build(with_trees=trees)
     WW.grade(sc)
     Fx = BFX.build()
@@ -123,7 +125,7 @@ def build(source: Path, samples: int, trees: bool = True) -> dict:
     ctx = {"sc": sc, "cam": cam, "M": M, "rig": r, "car": C, "W": W, "Fx": Fx, "sun": wd["sun"], "env_map": env_map,
            "env_rot0": wd["rot"], "fill": fill, "ev0": sc.view_settings.exposure, "movers": movers,
            "world_strength": sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value, "points": {},
-           "build_s": round(time.time() - t0, 1)}
+           "build_s": round(time.time() - t0, 1), "Bk": Bk}
     ctx["all"] = [o for o in sc.objects if o.type == "MESH"]
     ctx["groups"] = groups(ctx)
     print("BRAKE_BUILD " + json.dumps({"seconds": ctx["build_s"], "objects": len(bpy.data.objects), "cab_faces_cut": C["cut"]}),
@@ -191,6 +193,7 @@ def groups(ctx) -> dict:
                              for o in w["root"].children_recursive])
     G["car"] = _meshes(list(C["root"].children_recursive))
     G["glass"] = [C["glass"]]
+    G.update(BP.groups(ctx["Bk"]))
     return G
 
 
@@ -254,12 +257,70 @@ def place_road(ctx, st) -> dict:
                             cam_c, on=brk and bool(sfx.get("sparks")))
     n_sm = place_smoke(ctx, tau, on=brk and bool(sfx.get("smoke")))
     BFX.place_marks(Fx["marks"], tau, on=brk and bool(sfx.get("marks")))
-    return {"sparks": n_sp, "puffs": n_sm}
+    # the brakes: in the breakaway the trailer's spring brakes come on as its air goes (its rods out by the lock); else off
+    if brk:
+        u = (tau - bg.tau_tear()) / max(1e-3, bg.tau_lock() - bg.tau_tear())
+        sa = 1.0 - (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, u)))
+    else:
+        sa = 1.0
+    BP.show_hero_detail(ctx["Bk"], cut_view=False)
+    rec = BP.pose(ctx["Bk"], bg.brake_state(0.0, sa), cutaway=0.0, insides=False)
+    ctx["points"] = brake_points(ctx)
+    return {"sparks": n_sp, "puffs": n_sm, "brake": rec}
+
+
+def place_brake(ctx, st) -> dict:
+    """The cutaway: the rig parked, the car and the road's effects away; the hero corner's dust shield cut open and its chamber cut as
+    far as the shot says; every corner posed from the shot's brake state (one valve drives them all); the trailer's wheels turning at
+    the shot's spin, their shutter keyed like everything else's."""
+    r, C, Fx, Bk = ctx["rig"], ctx["car"], ctx["Fx"], ctx["Bk"]
+    p = bs.pose(st["scen"], st["tau"])
+    angs = st.get("spin_ang") or [0.0, 0.0, 0.0]
+    samples = []
+    for c, a in ((st["cam_sh"][0], angs[0]), (st["cam"], angs[1]), (st["cam_sh"][1], angs[2])):
+        m = {r["trailer"]["root"].name: _np_mat(p["trailer"]), r["tractor"]["root"].name: _np_mat(p["tractor"]),
+             C["root"].name: Matrix.Translation((0.0, -900.0, 0.0)), Fx["sparks"].name: Matrix.Identity(4),
+             ctx["cam"].name: cam_matrix(c)}
+        for name, e in r["ends"].items():
+            roll = a if name.startswith("trailer") else 0.0
+            m[e["spin"].name] = _rx(roll if name.endswith("L") else -roll)
+        for w in C["wheels"].values():
+            m[w["node"].name] = Matrix.Translation(w["node"].matrix_basis.translation)
+        samples.append(m)
+    ctx["sc"].render.use_motion_blur = True
+    ctx["sc"].render.motion_blur_shutter = st.get("shutter", 0.5)
+    key_shutter(ctx, samples, ctx["movers"] + [Fx["sparks"], ctx["cam"]])
+    for o in C["root"].children_recursive:
+        if o.type == "MESH" and o not in C["inside"]:
+            o.hide_render = True
+    FSET.set_glass_view(C, False)
+    Fx["sparks"].hide_render = True
+    place_smoke(ctx, st["tau"], on=False)
+    BFX.place_marks(Fx["marks"], st["tau"], on=False)
+    b = st.get("brake") or {"service": 0.0, **bg.brake_state(0.0, 1.0)}
+    BP.show_hero_detail(Bk, cut_view=True)
+    rec = BP.pose(Bk, b, cutaway=st.get("cutaway", 1.0), air_gain=0.0 if st.get("noair") else 1.0,
+                  exhaust=st.get("exhaust", 0.0))
+    ctx["points"] = brake_points(ctx)
+    return {"brake": rec}
+
+
+def brake_points(ctx) -> dict:
+    """The overlay's world points on the hero corner: the chamber's middle, its power spring's, the S-cam's, the upper shoe's lining."""
+    c = ctx["Bk"]["hero"]
+    Mw = ctx["rig"]["trailer"]["root"].matrix_world
+    O, A = c["O"], c["A"]
+    loc = {"chamber": O + 0.17 * A, "spring": O + 0.25 * A, "rod": c["pose"]["pc"] + 0.5 * (c["pose"]["p0"] - c["pose"]["pc"]),
+           "cam": np.array([c["s"] * 0.82, c["ya"] + BP.CAM[0], BP.R_AX + BP.CAM[1]]),
+           "lining": np.array([c["s"] * 0.76, c["ya"] + 0.200 * BP.E_T[0], BP.R_AX + 0.200 * BP.E_T[1]])}
+    return {k: tuple(Mw @ Vector(tuple(map(float, v)))) for k, v in loc.items()}
 
 
 def place_set(ctx, st) -> dict:
     if st["set"] == "road":
         return place_road(ctx, st)
+    if st["set"] == "brake":
+        return place_brake(ctx, st)
     raise NotImplementedError(f"set {st['set']!r} is not built yet")
 
 
@@ -327,6 +388,45 @@ def clip_check(ctx, st) -> list[str]:
             if same:
                 continue
             if frozenset((a["part"], b["part"])) in ALLOWED:
+                continue
+            key = frozenset((a.name, b.name))
+            if key in seen:
+                continue
+            seen.add(key)
+            lb, hb = boxes[b.name]
+            if np.any(ha < lb - 1e-4) or np.any(hb < la - 1e-4):
+                continue
+            if _bvh(a, dg).overlap(_bvh(b, dg)):
+                bad.append(f"{a.name} x {b.name}")
+    return bad
+
+
+def clip_check_brake(ctx) -> list[str]:
+    """The brake corners' parts against each other and everything near them (the suspension, the axle, the hubs and drums, the
+    wheels): pairs of different parts whose surfaces cross, unless they are one of the pairs that touch by design."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    objs = [o for o in ctx["Bk"]["objs"] if o.type == "MESH" and not o.hide_render and o.get("part") not in (None, "fx")
+            and len(o.data.polygons)]
+    if not objs:
+        return []
+    boxes = {o.name: _aabb(o) for o in objs}
+    lo = np.min([b[0] for b in boxes.values()], axis=0) - 0.05
+    hi = np.max([b[1] for b in boxes.values()], axis=0) + 0.05
+    near = []
+    for o in ctx["all"]:
+        if o.hide_render or o.type != "MESH" or o.get("part") in (None, "graphic", "tree", "fx") or not len(o.data.polygons):
+            continue
+        if o.name not in boxes:
+            boxes[o.name] = _aabb(o)
+        lb, hb = boxes[o.name]
+        if np.any(hb < lo) or np.any(lb > hi):
+            continue
+        near.append(o)
+    bad, seen = [], set()
+    for a in objs:
+        la, ha = boxes[a.name]
+        for b in near:
+            if a is b or a.get("part") == b.get("part") or frozenset((a["part"], b["part"])) in ALLOWED:
                 continue
             key = frozenset((a.name, b.name))
             if key in seen:
@@ -415,7 +515,7 @@ def main():
         st = tl.frame_state(f, segs)
         info = place(ctx, st)
         if a.clip_check:
-            info["clips"] = clip_check(ctx, st)
+            info["clips"] = clip_check(ctx, st) + clip_check_brake(ctx)
             print("BRAKE_CLIP " + json.dumps({"frame": f, "segment": st.get("segment"), "clips": info["clips"]}), flush=True)
         if a.telemetry_only:
             out.append({"frame": f, "segment": st.get("segment"), "parts": [info]})

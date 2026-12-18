@@ -69,8 +69,9 @@ BOUNCE = 0.0045                                  # rad: the nose's hop off its f
 
 V0_MPH = 55.0
 V0 = V0_MPH * MPH                                # 24.59 m/s: the rig (and the car behind it)
-A_LURCH = 1.0                                    # m/s2: the bobtail tractor, suddenly light, lurching ahead (same throttle)
-LANE_CHANGE = (-0.6, 3.0)                        # s: the tractor's move into the left lane (begun before the kingpin let go)
+A_LURCH = 1.6                                    # m/s2: the bobtail tractor, suddenly light, lurching ahead (same throttle)
+LANE_CHANGE = (-0.6, 2.6)                        # s: the tractor's swerve left (begun before the kingpin let go)
+TRACTOR_END_X = -6.0                             # m: where it ends: the left shoulder (open road shows between it and the trailer)
 TRACTOR_BRAKE = (2.2, 2.4)                       # s, m/s2: its driver brakes once he feels the trailer gone
 HOSE_SLACK = 2.55                                # m: the coiled lines' stretch left once the gap starts opening (coils: 12 ft)
 TEAR_LAG = 0.09                                  # s: the blue line goes this long after the red
@@ -78,15 +79,16 @@ LOCK_LAG = 0.22                                  # s: from the red line torn to 
 
 # ------------------------------------------------------------------------------------------------ our car (flap_geom's CC0 sedan)
 EYE = (-0.36, 0.06, 1.10)                        # the driver's eye (car frame)
-CAR_X = -LANE                                    # our car's line: the left lane's middle (it was about to pass the truck: it sees
-                                                 # the trailer's left side, its nose on the road, and the tractor ahead in our lane)
+CAR_X = -LANE - 0.35                             # our car's line: just left of the left lane's middle (it was about to pass the
+                                                 # truck: it sees the trailer's left side, its nose on the road, and the tractor
+                                                 # swerving off to the left shoulder, open road between them)
 CAR_NOSE = 1.926                                 # its nose ahead of its reference point
 CAR_TYRE_R = 0.281
 REACT = (0.65, 2.0)                              # s: it eases off at the sparks; brakes hard once the wheels lock (+ about 0.55 s)
 CAR_DECEL = (2.6, 8.2)                           # m/s2: easing off (lift, a touch of brake), then hard (ABS)
 PITCH_PER_G = math.radians(1.25)                 # the body's dive under braking, per g
 EYE_TO_DOORS_AT_PEAK = 24.0                      # m: where the opening wants it (the trailer and the tractor both big enough)
-YAW_SLIDE = math.radians(5.5)                    # the slide's turn, nose left (one shoe digs in harder): the nose into our lane
+YAW_SLIDE = math.radians(4.0)                    # the slide's turn, nose left (one shoe digs in harder): the nose into our lane
 
 
 def _smooth(u: float) -> float:
@@ -168,7 +170,7 @@ def tau_lock() -> float:
 @functools.lru_cache(maxsize=None)
 def tau_peak() -> float:
     """Frame 1's clock: the wheels locked and smoking for a good half second, the sparks pouring, the tractor clear in the left lane."""
-    return round(tau_lock() + 0.62, 4)
+    return round(tau_lock() + 0.95, 4)
 
 
 # --- the trailer
@@ -235,7 +237,7 @@ def trailer_point(tau: float, p_rig) -> np.ndarray:
 
 def tractor_x(tau: float) -> float:
     a, b = LANE_CHANGE
-    return -LANE * _smoother((tau - a) / (b - a))
+    return TRACTOR_END_X * _smoother((tau - a) / (b - a))
 
 
 def tractor_y(tau: float) -> float:
@@ -389,6 +391,9 @@ SERVICE_W = (0.0, 0.074, 0.112)                  # non-pressure housing | diaphr
 SPRING_W = (0.120, 0.338)                        # the spring chamber (head): from its clamp to its back
 SPRING_PISTON_W = (0.1295, 0.1925)               # the spring's piston: brakes on (spring out) | brakes off (air holds it back)
 DIAPH_REST_W = 0.071                             # the service diaphragm at rest (against the flange case side)
+DIAPH_T = 0.002                                  # the diaphragm's half thickness
+ADAPTER_L = SPRING_PISTON_W[0] - (DIAPH_REST_W + DIAPH_T - 1.10 * STROKE_WORK)   # the spring piston's push rod: its tip meets
+                                                 # the diaphragm's back once the piston has come 14 mm (0.1055)
 SPRING_COILS = 4.25
 SPRING_WIRE = 0.0118
 SPRING_COIL_R = 0.082                            # the power spring's coil radius (to the wire's centre)
@@ -421,11 +426,11 @@ def brake_state(service: float, spring_air: float, *, adjust: float = 1.0) -> di
     The rod's stroke is the larger of the two pushes; the shoes touch the drum once it passes the clearance's share."""
     s_service = STROKE_WORK * min(1.0, max(0.0, service)) ** 0.7
     spring_out = 1.0 - min(1.0, max(0.0, spring_air))
-    s_spring = STROKE_WORK * 1.10 * _smooth(spring_out)
+    piston = SPRING_PISTON_W[1] - (SPRING_PISTON_W[1] - SPRING_PISTON_W[0]) * _smooth(spring_out)
+    s_spring = max(0.0, DIAPH_REST_W + DIAPH_T - (piston - ADAPTER_L))   # the piston's rod pushes the diaphragm once it meets it
     stroke = max(s_service, s_spring) * adjust
     contact = 0.42 * STROKE_WORK                             # the stroke that takes up the clearance
     press = max(0.0, (stroke - contact) / (STROKE_WORK - contact))
-    piston = SPRING_PISTON_W[1] - (SPRING_PISTON_W[1] - SPRING_PISTON_W[0]) * _smooth(spring_out)
     return {"stroke": stroke, "slack": slack_angle(stroke), "cam": stroke / SLACK_ARM, "shoe_gap": CLEARANCE * max(0.0, 1 - stroke / contact),
             "press": min(1.0, press), "diaphragm": DIAPH_REST_W - s_service, "piston": piston, "service_air": service,
             "spring_air": spring_air, "spring_len": SPRING_W[1] - 0.008 - piston}
