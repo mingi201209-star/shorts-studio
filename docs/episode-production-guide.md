@@ -125,14 +125,18 @@ summary (changed / still weak) and continue unless they object.
    frame); this finds that in two minutes.
    - Write `examples/experiments/still-check-request.json`, then commit and push. That starts `.github/workflows/still-check.yml`:
      `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
-     (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out).
+     (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;
+     `scan_budget`: their time limit, 40 s if left out).
    - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`. EP.64's and EP.65's ran as they are
      (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only.
    - Measured on EP.65 (2026-12-18): 1 min 52 s on a branch's first run, which fills the caches (Blender, the car, the
-     assets), and 1 min 39 s with them filled; Blender itself takes 48-71 s, by the runner. It waited about 2 min for a
-     runner while EP.65's full render held the other 18.
-   - A renderer's clip check can be slow: EP.64's takes 0.8 s a frame, 97 s for its 106 frames in one process. The checks run
-     in three processes beside the renders, so Blender took 51 s for EP.64 and 44 s for EP.65 here (four cores, like CI's).
+     assets), then 1 min 39 s and 1 min 45 s; Blender itself takes 48-76 s, by the runner. Each run waited 1-3 min for a
+     runner while EP.65's full render held the others.
+   - A renderer's clip check can be slow: EP.64's takes 0.8 s a frame (EP.65's about 0.1 s), 97 s for its 106 frames in one
+     process, and its still check took 2 min 3 s and 2 min 5 s in CI. So the checks run in three processes beside the renders,
+     and each checks the key frames, the opening and the parts' views first, then each shot's first and last frame, then
+     every `clip_every` frames, until 40 s; the summary says how many frames it left out. In CI: EP.64 1 min 22 s (38 of its
+     106 clipping frames), EP.65 1 min 45 s (all 121). Keep a new renderer's clip check fast.
    - The same locally: `blender -b --factory-startup -P benchmarks/still_check.py -- --renderer <renderer> --out <dir>`, then
      `python3 -m benchmarks.still_sheet <dir>`.
    - Look at the artifact `still-check` before anything else: `still-sheet-NNNNN.png` is one key frame, `still-sheet.png` all
