@@ -118,11 +118,11 @@ summary (changed / still weak) and continue unless they object.
 ## Step 10. CI render
 
 0. **Still check first (owner, 2026-12-18), about a minute and a half, before any preview.** It renders frame 1, each
-   `still_frames()` moment and the last frame at 270x480 from four angles. The angles are the shot's camera, then front, side
-   and top, which aim at where the parts meet. Each angle comes solid and wireframe; a part that clips shows red. It also runs the
-   no_clipping test (key frames, every cut, every second), opening_hook (the first second) and part_visible (each part shot's
-   last half) without rendering. EP.65's first CI preview took over an hour and failed only its opening (13 % of the cars in
-   frame); this finds that in two minutes.
+   `still_frames()` moment and the last frame at 270x480 from four angles. The angles are the shot's camera, then front, side and
+   top, which aim at where the parts meet (at where they clip, when they do). Each angle comes solid and wireframe; a part that
+   clips shows red. It also runs the no_clipping test (key frames, every cut, every second), opening_hook (the first second) and
+   part_visible (each part shot's last half) without rendering. EP.65's first CI preview took over an hour and failed only its
+   opening (13 % of the cars in frame); this finds that in two minutes.
    - Write `examples/experiments/still-check-request.json`, then commit and push. That starts `.github/workflows/still-check.yml`:
      `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
      (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;

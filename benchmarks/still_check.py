@@ -233,24 +233,26 @@ def _verts(objs) -> np.ndarray:
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
-def contact_zone(groups: list[list]):
+def contact_zone(groups: list[list], pairs: list[tuple[int, int]] | None = None):
     """Where the subject's groups meet (the red nose in the pearl tail, the pawl's tooth on the gear): each group's vertices inside
-    another group's box grown a little; None when no two groups come near each other."""
+    another group's box grown a little; None when no two groups come near each other. pairs: only these two by two (the pairs
+    that clip; a tyre in the ground must not make the ground's whole sweep the zone, as on EP.68's first sheet)."""
     V = [_verts(g) for g in groups]
-    V = [v for v in V if len(v)]
+    tries = ([(i, j) for i in range(len(V)) for j in range(len(V)) if i != j] if pairs is None
+             else [t for i, j in pairs for t in ((i, j), (j, i))])
     lo, hi = np.full(3, np.inf), np.full(3, -np.inf)
-    for i, vi in enumerate(V):
-        for j, vj in enumerate(V):
-            if i == j:
-                continue
-            blo, bhi = vj.min(0), vj.max(0)
-            m = 0.06 * min(np.ptp(vi, 0).max(), np.ptp(vj, 0).max()) + 0.001
-            near_ = vi[np.all(vi >= blo - m, 1) & np.all(vi <= bhi + m, 1)]
-            if len(near_):
-                lo, hi = np.minimum(lo, near_.min(0)), np.maximum(hi, near_.max(0))
+    for i, j in tries:
+        vi, vj = V[i], V[j]
+        if not len(vi) or not len(vj):
+            continue
+        blo, bhi = vj.min(0), vj.max(0)
+        m = 0.06 * min(np.ptp(vi, 0).max(), np.ptp(vj, 0).max()) + 0.001
+        near_ = vi[np.all(vi >= blo - m, 1) & np.all(vi <= bhi + m, 1)]
+        if len(near_):
+            lo, hi = np.minimum(lo, near_.min(0)), np.maximum(hi, near_.max(0))
     if not np.all(np.isfinite(lo)):
         return None
-    floor = 0.25 * min(np.ptp(v, 0).max() for v in V)          # (some of the parts round it, for their shape)
+    floor = 0.25 * min(np.ptp(v, 0).max() for v in V if len(v))          # (some of the parts round it, for their shape)
     c, half = 0.5 * (lo + hi), np.maximum(0.5 * (hi - lo) * 1.35, 0.5 * floor)
     return c - half, c + half
 
@@ -403,7 +405,11 @@ def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, s
     pairs = [[by_name[n] for n in c.split(" x ") if n in by_name] for c in clips]
     groups = subject_groups(R, ctx, st, pairs, shown)
     subject = list(dict.fromkeys(o for g in groups for o in g))
-    zone = contact_zone(groups) if len(groups) > 1 else None
+    two = [p for p in pairs if len(p) == 2]
+    if two:                                 # the set views go where the parts clip
+        zone = contact_zone([[o] for p in two for o in p], [(2 * k, 2 * k + 1) for k in range(len(two))])
+    else:
+        zone = contact_zone(groups) if len(groups) > 1 else None
     lo, hi = zone if zone is not None else world_box(subject)
     grow = 0.15 * (hi - lo) + 0.002
     around = near([o for o in shown if is_part(R, o)], lo - grow, hi + grow)
@@ -424,7 +430,8 @@ def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, s
             render(sc, files[f"{v}_{kind}"])
     sc.camera = ctx["cam"]
     return {"panels": {k: str(p.relative_to(out.parent)) for k, p in files.items()}, "groups": len(groups),
-            "set_views_on": "where the parts meet" if zone is not None else "the subject", "shown_in_set_views": len(around),
+            "set_views_on": "where the parts clip" if two and zone is not None else "where the parts meet" if zone is not None
+            else "the subject", "shown_in_set_views": len(around),
             "set_views_box": [[round(float(x), 4) for x in lo], [round(float(x), 4) for x in hi]]}
 
 
