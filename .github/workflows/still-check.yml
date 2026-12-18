@@ -4,7 +4,7 @@ name: Still check (key frames at 270x480 from four angles, solid and wireframe, 
 # a part that clips in red. Also checked without rendering: no_clipping (the key frames, each shot's first and last frame and
 # every `clip_every` frames), the opening's subject in frame over the first second, each part shot's part in view.
 # Measured on EP.65 (2026-12-18): 1 min 39 s with the caches filled, 1 min 52 s on a branch's first run (it fills them:
-# Blender, the car, the assets).
+# Blender, the car, the assets). The checks without rendering run in `scan_shards` processes (3) beside the renders.
 # Starts only when the request file changes. Never uploads anything.
 on:
   push:
@@ -52,6 +52,9 @@ jobs:
           print("frames=" + ",".join(str(f) for f in frames))
           print(f"clip_every={int(r.get('clip_every', 24))}")
           print(f"samples={int(r.get('samples', 8))}")
+          shards = int(r.get("scan_shards", 3))
+          assert 1 <= shards <= 4, f"scan_shards {shards}: 1 to 4 (four vCPUs)"
+          print(f"shards={shards}")
           print("flags=" + " ".join(flags))
           PY
           cat "$GITHUB_OUTPUT"
@@ -131,6 +134,8 @@ jobs:
             ${{ runner.temp }}/source
             assets/polyhaven
           key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+      # the checks without rendering in SHARDS processes of their own (a renderer's clip check can take most of a second a frame:
+      # EP.64's scan alone took 97 s, in three processes beside the renders 51 s in all)
       - name: Still check (Blender; the checks without rendering run beside the renders, without trees)
         env:
           RENDERER: ${{ steps.req.outputs.renderer }}
@@ -138,6 +143,7 @@ jobs:
           CLIP_EVERY: ${{ steps.req.outputs.clip_every }}
           SAMPLES: ${{ steps.req.outputs.samples }}
           FLAGS: ${{ steps.req.outputs.flags }}
+          SHARDS: ${{ steps.req.outputs.shards }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/still"
@@ -145,14 +151,20 @@ jobs:
           bl() { "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 -P benchmarks/still_check.py -- \
                    --renderer "$RENDERER" --source "$RUNNER_TEMP/source/$CAR" --out "$RUNNER_TEMP/still" --frames "$FRAMES" \
                    --clip-every "$CLIP_EVERY" --samples "$SAMPLES" "$@"; }
+          pids=()
+          for i in $(seq 0 $((SHARDS - 1))); do
+            bl --part scan --shard "$i/$SHARDS" --no-trees --no-fx > "$RUNNER_TEMP/still/scan-$i.log" 2>&1 &
+            pids+=($!)
+          done
           # shellcheck disable=SC2086
-          bl --part scan --no-trees --no-fx > "$RUNNER_TEMP/still/scan.log" 2>&1 &
-          scan=$!
-          # shellcheck disable=SC2086
-          bl --part render $FLAGS > "$RUNNER_TEMP/still/blender.log" 2>&1 || { tail -60 "$RUNNER_TEMP/still/blender.log"; kill "$scan" || true; exit 1; }
-          wait "$scan" || { tail -60 "$RUNNER_TEMP/still/scan.log"; exit 1; }
-          grep -hE "_BUILD |STILL_" "$RUNNER_TEMP/still/blender.log" "$RUNNER_TEMP/still/scan.log" | cut -c1-400 || true
+          bl --part render $FLAGS > "$RUNNER_TEMP/still/blender.log" 2>&1 || { tail -60 "$RUNNER_TEMP/still/blender.log"; kill "${pids[@]}" || true; exit 1; }
+          failed=0
+          for i in "${!pids[@]}"; do
+            wait "${pids[$i]}" || { echo "scan $i/$SHARDS failed:"; tail -60 "$RUNNER_TEMP/still/scan-$i.log"; failed=1; }
+          done
+          grep -hE "_BUILD |STILL_" "$RUNNER_TEMP/still/blender.log" "$RUNNER_TEMP/still"/scan-*.log | cut -c1-400 || true
           echo "Blender: $(( $(date +%s) - start )) s"
+          exit "$failed"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -183,7 +195,7 @@ jobs:
             ${{ runner.temp }}/still/summary.md
             ${{ runner.temp }}/still/verdict.txt
             ${{ runner.temp }}/still/blender.log
-            ${{ runner.temp }}/still/scan.log
+            ${{ runner.temp }}/still/scan-*.log
             ${{ runner.temp }}/still/panels/
           if-no-files-found: error
           retention-days: 14
