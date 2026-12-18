@@ -129,8 +129,9 @@ summary (changed / still weak) and continue unless they object.
      `scan_budget`: their time limit, 40 s if left out).
    - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`. EP.64's and EP.65's ran as they are
      (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only. If the renderer's
-     main() adds to ctx what `place()` needs (EP.68's smoke folder), give the same in `still_setup(ctx, out_dir)`; files a
-     module makes before Blender (EP.68's cab faces) must be made in the workflow first.
+     main() adds to ctx what `place()` needs (EP.68's smoke folder), give the same in `still_setup(ctx, out_dir)`. Files a
+     module makes before Blender go in the request's `prepare`: `["benchmarks.air_brake.cab_faces"]` runs
+     `python -m benchmarks.air_brake.cab_faces` (with Pillow, numpy and the DejaVu fonts) before Blender.
    - Measured on EP.65 (2026-12-18): 1 min 52 s on a branch's first run, which fills the caches (Blender, the car, the
      assets), then 1 min 39 s and 1 min 45 s; Blender itself takes 48-76 s, by the runner. Each run waited 1-3 min for a
      runner while EP.65's full render held the others.

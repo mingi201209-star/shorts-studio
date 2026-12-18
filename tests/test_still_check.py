@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import json
 import math
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -62,6 +63,8 @@ def test_request_names_a_renderer():
     r = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
     assert (ROOT / r["renderer"]).is_file() and r["renderer"].startswith("benchmarks/")
     assert all(isinstance(f, int) for f in r.get("frames", [])) and int(r.get("clip_every", 24)) >= 0
+    for m in r.get("prepare", []):        # modules run with python before Blender (the workflow allows benchmarks.<pkg>.<module>)
+        assert re.fullmatch(r"benchmarks\.[a-z0-9_]+\.[a-z0-9_]+", m) and (ROOT / (m.replace(".", "/") + ".py")).is_file(), m
 
 
 def _fake_run(tmp: Path, clips: list[str], scan_status: str) -> Path:

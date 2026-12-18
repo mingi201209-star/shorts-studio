@@ -57,6 +57,11 @@ jobs:
           print(f"shards={shards}")
           print(f"budget={float(r.get('scan_budget', 40)):g}")
           print("flags=" + " ".join(flags))
+          # modules that make files the scene build reads, run with python before Blender (EP.68's cab faces)
+          prep = [str(m) for m in r.get("prepare", [])]
+          for m in prep:
+              assert re.fullmatch(r"benchmarks\.[a-z0-9_]+\.[a-z0-9_]+", m) and pathlib.Path(m.replace(".", "/") + ".py").is_file(), f"no module {m}"
+          print("prepare=" + " ".join(prep))
           PY
           cat "$GITHUB_OUTPUT"
       # the caches are saved as soon as they are filled (a failed check must not leave the next run cold); a branch sees its own
@@ -135,10 +140,26 @@ jobs:
             ${{ runner.temp }}/source
             assets/polyhaven
           key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+      - if: steps.req.outputs.prepare != ''
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Files the episode makes before Blender (the request's prepare)
+        if: steps.req.outputs.prepare != ''
+        env:
+          PREPARE: ${{ steps.req.outputs.prepare }}
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --disable-pip-version-check Pillow==13.0.0 numpy
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]; then
+            sudo apt-get update -qq || echo "apt-get update reported errors; continuing"
+            sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          fi
+          for m in $PREPARE; do echo "python -m $m"; python -m "$m"; done
       # the checks without rendering in SHARDS processes of their own (a renderer's clip check can take most of a second a frame:
-      # EP.64's took 97 s in one process); after BUDGET seconds each leaves out the clipping frames it has not reached (the key
-      # frames, the opening and the parts' views come first and are always checked; then each shot's first and last frame, then
-      # every `clip_every` frames), and the summary says how many
+      # EP.64's took 97 s in one process). Only the key frames are always checked; after BUDGET seconds each process leaves out
+      # what it has not reached (in order: the first second spread out, the part shots a frame a round, each shot's first and
+      # last frame, every `clip_every` frames), the summary says how many, and a check that got no frame reads SKIP
       - name: Still check (Blender; the checks without rendering run beside the renders, without trees)
         env:
           RENDERER: ${{ steps.req.outputs.renderer }}
