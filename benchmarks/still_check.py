@@ -390,10 +390,11 @@ def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, s
     render(sc, files["camera_wire"])
     sc.camera = looks.ortho
     looks.show(around, cols)
-    for v in ("front", "side", "top"):
-        aim_ortho(looks.ortho, lo, hi, v, size)
-        for kind, look in (("solid", "clay"), ("wire", "wire")):
-            looks.use(look)
+    # one look at a time: each change of the override material makes Cycles load every object again, a camera change does not
+    for kind, look in (("wire", "wire"), ("solid", "clay")):
+        looks.use(look)
+        for v in ("front", "side", "top"):
+            aim_ortho(looks.ortho, lo, hi, v, size)
             files[f"{v}_{kind}"] = out / f"{f:05d}_{v}_{kind}.png"
             render(sc, files[f"{v}_{kind}"])
     sc.camera = ctx["cam"]
