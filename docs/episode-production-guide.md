@@ -127,8 +127,9 @@ summary (changed / still weak) and continue unless they object.
      `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
      (`frames`: more key frames).
    - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`, as EP.63-EP.65's do.
-   - The first run on a new branch fills the caches (Blender, the car, the assets): about 3 min. After that it takes about
-     1.5 min.
+   - Measured on EP.65 (2026-12-18): 1 min 52 s on a branch's first run, which fills the caches (Blender, the car, the
+     assets), and 1 min 39 s with them filled; Blender itself takes 48-71 s, by the runner. It waited about 2 min for a
+     runner while EP.65's full render held the other 18.
    - The same locally: `blender -b --factory-startup -P benchmarks/still_check.py -- --renderer <renderer> --out <dir>`, then
      `python3 -m benchmarks.still_sheet <dir>`.
    - Look at the artifact `still-check` before anything else: `still-sheet-NNNNN.png` is one key frame, `still-sheet.png` all

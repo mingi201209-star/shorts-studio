@@ -3,7 +3,8 @@ name: Still check (key frames at 270x480 from four angles, solid and wireframe, 
 # timeline (still_frames) and the last frame, one sheet: the shot's camera, front, side and top at 270x480, solid and wireframe,
 # a part that clips in red. Also checked without rendering: no_clipping (the key frames, each shot's first and last frame and
 # every `clip_every` frames), the opening's subject in frame over the first second, each part shot's part in view.
-# About a minute and a half once the caches hold Blender and the assets (the first run on a branch fills them: about 3 min).
+# Measured on EP.65 (2026-12-18): 1 min 39 s with the caches filled, 1 min 52 s on a branch's first run (it fills them:
+# Blender, the car, the assets).
 # Starts only when the request file changes. Never uploads anything.
 on:
   push:
