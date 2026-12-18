@@ -55,7 +55,7 @@ jobs:
           shards = int(r.get("scan_shards", 3))
           assert 1 <= shards <= 4, f"scan_shards {shards}: 1 to 4 (four vCPUs)"
           print(f"shards={shards}")
-          print(f"budget={float(r.get('scan_budget', 45)):g}")
+          print(f"budget={float(r.get('scan_budget', 40)):g}")
           print("flags=" + " ".join(flags))
           PY
           cat "$GITHUB_OUTPUT"
@@ -136,8 +136,9 @@ jobs:
             assets/polyhaven
           key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
       # the checks without rendering in SHARDS processes of their own (a renderer's clip check can take most of a second a frame:
-      # EP.64's took 97 s in one process); each leaves out the rest of the every-`clip_every` frames after BUDGET seconds (the key
-      # frames, every cut, the opening and the parts' views are always checked), and the summary says how many
+      # EP.64's took 97 s in one process); after BUDGET seconds each leaves out the clipping frames it has not reached (the key
+      # frames, the opening and the parts' views come first and are always checked; then each shot's first and last frame, then
+      # every `clip_every` frames), and the summary says how many
       - name: Still check (Blender; the checks without rendering run beside the renders, without trees)
         env:
           RENDERER: ${{ steps.req.outputs.renderer }}

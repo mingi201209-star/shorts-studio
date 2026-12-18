@@ -98,6 +98,7 @@ def scan_report(out: Path) -> dict | None:
     merged = {"no_clipping": {"status": "FAIL" if any(g.get("status") == "FAIL" for g in nc) else "PASS",
                               "frames_checked": sum(int(g.get("frames_checked", 0)) for g in nc), "every": nc[0].get("every") if nc else None,
                               "left_out_for_time": sum(int(g.get("left_out_for_time", 0)) for g in nc),
+                              "cuts_left_out": sum(int(g.get("cuts_left_out", 0)) for g in nc),
                               "budget": nc[0].get("budget") if nc else None, "problems": problems[:20]}}
     if got != list(range(n)):
         merged["no_clipping"]["status"] = "FAIL"
@@ -131,9 +132,10 @@ def summary(rep: dict, v: dict) -> str:
         lines.append(f"| {k} | {g.get('status')} | {'; '.join(g.get('problems', [])[:5]) or '-'} |")
     nc = v["gates"].get("no_clipping", {})
     if nc.get("frames_checked") is not None:
+        cuts = f", {nc['cuts_left_out']} of them shots' first or last frames" if nc.get("cuts_left_out") else ""
         lines += ["", f"Clipping checked on {nc['frames_checked']} frames: the key frames, each shot's first and last frame and every "
                       f"{nc.get('every')} frames" + (f"; {nc['left_out_for_time']} of those left out to keep within "
-                                                     f"{nc.get('budget'):g} s (the full preview checks every frame)"
+                                                     f"{nc.get('budget'):g} s{cuts} (the full preview checks every frame)"
                                                      if nc.get("left_out_for_time") else "") + "."]
     lines += ["", "| frame | shot | for | clips | subject in frame | part in view |", "|---|---|---|---|---|---|"]
     for r in rep["key_frames"]:

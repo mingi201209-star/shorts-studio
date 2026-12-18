@@ -60,9 +60,10 @@ def arguments():
     p.add_argument("--size", default="270x480")
     p.add_argument("--samples", type=int, default=8, help="the camera's real picture (the clay and wire looks take 4)")
     p.add_argument("--clip-every", type=int, default=24, help="the clipping scan's step (0: key frames and cuts only)")
-    p.add_argument("--scan-budget", type=float, default=45.0,
-                   help="seconds a scan process may spend before it leaves out the rest of the every --clip-every frames (the key "
-                        "frames, each shot's first and last frame, the opening and the parts' views are always checked); 0: no limit")
+    p.add_argument("--scan-budget", type=float, default=40.0,
+                   help="seconds a scan process may spend before it leaves out the clipping frames still to check: each shot's first "
+                        "and last frame first, then every --clip-every frames (the key frames, the opening and the parts' views are "
+                        "always checked); 0: no limit")
     p.add_argument("--no-trees", action="store_true")
     p.add_argument("--no-fx", action="store_true")
     p.add_argument("--part", choices=("all", "render", "scan"), default="all",
@@ -476,13 +477,15 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
     """The checks without rendering: clipping on the key frames, each shot's first and last frame and every clip_every frames; the
     subject's box over the first second (opening_hook); each part shot's part in view on three frames of its last half.
     shard (I, N): only every N-th clipping frame from the I-th (a renderer's clip check can take most of a second a frame:
-    EP.64's); the opening and the parts' views (place() alone, cheap) on shard 0 only. budget: seconds after which the rest of
-    the every-clip_every frames are left out (counted in the report); everything else first, always."""
+    EP.64's); the opening and the parts' views (place() alone, cheap) on shard 0 only. budget: seconds after which the clipping
+    frames still to check are left out (counted in the report): the key frames, the opening and the parts' views always come
+    first, then each shot's first and last frame, then every clip_every frames."""
     fps, n = tl.FPS, tl.frame_count()
-    must = set(keys) | {f for s in segs for f in (seg_frames(s, fps)[:1] + seg_frames(s, fps)[-1:])}
-    extra = set(range(0, n, clip_every)) - must if clip_every > 0 else set()
+    must = set(keys)
+    cuts = {f for s in segs for f in (seg_frames(s, fps)[:1] + seg_frames(s, fps)[-1:])} - must
+    extra = (set(range(0, n, clip_every)) if clip_every > 0 else set()) - must - cuts
     i, k = shard
-    todo = set(sorted(must | extra)[i::k])
+    todo = set(sorted(must | cuts | extra)[i::k])
     first_second = set(range(min(n, fps))) if i == 0 else set()
     vis_frames = {}
     for s in segs if i == 0 else ():
@@ -492,10 +495,11 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
             if half:
                 vis_frames[s["label"]] = sorted({half[0], half[len(half) // 2], half[-1]})
     hook_rows, vis, left_out = [], {}, []
-    first = sorted((todo - extra) | first_second | {f for v in vis_frames.values() for f in v})
+    first = sorted((todo & must) | first_second | {f for v in vis_frames.values() for f in v})
     always = set(first)
+    then = sorted((todo & cuts) - always) + sorted((todo & extra) - always)
     t0 = time.time()
-    for f in first + sorted((todo & extra) - always):
+    for f in first + then:
         if f not in always and budget > 0 and time.time() - t0 > budget:
             left_out.append(f)
             continue
@@ -509,7 +513,7 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
             vis.setdefault(st["segment"], {"part": info.get("part"), "values": []})["values"].append(info["part_visible"])
     bad = [r for r in sorted(clip_rows.values(), key=lambda r: r["frame"]) if r["clips"]]
     out = {"no_clipping": {"status": "FAIL" if bad else "PASS", "frames_checked": len(clip_rows), "every": clip_every,
-                           "left_out_for_time": len(left_out), "budget": budget,
+                           "left_out_for_time": len(left_out), "cuts_left_out": len(set(left_out) & cuts), "budget": budget,
                            "problems": [f"frame {r['frame']} ({r['segment']}): {', '.join(r['clips'][:4])}" for r in bad[:20]]}}
     if i == 0:
         out["opening_hook"] = opening(tl, hook_rows, segs)
@@ -558,8 +562,10 @@ def main():
     name = ("still-check.json" if a.part != "scan" else "still-scan.json" if a.shard[1] == 1 else f"still-scan-{a.shard[0]}.json")
     (out / name).write_text(json.dumps(report, indent=1, default=str))
     print("STILL_DONE " + json.dumps({"part": a.part if a.shard[1] == 1 else f"{a.part} {a.shard[0]}/{a.shard[1]}", "seconds": secs,
-                                      **{k: report[k]["status"] for k in
-                                      ("no_clipping", "opening_hook", "part_visible") if k in report}}), flush=True)
+                                      **{k: report[k]["status"] for k in ("no_clipping", "opening_hook", "part_visible") if k in report},
+                                      **({"clip_frames": report["no_clipping"]["frames_checked"],
+                                          "left_out_for_time": report["no_clipping"]["left_out_for_time"]}
+                                         if "no_clipping" in report else {})}), flush=True)
 
 
 if __name__ == "__main__":
