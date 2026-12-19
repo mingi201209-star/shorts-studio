@@ -214,20 +214,6 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/*/
-            /benchmarks/
-            /shorts_studio/
-            /assets/fonts/
-            /assets/polyhaven/
-            /examples/experiments/diff-film-request.json
-            /examples/episodes/*-audio/*.json
-            /examples/episodes/*-audio/capture/*.json
-            /examples/episodes/ep71-audio/
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
