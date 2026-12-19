@@ -45,8 +45,9 @@ Started 2026-12-19 KST on `claude/great-archimedes-2rofey`, right after EP.68 (a
 - [x] Topic, script, facts (from search extracts; to confirm on the pages: see the facts note).
 - [x] Narration captured (CI run 50408359471, 8 lines, 42.8 s of speech; frozen in `examples/episodes/ep69-audio/capture/`). Request pushed (`examples/experiments/andrew-narration-request.json`; `andrew-narration.yml` now runs on any
       `claude/**` branch).
-- [ ] Package `benchmarks/brake_squeal/` from `benchmarks/brake_vanes/` (the set) and `benchmarks/air_brake/` (the newest
-      assembler, gates, `still_frames()`, build_audio with `voice_onset`).
-- [ ] Storyboard, still check, preview, full render, publish kit: **need Blender and Poly Haven**. The Default cloud
-      environment blocks download.blender.org and dl.polyhaven.org (403); the shorts-studio environment allows them. Run the
-      rest in a session started on the shorts-studio environment.
+- [x] Facts read on the pages (2026-12-19 KST ~11:50): all 8 lines confirmed, the two pending claims included.
+- [x] Package `benchmarks/brake_squeal/` (sets on EP.59's, a section cut through the tab, sparks, timeline, renderer, overlay,
+      sound, assembler, tests, `.github/workflows/ep69-squeal-film.yml`) on `claude/epic-ramanujan-c8s1d3`.
+- [x] Still check (run 50437541571) PASS; preview 1 (run 50438695569) and the full render (run 50442502131): all 18 gates PASS.
+- [x] Publish kit `examples/episodes/ep69-publish-kit/` (title, description, pinned comment, thumbnail, gates).
+- Length 42.8 s: under the 45-55 s target (the narration's own length; see the kit). Not done: a human watch and listen.
