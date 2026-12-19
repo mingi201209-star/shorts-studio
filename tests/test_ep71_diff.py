@@ -76,3 +76,36 @@ def test_caption_width_and_cards():
     assert film.text_on_screen()["status"] == "PASS"
     ass = film.captions_ass(tl._audio(), (tl.AUDIO_DIR / "film.ass").read_text())
     assert film.base.widest_popped_px(ass) <= film.captions.MAX_LINE_PX
+
+
+def test_naming_and_reveal_on_camera():
+    script = tl.pace()["script"]
+    for name, beat in script["named_in_line"].items():
+        stamp = f"That's the {name}."
+        text = tl._audio()["beats"][beat - 1]["narration_en"]
+        assert stamp in text and len(stamp.split()) <= 8
+        assert name not in text.split(stamp)[0].lower()
+        state = tl.frame_state(round(tl.word_at(beat, name.split()[0]) * tl.FPS))
+        assert state["part"]["name"] == name
+    assert tl.frame_state(round(tl.word_at(9, "open") * tl.FPS))["segment"] == tl.REVEAL
+
+
+def test_dry_run_edit_all_shots():
+    from PIL import Image
+    from benchmarks.open_diff import diff_overlay
+
+    points = {"mesh": [157, 187], "left": [65, 222], "right": [195, 222]}
+    for shot in tl.segments():
+        st = tl.frame_state(round((shot["t0"] + shot["t1"]) * 0.5 * tl.FPS))
+        frame = Image.new("RGB", (270, 480), (25, 35, 65))
+        assert diff_overlay.frame(frame, [], st, points).size == frame.size
+
+
+def test_still_and_film_requests_share_the_renderer():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    w = (root / ".github/workflows/ep71-diff-film.yml").read_text()
+    assert "branches: [codex/ep71-differential]" in w
+    assert "render_diff_film.py" in w and "benchmarks/open_diff/assemble_diff_film.py" in w
+    assert "--patch-frames" in w and "--patch-panels" in w
