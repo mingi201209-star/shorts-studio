@@ -108,8 +108,10 @@ def main():
         p = a.out / "after" / f"{f:05d}.png"
         p.parent.mkdir(exist_ok=True)
         hero = [by_name[x] for x in rows[f]["hero"] if x in by_name]
+        keep = list(R.no_blur(ctx, state[f])) if hasattr(R, "no_blur") else []
         rec = RL.render_frame(S, lambda g: R.place(ctx, tl.frame_state(g, segs)), f, tl.FPS, segment_of=seg, hero=hero, path=p,
-                              last=n - 1, drift=not a.no_drift)
+                              last=n - 1, drift=not a.no_drift, no_blur=keep)
+        rows[f]["kept_sharp"] = rec["kept_sharp"]
         rows[f]["after_seconds"] = round(time.time() - t0, 2)
         rows[f]["after_render_seconds"] = rec.get("render_seconds")
         rows[f]["dof"] = rec.get("dof")

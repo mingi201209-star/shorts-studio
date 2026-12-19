@@ -17,6 +17,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from benchmarks.realism.params import realism_rule
+
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "assets/fonts/InterDisplay-Black.otf"
 PANEL = (270, 480)
@@ -133,6 +135,7 @@ def scan_report(out: Path) -> dict | None:
 
 def verdict(rep: dict) -> dict:
     gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
+    gates["realism"] = realism_rule(rep.get("renderer", ""), rep.get("realism"))     # EP.70 on: built with benchmarks/realism
     failed = [k for k, v in gates.items() if v.get("status") == "FAIL"]
     rows = [{**{k: r.get(k) for k in ("frame", "label", "segment", "clips", "subject_inside", "part", "part_visible")},
              "under_captions": under_captions(r)} for r in rep["key_frames"]]

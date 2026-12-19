@@ -150,6 +150,10 @@ summary (changed / still weak) and continue unless they object.
      clipping frames), EP.65 1 min 45 s (all 121). EP.68 locally (2026-12-18): with only the clipping frames under the limit
      its first process took 401 s (81 opening and part frames); its other two checked 2-3 clipping frames each in 40 s. Keep a
      new renderer's `place()` and clip check fast.
+   - From EP.70 the CAMERA panel is the film's own look (owner, 2026-12-19): the renderer's `build()` puts
+     `look.upgrade()` in `ctx["realism"]` and the still check renders the camera with motion blur, focus and rim
+     (`camera_picture`; the clay and wire panels stay plain). The verdict's `realism` row FAILs a new renderer without it.
+     It costs time: EP.69's 13 key frames took 63 s instead of 37 s locally (place() runs three times a frame for the blur).
    - The same locally: `blender -b --factory-startup -P benchmarks/still_check.py -- --renderer <renderer> --out <dir>`, then
      `python3 -m benchmarks.still_sheet <dir>`.
    - Look at the artifact `still-check` before anything else: `still-sheet-NNNNN.png` is one key frame, `still-sheet.png` all

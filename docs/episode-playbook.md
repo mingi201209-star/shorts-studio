@@ -107,6 +107,12 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
       snap at 2.3 s) and 57.8 % stayed at 2 h; judge frame 1 as a still at phone size (EP.15). No generic gate can judge "most dramatic", so the episode's visible_action rule checks that frame 1 shows that state (as
       EP.59's rule for A1 checks the disc's heat).
 - [ ] The last shot runs into the first frame's moment from the first frame's camera (loop), with no read-outs at the seam.
+- [ ] The look (owner, 2026-12-19: from EP.70, from the first still check on): the renderer's `build()` calls
+      `benchmarks.realism.look.upgrade()` (bevels, wear, background separation, rim, AgX grade) and its `main()` renders each frame
+      with `look.render_frame()` (motion blur, focus on the hero, drift). Studs, bolts, nuts, pins and rivets stay sharp by name;
+      give `no_blur(ctx, st)` for any other part that must not smear, and `hero(ctx, st)` for the part to focus on. Gate: the
+      still check's `realism` (FAIL for a renderer outside params.LEGACY_DIRS without it) and tests/test_realism_upgrades.py.
+      How: docs/realism-upgrades.md.
 
 ## 5. Storyboard review (where the quality comes from)
 Set up Blender if the container is fresh: `scripts/episode/setup_blender.sh`. Render one frame per shot (two for long shots) and look:

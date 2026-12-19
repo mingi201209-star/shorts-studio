@@ -76,7 +76,7 @@ def _fake_run(tmp: Path, clips: list[str], scan_status: str) -> Path:
     row = {"frame": 0, "label": "frame 1: the peak", "segment": "A1-crash", "set": "street", "card": "IN PARK", "caption_low": False,
            "clips": clips, "subject_box": [0.1, 0.9, 0.2, 0.6], "subject_inside": 1.0, "subject_width": 0.8, "part": None,
            "part_box": None, "part_visible": None, "panels": panels}
-    (tmp / "still-check.json").write_text(json.dumps({"renderer": "benchmarks/x/render_x_film.py", "size": [270, 480],
+    (tmp / "still-check.json").write_text(json.dumps({"renderer": "benchmarks/x/render_x_film.py", "realism": {"on": True}, "size": [270, 480],
                                                       "key_frames": [row], "seconds": {"total": 1.0}}))
     gate = {"status": scan_status, "problems": [] if scan_status == "PASS" else ["frame 9 (B1): a x b"]}
     (tmp / "still-scan.json").write_text(json.dumps({"no_clipping": gate, "opening_hook": {"status": "PASS", "problems": []},

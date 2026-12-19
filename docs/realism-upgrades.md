@@ -64,9 +64,49 @@ Notes for the renderer author:
 - `place()` runs three times per frame with motion blur on (f-1, f+1, f). It must be a pure function of the frame (it is, in every
   renderer since EP.63). Expensive telemetry inside place() costs 3x: EP.69 frame 147 spent 6 s there.
 - Deforming meshes (vertices moved in place) and lens changes do not blur; transforms do.
-- Pass `no_blur=[...]` for a hero detail on a fast-spinning part (EP.69's gouge on the disc, f900, smears with the disc).
+- Fasteners stay sharp by name; pass `no_blur=[...]` (or give the renderer a `no_blur(ctx, st)`) for any other part that must not
+  smear.
 - Override any setting: `dataclasses.replace(RP.FAST, rim_w=0, vignette=0.15)`; `wear_bump=True` for extreme macros.
 - Run the clip check after `upgrade()` as now: it sees the bevelled meshes.
+
+## From EP.70: the still check and the rule (owner, 2026-12-19)
+
+"EP.70부터 첫 still check부터 바로 benchmarks/realism/ 모듈을 적용해 줘. (회전 스터드/볼트처럼 뭉개지면 안 되는 부품은 필요 시
+no_blur 옵션 활용해 줘.)"
+
+- `still_check.camera_picture()`: when the renderer's `build()` returned `ctx["realism"]`, the CAMERA panel is rendered with
+  `look.render_frame()` (motion blur inside the shot, drift, focus and rim on the hero). The hero is the renderer's
+  `hero(ctx, st)` if it has one, else the still check's subject group. Each key frame's row in still-check.json has `realism`
+  (hero, f-number, what blurred, what was kept sharp); the report has `realism.on`.
+- The gate: still_sheet's verdict has a `realism` row: SKIP for the episode folders that existed before the rule
+  (`params.LEGACY_DIRS`), PASS for a renderer that built with the module, FAIL otherwise. tests/test_realism_upgrades.py also
+  fails if a new episode folder's code never calls `benchmarks.realism`'s `upgrade(`.
+- Kept sharp: every mesh named as a fastener (`Realism.sharp_names`: stud, bolt, nut, screw, rivet, lug, pin; whole words,
+  plurals too, not "plug") and whatever the renderer's `no_blur(ctx, st)` returns. It uses Cycles' per-object motion blur
+  switch, so a stud stays sharp even though its parent hub spins (dropping the stud's own keys did not: it inherits the hub's
+  motion). EP.69 f900: the five studs and the axle nut sharp, the friction ring still blurred by its spin
+  (`docs/evidence/realism-sharp-fasteners-ep69-f654-f900.jpg`).
+
+A renderer for EP.70 adds, beside `place()`:
+
+```python
+def hero(ctx, st):          # optional: the part to focus on and light from behind
+    return [o for o in ctx["groups"]["pump gear"] if not o.hide_render]
+
+def no_blur(ctx, st):       # optional: parts that must not smear (fasteners are already kept sharp by name)
+    return ctx["groups"].get("timing marks", [])
+```
+
+Two bugs found while wiring it in, both fixed in look.py:
+- The bevel modifier went last in the stack. EP.69's tab section is cut by boolean modifiers, and a boolean passes the bevel
+  weight attribute to the edges it makes **uninitialised**: weights of 1e22 on some runs, a bevel that filled the picture black
+  (f565: everything black but the glowing tab). The bevel now goes first in the stack, before any boolean, array or solidify.
+- A flat hero facing the camera has no depth along the view, so `auto_fstop` opened to f/1.8. The depth to keep sharp is now at
+  least half the hero's largest size (`params.focus_depth`); a box with non-finite or absurd corners leaves the renderer's focus.
+
+After the fixes, EP.69's 13 key frames through the still check: realism PASS, every CAMERA panel within a few grey levels of
+the plain render's brightness, no clips; 4 x 3 renders of f456/f565/f792 with blur, drift, focus and rim switched off in
+turn all came out right.
 
 ## Before / after on EP.69's scene (local, 2026-12-19)
 

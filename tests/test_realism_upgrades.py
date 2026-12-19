@@ -113,3 +113,44 @@ def test_sheet(tmp_path):
     p = sheet.sheet(tmp_path, rows)
     im = Image.open(p)
     assert im.size[0] > 4 * 27 and im.size[1] > 48
+
+
+# ---------------------------------------------------------------- the EP.70+ rule (owner, 2026-12-19)
+
+def test_fasteners_are_kept_sharp_by_name():
+    for n in ("Corner hub stud 3", "Corner hub axle nut", "Lug nuts", "Section caliper slide pin -1", "M8 bolt", "Rivet 2"):
+        assert P.is_sharp_name(n), n
+    for n in ("Plug", "Donut", "Corner scored disc vane 03", "Caliper pad in tab", "Spindle"):
+        assert not P.is_sharp_name(n), n
+
+
+def test_a_flat_hero_still_gets_depth():
+    assert P.focus_depth(0.0, 0.04) == 0.02                       # EP.69's tab, face-on: f/1.8 before this
+    assert P.focus_depth(0.3, 0.1) == 0.3
+
+
+def test_legacy_list_is_every_episode_before_ep70():
+    dirs = {p.parent.name for p in (ROOT / "benchmarks").glob("*/render_*.py")}
+    assert {"brake_squeal", "wide_turn", "mud_flaps", "parking_pawl"} <= P.LEGACY_DIRS
+    assert "realism" not in P.LEGACY_DIRS
+    new = sorted(dirs - P.LEGACY_DIRS)
+    for d in new:                                                  # an EP.70+ renderer builds its scene with the module
+        src = "\n".join(p.read_text() for p in (ROOT / "benchmarks" / d).glob("*.py"))
+        assert "benchmarks.realism" in src and "upgrade(" in src, f"benchmarks/{d}: use benchmarks/realism (docs/realism-upgrades.md)"
+
+
+def test_still_check_realism_gate():
+    assert P.episode_dir("benchmarks/brake_squeal/render_squeal_film.py") == "brake_squeal"
+    assert P.realism_rule("benchmarks/brake_squeal/render_squeal_film.py", None)["status"] == "SKIP"
+    assert P.realism_rule("benchmarks/oil_pump/render_pump_film.py", {"on": False})["status"] == "FAIL"
+    assert P.realism_rule("benchmarks/oil_pump/render_pump_film.py", None)["status"] == "FAIL"
+    assert P.realism_rule("benchmarks/oil_pump/render_pump_film.py", {"on": True})["status"] == "PASS"
+
+
+def test_still_sheet_verdict_carries_the_realism_gate():
+    from benchmarks import still_sheet
+    rep = {"renderer": "benchmarks/oil_pump/render_pump_film.py", "key_frames": [], "realism": {"on": False}}
+    v = still_sheet.verdict(rep)
+    assert v["gates"]["realism"]["status"] == "FAIL" and "realism" in v["failed"] and v["status"] == "FAIL"
+    rep["realism"] = {"on": True}
+    assert still_sheet.verdict(rep)["gates"]["realism"]["status"] == "PASS"

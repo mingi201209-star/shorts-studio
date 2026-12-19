@@ -15,6 +15,7 @@ OpenImageDenoise:
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field, replace
 
 COC_MM = 0.03                       # circle of confusion for the 36 mm-wide sensor the renderers use (lf02_moon.common.apply_cam)
@@ -44,6 +45,8 @@ class Realism:
     dof_depth_k: float = 1.6                 # in focus: this many times the hero part's own depth
     motion_blur: bool = True
     shutter: float = 0.5                     # in frames (180 degrees)
+    sharp_names: tuple = ("stud", "bolt", "nut", "screw", "rivet", "lug", "pin")   # never blurred (owner, 2026-12-19): small
+                                             # fasteners on a spinning part stay readable; a renderer adds more with no_blur
     organic_deg: float = 0.18                # camera drift: peak rotation (degrees)
     organic_pos: float = 0.004               # ... and peak translation, as a share of the distance to the target
     organic_hz: float = 0.35                 # its main frequency
@@ -61,6 +64,7 @@ class Realism:
 
 
 FAST = Realism()
+FAST_SHARP = FAST.sharp_names
 
 
 # ---------------------------------------------------------------- 1. materials: which wear a material gets
@@ -157,6 +161,12 @@ def auto_fstop(lens_mm: float, distance_m: float, depth_m: float, k: float = 1.6
     return round(min(FSTOP_RANGE[1], max(FSTOP_RANGE[0], n)), 2)
 
 
+def focus_depth(depth_along_view: float, size: float) -> float:
+    """The depth to keep sharp: the hero's depth along the view, but at least half its largest size (a flat part facing the
+    camera has no depth: EP.69's tab came out at f/1.8 with everything off its plane blurred)."""
+    return max(depth_along_view, 0.5 * size)
+
+
 def depth_of_field_m(fstop: float, lens_mm: float, distance_m: float, coc_mm: float = COC_MM) -> float:
     u = distance_m * 1000.0
     return 2.0 * fstop * coc_mm * u * u / lens_mm ** 2 / 1000.0
@@ -192,6 +202,41 @@ def blur_neighbour(f: int, segment_of, first: int = 0, last: int | None = None) 
     prev = f - 1 if f - 1 >= first and segment_of(f - 1) == segment_of(f) else f
     nxt = f + 1 if (last is None or f + 1 <= last) and segment_of(f + 1) == segment_of(f) else f
     return prev, nxt
+
+
+def is_sharp_name(name: str, words=FAST_SHARP) -> bool:
+    """A fastener by its name's words ("Corner stud 3", "Lug nut", "slide-pin bolt"; plural too; not "plug" or "donut")."""
+    toks = [t for t in re.split(r"[^a-z]+", name.lower()) if t]
+    return any(t == w or t == w + "s" or t == w + "es" for t in toks for w in words)
+
+
+# ---------------------------------------------------------------- the rule: every renderer from EP.70 on uses this module
+
+# the episode folders that existed when the rule came in (EP.69 and before, 2026-12-19): their still checks are not held to it
+LEGACY_DIRS = frozenset("""abs_brake air_brake airbag attenuator_truck bascule_bridge belt_limiter bird_strike black_box blade_lifter
+brake_squeal brake_vanes bridge_ice buffer_stop cable_barrier can_opener car_tower carrier_wire coaster_brakes crumple_zone doorhandle
+elevator_safety elk_test esc_stability following frit fuel_breakaway guardrail_end headrest hydrolock hydroplaning identity ignition
+launch_deluge lf02_moon longform manhole_blast moose mud_flaps musical_road parking_pawl pedal plane_lightning radiator_cap
+reentry_shield road_safety road_zipper rock_net roller_barrier rollover runway_emas safer_barrier sand_barrels security_bollard
+ship_dolphin side_pole small_overlap snowmelt_road space_shield speed_bump speed_energy spike_strip submersible_bridge swivel_bridge
+tempered_glass tire_blowout trailer_sway truck_net tuned_damper tyre_hairs underride voice wedge_barrier wheel_off wide_turn""".split())
+
+
+def episode_dir(renderer_path: str) -> str:
+    parts = [p for p in re.split(r"[\\/]+", renderer_path) if p]
+    return parts[parts.index("benchmarks") + 1] if "benchmarks" in parts[:-1] else (parts[-2] if len(parts) > 1 else "")
+
+
+def realism_rule(renderer_path: str, realism: dict | None) -> dict:
+    """The still check's realism gate: a renderer outside LEGACY_DIRS must have built its scene with look.upgrade()
+    (still_check reports it as realism.on)."""
+    d = episode_dir(renderer_path)
+    if d in LEGACY_DIRS:
+        return {"status": "SKIP", "note": "made before EP.70", "problems": []}
+    if realism and realism.get("on"):
+        return {"status": "PASS", "problems": []}
+    return {"status": "FAIL", "problems": [(f"{d}: the scene was built without benchmarks/realism (look.upgrade in build(); "
+                                            "docs/realism-upgrades.md)")]}
 
 
 # ---------------------------------------------------------------- 4. compositor

@@ -237,6 +237,9 @@ def bevel_all(objs, R: P.Realism = P.FAST) -> dict:
         m.segments = R.bevel_segments
         m.use_clamp_overlap = True
         m.miter_outer = "MITER_ARC"
+        # first in the stack: a later boolean/array/solidify passes the weight attribute on to the edges it makes uninitialised
+        # (EP.69's tab section: garbage weights of 1e22, a bevel that filled the screen black)
+        o.modifiers.move(len(o.modifiers) - 1, 0)
         out[o.name] = marked[me.name]
     return out
 
@@ -355,7 +358,10 @@ def focus(cam, hero_objs, R: P.Realism = P.FAST) -> dict | None:
     o = m.translation
     zs = [(p - o).dot(fwd) for p in corners]
     dist = max(0.01, (c - o).dot(fwd))
-    depth = max(zs) - min(zs)
+    size = max((corners[-1] - corners[0])[:])
+    if not all(math.isfinite(z) for z in zs) or size > 1e3:
+        return None                                              # a broken box: leave the renderer's own focus
+    depth = P.focus_depth(max(zs) - min(zs), size)
     d = cam.data
     d.dof.use_dof = True
     d.dof.focus_object = None
@@ -445,6 +451,14 @@ class MotionBlur:
             o.animation_data_clear()
             o.matrix_basis = m
         self.keyed = []
+
+
+def _ancestors(o) -> list:
+    out = []
+    while o.parent is not None:
+        o = o.parent
+        out.append(o)
+    return out
 
 
 def _same(p, q, eps: float = 1e-7) -> bool:
@@ -540,8 +554,10 @@ def upgrade(sc, cam, parts, R: P.Realism = P.FAST, world: str = "keep", rot_z: f
 def render_frame(S: State, pose_at, f: int, fps: float, segment_of=None, hero=None, path=None, seed: int = 0, last: int | None = None,
                  drift: bool = True, no_blur=()) -> dict:
     """Pose frame f (with motion blur from f-1/f+1 inside the same segment), drift the camera, focus on the hero, aim the rim,
-    render to path (if given). pose_at(g) must pose the whole scene at frame g (the renderer's place()). no_blur: objects kept
-    sharp (a hero detail on a fast spinning part, e.g. EP.69's gouge on the disc)."""
+    render to path (if given). pose_at(g) must pose the whole scene at frame g (the renderer's place()).
+
+    Kept sharp (Cycles' per-object motion blur off, so also a child of a spinning parent, e.g. EP.69's studs on the hub): the objects
+    in no_blur and every object named as a fastener (R.sharp_names: stud, bolt, nut, ...). The rest of the part still blurs."""
     info = {}
     hero = list(hero or [])
 
@@ -555,20 +571,30 @@ def render_frame(S: State, pose_at, f: int, fps: float, segment_of=None, hero=No
         prev, nxt = P.blur_neighbour(f, segment_of, 0, last)
     else:
         prev, nxt = f, f
-    skip = {o.name for o in no_blur}
-    objs = [o for o in S.sc.objects if o.type in ("MESH", "CURVE", "EMPTY", "CAMERA") and o.name not in skip]
-    keyed = S.blur.prepare(pose, f, prev, nxt, objs)
-    rec = {"blur_from": [prev, nxt], "keyed": keyed}
+    keyed = S.blur.prepare(pose, f, prev, nxt)
+    sharp = {o.name: o for o in no_blur}
+    if S.R.sharp_names:
+        sharp.update({o.name: o for o in S.sc.objects if o.type in ("MESH", "CURVE") and P.is_sharp_name(o.name, S.R.sharp_names)})
+    was = {n: o.cycles.use_motion_blur for n, o in sharp.items()}
+    moving = set(S.blur.keyed)
+    rec = {"blur_from": [prev, nxt], "keyed": keyed,                      # kept sharp where it moves (itself or a parent)
+           "kept_sharp": sorted(n for n, o in sharp.items() if moving & {o, *_ancestors(o)})}
     if hero:
         rec["dof"] = focus(S.cam, hero, S.R)
         c, _ = hero_box(hero)
         if S.rim and c is not None:
             S.rim.aim(S.cam.matrix_world.translation, c)
-    if path is not None:
-        t0 = time.time()
-        S.sc.render.filepath = str(path)
-        bpy.ops.render.render(write_still=True)
-        rec["render_seconds"] = round(time.time() - t0, 2)
-    S.blur.clear()
+    try:
+        for o in sharp.values():
+            o.cycles.use_motion_blur = False
+        if path is not None:
+            t0 = time.time()
+            S.sc.render.filepath = str(path)
+            bpy.ops.render.render(write_still=True)
+            rec["render_seconds"] = round(time.time() - t0, 2)
+    finally:
+        for n, o in sharp.items():
+            o.cycles.use_motion_blur = was[n]
+        S.blur.clear()
     rec["place"] = info.get(f)
     return rec

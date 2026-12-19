@@ -454,9 +454,32 @@ def part_rule(rows: list[dict]) -> dict:
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "shots": rows}
 
 
+def camera_picture(R, ctx, tl, segs, st, f: int, path: Path) -> tuple[dict, dict | None]:
+    """place() and the camera's real picture. A scene built with benchmarks/realism (ctx["realism"]: look.upgrade in the renderer's
+    build(), every renderer from EP.70 on) is pictured the film's way: motion blur from f-1/f+1 inside the shot, the drift, focus
+    and rim on the hero (the renderer's hero(ctx, st), else the still check's subject group), fasteners and the renderer's
+    no_blur(ctx, st) kept sharp. Returns (place()'s info for frame f, what the realism did or None)."""
+    sc = ctx["sc"]
+    S = ctx.get("realism")
+    if S is None:
+        info = R.place(ctx, st)
+        sc.render.use_motion_blur = False
+        render(sc, path)
+        return info, None
+    from benchmarks.realism import look as RL
+    n = tl.frame_count()
+    info = R.place(ctx, st)
+    hero = list(R.hero(ctx, st)) if hasattr(R, "hero") else (subject_groups(R, ctx, st, [], renderable(sc)) or [[]])[0]
+    keep = list(R.no_blur(ctx, st)) if hasattr(R, "no_blur") else []
+    sc.render.use_motion_blur = S.R.motion_blur
+    rec = RL.render_frame(S, lambda g: R.place(ctx, st if g == f else tl.frame_state(g, segs)), f, tl.FPS,
+                          segment_of=lambda g: tl.frame_state(max(0, min(n - 1, g)), segs).get("segment"), hero=hero, path=path,
+                          last=n - 1, no_blur=keep)
+    return rec["place"] or info, {"hero": [o.name for o in hero], **{k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from")}}
+
+
 def render_keys(R, ctx, tl, segs, keys: dict, out: Path, size: tuple) -> tuple[list[dict], dict]:
     """Each key frame's eight panels and its numbers; also each key frame's clips."""
-    sc = ctx["sc"]
     low = set(getattr(tl, "CAPTION_LOW", ()))
     looks = Looks(ctx)
     rows, clip_rows = {}, {}
@@ -464,18 +487,18 @@ def render_keys(R, ctx, tl, segs, keys: dict, out: Path, size: tuple) -> tuple[l
     for f, label in sorted(keys.items(), key=lambda kv: (tl.frame_state(kv[0], segs)["set"] != "street", kv[0])):
         t1 = time.time()
         st = tl.frame_state(f, segs)
-        info = R.place(ctx, st)
+        info, real = camera_picture(R, ctx, tl, segs, st, f, out / f"{f:05d}_camera_solid.png")
         clips = clips_of(R, ctx, st)
         clip_rows[f] = {"frame": f, "segment": st.get("segment"), "clips": clips}
         inside, width = hook_gate.box_metrics(info["subject_box"]) if info.get("subject_box") else (None, None)
-        sc.render.use_motion_blur = False
-        render(sc, out / f"{f:05d}_camera_solid.png")
         rows[f] = {"frame": f, "label": label, "segment": st.get("segment"), "set": st.get("set"), "card": st.get("card"),
                    "caption_low": st.get("segment") in low, "clips": clips, "subject_box": info.get("subject_box"),
                    "subject_inside": None if inside is None else round(inside, 3),
                    "subject_width": None if width is None else round(width, 3), "part": info.get("part"),
                    "part_box": info.get("part_box"), "part_visible": info.get("part_visible"),
                    "panels": {"camera_solid": f"{out.name}/{f:05d}_camera_solid.png"}, "seconds": round(time.time() - t1, 1)}
+        if real is not None:
+            rows[f]["realism"] = real
     # pass 2, the clay and wire looks (every key frame inside one Looks: its hiding and showing costs the real picture a reload)
     with looks:
         for f in sorted(rows):
@@ -558,6 +581,16 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
     return out
 
 
+def realism_report(ctx) -> dict:
+    """Whether the renderer built its scene with benchmarks/realism (still_sheet's realism gate) and what it set up."""
+    S = ctx.get("realism")
+    if S is None:
+        return {"on": False}
+    rep = S.report
+    return {"on": True, "materials_worn": sum(1 for v in rep.get("wear", {}).values() if v), "bevelled_objects": len(rep.get("bevel", {})),
+            "motion_blur": S.R.motion_blur, "sharp_names": list(S.R.sharp_names), "look": S.R.look}
+
+
 def _bit_reverse(k: int, n: int) -> int:
     """k's place in a van der Corput order over range(n): 0, n/2, n/4, 3n/4, ... (a prefix of it spreads over the whole range)."""
     bits = max(1, (n - 1).bit_length())
@@ -587,7 +620,7 @@ def main():
     keys, has_hook = key_frames(tl, frame_list(a.frames))
     secs["pick"] = round(time.time() - t0, 1)
     report = {"renderer": a.renderer, "size": list(size), "fps": tl.FPS, "frame_count": tl.frame_count(), "still_frames_hook": has_hook,
-              "trees": not a.no_trees, "fx": not a.no_fx, "part": a.part}
+              "trees": not a.no_trees, "fx": not a.no_fx, "part": a.part, "realism": realism_report(ctx)}
     if not has_hook:
         report["warnings"] = ["the timeline has no still_frames(): only frame 1 and the last frame are key frames; "
                               "add its collisions and contacts"]
