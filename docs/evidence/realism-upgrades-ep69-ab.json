@@ -1,0 +1,409 @@
+{
+ "renderer": "benchmarks/brake_squeal/render_squeal_film.py",
+ "size": "540x960",
+ "samples": 16,
+ "world": "keep",
+ "frames": [
+  {
+   "frame": 0,
+   "segment": "A1-hook",
+   "before_seconds": 14.41,
+   "clips_before": [],
+   "hero": [
+    "Corner scored disc inboard plate",
+    "Corner scored disc outboard plate",
+    "Corner scored disc vane 00",
+    "Corner scored disc vane 01",
+    "Corner scored disc vane 02",
+    "Corner scored disc vane 03",
+    "Corner scored disc vane 04",
+    "Corner scored disc vane 05",
+    "Corner scored disc vane 06",
+    "Corner scored disc vane 07",
+    "Corner scored disc vane 08",
+    "Corner scored disc vane 09",
+    "Corner scored disc vane 10",
+    "Corner scored disc vane 11",
+    "Corner scored disc vane 12",
+    "Corner scored disc vane 13",
+    "Corner scored disc vane 14",
+    "Corner scored disc vane 15",
+    "Corner scored disc vane 16",
+    "Corner scored disc vane 17",
+    "Corner scored disc vane 18",
+    "Corner scored disc vane 19",
+    "Corner scored disc vane 20",
+    "Corner scored disc vane 21",
+    "Corner scored disc vane 22",
+    "Corner scored disc vane 23",
+    "Corner scored disc vane 24",
+    "Corner scored disc vane 25",
+    "Corner scored disc vane 26",
+    "Corner scored disc vane 27",
+    "Corner scored disc vane 28",
+    "Corner scored disc vane 29",
+    "Corner scored disc vane 30",
+    "Corner scored disc vane 31",
+    "Corner scored disc vane 32",
+    "Corner scored disc vane 33",
+    "Corner scored disc vane 34",
+    "Corner scored disc vane 35",
+    "Corner scored disc hat"
+   ],
+   "after_seconds": 18.46,
+   "after_render_seconds": 18.3,
+   "dof": {
+    "focus_m": 0.4459,
+    "depth_m": 0.2871,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    0,
+    1
+   ],
+   "keyed": 2
+  },
+  {
+   "frame": 147,
+   "segment": "B1-clamp",
+   "before_seconds": 13.65,
+   "clips_before": [],
+   "hero": [
+    "Caliper housing",
+    "Caliper bridge",
+    "Caliper finger -1",
+    "Caliper ear -1",
+    "Caliper slide pin -1",
+    "Caliper pin bolt -1",
+    "Caliper finger +1",
+    "Caliper ear +1",
+    "Caliper slide pin +1",
+    "Caliper pin bolt +1",
+    "Caliper bleed screw",
+    "Caliper bleed cap",
+    "Caliper hose",
+    "Caliper banjo",
+    "Caliper boot",
+    "Caliper piston"
+   ],
+   "after_seconds": 22.49,
+   "after_render_seconds": 16.26,
+   "dof": {
+    "focus_m": 0.2944,
+    "depth_m": 0.3856,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    146,
+    148
+   ],
+   "keyed": 2
+  },
+  {
+   "frame": 201,
+   "segment": "B3-thinner",
+   "before_seconds": 11.15,
+   "clips_before": [],
+   "hero": [
+    "Section caliper pad in backing",
+    "Section caliper pad in shim",
+    "Section caliper pad in block 0",
+    "Section caliper pad in tab"
+   ],
+   "after_seconds": 13.84,
+   "after_render_seconds": 13.64,
+   "dof": {
+    "focus_m": 0.192,
+    "depth_m": 0.0648,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    200,
+    202
+   ],
+   "keyed": 7
+  },
+  {
+   "frame": 260,
+   "segment": "C1-new",
+   "before_seconds": 7.64,
+   "clips_before": [],
+   "hero": [
+    "Bench new pad backing",
+    "Bench new pad shim",
+    "Bench new pad block 0",
+    "Bench new pad block 1",
+    "Bench new pad tab"
+   ],
+   "after_seconds": 8.58,
+   "after_render_seconds": 8.49,
+   "dof": {
+    "focus_m": 0.2121,
+    "depth_m": 0.0887,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    259,
+    261
+   ],
+   "keyed": 1
+  },
+  {
+   "frame": 318,
+   "segment": "C2-hidden",
+   "before_seconds": 10.94,
+   "clips_before": [],
+   "hero": [
+    "Wheel tyre",
+    "Wheel barrel",
+    "Wheel face",
+    "Wheel spoke 0",
+    "Wheel spoke 1",
+    "Wheel spoke 2",
+    "Wheel spoke 3",
+    "Wheel spoke 4"
+   ],
+   "after_seconds": 15.05,
+   "after_render_seconds": 14.98,
+   "dof": {
+    "focus_m": 0.961,
+    "depth_m": 0.6481,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    317,
+    319
+   ],
+   "keyed": 2
+  },
+  {
+   "frame": 456,
+   "segment": "D2-gap",
+   "before_seconds": 11.73,
+   "clips_before": [],
+   "hero": [
+    "Tab cut caliper pad in tab"
+   ],
+   "after_seconds": 15.95,
+   "after_render_seconds": 15.03,
+   "dof": {
+    "focus_m": 0.141,
+    "depth_m": 0.0175,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    456,
+    457
+   ],
+   "keyed": 1
+  },
+  {
+   "frame": 565,
+   "segment": "E2-touch",
+   "before_seconds": 12.87,
+   "clips_before": [],
+   "hero": [
+    "Tab cut caliper pad in tab"
+   ],
+   "after_seconds": 16.49,
+   "after_render_seconds": 15.85,
+   "dof": {
+    "focus_m": 0.0809,
+    "depth_m": 0.0183,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    564,
+    566
+   ],
+   "keyed": 1
+  },
+  {
+   "frame": 654,
+   "segment": "F1-brake",
+   "before_seconds": 10.61,
+   "clips_before": [],
+   "hero": [
+    "Wheel tyre",
+    "Wheel barrel",
+    "Wheel face",
+    "Wheel spoke 0",
+    "Wheel spoke 1",
+    "Wheel spoke 2",
+    "Wheel spoke 3",
+    "Wheel spoke 4"
+   ],
+   "after_seconds": 13.15,
+   "after_render_seconds": 13.07,
+   "dof": {
+    "focus_m": 0.9703,
+    "depth_m": 0.5741,
+    "fstop": 19.229999542236328
+   },
+   "clips_after": [],
+   "blur_from": [
+    653,
+    655
+   ],
+   "keyed": 2
+  },
+  {
+   "frame": 792,
+   "segment": "G1-runout",
+   "before_seconds": 11.17,
+   "clips_before": [],
+   "hero": [
+    "Section caliper pad in backing",
+    "Section caliper pad in shim"
+   ],
+   "after_seconds": 12.73,
+   "after_render_seconds": 12.6,
+   "dof": {
+    "focus_m": 0.1835,
+    "depth_m": 0.0633,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    791,
+    793
+   ],
+   "keyed": 0
+  },
+  {
+   "frame": 900,
+   "segment": "H1-gouge",
+   "before_seconds": 16.56,
+   "clips_before": [],
+   "hero": [
+    "Corner scored disc inboard plate",
+    "Corner scored disc outboard plate",
+    "Corner scored disc vane 00",
+    "Corner scored disc vane 01",
+    "Corner scored disc vane 02",
+    "Corner scored disc vane 03",
+    "Corner scored disc vane 04",
+    "Corner scored disc vane 05",
+    "Corner scored disc vane 06",
+    "Corner scored disc vane 07",
+    "Corner scored disc vane 08",
+    "Corner scored disc vane 09",
+    "Corner scored disc vane 10",
+    "Corner scored disc vane 11",
+    "Corner scored disc vane 12",
+    "Corner scored disc vane 13",
+    "Corner scored disc vane 14",
+    "Corner scored disc vane 15",
+    "Corner scored disc vane 16",
+    "Corner scored disc vane 17",
+    "Corner scored disc vane 18",
+    "Corner scored disc vane 19",
+    "Corner scored disc vane 20",
+    "Corner scored disc vane 21",
+    "Corner scored disc vane 22",
+    "Corner scored disc vane 23",
+    "Corner scored disc vane 24",
+    "Corner scored disc vane 25",
+    "Corner scored disc vane 26",
+    "Corner scored disc vane 27",
+    "Corner scored disc vane 28",
+    "Corner scored disc vane 29",
+    "Corner scored disc vane 30",
+    "Corner scored disc vane 31",
+    "Corner scored disc vane 32",
+    "Corner scored disc vane 33",
+    "Corner scored disc vane 34",
+    "Corner scored disc vane 35",
+    "Corner scored disc hat"
+   ],
+   "after_seconds": 19.95,
+   "after_render_seconds": 19.75,
+   "dof": {
+    "focus_m": 0.1778,
+    "depth_m": 0.2571,
+    "fstop": 22.0
+   },
+   "clips_after": [],
+   "blur_from": [
+    899,
+    901
+   ],
+   "keyed": 2
+  }
+ ],
+ "upgrade": {
+  "materials_worn": {
+   "Wheel arch liner": "paint",
+   "Car paint red": "paint",
+   "Bracket cast iron": "paint",
+   "Rubber": "rubber",
+   "Zinc plated steel": "metal",
+   "Caliper black paint": "paint",
+   "Pad backing plate": "paint",
+   "Pad shim": "metal",
+   "Piston chrome": "metal",
+   "Hub steel": "metal",
+   "Disc cast iron": "paint",
+   "Disc hat coating": "metal",
+   "Knuckle casting": "paint",
+   "Spring powder coat": "paint",
+   "Damper paint": "paint",
+   "Dust shield paint": "paint"
+  },
+  "materials_left": [
+   "Disc friction face (scored)",
+   "Section face iron",
+   "Section face steel"
+  ],
+  "bevelled_objects": 87,
+  "bevelled_edges": 16420,
+  "setup_seconds": 0.34
+ },
+ "new_clips": [],
+ "seconds": {
+  "before": 120.7,
+  "after": 156.7,
+  "ratio": 1.3
+ },
+ "settings": {
+  "bevel_mm": 0.6,
+  "bevel_angle_deg": 35.0,
+  "bevel_segments": 2,
+  "bevel_max_polys": 250000,
+  "wear": 1.0,
+  "wear_bump": false,
+  "world_light": 1.0,
+  "world_seen": 0.6,
+  "rim_w": 60.0,
+  "rim_colour": [
+   0.82,
+   0.89,
+   1.0
+  ],
+  "rim_elevation_deg": 28.0,
+  "rim_side_deg": 32.0,
+  "dof": true,
+  "dof_depth_k": 1.6,
+  "motion_blur": true,
+  "shutter": 0.5,
+  "organic_deg": 0.18,
+  "organic_pos": 0.004,
+  "organic_hz": 0.35,
+  "look": "AgX - Medium High Contrast",
+  "exposure": 0.0,
+  "bloom": [
+   1.6,
+   0.18,
+   0.45
+  ],
+  "vignette": 0.22,
+  "vignette_start": 0.55
+ }
+}
