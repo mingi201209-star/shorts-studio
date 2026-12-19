@@ -1,0 +1,41 @@
+{
+  "text": "Two wheels driving? Only one's spinning.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Two",
+      "start": 0.1,
+      "end": 0.363875
+    },
+    {
+      "text": "wheels",
+      "start": 0.377791,
+      "end": 0.641666
+    },
+    {
+      "text": "driving",
+      "start": 0.655541,
+      "end": 1.113874
+    },
+    {
+      "text": "Only",
+      "start": 1.522208,
+      "end": 1.897208
+    },
+    {
+      "text": "one's",
+      "start": 1.911125,
+      "end": 2.202791
+    },
+    {
+      "text": "spinning",
+      "start": 2.216666,
+      "end": 2.647207
+    }
+  ],
+  "duration": 3.072,
+  "audio_sha256": "5734eb64987145baeb7e2842aa5267ceb665dac89a1c7283412f31f4fa9ca653",
+  "available_seconds": 2.54,
+  "fits": false
+}

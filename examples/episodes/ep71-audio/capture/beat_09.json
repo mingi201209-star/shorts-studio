@@ -1,0 +1,31 @@
+{
+  "text": "That's the open differential.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.391666
+    },
+    {
+      "text": "the",
+      "start": 0.405541,
+      "end": 0.572207
+    },
+    {
+      "text": "open",
+      "start": 0.6,
+      "end": 0.933333
+    },
+    {
+      "text": "differential",
+      "start": 0.947208,
+      "end": 1.655541
+    }
+  ],
+  "duration": 2.064,
+  "audio_sha256": "7fe1a5b2a88ac59fd695856fb5f3c77889986b124ddb7ae3a33bb8be906baa29",
+  "available_seconds": 1.8599999999999994,
+  "fits": false
+}

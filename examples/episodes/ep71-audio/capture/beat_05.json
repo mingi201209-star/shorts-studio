@@ -1,0 +1,101 @@
+{
+  "text": "That's the spider gear. Its teeth mesh with both side gears. But something has to carry it around.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "the",
+      "start": 0.391666,
+      "end": 0.488874
+    },
+    {
+      "text": "spider",
+      "start": 0.502791,
+      "end": 1.016666
+    },
+    {
+      "text": "gear",
+      "start": 1.030541,
+      "end": 1.391666
+    },
+    {
+      "text": "Its",
+      "start": 1.8,
+      "end": 2.05
+    },
+    {
+      "text": "teeth",
+      "start": 2.063875,
+      "end": 2.32775
+    },
+    {
+      "text": "mesh",
+      "start": 2.341666,
+      "end": 2.591666
+    },
+    {
+      "text": "with",
+      "start": 2.605541,
+      "end": 2.758332
+    },
+    {
+      "text": "both",
+      "start": 2.772208,
+      "end": 3.063874
+    },
+    {
+      "text": "side",
+      "start": 3.077791,
+      "end": 3.411124
+    },
+    {
+      "text": "gears",
+      "start": 3.425,
+      "end": 3.855541
+    },
+    {
+      "text": "But",
+      "start": 4.258333,
+      "end": 4.480541
+    },
+    {
+      "text": "something",
+      "start": 4.494458,
+      "end": 4.855583
+    },
+    {
+      "text": "has",
+      "start": 4.869458,
+      "end": 5.077791
+    },
+    {
+      "text": "to",
+      "start": 5.091666,
+      "end": 5.188874
+    },
+    {
+      "text": "carry",
+      "start": 5.202791,
+      "end": 5.563916
+    },
+    {
+      "text": "it",
+      "start": 5.577791,
+      "end": 5.674999
+    },
+    {
+      "text": "around",
+      "start": 5.688875,
+      "end": 6.175
+    }
+  ],
+  "duration": 6.6,
+  "audio_sha256": "431baa69883e35f78e70073875e839cd12ac0df5e176feeeb45b541ac1bf5142",
+  "available_seconds": 6.620000000000001,
+  "fits": false
+}

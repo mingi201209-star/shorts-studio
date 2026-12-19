@@ -1,0 +1,111 @@
+{
+  "text": "That's the carrier. So now it sweeps the spider gear around, driving both wheels together. But what about that turn?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.391666
+    },
+    {
+      "text": "the",
+      "start": 0.405541,
+      "end": 0.516666
+    },
+    {
+      "text": "carrier",
+      "start": 0.530541,
+      "end": 1.127749
+    },
+    {
+      "text": "So",
+      "start": 1.536125,
+      "end": 1.786125
+    },
+    {
+      "text": "now",
+      "start": 1.8,
+      "end": 2.022208
+    },
+    {
+      "text": "it",
+      "start": 2.036125,
+      "end": 2.119458
+    },
+    {
+      "text": "sweeps",
+      "start": 2.133333,
+      "end": 2.536124
+    },
+    {
+      "text": "the",
+      "start": 2.55,
+      "end": 2.647208
+    },
+    {
+      "text": "spider",
+      "start": 2.661125,
+      "end": 3.133333
+    },
+    {
+      "text": "gear",
+      "start": 3.147208,
+      "end": 3.355541
+    },
+    {
+      "text": "around",
+      "start": 3.369458,
+      "end": 3.855583
+    },
+    {
+      "text": "driving",
+      "start": 4.175,
+      "end": 4.619458
+    },
+    {
+      "text": "both",
+      "start": 4.633333,
+      "end": 4.938874
+    },
+    {
+      "text": "wheels",
+      "start": 4.952791,
+      "end": 5.313916
+    },
+    {
+      "text": "together",
+      "start": 5.327791,
+      "end": 5.855582
+    },
+    {
+      "text": "But",
+      "start": 6.258333,
+      "end": 6.452791
+    },
+    {
+      "text": "what",
+      "start": 6.466666,
+      "end": 6.563874
+    },
+    {
+      "text": "about",
+      "start": 6.577791,
+      "end": 6.813916
+    },
+    {
+      "text": "that",
+      "start": 6.827791,
+      "end": 6.994457
+    },
+    {
+      "text": "turn",
+      "start": 7.008333,
+      "end": 7.452791
+    }
+  ],
+  "duration": 7.872,
+  "audio_sha256": "ef3f5ae4386d60fe315ee6639c732a1449809ce56f9dbecc4c54014bafcfed25",
+  "available_seconds": 7.299999999999997,
+  "fits": false
+}

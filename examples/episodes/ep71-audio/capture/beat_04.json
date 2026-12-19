@@ -1,0 +1,106 @@
+{
+  "text": "So split the axle and put a gear on each half. That's the side gear. But what connects them?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "split",
+      "start": 0.363875,
+      "end": 0.683333
+    },
+    {
+      "text": "the",
+      "start": 0.697208,
+      "end": 0.808333
+    },
+    {
+      "text": "axle",
+      "start": 0.822208,
+      "end": 1.419416
+    },
+    {
+      "text": "and",
+      "start": 1.433333,
+      "end": 1.530541
+    },
+    {
+      "text": "put",
+      "start": 1.544458,
+      "end": 1.724999
+    },
+    {
+      "text": "a",
+      "start": 1.738875,
+      "end": 1.794416
+    },
+    {
+      "text": "gear",
+      "start": 1.808333,
+      "end": 2.030541
+    },
+    {
+      "text": "on",
+      "start": 2.044458,
+      "end": 2.197249
+    },
+    {
+      "text": "each",
+      "start": 2.211125,
+      "end": 2.433333
+    },
+    {
+      "text": "half",
+      "start": 2.447208,
+      "end": 2.863874
+    },
+    {
+      "text": "That's",
+      "start": 3.272208,
+      "end": 3.577749
+    },
+    {
+      "text": "the",
+      "start": 3.591666,
+      "end": 3.702791
+    },
+    {
+      "text": "side",
+      "start": 3.716666,
+      "end": 4.091666
+    },
+    {
+      "text": "gear",
+      "start": 4.105541,
+      "end": 4.466666
+    },
+    {
+      "text": "But",
+      "start": 4.869458,
+      "end": 5.077791
+    },
+    {
+      "text": "what",
+      "start": 5.091666,
+      "end": 5.216666
+    },
+    {
+      "text": "connects",
+      "start": 5.230541,
+      "end": 5.647207
+    },
+    {
+      "text": "them",
+      "start": 5.661125,
+      "end": 5.883333
+    }
+  ],
+  "duration": 6.288,
+  "audio_sha256": "83e9a23c8bfebe310d909d10325c44ed0afd0664cbc94877433a879e4146f57d",
+  "available_seconds": 6.960000000000001,
+  "fits": true
+}

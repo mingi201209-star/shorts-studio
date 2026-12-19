@@ -1,0 +1,827 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "Two wheels driving? Only one's spinning.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.1,
+          "end": 0.363875
+        },
+        {
+          "text": "wheels",
+          "start": 0.377791,
+          "end": 0.641666
+        },
+        {
+          "text": "driving",
+          "start": 0.655541,
+          "end": 1.113874
+        },
+        {
+          "text": "Only",
+          "start": 1.522208,
+          "end": 1.897208
+        },
+        {
+          "text": "one's",
+          "start": 1.911125,
+          "end": 2.202791
+        },
+        {
+          "text": "spinning",
+          "start": 2.216666,
+          "end": 2.647207
+        }
+      ],
+      "duration": 3.072,
+      "audio_sha256": "5734eb64987145baeb7e2842aa5267ceb665dac89a1c7283412f31f4fa9ca653",
+      "available_seconds": 2.54,
+      "fits": false
+    },
+    {
+      "text": "So lock them together. But turn into a parking spot and your outside wheel travels farther. Now one tire has to scrub.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.363875
+        },
+        {
+          "text": "lock",
+          "start": 0.377791,
+          "end": 0.641666
+        },
+        {
+          "text": "them",
+          "start": 0.655541,
+          "end": 0.780541
+        },
+        {
+          "text": "together",
+          "start": 0.794458,
+          "end": 1.252791
+        },
+        {
+          "text": "But",
+          "start": 1.661125,
+          "end": 1.869458
+        },
+        {
+          "text": "turn",
+          "start": 1.883333,
+          "end": 2.174999
+        },
+        {
+          "text": "into",
+          "start": 2.188875,
+          "end": 2.397208
+        },
+        {
+          "text": "a",
+          "start": 2.411125,
+          "end": 2.494458
+        },
+        {
+          "text": "parking",
+          "start": 2.508333,
+          "end": 2.980541
+        },
+        {
+          "text": "spot",
+          "start": 2.994458,
+          "end": 3.397249
+        },
+        {
+          "text": "and",
+          "start": 3.577791,
+          "end": 3.716666
+        },
+        {
+          "text": "your",
+          "start": 3.730541,
+          "end": 3.897207
+        },
+        {
+          "text": "outside",
+          "start": 3.911125,
+          "end": 4.480583
+        },
+        {
+          "text": "wheel",
+          "start": 4.494458,
+          "end": 4.619458
+        },
+        {
+          "text": "travels",
+          "start": 4.633333,
+          "end": 5.091666
+        },
+        {
+          "text": "farther",
+          "start": 5.105541,
+          "end": 5.647207
+        },
+        {
+          "text": "Now",
+          "start": 6.05,
+          "end": 6.327791
+        },
+        {
+          "text": "one",
+          "start": 6.341666,
+          "end": 6.480541
+        },
+        {
+          "text": "tire",
+          "start": 6.494458,
+          "end": 6.855583
+        },
+        {
+          "text": "has",
+          "start": 6.869458,
+          "end": 7.077791
+        },
+        {
+          "text": "to",
+          "start": 7.091666,
+          "end": 7.161124
+        },
+        {
+          "text": "scrub",
+          "start": 7.175,
+          "end": 7.577791
+        }
+      ],
+      "duration": 7.992,
+      "audio_sha256": "79d2948b44c6fe21b409b3e8f5b3bff5b67fb443abc86cc278cd88f0de1e25fd",
+      "available_seconds": 7.9799999999999995,
+      "fits": false
+    },
+    {
+      "text": "It's like running in the outside lane. So let each wheel turn freely. But how do you drive both?",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "like",
+          "start": 0.363875,
+          "end": 0.572208
+        },
+        {
+          "text": "running",
+          "start": 0.586125,
+          "end": 0.877791
+        },
+        {
+          "text": "in",
+          "start": 0.891666,
+          "end": 0.961124
+        },
+        {
+          "text": "the",
+          "start": 0.975,
+          "end": 1.058333
+        },
+        {
+          "text": "outside",
+          "start": 1.072208,
+          "end": 1.599999
+        },
+        {
+          "text": "lane",
+          "start": 1.613875,
+          "end": 1.947208
+        },
+        {
+          "text": "So",
+          "start": 2.355541,
+          "end": 2.633332
+        },
+        {
+          "text": "let",
+          "start": 2.647208,
+          "end": 2.869416
+        },
+        {
+          "text": "each",
+          "start": 2.883333,
+          "end": 3.049999
+        },
+        {
+          "text": "wheel",
+          "start": 3.063875,
+          "end": 3.286083
+        },
+        {
+          "text": "turn",
+          "start": 3.3,
+          "end": 3.619458
+        },
+        {
+          "text": "freely",
+          "start": 3.633333,
+          "end": 4.133333
+        },
+        {
+          "text": "But",
+          "start": 4.536125,
+          "end": 4.730583
+        },
+        {
+          "text": "how",
+          "start": 4.744458,
+          "end": 4.883333
+        },
+        {
+          "text": "do",
+          "start": 4.897208,
+          "end": 4.980541
+        },
+        {
+          "text": "you",
+          "start": 4.994458,
+          "end": 5.105583
+        },
+        {
+          "text": "drive",
+          "start": 5.119458,
+          "end": 5.424999
+        },
+        {
+          "text": "both",
+          "start": 5.438875,
+          "end": 5.897208
+        }
+      ],
+      "duration": 6.312,
+      "audio_sha256": "61c3e29a0edb70e7ab1d90c1b569516f566abf3c6c12b1049def97366bdb4466",
+      "available_seconds": 6.960000000000001,
+      "fits": true
+    },
+    {
+      "text": "So split the axle and put a gear on each half. That's the side gear. But what connects them?",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "split",
+          "start": 0.363875,
+          "end": 0.683333
+        },
+        {
+          "text": "the",
+          "start": 0.697208,
+          "end": 0.808333
+        },
+        {
+          "text": "axle",
+          "start": 0.822208,
+          "end": 1.419416
+        },
+        {
+          "text": "and",
+          "start": 1.433333,
+          "end": 1.530541
+        },
+        {
+          "text": "put",
+          "start": 1.544458,
+          "end": 1.724999
+        },
+        {
+          "text": "a",
+          "start": 1.738875,
+          "end": 1.794416
+        },
+        {
+          "text": "gear",
+          "start": 1.808333,
+          "end": 2.030541
+        },
+        {
+          "text": "on",
+          "start": 2.044458,
+          "end": 2.197249
+        },
+        {
+          "text": "each",
+          "start": 2.211125,
+          "end": 2.433333
+        },
+        {
+          "text": "half",
+          "start": 2.447208,
+          "end": 2.863874
+        },
+        {
+          "text": "That's",
+          "start": 3.272208,
+          "end": 3.577749
+        },
+        {
+          "text": "the",
+          "start": 3.591666,
+          "end": 3.702791
+        },
+        {
+          "text": "side",
+          "start": 3.716666,
+          "end": 4.091666
+        },
+        {
+          "text": "gear",
+          "start": 4.105541,
+          "end": 4.466666
+        },
+        {
+          "text": "But",
+          "start": 4.869458,
+          "end": 5.077791
+        },
+        {
+          "text": "what",
+          "start": 5.091666,
+          "end": 5.216666
+        },
+        {
+          "text": "connects",
+          "start": 5.230541,
+          "end": 5.647207
+        },
+        {
+          "text": "them",
+          "start": 5.661125,
+          "end": 5.883333
+        }
+      ],
+      "duration": 6.288,
+      "audio_sha256": "83e9a23c8bfebe310d909d10325c44ed0afd0664cbc94877433a879e4146f57d",
+      "available_seconds": 6.960000000000001,
+      "fits": true
+    },
+    {
+      "text": "That's the spider gear. Its teeth mesh with both side gears. But something has to carry it around.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.377791
+        },
+        {
+          "text": "the",
+          "start": 0.391666,
+          "end": 0.488874
+        },
+        {
+          "text": "spider",
+          "start": 0.502791,
+          "end": 1.016666
+        },
+        {
+          "text": "gear",
+          "start": 1.030541,
+          "end": 1.391666
+        },
+        {
+          "text": "Its",
+          "start": 1.8,
+          "end": 2.05
+        },
+        {
+          "text": "teeth",
+          "start": 2.063875,
+          "end": 2.32775
+        },
+        {
+          "text": "mesh",
+          "start": 2.341666,
+          "end": 2.591666
+        },
+        {
+          "text": "with",
+          "start": 2.605541,
+          "end": 2.758332
+        },
+        {
+          "text": "both",
+          "start": 2.772208,
+          "end": 3.063874
+        },
+        {
+          "text": "side",
+          "start": 3.077791,
+          "end": 3.411124
+        },
+        {
+          "text": "gears",
+          "start": 3.425,
+          "end": 3.855541
+        },
+        {
+          "text": "But",
+          "start": 4.258333,
+          "end": 4.480541
+        },
+        {
+          "text": "something",
+          "start": 4.494458,
+          "end": 4.855583
+        },
+        {
+          "text": "has",
+          "start": 4.869458,
+          "end": 5.077791
+        },
+        {
+          "text": "to",
+          "start": 5.091666,
+          "end": 5.188874
+        },
+        {
+          "text": "carry",
+          "start": 5.202791,
+          "end": 5.563916
+        },
+        {
+          "text": "it",
+          "start": 5.577791,
+          "end": 5.674999
+        },
+        {
+          "text": "around",
+          "start": 5.688875,
+          "end": 6.175
+        }
+      ],
+      "duration": 6.6,
+      "audio_sha256": "431baa69883e35f78e70073875e839cd12ac0df5e176feeeb45b541ac1bf5142",
+      "available_seconds": 6.620000000000001,
+      "fits": false
+    },
+    {
+      "text": "That's the carrier. So now it sweeps the spider gear around, driving both wheels together. But what about that turn?",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.391666
+        },
+        {
+          "text": "the",
+          "start": 0.405541,
+          "end": 0.516666
+        },
+        {
+          "text": "carrier",
+          "start": 0.530541,
+          "end": 1.127749
+        },
+        {
+          "text": "So",
+          "start": 1.536125,
+          "end": 1.786125
+        },
+        {
+          "text": "now",
+          "start": 1.8,
+          "end": 2.022208
+        },
+        {
+          "text": "it",
+          "start": 2.036125,
+          "end": 2.119458
+        },
+        {
+          "text": "sweeps",
+          "start": 2.133333,
+          "end": 2.536124
+        },
+        {
+          "text": "the",
+          "start": 2.55,
+          "end": 2.647208
+        },
+        {
+          "text": "spider",
+          "start": 2.661125,
+          "end": 3.133333
+        },
+        {
+          "text": "gear",
+          "start": 3.147208,
+          "end": 3.355541
+        },
+        {
+          "text": "around",
+          "start": 3.369458,
+          "end": 3.855583
+        },
+        {
+          "text": "driving",
+          "start": 4.175,
+          "end": 4.619458
+        },
+        {
+          "text": "both",
+          "start": 4.633333,
+          "end": 4.938874
+        },
+        {
+          "text": "wheels",
+          "start": 4.952791,
+          "end": 5.313916
+        },
+        {
+          "text": "together",
+          "start": 5.327791,
+          "end": 5.855582
+        },
+        {
+          "text": "But",
+          "start": 6.258333,
+          "end": 6.452791
+        },
+        {
+          "text": "what",
+          "start": 6.466666,
+          "end": 6.563874
+        },
+        {
+          "text": "about",
+          "start": 6.577791,
+          "end": 6.813916
+        },
+        {
+          "text": "that",
+          "start": 6.827791,
+          "end": 6.994457
+        },
+        {
+          "text": "turn",
+          "start": 7.008333,
+          "end": 7.452791
+        }
+      ],
+      "duration": 7.872,
+      "audio_sha256": "ef3f5ae4386d60fe315ee6639c732a1449809ce56f9dbecc4c54014bafcfed25",
+      "available_seconds": 7.299999999999997,
+      "fits": false
+    },
+    {
+      "text": "So the spider gear spins on its own pin, too. One wheel speeds up as the other slows down.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.35
+        },
+        {
+          "text": "the",
+          "start": 0.363875,
+          "end": 0.461083
+        },
+        {
+          "text": "spider",
+          "start": 0.475,
+          "end": 0.933333
+        },
+        {
+          "text": "gear",
+          "start": 0.947208,
+          "end": 1.197208
+        },
+        {
+          "text": "spins",
+          "start": 1.211125,
+          "end": 1.586125
+        },
+        {
+          "text": "on",
+          "start": 1.6,
+          "end": 1.697208
+        },
+        {
+          "text": "its",
+          "start": 1.711125,
+          "end": 1.863916
+        },
+        {
+          "text": "own",
+          "start": 1.877791,
+          "end": 2.086124
+        },
+        {
+          "text": "pin",
+          "start": 2.1,
+          "end": 2.447208
+        },
+        {
+          "text": "too",
+          "start": 2.558333,
+          "end": 2.933333
+        },
+        {
+          "text": "One",
+          "start": 3.341666,
+          "end": 3.605541
+        },
+        {
+          "text": "wheel",
+          "start": 3.619458,
+          "end": 3.772249
+        },
+        {
+          "text": "speeds",
+          "start": 3.786125,
+          "end": 4.14725
+        },
+        {
+          "text": "up",
+          "start": 4.161125,
+          "end": 4.341666
+        },
+        {
+          "text": "as",
+          "start": 4.355541,
+          "end": 4.452749
+        },
+        {
+          "text": "the",
+          "start": 4.466666,
+          "end": 4.619457
+        },
+        {
+          "text": "other",
+          "start": 4.633333,
+          "end": 4.911124
+        },
+        {
+          "text": "slows",
+          "start": 4.925,
+          "end": 5.313875
+        },
+        {
+          "text": "down",
+          "start": 5.327791,
+          "end": 5.702791
+        }
+      ],
+      "duration": 6.12,
+      "audio_sha256": "4f63cd16690dcb17a5d55a48e8f0e899e55f0509c05ce5fcdf654efb0b6e6529",
+      "available_seconds": 6.960000000000001,
+      "fits": true
+    },
+    {
+      "text": "But put one tire on ice. Both get the same tiny torque. One spins. Congratulations, you're parked.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.294458
+        },
+        {
+          "text": "put",
+          "start": 0.308333,
+          "end": 0.530541
+        },
+        {
+          "text": "one",
+          "start": 0.544458,
+          "end": 0.724999
+        },
+        {
+          "text": "tire",
+          "start": 0.738875,
+          "end": 1.1
+        },
+        {
+          "text": "on",
+          "start": 1.113875,
+          "end": 1.280541
+        },
+        {
+          "text": "ice",
+          "start": 1.294458,
+          "end": 1.780583
+        },
+        {
+          "text": "Both",
+          "start": 2.188875,
+          "end": 2.508333
+        },
+        {
+          "text": "get",
+          "start": 2.522208,
+          "end": 2.688874
+        },
+        {
+          "text": "the",
+          "start": 2.702791,
+          "end": 2.786124
+        },
+        {
+          "text": "same",
+          "start": 2.8,
+          "end": 3.147208
+        },
+        {
+          "text": "tiny",
+          "start": 3.161125,
+          "end": 3.494458
+        },
+        {
+          "text": "torque",
+          "start": 3.508333,
+          "end": 3.938874
+        },
+        {
+          "text": "One",
+          "start": 4.341666,
+          "end": 4.647207
+        },
+        {
+          "text": "spins",
+          "start": 4.661125,
+          "end": 5.244458
+        },
+        {
+          "text": "Congratulations",
+          "start": 5.647208,
+          "end": 6.758333
+        },
+        {
+          "text": "you're",
+          "start": 7.063875,
+          "end": 7.175
+        },
+        {
+          "text": "parked",
+          "start": 7.188875,
+          "end": 7.688875
+        }
+      ],
+      "duration": 8.112,
+      "audio_sha256": "3cada659f0134b9353bc26c36942f49edbd4ce2f20e5fee1611571325dd6f1ab",
+      "available_seconds": 6.280000000000001,
+      "fits": false
+    },
+    {
+      "text": "That's the open differential.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.391666
+        },
+        {
+          "text": "the",
+          "start": 0.405541,
+          "end": 0.572207
+        },
+        {
+          "text": "open",
+          "start": 0.6,
+          "end": 0.933333
+        },
+        {
+          "text": "differential",
+          "start": 0.947208,
+          "end": 1.655541
+        }
+      ],
+      "duration": 2.064,
+      "audio_sha256": "7fe1a5b2a88ac59fd695856fb5f3c77889986b124ddb7ae3a33bb8be906baa29",
+      "available_seconds": 1.8599999999999994,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 54.432,
+  "target_seconds": 30,
+  "production_approved": false
+}

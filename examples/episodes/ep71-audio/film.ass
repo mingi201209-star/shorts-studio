@@ -1,0 +1,66 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.90,Caption,,0,0,0,,Two wheels driving?
+Dialogue: 0,0:00:01.12,0:00:02.25,Caption,,0,0,0,,Only one's spinning.
+Dialogue: 0,0:00:02.70,0:00:03.07,Caption,,0,0,0,,So lock
+Dialogue: 0,0:00:03.08,0:00:03.68,Caption,,0,0,0,,them together.
+Dialogue: 0,0:00:03.84,0:00:04.57,Caption,,0,0,0,,But turn into
+Dialogue: 0,0:00:04.59,0:00:05.57,Caption,,0,0,0,,a parking spot
+Dialogue: 0,0:00:05.73,0:00:06.64,Caption,,0,0,0,,and your outside
+Dialogue: 0,0:00:06.65,0:00:07.80,Caption,,0,0,0,,wheel travels farther.
+Dialogue: 0,0:00:07.96,0:00:08.77,Caption,,0,0,0,,Now one tire
+Dialogue: 0,0:00:08.78,0:00:09.49,Caption,,0,0,0,,has to scrub.
+Dialogue: 0,0:00:09.94,0:00:10.54,Caption,,0,0,0,,It's like running
+Dialogue: 0,0:00:10.55,0:00:10.72,Caption,,0,0,0,,in the
+Dialogue: 0,0:00:10.73,0:00:11.61,Caption,,0,0,0,,outside lane.
+Dialogue: 0,0:00:11.77,0:00:12.46,Caption,,0,0,0,,So let each
+Dialogue: 0,0:00:12.48,0:00:13.55,Caption,,0,0,0,,wheel turn freely.
+Dialogue: 0,0:00:13.71,0:00:14.15,Caption,,0,0,0,,But how do
+Dialogue: 0,0:00:14.16,0:00:15.07,Caption,,0,0,0,,you drive both?
+Dialogue: 0,0:00:15.52,0:00:16.05,Caption,,0,0,0,,So split the
+Dialogue: 0,0:00:16.06,0:00:16.97,Caption,,0,0,0,,axle and put
+Dialogue: 0,0:00:16.98,0:00:17.44,Caption,,0,0,0,,a gear on
+Dialogue: 0,0:00:17.45,0:00:18.10,Caption,,0,0,0,,each half.
+Dialogue: 0,0:00:18.26,0:00:18.70,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:18.71,0:00:19.46,Caption,,0,0,0,,side gear.
+Dialogue: 0,0:00:19.62,0:00:19.97,Caption,,0,0,0,,But what
+Dialogue: 0,0:00:19.98,0:00:20.63,Caption,,0,0,0,,connects them?
+Dialogue: 0,0:00:21.08,0:00:21.30,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:21.31,0:00:22.20,Caption,,0,0,0,,spider gear.
+Dialogue: 0,0:00:22.36,0:00:23.15,Caption,,0,0,0,,Its teeth mesh
+Dialogue: 0,0:00:23.17,0:00:23.62,Caption,,0,0,0,,with both
+Dialogue: 0,0:00:23.64,0:00:24.42,Caption,,0,0,0,,side gears.
+Dialogue: 0,0:00:24.58,0:00:25.39,Caption,,0,0,0,,But something has
+Dialogue: 0,0:00:25.41,0:00:25.88,Caption,,0,0,0,,to carry
+Dialogue: 0,0:00:25.89,0:00:26.49,Caption,,0,0,0,,it around.
+Dialogue: 0,0:00:26.94,0:00:27.79,Caption,,0,0,0,,That's the carrier.
+Dialogue: 0,0:00:27.95,0:00:28.53,Caption,,0,0,0,,So now it
+Dialogue: 0,0:00:28.55,0:00:29.55,Caption,,0,0,0,,sweeps the spider
+Dialogue: 0,0:00:29.56,0:00:30.87,Caption,,0,0,0,,gear around, driving
+Dialogue: 0,0:00:30.89,0:00:32.11,Caption,,0,0,0,,both wheels together.
+Dialogue: 0,0:00:32.27,0:00:32.83,Caption,,0,0,0,,But what about
+Dialogue: 0,0:00:32.84,0:00:33.46,Caption,,0,0,0,,that turn?
+Dialogue: 0,0:00:33.91,0:00:34.57,Caption,,0,0,0,,So the spider
+Dialogue: 0,0:00:34.58,0:00:35.33,Caption,,0,0,0,,gear spins on
+Dialogue: 0,0:00:35.35,0:00:35.72,Caption,,0,0,0,,its own
+Dialogue: 0,0:00:35.73,0:00:36.57,Caption,,0,0,0,,pin, too.
+Dialogue: 0,0:00:36.73,0:00:37.53,Caption,,0,0,0,,One wheel speeds
+Dialogue: 0,0:00:37.55,0:00:38.01,Caption,,0,0,0,,up as the
+Dialogue: 0,0:00:38.02,0:00:39.09,Caption,,0,0,0,,other slows down.
+Dialogue: 0,0:00:39.54,0:00:39.99,Caption,,0,0,0,,But put one
+Dialogue: 0,0:00:40.01,0:00:41.05,Caption,,0,0,0,,tire on ice.
+Dialogue: 0,0:00:41.21,0:00:41.81,Caption,,0,0,0,,Both get the
+Dialogue: 0,0:00:41.82,0:00:42.96,Caption,,0,0,0,,same tiny torque.
+Dialogue: 0,0:00:43.12,0:00:44.02,Caption,,0,0,0,,One spins.
+Dialogue: 0,0:00:44.32,0:00:46.22,Caption,,0,0,0,,Congratulations,\Nyou're parked.
+Dialogue: 0,0:00:46.67,0:00:46.97,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:47.00,0:00:48.05,Caption,,0,0,0,,open differential.

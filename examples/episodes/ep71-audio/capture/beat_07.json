@@ -1,0 +1,106 @@
+{
+  "text": "So the spider gear spins on its own pin, too. One wheel speeds up as the other slows down.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "the",
+      "start": 0.363875,
+      "end": 0.461083
+    },
+    {
+      "text": "spider",
+      "start": 0.475,
+      "end": 0.933333
+    },
+    {
+      "text": "gear",
+      "start": 0.947208,
+      "end": 1.197208
+    },
+    {
+      "text": "spins",
+      "start": 1.211125,
+      "end": 1.586125
+    },
+    {
+      "text": "on",
+      "start": 1.6,
+      "end": 1.697208
+    },
+    {
+      "text": "its",
+      "start": 1.711125,
+      "end": 1.863916
+    },
+    {
+      "text": "own",
+      "start": 1.877791,
+      "end": 2.086124
+    },
+    {
+      "text": "pin",
+      "start": 2.1,
+      "end": 2.447208
+    },
+    {
+      "text": "too",
+      "start": 2.558333,
+      "end": 2.933333
+    },
+    {
+      "text": "One",
+      "start": 3.341666,
+      "end": 3.605541
+    },
+    {
+      "text": "wheel",
+      "start": 3.619458,
+      "end": 3.772249
+    },
+    {
+      "text": "speeds",
+      "start": 3.786125,
+      "end": 4.14725
+    },
+    {
+      "text": "up",
+      "start": 4.161125,
+      "end": 4.341666
+    },
+    {
+      "text": "as",
+      "start": 4.355541,
+      "end": 4.452749
+    },
+    {
+      "text": "the",
+      "start": 4.466666,
+      "end": 4.619457
+    },
+    {
+      "text": "other",
+      "start": 4.633333,
+      "end": 4.911124
+    },
+    {
+      "text": "slows",
+      "start": 4.925,
+      "end": 5.313875
+    },
+    {
+      "text": "down",
+      "start": 5.327791,
+      "end": 5.702791
+    }
+  ],
+  "duration": 6.12,
+  "audio_sha256": "4f63cd16690dcb17a5d55a48e8f0e899e55f0509c05ce5fcdf654efb0b6e6529",
+  "available_seconds": 6.960000000000001,
+  "fits": true
+}

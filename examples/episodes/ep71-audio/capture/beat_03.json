@@ -1,0 +1,106 @@
+{
+  "text": "It's like running in the outside lane. So let each wheel turn freely. But how do you drive both?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "It's",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "like",
+      "start": 0.363875,
+      "end": 0.572208
+    },
+    {
+      "text": "running",
+      "start": 0.586125,
+      "end": 0.877791
+    },
+    {
+      "text": "in",
+      "start": 0.891666,
+      "end": 0.961124
+    },
+    {
+      "text": "the",
+      "start": 0.975,
+      "end": 1.058333
+    },
+    {
+      "text": "outside",
+      "start": 1.072208,
+      "end": 1.599999
+    },
+    {
+      "text": "lane",
+      "start": 1.613875,
+      "end": 1.947208
+    },
+    {
+      "text": "So",
+      "start": 2.355541,
+      "end": 2.633332
+    },
+    {
+      "text": "let",
+      "start": 2.647208,
+      "end": 2.869416
+    },
+    {
+      "text": "each",
+      "start": 2.883333,
+      "end": 3.049999
+    },
+    {
+      "text": "wheel",
+      "start": 3.063875,
+      "end": 3.286083
+    },
+    {
+      "text": "turn",
+      "start": 3.3,
+      "end": 3.619458
+    },
+    {
+      "text": "freely",
+      "start": 3.633333,
+      "end": 4.133333
+    },
+    {
+      "text": "But",
+      "start": 4.536125,
+      "end": 4.730583
+    },
+    {
+      "text": "how",
+      "start": 4.744458,
+      "end": 4.883333
+    },
+    {
+      "text": "do",
+      "start": 4.897208,
+      "end": 4.980541
+    },
+    {
+      "text": "you",
+      "start": 4.994458,
+      "end": 5.105583
+    },
+    {
+      "text": "drive",
+      "start": 5.119458,
+      "end": 5.424999
+    },
+    {
+      "text": "both",
+      "start": 5.438875,
+      "end": 5.897208
+    }
+  ],
+  "duration": 6.312,
+  "audio_sha256": "61c3e29a0edb70e7ab1d90c1b569516f566abf3c6c12b1049def97366bdb4466",
+  "available_seconds": 6.960000000000001,
+  "fits": true
+}

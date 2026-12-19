@@ -1,0 +1,121 @@
+{
+  "text": "So lock them together. But turn into a parking spot and your outside wheel travels farther. Now one tire has to scrub.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.363875
+    },
+    {
+      "text": "lock",
+      "start": 0.377791,
+      "end": 0.641666
+    },
+    {
+      "text": "them",
+      "start": 0.655541,
+      "end": 0.780541
+    },
+    {
+      "text": "together",
+      "start": 0.794458,
+      "end": 1.252791
+    },
+    {
+      "text": "But",
+      "start": 1.661125,
+      "end": 1.869458
+    },
+    {
+      "text": "turn",
+      "start": 1.883333,
+      "end": 2.174999
+    },
+    {
+      "text": "into",
+      "start": 2.188875,
+      "end": 2.397208
+    },
+    {
+      "text": "a",
+      "start": 2.411125,
+      "end": 2.494458
+    },
+    {
+      "text": "parking",
+      "start": 2.508333,
+      "end": 2.980541
+    },
+    {
+      "text": "spot",
+      "start": 2.994458,
+      "end": 3.397249
+    },
+    {
+      "text": "and",
+      "start": 3.577791,
+      "end": 3.716666
+    },
+    {
+      "text": "your",
+      "start": 3.730541,
+      "end": 3.897207
+    },
+    {
+      "text": "outside",
+      "start": 3.911125,
+      "end": 4.480583
+    },
+    {
+      "text": "wheel",
+      "start": 4.494458,
+      "end": 4.619458
+    },
+    {
+      "text": "travels",
+      "start": 4.633333,
+      "end": 5.091666
+    },
+    {
+      "text": "farther",
+      "start": 5.105541,
+      "end": 5.647207
+    },
+    {
+      "text": "Now",
+      "start": 6.05,
+      "end": 6.327791
+    },
+    {
+      "text": "one",
+      "start": 6.341666,
+      "end": 6.480541
+    },
+    {
+      "text": "tire",
+      "start": 6.494458,
+      "end": 6.855583
+    },
+    {
+      "text": "has",
+      "start": 6.869458,
+      "end": 7.077791
+    },
+    {
+      "text": "to",
+      "start": 7.091666,
+      "end": 7.161124
+    },
+    {
+      "text": "scrub",
+      "start": 7.175,
+      "end": 7.577791
+    }
+  ],
+  "duration": 7.992,
+  "audio_sha256": "79d2948b44c6fe21b409b3e8f5b3bff5b67fb443abc86cc278cd88f0de1e25fd",
+  "available_seconds": 7.9799999999999995,
+  "fits": false
+}

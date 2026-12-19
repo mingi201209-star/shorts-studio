@@ -1,0 +1,96 @@
+{
+  "text": "But put one tire on ice. Both get the same tiny torque. One spins. Congratulations, you're parked.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.294458
+    },
+    {
+      "text": "put",
+      "start": 0.308333,
+      "end": 0.530541
+    },
+    {
+      "text": "one",
+      "start": 0.544458,
+      "end": 0.724999
+    },
+    {
+      "text": "tire",
+      "start": 0.738875,
+      "end": 1.1
+    },
+    {
+      "text": "on",
+      "start": 1.113875,
+      "end": 1.280541
+    },
+    {
+      "text": "ice",
+      "start": 1.294458,
+      "end": 1.780583
+    },
+    {
+      "text": "Both",
+      "start": 2.188875,
+      "end": 2.508333
+    },
+    {
+      "text": "get",
+      "start": 2.522208,
+      "end": 2.688874
+    },
+    {
+      "text": "the",
+      "start": 2.702791,
+      "end": 2.786124
+    },
+    {
+      "text": "same",
+      "start": 2.8,
+      "end": 3.147208
+    },
+    {
+      "text": "tiny",
+      "start": 3.161125,
+      "end": 3.494458
+    },
+    {
+      "text": "torque",
+      "start": 3.508333,
+      "end": 3.938874
+    },
+    {
+      "text": "One",
+      "start": 4.341666,
+      "end": 4.647207
+    },
+    {
+      "text": "spins",
+      "start": 4.661125,
+      "end": 5.244458
+    },
+    {
+      "text": "Congratulations",
+      "start": 5.647208,
+      "end": 6.758333
+    },
+    {
+      "text": "you're",
+      "start": 7.063875,
+      "end": 7.175
+    },
+    {
+      "text": "parked",
+      "start": 7.188875,
+      "end": 7.688875
+    }
+  ],
+  "duration": 8.112,
+  "audio_sha256": "3cada659f0134b9353bc26c36942f49edbd4ce2f20e5fee1611571325dd6f1ab",
+  "available_seconds": 6.280000000000001,
+  "fits": false
+}
