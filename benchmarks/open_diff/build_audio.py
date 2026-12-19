@@ -8,6 +8,7 @@ service, the film's first word was heard at 0.23 s while the gate read 0.06 s, a
 grows by the same 0.17 s, so the lines keep their pace (about 0.45 s of silence between them).
 
   python3 -m benchmarks.open_diff.build_audio"""
+
 from __future__ import annotations
 
 import hashlib
@@ -19,21 +20,27 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "examples/episodes/ep71-audio"
 GAP_S = 0.25
-ONSET_DB = -45.0                       # a line's sound starts at its first 5 ms frame above this (or 40 dB under its loudest frame)
-TAIL_S = 0.14                           # (the last shot runs into the first frame)
+ONSET_DB = (
+    -45.0
+)  # a line's sound starts at its first 5 ms frame above this (or 40 dB under its loudest frame)
+TAIL_S = 0.14  # (the last shot runs into the first frame)
 
 
 JOIN = "~"
-MAX_PAUSE = 0.16                      # a pause inside a line longer than this is cut down to it (as EP.65)
+MAX_PAUSE = 0.16  # a pause inside a line longer than this is cut down to it (as EP.65)
 KEEP = {(1, "driving"): 0.22, (8, "spins"): 0.30}  # leave space for the punchlines
 
 
-def tighten_words(line: int, words: list[dict]) -> tuple[list[dict], list[tuple[float, float]], float]:
+def tighten_words(
+    line: int, words: list[dict]
+) -> tuple[list[dict], list[tuple[float, float]], float]:
     """The pause cuts of one line (pure: the timeline reads the words' film times from it): the words' new timings, the spans of
     silence cut out (capture seconds) and the time they add up to. Only silence between two words is cut (the middle of the gap)."""
     new_words, cuts, shift = [], [], 0.0
     for j, w in enumerate(words):
-        new_words.append(dict(w, start=round(w["start"] - shift, 6), end=round(w["end"] - shift, 6)))
+        new_words.append(
+            dict(w, start=round(w["start"] - shift, 6), end=round(w["end"] - shift, 6))
+        )
         if j + 1 < len(words):
             gap = words[j + 1]["start"] - w["end"]
             cap_s = KEEP.get((line, w["text"].strip(".,!?:").lower()), MAX_PAUSE)
@@ -56,8 +63,24 @@ def _tighten(cap_dir: Path) -> None:
             keep = list(zip(edges[::2], edges[1::2]))
             sel = "+".join(f"between(t,{x:.4f},{y:.4f})" for x, y in keep)
             tmp = mp3.with_suffix(".tmp.mp3")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-af", f"aselect='{sel}',asetpts=N/SR/TB",
-                            "-c:a", "libmp3lame", "-b:a", "192k", str(tmp)], check=True)
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-y",
+                    "-i",
+                    str(mp3),
+                    "-af",
+                    f"aselect='{sel}',asetpts=N/SR/TB",
+                    "-c:a",
+                    "libmp3lame",
+                    "-b:a",
+                    "192k",
+                    str(tmp),
+                ],
+                check=True,
+            )
             tmp.replace(mp3)
             b["duration"] = round(b["duration"] - shift, 3)
             b["words"] = new_words
@@ -69,8 +92,12 @@ def _tighten(cap_dir: Path) -> None:
 def voice_onset(audio: Path) -> float:
     """Seconds to the first 5 ms frame of the recording louder than ONSET_DB (or 40 dB under its loudest frame, if that is louder)."""
     import numpy as np
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ar", "48000", "-ac", "1", "-f", "s16le", "-"],
-                         check=True, capture_output=True).stdout
+
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(audio), "-ar", "48000", "-ac", "1", "-f", "s16le", "-"],
+        check=True,
+        capture_output=True,
+    ).stdout
     x = np.frombuffer(raw, np.int16).astype(np.float64) / 32768.0
     hop = 240
     m = len(x) // hop
@@ -115,6 +142,7 @@ def _joined_capture(dst: Path) -> list[float]:
 
 def main() -> dict:
     from benchmarks.road_safety import curious_mechanics_audio as cma
+
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw"
         onsets = _joined_capture(Path(tmp) / "capture")
@@ -124,20 +152,52 @@ def main() -> dict:
         lead = raw
         for f in lead.glob("voice_*.wav"):
             shutil.copy(f, OUT / f.name)
-        shutil.copy(lead / "film.ass", OUT / "film.ass")              # (the caption look is applied in assembly)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(lead / "narration.wav"), "-af", f"apad=pad_dur={TAIL_S}",
-                        "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(OUT / "narration.wav")], check=True)
+        shutil.copy(
+            lead / "film.ass", OUT / "film.ass"
+        )  # (the caption look is applied in assembly)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-i",
+                str(lead / "narration.wav"),
+                "-af",
+                f"apad=pad_dur={TAIL_S}",
+                "-ar",
+                "48000",
+                "-ac",
+                "1",
+                "-c:a",
+                "pcm_s16le",
+                str(OUT / "narration.wav"),
+            ],
+            check=True,
+        )
         d = json.loads((lead / "audio-validation.json").read_text())
     d["seconds"] = round(d["seconds"] + TAIL_S, 3)
-    d["first_word_onsets"] = onsets                                    # (capture seconds: each line's first word, timed from its sound)
-    d["voice_onset_s"] = voice_onset(OUT / "narration.wav")            # (film seconds: when the narration's sound starts)
+    d["first_word_onsets"] = (
+        onsets  # (capture seconds: each line's first word, timed from its sound)
+    )
+    d["voice_onset_s"] = voice_onset(
+        OUT / "narration.wav"
+    )  # (film seconds: when the narration's sound starts)
     d["tail_hold_s"] = TAIL_S
-    d["rate"] = json.loads((OUT / "capture/capture.json").read_text())["beats"][0]["rate"]   # (the shared builder labels every film "+5%")
+    d["rate"] = json.loads((OUT / "capture/capture.json").read_text())["beats"][0][
+        "rate"
+    ]  # (the shared builder labels every film "+5%")
     d["narration_sha256"] = hashlib.sha256((OUT / "narration.wav").read_bytes()).hexdigest()
     (OUT / "audio-validation.json").write_text(json.dumps(d, indent=1))
     words = sum(len(b["narration_en"].split()) for b in d["beats"])
-    return {"seconds": d["seconds"], "wpm": round(60 * words / d["seconds"], 1), "starts": [round(b["start"], 3) for b in d["beats"]],
-            "status": d["status"], "voice_onset_s": d["voice_onset_s"], "first_word_onsets": onsets}
+    return {
+        "seconds": d["seconds"],
+        "wpm": round(60 * words / d["seconds"], 1),
+        "starts": [round(b["start"], 3) for b in d["beats"]],
+        "status": d["status"],
+        "voice_onset_s": d["voice_onset_s"],
+        "first_word_onsets": onsets,
+    }
 
 
 if __name__ == "__main__":
