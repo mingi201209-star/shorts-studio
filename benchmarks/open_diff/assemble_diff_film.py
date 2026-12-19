@@ -5,25 +5,22 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 from pathlib import Path
 
 from PIL import Image
 
-from benchmarks import hook_gate
+from benchmarks import hook_gate, part_contact
 from benchmarks.crumple_zone import crumple_gates as gates
 from benchmarks.crumple_zone.assemble_crumple_preview import gray_diffs
 from benchmarks.hydrolock import assemble_hydro_film as base
 from benchmarks.identity import captions
-from benchmarks.road_safety.episode2_film import run
-from benchmarks.space_shield.assemble_shield_film import audio_mix, probe_video
-from benchmarks.speed_bump.assemble_speed_bump import verify_captions_over_picture
-from benchmarks.open_diff import build_audio
-from benchmarks import part_contact
-from benchmarks.open_diff import diff_sim
+from benchmarks.open_diff import build_audio, diff_sim
 from benchmarks.open_diff import diff_overlay as ov
 from benchmarks.open_diff import diff_sfx as sfx
 from benchmarks.open_diff import diff_timeline as tl
+from benchmarks.road_safety.episode2_film import run
+from benchmarks.space_shield.assemble_shield_film import audio_mix, probe_video
+from benchmarks.speed_bump.assemble_speed_bump import verify_captions_over_picture
 from shorts_studio.final_video_qa import verify_no_black_opening
 
 AUDIO_DIR = tl.AUDIO_DIR
@@ -310,7 +307,10 @@ def main():
             "status": "PASS" if len(sting) == 1 and sting[0]["segment"] == tl.REVEAL else "FAIL",
             "events": sting,
         },
-        "voice_over_words": {"status": "PASS", **levels.get("word_margins", {})},
+        "voice_over_words": {
+            "status": "FAIL" if levels["word_margins"]["under_6db_mean"] else "PASS",
+            **levels.get("word_margins", {}),
+        },
         "text_on_screen": text_on_screen(),
         "smoothness": gates.smoothness(gray_diffs(video)),
         "black_opening": verify_no_black_opening(video, (0, 1440), a.out),

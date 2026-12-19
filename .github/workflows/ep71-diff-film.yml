@@ -12,6 +12,8 @@ permissions:
   actions: read
 env:
   BLENDER_TARBALL_SHA256: 8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09
+  CAR: guardrail-car-cc0-pinned-a82e0582.blend
+  CAR_SHA256: a82e05825f907cc99678ab12855527552e34323b31ae801625af4a0f563ed877
 jobs:
   plan:
     runs-on: ubuntu-24.04
@@ -28,6 +30,20 @@ jobs:
       patch_frames: ${{ steps.p.outputs.patch_frames }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /benchmarks/
+            /shorts_studio/
+            /assets/fonts/
+            /assets/polyhaven/
+            /examples/experiments/diff-film-request.json
+            /examples/episodes/*-audio/*.json
+            /examples/episodes/*-audio/capture/*.json
+            /examples/episodes/ep71-audio/
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -86,15 +102,31 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Install hash-pinned Blender 5.0.1
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /benchmarks/
+            /shorts_studio/
+            /assets/fonts/
+            /assets/polyhaven/
+            /examples/experiments/diff-film-request.json
+            /examples/episodes/*-audio/*.json
+            /examples/episodes/*-audio/capture/*.json
+            /examples/episodes/ep71-audio/
+      - name: Blender 5.0.1 (cache)
+        id: blender
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: ${{ runner.temp }}/blender-5.0.1-linux-x64
+          key: blender-5.0.1-linux-x64-${{ env.BLENDER_TARBALL_SHA256 }}
+      - name: Install hash-pinned Blender 5.0.1 (first run on a branch)
+        if: steps.blender.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
-          # a third-party list on the runner image (packages.microsoft.com) sometimes answers 403: run 45901227006 lost two shards to it.
-          # The Ubuntu lists still update, so a failed update is not fatal; the install below is.
-          sudo apt-get update -qq || echo "apt-get update reported errors; continuing with the lists it did fetch"
-          sudo apt-get install -y xvfb libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 fonts-dejavu-core
-          # official site first, then public mirrors: some runners get a persistent 403 from download.blender.org.
-          # Whatever the source, the pinned SHA-256 below decides whether the file is accepted.
+          # official site first, then public mirrors; whatever the source, the pinned SHA-256 decides
           got=0
           for base in https://download.blender.org/release https://ftp.nluug.nl/pub/graphics/blender/release \
                       https://mirror.clarkson.edu/blender/release https://ftp.halifax.rwth-aachen.de/blender/release; do
@@ -107,33 +139,62 @@ jobs:
           done
           test "$got" = 1
           tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
-      - name: Download pinned CC0 car scene
+          rm -f "$RUNNER_TEMP/blender.tar.xz"
+      - if: steps.blender.outputs.cache-hit != 'true'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: ${{ runner.temp }}/blender-5.0.1-linux-x64
+          key: blender-5.0.1-linux-x64-${{ env.BLENDER_TARBALL_SHA256 }}
+      - name: Car scene and Poly Haven assets (cache)
+        id: assets
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: |
+            ${{ runner.temp }}/source
+            assets/polyhaven
+          key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+          restore-keys: still-assets-${{ env.CAR_SHA256 }}-
+      - name: Libraries Blender links (only when the image lacks one)
+        run: |
+          missing=$(ldd "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" | awk '/not found/ {print $1}' | tr '\n' ' ')
+          if [ -n "$missing" ]; then
+            echo "missing: $missing"
+            sudo apt-get update -qq || echo "apt-get update reported errors; continuing"
+            sudo apt-get install -y --no-install-recommends libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libgl1 libvulkan1
+          fi
+      - name: Car scene and assets, checked against their pinned hashes (fetched only when missing)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/source"
-          f="$RUNNER_TEMP/source/guardrail-car-cc0-pinned-a82e0582.blend"
-          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/653734824" > "$f" \
-            || gh release download rumble-episode2-scene-a82e0582-20261018 -R "$GITHUB_REPOSITORY" -p 'guardrail-car-cc0-pinned-a82e0582.blend' -D "$RUNNER_TEMP/source" --clobber
-          echo "a82e05825f907cc99678ab12855527552e34323b31ae801625af4a0f563ed877  $f" | sha256sum -c -
-      - name: Fetch the pinned Poly Haven assets (with retries)
-        run: |
-          set -euo pipefail
-          # the download helper (door_real._get) has no retry of its own; every file is checked against its pinned hash
-          for i in 1 2 3 4 5; do
+          f="$RUNNER_TEMP/source/$CAR"
+          if ! echo "$CAR_SHA256  $f" | sha256sum -c - >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/source"
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/653734824" > "$f" \
+              || gh release download rumble-episode2-scene-a82e0582-20261018 -R "$GITHUB_REPOSITORY" -p "$CAR" -D "$RUNNER_TEMP/source" --clobber
+            echo "$CAR_SHA256  $f" | sha256sum -c -
+          fi
+          # each file is checked against its pinned hash and downloaded only when missing or different
+          for i in 1 2 3 4; do
             if "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python-expr \
-                 "import sys; sys.path.insert(0, '.'); from benchmarks.wheel_off import wheel_set, wheel_world; from benchmarks.radiator_cap import cap_set; from benchmarks.brake_vanes import vane_set; from benchmarks.fuel_breakaway import fuel_set; wheel_set.fetch(); wheel_world.fetch(); cap_set.fetch(); vane_set.fetch(); fuel_set.fetch(); print('FETCH_OK')" 2>&1 | grep -q FETCH_OK; then
-              echo "assets fetched (attempt $i)"; exit 0
+                 "import sys; sys.path.insert(0, '.'); from benchmarks.wheel_off import wheel_set, wheel_world; from benchmarks.radiator_cap import cap_set; from benchmarks.brake_vanes import vane_set; wheel_set.fetch(); wheel_world.fetch(); cap_set.fetch(); vane_set.fetch(); print('FETCH_OK')" 2>&1 | grep -q FETCH_OK; then
+              echo "assets in place (attempt $i)"; exit 0
             fi
             echo "asset fetch failed (attempt $i); retrying in $((i * 15)) s"; sleep $((i * 15))
           done
           exit 1
+      - if: steps.assets.outputs.cache-hit != 'true'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: |
+            ${{ runner.temp }}/source
+            assets/polyhaven
+          key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
       - name: Render film frames ${{ matrix.start }}-${{ matrix.end }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/native"
-          xvfb-run -a "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b -t 4 --python-exit-code 1 \
+          "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b -t 4 --python-exit-code 1 \
             -P benchmarks/open_diff/${{ matrix.script }} -- \
             --source "$RUNNER_TEMP/source/guardrail-car-cc0-pinned-a82e0582.blend" --frames ${{ matrix.start }}-${{ matrix.end }} \
             --res-scale ${{ needs.plan.outputs.res_scale }} --samples ${{ needs.plan.outputs.samples }} --clip-check --out "$RUNNER_TEMP/native" > "$RUNNER_TEMP/native/render.log" 2>&1 || { tail -40 "$RUNNER_TEMP/native/render.log"; exit 1; }
@@ -153,6 +214,20 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /benchmarks/
+            /shorts_studio/
+            /assets/fonts/
+            /assets/polyhaven/
+            /examples/experiments/diff-film-request.json
+            /examples/episodes/*-audio/*.json
+            /examples/episodes/*-audio/capture/*.json
+            /examples/episodes/ep71-audio/
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -212,6 +287,9 @@ jobs:
           ffmpeg -v error -i "$f" -vf "fps=1,scale=144:256,tile=10x6" -frames:v 1 -q:v 5 "$RUNNER_TEMP/sheet.jpg"   # 49 s: one tile a second (10x6 holds 60)
           echo "SHEET_B64_START"; base64 -w0 "$RUNNER_TEMP/sheet.jpg"; echo ""; echo "SHEET_B64_END"
           sha256sum "$RUNNER_TEMP"/final/*.mp4
+          python -m benchmarks.open_diff.thumb_text "$RUNNER_TEMP/native/film/diff-film-panels-0/frame_00000.png" "$RUNNER_TEMP/final"
+          # Separate, lossless parts for clients limited to 32 MiB per transfer.
+          split -d -b 28M "$f" "$RUNNER_TEMP/diff-master-"
           ls -l "$RUNNER_TEMP"/final/*.mp4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -221,6 +299,7 @@ jobs:
             ${{ runner.temp }}/final/*.json
             ${{ runner.temp }}/final/*.wav
             ${{ runner.temp }}/final/*.ass
+            ${{ runner.temp }}/final/*.png
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -230,7 +309,78 @@ jobs:
             ${{ runner.temp }}/final/diff-film-report.json
             ${{ runner.temp }}/final/*-review.mp4
             ${{ runner.temp }}/sheet.jpg
+            ${{ runner.temp }}/final/EP71-thumb-1080x1920.png
           retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-00
+          path: ${{ runner.temp }}/diff-master-00
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-01
+          path: ${{ runner.temp }}/diff-master-01
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-02
+          path: ${{ runner.temp }}/diff-master-02
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-03
+          path: ${{ runner.temp }}/diff-master-03
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-04
+          path: ${{ runner.temp }}/diff-master-04
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-05
+          path: ${{ runner.temp }}/diff-master-05
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-06
+          path: ${{ runner.temp }}/diff-master-06
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-07
+          path: ${{ runner.temp }}/diff-master-07
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-08
+          path: ${{ runner.temp }}/diff-master-08
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diff-master-09
+          path: ${{ runner.temp }}/diff-master-09
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
       - name: Fail the run if any gate failed
         if: steps.gates.outcome == 'failure'
         run: exit 1

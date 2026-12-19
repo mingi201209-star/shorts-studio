@@ -224,6 +224,17 @@ jobs:
             ${{ runner.temp }}/still/panels/
           if-no-files-found: error
           retention-days: 14
+      - name: EP71 storyboard for review
+        if: always() && github.ref == 'refs/heads/codex/ep71-differential'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ep71-board
+          path: |
+            ${{ runner.temp }}/still/*.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/still-sheet-half.jpg
+            ${{ runner.temp }}/still/panels/*_camera_solid.png
+          retention-days: 7
       - name: Fail the run if a check failed
         if: steps.sheet.outcome == 'failure'
         run: |

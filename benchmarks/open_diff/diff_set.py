@@ -4,7 +4,7 @@ import random
 from math import cos, pi, sin, tau
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from benchmarks.doorhandle import door_real as R
 from benchmarks.fuel_breakaway import fuel_set
@@ -47,6 +47,31 @@ def hardware():
     add("Single through axle", "solid", billet(-0.23, 0.23, G.SHAFT), steel, "carrier", pi / 2)
     for s, side, mat in [(-1, "left", left), (1, "right", right)]:
         a = s * pi / 2
+        # Locked demonstration axle. The two flanges and their bolt patterns
+        # are a single rotating assembly before the split.
+        profile = [
+            (G.SHAFT, 0),
+            (0.050, 0),
+            (0.050, 0.009),
+            (0.031, 0.009),
+            (0.023, 0.018),
+            (0.023, 0.033),
+            (0.019, 0.036),
+            (G.SHAFT, 0.036),
+        ]
+        add(side + " coupling", "solid", G.lathe(profile), mat, "carrier", a)
+        for j in range(8):
+            t = j * tau / 8
+            add(
+                side + " hex bolt",
+                "solid",
+                billet(0.009, 0.014, 0.005, 0.0015, 6),
+                dark,
+                "carrier",
+                a,
+                (0, 0.041 * cos(t), 0.041 * sin(t)),
+            )
+        add(side + " band", "solid", billet(0.085, 0.105, 0.0126, G.SHAFT), mat, "carrier", a)
         # Turned journals. The gear seats against the splined shaft, not an empty centre.
         geo = G.lathe(
             [
