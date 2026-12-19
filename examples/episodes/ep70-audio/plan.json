@@ -1,0 +1,49 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "That's your own hood, flung open at highway speed, and now all you can see is paint.",
+     "start": 0.0,
+     "end": 5.5
+    },
+    {
+     "narration_en": "Every hood is held down by a latch: a steel loop on the hood, gripped by a spring-loaded hook up front.",
+     "start": 6.0,
+     "end": 12.8
+    },
+    {
+     "narration_en": "Pull the lever by your knee, and a cable drags that hook open, and the hood pops up.",
+     "start": 13.3,
+     "end": 19.1
+    },
+    {
+     "narration_en": "But at highway speed, wind pushes up under the front edge. With only one latch, a slip means it flies open.",
+     "start": 19.6,
+     "end": 26.3
+    },
+    {
+     "narration_en": "So engineers add a second catch: a small hook that grabs the loop after the hood rises just a few inches.",
+     "start": 26.8,
+     "end": 33.6
+    },
+    {
+     "narration_en": "Federal rules require it on every hood that opens from the front and could block your view.",
+     "start": 34.1,
+     "end": 39.6
+    },
+    {
+     "narration_en": "On most cars, that's the little lever you fumble for under the front edge, by hand, on purpose.",
+     "start": 40.1,
+     "end": 45.9
+    },
+    {
+     "narration_en": "But it sits out in the rain and the road salt. Recalls found them rusted stuck open, and with the main latch loose, the hood flew up.",
+     "start": 46.4,
+     "end": 55.1
+    }
+   ]
+  }
+ ]
+}
