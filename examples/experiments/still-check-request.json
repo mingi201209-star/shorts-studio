@@ -1,12 +1,1 @@
-{
-  "renderer": "benchmarks/hood_latch/render_latch_film.py",
-  "frames": [],
-  "clip_every": 24,
-  "samples": 8,
-  "trees": true,
-  "fx": true,
-  "note": "The still check before any CI preview (docs/episode-production-guide.md step 10.0), on EP.70 (the hood's second latch), with benchmarks/realism from the first still (the realism gate). Run 2: the car's striker clear of the nose as the hood pops, the opening closer, the driver's view lit, the studio's part shots closer.",
-  "scan_shards": 3,
-  "scan_budget": 40,
-  "prepare": []
-}
+{"renderer":"benchmarks/open_diff/render_diff_film.py","frames":[],"samples":8,"clip_every":24,"scan_shards":3,"scan_budget":155,"trees":false,"fx":true,"note":"EP.71 first contact and framing pass"}
