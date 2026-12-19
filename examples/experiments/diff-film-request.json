@@ -1,8 +1,7 @@
 {
-  "shard": 30,
-  "res_scale": 0.3,
-  "samples": 6,
+  "shard": 10,
+  "res_scale": 1.0,
+  "samples": 16,
   "film": true,
-  "frames_run": "50500795965",
-  "note": "Reassemble the 39 intact preview shards with the shared cue sheets available."
+  "note": "EP.71 full 1080x1920. Still check 50500186546 passed 5/5, preview 50501868150 from frames 50500795965 passed 20/20."
 }
