@@ -1,0 +1,837 @@
+{
+ "part_closeup": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "D3-side",
+    "part": "side gear",
+    "size_min": 0.455,
+    "inside_min": 1.0
+   },
+   {
+    "label": "E1-spider",
+    "part": "spider gear",
+    "size_min": 0.672,
+    "inside_min": 1.0
+   },
+   {
+    "label": "F1-carrier",
+    "part": "carrier",
+    "size_min": 0.789,
+    "inside_min": 1.0
+   },
+   {
+    "label": "G1-pin",
+    "part": "spider gear",
+    "size_min": 0.67,
+    "inside_min": 1.0
+   },
+   {
+    "label": "I1-reveal",
+    "part": "open differential",
+    "size_min": 0.766,
+    "inside_min": 1.0
+   }
+  ]
+ },
+ "part_visible": {
+  "status": "PASS",
+  "problems": [],
+  "shots": [
+   {
+    "label": "D3-side",
+    "median": 0.798,
+    "min": 0.792
+   },
+   {
+    "label": "E1-spider",
+    "median": 0.869,
+    "min": 0.869
+   },
+   {
+    "label": "F1-carrier",
+    "median": 0.609,
+    "min": 0.609
+   },
+   {
+    "label": "G1-pin",
+    "median": 0.874,
+    "min": 0.847
+   },
+   {
+    "label": "I1-reveal",
+    "median": 0.906,
+    "min": 0.901
+   }
+  ]
+ },
+ "pace": {
+  "status": "PASS",
+  "problems": [],
+  "script": {
+   "status": "PASS",
+   "problems": [],
+   "payoff_line": 9,
+   "named_in_line": {
+    "side gear": 4,
+    "spider gear": 5,
+    "carrier": 6,
+    "open differential": 9
+   }
+  },
+  "cuts_per_min": 33.3,
+  "wpm": 177.8,
+  "seconds": 48.584
+ },
+ "opening_hook": {
+  "status": "PASS",
+  "problems": [],
+  "opening_shot_s": 2.58,
+  "subject_in_frame_min": 1.0,
+  "subject_width_min": 0.836
+ },
+ "first_second": {
+  "status": "PASS",
+  "problems": [],
+  "opening_card": "ONLY ONE?",
+  "first_word_s": 0.06
+ },
+ "voice_onset": {
+  "status": "PASS",
+  "problems": [],
+  "voice_onset_s": 0.06,
+  "first_word_s": 0.06
+ },
+ "no_clipping": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1166
+ },
+ "no_floating": {
+  "status": "PASS",
+  "frames_with_problems": 0,
+  "problems": [],
+  "frames_checked": 1166
+ },
+ "physics": {
+  "status": "PASS",
+  "problems": [],
+  "min_flank_mm": 0.215,
+  "max_nearest_mm": 0.282
+ },
+ "scene_alignment": {
+  "status": "PASS",
+  "problems": []
+ },
+ "telemetry_matches_timeline": {
+  "status": "PASS",
+  "problems": []
+ },
+ "visible_action": {
+  "status": "PASS",
+  "problems": []
+ },
+ "reveal_sting": {
+  "status": "PASS",
+  "events": [
+   {
+    "film_s": 46.998,
+    "sound": "signature reveal sting",
+    "segment": "I1-reveal"
+   }
+  ]
+ },
+ "voice_over_words": {
+  "status": "PASS",
+  "worst": [
+   {
+    "line": 1,
+    "word": "driving",
+    "at": 0.45,
+    "mean_db": 21.2,
+    "softest_db": 7.3
+   },
+   {
+    "line": 1,
+    "word": "spinning",
+    "at": 1.82,
+    "mean_db": 22.2,
+    "softest_db": 9.7
+   },
+   {
+    "line": 2,
+    "word": "scrub",
+    "at": 9.09,
+    "mean_db": 21.8,
+    "softest_db": 10.2
+   },
+   {
+    "line": 8,
+    "word": "spins",
+    "at": 43.44,
+    "mean_db": 20.7,
+    "softest_db": 10.5
+   },
+   {
+    "line": 8,
+    "word": "ice",
+    "at": 40.56,
+    "mean_db": 19.4,
+    "softest_db": 11.5
+   }
+  ],
+  "under_6db_mean": []
+ },
+ "text_on_screen": {
+  "status": "PASS",
+  "problems": [],
+  "cards": [
+   "ONLY ONE?",
+   "LOCKED",
+   "LONG WAY",
+   "SCRUB",
+   "FREE",
+   "DRIVE BOTH?",
+   "SPLIT",
+   "SIDE GEAR",
+   "CONNECT?",
+   "SPIDER GEAR",
+   "CARRY IT?",
+   "CARRIER",
+   "TOGETHER",
+   "TURN?",
+   "SPIN + ORBIT",
+   "FAST + SLOW",
+   "ICE",
+   "EQUAL TORQUE",
+   "ONE SPINS",
+   "PARKED",
+   "OPEN DIFF"
+  ],
+  "scene_text": {}
+ },
+ "smoothness": {
+  "status": "PASS",
+  "problems": [],
+  "frozen_frames": 0,
+  "frozen_frame_numbers": [],
+  "median_diff": 3.341
+ },
+ "black_opening": {
+  "status": "PASS",
+  "evidence": {
+   "media_mean": 163.83006172839507,
+   "media_is_black": false,
+   "has_bright_text": true
+  }
+ },
+ "captions_visible": {
+  "status": "PASS",
+  "method": "encoded frame vs caption-free composed frame",
+  "evidence": [
+   {
+    "t": 0.48193700000000006,
+    "rows_in_band": [
+     1280,
+     1465
+    ]
+   },
+   {
+    "t": 1.6863735000000002,
+    "rows_in_band": [
+     1286,
+     1465
+    ]
+   },
+   {
+    "t": 2.8822166666666664,
+    "rows_in_band": [
+     1384,
+     1441
+    ]
+   },
+   {
+    "t": 3.3780496666666666,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 4.2047161666666675,
+    "rows_in_band": [
+     1379,
+     1451
+    ]
+   },
+   {
+    "t": 5.079736666666667,
+    "rows_in_band": [
+     1380,
+     1466
+    ]
+   },
+   {
+    "t": 6.1841946666666665,
+    "rows_in_band": [
+     1378,
+     1464
+    ]
+   },
+   {
+    "t": 7.225840166666668,
+    "rows_in_band": [
+     1287,
+     1449
+    ]
+   },
+   {
+    "t": 8.365006166666667,
+    "rows_in_band": [
+     1386,
+     1441
+    ]
+   },
+   {
+    "t": 9.135839166666667,
+    "rows_in_band": [
+     1380,
+     1440
+    ]
+   },
+   {
+    "t": 10.238911833333333,
+    "rows_in_band": [
+     1368,
+     1464
+    ]
+   },
+   {
+    "t": 10.635015833333334,
+    "rows_in_band": [
+     1376,
+     1449
+    ]
+   },
+   {
+    "t": 11.169724333333333,
+    "rows_in_band": [
+     1378,
+     1452
+    ]
+   },
+   {
+    "t": 12.114453333333334,
+    "rows_in_band": [
+     1375,
+     1449
+    ]
+   },
+   {
+    "t": 13.010287333333334,
+    "rows_in_band": [
+     1379,
+     1464
+    ]
+   },
+   {
+    "t": 13.927224333333333,
+    "rows_in_band": [
+     1371,
+     1449
+    ]
+   },
+   {
+    "t": 14.614724333333331,
+    "rows_in_band": [
+     1371,
+     1460
+    ]
+   },
+   {
+    "t": 15.7827765,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 16.5147135,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 17.209172,
+    "rows_in_band": [
+     1402,
+     1456
+    ]
+   },
+   {
+    "t": 17.778609499999998,
+    "rows_in_band": [
+     1386,
+     1441
+    ]
+   },
+   {
+    "t": 18.480275499999998,
+    "rows_in_band": [
+     1386,
+     1442
+    ]
+   },
+   {
+    "t": 19.084442,
+    "rows_in_band": [
+     1386,
+     1457
+    ]
+   },
+   {
+    "t": 19.793045999999997,
+    "rows_in_band": [
+     1386,
+     1441
+    ]
+   },
+   {
+    "t": 20.306921,
+    "rows_in_band": [
+     1386,
+     1442
+    ]
+   },
+   {
+    "t": 21.190264666666664,
+    "rows_in_band": [
+     1369,
+     1450
+    ]
+   },
+   {
+    "t": 21.755556166666665,
+    "rows_in_band": [
+     1378,
+     1467
+    ]
+   },
+   {
+    "t": 22.755826666666668,
+    "rows_in_band": [
+     1379,
+     1452
+    ]
+   },
+   {
+    "t": 23.394701166666664,
+    "rows_in_band": [
+     1373,
+     1451
+    ]
+   },
+   {
+    "t": 24.026659666666667,
+    "rows_in_band": [
+     1377,
+     1467
+    ]
+   },
+   {
+    "t": 24.98526366666667,
+    "rows_in_band": [
+     1294,
+     1442
+    ]
+   },
+   {
+    "t": 25.644992666666667,
+    "rows_in_band": [
+     1392,
+     1456
+    ]
+   },
+   {
+    "t": 26.193597166666667,
+    "rows_in_band": [
+     1386,
+     1441
+    ]
+   },
+   {
+    "t": 27.366086833333338,
+    "rows_in_band": [
+     1386,
+     1442
+    ]
+   },
+   {
+    "t": 28.24162783333334,
+    "rows_in_band": [
+     1384,
+     1440
+    ]
+   },
+   {
+    "t": 29.047169333333336,
+    "rows_in_band": [
+     1385,
+     1456
+    ]
+   },
+   {
+    "t": 30.217460833333334,
+    "rows_in_band": [
+     1287,
+     1457
+    ]
+   },
+   {
+    "t": 31.498876833333334,
+    "rows_in_band": [
+     1287,
+     1464
+    ]
+   },
+   {
+    "t": 32.54779283333334,
+    "rows_in_band": [
+     1377,
+     1450
+    ]
+   },
+   {
+    "t": 33.15195933333334,
+    "rows_in_band": [
+     1380,
+     1451
+    ]
+   },
+   {
+    "t": 34.241136499999996,
+    "rows_in_band": [
+     1378,
+     1465
+    ]
+   },
+   {
+    "t": 34.956678000000004,
+    "rows_in_band": [
+     1378,
+     1467
+    ]
+   },
+   {
+    "t": 35.533094500000004,
+    "rows_in_band": [
+     1376,
+     1451
+    ]
+   },
+   {
+    "t": 36.1511365,
+    "rows_in_band": [
+     1378,
+     1467
+    ]
+   },
+   {
+    "t": 37.130595,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 37.776428,
+    "rows_in_band": [
+     1385,
+     1455
+    ]
+   },
+   {
+    "t": 38.554199,
+    "rows_in_band": [
+     1386,
+     1442
+    ]
+   },
+   {
+    "t": 39.76643816666666,
+    "rows_in_band": [
+     1384,
+     1464
+    ]
+   },
+   {
+    "t": 40.528667666666664,
+    "rows_in_band": [
+     1378,
+     1449
+    ]
+   },
+   {
+    "t": 41.50814616666666,
+    "rows_in_band": [
+     1386,
+     1457
+    ]
+   },
+   {
+    "t": 42.39008366666666,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   },
+   {
+    "t": 43.57091666666666,
+    "rows_in_band": [
+     1378,
+     1465
+    ]
+   },
+   {
+    "t": 45.27037516666667,
+    "rows_in_band": [
+     1286,
+     1464
+    ]
+   },
+   {
+    "t": 46.81955183333333,
+    "rows_in_band": [
+     1380,
+     1440
+    ]
+   },
+   {
+    "t": 47.52621883333333,
+    "rows_in_band": [
+     1386,
+     1456
+    ]
+   }
+  ],
+  "widest_line_px": 887
+ },
+ "audio_mix": {
+  "status": "PASS",
+  "problems": [],
+  "events": 18,
+  "speech_over_effects_db_min": 19.7,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0
+ },
+ "loop": {
+  "status": "PASS",
+  "problems": [],
+  "seam_step": 6.34,
+  "steps_median": 3.11,
+  "timeline": {
+   "status": "PASS"
+  }
+ },
+ "preview_status": "PASS",
+ "problems": [],
+ "renderer_source_sha256": {
+  "film": "2262a3d62ca64c6d9a1705ff7d64f6f46ce496ab0b2983c1c317ee8029233966"
+ },
+ "frames": 1166,
+ "seconds": 48.583,
+ "narration_sha256": "60a91d11c82ccb4a78d1c935ae8e57292a3bb0ba2885bab6056a845c073d8bab",
+ "sound": {
+  "events": 18,
+  "speech_over_effects_db_min": 19.7,
+  "worst_line": 9,
+  "mix_lufs": -15.2,
+  "mix_true_peak_dbfs": -1.6,
+  "mix_peak_dbfs": -2.0,
+  "loop_level_jump_db": -4.0,
+  "word_margins": {
+   "worst": [
+    {
+     "line": 1,
+     "word": "driving",
+     "at": 0.45,
+     "mean_db": 21.2,
+     "softest_db": 7.3
+    },
+    {
+     "line": 1,
+     "word": "spinning",
+     "at": 1.82,
+     "mean_db": 22.2,
+     "softest_db": 9.7
+    },
+    {
+     "line": 2,
+     "word": "scrub",
+     "at": 9.09,
+     "mean_db": 21.8,
+     "softest_db": 10.2
+    },
+    {
+     "line": 8,
+     "word": "spins",
+     "at": 43.44,
+     "mean_db": 20.7,
+     "softest_db": 10.5
+    },
+    {
+     "line": 8,
+     "word": "ice",
+     "at": 40.56,
+     "mean_db": 19.4,
+     "softest_db": 11.5
+    }
+   ],
+   "under_6db_mean": []
+  }
+ },
+ "loop_mode": "the last frame runs into the first",
+ "format": "Split traction, locked axle, turning arcs, bevel cutaway, ice and a loop into wheelspin",
+ "segments": [
+  {
+   "label": "A1-hook",
+   "t0": 0.0,
+   "t1": 2.5788836666666666
+  },
+  {
+   "label": "B1-lock",
+   "t0": 2.5788836666666666,
+   "t1": 3.796675
+  },
+  {
+   "label": "B2-park",
+   "t0": 3.796675,
+   "t1": 6.026133
+  },
+  {
+   "label": "B3-arc",
+   "t0": 6.026133,
+   "t1": 7.922215
+  },
+  {
+   "label": "B4-scrub",
+   "t0": 7.922215,
+   "t1": 9.820016333333333
+  },
+  {
+   "label": "C1-lanes",
+   "t0": 9.820016333333333,
+   "t1": 11.727224000000001
+  },
+  {
+   "label": "C2-free",
+   "t0": 11.727224000000001,
+   "t1": 13.665016000000001
+  },
+  {
+   "label": "C3-drive",
+   "t0": 13.665016000000001,
+   "t1": 15.396109999999998
+  },
+  {
+   "label": "D1-split",
+   "t0": 15.396109999999998,
+   "t1": 16.634443
+  },
+  {
+   "label": "D2-pair",
+   "t0": 16.634443,
+   "t1": 18.224984
+  },
+  {
+   "label": "D3-side",
+   "t0": 18.224984,
+   "t1": 19.579442
+  },
+  {
+   "label": "D4-gap",
+   "t0": 19.579442,
+   "t1": 20.963327666666668
+  },
+  {
+   "label": "E1-spider",
+   "t0": 20.963327666666668,
+   "t1": 22.319994
+  },
+  {
+   "label": "E2-teeth",
+   "t0": 22.319994,
+   "t1": 24.535535
+  },
+  {
+   "label": "E3-orbit",
+   "t0": 24.535535,
+   "t1": 26.822212333333336
+  },
+  {
+   "label": "F1-carrier",
+   "t0": 26.822212333333336,
+   "t1": 27.909961
+  },
+  {
+   "label": "F2-sweep",
+   "t0": 27.909961,
+   "t1": 30.389419
+  },
+  {
+   "label": "F3-together",
+   "t0": 30.389419,
+   "t1": 32.230001
+  },
+  {
+   "label": "F4-turn",
+   "t0": 32.230001,
+   "t1": 33.79447
+  },
+  {
+   "label": "G1-pin",
+   "t0": 33.79447,
+   "t1": 36.687803
+  },
+  {
+   "label": "G2-speeds",
+   "t0": 36.687803,
+   "t1": 39.41893866666666
+  },
+  {
+   "label": "H1-ice",
+   "t0": 39.41893866666666,
+   "t1": 41.169522
+  },
+  {
+   "label": "H2-torque",
+   "t0": 41.169522,
+   "t1": 43.079521
+  },
+  {
+   "label": "H3-spin",
+   "t0": 43.079521,
+   "t1": 44.282313
+  },
+  {
+   "label": "H4-stuck",
+   "t0": 44.282313,
+   "t1": 46.548448333333326
+  },
+  {
+   "label": "I1-reveal",
+   "t0": 46.548448333333326,
+   "t1": 47.5857
+  },
+  {
+   "label": "I2-loop",
+   "t0": 47.5857,
+   "t1": 48.584
+  }
+ ],
+ "note": "preview only: nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED"
+}
