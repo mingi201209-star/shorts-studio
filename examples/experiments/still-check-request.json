@@ -5,7 +5,7 @@
   "samples": 8,
   "trees": true,
   "fx": true,
-  "note": "The still check before any CI preview (docs/episode-production-guide.md step 10.0), on EP.70 (the hood's second latch), with benchmarks/realism from the first still (the realism gate). fx true: the air's streaks in line 4 are drawn (effects, never in the clip check).",
+  "note": "The still check before any CI preview (docs/episode-production-guide.md step 10.0), on EP.70 (the hood's second latch), with benchmarks/realism from the first still (the realism gate). Run 2: the car's striker clear of the nose as the hood pops, the opening closer, the driver's view lit, the studio's part shots closer.",
   "scan_shards": 3,
   "scan_budget": 40,
   "prepare": []

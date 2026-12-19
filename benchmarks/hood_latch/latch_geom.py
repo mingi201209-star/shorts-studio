@@ -40,7 +40,7 @@ BAR_R = 0.005                                       # the striker's bar (10 mm s
 BAR_V0 = -0.0125                                    # the bar's centre, shut
 BAR_W = (-0.021, 0.017)                             # the bar's run (its legs stand at the ends)
 LEG_H = 0.085                                       # the legs, from the bar's centre up to the hood's bracket (the studio's)
-BAR_W_CAR = (-0.0095, 0.0060)                       # (the car's: its front leg 3 mm behind the body's flange at the nose)
+BAR_W_CAR = (-0.0095, 0.0020)                       # (the car's: its front leg clear of the body's flange at the nose as the hood pops)
 LEG_H_CAR = 0.034                                   # (the car's: up to the skin's underside)
 
 SLOT_HALF = 0.007                                   # the plates' throat: 14 mm wide, round bottom

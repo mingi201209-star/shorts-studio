@@ -52,6 +52,7 @@ ALLOWED = {frozenset(p) for p in (
     ("splash", "apron"), ("splash", "firewall"), ("apron", "firewall"), ("radiator", "support"), ("radiator", "shroud"),
     ("radiator", "hose"), ("engine", "hose"), ("reservoir", "hose"), ("airbox", "engine"), ("cap", "radiator"), ("shroud", "support"),
     ("lampback", "support"), ("apron", "support"), ("battery", "apron"))}
+POV_FILL_W = 90.0
 DYNAMIC = ("hood", "striker", "fork", "pawl", "hook", "cable", "handle", "hoodpiece")
 LIGHT = {"road": ({}, 1.0, 5.5), "studio": ({"stu_key": 30.0, "stu_fill": 6.0, "stu_back": 14.0}, 0.03, 0.0),
          "handle": ({"hnd_key": 26.0, "hnd_fill": 5.0}, 0.03, 0.0)}
@@ -151,6 +152,15 @@ def build(source, samples: int = 16, fx: bool = True, trees: bool = True):
     for nm, off, size in (("hnd_key", (-0.25, 0.35, 0.25), 0.35), ("hnd_fill", (0.35, 0.30, -0.10), 0.5)):
         lamps[nm] = _lamp(nm, size)
         _aim(lamps[nm], h + Vector(off), h)
+    # the driver's view of the flown hood: the paint pressed on the glass gets only the light round its edges; a soft fill from
+    # the cab (the dash's bounce) shows it, only while the hood is up (A2)
+    lamps["pov_fill"] = _lamp("pov_fill", 0.7, (1.0, 0.97, 0.93))
+    _aim(lamps["pov_fill"], Vector((-0.30, 0.15, 1.15)), Vector((-0.25, 0.80, 1.10)))
+    bpy.context.view_layer.update()
+    LS.adopt([lamps["pov_fill"]], C["root"])
+    lit = bpy.data.collections.new("pov_fill receivers")                # (light linking: it lights the hood's skin, not the cab)
+    lit.objects.link(H["skin"])
+    lamps["pov_fill"].light_linking.receiver_collection = lit
     # the world
     W = WW.build(with_trees=trees)
     wd = WS.world(sc, Vector((SUN_FROM[0], SUN_FROM[1], 0.0)), sun_elev_deg=SUN_ELEV, strength=1.0, sun_strength=5.5)
@@ -291,6 +301,7 @@ def place(ctx, st) -> dict:
             w["node"].rotation_quaternion = _quat_x(-road / TYRE_R)
         ctx["H"]["hinge"].rotation_euler = (math.radians(st["hood"]), 0.0, 0.0)
         FSET.set_glass_view(C, st["view"] == "pov")
+        ctx["lamps"]["pov_fill"].data.energy = POV_FILL_W if st["view"] == "pov" and st["hood"] > 20.0 else 0.0
         if st["air"] and ctx["fx"]:
             FSET.set_air(ctx["air"], LS.air_lines(), phase=st["clock"] * tl.V_HWY * 0.25)
         else:

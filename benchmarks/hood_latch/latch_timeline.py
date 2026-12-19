@@ -83,8 +83,8 @@ def W(line: int, word: str, k: int = 1, off: float = 0.0) -> tuple:
 
 EYE = (-0.36, 0.06, 1.10)                                                 # the driver's eye (EP.66's)
 # the views
-OPEN_SHOT = c((-2.05, 4.45, 1.28), (0.05, 0.85, 1.10), 33.0)             # front-left, a little high: the hood flat on the glass
-OPEN_IN = c((-1.95, 4.27, 1.27), (0.05, 0.85, 1.10), 34.0)
+OPEN_SHOT = c((-1.40, 2.85, 1.48), (0.0, 0.72, 1.12), 31.0)               # front-left, a little high: the hood flat on the glass
+OPEN_IN = c((-1.34, 2.72, 1.47), (0.0, 0.72, 1.12), 32.0)
 POV = c(EYE, (-0.30, 4.0, 1.30), 22.0)                                   # the driver's eye: the hood's underside on the glass
 POV_ROAD = c(EYE, (-0.33, 12.0, 0.92), 26.0)                             # the same, hood shut: the road ahead
 NOSE = c((0.62, 3.05, 1.02), (0.0, 1.72, 0.70), 36.0)                    # the nose from ahead and above: the hood's front edge
@@ -97,10 +97,11 @@ WIDE = c((-3.3, 6.2, 1.7), (0.0, 0.4, 0.75), 44.0)
 S_WIDE = s_((0.055, 0.30, 0.040), (0.008, 0.0, -0.008), 62.0)
 S_FORK = s_((0.036, 0.165, 0.004), (0.014, 0.0, -0.014), 62.0)
 S_TALL = s_((0.07, 0.42, 0.10), (0.006, 0.0, 0.030), 50.0)
-S_HOOK = s_((-0.030, 0.20, 0.075), (0.008, 0.0, 0.034), 56.0)
+S_HOOK = s_((-0.030, 0.20, 0.075), (0.008, 0.0, 0.034), 64.0)
 S_CATCH = s_((-0.040, 0.15, 0.062), (0.004, 0.004, 0.046), 60.0)
-S_LEVER = s_((0.115, 0.15, 0.085), (0.026, 0.018, 0.034), 56.0)
+S_LEVER = s_((0.079, 0.097, 0.065), (0.026, 0.018, 0.034), 58.0)
 S_PAWL = s_((0.050, 0.17, -0.030), (0.020, 0.0, -0.040), 60.0)
+S_OPEN = s_((0.0, 0.155, 0.068), (0.034, 0.004, 0.032), 58.0)            # the hook swung open (pushed, or rusted there)
 HANDLE = k_((0.13, 0.34, 0.05), (0.0, 0.0, -0.026), 52.0)
 
 
@@ -121,7 +122,7 @@ SHOTS = [
     # 2
     dict(label="B1-nose", out="zoom", cue=(2,), lines=(2,), set="road", view="out", cam=[("start", NOSE), ("end", push(NOSE, 0.15, 4.0))],
          subject=["hood_front"], part=part("the hood's front edge", ["hood_front"]), v=V_HWY, hood=0.0),
-    dict(label="B2-loop", cue=(2, "steel"), lines=(2,), set="studio", cam=[("start", S_WIDE), ("end", push(S_WIDE, 0.10, 2.0))],
+    dict(label="B2-loop", cue=(2, "steel"), lines=(2,), set="studio", cam=[("start", S_WIDE), ("end", push(S_WIDE, 0.18, 6.0))],
          subject=["bar", "plates"], part=part("the striker loop", ["bar"]), h=[("start", 0.085), (W(2, "loop", 1, 0.35), 0.0)], pawl=1.0,
          glow={"striker": [("start", 0.0), (W(2, "loop", 1, -0.1), 1.0)]}),
     dict(label="B3-fork", cue=(2, "gripped"), lines=(2,), set="studio", cam=[("start", S_FORK), ("end", push(S_FORK, 0.08, 3.0))],
@@ -141,13 +142,13 @@ SHOTS = [
     # 4
     dict(label="D1-wind", out="whip", cue=(4,), lines=(4,), set="road", view="out", cam=[("start", WIND), ("end", push(WIND, 0.08, 2.0))],
          subject=["hood_front"], v=V_HWY, hood=0.0, air=True),
-    dict(label="D2-slip", cue=(4, "with"), lines=(4,), set="studio", cam=[("start", S_WIDE), ("end", S_TALL)], subject=["fork", "bar"],
+    dict(label="D2-slip", cue=(4, "with"), lines=(4,), set="studio", cam=[("start", S_PAWL), ("end", push(S_PAWL, 0.06, 2.0))], subject=["fork", "bar"],
          part=part("the one latch", ["fork", "pawl"]), pawl=[("start", 0.0), (W(4, "slip", 1, 0.0), 0.0), (W(4, "slip", 1, 0.16), 1.0)],
          h=[("start", 0.0), (W(4, "slip", 1, 0.20), 0.0), (W(4, "means", 1, 0.25), 0.26)]),
     dict(label="D3-fly", cue=(4, "flies"), lines=(4,), set="road", view="out", cam=[("start", FLY), ("end", push(FLY, 0.05, 1.0))],
          subject=["hood"], v=V_HWY, hood={"fly": (W(4, "flies", 1, 0.05))}),
     # 5
-    dict(label="E1-reveal", out="zoom", cue=(5,), lines=(5,), set="studio", cam=[("start", S_WIDE), ("end", S_HOOK)], subject=["hook"],
+    dict(label="E1-reveal", out="zoom", cue=(5,), lines=(5,), set="studio", cam=[("start", S_WIDE), (0.9, S_HOOK), ("end", push(S_HOOK, 0.06, 2.0))], subject=["hook"],
          part=part("the second catch", ["hook"]), h=0.0, pawl=0.0, hook=True, glow={"hook": [("start", 0.0), (W(5, "second", 1, -0.05), 0.0),
                                                                                                (W(5, "second", 1, 0.25), 1.0)]}),
     dict(label="E2-catch", cue=(5, "a", 2), lines=(5,), set="studio", cam=[("start", S_HOOK), ("end", S_CATCH)], subject=["hook", "bar"],
@@ -165,17 +166,17 @@ SHOTS = [
     dict(label="G1-lever", out="zoom", cue=(7,), lines=(7,), set="studio", cam=[("start", S_LEVER), ("end", push(S_LEVER, 0.12, 4.0))],
          subject=["lever"], part=part("the safety lever", ["lever"]), h=PH, pawl=1.0, hook=True,
          glow={"lever": [("start", 0.0), (W(7, "lever", 1, -0.05), 0.0), (W(7, "lever", 1, 0.25), 1.0)]}),
-    dict(label="G2-free", cue=(7, "by"), lines=(7,), set="studio", cam=[("start", S_CATCH), ("end", S_TALL)], subject=["hook", "bar"],
+    dict(label="G2-free", cue=(7, "by"), lines=(7,), set="studio", cam=[("start", S_OPEN), ("end", push(S_OPEN, 0.06, 2.0))], subject=["hook", "bar"],
          part=part("the hook swung aside", ["hook"]), pawl=1.0, hook=True, glow={"lever": 1.0},
          released=[("start", 0.0), (W(7, "hand", 1, 0.0), 1.0)], h=[(W(7, "hand", 1, 0.15), PH), (W(7, "purpose", 1, 0.3), 0.20)]),
     # 8
     dict(label="H1-salt", out="whip", cue=(8,), lines=(8,), set="studio", cam=[("start", S_HOOK), ("end", push(S_HOOK, 0.10, 3.0))],
          subject=["hook"], part=part("the hook", ["hook"]), h=0.0, pawl=0.0, hook=True, rust=[("start", 0.0), ("end", 1.0)],
          salt=True),
-    dict(label="H2-stuck", cue=(8, "recalls"), lines=(8,), set="studio", cam=[("start", S_CATCH), ("end", push(S_CATCH, 0.06, 2.0))],
+    dict(label="H2-stuck", cue=(8, "recalls"), lines=(8,), set="studio", cam=[("start", S_OPEN), ("end", push(S_OPEN, 0.06, 2.0))],
          subject=["hook"], part=part("the rusted hook", ["hook"]), h=0.0, pawl=0.0, hook=True, rust=1.0, stuck=True,
          fx={"circle": (W(8, "rusted", 1, 0.0), "end", "lip")}),
-    dict(label="H3-loose", cue=(8, "and", 2), lines=(8,), set="studio", cam=[("start", S_WIDE), ("end", S_TALL)], subject=["fork", "bar"],
+    dict(label="H3-loose", cue=(8, "and", 2), lines=(8,), set="studio", cam=[("start", S_PAWL), ("end", push(S_PAWL, 0.06, 2.0))], subject=["fork", "bar"],
          part=part("the main latch", ["fork", "pawl"]), hook=True, rust=1.0, stuck=True,
          pawl=[("start", 0.0), (W(8, "loose", 1, -0.05), 1.0)], h=[(W(8, "loose", 1, 0.12), 0.0), (W(8, "loose", 1, 0.55), 0.26)]),
     dict(label="H4-loop", cue=(8, "the", 4), lines=(8,), set="road", view="out", cam=[("start", push(FLY, 0.0, 0.0)), (0.75, OPEN_SHOT),
