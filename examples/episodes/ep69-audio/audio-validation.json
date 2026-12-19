@@ -1,0 +1,350 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-9%",
+ "seconds": 42.811,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.8415410000000001,
+   "text": "Those sparks are"
+  },
+  {
+   "start": 0.855291,
+   "end": 1.720624,
+   "text": "steel grinding"
+  },
+  {
+   "start": 1.734375,
+   "end": 2.3250819999999996,
+   "text": "on steel."
+  },
+  {
+   "start": 2.605082,
+   "end": 3.5391649999999997,
+   "text": "This car's brake"
+  },
+  {
+   "start": 3.5529149999999996,
+   "end": 4.0199560000000005,
+   "text": "pads are"
+  },
+  {
+   "start": 4.033665,
+   "end": 5.036415,
+   "text": "completely gone."
+  },
+  {
+   "start": 5.486437,
+   "end": 6.021978,
+   "text": "Every time you"
+  },
+  {
+   "start": 6.035728,
+   "end": 7.033644,
+   "text": "brake, the pads"
+  },
+  {
+   "start": 7.047353,
+   "end": 7.816602999999999,
+   "text": "squeeze the spinning"
+  },
+  {
+   "start": 7.830353000000001,
+   "end": 8.512311,
+   "text": "disc, and they"
+  },
+  {
+   "start": 8.526061,
+   "end": 8.759561,
+   "text": "wear a"
+  },
+  {
+   "start": 8.773311,
+   "end": 9.501311,
+   "text": "little thinner."
+  },
+  {
+   "start": 9.951332999999998,
+   "end": 10.724331999999999,
+   "text": "New, they're about"
+  },
+  {
+   "start": 10.738040999999999,
+   "end": 11.122664999999998,
+   "text": "half an"
+  },
+  {
+   "start": 11.136415999999999,
+   "end": 11.740790999999998,
+   "text": "inch thick."
+  },
+  {
+   "start": 12.020791,
+   "end": 12.666373999999998,
+   "text": "But they hide"
+  },
+  {
+   "start": 12.680165999999998,
+   "end": 13.531790999999998,
+   "text": "behind the wheel,"
+  },
+  {
+   "start": 13.691790999999998,
+   "end": 14.708291,
+   "text": "where nobody looks."
+  },
+  {
+   "start": 15.158312999999998,
+   "end": 16.01852,
+   "text": "So engineers bend"
+  },
+  {
+   "start": 16.032270999999998,
+   "end": 16.801520999999997,
+   "text": "a little steel"
+  },
+  {
+   "start": 16.815229,
+   "end": 17.460853999999998,
+   "text": "tab onto the"
+  },
+  {
+   "start": 17.474563,
+   "end": 18.870813,
+   "text": "pad, on purpose,"
+  },
+  {
+   "start": 19.030813,
+   "end": 19.484104,
+   "text": "pointing at"
+  },
+  {
+   "start": 19.497854999999998,
+   "end": 20.061062,
+   "text": "the disc."
+  },
+  {
+   "start": 20.511083999999997,
+   "end": 20.890499999999996,
+   "text": "When the pad"
+  },
+  {
+   "start": 20.904249999999998,
+   "end": 21.549874999999997,
+   "text": "wears down to"
+  },
+  {
+   "start": 21.563625,
+   "end": 22.195499999999996,
+   "text": "about a tenth"
+  },
+  {
+   "start": 22.209208999999998,
+   "end": 22.799874999999997,
+   "text": "of an inch,"
+  },
+  {
+   "start": 22.959874999999997,
+   "end": 23.797791999999998,
+   "text": "the tab touches"
+  },
+  {
+   "start": 23.811541999999996,
+   "end": 24.745582999999996,
+   "text": "the disc first,"
+  },
+  {
+   "start": 24.985583,
+   "end": 25.754831999999997,
+   "text": "and it screams."
+  },
+  {
+   "start": 26.204853999999997,
+   "end": 26.908979,
+   "text": "That high squeal"
+  },
+  {
+   "start": 26.922729,
+   "end": 27.499644999999997,
+   "text": "when you brake"
+  },
+  {
+   "start": 27.540854,
+   "end": 27.801811999999998,
+   "text": "isn't a"
+  },
+  {
+   "start": 27.815562,
+   "end": 28.584812,
+   "text": "broken part."
+  },
+  {
+   "start": 28.884812,
+   "end": 29.612810999999997,
+   "text": "It's your pads"
+  },
+  {
+   "start": 29.626562,
+   "end": 30.093602999999998,
+   "text": "asking to"
+  },
+  {
+   "start": 30.107311999999997,
+   "end": 30.945269999999997,
+   "text": "be replaced."
+  },
+  {
+   "start": 31.395291999999998,
+   "end": 32.017165999999996,
+   "text": "Ignore it, and"
+  },
+  {
+   "start": 32.030875,
+   "end": 32.772624,
+   "text": "the pad runs"
+  },
+  {
+   "start": 32.786375,
+   "end": 33.358416,
+   "text": "out, and the"
+  },
+  {
+   "start": 33.372167,
+   "end": 34.525999,
+   "text": "steel plate behind"
+  },
+  {
+   "start": 34.53975,
+   "end": 34.869417,
+   "text": "it hits"
+  },
+  {
+   "start": 34.883167,
+   "end": 35.473833,
+   "text": "the disc."
+  },
+  {
+   "start": 35.923855,
+   "end": 36.679146,
+   "text": "Now it's metal"
+  },
+  {
+   "start": 36.692938000000005,
+   "end": 37.496103000000005,
+   "text": "on metal: the"
+  },
+  {
+   "start": 37.509812000000004,
+   "end": 38.663645,
+   "text": "disc gets gouged,"
+  },
+  {
+   "start": 38.823645,
+   "end": 39.565436000000005,
+   "text": "the stops get"
+  },
+  {
+   "start": 39.579145000000004,
+   "end": 40.398435000000006,
+   "text": "longer, and the"
+  },
+  {
+   "start": 40.412186000000005,
+   "end": 41.620978,
+   "text": "sparks start flying."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.426437,
+   "narration_en": "Those sparks are steel grinding on steel. This car's brake pads are completely gone.",
+   "source_audio_sha256": "e9e4904f08e768aa187ee43d68742185784aa0f8f9646a5304fd600b802a4004"
+  },
+  {
+   "start": 5.426437,
+   "end": 9.891333,
+   "narration_en": "Every time you brake, the pads squeeze the spinning disc, and they wear a little thinner.",
+   "source_audio_sha256": "ad1d693ca40a4e5c28424c02c655b18f6abd3c1d23536b060b5ab141160918e2"
+  },
+  {
+   "start": 9.891333,
+   "end": 15.098313,
+   "narration_en": "New, they're about half an inch thick. But they hide behind the wheel, where nobody looks.",
+   "source_audio_sha256": "1674847c7589051b7f9ff838fb3edc122f73549549048718b7404b13c13c13c9"
+  },
+  {
+   "start": 15.098313,
+   "end": 20.451083999999998,
+   "narration_en": "So engineers bend a little steel tab onto the pad, on purpose, pointing at the disc.",
+   "source_audio_sha256": "e120298acc1752b31244f0ae36dd2f114d9402448edc8e244262988c96763f4b"
+  },
+  {
+   "start": 20.451083999999998,
+   "end": 26.144854,
+   "narration_en": "When the pad wears down to about a tenth of an inch, the tab touches the disc first, and it screams.",
+   "source_audio_sha256": "c7075e9e28978ebb934270d3d364ea914cacec464bc2282d8098458ec1d616d4"
+  },
+  {
+   "start": 26.144854,
+   "end": 31.335292,
+   "narration_en": "That high squeal when you brake isn't a broken part. It's your pads asking to be replaced.",
+   "source_audio_sha256": "598353e15de9d502f80e5cc361a243e2065edb710f6416653f2820a048b04d1f"
+  },
+  {
+   "start": 31.335292,
+   "end": 35.863855,
+   "narration_en": "Ignore it, and the pad runs out, and the steel plate behind it hits the disc.",
+   "source_audio_sha256": "a8077b6255207018d0d64c71625e84e37d67b414938653d5231a473dde3c9134"
+  },
+  {
+   "start": 35.863855,
+   "end": 42.011,
+   "narration_en": "Now it's metal on metal: the disc gets gouged, the stops get longer, and the sparks start flying.",
+   "source_audio_sha256": "3568f0df3233a97ee4379da802bf3c611a18f57cc03e85142b62debf221f375b"
+  }
+ ],
+ "silence_gaps": [
+  0.373833,
+  0.407312,
+  0.401729,
+  0.408833,
+  0.386187,
+  0.393396,
+  0.388,
+  0.404125,
+  0.435083,
+  0.406667,
+  0.365208
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.4,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.2,
+   -16.1,
+   -17.1,
+   -16.5,
+   -17.1,
+   -16.2,
+   -15.9,
+   -15.9
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "8d8bc1ab80c19928b856791d34cc2ae34670c3c22c34a35fa67e57ba968337cd",
+ "first_word_onsets": [
+  0.28,
+  0.265,
+  0.27,
+  0.27,
+  0.27,
+  0.275,
+  0.27,
+  0.265
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.8
+}
