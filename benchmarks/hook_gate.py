@@ -23,6 +23,8 @@ And for the script (checked by hand, docs/episode-playbook.md): the first line s
 ("Your windshield isn't bolted in - and these dots are why it stays put", not "See the black dots?")."""
 from __future__ import annotations
 
+import re
+
 
 def project_box(scene, cam, matrix_world, lo, hi) -> list[float]:
     """The subject's local bounding box (lo, hi corners) projected into the camera view: [x0, x1, y0, y1] in 0..1 (Blender only)."""
@@ -152,16 +154,70 @@ SHORT_TARGET_S = (45.0, 55.0)  # owner, 2026-12-11 ("짧은 건 실패했으니 
 SHORT_MAX_S = 60.0
 
 
-def length_rule(seconds: float) -> list[str]:
+DOMINO_MAX_S = 120.0          # owner, 2026-12-19: a "safety domino" Short (each fix brings the next danger) may run 1-2 min
+PAYOFF_FROM = 0.70            # the title's key part or reason lands in the last 30 % of the narration (owner, 2026-12-19)
+NAME_LINE_MAX_WORDS = 8       # "That's the hood's safety catch." stays one short sentence
+
+
+def length_rule(seconds: float, extended: bool = False) -> list[str]:
     """Rule 5: a Short's narration lasts at most SHORT_MAX_S (target 45-55 s), told as one chain: problem -> fix -> new problem.
     History: on 2026-12-10 the owner asked for 30-36 s Shorts (EP.13, EP.21 and Road Signs, 30-35 s, had kept 69-73 % of the feed).
     Then EP.59 v3 (53.8 s, a problem-fix chain opened on the glowing disc) kept 68.6 % of the feed and 76 % of its length at 24 h, and
     EP.60 (32 s, frame 1 before the event) kept 57.8 % at 2 h; on 2026-12-11 the owner chose ~50 s chains. The first frame, not the
-    length, decides the swipe: frame 1 is the event's peak (see opening_rule and the playbook)."""
+    length, decides the swipe: frame 1 is the event's peak (see opening_rule and the playbook).
+    extended: the safety-domino format (owner, 2026-12-19, after a 2:46 chain video with nine steps): one fix bringing the next
+    danger, step after step, up to DOMINO_MAX_S; only with the owner's go-ahead for that episode, and at least five links."""
+    if extended:
+        if seconds > DOMINO_MAX_S + 1e-6:
+            return [f"narration {seconds:.2f} s long (domino format: at most {DOMINO_MAX_S:.0f} s)"]
+        return []
     if seconds > SHORT_MAX_S + 1e-6:
         return [f"narration {seconds:.2f} s long (rule: at most {SHORT_MAX_S:.0f} s; target {SHORT_TARGET_S[0]:.0f}-"
                 f"{SHORT_TARGET_S[1]:.0f} s)"]
     return []
+
+
+def _sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+
+
+def _has(text: str, phrase: str) -> bool:
+    return re.search(r"\b" + re.escape(phrase.lower()) + r"\b", text.lower()) is not None
+
+
+def script_rule(lines: list[str], payoff: list[str], parts: list[str], starts: list[float] | None = None,
+                seconds: float | None = None) -> dict:
+    """The script's two rules from EP.71 (owner, 2026-12-19, after "병아리 상자에 모서리가 있으면 안 되는 진짜 이유": a 0-7 s hook,
+    a nine-step chain where each fix brings the next failure, the title's promise paid off at 2:15 of 2:46, and each step stamped
+    with one line, "이게 ○○이에요").
+
+    - payoff: the words of the title's key part or reason (any of them counts). They are first said in the last 30 % of the
+      narration (from PAYOFF_FROM of its length by the line starts, or of its lines without them), not in the opening.
+    - parts: each part or device the film explains is stamped once with a short naming sentence of its own: "That's the
+      <part>." / "This is the <part>." / "It's called the <part>." (at most NAME_LINE_MAX_WORDS words).
+    lines: the narration's lines in order; starts: each line's start in seconds; seconds: the narration's length."""
+    problems = []
+    first = next((i for i, ln in enumerate(lines) if any(_has(ln, w) for w in payoff)), None)
+    if first is None:
+        problems.append(f"the title's payoff ({' / '.join(payoff)}) is never said")
+    else:
+        at = (starts[first] / seconds) if starts and seconds else first / max(1, len(lines))
+        if at < PAYOFF_FROM - 1e-9:
+            problems.append(f"the title's payoff ({' / '.join(payoff)}) comes in line {first + 1}, at {at:.0%} of the narration "
+                            f"(rule: from {PAYOFF_FROM:.0%}: build the chain first)")
+    stamp = r"(?:that's|that is|this is|it's|it is|meet|say hello to)\s+(?:called\s+)?(?:the|a|an|its|their)?\s*"
+    named = {}
+    for i, ln in enumerate(lines):
+        for snt in _sentences(ln):
+            for p in parts:
+                if (re.match(stamp + re.escape(p.lower()) + r"\b", snt.lower().replace("\u2019", "'"))
+                        and len(snt.split()) <= NAME_LINE_MAX_WORDS):
+                    named.setdefault(p, i + 1)
+    for p in parts:
+        if p not in named:
+            problems.append(f'no short line stamps the {p} ("That\'s the {p}.", at most {NAME_LINE_MAX_WORDS} words)')
+    return {"status": "FAIL" if problems else "PASS", "problems": problems, "payoff_line": None if first is None else first + 1,
+            "named_in_line": named}
 
 
 PART_MIN_SIZE = 0.35          # the part's visible width or height, as a share of the picture's

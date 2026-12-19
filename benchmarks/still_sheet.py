@@ -4,7 +4,8 @@ For each key frame one sheet, 1080 wide: a header (the frame, its shot, what it 
 picture, the part's share in view), then two rows of four 270x480 panels: CAMERA, FRONT, SIDE, TOP solid, then the same four in
 wireframe. Drawn on the CAMERA picture: the caption's band (where the words will sit), the subject's box (cyan) and the part's box
 (yellow). Also DIR/still-sheet.png (every key frame, one under another), a half-size JPEG of it, DIR/still-check-report.json and
-DIR/summary.md. Exits 1 when a check fails: no_clipping, opening_hook or part_visible (from DIR/still-scan.json when the checks ran in a
+DIR/summary.md. Exits 1 when a check fails: no_clipping, no_floating (benchmarks/part_contact.py: a renderer made after EP.70
+without a contact check fails it), opening_hook, part_visible or realism (from DIR/still-scan.json when the checks ran in a
 process of their own, or merged from DIR/still-scan-I.json when they ran in N: a missing one fails no_clipping).
 
   python -m benchmarks.still_sheet DIR"""
@@ -17,6 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from benchmarks import part_contact as PC
 from benchmarks.realism.params import realism_rule
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,9 +29,10 @@ FILM_H = 1920
 CAPTION_BAND, CAPTION_BAND_LOW = (880, 1200), (1160, 1480)     # assemble_hydro_film's (tests/test_still_check.py keeps them equal)
 ORDER = [("camera_solid", "CAMERA"), ("front_solid", "FRONT"), ("side_solid", "SIDE"), ("top_solid", "TOP"),
          ("camera_wire", "CAMERA wire"), ("front_wire", "FRONT wire"), ("side_wire", "SIDE wire"), ("top_wire", "TOP wire")]
-GATES = ("no_clipping", "opening_hook", "part_visible")
+GATES = ("no_clipping", PC.GATE, "opening_hook", "part_visible")
 RED, GREEN, CYAN, YELLOW, WHITE = (255, 70, 60), (90, 220, 120), (60, 230, 255), (255, 214, 0), (240, 240, 240)
 ORANGE = (255, 150, 40)
+MAGENTA = (255, 60, 255)
 
 
 def font(px: int) -> ImageFont.FreeTypeFont:
@@ -73,6 +76,8 @@ def sheet(row: dict, base: Path) -> Image.Image:
     d.text((12, 8), title, font=big, fill=WHITE)
     d.text((12, 40), row["label"], font=small, fill=(200, 200, 200))
     bits = [("no clips" if not row["clips"] else "CLIPS: " + ", ".join(row["clips"][:3]), RED if row["clips"] else GREEN)]
+    if row.get("gaps") is not None:
+        bits.append(("seated" if not row["gaps"] else "GAPS: " + "; ".join(row["gaps"][:2]), MAGENTA if row["gaps"] else GREEN))
     if row.get("subject_inside") is not None:
         bits.append((f"subject {row['subject_inside']:.0%} in frame, {row['subject_width']:.0%} wide", CYAN))
     if row.get("part_visible") is not None:
@@ -126,6 +131,20 @@ def scan_report(out: Path) -> dict | None:
     if got != list(range(n)):
         merged["no_clipping"]["status"] = "FAIL"
         merged["no_clipping"]["problems"].insert(0, f"scan shards {got} of {n}: one is missing (its Blender failed?)")
+    fl = [q[PC.GATE] for q in parts if PC.GATE in q]
+    if fl:
+        if all(g.get("missing") for g in fl):
+            merged[PC.GATE] = fl[0]
+        else:
+            done = [g for g in fl if not g.get("missing")]
+            checked = sum(int(g.get("frames_checked", 0)) for g in done)
+            gp = sorted((x for g in done for x in g.get("problems", []) if x.startswith("frame ")),
+                        key=lambda x: int(m.group(1)) if (m := re.match(r"frame (\d+)", x)) else -1)
+            merged[PC.GATE] = {"status": "FAIL" if any(g.get("status") == "FAIL" for g in done) or got != list(range(n))
+                               else "PASS" if checked else "SKIP", "frames_checked": checked,
+                               "left_out_for_time": sum(int(g.get("left_out_for_time", 0)) for g in done), "problems": gp[:20]}
+            if got != list(range(n)):
+                merged[PC.GATE]["problems"].insert(0, f"scan shards {got} of {n}: one is missing (its Blender failed?)")
     for k in ("opening_hook", "part_visible"):
         merged.update({k: q[k] for q in parts if k in q})
     secs = [q.get("seconds", {}).get("total") for q in parts]
@@ -135,9 +154,10 @@ def scan_report(out: Path) -> dict | None:
 
 def verdict(rep: dict) -> dict:
     gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
+    gates[PC.GATE] = PC.contact_rule(rep.get("renderer", ""), rep.get(PC.GATE))     # EP.71 on: parts seated, nothing floats
     gates["realism"] = realism_rule(rep.get("renderer", ""), rep.get("realism"))     # EP.70 on: built with benchmarks/realism
     failed = [k for k, v in gates.items() if v.get("status") == "FAIL"]
-    rows = [{**{k: r.get(k) for k in ("frame", "label", "segment", "clips", "subject_inside", "part", "part_visible")},
+    rows = [{**{k: r.get(k) for k in ("frame", "label", "segment", "clips", "gaps", "subject_inside", "part", "part_visible")},
              "under_captions": under_captions(r)} for r in rep["key_frames"]]
     covered = [f"frame {r['frame'] + 1} (index {r['frame']}, {r['segment']}): the caption band covers {r['under_captions'][1]:.0%} of "
                f"the {r['under_captions'][0]}'s height (two lines' worth; look at the CAMERA panel)"

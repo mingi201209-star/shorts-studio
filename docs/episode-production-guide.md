@@ -36,8 +36,18 @@ Model: `examples/episodes/ep61-facts/README.md`.
 
 ## Step 3. Script
 
-1. 8 lines, about 150-170 words, target 45-55 s. Line 1 names the event the viewer is seeing ("…and coolant shoots out").
+1. 8 lines, about 150-170 words, target 45-55 s (domino format: up to 2 min, see 2). Line 1 names the event the viewer is
+   seeing ("…and coolant shoots out").
 2. Chain: problem → fix → new problem → fix; one reveal line (the surprise) with its sting; the last line leads back to frame 1.
+   **From EP.71 (owner, 2026-12-19, after the reference video "병아리 상자에 모서리가 있으면 안 되는 진짜 이유"):**
+   - The title's payoff comes late: the key reason or part the title teases is not given away in the first 10 s; the script builds a
+     chain first (a simple problem → its fix → the new failure or danger the fix brings → ...) and the payoff first lands in the
+     last 30 % of the narration, with the reveal sting. Frame 1 stays the event's peak (show the stakes, hold the answer).
+   - Each part the film explains is stamped with one short line of its own when it first shows: "That's the pawl." (at most
+     8 words; the same name afterwards).
+   - Gate: `hook_gate.script_rule(lines, payoff, parts, starts, seconds)` in the timeline's pace gate, beside `length_rule`.
+   - Domino format (optional, the owner's go-ahead per episode): a safety system built in layers, five or more links each fix
+     bringing the next danger, may run 1-2 min (`length_rule(seconds, extended=True)`, at most 120 s). Default 45-55 s.
 3. Write `examples/episodes/epNN-audio/plan.json` (copy EP.61's): lines, cards, rate.
 4. Show the owner the 8 lines in Korean summary + English text before recording if the topic is new.
 
@@ -82,6 +92,20 @@ the sound, not the service's word time). If a line fails to record, rerun the wo
 5. Meshes parented to a root take vertices in the root's frame (EP.61 bug).
 6. Nothing passes through anything: run `--static-check` (parts at rest) and later `--clip-check` (every frame). Fix by moving or
    cutting holes, never by hiding.
+7. **Nothing floats (owner, 2026-12-19: "클로드가 가끔 부품을 떨어지게 붙여놔"; every episode from EP.71).** Place each part so
+   that it really touches the contact face of its parent, its support or the part next to it: a bracket on its panel, a bolt
+   head on its washer, a pin in its bore, a pawl on its pivot. Compute the position from the other part's surface (its face's
+   coordinate plus half this part's thickness), never by eye. The only gap allowed is a moving clearance the mechanism needs
+   (a hinge's play, a pawl swinging clear of a gear), declared with its size and reason. In the renderer:
+   - `JOINTS = [part_contact.joint("bracket", "apron"), part_contact.joint("hook", "pin", clearance=0.0008, why="...")]`
+     (every seat: touching, or a declared clearance in metres) and `ANCHORS = ("car", ...)` (what the world holds);
+   - `contact_check(ctx, st=None)` returning `part_contact.check(shown_meshes, JOINTS, ANCHORS, free=...)` (`free`: parts
+     allowed in the air on that frame, such as thrown debris); more checks as `contact_check_<name>` beside it;
+   - its `main()` puts `info["gaps"] = contact_check(ctx, st)` in every frame's record beside `info["clips"]`, and the
+     assembly adds `"no_floating": part_contact.no_floating(frames)` beside `no_clipping`.
+   A seat more than its clearance + 0.5 mm (`CONTACT_TOL`) apart, or a part (or group of parts) touching nothing that leads
+   to an anchor, FAILs. Fix by moving the part onto its seat, never by declaring a clearance the real part does not have.
+   tests/test_part_contact.py fails a renderer after EP.70 without `contact_check`, `info["gaps"]` or the assembly's gate.
 
 ## Step 7. Timeline
 
@@ -112,7 +136,7 @@ summary (changed / still weak) and continue unless they object.
 ## Step 9. Whole film locally (low res)
 
 1. `--telemetry-only --frames 0-<last>`: every frame's part box/visibility; fix failing shots.
-2. `--clip-check` over all frames: 0 clips.
+2. `--clip-check` over all frames: 0 clips; every frame's `contact_check` empty (0 floating parts, step 6.7).
 3. `scripts/episode/lowres_render.sh` for all frames, then `PYTHONPATH=$PWD python3 -m benchmarks.<pkg>.<x>_sfx <dir>` and
    `PYTHONPATH=$PWD python3 -m benchmarks.<pkg>.assemble_<x>_film --panels <dir> --out <dir>/final`.
 4. Every gate PASS in the report. Pull stills at 1 fps from the mp4 and look.
@@ -127,12 +151,16 @@ summary (changed / still weak) and continue unless they object.
    `still_frames()` moment and the last frame at 270x480 from four angles. The angles are the shot's camera, then front, side and
    top, which aim at where the parts meet (at where they clip, when they do). Each angle comes solid and wireframe; a part that
    clips shows red. It also runs the no_clipping test (key frames, every cut, every second), opening_hook (the first second) and
-   part_visible (each part shot's last half) without rendering. EP.65's first CI preview took over an hour and failed only its
-   opening (13 % of the cars in frame); this finds that in two minutes.
+   part_visible (each part shot's last half) without rendering, and from EP.71 no_floating (step 6.7: the renderer's
+   `contact_check` on the same frames as the clipping; a part off its seat shows magenta in the panels and in the header's
+   GAPS). EP.65's first CI preview took over an hour and failed only its opening (13 % of the cars in frame); this finds that
+   in two minutes.
    - Write `examples/experiments/still-check-request.json`, then commit and push. That starts `.github/workflows/still-check.yml`:
      `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
      (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;
      `scan_budget`: their time limit, 40 s if left out).
+   - From EP.71 the renderer also needs `contact_check` (and any `contact_check_<name>(ctx[, st])` beside it): the verdict's
+     `no_floating` row FAILs a renderer after EP.70 without one (renderers up to EP.70 read SKIP).
    - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`; each `clip_check_<name>(ctx[, st])` beside
      `clip_check` counts too (EP.68's main() adds its brake's and its cab's). EP.64's and EP.65's ran as they are
      (2026-12-18); EP.64's timeline has no `still_frames()`, so it got frame 1 and the last frame only. If the renderer's
@@ -164,6 +192,8 @@ summary (changed / still weak) and continue unless they object.
        the subject, or of the part in a part shot, is under the band (two lines' worth). EP.65's frame 1: 22 % of the cars'
        height, the red car's roof.
      - In the wire views nothing passes through anything (red = the clip check's pairs).
+     - In the FRONT, SIDE and TOP views every part sits on what holds it: no sliver of background between a part and its
+       seat (magenta = the contact check's floating or unseated parts).
      - The part (yellow box) is not hidden.
    - Fix, push the request again, look again. Only a PASS sheet goes on to the preview.
 1. Copy `.github/workflows/ep60-fuel-film.yml` → `epNN-<x>-film.yml`; change script, grep tag, artifact names, request path.
@@ -184,5 +214,5 @@ summary (changed / still weak) and continue unless they object.
 
 ## Definition of done
 
-All gates PASS on the full CI render, 0 clipping, you looked at stills from the final mp4, the kit is pushed, the owner has the
+All gates PASS on the full CI render, 0 clipping, 0 floating parts (no_floating), you looked at stills from the final mp4, the kit is pushed, the owner has the
 file, and your message says what nobody checked yet.

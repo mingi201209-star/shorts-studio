@@ -14,7 +14,8 @@ One Blender run (blender -b, Cycles CPU, no edit layer, no sound):
 - checks without rendering: clipping (the renderer's clip_check and each clip_check_<name> beside it: what its main() puts in a
   frame's clips, the no_clipping gate's test) on the key frames, on each shot's first and last frame and every --clip-every
   frames; the subject in frame over the first second (hook_gate.opening_hook); each part shot's part not hidden (part_visible's
-  rule on three frames of the shot's last half). All but the key frames within --scan-budget seconds: what the time leaves out is
+  rule on three frames of the shot's last half); no floating part (the renderer's contact_check and each contact_check_<name>:
+  benchmarks/part_contact.py, from EP.71 on) on the same frames as the clipping. All but the key frames within --scan-budget seconds: what the time leaves out is
   counted, noted beside the status, and a check that got no frame at all reads SKIP, never PASS. CI runs these in --shard
   processes of their own (--part scan) beside the renders (--part render).
 Writes DIR/still-check.json and DIR/panels/*.png; benchmarks/still_sheet.py draws the sheets and says PASS or FAIL.
@@ -41,6 +42,7 @@ from mathutils import Euler, Vector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from benchmarks import hook_gate  # noqa: E402
+from benchmarks import part_contact as PC  # noqa: E402
 
 VIEWS = ("camera", "front", "side", "top")
 # the orthographic views: (the way the camera looks, its rotation). FRONT looks along +Y (the picture's right is +X), SIDE from +X
@@ -49,6 +51,7 @@ ORTHO = {"front": ((0.0, 1.0, 0.0), (math.pi / 2, 0.0, 0.0)),
          "side": ((-1.0, 0.0, 0.0), (math.pi / 2, 0.0, math.pi / 2)),
          "top": ((0.0, 0.0, -1.0), (0.0, 0.0, 0.0))}
 CLIP_RED = (1.0, 0.04, 0.04, 1.0)
+GAP_MAGENTA = (1.0, 0.0, 1.0, 1.0)            # a part that floats or sits off its seat (part_contact)
 GREY = (0.40, 0.40, 0.40, 1.0)
 CLAY_BG, WIRE_BG = (0.14, 0.15, 0.17), (0.012, 0.012, 0.016)
 VISIBLE_MIN, VISIBLE_FLOOR = 0.6, 0.4        # assemble_hydro_film's part_visible rule (tests/test_still_check.py keeps them equal)
@@ -111,6 +114,20 @@ def clips_of(R, ctx, st) -> list[str]:
     """What the renderer's main() puts in a frame's clips (the no_clipping gate's input): its clip_check, and each
     clip_check_<name>(ctx[, st]) beside it (EP.68 adds its brake's and its cab's)."""
     names = ["clip_check"] + sorted(n for n, v in vars(R).items() if n.startswith("clip_check_") and callable(v))
+    out = []
+    for name in names:
+        fn = getattr(R, name)
+        params = list(inspect.signature(fn).parameters)
+        out += list(fn(ctx, st) if len(params) > 1 and params[1] == "st" else fn(ctx))
+    return out
+
+
+def contacts_of(R, ctx, st) -> list[str] | None:
+    """What the renderer's main() puts in a frame's gaps (the no_floating gate's input): its contact_check and each
+    contact_check_<name>(ctx[, st]) beside it; None when it has none (a renderer made before EP.71)."""
+    names = sorted(n for n, v in vars(R).items() if (n == "contact_check" or n.startswith("contact_check_")) and callable(v))
+    if not names:
+        return None
     out = []
     for name in names:
         fn = getattr(R, name)
@@ -199,9 +216,9 @@ PALETTE = [(0.10, 0.42, 1.00), (1.00, 0.55, 0.04), (0.18, 0.86, 0.30), (0.68, 0.
            (0.08, 0.88, 0.90), (1.00, 0.42, 0.78), (0.62, 1.00, 0.18), (0.80, 0.58, 0.36), (0.30, 0.66, 0.62)]   # (no reds)
 
 
-def colours(R, shown, subject, clip_names) -> dict:
+def colours(R, shown, subject, clip_names, gap_parts=()) -> dict:
     """A colour a part: the palette's first ones for the shot's subject (in its order), then the other parts; pale away from the
-    subject, red on a part that clips, grey on what is not a part."""
+    subject, red on a part that clips, magenta on a part that floats or sits off its seat, grey on what is not a part."""
     subj = [str(o.get("part")) for o in subject if is_part(R, o)]
     rest = sorted({str(o.get("part")) for o in shown if is_part(R, o)} - set(subj))
     order = list(dict.fromkeys(subj + rest))
@@ -211,6 +228,8 @@ def colours(R, shown, subject, clip_names) -> dict:
     for o in shown:
         if o.name in clip_names:
             out[o.name] = CLIP_RED
+        elif str(o.get("part")) in gap_parts or o.name in gap_parts:
+            out[o.name] = GAP_MAGENTA
         elif is_part(R, o):
             c = hue[str(o.get("part"))]
             out[o.name] = (*(c if o.name in names else tuple(0.45 * x + 0.30 for x in c)), 1.0)
@@ -395,7 +414,7 @@ def render(sc, path: Path) -> None:
     bpy.ops.render.render(write_still=True)
 
 
-def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, size: tuple) -> dict:
+def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, size: tuple, gaps=None) -> dict:
     """The camera's wireframe and the three set views, solid (clay) and wire, of the frame place() has just set (inside Looks)."""
     sc = ctx["sc"]
     sc.render.use_motion_blur = False
@@ -406,14 +425,21 @@ def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, s
     groups = subject_groups(R, ctx, st, pairs, shown)
     subject = list(dict.fromkeys(o for g in groups for o in g))
     two = [p for p in pairs if len(p) == 2]
+    by_part = {}
+    for o in shown:
+        by_part.setdefault(str(o.get("part")), []).append(o)
+    named = [PC.parts_named(g) for g in gaps or ()]
+    off = [[by_part[a], by_part[b]] for a, b in (n for n in named if len(n) == 2) if a in by_part and b in by_part]
     if two:                                 # the set views go where the parts clip
         zone = contact_zone([[o] for p in two for o in p], [(2 * k, 2 * k + 1) for k in range(len(two))])
+    elif off:                               # else where a part stands off its seat (the gap between them)
+        zone = contact_zone([g for p in off for g in p], [(2 * k, 2 * k + 1) for k in range(len(off))])
     else:
         zone = contact_zone(groups) if len(groups) > 1 else None
     lo, hi = zone if zone is not None else world_box(subject)
     grow = 0.15 * (hi - lo) + 0.002
     around = near([o for o in shown if is_part(R, o)], lo - grow, hi + grow)
-    cols = colours(R, shown, subject, {n for c in clips for n in c.split(" x ")})
+    cols = colours(R, shown, subject, {n for c in clips for n in c.split(" x ")}, {n[0] for n in named if n})
     sc.camera = ctx["cam"]
     looks.show([o for o in shown if is_part(R, o)], cols)
     looks.use("wire")
@@ -430,7 +456,8 @@ def look_panels(R, ctx, st, f: int, clips: list[str], looks: Looks, out: Path, s
             render(sc, files[f"{v}_{kind}"])
     sc.camera = ctx["cam"]
     return {"panels": {k: str(p.relative_to(out.parent)) for k, p in files.items()}, "groups": len(groups),
-            "set_views_on": "where the parts clip" if two and zone is not None else "where the parts meet" if zone is not None
+            "set_views_on": "where the parts clip" if two and zone is not None else "where a part stands off its seat" if off and
+            zone is not None else "where the parts meet" if zone is not None
             else "the subject", "shown_in_set_views": len(around),
             "set_views_box": [[round(float(x), 4) for x in lo], [round(float(x), 4) for x in hi]]}
 
@@ -488,11 +515,11 @@ def render_keys(R, ctx, tl, segs, keys: dict, out: Path, size: tuple) -> tuple[l
         t1 = time.time()
         st = tl.frame_state(f, segs)
         info, real = camera_picture(R, ctx, tl, segs, st, f, out / f"{f:05d}_camera_solid.png")
-        clips = clips_of(R, ctx, st)
-        clip_rows[f] = {"frame": f, "segment": st.get("segment"), "clips": clips}
+        clips, gaps = clips_of(R, ctx, st), contacts_of(R, ctx, st)
+        clip_rows[f] = {"frame": f, "segment": st.get("segment"), "clips": clips, "gaps": gaps}
         inside, width = hook_gate.box_metrics(info["subject_box"]) if info.get("subject_box") else (None, None)
         rows[f] = {"frame": f, "label": label, "segment": st.get("segment"), "set": st.get("set"), "card": st.get("card"),
-                   "caption_low": st.get("segment") in low, "clips": clips, "subject_box": info.get("subject_box"),
+                   "caption_low": st.get("segment") in low, "clips": clips, "gaps": gaps, "subject_box": info.get("subject_box"),
                    "subject_inside": None if inside is None else round(inside, 3),
                    "subject_width": None if width is None else round(width, 3), "part": info.get("part"),
                    "part_box": info.get("part_box"), "part_visible": info.get("part_visible"),
@@ -506,11 +533,12 @@ def render_keys(R, ctx, tl, segs, keys: dict, out: Path, size: tuple) -> tuple[l
             st = tl.frame_state(f, segs)
             looks.reset()
             R.place(ctx, st)
-            more = look_panels(R, ctx, st, f, rows[f]["clips"], looks, out, size)
+            more = look_panels(R, ctx, st, f, rows[f]["clips"], looks, out, size, rows[f]["gaps"])
             rows[f]["panels"].update(more.pop("panels"))
             rows[f].update(more)
             rows[f]["seconds"] = round(rows[f]["seconds"] + time.time() - t1, 1)
-            print("STILL_KEY " + json.dumps({k: rows[f][k] for k in ("frame", "label", "segment", "clips", "part_visible", "seconds")}),
+            print("STILL_KEY " + json.dumps({k: rows[f][k] for k in ("frame", "label", "segment", "clips", "gaps", "part_visible",
+                                                                     "seconds")}),
                   flush=True)
     return [rows[f] for f in sorted(rows)], clip_rows
 
@@ -552,7 +580,7 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
         st = tl.frame_state(f, segs)
         info = R.place(ctx, st)
         if f in todo and f not in clip_rows:
-            clip_rows[f] = {"frame": f, "segment": st.get("segment"), "clips": clips_of(R, ctx, st)}
+            clip_rows[f] = {"frame": f, "segment": st.get("segment"), "clips": clips_of(R, ctx, st), "gaps": contacts_of(R, ctx, st)}
         if f in first_second:
             hook_rows.append({"frame": f, "parts": [{"subject_box": info.get("subject_box")}]})
         if f in vis_frames.get(st.get("segment"), ()) and info.get("part_visible") is not None:
@@ -561,7 +589,8 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
     gone = set(left_out)
     out = {"no_clipping": {"status": "FAIL" if bad else "PASS", "frames_checked": len(clip_rows), "every": clip_every,
                            "left_out_for_time": len(gone & todo), "cuts_left_out": len(gone & cuts & todo), "budget": budget,
-                           "problems": [f"frame {r['frame']} ({r['segment']}): {', '.join(r['clips'][:4])}" for r in bad[:20]]}}
+                           "problems": [f"frame {r['frame']} ({r['segment']}): {', '.join(r['clips'][:4])}" for r in bad[:20]]},
+           PC.GATE: PC.scan_gate(clip_rows, contacts_of_any(R), len(gone & todo))}
     if i == 0:
         if hook_rows:
             hook = opening(tl, hook_rows, segs)
@@ -579,6 +608,10 @@ def scan(R, ctx, tl, segs, keys: dict, clip_every: int, clip_rows: dict, shard: 
             pv["note"] = f"{len(missed)} of {len(vis_frames)} part shots not reached in the time limit: {', '.join(missed)}"
         out["part_visible"] = pv
     return out
+
+
+def contacts_of_any(R) -> bool:
+    return any((n == "contact_check" or n.startswith("contact_check_")) and callable(v) for n, v in vars(R).items())
 
 
 def realism_report(ctx) -> dict:
@@ -639,7 +672,8 @@ def main():
     name = ("still-check.json" if a.part != "scan" else "still-scan.json" if a.shard[1] == 1 else f"still-scan-{a.shard[0]}.json")
     (out / name).write_text(json.dumps(report, indent=1, default=str))
     print("STILL_DONE " + json.dumps({"part": a.part if a.shard[1] == 1 else f"{a.part} {a.shard[0]}/{a.shard[1]}", "seconds": secs,
-                                      **{k: report[k]["status"] for k in ("no_clipping", "opening_hook", "part_visible") if k in report},
+                                      **{k: report[k]["status"] for k in ("no_clipping", PC.GATE, "opening_hook", "part_visible")
+                                         if k in report},
                                       **({"clip_frames": report["no_clipping"]["frames_checked"],
                                           "left_out_for_time": report["no_clipping"]["left_out_for_time"]}
                                          if "no_clipping" in report else {})}), flush=True)

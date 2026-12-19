@@ -67,6 +67,24 @@ structure.
       read 0:49, but only one hour was high (about 1:52); the others 0:26-0:30. Next (owner, 2026-12-13: "이번엔 영상
       지속시간을 길게 끌어봐"): proposed about 58 s inside the 60 s cap, a five-step chain, a rewind right after frame 1, the
       reveal before 0:28.
+- [ ] **From EP.71: the domino chain and a late payoff** (owner, 2026-12-19, from a reference video: "병아리 상자에 모서리가 있으면 안 되는 진짜 이유", 2:46, about 260k views: a 0-7 s hook, a nine-step chain where each fix brings the next failure, the title's promise paid off at 2:15, every step stamped with one line, "이게 ○○이에요").
+      - Hook (0-7 s): frame 1 is still the event's peak and line 1 the stakes; what the title promises is shown, not explained.
+      - Chain: a simple problem -> its fix -> the new failure or danger that fix brings -> its fix -> ... at least four links in a
+        Short (problem, fix, new problem, fix), each link its own shot and its own line.
+      - Payoff late: the title's key reason or part (the answer the title teases) is not said in the first 10 s and first lands in
+        the last 30 % of the narration, after the chain has built up to it; the earlier lines lead to it, they do not give it away.
+        This replaces the older "reveal before 0:28" plan. The reveal sting goes on the payoff line.
+      - Gate: `hook_gate.script_rule(lines, payoff=[the title's key words], parts=[every part the film explains], starts,
+        seconds)` in the episode's pace gate (with tests): FAIL when the payoff comes before 70 % or is never said.
+- [ ] **One line stamps each part's name** (same reference, from EP.71): every part or device the film explains gets a short sentence
+      of its own the moment it is shown: "That's the safety catch." / "This is the pawl." / "It's called the striker." (at most 8
+      words; the part on screen and in the caption as it is said). Name it once, then keep the same name in every later line. Gate:
+      `script_rule`'s `parts` (FAIL for a part without its stamp line).
+- [ ] **Domino format, longer Shorts (optional, the owner's go-ahead per episode):** when one fix truly brings the next danger
+      through five or more links (a safety system built in layers), the Short may run 1-2 min: `hook_gate.length_rule(seconds,
+      extended=True)` (at most 120 s). Same rules as the 45-55 s Short: the peak in frame 1, a cut at least every 3.3 s, one stamp
+      line a part, the payoff in the last 30 %; a recap shot of the whole chain just before the payoff helps the viewer hold it. The
+      default stays 45-55 s.
 - [ ] Every number comes from the model or from common reference values; write the claims check in the publish kit.
 - [ ] Avoid a comma right after a line's first word ("And close, a..." merged into one word and failed the timing check, EP.12).
 - [ ] Show exactly what each line says (owner rule 2026-11-25, after EP.29: "almost as long as a football field" was shown as the
@@ -113,6 +131,13 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
       give `no_blur(ctx, st)` for any other part that must not smear, and `hero(ctx, st)` for the part to focus on. Gate: the
       still check's `realism` (FAIL for a renderer outside params.LEGACY_DIRS without it) and tests/test_realism_upgrades.py.
       How: docs/realism-upgrades.md.
+- [ ] Parts seated, nothing floating (owner, 2026-12-19: "클로드가 가끔 부품을 떨어지게 붙여놔"; every episode from EP.71): each
+      part is placed so it really touches the contact face of its parent, its support or the part next to it (positions computed
+      from the other part's surface, not by eye). Only a moving clearance the mechanism needs is allowed (a hinge's play, a pawl
+      swinging clear), declared in the renderer's `JOINTS` with its size and reason; never declare one to hide a gap. Gate:
+      `benchmarks/part_contact.py`: the renderer's `contact_check(ctx, st)` (seats in `JOINTS`, `ANCHORS`, `free` parts in mid-air),
+      `info["gaps"]` in every frame's record, `no_floating(frames)` in the assembly and the still check's `no_floating` row (FAIL for
+      a renderer after EP.70 without it; tests/test_part_contact.py). How: docs/episode-production-guide.md step 6.7.
 
 ## 5. Storyboard review (where the quality comes from)
 Set up Blender if the container is fresh: `scripts/episode/setup_blender.sh`. Render one frame per shot (two for long shots) and look:
@@ -142,6 +167,8 @@ Check every frame against this list (each item is a mistake that happened):
       (EP.14 `cut_window`) and check what is behind it (EP.14 "wall" was the road).
 - [ ] X-ray shots: nothing solid hides the subject; the key part glows orange (EP.13 spear).
 - [ ] Particles and pieces do not pass through the car or the ground (model gate, EP.14 ledge).
+- [ ] No part hangs in the air or stands off its seat: look along each joint at full size for a sliver of background between a part
+      and what holds it (owner, 2026-12-19); the contact check (section 4) measures it, the eye confirms it.
 - [ ] No text anywhere but the captions (owner decision 2026-11-21).
 - [ ] House style: golden-hour sun, red car (ghost tint), depth of field, AgX Punchy, white balance 7600.
 
@@ -158,7 +185,8 @@ scripts/episode/lowres_render.sh benchmarks/<ep>/render_<x>_3d.py <frames> <dir>
 PYTHONPATH=$PWD python3 benchmarks/<ep>/assemble_<x>_film.py --panels <dir> --frames-dir <dir>/composed --out <dir>/final
 python3 scripts/episode/contact_sheet.py video <dir>/final/<x>-film-1080x1920.mp4 <dir>/sheet.jpg
 ```
-- [ ] Every gate PASS (physics, pace, alignment, telemetry, visible action, no text, loop, smoothness, black opening, captions, audio).
+- [ ] Every gate PASS (physics, pace, alignment, telemetry, visible action, no text, no clipping, no floating (EP.71 on), loop, smoothness,
+      black opening, captions, audio).
       Frozen frames: keep the camera moving (half-linear ease) where the subject stops (EP.10/EP.12 loop run-ins).
 - [ ] Look at the 1 fps sheet: the story reads without sound, the first frame is the event.
 - [ ] Before the first CI preview, the still check passed and its sheet was looked at (owner, 2026-12-18;

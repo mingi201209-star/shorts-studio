@@ -74,12 +74,13 @@ def _fake_run(tmp: Path, clips: list[str], scan_status: str) -> Path:
         Image.new("RGB", still_sheet.PANEL, (40, 90, 160)).save(tmp / "panels" / f"00000_{key}.png")
         panels[key] = f"panels/00000_{key}.png"
     row = {"frame": 0, "label": "frame 1: the peak", "segment": "A1-crash", "set": "street", "card": "IN PARK", "caption_low": False,
-           "clips": clips, "subject_box": [0.1, 0.9, 0.2, 0.6], "subject_inside": 1.0, "subject_width": 0.8, "part": None,
+           "clips": clips, "gaps": [], "subject_box": [0.1, 0.9, 0.2, 0.6], "subject_inside": 1.0, "subject_width": 0.8, "part": None,
            "part_box": None, "part_visible": None, "panels": panels}
     (tmp / "still-check.json").write_text(json.dumps({"renderer": "benchmarks/x/render_x_film.py", "realism": {"on": True}, "size": [270, 480],
                                                       "key_frames": [row], "seconds": {"total": 1.0}}))
     gate = {"status": scan_status, "problems": [] if scan_status == "PASS" else ["frame 9 (B1): a x b"]}
-    (tmp / "still-scan.json").write_text(json.dumps({"no_clipping": gate, "opening_hook": {"status": "PASS", "problems": []},
+    (tmp / "still-scan.json").write_text(json.dumps({"no_clipping": gate, "no_floating": {"status": "PASS", "problems": [], "frames_checked": 9},
+                                                     "opening_hook": {"status": "PASS", "problems": []},
                                                      "part_visible": {"status": "PASS", "problems": []}, "seconds": {"total": 1.0}}))
     return tmp
 
@@ -100,6 +101,7 @@ def test_sheet_and_verdict(tmp_path):
 def _shard(tmp: Path, i: int, n: int, status: str, problems: list[str], checked: int, gates: bool, left_out: int = 0) -> None:
     rep = {"shard": [i, n], "no_clipping": {"status": status, "frames_checked": checked, "every": 24, "problems": problems,
                                             "left_out_for_time": left_out, "budget": 45.0},
+           "no_floating": {"status": "PASS", "frames_checked": checked, "left_out_for_time": left_out, "problems": []},
            "seconds": {"total": 10.0 + i}}
     if gates:
         rep.update({"opening_hook": {"status": "PASS", "problems": []}, "part_visible": {"status": "PASS", "problems": []}})
