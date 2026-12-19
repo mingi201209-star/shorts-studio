@@ -35,3 +35,11 @@ Tests: `tests/test_ep70_latch.py`.
 - The hood's inner panel inside the fender aprons (|x| ≤ 0.60); the fender ledges end 6 cm sooner (the skin dips at the nose).
 - The car's striker: its bar from w -9.5 to +6 mm, its bracket 3 mm short at the front (it reached the body's flange at the nose).
 - Prism caps triangulated with `tessellate_polygon` (bmesh's triangulate bridged the fork's notch and the plates' slot).
+
+## Runs (2026-12-19)
+
+- Still check: 50469189596, 50472006421 (PASS: no_clipping, opening_hook, part_visible, realism).
+- Preview 1, 540x960: 50472505098 (all 18 gates PASS).
+- Full render, 1080x1920, 16 samples: 50478483757 (all 18 gates PASS, 0 clipping frames of 1169). Artifact `latch-film-final`;
+  mp4 sha256 `3b11bd17d664bcce9dbfc27240fb135ac57d1a7fd73dc26657121ad9579a46d5`. Publish kit: `examples/episodes/ep70-publish-kit/`.
+- Not done by anyone yet: full playback, listening to the voice and the mix.
