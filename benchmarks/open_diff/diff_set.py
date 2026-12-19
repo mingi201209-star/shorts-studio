@@ -141,14 +141,12 @@ def strip(r, a, b, w):
 
 def bridge(x, h):
     path = []
-    for a in range(2):
-        for j in range(17):
-            t = (a + j / 16) * pi
-            path.append(((1 - 2 * a) * 0.007 + 0.012 * cos(t), 0.012 * sin(t)))
+    for quadrant, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        for j in range(7):
+            a = (quadrant + j / 6) * pi / 2
+            path.append((sx * (x - 0.004) + 0.004 * cos(a), sy * 0.006 + 0.004 * sin(a)))
     n = len(path)
     v = [(u, y, z) for z in (x, x + h) for u, y in path]
-    # Rounded section runs across the carrier, tangent to both flanges.
-    v = [(u * x / 0.019, y, z) for u, y, z in v]
     return v, [tuple(reversed(range(n))), tuple(range(n, 2 * n))] + [
         (i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)
     ]
@@ -199,7 +197,56 @@ def sedan(source):
             if o.type == "MESH":
                 o["part"] = key
         w["node"].rotation_mode = "QUATERNION"
+    mount_hubs(car)
     return car
+
+
+def mount_hubs(car):
+    """The stock CC0 shell omits the four spindle connections. Seat a turned
+    stub on each brake hub, and a support on the underside of the floor."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    metal = R.pbr("Axle steel", (0.069, 0.078, 0.095), 0.42, 0.74)
+    body = [o for o in car["root"].children_recursive if o.get("part") == "body"]
+
+    def distance(objects, origin, direction):
+        hits = []
+        for ob in objects:
+            inv = ob.matrix_world.inverted()
+            ok, p, _, _ = ob.ray_cast(inv @ origin, inv.to_3x3() @ direction, depsgraph=dg)
+            if ok:
+                hits.append((ob.matrix_world @ p - origin).length)
+        return min(hits) if hits else None
+
+    for key, w in car["wheels"].items():
+        side = 1 if key.endswith("right") else -1
+        origin = Vector((0, w["base"].y, w["base"].z))
+        wheel = [o for o in w["node"].children_recursive if o.type == "MESH"]
+        axis = Vector((side, 0, 0))
+        r = 0.019
+        hits = [
+            distance(
+                wheel, origin + Vector((0, r * cos(j * tau / 16), r * sin(j * tau / 16))), axis
+            )
+            for j in range(16)
+        ]
+        hub = min(v for v in hits if v is not None)
+        body_edge = distance(body, origin + axis * hub, -axis)
+        if body_edge is not None and body_edge < hub - 0.08:
+            start = hub - body_edge
+        else:
+            start = 0.28
+            foot = Vector((side * (start + 0.04), origin.y, 0))
+            floor = distance(body, foot, Vector((0, 0, 1)))
+            end_z = origin.z + (r if floor > origin.z else -r)
+            a, b = sorted((end_z, floor))
+            mount = mesh(key + " mount", key + "_support", billet(a, b, 0.023), metal)
+            mount.parent = car["root"]
+            mount.location = foot
+        axle = mesh(key + " spindle", key + "_support", billet(start, hub, r), metal)
+        axle.parent = car["root"]
+        axle.location = origin
+        axle.rotation_euler.y = side * pi / 2
+        print("SPINDLE", key, tuple(w["base"]), start, hub)
 
 
 def lot(car):
@@ -232,8 +279,8 @@ def lot(car):
         arc("Outside", aqua, G.TURN + G.TRACK / 2, 0.14, 0, 1.19),
     ]
     specks = []
-    for i in range(68):
-        r = rng.uniform(0.008, 0.041)
+    for i in range(128):
+        r = rng.uniform(0.009, 0.042)
         v = [
             (r, 0, 0),
             (-r, 0, 0),
@@ -248,7 +295,7 @@ def lot(car):
             (
                 chip,
                 rng.random(),
-                rng.uniform(-1.5, 1.0),
+                rng.uniform(-1.65, -0.22),
                 rng.uniform(3.9, 7.3),
                 rng.uniform(1.8, 4.4),
             )
@@ -272,8 +319,8 @@ def drive(ctx, st):
     a = travel / G.TURN if turning else 0.0
     root.rotation_euler.z = a
     root.location = (
-        G.TURN * (cos(a) - 1) + geo["rear_axle"] * sin(a),
-        (G.TURN * sin(a) if turning else travel) - geo["rear_axle"] * cos(a),
+        G.TURN * (cos(a) - 1) + -geo["rear_axle"] * sin(a),
+        (G.TURN * sin(a) if turning else travel) + geo["rear_axle"] * cos(a),
         0,
     )
     for k, w in car["wheels"].items():
@@ -282,10 +329,13 @@ def drive(ctx, st):
             angle = 0.0
         w["node"].rotation_quaternion = Matrix.Rotation(angle, 4, "X").to_quaternion()
     if st["mode"] == "ice":
-        base = car["wheels"]["rear_left"]["base"]
         for o, phase, vx, vy, vz in ctx["specks"]:
             t = (phase + clock * 9.81 / (2 * vz)) % 1 * (2 * vz / 9.81)
-            o.location = (base.x - 0.06 + vx * t, -0.27 - vy * t, 0.043 + vz * t - 4.905 * t * t)
+            o.location = (
+                -geo["tyre_outer"] - 0.060 + vx * t,
+                -0.11 - vy * t,
+                0.043 + vz * t - 4.905 * t * t,
+            )
             o.rotation_euler = (8 * t, 21 * t, phase * tau)
     bpy.context.view_layer.update()
     return root.matrix_world.copy()

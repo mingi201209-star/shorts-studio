@@ -38,6 +38,8 @@ WHEELS = ("front_left", "front_right", "rear_left", "rear_right")
 ANCHORS = ("ground", "left", "right", "solid")
 JOINTS = [
     part_contact.joint("pin", "cage"),
+    *(part_contact.joint(k + "_support", k) for k in WHEELS),
+    *(part_contact.joint(k + "_support", "body") for k in WHEELS),
     *(part_contact.joint(k, "ground") for k in WHEELS),
     *(part_contact.joint(k, k + " gear") for k in ("left", "right")),
     *(
@@ -55,6 +57,7 @@ SEATS = {
     frozenset((j["a"], j["b"]))
     for j in JOINTS
     if j["a"] in WHEELS
+    or j["a"].endswith("_support")
     or (j["a"], j["b"]) in (("pin", "cage"), ("left", "left gear"), ("right", "right gear"))
 }
 # CC0 wheel assemblies include the original embedded hubs.
@@ -144,7 +147,11 @@ def build(source, samples=16, fx=True, trees=False):
         all=hard + [card] + sum(lot.values(), []),
     )
     ctx["realism"] = RL.upgrade(
-        sc, cam, hard, dataclasses.replace(RP.FAST, bevel_mm=0.26, world_seen=1.0), world="keep"
+        sc,
+        cam,
+        hard,
+        dataclasses.replace(RP.FAST, rim_w=18.0, bevel_mm=0.26, world_seen=1.0),
+        world="keep",
     )
     return ctx
 
@@ -174,7 +181,7 @@ def _world_verts(objs) -> np.ndarray:
 
 
 def screen_box(ctx, objects):
-    sc, cam = ctx["sc"], ctx["cam"]
+    cam = ctx["cam"]
     p = _world_verts(objects)
     if not len(p):
         return [0.0] * 4
@@ -230,7 +237,7 @@ def place(ctx, st):
             parts.update(("left gear", "right gear"))
         if stage in ("cross", "unit"):
             parts.update(("pin", "top", "bottom"))
-        if stage == "unit":
+        if stage == "unit" and st["segment"] != "G1-pin":
             parts.add("cage")
         DS.orient(ctx["assembly"], st)
         shown = [o for o, _, _ in ctx["assembly"] if o["part"] in parts]
@@ -270,7 +277,7 @@ def place(ctx, st):
         if o.hide_render == (o in visible):
             o.hide_render = o not in visible
     for lamp, power in ctx["lamps"]:
-        lamp.data.energy = power if studio else 0.0
+        lamp.data.energy = power * 0.20 if studio else 0.0
     sc.world.node_tree.nodes["Background"].inputs["Strength"].default_value = (
         0.16 if studio else 0.9
     )

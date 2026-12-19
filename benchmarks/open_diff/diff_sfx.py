@@ -22,8 +22,9 @@ from benchmarks.guardrail_end.terminal_sfx import (
     read_wav,
     write_wav,
 )
-from benchmarks.ignition.ignition_sfx import _click
+
 from benchmarks.open_diff import diff_timeline as tl
+from benchmarks.ignition.ignition_sfx import _click
 from benchmarks.pedal.pedal_sfx import _knock
 from benchmarks.signature_sting import RISE_S, reveal_sting
 
@@ -195,7 +196,7 @@ def build(
     narr = np.pad(narr, (0, max(0, n - len(narr))))[:n]
     stems, events = render(n)
     bed = stems["music"] * _duck(narr) + stems["amb"]
-    fx = (bed + stems["fx"]) * (1 - (1 - db(-9.5)) * _speaking(np.arange(n) / SR))
+    fx = bed + stems["fx"]
     peak = np.max(np.abs(fx)) + 1e-9
     if peak > db(-3):
         fx *= db(-3) / peak

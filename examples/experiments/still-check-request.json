@@ -1,1 +1,1 @@
-{"renderer":"benchmarks/open_diff/render_diff_film.py","frames":[],"samples":8,"clip_every":24,"scan_shards":3,"scan_budget":155,"trees":false,"fx":true,"note":"EP.71 first contact and framing pass"}
+{"renderer":"benchmarks/open_diff/render_diff_film.py","frames":[],"samples":8,"clip_every":24,"scan_shards":3,"scan_budget":155,"trees":false,"fx":true,"note":"EP.71 second pass - spindles, slush trajectory and unobstructed pinion"}
