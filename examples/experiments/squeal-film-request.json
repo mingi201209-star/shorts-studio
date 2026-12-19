@@ -1,1 +1,1 @@
-{"shard": 12, "res_scale": 0.5, "samples": 12, "film": true, "note": "EP.69 preview 1 (540x960, 12 samples): every frame with its clip check and part visibility, the edit layer, captions, sound and every gate. The still check (still-check.yml) ran first on this renderer."}
+{"shard": 10, "res_scale": 1.0, "samples": 16, "film": true, "note": "EP.69 full render (1080x1920, 16 samples). Preview 1 (run 50438695569, 540x960) passed all 18 gates; the still check (run 50437541571) passed."}
