@@ -40,7 +40,7 @@ FPS = 24
 ROOT = Path(__file__).resolve().parents[2]
 AUDIO_DIR = ROOT / "examples/episodes/ep69-audio"
 REVEAL = "D1-tab"
-CAPTION_LOW: tuple = ()
+CAPTION_LOW = ("B1-clamp", "B3-thinner", "C1-new", "D1-tab", "D2-gap", "E1-wear", "E2-touch", "F2-replace", "G1-runout")
 W0 = 6.0                        # rad/s: the disc's turn in frame 1 (drawn slower than the road wheel: a slowed shot; the sparks keep
                                 # their real speed)
 

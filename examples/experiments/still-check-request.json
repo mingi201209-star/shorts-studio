@@ -1,11 +1,11 @@
 {
-  "renderer": "benchmarks/parking_pawl/render_pawl_film.py",
+  "renderer": "benchmarks/brake_squeal/render_squeal_film.py",
   "frames": [],
   "clip_every": 24,
   "samples": 8,
   "trees": true,
-  "fx": false,
-  "note": "The still check before any CI preview (owner, 2026-12-18; docs/episode-production-guide.md step 10.0), on EP.65, this branch's episode. Earlier runs: EP.65 1 min 52 s, 1 min 39 s and 1 min 45 s (50264003422, 50264869156, 50269871424); EP.64, whose clip check is slow (0.8 s a frame), 2 min 3 s and 2 min 5 s, then 1 min 22 s with the 40 s limit (50269291660: 38 of its 106 clipping frames checked, the key frames always). This run: the limit now covers the opening and part views too, every clip_check_<name> counts, and the workflow's prepare step (empty here).",
+  "fx": true,
+  "note": "The still check before any CI preview (docs/episode-production-guide.md step 10.0), on EP.69 (brake squeal). fx true: frame 1 is the sparks out of the brake, so the check's renders draw them (they are effects, never in the clip check).",
   "scan_shards": 3,
   "scan_budget": 40,
   "prepare": []
