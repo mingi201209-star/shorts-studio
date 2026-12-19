@@ -1,11 +1,11 @@
 {
-  "renderer": "benchmarks/brake_squeal/render_squeal_film.py",
+  "renderer": "benchmarks/hood_latch/render_latch_film.py",
   "frames": [],
   "clip_every": 24,
   "samples": 8,
   "trees": true,
   "fx": true,
-  "note": "The still check before any CI preview (docs/episode-production-guide.md step 10.0), on EP.69 (brake squeal). fx true: frame 1 is the sparks out of the brake, so the check's renders draw them (they are effects, never in the clip check).",
+  "note": "The still check before any CI preview (docs/episode-production-guide.md step 10.0), on EP.70 (the hood's second latch), with benchmarks/realism from the first still (the realism gate). fx true: the air's streaks in line 4 are drawn (effects, never in the clip check).",
   "scan_shards": 3,
   "scan_budget": 40,
   "prepare": []
