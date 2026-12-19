@@ -441,7 +441,7 @@ def main():
         t0 = time.time()
         st = tl.frame_state(f, segs)
         info = place(ctx, st)
-        if a.clip_check:
+        if a.clip_check or not a.telemetry_only:                       # every rendered frame carries its clip check (no_clipping)
             info["clips"] = clip_check(ctx, st)
             print("SQUEAL_CLIP " + json.dumps({"frame": f, "segment": st["segment"], "clips": info["clips"]}), flush=True)
         if a.telemetry_only:

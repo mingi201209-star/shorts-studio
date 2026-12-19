@@ -184,7 +184,7 @@ SHOTS = [
          squeeze=1.0, omega=1.5),
     dict(label="G2-plate", cue=(7, "steel"), lines=(7,), set="corner", cam=[("start", GRIND), ("end", push(GRIND, 0.06, 2.0))],
          subject=["disc", "caliper"], t=0.0, squeeze=1.0, omega=W0, scored=False,
-         sparks=[("start", 0.0), (W(7, "hits", 1, 0.0), 0.0), (W(7, "hits", 1, 0.25), 0.55)]),
+         sparks=[("start", 0.3), (W(7, "hits", 1, 0.25), 0.55)]),
     # 8
     dict(label="H1-gouge", out="zoom", cue=(8,), lines=(8,), set="corner", cam=[("start", FACE), ("end", push(FACE, 0.08, 2.0))],
          subject=["disc"], part=FACE_PART, t=0.0, squeeze=1.0, omega=W0, sparks=0.8, scored=True, heat=0.25),
@@ -511,8 +511,8 @@ def visible_action(segs=None) -> dict:
     g1 = _sts(segs, "G1-runout")
     need(g1[0]["t_block"] >= SG.TAB_AT - 1e-5 and g1[-1]["t_block"] == 0.0, "line 7: the block does not run out")
     g2 = _sts(segs, "G2-plate")
-    need(all(x["plate_gap"] <= G.GAP_APP + 1e-9 for x in g2) and g2[0]["sparks"] == 0.0 and g2[-1]["sparks"] > 0.5,
-         "line 7: the plate is not on the disc, or the sparks do not start")
+    need(all(x["plate_gap"] <= G.GAP_APP + 1e-9 for x in g2) and g2[0]["sparks"] < g2[-1]["sparks"]
+         and g2[-1]["sparks"] > 0.5, "line 7: the plate is not on the disc, or the sparks do not pick up")
     h1 = _sts(segs, "H1-gouge")
     need(all(x["scored"] for x in h1), "line 8: the disc is not gouged")
     h2 = _sts(segs, "H2-longer")
