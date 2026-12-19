@@ -1,0 +1,54 @@
+{
+  "variants": [
+    {
+      "id": "a",
+      "beats": [
+        {
+          "narration_en": "Two wheels driving? Only one's spinning.",
+          "start": 0,
+          "end": 2.54
+        },
+        {
+          "narration_en": "So lock them together. But turn into a parking spot and your outside wheel travels farther. Now one tire has to scrub.",
+          "start": 2.79,
+          "end": 10.77
+        },
+        {
+          "narration_en": "It's like running in the outside lane. So let each wheel turn freely. But how do you drive both?",
+          "start": 11.02,
+          "end": 17.98
+        },
+        {
+          "narration_en": "So split the axle and put a gear on each half. That's the side gear. But what connects them?",
+          "start": 18.23,
+          "end": 25.19
+        },
+        {
+          "narration_en": "That's the spider gear. Its teeth mesh with both side gears. But something has to carry it around.",
+          "start": 25.44,
+          "end": 32.06
+        },
+        {
+          "narration_en": "That's the carrier. So now it sweeps the spider gear around, driving both wheels together. But what about that turn?",
+          "start": 32.31,
+          "end": 39.61
+        },
+        {
+          "narration_en": "So the spider gear spins on its own pin, too. One wheel speeds up as the other slows down.",
+          "start": 39.86,
+          "end": 46.82
+        },
+        {
+          "narration_en": "But put one tire on ice. Both get the same tiny torque. One spins. Congratulations, you're parked.",
+          "start": 47.07,
+          "end": 53.35
+        },
+        {
+          "narration_en": "That's the open differential.",
+          "start": 53.6,
+          "end": 55.46
+        }
+      ]
+    }
+  ]
+}
