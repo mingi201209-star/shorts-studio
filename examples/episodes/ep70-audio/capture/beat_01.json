@@ -1,0 +1,96 @@
+{
+  "text": "That's your own hood, flung open at highway speed, and now all you can see is paint.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.388458
+    },
+    {
+      "text": "your",
+      "start": 0.402208,
+      "end": 0.567041
+    },
+    {
+      "text": "own",
+      "start": 0.58075,
+      "end": 0.759333
+    },
+    {
+      "text": "hood",
+      "start": 0.773083,
+      "end": 1.102749
+    },
+    {
+      "text": "flung",
+      "start": 1.542291,
+      "end": 1.885707
+    },
+    {
+      "text": "open",
+      "start": 1.899458,
+      "end": 2.187916
+    },
+    {
+      "text": "at",
+      "start": 2.201666,
+      "end": 2.284082
+    },
+    {
+      "text": "highway",
+      "start": 2.297791,
+      "end": 2.723624
+    },
+    {
+      "text": "speed",
+      "start": 2.737375,
+      "end": 3.204416
+    },
+    {
+      "text": "and",
+      "start": 3.589,
+      "end": 3.698875
+    },
+    {
+      "text": "now",
+      "start": 3.712625,
+      "end": 3.918666
+    },
+    {
+      "text": "all",
+      "start": 3.932416,
+      "end": 4.083499
+    },
+    {
+      "text": "you",
+      "start": 4.09725,
+      "end": 4.193416
+    },
+    {
+      "text": "can",
+      "start": 4.207125,
+      "end": 4.3445
+    },
+    {
+      "text": "see",
+      "start": 4.35825,
+      "end": 4.61925
+    },
+    {
+      "text": "is",
+      "start": 4.632958,
+      "end": 4.770333
+    },
+    {
+      "text": "paint",
+      "start": 4.784083,
+      "end": 5.209916
+    }
+  ],
+  "duration": 5.616,
+  "audio_sha256": "69cb914f7a0db703e020fce6c1264396c343749f70aee9a504cc87653d4fbcaf",
+  "available_seconds": 5.5,
+  "fits": false
+}

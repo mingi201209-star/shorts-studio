@@ -1,0 +1,116 @@
+{
+  "text": "Every hood is held down by a latch: a steel loop on the hood, gripped by a spring-loaded hook up front.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Every",
+      "start": 0.1,
+      "end": 0.429666
+    },
+    {
+      "text": "hood",
+      "start": 0.443416,
+      "end": 0.635707
+    },
+    {
+      "text": "is",
+      "start": 0.649458,
+      "end": 0.745624
+    },
+    {
+      "text": "held",
+      "start": 0.759333,
+      "end": 1.006583
+    },
+    {
+      "text": "down",
+      "start": 1.020333,
+      "end": 1.295041
+    },
+    {
+      "text": "by",
+      "start": 1.308791,
+      "end": 1.487374
+    },
+    {
+      "text": "a",
+      "start": 1.501083,
+      "end": 1.569749
+    },
+    {
+      "text": "latch",
+      "start": 1.5835,
+      "end": 2.146666
+    },
+    {
+      "text": "a",
+      "start": 2.503833,
+      "end": 2.545041
+    },
+    {
+      "text": "steel",
+      "start": 2.558791,
+      "end": 2.970874
+    },
+    {
+      "text": "loop",
+      "start": 2.984625,
+      "end": 3.176916
+    },
+    {
+      "text": "on",
+      "start": 3.190666,
+      "end": 3.273082
+    },
+    {
+      "text": "the",
+      "start": 3.286833,
+      "end": 3.355499
+    },
+    {
+      "text": "hood",
+      "start": 3.36925,
+      "end": 3.781333
+    },
+    {
+      "text": "gripped",
+      "start": 4.275833,
+      "end": 4.536833
+    },
+    {
+      "text": "by",
+      "start": 4.550541,
+      "end": 4.715374
+    },
+    {
+      "text": "a",
+      "start": 4.729125,
+      "end": 4.797791
+    },
+    {
+      "text": "spring-loaded",
+      "start": 4.811541,
+      "end": 5.512082
+    },
+    {
+      "text": "hook",
+      "start": 5.525833,
+      "end": 5.745624
+    },
+    {
+      "text": "up",
+      "start": 5.759333,
+      "end": 5.855499
+    },
+    {
+      "text": "front",
+      "start": 5.86925,
+      "end": 6.267583
+    }
+  ],
+  "duration": 6.672,
+  "audio_sha256": "97daa28be48ea549f52edbd0ff4793031a282b156c052868ed4d80be0e3e14f4",
+  "available_seconds": 6.800000000000001,
+  "fits": true
+}

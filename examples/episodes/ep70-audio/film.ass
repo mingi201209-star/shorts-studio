@@ -1,0 +1,67 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.55,Caption,,0,0,0,,That's your own
+Dialogue: 0,0:00:00.57,0:00:01.70,Caption,,0,0,0,,hood, flung open
+Dialogue: 0,0:00:01.72,0:00:02.72,Caption,,0,0,0,,at highway speed,
+Dialogue: 0,0:00:02.88,0:00:03.37,Caption,,0,0,0,,and now all
+Dialogue: 0,0:00:03.39,0:00:03.91,Caption,,0,0,0,,you can see
+Dialogue: 0,0:00:03.92,0:00:04.50,Caption,,0,0,0,,is paint.
+Dialogue: 0,0:00:05.10,0:00:05.58,Caption,,0,0,0,,Every hood is
+Dialogue: 0,0:00:05.59,0:00:06.32,Caption,,0,0,0,,held down by
+Dialogue: 0,0:00:06.33,0:00:07.18,Caption,,0,0,0,,a latch: a
+Dialogue: 0,0:00:07.19,0:00:07.91,Caption,,0,0,0,,steel loop on
+Dialogue: 0,0:00:07.92,0:00:08.84,Caption,,0,0,0,,the hood, gripped
+Dialogue: 0,0:00:08.85,0:00:09.81,Caption,,0,0,0,,by a spring-loaded
+Dialogue: 0,0:00:09.82,0:00:10.57,Caption,,0,0,0,,hook up front.
+Dialogue: 0,0:00:11.17,0:00:11.65,Caption,,0,0,0,,Pull the lever
+Dialogue: 0,0:00:11.66,0:00:12.21,Caption,,0,0,0,,by your knee,
+Dialogue: 0,0:00:12.37,0:00:12.97,Caption,,0,0,0,,and a cable
+Dialogue: 0,0:00:12.99,0:00:13.80,Caption,,0,0,0,,drags that hook
+Dialogue: 0,0:00:13.81,0:00:14.44,Caption,,0,0,0,,open, and the
+Dialogue: 0,0:00:14.45,0:00:15.29,Caption,,0,0,0,,hood pops up.
+Dialogue: 0,0:00:15.89,0:00:16.44,Caption,,0,0,0,,But at highway
+Dialogue: 0,0:00:16.46,0:00:17.65,Caption,,0,0,0,,speed, wind pushes
+Dialogue: 0,0:00:17.66,0:00:18.12,Caption,,0,0,0,,up under the
+Dialogue: 0,0:00:18.13,0:00:18.79,Caption,,0,0,0,,front edge.
+Dialogue: 0,0:00:18.95,0:00:19.80,Caption,,0,0,0,,With only one
+Dialogue: 0,0:00:19.81,0:00:20.85,Caption,,0,0,0,,latch, a slip
+Dialogue: 0,0:00:20.87,0:00:21.22,Caption,,0,0,0,,means it
+Dialogue: 0,0:00:21.24,0:00:22.05,Caption,,0,0,0,,flies open.
+Dialogue: 0,0:00:22.65,0:00:23.42,Caption,,0,0,0,,So engineers add
+Dialogue: 0,0:00:23.43,0:00:24.46,Caption,,0,0,0,,a second catch:
+Dialogue: 0,0:00:24.62,0:00:25.37,Caption,,0,0,0,,a small hook
+Dialogue: 0,0:00:25.38,0:00:26.01,Caption,,0,0,0,,that grabs the
+Dialogue: 0,0:00:26.03,0:00:26.75,Caption,,0,0,0,,loop after the
+Dialogue: 0,0:00:26.77,0:00:27.76,Caption,,0,0,0,,hood rises just
+Dialogue: 0,0:00:27.77,0:00:28.55,Caption,,0,0,0,,a few inches.
+Dialogue: 0,0:00:29.15,0:00:30.30,Caption,,0,0,0,,Federal rules require
+Dialogue: 0,0:00:30.32,0:00:30.94,Caption,,0,0,0,,it on every
+Dialogue: 0,0:00:30.95,0:00:31.86,Caption,,0,0,0,,hood that opens
+Dialogue: 0,0:00:31.87,0:00:32.53,Caption,,0,0,0,,from the front
+Dialogue: 0,0:00:32.69,0:00:33.31,Caption,,0,0,0,,and could block
+Dialogue: 0,0:00:33.32,0:00:33.80,Caption,,0,0,0,,your view.
+Dialogue: 0,0:00:34.40,0:00:35.23,Caption,,0,0,0,,On most cars,
+Dialogue: 0,0:00:35.39,0:00:36.00,Caption,,0,0,0,,that's the little
+Dialogue: 0,0:00:36.02,0:00:36.81,Caption,,0,0,0,,lever you fumble
+Dialogue: 0,0:00:36.83,0:00:37.30,Caption,,0,0,0,,for under the
+Dialogue: 0,0:00:37.31,0:00:38.42,Caption,,0,0,0,,front edge, by
+Dialogue: 0,0:00:38.43,0:00:39.87,Caption,,0,0,0,,hand, on purpose.
+Dialogue: 0,0:00:40.47,0:00:40.91,Caption,,0,0,0,,But it sits
+Dialogue: 0,0:00:40.93,0:00:41.31,Caption,,0,0,0,,out in the
+Dialogue: 0,0:00:41.32,0:00:41.94,Caption,,0,0,0,,rain and the
+Dialogue: 0,0:00:41.96,0:00:42.66,Caption,,0,0,0,,road salt.
+Dialogue: 0,0:00:42.82,0:00:43.74,Caption,,0,0,0,,Recalls found them
+Dialogue: 0,0:00:43.75,0:00:44.85,Caption,,0,0,0,,rusted stuck open,
+Dialogue: 0,0:00:45.01,0:00:45.31,Caption,,0,0,0,,and with the
+Dialogue: 0,0:00:45.33,0:00:46.40,Caption,,0,0,0,,main latch loose,
+Dialogue: 0,0:00:46.56,0:00:46.85,Caption,,0,0,0,,the hood
+Dialogue: 0,0:00:46.86,0:00:47.37,Caption,,0,0,0,,flew up.

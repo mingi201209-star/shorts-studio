@@ -1,0 +1,116 @@
+{
+  "text": "So engineers add a second catch: a small hook that grabs the loop after the hood rises just a few inches.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.415916
+    },
+    {
+      "text": "engineers",
+      "start": 0.429666,
+      "end": 0.910416
+    },
+    {
+      "text": "add",
+      "start": 0.924166,
+      "end": 1.047791
+    },
+    {
+      "text": "a",
+      "start": 1.061541,
+      "end": 1.102749
+    },
+    {
+      "text": "second",
+      "start": 1.1165,
+      "end": 1.583541
+    },
+    {
+      "text": "catch",
+      "start": 1.59725,
+      "end": 2.09175
+    },
+    {
+      "text": "a",
+      "start": 2.435166,
+      "end": 2.476374
+    },
+    {
+      "text": "small",
+      "start": 2.490125,
+      "end": 2.87475
+    },
+    {
+      "text": "hook",
+      "start": 2.888458,
+      "end": 3.176916
+    },
+    {
+      "text": "that",
+      "start": 3.190666,
+      "end": 3.314291
+    },
+    {
+      "text": "grabs",
+      "start": 3.328041,
+      "end": 3.726374
+    },
+    {
+      "text": "the",
+      "start": 3.740125,
+      "end": 3.822541
+    },
+    {
+      "text": "loop",
+      "start": 3.83625,
+      "end": 4.165916
+    },
+    {
+      "text": "after",
+      "start": 4.220875,
+      "end": 4.481875
+    },
+    {
+      "text": "the",
+      "start": 4.495625,
+      "end": 4.564291
+    },
+    {
+      "text": "hood",
+      "start": 4.578041,
+      "end": 4.770332
+    },
+    {
+      "text": "rises",
+      "start": 4.784083,
+      "end": 5.306041
+    },
+    {
+      "text": "just",
+      "start": 5.319791,
+      "end": 5.567041
+    },
+    {
+      "text": "a",
+      "start": 5.58075,
+      "end": 5.621958
+    },
+    {
+      "text": "few",
+      "start": 5.635708,
+      "end": 5.869208
+    },
+    {
+      "text": "inches",
+      "start": 5.882958,
+      "end": 6.363708
+    }
+  ],
+  "duration": 6.768,
+  "audio_sha256": "b5cbce49f5307c465d7478b60b1aa6444ebd18aeea4a611691e3f81a523fd184",
+  "available_seconds": 6.800000000000001,
+  "fits": false
+}

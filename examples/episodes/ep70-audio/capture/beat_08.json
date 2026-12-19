@@ -1,0 +1,146 @@
+{
+  "text": "But it sits out in the rain and the road salt. Recalls found them rusted stuck open, and with the main latch loose, the hood flew up.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.278583
+    },
+    {
+      "text": "it",
+      "start": 0.292291,
+      "end": 0.374707
+    },
+    {
+      "text": "sits",
+      "start": 0.388458,
+      "end": 0.718124
+    },
+    {
+      "text": "out",
+      "start": 0.731875,
+      "end": 0.910458
+    },
+    {
+      "text": "in",
+      "start": 0.924166,
+      "end": 0.992832
+    },
+    {
+      "text": "the",
+      "start": 1.006583,
+      "end": 1.116458
+    },
+    {
+      "text": "rain",
+      "start": 1.130208,
+      "end": 1.542291
+    },
+    {
+      "text": "and",
+      "start": 1.556041,
+      "end": 1.652207
+    },
+    {
+      "text": "the",
+      "start": 1.665916,
+      "end": 1.748332
+    },
+    {
+      "text": "road",
+      "start": 1.762083,
+      "end": 2.064291
+    },
+    {
+      "text": "salt",
+      "start": 2.078041,
+      "end": 2.462666
+    },
+    {
+      "text": "Recalls",
+      "start": 2.865916,
+      "end": 3.387874
+    },
+    {
+      "text": "found",
+      "start": 3.401666,
+      "end": 3.635166
+    },
+    {
+      "text": "them",
+      "start": 3.648916,
+      "end": 3.786291
+    },
+    {
+      "text": "rusted",
+      "start": 3.8,
+      "end": 4.184625
+    },
+    {
+      "text": "stuck",
+      "start": 4.198333,
+      "end": 4.555458
+    },
+    {
+      "text": "open",
+      "start": 4.56925,
+      "end": 4.898916
+    },
+    {
+      "text": "and",
+      "start": 5.29725,
+      "end": 5.365916
+    },
+    {
+      "text": "with",
+      "start": 5.379666,
+      "end": 5.517041
+    },
+    {
+      "text": "the",
+      "start": 5.53075,
+      "end": 5.599416
+    },
+    {
+      "text": "main",
+      "start": 5.613166,
+      "end": 5.915374
+    },
+    {
+      "text": "latch",
+      "start": 5.929125,
+      "end": 6.217583
+    },
+    {
+      "text": "loose",
+      "start": 6.231333,
+      "end": 6.684624
+    },
+    {
+      "text": "the",
+      "start": 6.918125,
+      "end": 7.014291
+    },
+    {
+      "text": "hood",
+      "start": 7.028041,
+      "end": 7.206624
+    },
+    {
+      "text": "flew",
+      "start": 7.220333,
+      "end": 7.481333
+    },
+    {
+      "text": "up",
+      "start": 7.495041,
+      "end": 7.728541
+    }
+  ],
+  "duration": 8.136,
+  "audio_sha256": "bc98a9b6cc55ffc179f749b747c5f9343068e5576bdfafe0ad065a9896cbd5cb",
+  "available_seconds": 8.700000000000003,
+  "fits": true
+}

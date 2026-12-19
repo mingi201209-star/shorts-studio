@@ -1,0 +1,101 @@
+{
+  "text": "On most cars, that's the little lever you fumble for under the front edge, by hand, on purpose.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.319791
+    },
+    {
+      "text": "most",
+      "start": 0.3335,
+      "end": 0.608208
+    },
+    {
+      "text": "cars",
+      "start": 0.621958,
+      "end": 1.088999
+    },
+    {
+      "text": "that's",
+      "start": 1.253833,
+      "end": 1.473624
+    },
+    {
+      "text": "the",
+      "start": 1.487375,
+      "end": 1.583541
+    },
+    {
+      "text": "little",
+      "start": 1.59725,
+      "end": 1.871958
+    },
+    {
+      "text": "lever",
+      "start": 1.885708,
+      "end": 2.119208
+    },
+    {
+      "text": "you",
+      "start": 2.132958,
+      "end": 2.270333
+    },
+    {
+      "text": "fumble",
+      "start": 2.284083,
+      "end": 2.682416
+    },
+    {
+      "text": "for",
+      "start": 2.696166,
+      "end": 2.888457
+    },
+    {
+      "text": "under",
+      "start": 2.902208,
+      "end": 3.080791
+    },
+    {
+      "text": "the",
+      "start": 3.0945,
+      "end": 3.163166
+    },
+    {
+      "text": "front",
+      "start": 3.176916,
+      "end": 3.534041
+    },
+    {
+      "text": "edge",
+      "start": 3.547791,
+      "end": 3.959874
+    },
+    {
+      "text": "by",
+      "start": 4.207125,
+      "end": 4.371958
+    },
+    {
+      "text": "hand",
+      "start": 4.385708,
+      "end": 4.880208
+    },
+    {
+      "text": "on",
+      "start": 5.223625,
+      "end": 5.34725
+    },
+    {
+      "text": "purpose",
+      "start": 5.361,
+      "end": 6.006625
+    }
+  ],
+  "duration": 6.432,
+  "audio_sha256": "38442f2df716d032842c13726267a019b82959341fb7e1bad82a11a0699f52e8",
+  "available_seconds": 5.799999999999997,
+  "fits": false
+}

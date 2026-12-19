@@ -1,0 +1,378 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-9%",
+ "seconds": 48.707,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.554333,
+   "text": "That's your own"
+  },
+  {
+   "start": 0.5680829999999999,
+   "end": 1.703374,
+   "text": "hood, flung open"
+  },
+  {
+   "start": 1.7171239999999999,
+   "end": 2.719874,
+   "text": "at highway speed,"
+  },
+  {
+   "start": 2.879874,
+   "end": 3.374373,
+   "text": "and now all"
+  },
+  {
+   "start": 3.388124,
+   "end": 3.9101239999999997,
+   "text": "you can see"
+  },
+  {
+   "start": 3.923832,
+   "end": 4.50079,
+   "text": "is paint."
+  },
+  {
+   "start": 5.100791625,
+   "end": 5.576415625,
+   "text": "Every hood is"
+  },
+  {
+   "start": 5.590124625,
+   "end": 6.318165625,
+   "text": "held down by"
+  },
+  {
+   "start": 6.331874625,
+   "end": 7.178665625,
+   "text": "a latch: a"
+  },
+  {
+   "start": 7.192415625,
+   "end": 7.906706624999999,
+   "text": "steel loop on"
+  },
+  {
+   "start": 7.920457625,
+   "end": 8.835957624999999,
+   "text": "the hood, gripped"
+  },
+  {
+   "start": 8.849665625,
+   "end": 9.811206624999999,
+   "text": "by a spring-loaded"
+  },
+  {
+   "start": 9.824957625,
+   "end": 10.566707625,
+   "text": "hook up front."
+  },
+  {
+   "start": 11.166709249999998,
+   "end": 11.647292249999998,
+   "text": "Pull the lever"
+  },
+  {
+   "start": 11.661042249999998,
+   "end": 12.210500249999997,
+   "text": "by your knee,"
+  },
+  {
+   "start": 12.370500249999997,
+   "end": 12.974875249999998,
+   "text": "and a cable"
+  },
+  {
+   "start": 12.988625249999998,
+   "end": 13.799041249999998,
+   "text": "drags that hook"
+  },
+  {
+   "start": 13.812791249999998,
+   "end": 14.439790249999998,
+   "text": "open, and the"
+  },
+  {
+   "start": 14.453541249999999,
+   "end": 15.291457249999999,
+   "text": "hood pops up."
+  },
+  {
+   "start": 15.891458874999998,
+   "end": 16.444457874999998,
+   "text": "But at highway"
+  },
+  {
+   "start": 16.458208874999997,
+   "end": 17.648458875,
+   "text": "speed, wind pushes"
+  },
+  {
+   "start": 17.662208874999997,
+   "end": 18.115457874999997,
+   "text": "up under the"
+  },
+  {
+   "start": 18.129208874999996,
+   "end": 18.788540875,
+   "text": "front edge."
+  },
+  {
+   "start": 18.948540875,
+   "end": 19.800165874999998,
+   "text": "With only one"
+  },
+  {
+   "start": 19.813915874999996,
+   "end": 20.852997874999996,
+   "text": "latch, a slip"
+  },
+  {
+   "start": 20.866789875,
+   "end": 21.223913874999997,
+   "text": "means it"
+  },
+  {
+   "start": 21.237664874999997,
+   "end": 22.048080874999997,
+   "text": "flies open."
+  },
+  {
+   "start": 22.648082499999997,
+   "end": 23.4208735,
+   "text": "So engineers add"
+  },
+  {
+   "start": 23.434623499999997,
+   "end": 24.4648325,
+   "text": "a second catch:"
+  },
+  {
+   "start": 24.6248325,
+   "end": 25.3665825,
+   "text": "a small hook"
+  },
+  {
+   "start": 25.380332499999998,
+   "end": 26.0122075,
+   "text": "that grabs the"
+  },
+  {
+   "start": 26.025916499999997,
+   "end": 26.7539575,
+   "text": "loop after the"
+  },
+  {
+   "start": 26.767707499999997,
+   "end": 27.7567075,
+   "text": "hood rises just"
+  },
+  {
+   "start": 27.7704165,
+   "end": 28.5533745,
+   "text": "a few inches."
+  },
+  {
+   "start": 29.153376125,
+   "end": 30.304500125,
+   "text": "Federal rules require"
+  },
+  {
+   "start": 30.318209125,
+   "end": 30.936334125,
+   "text": "it on every"
+  },
+  {
+   "start": 30.950084125,
+   "end": 31.856667125,
+   "text": "hood that opens"
+  },
+  {
+   "start": 31.870417125000003,
+   "end": 32.529750125,
+   "text": "from the front"
+  },
+  {
+   "start": 32.689750124999996,
+   "end": 33.307874125,
+   "text": "and could block"
+  },
+  {
+   "start": 33.321625125,
+   "end": 33.802416125,
+   "text": "your view."
+  },
+  {
+   "start": 34.40241775,
+   "end": 35.22641675,
+   "text": "On most cars,"
+  },
+  {
+   "start": 35.386416749999995,
+   "end": 36.004541749999994,
+   "text": "that's the little"
+  },
+  {
+   "start": 36.018291749999996,
+   "end": 36.81499975,
+   "text": "lever you fumble"
+  },
+  {
+   "start": 36.82874975,
+   "end": 37.29574975,
+   "text": "for under the"
+  },
+  {
+   "start": 37.30949975,
+   "end": 38.41729075,
+   "text": "front edge, by"
+  },
+  {
+   "start": 38.431040749999994,
+   "end": 39.868540749999994,
+   "text": "hand, on purpose."
+  },
+  {
+   "start": 40.46854237499999,
+   "end": 40.911666374999996,
+   "text": "But it sits"
+  },
+  {
+   "start": 40.925417374999995,
+   "end": 41.310000374999994,
+   "text": "out in the"
+  },
+  {
+   "start": 41.323750374999996,
+   "end": 41.94187437499999,
+   "text": "rain and the"
+  },
+  {
+   "start": 41.95562537499999,
+   "end": 42.65620837499999,
+   "text": "road salt."
+  },
+  {
+   "start": 42.816208374999995,
+   "end": 43.736583374999995,
+   "text": "Recalls found them"
+  },
+  {
+   "start": 43.750292374999994,
+   "end": 44.84920837499999,
+   "text": "rusted stuck open,"
+  },
+  {
+   "start": 45.00920837499999,
+   "end": 45.31137437499999,
+   "text": "and with the"
+  },
+  {
+   "start": 45.325124374999994,
+   "end": 46.396582374999994,
+   "text": "main latch loose,"
+  },
+  {
+   "start": 46.55658237499999,
+   "end": 46.84508137499999,
+   "text": "the hood"
+  },
+  {
+   "start": 46.85879037499999,
+   "end": 47.366998374999994,
+   "text": "flew up."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.040791625,
+   "narration_en": "That's your own hood, flung open at highway speed, and now all you can see is paint.",
+   "source_audio_sha256": "c2f2029170f8be439c32fd6189aab17260c57659a989bd36ce74bea8f4ac4442"
+  },
+  {
+   "start": 5.040791625,
+   "end": 11.106709249999998,
+   "narration_en": "Every hood is held down by a latch: a steel loop on the hood, gripped by a spring-loaded hook up front.",
+   "source_audio_sha256": "fcca6da7615d9841d59169bfb0f1d78d57b69a6b00038046434b2f51d0234c14"
+  },
+  {
+   "start": 11.106709249999998,
+   "end": 15.831458874999997,
+   "narration_en": "Pull the lever by your knee, and a cable drags that hook open, and the hood pops up.",
+   "source_audio_sha256": "0d2091f980a24642c9e6069e2fa8c6749a5fd5eaebce2a53daddcd5b3dd471a0"
+  },
+  {
+   "start": 15.831458874999997,
+   "end": 22.5880825,
+   "narration_en": "But at highway speed, wind pushes up under the front edge. With only one latch, a slip means it flies open.",
+   "source_audio_sha256": "a4305695bbcadb2ebeb8cbc2206a51d808ee9dfaada48b3c02f3a3e478a9b734"
+  },
+  {
+   "start": 22.5880825,
+   "end": 29.093376125,
+   "narration_en": "So engineers add a second catch: a small hook that grabs the loop after the hood rises just a few inches.",
+   "source_audio_sha256": "e11da123f7592a507a1393a9b2d841c9a808d5e160ac8ebe5ffc3327bf07ba0a"
+  },
+  {
+   "start": 29.093376125,
+   "end": 34.342417749999996,
+   "narration_en": "Federal rules require it on every hood that opens from the front and could block your view.",
+   "source_audio_sha256": "c0bf1e4f12d7e30a290a34500f0584ea8fc09a2fa324f2815d449ad1bada7741"
+  },
+  {
+   "start": 34.342417749999996,
+   "end": 40.408542374999996,
+   "narration_en": "On most cars, that's the little lever you fumble for under the front edge, by hand, on purpose.",
+   "source_audio_sha256": "230d16a7ab0539c4ddfdd1aa4d9c87a7d512a5ae796822696f919240b113101b"
+  },
+  {
+   "start": 40.408542374999996,
+   "end": 47.907,
+   "narration_en": "But it sits out in the rain and the road salt. Recalls found them rusted stuck open, and with the main latch loose, the hood flew up.",
+   "source_audio_sha256": "27f03418b220c106bb53ede7969d150fafc7796be0d87aacd9b374d94df0d08b"
+  }
+ ],
+ "silence_gaps": [
+  0.54375,
+  0.551771,
+  0.560083,
+  0.572812,
+  0.544312,
+  0.538,
+  0.545771,
+  0.514417
+ ],
+ "loudness": {
+  "integrated_lufs": -16.3,
+  "loudness_range_lu": 2.6,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -15.9,
+   -16.5,
+   -17.0,
+   -16.1,
+   -15.7,
+   -16.6,
+   -17.0,
+   -17.0,
+   -15.6
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "1d4fc44fae6334ced266faa3135f44a5729753fbb6cd5997d8388e9268bf5450",
+ "first_word_onsets": [
+  0.265,
+  0.27,
+  0.265,
+  0.275,
+  0.275,
+  0.35,
+  0.265,
+  0.275
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.8
+}

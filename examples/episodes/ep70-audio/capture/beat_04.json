@@ -1,0 +1,116 @@
+{
+  "text": "But at highway speed, wind pushes up under the front edge. With only one latch, a slip means it flies open.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.292291
+    },
+    {
+      "text": "at",
+      "start": 0.306041,
+      "end": 0.402207
+    },
+    {
+      "text": "highway",
+      "start": 0.415916,
+      "end": 0.827999
+    },
+    {
+      "text": "speed",
+      "start": 0.84175,
+      "end": 1.267583
+    },
+    {
+      "text": "wind",
+      "start": 1.624708,
+      "end": 1.830749
+    },
+    {
+      "text": "pushes",
+      "start": 1.8445,
+      "end": 2.229125
+    },
+    {
+      "text": "up",
+      "start": 2.242875,
+      "end": 2.435166
+    },
+    {
+      "text": "under",
+      "start": 2.448916,
+      "end": 2.613749
+    },
+    {
+      "text": "the",
+      "start": 2.627458,
+      "end": 2.696124
+    },
+    {
+      "text": "front",
+      "start": 2.709875,
+      "end": 3.025791
+    },
+    {
+      "text": "edge",
+      "start": 3.039541,
+      "end": 3.369207
+    },
+    {
+      "text": "With",
+      "start": 3.772541,
+      "end": 4.019791
+    },
+    {
+      "text": "only",
+      "start": 4.04725,
+      "end": 4.335708
+    },
+    {
+      "text": "one",
+      "start": 4.349458,
+      "end": 4.624166
+    },
+    {
+      "text": "latch",
+      "start": 4.637916,
+      "end": 5.104957
+    },
+    {
+      "text": "a",
+      "start": 5.434625,
+      "end": 5.475833
+    },
+    {
+      "text": "slip",
+      "start": 5.489541,
+      "end": 5.846666
+    },
+    {
+      "text": "means",
+      "start": 5.860458,
+      "end": 6.121458
+    },
+    {
+      "text": "it",
+      "start": 6.135166,
+      "end": 6.217582
+    },
+    {
+      "text": "flies",
+      "start": 6.231333,
+      "end": 6.698374
+    },
+    {
+      "text": "open",
+      "start": 6.712083,
+      "end": 7.041749
+    }
+  ],
+  "duration": 7.44,
+  "audio_sha256": "213c36d40dd290642ddb06ae2ba61d53c2182c3736fcc50e7840c8554f9fd67c",
+  "available_seconds": 6.699999999999999,
+  "fits": false
+}

@@ -1,0 +1,96 @@
+{
+  "text": "Federal rules require it on every hood that opens from the front and could block your view.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Federal",
+      "start": 0.1,
+      "end": 0.621958
+    },
+    {
+      "text": "rules",
+      "start": 0.635708,
+      "end": 0.937916
+    },
+    {
+      "text": "require",
+      "start": 0.951666,
+      "end": 1.501124
+    },
+    {
+      "text": "it",
+      "start": 1.514833,
+      "end": 1.597249
+    },
+    {
+      "text": "on",
+      "start": 1.611,
+      "end": 1.830791
+    },
+    {
+      "text": "every",
+      "start": 1.885708,
+      "end": 2.132958
+    },
+    {
+      "text": "hood",
+      "start": 2.146708,
+      "end": 2.393958
+    },
+    {
+      "text": "that",
+      "start": 2.407708,
+      "end": 2.627499
+    },
+    {
+      "text": "opens",
+      "start": 2.682416,
+      "end": 3.053291
+    },
+    {
+      "text": "from",
+      "start": 3.067041,
+      "end": 3.218124
+    },
+    {
+      "text": "the",
+      "start": 3.231875,
+      "end": 3.300541
+    },
+    {
+      "text": "front",
+      "start": 3.314291,
+      "end": 3.726374
+    },
+    {
+      "text": "and",
+      "start": 3.973625,
+      "end": 4.056041
+    },
+    {
+      "text": "could",
+      "start": 4.069791,
+      "end": 4.248374
+    },
+    {
+      "text": "block",
+      "start": 4.262083,
+      "end": 4.591749
+    },
+    {
+      "text": "your",
+      "start": 4.6055,
+      "end": 4.729125
+    },
+    {
+      "text": "view",
+      "start": 4.742875,
+      "end": 5.086291
+    }
+  ],
+  "duration": 5.496,
+  "audio_sha256": "3d77e37f9cab01e1d6748ee43f5a340c4328c7ba0858d48031fd68287849c8a3",
+  "available_seconds": 5.5,
+  "fits": false
+}

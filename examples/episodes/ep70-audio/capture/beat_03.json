@@ -1,0 +1,101 @@
+{
+  "text": "Pull the lever by your knee, and a cable drags that hook open, and the hood pops up.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-9%",
+  "words": [
+    {
+      "text": "Pull",
+      "start": 0.1,
+      "end": 0.34725
+    },
+    {
+      "text": "the",
+      "start": 0.361,
+      "end": 0.457166
+    },
+    {
+      "text": "lever",
+      "start": 0.470875,
+      "end": 0.745583
+    },
+    {
+      "text": "by",
+      "start": 0.759333,
+      "end": 0.869208
+    },
+    {
+      "text": "your",
+      "start": 0.882958,
+      "end": 1.047791
+    },
+    {
+      "text": "knee",
+      "start": 1.061541,
+      "end": 1.308791
+    },
+    {
+      "text": "and",
+      "start": 1.59725,
+      "end": 1.734625
+    },
+    {
+      "text": "a",
+      "start": 1.748333,
+      "end": 1.816999
+    },
+    {
+      "text": "cable",
+      "start": 1.83075,
+      "end": 2.201625
+    },
+    {
+      "text": "drags",
+      "start": 2.215375,
+      "end": 2.627458
+    },
+    {
+      "text": "that",
+      "start": 2.641208,
+      "end": 2.778583
+    },
+    {
+      "text": "hook",
+      "start": 2.792291,
+      "end": 3.025791
+    },
+    {
+      "text": "open",
+      "start": 3.039541,
+      "end": 3.369207
+    },
+    {
+      "text": "and",
+      "start": 3.822541,
+      "end": 3.877499
+    },
+    {
+      "text": "the",
+      "start": 3.891208,
+      "end": 3.959874
+    },
+    {
+      "text": "hood",
+      "start": 3.973625,
+      "end": 4.152208
+    },
+    {
+      "text": "pops",
+      "start": 4.165916,
+      "end": 4.577999
+    },
+    {
+      "text": "up",
+      "start": 4.59175,
+      "end": 4.811541
+    }
+  ],
+  "duration": 5.232,
+  "audio_sha256": "105b8e6a42f22ff86435d16ae2b99e999449aa099fbf8a7d8895b6fb2f3ff1a6",
+  "available_seconds": 5.800000000000001,
+  "fits": true
+}
