@@ -101,7 +101,8 @@ def build(source, samples=16, fx=True, trees=False):
     under = bpy.data.objects.new("Tube bounce", bpy.data.lights.new("Tube bounce", "AREA"))
     sc.collection.objects.link(under)
     under.rotation_mode = "QUATERNION"
-    under.visible_camera = False
+    under.visible_camera = under.visible_glossy = False
+    under.data.specular_factor = 0.0
     under.data.shape = "DISK"
     under.data.size = 0.067
     fill = bpy.data.objects.new("Sky bounce", bpy.data.lights.new("Sky bounce", "AREA"))
@@ -237,12 +238,13 @@ def _lights(ctx, st):
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
             under.rotation_quaternion = Vector((0.01, 0.04, 0.026)).to_track_quat("-Z", "Y")
             under.data.color = (0.52, 0.69, 1.0) if label.startswith("F") else (0.90, 0.94, 1.0)
-            under.data.energy = 0.015 - ctx.get("study_w", 0.012)
-            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.075, ctx.get("study_w", 0.012)
+            under.data.energy = 0.003
+            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.086, 0.012
             aim = Vector((aim.x, 0.016, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, 0.125 * size
+        aspect = 0.18 if under.data.energy else 0.12
+        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, aspect * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.

@@ -294,17 +294,17 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
     uv = np.concatenate(uv)
     outer = on_wall(uv[:, 0], uv[:, 1])
     inner = on_wall(uv[:, 0], uv[:, 1], WALL)
-    if flank or breach:
+    if flank:
         # Thin and curl the exposed metal along the corroded edge. Do not move the bottom seam or the cut plane.
         adj = np.zeros_like(X, int)
         for i in (0, 1):
             for j in (0, 1):
                 adj[i:i+nu-1, :keep.shape[1]] += np.roll(keep, j, axis=1)
         edge = ((adj > 0) & (adj < 4) & (abs(X) < HALF - 0.012)).ravel()
-        if flank:
-            edge &= outer[:, 1] < -0.035
-        else:
-            edge = np.arange(len(outer)) >= len(outer) - len(border)
+        edge &= outer[:, 1] < -0.035
+    if breach:
+        edge = np.arange(len(outer)) >= len(outer) - len(border)
+    if flank or breach:
         thickness = inner[edge] - outer[edge]
         curl = np.sin(uv[edge, 0] * 415 + uv[edge, 1] * 47)[:, None]
         outer[edge] += (0.35 + 0.32 * curl) * thickness
