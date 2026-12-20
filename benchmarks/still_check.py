@@ -42,6 +42,7 @@ from mathutils import Euler, Vector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from benchmarks import say_show as SS  # noqa: E402
+from benchmarks.realism import params as RP  # noqa: E402
 from benchmarks import hook_gate  # noqa: E402
 from benchmarks import part_contact as PC  # noqa: E402
 
@@ -676,7 +677,10 @@ def realism_report(ctx) -> dict:
     if S is None:
         return {"on": False}
     rep = S.report
-    return {"on": True, "materials_worn": sum(1 for v in rep.get("wear", {}).values() if v), "bevelled_objects": len(rep.get("bevel", {})),
+    rd, cy = S.sc.render, S.sc.cycles
+    size = tuple(x * rd.resolution_percentage // 100 for x in (rd.resolution_x, rd.resolution_y))
+    quality = RP.quality_report(S.R, cy.samples, size, cy.adaptive_threshold if cy.use_adaptive_sampling else 0)
+    return {**quality, "world": rep.get("world"), "on": True, "materials_worn": sum(1 for v in rep.get("wear", {}).values() if v), "bevelled_objects": len(rep.get("bevel", {})),
             "motion_blur": S.R.motion_blur, "sharp_names": list(S.R.sharp_names), "look": S.R.look}
 
 
@@ -702,7 +706,7 @@ def main():
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGB"
     sc.render.image_settings.color_depth = "8"
-    sc.cycles.samples = a.samples
+    sc.cycles.samples = RP.sample_budget(ctx["realism"].R, a.samples, size) if ctx.get("realism") else a.samples
     secs = {"build": round(time.time() - t_all, 1)}
     segs = tl.segments()
     t0 = time.time()

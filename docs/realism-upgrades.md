@@ -136,3 +136,28 @@ Honest limits:
 - At macro distances `auto_fstop` hits f/22 (physics: a 0.2 m focus has little depth of field), so the hero stays sharp but the blur
   of the background is modest.
 - Not run in CI yet; the first EP.70 preview is the real test of the time budget on a free runner.
+
+## 2026-12-20 품질 우선 티어
+
+From EP.72 use `RL.upgrade(sc, cam, parts, R=RP.QUALITY, world="workshop")` from the first camera still.
+Keep `FAST` as the API default for existing films. Build real fillets, seats and tread at model scale before shading.
+Use `world="keep"` for a location with its own HDRI. It keeps that world's source strength and applies the camera ratio.
+Aim both lights and focus with a nonempty `hero` every frame. Check for double lighting if the set has its own key.
+
+| Setting | FAST | QUALITY |
+|---|---|---|
+| Cycles sample budget | renderer's choice | at least 32 for probes, 64 at 1080×1920 or larger, higher requests kept |
+| Sampling | renderer's choice | adaptive minimum 16, noise threshold 0.005, OIDN with albedo and normal |
+| Machined edges | 2 segments | 4 up to 600k polygons, same 0.6 mm convex bevel and 2% cap |
+| Wear | detail 2, no bump | detail 4, 0.05 mm bump over existing normals |
+| Workshop light / seen | 1.0 / 0.6 | 0.90 / 0.40, cool 75 W rim and warm broad 95 W key at 1 m |
+| Hero focus / shutter | 1.6× / 180° | 1.85× / 135°, index marks and fasteners kept sharp |
+| AgX Medium High Contrast | 0 EV | −0.15 EV, high quality bloom (2.0, 0.12, 0.40), 16% vignette |
+
+Set the output dimensions in the renderer. Preserve small stills, inspect 540×960 or larger for detail, then verify
+`delivery_size` at 9:16 and at least 1080×1920. Adaptive sampling can stop before its budget. In still-check.json
+inspect `realism.tier`, `quality`, `below_quality`, the actual material and bevel counts and each frame's hero.
+The settings report cannot verify sharpness. Compare the same frames, including a fast marker and a dark contact,
+at phone size and 1:1. Log render seconds, inspect noise, glare and smear, then repeat contact and say_show checks.
+For an unupgraded scene use `ab.py --tier QUALITY --world workshop` with the arguments above and run `sheet.py`.
+Avoid applying the material stack twice. The EP.69 numbers above describe FAST only. QUALITY needs Blender verification.

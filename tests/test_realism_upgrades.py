@@ -154,3 +154,52 @@ def test_still_sheet_verdict_carries_the_realism_gate():
     assert v["gates"]["realism"]["status"] == "FAIL" and "realism" in v["failed"] and v["status"] == "FAIL"
     rep["realism"] = {"on": True}
     assert still_sheet.verdict(rep)["gates"]["realism"]["status"] == "PASS"
+
+
+def test_quality_budget_and_report():
+    from dataclasses import replace
+    q, fast = P.QUALITY, P.FAST
+    still, full = (270, 480), (1080, 1920)
+    assert fast == P.Realism() and not fast.wear_bump and not fast.key_w
+    assert P.sample_budget(fast, 8, still) == 8
+    assert P.sample_budget(fast, 16, full) == 16
+    assert P.sample_budget(q, 8, still) == 32
+    assert P.sample_budget(q, 16, full) == 64
+    assert P.sample_budget(q, 128, full) == 128
+    assert q.bevel_segments > fast.bevel_segments and q.bevel_mm == fast.bevel_mm
+    assert q.fine_detail > fast.fine_detail and q.wear_bump
+    assert q.key_w > q.rim_w > fast.rim_w and q.world_seen < fast.world_seen
+    assert q.dof_depth_k > fast.dof_depth_k and 0 < q.shutter < fast.shutter
+    assert set(fast.sharp_names) < set(q.sharp_names) and P.is_sharp_name("Tyre marker", q.sharp_names)
+    assert P.quality_report(q, 64, full, q.noise_threshold)["quality"]
+    assert not P.quality_report(q, 32, still, q.noise_threshold)["delivery_size"]
+    assert not P.quality_report(q, 32, full, q.noise_threshold)["quality"]
+    assert not P.quality_report(q, 64, full, .03)["quality"]
+    for weak in (q.off(), fast, replace(q, wear_bump=False), replace(q, bevel_segments=2),
+                 replace(q, key_w=0), replace(q, motion_blur=False), replace(q, vignette=0)):
+        assert P.quality_report(weak, 64, full, .005)["below_quality"]
+    assert q.off().key_w == 0 and P.sample_budget(q.off(), 8, still) == 8
+
+
+def test_upgrade_wires_quality_without_blender(monkeypatch):
+    import importlib.util
+    import sys
+    from types import SimpleNamespace as NS
+
+    monkeypatch.setitem(sys.modules, "mathutils", NS(Euler=object, Matrix=object, Vector=object))
+    for name in ("bmesh", "bpy"):
+        monkeypatch.setitem(sys.modules, name, NS())
+    spec = importlib.util.spec_from_file_location("look_test", ROOT / "benchmarks/realism/look.py")
+    look = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, spec.name, look)
+    spec.loader.exec_module(look)
+    sc = NS(view_settings=NS(), world=None, cycles=NS(samples=8),
+            render=NS(resolution_x=540, resolution_y=960, resolution_percentage=100))
+    monkeypatch.setattr(look, "grade", lambda sc, R: None)
+    monkeypatch.setattr(look.Rim, "new", lambda R, *args: R)
+    monkeypatch.setattr(look, "wear_all", lambda parts, strength, bump, detail: (strength, bump, detail))
+    s = look.upgrade(sc, None, [], P.QUALITY)
+    assert s.report["wear"] == (1., True, 4.)
+    assert sc.cycles.samples == 32 and sc.cycles.adaptive_threshold == .005
+    assert sc.view_settings.look == P.QUALITY.look and sc.render.motion_blur_shutter == .375
+    assert s.rim.rim_w == 75 and s.key.rim_w == 95

@@ -58,13 +58,55 @@ class Realism:
     vignette_start: float = 0.55             # radius (in the image's half-diagonals) where it begins
     tags: dict = field(default_factory=dict)
 
+    tier: str = "FAST"
+    samples: int = 0                        # zero keeps the renderer's choice
+    still_samples: int = 0
+    noise_threshold: float = 0.0
+    fine_detail: float = 2.0
+    key_w: float = 0.0
+
     def off(self) -> "Realism":
-        return replace(self, bevel_mm=0.0, wear=0.0, world_seen=self.world_light, rim_w=0.0, dof=False, motion_blur=False,
+        return replace(self, tier="OFF", samples=0, still_samples=0, noise_threshold=0.0, key_w=0.0,
+                       bevel_mm=0.0, wear=0.0, world_seen=self.world_light, rim_w=0.0, dof=False, motion_blur=False,
                        organic_deg=0.0, organic_pos=0.0, bloom=(1.0, 0.0, 0.5), vignette=0.0)
 
 
 FAST = Realism()
 FAST_SHARP = FAST.sharp_names
+
+# Keep the machined edge's physical width. More segments smooth its highlight.
+QUALITY = replace(FAST, tier="QUALITY", samples=64, still_samples=32, noise_threshold=0.005,
+                  bevel_segments=4, bevel_max_polys=600_000, wear_bump=True, fine_detail=4.0,
+                  world_light=0.90, world_seen=0.40, rim_w=75.0, key_w=95.0,
+                  dof_depth_k=1.85, shutter=0.375, organic_deg=0.10, organic_pos=0.002,
+                  exposure=-0.15, bloom=(2.0, 0.12, 0.40), vignette=0.16,
+                  sharp_names=FAST_SHARP + ("marker", "index"))
+
+
+def sample_budget(R: Realism, requested: int, size: tuple[int, int]) -> int:
+    """Respect larger requests. Keep the requested preview dimensions."""
+    return max(requested, R.samples if size[0] >= 1080 and size[1] >= 1920 else R.still_samples)
+
+
+def quality_report(R: Realism, samples: int, size: tuple[int, int], noise: float) -> dict:
+    """Audit the active sample settings against fixed floors, even after CLI overrides."""
+    full = size[0] >= 1080 and size[1] >= 1920
+    checks = {
+        "tier": R.tier == "QUALITY",
+        "sampling": samples >= sample_budget(QUALITY, 0, size) and 0 < noise <= 0.005001,
+        "edges": R.bevel_mm > 0 and R.bevel_segments >= QUALITY.bevel_segments,
+        "wear": R.wear > 0 and R.wear_bump and R.fine_detail >= QUALITY.fine_detail,
+        "lighting": 0 < R.world_seen < R.world_light and R.key_w > 0 and R.rim_w > FAST.rim_w,
+        "camera": R.dof and R.dof_depth_k >= FAST.dof_depth_k and R.motion_blur and 0 < R.shutter < FAST.shutter,
+        "grade": R.look.startswith("AgX") and R.bloom[1] > 0 and R.vignette > 0,
+    }
+    return {"tier": R.tier, "quality": all(checks.values()), "below_quality": [k for k, ok in checks.items() if not ok],
+            "samples": samples, "size": list(size), "delivery_size": full and size[0]*16 == size[1]*9,
+            "noise_threshold": noise, "bevel_segments": R.bevel_segments, "wear_bump": R.wear_bump,
+            "fine_detail": R.fine_detail, "world_light": R.world_light, "world_seen": R.world_seen,
+            "rim_w": R.rim_w, "key_w": R.key_w, "dof_depth_k": R.dof_depth_k, "shutter": R.shutter,
+            "exposure": R.exposure, "bloom": R.bloom, "vignette": R.vignette}
+
 
 
 # ---------------------------------------------------------------- 1. materials: which wear a material gets

@@ -32,6 +32,7 @@ def arguments():
     p.add_argument("--frames", default="", help="default: the still check's key frames")
     p.add_argument("--size", default="270x480")
     p.add_argument("--samples", type=int, default=16)
+    p.add_argument("--tier", choices=("FAST", "QUALITY"), default="FAST")
     p.add_argument("--world", choices=("keep", "workshop"), default="keep")
     p.add_argument("--no-blur", action="store_true")
     p.add_argument("--no-drift", action="store_true")
@@ -74,7 +75,9 @@ def main():
         R.still_setup(ctx, a.out)
     W, H = (int(v) for v in a.size.split("x"))
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
-    sc.cycles.samples = a.samples
+    Rz = dataclasses.replace(getattr(RP, a.tier), **{"motion_blur": not a.no_blur, **overrides(a.set)})
+    sc.cycles.samples = RP.sample_budget(Rz, a.samples, (W, H))
+    RL.sampling(sc, Rz)
     sc.cycles.use_denoising = True
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
     segs = tl.segments()
@@ -94,10 +97,8 @@ def main():
         rows[f]["clips_before"] = SC.clips_of(R, ctx, state[f])
         rows[f]["hero"] = [o.name for o in hero_of(R, ctx, state[f], info)]
 
-    Rz = dataclasses.replace(RP.FAST, motion_blur=not a.no_blur, **overrides(a.set))
     parts = [o for o in SC.renderable(sc, ctx.get("all") or None) if SC.is_part(R, o)]
     S = RL.upgrade(sc, cam, parts, Rz, world=a.world)
-    sc.cycles.samples = a.samples
 
     def seg(g):
         return tl.frame_state(max(0, min(n - 1, g)), segs).get("segment")
@@ -121,7 +122,7 @@ def main():
 
     b = sum(r["before_seconds"] for r in rows.values())
     af = sum(r["after_seconds"] for r in rows.values())
-    rep = {"renderer": a.renderer, "size": a.size, "samples": a.samples, "world": a.world, "frames": list(rows.values()),
+    rep = {"renderer": a.renderer, "size": a.size, "samples": sc.cycles.samples, "tier": Rz.tier, "world": a.world, "frames": list(rows.values()),
            "upgrade": {"materials_worn": {k: v for k, v in S.report["wear"].items() if v},
                        "materials_left": sorted(k for k, v in S.report["wear"].items() if not v),
                        "bevelled_objects": len(S.report["bevel"]), "bevelled_edges": sum(S.report["bevel"].values()),

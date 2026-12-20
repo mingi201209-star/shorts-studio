@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import bmesh
 import bpy
@@ -104,7 +104,7 @@ class _NT:
         return mr.outputs["Result"]
 
 
-def wear_material(mt, kind: str, amount: float = 1.0, bump_on: bool = False) -> bool:
+def wear_material(mt, kind: str, amount: float = 1.0, bump_on: bool = False, detail: float = 2.0) -> bool:
     """Roughness variation, fine bump, grime (oil on metal/paint, dust on rubber) and fine scratches, in object coordinates."""
     b = _principled(mt)
     if b is None or amount <= 0 or mt.get("realism_wear"):
@@ -112,7 +112,7 @@ def wear_material(mt, kind: str, amount: float = 1.0, bump_on: bool = False) -> 
     W = P.WEAR[kind]
     T = _NT(mt)
     co = T.n("ShaderNodeTexCoord").outputs["Object"]
-    fine = T.n("ShaderNodeTexNoise", Scale=W.detail_per_m, Detail=2.0, Roughness=0.55)   # sub-pixel: 2 octaves (8 cost +25 %)
+    fine = T.n("ShaderNodeTexNoise", Scale=W.detail_per_m, Detail=detail, Roughness=0.55)
     T.link(co, fine.inputs["Vector"])
     big = T.n("ShaderNodeTexNoise", Scale=W.grime_per_m, Detail=2.0, Roughness=0.5)
     T.link(co, big.inputs["Vector"])
@@ -184,7 +184,7 @@ def wear_material(mt, kind: str, amount: float = 1.0, bump_on: bool = False) -> 
     return True
 
 
-def wear_all(objs, amount: float = 1.0, bump_on: bool = False) -> dict:
+def wear_all(objs, amount: float = 1.0, bump_on: bool = False, detail: float = 2.0) -> dict:
     """Wear on every material of these objects, by kind. Returns {material name: kind or None}."""
     seen = {}
     for o in objs:
@@ -195,7 +195,7 @@ def wear_all(objs, amount: float = 1.0, bump_on: bool = False) -> dict:
             kind = classify_material(mt)
             seen[mt.name] = kind
             if kind:
-                wear_material(mt, kind, amount, bump_on)
+                wear_material(mt, kind, amount, bump_on, detail)
     return seen
 
 
@@ -488,7 +488,7 @@ def grade(sc, R: P.Realism = P.FAST, dispersion: float = 0.0):
     if st > 0:
         g = ng.nodes.new("CompositorNodeGlare")
         g.inputs["Type"].default_value = "Bloom"
-        g.inputs["Quality"].default_value = "Medium"
+        g.inputs["Quality"].default_value = "High" if R.tier == "QUALITY" else "Medium"
         g.inputs["Threshold"].default_value, g.inputs["Strength"].default_value, g.inputs["Size"].default_value = th, st, size
         ng.links.new(last, g.inputs["Image"])
         last = g.outputs["Image"]
@@ -532,23 +532,41 @@ class State:
     rim: Rim | None
     blur: MotionBlur
     report: dict = field(default_factory=dict)
+    key: Rim | None = None
+
+
+def sampling(sc, R):
+    if R.noise_threshold > 0:
+        rd, cy = sc.render, sc.cycles
+        size = tuple(x * rd.resolution_percentage // 100 for x in (rd.resolution_x, rd.resolution_y))
+        cy.samples = P.sample_budget(R, cy.samples, size)
+        cy.use_adaptive_sampling = True
+        cy.adaptive_threshold = R.noise_threshold
+        cy.adaptive_min_samples = min(cy.samples, 16)
 
 
 def upgrade(sc, cam, parts, R: P.Realism = P.FAST, world: str = "keep", rot_z: float = 0.0) -> State:
     """Everything that is set once: wear and bevels on the parts, the world (world='workshop': the pinned HDRI; 'keep': the
     scene's own, with the background separated), the rim lamp, colour management and the grade."""
     t0 = time.time()
-    rep = {"wear": wear_all(parts, R.wear, R.wear_bump) if R.wear > 0 else {}, "bevel": bevel_all(parts, R)}
+    rep = {"wear": wear_all(parts, R.wear, R.wear_bump, R.fine_detail) if R.wear > 0 else {}, "bevel": bevel_all(parts, R)}
     if world == "workshop":
         workshop_world(sc, R, rot_z)
     elif sc.world is not None:
         separate_background(sc.world, R.world_seen / max(R.world_light, 1e-6))
     rim = Rim.new(R) if R.rim_w > 0 else None
+    key = None
+    if R.key_w > 0:
+        # A broad warm disk on the camera side, across from the cooler rear rim.
+        key = Rim.new(replace(R, rim_w=R.key_w, rim_colour=(1.0, 0.93, 0.84),
+                              rim_elevation_deg=42.0, rim_side_deg=-145.0), "Realism key")
+    sampling(sc, R)
+    rep["world"] = world
     colour(sc, R)
     grade(sc, R)
     blur = MotionBlur(sc, R)
     rep["setup_seconds"] = round(time.time() - t0, 2)
-    return State(sc, cam, R, rim, blur, rep)
+    return State(sc, cam, R, rim, blur, rep, key)
 
 
 def render_frame(S: State, pose_at, f: int, fps: float, segment_of=None, hero=None, path=None, seed: int = 0, last: int | None = None,
@@ -558,6 +576,7 @@ def render_frame(S: State, pose_at, f: int, fps: float, segment_of=None, hero=No
 
     Kept sharp (Cycles' per-object motion blur off, so also a child of a spinning parent, e.g. EP.69's studs on the hub): the objects
     in no_blur and every object named as a fastener (R.sharp_names: stud, bolt, nut, ...). The rest of the part still blurs."""
+    sampling(S.sc, S.R)    # renderers may resize after build()
     info = {}
     hero = list(hero or [])
 
@@ -584,6 +603,8 @@ def render_frame(S: State, pose_at, f: int, fps: float, segment_of=None, hero=No
         c, _ = hero_box(hero)
         if S.rim and c is not None:
             S.rim.aim(S.cam.matrix_world.translation, c)
+        if S.key and c is not None:
+            S.key.aim(S.cam.matrix_world.translation, c, size_m=max(0.20, min(3.0, 0.55 * (S.cam.matrix_world.translation - c).length)))
     try:
         for o in sharp.values():
             o.cycles.use_motion_blur = False
