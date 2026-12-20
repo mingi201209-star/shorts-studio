@@ -409,7 +409,13 @@ class Parts:
                 self.sleeve(prefix + str(s), s, aperture, steps)
             self.turn(
                 "tail" + str(s),
-                [(s * G.SPAN, 0), (s * G.SPAN, G.J), (s * 29, G.J), (s * 29, 0)],
+                [
+                    (s * G.SPAN, 0),
+                    (s * G.SPAN, G.J),
+                    (s * (G.SPAN + 2), G.J),
+                    (s * 29, G.J),
+                    (s * 29, 0),
+                ],
                 (0, 0, 0),
                 "sleeve",
                 "tails",
@@ -475,7 +481,7 @@ class Parts:
             for name, lo, hi, r, finish, parent in [
                 ("pin" + k, -17.3, -16, 1.41, "brass", "socket"),
                 ("grommet" + k, -19, -17.3, 2.8, "seal", "pin" + k),
-                ("lead" + k, -46, -19, G.J, "lead", "grommet" + k),
+                ("lead" + k, -65, -19, G.J, "lead", "grommet" + k),
             ]:
                 ob = self.turn(
                     name,
@@ -679,7 +685,13 @@ def pose(parts, st):
             ob.location.z = (G.J - G.R) * G.MM if st["segment"].startswith("B") else 0.0
     emission(parts, "projector").default_value = 4.6 * st["lamp"]
     parts.mats["sleeve"].node_tree.nodes["barrier"].inputs[1].default_value = 2.4 * st["barrier"]
-    emission(parts, "hot").default_value = G.HOT_GAIN * st["link_light"]
+    glow = st["link_light"]
+    emission(parts, "hot").default_value = G.HOT_GAIN * glow
+    # Suppress reflected white from the softbox as the bridge incandesces.
+    metal = parts.mats["hot"].node_tree.nodes.get("Principled BSDF")
+    cold = FINISHES["hot"][0]
+    hot = (0.26, 0.035, 0.002)
+    metal.inputs["Base Color"].default_value = (*(a + (b - a) * glow for a, b in zip(cold, hot)), 1)
     for m in ("copper", "lug"):
         nodes = parts.mats[m].node_tree.nodes
         copper = m == "copper"
@@ -714,6 +726,13 @@ def pose(parts, st):
             )
             ob.data.vertices.foreach_set("co", (verts * G.MM).ravel())
             ob.data.update()
+            # The tail's first outer ring follows the same wall thickness.
+            # Its second ring restores the round profile beyond the tab.
+            tail = parts.items["tail" + str(s)]
+            for i in range(64):
+                q = G.jacket_point(s, math.tau * i / 64, 1.0, True, 0.0, st["clearance"])
+                tail.data.vertices[i + 1].co = Vector(q) * G.MM
+            tail.data.update()
     if st["set"] == "fuse":
         for o in parts.groups["link"]:
             # Heat draws the centre into a narrow sagging bridge. It stays

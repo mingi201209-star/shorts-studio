@@ -205,3 +205,18 @@ def test_silent_read_requires_shape_and_current_changes():
     assert lowest(687) < lowest(675) - 2.4
     assert g.jacket_point(-1, math.radians(240), 0, True, 0.31, 0.84)[0] < -1
     assert g.jacket_point(-1, math.pi / 2, 0, True, 0.31, 0.84)[0] == 0
+
+
+def test_full_inspection_section_is_tangent_before_breach():
+    import math
+
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    for f in range(349, 424):
+        st = tl.frame_state(f)
+        c = st["clearance"]
+        for i in range(48, 97):
+            for u in (0, 0.25, 0.70, 0.85, 1):
+                _, y, z = g.jacket_point(1, i * math.tau / 96, u, True, st["wear"], c)
+                assert z + g.R + c >= -1e-8, (f, i, u)
+                assert math.hypot(y, z) >= g.R - 1e-8

@@ -72,7 +72,7 @@ def prediction(st):
 # Only structural fixtures can support an island without their own parent.
 ANCHORS = ("apron", "rail", "socket")
 SEAT_TOL = 0.00003  # 30 micrometres, smaller than two pixels in the macro view
-HOT_GAIN = 1.18
+HOT_GAIN = 0.94
 CORE_GAIN = 1.12
 
 
@@ -130,11 +130,11 @@ def jacket_point(side, angle, u, outer, wear, clearance):
     x = lip + (SPAN - lip) * u
     radius = R
     if outer:
-        # The full tab is within the flattened portion. The last 2 mm
-        # transition back to the undeformed jacket at the tails.
+        # Keep the whole inspection section tangent to the lip. Restore
+        # the full round profile in the tails beyond the steel instead.
         radius = J
         if clearance > 1e-7:
-            wall = (J - R - clearance) * max(0.0, min(1.0, (SPAN - x) / 2.0))
+            wall = J - R - clearance
             radius -= wall * max(0.0, -dz)
     y, z = dy * radius, dz * radius
     if outer and melt and dz < 0:
@@ -146,5 +146,8 @@ def jacket_point(side, angle, u, outer, wear, clearance):
             fall = (3.3 if side < 0 else 1.64) * melt
             z -= fall * (0.46 * d + 0.54 * d**0.28)
             y -= 0.22 * melt * d
+            # Surface tension rounds the bulb just below the thin stem.
+            x += 0.34 * melt * (u - centre) / 0.205 * d
+            y += 0.32 * melt * (dy + 0.205) / 0.42 * d
 
     return side * x, y, z
