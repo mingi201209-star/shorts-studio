@@ -8,6 +8,6 @@
   "scan_budget": 360,
   "trees": false,
   "fx": true,
-  "pass": 5,
-  "revision": 2
+  "pass": 6,
+  "revision": 1
 }
