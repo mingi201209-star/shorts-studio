@@ -62,3 +62,8 @@ DETAIL = {
     "enamel": _detail(600, None, (0.06, 0), (0.90, 1.05), (0.25, 0.00003)),
     "lacquer": _detail(450, None, (0.04, 0), (0.96, 1.02), (0.35, 0.00006)),
 }
+
+# The backgrounds in C3, H2/H3 and the seal in the lamp loop were
+# expensive in the first timed review. Keep the primary grain frequency
+# and meso field, omitting only the second octave on those surfaces.
+SINGLE_OCTAVE = frozenset(("backplate", "nylon", "seal"))

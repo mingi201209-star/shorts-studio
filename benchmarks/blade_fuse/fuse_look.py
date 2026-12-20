@@ -74,7 +74,8 @@ def surface(name, mt, d):
     t, bsdf = Surface(mt), RL._principled(mt)
     meso = t.noise((d["meso"],) * 3, 2)
     meso.node.name = "ep72 meso"
-    grain = t.noise(d["grain"], 1) if d["grain"] else None
+    grain_detail = 0 if name in F.SINGLE_OCTAVE else 1
+    grain = t.noise(d["grain"], grain_detail) if d["grain"] else None
     height = grain if grain is not None else meso
     colour = t.source(bsdf.inputs["Base Color"])
     rough = bsdf.inputs["Roughness"].default_value
