@@ -1,5 +1,6 @@
 {
   "renderer": "benchmarks/blade_fuse/render_fuse_film.py",
+  "prepare": ["benchmarks.blade_fuse.fuse_timeline"],
   "samples": 32,
   "frames": [],
   "clip_every": 24,
@@ -7,5 +8,5 @@
   "scan_budget": 360,
   "trees": false,
   "fx": true,
-  "pass": 1
+  "pass": 2
 }
