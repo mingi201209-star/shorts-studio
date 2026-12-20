@@ -108,7 +108,7 @@ jobs:
           print("matrix=" + json.dumps({"include": include}))
           PY
       # The shared still job stores three copies of each panel. Transfer one
-      # lossless set plus the original telemetry to clients limited to 32 MiB.
+      # lossless set in two files for clients limited to 32 MiB per artifact.
       - name: Retrieve EP.72 still panels
         if: steps.p.outputs.still_run != ''
         env:
@@ -127,7 +127,14 @@ jobs:
             ${{ runner.temp }}/still/*.json
             ${{ runner.temp }}/still/summary.md
             ${{ runner.temp }}/still/verdict.txt
-            ${{ runner.temp }}/still/panels/
+            ${{ runner.temp }}/still/panels/*_solid.png
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.p.outputs.still_run != ''
+        with:
+          name: fuse-still-wireframes
+          path: ${{ runner.temp }}/still/panels/*_wire.png
           if-no-files-found: error
           retention-days: 7
   frames:
