@@ -14,9 +14,13 @@ from benchmarks.realism.params import LEGACY_DIRS, episode_dir
 GATE = "say_show"
 ROTATION = {"spin", "contrast", "together", "rate_change", "stuck", "truth"}
 KINDS = ROTATION | {"orbit", "event", "trail_compare", "slip", "mark", "visible", "exempt"}
+# Evidence that something moves. A mark or a correct rate on a still part is not.
+MOTION = KINDS - {"truth", "mark", "visible", "exempt"}
 ACTION = re.compile(
-    r"(?:spin|spinning|spun|turn|travel|travell?ing|scrub|scrubbing|split|splitting|lock|mesh|carry|carrie[sd]|"
-    r"sweep|swept|drive|driving|speed|slow|orbit|slip|slipping|put|putting|run|running)(?:s|es|ed|ing)?"
+    r"(?:spin|spinning|spun|turn|travell?|scrubb?|split|splitting|lock|mesh|carry|carrie[sd]|"
+    r"sweep|swept|drive|driven|driving|drove|speed|sped|slow|orbit|slipp?|put|putting|run|running|ran|"
+    r"roll|rotat(?:e|ed|ing)|revolv(?:e|ed|ing)|slide|slid|sliding|mov(?:e|ed|ing)|push|pull)"
+    r"(?:s|es|ed|ing)?"
 )
 
 
@@ -37,7 +41,11 @@ def claim(
 
 def window(c: dict, word_at, word_end) -> tuple[float, float]:
     args = c["line"], c["word"], c["k"]
-    return word_at(*args) - 0.10, word_end(*args) + 0.25
+    lo, hi = word_at(*args) - 0.10, word_end(*args) + 0.25
+    if c["kind"] == "mark":
+        # An onset 0.20 s in still has to be seen for 0.40 s, also on a short word.
+        hi = max(hi, lo + 0.75)
+    return lo, hi
 
 
 def project(cam: dict, p) -> tuple[float, float]:
@@ -91,6 +99,11 @@ def _required(card):
     return set(card.get("kinds", ())) | (tokens & {"spin", "orbit"})
 
 
+def _moves(token, kinds):
+    """Teeth in mesh are a contact, so a ring may show them. Every other action word needs motion."""
+    return bool(kinds & MOTION) or (token.startswith("mesh") and "mark" in kinds)
+
+
 def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
     errors = []
     if not lines or not claims:
@@ -125,8 +138,9 @@ def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
                     if (c["line"], c["word"], c["k"]) == (line, token, counts[token])
                 ]
                 covered |= bool(hits)
+                found = {c["kind"] for c in hits}
                 if ACTION.fullmatch(token) and (
-                    not hits or any(c["kind"] == "visible" for c in hits)
+                    "visible" in found or not ("exempt" in found or _moves(token, found))
                 ):
                     errors.append(f"line {line}: action {token} #{counts[token]} needs motion")
             if not covered:
@@ -139,7 +153,7 @@ def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
         if (
             not kinds
             or required - kinds
-            or (any(ACTION.fullmatch(t) for t in tokens) and kinds == {"visible"})
+            or any(ACTION.fullmatch(t) and not _moves(t, kinds) for t in tokens)
         ):
             errors.append(f"card {text}: missing {sorted(required - kinds) or 'claim'}")
     return errors
@@ -147,6 +161,27 @@ def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
 
 def _offset(o, key):
     return np.subtract(o[key], o["centre"])
+
+
+def _rate_matches_marker(objs, fps):
+    """Whether the projected marker moves as the reported rate says it must.
+
+    The marker is drawn through the final camera, so a copied sim rate or a camera that turns with
+    the part shows up here. On a projected circle its step lies between chord * offset * face and
+    chord * half the size. Allow 25% for perspective, plus 10 px/s below and 30 above for
+    camera pushes (EP.71's honest rows stay within 5).
+    """
+    for a, b in itertools.pairwise(objs):
+        step = math.radians(abs(b["drawn_rate"])) / fps
+        if step >= math.pi:
+            return False  # the picture cannot show which way it turns
+        chord = 2 * math.sin(step / 2) * fps
+        offset = _offset(b, "marker")
+        px_s = float(np.linalg.norm(offset - _offset(a, "marker"))) * fps
+        low = chord * float(np.linalg.norm(offset)) * b["face"]
+        if not 0.75 * low - 10 <= px_s <= 1.25 * chord * max(b["size"]) / 2 + 30:
+            return False
+    return True
 
 
 def measure(rows: list[dict], subject: str, fps: int) -> dict:
@@ -208,13 +243,21 @@ def _check(c, rows, fps, t, level, last):
                 true = o["true_rate"]
                 if c.get("frame") == "carrier":
                     true -= o.get("carrier_rate", 0)
-                if not (math.isfinite(true) and abs(d - true) <= 0.1 * abs(true)):
+                # 0.1 deg/s is float noise in a still part's matrices, not a looser limit.
+                if not (math.isfinite(true) and abs(d - true) <= max(0.1 * abs(true), 0.1)):
                     need.append(f"{n}: truth (signed error >10%)")
                     break
-            if kind in {"spin", "together", "stuck", "contrast"} and not m["face"] >= 0.35:
+            if c.get("frame") != "carrier" and not _rate_matches_marker(objs, fps):
+                need.append(f"{n}: marker does not move at drawn_rate")
+            if kind != "truth" and not m["face"] >= 0.35:
                 need.append(f"{n}: face >=0.35")
             if kind in {"spin", "together", "stuck"} and not m.get("marker_px_s", 0) + 1e-9 >= 120:
                 need.append(f"{n}: marker >=120px/s")
+            if n == names[0] and (
+                (kind == "contrast" and not m["marker_px_s"] + 1e-9 >= 120)
+                or (kind == "rate_change" and not measure(rows[-2:], n, fps)["marker_px_s"] >= 120)
+            ):
+                need.append(f"{n}: the faster marker >=120px/s")
         if kind == "orbit":
             m["degrees"], m["px"] = _orbit(rows, objs, c.get("axis"))
             if not (m["degrees"] + 1e-9 >= 30 and m["px"] >= 120):

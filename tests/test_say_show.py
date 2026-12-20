@@ -6,6 +6,7 @@ import subprocess
 import sys
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 from PIL import Image
 
@@ -35,7 +36,7 @@ def scene(n=22):
             a = math.radians(rate * t)
             objects[name] = {
                 "centre": (x, y),
-                "marker": (x + 90 * math.cos(a), y + 90 * math.sin(a)),
+                "marker": (x + 50 * math.cos(a), y + 50 * math.sin(a)),
                 "axis": (540, 960),
                 "size": (200, 200),
                 "inside": 0.9,
@@ -60,6 +61,20 @@ def scene(n=22):
             }
         )
     return rows
+
+
+def turn(rows, name, rates):
+    """Give a part these rates and a marker that really moves at them."""
+    angle = 0.0
+    for r, rate in zip(rows, rates):
+        o = r["objects"][name]
+        angle += math.radians(rate) / 24
+        x, y = o["centre"]
+        o.update(
+            drawn_rate=rate,
+            true_rate=rate,
+            marker=(x + 90 * math.cos(angle), y + 90 * math.sin(angle)),
+        )
 
 
 def judge(rows, claims=CLAIMS, level="B"):
@@ -239,17 +254,15 @@ def test_run_and_marker():
 )
 def test_ratios(kind, a, b, result):
     rows = scene()
-    for r in rows:
-        for name, rate in zip(PAIR, (a, b)):
-            r["objects"][name].update(drawn_rate=rate, true_rate=rate)
+    for name, rate in zip(PAIR, (a, b)):
+        turn(rows, name, [rate] * len(rows))
     assert check(kind, rows, True, stopped=b < 10) == result
 
 
 def test_change():
     rows = scene(6)
-    for f, r in enumerate(rows):
-        for name, rate in zip(PAIR, (100 + 5 * f, 100 - 4 * f)):
-            r["objects"][name].update(drawn_rate=rate, true_rate=rate)
+    turn(rows, "left", [100 + 5 * f for f in range(6)])
+    turn(rows, "right", [100 - 4 * f for f in range(6)])
     assert check("rate_change", rows, True) == "PASS"
     rows[-1]["objects"]["right"].update(drawn_rate=81, true_rate=81)
     assert check("rate_change", rows, True) == "FAIL"
@@ -342,8 +355,6 @@ def test_orbit_limits_and_mark_onset():
 
 
 def test_rate_from_final_matrices():
-    import numpy as np
-
     def rot(degrees):
         s, c = math.sin(math.radians(degrees)), math.cos(math.radians(degrees))
         return np.array([[c, -s, 0, 81], [s, c, 0, 12], [0, 0, 1, 1], [0, 0, 0, 1]])
@@ -365,3 +376,71 @@ def test_trail_comparison_must_survive_the_final_frame():
     rows = scene()
     rows[-1]["trails"]["right"]["px"] = 205
     assert check("trail_compare", rows, True) == "FAIL"
+
+
+def test_action_words_need_motion_not_a_mark_or_a_rate():
+    for kind in ("mark", "truth"):
+        assert ss.coverage([claim(1, "spins", kind, PAIR)], ["It spins."], [])
+        shown = claim(1, "it", kind, PAIR, card="IT SPINS")
+        assert ss.coverage([shown], ["It."], [{"text": "IT SPINS"}])
+    assert not ss.coverage([claim(1, "mesh", "mark", PAIR)], ["They mesh."], [])
+    for word in ("rolls", "rotated", "slides", "driven", "ran", "slipped", "scrubbed", "pushes"):
+        assert ss.coverage([claim(1, word, "visible", PAIR)], [word], [])
+
+
+def test_copied_sim_rate_or_turning_camera_is_caught():
+    rows = scene()
+    for r in rows:  # the picture turns at 90 deg/s, the renderer reports a parked part
+        r["objects"]["right"].update(drawn_rate=0, true_rate=0)
+    assert check("contrast", rows, True, stopped=True) == "FAIL"
+    turn(rows, "right", [0] * len(rows))
+    assert check("contrast", rows, True, stopped=True) == "PASS"
+    for r in rows:  # the camera turns with the part, its world matrices still spin
+        r["objects"]["left"]["marker"] = np.add(r["objects"]["left"]["centre"], (90, 0))
+    assert check("truth", rows) == "FAIL"
+
+
+def test_published_film_cannot_pass_by_copying_the_sim():
+    rows = diff.rows()
+    for r in rows:
+        for o in r["objects"].values():
+            if "true_rate" in o:
+                o["drawn_rate"] = o["true_rate"]
+    result = ss.say_show(diff.CLAIMS, rows, diff.tl, diff.LINES, diff.tl.cards(), diff.tl.FPS)
+    truth = {c["word"]: c["status"] for c in result["claims"] if c["kind"] == "truth"}
+    assert truth == {"speeds": "FAIL", "same": "FAIL"}
+
+
+def test_slow_contrast_and_hidden_faces_do_not_read():
+    rows = scene()
+    turn(rows, "left", [10] * len(rows))
+    turn(rows, "right", [0] * len(rows))
+    assert check("contrast", rows, True) == "FAIL"
+    rows = scene(6)
+    turn(rows, "left", [100 + 5 * f for f in range(6)])
+    turn(rows, "right", [100 - 4 * f for f in range(6)])
+    for r in rows:
+        r["objects"]["right"]["face"] = 0.2
+    assert check("rate_change", rows, True) == "FAIL"
+
+
+def test_parked_part_tolerates_matrix_noise():
+    rows = scene()
+    turn(rows, "right", [0] * len(rows))
+    for r in rows:
+        r["objects"]["right"]["drawn_rate"] = 0.002
+    assert check("contrast", rows, True, stopped=True) == "PASS"
+    for r in rows:
+        r["objects"]["right"]["drawn_rate"] = 0.2
+    assert check("contrast", rows, True, stopped=True) == "FAIL"
+
+
+def test_mark_on_a_short_word_can_use_its_whole_onset_range():
+    words = SimpleNamespace(word_at=lambda *_: 0.1, word_end=lambda *_: 0.25)
+    rows = scene()
+    for r in rows:
+        r["marks"] = (
+            [{"on": "left", "since": 0.29, "kind": "ring", "size": 90}] if r["t"] >= 0.29 else []
+        )
+    c = claim(1, "here", "mark", PAIR[:1])
+    assert ss.say_show([c], rows, words, ["Here."], [], level="B")["status"] == "PASS"
