@@ -213,6 +213,16 @@ def place(ctx, st):
     # here, then restore the base matrix to avoid applying the drift twice.
     base = cam.matrix_world.copy()
     centre, _ = RL.hero_box(hero(ctx, st))
+    if st["segment"] == "I4-loop":
+        # The shared still renderer adds drift at absolute film time. Pre-aim
+        # for its offset so the last shot carries phase -1/FPS into frame 0.
+        RL.organic(cam, st["phase"], RP.QUALITY, target=centre)
+        goal = cam.matrix_world.copy()
+        for _ in range(2):
+            cam.matrix_world = base
+            RL.organic(cam, st["t"], RP.QUALITY, target=centre)
+            base = goal @ cam.matrix_world.inverted() @ base
+        cam.matrix_world = base
     RL.organic(cam, st["t"], RP.QUALITY, target=centre)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()

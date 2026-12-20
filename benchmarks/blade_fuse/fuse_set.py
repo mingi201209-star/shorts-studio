@@ -314,6 +314,15 @@ class Parts:
                     "boot" + str(s),
                     axis=0,
                 )
+        self.turn(
+            "boot centre",
+            [(-8, G.R), (-8, G.J), (8, G.J), (8, G.R)],
+            (0, 0, G.ARC_Z + G.R),
+            "sleeve",
+            "boots",
+            "feed",
+            axis=0,
+        )
         self.sparks(G.ARC_Z, 1.0)
 
     def loom(self):
@@ -514,23 +523,32 @@ def pose(parts, st):
     for stage, objects in parts.sets.items():
         for o in objects:
             hide = stage != st["set"] or (o["part"].find("plasma") >= 0 and st["sparks"] < 0.025)
+            if stage == "lamp" and o.name == "boot centre":
+                hide |= not st["segment"].startswith("B")
             if stage == "loom" and o.name.startswith(("cut", "cover")):
                 hide |= o.name.startswith("cover") != (st["part"]["name"] == "jacket")
             if o.hide_render != hide:
                 o.hide_render = hide
+    if st["set"] == "lamp":
+        # The replay shows the intact feed first. Rest its jacket on the lip.
+        for ob in parts.groups["feed"] + parts.groups["boots"]:
+            ob.location.z = (G.J - G.R) * G.MM if st["segment"].startswith("B") else 0.0
     emission(parts, "projector").default_value = 4.6 * st["lamp"]
     emission(parts, "hot").default_value = 4.0 * st["link_light"]
     for m in ("copper", "lug"):
         nodes = parts.mats[m].node_tree.nodes
         copper = m == "copper"
         nodes["gain"].inputs[1].default_value = st["flow"] if copper else st["bypass"] * st["flow"]
-        nodes["phase"].inputs[1].default_value = -12 * st["t"]
+        # Both paths share a phase at the point of contact. Show more
+        # charge per pulse during the surge, even on a dim phone screen.
+        nodes["phase"].inputs[1].default_value = -12 * st["t"] - (0 if copper else 1.8 * G.J)
+        nodes["band"].inputs[1].default_value = 0.56 - 0.62 * max(0, st["flow"] - 1)
         nodes["heat"].inputs[1].default_value = 3.6 * st["heat"] if copper else 0
         nodes["thermal"].inputs[0].default_value = float(st["heat"] > 0)
         if copper:
             nodes["diversion"].inputs[1].default_value = 0.0007 if st["bypass"] > 0.15 else 1
     for o in parts.groups["arc"]:
-        k = st["sparks"] * (1 + 0.09 * math.sin(st["t"] * math.tau * 0.65 + o["index"]))
+        k = st["sparks"] * (1 + 0.09 * math.sin(st["phase"] * math.tau * 0.65 + o["index"]))
         o.scale = (k, k, k)
     if st["set"] == "loom":
         for name in ("wire", "tails", "jacket"):

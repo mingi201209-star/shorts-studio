@@ -144,7 +144,7 @@ def shot(label, cue, stage, focus, width, z, yaw, pitch, *, x=0, out=None):
 
 
 SHOTS = [
-    shot("A1-arc", 1, "lamp", "lamp", 114, 11, -11, 9),
+    shot("A1-arc", 1, "lamp", "lamp", 116, 20, -11, 9),
     shot("B1-light", 2, "lamp", "lamp", 88, 31, 18, 6, out="zoom"),
     shot("B2-feed", (2, "and"), "loom", "wire", 16, 0, -14, 13),
     shot("B3-bulb", (2, "wire"), "lamp", "lamp", 81, 33, -20, 5),
@@ -161,20 +161,21 @@ SHOTS = [
     shot("F3-toast", (6, "congratulations"), "loom", "wire", 21, -1, 29, 14, out="whip"),
     shot("G1-rewind", 7, "loom", "wire", 16, -1, -14, 6),
     shot("G2-risk", (7, "before"), "loom", "wire", 14, -1, 9, -9, out="zoom"),
-    shot(REVEAL, 8, "fuse", "fuse", 27, -2, 18, 9),
+    shot(REVEAL, 8, "fuse", "fuse", 34, -1, 16, 6),
     shot("H2-filament", (8, "too"), "fuse", "link", 11, 1, -8, 11),
     shot("H3-open", (8, "the", 3), "fuse", "link", 10, 1, 8, -9),
     shot("I1-black", (9, "you"), "lamp", "lamp", 90, 30, 13, 9),
     shot("I2-spared", (9, "and"), "loom", "jacket", 16, 0, -15, 14),
-    shot("I3-stamp", (9, "that's"), "fuse", "fuse", 28, -1, -12, 10),
-    shot("I4-loop", 0.0, "lamp", "lamp", 114, 11, -11, 9),
+    shot("I3-stamp", (9, "that's"), "fuse", "fuse", 32, -2, -12, 10),
+    shot("I4-loop", 0.0, "lamp", "lamp", 116, 20, -11, 9),
 ]
 SHOTS[-1]["cue"] = film_seconds() - 0.96
 SHOTS[-4]["cue"] = word_at(9, "you") - 0.26
 SHOTS[-3]["cue"] = word_at(9, "and") - 0.17
 SHOTS[2]["cue"] = word_at(2, "and") - 0.09
 SHOTS[3]["cue"] = word_at(2, "wire") + 0.12
-SHOTS[18]["cue"] = word_at(8, "too") - 0.10
+SHOTS[18]["cue"] = word_at(8, "much") - 0.03
+SHOTS[14]["cue"] = word_at(6, "congratulations") + 0.06
 SHOTS[13]["cue"] = word_at(6, "the", 2) - 0.10
 CAPTION_LOW = {s["label"] for s in SHOTS}
 CARDS = [
@@ -225,6 +226,7 @@ def frame_state(f, segs=None):
         frame=f,
         t=t,
         film_t=t,
+        phase=phase,
         segment=label,
         set=sh["stage"],
         mode=sh["stage"],
@@ -266,6 +268,8 @@ def pace(segs=None):
     if not (45 <= seconds <= 55 and cpm >= 18 and 160 <= wpm <= 200):
         problems.append("outside the short cut or narration budget")
     for s in segs:
+        if s["t1"] - s["t0"] > 3.3:
+            problems.append("long shot " + s["label"])
         if s["t1"] - s["t0"] < 0.9:
             problems.append("short shot " + s["label"])
     return gate(problems, seconds=seconds, wpm=wpm, cuts_per_minute=cpm, script=result)

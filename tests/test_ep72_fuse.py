@@ -47,6 +47,8 @@ def test_fault_before_open():
     rows = [tl.frame_state(i) for i in range(tl.frame_count())]
     assert tl.visible_action(rows)["status"] == "PASS"
     assert rows[0]["sparks"] == 1
+    assert abs(rows[-1]["phase"] + 1 / tl.FPS) < 1e-7
+    assert all(0.9 <= s["t1"] - s["t0"] <= 3.3 for s in tl.segments())
     assert min(r["t"] for r in rows if r["set"] == "loom" and r["clearance"] == 0) >= tl.word_at(
         4, "touches"
     )
@@ -131,3 +133,14 @@ def test_action_reads_shader_evidence_and_keeps_original_fault():
     for fr in frames:
         fr["parts"][0]["show"]["signals"]["bypass"] = 0
     assert edit.visible_action(frames, tl.segments())["status"] == "FAIL"
+
+
+def test_channel_cards_leave_mechanism_clear():
+    # Full-strength title cards must not paint over the lamp or fuse link.
+    for f in [0, 110, 240, 358, 424, 582, 867, 929, 987]:
+        st = tl.frame_state(f)
+        im = Image.new("RGB", (1080, 1920))
+        ink = overlay.frame(im, st, {}, []).getbbox()
+        assert ink and ink[1] > 15
+        subject = sync.show_state(f)["objects"][st["part"]["name"]]
+        assert ink[3] <= subject["centre"][1] - subject["size"][1] / 2, (f, ink[3], subject)

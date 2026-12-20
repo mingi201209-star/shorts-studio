@@ -3,7 +3,7 @@
 from PIL import Image, ImageDraw
 
 from benchmarks.fuel_breakaway.fuel_overlay import transition
-from benchmarks.ignition.ignition_overlay import card
+from benchmarks.ignition.ignition_overlay import card, eo
 from benchmarks.wheel_off.wheel_overlay import small_circle
 
 from . import fuse_timeline as tl
@@ -29,5 +29,12 @@ def frame(im, st, points, marks, muted=False):
             marks.append({"kind": "ring", "on": name, "since": since, "size": 288})
     if st["card"] and not muted:
         age = st["card_age"]
-        im = card(im, st["card"], max(age, 0.18) if t - age < 1e-6 else age)
+        # Same channel lettering and pop, clear of the moving parts.
+        old_y, old_size = eo.CARD_Y, eo.CARD_SIZE
+        try:
+            eo.CARD_Y = 150 if st["set"] == "lamp" or st["segment"] == tl.REVEAL else 222
+            eo.CARD_SIZE = 154
+            im = card(im, st["card"], max(age, 0.18) if t - age < 1e-6 else age)
+        finally:
+            eo.CARD_Y, eo.CARD_SIZE = old_y, old_size
     return im
