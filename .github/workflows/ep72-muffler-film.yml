@@ -1,4 +1,4 @@
-name: EP72 muffler weep hole film (rendered on free runners at 1080x1920)
+name: EP72 muffler weep hole (silent review or approved film)
 # EP.72: renders every frame of the muffler weep hole film (each with its no-clip check and its part's visibility) and, with "film": true,
 # draws the edit layer (the circles, whip and zoom cuts, cards), assembles with word-by-word captions and the sound, and runs
 # every gate. Starts only when the request file changes. Never uploads anything.
@@ -6,6 +6,7 @@ on:
   push:
     branches: [ep72-muffler-drain]
     paths:
+      - examples/experiments/muffler-silent-review.json
       - examples/experiments/muffler-film-request.json
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
       frames_run: ${{ steps.p.outputs.frames_run }}
       res_scale: ${{ steps.p.outputs.res_scale }}
       samples: ${{ steps.p.outputs.samples }}
+      review: ${{ steps.p.outputs.review }}
       film: ${{ steps.p.outputs.film }}
       opening_run: ${{ steps.p.outputs.opening_run }}
       patch_base: ${{ steps.p.outputs.patch_base }}
@@ -31,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          fetch-depth: 2
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -40,7 +43,7 @@ jobs:
             /shorts_studio/
             /assets/fonts/
             /assets/polyhaven/
-            /examples/experiments/muffler-film-request.json
+            /examples/experiments/muffler-silent-review.json
             /examples/episodes/*-audio/*.json
             /examples/episodes/*-audio/capture/*.json
             /examples/episodes/ep72-audio/
@@ -49,12 +52,41 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy
       - id: p
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, sys
           sys.path.insert(0, ".")
           from benchmarks.muffler_drain import muffler_timeline as v2
-          req = json.load(open("examples/experiments/muffler-film-request.json"))
+          import os, subprocess
+          from pathlib import Path
+
+          def read(*args):
+              return subprocess.check_output(args, text=True).strip()
+
+          review_path = "examples/experiments/muffler-silent-review.json"
+          film_path = "examples/experiments/muffler-film-request.json"
+          before = os.environ["BEFORE"]
+          changed = read("git", "diff", "--name-only", before, "HEAD", "--", review_path, film_path)
+          if changed == review_path:
+              # Fail closed on deletion, mixed requests or a different cut from the successful still check.
+              review = json.loads(Path(review_path).read_text())
+              run_id = int(review["still_run"])
+              run = json.loads(read("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}"))
+              assert run["conclusion"] == "success" and run["path"] == ".github/workflows/still-check.yml"
+              assert run["head_branch"] == "ep72-muffler-drain" and run["head_sha"] == before
+              assert not read("git", "diff", "--name-only", before, "HEAD", "--", "benchmarks", "examples/episodes/ep72-audio",
+                              ":(exclude)benchmarks/muffler_drain/silent_review.py")
+              assert not v2.estimated() and review["res_scale"] == 0.5
+              req = dict(shard=31, samples=32, res_scale=0.5, film=False)
+              print("review=true")
+          elif changed == film_path:
+              req = json.loads(read("git", "show", "HEAD:" + film_path))
+              print("review=false")
+          else:
+              raise ValueError("One request per push")
           size = int(req.get("shard", 12))
           n, first, script = v2.frame_count(), 0, "render_muffler_film.py"
           # smaller shards where frames are slow (the close-ups at f/8): "shard_ranges": [{"frames": "a-b", "shard": k}, ...];
@@ -112,7 +144,6 @@ jobs:
             /shorts_studio/
             /assets/fonts/
             /assets/polyhaven/
-            /examples/experiments/muffler-film-request.json
             /examples/episodes/*-audio/*.json
             /examples/episodes/*-audio/capture/*.json
             /examples/episodes/ep72-audio/
@@ -207,9 +238,39 @@ jobs:
           path: ${{ runner.temp }}/native/
           if-no-files-found: error
           retention-days: 7
+  silent-review:
+    needs: [plan, frames]
+    if: needs.plan.outputs.review == 'true' && needs.plan.outputs.film == 'false' && needs.plan.outputs.res_scale == '0.5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install review dependencies
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update -qq || true
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install -e .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: muffler-film-panels-*
+          path: ${{ runner.temp }}/panels
+      - name: Encode 540x960 without sound, cards or captions and verify every frame
+        run: python -m benchmarks.muffler_drain.silent_review "$RUNNER_TEMP/panels" "$RUNNER_TEMP/review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ep72-silent-review
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+          retention-days: 14
   final:
     needs: [plan, frames]
-    if: ${{ !cancelled() && needs.plan.outputs.film == 'true' && needs.plan.result == 'success' && (needs.frames.result == 'success' || needs.frames.result == 'skipped') }}
+    if: ${{ !cancelled() && needs.plan.outputs.review == 'false' && needs.plan.outputs.film == 'true' && needs.plan.result == 'success' && (needs.frames.result == 'success' || needs.frames.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:

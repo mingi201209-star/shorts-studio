@@ -344,3 +344,50 @@ def test_workflow_and_docs():
         assert (ROOT / "docs/episodes" / link).exists()
     beats = json.loads((tl.AUDIO_DIR / "plan.json").read_text())["variants"][0]["beats"]
     assert [b["narration_en"] for b in beats] == say.LINES
+
+
+def test_review_keeps_the_marker_but_removes_all_words(monkeypatch):
+    from PIL import Image
+    from benchmarks.muffler_drain import silent_review as review
+
+    def no_cards(*args):
+        pytest.fail("Title card in silent review")
+
+    monkeypatch.setattr(review.overlay, "card", no_cards)
+    raw = Image.new("RGB", review.SIZE, (80, 80, 80))
+    review.picture(raw, tl.frame_state(0), {"hole": None})
+    st = state("G2-lowest", 0.75)
+    with pytest.raises(ValueError, match="Missing screen position"):
+        review.picture(raw, st, {"hole": None})
+    with pytest.raises(ValueError, match="size"):
+        review.picture(raw.resize((270, 480)), st, {"hole": [540, 960]})
+    marked = review.picture(raw, st, {"hole": [540, 960]})
+    plain = review.picture(raw, dict(st, fx=dict(st["fx"], draw=[])), {"hole": None})
+    assert marked.size == (540, 960) and marked.tobytes() != plain.tobytes()
+
+
+def test_silent_review_requires_one_half_size_video_stream(monkeypatch):
+    from benchmarks.muffler_drain import silent_review as review
+
+    video = dict(codec_type="video", width=540, height=960, nb_read_frames=tl.frame_count(),
+                 avg_frame_rate="24/1", duration=str(tl.film_seconds()), codec_name="h264")
+    streams = [video]
+    monkeypatch.setattr(review.subprocess, "check_output", lambda *args: json.dumps(dict(streams=streams)))
+    assert review.check_video("review.mp4", tl.frame_count())["width"] == 540
+    with pytest.raises(ValueError):
+        review.check_video("review.mp4", tl.frame_count() - 1)
+    streams.append(dict(codec_type="audio"))
+    with pytest.raises(ValueError):
+        review.check_video("review.mp4", tl.frame_count())
+
+
+def test_silent_review_is_isolated_from_final_assembly():
+    workflow = (ROOT / ".github/workflows/ep72-muffler-film.yml").read_text()
+    request = json.loads((ROOT / "examples/experiments/muffler-silent-review.json").read_text())
+    assert request["res_scale"] == 0.5 and request["still_run"] > 0
+    assert 'run["conclusion"] == "success"' in workflow
+    assert 'res_scale=0.5, film=False' in workflow
+    silent, final = workflow.split("  silent-review:\n")[1].split("  final:\n")
+    assert "needs.plan.outputs.review == 'true'" in silent and "needs.plan.outputs.film == 'false'" in silent
+    assert "benchmarks.muffler_drain.silent_review" in silent
+    assert "assemble_muffler_film" not in silent and "needs.plan.outputs.review == 'false'" in final
