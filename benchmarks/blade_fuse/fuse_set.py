@@ -57,6 +57,14 @@ def material(name):
         1,
     )
     p.inputs["Emission Strength"].default_value = {"arc": 7, "white": 10}.get(name, 0)
+    if name == "hot":
+        # Feed wear_material upstream. It links its own output into Base Color,
+        # so animating the BSDF default would have no effect after the upgrade.
+        tint = nt.nodes.new("ShaderNodeMixRGB")
+        tint.name = "bridge tint"
+        tint.inputs[1].default_value = (*colour, 1)
+        tint.inputs[2].default_value = (0.21, 0.021, 0.001, 1)
+        nt.links.new(tint.outputs[0], p.inputs["Base Color"])
     if name == "sleeve":
         # Reveal the intact dielectric layer right under the conductor.
         coord = nt.nodes.new("ShaderNodeTexCoord")
@@ -102,7 +110,10 @@ def material(name):
             intensity = op("MULTIPLY", intensity, op("LESS_THAN", axis, 1, "diversion"), "path")
         rgb = node("MixRGB", "thermal")
         # Kill the white specular wash on the moving cyan stripes.
-        mask = op("MINIMUM", intensity, 1, "stripe")
+        # The initial bypass pulse has less power. Give it full chroma on
+        # reflective steel while its brightness still follows the surge.
+        pigment = intensity if name == "copper" else op("MULTIPLY", intensity, 2, "tint")
+        mask = op("MINIMUM", pigment, 1, "stripe")
         ink = node("MixRGB", "contrast")
         ink.inputs[1].default_value = (*colour, 1)
         ink.inputs[2].default_value = (0.002, 0.017, 0.028, 1)
@@ -425,10 +436,14 @@ class Parts:
         # Scrape trails and red swarf left on the front of the stamped tab.
         rng = random.Random(204)
         for i in range(20):
-            x = (-0.90 + 0.36 * (i % 6)) + rng.uniform(-0.04, 0.04)
-            z = -2.72 - (i // 6) * 0.33 + rng.uniform(-0.07, 0.07)
-            w = 0.14 if i % 3 == 0 else rng.uniform(0.042, 0.116)
-            h = 0.026 if i % 3 == 0 else 0.082
+            x = (
+                (-0.84 + 0.34 * (i % 6))
+                + rng.uniform(-0.082, 0.082)
+                + 0.16 * math.sin(4 * (i // 6))
+            )
+            z = -2.72 - (i // 6) * 0.39 + rng.uniform(-0.103, 0.103)
+            w = 0.16 if i % 3 == 0 else rng.uniform(0.037, 0.096)
+            h = 0.032 if i % 3 == 0 else rng.uniform(0.041, 0.085)
             poly = [(-w, -h), (w * 0.85, -h * 0.45), (w, h), (-w * 0.73, h * 0.22)]
             chip = self.stamp(
                 "scuff" + str(i),
@@ -440,6 +455,7 @@ class Parts:
                 "tab",
             )
             chip.location = (x * G.MM, -2.4 * G.MM, z * G.MM)
+            chip.rotation_euler.y = rng.uniform(-0.37, 0.12)
             chip["formed"] = 0.025 + 0.024 * i
         self.sparks(-G.J, 0.16)
 
@@ -688,10 +704,7 @@ def pose(parts, st):
     glow = st["link_light"]
     emission(parts, "hot").default_value = G.HOT_GAIN * glow
     # Suppress reflected white from the softbox as the bridge incandesces.
-    metal = parts.mats["hot"].node_tree.nodes.get("Principled BSDF")
-    cold = FINISHES["hot"][0]
-    hot = (0.26, 0.035, 0.002)
-    metal.inputs["Base Color"].default_value = (*(a + (b - a) * glow for a, b in zip(cold, hot)), 1)
+    parts.mats["hot"].node_tree.nodes["bridge tint"].inputs[0].default_value = glow
     for m in ("copper", "lug"):
         nodes = parts.mats[m].node_tree.nodes
         copper = m == "copper"
