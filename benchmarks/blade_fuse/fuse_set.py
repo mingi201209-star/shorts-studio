@@ -1,0 +1,482 @@
+"""Sectioned headlamp harness, a stamped return tab and a replaceable ATO-style link.
+Coordinates supplied in mm. Only the shader bands represent conventional current.
+"""
+
+import math
+import random
+from collections import defaultdict
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+from . import fuse_geom as G
+
+# linear reflectances, metal fraction, roughness
+FINISHES = {
+    "lacquer": ((0.45, 0.013, 0.008), 0.48, 0.24),
+    "enamel": ((0.028, 0.055, 0.084), 0.64, 0.37),
+    "nylon": ((0.012, 0.019, 0.027), 0, 0.42),
+    "blue": ((0.007, 0.152, 0.51), 0.08, 0.24),
+    "seal": ((0.013, 0.016, 0.019), 0, 0.62),
+    "steel": ((0.35, 0.42, 0.52), 0.91, 0.26),
+    "tin": ((0.67, 0.705, 0.74), 0.94, 0.23),
+    "brass": ((0.66, 0.32, 0.058), 0.88, 0.3),
+    "sleeve": ((0.61, 0.019, 0.005), 0.06, 0.38),
+    "copper": ((0.72, 0.27, 0.071), 0.88, 0.27),
+    "lug": ((0.36, 0.42, 0.46), 0.87, 0.31),
+    "hot": ((0.85, 0.27, 0.033), 0.73, 0.26),
+    "projector": ((0.054, 0.094, 0.136), 0.56, 0.16),
+    "arc": ((1, 0.26, 0.013), 0.02, 0.26),
+    "white": ((1, 0.88, 0.45), 0.01, 0.24),
+}
+
+
+def material(name):
+    colour, metal, rough = FINISHES[name]
+    m = bpy.data.materials.new("EP72 " + name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes.get("Principled BSDF")
+    p.inputs["Base Color"].default_value = (*colour, 1)
+    p.inputs["Metallic"].default_value = metal
+    p.inputs["Roughness"].default_value = rough
+    if name in ("lacquer", "blue", "projector"):
+        p.inputs["Coat Weight"].default_value = 0.6
+        p.inputs["Coat Roughness"].default_value = 0.15
+    p.inputs["Emission Color"].default_value = (
+        *{
+            "arc": (1, 0.18, 0.008),
+            "white": (1, 0.78, 0.22),
+            "hot": (1, 0.092, 0.002),
+            "projector": (0.78, 0.86, 1),
+        }.get(name, colour),
+        1,
+    )
+    p.inputs["Emission Strength"].default_value = {"arc": 7, "white": 10}.get(name, 0)
+    if name in ("copper", "lug"):
+        # Cool packets travel on the metal itself. Clip the right half after
+        # shunting into the return tab. The mask is separate from the heat ramp.
+        def node(kind, label):
+            n = nt.nodes.new("ShaderNode" + kind)
+            n.name = label
+            return n
+
+        def op(kind, a, b, label):
+            n = node("Math", label)
+            n.operation = kind
+            for i, v in enumerate((a, b)):
+                if isinstance(v, (float, int)):
+                    n.inputs[i].default_value = v
+                else:
+                    nt.links.new(v, n.inputs[i])
+            return n.outputs[0]
+
+        xyz = node("SeparateXYZ", "local")
+        nt.links.new(node("TexCoord", "along").outputs["Object"], xyz.inputs[0])
+        axis = xyz.outputs["X" if name == "copper" else "Z"]
+        phase = op(
+            "ADD", op("MULTIPLY", axis, 1800 if name == "copper" else -1800, "pitch"), 0, "phase"
+        )
+        band = op("GREATER_THAN", op("SINE", phase, 0, "wave"), 0.56, "band")
+        intensity = op("MULTIPLY", band, 0, "gain")
+        if name == "copper":
+            intensity = op("MULTIPLY", intensity, op("LESS_THAN", axis, 1, "diversion"), "path")
+        rgb = node("MixRGB", "thermal")
+        rgb.inputs[1].default_value = (0, 0.77, 1, 1)
+        rgb.blend_type = "MIX"
+        rgb.inputs[2].default_value = (1, 0.057, 0.002, 1)
+        nt.links.new(rgb.outputs[0], p.inputs["Emission Color"])
+        nt.links.new(op("ADD", intensity, 0, "heat"), p.inputs["Emission Strength"])
+    return m
+
+
+class Parts:
+    def __init__(self):
+        self.mats = {k: material(k) for k in FINISHES}
+        self.groups = defaultdict(list)
+        self.sets = defaultdict(list)
+        self.items = {}
+        self.seats = []
+        self.anchors = []
+
+    def mesh(self, name, verts, faces, finish, group, parent=None, smooth=False):
+        me = bpy.data.meshes.new(name)
+        me.from_pydata([tuple(v * G.MM for v in pt) for pt in verts], [], faces)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        bm.to_mesh(me)
+        bm.free()
+        me.update()
+        if smooth:
+            for p in me.polygons:
+                p.use_smooth = abs(p.normal[smooth - 1]) < 0.96
+        ob = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.data.materials.append(self.mats[finish])
+        ob["part"] = name
+        self.groups[group].append(ob)
+        self.sets[self.stage].append(ob)
+        self.items[name] = ob
+        if parent:
+            self.seats.append((name, parent))
+        elif group != "arc":
+            self.anchors.append(name)
+        return ob
+
+    def stamp(self, name, profile, y0, y1, *args):
+        n = len(profile)
+        verts = [(x, y, z) for y in (y0, y1) for x, z in profile]
+        faces = [list(range(n)), list(range(n, 2 * n))]
+        faces.extend((i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n))
+        return self.mesh(name, verts, faces, *args)
+
+    def panel(self, name, x0, x1, z0, z1, y0, y1, r, *args):
+        profile = []
+        for x, z, start in (
+            (x1 - r, z1 - r, 0),
+            (x0 + r, z1 - r, 90),
+            (x0 + r, z0 + r, 180),
+            (x1 - r, z0 + r, 270),
+        ):
+            for i in range(7):
+                a = math.radians(start + i * 15)
+                profile.append((x + r * math.cos(a), z + r * math.sin(a)))
+        return self.stamp(name, profile, y0, y1, *args)
+
+    def turn(self, name, profile, centre, *args, axis=1, n=64, section=False):
+        """Revolve an axial section. Collapse the pole and cap the section edges."""
+        verts, faces, rings = [], [], []
+        for u, r in profile:
+            ring = []
+            for i in range(n + 1 if section else n):
+                a = math.radians(240 + 240 * i / n) if section else math.tau * i / n
+                point = (u, r * math.cos(a), r * math.sin(a))
+                if axis:
+                    point = (point[2], point[0], point[1])
+                if r or not ring:
+                    verts.append(tuple(x + y for x, y in zip(centre, point)))
+                ring.append(len(verts) - 1)
+            rings.append(ring)
+        for j, b in enumerate(rings):
+            a = rings[j - 1]
+            for i in range(n):
+                k = (i + 1) % len(a)
+                face = list(dict.fromkeys((a[i], a[k], b[k], b[i])))
+                if len(face) >= 3:
+                    faces.append(face)
+        if section:
+            faces.extend([[r[i] for r in rings] for i in (0, -1)])
+        return self.mesh(name, verts, faces, *args, smooth=axis + 1 if n > 12 else False)
+
+    def bolt(self, x, y, z, r, parent, index):
+        w = "washer" + index
+        self.turn(
+            w,
+            [(0, 0), (-0.35 * r, 0), (-0.35 * r, 1.29 * r), (0, 1.29 * r)],
+            (x, y, z),
+            "steel",
+            "hardware",
+            parent,
+        )
+        b = "bolt " + index
+        self.turn(
+            b,
+            [(0, 0), (-0.71 * r, 0), (-0.71 * r, 0.89 * r), (-0.55 * r, r), (0, r)],
+            (x, y - 0.35 * r, z),
+            "tin",
+            "hardware",
+            w,
+            n=6,
+        )
+        self.turn(
+            "index " + index,
+            [(0, 0), (-0.03 * r, 0), (-0.03 * r, 0.43 * r), (0, 0.43 * r)],
+            (x, y - 1.06 * r, z),
+            "nylon",
+            "hardware",
+            b,
+            n=6,
+        )
+
+    def sparks(self, z, scale):
+        rng = random.Random(72)
+        for i in range(24):
+            a = math.tau * (i + rng.random() * 0.62) / 24
+            length = rng.uniform(12, 34) * scale
+            depth = rng.uniform(0.22, 0.43)
+            w = rng.uniform(0.2, 0.69) * scale
+            end = Vector((math.cos(a), -depth, math.sin(a))) * length
+            side = Vector((-math.sin(a), 0, math.cos(a))) * w
+            mid = end * rng.uniform(0.4, 0.83)
+            pts = [end * 0.07, mid + side, mid - side, mid + Vector((0, -w, 0)), end]
+            o = self.mesh(
+                self.stage + " plasma " + str(i),
+                pts,
+                [(0, 1, 2), (0, 2, 3), (0, 3, 1), (4, 1, 2), (4, 2, 3), (4, 3, 1)],
+                "white" if i % 3 == 0 else "arc",
+                "arc",
+            )
+            o.location = (0, -2.6 * G.MM, z * G.MM)
+            o["index"] = i
+
+    def lamp(self):
+        self.stage = "lamp"
+        self.panel("apron", -118, 118, -111, 122, 7, 12, 12, "lacquer", "body")
+        c = (0, 0, G.LAMP_Z)
+        profile = [(7, 0), (-6.6, 0)]
+        # Prism facets cut into the projector face catch the broad key.
+        for i in range(1, 13):
+            h = -6.6 + 3.6 * (i / 12) ** 2
+            profile.extend([(h, 2 * i - 0.23), (h + 0.19, 2 * i)])
+        self.turn("optic", profile + [(7, G.BEAM)], c, "projector", "lamp", "apron", n=96)
+        for i, (a, b, h, finish) in enumerate(
+            [
+                (24, 25.3, -4, "tin"),
+                (25.3, 27, -2, "nylon"),
+                (27, 30, -1, "steel"),
+                (30, 33, -2, "seal"),
+            ]
+        ):
+            self.turn(
+                "bezel" + str(i),
+                [(7, a), (h, a), (h - 0.55, b - 0.55), (h, b), (7, b)],
+                c,
+                finish,
+                "bezel",
+                "apron",
+                n=96,
+            )
+        for i in (-1, 1):
+            self.bolt(i * 41, 7, 30, 3.3, "apron", str(i))
+        self.stamp(
+            "ear",
+            [(-14, -50), (-14, -27), (-4, G.ARC_Z), (4, G.ARC_Z), (14, -27), (14, -50)],
+            -2,
+            7,
+            "steel",
+            "lug",
+            "apron",
+        )
+        self.bolt(0, -2, -34, 5, "ear", "return")
+        self.turn(
+            "feed",
+            [(-90, 0), (-90, G.R), (90, G.R), (90, 0)],
+            (0, 0, G.ARC_Z + G.R),
+            "copper",
+            "feed",
+            axis=0,
+        )
+        for s in (-1, 1):
+            self.turn(
+                "boot" + str(s),
+                [(s * 8, G.R), (s * 8, G.J), (s * 90, G.J), (s * 90, G.R)],
+                (0, 0, G.ARC_Z + G.R),
+                "sleeve",
+                "boots",
+                "feed",
+                axis=0,
+            )
+            for i in range(6):
+                u = s * (28 + 4 * i)
+                self.turn(
+                    "rib" + str((s, i)),
+                    [
+                        (u, G.J),
+                        (u, 3.2),
+                        (u + s * 0.6, 3.6),
+                        (u + s * 2.5, 3.6),
+                        (u + s * 3, 3.2),
+                        (u + s * 3, G.J),
+                    ],
+                    (0, 0, G.ARC_Z + G.R),
+                    "seal",
+                    "boots",
+                    "boot" + str(s),
+                    axis=0,
+                )
+        self.sparks(G.ARC_Z, 1.0)
+
+    def loom(self):
+        self.stage = "loom"
+        self.panel("rail", -40, 40, -44, 45, 8, 10, 2, "enamel", "base")
+        self.stamp(
+            "tab",
+            [
+                (-G.EDGE, -8),
+                (-G.EDGE, -4.4),
+                (-0.9, -G.J),
+                (0.9, -G.J),
+                (G.EDGE, -4.4),
+                (G.EDGE, -8),
+            ],
+            -2.4,
+            2.4,
+            "lug",
+            "edge",
+            "flange",
+        )
+        self.panel("flange", -9, 9, -19, -8, -2.4, 8, 0.8, "steel", "base", "rail")
+        self.bolt(0, -2.4, -12, 2.1, "flange", "ground")
+        self.turn(
+            "conductor",
+            [(-G.SPAN, 0), (-G.SPAN, G.R), (G.SPAN, G.R), (G.SPAN, 0)],
+            (0, 0, 0),
+            "copper",
+            "wire",
+            axis=0,
+            n=96,
+        )
+        for s in (-1, 1):
+            self.turn(
+                "cut" + str(s),
+                [(0, G.R), (0, G.J), (s * G.SPAN, G.J), (s * G.SPAN, G.R)],
+                (0, 0, 0),
+                "sleeve",
+                "jacket",
+                "conductor",
+                axis=0,
+                section=True,
+            )
+            self.turn(
+                "tail" + str(s),
+                [(s * G.SPAN, 0), (s * G.SPAN, G.J), (s * 29, G.J), (s * 29, 0)],
+                (0, 0, 0),
+                "sleeve",
+                "tails",
+                "conductor",
+                axis=0,
+            )
+        self.sparks(-G.J, 0.16)
+
+    def fuse(self):
+        self.stage = "fuse"
+        self.panel("shell", -10, 10, -5.1, 7.4, 0.33, 2.5, 1.15, "blue", "fuse")
+        self.panel("grip", -10.6, 10.6, 7.4, 8.95, -2.45, 2.5, 0.36, "blue", "fuse", "shell")
+        self.panel("window", -4.6, 4.6, -4.8, 6.85, 0.29, 0.33, 0.51, "nylon", "fuse", "shell")
+        for s in (-1, 1):
+            a = G.NECK
+            # Stamped parallel contacts with a lead-in chamfer, shoulders and two exposed test pads.
+            blade = [
+                (a, -12.2),
+                (a + 0.58, -13),
+                (9.11, -13),
+                (9.7, -12.2),
+                (9.7, -4.9),
+                (9.25, -4.45),
+                (9.25, 4.6),
+                (8.1, 5.75),
+                (8.1, 7.2),
+                (6.35, 7.2),
+                (6.35, 5.75),
+                (a, 4.25),
+            ]
+            self.stamp(
+                "blade" + str(s),
+                [(s * x, z) for x, z in blade],
+                -0.33,
+                0.33,
+                "tin",
+                "fuse",
+                "shell",
+            )
+            lo, hi = sorted((s * 8.35, s * 9.82))
+            self.panel(
+                "cheek" + str(s),
+                lo,
+                hi,
+                -4.7,
+                7.36,
+                -2.42,
+                -0.33,
+                0.42,
+                "blue",
+                "fuse",
+                "blade" + str(s),
+            )
+            for j in range(5):
+                z = -2.8 + 1.69 * j
+                self.panel(
+                    "grip rib" + str((s, j)),
+                    lo + 0.19,
+                    hi - 0.19,
+                    z,
+                    z + 0.7,
+                    -2.67,
+                    -2.42,
+                    0.2,
+                    "blue",
+                    "fuse",
+                    "cheek" + str(s),
+                )
+            # A flat serpentine stamping. Only the inner tips retreat during rupture.
+            profile = [
+                (a, 2.4),
+                (3.16, 2.4),
+                (2.79, 2.27),
+                (1.52, 0.53),
+                (1.19, 0.31),
+                (0, 0.165),
+                (0, -0.165),
+                (1.47, -0.37),
+                (1.92, -0.24),
+                (3.29, 1.47),
+                (a, 1.47),
+            ]
+            o = self.stamp(
+                "link" + str(s),
+                [(s * x, z) for x, z in profile],
+                -0.25,
+                0.25,
+                "hot",
+                "link",
+                "blade" + str(s),
+            )
+            o["tip_sign"] = s
+
+    def build(self):
+        self.lamp()
+        self.loom()
+        self.fuse()
+        return self
+
+
+def emission(parts, key):
+    return parts.mats[key].node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"]
+
+
+def pose(parts, st):
+    for stage, objects in parts.sets.items():
+        for o in objects:
+            hide = stage != st["set"] or (o["part"].find("plasma") >= 0 and st["sparks"] < 0.025)
+            if o.hide_render != hide:
+                o.hide_render = hide
+    emission(parts, "projector").default_value = 4.6 * st["lamp"]
+    emission(parts, "hot").default_value = 4.0 * st["link_light"]
+    for m in ("copper", "lug"):
+        nodes = parts.mats[m].node_tree.nodes
+        copper = m == "copper"
+        nodes["gain"].inputs[1].default_value = st["flow"] if copper else st["bypass"] * st["flow"]
+        nodes["phase"].inputs[1].default_value = -12 * st["t"]
+        nodes["heat"].inputs[1].default_value = 3.6 * st["heat"] if copper else 0
+        nodes["thermal"].inputs[0].default_value = float(st["heat"] > 0)
+        if copper:
+            nodes["diversion"].inputs[1].default_value = 0.0007 if st["bypass"] > 0.15 else 1
+    for o in parts.groups["arc"]:
+        k = st["sparks"] * (1 + 0.09 * math.sin(st["frame"] * 0.26 + o["index"]))
+        o.scale = (k, k, k)
+    if st["set"] == "loom":
+        for name in ("wire", "tails", "jacket"):
+            for o in parts.groups[name]:
+                o.location = (st["offset"] * G.MM, 0, (st["clearance"] - G.J + G.R) * G.MM)
+        for s in (-1, 1):
+            ob = parts.items["cut" + str(s)]
+            retreat = st["wear"] * 2.32
+            ob.scale.x = 1 - retreat / G.SPAN
+            ob.location.x += s * retreat * G.MM
+    if st["set"] == "fuse":
+        for o in parts.groups["link"]:
+            for i in (5, 6, 16, 17):
+                o.data.vertices[i].co.x = o["tip_sign"] * st["gap"] * 0.5 * G.MM
+            o.data.update()
