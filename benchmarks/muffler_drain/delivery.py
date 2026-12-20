@@ -1,9 +1,18 @@
-"""Validate the producer's approval against the successful review on the parent revision."""
+"""Validate the producer's approval against the successful review before the separate verdict and request commits."""
 
 
-def delivery_request(request, parent, changed, run, artifacts, frame_count):
-    allowed = {"film", "level_c", "approved_review_run", "approved_review_sha", "res_scale", "samples", "shard"}
-    if (set(request) - allowed or request.get("film") is not True or request.get("level_c") != "approved"
+VERDICT_PATH = "docs/episodes/ep72-level-c.json"
+
+
+def delivery_request(request, parent, changed, run, artifacts, frame_count, verdict, verdict_changed):
+    # Only a separately recorded decision on the exact review qualifies. Do not accept
+    # a self-declared approval field, extra source changes, or a stale decision.
+    if (verdict_changed != VERDICT_PATH or not isinstance(verdict, dict)
+            or verdict.get("verdict") != "승인" or verdict.get("review_sha") != parent
+            or verdict.get("review_run") != run["id"]):
+        raise ValueError("Require an approval verdict on the reviewed SHA and run")
+    allowed = {"film", "approved_review_run", "approved_review_sha", "res_scale", "samples", "shard"}
+    if (set(request) - allowed or request.get("film") is not True
             or changed != "examples/experiments/muffler-film-request.json"):
         raise ValueError("Require explicit level C approval and a dedicated full-film request")
     if (run["conclusion"] != "success" or run["head_branch"] != "ep72-muffler-drain"

@@ -18,10 +18,12 @@ SLOW_DRIP = 2.2  # the drips' slow motion
 DRIP_S = 0.95  # film seconds between drips
 DROP_R = 0.00225  # Tate's law for a 3.2 mm hole (drop_radius below)
 HUNG = G.CAR_AT[2] - G.B  # the can's underside over the road
-EATEN = (0.003, 0.008, 0.014)  # radius (m) of the flaking perforation, centred at the leak
+EATEN = (0.0016, 0.0027, 0.0041, 0.0059, 0.0080, 0.0099, 0.0115, 0.0127, 0.0135, 0.014)  # m
 OLD_EATEN = 0.66
 NIGHTS = 3
-LEAKS = (G.BREACH,)
+# The lowest point is the near edge (toward the cut at y=0). The first drop
+# detaches once the lip stops retreating, so falling drops never slide sideways.
+LEAKS = tuple((G.BREACH[0], G.BREACH[1] - float(G.breach_radius(r, -math.pi / 2))) for r in EATEN)
 N_BEADS, BEAD_N, BEAD_M = 210, 10, 5
 SPLASH = 14
 
@@ -113,7 +115,7 @@ def parts() -> dict:
         add(f"{k} in the pail", f"{k}_level", G.liquid(), "gas" if k == "gas" else "clear")
     for name, mesh, mat in zip(("body", "wood", "lead"), G.pencil(), ("cedar", "wood", "lead")):
         add("Pencil " + name, "pencil", mesh, mat, name != "body")
-    add("Comparison tab", "gauge", G.gauge(), "zinc")
+    add("Comparison tab", "gauge", G.gauge(), "gauge", False)
     add("Putty plug", "putty", G.putty(), "putty")
     for i in range(SPLASH):
         add(f"Splash {i}", "spray", G.ball(1.0, 10, 7), "drop")
@@ -389,7 +391,10 @@ def pose_of(st) -> dict:
             out.update(flakes(st["tau"]))
             if st["wet"] > 0:
                 out["Rust water patch"] = T((0.13, G.CAR_AT[1] - 0.065, 0.0001), None, (1.5 * st["wet"], st["wet"], 1))
-        if st["steam"]:
+        if st["segment"] == "C3-trip":
+            out.update(vapour(st, (0.345, -2.10, 0.222), (0.10, -1.0, 0.04), 0.014,
+                              n=16, reach=0.40, rise=0.068, size=0.034))
+        elif st["steam"]:
             out.update(vapour(st, (0.345, -2.10, 0.222), (0.05, -1.0, 0.05), 0.018, reach=0.16, rise=0.042, size=0.042))
     elif s == "bench":
         at = T(G.BENCH_AT)
@@ -425,9 +430,9 @@ def pose_of(st) -> dict:
             if st["wet"] > 0:
                 out["Wet patch"] = T((0, 0, 0.0001), None, (st["wet"], st["wet"], 1))
             if st["leak_t"] is not None:
-                for k, (x, y) in enumerate(LEAKS):
-                    z = G.BENCH_AT[2] - G.B * math.sqrt(1 - (y / G.A) ** 2)
-                    out.update(drip(st["leak_t"] - 0.23 * k, (x, y, z), k=k, period=0.62))
+                x, y = LEAKS[st["shell"] - 1]
+                z = G.BENCH_AT[2] - G.B * math.sqrt(1 - (y / G.A) ** 2)
+                out.update(drip(st["leak_t"], (x, y, z), period=0.62))
             if st["steam"]:
                 out.update(vapour(st, np.add(G.BENCH_AT, (-0.20, -0.002, -0.008)), (1.0, 0.0, 0.03), 0.016, reach=0.36, rise=0.036, size=0.034))
     elif s == "flip":
@@ -454,7 +459,7 @@ PUFF_NAMES = tuple(f"Vapour {i}" for i in range(PUFFS))
 ENDS = ((-0.4, -2.2, 0.0), (0.4, -2.035, 1.0))
 GROUPS = {
     "muffler": (("new shell", "new left end cap", "new right end cap"), None),
-    "cut muffler": (("cut shell 0", "cut shell 1", "cut shell 2", "cut shell 3", "cut shell drilled", "cut left end cap", "cut right end cap"), None),
+    "cut muffler": ((*(f"cut shell {n}" for n in range(len(EATEN) + 1)), "cut shell drilled", "cut left end cap", "cut right end cap"), None),
     "old muffler": (("old shell", "old left end cap", "old right end cap"), None),
     "weep hole": (("Weep hole lip", "cut hole lip"), None),
     "tailpipe": (("Tailpipe",), ((0.0, -2.2, 0.0), (0.5, -1.96, 1.0))),
@@ -513,9 +518,15 @@ def morph(st) -> dict:
             pool = G.pool_points(st["depth"])
             top, bottom = np.split(pool, 2)
             x, y = top[:, 0], top[:, 1]
-            radius = np.hypot(x - 0.026, y - 0.019)
-            envelope = np.clip((top[:, 2] - bottom[:, 2]) / 0.003, 0, 1)
-            top[:, 2] += envelope * 0.00022 * np.sin(240 * radius - 7 * st["t"])
+            # Local capillary fronts spread from individual drips and damp before the far wall.
+            wall = np.clip((top[:, 2] - bottom[:, 2]) / 0.002, 0, 1)
+            for cx, cy, phase in ((-0.016, 0.025, 0.11), (0.036, 0.017, 0.44), (0.143, 0.025, 0.21)):
+                radius = np.hypot(x - cx, y - cy)
+                age = (st["t"] + phase) % 0.95
+                wave = (radius - 0.095 * age) / 0.0031
+                height = 0.00065 * np.cos(wave * 1.65) * np.exp(-0.23 * wave**2)
+                top[:, 2] += wall * height * ease(age / 0.07) * np.exp(-age * 3.7)
+            top[:, 2] += 0.00045 * wall * np.exp(-y / 0.0016)
             out["Puddle"] = pool
         if st["grow"] > 0:
             out["Beads"] = bead_points(st["grow"], st["run"], st["depth"])

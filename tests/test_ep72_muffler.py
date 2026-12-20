@@ -419,18 +419,82 @@ def test_wet_patch_follows_impact():
 
 
 def test_only_approved_full_delivery():
-    from benchmarks.muffler_drain.delivery import delivery_request
+    from benchmarks.muffler_drain.delivery import VERDICT_PATH, delivery_request
 
-    request = dict(film=True, level_c="approved", approved_review_run=42, approved_review_sha="a" * 40)
+    request = dict(film=True, approved_review_run=42, approved_review_sha="a" * 40)
     run = dict(conclusion="success", head_branch="ep72-muffler-drain", head_sha="a" * 40,
                path=".github/workflows/ep72-muffler-film.yml", id=42)
     artifact = dict(name="ep72-silent-review", expired=False)
-    args = ("a" * 40, "examples/experiments/muffler-film-request.json", run, [artifact], 1237)
+    verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42)
+    args = ("a" * 40, "examples/experiments/muffler-film-request.json", run, [artifact], 1237, verdict, VERDICT_PATH)
     assert delivery_request(request, *args) == dict(film=True, res_scale=1, samples=64, shard=12)
-    for bad in (dict(film=False), dict(level_c="pending"), dict(approved_review_run=99), dict(approved_review_sha="b" * 40),
+    for bad in (dict(film=False), dict(level_c="approved"), dict(approved_review_run=99), dict(approved_review_sha="b" * 40),
                 dict(patch={}), dict(frames_run=42), dict(samples=63), dict(res_scale=0.5)):
         with pytest.raises(ValueError):
             delivery_request({**request, **bad}, *args)
+    for bad in (None, {}, dict(verdict, verdict="반려"), dict(verdict, review_sha="b" * 40), dict(verdict, review_run=99)):
+        with pytest.raises(ValueError):
+            delivery_request(request, *args[:-2], bad, VERDICT_PATH)
+    with pytest.raises(ValueError):
+        delivery_request(request, *args[:-1], VERDICT_PATH + "\nother.py")
     run["conclusion"] = "failure"
     with pytest.raises(ValueError):
         delivery_request(request, *args)
+
+
+def test_whip_uses_the_other_shot_without_wrap_or_banding():
+    from PIL import Image
+    from benchmarks.muffler_drain import muffler_overlay as overlay
+
+    black = Image.new("RGB", (540, 24), "black")
+    white = Image.new("RGB", black.size, "white")
+    for cut in (115, 562, 831, 1138):
+        means = []
+        for f in range(cut - 3, cut + 3):
+            tr = tl.frame_state(f)["fx"]["trans"]
+            assert tr["kind"] == "whip" and tr["adjacent"] == (cut if f < cut else cut - 1)
+            left, right = (black, white) if f < cut else (white, black)
+            row = np.asarray(overlay.whip(left, right, tr), dtype=int)[0, :, 0]
+            assert np.all((0 <= np.diff(row)) & (np.diff(row) <= 3))
+            means.append(row.mean())
+        assert min(np.diff(means)) > 0
+    with pytest.raises(ValueError):
+        overlay.whip(black, None, tr)
+
+
+def test_pool_builds_over_twenty_frames():
+    frames = [tl.frame_state(f) for f in range(519, 541)]
+    depths = np.array([st["depth"] for st in frames])
+    assert depths[0] == pytest.approx(0.003, abs=0.00005)
+    assert (np.diff(depths) > 0).sum() == 20
+    assert depths[-1] == tl.POOL
+    assert frames[11]["events"]["pooling"] and not frames[11]["events"]["pooled"]
+    assert frames[-1]["events"]["pooled"]
+
+
+def test_breach_follows_continuous_lip_and_leaks_at_low_edge():
+    states = [tl.frame_state(f) for f in range(789, 831)]
+    stages = [st["shell"] for st in states]
+    assert len(sim.EATEN) >= 6 and max(np.diff(stages)) == 1
+    assert sorted(set(stages)) == list(range(len(sim.EATEN) + 1))
+    for i, (x, y) in enumerate(sim.LEAKS, 1):
+        mesh = sim.parts()[f"cut shell {i}"]["mesh"]
+        assert closed(mesh)
+        assert y < g.BREACH[1]
+        V = mesh[0]
+        lip = V[V[:, 2] < -0.050]
+        assert np.min(np.hypot(lip[:, 0] - x, lip[:, 1] - y)) < g.WALL
+    for st in states:
+        at = sim.pose(st).get("Hanging drop 0")
+        if at is not None:
+            assert tuple(at[:2, 3]) == pytest.approx(sim.LEAKS[st["shell"] - 1])
+        if st["leak_t"] is not None and st["leak_t"] >= 0:
+            assert st["shell"] == len(sim.EATEN)
+
+
+def test_square_steel_comparison_and_pressed_plug_have_closed_surfaces():
+    assert closed(g.putty()) and closed(g.gauge())
+    verts, _ = g.gauge()
+    radius = np.hypot(verts[:, 0], verts[:, 2])
+    assert radius.min() == pytest.approx(g.HOLE_R)
+    assert radius.max() > 0.017

@@ -28,7 +28,7 @@ CLAIMS = [
     claim(4, "steam", "visible", ("steam", "cut muffler")),
     claim(4, "drops", "event", ("drops",), key="beaded", to=True),
     claim(4, "trickle", "event", ("running drops",), key="running", to=True),
-    claim(4, "pool", "event", ("puddle",), key="pooled", to=True),
+    claim(4, "pool", "event", ("puddle",), key="pooling", to=True),
     claim(5, "clean", "event", ("puddle",), key="dirty", to=True),
     claim(5, "acidic", "event", ("pH strip",), key="acid", to=True, card="ACID"),
     claim(5, "steel", "visible", ("puddle",)),

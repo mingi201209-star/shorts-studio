@@ -116,7 +116,7 @@ def compose(
         pts = {
             key: base._pts(v) for key, v in fr["parts"][0]["points"].items()
         }  # (already in the 1080x1920 frame's pixels)
-        ov.frame(raw, [], st, pts).save(out / f"frame_{f + 1:04d}.png")
+        ov.frame(raw, [], st, pts, ov.adjacent_picture(recs, st)).save(out / f"frame_{f + 1:04d}.png")
         frames.append(fr)
     return frames, shas
 

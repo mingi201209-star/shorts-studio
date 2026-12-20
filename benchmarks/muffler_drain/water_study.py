@@ -11,7 +11,7 @@ ctx = film.build(a.source, samples=32)
 sc = ctx["sc"]
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 270, 480, 100
 segs = film.tl.segments()
-for mw in (72, 0, 9):
+for mw in (0, 12):
     ctx["study_w"] = mw / 1000
     for f in (547, 585, 682, 736, 776):
         film.render_one(ctx, f, segs, a.out / f"{f:05d}_{mw:02d}_camera_solid.png")

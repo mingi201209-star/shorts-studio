@@ -174,10 +174,18 @@ def wet_asphalt(dry, pavement):
             n.object = pavement
     b = R.bsdf(mt)
     col = b.inputs["Base Color"].links[0].from_socket
-    _l(mt, WW._mix(mt, 1.0, col, (0.50, 0.50, 0.50), "MULTIPLY"), b.inputs["Base Color"])
+    _l(mt, WW._mix(mt, 1.0, col, (0.55, 0.55, 0.55), "MULTIPLY"), b.inputs["Base Color"])
     for link in list(b.inputs["Roughness"].links):
         mt.node_tree.links.remove(link)
-    b.inputs["Roughness"].default_value = 0.30
+    # No sharp mirror outline. Keep the asphalt grain in road coordinates as the patch spreads.
+    for node in mt.node_tree.nodes:
+        if node.bl_idname == "ShaderNodeNormalMap":
+            node.space = "WORLD"
+            node.inputs["Strength"].default_value = 0.24
+        if node.bl_idname == "ShaderNodeBump":
+            node.inputs["Strength"].default_value *= 0.28
+    b.inputs["Roughness"].default_value = 0.53
+    b.inputs["Specular IOR Level"].default_value = 0.19
     radius = WS._n(mt, "ShaderNodeAttribute")
     radius.attribute_name = "wet_radius"
     grit = WW._noise(mt, WW._co(mt), 43, 5)
@@ -258,6 +266,7 @@ def materials(W, pavement) -> dict:
         "rod": metal("Hanger steel", (0.105, 0.10, 0.095), 0.52, 0.5, rust=0.45),
         "bare": metal("Bare drilled steel", (0.62, 0.61, 0.58), 0.24, 0.06, (3.0, 3.0, 40.0)),
         "zinc": metal("Zinc plate", (0.38, 0.37, 0.335), 0.40, 0.40, rust=0.30),
+        "gauge": metal("Scrap steel", (0.095, 0.090, 0.086), 0.56, 0.48, rust=0.24),
         "alu": metal("Aluminised shield", (0.52, 0.52, 0.50), 0.40, 0.40),
         "tube": metal("Perforated tube steel", (0.33, 0.315, 0.29), 0.42, 0.25, rust=0.15),
         "stand": metal("Oxidised saddle steel", (0.13, 0.115, 0.10), 0.62, 0.55, rust=0.50),
@@ -273,7 +282,7 @@ def materials(W, pavement) -> dict:
         "paper": R.pbr("pH paper", (0.64, 0.60, 0.46), 0.82), "pad": ph_pad(),
         "cedar": cedar(False), "wood": cedar(True),
         "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.27, 0.26, 0.225), 0.66),
-        "water": liquid("Standing condensate", (0.24, 0.33, 0.36), (0.172, 0.102, 0.043)),
+        "water": liquid("Standing condensate", (0.46, 0.59, 0.63), (0.34, 0.212, 0.115)),
         "clear": liquid("Pail water", (0.092, 0.115, 0.121), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
         "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
@@ -356,8 +365,10 @@ def film_parts(M) -> dict:
             x, y, z = co.T
             bloom = np.exp(-((x - 0.14) / 0.050)**2 - ((y - 0.064) / 0.033)**2)
             spread = G.rust_field(x, y) + bloom * (0.46 + 0.09 * np.sin(140*x + 31*y))
-            at.data.foreach_set("value", np.where(z < 0, spread, 0.0).astype(np.float32))
-        if p["part"] == "fx":
+            height = np.clip((0.015 - z) / 0.025, 0, 1)
+            fade = height**2 * (3 - 2 * height)
+            at.data.foreach_set("value", (spread * fade).astype(np.float32))
+        if p["part"] in ("fx", "wet", "putty"):
             o.visible_shadow = False
         out[name] = o
     return out

@@ -19,13 +19,13 @@ from . import render_muffler_film as renderer
 SIZE = (540, 960)
 
 
-def picture(raw, st, points):
+def picture(raw, st, points, adjacent=None):
     if raw.size != SIZE:
         raise ValueError(f"Unexpected silent review size {raw.size}")
     scaled = {k: None if xy is None else [v * 0.5 for v in xy] for k, xy in points.items()}
     if st["fx"]["draw"] and scaled.get("hole") is None:
         raise ValueError("Missing screen position for the hole marker")
-    return overlay.frame(raw.convert("RGB"), [], dict(st, card=None), scaled)
+    return overlay.frame(raw.convert("RGB"), [], dict(st, card=None), scaled, adjacent)
 
 
 def check_video(path, count):
@@ -62,7 +62,8 @@ def build(panels: Path, out: Path):
             if hashlib.sha256(path.read_bytes()).hexdigest() != part["sha256"]:
                 raise ValueError(f"Image hash mismatch at frame {f}")
             with Image.open(path) as raw:
-                im = picture(raw, tl.frame_state(f, segs), part["points"])
+                st = tl.frame_state(f, segs)
+                im = picture(raw, st, part["points"], overlay.adjacent_picture(records, st))
                 encoder.stdin.write(im.tobytes())
             frames.append(dict(frame, _path=str(path)))
     if encoder.returncode:

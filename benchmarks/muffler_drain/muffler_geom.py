@@ -197,6 +197,13 @@ def flank_rust(x, phi):
 BREACH = (0.031, 0.020)
 
 
+def breach_radius(scale, angle):
+    """Torn lip in the bottom tangent plane. Large pits coalesce with small chips along the edge."""
+    return scale * (1 + 0.081 * np.sin(2*angle + 0.54) + 0.053 * np.cos(3*angle - 0.4)
+                    + 0.017 * np.sin(5*angle) + 0.028 * np.cos(11*angle) + 0.012 * np.sin(23*angle + 0.6)
+                    + 0.009 * np.cos(37*angle))
+
+
 def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, breach=0):
     """The can's wall as a closed solid: outer and inner skins, every edge walled in. half: only y >= 0 (cut along the lowest line).
     hole: the round weep hole in a refined patch of the grid. holes_at: rust above this level has eaten the wall away."""
@@ -211,8 +218,12 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
     up = pw + (math.pi - pw) * np.linspace(0, 1, nphi // 2) ** (1.0 if holes_at is None else 1.5)
     ph = np.concatenate([k0[K // 2:], up[1:]]) if half else np.concatenate([k0, up[1:], (2 * math.pi - up)[::-1][1:-1]])
     if breach:
-        xs = np.r_[xs[xs < 0.011], np.linspace(0.011, 0.051, 48), xs[xs > 0.051]]
-        ph = np.r_[np.linspace(0, 0.41, 50), ph[ph > 0.41]]
+        # Replace a rectangular patch with rings fitted to the curved breach, not a staircase of omitted quads.
+        sides = 40
+        i, j = int((xs < 0.011).sum()), 1
+        xs = np.r_[xs[:i], np.linspace(0.011, 0.051, sides + 1), xs[xs > 0.051]]
+        arc = np.arcsin(np.linspace(0.002, 0.038, sides + 1) / A)
+        ph = np.r_[0, arc, ph[ph > arc[-1]]]
     if flank:
         # Refine only the camera-facing rotted flank. Keep the bottom contact geometry unchanged.
         arc = (ph > 2*math.pi - 1.57) & (ph < 2*math.pi - 0.29)
@@ -229,10 +240,9 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
     if hole:
         keep[i0:i0 + K, :j1] = False
     if breach:
-        dx, dy = cx[:, None] - BREACH[0], A * np.sin(cp) - BREACH[1]
-        angle = np.arctan2(dy, dx)
-        radius = breach * (1 + 0.13 * np.sin(5*angle) + 0.09 * np.sin(9*angle + 1.2) + 0.06 * np.cos(19*angle))
-        keep &= (np.hypot(dx, dy) > radius) | (cp > 0.45)
+        keep[i:i+sides, j:j+sides] = False
+        border = ([(i+k, j) for k in range(sides)] + [(i+sides, j+k) for k in range(sides)]
+                  + [(i+sides-k, j+sides) for k in range(sides)] + [(i, j+sides-k) for k in range(sides)])
     if holes_at is not None:
         CX, CP = np.meshgrid(cx, cp, indexing="ij")
         y = A * np.sin(CP)
@@ -240,7 +250,7 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
         if flank:
             eaten |= (flank_rust(CX, CP) > 0.50) & (abs(CX) < HALF - 0.012)
         keep &= ~eaten
-    if holes_at is not None or breach:
+    if holes_at is not None:
         rng = np.random.default_rng(7)
         dx, dp = np.gradient(xs)[:, None], np.gradient(ph)[None, :]
         free = np.ones(X.shape, bool)
@@ -269,6 +279,18 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
             cur = [base + k * n + q for q in range(n)]
             F += [(cur[q], cur[(q + 1) % n], prev[(q + 1) % n], prev[q]) for q in range(n - 1 if half else n)]
             prev = cur
+    if breach:
+        xy = np.array([(xs[u], A * math.sin(ph[v])) for u, v in border])
+        angle = np.arctan2(xy[:, 1] - BREACH[1], xy[:, 0] - BREACH[0])
+        lip = BREACH + breach_radius(breach, angle)[:, None] * np.stack([np.cos(angle), np.sin(angle)], 1)
+        prev = [u * nv + v for u, v in border]
+        n = len(prev)
+        for k, f in enumerate((0.35, 0.72, 0.9, 0.97, 1)):
+            ring_xy = xy + f * (lip - xy)
+            uv.append(np.stack([ring_xy[:, 0], np.arcsin(ring_xy[:, 1] / A)], 1))
+            cur = [nu*nv + k*n + q for q in range(n)]
+            F.extend((prev[q], prev[(q+1) % n], cur[(q+1) % n], cur[q]) for q in range(n))
+            prev = cur
     uv = np.concatenate(uv)
     outer = on_wall(uv[:, 0], uv[:, 1])
     inner = on_wall(uv[:, 0], uv[:, 1], WALL)
@@ -282,7 +304,7 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
         if flank:
             edge &= outer[:, 1] < -0.035
         else:
-            edge &= (outer[:, 1] > 0.003) & (outer[:, 2] < -0.05)
+            edge = np.arange(len(outer)) >= len(outer) - len(border)
         thickness = inner[edge] - outer[edge]
         curl = np.sin(uv[edge, 0] * 415 + uv[edge, 1] * 47)[:, None]
         outer[edge] += (0.35 + 0.32 * curl) * thickness
@@ -523,7 +545,7 @@ def weld_line(a, b, size=0.003, n=40):
     return grid(P, close_v=True)
 
 
-POOL_NX, POOL_NY = 110, 20
+POOL_NX, POOL_NY = 204, 30
 
 
 def pool_points(depth):
@@ -699,8 +721,15 @@ GAUGE_AT = (0.307, -2.085 - LIFT, CAR_AT[2])
 
 def gauge():
     """A steel sample carrying the same 1/8 inch bore, its right edge resting against the tailpipe lip."""
-    tab = ring([(HOLE_R, 0), (0.015, 0), (0.015, 0.0012), (HOLE_R, 0.0012)], 80)
-    return moved(tab, R=rot("x", math.pi / 2))
+    a = np.linspace(0, 2 * math.pi, 96, endpoint=False)
+    x, y = np.cos(a), np.sin(a)
+    # Rounded corners, nicks and a chamfer on each face of the sheet.
+    rim = (abs(x / 0.015)**10 + abs(y / 0.012)**10)**-0.1
+    rim *= 1 - 0.009 * (1 + np.cos(17*a + 0.4)) * np.sin(3*a)**2
+    profile = [(HOLE_R, 0), (rim - 0.00023, 0), (rim, 0.00018), (rim, 0.00102),
+               (rim - 0.00023, 0.0012), (HOLE_R + 0.00011, 0.0012), (HOLE_R, 0.00109)]
+    rows = [np.stack((r*x, r*y, np.full_like(a, z)), 1) for r, z in profile]
+    return moved(grid(rows, close_u=True, close_v=True), R=rot("x", math.pi / 2))
 
 
 def heat_scale():
@@ -725,24 +754,21 @@ def dial():
     return case, face, join(*ticks), needle
 
 
-def putty(n=40):
-    """An epoxy putty plug pressed over the hole: a lumpy low dome under the can's lowest point (the hole's own frame: it hangs down)."""
-    P = []
-    for s in np.linspace(0.02, 1.0, 12):
-        row = []
-        for t in np.linspace(0, 2 * math.pi, n, endpoint=False):
-            r = 0.0115 * s * (1 + 0.09 * math.sin(3 * t + 0.6) + 0.05 * math.sin(7 * t))
-            x, y = r * math.cos(t), r * math.sin(t)
-            z = -B * math.sqrt(1 - (y / A) ** 2) + B - 0.00009
-            row.append((x, y, z - 0.0023 * (1 - s**2)**1.45 * (1 + 0.10 * math.sin(5 * t + 9 * s))))
-        P.append(row)
-    top = np.array(P)
-    back = top.copy()
-    back[..., 2] = -B * np.sqrt(1 - (top[..., 1] / A) ** 2) + B - 0.00004
-    V, F = grid(top, close_v=True)
-    W, _ = grid(back, close_v=True)
-    V2, F2 = solid(V, W, F)
-    return V2, F2
+def putty(n=64):
+    """Thin pressed patch with two shallow thumb marks and a feathered edge seated on the can."""
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    s = np.linspace(0.001, 1, 24)[:, None]
+    r = 0.011 * s * (1 + 0.037 * np.sin(3*a + 0.7) + 0.029 * np.sin(7*a))
+    x, y = r * np.cos(a), 0.90 * r * np.sin(a)
+    back = B * (1 - np.sqrt(1 - (y / A)**2)) - 0.000012
+    thickness = 0.00165 * (1 - s**3)**1.65
+    for cx, cy in ((-0.0038, 0.0016), (0.0034, -0.0013)):
+        thickness = thickness * (1 - 0.26 * np.exp(-((x-cx)/0.0038)**2 - ((y-cy)/0.0023)**2))
+    face, quads = grid(np.stack([x, y, back - thickness - 0.000008], 2), close_v=True)
+    seat, _ = grid(np.stack([x, y, back], 2), close_v=True)
+    # Close the central disk on both skins so the shadow cannot trace a pinhole.
+    quads.append(tuple(range(n)))
+    return solid(seat, face, quads)
 
 
 WET_RADII = (0.004, 0.35, 0.68, 0.76, 0.84, 0.92, 1.0)

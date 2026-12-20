@@ -50,7 +50,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 5.2, "H3-pipe": 2.8, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 1.8}
+FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 5.2, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 1.8}
 
 
 def arguments():
@@ -202,7 +202,8 @@ def visible_share(ctx, P, own) -> float:
 # ---------------------------------------------------------------- one frame
 
 
-ROAD_RIM_W = {"B1-burn": 10.0, "B2-water": 10.0, "G4-drops": 8.0, "I1-drips": 8.0}
+ROAD_RIM_W = {"B1-burn": 10.0, "B2-water": 10.0, "G4-drops": 8.0, "I1-drips": 8.0,
+              "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 11.0, "A2-inside": 8.0}
 
 
 def _lights(ctx, st):
@@ -212,22 +213,27 @@ def _lights(ctx, st):
     rim = ctx["realism"].rim
     rim.R = replace(DAYLIGHT, rim_w=DAYLIGHT.rim_w if ctx.get("rim_control") else ROAD_RIM_W.get(label, DAYLIGHT.rim_w))
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + math.log2(0.55 + 0.45 * k)
+    if label == "I2-seal":
+        ctx["sc"].view_settings.exposure += 0.7
+    elif label == "F2-stays":
+        ctx["sc"].view_settings.exposure -= 0.52
     ctx["moon"].data.energy = MS.SUN * 0.11 * (1 - k)
     bounce = ctx["bounce"]
     bounce.data.energy = 0
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
         if label == "A2-inside":
-            pos, size, watts = (-0.058, tl.CY - 0.025, 0.078), 0.054, 0.027
+            pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.16
+            aim = Vector((-0.010, tl.CY + 0.044, 0.045))
         elif label == "F4-through":
             pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.11
         else:
             # A strip of reflected sky just inside the cut, grazing the meniscus.
-            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.258, ctx.get("study_w", 0.009)
+            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.148, ctx.get("study_w", 0.012)
             aim = Vector((aim.x, 0.014, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, 0.12 * size
+        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, 0.045 * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.
@@ -387,7 +393,7 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
 
 def still_camera_picture(ctx, f, segs, path):
     """Keep the same camera motion at the seam. Compare road lighting with the original unflagged rim."""
-    if f in (141, 967):
+    if f in (369, 430):
         ctx["rim_control"] = True
         try:
             render_one(ctx, f, segs, path.with_name(f"{f:05d}_rim62.png"))

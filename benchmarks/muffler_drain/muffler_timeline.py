@@ -166,11 +166,11 @@ def _fx(segs, i: int, f: int) -> dict:
     if i + 1 < len(segs) and sh.get("out"):
         k = int(math.floor(segs[i + 1]["t0"] * FPS - 1e-9)) - f
         if 0 <= k < TRANS_FRAMES:
-            fx["trans"] = {"kind": sh["out"], "side": "out", "amount": round(1.0 - k / TRANS_FRAMES, 5)}
+            fx["trans"] = {"kind": sh["out"], "side": "out", "adjacent": f + k + 1, "amount": round(1.0 - k / TRANS_FRAMES, 5)}
     if i > 0 and segs[i - 1]["shot"].get("out"):
         k = f - int(math.ceil(seg["t0"] * FPS - 1e-9))
         if 0 <= k < TRANS_FRAMES:
-            fx["trans"] = {"kind": segs[i - 1]["shot"]["out"], "side": "in", "amount": round(1.0 - k / TRANS_FRAMES, 5)}
+            fx["trans"] = {"kind": segs[i - 1]["shot"]["out"], "side": "in", "adjacent": f - k - 1, "amount": round(1.0 - k / TRANS_FRAMES, 5)}
     return fx
 
 
@@ -201,27 +201,27 @@ def shot(label, cue, stage, cam, card="", part=None, out=None, circle=None, push
 
 SHOTS = [
     shot("A1-fall", 0.0, "car", OPEN, "RUSTED OFF", "old muffler", push=0.04, close=False),
-    shot("A2-inside", (1, "rust"), "car", look((-0.03, CY - 0.13, 0.036), -10, 4, 0.215, 0.60), part="rust hole", out="whip"),
+    shot("A2-inside", (1, "rust"), "car", look((-0.03, CY - 0.13, 0.026), -10, 4, 0.181, 0.60), part="rust hole", out="whip"),
     shot("B1-burn", (2,), "pails", look((0.0, 0.0, 0.132), -46, 51, 0.445, 1.45)),
     shot("B2-water", (2, "about"), "pails", look((0.109, 0.0, 0.143), 29, 54, 0.257, 1.05), part="water pail"),
     shot("B3-steam", (2, "it"), "car", look((0.34, -2.15, 0.243), -40, -2, 0.225, 1.05), part="tailpipe", out="zoom"),
     shot("C1-under", (3,), "car", look((0.0, CY, 0.215), -20, -3.0, 0.86, 1.9), part="muffler", close=False),
     shot("C2-muffler", (3, "that's"), "car", look((0.0, CY, 0.215), 14, -1.5, 0.60, 1.5), "MUFFLER", "muffler"),
-    shot("C3-trip", (3, "on"), "car", look((0.12, -1.80, 0.264), 26, 3, 1.02, 3.4)),
+    shot("C3-trip", (3, "on"), "car", look((0.12, -1.89, 0.213), 31, 2, 0.758, 2.72)),
     shot("C4-cool", (3, "never"), "bench", look((0.02, -0.080, BZ + 0.039), 10, 26, 0.097, 0.62), part="dial", out="zoom"),
     shot("D1-vapour", (4,), "bench", look((-0.015, 0.0, BZ), -23, 16, 0.446, 1.7)),
     shot("D2-beads", (4, "beads"), "bench", look((0.143, 0.08, BZ - 0.002), -12, 6, 0.125, 0.62), part="drops"),
     shot("D3-trickle", (4, "they"), "bench", look((-0.143, 0.08, BZ - 0.006), 12, 9, 0.130, 0.65), part="running drops"),
-    shot("D4-pool", (4, "pool"), "bench", look((0.0, 0.022, BZ - 0.033), 10, 28, 0.131, 1.1), part="puddle", out="whip"),
-    shot("E1-dirty", (5,), "bench", look((0.0, 0.022, BZ - 0.032), -16, 31, 0.132, 1.05), part="puddle"),
+    shot("D4-pool", (4, "pool"), "bench", look((0.0, 0.022, BZ - 0.043), 10, 51, 0.139, 1.1), part="puddle", out="whip"),
+    shot("E1-dirty", (5,), "bench", look((0.0, 0.022, BZ - 0.042), -16, 54, 0.143, 1.05), part="puddle"),
     shot("E2-strip", (5, "gases"), "bench", look((0.030, 0.018, BZ - 0.038), 16, 13, 0.042, 0.42), "ACID", part="pH strip"),
-    shot("E3-steel", (5, "it", 2), "bench", look((0.0, 0.022, BZ - 0.034), -24, 21, 0.135, 0.90), part="puddle", out="zoom"),
+    shot("E3-steel", (5, "it", 2), "bench", look((0.0, 0.022, BZ - 0.042), -22, 47, 0.143, 0.90), part="puddle", out="zoom"),
     shot("F1-night", (6,), "car", look((0.0, -1.80, 0.252), -22, 3, 0.96, 3.6), part="muffler", close=False),
-    shot("F2-stays", (6, "and"), "bench", look((0.0, 0.026, BZ - 0.034), 4, 26, 0.130, 1.1), part="puddle"),
-    shot("F3-nights", (6, "night"), "bench", look((0.139, 0.061, BZ - 0.032), 10, 21, 0.119, 0.82)),
+    shot("F2-stays", (6, "and"), "bench", look((0.0, 0.022, BZ - 0.042), 4, 49, 0.137, 1.1), part="puddle"),
+    shot("F3-nights", (6, "night"), "bench", look((0.139, 0.055, BZ - 0.032), 10, 27, 0.119, 0.82)),
     shot("F4-through", (6, "rusts"), "bench", look((*G.BREACH, LOW + 0.001), 4, -72, 0.050, 0.32), part="rust hole", out="whip"),
     shot("G1-add", (7,), "bench", look((0.0, 0.0, LOW - 0.030), -14, 5, 0.130, 0.62), part="drill"),
-    shot("G2-lowest", (7, "right"), "bench", look((0.0, 0.0015, LOW + 0.001), 12, -50, 0.035, 0.26), part="weep hole", push=0.95,
+    shot("G2-lowest", (7, "right"), "bench", look((0.0, 0.0015, LOW + 0.001), 12, -50, 0.077, 0.30), part="weep hole", push=3.05,
          circle=(("w", 7, "lowest", 1, -0.02), "hole")),
     shot("G3-drip", (7, "now"), "bench", look((0.0, 0.0, LOW - 0.003), -10, -38, 0.0235, 0.20), part="weep hole"),
     shot("G4-drops", (7, "drop", 1, -0.12), "bench", look((0.0, 0.0, 0.094), 14, 22, 0.158, 0.85), part="wet patch", out="zoom"),
@@ -229,7 +229,7 @@ SHOTS = [
          "WEEP HOLE", "weep hole", push=1.85),
     shot("H2-eighth", (8, "about"), "flip", look((0.001, 0.006, sim.FLIP_Z + G.B + 0.002), -18, 42, 0.036, 0.30), part="pencil"),
     shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.334, -2.085, 0.222), -10, 4, 0.101, 0.61), part="tailpipe mouth", out="whip", push=0.19),
-    shot("I1-drips", (9,), "car", look((0.0, CY, 0.021), 17, 19, 0.207, 0.85), part="wet patch"),
+    shot("I1-drips", (9,), "car", look((0.0, CY, 0.063), 17, 19, 0.135, 0.555), part="wet patch"),
     shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX, CY, sim.HUNG), 14, -30, 0.055, 0.21), part="putty"),
     shot("I3-loop", (9, "and"), "car", OPEN, part="old muffler", push=0.0, close=False),
 ]
@@ -273,8 +273,8 @@ def _set_state(label, t, t0, t1) -> dict:
         a = word_at(4, "trickle")
         s.update(can="cut", grow=1.0, run=max(0.0, (t - a) * 0.42), depth=0.0015 + 0.0015 * u)
     elif label == "D4-pool":
-        e = word_at(4, "pool") + 0.16
-        s.update(can="cut", grow=1.0, run=0.45 + 0.25 * age, depth=0.0035 + (POOL - 0.0035) * _ease((t - t0 + 0.25) / (e - t0 + 0.25)))
+        s.update(can="cut", grow=1.0, run=0.45 + 0.25 * age,
+                 depth=0.003 + (POOL - 0.003) * _ease(age * FPS / 20))
     elif label == "E1-dirty":
         e = word_at(5, "clean") + 0.10
         s.update(can="cut", grow=0.75, run=1.2, depth=POOL, dirt=0.75 * min(1.0, max(0.0, (t - t0) / (e - t0))) ** 1.4)
@@ -285,15 +285,15 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "F1-night":
         s.update(sun=1.0 - 0.93 * _ease((t - word_at(6, "overnight") + 0.30) / 0.72))
     elif label == "F2-stays":
-        s.update(can="cut", grow=0.5, run=1.2, depth=POOL, dirt=0.88, rust=0.38, sun=0.16 + 0.06 * u)
+        s.update(can="cut", grow=0.5, run=1.2, depth=POOL, dirt=0.88, rust=0.38, sun=0.075 + 0.025 * u)
     elif label == "F3-nights":
         n = NIGHT_TURNS * u
         s.update(can="cut", grow=0.4, run=1.2, depth=POOL - 0.001 * u, dirt=0.92, rust=0.38 + 0.48 * u, sun=0.22 + 0.55 * 0.5 * (1 - math.cos(2 * math.pi * n)))
     elif label == "F4-through":
         a = word_at(6, "through") - 0.06
-        k = 0 if t < a else min(3, 1 + int((t - a) / 0.16))
+        k = 0 if t < a else min(len(sim.EATEN), 1 + int((t - a) * FPS))
         s.update(can="cut", shell=k, rust=0.86 + 0.13 * u, depth=POOL * (1 - 0.35 * _ease((t - a) / 1.2)), dirt=0.95,
-                 leak_t=t - a - 0.05 if t >= a else None)
+                 leak_t=t - a - len(sim.EATEN) / FPS if t >= a else None)
     elif label == "G1-add":
         hit = word_at(7, "hole") + 0.04  # the bit breaks through
         z = -0.016 + 0.0172 * min(1.0, max(0.0, (t - t0) / (hit - t0))) + 0.011 * _ease((t - hit) / 0.35)
@@ -338,6 +338,8 @@ def frame_state(f, segs=None):
     push = sh["push"] * u
     if label == "I3-loop":  # the opening's push, run backwards to meet it at frame 0
         push = SHOTS[0]["push"] * (t - film_seconds()) / (segs[0]["t1"] - segs[0]["t0"])
+    if label == "G2-lowest":
+        push = sh["push"] * _ease(u / 0.68)
     if label == REVEAL:
         push = sh["push"] * _ease(u / 0.59)  # start in context and hold a macro of the lip
     cam["lens"] = round(cam["lens"] * (1 + push), 5)
@@ -355,10 +357,11 @@ def _subject(label, sh):
 
 def events(st, label, t) -> dict:
     """Plain facts that flip when the thing said happens (say_show's events read them off the pose's own numbers)."""
+    # "pool" marks a continuous layer beyond the 3 mm trickle. It keeps filling for the rest of the rise.
     return dict(water_full=st.get("burn", 0.0) >= 1.0, moving=st["car_y"] < -1e-4 and label == "C3-trip", needle=round(st["needle"], 3) >= 0.32,
-                beaded=st["grow"] >= 0.999, running=st["run"] > 0, pooled=st["depth"] >= 0.97 * POOL, dirty=st["dirt"] >= 0.74,
+                beaded=st["grow"] >= 0.999, running=st["run"] > 0, pooling=st["depth"] >= 0.004, pooled=st["depth"] >= 0.97 * POOL, dirty=st["dirt"] >= 0.74,
                 acid=(st["ph"] or 0.0) >= 0.5, night=st["sun"] <= 0.5 if label in ("F1-night", "F3-nights") else None,
-                through=st["shell"] in (1, 2, 3), drilled=st["shell"] == "drilled", drips=0 if st["drip_t"] is None else int(math.floor(st["drip_t"] / sim.DRIP_S)) + 1,
+                through=st["shell"] in range(1, len(sim.EATEN) + 1), drilled=st["shell"] == "drilled", drips=0 if st["drip_t"] is None else int(math.floor(st["drip_t"] / sim.DRIP_S)) + 1,
                 sealed=st["putty"] >= 0.999)
 
 
@@ -412,12 +415,12 @@ def visible_action(rows=None):
         ("C4-cool", "the needle stopping low", lambda a: a[0]["needle"] < a[-1]["needle"] < 0.35),
         ("D2-beads", "the drops growing", lambda a: a[0]["grow"] < a[-1]["grow"]),
         ("D3-trickle", "the drops running down", lambda a: a[0]["run"] == 0 < a[-1]["run"]),
-        ("D4-pool", "the puddle filling", lambda a: a[0]["depth"] < a[-1]["depth"]),
+        ("D4-pool", "the puddle filling", lambda a: a[0]["depth"] < a[-1]["depth"] and a[-1]["events"]["pooled"]),
         ("E1-dirty", "the puddle fouling", lambda a: a[0]["dirt"] < 0.1 < 0.7 < a[-1]["dirt"]),
         ("E2-strip", "the strip changing", lambda a: a[0]["ph"] == 0 and a[-1]["ph"] > 0.95),
         ("F1-night", "the light going", lambda a: a[0]["sun"] > 0.9 and a[-1]["sun"] < 0.2),
         ("F3-nights", "the rust spreading over the nights", lambda a: a[0]["rust"] + 0.2 < a[-1]["rust"]),
-        ("F4-through", "the wall opening", lambda a: a[0]["shell"] == 0 and a[-1]["shell"] == 3),
+        ("F4-through", "the wall opening", lambda a: a[0]["shell"] == 0 and a[-1]["shell"] == len(sim.EATEN)),
         ("G1-add", "the bit breaking through", lambda a: a[0]["shell"] == 0 and a[-1]["shell"] == "drilled" and a[-1]["drill"] > 0),
         ("G3-drip", "the first drop letting go", lambda a: (a[0]["drip_t"] or 0) < 0 < (a[-1]["drip_t"] or 0)),
         ("G4-drops", "the water going down", lambda a: a[0]["depth"] > a[-1]["depth"]),
