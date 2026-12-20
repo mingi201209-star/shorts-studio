@@ -150,23 +150,23 @@ SHOTS = [
     shot("B3-bulb", (2, "wire"), "lamp", "lamp", 81, 33, -20, 5),
     shot("C1-edge", 3, "loom", "edge", 14, -2, 24, 10),
     shot("C2-sleeve", (3, "that's"), "loom", "jacket", 15, 0, -13, -14),
-    shot("C3-cut", (3, "it"), "loom", "jacket", 14, -1, 9, -8),
-    shot("D1-rub", 4, "loom", "jacket", 16, -1, -17, 11),
+    shot("C3-cut", (3, "it"), "loom", "jacket", 14, -1, 9, 3),
+    shot("D1-rub", 4, "loom", "jacket", 15, -1, -10, 3),
     shot("D2-hit", (4, "eventually"), "loom", "wire", 14, -1, 5, -5),
     shot("E1-short", 5, "loom", "wire", 17, -2, -19, 8),
     shot("E2-path", (5, "most"), "loom", "edge", 14, -2, 6, -12),
     shot("E3-rise", (5, "and"), "loom", "wire", 16, -1, -12, 6),
     shot("F1-heat", 6, "loom", "wire", 15, -1, 10, 9),
-    shot("F2-melt", (6, "the", 2), "loom", "jacket", 16, -1, -8, -10),
+    shot("F2-melt", (6, "the", 2), "loom", "jacket", 17, -2.5, -7, 5),
     shot("F3-toast", (6, "congratulations"), "loom", "wire", 21, -1, 29, 14, out="whip"),
     shot("G1-rewind", 7, "loom", "wire", 16, -1, -14, 6),
     shot("G2-risk", (7, "before"), "loom", "wire", 14, -1, 9, -9, out="zoom"),
-    shot(REVEAL, 8, "fuse", "fuse", 34, -1, 16, 6),
+    shot(REVEAL, 8, "fuse", "fuse", 37, -3, 13, 8),
     shot("H2-filament", (8, "too"), "fuse", "link", 11, 1, -8, 11),
-    shot("H3-open", (8, "the", 3), "fuse", "link", 10, 1, 8, -9),
+    shot("H3-open", (8, "the", 3), "fuse", "link", 11.8, 0, 8, -9),
     shot("I1-black", (9, "you"), "lamp", "lamp", 90, 30, 13, 9),
-    shot("I2-spared", (9, "and"), "loom", "jacket", 16, 0, -15, 14),
-    shot("I3-stamp", (9, "that's"), "fuse", "fuse", 32, -2, -12, 10),
+    shot("I2-spared", (9, "and"), "loom", "wire", 14, -1, -12, 8),
+    shot("I3-stamp", (9, "that's"), "fuse", "fuse", 37, -3, -10, 8),
     shot("I4-loop", 0.0, "lamp", "lamp", 116, 20, -11, 9),
 ]
 SHOTS[-1]["cue"] = film_seconds() - 0.96
@@ -288,7 +288,7 @@ def visible_action(rows):
     problems = []
     if rows[0]["sparks"] < 0.99:
         problems.append("opening before discharge")
-    if any(r["gap"] > 0 and r["t"] < word_at(8, "melts") for r in rows):
+    if any(r["gap"] > 0 and r["t"] < word_at(8, "breaks") for r in rows):
         problems.append("premature separation")
     for key, limit in [("gap", 1.7), ("heat", 0.9), ("wear", 1.9), ("bypass", 0.9)]:
         if max(r[key] for r in rows) < limit:
@@ -311,14 +311,17 @@ def still_frames():
             (1, "dark", 6),
             (2, "flows", 8),
             (3, "insulation", 6),
+            (3, "keeps", 7),
             (4, "rubs", 8),
             (4, "touches", 2),
+            (5, "short", 5),
             (5, "surges", 6),
             (6, "melt", 10),
             (8, "blade", 9),
             (8, "melts", 3),
             (8, "breaks", 6),
             (9, "save", 6),
+            (9, "blade", 3),
         ]
     ]
 

@@ -114,7 +114,7 @@ def render(n_samples: int) -> tuple[dict, list]:
         (1, "spark", "arc crackle", 5400),
         (2, "switch", "switch detent", 2050),
         (4, "touches", "short to steel", 4800),
-        (8, "melts", "link snaps", 3800),
+        (8, "breaks", "link snaps", 3800),
         (9, "lose", "lights out", 1040),
     ]:
         at = tl.word_at(line, word)

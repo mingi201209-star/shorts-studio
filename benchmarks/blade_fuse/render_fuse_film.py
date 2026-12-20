@@ -72,7 +72,7 @@ def _aim(o, loc, target):
 # Each mesh gets a unique part ID. The physical seats come from the builder,
 # including hardware on the backplate and both sides of the ruptured stamping.
 JOINTS = []
-ANCHORS = []
+ANCHORS = G.ANCHORS
 
 
 def build(source, samples=32, fx=True, trees=False):
@@ -91,7 +91,8 @@ def build(source, samples=32, fx=True, trees=False):
     cam.data.clip_end = 25.0
     assembly = DS.Parts().build()
     JOINTS[:] = [part_contact.joint(a, b) for a, b in assembly.seats]
-    ANCHORS[:] = assembly.anchors
+    if not set(ANCHORS).issubset(assembly.items):
+        raise ValueError("missing structural support")
     parts = list(assembly.items.values())
     bpy.context.view_layer.update()
     ctx = {"sc": sc, "cam": cam, "assembly": assembly, "groups": assembly.groups}
@@ -112,7 +113,17 @@ def no_blur(ctx, st):
 
 
 def contact_check(ctx, st=None):
-    return part_contact.check(ctx["shown"], JOINTS, ANCHORS, search=0.00065)
+    st = st or ctx["state"]
+    seats = G.loaded_seats(st)
+    objs = ctx["shown"]
+    names = {ob.name for ob in objs}
+    problems = [f"{a} ~ {b}: missing support" for a, b in seats if a not in names or b not in names]
+    if not names.intersection(ANCHORS):
+        problems.append("no structural fixture in this set")
+    dynamic = [part_contact.joint(a, b) for a, b in seats]
+    return problems + part_contact.check(
+        objs, JOINTS + dynamic, ANCHORS, tol=G.SEAT_TOL, search=0.00065
+    )
 
 
 def _arrays(objs, dg):
@@ -179,29 +190,47 @@ def _signals(p, verts):
 
     sig = {
         "lamp": DS.emission(p, "projector").default_value / 4.6,
-        "link_light": DS.emission(p, "hot").default_value / 4,
-        "heat": nodes("copper")["heat"].inputs[1].default_value / 3.6,
+        "link_light": DS.emission(p, "hot").default_value / G.HOT_GAIN,
+        "heat": nodes("copper")["heat"].inputs[1].default_value / G.CORE_GAIN,
         "flow": level("copper"),
         "bypass": level("lug"),
         "offset": 0.0,
         "gap": 0.0,
         "clearance": 1.0,
         "wear": 0.0,
+        "barrier": nodes("sleeve")["barrier"].inputs[1].default_value / 2.4,
+        "sag": 0.0,
+        "neck": 0.0,
     }
     if "conductor" in verts:
         prefix = "cover" if "cover1" in verts else "cut"
+        clearance = bounds("conductor", 2, min) - bounds("tab", 2, max)
+        sag = max(
+            0.0,
+            bounds("conductor", 2, min)
+            + G.R
+            - G.J
+            - min(bounds(prefix + suffix, 2, min) for suffix in ("1", "-1")),
+        )
         sig.update(
             offset=(bounds("conductor", 0, min) + bounds("conductor", 0, max)) / 2,
-            wear=(bounds(prefix + "1", 0, min) - bounds(prefix + "-1", 0, max)) / 4.64,
-            clearance=bounds("conductor", 2, min) - bounds("tab", 2, max),
+            # Measure how much supporting material has worn through and
+            # then the pendent drop below the original outside radius.
+            wear=min(1.0, max(0.0, (1 - clearance) / 0.52)) + sag / 3.3,
+            clearance=clearance,
+            sag=sag,
         )
     if "link1" in verts:
         sig["gap"] = bounds("link1", 0, min) - bounds("link-1", 0, max)
+        # Both tips must move down while the metal is still connected.
+        lower = max(bounds("link1", 2, min), bounds("link-1", 2, min))
+        sig["neck"] = max(0.0, (-lower - 0.37) / 0.429)
     return sig
 
 
 def place(ctx, st):
     p = ctx["assembly"]
+    ctx["state"] = st
     DS.pose(p, st)
     cam = ctx["cam"]
     c = st["cam"]

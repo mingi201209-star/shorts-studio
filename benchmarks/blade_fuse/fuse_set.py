@@ -22,11 +22,14 @@ FINISHES = {
     "steel": ((0.35, 0.42, 0.52), 0.91, 0.26),
     "tin": ((0.67, 0.705, 0.74), 0.94, 0.23),
     "brass": ((0.66, 0.32, 0.058), 0.88, 0.3),
+    "lead": ((0.39, 0.008, 0.003), 0.06, 0.38),
     "sleeve": ((0.39, 0.008, 0.003), 0.06, 0.38),
     "copper": ((0.51, 0.173, 0.042), 0.88, 0.27),
     "lug": ((0.36, 0.42, 0.46), 0.87, 0.31),
     "hot": ((0.85, 0.27, 0.033), 0.73, 0.26),
     "projector": ((0.054, 0.094, 0.136), 0.56, 0.16),
+    "dust": ((0.64, 0.047, 0.004), 0.01, 0.68),
+    "scar": ((0.072, 0.018, 0.006), 0.07, 0.61),
     "arc": ((1, 0.26, 0.013), 0.02, 0.26),
     "white": ((1, 0.88, 0.45), 0.01, 0.24),
 }
@@ -54,6 +57,21 @@ def material(name):
         1,
     )
     p.inputs["Emission Strength"].default_value = {"arc": 7, "white": 10}.get(name, 0)
+    if name == "sleeve":
+        # Reveal the intact dielectric layer right under the conductor.
+        coord = nt.nodes.new("ShaderNodeTexCoord")
+        xyz = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(coord.outputs["Object"], xyz.inputs[0])
+        mask = nt.nodes.new("ShaderNodeMath")
+        mask.operation = "LESS_THAN"
+        mask.inputs[1].default_value = -0.00075
+        nt.links.new(xyz.outputs["Z"], mask.inputs[0])
+        trace = nt.nodes.new("ShaderNodeMath")
+        trace.name = "barrier"
+        trace.operation = "MULTIPLY"
+        nt.links.new(mask.outputs[0], trace.inputs[0])
+        nt.links.new(trace.outputs[0], p.inputs["Emission Strength"])
+        p.inputs["Emission Color"].default_value = (1, 0.51, 0.016, 1)
     if name in ("copper", "lug"):
         # Cool packets travel on the metal itself. Clip the right half after
         # shunting into the return tab. The mask is separate from the heat ramp.
@@ -90,9 +108,12 @@ def material(name):
         ink.inputs[2].default_value = (0.002, 0.017, 0.028, 1)
         nt.links.new(mask, ink.inputs[0])
         nt.links.new(ink.outputs[0], p.inputs["Base Color"])
-        rgb.inputs[1].default_value = (0, 0.46, 1, 1)
         rgb.blend_type = "MIX"
-        rgb.inputs[2].default_value = (1, 0.057, 0.002, 1)
+        # Keep the blue trace on top of the hot copper. The heat does not
+        # recolour it, and the gaps between packets stay incandescent.
+        nt.links.new(mask, rgb.inputs[0])
+        rgb.inputs[1].default_value = (1, 0.062, 0.001, 1)
+        rgb.inputs[2].default_value = (0.001, 0.34, 1, 1)
         nt.links.new(rgb.outputs[0], p.inputs["Emission Color"])
         nt.links.new(op("ADD", intensity, 0, "heat"), p.inputs["Emission Strength"])
     return m
@@ -105,7 +126,7 @@ class Parts:
         self.sets = defaultdict(list)
         self.items = {}
         self.seats = []
-        self.anchors = []
+        self.jackets = {}
 
     def mesh(self, name, verts, faces, finish, group, parent=None, smooth=False):
         me = bpy.data.meshes.new(name)
@@ -128,8 +149,8 @@ class Parts:
         self.items[name] = ob
         if parent:
             self.seats.append((name, parent))
-        elif group != "arc":
-            self.anchors.append(name)
+        elif group != "arc" and name not in G.ANCHORS and name not in ("feed", "conductor"):
+            raise ValueError(f"{name} needs an explicit seat")
         return ob
 
     def stamp(self, name, profile, y0, y1, *args):
@@ -325,6 +346,32 @@ class Parts:
         )
         self.sparks(G.ARC_Z, 1.0)
 
+    def sleeve(self, name, side, aperture, steps):
+        # The inner and outer surfaces share a single closed rim. Keep
+        # the end wall triangulated when the cut stops being planar.
+        angles = [
+            math.radians(180 + aperture / 2 + (360 - aperture) * i / steps)
+            for i in range(steps + 1)
+        ]
+        profile = [(u, True) for u in G.RINGS] + [(u, False) for u in reversed(G.RINGS)]
+        spec = [(side, a, u, outer) for u, outer in profile for a in angles]
+        self.jackets[name] = spec
+        verts = [G.jacket_point(*q, 0.0, 1.0) for q in spec]
+        faces = []
+        width = steps + 1
+        n = len(profile)
+        for j in range(n):
+            for i in range(steps):
+                a = j * width + i
+                b = (j + 1) % n * width + i
+                faces.append((a, a + 1, b + 1, b))
+        for k in (0, steps):
+            for j in range(len(G.RINGS) - 1):
+                a = j * width + k
+                b = (n - 1 - j) * width + k
+                faces.append((a, a + width, b - width, b))
+        self.mesh(name, verts, faces, "sleeve", "jacket", "conductor", smooth=1)
+
     def loom(self):
         self.stage = "loom"
         self.panel("rail", -40, 40, -44, 45, 8, 10, 2, "enamel", "base")
@@ -359,17 +406,7 @@ class Parts:
             # Swap the section plane on a cut. The narrow inspection slot
             # retains most of the jacket when abrasion is the subject.
             for prefix, aperture, steps in (("cut", 120, 64), ("cover", 45, 84)):
-                self.turn(
-                    prefix + str(s),
-                    [(0, G.R), (0, G.J), (s * G.SPAN, G.J), (s * G.SPAN, G.R)],
-                    (0, 0, 0),
-                    "sleeve",
-                    "jacket",
-                    "conductor",
-                    axis=0,
-                    section=aperture,
-                    n=steps,
-                )
+                self.sleeve(prefix + str(s), s, aperture, steps)
             self.turn(
                 "tail" + str(s),
                 [(s * G.SPAN, 0), (s * G.SPAN, G.J), (s * 29, G.J), (s * 29, 0)],
@@ -379,11 +416,116 @@ class Parts:
                 "conductor",
                 axis=0,
             )
+        # Scrape trails and red swarf left on the front of the stamped tab.
+        rng = random.Random(204)
+        for i in range(20):
+            x = (-0.90 + 0.36 * (i % 6)) + rng.uniform(-0.04, 0.04)
+            z = -2.72 - (i // 6) * 0.33 + rng.uniform(-0.07, 0.07)
+            w = 0.14 if i % 3 == 0 else rng.uniform(0.042, 0.116)
+            h = 0.026 if i % 3 == 0 else 0.082
+            poly = [(-w, -h), (w * 0.85, -h * 0.45), (w, h), (-w * 0.73, h * 0.22)]
+            chip = self.stamp(
+                "scuff" + str(i),
+                poly,
+                -0.065,
+                0,
+                "scar" if i % 3 == 0 else "dust",
+                "residue",
+                "tab",
+            )
+            chip.location = (x * G.MM, -2.4 * G.MM, z * G.MM)
+            chip["formed"] = 0.025 + 0.024 * i
         self.sparks(-G.J, 0.16)
+
+    def holder(self):
+        # Section through the front of the socket. The floor stops the
+        # blades, brass jaws clamp each face, red cables leave the crimps.
+        self.panel("socket", -13, 13, -16, -13, -2.5, 4.5, 0.67, "nylon", "holder")
+        self.panel("backstop", -13, 13, -13, -3.8, 2.5, 4.5, 0.45, "enamel", "holder", "socket")
+        self.panel("divider", -3.6, 3.6, -13, -5.1, -2.5, 2.5, 0.45, "nylon", "holder", "socket")
+        for side in (-1, 1):
+            k = str(side)
+            x = side * G.BLADE_CENTRE
+            a, b = sorted([10.13 * side, 13 * side])
+            self.panel("wall" + k, a, b, -13, -5.1, -2.5, 2.5, 0.41, "nylon", "holder", "socket")
+            for i, (y0, y1) in enumerate(((-1.12, -0.33), (0.33, 1.12))):
+                jaw = "clip" + k + "_" + str(i)
+                self.panel(
+                    jaw, x - 1.95, x + 1.95, -13, -7.5, y0, y1, 0.37, "brass", "holder", "socket"
+                )
+                self.seats.append(("blade" + k, jaw))
+            for j in range(2):
+                h = -12.42 + 2.18 * j
+                self.panel(
+                    "crimp" + k + str(j),
+                    x - 1.56,
+                    x + 1.56,
+                    h,
+                    h + 0.72,
+                    -1.44,
+                    -1.12,
+                    0.24,
+                    "tin",
+                    "holder",
+                    "clip" + k + "_0",
+                )
+            self.seats.append(("blade" + k, "socket"))
+            # Red insulated feed with a visible brass pin and strain relief.
+            # Turn on the Y axis, then rotate onto Z in the cutaway.
+            for name, lo, hi, r, finish, parent in [
+                ("pin" + k, -17.3, -16, 1.41, "brass", "socket"),
+                ("grommet" + k, -19, -17.3, 2.8, "seal", "pin" + k),
+                ("lead" + k, -46, -19, G.J, "lead", "grommet" + k),
+            ]:
+                ob = self.turn(
+                    name,
+                    [
+                        (lo, 0),
+                        (lo, r - 0.12),
+                        (lo + 0.19, r),
+                        (hi - 0.19, r),
+                        (hi, r - 0.12),
+                        (hi, 0),
+                    ],
+                    (x, 0, 0),
+                    finish,
+                    "holder",
+                    parent,
+                )
+                ob.rotation_euler.x = math.pi / 2
+            # Tinned shunt runs from the clip down the exposed socket face.
+            self.panel(
+                "strap" + k,
+                x - 1.1,
+                x + 1.1,
+                -15.8,
+                -13.14,
+                -2.72,
+                -2.5,
+                0.16,
+                "brass",
+                "holder",
+                "socket",
+            )
+            self.panel(
+                "land" + k,
+                x - 1.12,
+                x + 1.12,
+                -12.76,
+                -12.48,
+                -1.57,
+                -1.12,
+                0.07,
+                "brass",
+                "holder",
+                "clip" + k + "_0",
+            )
+        self.seats.append(("shell", "backstop"))
 
     def fuse(self):
         self.stage = "fuse"
-        self.panel("shell", -10, 10, -5.1, 7.4, 0.33, 2.5, 1.15, "blue", "fuse")
+        self.holder()
+        self.panel("shell", -10, 10, -5.1, 7.4, 0.33, 2.5, 1.15, "blue", "fuse", "divider")
         self.panel("grip", -10.6, 10.6, 7.4, 8.95, -2.45, 2.5, 0.36, "blue", "fuse", "shell")
         # Molded channels and paired inspection bosses in the grip.
         for j in (-1, 1):
@@ -523,6 +665,8 @@ def pose(parts, st):
     for stage, objects in parts.sets.items():
         for o in objects:
             hide = stage != st["set"] or (o["part"].find("plasma") >= 0 and st["sparks"] < 0.025)
+            if stage == "loom" and "formed" in o:
+                hide |= st["wear"] < o["formed"]
             if stage == "lamp" and o.name == "boot centre":
                 hide |= not st["segment"].startswith("B")
             if stage == "loom" and o.name.startswith(("cut", "cover")):
@@ -534,7 +678,8 @@ def pose(parts, st):
         for ob in parts.groups["feed"] + parts.groups["boots"]:
             ob.location.z = (G.J - G.R) * G.MM if st["segment"].startswith("B") else 0.0
     emission(parts, "projector").default_value = 4.6 * st["lamp"]
-    emission(parts, "hot").default_value = 4.0 * st["link_light"]
+    parts.mats["sleeve"].node_tree.nodes["barrier"].inputs[1].default_value = 2.4 * st["barrier"]
+    emission(parts, "hot").default_value = G.HOT_GAIN * st["link_light"]
     for m in ("copper", "lug"):
         nodes = parts.mats[m].node_tree.nodes
         copper = m == "copper"
@@ -543,8 +688,12 @@ def pose(parts, st):
         # charge per pulse during the surge, even on a dim phone screen.
         nodes["phase"].inputs[1].default_value = -12 * st["t"] - (0 if copper else 1.8 * G.J)
         nodes["band"].inputs[1].default_value = 0.56 - 0.62 * max(0, st["flow"] - 1)
-        nodes["heat"].inputs[1].default_value = 3.6 * st["heat"] if copper else 0
-        nodes["thermal"].inputs[0].default_value = float(st["heat"] > 0)
+        nodes["heat"].inputs[1].default_value = G.CORE_GAIN * st["heat"] if copper else 0
+        if st["heat"] > 0 and copper:
+            nodes["band"].inputs[1].default_value = 0.27
+            nodes["contrast"].inputs[1].default_value = (0.19, 0.028, 0.002, 1)
+        elif copper:
+            nodes["contrast"].inputs[1].default_value = (*FINISHES["copper"][0], 1)
         if copper:
             nodes["diversion"].inputs[1].default_value = 0.0007 if st["bypass"] > 0.15 else 1
     for o in parts.groups["arc"]:
@@ -557,11 +706,21 @@ def pose(parts, st):
         for s in (-1, 1):
             prefix = "cover" if st["part"]["name"] == "jacket" else "cut"
             ob = parts.items[prefix + str(s)]
-            retreat = st["wear"] * 2.32
-            ob.scale.x = 1 - retreat / G.SPAN
-            ob.location.x += s * retreat * G.MM
+            import numpy as np
+
+            verts = np.array(
+                [G.jacket_point(*q, st["wear"], st["clearance"]) for q in parts.jackets[ob.name]],
+                dtype=np.float32,
+            )
+            ob.data.vertices.foreach_set("co", (verts * G.MM).ravel())
+            ob.data.update()
     if st["set"] == "fuse":
         for o in parts.groups["link"]:
+            # Heat draws the centre into a narrow sagging bridge. It stays
+            # electrically continuous until the two tips separate.
             for i in (5, 6, 16, 17):
-                o.data.vertices[i].co.x = o["tip_sign"] * st["gap"] * 0.5 * G.MM
+                tip = o.data.vertices[i].co
+                tip.x = o["tip_sign"] * st["gap"] * 0.5 * G.MM
+                soft = st["neck"] * (1 - st["gap"] / 1.8)
+                tip.z = ((1 if i % 11 == 5 else -1) * (0.165 - 0.116 * soft) - 0.75 * soft) * G.MM
             o.data.update()

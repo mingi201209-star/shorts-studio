@@ -144,3 +144,64 @@ def test_channel_cards_leave_mechanism_clear():
         assert ink and ink[1] > 15
         subject = sync.show_state(f)["objects"][st["part"]["name"]]
         assert ink[3] <= subject["centre"][1] - subject["size"][1] / 2, (f, ink[3], subject)
+
+
+def test_jacket_seat_survives_the_cut_and_wear():
+    import math
+
+    from benchmarks import part_contact as pc
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    assert not {"feed", "conductor", "shell"} & set(g.ANCHORS)
+    assert g.SEAT_TOL <= 0.00003
+    for f in range(1109):
+        st = tl.frame_state(f)
+        if st["set"] != "loom":
+            continue
+        c = st["clearance"]
+        if st["segment"].startswith(("B", "C")):
+            assert c == 1 and st["wear"] == 0
+        if c > 0:
+            for side in (-1, 1):
+                x, _, z = g.jacket_point(side, 1.5 * math.pi, 0.0, True, st["wear"], c)
+                assert abs(x + st["offset"]) <= 0.9
+                assert abs(z + g.R + c) < 1e-7
+        else:
+            assert g.loaded_seats(st) == [("conductor", "tab")]
+    # A tenth of a millimetre must fail even if the conductor is touching
+    # some other part of the loom and the default tolerance would pass.
+    assert pc.judge(
+        ["conductor", "tab"],
+        {("conductor", "tab"): 0.0001},
+        [pc.joint("conductor", "tab")],
+        ["tab"],
+        tol=g.SEAT_TOL,
+    )
+
+
+def test_silent_read_requires_shape_and_current_changes():
+    import math
+
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    rows = [tl.frame_state(f) for f in range(tl.frame_count())]
+    assert all(r["gap"] == 0 for r in rows if r["t"] <= tl.word_at(8, "breaks"))
+    assert rows[940]["neck"] == 1.0 and rows[987]["gap"] > 1.7
+    assert rows[460]["bypass"] == 0 and rows[466]["bypass"] > 0
+    assert all(
+        r["flow"] > 2 and r["bypass"] == 1 for r in rows if r["segment"].startswith(("F", "G"))
+    )
+    assert rows[240]["barrier"] == 0 and rows[269]["barrier"] == 1
+    assert rows[1035]["heat"] > 0.9 and rows[1045]["heat"] == 0
+    assert next(c for c in sync.CLAIMS if c["word"] == "save")["subjects"] == ("wire",)
+
+    def lowest(f):
+        st = rows[f]
+        return min(
+            g.jacket_point(-1, math.radians(258.75), u, True, st["wear"], st["clearance"])[2]
+            for u in g.RINGS
+        )
+
+    assert lowest(687) < lowest(675) - 2.4
+    assert g.jacket_point(-1, math.radians(240), 0, True, 0.31, 0.84)[0] < -1
+    assert g.jacket_point(-1, math.pi / 2, 0, True, 0.31, 0.84)[0] == 0

@@ -32,11 +32,11 @@ def bounds(st):
     if stage == "fuse":
         return {
             "fuse": (-10, 10, -2.5, 2.5, -13, 8),
-            "link": (-NECK, NECK, -0.33, 0.33, -0.37, 2.4),
+            "link": (-NECK, NECK, -0.33, 0.33, -0.37 - 0.56 * st["neck"], 2.4),
         }
     return {
         "wire": (x - SPAN, x + SPAN, -R, R, z - R, z + R),
-        "jacket": (x - SPAN, x + SPAN, -J, J, z - J, z + J),
+        "jacket": (x - SPAN, x + SPAN, -J, J, z - J - st["sag"], z + J),
         "edge": (-EDGE, EDGE, -2.4, 2.4, -8, -J),
     }
 
@@ -67,3 +67,84 @@ def prediction(st):
         box = [float(q) for q in (xy[:, 0].min(), xy[:, 0].max(), xy[:, 1].min(), xy[:, 1].max())]
         result[name] = metric(box, None)
     return result
+
+
+# Only structural fixtures can support an island without their own parent.
+ANCHORS = ("apron", "rail", "socket")
+SEAT_TOL = 0.00003  # 30 micrometres, smaller than two pixels in the macro view
+HOT_GAIN = 1.18
+CORE_GAIN = 1.12
+
+
+def loaded_seats(st):
+    """Direct contact changes only once the last insulating web is gone."""
+    if st["set"] == "lamp":
+        return [("boot centre" if st["segment"].startswith("B") else "feed", "ear")]
+    if st["set"] != "loom":
+        return []
+    if st["clearance"] <= 1e-7:
+        return [("conductor", "tab")]
+    prefix = "cover" if st["part"]["name"] == "jacket" else "cut"
+    return [(prefix + str(side), "tab") for side in (-1, 1)]
+
+
+# Longitudinal sampling around the base and bulb of the softened end.
+RINGS = (
+    0.0,
+    0.045,
+    0.085,
+    0.13,
+    0.17,
+    0.21,
+    0.25,
+    0.29,
+    0.33,
+    0.37,
+    0.41,
+    0.46,
+    0.52,
+    0.6,
+    0.70,
+    0.85,
+    1.0,
+)
+
+
+def jacket_point(side, angle, u, outer, wear, clearance):
+    """One surface point in mm. The inner radius stays on the copper.
+
+    The abrasion front travels up from below. A narrow continuous web
+    carries the load on the lip until the conductor is on it. At high
+    temperature a pendant lobe stretches from the same outer mesh.
+    """
+    import math
+
+    dy, dz = math.cos(angle), math.sin(angle)
+    loss = min(1.0, wear)
+    melt = max(0.0, wear - 1.0)
+    front = max(0.0, min(1.0, (loss - 0.42 * (1 + dz)) / 0.35))
+    if clearance > 1e-7:
+        front *= max(0.0, min(1.0, (abs(dy) - 0.07) / 0.32))
+    notch = 2.32 * front
+    lip = notch + melt * (0.82 + 0.26 * math.cos(4 * angle + side) + 0.13 * math.sin(7 * angle))
+    x = lip + (SPAN - lip) * u
+    radius = R
+    if outer:
+        # The full tab is within the flattened portion. The last 2 mm
+        # transition back to the undeformed jacket at the tails.
+        radius = J
+        if clearance > 1e-7:
+            wall = (J - R - clearance) * max(0.0, min(1.0, (SPAN - x) / 2.0))
+            radius -= wall * max(0.0, -dz)
+    y, z = dy * radius, dz * radius
+    if outer and melt and dz < 0:
+        # Offset the falling resin toward the viewer, away from the steel.
+        centre = 0.25 if side < 0 else 0.29
+        q = ((u - centre) / 0.205) ** 2 + ((dy + 0.205) / 0.42) ** 2
+        if q < 1:
+            d = (1.0 - q) ** 2
+            fall = (3.3 if side < 0 else 1.64) * melt
+            z -= fall * (0.46 * d + 0.54 * d**0.28)
+            y -= 0.22 * melt * d
+
+    return side * x, y, z

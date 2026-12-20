@@ -15,6 +15,7 @@ def pose(label, t, word):
     def cue(n, w, width=0.18, advance=0):
         return ease((t - word(n, w) + advance) / width)
 
+    barrier = neck = 0.0
     lamp = heat = wear = gap = offset = flow = bypass = link_light = sparks = drop = 0.0
     if label in ("A1-arc", "I4-loop"):
         lamp = 1 - 0.66 * cue(1, "goes", 0.26) - 0.34 * cue(1, "dark", 0.14)
@@ -24,39 +25,48 @@ def pose(label, t, word):
         lamp = cue(2, "switch", 0.21)
         flow = cue(2, "flows")
     elif label.startswith("C"):
-        # Settle on the lip without bringing the conductor into contact.
-        drop = -0.94 * (1 - cue(3, "keeps", 0.17))
+        # Trace the insulating wall on the actual jacket. Its seat never moves.
+        barrier = cue(3, "keeps", 0.16)
     elif label.startswith("D"):
         # Jacket edges walk away from the abrasion site as strands become exposed.
         v = t - word(4, "vibration")
         offset = cue(4, "vibration", 0.12) * (0.27 + 0.23 * math.sin(23 * v)) * (1 - cue(4, "bare"))
         wear = 0.32 * cue(4, "rubs", 0.24) + 0.68 * cue(4, "rubs", 1.52)
-        drop = cue(4, "touches", 0.29, 0.22)
-        sparks = drop * (1 - cue(4, "touches", 0.65))
+        # An increasingly thin web still separates copper from the lip.
+        breach = cue(4, "touches", 0.19, 0.14)
+        drop = 0.52 * wear + 0.48 * breach
+        sparks = breach * (1 - cue(4, "touches", 0.65))
     elif label.startswith("E"):
         wear = drop = 1.0
-        bypass = cue(5, "takes")
+        bypass = 0.56 * cue(5, "short", 0.14) + 0.44 * cue(5, "takes", 0.16)
         flow = 1 + 1.6 * cue(5, "surges", 0.24)
     elif label.startswith("F"):
-        drop = 1.0
+        drop = bypass = 1.0
+        flow = 2.6
         heat = cue(6, "heats", 0.38)
-        wear = 1 + cue(6, "melt", 0.62)
+        wear = 1 + cue(6, "melt", 0.48)
     elif label.startswith("G"):
-        drop = 1.0
+        drop = bypass = 1.0
+        flow = 2.6
         wear = 1 + (1 - cue(7, "how", 0.69))
         heat = 1 - cue(7, "how", 0.69) + cue(7, "gets", 0.5)
     elif label.startswith("H"):
-        gap = 1.8 * cue(8, "melts", 0.58)
+        neck = cue(8, "melts", 0.30)
+        gap = 1.8 * cue(8, "breaks", 0.22)
         link_light = cue(8, "current", 1.3) * (1 - cue(8, "breaks", 0.14))
     elif label.startswith("I1"):
         lamp = 1 - cue(9, "lose", 0.14)
     elif label.startswith("I2"):
         wear = drop = 1.0
-        heat = 0.27 * (1 - cue(9, "save", 0.18))
+        heat = 0.96 * (1 - cue(9, "save", 0.18))
     elif label.startswith("I3"):
         gap = 1.8
+        neck = 1.0
     return {
         "lamp": lamp,
+        "barrier": barrier,
+        "sag": 3.3 * max(0.0, wear - 1),
+        "neck": neck,
         "wear": wear,
         "heat": heat,
         "gap": gap,
@@ -82,7 +92,7 @@ def fuse_physics():
 
     for f in range(tl.frame_count()):
         st = tl.frame_state(f)
-        if st["clearance"] < TRAVEL and st["wear"] < 0.999:
+        if st["clearance"] < 0.002 and st["wear"] < 0.999:
             problems.append(f"{f} exposed conductor required before contact")
         if st["gap"] > 1.81 or min(st["gap"], st["clearance"]) < 0:
             problems.append(f"{f} impossible metal separation")
