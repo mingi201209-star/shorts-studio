@@ -1,3 +1,7 @@
 {
-  "still_run": 50590331124
+  "review": true,
+  "res_scale": 0.5,
+  "samples": 32,
+  "shard": 8,
+  "film": false
 }
