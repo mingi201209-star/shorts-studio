@@ -542,3 +542,13 @@ def test_i1_falling_bead_is_resolved_in_the_half_size_review():
         xy, _ = say.project(st["cam"], sim.points(st)["Falling drop 0"])
         assert np.ptp(xy[:, 0]) / 2 >= 20
         assert 0 < xy[:, 1].min() < xy[:, 1].max() < 1920
+
+
+
+def test_rays_cover_the_whole_patch_when_the_blade_hides_one_side():
+    from benchmarks.muffler_drain.render_muffler_film import visibility_points
+
+    pts = sim.points(tl.frame_state(1189))["Putty plug"]
+    assert len(pts) == 3072
+    np.testing.assert_array_equal(visibility_points(pts), pts)
+    assert len(visibility_points(np.zeros((12000, 3)))) >= 48

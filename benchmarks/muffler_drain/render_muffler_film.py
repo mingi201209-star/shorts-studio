@@ -174,6 +174,13 @@ def _box01(P) -> list[float]:
     return [round(float(v), 5) for v in (lo[0] / 1080, hi[0] / 1080, 1 - hi[1] / 1920, 1 - lo[1] / 1920)]
 
 
+def visibility_points(points):
+    """Trace small meshes in full. A stride of 64 tests only one spoke of a 64-sided patch."""
+    if len(points) <= 4096:
+        return points
+    return points[:: len(points) // 48]
+
+
 def visible_share(ctx, P, own) -> float:
     """The share of a subject's points in the picture that nothing else stands in front of (rays from the lens; clear drops and vapour
     hide nothing; the last 1.2 mm is the subject's own seat)."""
@@ -183,7 +190,7 @@ def visible_share(ctx, P, own) -> float:
     P = P[np.all((S >= 0) & (S <= (1080, 1920)), axis=1)]
     if not len(P):
         return 0.0
-    P = P[:: max(1, len(P) // 48)]
+    P = visibility_points(P)
     others = []
     lo, hi = np.minimum(P.min(0), eye) - 1e-3, np.maximum(P.max(0), eye) + 1e-3
     for o in ctx["shown"]:
