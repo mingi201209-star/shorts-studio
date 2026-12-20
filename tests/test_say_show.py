@@ -1,0 +1,293 @@
+"""Public EP.71 as a negative control and a moving, correctly framed positive control."""
+
+import json
+import math
+import subprocess
+import sys
+from types import SimpleNamespace
+
+import pytest
+from PIL import Image
+
+from benchmarks import say_show as ss
+from benchmarks import say_show_overlay as overlay
+from benchmarks.open_diff import diff_say_show as diff
+from benchmarks.say_show import claim
+
+WORDS = SimpleNamespace(word_at=lambda *_: 0.1, word_end=lambda *_: 0.65)
+PAIR = ("left", "right")
+CARD = "SPIN + ORBIT"
+CLAIMS = [
+    claim(1, "spin", "spin", ("left",), card=CARD),
+    claim(1, "orbit", "orbit", ("left",), card=CARD),
+    claim(1, "both", "mark", PAIR, mark="ring"),
+    claim(1, "faster", "contrast", PAIR),
+]
+
+
+def scene(n=22):
+    rows = []
+    for f in range(n):
+        t = f / 24
+        x, y = 540 + 250 * math.cos(t * 2), 960 + 250 * math.sin(t * 2)
+        objects = {}
+        for name, rate in zip(PAIR, (180, 90)):
+            a = math.radians(rate * t)
+            objects[name] = {
+                "centre": (x, y),
+                "marker": (x + 90 * math.cos(a), y + 90 * math.sin(a)),
+                "axis": (540, 960),
+                "size": (200, 200),
+                "inside": 0.9,
+                "visible": 0.8,
+                "face": 0.8,
+                "drawn_rate": rate,
+                "true_rate": rate,
+            }
+        rows.append(
+            {
+                "frame": f,
+                "t": t,
+                "segment": "shot",
+                "objects": objects,
+                "marks": [
+                    {"on": name, "kind": "ring", "since": 0.125, "size": 115} for name in PAIR
+                ]
+                if f >= 3
+                else [],
+                "state": {"gap_m": int(f >= 3), "slip": 0.15, "body_px_s": 4},
+                "trails": {"skid": {"px": 160}, "left": {"px": 10 * f}, "right": {"px": 8 * f}},
+            }
+        )
+    return rows
+
+
+def judge(rows, claims=CLAIMS, level="B"):
+    return ss.say_show(
+        claims, rows, WORDS, ["Spin and orbit both faster."], [{"text": CARD}], level=level
+    )
+
+
+def check(kind, rows, pair=False, **kwargs):
+    return ss.say_show(
+        [claim(1, "here", kind, PAIR if pair else PAIR[:1], **kwargs)],
+        rows,
+        WORDS,
+        ["Here."],
+        [],
+        level="B",
+    )["status"]
+
+
+def test_published_regression():
+    result = diff.predict()
+    json.dumps(result)
+    assert result["visibility"] == "UNMEASURED"
+    bad = {c["segment"]: c for c in result["claims"] if c["status"] == "FAIL"}
+    assert set(bad) == {
+        "G2-speeds",
+        "H2-torque",
+        "G1-pin",
+        "E3-orbit",
+        "C2-free",
+        "F3-together",
+        "H3-spin",
+        "H4-stuck",
+        "E2-teeth",
+        "D1-split",
+        "B3-arc",
+        "B4-scrub",
+    }
+    assert any("growing" in n for n in bad["B3-arc"]["need"])
+    assert any("truth" in n for n in bad["G2-speeds"]["need"])
+    assert bad["G1-pin"]["measured"]["objects"]["spider"]["degrees"] == 0
+    assert bad["B4-scrub"]["measured"]["skid_px"] == 0
+    assert any(
+        c["segment"] == "A1-hook" and c["kind"] == "contrast" and c["status"] == "PASS"
+        for c in result["claims"]
+    )
+    assert {"D3-side", "E1-spider", "F1-carrier", "F2-sweep", "I1-reveal"} <= {
+        c["segment"] for c in result["claims"] if c["status"] == "PASS"
+    }
+    for c in result["claims"]:
+        if c["segment"] == "H2-torque" and c["kind"] == "truth":
+            right = c["measured"]["objects"]["right gear"]
+            assert right["true_rate"] == 0 < right["drawn_rate"]
+
+
+@pytest.mark.parametrize(
+    "change", ["orbit", "late", "rear", "swap", "delete", "occluded", "one mark"]
+)
+def test_mutations(change):
+    rows = scene()
+    assert judge(rows)["status"] == "PASS"
+    claims = CLAIMS.copy()
+    if change == "delete":
+        claims.pop(1)
+    for r in rows:
+        a, b = (r["objects"][n] for n in PAIR)
+        if change == "orbit":
+            a["centre"] = (790, 960)
+        elif change == "late":
+            for m in r["marks"]:
+                m["since"] += 0.5
+        elif change == "rear":
+            a["face"] = 0.1
+        elif change == "swap":
+            r["objects"] = {"left": b, "right": a}
+        elif change == "one mark":
+            r["marks"] = r["marks"][:1]
+        elif change == "occluded":
+            a["visible"] = None
+    assert judge(rows, claims)["status"] == "FAIL"
+    if change == "occluded":
+        assert judge(rows, level="A")["status"] == "PASS"
+
+
+def test_import_and_rule():
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys, benchmarks.say_show, benchmarks.open_diff.diff_say_show; assert 'bpy' not in sys.modules",
+        ],
+        check=True,
+    )
+    for name in ("open_diff", "hood_latch", "brake_squeal"):
+        assert ss.say_show_rule(f"benchmarks/{name}/render.py", None)["status"] == "SKIP"
+    for r in (None, {}, {"status": "SKIP"}, judge(scene(), level="A")):
+        assert ss.say_show_rule("benchmarks/new/render.py", r)["status"] == "FAIL"
+    assert ss.say_show_rule("benchmarks/new/render.py", judge(scene()))["status"] == "PASS"
+
+
+def test_coverage():
+    for word in [
+        "spin",
+        "spins",
+        "spinning",
+        "turn",
+        "travels",
+        "scrub",
+        "split",
+        "lock",
+        "mesh",
+        "carry",
+        "sweeps",
+        "drive",
+        "driving",
+        "speed",
+        "slows",
+    ]:
+        assert ss.coverage([claim(1, word, "visible", PAIR)], [word], [])
+    assert ss.coverage([claim(1, "turn", "spin", PAIR)], ["Turn then turn."], [])
+    assert ss.coverage([claim(1, "wheel", "visible", PAIR)], ["Wheel. Gear."], [])
+    assert ss.coverage(CLAIMS[:1], ["Spin"], [{"text": CARD}])
+    e = claim(1, "why", "exempt", (), why="question")
+    assert not ss.coverage([e, e], ["Why?"], [])
+    assert ss.coverage([e, e, e], ["Why?"], [])
+    assert ss.coverage([dict(e, why="")], ["Why?"], [])
+
+
+@pytest.mark.parametrize(
+    ("key", "good", "bad"),
+    [
+        ("inside", 0.70, 0.699),
+        ("visible", 0.50, 0.499),
+        ("face", 0.35, 0.349),
+        ("size", (108, 108), (108, 107)),
+        ("size", (108, 108), (107, 108)),
+        ("drawn_rate", 198, 199),
+        ("drawn_rate", 162, -180),
+    ],
+)
+def test_boundaries(key, good, bad):
+    rows = scene(6)
+    for r in rows:
+        r["objects"]["left"][key] = good
+    assert check("spin", rows) == "PASS"
+    rows[3]["objects"]["left"][key] = bad
+    assert check("spin", rows) == "FAIL"
+
+
+def test_run_and_marker():
+    rows = scene(6)
+    for i, r in enumerate(rows):
+        o = r["objects"]["left"]
+        o.update(centre=(70 * i, 0), marker=(75 * i, 0))
+    assert check("spin", rows) == "PASS"
+    assert check("spin", rows[:5]) == "FAIL"
+    assert check("spin", rows[:3] + scene(7)[4:]) == "FAIL"
+    rows[-1]["segment"] = "cut"
+    assert check("spin", rows) == "FAIL"
+    rows[-1].update(segment="shot", t=0.91)
+    assert check("spin", rows) == "FAIL"
+    rows[-1]["t"] = 5 / 24
+    rows[-1]["objects"]["left"]["marker"] = (374.9, 0)
+    assert check("spin", rows) == "FAIL"
+
+
+@pytest.mark.parametrize(
+    ("kind", "a", "b", "result"),
+    [
+        ("together", 110, 100, "PASS"),
+        ("together", 111, 100, "FAIL"),
+        ("contrast", 140, 100, "PASS"),
+        ("contrast", 139, 100, "FAIL"),
+        ("contrast", 180, 5, "PASS"),
+        ("contrast", 180, 6, "FAIL"),
+    ],
+)
+def test_ratios(kind, a, b, result):
+    rows = scene()
+    for r in rows:
+        for name, rate in zip(PAIR, (a, b)):
+            r["objects"][name].update(drawn_rate=rate, true_rate=rate)
+    assert check(kind, rows, True, stopped=b < 10) == result
+
+
+def test_change():
+    rows = scene(6)
+    for f, r in enumerate(rows):
+        for name, rate in zip(PAIR, (100 + 5 * f, 100 - 4 * f)):
+            r["objects"][name].update(drawn_rate=rate, true_rate=rate)
+    assert check("rate_change", rows, True) == "PASS"
+    rows[-1]["objects"]["right"].update(drawn_rate=81, true_rate=81)
+    assert check("rate_change", rows, True) == "FAIL"
+
+
+def test_event_trails_and_body():
+    rows = scene()
+    for kind in ("event", "slip", "stuck", "trail_compare"):
+        assert check(kind, rows, kind == "trail_compare") == "PASS"
+    for r in rows:
+        r["state"].update(gap_m=1, body_px_s=-4.01, slip=0.149)
+        r["trails"]["left"]["m"] = 2
+    for kind in ("event", "slip", "stuck", "trail_compare"):
+        assert check(kind, rows, kind == "trail_compare") == "FAIL"
+
+
+def test_mark_duration():
+    rows = scene(13)
+    assert check("mark", rows, True) == "PASS"
+    assert check("mark", rows[:-1], True) == "FAIL"
+
+
+def test_project_and_draw():
+    assert ss.project({"loc": (0, -2, 0), "target": (0, 0, 0), "lens": 36}, (1, 0, 1)) == (
+        1080,
+        420,
+    )
+    im = Image.new("RGB", (1080, 1920), "white")
+    points = [(200, 100), (500, 100)]
+    for fn in (
+        overlay.growing_trail,
+        overlay.orbit_path,
+        overlay.torque_arrow,
+        overlay.dim_except,
+        overlay.contact_ring,
+    ):
+        p = points[0] if fn is overlay.contact_ring else points
+        assert not fn(im, p, 0, on="left", since=0.1)
+        before = im.tobytes()
+        (mark,) = fn(im, p, 0.5, on="left", since=0.1)
+        assert before != im.tobytes() and mark["on"] == "left" and mark["since"] == 0.1

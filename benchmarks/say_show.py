@@ -229,7 +229,12 @@ def _check(c, rows, fps, t, level):
     if kind == "trail_compare":
         a, b = [[r["trails"][n]["px"] for r in rows] for n in names]
         measured["lengths"] = [[v[0], v[-1]] for v in (a, b)]
-        if any(min(np.diff(v)) <= 0 for v in (a, b)) or b[-1] < 160 or a[-1] < 1.25 * b[-1]:
+        # A camera push also lengthens a painted line in pixels.
+        growth = [a, b]
+        for n in names:
+            if any("m" in r["trails"][n] for r in rows):
+                growth.append([r["trails"][n]["m"] for r in rows])
+        if any(min(np.diff(v)) <= 0 for v in growth) or b[-1] < 160 or a[-1] < 1.25 * b[-1]:
             need.append("both trails growing, ratio >=1.25, shorter >=160px")
     if kind == "slip":
         measured["slip"] = min(r["state"]["slip"] for r in rows)
@@ -253,10 +258,10 @@ def _runs(rows, n, cumulative):
 def _judge(c, rows, words, fps, level):
     out = {k: c[k] for k in ("line", "word", "kind", "card")}
     out.update(t=None, segment=None, measured={}, need=[], status="FAIL")
-    if c["kind"] == "exempt":
-        return dict(out, status="PASS", measured={"why": c.get("why")})
     lo, hi = window(c, words.word_at, words.word_end)
     t = out["t"] = lo + 0.10
+    if c["kind"] == "exempt":
+        return dict(out, status="PASS", measured={"why": c.get("why")})
     near = [r for r in rows if lo - 1e-9 <= r["t"] <= hi + 1e-9]
     anchor = next((r for r in near if r["t"] <= t + 1e-9 < r["t"] + 1 / fps), None)
     if anchor is None:
@@ -298,6 +303,17 @@ def say_show(claims, rows, words, lines, cards, fps=24, *, level="A") -> dict:
                 need=[f"missing or invalid evidence: {e}"],
             )
         results.append(result)
+        if (
+            c["card"]
+            and result["t"] is not None
+            and not any(
+                x["text"] == c["card"]
+                and x.get("t0", -math.inf) <= result["t"] < x.get("t1", math.inf)
+                for x in cards
+            )
+        ):
+            result["status"] = "FAIL"
+            result["need"].append("card absent at word")
         if result["status"] == "FAIL":
             problems.append(
                 f"{result['segment']} {c['word']} {c['kind']}: {', '.join(result['need'])}"
