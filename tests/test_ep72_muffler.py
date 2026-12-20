@@ -425,14 +425,17 @@ def test_only_approved_full_delivery():
     run = dict(conclusion="success", head_branch="ep72-muffler-drain", head_sha="a" * 40,
                path=".github/workflows/ep72-muffler-film.yml", id=42)
     artifact = dict(name="ep72-silent-review", expired=False)
-    verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42)
+    original = "레벨 C 시험 판정\r\n"
+    verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42,
+                   review_text=original, review_sha256=hashlib.sha256(original.encode()).hexdigest())
     args = ("a" * 40, "examples/experiments/muffler-film-request.json", run, [artifact], 1237, verdict, VERDICT_PATH)
     assert delivery_request(request, *args) == dict(film=True, res_scale=1, samples=64, shard=12)
     for bad in (dict(film=False), dict(level_c="approved"), dict(approved_review_run=99), dict(approved_review_sha="b" * 40),
                 dict(patch={}), dict(frames_run=42), dict(samples=63), dict(res_scale=0.5)):
         with pytest.raises(ValueError):
             delivery_request({**request, **bad}, *args)
-    for bad in (None, {}, dict(verdict, verdict="반려"), dict(verdict, review_sha="b" * 40), dict(verdict, review_run=99)):
+    for bad in (None, {}, dict(verdict, verdict="반려"), dict(verdict, review_sha="b" * 40), dict(verdict, review_run=99),
+                dict(verdict, review_text=None), dict(verdict, review_sha256=None), dict(verdict, review_text=original.strip())):
         with pytest.raises(ValueError):
             delivery_request(request, *args[:-2], bad, VERDICT_PATH)
     with pytest.raises(ValueError):
@@ -498,3 +501,44 @@ def test_square_steel_comparison_and_pressed_plug_have_closed_surfaces():
     radius = np.hypot(verts[:, 0], verts[:, 2])
     assert radius.min() == pytest.approx(g.HOLE_R)
     assert radius.max() > 0.017
+
+
+def test_leak_starts_below_the_opening_and_clears_it_after_release():
+    for f in range(797, 825):
+        st = tl.frame_state(f)
+        cam, meshes = st["cam"], sim.points(st)
+        centre = (*g.BREACH, tl.LOW + 0.001)
+        (_, mid), = say.project(cam, [centre])[0]
+        if "Hanging drop 0" in meshes:
+            drop, _ = say.project(cam, meshes["Hanging drop 0"])
+            assert drop[:, 1].mean() > mid
+        if 812 <= f <= 814:
+            falling, _ = say.project(cam, meshes["Falling drop 0"])
+            assert falling[:, 1].min() > 1920
+
+
+def test_spatula_smears_the_patch_over_the_hole_then_leaves():
+    for mesh in g.spatula():
+        assert closed(mesh)
+    early, pressed, away = [sim.points(tl.frame_state(f)) for f in (1182, 1194, 1203)]
+    patch = "Putty plug"
+    assert early[patch][:, 0].min() > g.HOLE_R
+    assert pressed[patch][:, 0].min() < -g.HOLE_R < g.HOLE_R < pressed[patch][:, 0].max()
+    assert np.ptp(pressed[patch][:, 0]) > 1.6 * np.ptp(early[patch][:, 0])
+    assert np.ptp(pressed[patch][:, 2]) < np.ptp(early[patch][:, 2])
+    for f in range(1182, 1195):
+        meshes = sim.points(tl.frame_state(f))
+        tip = meshes["Blade"][:, 0].min()
+        assert meshes[patch][:, 0].min() < tip < meshes[patch][:, 0].max()
+        assert abs(meshes["Blade"][:, 2].max() - meshes[patch][:, 2].min()) < 0.0005
+        assert meshes["Blade"][:, 2].max() < sim.HUNG
+    assert away["Blade"][:, 0].min() > away[patch][:, 0].max()
+    np.testing.assert_allclose(away[patch], sim.points(tl.frame_state(1196))[patch])
+
+
+def test_i1_falling_bead_is_resolved_in_the_half_size_review():
+    for f in (1149, 1154, 1173):
+        st = tl.frame_state(f)
+        xy, _ = say.project(st["cam"], sim.points(st)["Falling drop 0"])
+        assert np.ptp(xy[:, 0]) / 2 >= 20
+        assert 0 < xy[:, 1].min() < xy[:, 1].max() < 1920

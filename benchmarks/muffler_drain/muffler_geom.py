@@ -573,7 +573,8 @@ def pool_mesh(depth):
     rim = [i * nv for i in range(nu)] + [(nu - 1) * nv + j for j in range(1, nv)]
     rim += [i * nv + nv - 1 for i in range(nu - 2, -1, -1)] + [j for j in range(nv - 2, 0, -1)]
     m = len(rim)
-    out += [(rim[k], rim[(k + 1) % m], rim[(k + 1) % m] + n, rim[k] + n) for k in range(m)]
+    # The cut face looks toward -Y. Its top edge must run opposite to the top grid.
+    out += [(rim[k] + n, rim[(k + 1) % m] + n, rim[(k + 1) % m], rim[k]) for k in range(m)]
     return V, out
 
 
@@ -754,14 +755,25 @@ def dial():
     return case, face, join(*ticks), needle
 
 
-def putty(n=64):
+def spatula():
+    """A tapered, round-cornered stainless blade with a ferrule and an off-screen rubber grip."""
+    blade = prism([(0, -0.005), (0.0007, -0.006), (0.014, -0.006), (0.025, -0.0035),
+                   (0.025, 0.0035), (0.014, 0.006), (0.0007, 0.006), (0, 0.005)], -0.00085, 0)
+    neck = lathe([(0.0037, 0.024), (0.004, 0.025), (0.004, 0.032), (0.0046, 0.033)], axis="x")
+    grip = lathe([(0.0046, 0.033), (0.0058, 0.034), (0.006, 0.04), (0.008, 0.065), (0.007, 0.14)], axis="x")
+    return blade, neck, grip
+
+
+def putty(n=64, spread=1.0):
     """Thin pressed patch with two shallow thumb marks and a feathered edge seated on the can."""
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     s = np.linspace(0.001, 1, 24)[:, None]
     r = 0.011 * s * (1 + 0.037 * np.sin(3*a + 0.7) + 0.029 * np.sin(7*a))
-    x, y = r * np.cos(a), 0.90 * r * np.sin(a)
+    # Roughly conserve volume while pushing the initial dab along the can.
+    sx, sy = 0.64 + 0.48 * spread, 0.79 + 0.14 * spread
+    x, y = sx * r * np.cos(a), sy * r * np.sin(a)
     back = B * (1 - np.sqrt(1 - (y / A)**2)) - 0.000012
-    thickness = 0.00165 * (1 - s**3)**1.65
+    thickness = 0.00165 * (1 - s**3)**1.65 / (sx * sy)
     for cx, cy in ((-0.0038, 0.0016), (0.0034, -0.0013)):
         thickness = thickness * (1 - 0.26 * np.exp(-((x-cx)/0.0038)**2 - ((y-cy)/0.0023)**2))
     face, quads = grid(np.stack([x, y, back - thickness - 0.000008], 2), close_v=True)

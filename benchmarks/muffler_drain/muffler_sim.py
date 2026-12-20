@@ -117,6 +117,8 @@ def parts() -> dict:
         add("Pencil " + name, "pencil", mesh, mat, name != "body")
     add("Comparison tab", "gauge", G.gauge(), "gauge", False)
     add("Putty plug", "putty", G.putty(), "putty")
+    for name, mesh, mat in zip(("Blade", "Ferrule", "Grip"), G.spatula(), ("blade", "rod", "rubber")):
+        add(name, "spatula", mesh, mat, name != "Blade")
     for i in range(SPLASH):
         add(f"Splash {i}", "spray", G.ball(1.0, 10, 7), "drop")
     for i in range(3):
@@ -382,9 +384,15 @@ def pose_of(st) -> dict:
             if st["segment"] == "H3-pipe":
                 # A thin drilled sample clipped to the left edge of the outlet.
                 out["Comparison tab"] = T(G.GAUGE_AT)
-            if st["putty"] > 0:
-                k = 0.25 + 0.75 * st["putty"]  # (its height grows as its width squared, so its back keeps to the can's curve)
-                out["Putty plug"] = T((G.CAR_AT[0], G.CAR_AT[1], HUNG), None, (k, k, k * k))
+            if st["segment"] == "I2-seal":
+                k, lift = st["putty"], st["lift"]
+                x = 0.014 * (1 - k)
+                out["Putty plug"] = T((x, G.CAR_AT[1], HUNG))
+                # Spring blade bears on the right shoulder of the patch, then the handle withdraws.
+                tip = (x + 0.0016 + 0.052 * lift, G.CAR_AT[1], HUNG - 0.00155 / ((0.64 + 0.48*k)*(0.79 + 0.14*k)) - 0.016 * lift)
+                blade = T(tip, G.rot("y", math.radians(25 + 14 * lift)))
+                for name in ("Blade", "Ferrule", "Grip"):
+                    out[name] = blade
         else:
             for n in OLD:
                 out[n] = fall(st["tau"])
@@ -513,6 +521,8 @@ def morph(st) -> dict:
             r = np.hypot(x - 0.22, y + 0.12)
             v[:, 2] += a * 0.00085 * np.maximum(0, 1 - (x*x + y*y) / 0.86) * np.sin(20*r - 9*st["t"])
             out[name] = v
+    if st["segment"] == "I2-seal":
+        out["Putty plug"] = G.putty(spread=st["putty"])[0]
     if st["set"] == "bench" and st["can"] == "cut":
         if st["depth"] > 5e-4:
             pool = G.pool_points(st["depth"])
@@ -526,7 +536,7 @@ def morph(st) -> dict:
                 wave = (radius - 0.095 * age) / 0.0031
                 height = 0.00081 * np.cos(wave * 1.55) * np.exp(-0.085 * wave**2)
                 top[:, 2] += wall * height * ease(age / 0.07) * np.exp(-age * 2.9)
-            top[:, 2] += 0.00045 * wall * np.exp(-y / 0.0016)
+            top[:, 2] += 0.00020 * wall * np.exp(-y / 0.0016)
             out["Puddle"] = pool
         if st["grow"] > 0:
             out["Beads"] = bead_points(st["grow"], st["run"], st["depth"])
@@ -570,11 +580,13 @@ SEATS = {frozenset(p) for p in [
     *((k + "_support", k) for k in WHEELS), *((k + "_support", "body") for k in WHEELS), *((k, "road") for k in WHEELS), *(("body", k) for k in WHEELS),
     *((f"{k}_rubber", f"{k}_bracket") for k in ("left", "right", "tail")), ("left_rubber", "muffler"), ("right_rubber", "muffler"),
     ("tail_rubber", "tail_rod"), ("tail_rod", "tailpipe"), ("water", "muffler"), ("water", "ph_strip"), ("drill", "muffler"),
-    ("spray", "water"), ("spray", "muffler"), ("spray", "wet"), ("spray", "putty"), ("putty", "muffler")]}
+    ("spray", "water"), ("spray", "muffler"), ("spray", "wet"), ("spray", "putty"), ("putty", "muffler"), ("spatula", "putty")]}
 
 
 def free_parts(st) -> tuple:
     """What is in the air in this frame: drops and chips always, the rotted can until it has settled."""
+    if st["segment"] == "I2-seal":
+        return ("spray", "spatula")  # held at the grip outside frame, including on withdrawal
     return ("spray", "old_muffler") if st["can"] == "old" and st["tau"] < SETTLED else ("spray",)
 
 

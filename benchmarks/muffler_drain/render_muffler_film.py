@@ -50,7 +50,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 5.2, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 1.8}
+FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 2.2, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 3.0}
 
 
 def arguments():
@@ -101,7 +101,7 @@ def build(source, samples=16, fx=True, trees=False):
     under = bpy.data.objects.new("Tube bounce", bpy.data.lights.new("Tube bounce", "AREA"))
     sc.collection.objects.link(under)
     under.rotation_mode = "QUATERNION"
-    under.visible_camera = under.visible_glossy = False
+    under.visible_camera = under.visible_glossy = under.visible_transmission = False
     under.data.specular_factor = 0.0
     under.data.shape = "DISK"
     under.data.size = 0.067
@@ -226,26 +226,27 @@ def _lights(ctx, st):
     bounce = ctx["bounce"]
     under = ctx["under"]
     under.data.energy = bounce.data.energy = 0
+    bounce.visible_glossy = bounce.visible_transmission = label in ("A2-inside", "F4-through")
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
         if label == "A2-inside":
-            pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.16
+            pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.31
             aim = Vector((-0.010, tl.CY + 0.044, 0.045))
         elif label == "F4-through":
-            pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.11
+            pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.028, 0.009
         else:
-            # Split the available sky bounce between the perforated pipe and a highlight across the ripples.
+            # Light the surfaces above the pool. Neither emitter should be imaged in its surface.
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
             under.rotation_quaternion = Vector((0.01, 0.04, 0.026)).to_track_quat("-Z", "Y")
             under.data.color = (0.52, 0.69, 1.0) if label.startswith("F") else (0.90, 0.94, 1.0)
-            under.data.energy = 0.003
-            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.086, 0.012
+            under.data.energy = 0.035
+            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.26, 0.004
             aim = Vector((aim.x, 0.016, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        aspect = 0.18 if under.data.energy else 0.12
+        aspect = 0.46 if under.data.energy else 0.12
         bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, aspect * size
-        bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3")) else (1.0, 0.86, 0.72)
+        bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3", "F4")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.
     sun.data.energy = MS.SUN * k * (0.68 if st["set"] == "pails" else 1.0)
@@ -275,6 +276,9 @@ def place(ctx, st):
     turn = Matrix.Rotation(-st["car_y"] / ctx["C"]["geom"]["tyre_radius"], 4, "X").to_quaternion()
     for w in ctx["C"]["wheels"].values():
         w["node"].rotation_quaternion = turn
+    # Inner pipe seen through the late breach has accumulated scale over many wet cycles.
+    tube = ctx["film"]["Perforated tubes"]
+    tube.data.materials[0] = ctx["M"]["soot" if st["segment"] == "F4-through" else "tube"]
     P = sim.pose(st)
     ride = Matrix.Translation((0.0, st["car_y"], 0.0)) if on_car else Matrix.Identity(4)
     shown = list(ctx["car"]) if on_car else []

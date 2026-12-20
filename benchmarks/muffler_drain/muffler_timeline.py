@@ -207,7 +207,7 @@ SHOTS = [
     shot("B3-steam", (2, "it"), "car", look((0.34, -2.15, 0.243), -40, -2, 0.225, 1.05), part="tailpipe", out="zoom"),
     shot("C1-under", (3,), "car", look((0.0, CY, 0.215), -20, -3.0, 0.86, 1.9), part="muffler", close=False),
     shot("C2-muffler", (3, "that's"), "car", look((0.0, CY, 0.215), 14, -1.5, 0.60, 1.5), "MUFFLER", "muffler"),
-    shot("C3-trip", (3, "on"), "car", look((0.12, -1.89, 0.213), 31, 2, 0.758, 2.72)),
+    shot("C3-trip", (3, "on"), "car", look((0.135, -1.89, 0.058), 31, 6, 0.516, 2.72)),
     shot("C4-cool", (3, "never"), "bench", look((0.02, -0.080, BZ + 0.039), 10, 26, 0.097, 0.62), part="dial", out="zoom"),
     shot("D1-vapour", (4,), "bench", look((-0.015, 0.0, BZ), -23, 16, 0.446, 1.7)),
     shot("D2-beads", (4, "beads"), "bench", look((0.143, 0.08, BZ - 0.002), -12, 6, 0.125, 0.62), part="drops"),
@@ -216,10 +216,10 @@ SHOTS = [
     shot("E1-dirty", (5,), "bench", look((0.0, 0.022, BZ - 0.042), -16, 54, 0.143, 1.05), part="puddle"),
     shot("E2-strip", (5, "gases"), "bench", look((0.030, 0.018, BZ - 0.038), 16, 13, 0.042, 0.42), "ACID", part="pH strip"),
     shot("E3-steel", (5, "it", 2), "bench", look((0.0, 0.022, BZ - 0.042), -22, 47, 0.143, 0.90), part="puddle", out="zoom"),
-    shot("F1-night", (6,), "car", look((0.0, -1.80, 0.252), -22, 3, 0.96, 3.6), part="muffler", close=False),
+    shot("F1-night", (6,), "car", look((0.0, -1.80, 0.053), -22, 5, 0.532, 3.6), part="muffler", close=False),
     shot("F2-stays", (6, "and"), "bench", look((0.0, 0.022, BZ - 0.042), 4, 49, 0.137, 1.1), part="puddle"),
     shot("F3-nights", (6, "night"), "bench", look((0.139, 0.055, BZ - 0.032), 10, 27, 0.119, 0.82)),
-    shot("F4-through", (6, "rusts"), "bench", look((*G.BREACH, LOW + 0.001), 4, -72, 0.050, 0.32), part="rust hole", out="whip"),
+    shot("F4-through", (6, "rusts"), "bench", look((*G.BREACH, LOW - 0.004), 178, -57, 0.055, 0.38), part="rust hole", out="whip"),
     shot("G1-add", (7,), "bench", look((0.0, 0.0, LOW - 0.030), -14, 5, 0.130, 0.62), part="drill"),
     shot("G2-lowest", (7, "right"), "bench", look((0.0, 0.0015, LOW + 0.001), 12, -50, 0.077, 0.30), part="weep hole", push=3.05,
          circle=(("w", 7, "lowest", 1, -0.02), "hole")),
@@ -228,9 +228,9 @@ SHOTS = [
     shot(REVEAL, (8, "that's", 1, -0.26), "car", look((CX, CY, sim.HUNG), -16, -48, 0.060, 0.185),
          "WEEP HOLE", "weep hole", push=1.85),
     shot("H2-eighth", (8, "about"), "flip", look((0.001, 0.006, sim.FLIP_Z + G.B + 0.002), -18, 42, 0.036, 0.30), part="pencil"),
-    shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.334, -2.085, 0.222), -10, 4, 0.101, 0.61), part="tailpipe mouth", out="whip", push=0.19),
-    shot("I1-drips", (9,), "car", look((0.0, CY, 0.063), 17, 19, 0.135, 0.555), part="wet patch"),
-    shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX, CY, sim.HUNG), 14, -30, 0.055, 0.21), part="putty"),
+    shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.334, -2.085, 0.222), -10, 4, 0.114, 0.61), part="tailpipe mouth", out="whip", push=0.46),
+    shot("I1-drips", (9,), "car", look((0.0, CY, 0.073), 17, 20, 0.117, 0.55), part="wet patch"),
+    shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX + 0.004, CY, sim.HUNG), -19, -32, 0.101, 0.26), part="putty", push=0.93),
     shot("I3-loop", (9, "and"), "car", OPEN, part="old muffler", push=0.0, close=False),
 ]
 CARDS = [(s["card"], s["card_at"], nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]
@@ -309,7 +309,9 @@ def _set_state(label, t, t0, t1) -> dict:
         first = word_at(9, "drips") + 0.04
         s.update(drip_t=t - first, wet=0.034 + 0.006 * u)
     elif label == "I2-seal":
-        s.update(putty=_ease((t - t0 + 0.06) / max(0.15, word_at(9, "shut") + 0.05 - t0)))
+        # The smear reaches the bore on "shut". The blade peels away after the paste sticks.
+        start, end = word_at(9, "seal") - 0.04, word_at(9, "shut")
+        s.update(putty=_ease((t - start) / (end - start)), lift=_ease((t - end) / 0.30))
     return s
 
 
@@ -340,6 +342,8 @@ def frame_state(f, segs=None):
         push = SHOTS[0]["push"] * (t - film_seconds()) / (segs[0]["t1"] - segs[0]["t0"])
     if label == "G2-lowest":
         push = sh["push"] * _ease(u / 0.68)
+    if label == "I2-seal":
+        push = sh["push"] * _ease(u / 0.53)
     if label == REVEAL:
         push = sh["push"] * _ease(u / 0.59)  # start in context and hold a macro of the lip
     cam["lens"] = round(cam["lens"] * (1 + push), 5)

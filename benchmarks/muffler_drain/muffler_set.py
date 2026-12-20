@@ -156,11 +156,17 @@ def liquid(name, clean, foul=None, rough=0.05):
     else:
         d = WW._math(mt, "MULTIPLY", _info(mt)[1], WW._ramp(mt, silt, 0.25, 0.75, 0.82, 1.15), clamp=True)
         _l(mt, WW._mix(mt, d, clean, foul), b.inputs["Base Color"])
-        _l(mt, WW._mixf(mt, d, 0.05, 0.08) if rough == 0.065 else WW._mixf(mt, d, 0.022, 0.044), b.inputs["Roughness"])
+        _l(mt, WW._mixf(mt, d, 0.05, 0.076), b.inputs["Roughness"])
     if foul is None:
         bump = WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012)
     else:
-        bump = WW._bump(mt, WW._noise(mt, co, 68, 3), 0.065, 0.0011)
+        bump = WW._bump(mt, WW._noise(mt, co, 68, 3), 0.08, 0.0011)
+        # Keep the reflected surroundings on the exposed skin, not on the submerged return faces.
+        up = WW._sep(mt, WS._n(mt, "ShaderNodeNewGeometry").outputs["Normal"])[2]
+        _l(mt, WW._ramp(mt, up, 0.5, 0.98, 0, 0.82), b.inputs["Coat Weight"])
+        _l(mt, bump, b.inputs["Coat Normal"])
+        b.inputs["Coat IOR"].default_value = 2.15
+        b.inputs["Coat Roughness"].default_value = 0.063
     _l(mt, bump, b.inputs["Normal"])
     return mt
 
@@ -261,6 +267,9 @@ def cedar(cut):
 def materials(W, pavement) -> dict:
     M = {
         "can": can_steel(), "old": old_steel(), "inner": inner_steel(),
+        "blade": metal("Scuffed spring steel", (0.27, 0.28, 0.29), 0.42, 0.26, (1.0, 14.0, 2.0)),
+        "lip": metal("Carbon on outlet", (0.056, 0.052, 0.046), 0.68, 0.70, rust=0.15),
+        "soot": metal("Pitted carbon scale", (0.039, 0.040, 0.041), 0.77, 0.56, bump=0.29, rust=0.28),
         "pipe": metal("Aluminised pipe", (0.47, 0.465, 0.44), 0.44, 0.45, rust=0.35),
         "weld": metal("Weld bead", (0.20, 0.18, 0.155), 0.46, 0.35, rust=0.55),
         "rod": metal("Hanger steel", (0.105, 0.10, 0.095), 0.52, 0.5, rust=0.45),
@@ -281,8 +290,8 @@ def materials(W, pavement) -> dict:
         "dialface": R.pbr("Dial card", (0.60, 0.57, 0.49), 0.55),
         "paper": R.pbr("pH paper", (0.64, 0.60, 0.46), 0.82), "pad": ph_pad(),
         "cedar": cedar(False), "wood": cedar(True),
-        "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.27, 0.26, 0.225), 0.66),
-        "water": liquid("Standing condensate", (0.46, 0.59, 0.63), (0.34, 0.212, 0.115)),
+        "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.20, 0.193, 0.17), 0.71),
+        "water": liquid("Standing condensate", (0.40, 0.435, 0.445), (0.36, 0.235, 0.145)),
         "clear": liquid("Pail water", (0.092, 0.115, 0.121), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
         "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
@@ -304,9 +313,13 @@ def sedan(source) -> dict:
     paint = R.pbr("Weathered graphite", (0.018, 0.026, 0.032), 0.46, 0.52, Coat_Weight=0.22, Coat_Roughness=0.29)
     R.bsdf(paint).inputs["Specular IOR Level"].default_value = 0.24
     R.micro(paint, scale=380, bump=0.035, rough_var=0.12, smudge=0.10)
-    lens = R.pbr("Unlit garnet lens", (0.045, 0.018, 0.015), 0.43, Coat_Weight=0.12, Coat_Roughness=0.27)
+    lens = R.pbr("Unlit garnet lens", (0.045, 0.018, 0.015), 0.29, Coat_Weight=0.31,
+                 Coat_Roughness=0.18, Transmission_Weight=0.25, IOR=1.49)
     R.bsdf(lens).inputs["Specular IOR Level"].default_value = 0.20
-    R.micro(lens, scale=650, bump=0.025, rough_var=0.15)
+    # Narrow moulded lens flutes deflect the reflection under the clear topcoat.
+    grooves = _stretched(lens, WW._co(lens), (16.0, 1.0, 1.0))
+    normal = WW._bump(lens, WW._noise(lens, grooves, 14.0, 2.0), 0.24, 0.001)
+    _l(lens, normal, R.bsdf(lens).inputs["Normal"])
     replacements = {"blue": paint, "tail": lens, "plate": bpy.data.materials["black"]}
     for o in car["root"].children_recursive:
         if o.type == "MESH":
@@ -353,6 +366,13 @@ def film_parts(M) -> dict:
         o = VS.mesh_obj(name, V, F, [M[p["mat"]]], smooth=p["smooth"], part=p["part"])
         o.rotation_mode = "QUATERNION"
         o.hide_render = True
+        if name == "Tailpipe":
+            # The last annulus joins the outer and inner sweeps. Its worn edge collects carbon.
+            o.data.materials.append(M["lip"])
+            for poly in o.data.polygons:
+                if np.all(V[list(poly.vertices), 1] < -2.0849):
+                    poly.material_index = 1
+                    poly.use_smooth = False
         if p["mat"] == "wet":
             at = o.data.attributes.new("wet_radius", "FLOAT", "POINT")
             at.data.foreach_set("value", np.repeat(G.WET_RADII, len(V) // len(G.WET_RADII)).astype(np.float32))

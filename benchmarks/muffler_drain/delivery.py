@@ -1,5 +1,7 @@
 """Validate the producer's approval against the successful review before the separate verdict and request commits."""
 
+import hashlib
+
 
 VERDICT_PATH = "docs/episodes/ep72-level-c.json"
 
@@ -11,6 +13,12 @@ def delivery_request(request, parent, changed, run, artifacts, frame_count, verd
             or verdict.get("verdict") != "승인" or verdict.get("review_sha") != parent
             or verdict.get("review_run") != run["id"]):
         raise ValueError("Require an approval verdict on the reviewed SHA and run")
+    # Bind the recorded decision to the exact UTF-8 review, including its original line breaks.
+    # This detects a stale/mistyped digest. It is not an identity check on the writer.
+    original = verdict.get("review_text")
+    if (not isinstance(original, str) or not original.strip()
+            or hashlib.sha256(original.encode("utf-8")).hexdigest() != verdict.get("review_sha256")):
+        raise ValueError("Require the original review and matching SHA-256")
     allowed = {"film", "approved_review_run", "approved_review_sha", "res_scale", "samples", "shard"}
     if (set(request) - allowed or request.get("film") is not True
             or changed != "examples/experiments/muffler-film-request.json"):
