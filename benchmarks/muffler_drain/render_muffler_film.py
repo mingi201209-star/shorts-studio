@@ -98,6 +98,12 @@ def build(source, samples=16, fx=True, trees=False):
     sc.collection.objects.link(bounce)
     bounce.visible_camera = False
     bounce.rotation_mode = "QUATERNION"
+    under = bpy.data.objects.new("Tube bounce", bpy.data.lights.new("Tube bounce", "AREA"))
+    sc.collection.objects.link(under)
+    under.rotation_mode = "QUATERNION"
+    under.visible_camera = False
+    under.data.shape = "DISK"
+    under.data.size = 0.067
     fill = bpy.data.objects.new("Sky bounce", bpy.data.lights.new("Sky bounce", "AREA"))
     sc.collection.objects.link(fill)
     fill.data.shape, fill.data.color = "DISK", (0.80, 0.88, 1.0)
@@ -105,7 +111,7 @@ def build(source, samples=16, fx=True, trees=False):
     fill.rotation_mode = "QUATERNION"
     bpy.context.view_layer.update()
     cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
-    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, moon=moon, bounce=bounce, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
+    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, moon=moon, bounce=bounce, under=under, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
                shown=[], groups={}, M=M)
     bevelled = [o for o in film.values() if o["part"] in BEVELLED]
     ctx["realism"] = RL.upgrade(sc, cam, parts=bevelled, R=DAYLIGHT, world="keep")
@@ -215,11 +221,10 @@ def _lights(ctx, st):
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + math.log2(0.55 + 0.45 * k)
     if label == "I2-seal":
         ctx["sc"].view_settings.exposure += 0.7
-    elif label == "F2-stays":
-        ctx["sc"].view_settings.exposure -= 0.52
     ctx["moon"].data.energy = MS.SUN * 0.11 * (1 - k)
     bounce = ctx["bounce"]
-    bounce.data.energy = 0
+    under = ctx["under"]
+    under.data.energy = bounce.data.energy = 0
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
         if label == "A2-inside":
@@ -228,12 +233,16 @@ def _lights(ctx, st):
         elif label == "F4-through":
             pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.11
         else:
-            # A strip of reflected sky just inside the cut, grazing the meniscus.
-            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.148, ctx.get("study_w", 0.012)
-            aim = Vector((aim.x, 0.014, tl.LOW + 0.011))
+            # Split the available sky bounce between the perforated pipe and a highlight across the ripples.
+            under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
+            under.rotation_quaternion = Vector((0.01, 0.04, 0.026)).to_track_quat("-Z", "Y")
+            under.data.color = (0.52, 0.69, 1.0) if label.startswith("F") else (0.90, 0.94, 1.0)
+            under.data.energy = 0.015 - ctx.get("study_w", 0.012)
+            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.075, ctx.get("study_w", 0.012)
+            aim = Vector((aim.x, 0.016, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, 0.045 * size
+        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, 0.125 * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.

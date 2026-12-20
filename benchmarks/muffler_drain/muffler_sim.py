@@ -92,7 +92,7 @@ def parts() -> dict:
         add(f"Baffle {i}", "muffler", G.baffle(x), "tube", False)
     for i, x in enumerate((-0.17, 0.17)):
         add(f"Saddle stand {i}", f"stand_{i}", G.stand(x), "stand", False)
-    add("Puddle", "water", G.pool_mesh(0.009), "water", False)
+    add("Puddle", "water", G.pool_mesh(0.009), "water")
     add("Beads", "water", bead_mesh(1.0, 0.0), "drop")  # (full size at rest: its faces get their outsides from this)
     paper, pad = G.strip()
     add("pH paper", "ph_strip", paper, "paper", False)
@@ -520,12 +520,12 @@ def morph(st) -> dict:
             x, y = top[:, 0], top[:, 1]
             # Local capillary fronts spread from individual drips and damp before the far wall.
             wall = np.clip((top[:, 2] - bottom[:, 2]) / 0.002, 0, 1)
-            for cx, cy, phase in ((-0.016, 0.025, 0.11), (0.036, 0.017, 0.44), (0.143, 0.025, 0.21)):
+            for cx, cy, phase in ((-0.016, 0.025, 0.11), (0.036, 0.017, 0.44), (-0.025, 0.019, 0.76), (0.143, 0.025, 0.21)):
                 radius = np.hypot(x - cx, y - cy)
                 age = (st["t"] + phase) % 0.95
                 wave = (radius - 0.095 * age) / 0.0031
-                height = 0.00065 * np.cos(wave * 1.65) * np.exp(-0.23 * wave**2)
-                top[:, 2] += wall * height * ease(age / 0.07) * np.exp(-age * 3.7)
+                height = 0.00081 * np.cos(wave * 1.55) * np.exp(-0.085 * wave**2)
+                top[:, 2] += wall * height * ease(age / 0.07) * np.exp(-age * 2.9)
             top[:, 2] += 0.00045 * wall * np.exp(-y / 0.0016)
             out["Puddle"] = pool
         if st["grow"] > 0:
