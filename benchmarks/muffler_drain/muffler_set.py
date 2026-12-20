@@ -156,7 +156,7 @@ def liquid(name, clean, foul=None, rough=0.05):
     else:
         d = WW._math(mt, "MULTIPLY", _info(mt)[1], WW._ramp(mt, silt, 0.25, 0.75, 0.82, 1.15), clamp=True)
         _l(mt, WW._mix(mt, d, clean, foul), b.inputs["Base Color"])
-        _l(mt, WW._mixf(mt, d, 0.022, 0.044), b.inputs["Roughness"])
+        _l(mt, WW._mixf(mt, d, 0.05, 0.08) if rough == 0.065 else WW._mixf(mt, d, 0.022, 0.044), b.inputs["Roughness"])
     if foul is None:
         bump = WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012)
     else:
