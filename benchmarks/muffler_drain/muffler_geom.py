@@ -636,7 +636,7 @@ def pail_radius(z):
 def pencil():
     """A cedar pencil, 7 mm across its flats, 175 mm, sharpened: (body, wood, lead). Along +x from its tip at the origin, one flat down."""
     k = 0.0035 / math.cos(math.pi / 6)
-    hexa = [(k * math.cos(a), k * math.sin(a)) for a in (math.pi / 6 + i * math.pi / 3 for i in range(6))]
+    hexa = [(k * math.cos(a), k * math.sin(a)) for a in (i * math.pi / 3 for i in range(6))]
     lie = rot("x", 0.0)
     body = []
     for x in (0.024, 0.175):
@@ -644,7 +644,7 @@ def pencil():
     V, F = grid(body, close_v=True)
     body = (V, F + [tuple(range(6))[::-1], tuple(range(6, 12))])
     cone = []
-    for x, r in ((0.0045, 0.00105), (0.0242, 0.00385)):
+    for x, r in ((0.0045, 0.00105), (0.0242, 0.00342)):
         cone.append([(x, r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 30, endpoint=False)])
     V, F = grid(cone, close_v=True)
     wood = (V, F + [tuple(range(30))[::-1], tuple(range(30, 60))])

@@ -250,13 +250,13 @@ FALL_S = SLOW_FALL * math.sqrt(2 * 0.095 / G9)
 
 
 def flakes(tau):
-    """Chips thrown from the touching end (tau >= 0), ballistic in the same slow motion."""
+    """Chips thrown out past the end that touches (tau >= 0), away from the can, ballistic in the same slow motion."""
     rng = np.random.default_rng(5)
     out = {}
-    base = np.array([0.225, G.CAR_AT[1] - 0.03, 0.006])
+    base = np.array([0.274, G.CAR_AT[1] - 0.035, 0.006])
     for i in range(26):
-        a = rng.uniform(0, 2 * math.pi)
-        v = np.array([0.55 * math.cos(a) + 0.15, 0.55 * math.sin(a) - 0.25, rng.uniform(0.35, 1.25)]) * rng.uniform(0.5, 1.0)
+        a = math.radians(rng.uniform(-80, 55))
+        v = np.array([0.62 * math.cos(a), 0.62 * math.sin(a), rng.uniform(0.35, 1.25)]) * rng.uniform(0.5, 1.0)
         size = rng.uniform(0.0020, 0.0055)
         lag, spin = rng.uniform(0, 0.02), rng.uniform(-30, 30, 3)
         s = tau / SLOW_FALL + 0.012 - lag
@@ -372,7 +372,8 @@ def pose_of(st) -> dict:
             if st["wet"] > 0:
                 out["Wet patch"] = T((G.CAR_AT[0], G.CAR_AT[1], 0.0001), None, (st["wet"], st["wet"], 1))
             if st["putty"] > 0:
-                out["Putty plug"] = T((G.CAR_AT[0], G.CAR_AT[1], HUNG), None, (0.25 + 0.75 * st["putty"],) * 2 + (0.15 + 0.85 * st["putty"],))
+                k = 0.25 + 0.75 * st["putty"]  # (its height grows as its width squared, so its back keeps to the can's curve)
+                out["Putty plug"] = T((G.CAR_AT[0], G.CAR_AT[1], HUNG), None, (k, k, k * k))
         else:
             for n in OLD:
                 out[n] = fall(st["tau"])
@@ -425,7 +426,7 @@ def pose_of(st) -> dict:
         for n in NEW:
             out[n] = M
         y = 0.0122
-        z = FLIP_Z + G.B * math.sqrt(1 - (y / G.A) ** 2) + 0.0003
+        z = FLIP_Z + G.B * math.sqrt(1 - (y / G.A) ** 2) + G.LIFT
         for n in ("Pencil body", "Pencil wood", "Pencil lead"):
             out[n] = T((-0.012, y, z), G.rot("x", -math.atan(G.B / G.A * y / G.A)))
     elif s == "pails":
@@ -528,7 +529,7 @@ SEATS = {frozenset(p) for p in [
     *((k + "_support", k) for k in WHEELS), *((k + "_support", "body") for k in WHEELS), *((k, "road") for k in WHEELS), *(("body", k) for k in WHEELS),
     *((f"{k}_rubber", f"{k}_bracket") for k in ("left", "right", "tail")), ("left_rubber", "muffler"), ("right_rubber", "muffler"),
     ("tail_rubber", "tail_rod"), ("tail_rod", "tailpipe"), ("water", "muffler"), ("water", "ph_strip"), ("drill", "muffler"),
-    ("spray", "water"), ("spray", "muffler"), ("spray", "wet"), ("spray", "putty")]}
+    ("spray", "water"), ("spray", "muffler"), ("spray", "wet"), ("spray", "putty"), ("putty", "muffler")]}
 
 
 def free_parts(st) -> tuple:

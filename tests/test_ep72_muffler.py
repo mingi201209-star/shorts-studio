@@ -74,6 +74,34 @@ def test_the_whole_can_stays_on_or_over_the_road():
     assert low[-0.4] > low[-0.1] > low[0.0]
 
 
+def test_chips_fly_clear_of_the_can():
+    chips = [n for n in sim.parts() if n.startswith("Rust flake")]
+    for t in np.arange(0, 4.3, 1 / 8):
+        M = np.linalg.inv(sim.fall(t))
+        for n, F in sim.flakes(t).items():
+            assert n in chips
+            x, y, z = (M @ F[:, 3])[:3]
+            r = np.linalg.norm(F[:3, 0]) * 1.1
+            in_can = abs(x) < g.HALF + 0.011 + r and (y / (g.A + 0.003 + r)) ** 2 + (z / (g.B + 0.003 + r)) ** 2 < 1
+            in_stub = abs(x) < g.HALF + 0.034 + r and np.hypot(y, z) < g.PIPE_R + 0.004 + r
+            assert not in_can and not in_stub, (n, t)
+
+
+def test_nothing_digs_into_the_can():
+    def depth(P):  # metres inside the can's skin (negative: outside), for points near its crown or its lowest line
+        return np.sqrt(np.clip(1 - (P[:, 1] / g.A) ** 2, 0, 1)) * g.B - abs(P[:, 2])
+    st = state("H2-eighth")
+    M, V = sim.pose(st)["new shell"], sim.points(st)
+    for n in ("Pencil body", "Pencil wood", "Pencil lead"):
+        P = (V[n] - M[:3, 3]) @ M[:3, :3]
+        assert P[:, 2].max() < 0 and depth(P).max() < 0, n
+        if n == "Pencil body":
+            assert depth(P).max() > -part_contact.CONTACT_TOL
+    for share in (0.05, 0.4, 0.9):
+        st = state("I2-seal", share)
+        assert depth(sim.points(st)["Putty plug"] - np.array(g.CAR_AT)).max() < 0
+
+
 def test_drop_swells_lets_go_and_splashes():
     at = (0, 0, 0.16)
     size = [np.linalg.norm(sim.drip(t, at)["Hanging drop 0"][:3, 0]) for t in (0.3, 0.5, 0.8)]

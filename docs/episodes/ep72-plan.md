@@ -32,5 +32,7 @@ Cards: RUSTED OFF, MUFFLER, ACID, WEEP HOLE. Nothing else is written on screen.
 
 ## Review log
 
-- 2026-12-20, before any render: 31 shots checked as flat-shaded previews from the film's own geometry and the CC0 car (a scratch tool, not in the repo). Corrected from them: the rotted can's hole faced the road, the pH pad was hidden in the water, the perforated tubes covered the drops, the stand's cradle and the strap under the floor each cut into a neighbour.
+- 2026-12-20, before any render: 26 of the 30 shots checked as flat-shaded previews from the film's own geometry and the CC0 car (a scratch tool, not in the repo). Corrected from them: the rotted can's hole faced the road, the pH pad was hidden in the water, the perforated tubes covered the drops, the stand's cradle and the strap under the floor each cut into a neighbour.
+- [First still check](https://github.com/mingi201209-star/shorts-studio/actions/runs/50627476480): the scene built and rendered, and a gate failed. Its log needs a sign-in, so the scan was repeated outside Blender on each shot's first and last frame and every 24th. It found three overlaps: rust chips flew through the fallen can, the pencil lay on an edge and dug into the can, and the putty's rim dug in as it grew. All three corrected, each with a test. Whether another gate failed too is not known from here.
+- [Andrew's lines](https://github.com/mingi201209-star/shorts-studio/actions/runs/50627446952) are recorded but not yet in the repo, so the cuts still run on estimated words.
 - Not yet checked by anybody: any Cycles picture, Andrew's recording, the sound mix, the film in motion.
