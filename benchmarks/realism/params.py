@@ -64,6 +64,7 @@ class Realism:
     noise_threshold: float = 0.0
     fine_detail: float = 2.0
     key_w: float = 0.0
+    key_size_min_m: float = 0.20
 
     def off(self) -> "Realism":
         return replace(self, tier="OFF", samples=0, still_samples=0, noise_threshold=0.0, key_w=0.0,

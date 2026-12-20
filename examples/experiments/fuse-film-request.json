@@ -1,7 +1,15 @@
 {
-  "review": true,
+  "stills": [
+    0,
+    193,
+    424,
+    686,
+    867,
+    967,
+    1068
+  ],
   "res_scale": 0.5,
   "samples": 32,
-  "shard": 9,
-  "film": false
+  "film": false,
+  "stage": "Light"
 }

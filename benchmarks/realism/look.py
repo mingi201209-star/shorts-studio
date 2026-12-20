@@ -604,7 +604,7 @@ def render_frame(S: State, pose_at, f: int, fps: float, segment_of=None, hero=No
         if S.rim and c is not None:
             S.rim.aim(S.cam.matrix_world.translation, c)
         if S.key and c is not None:
-            S.key.aim(S.cam.matrix_world.translation, c, size_m=max(0.20, min(3.0, 0.55 * (S.cam.matrix_world.translation - c).length)))
+            S.key.aim(S.cam.matrix_world.translation, c, size_m=max(S.R.key_size_min_m, min(3.0, 0.55 * (S.cam.matrix_world.translation - c).length)))
     try:
         for o in sharp.values():
             o.cycles.use_motion_blur = False

@@ -7,6 +7,7 @@ import hashlib
 import json
 import sys
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import bpy
@@ -15,6 +16,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from benchmarks.blade_fuse import fuse_finish as F
 from benchmarks.blade_fuse import fuse_geom as G
 from benchmarks.blade_fuse import fuse_set as DS
 from benchmarks.blade_fuse import fuse_timeline as tl
@@ -22,6 +24,7 @@ from benchmarks.realism import look as RL
 from benchmarks.realism import params as RP
 from benchmarks.wheel_off import wheel_set as WS
 
+LOOK = replace(RP.QUALITY, **F.LOOK)
 FRAME = (1080, 1920)
 HERE = Path(__file__).resolve().parent
 from itertools import combinations
@@ -53,6 +56,7 @@ def sources_sha():
     files = [
         "render_fuse_film",
         "fuse_set",
+        "fuse_finish",
         "fuse_geom",
         "fuse_sim",
         "fuse_say_show",
@@ -96,7 +100,7 @@ def build(source, samples=32, fx=True, trees=False):
     parts = list(assembly.items.values())
     bpy.context.view_layer.update()
     ctx = {"sc": sc, "cam": cam, "assembly": assembly, "groups": assembly.groups}
-    ctx["realism"] = RL.upgrade(sc, cam, parts, R=RP.QUALITY, world="workshop")
+    ctx["realism"] = RL.upgrade(sc, cam, parts, R=LOOK, world="workshop")
     return ctx
 
 
@@ -245,14 +249,14 @@ def place(ctx, st):
     if st["segment"] == "I4-loop":
         # The shared still renderer adds drift at absolute film time. Pre-aim
         # for its offset so the last shot carries phase -1/FPS into frame 0.
-        RL.organic(cam, st["phase"], RP.QUALITY, target=centre)
+        RL.organic(cam, st["phase"], LOOK, target=centre)
         goal = cam.matrix_world.copy()
         for _ in range(2):
             cam.matrix_world = base
-            RL.organic(cam, st["t"], RP.QUALITY, target=centre)
+            RL.organic(cam, st["t"], LOOK, target=centre)
             base = goal @ cam.matrix_world.inverted() @ base
         cam.matrix_world = base
-    RL.organic(cam, st["t"], RP.QUALITY, target=centre)
+    RL.organic(cam, st["t"], LOOK, target=centre)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     active = [o for o in p.sets[st["set"]] if not o.hide_render]
@@ -394,7 +398,7 @@ def main():
         round(FRAME[1] * a.res_scale),
     )
     sc.cycles.samples = RP.sample_budget(
-        RP.QUALITY, a.samples, (sc.render.resolution_x, sc.render.resolution_y)
+        LOOK, a.samples, (sc.render.resolution_x, sc.render.resolution_y)
     )
     segs = tl.segments()
     a0, b0 = (int(v) for v in a.frames.split("-"))

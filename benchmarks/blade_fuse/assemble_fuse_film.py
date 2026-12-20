@@ -28,7 +28,7 @@ AUDIO_DIR = tl.AUDIO_DIR
 W, H = base.W, base.H
 RECORDS = {"fuse-film-frames-*.json": "film"}
 CARDS = [c[0] for c in tl.CARDS]
-SCENE_SOURCES = ("render_fuse_film.py", "fuse_set.py", "fuse_geom.py")
+SCENE_SOURCES = ("render_fuse_film.py", "fuse_set.py", "fuse_geom.py", "fuse_finish.py")
 SCENE_TEXT: dict = {}
 VOICE_ONSET_MAX_S = hook_gate.FIRST_WORD_MAX_S
 

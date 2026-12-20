@@ -382,3 +382,18 @@ def test_review_checks_upper_wall_colour_on_actual_contact_pair():
         after = before.copy()
         after.paste((65, 15, 0), (size * 46 // 100, size // 2, size // 2, size * 54 // 100))
         assert review.wall_colour(before, after)["status"] == "FAIL"
+
+
+def test_macro_lighting_preserves_default_size_and_passes_quality():
+    from dataclasses import replace
+
+    from benchmarks.blade_fuse import fuse_finish as finish
+    from benchmarks.realism import params as rp
+
+    assert rp.FAST.key_size_min_m == rp.QUALITY.key_size_min_m == 0.20
+    look = replace(rp.QUALITY, **finish.LOOK)
+    assert look.key_size_min_m == 0.12 and 28 <= look.key_w <= 46
+    assert -0.60 <= look.exposure <= -0.30 and look.rim_w == 62
+    for samples, size in ((32, (540, 960)), (64, (1080, 1920))):
+        report = rp.quality_report(look, samples, size, look.noise_threshold)
+        assert report["quality"] and report["below_quality"] == []
