@@ -170,6 +170,7 @@ def still(shot, f):
         rng = np.random.default_rng(42)
         for _ in range(14000):
             x, y = rng.integers([0, 1170], [1080, 1920])
+            x = (x - 600 * row["t"]) % 1080  # the road passes the tyre at the skid's own speed
             d.point((x, y), fill="#9a998f")
         for h in range(-32, 33, 8):
             growing_trail(
