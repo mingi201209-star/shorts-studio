@@ -196,7 +196,8 @@ def test_silent_read_requires_shape_and_current_changes():
     assert 0.12 < rows[973]["gap"] < sim.SLIT
     assert all(0.12 < r["gap"] <= sim.SLIT for r in rows[973:982])
     assert rows[982]["gap"] > sim.SLIT
-    assert 0.06 < rows[1015]["lamp"] < rows[1012]["lamp"] < rows[1008]["lamp"] < 0.5
+    assert 0.02 < rows[1015]["lamp"] < rows[1012]["lamp"] < rows[1008]["lamp"] < 0.15
+    assert all(rows[f]["lamp"] > rows[f + 1]["lamp"] for f in range(1008, 1018))
     assert rows[1018]["lamp"] < 0.01
     assert rows[940]["neck"] == 1.0 and rows[987]["gap"] > 1.7
     assert rows[460]["bypass"] == 0 and rows[466]["bypass"] > 0
@@ -311,8 +312,12 @@ def test_no_residual_web_against_steel_during_melt_and_rewind():
 
     for f in [*range(419, 445), *range(676, 691), *range(780, 794)]:
         st = tl.frame_state(f)
-        if st["clearance"] > 0 or f == 424:
-            assert st["released"] == 0
+        # Last support must still be on the flat, then clear the shoulder.
+        lip = 0.32 + 1.30 * st["released"]
+        if st["clearance"] > 0:
+            assert lip <= 0.9 and st["clearance"] >= g.MIN_WALL
+        else:
+            assert lip > 0.9 + g.MIN_WALL
         if st["wear"] > 1:
             assert st["released"] == 1
             for side in (-1, 1):
@@ -325,3 +330,55 @@ def test_no_residual_web_against_steel_during_melt_and_rewind():
                             # Clearance against both the tab top and the sloping shoulder.
                             height = -g.R - max(0, abs(x) - 0.9) * (4.4 - g.J) / (g.EDGE - 0.9)
                             assert z > height + 0.02, (f, x, z)
+
+
+def test_finite_jacket_rim_and_steel_clearance():
+    """Keep every section nondegenerate, even where the copper meets the steel."""
+    import math
+
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    assert g.MIN_WALL >= 0.001
+    for f in [*range(418, 444), 461, 585, 636, 671, 677, 686, 786, 832, 1039]:
+        st = tl.frame_state(f)
+        c = st["clearance"]
+        for side in (-1, 1):
+            for i in range(54, 139):
+                a = math.tau * i / 96
+                for u in g.RINGS:
+                    x, y, z = g.jacket_point(side, a, u, True, st["wear"], c, st["released"])
+                    assert math.hypot(y, z) >= g.R + g.MIN_WALL - 1e-8, (f, i, u)
+                    if abs(x) <= g.EDGE:
+                        slope = max(0, abs(x) - 0.9) * (4.4 - g.J) / (g.EDGE - 0.9)
+                        assert z + g.R + c + slope >= -1e-8, (f, i, u)
+
+
+def test_review_checks_upper_wall_colour_on_actual_contact_pair():
+    from benchmarks.blade_fuse import fuse_review as review
+
+    assert {
+        *range(420, 428),
+        433,
+        442,
+        461,
+        585,
+        636,
+        671,
+        677,
+        686,
+        786,
+        832,
+        1039,
+        *range(1008, 1019),
+    } <= set(review.frame_list())
+    # Reproduce the third review's colour jump only on the upper face.
+    for size in (270, 540):
+        before = Image.new("RGB", (size, size * 16 // 9), (218, 52, 11))
+        after = before.copy()
+        after.paste((255, 255, 255), (0, size // 3 * 2, size, size))
+        assert review.wall_colour(before, after)["status"] == "PASS"
+        after.paste((254, 137, 122), (0, size * 46 // 100, size, size * 58 // 100))
+        assert review.wall_colour(before, after)["status"] == "FAIL"
+        after = before.copy()
+        after.paste((65, 15, 0), (size * 46 // 100, size // 2, size // 2, size * 54 // 100))
+        assert review.wall_colour(before, after)["status"] == "FAIL"

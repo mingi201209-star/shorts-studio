@@ -31,10 +31,10 @@ def pose(label, t, word):
     elif label.startswith("D"):
         # Jacket edges walk away from the abrasion site as strands become exposed.
         v = t - word(4, "vibration")
-        offset = cue(4, "vibration", 0.12) * (0.27 + 0.23 * math.sin(23 * v)) * (1 - cue(4, "bare"))
+        offset = cue(4, "vibration", 0.12) * (0.27 + 0.28 * math.sin(23 * v)) * (1 - cue(4, "bare"))
         wear = 0.32 * cue(4, "rubs", 0.24) + 0.68 * cue(4, "rubs", 1.52)
         # An increasingly thin web still separates copper from the lip.
-        breach = cue(4, "touches", 0.19, 0.14)
+        breach = cue(4, "touches", 0.19, 0.135)
         drop = 0.52 * wear + 0.48 * breach
         sparks = breach * (1 - cue(4, "touches", 0.65))
     elif label.startswith("E"):
@@ -60,17 +60,18 @@ def pose(label, t, word):
     elif label.startswith("I1"):
         # Pick up the last filament afterglow as the shot starts, then
         # let it go fully dark on "lose".
-        lamp = 0.40 * (1 - cue(9, "lose", 0.51, 0.36))
+        lamp = 0.15 * (1 - cue(9, "lose", 0.51, 0.36))
     elif label.startswith("I2"):
         wear = drop = 1.0
         heat = 0.96 * (1 - cue(9, "save", 0.18))
     elif label.startswith("I3"):
         gap = 1.8
         neck = 1.0
-    # The last narrow web is unloaded only after the conductor lands.
-    # Draw its edges clear of the lip before heat reaches the shoulders.
+    # Peel the web back while the conductor settles. The last loaded
+    # frame still rests on the 0.9 mm flat. The next one clears its
+    # shoulder, leaving room for a finite rim outside the contact.
     released = (
-        cue(4, "touches", 0.62, -0.10)
+        cue(4, "touches", 1.0, 0.414)
         if label.startswith("D")
         else float(label.startswith(("E", "F", "G", "I2")))
     )

@@ -33,16 +33,63 @@ def probes():
     return shots
 
 
+WALL_FRAMES = (433, 442, 461, 585, 636, 671, 677, 686, 786, 832, 1039)
+LAMP_FRAMES = tuple(range(1008, 1019))
+VIBRATION_FRAMES = tuple(range(341, 353))
+
+
 def frame_list():
     return sorted(
         set(range(9))
         | set(range(420, 428))
         | set(range(973, 991))
-        | {193, 967, 1008, 1012, 1018}
+        | {193, 967, *WALL_FRAMES, *LAMP_FRAMES, *VIBRATION_FRAMES}
         | set(range(tl.frame_count() - 9, tl.frame_count()))
         | {f for s in probes() for f in s["frames"]}
         | {round((s["t0"] + s["t1"]) * tl.FPS / 2) for s in tl.segments()}
     )
+
+
+def wall_colour(before, after):
+    """Compare the upper cut face in raw 423/424 pixels, before the edit.
+
+    Sample both shoulders and the centre seam independently. The four
+    strips follow the slope of this shot, excluding the bright spark rays.
+    Coordinates are in the half-resolution camera frame.
+    """
+    import numpy as np
+
+    def means(im):
+        a = np.asarray(im.convert("RGB"))
+        h, w = a.shape[:2]
+        if w < 270 or w * 16 != h * 9:
+            raise ValueError("unexpected camera size")
+        y, x = np.ogrid[:h, :w]
+        x, y = (x + 0.5) * 540 / w, (y + 0.5) * 960 / h
+        wall = abs(y - (291 - 0.05 * x)) < 7
+        return np.array(
+            [
+                a[wall & (x >= left) & (x < right)].mean(axis=0)
+                for left, right in [(82, 131), (164, 195), (252, 268), (380, 429)]
+            ]
+        )
+
+    if before.size != after.size:
+        raise ValueError("mismatched camera sizes")
+    a, b = means(before), means(after)
+    delta = abs(a - b).max(axis=1)
+    problems = [
+        f"423 to 424 upper wall strip {i} changed by {d:.1f} levels"
+        for i, d in enumerate(delta)
+        if d > 18
+    ]
+    return {
+        "status": "FAIL" if problems else "PASS",
+        "problems": problems,
+        "rgb_423": a.round(2).tolist(),
+        "rgb_424": b.round(2).tolist(),
+        "max_channel_delta": round(float(delta.max()), 2),
+    }
 
 
 def telemetry(panels):
@@ -74,8 +121,13 @@ def telemetry(panels):
         ):
             raise ValueError(f"panel {f} failed geometry or integrity check")
         fr["_path"] = str(path)
+    from PIL import Image
+
+    with Image.open(recs[423][1]) as before, Image.open(recs[424][1]) as after:
+        colour = wall_colour(before, after)
     probes = [v[0] for v in recs.values()]
     return {
+        "wall_colour": colour,
         "loop": edit.loop(probes, len(frames)),
         "quality": edit.quality(probes),
         "frames": len(frames),
@@ -150,10 +202,11 @@ def build(panels, out):
         "breach": (range(420, 428), 4),
         "opening": (range(973, 991), 3),
         "edge": ([181, 187, 193, 196], 4),
-        "lamp": ([1008, 1012, 1015, 1018], 4),
+        "lamp": (LAMP_FRAMES, 4),
+        "vibration": (VIBRATION_FRAMES, 4),
     }
     for label, (frames, cols) in sequences.items():
-        sheet = Image.new("RGB", (cols * 360, 380 * (len(frames) // cols)))
+        sheet = Image.new("RGB", (cols * 360, 380 * math.ceil(len(frames) / cols)))
         for i, f in enumerate(frames):
             top = 300 if label == "lamp" else 420
             crop = picture(f).crop((0, top, 1080, top + 1140))
@@ -161,6 +214,18 @@ def build(panels, out):
                 crop.resize((360, 380), Image.Resampling.LANCZOS), (i % cols * 360, i // cols * 380)
             )
         sheet.save(out / f"sequence-{label}.png")
+    # Keep the full camera width at native review scale to expose the
+    # corners and joint, including at the change of inspection aperture.
+    width, height = recs[423][0]["parts"][0]["realism"]["size"]
+    crop_h = height // 3
+    frames = [*range(420, 428), *WALL_FRAMES]
+    sheet = Image.new("RGB", (2 * width, math.ceil(len(frames) / 2) * crop_h))
+    for i, f in enumerate(frames):
+        with Image.open(recs[f][1]) as raw:
+            top = height // 6
+            sheet.paste(raw.crop((0, top, width, top + crop_h)), (i % 2 * width, i // 2 * crop_h))
+    sheet.save(out / "sequence-wall.png")
+    sequences["wall"] = (frames, 2)
     (out / "sequences.json").write_text(
         json.dumps(
             {

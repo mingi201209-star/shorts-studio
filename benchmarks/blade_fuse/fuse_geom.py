@@ -93,6 +93,7 @@ SEAT_TOL = 0.00003  # 30 micrometres, smaller than two pixels in the macro view
 HOT_GAIN = 0.94
 CORE_GAIN = 1.12
 BARRIER_GAIN = 0.63
+MIN_WALL = 0.002  # mm. Keep the bevel from collapsing on the worn rim.
 
 
 def loaded_seats(st):
@@ -143,13 +144,13 @@ def jacket_point(side, angle, u, outer, wear, clearance, released=0.0):
     melt = max(0.0, wear - 1.0)
     # Abrasion sweeps the lower quadrant only. A narrow web at the
     # bottom bears on the steel while the two shoulders wear away.
-    # Keep the same profile as the web reaches zero thickness.
+    # The lip slides off the tab just before it reaches its minimum thickness.
     under = max(0.0, -dz)
     footprint = max(0.0, min(1.0, (under - 0.24) / 0.46))
     front = max(0.0, min(1.0, (loss - 0.34 * (1 - under)) / 0.60))
     shoulder = min(1.0, abs(dy) / 0.26)
     shoulder *= shoulder * (3 - 2 * shoulder)
-    # Once unloaded, the residual web retracts along the bottom face.
+    # The residual web retracts along the bottom face.
     # At full release its lip is 1.62 mm from centre, beyond the 0.9 mm
     # half-width of the flat steel. No abraded wall grows back.
     notch = footprint * front * (0.32 + 2 * shoulder + 1.30 * released * (1 - shoulder))
@@ -159,7 +160,7 @@ def jacket_point(side, angle, u, outer, wear, clearance, released=0.0):
     if outer:
         # Underside abrasion follows the axial rub track. The upper
         # surface and side walls retain their original radii.
-        radius = J - (J - R - clearance) * under**1.25
+        radius = J - (J - R - max(MIN_WALL, clearance)) * under**1.25
     y, z = dy * radius, dz * radius
     if outer and melt and dz < 0:
         # Offset the falling resin toward the viewer, away from the steel.

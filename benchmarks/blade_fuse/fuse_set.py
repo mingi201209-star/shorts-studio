@@ -388,7 +388,12 @@ class Parts:
                 a = j * width + k
                 b = (n - 1 - j) * width + k
                 faces.append((a, a + width, b - width, b))
-        self.mesh(name, verts, faces, "sleeve", "jacket", "conductor", smooth=1)
+        sleeve = self.mesh(name, verts, faces, "sleeve", "jacket", "conductor", smooth=1)
+        # The two radial saw cuts are planes. Their normals must not
+        # interpolate into the bore or the changing outside wall.
+        for face in sleeve.data.polygons:
+            if all(v % width == face.vertices[0] % width for v in face.vertices):
+                face.use_smooth = False
 
     def loom(self):
         self.stage = "loom"
