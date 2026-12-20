@@ -291,3 +291,13 @@ def test_project_and_draw():
         before = im.tobytes()
         (mark,) = fn(im, p, 0.5, on="left", since=0.1)
         assert before != im.tobytes() and mark["on"] == "left" and mark["since"] == 0.1
+
+
+def test_still_pilots():
+    from benchmarks import say_show_pilot as pilot
+
+    for shot in ("G2", "B4", "C2"):
+        result = pilot.predict(shot)
+        assert result["status"] == "PASS" and result["visibility"] == "UNMEASURED"
+    assert pilot.show_state("B4", 7)["trails"]["skid"]["px"] == 0
+    assert pilot.show_state("B4", 20)["trails"]["skid"]["px"] >= 160
