@@ -3,7 +3,7 @@ name: Andrew narration capture (edge-tts with real word timings)
 # WebSocket, which the dev container cannot open). Starts only when the request file changes. Uploads only this run's artifact.
 on:
   push:
-    branches: ['claude/**', 'codex/ep71-differential']
+    branches: ['claude/**', 'codex/ep71-differential', 'ep72-muffler-drain']
     paths:
       - examples/experiments/andrew-narration-request.json
 permissions:

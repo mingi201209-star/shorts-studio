@@ -1,0 +1,372 @@
+"""EP.72. Cycles renderer: poses the film's parts from muffler_sim, measures what the camera sees, checks seats and clearances.
+
+Importable without Blender (the tests read JOINTS, ANCHORS and the sources' hash); everything that draws needs bpy."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+import time
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from benchmarks import part_contact  # noqa: E402
+from benchmarks.muffler_drain import muffler_say_show as say  # noqa: E402
+from benchmarks.muffler_drain import muffler_sim as sim  # noqa: E402
+from benchmarks.muffler_drain import muffler_timeline as tl  # noqa: E402
+
+try:
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Matrix, Vector
+    from mathutils.bvhtree import BVHTree
+
+    from benchmarks.lf02_moon import common as c  # noqa: E402
+    from benchmarks.muffler_drain import muffler_set as MS  # noqa: E402
+    from benchmarks.realism import look as RL  # noqa: E402
+    from benchmarks.realism import params as RP  # noqa: E402
+    from benchmarks.wheel_off import wheel_set as WS  # noqa: E402
+except ModuleNotFoundError as e:
+    if e.name not in ("bpy", "bpy_extras", "mathutils", "bmesh"):
+        raise
+    bpy = None  # (a test run)
+
+FRAME = (1080, 1920)
+HERE = Path(__file__).resolve().parent
+NOT_PARTS = (None, "graphic", "scenery", "fx")
+ANCHORS = sim.ANCHORS
+JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
+SEATS = sim.SEATS
+# bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
+BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
+            "left_clamp", "right_clamp", "pencil")
+FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 2.0, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 1.8, "I2-seal": 1.8}
+
+
+def arguments():
+    p = argparse.ArgumentParser()
+    p.add_argument("--source", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--res-scale", type=float, default=0.5)
+    p.add_argument("--samples", type=int, default=16)
+    p.add_argument("--frames", default="0-0")
+    p.add_argument("--list", default="")
+    p.add_argument("--telemetry-only", action="store_true")
+    p.add_argument("--clip-check", action="store_true")
+    p.add_argument("--no-trees", action="store_true")
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    return p.parse_args(argv)
+
+
+def sources_sha():
+    files = ["render_muffler_film", "muffler_set", "muffler_geom", "muffler_sim", "muffler_timeline", "muffler_say_show", "../part_contact",
+             "../realism/look", "../realism/params"]
+    return hashlib.sha256(b"".join((HERE / (f + ".py")).read_bytes() for f in files)).hexdigest()
+
+
+# ---------------------------------------------------------------- build
+
+
+def build(source, samples=16, fx=True, trees=False):
+    """The whole scene once: the car's file opens first (it replaces the scene), then the road, the film's parts, the light."""
+    car = MS.sedan(source)
+    sc = bpy.context.scene
+    WS.render_setup(sc, samples)
+    sc.cycles.transparent_max_bounces = 32
+    cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Lens"))
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    world, pavement, plane = MS.road()
+    M = MS.materials(world["W"], pavement)
+    film = MS.film_parts(M)
+    light = MS.sky(sc)
+    fill = bpy.data.objects.new("Sky bounce", bpy.data.lights.new("Sky bounce", "AREA"))
+    sc.collection.objects.link(fill)
+    fill.data.shape, fill.data.color = "DISK", (0.80, 0.88, 1.0)
+    fill.visible_camera = False
+    fill.rotation_mode = "QUATERNION"
+    bpy.context.view_layer.update()
+    cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
+    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
+               shown=[], groups={}, M=M)
+    bevelled = [o for o in film.values() if o["part"] in BEVELLED]
+    ctx["realism"] = RL.upgrade(sc, cam, parts=bevelled, R=RP.QUALITY, world="keep")
+    ctx["sky"] = [n for n in sc.world.node_tree.nodes if n.bl_idname == "ShaderNodeBackground"]
+    ctx["sky0"] = [n.inputs["Strength"].default_value for n in ctx["sky"]]
+    ctx["sky_linked"] = [n.inputs["Strength"].is_linked for n in ctx["sky"]]
+    return ctx
+
+
+# ---------------------------------------------------------------- measuring
+
+
+def px(ctx, p) -> list[float] | None:
+    uv = world_to_camera_view(ctx["sc"], ctx["cam"], Vector(p))
+    if uv.z <= 0:
+        return None
+    return [round(uv.x * FRAME[0], 1), round((1.0 - uv.y) * FRAME[1], 1)]
+
+
+def _local(o, dg) -> np.ndarray:
+    me = o.evaluated_get(dg).data
+    co = np.empty(3 * len(me.vertices), np.float64)
+    me.vertices.foreach_get("co", co)
+    return co.reshape(-1, 3)
+
+
+def _group_verts(ctx, st, name) -> tuple[np.ndarray, list]:
+    """A group's world points off the evaluated meshes as they stand now, and its objects."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    out, objs = [], []
+    for mesh, piece in sim.group(st, name):
+        o = ctx["film"][mesh]
+        if o.hide_render:
+            continue
+        V = sim.inside(_local(o, dg), piece)
+        if name == "steam":
+            V = V.mean(0, keepdims=True)
+        if len(V):
+            m = np.array(o.matrix_world)
+            out.append(V @ m[:3, :3].T + m[:3, 3])
+            objs.append(o)
+    return (np.concatenate(out) if out else np.zeros((0, 3))), objs
+
+
+def _screen(ctx, P) -> np.ndarray:
+    """1080 x 1920 pixels of world points through the camera as posed."""
+    cam = ctx["cam"]
+    m = np.array(cam.matrix_world.inverted())
+    q = P @ m[:3, :3].T + m[:3, 3]
+    d = np.maximum(-q[:, 2], 1e-6)
+    k = 1080 * cam.data.lens / 36.0
+    return np.stack([540 + k * q[:, 0] / d, 960 - k * q[:, 1] / d], 1)
+
+
+def _box01(P) -> list[float]:
+    if not len(P):
+        return [0.0] * 4
+    lo, hi = P.min(0), P.max(0)
+    return [round(float(v), 5) for v in (lo[0] / 1080, hi[0] / 1080, 1 - hi[1] / 1920, 1 - lo[1] / 1920)]
+
+
+def visible_share(ctx, P, own) -> float:
+    """The share of a subject's points in the picture that nothing else stands in front of (rays from the lens; clear drops and vapour
+    hide nothing; the last 1.2 mm is the subject's own seat)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    eye = ctx["cam"].matrix_world.translation
+    S = _screen(ctx, P)
+    P = P[np.all((S >= 0) & (S <= (1080, 1920)), axis=1)]
+    if not len(P):
+        return 0.0
+    P = P[:: max(1, len(P) // 48)]
+    others = []
+    lo, hi = np.minimum(P.min(0), eye) - 1e-3, np.maximum(P.max(0), eye) + 1e-3
+    for o in ctx["shown"]:
+        if o in own or o["part"] in ("spray", "fx"):
+            continue
+        b = np.array([tuple(o.matrix_world @ Vector(v)) for v in o.bound_box])
+        if np.all(b.max(0) >= lo) and np.all(b.min(0) <= hi):
+            inv = o.matrix_world.inverted()
+            others.append((o, inv, inv @ eye))
+    seen = 0
+    for p in P:
+        p = Vector(p)
+        reach = 1 - 0.0012 / max(0.0013, (p - eye).length)
+        for o, inv, e in others:
+            d = (inv @ p - e) * reach
+            if o.ray_cast(e, d.normalized(), distance=d.length, depsgraph=dg)[0]:
+                break
+        else:
+            seen += 1
+    return round(seen / len(P), 3)
+
+
+# ---------------------------------------------------------------- one frame
+
+
+def _lights(ctx, st):
+    sun, k = ctx["sun"], st["sun"]
+    sun.data.energy = MS.SUN * k
+    el = math.radians(MS.SUN_ELEV * (0.35 + 0.65 * k))  # it sinks as it fades
+    d = Vector((*MS.SUN_FROM, 0.0)).normalized()
+    sun.rotation_quaternion = (-Vector((d.x * math.cos(el), d.y * math.cos(el), math.sin(el)))).to_track_quat("-Z", "Y")
+    for n, s, linked in zip(ctx["sky"], ctx["sky0"], ctx["sky_linked"]):
+        if not linked:
+            n.inputs["Strength"].default_value = s * (0.10 + 0.90 * k)
+    fill, w = ctx["fill"], FILL_W.get(st["segment"], 0.0)
+    loc, aim = Vector(st["cam"]["loc"]), Vector(st["cam"]["target"])
+    reach = (aim - loc).length
+    fill.data.energy = w * reach**2 * 6.0
+    if w:
+        side = (aim - loc).cross(Vector((0, 0, 1))).normalized()
+        at = loc + side * 0.45 * reach
+        at.z = max(0.02, at.z - 0.05 * reach)
+        fill.location, fill.data.size = at, 0.7 * reach
+        fill.rotation_quaternion = (aim - at).to_track_quat("-Z", "Y")
+
+
+def place(ctx, st):
+    """Poses the whole scene at a timeline state (a pure function of it) and measures it."""
+    on_car = st["set"] == "car"
+    root = ctx["C"]["root"]
+    root.location = (0.0, st["car_y"], 0.0)
+    turn = Matrix.Rotation(-st["car_y"] / ctx["C"]["geom"]["tyre_radius"], 4, "X").to_quaternion()
+    for w in ctx["C"]["wheels"].values():
+        w["node"].rotation_quaternion = turn
+    P = sim.pose(st)
+    ride = Matrix.Translation((0.0, st["car_y"], 0.0)) if on_car else Matrix.Identity(4)
+    shown = list(ctx["car"]) if on_car else []
+    for name, o in ctx["film"].items():
+        on = name in P and (ctx["fx"] or o["part"] != "fx")
+        if o.hide_render == on:
+            o.hide_render = not on
+        if on:
+            o.matrix_world = ride @ Matrix(P[name].tolist())
+            shown.append(o)
+    for o in ctx["car"]:
+        if o.hide_render == on_car:
+            o.hide_render = not on_car
+    for name, V in sim.morph(st).items():
+        me = ctx["film"][name].data
+        me.vertices.foreach_set("co", np.asarray(V, np.float32).ravel())
+        me.update()
+    MS.tint([o for o in shown if o["part"] in ("muffler", "water", "ph_strip")], st)
+    _lights(ctx, st)
+    c.apply_cam(ctx["cam"], st["cam"], clip=(0.004, 6000.0))
+    ctx["shown"] = shown
+    bpy.context.view_layer.update()
+    names = dict.fromkeys(say.SUBJECTS[st["segment"]] + st["subject"] + ((st["part"]["name"],) if st["part"] else ()))
+    measured = {n: _group_verts(ctx, st, n) for n in names if n in sim.GROUPS or n == "rust hole"}
+    ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}
+    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "can", "car_y", "tau", "depth", "dirt", "rust", "grow", "run", "shell", "ph",
+                               "drill", "drip_t", "putty", "sun", "needle", "water_z", "events")}
+    info["points"] = {"hole": px(ctx, (0, 0, tl.LOW) if st["set"] == "bench" else (tl.CX, tl.CY, sim.HUNG))}
+    boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
+    info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))
+    seen = {n: visible_share(ctx, V, measured[n][1]) for n, (V, _) in measured.items() if len(V)}
+    info["show"] = say.row(st, {n: dict(say.measured_box(boxes[n]), visible=seen[n]) for n in say.SUBJECTS[st["segment"]] if n in boxes})
+    if st["part"]:
+        n = st["part"]["name"]
+        info.update(part=n, part_box=_box01(boxes.get(n, np.zeros((0, 2)))), part_visible=seen.get(n, 0.0))
+    return info
+
+
+def hero(ctx, st):
+    """What the lens focuses on and the rim light follows: the shot's part, or its subject."""
+    name = st["part"]["name"] if st["part"] else st["subject"][0]
+    return ctx["groups"].get(name) or [o for o in ctx["shown"] if o["part"] in ("muffler", "old_muffler")]
+
+
+def no_blur(ctx, st):
+    """The drill's flutes stay readable, and what is born in mid-shot (a drop, a chip, a puff) has no pose before it to blur from."""
+    return [o for o in ctx["shown"] if o["part"] in ("drill", "spray", "fx")]
+
+
+# ---------------------------------------------------------------- the checks
+
+
+def _solid(ctx):
+    return [o for o in ctx["shown"] if o["part"] not in NOT_PARTS] + [ctx["plane"]]
+
+
+def contact_check(ctx, st=None):
+    """Every part on its seat (benchmarks/part_contact.py). Drops and chips in the air are free; so is the rotted can until it settles."""
+    return part_contact.check(_solid(ctx), JOINTS, ANCHORS, free=sim.free_parts(st) if st else ("spray",))
+
+
+def _tree(o, dg):
+    me, mw = o.evaluated_get(dg).data, o.matrix_world
+    return BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+
+
+def clip_check(ctx, st=None):
+    """Pairs of shown parts whose surfaces cross, except the declared seats (pressed, welded or wet)."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    objects, bounds = _solid(ctx), {}
+    for o in objects:
+        b = np.array([tuple(o.matrix_world @ Vector(p)) for p in o.bound_box])
+        bounds[o] = b.min(axis=0), b.max(axis=0)
+    bad, trees = [], {}
+    for a, b in combinations(objects, 2):
+        if a["part"] == b["part"] or frozenset((a["part"], b["part"])) in SEATS or {a["part"], b["part"]} == {"spray", "road"}:
+            continue
+        (lo, hi), (l, h) = bounds[a], bounds[b]
+        if np.any(hi < l) or np.any(h < lo):
+            continue
+        for o in (a, b):
+            if o not in trees:
+                trees[o] = _tree(o, dg)
+        if trees[a].overlap(trees[b]):
+            bad.append(f"{a.name} x {b.name}")
+    return bad
+
+
+# ---------------------------------------------------------------- frames
+
+
+def still_setup(ctx, out_dir):
+    """Nothing of its own: the still check poses with place() and lights with the film's own lamps."""
+    return ctx
+
+
+def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
+    """Frame f the film's way (motion blur from f-1/f+1 inside the shot, the drift, focus and rim on the hero)."""
+    n = tl.frame_count()
+    st = tl.frame_state(f, segs)
+    holder = {}
+
+    def pose_at(g):
+        holder[g] = place(ctx, st if g == f else tl.frame_state(max(0, min(n - 1, g)), segs))
+        return holder[g]
+
+    place(ctx, st)
+    rec = RL.render_frame(ctx["realism"], pose_at, f, tl.FPS, segment_of=lambda g: tl.frame_state(max(0, min(n - 1, g)), segs)["segment"],
+                          hero=hero(ctx, st), path=path, last=n - 1, no_blur=no_blur(ctx, st))
+    return holder.get(f) or place(ctx, st), {k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from", "render_seconds")}
+
+
+def main():
+    a = arguments()
+    a.out.mkdir(parents=True, exist_ok=True)
+    ctx = build(a.source, a.samples, trees=not a.no_trees)
+    sc = ctx["sc"]
+    sc.render.resolution_x, sc.render.resolution_y = round(FRAME[0] * a.res_scale), round(FRAME[1] * a.res_scale)
+    sc.render.resolution_percentage = 100
+    segs = tl.segments()
+    a0, b0 = (int(v) for v in a.frames.split("-"))
+    frames = [int(v) for v in a.list.split(",")] if a.list else list(range(a0, b0 + 1))
+    out = []
+    for f in frames:
+        t0 = time.time()
+        st = tl.frame_state(f, segs)
+        if a.telemetry_only:
+            info = place(ctx, st)
+            info["gaps"] = contact_check(ctx, st)
+            if a.clip_check:
+                info["clips"] = clip_check(ctx, st)
+            out.append({"frame": f, "segment": st["segment"], "parts": [info]})
+            print("MUFFLER_TELEMETRY " + json.dumps({"frame": f, "segment": st["segment"], **{k: info.get(k) for k in (
+                "part_box", "part_visible", "subject_box", "clips", "gaps")}}), flush=True)
+            continue
+        path = a.out / f"frame_{f:05d}.png"
+        info, real = render_one(ctx, f, segs, path)
+        place(ctx, st)
+        info["clips"] = clip_check(ctx, st)  # (every rendered frame carries its clip and contact checks)
+        info["gaps"] = contact_check(ctx, st)
+        print("MUFFLER_CLIP " + json.dumps({"frame": f, "segment": st["segment"], "clips": info["clips"], "gaps": info["gaps"]}), flush=True)
+        info["realism"] = real
+        info["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        rec = {"frame": f, "segment": st["segment"], "split": False, "parts": [info], "render_seconds": round(time.time() - t0, 1)}
+        out.append(rec)
+        print("MUFFLER_FILM_FRAME " + json.dumps(rec), flush=True)
+    (a.out / f"muffler-film-frames-{frames[0]:05d}.json").write_text(json.dumps({"renderer_source_sha256": sources_sha(), "frames": out}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

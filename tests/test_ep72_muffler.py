@@ -1,0 +1,280 @@
+"""EP.72 acceptance tests that need neither Blender nor the recording."""
+
+import json
+import math
+import re
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from benchmarks import hook_gate, part_contact
+from benchmarks.muffler_drain import muffler_geom as g
+from benchmarks.muffler_drain import muffler_say_show as say
+from benchmarks.muffler_drain import muffler_sim as sim
+from benchmarks.muffler_drain import muffler_timeline as tl
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def state(label, share=0.6):
+    s = next(s for s in tl.segments() if s["label"] == label)
+    return tl.frame_state(math.ceil((s["t0"] + share * (s["t1"] - s["t0"])) * tl.FPS))
+
+
+def closed(mesh):
+    edges = Counter(tuple(sorted(e)) for f in mesh[1] for e in zip(f, tuple(f[1:]) + tuple(f[:1])))
+    return set(edges.values()) == {2}
+
+
+# ---------------------------------------------------------------- geometry
+
+
+def test_can_is_real_size_and_closed():
+    for half in (False, True):
+        for hole in (False, True):
+            V, F = g.shell(half=half, hole=hole)
+            assert closed((V, F))
+            assert np.ptp(V[:, 0]) == pytest.approx(18 * g.IN) and np.ptp(V[:, 2]) == pytest.approx(5 * g.IN, abs=1e-4)
+    for mesh in (g.cap(1), g.cap(-1, True), g.pool_mesh(0.009), g.putty(), g.stand(0.17)[0:2], g.baffle(0.088)):
+        edges = Counter(tuple(sorted(e)) for f in mesh[1] for e in zip(f, tuple(f[1:]) + tuple(f[:1])))
+        assert max(edges.values()) <= 2
+
+
+def test_hole_is_an_eighth_at_the_lowest_point():
+    whole, cut = g.shell(hole=True)[0], g.shell(hole=False)[0]
+    near = whole[(np.hypot(whole[:, 0], whole[:, 1]) < 0.004) & (whole[:, 2] < 0)]
+    r = np.hypot(near[:, 0], near[:, 1])
+    assert r.min() == pytest.approx(g.IN / 16, abs=3e-5)
+    assert np.hypot(cut[:, 0], cut[:, 1])[cut[:, 2] < 0].min() < 1e-4
+    assert near[:, 2].min() == pytest.approx(-g.B, abs=5e-5)
+
+
+def test_water_stays_in_the_can_and_under_the_tubes():
+    for depth in np.linspace(0.001, g.POOL_MAX, 9):
+        V = g.pool_points(depth)
+        assert np.all((V[:, 1] / (g.A - g.WALL)) ** 2 + (V[:, 2] / (g.B - g.WALL)) ** 2 < 1)
+        assert V[:, 2].max() < min(g.TUBES_Z) - g.TUBE_R
+        assert V[:, 1].min() >= 0 and np.allclose(V.shape, g.pool_mesh(0.009)[0].shape)
+    assert g.pool_litres(0.009) > g.pool_litres(0.004) > 0
+
+
+def test_physics():
+    p = sim.muffler_physics()
+    assert p["status"] == "PASS", p
+    assert 200 < p["pipe_over_hole"] < 250
+    assert g.pail_volume(g.pail_level(g.WATER_M3)) == pytest.approx(g.WATER_M3, rel=1e-3)
+
+
+def test_the_whole_can_stays_on_or_over_the_road():
+    V = np.concatenate([p["mesh"][0] for p in sim.parts().values() if p["part"] == "old_muffler"])
+    low = {t: ((V @ sim.fall(t)[:3, :3].T)[:, 2].min() + sim.fall(t)[2, 3]) for t in (-0.4, -0.1, 0.0, 0.2, 0.34, 0.5, 0.8, 1.2)}
+    assert min(low.values()) > 0 and low[0.0] < 3e-4 and low[1.2] < 3e-4
+    assert low[-0.4] > low[-0.1] > low[0.0]
+
+
+def test_drop_swells_lets_go_and_splashes():
+    at = (0, 0, 0.16)
+    size = [np.linalg.norm(sim.drip(t, at)["Hanging drop 0"][:3, 0]) for t in (0.3, 0.5, 0.8)]
+    assert size == sorted(size) and size[-1] <= sim.DROP_R + 1e-9
+    z = [sim.drip(t, at)["Falling drop 0"][2, 3] for t in (0.02, 0.1, 0.2)]
+    assert z == sorted(z, reverse=True)
+    assert any(n.startswith("Splash") for n in sim.drip(sim.fall_seconds(0.16) + 0.06, at))
+    assert not any(n.startswith("Falling") for n in sim.drip(-0.1, at))
+
+
+# ---------------------------------------------------------------- seats, measured on the meshes
+
+
+def _tris(F):
+    return np.array([(f[0], f[i], f[i + 1]) for f in F for i in range(1, len(f) - 1)])
+
+
+def _nearest(C, P, k):
+    """The k nearest of the centres C to each of P."""
+    C, out = C.astype(np.float32), []
+    for i in range(0, len(P), 250):
+        q = P[i:i + 250].astype(np.float32)
+        d = (q * q).sum(1)[:, None] + (C * C).sum(1)[None] - 2 * q @ C.T
+        out.append(np.argpartition(d, k - 1, axis=1)[:, :k])
+    return np.concatenate(out)
+
+
+def _gap(A, B):
+    """Least distance from a vertex or face centre of one mesh to the other's surface, both ways (part_contact.measure without Blender)."""
+    best = np.inf
+    for (V, T), (W, U) in ((A, B), (B, A)):
+        P = np.concatenate([V, V[T].mean(1)])
+        lo, hi = W.min(0) - 0.003, W.max(0) + 0.003
+        P = P[((P >= lo) & (P <= hi)).all(1)]
+        P = P[:: len(P) // 2500 + 1]
+        if not len(P):
+            continue
+        tri = W[U]
+        big = np.linalg.norm(tri - tri.mean(1)[:, None], axis=2).max(1) > 0.03
+        pairs = []
+        if (~big).any():
+            idx = np.nonzero(~big)[0]
+            k = min(10, len(idx))
+            near = _nearest(tri[idx].mean(1), P, k)
+            pairs.append((np.repeat(P, k, 0), tri[idx[near.ravel()]]))
+        for i in np.nonzero(big)[0][:400]:
+            pairs.append((P, np.broadcast_to(tri[i], (len(P), 3, 3))))
+        for p, t in pairs:
+            best = min(best, float(_point_triangle(p, t[:, 0], t[:, 1], t[:, 2]).min()))
+    return best
+
+
+def _point_triangle(p, a, b, c):
+    ab, ac, ap = b - a, c - a, p - a
+    n = np.cross(ab, ac)
+    nn = (n * n).sum(1) + 1e-30
+    w, v = (np.cross(ab, ap) * n).sum(1) / nn, (np.cross(ap, ac) * n).sum(1) / nn
+    d = np.full(len(p), np.inf)
+    ok = (v >= 0) & (w >= 0) & (v + w <= 1)
+    d[ok] = (abs((ap * n).sum(1)) / np.sqrt(nn))[ok]
+    for q, r in ((a, b), (b, c), (c, a)):
+        e = r - q
+        t = np.clip(((p - q) * e).sum(1) / ((e * e).sum(1) + 1e-30), 0, 1)
+        d = np.minimum(d, np.linalg.norm(p - q - t[:, None] * e, axis=1))
+    return d
+
+
+BENCH_AND_PROPS = ("B2-water", "C4-cool", "D2-beads", "E2-strip", "F4-through", "G1-add", "G4-drops", "H2-eighth")
+
+
+@pytest.mark.parametrize("label", BENCH_AND_PROPS + ("C2-muffler", "I2-seal"))
+def test_every_part_sits_on_its_neighbour(label):
+    st = state(label, 0.75)
+    parts, V = sim.parts(), sim.points(st)
+    meshes = {}
+    for n, v in V.items():
+        p = parts[n]["part"]
+        if p in ("fx", "spray"):
+            continue
+        W, T = meshes.get(p, (np.zeros((0, 3)), np.zeros((0, 3), int)))
+        meshes[p] = np.concatenate([W, v]), np.concatenate([T, _tris(parts[n]["mesh"][1]) + len(W)])
+    meshes["road"] = np.array([[-3, -3, 0], [3, -3, 0], [3, 3, 0], [-3, 3, 0.0]]), np.array([[0, 1, 2], [0, 2, 3]])
+    joints = [j for j in sim.JOINTS if j["a"] in meshes and j["b"] in meshes]
+    gaps = {(j["a"], j["b"]): _gap(meshes[j["a"]], meshes[j["b"]]) for j in joints}
+    if st["set"] == "flip":  # the loose can lies on its seams
+        gaps["muffler", "road"] = _gap(meshes["muffler"], meshes["road"])
+    anchors = sim.ANCHORS
+    if st["set"] == "car":  # the CC0 body is not in the repo: its floor is measured, and what bolts to it must reach it
+        for p in ("left_bracket", "right_bracket", "tail_bracket", "heat_shield"):
+            assert meshes[p][0][:, 2].max() == pytest.approx(g.FLOOR_Z, abs=part_contact.CONTACT_TOL)
+        anchors += ("left_bracket", "right_bracket", "tail_bracket", "heat_shield", "pipe_strap")
+    assert part_contact.judge(list(meshes), gaps, joints, anchors, sim.free_parts(st)) == []
+
+
+def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
+    from benchmarks.muffler_drain import render_muffler_film as film
+
+    known = {p["part"] for p in sim.parts().values()} | {"road", "body"} | set(sim.WHEELS) | {k + "_support" for k in sim.WHEELS}
+    assert {p for j in film.JOINTS for p in (j["a"], j["b"])} <= known
+    assert set(film.ANCHORS) <= known and "fx" in film.NOT_PARTS
+    assert part_contact.judge(["road", "stand_0"], {("road", "stand_0"): 0.002}, film.JOINTS, film.ANCHORS) != []
+    assert part_contact.no_floating([dict(frame=0, segment="A1-fall", parts=[{}])])["status"] == "FAIL"
+    assert len(film.sources_sha()) == 64
+
+
+# ---------------------------------------------------------------- timeline and script
+
+
+@pytest.mark.parametrize("gate", ["pace", "opening_hook", "first_second", "part_closeup", "scene_alignment", "visible_action", "loop_seam"])
+def test_timeline_gate(gate):
+    r = getattr(tl, gate)()
+    assert r["status"] == "PASS", r["problems"]
+
+
+def test_script():
+    lines = say.LINES
+    n = sum(len(x.split()) for x in lines)
+    assert len(lines) == 9 and 150 <= n <= 175
+    assert 45 <= tl.total_seconds() <= 55
+    for x in lines:
+        assert not x.split()[0].endswith(",")
+    script = tl.pace()["script"]
+    assert script["payoff_line"] == 8 and set(script["named_in_line"]) == {"muffler", "weep hole"}
+    assert tl.line_starts()[7] / tl.total_seconds() >= 0.70
+    assert "hole" not in " ".join(lines[:6]).lower()
+    assert hook_gate.length_rule(tl.total_seconds()) == []
+
+
+def test_visible_action_fails_on_a_frozen_film():
+    rows = [tl.frame_state(f) for f in range(0, tl.frame_count(), 3)]
+    for r in rows:
+        r.update(depth=0.0, dirt=0.0, shell=0, drip_t=None)
+    assert tl.visible_action(rows)["status"] == "FAIL"
+
+
+def test_stills_cover_the_film():
+    stills = tl.still_frames()
+    assert stills[0] == (0, "A1-fall") and stills[-1][0] == tl.frame_count() - 1
+    assert 20 <= len(stills) <= 28
+    assert all(tl.frame_state(f)["segment"] == label for f, label in stills)
+
+
+def test_say_show_prediction():
+    r = say.predict()
+    assert r["status"] == "PASS", r["problems"]
+    assert sum(c["kind"] == "exempt" for c in say.CLAIMS) == 0
+    assert all(o["visible"] is None for f in (0, 400, 900) for o in say.show_state(f)["objects"].values())
+
+
+def test_say_show_needs_the_action():
+    from benchmarks.say_show import say_show
+
+    lo, hi = (int(t * tl.FPS) for t in (tl.word_at(6, "through") - 0.3, tl.word_end(6, "through") + 0.4))
+    rows = [say.show_state(f) for f in range(lo, hi)]
+    for r in rows:
+        r["state"] = dict(r["state"], through=False)
+    claims = [c for c in say.CLAIMS if c["word"] == "through"]
+    problems = say_show(claims, rows, tl, say.LINES, tl.cards(), tl.FPS)["problems"]
+    assert any("through event" in p for p in problems)
+
+
+# ---------------------------------------------------------------- look, files, workflow
+
+
+def test_no_toy_colours_and_nothing_glows():
+    src = (ROOT / "benchmarks/muffler_drain/muffler_set.py").read_text()
+    assert "Emission" not in src and "ShaderNodeEmission" not in src
+    for rgb in re.findall(r"\((0\.\d+), (0\.\d+), (0\.\d+)(?:, 1)?\)", src):
+        r, gr, b = map(float, rgb)
+        top, low = max(r, gr, b), min(r, gr, b)
+        # a saturated colour may only be dark (rust, foul water, the turned pH paper), never bright
+        assert top - low <= 0.38 and (top < 0.40 or low / top > 0.3), rgb
+    render = (ROOT / "benchmarks/muffler_drain/render_muffler_film.py").read_text()
+    assert "R=RP.QUALITY" in render and 'world="keep"' in render and "WW.grade" not in src + render
+
+
+def test_edit_layer_runs_on_every_shot():
+    from PIL import Image
+
+    from benchmarks.muffler_drain import assemble_muffler_film as film
+    from benchmarks.muffler_drain import muffler_overlay
+
+    assert film.text_on_screen()["status"] == "PASS"
+    for s in tl.segments():
+        st = state(s["label"])
+        im = Image.new("RGB", (270, 480), (90, 86, 80))
+        out = muffler_overlay.frame(im, [], st, {"hole": [135, 240]})
+        assert out.size == im.size
+        if s["shot"].get("circle"):
+            assert out.tobytes() != muffler_overlay.frame(im, [], st, {"hole": None}).tobytes()
+
+
+def test_workflow_and_docs():
+    w = (ROOT / ".github/workflows/ep72-muffler-film.yml").read_text()
+    assert "branches: [ep72-muffler-drain]" in w and "examples/experiments/muffler-film-request.json" in w
+    assert "render_muffler_film.py" in w and "benchmarks/muffler_drain/assemble_muffler_film.py" in w and "open_diff" not in w
+    for name in ("still-check", "andrew-narration"):
+        assert "'ep72-muffler-drain'" in (ROOT / f".github/workflows/{name}.yml").read_text()
+    plan = (ROOT / "docs/episodes/ep72-plan.md").read_text()
+    assert "| Cut | Problem and response | Visible evidence |" in plan
+    for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
+        assert (ROOT / "docs/episodes" / link).exists()
+    beats = json.loads((tl.AUDIO_DIR / "plan.json").read_text())["variants"][0]["beats"]
+    assert [b["narration_en"] for b in beats] == say.LINES

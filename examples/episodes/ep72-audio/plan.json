@@ -1,0 +1,54 @@
+{
+  "variants": [
+    {
+      "id": "a",
+      "beats": [
+        {
+          "narration_en": "This muffler just rotted off its own car. And the rust started on the inside.",
+          "start": 0.0,
+          "end": 4.12
+        },
+        {
+          "narration_en": "Burn one gallon of gas, and your engine makes about a gallon of water. It goes out the back as steam.",
+          "start": 4.31,
+          "end": 9.79
+        },
+        {
+          "narration_en": "But first it passes through this big steel can. That's the muffler. On a short trip, it never gets fully hot.",
+          "start": 9.98,
+          "end": 16.02
+        },
+        {
+          "narration_en": "So the steam hits cool metal and beads up into drops. They trickle down and pool at the lowest point.",
+          "start": 16.21,
+          "end": 21.53
+        },
+        {
+          "narration_en": "And that puddle isn't clean. Gases in the exhaust make it acidic, and it sits right on the steel.",
+          "start": 21.72,
+          "end": 27.0
+        },
+        {
+          "narration_en": "Park it overnight, and the puddle stays. Night after night, the bottom rusts through from the inside.",
+          "start": 27.19,
+          "end": 32.83
+        },
+        {
+          "narration_en": "So the maker adds one tiny hole, right at the lowest point. Now the water drips out, drop by drop.",
+          "start": 33.02,
+          "end": 38.51
+        },
+        {
+          "narration_en": "That's the weep hole. It's about an eighth of an inch wide. The tailpipe opening is over two hundred times bigger.",
+          "start": 38.7,
+          "end": 44.83
+        },
+        {
+          "narration_en": "If yours drips, leave it alone. Seal it shut, and one day…",
+          "start": 45.02,
+          "end": 48.51
+        }
+      ]
+    }
+  ]
+}

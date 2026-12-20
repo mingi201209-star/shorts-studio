@@ -1,0 +1,279 @@
+"""EP.72. The meshes of muffler_sim as Blender objects, their worn metal, and the road they stand on.
+
+Two sets share one sunlit shoulder of EP.66's highway: the CC0 sedan with its exhaust underneath, and the sectioned can on two steel
+saddles (the car hidden). Muted metal, rust, rubber and water only: nothing painted bright, nothing that glows."""
+
+from __future__ import annotations
+
+import numpy as np
+
+import bpy
+from mathutils import Matrix, Vector
+
+from benchmarks.brake_vanes import vane_set as VS
+from benchmarks.doorhandle import door_real as R
+from benchmarks.fuel_breakaway import fuel_set
+from benchmarks.open_diff.diff_set import mount_hubs
+from benchmarks.wheel_off import wheel_set as WS
+from benchmarks.wheel_off import wheel_world as WW
+
+from . import muffler_geom as G
+from . import muffler_sim as sim
+
+SUN_FROM, SUN_ELEV = (-0.60, -0.80), 18.0  # low from behind the car's left corner, so it reaches in under the bumper
+SUN_COLOUR = (1.0, 0.74, 0.50)
+SKY, SUN = 0.75, 6.0  # EP.66's light
+SHOULDER_X = -3.35  # the world moves over so the car stands on the paved shoulder
+
+
+# ---------------------------------------------------------------- materials
+
+
+def _l(mt, a, b):
+    mt.node_tree.links.new(a, b)
+
+
+def _info(mt):
+    """The object's colour as (rust or pH, dirt, -): what muffler_sim.tint gives for the frame."""
+    return WW._sep(mt, WS._n(mt, "ShaderNodeObjectInfo").outputs["Color"])
+
+
+def _stretched(mt, co, scale):
+    m = WS._n(mt, "ShaderNodeMapping")
+    m.inputs["Scale"].default_value = scale
+    _l(mt, co, m.inputs["Vector"])
+    return m.outputs["Vector"]
+
+
+def metal(name, colour, rough, grime=0.35, grain=None, bump=0.12, rust=0.0):
+    """Worn bare metal: a rolled or brushed grain, a film of road dirt in blotches, rust starting where the dirt sits."""
+    mt = R.pbr(name, colour, rough, 1.0)
+    b, co = R.bsdf(mt), WW._co(mt)
+    fine = WW._noise(mt, _stretched(mt, co, grain or (1, 1, 1)), 900.0 if grain is None else 260.0, 6.0)
+    film = WW._ramp(mt, WW._noise(mt, co, 22.0, 7.0, 0.62), 0.42, 0.74, 0.0, grime)
+    dirty = WW._mix(mt, film, WW._mix(mt, WW._ramp(mt, fine, 0.3, 0.7, 0.0, 0.35), colour, tuple(0.62 * c for c in colour)), (0.085, 0.068, 0.052))
+    if rust:
+        spots = WW._ramp(mt, WW._noise(mt, co, 85.0, 9.0, 0.66), 0.60 - 0.12 * rust, 0.74 - 0.12 * rust)
+        dirty = WW._mix(mt, spots, dirty, (0.15, 0.066, 0.030))
+        _l(mt, WW._mixf(mt, spots, 1.0, 0.12), b.inputs["Metallic"])
+        film = WW._math(mt, "MAXIMUM", film, spots)
+    else:
+        _l(mt, WW._mixf(mt, film, 1.0, 0.25), b.inputs["Metallic"])
+    _l(mt, dirty, b.inputs["Base Color"])
+    _l(mt, WW._math(mt, "ADD", WW._mixf(mt, film, rough, 0.82), WW._ramp(mt, fine, 0.3, 0.7, -0.06, 0.08), clamp=True), b.inputs["Roughness"])
+    _l(mt, WW._bump(mt, fine, bump, 0.0004), b.inputs["Normal"])
+    return mt
+
+
+def _rust_colour(mt, co):
+    """Scale and blooms of iron oxide: near-black scale, brown body, a dull orange dust only in the youngest patches."""
+    big, fine = WW._noise(mt, co, 38.0, 9.0, 0.65), WW._noise(mt, co, 420.0, 8.0, 0.7)
+    c = WW._mix(mt, WW._ramp(mt, big, 0.34, 0.62), (0.032, 0.018, 0.012), (0.115, 0.052, 0.026))
+    return WW._mix(mt, WW._ramp(mt, fine, 0.56, 0.78, 0.0, 0.55), c, (0.23, 0.105, 0.042)), big, fine
+
+
+def old_steel():
+    mt = R.pbr("Rusted through steel", (0.1, 0.05, 0.03), 0.88, 0.12)
+    b, co = R.bsdf(mt), WW._co(mt)
+    c, big, fine = _rust_colour(mt, co)
+    bare = WW._ramp(mt, WW._noise(mt, co, 14.0, 8.0, 0.6), 0.60, 0.70, 0.0, 0.7)  # what is left of the steel's own skin
+    _l(mt, WW._mix(mt, bare, c, (0.20, 0.185, 0.165)), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, bare, 0.08, 0.85), b.inputs["Metallic"])
+    _l(mt, WW._mixf(mt, bare, 0.92, 0.52), b.inputs["Roughness"])
+    _l(mt, WW._bump(mt, WW._math(mt, "ADD", big, WW._math(mt, "MULTIPLY", fine, 0.5)), 0.65, 0.0022), b.inputs["Normal"])
+    return mt
+
+
+def can_steel():
+    """Brushed stainless with a faint straw heat tint at the inlet end and road film along its lower half."""
+    mt = metal("Brushed stainless can", (0.45, 0.435, 0.41), 0.34, 0.30, (60.0, 1.2, 1.2))
+    b, co = R.bsdf(mt), WW._co(mt)
+    x = WW._sep(mt, co)
+    heat = WW._math(mt, "MULTIPLY", WW._ramp(mt, x[0], -0.05, -0.225), WW._ramp(mt, WW._noise(mt, co, 9.0, 3.0), 0.3, 0.6, 0.35, 0.75))
+    src = b.inputs["Base Color"].links[0].from_socket
+    tinted = WW._mix(mt, heat, src, (0.33, 0.235, 0.135))
+    low = WW._math(mt, "MULTIPLY", WW._ramp(mt, x[2], 0.02, -0.06), WW._ramp(mt, WW._noise(mt, co, 30.0, 8.0, 0.65), 0.42, 0.70, 0.0, 0.5))
+    _l(mt, WW._mix(mt, low, tinted, (0.12, 0.098, 0.076)), b.inputs["Base Color"])
+    return mt
+
+
+def inner_steel():
+    """The sectioned can's wall: dull rolled steel, rust growing where the water stands (the mesh's own rust map against the frame's
+    rust number), pits darkest in the middle."""
+    mt = metal("Sectioned can steel", (0.36, 0.345, 0.32), 0.42, 0.16, (40.0, 1.0, 1.0))
+    b, co = R.bsdf(mt), WW._co(mt)
+    at = WS._n(mt, "ShaderNodeAttribute")
+    at.attribute_name = "rust"
+    n = WW._noise(mt, co, 120.0, 8.0, 0.66)
+    level = WW._math(mt, "ADD", WW._math(mt, "ADD", at.outputs["Fac"], WW._math(mt, "MULTIPLY", _info(mt)[0], 1.15)),
+                     WW._math(mt, "MULTIPLY", WW._math(mt, "SUBTRACT", n, 0.5), 0.55))
+    mask, pits = WW._ramp(mt, level, 0.95, 1.16), WW._ramp(mt, level, 1.28, 1.62)
+    c, big, fine = _rust_colour(mt, co)
+    c = WW._mix(mt, pits, c, (0.020, 0.012, 0.009))
+    col, rg, me = (b.inputs[k].links[0].from_socket for k in ("Base Color", "Roughness", "Metallic"))
+    _l(mt, WW._mix(mt, mask, col, c), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, mask, rg, 0.90), b.inputs["Roughness"])
+    _l(mt, WW._mixf(mt, mask, me, 0.06), b.inputs["Metallic"])
+    _l(mt, WW._bump(mt, WW._math(mt, "MULTIPLY", mask, WW._math(mt, "ADD", big, fine)), 0.55, 0.0015), b.inputs["Normal"])
+    return mt
+
+
+def liquid(name, clean, foul=None, rough=0.05):
+    """Standing water (or gasoline) as an opaque lit surface: it reflects the sky at water's own strength, never glass, never chrome."""
+    mt = R.pbr(name, clean, rough, 0.0)
+    b, co = R.bsdf(mt), WW._co(mt)
+    b.inputs["IOR"].default_value = 1.33
+    silt = WW._noise(mt, co, 46.0, 6.0, 0.6)
+    if foul is None:
+        _l(mt, WW._mix(mt, WW._ramp(mt, silt, 0.3, 0.7, 0.0, 0.25), clean, tuple(0.8 * c for c in clean)), b.inputs["Base Color"])
+    else:
+        d = WW._math(mt, "MULTIPLY", _info(mt)[1], WW._ramp(mt, silt, 0.25, 0.75, 0.82, 1.15), clamp=True)
+        _l(mt, WW._mix(mt, d, clean, foul), b.inputs["Base Color"])
+        _l(mt, WW._mixf(mt, d, rough, 0.16), b.inputs["Roughness"])
+    _l(mt, WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012), b.inputs["Normal"])
+    return mt
+
+
+def wet_asphalt(dry, pavement):
+    """The road's own asphalt, its texture pinned to the pavement, darkened and slicked by water."""
+    mt = dry.copy()
+    mt.name = "Wet asphalt"
+    for n in mt.node_tree.nodes:
+        if n.bl_idname == "ShaderNodeTexCoord":
+            n.object = pavement
+    b = R.bsdf(mt)
+    col = b.inputs["Base Color"].links[0].from_socket
+    _l(mt, WW._mix(mt, 1.0, col, (0.30, 0.29, 0.28), "MULTIPLY"), b.inputs["Base Color"])
+    for link in list(b.inputs["Roughness"].links):
+        mt.node_tree.links.remove(link)
+    b.inputs["Roughness"].default_value = 0.17
+    b.inputs["IOR"].default_value = 1.33
+    return mt
+
+
+def vapour():
+    """Thin exhaust vapour on a camera-facing card: a soft, broken disc, at most a tenth opaque, lit by the sun and the sky."""
+    mt = bpy.data.materials.new("Vapour fx")
+    mt.use_nodes = True
+    nt = mt.node_tree
+    nt.nodes.clear()
+    co = WS._n(mt, "ShaderNodeTexCoord").outputs["Object"]
+    d = WS._n(mt, "ShaderNodeVectorMath", operation="LENGTH")
+    _l(mt, co, d.inputs[0])
+    rnd = WS._n(mt, "ShaderNodeObjectInfo").outputs["Random"]
+    off = WS._n(mt, "ShaderNodeVectorMath", operation="ADD")
+    _l(mt, co, off.inputs[0])
+    _l(mt, rnd, off.inputs[1])
+    edge = WW._ramp(mt, d.outputs["Value"], 0.95, 0.10)
+    a = WW._math(mt, "MULTIPLY", WW._math(mt, "MULTIPLY", edge, WW._ramp(mt, WW._noise(mt, off.outputs[0], 1.9, 5.0, 0.6), 0.38, 0.72)), 0.12)
+    soft, clear, mix, out = (nt.nodes.new(k) for k in ("ShaderNodeBsdfTranslucent", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeOutputMaterial"))
+    soft.inputs["Color"].default_value = (0.82, 0.84, 0.86, 1)
+    _l(mt, a, mix.inputs[0])
+    _l(mt, clear.outputs[0], mix.inputs[1])
+    _l(mt, soft.outputs[0], mix.inputs[2])
+    _l(mt, mix.outputs[0], out.inputs["Surface"])
+    return mt
+
+
+def ph_pad():
+    mt = R.pbr("pH paper pad", (0.5, 0.42, 0.16), 0.75)
+    b = R.bsdf(mt)
+    _l(mt, WW._mix(mt, _info(mt)[0], (0.50, 0.42, 0.17), (0.36, 0.075, 0.050)), b.inputs["Base Color"])
+    return mt
+
+
+def materials(W, pavement) -> dict:
+    M = {
+        "can": can_steel(), "old": old_steel(), "inner": inner_steel(),
+        "pipe": metal("Aluminised pipe", (0.47, 0.465, 0.44), 0.44, 0.45, rust=0.35),
+        "weld": metal("Weld bead", (0.20, 0.18, 0.155), 0.46, 0.35, rust=0.55),
+        "rod": metal("Hanger steel", (0.105, 0.10, 0.095), 0.52, 0.5, rust=0.45),
+        "bare": metal("Bare drilled steel", (0.62, 0.61, 0.58), 0.24, 0.06, (3.0, 3.0, 40.0)),
+        "zinc": metal("Zinc plate", (0.38, 0.37, 0.335), 0.40, 0.40, rust=0.30),
+        "alu": metal("Aluminised shield", (0.52, 0.52, 0.50), 0.40, 0.40),
+        "tube": metal("Perforated tube steel", (0.33, 0.315, 0.29), 0.42, 0.25, rust=0.15),
+        "stand": metal("Oxidised saddle steel", (0.13, 0.115, 0.10), 0.62, 0.55, rust=0.95),
+        "bit": metal("High speed steel", (0.30, 0.29, 0.27), 0.28, 0.08),
+        "chuck": metal("Worn black oxide", (0.14, 0.14, 0.14), 0.36, 0.22),
+        "galv": metal("Galvanised sheet", (0.46, 0.47, 0.47), 0.40, 0.30, rust=0.10),
+        "rubber": R.pbr("Hanger rubber", (0.022, 0.021, 0.020), 0.80),
+        "dark": R.pbr("Dark recess", (0.012, 0.011, 0.010), 0.85),
+        "dialface": R.pbr("Dial card", (0.60, 0.57, 0.49), 0.55),
+        "paper": R.pbr("pH paper", (0.64, 0.60, 0.46), 0.82), "pad": ph_pad(),
+        "cedar": R.pbr("Varnished cedar", (0.23, 0.115, 0.055), 0.34, Coat_Weight=0.5), "wood": R.pbr("Cut cedar", (0.46, 0.29, 0.165), 0.75),
+        "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.27, 0.26, 0.225), 0.66),
+        "water": liquid("Standing condensate", (0.120, 0.128, 0.120), (0.085, 0.041, 0.018)),
+        "clear": liquid("Pail water", (0.085, 0.100, 0.102)), "gas": liquid("Pail gasoline", (0.34, 0.245, 0.095)),
+        "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
+        "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
+    }
+    for k in ("rubber", "putty"):
+        R.micro(M[k], scale=520, bump=0.16, rough_var=0.2)
+    return M
+
+
+# ---------------------------------------------------------------- the sets
+
+
+def sedan(source) -> dict:
+    """The pinned CC0 sedan in a dull graphite, its parts tagged, its spindles seated (EP.71's mount)."""
+    car = fuel_set.car_load(source)
+    paint = R.bsdf(bpy.data.materials["blue"])
+    for key, value in [("Base Color", (0.060, 0.063, 0.066, 1)), ("Metallic", 0.35), ("Coat Weight", 0.45), ("Roughness", 0.40)]:
+        paint.inputs[key].default_value = value
+    for o in car["root"].children_recursive:
+        if o.type == "MESH":
+            o["part"] = "body"
+    for key, w in car["wheels"].items():
+        for o in w["node"].children_recursive:
+            if o.type == "MESH":
+                o["part"] = key
+        w["node"].rotation_mode = "QUATERNION"
+    mount_hubs(car)
+    return car
+
+
+def road():
+    """EP.66's highway with its shoulder under the car, and a flat square on the same plane for the contact checks (never drawn)."""
+    home = WS.empty("World offset", mb=Matrix.Translation((SHOULDER_X, 0, 0)))
+    W = WW.build(parent=home, with_trees=False)
+    proxy = VS.mesh_obj("Road plane", [(-8, -8, 0), (8, -8, 0), (8, 8, 0), (-8, 8, 0)], [(0, 1, 2, 3)], [W["W"]["shoulder"]], smooth=False, part="road")
+    proxy.hide_render = True
+    pavement = W["road"]["ours"]["pavement"]
+    for o in home.children_recursive:
+        if o.type == "MESH":
+            o["part"] = "scenery"  # (never measured: the checks use the road plane)
+    return W, pavement, proxy
+
+
+def tint(objs, st) -> None:
+    """The numbers the materials read off the object's colour: (rust, dirt, 0)."""
+    for o in objs:
+        pad = o["part"] == "ph_strip"
+        o.color = (float(st["ph"] or 0.0) if pad else st["rust"], st["dirt"], 0.0, 1.0)
+
+
+def film_parts(M) -> dict:
+    """{name: object} of every mesh in muffler_sim.parts, unparented, each with its part and its rest points."""
+    out = {}
+    for name, p in sim.parts().items():
+        V, F = p["mesh"]
+        o = VS.mesh_obj(name, V, F, [M[p["mat"]]], smooth=p["smooth"], part=p["part"])
+        o.rotation_mode = "QUATERNION"
+        o.hide_render = True
+        if p["mat"] == "inner":
+            at = o.data.attributes.new("rust", "FLOAT", "POINT")
+            co = np.empty(3 * len(o.data.vertices))
+            o.data.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3)
+            at.data.foreach_set("value", np.where(co[:, 2] < 0, G.rust_field(co[:, 0], co[:, 1]), 0.0).astype(np.float32))
+        if p["part"] == "fx":
+            o.visible_shadow = False
+        out[name] = o
+    return out
+
+
+def sky(sc):
+    w = WS.world(sc, Vector((*SUN_FROM, 0.0)), sun_elev_deg=SUN_ELEV, strength=SKY, sun_strength=SUN)
+    w["sun"].data.color = SUN_COLOUR
+    return w

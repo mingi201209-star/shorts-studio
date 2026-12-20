@@ -1,0 +1,36 @@
+# EP.72 · Why Cars Have a Tiny Hole Under the Muffler 💧
+
+Branch `ep72-muffler-drain` from `main` at `b766f42e`.
+Look: EP.66's sunlit road and worn metal. Package and gates: EP.71.
+
+**First frame:** a rusted-through muffler, fallen off the car above it, has just hit the sunlit asphalt with one end. Rust chips are leaving the
+contact point. "This muffler just rotted off its own car." The last shot is the same can falling, one frame short of that hit.
+
+[Script](../../examples/episodes/ep72-audio/plan.json) · [Sources](../../examples/episodes/ep72-facts/README.md)
+
+| Cut | Problem and response | Visible evidence |
+|---|---|---|
+| A1–A2 | The can falls off. The rust started inside. | The right end touches at frame 0, the left end slaps down, chips scatter. Close on the hole in its flank. |
+| B1–B3 | Where does water come from? From burning gas. | One gallon of gasoline goes down in a pail as a little over a gallon of water comes up in the next. Vapor at the tailpipe. |
+| C1–C4 | It must pass the muffler, and a short trip leaves that cool. | The can under the car; the car rolls to a stop; a magnetic thermometer's needle stops low. |
+| D1–D4 | Vapor on cool metal turns back to water. | Sectioned can: vapor drifts in, drops grow on the wall, run down and fill the bottom. |
+| E1–E3 | The water is not clean. | The puddle fouls; a pH strip standing in it turns a dull red; the puddle lies on the rusting steel. |
+| F1–F4 | Nothing lets it out. | The light goes with the car parked; the puddle is still there at night; two nights pass and the rust spreads; the bottom opens and leaks. |
+| G1–G4 | So add a hole at the lowest point. | A 1/8 in bit breaks through; a ring marks the lowest point; a drop lets go; drops wet the road as the puddle sinks. |
+| H1–H3 | Payoff: the weep hole, and why it costs so little. | The hole under the car; beside a pencil point; the tailpipe's mouth. |
+| I1–I3 | Leave it alone. Seal it, and the story starts again. | Drips under the car; putty closes the hole; the can falls into frame 0. |
+
+Cards: RUSTED OFF, MUFFLER, ACID, WEEP HOLE. Nothing else is written on screen.
+
+## Decisions
+
+- **One light.** Low sun from behind the car's left corner (18°, strength 6, EP.66's color), so it reaches under the bumper and the floor stays in cool shade. The sectioned can stands on the same shoulder in the same sun.
+- **Materials.** Brushed stainless with a faint straw heat tint, aluminised pipe, rust, black rubber, galvanised sheet, wet asphalt. No enamel colors and nothing that glows. The pool is an opaque lit surface; only the loose drops are clear.
+- **The cut.** The section runs through the weep hole. Water with a flat front on the cut plane is a cutaway convention.
+- **The hole comes late.** It is first shown at about 33 s as a fix and first named at 80 % of the film.
+- **Not claimed.** Noise, gas leaks and years to failure have no primary source here, so they are not in the script.
+
+## Review log
+
+- 2026-12-20, before any render: 31 shots checked as flat-shaded previews from the film's own geometry and the CC0 car (a scratch tool, not in the repo). Corrected from them: the rotted can's hole faced the road, the pH pad was hidden in the water, the perforated tubes covered the drops, the stand's cradle and the strap under the floor each cut into a neighbour.
+- Not yet checked by anybody: any Cycles picture, Andrew's recording, the sound mix, the film in motion.
