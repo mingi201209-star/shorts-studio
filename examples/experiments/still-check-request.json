@@ -1,28 +1,11 @@
 {
-  "renderer": "benchmarks/open_diff/render_diff_film.py",
-  "frames": [
-    121,
-    170,
-    307,
-    351,
-    386,
-    420,
-    488,
-    521,
-    619,
-    703,
-    754,
-    794,
-    917,
-    969,
-    1050,
-    1093
-  ],
-  "samples": 8,
+  "renderer": "benchmarks/blade_fuse/render_fuse_film.py",
+  "samples": 32,
+  "frames": [],
   "clip_every": 24,
   "scan_shards": 3,
-  "scan_budget": 155,
+  "scan_budget": 360,
   "trees": false,
   "fx": true,
-  "note": "EP.71 | all 26 shots, CC0 support fit and carrier tracking"
+  "pass": 1
 }
