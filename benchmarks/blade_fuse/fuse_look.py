@@ -121,4 +121,51 @@ def dress(parts):
             surface(name, mt, F.DETAIL[name])
             mt["realism_wear"] = "ep72"
             done[mt.name] = "ep72"
+    emission_tint(parts)
     return done
+
+
+def emission_tint(parts):
+    """Modulate the colour after the existing circuit controls, in linear light."""
+    for name in ("projector", "hot", "copper", "lug"):
+        mt = parts.mats[name]
+        nodes = mt.node_tree.nodes
+        if nodes.get("ep72 radiance"):
+            continue
+        t = Surface(mt)
+        socket = RL._principled(mt).inputs["Emission Color"]
+        source = t.source(socket)
+        if name == "projector":
+            x, _, z = t.axes()
+            dz = t.math("SUBTRACT", z, 0.033)
+            radius = t.math("SQRT", t.math("MULTIPLY_ADD", x, x, t.math("MULTIPLY", dz, dz)))
+            result = t.scale(source, t.remap(t.smooth(radius, 0, 0.024), 1.0, 0.22))
+        elif name == "hot":
+            x = t.math("ABSOLUTE", t.axes()["X"])
+            cool = t.smooth(x, 0.0006, 0.0045)
+
+            # Convert the existing warm colour into a hotter centre
+            # and cooler shoulders without changing its socket default.
+            def gain(rgb, current=tuple(socket.default_value)):
+                return tuple(v / base for v, base in zip(rgb, current))
+
+            tint = t.mix(cool, gain((1, 0.16, 0.012)), gain((0.30, 0.015, 0.001)))
+            mul = t.n("ShaderNodeVectorMath")
+            mul.operation = "MULTIPLY"
+            t.link(source, mul.inputs[0])
+            t.link(tint, mul.inputs[1])
+            result = mul.outputs["Vector"]
+        else:
+            wave = nodes["wave"].outputs[0]
+            soft = t.remap(t.smooth(wave, -0.10, 1.0), 0.45, 1.0)
+            if name == "copper":
+                groove = nodes["ep72 groove"].outputs["Result"]
+                glow = t.remap(groove, 0.60, 1.0)
+                stripe = nodes["stripe"].outputs[0]
+                factor = t.math("MULTIPLY_ADD", stripe, t.math("SUBTRACT", soft, glow), glow)
+            else:
+                meso = nodes["ep72 meso"].outputs["Result"]
+                factor = t.math("MULTIPLY", soft, t.remap(meso, 0.85, 1.0))
+            result = t.scale(source, factor)
+        result.node.name = "ep72 radiance"
+        t.link(result, socket)
