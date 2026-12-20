@@ -240,8 +240,8 @@ def _lights(ctx, st):
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
             under.rotation_quaternion = Vector((0.01, 0.04, 0.026)).to_track_quat("-Z", "Y")
             under.data.color = (0.52, 0.69, 1.0) if label.startswith("F") else (0.90, 0.94, 1.0)
-            under.data.energy = 0.095 if label.startswith("F") else 0.035
-            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.26, (0.062 if label.startswith("F") else 0.004)
+            under.data.energy = 0.135 if label.startswith("F") else 0.035
+            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.26, (0.25 if label.startswith("F") else 0.004)
             aim = Vector((aim.x, 0.016, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
@@ -278,8 +278,12 @@ def place(ctx, st):
     for w in ctx["C"]["wheels"].values():
         w["node"].rotation_quaternion = turn
     # Inner pipe seen through the late breach has accumulated scale over many wet cycles.
-    tube = ctx["film"]["Perforated tubes"]
-    tube.data.materials[0] = ctx["M"]["soot" if st["segment"] == "F4-through" else "tube"]
+    if st["can"] == "cut":
+        exterior = st["segment"] == "F4-through"
+        shell = ctx["film"][f"cut shell {st['shell']}"]
+        shell.data.materials[0] = ctx["M"]["flaking" if exterior else "inner"]
+        tube = ctx["film"]["Perforated tubes"]
+        tube.data.materials[0] = ctx["M"]["soot" if exterior else "tube"]
     P = sim.pose(st)
     ride = Matrix.Translation((0.0, st["car_y"], 0.0)) if on_car else Matrix.Identity(4)
     shown = list(ctx["car"]) if on_car else []

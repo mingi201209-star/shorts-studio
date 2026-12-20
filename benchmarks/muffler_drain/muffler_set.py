@@ -99,7 +99,7 @@ def can_steel():
     return mt
 
 
-def inner_steel():
+def inner_steel(exterior=False):
     """The sectioned can's wall: dull rolled steel, rust growing where the water stands (the mesh's own rust map against the frame's
     rust number), pits darkest in the middle."""
     mt = metal("Sectioned can steel", (0.36, 0.345, 0.32), 0.42, 0.16, (40.0, 1.0, 1.0))
@@ -111,7 +111,12 @@ def inner_steel():
                      WW._math(mt, "MULTIPLY", WW._math(mt, "SUBTRACT", n, 0.5), 0.55))
     mask, pits = WW._ramp(mt, level, 0.95, 1.16), WW._ramp(mt, level, 1.28, 1.62)
     c, big, fine = _rust_colour(mt, co)
-    c = WW._mix(mt, pits, c, (0.020, 0.012, 0.009))
+    if exterior:
+        # The outside is oxidised in flakes, not uniformly black like soot on the inside.
+        scale = WW._ramp(mt, WW._noise(mt, co, 205.0, 6.0), 0.34, 0.68, 0.05, 0.75)
+        c = WW._mix(mt, scale, c, (0.13, 0.102, 0.077))
+    else:
+        c = WW._mix(mt, pits, c, (0.020, 0.012, 0.009))
     col, rg, me = (b.inputs[k].links[0].from_socket for k in ("Base Color", "Roughness", "Metallic"))
     # A narrow wet line follows the water height on the inside of the shell.
     z = WW._sep(mt, co)[2]
@@ -266,7 +271,7 @@ def cedar(cut):
 
 def materials(W, pavement) -> dict:
     M = {
-        "can": can_steel(), "old": old_steel(), "inner": inner_steel(),
+        "can": can_steel(), "old": old_steel(), "inner": inner_steel(), "flaking": inner_steel(exterior=True),
         "blade": metal("Scuffed spring steel", (0.27, 0.28, 0.29), 0.42, 0.26, (1.0, 14.0, 2.0)),
         "lip": metal("Carbon on outlet", (0.056, 0.052, 0.046), 0.68, 0.70, rust=0.15),
         "soot": metal("Pitted carbon scale", (0.039, 0.040, 0.041), 0.77, 0.56, bump=0.29, rust=0.28),
