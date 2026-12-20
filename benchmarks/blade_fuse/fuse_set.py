@@ -11,45 +11,23 @@ import bpy
 from mathutils import Vector
 
 from . import fuse_geom as G
-
-# linear reflectances, metal fraction, roughness
-FINISHES = {
-    "lacquer": ((0.26, 0.008, 0.004), 0.48, 0.24),
-    "enamel": ((0.028, 0.055, 0.084), 0.64, 0.37),
-    "nylon": ((0.012, 0.019, 0.027), 0, 0.42),
-    "blue": ((0.007, 0.152, 0.51), 0.08, 0.24),
-    "seal": ((0.013, 0.016, 0.019), 0, 0.62),
-    "steel": ((0.35, 0.42, 0.52), 0.91, 0.26),
-    "tin": ((0.67, 0.705, 0.74), 0.94, 0.23),
-    "brass": ((0.66, 0.32, 0.058), 0.88, 0.3),
-    "lead": ((0.39, 0.008, 0.003), 0.06, 0.38),
-    "sleeve": ((0.39, 0.008, 0.003), 0.06, 0.38),
-    "copper": ((0.51, 0.173, 0.042), 0.88, 0.27),
-    "lug": ((0.36, 0.42, 0.46), 0.87, 0.31),
-    "hot": ((0.48, 0.515, 0.55), 0.84, 0.31),
-    "projector": ((0.054, 0.094, 0.136), 0.56, 0.16),
-    "dust": ((0.64, 0.047, 0.004), 0.01, 0.68),
-    "scar": ((0.072, 0.018, 0.006), 0.07, 0.61),
-    "arc": ((1, 0.26, 0.013), 0.02, 0.26),
-    "white": ((1, 0.88, 0.45), 0.01, 0.24),
-}
+from .fuse_finish import COAT, FINISHES, IOR
 
 
 def material(name):
     colour, metal, rough = FINISHES[name]
-    # Cable jackets and the socket are moulded elastomers. Use the
-    # rubber wear preset, with micro-bump but no pale paint scratches.
-    label = "rubber " + name if name in ("lead", "nylon") else name
-    m = bpy.data.materials.new("EP72 " + label)
+    m = bpy.data.materials.new("EP72 " + name)
     m.use_nodes = True
     nt = m.node_tree
     p = nt.nodes.get("Principled BSDF")
     p.inputs["Base Color"].default_value = (*colour, 1)
     p.inputs["Metallic"].default_value = metal
     p.inputs["Roughness"].default_value = rough
-    if name in ("lacquer", "blue", "projector"):
-        p.inputs["Coat Weight"].default_value = 0.6
-        p.inputs["Coat Roughness"].default_value = 0.15
+    p.inputs["IOR"].default_value = IOR.get(name, 1.50)
+    if name in COAT:
+        weight, roughness = COAT[name]
+        p.inputs["Coat Weight"].default_value = weight
+        p.inputs["Coat Roughness"].default_value = roughness
     p.inputs["Emission Color"].default_value = (
         *{
             "arc": (1, 0.18, 0.008),
@@ -235,7 +213,7 @@ class Parts:
             b,
             [(0, 0), (-0.71 * r, 0), (-0.71 * r, 0.89 * r), (-0.55 * r, r), (0, r)],
             (x, y - 0.35 * r, z),
-            "tin",
+            "zinc",
             "hardware",
             w,
             n=6,
@@ -244,7 +222,7 @@ class Parts:
             "index " + index,
             [(0, 0), (-0.03 * r, 0), (-0.03 * r, 0.43 * r), (0, 0.43 * r)],
             (x, y - 1.06 * r, z),
-            "nylon",
+            "recess",
             "hardware",
             b,
             n=6,
@@ -317,7 +295,7 @@ class Parts:
             "apron",
         )
         self.bolt(0, -2, -34, 5, "ear", "return")
-        self.turn(
+        feed = self.turn(
             "feed",
             [(-90, 0), (-90, G.R), (90, G.R), (90, 0)],
             (0, 0, G.ARC_Z + G.R),
@@ -325,6 +303,7 @@ class Parts:
             "feed",
             axis=0,
         )
+        feed["ep72_axis_z"] = (G.ARC_Z + G.R) * G.MM
         for s in (-1, 1):
             self.turn(
                 "boot" + str(s),
@@ -397,7 +376,7 @@ class Parts:
 
     def loom(self):
         self.stage = "loom"
-        self.panel("rail", -40, 40, -44, 45, 8, 10, 2, "enamel", "base")
+        self.panel("rail", -40, 40, -44, 45, 8, 10, 2, "backplate", "base")
         self.stamp(
             "tab",
             [
@@ -475,7 +454,7 @@ class Parts:
         # Section through the front of the socket. The floor stops the
         # blades, brass jaws clamp each face, red cables leave the crimps.
         self.panel("socket", -13, 13, -16, -13, -2.5, 4.5, 0.67, "nylon", "holder")
-        self.panel("backstop", -13, 13, -13, -3.8, 2.5, 4.5, 0.45, "enamel", "holder", "socket")
+        self.panel("backstop", -13, 13, -13, -3.8, 2.5, 4.5, 0.45, "nylon", "holder", "socket")
         self.panel("divider", -3.6, 3.6, -13, -5.1, -2.5, 2.5, 0.45, "nylon", "holder", "socket")
         for side in (-1, 1):
             k = str(side)

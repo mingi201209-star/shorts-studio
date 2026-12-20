@@ -397,3 +397,35 @@ def test_macro_lighting_preserves_default_size_and_passes_quality():
     for samples, size in ((32, (540, 960)), (64, (1080, 1920))):
         report = rp.quality_report(look, samples, size, look.noise_threshold)
         assert report["quality"] and report["below_quality"] == []
+
+
+def test_ep72_material_data_and_detail_budget():
+    from benchmarks.blade_fuse import fuse_finish as finish
+
+    assert {"sleeve", "copper", "lug"} <= finish.DETAIL.keys()
+    assert {"backplate", "zinc", "recess"} <= finish.FINISHES.keys()
+    assert finish.OFFSET == (17.37, 5.81, 11.43)
+    for name, (_, metal, rough) in finish.FINISHES.items():
+        if name not in ("projector", "arc", "white"):
+            assert metal in (0, 1), name
+        assert 0.04 <= rough <= 0.95
+    for name, detail in finish.DETAIL.items():
+        assert name in finish.FINISHES and detail["meso"] > 0
+        assert detail["grain"] is None or min(detail["grain"]) > 0
+        assert 0 < detail["bump"][1] <= 0.00008
+
+
+def test_ep72_finish_is_in_scene_hash_and_cannot_drive_strength_or_displacement():
+    import ast
+    from pathlib import Path
+
+    base = Path(tl.__file__).parent
+    renderer = ast.parse((base / "render_fuse_film.py").read_text())
+    source_hash = next(f for f in renderer.body if getattr(f, "name", "") == "sources_sha")
+    names = ast.literal_eval(source_hash.body[0].value)
+    for module in ("fuse_finish", "fuse_look"):
+        assert module in names and module + ".py" in edit.SCENE_SOURCES
+    finish = ast.parse((base / "fuse_look.py").read_text())
+    strings = {n.value for n in ast.walk(finish) if isinstance(n, ast.Constant)}
+    assert not strings.intersection({"Emission Strength", "Displacement", "ShaderNodeDisplacement"})
+    assert "ep72_axis_z" in strings and "Coat Normal" in strings

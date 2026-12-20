@@ -1,0 +1,124 @@
+"""EP.72 surface detail in object space. All distances are in metres."""
+
+import math
+
+from benchmarks.realism import look as RL
+
+from . import fuse_finish as F
+
+
+class Surface(RL._NT):
+    """Keep the new nodes separate from the renderer's animated controls."""
+
+    def n(self, kind, **inputs):
+        node = super().n(kind, **inputs)
+        node.name = "ep72 " + node.name
+        return node
+
+    def __init__(self, mt):
+        super().__init__(mt)
+        self.co = self.n("ShaderNodeTexCoord").outputs["Object"]
+
+    def axes(self):
+        xyz = self.n("ShaderNodeSeparateXYZ")
+        self.link(self.co, xyz.inputs[0])
+        return xyz.outputs
+
+    def noise(self, frequency, detail):
+        mp = self.n("ShaderNodeMapping")
+        mp.vector_type = "POINT"
+        mp.inputs["Location"].default_value = F.OFFSET
+        mp.inputs["Scale"].default_value = frequency
+        self.link(self.co, mp.inputs["Vector"])
+        field = self.n("ShaderNodeTexNoise", Scale=1.0, Detail=detail)
+        self.link(mp.outputs["Vector"], field.inputs["Vector"])
+        return self.smooth(field.outputs["Fac"], 0.30, 0.70)
+
+    def scale(self, rgb, factor):
+        mul = self.n("ShaderNodeVectorMath")
+        mul.operation = "SCALE"
+        self.link(rgb, mul.inputs[0])
+        self.link(factor, mul.inputs["Scale"])
+        return mul.outputs["Vector"]
+
+    def remap(self, x, lo, hi):
+        return self.math("MULTIPLY_ADD", x, hi - lo, lo)
+
+    def mix(self, fac, a, b):
+        mix = self.n("ShaderNodeMixRGB")
+        self.link(fac, mix.inputs[0])
+        for socket, source in ((mix.inputs[1], a), (mix.inputs[2], b)):
+            if isinstance(source, tuple):
+                socket.default_value = (*source, 1)
+            else:
+                self.link(source, socket)
+        return mix.outputs[0]
+
+
+def strands(t):
+    # Object coordinates follow the harness. The lamp feed's axis is
+    # offset from its origin, whereas the cutaway is centred on local X.
+    x, y, z = t.axes()
+    attr = t.n("ShaderNodeAttribute")
+    attr.attribute_type = "OBJECT"
+    attr.attribute_name = "ep72_axis_z"
+    angle = t.math("ARCTAN2", t.math("SUBTRACT", z, attr.outputs["Fac"]), y)
+    twist = t.math("MULTIPLY_ADD", x, math.tau / 0.030, angle)
+    h = t.math("ABSOLUTE", t.math("SINE", t.math("MULTIPLY", 6, twist)))
+    groove = t.smooth(h, 0, 0.35)
+    groove.node.name = "ep72 groove"
+    return h, groove
+
+
+def surface(name, mt, d):
+    t, bsdf = Surface(mt), RL._principled(mt)
+    meso = t.noise((d["meso"],) * 3, 2)
+    meso.node.name = "ep72 meso"
+    grain = t.noise(d["grain"], 1) if d["grain"] else None
+    height = grain if grain is not None else meso
+    colour = t.source(bsdf.inputs["Base Color"])
+    rough = bsdf.inputs["Roughness"].default_value
+    for signal, amplitude in zip((meso, grain), d["rough"]):
+        if signal is not None:
+            rough = t.math("ADD", rough, t.remap(signal, -amplitude, amplitude))
+    if d["tone"]:
+        colour = t.scale(colour, t.remap(meso, *d["tone"]))
+    if name == "copper":
+        h, groove = strands(t)
+        height = t.math("MULTIPLY_ADD", grain, 0.08, h)
+        colour = t.mix(t.math("MULTIPLY", meso, 0.30), colour, (0.20, 0.075, 0.028))
+        colour = t.scale(colour, t.remap(groove, 0.45, 1.0))
+    elif name == "lug":
+        polished = t.smooth(t.axes()["Z"], -0.0034, -0.0024)
+        rough = t.math("MULTIPLY_ADD", polished, -0.14, rough)
+        colour = t.scale(colour, t.remap(polished, 1, 1.08))
+    elif name == "lacquer":
+        depth = t.math("MULTIPLY", t.axes()["Z"], -1)
+        dust = t.math("MULTIPLY", t.smooth(depth, 0.060, 0.150), meso)
+        colour = t.mix(t.math("MULTIPLY", dust, 0.22), colour, (0.20, 0.17, 0.13))
+    t.link(colour, bsdf.inputs["Base Color"])
+    rough = t.math("MINIMUM", t.math("MAXIMUM", rough, 0.04), 0.95)
+    t.link(rough, bsdf.inputs["Roughness"])
+    strength, distance = d["bump"]
+    bump = t.n("ShaderNodeBump", Strength=strength, Distance=distance)
+    t.link(height, bump.inputs["Height"])
+    t.link(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    if name == "lacquer":
+        t.link(bump.outputs["Normal"], bsdf.inputs["Coat Normal"])
+
+
+def dress(parts):
+    done = {}
+    for name, mt in parts.mats.items():
+        if mt.get("realism_wear"):
+            continue
+        if name in ("projector", "recess", "dust", "scar"):
+            # Intentionally smooth. Suppress automatic scratches and
+            # report no surface wear on these four materials.
+            mt["realism_wear"] = "ep72_plain"
+            done[mt.name] = None
+        if name in F.DETAIL:
+            surface(name, mt, F.DETAIL[name])
+            mt["realism_wear"] = "ep72"
+            done[mt.name] = "ep72"
+    return done

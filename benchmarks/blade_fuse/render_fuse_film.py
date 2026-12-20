@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from benchmarks.blade_fuse import fuse_finish as F
 from benchmarks.blade_fuse import fuse_geom as G
+from benchmarks.blade_fuse import fuse_look as FL
 from benchmarks.blade_fuse import fuse_set as DS
 from benchmarks.blade_fuse import fuse_timeline as tl
 from benchmarks.realism import look as RL
@@ -57,6 +58,7 @@ def sources_sha():
         "render_fuse_film",
         "fuse_set",
         "fuse_finish",
+        "fuse_look",
         "fuse_geom",
         "fuse_sim",
         "fuse_say_show",
@@ -94,6 +96,7 @@ def build(source, samples=32, fx=True, trees=False):
     cam.data.clip_start = 0.0002
     cam.data.clip_end = 25.0
     assembly = DS.Parts().build()
+    worn = FL.dress(assembly)
     JOINTS[:] = [part_contact.joint(a, b) for a, b in assembly.seats]
     if not set(ANCHORS).issubset(assembly.items):
         raise ValueError("missing structural support")
@@ -101,6 +104,7 @@ def build(source, samples=32, fx=True, trees=False):
     bpy.context.view_layer.update()
     ctx = {"sc": sc, "cam": cam, "assembly": assembly, "groups": assembly.groups}
     ctx["realism"] = RL.upgrade(sc, cam, parts, R=LOOK, world="workshop")
+    ctx["realism"].report["wear"].update(worn)
     return ctx
 
 

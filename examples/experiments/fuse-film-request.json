@@ -11,5 +11,5 @@
   "res_scale": 0.5,
   "samples": 32,
   "film": false,
-  "stage": "Light"
+  "stage": "Surface"
 }
