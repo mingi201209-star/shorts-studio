@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from collections import Counter
@@ -15,7 +16,7 @@ ROTATION = {"spin", "contrast", "together", "rate_change", "stuck", "truth"}
 KINDS = ROTATION | {"orbit", "event", "trail_compare", "slip", "mark", "visible", "exempt"}
 ACTION = re.compile(
     r"(?:spin|spinning|spun|turn|travel|travell?ing|scrub|scrubbing|split|splitting|lock|mesh|carry|carrie[sd]|"
-    r"sweep|swept|drive|driving|speed|slow|orbit|slip|slipping|put|putting)(?:s|es|ed|ing)?"
+    r"sweep|swept|drive|driving|speed|slow|orbit|slip|slipping|put|putting|run|running)(?:s|es|ed|ing)?"
 )
 
 
@@ -43,6 +44,8 @@ def project(cam: dict, p) -> tuple[float, float]:
     """Horizontal 36 mm fit, Z up, origin at image top left."""
     eye = np.asarray(cam["loc"])
     f = np.subtract(cam["target"], eye)
+    if not np.linalg.norm(f):
+        raise ValueError("camera needs a view direction")
     f = f / np.linalg.norm(f)
     right = np.cross(f, [0, 0, 1])
     right = right / np.linalg.norm(right) if np.linalg.norm(right) else np.array([1.0, 0.0, 0.0])
@@ -57,6 +60,35 @@ def project(cam: dict, p) -> tuple[float, float]:
         540 + scale * (x * math.cos(a) + y * math.sin(a)),
         960 - scale * (y * math.cos(a) - x * math.sin(a)),
     )
+
+
+def drawn_rate(previous, current, local_axis, fps, *, parent_previous=None, parent_current=None):
+    """Signed deg/s of a rigid part about its local shaft, from consecutive final poses.
+
+    Pass both parent matrices for a pinion spinning relative to its moving carrier.
+    Transform a perpendicular radius, removing translation and uniform scale.
+    """
+    if (parent_previous is None) != (parent_current is None):
+        raise ValueError("need both carrier poses")
+
+    def rotation(mat, parent):
+        a = np.asarray(mat, dtype=float)[:3, :3]
+        if parent is not None:
+            a = np.linalg.solve(np.asarray(parent, dtype=float)[:3, :3], a)
+        return a / np.linalg.norm(a, axis=0)
+
+    axis = np.asarray(local_axis, dtype=float)
+    axis = axis / np.linalg.norm(axis)
+    radial = np.cross(axis, np.eye(3)[np.argmin(abs(axis))])
+    before = rotation(previous, parent_previous)
+    after = rotation(current, parent_current)
+    a, b = before @ radial, after @ radial
+    return math.degrees(math.atan2(np.cross(a, b) @ (before @ axis), a @ b)) * fps
+
+
+def _required(card):
+    tokens = set(re.findall("[a-z]+", card["text"].lower()))
+    return set(card.get("kinds", ())) | (tokens & {"spin", "orbit"})
 
 
 def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
@@ -77,6 +109,8 @@ def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
         if not 1 <= c["line"] <= len(lines) or c["k"] < 1:
             errors.append("invalid line or occurrence")
     for line, text in enumerate(lines, 1):
+        if not text.strip():
+            errors.append(f"line {line}: empty sentence")
         counts = Counter()
         for sentence in re.findall(r"[^.!?]+", text.lower().replace("’", "'")):
             tokens = re.findall(r"[\w']+", sentence)
@@ -101,7 +135,7 @@ def coverage(claims, lines: list[str], cards: list[dict]) -> list[str]:
         text = card["text"]
         kinds = {c["kind"] for c in claims if c["card"] == text and c["kind"] != "exempt"}
         tokens = set(re.findall("[a-z]+", text.lower()))
-        required = set(card.get("kinds", ())) | (tokens & {"spin", "orbit"})
+        required = _required(card)
         if (
             not kinds
             or required - kinds
@@ -160,10 +194,10 @@ def _check(c, rows, fps, t, level):
         if m.get("missing"):
             need.append(f"{n}: missing")
             continue
-        if min(m["size"]) < 108 or m["inside"] < 0.70:
+        if not (min(m["size"]) >= 108 and m["inside"] >= 0.70):
             need.append(f"{n}: 108px both dimensions, 70% inside")
         if (m["visible"] is None and level == "B") or (
-            m["visible"] is not None and m["visible"] < 0.50
+            m["visible"] is not None and not 0.50 <= m["visible"] <= 1
         ):
             need.append(f"{n}: raycast visibility >=50%")
         objs = [r["objects"][n] for r in rows]
@@ -174,16 +208,16 @@ def _check(c, rows, fps, t, level):
                 true = o["true_rate"]
                 if c.get("frame") == "carrier":
                     true -= o.get("carrier_rate", 0)
-                if not abs(d - true) <= 0.1 * abs(true) + 1e-9:
+                if not (math.isfinite(true) and abs(d - true) <= 0.1 * abs(true)):
                     need.append(f"{n}: truth (signed error >10%)")
                     break
-            if kind in {"spin", "together", "stuck", "contrast"} and m["face"] < 0.35:
+            if kind in {"spin", "together", "stuck", "contrast"} and not m["face"] >= 0.35:
                 need.append(f"{n}: face >=0.35")
-            if kind in {"spin", "together", "stuck"} and m.get("marker_px_s", 0) + 1e-9 < 120:
+            if kind in {"spin", "together", "stuck"} and not m.get("marker_px_s", 0) + 1e-9 >= 120:
                 need.append(f"{n}: marker >=120px/s")
         if kind == "orbit":
             m["degrees"], m["px"] = _orbit(rows, objs, c.get("axis"))
-            if m["degrees"] + 1e-9 < 30 or m["px"] < 120:
+            if not (m["degrees"] + 1e-9 >= 30 and m["px"] >= 120):
                 need.append(f"{n}: orbit >=30 degrees and 120px")
         if kind == "mark":
             marks = [
@@ -216,8 +250,19 @@ def _check(c, rows, fps, t, level):
         ):
             need.append("contrast >=1.40, stopped <=5 deg/s")
         if kind == "rate_change":
+            # A single bad sample cannot manufacture a ramp. Accept a progressive
+            # change over six frames or a step held for six.
+            ramp = all(x < y for x, y in itertools.pairwise(a)) and all(
+                x > y for x, y in itertools.pairwise(b)
+            )
+            held = all(x >= a[0] * 1.25 and y <= b[0] * 0.80 for x, y in zip(a[-6:], b[-6:]))
             measured["initial"] = [a[0], b[0]]
-            if min(a[0], b[0]) <= 0 or a[-1] < a[0] * 1.25 or b[-1] > b[0] * 0.80:
+            if (
+                not (ramp or held)
+                or min(a[0], b[0]) <= 0
+                or a[-1] < a[0] * 1.25
+                or b[-1] > b[0] * 0.80
+            ):
                 need.append("rate_change +25% and -20%")
     if kind == "event":
         vals = [r["state"][c.get("key", "gap_m")] for r in rows]
@@ -287,9 +332,14 @@ def say_show(claims, rows, words, lines, cards, fps=24, *, level="A") -> dict:
     rows = sorted(rows, key=lambda r: r["frame"])
     uncovered = coverage(claims, lines, cards)
     problems = uncovered.copy()
+    if level == "B" and any(
+        o.get("visible") is None for r in rows for o in r.get("objects", {}).values()
+    ):
+        problems.append("missing raycast visibility")
     if len({r["frame"] for r in rows}) != len(rows):
         problems.append("duplicate frames")
     results = []
+    matched_cards = [set() for _ in cards]
     for c in claims:
         try:
             result = _judge(c, rows, words, fps, level)
@@ -303,21 +353,28 @@ def say_show(claims, rows, words, lines, cards, fps=24, *, level="A") -> dict:
                 need=[f"missing or invalid evidence: {e}"],
             )
         results.append(result)
-        if (
-            c["card"]
-            and result["t"] is not None
-            and not any(
-                x["text"] == c["card"]
-                and x.get("t0", -math.inf) <= result["t"] < x.get("t1", math.inf)
-                for x in cards
-            )
-        ):
-            result["status"] = "FAIL"
-            result["need"].append("card absent at word")
+        if c["card"] and result["t"] is not None and c["kind"] != "exempt":
+            matches = [
+                i
+                for i, card in enumerate(cards)
+                if card["text"] == c["card"]
+                and card.get("t0", -math.inf) <= result["t"] < card.get("t1", math.inf)
+            ]
+            for i in matches:
+                matched_cards[i].add(c["kind"])
+            if not matches:
+                result["status"] = "FAIL"
+                result["need"].append("card absent at word")
         if result["status"] == "FAIL":
             problems.append(
                 f"{result['segment']} {c['word']} {c['kind']}: {', '.join(result['need'])}"
             )
+    for card, kinds in zip(cards, matched_cards):
+        if not kinds or _required(card) - kinds:
+            issue = f"card {card['text']} at {card.get('t0', '?')}: no matching timed evidence"
+            if not any(x.startswith(f"card {card['text']}:") for x in uncovered):
+                uncovered.append(issue)
+                problems.append(issue)
     return {
         "status": "FAIL" if problems else "PASS",
         "problems": problems,
@@ -335,6 +392,9 @@ def say_show_rule(renderer_path: str, result: dict | None) -> dict:
             "EP.71 published record, prediction only" if d == "open_diff" else "made before EP.72"
         )
         return {"status": "SKIP", "note": note, "problems": []}
-    if result and result.get("status") in {"PASS", "FAIL"} and result.get("level") != "A":
+    if result and (
+        result.get("status") == "FAIL"
+        or (result.get("status") == "PASS" and result.get("level") == "B")
+    ):
         return result
     return {"status": "FAIL", "problems": [f"{d}: missing measured say_show (info['show'])"]}

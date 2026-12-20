@@ -301,3 +301,54 @@ def test_still_pilots():
         assert result["status"] == "PASS" and result["visibility"] == "UNMEASURED"
     assert pilot.show_state("B4", 7)["trails"]["skid"]["px"] == 0
     assert pilot.show_state("B4", 20)["trails"]["skid"]["px"] >= 160
+
+
+def test_repeated_cards_and_partial_measurement():
+    rows = scene()
+    cards = [{"text": CARD, "t0": 0, "t1": 1}, {"text": CARD, "t0": 1, "t1": 2}]
+    assert ss.say_show(CLAIMS, rows, WORDS, ["Spin and orbit both faster."], cards)["uncovered"]
+    rows[0]["objects"]["left"]["visible"] = None
+    assert judge(rows)["status"] == "FAIL"
+
+
+def test_rate_spike_and_carrier_frame():
+    rows = scene()
+    rows[-1]["objects"]["left"].update(drawn_rate=230, true_rate=230)
+    rows[-1]["objects"]["right"].update(drawn_rate=60, true_rate=60)
+    assert check("rate_change", rows, True) == "FAIL"
+    for r in rows:
+        r["objects"]["left"].update(carrier_rate=50, true_rate=230, drawn_rate=180)
+    assert check("spin", rows) == "FAIL"
+    assert check("spin", rows, frame="carrier") == "PASS"
+
+
+def test_orbit_limits_and_mark_onset():
+    rows = scene(6)
+    for i, r in enumerate(rows):
+        a = math.radians(i * 6)
+        r["objects"]["left"]["centre"] = (540 + 230 * math.cos(a), 960 + 230 * math.sin(a))
+    assert check("orbit", rows) == "PASS"
+    rows[-1]["objects"]["left"]["centre"] = rows[-2]["objects"]["left"]["centre"]
+    assert check("orbit", rows) == "FAIL"
+    for onset, expected in ((0.0, "PASS"), (0.3, "PASS"), (0.301, "FAIL"), (-0.001, "FAIL")):
+        rows = scene()
+        for r in rows:
+            r["marks"] = (
+                [{"on": "left", "since": onset, "kind": "ring", "size": 90}]
+                if r["t"] >= onset
+                else []
+            )
+        assert check("mark", rows) == expected
+
+
+def test_rate_from_final_matrices():
+    import numpy as np
+
+    def rot(degrees):
+        s, c = math.sin(math.radians(degrees)), math.cos(math.radians(degrees))
+        return np.array([[c, -s, 0, 81], [s, c, 0, 12], [0, 0, 1, 1], [0, 0, 0, 1]])
+
+    assert ss.drawn_rate(rot(179), rot(-179), (0, 0, 1), 24) == pytest.approx(48)
+    assert ss.drawn_rate(
+        rot(0), rot(2), (0, 0, 1), 24, parent_previous=rot(0), parent_current=rot(3)
+    ) == pytest.approx(-24)

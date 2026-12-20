@@ -7,7 +7,7 @@ import math
 
 import numpy as np
 
-from benchmarks.say_show import claim, project, say_show
+from benchmarks.say_show import claim, drawn_rate, project, say_show
 
 from . import diff_geom as G
 from . import diff_timeline as tl
@@ -34,6 +34,7 @@ CLAIMS = [
     claim(4, "connects", "visible", ("axle",), card="CONNECT?"),
     claim(5, "spider", "visible", SPIDER, card="SPIDER GEAR"),
     claim(5, "mesh", "mark", GEARS, mark="ring"),
+    claim(5, "both", "mark", GEARS, mark="ring"),
     claim(5, "carry", "orbit", SPIDER, card="CARRY IT?"),
     claim(6, "carrier", "visible", ("cage",), card="CARRIER"),
     claim(6, "sweeps", "orbit", SPIDER),
@@ -43,9 +44,11 @@ CLAIMS = [
     claim(7, "spins", "spin", SPIDER, frame="carrier", card="SPIN + ORBIT"),
     claim(7, "spins", "orbit", SPIDER, card="SPIN + ORBIT"),
     claim(7, "speeds", "rate_change", GEARS, card="FAST + SLOW"),
+    claim(7, "speeds", "truth", GEARS),
     claim(7, "slows", "rate_change", GEARS),
     claim(8, "ice", "visible", ("left",), card="ICE"),
     claim(8, "same", "truth", GEARS),
+    claim(8, "tiny", "mark", GEARS, mark="arrow"),
     claim(8, "torque", "mark", GEARS, mark="arrow", card="EQUAL TORQUE"),
     claim(8, "spins", "contrast", WHEELS, stopped=True, card="ONE SPINS"),
     claim(8, "parked", "stuck", ("left",), card="PARKED"),
@@ -89,6 +92,13 @@ def _tracked(s):
 def _pose(s, side):
     # diff_set.orient rotates the whole support about X before spinning the pinion about local Z.
     return s[side] - _tracked(s)
+
+
+def _rotation(angle, axis):
+    c, s = math.cos(angle), math.sin(angle)
+    if axis == "X":
+        return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
 def _paths(s, row):
@@ -153,7 +163,12 @@ def show_state(f):
             marker=project(
                 cam, (centre[0], centre[1] + r * math.cos(theta), centre[2] + r * math.sin(theta))
             ),
-            drawn_rate=rate(theta, _pose(prev, side)),
+            drawn_rate=drawn_rate(
+                _rotation(_pose(prev, side), "X"),
+                _rotation(theta, "X"),
+                (1, 0, 0),
+                tl.FPS / (f - g),
+            ),
             true_rate=rate(s[side], prev[side]),
         )
         objects[side if wheel else side + " gear"] = obj
@@ -171,10 +186,19 @@ def show_state(f):
         spider = _disc(cam, centre, normal, G.OUTER / math.sqrt(2), G.BACK - 0.032)
         b = s["spider"] + G.PITCH / 2
         radial = np.array([math.cos(b), math.sin(b) * math.cos(a), math.sin(b) * math.sin(a)])
+        old = _rotation(_pose(prev, "carrier"), "X")
+        new = _rotation(a, "X")
         spider.update(
             axis=project(cam, (0, 0, 0)),
             marker=project(cam, centre + 0.035 * radial),
-            drawn_rate=rate(b, prev["spider"] + G.PITCH / 2),
+            drawn_rate=drawn_rate(
+                old @ _rotation(prev["spider"] + G.PITCH / 2, "Z"),
+                new @ _rotation(b, "Z"),
+                (0, 0, 1),
+                tl.FPS / (f - g),
+                parent_previous=old,
+                parent_current=new,
+            ),
             true_rate=rate(s["spider"], prev["spider"]),
         )
         objects["spider"] = spider
