@@ -21,7 +21,7 @@ env:
 jobs:
   still:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: ${{ github.ref_name == 'ep72-muffler-drain' && 30 || 15 }}
     steps:
       # only what a scene build reads: the code, the fonts, the narration's timings (no audio, no kits: 15 MB, not 475 MB)
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -241,6 +241,7 @@ jobs:
         with:
           name: ep72-board
           path: |
+            ${{ runner.temp }}/still/panels/*_rim62.png
             ${{ runner.temp }}/still/still-check-report.json
             ${{ runner.temp }}/still/summary.md
             ${{ runner.temp }}/still/still-sheet-half.jpg

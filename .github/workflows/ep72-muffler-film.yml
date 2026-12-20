@@ -84,6 +84,12 @@ jobs:
               print("review=true")
           elif changed == film_path:
               req = json.loads(read("git", "show", "HEAD:" + film_path))
+              from benchmarks.muffler_drain.delivery import delivery_request
+              api = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{int(req['approved_review_run'])}"
+              run = json.loads(read("gh", "api", api))
+              artifacts = json.loads(read("gh", "api", api + "/artifacts?name=ep72-silent-review"))
+              req = delivery_request(req, before, read("git", "diff", "--name-only", before, "HEAD"),
+                                     run, artifacts["artifacts"], v2.frame_count())
               print("review=false")
           else:
               raise ValueError("One request per push")
@@ -117,8 +123,8 @@ jobs:
           print("patch_frames=" + str(patch.get("frames", "")))
           print("film=" + ("true" if req.get("film") and not req.get("stills") else "false"))
           print("opening_run=" + str(req.get("opening_run", "")))
-          print("res_scale=" + str(float(req.get("res_scale", 0.6667))))
-          print("samples=" + str(int(req.get("samples", 12))))
+          print("res_scale=" + str(float(req["res_scale"])))
+          print("samples=" + str(int(req["samples"])))
           print("frames_run=" + str(req.get("frames_run", "")))
           print("shards=" + str(len(include)))
           print("matrix=" + json.dumps({"include": include}))

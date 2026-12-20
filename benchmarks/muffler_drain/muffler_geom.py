@@ -194,7 +194,10 @@ def flank_rust(x, phi):
     return 1.05 * np.exp(-(((x + 0.03) / 0.072) ** 2) - ((q + 0.92) / 0.52) ** 2) + 0.16 * n
 
 
-def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False):
+BREACH = (0.031, 0.020)
+
+
+def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, breach=0):
     """The can's wall as a closed solid: outer and inner skins, every edge walled in. half: only y >= 0 (cut along the lowest line).
     hole: the round weep hole in a refined patch of the grid. holes_at: rust above this level has eaten the wall away."""
     K, w = 8, 0.011
@@ -207,6 +210,14 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False):
         xs = np.unique(np.round(np.concatenate([np.linspace(-HALF, -w, nx // 2), np.linspace(-w, w, K + 1), np.linspace(w, HALF, nx // 2)]), 9))
     up = pw + (math.pi - pw) * np.linspace(0, 1, nphi // 2) ** (1.0 if holes_at is None else 1.5)
     ph = np.concatenate([k0[K // 2:], up[1:]]) if half else np.concatenate([k0, up[1:], (2 * math.pi - up)[::-1][1:-1]])
+    if breach:
+        xs = np.r_[xs[xs < 0.011], np.linspace(0.011, 0.051, 48), xs[xs > 0.051]]
+        ph = np.r_[np.linspace(0, 0.41, 50), ph[ph > 0.41]]
+    if flank:
+        # Refine only the camera-facing rotted flank. Keep the bottom contact geometry unchanged.
+        arc = (ph > 2*math.pi - 1.57) & (ph < 2*math.pi - 0.29)
+        ph = np.r_[ph[:np.flatnonzero(arc)[0]], np.linspace(ph[arc][0], ph[arc][-1], 86), ph[np.flatnonzero(arc)[-1]+1:]]
+        xs = np.r_[xs[xs < -0.12], np.linspace(-0.12, 0.06, 121), xs[xs > 0.06]]
     X, PH = np.meshgrid(xs, ph, indexing="ij")
     nu, nv = X.shape
     i0 = int(np.argmin(abs(xs + w)))
@@ -217,6 +228,11 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False):
     cp = (ph[: keep.shape[1]] + nxt) / 2
     if hole:
         keep[i0:i0 + K, :j1] = False
+    if breach:
+        dx, dy = cx[:, None] - BREACH[0], A * np.sin(cp) - BREACH[1]
+        angle = np.arctan2(dy, dx)
+        radius = breach * (1 + 0.13 * np.sin(5*angle) + 0.09 * np.sin(9*angle + 1.2) + 0.06 * np.cos(19*angle))
+        keep &= (np.hypot(dx, dy) > radius) | (cp > 0.45)
     if holes_at is not None:
         CX, CP = np.meshgrid(cx, cp, indexing="ij")
         y = A * np.sin(CP)
@@ -224,7 +240,7 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False):
         if flank:
             eaten |= (flank_rust(CX, CP) > 0.50) & (abs(CX) < HALF - 0.012)
         keep &= ~eaten
-    if holes_at is not None:
+    if holes_at is not None or breach:
         rng = np.random.default_rng(7)
         dx, dp = np.gradient(xs)[:, None], np.gradient(ph)[None, :]
         free = np.ones(X.shape, bool)
@@ -256,6 +272,21 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False):
     uv = np.concatenate(uv)
     outer = on_wall(uv[:, 0], uv[:, 1])
     inner = on_wall(uv[:, 0], uv[:, 1], WALL)
+    if flank or breach:
+        # Thin and curl the exposed metal along the corroded edge. Do not move the bottom seam or the cut plane.
+        adj = np.zeros_like(X, int)
+        for i in (0, 1):
+            for j in (0, 1):
+                adj[i:i+nu-1, :keep.shape[1]] += np.roll(keep, j, axis=1)
+        edge = ((adj > 0) & (adj < 4) & (abs(X) < HALF - 0.012)).ravel()
+        if flank:
+            edge &= outer[:, 1] < -0.035
+        else:
+            edge &= (outer[:, 1] > 0.003) & (outer[:, 2] < -0.05)
+        thickness = inner[edge] - outer[edge]
+        curl = np.sin(uv[edge, 0] * 415 + uv[edge, 1] * 47)[:, None]
+        outer[edge] += (0.35 + 0.32 * curl) * thickness
+        inner[edge] -= (0.37 - 0.32 * curl) * thickness
     if half:  # both skins end exactly on the cut plane
         inner[abs(uv[:, 1]) < 1e-9, 1] = 0.0
         inner[abs(uv[:, 1] - math.pi) < 1e-9, 1] = 0.0
@@ -655,12 +686,28 @@ def pencil():
     V, F = grid(body, close_v=True)
     body = (V, F + [tuple(range(6))[::-1], tuple(range(6, 12))])
     cone = []
-    for x, r in ((0.0045, 0.00105), (0.0242, 0.00342)):
-        cone.append([(x, r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 30, endpoint=False)])
+    for x, r in ((0.0045, 0.00105), (0.017, 0.00265), (0.0242, 0.00342)):
+        cone.append([(x, r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 12, endpoint=False)])
     V, F = grid(cone, close_v=True)
-    wood = (V, F + [tuple(range(30))[::-1], tuple(range(30, 60))])
+    wood = (V, F + [tuple(range(12))[::-1], tuple(range(24, 36))])
     tip = lathe([(0.0002, 0.0), (0.0011, 0.0047)], 20, "x")
     return tuple(moved(m, (0, 0, 0.0035), lie) for m in (body, wood, tip))
+
+
+GAUGE_AT = (0.307, -2.085 - LIFT, CAR_AT[2])
+
+
+def gauge():
+    """A steel sample carrying the same 1/8 inch bore, its right edge resting against the tailpipe lip."""
+    tab = ring([(HOLE_R, 0), (0.015, 0), (0.015, 0.0012), (HOLE_R, 0.0012)], 80)
+    return moved(tab, R=rot("x", math.pi / 2))
+
+
+def heat_scale():
+    """Three printed temperature sectors below the needle, from cold to hot."""
+    for start, end in ((225, 116), (116, 42), (42, -45)):
+        arc = np.radians(np.linspace(start, end, 49))
+        yield grid([[(r*math.cos(a), r*math.sin(a), 0.00918) for a in arc] for r in (0.0125, 0.0160)])
 
 
 def dial():
@@ -686,26 +733,29 @@ def putty(n=40):
         for t in np.linspace(0, 2 * math.pi, n, endpoint=False):
             r = 0.0115 * s * (1 + 0.09 * math.sin(3 * t + 0.6) + 0.05 * math.sin(7 * t))
             x, y = r * math.cos(t), r * math.sin(t)
-            z = -B * math.sqrt(1 - (y / A) ** 2) + B - 0.0004
-            row.append((x, y, z - 0.0052 * (1 - s**2.6) * (1 + 0.10 * math.sin(5 * t + 9 * s))))
+            z = -B * math.sqrt(1 - (y / A) ** 2) + B - 0.00009
+            row.append((x, y, z - 0.0023 * (1 - s**2)**1.45 * (1 + 0.10 * math.sin(5 * t + 9 * s))))
         P.append(row)
     top = np.array(P)
     back = top.copy()
-    back[..., 2] = -B * np.sqrt(1 - (top[..., 1] / A) ** 2) + B - LIFT
+    back[..., 2] = -B * np.sqrt(1 - (top[..., 1] / A) ** 2) + B - 0.00004
     V, F = grid(top, close_v=True)
     W, _ = grid(back, close_v=True)
     V2, F2 = solid(V, W, F)
     return V2, F2
 
 
-def puddle(seed=0, n=90, lobes=0.16):
+WET_RADII = (0.004, 0.35, 0.68, 0.76, 0.84, 0.92, 1.0)
+
+
+def puddle(seed=0, n=120, lobes=0.16):
     """A wet patch's outline of radius 1, flat."""
     rng = np.random.default_rng(seed)
     ph = rng.uniform(0, 2 * math.pi, 6)
     P = []
-    for s in (0.004, 0.35, 0.7, 0.9, 1.0):
+    for s in WET_RADII:
         P.append([(s * k * math.cos(t), s * k * math.sin(t), 0.0) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)
-                  for k in [1 + lobes * sum(math.sin((i + 2) * t + ph[i]) / (i + 1.5) for i in range(6)) * 0.8]])
+                  for k in [1 + lobes * sum(math.sin((i + 2) * t + ph[i]) / (i + 1.5) for i in range(6)) * 0.8 + s * 0.03 * math.sin(35 * t + ph[3])]])
     return grid(P, close_v=True)
 
 

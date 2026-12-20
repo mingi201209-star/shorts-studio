@@ -76,8 +76,10 @@ def old_steel():
     mt = R.pbr("Rusted through steel", (0.1, 0.05, 0.03), 0.88, 0.12)
     b, co = R.bsdf(mt), WW._co(mt)
     c, big, fine = _rust_colour(mt, co)
-    bare = WW._ramp(mt, WW._noise(mt, co, 14.0, 8.0, 0.6), 0.60, 0.70, 0.0, 0.7)  # what is left of the steel's own skin
-    _l(mt, WW._mix(mt, bare, c, (0.20, 0.185, 0.165)), b.inputs["Base Color"])
+    bare = WW._ramp(mt, WW._noise(mt, co, 14.0, 8.0, 0.6), 0.50, 0.68, 0.0, 0.8)  # what is left of the steel's own skin
+    scale = WW._ramp(mt, WW._noise(mt, co, 26, 5), 0.36, 0.63, 0.06, 0.64)
+    oxide = WW._mix(mt, scale, c, (0.045, 0.038, 0.033))
+    _l(mt, WW._mix(mt, bare, oxide, (0.17, 0.16, 0.15)), b.inputs["Base Color"])
     _l(mt, WW._mixf(mt, bare, 0.08, 0.85), b.inputs["Metallic"])
     _l(mt, WW._mixf(mt, bare, 0.92, 0.52), b.inputs["Roughness"])
     _l(mt, WW._bump(mt, WW._math(mt, "ADD", big, WW._math(mt, "MULTIPLY", fine, 0.5)), 0.65, 0.0022), b.inputs["Normal"])
@@ -111,8 +113,16 @@ def inner_steel():
     c, big, fine = _rust_colour(mt, co)
     c = WW._mix(mt, pits, c, (0.020, 0.012, 0.009))
     col, rg, me = (b.inputs[k].links[0].from_socket for k in ("Base Color", "Roughness", "Metallic"))
-    _l(mt, WW._mix(mt, mask, col, c), b.inputs["Base Color"])
-    _l(mt, WW._mixf(mt, mask, rg, 0.90), b.inputs["Roughness"])
+    # A narrow wet line follows the water height on the inside of the shell.
+    z = WW._sep(mt, co)[2]
+    depth = WW._math(mt, "MULTIPLY", _info(mt)[2], 0.02)
+    level_z = WW._math(mt, "ADD", depth, -G.B + G.WALL)
+    delta = WW._math(mt, "SUBTRACT", z, level_z)
+    wet = WW._math(mt, "MULTIPLY", WW._ramp(mt, delta, 0.002, 0.0001), WW._ramp(mt, depth, 0.0, 0.001))
+    wet = WW._math(mt, "MULTIPLY", wet, WW._ramp(mt, delta, -0.002, -0.0004))
+    base = WW._mix(mt, mask, col, c)
+    _l(mt, WW._mix(mt, wet, base, (0.32, 0.30, 0.29), "MULTIPLY"), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, wet, WW._mixf(mt, mask, rg, 0.90), 0.12), b.inputs["Roughness"])
     _l(mt, WW._mixf(mt, mask, me, 0.06), b.inputs["Metallic"])
     _l(mt, WW._bump(mt, WW._math(mt, "MULTIPLY", mask, WW._math(mt, "ADD", big, fine)), 0.55, 0.0015), b.inputs["Normal"])
     return mt
@@ -136,7 +146,7 @@ def galvanised():
 
 
 def liquid(name, clean, foul=None, rough=0.05):
-    """Standing liquid with surface reflections and fine ripples. Only the open pails transmit light."""
+    """Standing liquid with surface reflections and fine ripples. Transmitted light shows the steel below the surface."""
     mt = R.pbr(name, clean, rough, 0.0)
     b, co = R.bsdf(mt), WW._co(mt)
     b.inputs["IOR"].default_value = 1.33
@@ -146,7 +156,7 @@ def liquid(name, clean, foul=None, rough=0.05):
     else:
         d = WW._math(mt, "MULTIPLY", _info(mt)[1], WW._ramp(mt, silt, 0.25, 0.75, 0.82, 1.15), clamp=True)
         _l(mt, WW._mix(mt, d, clean, foul), b.inputs["Base Color"])
-        _l(mt, WW._mixf(mt, d, rough, 0.16), b.inputs["Roughness"])
+        _l(mt, WW._mixf(mt, d, rough, 0.09), b.inputs["Roughness"])
     _l(mt, WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012), b.inputs["Normal"])
     return mt
 
@@ -160,16 +170,28 @@ def wet_asphalt(dry, pavement):
             n.object = pavement
     b = R.bsdf(mt)
     col = b.inputs["Base Color"].links[0].from_socket
-    _l(mt, WW._mix(mt, 1.0, col, (0.30, 0.29, 0.28), "MULTIPLY"), b.inputs["Base Color"])
+    _l(mt, WW._mix(mt, 1.0, col, (0.50, 0.50, 0.50), "MULTIPLY"), b.inputs["Base Color"])
     for link in list(b.inputs["Roughness"].links):
         mt.node_tree.links.remove(link)
-    b.inputs["Roughness"].default_value = 0.17
+    b.inputs["Roughness"].default_value = 0.30
+    radius = WS._n(mt, "ShaderNodeAttribute")
+    radius.attribute_name = "wet_radius"
+    grit = WW._noise(mt, WW._co(mt), 43, 5)
+    edge = WW._math(mt, "ADD", radius.outputs["Fac"], WW._ramp(mt, grit, 0.30, 0.70, -0.055, 0.055))
+    soak = WW._ramp(mt, edge, 0.97, 0.66)
+    clear = WS._n(mt, "ShaderNodeBsdfTransparent")
+    mix = WS._n(mt, "ShaderNodeMixShader")
+    output = next(n for n in mt.node_tree.nodes if n.bl_idname == "ShaderNodeOutputMaterial" and n.is_active_output)
+    _l(mt, soak, mix.inputs[0])
+    _l(mt, clear.outputs[0], mix.inputs[1])
+    _l(mt, b.outputs[0], mix.inputs[2])
+    _l(mt, mix.outputs[0], output.inputs["Surface"])
     b.inputs["IOR"].default_value = 1.33
     return mt
 
 
 def vapour():
-    """Thin exhaust vapour on a camera-facing card: a soft, broken disc, at most a tenth opaque, lit by the sun and the sky."""
+    """Thin exhaust vapour on a camera-facing card: a soft, broken disc, with a soft translucent core, lit by the sun and the sky."""
     mt = bpy.data.materials.new("Vapour fx")
     mt.use_nodes = True
     nt = mt.node_tree
@@ -182,12 +204,18 @@ def vapour():
     _l(mt, co, off.inputs[0])
     _l(mt, rnd, off.inputs[1])
     edge = WW._ramp(mt, d.outputs["Value"], 0.95, 0.10)
-    a = WW._math(mt, "MULTIPLY", WW._math(mt, "MULTIPLY", edge, WW._ramp(mt, WW._noise(mt, off.outputs[0], 1.9, 5.0, 0.6), 0.38, 0.72)), 0.12)
+    a = WW._math(mt, "MULTIPLY", WW._math(mt, "MULTIPLY", edge, WW._ramp(mt, WW._noise(mt, off.outputs[0], 1.9, 5.0, 0.6), 0.32, 0.64)), 0.42)
     soft, clear, mix, out = (nt.nodes.new(k) for k in ("ShaderNodeBsdfTranslucent", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeOutputMaterial"))
     soft.inputs["Color"].default_value = (0.82, 0.84, 0.86, 1)
     _l(mt, a, mix.inputs[0])
     _l(mt, clear.outputs[0], mix.inputs[1])
-    _l(mt, soft.outputs[0], mix.inputs[2])
+    diffuse = WS._n(mt, "ShaderNodeBsdfDiffuse")
+    diffuse.inputs["Color"].default_value = (0.84, 0.86, 0.89, 1)
+    scatter = WS._n(mt, "ShaderNodeMixShader")
+    scatter.inputs[0].default_value = 0.62
+    _l(mt, soft.outputs[0], scatter.inputs[1])
+    _l(mt, diffuse.outputs[0], scatter.inputs[2])
+    _l(mt, scatter.outputs[0], mix.inputs[2])
     _l(mt, mix.outputs[0], out.inputs["Surface"])
     return mt
 
@@ -195,7 +223,26 @@ def vapour():
 def ph_pad():
     mt = R.pbr("pH paper pad", (0.5, 0.42, 0.16), 0.75)
     b = R.bsdf(mt)
-    _l(mt, WW._mix(mt, _info(mt)[0], (0.50, 0.42, 0.17), (0.36, 0.075, 0.050)), b.inputs["Base Color"])
+    co = WW._co(mt)
+    fibre = WW._noise(mt, co, 1700, 6)
+    stain = WW._noise(mt, co, 290, 5)
+    front = WW._math(mt, "ADD", WW._ramp(mt, WW._sep(mt, co)[2], -0.061, -0.026, 0.05, 0.83),
+                     WW._ramp(mt, stain, 0.3, 0.7, -0.15, 0.15))
+    wick = WW._ramp(mt, WW._math(mt, "SUBTRACT", _info(mt)[0], front), -0.09, 0.16)
+    blotch = WW._mix(mt, stain, (0.20, 0.056, 0.038), (0.35, 0.134, 0.090))
+    dye = WW._mix(mt, wick, (0.49, 0.40, 0.18), blotch)
+    _l(mt, WW._mix(mt, fibre, dye, (0.60, 0.58, 0.55), "MULTIPLY"), b.inputs["Base Color"])
+    _l(mt, WW._bump(mt, fibre, 0.2, 0.00013), b.inputs["Normal"])
+    return mt
+
+
+def cedar(cut):
+    mt = R.pbr("Pared cedar" if cut else "Oiled pencil", (0.24, 0.13, 0.065), 0.67 if cut else 0.48)
+    b = R.bsdf(mt)
+    fibres = WW._noise(mt, _stretched(mt, WW._co(mt), (0.055, 1.0, 1.0)), 2300, 4)
+    shades = ((0.19, 0.086, 0.035), (0.52, 0.34, 0.18)) if cut else ((0.067, 0.037, 0.022), (0.22, 0.106, 0.05))
+    _l(mt, WW._mix(mt, WW._ramp(mt, fibres, 0.33, 0.68), *shades), b.inputs["Base Color"])
+    _l(mt, WW._bump(mt, fibres, 0.17, 0.00014), b.inputs["Normal"])
     return mt
 
 
@@ -209,23 +256,26 @@ def materials(W, pavement) -> dict:
         "zinc": metal("Zinc plate", (0.38, 0.37, 0.335), 0.40, 0.40, rust=0.30),
         "alu": metal("Aluminised shield", (0.52, 0.52, 0.50), 0.40, 0.40),
         "tube": metal("Perforated tube steel", (0.33, 0.315, 0.29), 0.42, 0.25, rust=0.15),
-        "stand": metal("Oxidised saddle steel", (0.13, 0.115, 0.10), 0.62, 0.55, rust=0.95),
+        "stand": metal("Oxidised saddle steel", (0.13, 0.115, 0.10), 0.62, 0.55, rust=0.50),
         "bit": metal("High speed steel", (0.30, 0.29, 0.27), 0.28, 0.08),
         "chuck": metal("Worn black oxide", (0.14, 0.14, 0.14), 0.36, 0.22),
         "galv": galvanised(),
         "rubber": R.pbr("Hanger rubber", (0.022, 0.021, 0.020), 0.80),
         "dark": R.pbr("Dark recess", (0.012, 0.011, 0.010), 0.85),
+        "band0": R.pbr("Cool range", (0.045, 0.119, 0.187), 0.58),
+        "band1": R.pbr("Warm range", (0.32, 0.244, 0.121), 0.58),
+        "band2": R.pbr("Hot range", (0.26, 0.070, 0.041), 0.58),
         "dialface": R.pbr("Dial card", (0.60, 0.57, 0.49), 0.55),
         "paper": R.pbr("pH paper", (0.64, 0.60, 0.46), 0.82), "pad": ph_pad(),
-        "cedar": R.pbr("Varnished cedar", (0.23, 0.115, 0.055), 0.34, Coat_Weight=0.5), "wood": R.pbr("Cut cedar", (0.46, 0.29, 0.165), 0.75),
+        "cedar": cedar(False), "wood": cedar(True),
         "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.27, 0.26, 0.225), 0.66),
-        "water": liquid("Standing condensate", (0.120, 0.128, 0.120), (0.085, 0.041, 0.018)),
-        "clear": liquid("Pail water", (0.024, 0.050, 0.060), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
+        "water": liquid("Standing condensate", (0.53, 0.59, 0.60), (0.26, 0.188, 0.097)),
+        "clear": liquid("Pail water", (0.092, 0.115, 0.121), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
         "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
     }
     # Let reflections in the zinc show below the moving surface.
-    for k, transmission in (("clear", 0.48), ("gas", 0.28)):
+    for k, transmission in (("clear", 0.65), ("gas", 0.28), ("water", 0.58)):
         R.bsdf(M[k]).inputs["Transmission Weight"].default_value = transmission
     for k in ("rubber", "putty"):
         R.micro(M[k], scale=520, bump=0.16, rough_var=0.2)
@@ -241,7 +291,7 @@ def sedan(source) -> dict:
     paint = R.pbr("Weathered graphite", (0.018, 0.026, 0.032), 0.46, 0.52, Coat_Weight=0.22, Coat_Roughness=0.29)
     R.bsdf(paint).inputs["Specular IOR Level"].default_value = 0.24
     R.micro(paint, scale=380, bump=0.035, rough_var=0.12, smudge=0.10)
-    lens = R.pbr("Unlit garnet lens", (0.051, 0.008, 0.006), 0.43, Coat_Weight=0.12, Coat_Roughness=0.27)
+    lens = R.pbr("Unlit garnet lens", (0.045, 0.018, 0.015), 0.43, Coat_Weight=0.12, Coat_Roughness=0.27)
     R.bsdf(lens).inputs["Specular IOR Level"].default_value = 0.20
     R.micro(lens, scale=650, bump=0.025, rough_var=0.15)
     replacements = {"blue": paint, "tail": lens, "plate": bpy.data.materials["black"]}
@@ -279,7 +329,7 @@ def tint(objs, st) -> None:
     """The numbers the materials read off the object's colour: (rust, dirt, 0)."""
     for o in objs:
         pad = o["part"] == "ph_strip"
-        o.color = (float(st["ph"] or 0.0) if pad else st["rust"], st["dirt"], 0.0, 1.0)
+        o.color = (float(st["ph"] or 0.0) if pad else st["rust"], st["dirt"], st["depth"] / 0.02, 1.0)
 
 
 def film_parts(M) -> dict:
@@ -290,12 +340,19 @@ def film_parts(M) -> dict:
         o = VS.mesh_obj(name, V, F, [M[p["mat"]]], smooth=p["smooth"], part=p["part"])
         o.rotation_mode = "QUATERNION"
         o.hide_render = True
+        if p["mat"] == "wet":
+            at = o.data.attributes.new("wet_radius", "FLOAT", "POINT")
+            at.data.foreach_set("value", np.repeat(G.WET_RADII, len(V) // len(G.WET_RADII)).astype(np.float32))
         if p["mat"] == "inner":
             at = o.data.attributes.new("rust", "FLOAT", "POINT")
             co = np.empty(3 * len(o.data.vertices))
             o.data.vertices.foreach_get("co", co)
             co = co.reshape(-1, 3)
-            at.data.foreach_set("value", np.where(co[:, 2] < 0, G.rust_field(co[:, 0], co[:, 1]), 0.0).astype(np.float32))
+            # Wick corrosion up the right chamber wall above the standing water.
+            x, y, z = co.T
+            bloom = np.exp(-((x - 0.14) / 0.050)**2 - ((y - 0.064) / 0.033)**2)
+            spread = G.rust_field(x, y) + bloom * (0.46 + 0.09 * np.sin(140*x + 31*y))
+            at.data.foreach_set("value", np.where(z < 0, spread, 0.0).astype(np.float32))
         if p["part"] == "fx":
             o.visible_shadow = False
         out[name] = o

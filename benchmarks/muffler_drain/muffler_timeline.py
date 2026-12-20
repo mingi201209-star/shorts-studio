@@ -204,30 +204,31 @@ SHOTS = [
     shot("A2-inside", (1, "rust"), "car", look((-0.03, CY - 0.13, 0.036), -10, 4, 0.215, 0.60), part="rust hole", out="whip"),
     shot("B1-burn", (2,), "pails", look((0.0, 0.0, 0.132), -46, 51, 0.445, 1.45)),
     shot("B2-water", (2, "about"), "pails", look((0.109, 0.0, 0.143), 29, 54, 0.257, 1.05), part="water pail"),
-    shot("B3-steam", (2, "it"), "car", look((0.335, -2.11, 0.240), -38, 9, 0.255, 1.1), part="tailpipe", out="zoom"),
+    shot("B3-steam", (2, "it"), "car", look((0.34, -2.15, 0.243), -40, -2, 0.225, 1.05), part="tailpipe", out="zoom"),
     shot("C1-under", (3,), "car", look((0.0, CY, 0.215), -20, -3.0, 0.86, 1.9), part="muffler", close=False),
     shot("C2-muffler", (3, "that's"), "car", look((0.0, CY, 0.215), 14, -1.5, 0.60, 1.5), "MUFFLER", "muffler"),
-    shot("C3-trip", (3, "on"), "car", look((0.12, -1.80, 0.36), 20, 5, 1.30, 3.6)),
-    shot("C4-cool", (3, "never"), "bench", look((0.02, -0.080, BZ + 0.039), 10, 26, 0.130, 0.62), part="dial", out="zoom"),
-    shot("D1-vapour", (4,), "bench", look((-0.01, 0.0, BZ), -24, 14, 0.48, 1.7)),
+    shot("C3-trip", (3, "on"), "car", look((0.12, -1.80, 0.264), 26, 3, 1.02, 3.4)),
+    shot("C4-cool", (3, "never"), "bench", look((0.02, -0.080, BZ + 0.039), 10, 26, 0.097, 0.62), part="dial", out="zoom"),
+    shot("D1-vapour", (4,), "bench", look((-0.015, 0.0, BZ), -23, 16, 0.446, 1.7)),
     shot("D2-beads", (4, "beads"), "bench", look((0.143, 0.08, BZ - 0.002), -12, 6, 0.125, 0.62), part="drops"),
     shot("D3-trickle", (4, "they"), "bench", look((-0.143, 0.08, BZ - 0.006), 12, 9, 0.130, 0.65), part="running drops"),
-    shot("D4-pool", (4, "pool"), "bench", look((0.0, 0.016, BZ - 0.046), 10, 27, 0.245, 1.1), part="puddle", out="whip"),
-    shot("E1-dirty", (5,), "bench", look((0.0, 0.016, BZ - 0.048), -16, 31, 0.235, 1.05), part="puddle"),
+    shot("D4-pool", (4, "pool"), "bench", look((0.0, 0.022, BZ - 0.033), 10, 28, 0.155, 1.1), part="puddle", out="whip"),
+    shot("E1-dirty", (5,), "bench", look((0.0, 0.022, BZ - 0.032), -16, 31, 0.156, 1.05), part="puddle"),
     shot("E2-strip", (5, "gases"), "bench", look((0.030, 0.018, BZ - 0.038), 16, 13, 0.042, 0.42), "ACID", part="pH strip"),
-    shot("E3-steel", (5, "it", 2), "bench", look((0.0, 0.010, BZ - 0.052), -24, 22, 0.200, 0.90), part="puddle", out="zoom"),
-    shot("F1-night", (6,), "car", look((0.0, -1.80, 0.40), -22, 3, 1.22, 3.6), part="muffler", close=False),
-    shot("F2-stays", (6, "and"), "bench", look((0.0, 0.016, BZ - 0.047), 4, 25, 0.235, 1.1), part="puddle"),
-    shot("F3-nights", (6, "night"), "bench", look((0.0, 0.018, BZ - 0.050), -12, 33, 0.225, 1.0)),
-    shot("F4-through", (6, "rusts"), "bench", look((0.0, 0.022, LOW + 0.004), 9, -36, 0.175, 0.56), part="rust hole", out="whip"),
+    shot("E3-steel", (5, "it", 2), "bench", look((0.0, 0.022, BZ - 0.034), -24, 21, 0.154, 0.90), part="puddle", out="zoom"),
+    shot("F1-night", (6,), "car", look((0.0, -1.80, 0.252), -22, 3, 0.96, 3.6), part="muffler", close=False),
+    shot("F2-stays", (6, "and"), "bench", look((0.0, 0.026, BZ - 0.034), 4, 26, 0.151, 1.1), part="puddle"),
+    shot("F3-nights", (6, "night"), "bench", look((0.139, 0.061, BZ - 0.032), 10, 21, 0.119, 0.82)),
+    shot("F4-through", (6, "rusts"), "bench", look((*G.BREACH, LOW + 0.001), 4, -72, 0.050, 0.32), part="rust hole", out="whip"),
     shot("G1-add", (7,), "bench", look((0.0, 0.0, LOW - 0.030), -14, 5, 0.130, 0.62), part="drill"),
     shot("G2-lowest", (7, "right"), "bench", look((0.0, 0.0015, LOW + 0.001), 12, -50, 0.035, 0.26), part="weep hole", push=0.95,
          circle=(("w", 7, "lowest", 1, -0.02), "hole")),
     shot("G3-drip", (7, "now"), "bench", look((0.0, 0.0, LOW - 0.003), -10, -38, 0.0235, 0.20), part="weep hole"),
-    shot("G4-drops", (7, "drop", 1, -0.12), "bench", look((0.0, 0.0, 0.160), 14, 20, 0.235, 1.0), part="wet patch", out="zoom"),
-    shot(REVEAL, (8,), "car", look((CX, CY, sim.HUNG), -16, -38, 0.0235, 0.185), "WEEP HOLE", "weep hole", push=0.10),
-    shot("H2-eighth", (8, "it's"), "flip", look((0.001, 0.006, sim.FLIP_Z + G.B + 0.002), -18, 42, 0.036, 0.30), part="pencil"),
-    shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.345, -2.085, 0.222), -20, 6, 0.120, 0.75), part="tailpipe mouth", out="whip"),
+    shot("G4-drops", (7, "drop", 1, -0.12), "bench", look((0.0, 0.0, 0.108), 14, 22, 0.190, 0.85), part="wet patch", out="zoom"),
+    shot(REVEAL, (8, "that's", 1, -0.26), "car", look((CX, CY, sim.HUNG), -16, -48, 0.060, 0.185),
+         "WEEP HOLE", "weep hole", push=1.85),
+    shot("H2-eighth", (8, "about"), "flip", look((0.001, 0.006, sim.FLIP_Z + G.B + 0.002), -18, 42, 0.036, 0.30), part="pencil"),
+    shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.334, -2.085, 0.222), -10, 4, 0.101, 0.61), part="tailpipe mouth", out="whip", push=0.19),
     shot("I1-drips", (9,), "car", look((0.0, CY, 0.021), 17, 19, 0.207, 0.85), part="wet patch"),
     shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX, CY, sim.HUNG), 14, -30, 0.055, 0.21), part="putty"),
     shot("I3-loop", (9, "and"), "car", OPEN, part="old muffler", push=0.0, close=False),
@@ -284,14 +285,14 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "F1-night":
         s.update(sun=1.0 - 0.93 * _ease((t - word_at(6, "overnight") + 0.30) / 0.72))
     elif label == "F2-stays":
-        s.update(can="cut", grow=0.5, run=1.2, depth=POOL, dirt=0.88, rust=0.38, sun=0.16 + 0.10 * u)
+        s.update(can="cut", grow=0.5, run=1.2, depth=POOL, dirt=0.88, rust=0.38, sun=0.16 + 0.06 * u)
     elif label == "F3-nights":
         n = NIGHT_TURNS * u
-        s.update(can="cut", grow=0.4, run=1.2, depth=POOL - 0.001 * u, dirt=0.92, rust=0.40 + 0.34 * u, sun=0.16 + 0.84 * 0.5 * (1 - math.cos(2 * math.pi * n)))
+        s.update(can="cut", grow=0.4, run=1.2, depth=POOL - 0.001 * u, dirt=0.92, rust=0.38 + 0.48 * u, sun=0.22 + 0.55 * 0.5 * (1 - math.cos(2 * math.pi * n)))
     elif label == "F4-through":
         a = word_at(6, "through") - 0.06
         k = 0 if t < a else min(3, 1 + int((t - a) / 0.16))
-        s.update(can="cut", shell=k, rust=0.76 + 0.20 * u, depth=POOL * (1 - 0.35 * _ease((t - a) / 1.2)), dirt=0.95,
+        s.update(can="cut", shell=k, rust=0.86 + 0.13 * u, depth=POOL * (1 - 0.35 * _ease((t - a) / 1.2)), dirt=0.95,
                  leak_t=t - a - 0.05 if t >= a else None)
     elif label == "G1-add":
         hit = word_at(7, "hole") + 0.04  # the bit breaks through
@@ -303,7 +304,7 @@ def _set_state(label, t, t0, t1) -> dict:
         first = word_at(7, "drips") + 0.04  # the first drop lets go on its word
         d = max(0.0, t - first)
         s.update(can="cut", shell="drilled", depth=POOL - 0.0011 * d**1.2 if label == "G3-drip" else max(0.002, POOL - 0.0032 * d), dirt=0.30,
-                 grow=0.5, run=1.2, drip_t=t - first, wet=0.041 + 0.010 * min(1.0, d / 2.2) if label == "G4-drops" else 0.0)
+                 grow=0.5, run=1.2, drip_t=t - first, wet=wet_radius(d) if label == "G4-drops" else 0.0)
     elif label == "I1-drips":
         first = word_at(9, "drips") + 0.04
         s.update(drip_t=t - first, wet=0.034 + 0.006 * u)
@@ -312,7 +313,16 @@ def _set_state(label, t, t0, t1) -> dict:
     return s
 
 
-NIGHT_TURNS = 2
+NIGHT_TURNS = 1
+
+
+def wet_radius(elapsed):
+    """One spreading splash per impact. Each new drop adds area to the existing footprint."""
+    since = elapsed - sim.fall_seconds(LOW)
+    if since < 0:
+        return 0.0
+    hits, age = divmod(since, sim.DRIP_S)
+    return 0.037 * math.sqrt(hits + _ease(age / 0.19))
 
 
 def frame_state(f, segs=None):
@@ -328,6 +338,8 @@ def frame_state(f, segs=None):
     push = sh["push"] * u
     if label == "I3-loop":  # the opening's push, run backwards to meet it at frame 0
         push = SHOTS[0]["push"] * (t - film_seconds()) / (segs[0]["t1"] - segs[0]["t0"])
+    if label == REVEAL:
+        push = sh["push"] * _ease(u / 0.59)  # start in context and hold a macro of the lip
     cam["lens"] = round(cam["lens"] * (1 + push), 5)
     st.update(frame=f, segment=label, t=t, film_t=t, u=u, set=sh["stage"], cam=cam, part=sh["part"], subject=(_subject(label, sh),),
               card=None, card_age=0.0, fx=_fx(segs, seg["index"], f))
@@ -418,6 +430,31 @@ def visible_action(rows=None):
     return dict(status="FAIL" if problems else "PASS", problems=problems)
 
 
+def drift_time(frame, segment):
+    return (frame - frame_count() if segment == "I3-loop" else frame) / FPS
+
+
+def drift_pixels(st):
+    """Project static rear-body and road landmarks through the same local translation and XYZ drift as RL.organic."""
+    import numpy as np
+    from benchmarks.realism import params as rp
+
+    c = st["cam"]
+    eye = np.asarray(c["loc"])
+    z = eye - c["target"]
+    z /= np.linalg.norm(z)
+    x = np.cross((0, 0, 1), z)
+    x /= np.linalg.norm(x)
+    basis = np.stack([x, np.cross(z, x), z], axis=1)
+    R = rp.QUALITY
+    k = rp.organic_offset(drift_time(st["frame"], st["segment"]), 0, R.organic_deg, R.organic_pos, R.organic_hz)
+    rot = G.rot("z", math.radians(k["roll"])) @ G.rot("y", math.radians(k["yaw"])) @ G.rot("x", math.radians(k["pitch"]))
+    dist = np.linalg.norm(sim.fall(st["tau"])[:3, 3] - eye)
+    points = np.array([(u, v, h) for u in (-0.18, 0, 0.18) for v, h in ((-2.03, 0.39), (-2.3, 0))])
+    local = ((points - eye) @ basis - dist * np.array([k["dx"], k["dy"], k["dz"]])) @ rot
+    return (540 * c["lens"] / 36) * local[:, :2] / -local[:, 2:]
+
+
 def loop_seam():
     """The last frame is one frame before frame 0: same camera, the can one step of its fall above its first touch."""
     import numpy as np
@@ -433,7 +470,13 @@ def loop_seam():
     step = float(np.linalg.norm(p[1] - p[0]))
     if not 0.002 < step < 0.035:
         problems.append(f"the can moves {step * 1000:.0f} mm over the seam")
-    return dict(status="FAIL" if problems else "PASS", problems=problems, seam_step_mm=round(step * 1000, 1))
+    shift = float(np.linalg.norm(drift_pixels(a) - drift_pixels(b), axis=1).max())
+    if shift >= 1:
+        problems.append(f"background drift at the 540 px seam is {shift:.2f} px")
+    if np.linalg.norm(p[2] - p[1]) >= 0.035:
+        problems.append("the striking end jumps after impact")
+    return dict(status="FAIL" if problems else "PASS", problems=problems, seam_step_mm=round(step * 1000, 1),
+                drift_px=round(shift, 3))
 
 
 def opening_rows(frames=None) -> list[dict]:

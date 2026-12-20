@@ -18,10 +18,10 @@ SLOW_DRIP = 2.2  # the drips' slow motion
 DRIP_S = 0.95  # film seconds between drips
 DROP_R = 0.00225  # Tate's law for a 3.2 mm hole (drop_radius below)
 HUNG = G.CAR_AT[2] - G.B  # the can's underside over the road
-EATEN = (0.90, 0.80, 0.70)  # the rust-through stages (rust_field levels)
+EATEN = (0.003, 0.008, 0.014)  # radius (m) of the flaking perforation, centred at the leak
 OLD_EATEN = 0.66
 NIGHTS = 3
-LEAKS = ((-0.052, 0.010), (0.031, 0.006), (0.066, 0.012))
+LEAKS = (G.BREACH,)
 N_BEADS, BEAD_N, BEAD_M = 210, 10, 5
 SPLASH = 14
 
@@ -79,7 +79,7 @@ def parts() -> dict:
     # the sectioned can (the can's own frame)
     add("cut shell 0", "muffler", G.shell(True, hole=False), "inner")
     for i, lv in enumerate(EATEN, 1):
-        add(f"cut shell {i}", "muffler", G.shell(True, hole=False, holes_at=lv), "inner")
+        add(f"cut shell {i}", "muffler", G.shell(True, hole=False, breach=lv), "inner")
     add("cut shell drilled", "muffler", G.shell(True, hole=True), "inner")
     for s, side in ((-1, "left"), (1, "right")):
         add(f"cut {side} end cap", "muffler", G.cap(s, True), "inner")
@@ -101,6 +101,8 @@ def parts() -> dict:
     add("Chuck", "drill", chuck, "chuck")
     add("Quill", "drill", quill, "bit")
     add("Feed press", "press", G.drill_base(), "stand")
+    for i, arc in enumerate(G.heat_scale()):
+        add(f"Dial band {i}", "dial", arc, f"band{i}", False)
     for name, mesh, mat in zip(("case", "face", "ticks", "needle"), G.dial(), ("chuck", "dialface", "dark", "dark")):
         add("Dial " + name, "dial", mesh, mat, name == "case")
     for k in ("gas", "water"):
@@ -111,6 +113,7 @@ def parts() -> dict:
         add(f"{k} in the pail", f"{k}_level", G.liquid(), "gas" if k == "gas" else "clear")
     for name, mesh, mat in zip(("body", "wood", "lead"), G.pencil(), ("cedar", "wood", "lead")):
         add("Pencil " + name, "pencil", mesh, mat, name != "body")
+    add("Comparison tab", "gauge", G.gauge(), "zinc")
     add("Putty plug", "putty", G.putty(), "putty")
     for i in range(SPLASH):
         add(f"Splash {i}", "spray", G.ball(1.0, 10, 7), "drop")
@@ -235,7 +238,7 @@ def fall(tau):
         hop = 0.0
         t0 = 0.0
         for h, d in ((0.012, 0.099), (0.0035, 0.053)):
-            if t0 <= after < t0 + d:
+            if s > slap and t0 <= after < t0 + d:
                 q = (after - t0) / d
                 hop = 4 * h * q * (1 - q)
                 tilt = -math.radians(1.6 if t0 == 0 else 0.5) * math.sin(math.pi * q)
@@ -312,7 +315,7 @@ def fall_seconds(h):
 
 
 def vapour(st, at, toward, spread, n=PUFFS, reach=0.5, rise=0.14, size=0.05):
-    """Thin puffs drifting from a point, each turned to the camera. Drawn after the solids and never part of a check."""
+    """Puffs drift down the exhaust path. Visibility uses their projected centres."""
     out = {}
     cam, rng = st["cam"], np.random.default_rng(17)
     d = np.asarray(toward, float)
@@ -374,6 +377,9 @@ def pose_of(st) -> dict:
                 out.update(drip(st["drip_t"], (G.CAR_AT[0], G.CAR_AT[1], HUNG)))
             if st["wet"] > 0:
                 out["Wet patch"] = T((G.CAR_AT[0], G.CAR_AT[1], 0.0001), None, (st["wet"], st["wet"], 1))
+            if st["segment"] == "H3-pipe":
+                # A thin drilled sample clipped to the left edge of the outlet.
+                out["Comparison tab"] = T(G.GAUGE_AT)
             if st["putty"] > 0:
                 k = 0.25 + 0.75 * st["putty"]  # (its height grows as its width squared, so its back keeps to the can's curve)
                 out["Putty plug"] = T((G.CAR_AT[0], G.CAR_AT[1], HUNG), None, (k, k, k * k))
@@ -384,7 +390,7 @@ def pose_of(st) -> dict:
             if st["wet"] > 0:
                 out["Rust water patch"] = T((0.13, G.CAR_AT[1] - 0.065, 0.0001), None, (1.5 * st["wet"], st["wet"], 1))
         if st["steam"]:
-            out.update(vapour(st, (0.345, -2.10, 0.222), (0.05, -1.0, 0.05), 0.022, reach=0.17, rise=0.06, size=0.040))
+            out.update(vapour(st, (0.345, -2.10, 0.222), (0.05, -1.0, 0.05), 0.018, reach=0.16, rise=0.042, size=0.050))
     elif s == "bench":
         at = T(G.BENCH_AT)
         for n in STANDS:
@@ -393,7 +399,7 @@ def pose_of(st) -> dict:
             for n in NEW:
                 out[n] = at
             M = dial_matrix()
-            for n in ("case", "face", "ticks"):
+            for n in ("case", "face", "ticks", "band 0", "band 1", "band 2"):
                 out["Dial " + n] = M
             out["Dial needle"] = M @ T((0, 0, 0), G.rot("z", math.radians(225 - 270 * st["needle"])))
         else:
@@ -423,7 +429,7 @@ def pose_of(st) -> dict:
                     z = G.BENCH_AT[2] - G.B * math.sqrt(1 - (y / G.A) ** 2)
                     out.update(drip(st["leak_t"] - 0.23 * k, (x, y, z), k=k, period=0.62))
             if st["steam"]:
-                out.update(vapour(st, np.add(G.BENCH_AT, (-0.20, 0.004, 0.012)), (1.0, 0.0, 0.03), 0.020, reach=0.38, rise=0.02, size=0.030))
+                out.update(vapour(st, np.add(G.BENCH_AT, (-0.20, -0.002, -0.008)), (1.0, 0.0, 0.03), 0.016, reach=0.36, rise=0.036, size=0.034))
     elif s == "flip":
         M = T((0, 0, FLIP_Z), G.rot("x", math.pi))
         for n in NEW:
@@ -453,6 +459,7 @@ GROUPS = {
     "weep hole": (("Weep hole lip", "cut hole lip"), None),
     "tailpipe": (("Tailpipe",), ((0.0, -2.2, 0.0), (0.5, -1.96, 1.0))),
     "tailpipe mouth": (("Tailpipe",), ENDS),
+    "sample": (("Comparison tab",), None),
     "gas pail": (("gas pail",), None),
     "water pail": (("water pail",), None),
     "pails": (("gas pail", "water pail"), None),
@@ -467,7 +474,7 @@ GROUPS = {
     "putty": (("Putty plug",), None),
     "wet patch": (("Wet patch",), None),
 }
-RUST_HOLES = {"old shell": ((-0.095, -0.11, -0.062), (0.035, -0.050, 0.010)), "cut": ((-0.060, -0.001, -0.07), (0.060, 0.048, -0.045))}
+RUST_HOLES = {"old shell": ((-0.095, -0.11, -0.062), (0.035, -0.050, 0.010)), "cut": ((0.011, 0.002, -0.07), (0.051, 0.038, -0.045))}
 
 
 def group(st, name):
@@ -477,6 +484,9 @@ def group(st, name):
         if "old shell" in shown:
             return [("old shell", RUST_HOLES["old shell"])]
         return [(n, RUST_HOLES["cut"]) for n in shown if n.startswith("cut shell")]
+    if name == "puddle" and st["segment"] == "F3-nights":
+        # The pool at the right wall, beyond the baffle.
+        return [("Puddle", ((0.095, 0, -0.07), (0.188, 0.1, 0.0)))]
     names, piece = GROUPS[name]
     return [(n, piece) for n in names if n in shown]
 
@@ -532,7 +542,7 @@ JOINTS = [
     *(_j(k + "_support", k) for k in WHEELS), *(_j(k + "_support", "body") for k in WHEELS), *(_j(k, "road") for k in WHEELS),
     *(_j(f"{k}_bracket", "body") for k in ("left", "right", "tail")), *(_j(f"{k}_rubber", f"{k}_bracket") for k in ("left", "right", "tail")),
     _j("left_rubber", "muffler"), _j("right_rubber", "muffler"), _j("tail_rubber", "tail_rod"), _j("tail_rod", "tailpipe"),
-    _j("inlet", "muffler"), _j("tailpipe", "muffler"), _j("left_clamp", "inlet"), _j("right_clamp", "tailpipe"),
+    _j("gauge", "tailpipe"), _j("inlet", "muffler"), _j("tailpipe", "muffler"), _j("left_clamp", "inlet"), _j("right_clamp", "tailpipe"),
     _j("left_clamp", "muffler"), _j("right_clamp", "muffler"), _j("pipe_strap", "inlet"), _j("pipe_strap", "body"), _j("heat_shield", "body"),
     _j("stand_0", "road"), _j("stand_1", "road"), _j("muffler", "stand_0"), _j("muffler", "stand_1"), _j("water", "muffler"),
     _j("ph_strip", "muffler"), _j("dial", "muffler"), _j("press", "road"), _j("drill", "press"), _j("pencil", "muffler"), _j("putty", "muffler"),

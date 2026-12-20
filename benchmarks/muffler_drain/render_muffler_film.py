@@ -49,7 +49,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 2.0, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 1.8, "I2-seal": 1.8}
+FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 2.0, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 1.8}
 
 
 def arguments():
@@ -89,6 +89,14 @@ def build(source, samples=16, fx=True, trees=False):
     M = MS.materials(world["W"], pavement)
     film = MS.film_parts(M)
     light = MS.sky(sc)
+    moon = bpy.data.objects.new("Moon", bpy.data.lights.new("Moon", "SUN"))
+    sc.collection.objects.link(moon)
+    moon.data.color, moon.data.angle = (0.55, 0.68, 1.0), math.radians(9)
+    moon.rotation_euler = Vector((-0.32, 0.86, -0.45)).to_track_quat("-Z", "Y").to_euler()
+    bounce = bpy.data.objects.new("Reflected sky", bpy.data.lights.new("Reflected sky", "AREA"))
+    sc.collection.objects.link(bounce)
+    bounce.visible_camera = False
+    bounce.rotation_mode = "QUATERNION"
     fill = bpy.data.objects.new("Sky bounce", bpy.data.lights.new("Sky bounce", "AREA"))
     sc.collection.objects.link(fill)
     fill.data.shape, fill.data.color = "DISK", (0.80, 0.88, 1.0)
@@ -96,7 +104,7 @@ def build(source, samples=16, fx=True, trees=False):
     fill.rotation_mode = "QUATERNION"
     bpy.context.view_layer.update()
     cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
-    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
+    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, moon=moon, bounce=bounce, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
                shown=[], groups={}, M=M)
     bevelled = [o for o in film.values() if o["part"] in BEVELLED]
     ctx["realism"] = RL.upgrade(sc, cam, parts=bevelled, R=DAYLIGHT, world="keep")
@@ -193,10 +201,34 @@ def visible_share(ctx, P, own) -> float:
 # ---------------------------------------------------------------- one frame
 
 
+ROAD_RIM_W = {"B1-burn": 10.0, "B2-water": 10.0, "G4-drops": 8.0, "I1-drips": 8.0}
+
+
 def _lights(ctx, st):
     sun, k = ctx["sun"], st["sun"]
-    # The two studio reflectors cannot keep the can lit after sunset.
-    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + math.log2(0.18 + 0.82 * k)
+    label = st["segment"]
+    # Flag the moving rim over bare pavement. Leave the fall and its matching end frame at their original setting.
+    rim = ctx["realism"].rim
+    rim.R = replace(DAYLIGHT, rim_w=ROAD_RIM_W.get(label, DAYLIGHT.rim_w))
+    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + math.log2(0.55 + 0.45 * k)
+    ctx["moon"].data.energy = MS.SUN * 0.11 * (1 - k)
+    bounce = ctx["bounce"]
+    bounce.data.energy = 0
+    if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
+        aim = Vector(st["cam"]["target"])
+        if label == "A2-inside":
+            pos, size, watts = (-0.058, tl.CY - 0.025, 0.078), 0.054, 0.027
+        elif label == "F4-through":
+            pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.045
+        else:
+            # A strip of reflected sky just inside the cut, grazing the meniscus.
+            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.110, 0.038
+            aim = Vector((aim.x, 0.014, tl.LOW + 0.011))
+        bounce.location = pos
+        bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
+        bounce.data.shape, bounce.data.size, bounce.data.size_y = "RECTANGLE", size, 0.19 * size
+        bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3")) else (1.0, 0.86, 0.72)
+        bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.
     sun.data.energy = MS.SUN * k * (0.68 if st["set"] == "pails" else 1.0)
     el = math.radians(MS.SUN_ELEV * (0.35 + 0.65 * k))  # it sinks as it fades
@@ -328,13 +360,31 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
     holder = {}
 
     def pose_at(g):
-        holder[g] = place(ctx, st if g == f else tl.frame_state(max(0, min(n - 1, g)), segs))
+        state = st if g == f else tl.frame_state(max(0, min(n - 1, g)), segs)
+        holder[g] = place(ctx, state)
+        centre, _ = RL.hero_box(hero(ctx, state))
+        RL.organic(ctx["cam"], tl.drift_time(g, state["segment"]), DAYLIGHT, target=centre)
         return holder[g]
 
     place(ctx, st)
     rec = RL.render_frame(ctx["realism"], pose_at, f, tl.FPS, segment_of=lambda g: tl.frame_state(max(0, min(n - 1, g)), segs)["segment"],
-                          hero=hero(ctx, st), path=path, last=n - 1, no_blur=no_blur(ctx, st))
-    return holder.get(f) or place(ctx, st), {k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from", "render_seconds")}
+                          hero=hero(ctx, st), path=path, last=n - 1, drift=False, no_blur=no_blur(ctx, st))
+    details = {k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from", "render_seconds")}
+    details.update(rim_w=ctx["realism"].rim.R.rim_w, samples=ctx["sc"].cycles.samples)
+    return holder.get(f) or place(ctx, st), details
+
+
+def still_camera_picture(ctx, f, segs, path):
+    """Keep the same camera motion at the seam. Compare road lighting with the original unflagged rim."""
+    if f in (141, 967):
+        label = tl.frame_state(f, segs)["segment"]
+        power = ROAD_RIM_W.pop(label, None)
+        try:
+            render_one(ctx, f, segs, path.with_name(f"{f:05d}_rim62.png"))
+        finally:
+            if power is not None:
+                ROAD_RIM_W[label] = power
+    return render_one(ctx, f, segs, path)
 
 
 def main():
@@ -344,6 +394,8 @@ def main():
     sc = ctx["sc"]
     sc.render.resolution_x, sc.render.resolution_y = round(FRAME[0] * a.res_scale), round(FRAME[1] * a.res_scale)
     sc.render.resolution_percentage = 100
+    # Recompute the QUALITY floor after resizing the source scene to the requested frame size.
+    sc.cycles.samples = RP.sample_budget(DAYLIGHT, a.samples, (sc.render.resolution_x, sc.render.resolution_y))
     segs = tl.segments()
     a0, b0 = (int(v) for v in a.frames.split("-"))
     frames = [int(v) for v in a.list.split(",")] if a.list else list(range(a0, b0 + 1))

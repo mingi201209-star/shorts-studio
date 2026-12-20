@@ -93,7 +93,11 @@ def compose(
 ) -> tuple[list[dict], dict]:
     """The edit's layer over every rendered frame, in frame order."""
     out.mkdir(parents=True, exist_ok=True)
+    from benchmarks.muffler_drain.render_muffler_film import sources_sha
+
     recs, shas = _records(panels, patch)
+    if patch or n != 1237 or tl.estimated() or shas != {"film": sources_sha()}:
+        raise ValueError("Delivery requires a complete fresh render from the frozen cut")
     if sorted(recs) != list(range(n)):
         missing = sorted(set(range(n)) - set(recs))
         raise SystemExit(
@@ -106,7 +110,8 @@ def compose(
         if hashlib.sha256(path.read_bytes()).hexdigest() != fr["parts"][0]["sha256"]:
             raise SystemExit(f"hash mismatch {path}")
         raw = Image.open(path).convert("RGB")
-        raw = raw.resize((W, H), Image.LANCZOS) if raw.size != (W, H) else raw
+        if raw.size != (1080, 1920) or fr["parts"][0]["realism"]["samples"] < 64:
+            raise ValueError(f"Frame {f} is below delivery size or sample count")
         st = tl.frame_state(f, segs)
         pts = {
             key: base._pts(v) for key, v in fr["parts"][0]["points"].items()
@@ -289,7 +294,10 @@ def main():
     info = probe_video(video)
     vs = next(s for s in info["streams"] if s["codec_type"] == "video")
     problems = []
-    if (vs["width"], vs["height"], int(vs["nb_read_frames"])) != (W, H, n):
+    delivery_size = (vs["width"], vs["height"]) == (1080, 1920)
+    if vs.get("avg_frame_rate") != "24/1" or not any(s["codec_type"] == "audio" for s in info["streams"]):
+        problems.append("Expected 24 fps and the narration mix")
+    if not delivery_size or int(vs["nb_read_frames"]) != n:
         problems.append(
             f"video is {vs['width']}x{vs['height']} with {vs['nb_read_frames']} frames, expected {n}"
         )
@@ -366,6 +374,7 @@ def main():
         fr.pop("_path", None)
     report.update(
         problems=problems,
+        delivery_size=delivery_size,
         renderer_source_sha256=shas,
         frames=n,
         seconds=round(seconds, 3),

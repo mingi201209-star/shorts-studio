@@ -495,6 +495,9 @@ def camera_picture(R, ctx, tl, segs, st, f: int, path: Path) -> tuple[dict, dict
         sc.render.use_motion_blur = False
         render(sc, path)
         return info, None
+    if hasattr(R, "still_camera_picture"):
+        sc.render.use_motion_blur = S.R.motion_blur
+        return R.still_camera_picture(ctx, f, segs, path)
     from benchmarks.realism import look as RL
     n = tl.frame_count()
     info = R.place(ctx, st)

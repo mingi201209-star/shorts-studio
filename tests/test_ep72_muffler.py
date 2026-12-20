@@ -185,7 +185,7 @@ def _point_triangle(p, a, b, c):
 BENCH_AND_PROPS = ("B2-water", "C4-cool", "D2-beads", "E2-strip", "F4-through", "G1-add", "G4-drops", "H2-eighth")
 
 
-@pytest.mark.parametrize("label", BENCH_AND_PROPS + ("C2-muffler", "I2-seal"))
+@pytest.mark.parametrize("label", BENCH_AND_PROPS + ("C2-muffler", "I2-seal", "H3-pipe"))
 def test_every_part_sits_on_its_neighbour(label):
     st = state(label, 0.75)
     parts, V = sim.parts(), sim.points(st)
@@ -391,3 +391,46 @@ def test_silent_review_is_isolated_from_final_assembly():
     assert "needs.plan.outputs.review == 'true'" in silent and "needs.plan.outputs.film == 'false'" in silent
     assert "benchmarks.muffler_drain.silent_review" in silent
     assert "assemble_muffler_film" not in silent and "needs.plan.outputs.review == 'false'" in final
+
+
+def test_slap_keeps_both_ends_continuous_and_off_the_road():
+    poses = np.array([sim.fall(i / tl.FPS) for i in range(-12, 25)])
+    tilt = np.degrees(np.arcsin(-poses[:, 2, 0]))
+    assert tilt[12:22] == pytest.approx([15, 14.8, 14.1, 13, 11.4, 9.4, 6.9, 4, 0.6, -0.4], abs=0.06)
+    assert np.max(np.abs(np.diff(tilt))) < 4
+    for x in (-g.HALF, g.HALF):
+        path = poses @ [x, 0, -g.B, 1]
+        assert np.linalg.norm(np.diff(path, axis=0), axis=1).max() < 0.035
+    old = np.concatenate([p["mesh"][0] for p in sim.parts().values() if p["part"] == "old_muffler"])
+    assert min((old @ pose[2, :3]).min() + pose[2, 3] for pose in poses) >= 0
+
+
+def test_loop_includes_organic_camera_motion(monkeypatch):
+    assert tl.loop_seam()["drift_px"] < 1
+    monkeypatch.setattr(tl, "drift_time", lambda f, segment: f / tl.FPS)
+    assert tl.loop_seam()["status"] == "FAIL"
+
+
+def test_wet_patch_follows_impact():
+    assert tl.frame_state(946)["wet"] == 0 < tl.frame_state(948)["wet"]
+    hit = sim.fall_seconds(tl.LOW)
+    assert tl.wet_radius(hit - 0.001) == 0
+    assert 0 < tl.wet_radius(hit + 0.1) < tl.wet_radius(hit + 0.2) < tl.wet_radius(hit + sim.DRIP_S + 0.1)
+
+
+def test_only_approved_full_delivery():
+    from benchmarks.muffler_drain.delivery import delivery_request
+
+    request = dict(film=True, level_c="approved", approved_review_run=42, approved_review_sha="a" * 40)
+    run = dict(conclusion="success", head_branch="ep72-muffler-drain", head_sha="a" * 40,
+               path=".github/workflows/ep72-muffler-film.yml", id=42)
+    artifact = dict(name="ep72-silent-review", expired=False)
+    args = ("a" * 40, "examples/experiments/muffler-film-request.json", run, [artifact], 1237)
+    assert delivery_request(request, *args) == dict(film=True, res_scale=1, samples=64, shard=12)
+    for bad in (dict(film=False), dict(level_c="pending"), dict(approved_review_run=99), dict(approved_review_sha="b" * 40),
+                dict(patch={}), dict(frames_run=42), dict(samples=63), dict(res_scale=0.5)):
+        with pytest.raises(ValueError):
+            delivery_request({**request, **bad}, *args)
+    run["conclusion"] = "failure"
+    with pytest.raises(ValueError):
+        delivery_request(request, *args)

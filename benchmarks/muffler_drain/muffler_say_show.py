@@ -43,7 +43,7 @@ CLAIMS = [
     claim(8, "weep", "visible", ("weep hole",), card="WEEP HOLE"),
     claim(8, "eighth", "visible", ("weep hole", "pencil")),
     claim(8, "tailpipe", "visible", ("tailpipe mouth",)),
-    claim(8, "bigger", "visible", ("tailpipe mouth",)),
+    claim(8, "bigger", "visible", ("tailpipe mouth", "sample")),
     claim(9, "drips", "event", ("wet patch",), key="drips", to=1),
     claim(9, "seal", "visible", ("putty",)),
     claim(9, "shut", "event", ("putty",), key="sealed", to=True),
@@ -57,7 +57,7 @@ SUBJECTS = {
     "D1-vapour": ("steam", "cut muffler"), "D2-beads": ("drops",), "D3-trickle": ("running drops",), "D4-pool": ("puddle",), "E1-dirty": ("puddle",),
     "E2-strip": ("pH strip",), "E3-steel": ("puddle",), "F1-night": ("muffler",), "F2-stays": ("puddle",), "F3-nights": ("puddle",),
     "F4-through": ("rust hole",), "G1-add": ("drill",), "G2-lowest": ("weep hole",), "G3-drip": ("weep hole",), "G4-drops": ("wet patch",),
-    "H1-reveal": ("weep hole",), "H2-eighth": ("weep hole", "pencil"), "H3-pipe": ("tailpipe mouth",), "I1-drips": ("wet patch",),
+    "H1-reveal": ("weep hole",), "H2-eighth": ("weep hole", "pencil"), "H3-pipe": ("tailpipe mouth", "sample"), "I1-drips": ("wet patch",),
     "I2-seal": ("putty",), "I3-loop": ("old muffler",),
 }
 RING_PX = {"hole": 230}
