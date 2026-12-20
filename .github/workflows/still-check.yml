@@ -198,7 +198,7 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          python -m pip install --quiet --disable-pip-version-check Pillow==13.0.0
+          python -m pip install --quiet --disable-pip-version-check Pillow==13.0.0 numpy
           cd "$GITHUB_WORKSPACE"
           python -m benchmarks.still_sheet "$RUNNER_TEMP/still" | tee "$RUNNER_TEMP/still/verdict.txt"
       - name: Summary and a small copy of the sheet in the log
