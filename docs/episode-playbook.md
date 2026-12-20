@@ -151,6 +151,8 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
       the action and tell which side changed? Check the `say_show` prediction and measured still gate.
 - [ ] Codex persistent `/goal` (∞) polishing loop. Render stills, run gates, inspect, correct the model, materials,
       timing or camera, then render and review again. Keep going until all gates pass and Claude approves the silent sheet.
+- [ ] Use the installed skills for each pass (`cinetic-studio` for pace, the Blender skills for model, material, light and
+      camera): docs/episode-production-guide.md step 7.10.
 Set up Blender if the container is fresh: `scripts/episode/setup_blender.sh`. Render one frame per shot (two for long shots) and look:
 ```
 /opt/bl/blender-5.0.1-linux-x64/blender -b -t 4 -P benchmarks/<ep>/render_<x>_3d.py -- --source /opt/bl/car.blend --list 0,30,90,... --res-scale 0.3 --samples 8 --out <dir>

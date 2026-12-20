@@ -160,4 +160,7 @@ inspect `realism.tier`, `quality`, `below_quality`, the actual material and beve
 The settings report cannot verify sharpness. Compare the same frames, including a fast marker and a dark contact,
 at phone size and 1:1. Log render seconds, inspect noise, glare and smear, then repeat contact and say_show checks.
 For an unupgraded scene use `ab.py --tier QUALITY --world workshop` with the arguments above and run `sheet.py`.
+For the look itself use the installed `hard-surface`, `materials`, `lighting` and `lookdev` skills as checklists
+(docs/episode-production-guide.md step 7.10). The `realism` gate only requires `look.upgrade`: `quality: false` is
+reported, not failed, until a Blender still has verified this tier, so read it by hand.
 Avoid applying the material stack twice. The EP.69 numbers above describe FAST only. QUALITY needs Blender verification.

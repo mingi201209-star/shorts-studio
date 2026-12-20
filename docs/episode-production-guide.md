@@ -131,6 +131,14 @@ sharp markers, verify the sample budget, then inspect the material and lighting 
    Repeat even after a numeric pass if the action, contact, light or finish reads poorly. End the loop when the
    predicted and measured gates pass, nothing clips or floats, the quality settings check out and Claude has
    reviewed the code and approved the silent sheet. Record any unavailable checks as pending.
+10. **Installed skills** (Hetzner server, 2026-12-20, `~/.claude/skills` and `~/.codex/skills`). Load one for its step:
+    - Step 6, model and look: `hard-surface`, `vehicle-artist`, `materials`, `lighting`, `lookdev`, `realistic-style`.
+    - Step 7, motion and camera: `animation`, `camera-cinematography`. Steps 8 and 10: `rendering`, `compositing`, `qa-review`.
+    - Pace of a finished cut: `cinetic-studio`. `/root/venv/bin/python ~/.claude/skills/cinetic-studio/scripts/tempo.py
+      <film.mp4> --out <new>.json` lists the stillest windows. On EP.71 it pointed at H4-stuck (44.8-46.2 s) and D1-split
+      (15.5-16.9 s). It says where to look, not whether a shot is good.
+    - The Blender skills (arjun988/blender-skills) assume a live Blender over MCP. Here they are checklists: put the result in the
+      episode's scripts. This repository's rules, gates and real part dimensions win over a skill's advice.
 
 ## Step 8. Probe and storyboard (look at every frame yourself)
 
