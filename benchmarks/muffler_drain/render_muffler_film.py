@@ -223,7 +223,7 @@ def _lights(ctx, st):
             pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.11
         else:
             # A strip of reflected sky just inside the cut, grazing the meniscus.
-            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.258, 0.072
+            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.258, ctx.get("study_w", 0.009)
             aim = Vector((aim.x, 0.014, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")

@@ -156,12 +156,11 @@ def liquid(name, clean, foul=None, rough=0.05):
     else:
         d = WW._math(mt, "MULTIPLY", _info(mt)[1], WW._ramp(mt, silt, 0.25, 0.75, 0.82, 1.15), clamp=True)
         _l(mt, WW._mix(mt, d, clean, foul), b.inputs["Base Color"])
-        _l(mt, WW._mixf(mt, d, 0.115, 0.145), b.inputs["Roughness"])
+        _l(mt, WW._mixf(mt, d, 0.022, 0.044), b.inputs["Roughness"])
     if foul is None:
         bump = WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012)
     else:
-        # Break up the sky reflection in the direction of travel of the ripples.
-        bump = WW._bump(mt, WW._noise(mt, _stretched(mt, co, (0.46, 1, 1)), 110, 3), 0.48, 0.0016)
+        bump = WW._bump(mt, WW._noise(mt, co, 68, 3), 0.065, 0.0011)
     _l(mt, bump, b.inputs["Normal"])
     return mt
 
@@ -274,13 +273,13 @@ def materials(W, pavement) -> dict:
         "paper": R.pbr("pH paper", (0.64, 0.60, 0.46), 0.82), "pad": ph_pad(),
         "cedar": cedar(False), "wood": cedar(True),
         "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.27, 0.26, 0.225), 0.66),
-        "water": liquid("Standing condensate", (0.53, 0.59, 0.60), (0.26, 0.188, 0.097)),
+        "water": liquid("Standing condensate", (0.24, 0.33, 0.36), (0.172, 0.102, 0.043)),
         "clear": liquid("Pail water", (0.092, 0.115, 0.121), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
         "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
     }
     # Let reflections in the zinc show below the moving surface.
-    for k, transmission in (("clear", 0.65), ("gas", 0.28), ("water", 0.58)):
+    for k, transmission in (("clear", 0.65), ("gas", 0.28), ("water", 0.94)):
         R.bsdf(M[k]).inputs["Transmission Weight"].default_value = transmission
     for k in ("rubber", "putty"):
         R.micro(M[k], scale=520, bump=0.16, rough_var=0.2)
