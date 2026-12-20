@@ -67,7 +67,15 @@ def pose(label, t, word):
     elif label.startswith("I3"):
         gap = 1.8
         neck = 1.0
+    # The last narrow web is unloaded only after the conductor lands.
+    # Draw its edges clear of the lip before heat reaches the shoulders.
+    released = (
+        cue(4, "touches", 0.62, -0.10)
+        if label.startswith("D")
+        else float(label.startswith(("E", "F", "G", "I2")))
+    )
     return {
+        "released": released,
         "lamp": lamp,
         "barrier": barrier,
         "sag": 3.3 * max(0.0, wear - 1),

@@ -743,7 +743,10 @@ def pose(parts, st):
             import numpy as np
 
             verts = np.array(
-                [G.jacket_point(*q, st["wear"], st["clearance"]) for q in parts.jackets[ob.name]],
+                [
+                    G.jacket_point(*q, st["wear"], st["clearance"], st["released"])
+                    for q in parts.jackets[ob.name]
+                ],
                 dtype=np.float32,
             )
             ob.data.vertices.foreach_set("co", (verts * G.MM).ravel())

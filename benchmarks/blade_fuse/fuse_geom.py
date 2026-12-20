@@ -129,7 +129,7 @@ RINGS = (
 )
 
 
-def jacket_point(side, angle, u, outer, wear, clearance):
+def jacket_point(side, angle, u, outer, wear, clearance, released=0.0):
     """One surface point in mm. The inner radius stays on the copper.
 
     The abrasion front travels up from below. A narrow continuous web
@@ -149,7 +149,10 @@ def jacket_point(side, angle, u, outer, wear, clearance):
     front = max(0.0, min(1.0, (loss - 0.34 * (1 - under)) / 0.60))
     shoulder = min(1.0, abs(dy) / 0.26)
     shoulder *= shoulder * (3 - 2 * shoulder)
-    notch = footprint * front * (0.32 + 2 * shoulder)
+    # Once unloaded, the residual web retracts along the bottom face.
+    # At full release its lip is 1.62 mm from centre, beyond the 0.9 mm
+    # half-width of the flat steel. No abraded wall grows back.
+    notch = footprint * front * (0.32 + 2 * shoulder + 1.30 * released * (1 - shoulder))
     lip = notch + melt * (0.82 + 0.26 * math.cos(4 * angle + side) + 0.13 * math.sin(7 * angle))
     x = lip + (SPAN - lip) * u
     radius = R

@@ -168,7 +168,9 @@ def test_jacket_seat_survives_the_cut_and_wear():
             assert c == 1 and st["wear"] == 0
         if c > 0:
             for side in (-1, 1):
-                x, _, z = g.jacket_point(side, 1.5 * math.pi, 0.0, True, st["wear"], c)
+                x, _, z = g.jacket_point(
+                    side, 1.5 * math.pi, 0.0, True, st["wear"], c, st["released"]
+                )
                 assert abs(x + st["offset"]) <= 0.9
                 assert abs(z + g.R + c) < 1e-7
         else:
@@ -208,7 +210,9 @@ def test_silent_read_requires_shape_and_current_changes():
     def lowest(f):
         st = rows[f]
         return min(
-            g.jacket_point(-1, math.radians(258.75), u, True, st["wear"], st["clearance"])[2]
+            g.jacket_point(
+                -1, math.radians(258.75), u, True, st["wear"], st["clearance"], st["released"]
+            )[2]
             for u in g.RINGS
         )
 
@@ -227,7 +231,9 @@ def test_full_inspection_section_is_tangent_before_breach():
         c = st["clearance"]
         for i in range(48, 97):
             for u in (0, 0.25, 0.70, 0.85, 1):
-                _, y, z = g.jacket_point(1, i * math.tau / 96, u, True, st["wear"], c)
+                _, y, z = g.jacket_point(
+                    1, i * math.tau / 96, u, True, st["wear"], c, st["released"]
+                )
                 assert z + g.R + c >= -1e-8, (f, i, u)
                 assert math.hypot(y, z) >= g.R - 1e-8
 
@@ -248,7 +254,9 @@ def test_abrasion_motion_across_contact():
                     prev = None
                     cold = g.jacket_point(side, a, u, outer, 0, 1)
                     for st in poses:
-                        x, y, z = g.jacket_point(side, a, u, outer, st["wear"], st["clearance"])
+                        x, y, z = g.jacket_point(
+                            side, a, u, outer, st["wear"], st["clearance"], st["released"]
+                        )
                         if math.sin(a) >= 0:
                             assert (x, y, z) == cold
                         world = x + st["offset"], y, z + st["clearance"] - 1
@@ -294,3 +302,26 @@ def test_actual_tip_and_lip_markers_follow_evaluated_meshes():
         marks = []
         overlay.frame(Image.new("RGB", (1080, 1920)), dict(st, gap=0), pts, marks, muted=True)
         assert not marks
+
+
+def test_no_residual_web_against_steel_during_melt_and_rewind():
+    import math
+
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    for f in [*range(419, 445), *range(676, 691), *range(780, 794)]:
+        st = tl.frame_state(f)
+        if st["clearance"] > 0 or f == 424:
+            assert st["released"] == 0
+        if st["wear"] > 1:
+            assert st["released"] == 1
+            for side in (-1, 1):
+                for i in range(54, 96):
+                    for u in g.RINGS:
+                        x, _, z = g.jacket_point(
+                            side, i * math.tau / 96, u, True, st["wear"], 0, st["released"]
+                        )
+                        if abs(x) < g.EDGE:
+                            # Clearance against both the tab top and the sloping shoulder.
+                            height = -g.R - max(0, abs(x) - 0.9) * (4.4 - g.J) / (g.EDGE - 0.9)
+                            assert z > height + 0.02, (f, x, z)
