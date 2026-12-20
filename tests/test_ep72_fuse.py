@@ -104,3 +104,15 @@ def test_captions_and_marks():
         pic = overlay.frame(im, st, pts, marks, muted=True)
         assert bool(pic.getbbox()) == bool(marks) == (line != 1)
         assert overlay.frame(im, st, pts, []).getbbox()
+
+
+def test_every_claim_has_a_silent_triptych():
+    from benchmarks.blade_fuse import fuse_review
+
+    frames = fuse_review.frame_list()
+    assert frames[0] == 0 and frames[-1] == tl.frame_count() - 1
+    assert len(fuse_review.probes()) == len(sync.CLAIMS)
+    for row in fuse_review.probes():
+        before, on, after = row["frames"]
+        assert before < on < after
+        assert all(tl.frame_state(f)["segment"] == row["cut"] for f in row["frames"])

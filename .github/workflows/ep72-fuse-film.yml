@@ -76,6 +76,14 @@ jobs:
           assert len(include) <= 256, "a matrix holds at most 256 jobs"
           if req.get("stills"):                                   # quality samples: one frame a job, no assembly
               include = [{"start": f, "end": f, "script": script} for f in req["stills"]]
+          if req.get("review"):
+              from benchmarks.blade_fuse.fuse_review import frame_list
+              frames = frame_list()
+              assert not req.get("film") and not req.get("patch")
+              include = [{"start": batch[0], "end": batch[-1], "script": script, "frames": ",".join(map(str,batch))}
+                         for i in range(0,len(frames),size) if (batch:=frames[i:i+size])]
+              for i,entry in enumerate(include):
+                  entry["scan"] = f"{i*n//len(include)}-{(i+1)*n//len(include)-1}"
           patch = req.get("patch") or {}                          # re-render frames a-b only; the rest from base_run's shards
           if patch:
               a, b = (int(v) for v in patch["frames"].split("-"))
@@ -194,10 +202,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/native"
+          batch=()
+          if [ -n "${{ matrix.frames }}" ]; then batch=(--list "${{ matrix.frames }}"); fi
           "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b -t 4 --python-exit-code 1 \
             -P benchmarks/blade_fuse/${{ matrix.script }} -- \
             --source "$RUNNER_TEMP/source/guardrail-car-cc0-pinned-a82e0582.blend" --frames ${{ matrix.start }}-${{ matrix.end }} \
-            --res-scale ${{ needs.plan.outputs.res_scale }} --samples ${{ needs.plan.outputs.samples }} --clip-check --out "$RUNNER_TEMP/native" > "$RUNNER_TEMP/native/render.log" 2>&1 || { tail -40 "$RUNNER_TEMP/native/render.log"; exit 1; }
+            --res-scale ${{ needs.plan.outputs.res_scale }} --samples ${{ needs.plan.outputs.samples }} --clip-check "${batch[@]}" --out "$RUNNER_TEMP/native" > "$RUNNER_TEMP/native/render.log" 2>&1 || { tail -40 "$RUNNER_TEMP/native/render.log"; exit 1; }
+          if [ -n "${{ matrix.scan }}" ]; then
+            mkdir -p "$RUNNER_TEMP/native/checks"
+            "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b -t 4 --python-exit-code 1 \
+              -P benchmarks/blade_fuse/render_fuse_film.py -- \
+              --source "$RUNNER_TEMP/source/$CAR" --frames "${{ matrix.scan }}" --telemetry-only --clip-check \
+              --out "$RUNNER_TEMP/native/checks" > "$RUNNER_TEMP/scan.log" 2>&1 || { tail -40 "$RUNNER_TEMP/scan.log"; exit 1; }
+            mv "$RUNNER_TEMP"/native/checks/fuse-film-frames-*.json "$RUNNER_TEMP/native/scan-${{ matrix.start }}.json"
+          fi
           grep -c "FUSE_FILM_FRAME" "$RUNNER_TEMP/native/render.log"
           grep "FUSE_FILM_FRAME" "$RUNNER_TEMP/native/render.log" | awk 'NR % 6 == 1' | cut -c1-400
           grep -E "FUSE_CLIP" "$RUNNER_TEMP/native/render.log" | grep -v '"clips": \[\]' | head -5 || true

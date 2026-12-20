@@ -1,0 +1,158 @@
+"""Build silent triptychs and a caption proof from the exact panel records.
+
+python -m benchmarks.blade_fuse.fuse_review panels output
+The manifest (not the pictures) names the words so a reviewer can do a blind pass.
+"""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+from . import fuse_say_show as sync
+from . import fuse_timeline as tl
+
+
+def probes():
+    shots = []
+    for claim in sync.CLAIMS:
+        line, word, k = claim["line"], claim["word"], claim["k"]
+        t = tl.word_at(line, word, k)
+        seg = next(s for s in tl.segments() if s["t0"] <= t < s["t1"])
+        a = math.ceil(seg["t0"] * tl.FPS)
+        b = math.ceil(seg["t1"] * tl.FPS) - 1
+        f = round(t * tl.FPS)
+        shots.append(
+            {
+                "line": line,
+                "word": word,
+                "cut": seg["label"],
+                "frames": [max(a, f - 6), f, min(b, f + 9)],
+            }
+        )
+    return shots
+
+
+def frame_list():
+    return sorted(
+        {0, tl.frame_count() - 1}
+        | {f for s in probes() for f in s["frames"]}
+        | {round((s["t0"] + s["t1"]) * tl.FPS / 2) for s in tl.segments()}
+    )
+
+
+def telemetry(panels):
+    """Every-frame preflight, including frames between the sparse visual probes."""
+    from benchmarks import hook_gate, part_contact
+
+    from . import assemble_fuse_film as edit
+
+    scans = [json.loads(p.read_text()) for p in panels.rglob("scan-*.json")]
+    if len({s["renderer_source_sha256"] for s in scans}) != 1:
+        raise ValueError("missing or mixed preflight")
+    frames = sorted((fr for s in scans for fr in s["frames"]), key=lambda f: f["frame"])
+    if [fr["frame"] for fr in frames] != list(range(tl.frame_count())):
+        raise ValueError("missing or duplicated frames")
+    segs = tl.segments()
+    return {
+        "frames": len(frames),
+        "no_floating": part_contact.no_floating(frames),
+        "no_clipping": edit.no_clipping(frames),
+        "part_visible": edit.part_visible(frames, segs),
+        "part_closeup": edit.part_closeup(frames, segs),
+        "opening": hook_gate.opening_hook(frames, segs, tl.line_starts()[1], tl.FPS),
+        "say_show": edit.measured_sync(frames),
+        "telemetry": edit.telemetry_matches_timeline(frames, segs),
+        "action": edit.visible_action(frames, segs),
+    }
+
+
+def build(panels, out):
+    import hashlib
+    import subprocess
+
+    from PIL import Image
+
+    from benchmarks.identity import captions
+
+    from . import assemble_fuse_film as edit
+    from . import fuse_overlay as ov
+
+    out.mkdir(exist_ok=True, parents=True)
+    recs, _ = edit._records(panels, None)
+    cues = probes()
+    (out / "cues.json").write_text(json.dumps(cues, indent=2))
+
+    def picture(f, muted=True):
+        fr, path = recs[f]
+        p = fr["parts"][0]
+        if p["gaps"] or p["clips"] or not p["realism"]["quality"] or not p["realism"]["hero"]:
+            raise ValueError((f, p["gaps"], p["clips"], p["realism"]))
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == p["sha256"]
+        with Image.open(path) as raw:
+            image = raw.convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
+        return ov.frame(image, tl.frame_state(f), p["points"], [], muted)
+
+    for i in range(0, len(cues), 4):
+        group = cues[i : i + 4]
+        sheet = Image.new("RGB", (810, 480 * len(group)))
+        for j, c in enumerate(group):
+            for k, f in enumerate(c["frames"]):
+                sheet.paste(
+                    picture(f).resize((270, 480), Image.Resampling.LANCZOS), (270 * k, 480 * j)
+                )
+        sheet.save(out / f"silent-{i // 4 + 1:02}.png")
+    clean = Image.new("RGB", (1080, 2880))
+    proof = clean.copy()
+    ass = out / "captions.ass"
+    ass.write_text(edit.captions_ass(tl._audio(), (tl.AUDIO_DIR / "film.ass").read_text()))
+    for i, s in enumerate(tl.segments()):
+        f = round((s["t0"] + s["t1"]) * tl.FPS / 2)
+        loc = (270 * (i % 4), 480 * (i // 4))
+        clean.paste(picture(f).resize((270, 480), Image.Resampling.LANCZOS), loc)
+        timed = f"setpts=PTS+{f}/({tl.FPS}*TB),{captions.ass_filter(ass)},scale=270:480"
+        data = subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-f",
+                "rawvideo",
+                "-pixel_format",
+                "rgb24",
+                "-video_size",
+                "1080x1920",
+                "-framerate",
+                str(tl.FPS),
+                "-i",
+                "-",
+                "-vf",
+                timed,
+                "-frames:v",
+                "1",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-",
+            ],
+            input=picture(f, False).tobytes(),
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout
+        proof.paste(Image.frombytes("RGB", (270, 480), data), loc)
+    clean.save(out / "storyboard.png")
+    proof.save(out / "captions.png")
+    picture(0).resize((270, 480), Image.Resampling.LANCZOS).save(out / "peak.png")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("panels", type=Path)
+    ap.add_argument("output", type=Path)
+    a = ap.parse_args()
+    a.output.mkdir(exist_ok=True, parents=True)
+    gates = telemetry(a.panels)
+    (a.output / "preflight.json").write_text(json.dumps(gates, indent=2))
+    build(a.panels, a.output)
+    raise SystemExit(any(r["status"] != "PASS" for r in gates.values() if isinstance(r, dict)))
