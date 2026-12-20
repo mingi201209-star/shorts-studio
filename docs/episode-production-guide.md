@@ -84,6 +84,10 @@ the sound, not the service's word time). If a line fails to record, rerun the wo
 
 ## Step 6. Model and scene (where quality comes from)
 
+**Quality first** (owner, 2026-12-20). Allow fewer episodes and longer renders to get scene detail, 3D polish and
+word-timed action right. From EP.72 start with [QUALITY](realism-upgrades.md) in `look.upgrade`. Name the hero and
+sharp markers, verify the sample budget, then inspect the material and lighting at delivery scale.
+
 1. Build real-shaped parts from real dimensions (bevels, fillets, threads where seen). No boxes standing in for parts.
 2. Materials: PBR (Poly Haven textures), car paint with coat, rubber rough, metal with roughness variation. HDRI lighting
    (golden hour), AgX, depth of field. Emission low with deep colour (bright emission goes pale under AgX).
@@ -118,6 +122,15 @@ the sound, not the service's word time). If a line fails to record, rerun the wo
 7. Write `still_frames()` in the timeline: `[(frame, "shot: what meets what"), ...]`, one row for each moment two parts meet
    (a collision, a tooth into its notch, a part pushed out). The still check (step 10.0) renders these with frame 1 and the
    last frame. Find them from the timeline's own state, not by eye (model: `pawl_timeline.still_frames`).
+8. Before placing cameras, write `CLAIMS` for every sentence, action word and card. Use one surface marker per
+   rotating part and a view that shows its face. Show an event on its word with a visible lead-in. Mark both when
+   the line says “both”. Run [say_show](say-show-sync.md) in pytest before any render. Repeat on the renderer's
+   `info["show"]` in the still check and again in assembly. Review the storyboard muted with captions and cards off.
+9. **Codex persistent `/goal` (∞)**. Keep the same goal across passes. Save the failed frame and measurement, fix
+   the scene, render the affected stills and neighbours again, rerun gates and compare at phone size and 1:1.
+   Repeat even after a numeric pass if the action, contact, light or finish reads poorly. End the loop when the
+   predicted and measured gates pass, nothing clips or floats, the quality settings check out and Claude has
+   reviewed the code and approved the silent sheet. Record any unavailable checks as pending.
 
 ## Step 8. Probe and storyboard (look at every frame yourself)
 
@@ -159,6 +172,9 @@ summary (changed / still weak) and continue unless they object.
      `{"renderer": "benchmarks/<pkg>/render_<x>_film.py", "frames": [], "clip_every": 24, "samples": 8, "trees": true, "fx": false}`
      (`frames`: more key frames; `scan_shards`: how many processes run the checks without rendering, 3 if left out;
      `scan_budget`: their time limit, 40 s if left out).
+   - From EP.72 the camera process checks every frame in the claim windows with the set dressed for the shot.
+     Budget extra time. Missing `info["show"]` or unmeasured visibility fails `say_show`. Check the `realism`
+     settings report and repeat the silent review after changes.
    - From EP.71 the renderer also needs `contact_check` (and any `contact_check_<name>(ctx[, st])` beside it): the verdict's
      `no_floating` row FAILs a renderer after EP.70 without one (renderers up to EP.70 read SKIP).
    - The renderer needs `build`, `place`, `clip_check` and its timeline as `tl`; each `clip_check_<name>(ctx[, st])` beside

@@ -54,6 +54,11 @@ structure.
       inside the engine).
 
 ## 2. Script (one thread)
+- [ ] **Quality first** (owner, 2026-12-20, “영상 개수가 적어도 퀄리티 좋은 영상을 올리는 거야”). Allow extra
+      render and review time for scene detail, 3D polish and motion that reads on the spoken word. Make fewer films if needed.
+- [ ] **Say-Show Sync** (owner, 2026-12-20, after EP.71, from EP.72). Give every sentence, action word and card a
+      claim naming the object, action and cue. Judge the motion drawn after tracking. It must read with sound, captions
+      and cards off. See [the say_show contract](say-show-sync.md).
 - [ ] Line 1 is the question. Every next line is the next step of one cause-and-effect chain. End on the answer, with a "that's why"
       twist if there is one, and loop back to the first frame.
 - [ ] About 150-170 words, 8 lines; target 45-55 s at 170-200 words a minute. Never over 60 s: call
@@ -106,6 +111,8 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
 - [ ] Copy audio-validation.json, film.ass, narration.wav into examples/episodes/<ep>-audio/ (frozen).
 
 ## 4. Model and timeline
+- [ ] From EP.72 use the [QUALITY tier](realism-upgrades.md) on the first still. Check bevels, contact shadows,
+      material wear, sharp markers and the active sample budget at full detail. Keep the hero in focus throughout the action.
 - [ ] Model module with a `<x>_physics()` gate that checks every number the narration says, plus tests.
 - [ ] Timeline: one row per shot, start at the line's cue (or a word's cue for a mid-line cut), knots map film time to simulated time
       per shot (slow motion where the event is fast).
@@ -140,6 +147,10 @@ PYTHONPATH=$PWD python3 -c "from pathlib import Path; from benchmarks.road_safet
       a renderer after EP.70 without it; tests/test_part_contact.py). How: docs/episode-production-guide.md step 6.7.
 
 ## 5. Storyboard review (where the quality comes from)
+- [ ] Review before, on and after each word on a silent sheet with captions and cards off. Can a viewer point to
+      the action and tell which side changed? Check the `say_show` prediction and measured still gate.
+- [ ] Codex persistent `/goal` (∞) polishing loop. Render stills, run gates, inspect, correct the model, materials,
+      timing or camera, then render and review again. Keep going until all gates pass and Claude approves the silent sheet.
 Set up Blender if the container is fresh: `scripts/episode/setup_blender.sh`. Render one frame per shot (two for long shots) and look:
 ```
 /opt/bl/blender-5.0.1-linux-x64/blender -b -t 4 -P benchmarks/<ep>/render_<x>_3d.py -- --source /opt/bl/car.blend --list 0,30,90,... --res-scale 0.3 --samples 8 --out <dir>
@@ -180,6 +191,8 @@ Check every frame against this list (each item is a mistake that happened):
 - [ ] Nobody has listened yet: always say so when sending.
 
 ## 7. Whole film locally, then CI
+- [ ] From EP.72 rerun `say_show` on measured poses in assembly. Review the silent, caption-free and card-free
+      storyboard against those poses again. Reopen any shot whose movement is unclear at phone size.
 ```
 scripts/episode/lowres_render.sh benchmarks/<ep>/render_<x>_3d.py <frames> <dir>
 PYTHONPATH=$PWD python3 benchmarks/<ep>/assemble_<x>_film.py --panels <dir> --frames-dir <dir>/composed --out <dir>/final
