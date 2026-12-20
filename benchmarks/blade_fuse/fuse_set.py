@@ -11,7 +11,7 @@ import bpy
 from mathutils import Vector
 
 from . import fuse_geom as G
-from .fuse_finish import COAT, FINISHES, IOR
+from .fuse_finish import COAT, FINISHES, IOR, copper_colour
 
 
 def material(name):
@@ -709,10 +709,8 @@ def pose(parts, st):
         nodes["heat"].inputs[1].default_value = G.CORE_GAIN * st["heat"] if copper else 0
         if st["heat"] > 0 and copper:
             nodes["band"].inputs[1].default_value = 0.27
-            nodes["contrast"].inputs[1].default_value = (0.19, 0.028, 0.002, 1)
-        elif copper:
-            nodes["contrast"].inputs[1].default_value = (*FINISHES["copper"][0], 1)
         if copper:
+            nodes["contrast"].inputs[1].default_value = (*copper_colour(st["heat"]), 1)
             nodes["diversion"].inputs[1].default_value = 0.0007 if st["bypass"] > 0.15 else 1
     for o in parts.groups["arc"]:
         k = st["sparks"] * (1 + 0.09 * math.sin(st["phase"] * math.tau * 0.65 + o["index"]))

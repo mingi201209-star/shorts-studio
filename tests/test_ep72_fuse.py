@@ -429,3 +429,30 @@ def test_ep72_finish_is_in_scene_hash_and_cannot_drive_strength_or_displacement(
     strings = {n.value for n in ast.walk(finish) if isinstance(n, ast.Constant)}
     assert not strings.intersection({"Emission Strength", "Displacement", "ShaderNodeDisplacement"})
     assert "ep72_axis_z" in strings and "Coat Normal" in strings
+
+
+def test_copper_contrast_is_continuous_at_both_heat_onsets():
+    from benchmarks.blade_fuse import fuse_finish as finish
+
+    cold = finish.FINISHES["copper"][0]
+    assert finish.copper_colour(0) == cold
+    for frame in (628, 823):
+        heat = tl.frame_state(frame)["heat"]
+        assert 0 < heat < 0.02
+        colour = finish.copper_colour(heat)
+        assert max(abs(a - b) for a, b in zip(cold, colour)) < 0.008
+    assert finish.copper_colour(1)[0] < 0.20
+
+
+def test_bridge_damps_neutral_reflection_only_while_incandescent():
+    from benchmarks.blade_fuse import fuse_finish as finish
+
+    def colours(frame):
+        return finish.link_colours(tl.frame_state(frame)["link_light"])
+
+    for frame in (906, 920, 982, 983):
+        reflection, emission = colours(frame)
+        assert reflection[2] < reflection[1] < 0.1 < reflection[0]
+        assert emission[2] < emission[1] < emission[0] < 1
+    assert colours(967) == ((1, 1, 1), (1, 1, 1))
+    assert colours(984) == colours(1074) == ((1, 1, 1), (0, 0, 0))

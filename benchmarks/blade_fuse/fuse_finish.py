@@ -30,7 +30,7 @@ FINISHES = {
     "lead": ((0.27, 0.018, 0.012), 0, 0.48),
     "hot": ((0.50, 0.495, 0.47), 1, 0.40),
     "projector": ((0.10, 0.11, 0.12), 0.56, 0.10),
-    "dust": ((0.15, 0.014, 0.009), 0, 0.82),
+    "dust": ((0.067, 0.006, 0.003), 0, 0.82),
     "scar": ((0.020, 0.017, 0.015), 0, 0.75),
     "arc": ((1, 0.26, 0.013), 0.02, 0.26),
     "white": ((1, 0.88, 0.45), 0.01, 0.24),
@@ -49,8 +49,8 @@ DETAIL = {
     "sleeve": _detail(900, (250, 5000, 5000), (0.05, 0.04), (0.92, 1.04), (0.35, 0.000015)),
     "lead": _detail(900, (5000, 250, 5000), (0.05, 0.04), (0.92, 1.04), (0.35, 0.000015)),
     "copper": _detail(700, (300, 6000, 6000), (0.08, 0.04), None, (0.60, 0.00008)),
-    "steel": _detail(600, (120, 7000, 7000), (0.10, 0.06), (0.82, 1.05), (0.30, 0.000006)),
-    "lug": _detail(800, (150, 7000, 7000), (0.09, 0.06), (0.84, 1.05), (0.30, 0.000006)),
+    "steel": _detail(600, (120, 7000, 7000), (0.05, 0.06), (0.92, 1.03), (0.30, 0.000006)),
+    "lug": _detail(800, (150, 7000, 7000), (0.045, 0.06), (0.92, 1.03), (0.30, 0.000006)),
     "tin": _detail(700, (7000, 7000, 150), (0.08, 0.05), (0.86, 1.04), (0.28, 0.000006)),
     "zinc": _detail(1400, None, (0.10, 0), (0.82, 1.06), (0.35, 0.00003)),
     "brass": _detail(900, (7000, 7000, 250), (0.10, 0.05), (0.72, 1.04), (0.28, 0.000006)),
@@ -66,4 +66,26 @@ DETAIL = {
 # The backgrounds in C3, H2/H3 and the seal in the lamp loop were
 # expensive in the first timed review. Keep the primary grain frequency
 # and meso field, omitting only the second octave on those surfaces.
-SINGLE_OCTAVE = frozenset(("backplate", "nylon", "seal"))
+# A single octave also avoids short streaks on the distant blades.
+SINGLE_OCTAVE = frozenset(("backplate", "nylon", "seal", "tin"))
+
+
+def copper_colour(heat):
+    cold = FINISHES["copper"][0]
+    return tuple(a + (b - a) * heat for a, b in zip(cold, (0.19, 0.028, 0.002)))
+
+
+def link_colours(glow):
+    """RGB multipliers for reflected and emitted light on the bridge."""
+
+    def fade(lo, hi):
+        u = min(1.0, max(0.0, (glow - lo) / (hi - lo)))
+        return u * u * (3 - 2 * u)
+
+    # The cold silver reflection otherwise mixes with a faint red glow to
+    # make pink. Cut it early, then let the orange core emerge at peak heat.
+    warm = fade(0.04, 0.19)
+    peak = fade(0.82, 1.0)
+    reflection = tuple(1 - warm * (1 - v) * (1 - peak) for v in (0.22, 0.045, 0.012))
+    emission = tuple(warm * (v + (1 - v) * peak) for v in (0.55, 0.20, 0.06))
+    return reflection, emission

@@ -240,6 +240,7 @@ def place(ctx, st):
     p = ctx["assembly"]
     ctx["state"] = st
     DS.pose(p, st)
+    FL.sync_colours(p)
     cam = ctx["cam"]
     c = st["cam"]
     _aim(cam, c["loc"], c["target"])

@@ -41,6 +41,14 @@ class Surface(RL._NT):
         self.link(factor, mul.inputs["Scale"])
         return mul.outputs["Vector"]
 
+    def filter_rgb(self, source, label):
+        mul = self.n("ShaderNodeVectorMath")
+        mul.operation = "MULTIPLY"
+        mul.name = "ep72 " + label
+        self.link(source, mul.inputs[0])
+        mul.inputs[1].default_value = (1, 1, 1)
+        return mul.outputs["Vector"]
+
     def remap(self, x, lo, hi):
         return self.math("MULTIPLY_ADD", x, hi - lo, lo)
 
@@ -76,6 +84,8 @@ def surface(name, mt, d):
     meso.node.name = "ep72 meso"
     grain_detail = 0 if name in F.SINGLE_OCTAVE else 1
     grain = t.noise(d["grain"], grain_detail) if d["grain"] else None
+    if grain is not None:
+        grain.node.name = "ep72 grain"
     height = grain if grain is not None else meso
     colour = t.source(bsdf.inputs["Base Color"])
     rough = bsdf.inputs["Roughness"].default_value
@@ -89,6 +99,14 @@ def surface(name, mt, d):
         height = t.math("MULTIPLY_ADD", grain, 0.08, h)
         colour = t.mix(t.math("MULTIPLY", meso, 0.30), colour, (0.20, 0.075, 0.028))
         colour = t.scale(colour, t.remap(groove, 0.45, 1.0))
+    elif name == "steel":
+        # Same rolled steel, with a darker finish on the washer face.
+        washer = t.n("ShaderNodeAttribute")
+        washer.attribute_type = "OBJECT"
+        washer.attribute_name = "ep72_washer"
+        colour = t.scale(colour, t.remap(washer.outputs["Fac"], 1, 0.62))
+    elif name == "hot":
+        colour = t.filter_rgb(colour, "reflection")
     elif name == "lug":
         polished = t.smooth(t.axes()["Z"], -0.0034, -0.0024)
         rough = t.math("MULTIPLY_ADD", polished, -0.14, rough)
@@ -109,6 +127,9 @@ def surface(name, mt, d):
 
 
 def dress(parts):
+    for key, ob in parts.items.items():
+        if key.startswith("washer"):
+            ob["ep72_washer"] = 1.0
     done = {}
     for name, mt in parts.mats.items():
         if mt.get("realism_wear"):
@@ -155,18 +176,37 @@ def emission_tint(parts):
             mul.operation = "MULTIPLY"
             t.link(source, mul.inputs[0])
             t.link(tint, mul.inputs[1])
-            result = mul.outputs["Vector"]
+            meso = nodes["ep72 meso"].outputs["Result"]
+            grain = nodes["ep72 grain"].outputs["Result"]
+            texture = t.math("ADD", t.math("MULTIPLY", meso, 0.55), t.math("MULTIPLY", grain, 0.45))
+            shade = t.remap(t.smooth(texture, 0.30, 0.70), 0.65, 1.0)
+            result = t.scale(t.filter_rgb(mul.outputs["Vector"], "incandescence"), shade)
         else:
             wave = nodes["wave"].outputs[0]
-            soft = t.remap(t.smooth(wave, -0.10, 1.0), 0.45, 1.0)
+            profile = t.smooth(wave, nodes["band"].inputs[1].default_value, 1.0)
+            profile.node.name = "ep72 profile"
+            soft = t.remap(profile, 0.12, 1.0)
             if name == "copper":
                 groove = nodes["ep72 groove"].outputs["Result"]
-                glow = t.remap(groove, 0.60, 1.0)
+                glow = t.remap(groove, 0.28, 1.0)
                 stripe = nodes["stripe"].outputs[0]
-                factor = t.math("MULTIPLY_ADD", stripe, t.math("SUBTRACT", soft, glow), glow)
+                envelope = t.math("MULTIPLY_ADD", stripe, t.math("SUBTRACT", soft, 1), 1)
+                factor = t.math("MULTIPLY", envelope, glow)
             else:
                 meso = nodes["ep72 meso"].outputs["Result"]
                 factor = t.math("MULTIPLY", soft, t.remap(meso, 0.85, 1.0))
             result = t.scale(source, factor)
         result.node.name = "ep72 radiance"
         t.link(result, socket)
+
+
+def sync_colours(parts):
+    """Copy the current pose's thresholds after every placement, including subframes."""
+    for name in ("copper", "lug"):
+        nodes = parts.mats[name].node_tree.nodes
+        edge = nodes["band"].inputs[1].default_value
+        nodes["ep72 profile"].inputs["From Min"].default_value = edge
+    nodes = parts.mats["hot"].node_tree.nodes
+    reflection, emission = F.link_colours(nodes["bridge tint"].inputs[0].default_value)
+    nodes["ep72 reflection"].inputs[1].default_value = reflection
+    nodes["ep72 incandescence"].inputs[1].default_value = emission
