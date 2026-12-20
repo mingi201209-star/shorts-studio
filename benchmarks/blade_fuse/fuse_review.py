@@ -122,6 +122,29 @@ def build(panels, out):
                     picture(f).resize((270, 480), Image.Resampling.LANCZOS), (270 * k, 480 * j)
                 )
         sheet.save(out / f"silent-{i // 4 + 1:02}.png")
+    # Supply the critical changes at native review resolution as well.
+    # These are crops of raw Cycles frames with no marks or editorial layer.
+    details = [
+        ("contact", [(3, "keeps"), (4, "rubs"), (4, "touches"), (5, "short")]),
+        ("heat", [(5, "takes"), (6, "heats"), (6, "melt"), (7, "gets")]),
+        ("link", [(8, "melts"), (8, "breaks"), (9, "save")]),
+    ]
+    cue_index = {(c["line"], c["word"]): c["frames"] for c in cues}
+    for label, keys in details:
+        with Image.open(recs[0][1]) as first:
+            w, h = first.size
+        y0 = h // 10
+        crop_height = 3 * h // 5
+        native = Image.new("RGB", (3 * w, crop_height * len(keys)))
+        for j, key in enumerate(keys):
+            for k, f in enumerate(cue_index[key]):
+                with Image.open(recs[f][1]) as raw:
+                    native.paste(raw.crop((0, y0, w, y0 + crop_height)), (k * w, j * crop_height))
+        native.save(out / f"detail-{label}.png")
+    for line in (8, 9):
+        f = cue_index[(line, "blade")][2]
+        with Image.open(recs[f][1]) as raw:
+            raw.save(out / f"holder-{line}.png")
     clean = Image.new("RGB", (1080, 2880))
     proof = clean.copy()
     ass = out / "captions.ass"
