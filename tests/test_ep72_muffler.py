@@ -1,5 +1,6 @@
-"""EP.72 acceptance tests that need neither Blender nor the recording."""
+"""EP.72 acceptance tests for the frozen recording and the scene, without Blender."""
 
+import hashlib
 import json
 import math
 import re
@@ -214,6 +215,25 @@ def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
 def test_timeline_gate(gate):
     r = getattr(tl, gate)()
     assert r["status"] == "PASS", r["problems"]
+
+
+def test_frozen_recording_drives_the_cut():
+    assert not tl.estimated()
+    audio = tl._audio()
+    assert audio["status"] == "PASS" and audio["voice_onset_s"] <= 0.15
+    assert hashlib.sha256((tl.AUDIO_DIR / "narration.wav").read_bytes()).hexdigest() == audio["narration_sha256"]
+    beats = tl._capture()["beats"]
+    assert len(beats) == len(audio["beats"]) == 9
+    for i, (raw, built) in enumerate(zip(beats, audio["beats"]), 1):
+        assert raw["text"] == built["narration_en"]
+        assert raw["voice"] == audio["voice"] and raw["rate"] == audio["rate"]
+        mp3 = tl.AUDIO_DIR / "capture" / f"beat_{i:02}.mp3"
+        assert hashlib.sha256(mp3.read_bytes()).hexdigest() == raw["audio_sha256"]
+        words = tl.words(i)
+        assert len(words) == len(raw["text"].split())
+        assert words[0]["start"] == pytest.approx(built["start"] + tl.LEAD_S, abs=1e-6)
+        assert all(built["start"] <= w["start"] < w["end"] <= built["end"] for w in words)
+        assert all(a["end"] <= b["start"] for a, b in zip(words, words[1:]))
 
 
 def test_script():

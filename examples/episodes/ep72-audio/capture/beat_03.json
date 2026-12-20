@@ -1,0 +1,116 @@
+{
+  "text": "But first it passes through this big steel can. That's the muffler. On a short trip, it never gets fully hot.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.308333
+    },
+    {
+      "text": "first",
+      "start": 0.322208,
+      "end": 0.766666
+    },
+    {
+      "text": "it",
+      "start": 0.780541,
+      "end": 0.877749
+    },
+    {
+      "text": "passes",
+      "start": 0.891666,
+      "end": 1.419457
+    },
+    {
+      "text": "through",
+      "start": 1.433333,
+      "end": 1.558333
+    },
+    {
+      "text": "this",
+      "start": 1.572208,
+      "end": 1.752749
+    },
+    {
+      "text": "big",
+      "start": 1.766666,
+      "end": 2.016666
+    },
+    {
+      "text": "steel",
+      "start": 2.030541,
+      "end": 2.349999
+    },
+    {
+      "text": "can",
+      "start": 2.363875,
+      "end": 2.75275
+    },
+    {
+      "text": "That's",
+      "start": 3.161125,
+      "end": 3.452791
+    },
+    {
+      "text": "the",
+      "start": 3.466666,
+      "end": 3.549999
+    },
+    {
+      "text": "muffler",
+      "start": 3.563875,
+      "end": 4.063875
+    },
+    {
+      "text": "On",
+      "start": 4.466666,
+      "end": 4.661124
+    },
+    {
+      "text": "a",
+      "start": 4.675,
+      "end": 4.702791
+    },
+    {
+      "text": "short",
+      "start": 4.716666,
+      "end": 5.008332
+    },
+    {
+      "text": "trip",
+      "start": 5.022208,
+      "end": 5.397208
+    },
+    {
+      "text": "it",
+      "start": 5.758333,
+      "end": 5.841666
+    },
+    {
+      "text": "never",
+      "start": 5.855541,
+      "end": 6.133332
+    },
+    {
+      "text": "gets",
+      "start": 6.147208,
+      "end": 6.369416
+    },
+    {
+      "text": "fully",
+      "start": 6.383333,
+      "end": 6.674999
+    },
+    {
+      "text": "hot",
+      "start": 6.688875,
+      "end": 7.063875
+    }
+  ],
+  "duration": 7.488,
+  "audio_sha256": "4473a0041d2df299291bc86f582948cadd7b55a6c1389d2c056bccab7ea03bb5",
+  "available_seconds": 6.039999999999999,
+  "fits": false
+}

@@ -1,0 +1,414 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-10%",
+ "seconds": 51.552,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.888874,
+   "text": "This muffler just"
+  },
+  {
+   "start": 0.902791,
+   "end": 1.6666660000000002,
+   "text": "rotted off its"
+  },
+  {
+   "start": 1.6805409999999998,
+   "end": 2.3472079999999997,
+   "text": "own car."
+  },
+  {
+   "start": 2.587208,
+   "end": 3.184458,
+   "text": "And the rust"
+  },
+  {
+   "start": 3.198333,
+   "end": 3.698333,
+   "text": "started on"
+  },
+  {
+   "start": 3.712208,
+   "end": 4.434458,
+   "text": "the inside."
+  },
+  {
+   "start": 4.884403555555555,
+   "end": 5.644986555555556,
+   "text": "Burn one gallon"
+  },
+  {
+   "start": 5.658861555555556,
+   "end": 6.631069555555555,
+   "text": "of gas, and"
+  },
+  {
+   "start": 6.644944555555555,
+   "end": 7.408819555555556,
+   "text": "your engine makes"
+  },
+  {
+   "start": 7.422736555555556,
+   "end": 8.117194555555555,
+   "text": "about a gallon"
+  },
+  {
+   "start": 8.131069555555555,
+   "end": 8.700527555555555,
+   "text": "of water."
+  },
+  {
+   "start": 8.860527555555555,
+   "end": 9.527193555555556,
+   "text": "It goes out"
+  },
+  {
+   "start": 9.541069555555556,
+   "end": 9.943860555555554,
+   "text": "the back"
+  },
+  {
+   "start": 9.957735555555555,
+   "end": 10.485526555555555,
+   "text": "as steam."
+  },
+  {
+   "start": 10.93547211111111,
+   "end": 11.54322111111111,
+   "text": "But first it"
+  },
+  {
+   "start": 11.557138111111112,
+   "end": 12.41822111111111,
+   "text": "passes through this"
+  },
+  {
+   "start": 12.432138111111112,
+   "end": 13.41822211111111,
+   "text": "big steel can."
+  },
+  {
+   "start": 13.57822211111111,
+   "end": 14.480972111111111,
+   "text": "That's the muffler."
+  },
+  {
+   "start": 14.640972111111111,
+   "end": 15.18263811111111,
+   "text": "On a short"
+  },
+  {
+   "start": 15.19651411111111,
+   "end": 16.106513111111113,
+   "text": "trip, it never"
+  },
+  {
+   "start": 16.12038911111111,
+   "end": 17.037056111111113,
+   "text": "gets fully hot."
+  },
+  {
+   "start": 17.487001666666668,
+   "end": 18.03420966666667,
+   "text": "So the steam"
+  },
+  {
+   "start": 18.04812666666667,
+   "end": 18.89533466666667,
+   "text": "hits cool metal"
+  },
+  {
+   "start": 18.90920966666667,
+   "end": 19.46479266666667,
+   "text": "and beads up"
+  },
+  {
+   "start": 19.47866766666667,
+   "end": 20.27033466666667,
+   "text": "into drops."
+  },
+  {
+   "start": 20.43033466666667,
+   "end": 21.41645966666667,
+   "text": "They trickle down"
+  },
+  {
+   "start": 21.51366866666667,
+   "end": 22.13866766666667,
+   "text": "and pool at"
+  },
+  {
+   "start": 22.15254366666667,
+   "end": 23.06920966666667,
+   "text": "the lowest point."
+  },
+  {
+   "start": 23.519155222222224,
+   "end": 24.080280222222225,
+   "text": "And that puddle"
+  },
+  {
+   "start": 24.094155222222227,
+   "end": 24.746905222222225,
+   "text": "isn't clean."
+  },
+  {
+   "start": 24.906905222222225,
+   "end": 25.629113222222227,
+   "text": "Gases in the"
+  },
+  {
+   "start": 25.642988222222225,
+   "end": 26.504113222222227,
+   "text": "exhaust make it"
+  },
+  {
+   "start": 26.517988222222225,
+   "end": 27.330779222222226,
+   "text": "acidic, and it"
+  },
+  {
+   "start": 27.344655222222226,
+   "end": 28.108571222222228,
+   "text": "sits right on"
+  },
+  {
+   "start": 28.122446222222226,
+   "end": 28.664113222222227,
+   "text": "the steel."
+  },
+  {
+   "start": 29.11405877777778,
+   "end": 29.925182777777785,
+   "text": "Park it overnight,"
+  },
+  {
+   "start": 30.085182777777785,
+   "end": 30.237931777777785,
+   "text": "and the"
+  },
+  {
+   "start": 30.251848777777784,
+   "end": 31.099056777777783,
+   "text": "puddle stays."
+  },
+  {
+   "start": 31.259056777777783,
+   "end": 32.23126477777778,
+   "text": "Night after night,"
+  },
+  {
+   "start": 32.39126477777778,
+   "end": 33.21068077777778,
+   "text": "the bottom rusts"
+  },
+  {
+   "start": 33.22459877777778,
+   "end": 33.55793077777778,
+   "text": "through from"
+  },
+  {
+   "start": 33.57180677777778,
+   "end": 34.29401477777778,
+   "text": "the inside."
+  },
+  {
+   "start": 34.743960333333334,
+   "end": 35.31896033333334,
+   "text": "So the maker"
+  },
+  {
+   "start": 35.332835333333335,
+   "end": 36.15229333333333,
+   "text": "adds one tiny"
+  },
+  {
+   "start": 36.16616833333334,
+   "end": 36.965085333333334,
+   "text": "hole, right at"
+  },
+  {
+   "start": 36.97896033333333,
+   "end": 37.89558533333334,
+   "text": "the lowest point."
+  },
+  {
+   "start": 38.05558533333333,
+   "end": 38.81946033333334,
+   "text": "Now the water"
+  },
+  {
+   "start": 38.83333533333334,
+   "end": 39.82666733333333,
+   "text": "drips out, drop"
+  },
+  {
+   "start": 39.84054233333333,
+   "end": 40.423875333333335,
+   "text": "by drop."
+  },
+  {
+   "start": 40.873820888888886,
+   "end": 41.10161188888889,
+   "text": "That's the"
+  },
+  {
+   "start": 41.11548688888889,
+   "end": 41.72661188888889,
+   "text": "weep hole."
+  },
+  {
+   "start": 41.886611888888886,
+   "end": 42.511611888888886,
+   "text": "It's about an"
+  },
+  {
+   "start": 42.525486888888885,
+   "end": 43.011569888888886,
+   "text": "eighth of an"
+  },
+  {
+   "start": 43.025486888888885,
+   "end": 43.60881888888889,
+   "text": "inch wide."
+  },
+  {
+   "start": 43.76881888888889,
+   "end": 45.10215188888889,
+   "text": "The tailpipe opening"
+  },
+  {
+   "start": 45.12990188888889,
+   "end": 45.89381788888889,
+   "text": "is over two"
+  },
+  {
+   "start": 45.907693888888886,
+   "end": 47.060442888888886,
+   "text": "hundred times bigger."
+  },
+  {
+   "start": 47.51038844444445,
+   "end": 48.31259644444445,
+   "text": "If yours drips,"
+  },
+  {
+   "start": 48.47259644444445,
+   "end": 49.19480444444445,
+   "text": "leave it alone."
+  },
+  {
+   "start": 49.35480444444445,
+   "end": 50.09092944444445,
+   "text": "Seal it shut,"
+  },
+  {
+   "start": 50.250929444444445,
+   "end": 50.862054444444446,
+   "text": "and one day\u2026"
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.824403555555556,
+   "narration_en": "This muffler just rotted off its own car. And the rust started on the inside.",
+   "source_audio_sha256": "6d2fdda53c207c8e2c122de1011bc2d0e51f46ee4a29a22b82cb834f6cc302b7"
+  },
+  {
+   "start": 4.824403555555556,
+   "end": 10.875472111111112,
+   "narration_en": "Burn one gallon of gas, and your engine makes about a gallon of water. It goes out the back as steam.",
+   "source_audio_sha256": "5a73656e25d791f1ada08a2d25a79a08ea612f9020b2b3c813bd3c2386f73412"
+  },
+  {
+   "start": 10.875472111111112,
+   "end": 17.42700166666667,
+   "narration_en": "But first it passes through this big steel can. That's the muffler. On a short trip, it never gets fully hot.",
+   "source_audio_sha256": "bdf3a3ac9c1aea19cbb3673f29714a5cf3f50ecffb0b64ed8f2ae150e7bc4004"
+  },
+  {
+   "start": 17.42700166666667,
+   "end": 23.459155222222225,
+   "narration_en": "So the steam hits cool metal and beads up into drops. They trickle down and pool at the lowest point.",
+   "source_audio_sha256": "31dd05e2723acd93587f4c907a8382306f731668d9caf6885232284d7e640835"
+  },
+  {
+   "start": 23.459155222222225,
+   "end": 29.054058777777783,
+   "narration_en": "And that puddle isn't clean. Gases in the exhaust make it acidic, and it sits right on the steel.",
+   "source_audio_sha256": "12b1e47e97ed66fd7d115161e0cd9e3f7c48d27970961724d9dbd86929a07b04"
+  },
+  {
+   "start": 29.054058777777783,
+   "end": 34.68396033333334,
+   "narration_en": "Park it overnight, and the puddle stays. Night after night, the bottom rusts through from the inside.",
+   "source_audio_sha256": "3025d43a073d72fe30b4aefb6885df8395ed3f6c60b6d1b6c6ccfe765c771f3f"
+  },
+  {
+   "start": 34.68396033333334,
+   "end": 40.81382088888889,
+   "narration_en": "So the maker adds one tiny hole, right at the lowest point. Now the water drips out, drop by drop.",
+   "source_audio_sha256": "aa6a57c7eac0a09fa7e98f7be183854e7946fe7949758fede3c597d5f4e143fc"
+  },
+  {
+   "start": 40.81382088888889,
+   "end": 47.45038844444445,
+   "narration_en": "That's the weep hole. It's about an eighth of an inch wide. The tailpipe opening is over two hundred times bigger.",
+   "source_audio_sha256": "4084773e7297c065c691e3a8925981b971c7a5ab955fb2c8c8ea3bcc91281096"
+  },
+  {
+   "start": 47.45038844444445,
+   "end": 51.252,
+   "narration_en": "If yours drips, leave it alone. Seal it shut, and one day\u2026",
+   "source_audio_sha256": "597099b26e95c3ae40d15897a612109b928ac3af720bf0b5f79376847caba18a"
+  }
+ ],
+ "silence_gaps": [
+  0.370333,
+  0.405354,
+  0.304833,
+  0.384417,
+  0.389396,
+  0.434437,
+  0.407646,
+  0.394729,
+  0.407,
+  0.397021,
+  0.336854
+ ],
+ "loudness": {
+  "integrated_lufs": -16.5,
+  "loudness_range_lu": 1.8,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -15.8,
+   -16.2,
+   -17.1,
+   -16.2,
+   -16.1,
+   -16.0,
+   -17.2,
+   -16.6,
+   -16.8,
+   -17.1
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "5e1ec2a0ccb4992a2c89ed70198d5487ab253fecd891c9988642e268bc4d8d51",
+ "first_word_onsets": [
+  0.285,
+  0.27,
+  0.27,
+  0.275,
+  0.275,
+  0.275,
+  0.275,
+  0.275,
+  0.27
+ ],
+ "voice_onset_s": 0.055,
+ "tail_hold_s": 0.3
+}

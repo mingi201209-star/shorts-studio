@@ -1,0 +1,86 @@
+{
+  "text": "This muffler just rotted off its own car. And the rust started on the inside.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "muffler",
+      "start": 0.391666,
+      "end": 0.808332
+    },
+    {
+      "text": "just",
+      "start": 0.822208,
+      "end": 1.113874
+    },
+    {
+      "text": "rotted",
+      "start": 1.127791,
+      "end": 1.488916
+    },
+    {
+      "text": "off",
+      "start": 1.502791,
+      "end": 1.724999
+    },
+    {
+      "text": "its",
+      "start": 1.738875,
+      "end": 1.891666
+    },
+    {
+      "text": "own",
+      "start": 1.905541,
+      "end": 2.099999
+    },
+    {
+      "text": "car",
+      "start": 2.113875,
+      "end": 2.572208
+    },
+    {
+      "text": "And",
+      "start": 2.980541,
+      "end": 3.161082
+    },
+    {
+      "text": "the",
+      "start": 3.175,
+      "end": 3.244458
+    },
+    {
+      "text": "rust",
+      "start": 3.258333,
+      "end": 3.577791
+    },
+    {
+      "text": "started",
+      "start": 3.591666,
+      "end": 3.980541
+    },
+    {
+      "text": "on",
+      "start": 3.994458,
+      "end": 4.091666
+    },
+    {
+      "text": "the",
+      "start": 4.105541,
+      "end": 4.188874
+    },
+    {
+      "text": "inside",
+      "start": 4.202791,
+      "end": 4.827791
+    }
+  ],
+  "duration": 5.232,
+  "audio_sha256": "3e497b819fe0b3fbdb910ab74108127642cd794a015edc5efc4350b1a9081f3c",
+  "available_seconds": 4.12,
+  "fits": false
+}

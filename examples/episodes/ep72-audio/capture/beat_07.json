@@ -1,0 +1,111 @@
+{
+  "text": "So the maker adds one tiny hole, right at the lowest point. Now the water drips out, drop by drop.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "the",
+      "start": 0.363875,
+      "end": 0.447208
+    },
+    {
+      "text": "maker",
+      "start": 0.461125,
+      "end": 0.85
+    },
+    {
+      "text": "adds",
+      "start": 0.863875,
+      "end": 1.072208
+    },
+    {
+      "text": "one",
+      "start": 1.086125,
+      "end": 1.32225
+    },
+    {
+      "text": "tiny",
+      "start": 1.336125,
+      "end": 1.683333
+    },
+    {
+      "text": "hole",
+      "start": 1.697208,
+      "end": 2.086083
+    },
+    {
+      "text": "right",
+      "start": 2.405541,
+      "end": 2.572207
+    },
+    {
+      "text": "at",
+      "start": 2.586125,
+      "end": 2.655583
+    },
+    {
+      "text": "the",
+      "start": 2.669458,
+      "end": 2.766666
+    },
+    {
+      "text": "lowest",
+      "start": 2.780541,
+      "end": 3.183332
+    },
+    {
+      "text": "point",
+      "start": 3.197208,
+      "end": 3.586083
+    },
+    {
+      "text": "Now",
+      "start": 3.994458,
+      "end": 4.272249
+    },
+    {
+      "text": "the",
+      "start": 4.286125,
+      "end": 4.39725
+    },
+    {
+      "text": "water",
+      "start": 4.411125,
+      "end": 4.758333
+    },
+    {
+      "text": "drips",
+      "start": 4.772208,
+      "end": 5.091666
+    },
+    {
+      "text": "out",
+      "start": 5.105541,
+      "end": 5.313874
+    },
+    {
+      "text": "drop",
+      "start": 5.661125,
+      "end": 5.952791
+    },
+    {
+      "text": "by",
+      "start": 5.966666,
+      "end": 6.119457
+    },
+    {
+      "text": "drop",
+      "start": 6.133333,
+      "end": 6.549999
+    }
+  ],
+  "duration": 6.96,
+  "audio_sha256": "5536984a7c083111765f2f0eb854f7f205ff1c025dfd911ed8333cc8fd1f6e50",
+  "available_seconds": 5.489999999999995,
+  "fits": false
+}

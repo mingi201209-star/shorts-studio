@@ -1,0 +1,116 @@
+{
+  "text": "That's the weep hole. It's about an eighth of an inch wide. The tailpipe opening is over two hundred times bigger.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "the",
+      "start": 0.391666,
+      "end": 0.502791
+    },
+    {
+      "text": "weep",
+      "start": 0.516666,
+      "end": 0.752791
+    },
+    {
+      "text": "hole",
+      "start": 0.766666,
+      "end": 1.127791
+    },
+    {
+      "text": "It's",
+      "start": 1.536125,
+      "end": 1.758333
+    },
+    {
+      "text": "about",
+      "start": 1.772208,
+      "end": 2.036083
+    },
+    {
+      "text": "an",
+      "start": 2.05,
+      "end": 2.161125
+    },
+    {
+      "text": "eighth",
+      "start": 2.175,
+      "end": 2.452791
+    },
+    {
+      "text": "of",
+      "start": 2.466666,
+      "end": 2.549999
+    },
+    {
+      "text": "an",
+      "start": 2.563875,
+      "end": 2.661083
+    },
+    {
+      "text": "inch",
+      "start": 2.675,
+      "end": 2.827791
+    },
+    {
+      "text": "wide",
+      "start": 2.841666,
+      "end": 3.258332
+    },
+    {
+      "text": "The",
+      "start": 3.661125,
+      "end": 3.855583
+    },
+    {
+      "text": "tailpipe",
+      "start": 3.869458,
+      "end": 4.452791
+    },
+    {
+      "text": "opening",
+      "start": 4.494458,
+      "end": 4.994458
+    },
+    {
+      "text": "is",
+      "start": 5.022208,
+      "end": 5.202749
+    },
+    {
+      "text": "over",
+      "start": 5.216666,
+      "end": 5.452791
+    },
+    {
+      "text": "two",
+      "start": 5.466666,
+      "end": 5.786124
+    },
+    {
+      "text": "hundred",
+      "start": 5.8,
+      "end": 6.147208
+    },
+    {
+      "text": "times",
+      "start": 6.161125,
+      "end": 6.508333
+    },
+    {
+      "text": "bigger",
+      "start": 6.522208,
+      "end": 6.952749
+    }
+  ],
+  "duration": 7.368,
+  "audio_sha256": "3cdd5fa6d30f1e47fd59a43fa5b4b66b5843a689d14f3720df9b7eca952fc033",
+  "available_seconds": 6.1299999999999955,
+  "fits": false
+}

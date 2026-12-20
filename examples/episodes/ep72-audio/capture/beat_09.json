@@ -1,0 +1,71 @@
+{
+  "text": "If yours drips, leave it alone. Seal it shut, and one day\u2026",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "If",
+      "start": 0.1,
+      "end": 0.308333
+    },
+    {
+      "text": "yours",
+      "start": 0.322208,
+      "end": 0.558333
+    },
+    {
+      "text": "drips",
+      "start": 0.572208,
+      "end": 1.072208
+    },
+    {
+      "text": "leave",
+      "start": 1.377791,
+      "end": 1.544457
+    },
+    {
+      "text": "it",
+      "start": 1.558333,
+      "end": 1.627791
+    },
+    {
+      "text": "alone",
+      "start": 1.641666,
+      "end": 2.099999
+    },
+    {
+      "text": "Seal",
+      "start": 2.508333,
+      "end": 2.813874
+    },
+    {
+      "text": "it",
+      "start": 2.827791,
+      "end": 2.897249
+    },
+    {
+      "text": "shut",
+      "start": 2.911125,
+      "end": 3.244458
+    },
+    {
+      "text": "and",
+      "start": 3.605541,
+      "end": 3.716666
+    },
+    {
+      "text": "one",
+      "start": 3.730541,
+      "end": 3.924999
+    },
+    {
+      "text": "day",
+      "start": 3.938875,
+      "end": 4.216666
+    }
+  ],
+  "duration": 5.04,
+  "audio_sha256": "7cb030f6145fae606d2d54d345eb5d011cbbec90bbfde0b69efc3777f759d6e0",
+  "available_seconds": 3.489999999999995,
+  "fits": false
+}

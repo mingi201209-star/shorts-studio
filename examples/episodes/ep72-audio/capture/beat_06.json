@@ -1,0 +1,96 @@
+{
+  "text": "Park it overnight, and the puddle stays. Night after night, the bottom rusts through from the inside.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Park",
+      "start": 0.1,
+      "end": 0.433333
+    },
+    {
+      "text": "it",
+      "start": 0.447208,
+      "end": 0.544416
+    },
+    {
+      "text": "overnight",
+      "start": 0.558333,
+      "end": 1.086124
+    },
+    {
+      "text": "and",
+      "start": 1.461125,
+      "end": 1.516666
+    },
+    {
+      "text": "the",
+      "start": 1.530541,
+      "end": 1.613874
+    },
+    {
+      "text": "puddle",
+      "start": 1.627791,
+      "end": 1.919457
+    },
+    {
+      "text": "stays",
+      "start": 1.933333,
+      "end": 2.474999
+    },
+    {
+      "text": "Night",
+      "start": 2.883333,
+      "end": 3.216666
+    },
+    {
+      "text": "after",
+      "start": 3.230541,
+      "end": 3.536082
+    },
+    {
+      "text": "night",
+      "start": 3.55,
+      "end": 3.855541
+    },
+    {
+      "text": "the",
+      "start": 4.202791,
+      "end": 4.299999
+    },
+    {
+      "text": "bottom",
+      "start": 4.313875,
+      "end": 4.70275
+    },
+    {
+      "text": "rusts",
+      "start": 4.716666,
+      "end": 5.022207
+    },
+    {
+      "text": "through",
+      "start": 5.036125,
+      "end": 5.202791
+    },
+    {
+      "text": "from",
+      "start": 5.216666,
+      "end": 5.369457
+    },
+    {
+      "text": "the",
+      "start": 5.383333,
+      "end": 5.466666
+    },
+    {
+      "text": "inside",
+      "start": 5.480541,
+      "end": 6.105541
+    }
+  ],
+  "duration": 6.528,
+  "audio_sha256": "82962555484c828cd37b63b74b3c193becfc10fd8bec5ba4d485d7707d3a572b",
+  "available_seconds": 5.639999999999997,
+  "fits": false
+}

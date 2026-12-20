@@ -1,0 +1,111 @@
+{
+  "text": "So the steam hits cool metal and beads up into drops. They trickle down and pool at the lowest point.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "the",
+      "start": 0.363875,
+      "end": 0.461083
+    },
+    {
+      "text": "steam",
+      "start": 0.475,
+      "end": 0.822208
+    },
+    {
+      "text": "hits",
+      "start": 0.836125,
+      "end": 1.044458
+    },
+    {
+      "text": "cool",
+      "start": 1.058333,
+      "end": 1.322208
+    },
+    {
+      "text": "metal",
+      "start": 1.336125,
+      "end": 1.683333
+    },
+    {
+      "text": "and",
+      "start": 1.697208,
+      "end": 1.766666
+    },
+    {
+      "text": "beads",
+      "start": 1.780541,
+      "end": 2.072207
+    },
+    {
+      "text": "up",
+      "start": 2.086125,
+      "end": 2.252791
+    },
+    {
+      "text": "into",
+      "start": 2.266666,
+      "end": 2.433332
+    },
+    {
+      "text": "drops",
+      "start": 2.447208,
+      "end": 3.058333
+    },
+    {
+      "text": "They",
+      "start": 3.466666,
+      "end": 3.661124
+    },
+    {
+      "text": "trickle",
+      "start": 3.675,
+      "end": 4.063875
+    },
+    {
+      "text": "down",
+      "start": 4.077791,
+      "end": 4.452791
+    },
+    {
+      "text": "and",
+      "start": 4.55,
+      "end": 4.675
+    },
+    {
+      "text": "pool",
+      "start": 4.688875,
+      "end": 5.091666
+    },
+    {
+      "text": "at",
+      "start": 5.105541,
+      "end": 5.174999
+    },
+    {
+      "text": "the",
+      "start": 5.188875,
+      "end": 5.272208
+    },
+    {
+      "text": "lowest",
+      "start": 5.286125,
+      "end": 5.702791
+    },
+    {
+      "text": "point",
+      "start": 5.716666,
+      "end": 6.105541
+    }
+  ],
+  "duration": 6.528,
+  "audio_sha256": "b58e666bc0c1f49b872ba09599b368ec20fc109eb207847ffbc0fa9668116f0f",
+  "available_seconds": 5.32,
+  "fits": false
+}

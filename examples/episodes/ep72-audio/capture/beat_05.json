@@ -1,0 +1,106 @@
+{
+  "text": "And that puddle isn't clean. Gases in the exhaust make it acidic, and it sits right on the steel.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.1,
+      "end": 0.294458
+    },
+    {
+      "text": "that",
+      "start": 0.308333,
+      "end": 0.461124
+    },
+    {
+      "text": "puddle",
+      "start": 0.475,
+      "end": 0.836125
+    },
+    {
+      "text": "isn't",
+      "start": 0.85,
+      "end": 1.1
+    },
+    {
+      "text": "clean",
+      "start": 1.113875,
+      "end": 1.50275
+    },
+    {
+      "text": "Gases",
+      "start": 1.911125,
+      "end": 2.438916
+    },
+    {
+      "text": "in",
+      "start": 2.452791,
+      "end": 2.522249
+    },
+    {
+      "text": "the",
+      "start": 2.536125,
+      "end": 2.633333
+    },
+    {
+      "text": "exhaust",
+      "start": 2.647208,
+      "end": 3.202749
+    },
+    {
+      "text": "make",
+      "start": 3.216666,
+      "end": 3.411124
+    },
+    {
+      "text": "it",
+      "start": 3.425,
+      "end": 3.508333
+    },
+    {
+      "text": "acidic",
+      "start": 3.522208,
+      "end": 4.008333
+    },
+    {
+      "text": "and",
+      "start": 4.383333,
+      "end": 4.438874
+    },
+    {
+      "text": "it",
+      "start": 4.452791,
+      "end": 4.549999
+    },
+    {
+      "text": "sits",
+      "start": 4.563875,
+      "end": 4.938875
+    },
+    {
+      "text": "right",
+      "start": 4.952791,
+      "end": 5.230582
+    },
+    {
+      "text": "on",
+      "start": 5.244458,
+      "end": 5.327791
+    },
+    {
+      "text": "the",
+      "start": 5.341666,
+      "end": 5.424999
+    },
+    {
+      "text": "steel",
+      "start": 5.438875,
+      "end": 5.883333
+    }
+  ],
+  "duration": 6.288,
+  "audio_sha256": "49c72ca78b56ae24a84795ef9d34ff6e7a888d1ff1999b1213ddec6c3a8cbf13",
+  "available_seconds": 5.280000000000001,
+  "fits": false
+}

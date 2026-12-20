@@ -1,0 +1,116 @@
+{
+  "text": "Burn one gallon of gas, and your engine makes about a gallon of water. It goes out the back as steam.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Burn",
+      "start": 0.1,
+      "end": 0.433333
+    },
+    {
+      "text": "one",
+      "start": 0.447208,
+      "end": 0.655541
+    },
+    {
+      "text": "gallon",
+      "start": 0.669458,
+      "end": 1.030583
+    },
+    {
+      "text": "of",
+      "start": 1.044458,
+      "end": 1.155583
+    },
+    {
+      "text": "gas",
+      "start": 1.169458,
+      "end": 1.738916
+    },
+    {
+      "text": "and",
+      "start": 1.891666,
+      "end": 2.016666
+    },
+    {
+      "text": "your",
+      "start": 2.030541,
+      "end": 2.183332
+    },
+    {
+      "text": "engine",
+      "start": 2.197208,
+      "end": 2.502749
+    },
+    {
+      "text": "makes",
+      "start": 2.530541,
+      "end": 2.794416
+    },
+    {
+      "text": "about",
+      "start": 2.808333,
+      "end": 3.044458
+    },
+    {
+      "text": "a",
+      "start": 3.058333,
+      "end": 3.113874
+    },
+    {
+      "text": "gallon",
+      "start": 3.127791,
+      "end": 3.502791
+    },
+    {
+      "text": "of",
+      "start": 3.516666,
+      "end": 3.613874
+    },
+    {
+      "text": "water",
+      "start": 3.627791,
+      "end": 4.086124
+    },
+    {
+      "text": "It",
+      "start": 4.494458,
+      "end": 4.702791
+    },
+    {
+      "text": "goes",
+      "start": 4.716666,
+      "end": 4.980541
+    },
+    {
+      "text": "out",
+      "start": 4.994458,
+      "end": 5.161124
+    },
+    {
+      "text": "the",
+      "start": 5.175,
+      "end": 5.272208
+    },
+    {
+      "text": "back",
+      "start": 5.286125,
+      "end": 5.577791
+    },
+    {
+      "text": "as",
+      "start": 5.591666,
+      "end": 5.688874
+    },
+    {
+      "text": "steam",
+      "start": 5.702791,
+      "end": 6.119457
+    }
+  ],
+  "duration": 6.528,
+  "audio_sha256": "39ba0ea648570fea6871509ce7bb859846d2e7ab2b53a602f587178d478ea3f7",
+  "available_seconds": 5.4799999999999995,
+  "fits": false
+}
