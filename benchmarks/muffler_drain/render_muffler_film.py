@@ -50,7 +50,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 2.2, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 3.0}
+FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 4.6, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 3.0}
 
 
 def arguments():
@@ -210,7 +210,7 @@ def visible_share(ctx, P, own) -> float:
 
 
 ROAD_RIM_W = {"B1-burn": 10.0, "B2-water": 10.0, "G4-drops": 8.0, "I1-drips": 8.0,
-              "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 11.0, "A2-inside": 8.0}
+              "I2-seal": 8.0, "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 11.0, "A2-inside": 8.0}
 
 
 def _lights(ctx, st):
@@ -226,21 +226,22 @@ def _lights(ctx, st):
     bounce = ctx["bounce"]
     under = ctx["under"]
     under.data.energy = bounce.data.energy = 0
-    bounce.visible_glossy = bounce.visible_transmission = label in ("A2-inside", "F4-through")
+    bounce.visible_glossy = bounce.visible_transmission = label == "A2-inside"
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
         if label == "A2-inside":
             pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.31
             aim = Vector((-0.010, tl.CY + 0.044, 0.045))
         elif label == "F4-through":
-            pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.028, 0.009
+            pos, size, watts = (0.019, 0.014, tl.LOW + 0.039), 0.042, 0.006
+            aim = Vector((0.039, -0.053, tl.LOW + 0.086))
         else:
             # Light the surfaces above the pool. Neither emitter should be imaged in its surface.
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
             under.rotation_quaternion = Vector((0.01, 0.04, 0.026)).to_track_quat("-Z", "Y")
             under.data.color = (0.52, 0.69, 1.0) if label.startswith("F") else (0.90, 0.94, 1.0)
-            under.data.energy = 0.035
-            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.26, 0.004
+            under.data.energy = 0.095 if label.startswith("F") else 0.035
+            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.26, (0.062 if label.startswith("F") else 0.004)
             aim = Vector((aim.x, 0.016, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
@@ -321,6 +322,10 @@ def hero(ctx, st):
     """What the lens focuses on and the rim light follows: the shot's part, or its subject."""
     if st["segment"] == "H3-pipe":
         return ctx["groups"]["sample"]  # coplanar with the mouth, unlike the full exhaust run
+    if st["segment"] == "I1-drips":
+        # Cover the drop's whole path without jumping focus between release and splash.
+        bounds = [(x, y, z) for x in (-0.003, 0.003) for y in (-0.003, 0.003) for z in (0.0, sim.HUNG)]
+        return [SimpleNamespace(type="MESH", matrix_world=Matrix.Translation((tl.CX, tl.CY, 0)), bound_box=bounds, hide_render=False)]
     if st["segment"] in ("F4-through", "G4-drops"):
         # Focus on the local surface. The shell's bounding box centres on air several cm behind
         # the breach. The landing site must stay in focus before the first drop makes it wet.

@@ -80,6 +80,8 @@ def parts() -> dict:
     add("Heat shield", "heat_shield", G.shield(), "alu")
     # the sectioned can (the can's own frame)
     add("cut shell 0", "muffler", G.shell(True, hole=False), "inner")
+    # F4 is an exterior view. Close the far side of the cutaway so the leak opens into the can, not the sky.
+    add("Opposite wall", "muffler", G.moved(G.shell(True, hole=False), R=G.rot("x", math.pi)), "inner")
     for i, lv in enumerate(EATEN, 1):
         add(f"cut shell {i}", "muffler", G.shell(True, hole=False, breach=lv), "inner")
     add("cut shell drilled", "muffler", G.shell(True, hole=True), "inner")
@@ -419,6 +421,8 @@ def pose_of(st) -> dict:
             for n in CUT:
                 out[n] = at
             out[f"cut shell {st['shell']}"] = at
+            if st["segment"] == "F4-through":
+                out["Opposite wall"] = at
             if st["shell"] == "drilled":
                 out["cut hole lip"] = at
             if st["depth"] > 5e-4:
