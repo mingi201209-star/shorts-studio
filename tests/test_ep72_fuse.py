@@ -116,3 +116,18 @@ def test_every_claim_has_a_silent_triptych():
         before, on, after = row["frames"]
         assert before < on < after
         assert all(tl.frame_state(f)["segment"] == row["cut"] for f in row["frames"])
+
+
+def test_action_reads_shader_evidence_and_keeps_original_fault():
+    frames = []
+    for f in range(tl.frame_count()):
+        r = tl.frame_state(f)
+        if r["segment"] == "I2-spared":
+            assert r["wear"] == 1 and r["clearance"] == 0
+        bypass = r.pop("bypass")
+        r["show"] = {"signals": {"bypass": bypass * r["flow"]}}
+        frames.append({"frame": f, "parts": [r]})
+    assert edit.visible_action(frames, tl.segments())["status"] == "PASS"
+    for fr in frames:
+        fr["parts"][0]["show"]["signals"]["bypass"] = 0
+    assert edit.visible_action(frames, tl.segments())["status"] == "FAIL"

@@ -185,7 +185,14 @@ def voice_onset(audio: dict) -> dict:
 
 
 def visible_action(frames: list[dict], segs) -> dict:
-    return tl.visible_action([fr["parts"][0] for fr in frames])
+    rows = []
+    for fr in frames:
+        p = fr["parts"][0]
+        state = p.get("show", {}).get("signals", {})
+        if "bypass" not in state:
+            return {"status": "FAIL", "problems": [f"no bypass measurement at {fr['frame']}"]}
+        rows.append({**p, **state})
+    return tl.visible_action(rows)
 
 
 def no_clipping(frames: list[dict]) -> dict:
@@ -198,7 +205,9 @@ def loop(frames: list[dict], n: int) -> dict:
 
 def measured_sync(frames):
     rows = [fr["parts"][0].get("show") for fr in frames]
-    if any(not row or row.get("frame") != i for i, row in enumerate(rows)):
+    if len(rows) != tl.frame_count() or any(
+        not row or row.get("frame") != i for i, row in enumerate(rows)
+    ):
         return {"status": "FAIL", "problems": ["missing or unordered evidence"]}
     return say_show.say_show(sync.CLAIMS, rows, tl, sync.LINES, tl.cards(), tl.FPS, level="B")
 

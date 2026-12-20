@@ -35,7 +35,8 @@ def probes():
 
 def frame_list():
     return sorted(
-        {0, tl.frame_count() - 1}
+        set(range(9))
+        | set(range(tl.frame_count() - 9, tl.frame_count()))
         | {f for s in probes() for f in s["frames"]}
         | {round((s["t0"] + s["t1"]) * tl.FPS / 2) for s in tl.segments()}
     )
@@ -54,7 +55,26 @@ def telemetry(panels):
     if [fr["frame"] for fr in frames] != list(range(tl.frame_count())):
         raise ValueError("missing or duplicated frames")
     segs = tl.segments()
+    recs, hashes = edit._records(panels, None)
+    if set(hashes.values()) != {scans[0]["renderer_source_sha256"]}:
+        raise ValueError("different sources for pictures and scans")
+    if sorted(recs) != frame_list():
+        raise ValueError("incomplete review")
+    import hashlib
+
+    for f, (fr, path) in recs.items():
+        part = fr["parts"][0]
+        if (
+            part["gaps"]
+            or part["clips"]
+            or part["sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()
+        ):
+            raise ValueError(f"panel {f} failed geometry or integrity check")
+        fr["_path"] = str(path)
+    probes = [v[0] for v in recs.values()]
     return {
+        "loop": edit.loop(probes, len(frames)),
+        "quality": edit.quality(probes),
         "frames": len(frames),
         "no_floating": part_contact.no_floating(frames),
         "no_clipping": edit.no_clipping(frames),
