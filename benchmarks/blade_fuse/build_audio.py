@@ -16,6 +16,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import wave
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "examples/episodes/ep72-audio"
@@ -93,12 +94,36 @@ def voice_onset(audio: Path) -> float:
     """Seconds to the first 5 ms frame of the recording louder than ONSET_DB (or 40 dB under its loudest frame, if that is louder)."""
     import numpy as np
 
-    raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(audio), "-ar", "48000", "-ac", "1", "-f", "s16le", "-"],
-        check=True,
-        capture_output=True,
-    ).stdout
-    x = np.frombuffer(raw, np.int16).astype(np.float64) / 32768.0
+    # The frozen mono master is already PCM. The test runner has no decoder.
+    if audio.suffix.lower() == ".wav":
+        with wave.open(str(audio), "rb") as stream:
+            if (stream.getframerate(), stream.getnchannels(), stream.getsampwidth()) != (
+                48000,
+                1,
+                2,
+            ):
+                raise ValueError("expected the frozen 48 kHz mono PCM16 master")
+            raw = stream.readframes(stream.getnframes())
+    else:
+        raw = subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                str(audio),
+                "-ar",
+                "48000",
+                "-ac",
+                "1",
+                "-f",
+                "s16le",
+                "-",
+            ],
+            check=True,
+            capture_output=True,
+        ).stdout
+    x = np.frombuffer(raw, "<i2").astype(np.float64) / 32768.0
     hop = 240
     m = len(x) // hop
     lv = 10 * np.log10(np.mean(x[: m * hop].reshape(m, hop) ** 2, axis=1) + 1e-12)

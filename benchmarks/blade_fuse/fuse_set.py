@@ -14,7 +14,7 @@ from . import fuse_geom as G
 
 # linear reflectances, metal fraction, roughness
 FINISHES = {
-    "lacquer": ((0.45, 0.013, 0.008), 0.48, 0.24),
+    "lacquer": ((0.26, 0.008, 0.004), 0.48, 0.24),
     "enamel": ((0.028, 0.055, 0.084), 0.64, 0.37),
     "nylon": ((0.012, 0.019, 0.027), 0, 0.42),
     "blue": ((0.007, 0.152, 0.51), 0.08, 0.24),
@@ -22,8 +22,8 @@ FINISHES = {
     "steel": ((0.35, 0.42, 0.52), 0.91, 0.26),
     "tin": ((0.67, 0.705, 0.74), 0.94, 0.23),
     "brass": ((0.66, 0.32, 0.058), 0.88, 0.3),
-    "sleeve": ((0.61, 0.019, 0.005), 0.06, 0.38),
-    "copper": ((0.72, 0.27, 0.071), 0.88, 0.27),
+    "sleeve": ((0.39, 0.008, 0.003), 0.06, 0.38),
+    "copper": ((0.51, 0.173, 0.042), 0.88, 0.27),
     "lug": ((0.36, 0.42, 0.46), 0.87, 0.31),
     "hot": ((0.85, 0.27, 0.033), 0.73, 0.26),
     "projector": ((0.054, 0.094, 0.136), 0.56, 0.16),
@@ -83,7 +83,14 @@ def material(name):
         if name == "copper":
             intensity = op("MULTIPLY", intensity, op("LESS_THAN", axis, 1, "diversion"), "path")
         rgb = node("MixRGB", "thermal")
-        rgb.inputs[1].default_value = (0, 0.77, 1, 1)
+        # Kill the white specular wash on the moving cyan stripes.
+        mask = op("MINIMUM", intensity, 1, "stripe")
+        ink = node("MixRGB", "contrast")
+        ink.inputs[1].default_value = (*colour, 1)
+        ink.inputs[2].default_value = (0.002, 0.017, 0.028, 1)
+        nt.links.new(mask, ink.inputs[0])
+        nt.links.new(ink.outputs[0], p.inputs["Base Color"])
+        rgb.inputs[1].default_value = (0, 0.46, 1, 1)
         rgb.blend_type = "MIX"
         rgb.inputs[2].default_value = (1, 0.057, 0.002, 1)
         nt.links.new(rgb.outputs[0], p.inputs["Emission Color"])
@@ -151,7 +158,11 @@ class Parts:
         for u, r in profile:
             ring = []
             for i in range(n + 1 if section else n):
-                a = math.radians(240 + 240 * i / n) if section else math.tau * i / n
+                a = (
+                    math.radians(180 + section / 2 + (360 - section) * i / n)
+                    if section
+                    else math.tau * i / n
+                )
                 point = (u, r * math.cos(a), r * math.sin(a))
                 if axis:
                     point = (point[2], point[0], point[1])
@@ -223,7 +234,14 @@ class Parts:
 
     def lamp(self):
         self.stage = "lamp"
-        self.panel("apron", -118, 118, -111, 122, 7, 12, 12, "lacquer", "body")
+        self.panel("apron", -118, 118, -155, 122, 7, 12, 12, "lacquer", "body")
+        self.panel("intake", -92, 92, -144, -60, 4, 7, 11, "seal", "body", "apron")
+        for j in range(7):
+            z = -70 - j * 10
+            self.panel(f"louvre{j}", -88, 88, z, z + 3, 0, 4, 1.2, "enamel", "body", "intake")
+            self.panel(
+                f"trim{j}", -85, 85, z + 1.7, z + 2.4, -0.5, 0, 0.3, "steel", "body", f"louvre{j}"
+            )
         c = (0, 0, G.LAMP_Z)
         profile = [(7, 0), (-6.6, 0)]
         # Prism facets cut into the projector face catch the broad key.
@@ -329,16 +347,20 @@ class Parts:
             n=96,
         )
         for s in (-1, 1):
-            self.turn(
-                "cut" + str(s),
-                [(0, G.R), (0, G.J), (s * G.SPAN, G.J), (s * G.SPAN, G.R)],
-                (0, 0, 0),
-                "sleeve",
-                "jacket",
-                "conductor",
-                axis=0,
-                section=True,
-            )
+            # Swap the section plane on a cut. The narrow inspection slot
+            # retains most of the jacket when abrasion is the subject.
+            for prefix, aperture, steps in (("cut", 120, 64), ("cover", 45, 84)):
+                self.turn(
+                    prefix + str(s),
+                    [(0, G.R), (0, G.J), (s * G.SPAN, G.J), (s * G.SPAN, G.R)],
+                    (0, 0, 0),
+                    "sleeve",
+                    "jacket",
+                    "conductor",
+                    axis=0,
+                    section=aperture,
+                    n=steps,
+                )
             self.turn(
                 "tail" + str(s),
                 [(s * G.SPAN, 0), (s * G.SPAN, G.J), (s * 29, G.J), (s * 29, 0)],
@@ -354,6 +376,48 @@ class Parts:
         self.stage = "fuse"
         self.panel("shell", -10, 10, -5.1, 7.4, 0.33, 2.5, 1.15, "blue", "fuse")
         self.panel("grip", -10.6, 10.6, 7.4, 8.95, -2.45, 2.5, 0.36, "blue", "fuse", "shell")
+        # Molded channels and paired inspection bosses in the grip.
+        for j in (-1, 1):
+            x = j * 7.2
+            self.panel(
+                f"test port{j}",
+                x - 1.22,
+                x + 1.22,
+                7.66,
+                8.63,
+                -2.52,
+                -2.45,
+                0.29,
+                "seal",
+                "fuse",
+                "grip",
+            )
+            self.panel(
+                f"probe pad{j}",
+                x - 0.89,
+                x + 0.89,
+                7.86,
+                8.43,
+                -2.60,
+                -2.52,
+                0.14,
+                "tin",
+                "fuse",
+                f"test port{j}",
+            )
+            self.panel(
+                f"shoulder{j}",
+                x - 0.82,
+                x + 0.82,
+                5.88,
+                7.25,
+                -1.46,
+                -0.33,
+                0.21,
+                "blue",
+                "fuse",
+                "blade" + str(j),
+            )
         self.panel("window", -4.6, 4.6, -4.8, 6.85, 0.29, 0.33, 0.51, "nylon", "fuse", "shell")
         for s in (-1, 1):
             a = G.NECK
@@ -450,6 +514,8 @@ def pose(parts, st):
     for stage, objects in parts.sets.items():
         for o in objects:
             hide = stage != st["set"] or (o["part"].find("plasma") >= 0 and st["sparks"] < 0.025)
+            if stage == "loom" and o.name.startswith(("cut", "cover")):
+                hide |= o.name.startswith("cover") != (st["part"]["name"] == "jacket")
             if o.hide_render != hide:
                 o.hide_render = hide
     emission(parts, "projector").default_value = 4.6 * st["lamp"]
@@ -464,14 +530,15 @@ def pose(parts, st):
         if copper:
             nodes["diversion"].inputs[1].default_value = 0.0007 if st["bypass"] > 0.15 else 1
     for o in parts.groups["arc"]:
-        k = st["sparks"] * (1 + 0.09 * math.sin(st["frame"] * 0.26 + o["index"]))
+        k = st["sparks"] * (1 + 0.09 * math.sin(st["t"] * math.tau * 0.65 + o["index"]))
         o.scale = (k, k, k)
     if st["set"] == "loom":
         for name in ("wire", "tails", "jacket"):
             for o in parts.groups[name]:
                 o.location = (st["offset"] * G.MM, 0, (st["clearance"] - G.J + G.R) * G.MM)
         for s in (-1, 1):
-            ob = parts.items["cut" + str(s)]
+            prefix = "cover" if st["part"]["name"] == "jacket" else "cut"
+            ob = parts.items[prefix + str(s)]
             retreat = st["wear"] * 2.32
             ob.scale.x = 1 - retreat / G.SPAN
             ob.location.x += s * retreat * G.MM

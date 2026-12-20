@@ -23,6 +23,9 @@ def pose(label, t, word):
     elif label.startswith("B"):
         lamp = cue(2, "switch", 0.21)
         flow = cue(2, "flows")
+    elif label.startswith("C"):
+        # Settle on the lip without bringing the conductor into contact.
+        drop = -0.94 * (1 - cue(3, "keeps", 0.17))
     elif label.startswith("D"):
         # Jacket edges walk away from the abrasion site as strands become exposed.
         v = t - word(4, "vibration")
@@ -48,6 +51,7 @@ def pose(label, t, word):
     elif label.startswith("I1"):
         lamp = 1 - cue(9, "lose", 0.14)
     elif label.startswith("I2"):
+        wear = drop = 1.0
         heat = 0.27 * (1 - cue(9, "save", 0.18))
     elif label.startswith("I3"):
         gap = 1.8

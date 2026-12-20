@@ -189,9 +189,10 @@ def _signals(p, verts):
         "wear": 0.0,
     }
     if "conductor" in verts:
+        prefix = "cover" if "cover1" in verts else "cut"
         sig.update(
             offset=(bounds("conductor", 0, min) + bounds("conductor", 0, max)) / 2,
-            wear=(bounds("cut1", 0, min) - bounds("cut-1", 0, max)) / 4.64,
+            wear=(bounds(prefix + "1", 0, min) - bounds(prefix + "-1", 0, max)) / 4.64,
             clearance=bounds("conductor", 2, min) - bounds("tab", 2, max),
         )
     if "link1" in verts:
@@ -256,7 +257,12 @@ def place(ctx, st):
 def _seat(a, b):
     # Coaxial fits have overlapping bounding boxes. Verify the radii of
     # mating surfaces separately rather than treating a tangent as a cut.
-    fits = [("conductor", "cut", 0, G.R), ("feed", "boot", 0, G.R), ("boot", "rib", 0, G.J)]
+    fits = [
+        ("conductor", "cut", 0, G.R),
+        ("conductor", "cover", 0, G.R),
+        ("feed", "boot", 0, G.R),
+        ("boot", "rib", 0, G.J),
+    ]
     fits.extend(
         ("optic" if i == 0 else "bezel" + str(i - 1), "bezel" + str(i), 1, r)
         for i, r in enumerate((24, 25.3, 27, 30))
