@@ -156,8 +156,13 @@ def liquid(name, clean, foul=None, rough=0.05):
     else:
         d = WW._math(mt, "MULTIPLY", _info(mt)[1], WW._ramp(mt, silt, 0.25, 0.75, 0.82, 1.15), clamp=True)
         _l(mt, WW._mix(mt, d, clean, foul), b.inputs["Base Color"])
-        _l(mt, WW._mixf(mt, d, rough, 0.09), b.inputs["Roughness"])
-    _l(mt, WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012), b.inputs["Normal"])
+        _l(mt, WW._mixf(mt, d, 0.115, 0.145), b.inputs["Roughness"])
+    if foul is None:
+        bump = WW._bump(mt, WW._noise(mt, co, 34.0, 2.0), 0.10, 0.0012)
+    else:
+        # Break up the sky reflection in the direction of travel of the ripples.
+        bump = WW._bump(mt, WW._noise(mt, _stretched(mt, co, (0.46, 1, 1)), 110, 3), 0.48, 0.0016)
+    _l(mt, bump, b.inputs["Normal"])
     return mt
 
 
@@ -204,7 +209,7 @@ def vapour():
     _l(mt, co, off.inputs[0])
     _l(mt, rnd, off.inputs[1])
     edge = WW._ramp(mt, d.outputs["Value"], 0.95, 0.10)
-    a = WW._math(mt, "MULTIPLY", WW._math(mt, "MULTIPLY", edge, WW._ramp(mt, WW._noise(mt, off.outputs[0], 1.9, 5.0, 0.6), 0.32, 0.64)), 0.42)
+    a = WW._math(mt, "MULTIPLY", WW._math(mt, "MULTIPLY", edge, WW._ramp(mt, WW._noise(mt, off.outputs[0], 1.9, 5.0, 0.6), 0.32, 0.64)), 0.36)
     soft, clear, mix, out = (nt.nodes.new(k) for k in ("ShaderNodeBsdfTranslucent", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeOutputMaterial"))
     soft.inputs["Color"].default_value = (0.82, 0.84, 0.86, 1)
     _l(mt, a, mix.inputs[0])

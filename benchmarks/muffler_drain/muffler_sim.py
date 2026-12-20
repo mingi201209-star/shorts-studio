@@ -390,7 +390,7 @@ def pose_of(st) -> dict:
             if st["wet"] > 0:
                 out["Rust water patch"] = T((0.13, G.CAR_AT[1] - 0.065, 0.0001), None, (1.5 * st["wet"], st["wet"], 1))
         if st["steam"]:
-            out.update(vapour(st, (0.345, -2.10, 0.222), (0.05, -1.0, 0.05), 0.018, reach=0.16, rise=0.042, size=0.050))
+            out.update(vapour(st, (0.345, -2.10, 0.222), (0.05, -1.0, 0.05), 0.018, reach=0.16, rise=0.042, size=0.042))
     elif s == "bench":
         at = T(G.BENCH_AT)
         for n in STANDS:
@@ -510,7 +510,13 @@ def morph(st) -> dict:
             out[name] = v
     if st["set"] == "bench" and st["can"] == "cut":
         if st["depth"] > 5e-4:
-            out["Puddle"] = G.pool_points(st["depth"])
+            pool = G.pool_points(st["depth"])
+            top, bottom = np.split(pool, 2)
+            x, y = top[:, 0], top[:, 1]
+            radius = np.hypot(x - 0.026, y - 0.019)
+            envelope = np.clip((top[:, 2] - bottom[:, 2]) / 0.003, 0, 1)
+            top[:, 2] += envelope * 0.00022 * np.sin(240 * radius - 7 * st["t"])
+            out["Puddle"] = pool
         if st["grow"] > 0:
             out["Beads"] = bead_points(st["grow"], st["run"], st["depth"])
     return out

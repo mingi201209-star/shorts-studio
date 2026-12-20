@@ -13,6 +13,7 @@ import time
 from dataclasses import replace
 from itertools import combinations
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -49,7 +50,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 2.0, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 1.8}
+FILL_W = {"A2-inside": 1.2, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 5.2, "H3-pipe": 2.8, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 1.8}
 
 
 def arguments():
@@ -209,7 +210,7 @@ def _lights(ctx, st):
     label = st["segment"]
     # Flag the moving rim over bare pavement. Leave the fall and its matching end frame at their original setting.
     rim = ctx["realism"].rim
-    rim.R = replace(DAYLIGHT, rim_w=ROAD_RIM_W.get(label, DAYLIGHT.rim_w))
+    rim.R = replace(DAYLIGHT, rim_w=DAYLIGHT.rim_w if ctx.get("rim_control") else ROAD_RIM_W.get(label, DAYLIGHT.rim_w))
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + math.log2(0.55 + 0.45 * k)
     ctx["moon"].data.energy = MS.SUN * 0.11 * (1 - k)
     bounce = ctx["bounce"]
@@ -219,14 +220,14 @@ def _lights(ctx, st):
         if label == "A2-inside":
             pos, size, watts = (-0.058, tl.CY - 0.025, 0.078), 0.054, 0.027
         elif label == "F4-through":
-            pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.045
+            pos, size, watts = (0.031, 0.005, tl.LOW + 0.027), 0.021, 0.11
         else:
             # A strip of reflected sky just inside the cut, grazing the meniscus.
-            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.110, 0.038
+            pos, size, watts = (aim.x, 0.048, tl.LOW + 0.028), 0.258, 0.072
             aim = Vector((aim.x, 0.014, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        bounce.data.shape, bounce.data.size, bounce.data.size_y = "RECTANGLE", size, 0.19 * size
+        bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, 0.12 * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.
@@ -297,6 +298,16 @@ def place(ctx, st):
 
 def hero(ctx, st):
     """What the lens focuses on and the rim light follows: the shot's part, or its subject."""
+    if st["segment"] == "H3-pipe":
+        return ctx["groups"]["sample"]  # coplanar with the mouth, unlike the full exhaust run
+    if st["segment"] in ("F4-through", "G4-drops"):
+        # Focus on the local surface. The shell's bounding box centres on air several cm behind
+        # the breach. The landing site must stay in focus before the first drop makes it wet.
+        breach = st["segment"] == "F4-through"
+        centre = Vector(st["cam"]["target"] if breach else (0, 0, 0.0001))
+        half = 0.016 if breach else 0.038
+        bounds = [(x, y, z) for x in (-half, half) for y in (-half, half) for z in (-0.001, 0.001)]
+        return [SimpleNamespace(type="MESH", matrix_world=Matrix.Translation(centre), bound_box=bounds, hide_render=False)]
     name = st["part"]["name"] if st["part"] else st["subject"][0]
     return ctx["groups"].get(name) or [o for o in ctx["shown"] if o["part"] in ("muffler", "old_muffler")]
 
@@ -377,13 +388,11 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
 def still_camera_picture(ctx, f, segs, path):
     """Keep the same camera motion at the seam. Compare road lighting with the original unflagged rim."""
     if f in (141, 967):
-        label = tl.frame_state(f, segs)["segment"]
-        power = ROAD_RIM_W.pop(label, None)
+        ctx["rim_control"] = True
         try:
             render_one(ctx, f, segs, path.with_name(f"{f:05d}_rim62.png"))
         finally:
-            if power is not None:
-                ROAD_RIM_W[label] = power
+            del ctx["rim_control"]
     return render_one(ctx, f, segs, path)
 
 

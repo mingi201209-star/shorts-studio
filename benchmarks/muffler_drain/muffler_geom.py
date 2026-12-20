@@ -523,7 +523,7 @@ def weld_line(a, b, size=0.003, n=40):
     return grid(P, close_v=True)
 
 
-POOL_NX, POOL_NY = 46, 9
+POOL_NX, POOL_NY = 110, 20
 
 
 def pool_points(depth):
