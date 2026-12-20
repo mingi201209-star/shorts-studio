@@ -1,0 +1,86 @@
+{
+  "text": "You switch on the light, and current flows along a copper wire to the bulb.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "You",
+      "start": 0.1,
+      "end": 0.308333
+    },
+    {
+      "text": "switch",
+      "start": 0.322208,
+      "end": 0.613874
+    },
+    {
+      "text": "on",
+      "start": 0.627791,
+      "end": 0.711124
+    },
+    {
+      "text": "the",
+      "start": 0.725,
+      "end": 0.836125
+    },
+    {
+      "text": "light",
+      "start": 0.85,
+      "end": 1.225
+    },
+    {
+      "text": "and",
+      "start": 1.544458,
+      "end": 1.669458
+    },
+    {
+      "text": "current",
+      "start": 1.683333,
+      "end": 2.058333
+    },
+    {
+      "text": "flows",
+      "start": 2.072208,
+      "end": 2.474999
+    },
+    {
+      "text": "along",
+      "start": 2.488875,
+      "end": 2.794416
+    },
+    {
+      "text": "a",
+      "start": 2.808333,
+      "end": 2.877791
+    },
+    {
+      "text": "copper",
+      "start": 2.891666,
+      "end": 3.349999
+    },
+    {
+      "text": "wire",
+      "start": 3.363875,
+      "end": 3.725
+    },
+    {
+      "text": "to",
+      "start": 3.738875,
+      "end": 3.85
+    },
+    {
+      "text": "the",
+      "start": 3.863875,
+      "end": 3.961083
+    },
+    {
+      "text": "bulb",
+      "start": 3.975,
+      "end": 4.336125
+    }
+  ],
+  "duration": 4.752,
+  "audio_sha256": "3a57626b39dacb03b4e9e67e12426a7143d9412153f875a2778d4f8151b784e8",
+  "available_seconds": 5.11,
+  "fits": true
+}

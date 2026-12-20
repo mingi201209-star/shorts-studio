@@ -1,0 +1,46 @@
+{
+  "text": "One spark, and your headlight goes dark?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "One",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "spark",
+      "start": 0.391666,
+      "end": 0.836124
+    },
+    {
+      "text": "and",
+      "start": 1.211125,
+      "end": 1.294458
+    },
+    {
+      "text": "your",
+      "start": 1.308333,
+      "end": 1.433333
+    },
+    {
+      "text": "headlight",
+      "start": 1.447208,
+      "end": 1.877749
+    },
+    {
+      "text": "goes",
+      "start": 1.891666,
+      "end": 2.183332
+    },
+    {
+      "text": "dark",
+      "start": 2.197208,
+      "end": 2.599999
+    }
+  ],
+  "duration": 3.024,
+  "audio_sha256": "44ef500a3d67897b92b9ffdf40d595ee5bd6a12b985e28065051b3bfa8bb681d",
+  "available_seconds": 2.5,
+  "fits": false
+}

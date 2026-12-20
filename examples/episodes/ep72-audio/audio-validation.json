@@ -1,0 +1,378 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-10%",
+ "seconds": 46.196,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.8694570000000001,
+   "text": "One spark, and"
+  },
+  {
+   "start": 0.883332,
+   "end": 1.452748,
+   "text": "your headlight"
+  },
+  {
+   "start": 1.466665,
+   "end": 2.174998,
+   "text": "goes dark?"
+  },
+  {
+   "start": 2.624985222222222,
+   "end": 3.061109222222222,
+   "text": "You switch on"
+  },
+  {
+   "start": 3.0749852222222223,
+   "end": 3.859985222222222,
+   "text": "the light, and"
+  },
+  {
+   "start": 3.8738602222222225,
+   "end": 4.984943222222222,
+   "text": "current flows along"
+  },
+  {
+   "start": 4.998860222222222,
+   "end": 5.915527222222222,
+   "text": "a copper wire"
+  },
+  {
+   "start": 5.9294022222222225,
+   "end": 6.526652222222222,
+   "text": "to the bulb."
+  },
+  {
+   "start": 6.976639444444444,
+   "end": 7.268846444444444,
+   "text": "But there's a"
+  },
+  {
+   "start": 7.282764444444444,
+   "end": 8.296639444444443,
+   "text": "steel edge right"
+  },
+  {
+   "start": 8.310514444444443,
+   "end": 9.157763444444443,
+   "text": "under that wire."
+  },
+  {
+   "start": 9.317763444444443,
+   "end": 10.470555444444443,
+   "text": "That's the insulation."
+  },
+  {
+   "start": 10.630555444444443,
+   "end": 11.213888444444443,
+   "text": "It keeps the"
+  },
+  {
+   "start": 11.227763444444443,
+   "end": 12.019471444444443,
+   "text": "copper clear of"
+  },
+  {
+   "start": 12.033346444444442,
+   "end": 12.588888444444443,
+   "text": "the steel."
+  },
+  {
+   "start": 13.038875666666666,
+   "end": 13.919416666666665,
+   "text": "Now every little"
+  },
+  {
+   "start": 13.933333666666666,
+   "end": 15.169416666666665,
+   "text": "vibration rubs away"
+  },
+  {
+   "start": 15.183333666666666,
+   "end": 16.016666666666666,
+   "text": "at that spot."
+  },
+  {
+   "start": 16.176666666666666,
+   "end": 17.162749666666667,
+   "text": "Eventually the bare"
+  },
+  {
+   "start": 17.176666666666666,
+   "end": 17.940541666666665,
+   "text": "copper touches"
+  },
+  {
+   "start": 17.954416666666663,
+   "end": 18.537791666666667,
+   "text": "the steel."
+  },
+  {
+   "start": 18.987778888888887,
+   "end": 19.201652888888887,
+   "text": "That's the"
+  },
+  {
+   "start": 19.215569888888886,
+   "end": 20.034986888888888,
+   "text": "short circuit."
+  },
+  {
+   "start": 20.194986888888888,
+   "end": 20.708903888888887,
+   "text": "Most of the"
+  },
+  {
+   "start": 20.722778888888886,
+   "end": 21.444986888888888,
+   "text": "current takes a"
+  },
+  {
+   "start": 21.458903888888887,
+   "end": 22.528361888888888,
+   "text": "shortcut around the"
+  },
+  {
+   "start": 22.542236888888887,
+   "end": 23.202236888888887,
+   "text": "bulb, and the"
+  },
+  {
+   "start": 23.216153888888886,
+   "end": 24.605027888888888,
+   "text": "total current surges."
+  },
+  {
+   "start": 25.055015111111107,
+   "end": 25.71834811111111,
+   "text": "All that extra"
+  },
+  {
+   "start": 25.732223111111107,
+   "end": 26.412806111111106,
+   "text": "current heats"
+  },
+  {
+   "start": 26.426681111111108,
+   "end": 26.982223111111107,
+   "text": "the wire."
+  },
+  {
+   "start": 27.142223111111107,
+   "end": 27.989432111111107,
+   "text": "The insulation"
+  },
+  {
+   "start": 28.00334811111111,
+   "end": 28.545015111111105,
+   "text": "could melt."
+  },
+  {
+   "start": 28.805015111111107,
+   "end": 30.72888911111111,
+   "text": "Congratulations,\\Nyour wiring"
+  },
+  {
+   "start": 30.742765111111108,
+   "end": 31.117764111111107,
+   "text": "is now"
+  },
+  {
+   "start": 31.131681111111106,
+   "end": 31.742764111111107,
+   "text": "a toaster."
+  },
+  {
+   "start": 32.192751333333334,
+   "end": 32.50887533333333,
+   "text": "So how do"
+  },
+  {
+   "start": 32.52275133333333,
+   "end": 32.96716733333333,
+   "text": "you cut the"
+  },
+  {
+   "start": 32.98108433333333,
+   "end": 33.88383433333333,
+   "text": "power before the"
+  },
+  {
+   "start": 33.89775133333333,
+   "end": 34.48108433333333,
+   "text": "wire gets"
+  },
+  {
+   "start": 34.494959333333334,
+   "end": 35.05054233333333,
+   "text": "that hot?"
+  },
+  {
+   "start": 35.50052955555556,
+   "end": 35.75111255555556,
+   "text": "That's the"
+  },
+  {
+   "start": 35.76498755555556,
+   "end": 36.66773655555556,
+   "text": "blade fuse."
+  },
+  {
+   "start": 36.82773655555556,
+   "end": 37.73052855555556,
+   "text": "Too much current"
+  },
+  {
+   "start": 37.74440355555556,
+   "end": 38.56386155555556,
+   "text": "for too long"
+  },
+  {
+   "start": 38.57773655555556,
+   "end": 39.35552855555556,
+   "text": "melts the thin"
+  },
+  {
+   "start": 39.36940355555556,
+   "end": 40.174944555555555,
+   "text": "link inside."
+  },
+  {
+   "start": 40.33494455555556,
+   "end": 41.18215255555556,
+   "text": "The gap breaks"
+  },
+  {
+   "start": 41.19606955555556,
+   "end": 41.79327855555556,
+   "text": "the circuit."
+  },
+  {
+   "start": 42.24326577777777,
+   "end": 42.58218177777778,
+   "text": "You lose a"
+  },
+  {
+   "start": 42.596056777777775,
+   "end": 43.60330577777778,
+   "text": "light and save"
+  },
+  {
+   "start": 43.61718177777777,
+   "end": 44.15880577777777,
+   "text": "the wire."
+  },
+  {
+   "start": 44.318805777777776,
+   "end": 44.749346777777774,
+   "text": "That's the"
+  },
+  {
+   "start": 44.76322177777777,
+   "end": 45.66601277777777,
+   "text": "blade fuse."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 2.564985222222222,
+   "narration_en": "One spark, and your headlight goes dark?",
+   "source_audio_sha256": "b2c9cee15a7ea44e438185441c17d5e42b8036d5cf3f2b6e87bf72612b232ab2"
+  },
+  {
+   "start": 2.564985222222222,
+   "end": 6.916639444444444,
+   "narration_en": "You switch on the light, and current flows along a copper wire to the bulb.",
+   "source_audio_sha256": "a8fbf692763c2170e2a9a9debddd7cbe49880b517dcb917b9341e1ed7d856263"
+  },
+  {
+   "start": 6.916639444444444,
+   "end": 12.978875666666665,
+   "narration_en": "But there's a steel edge right under that wire. That's the insulation. It keeps the copper clear of the steel.",
+   "source_audio_sha256": "44e789de90a63c7edd56891f76e37f4430961d4e2c2039c20327ab8764e1d4c5"
+  },
+  {
+   "start": 12.978875666666665,
+   "end": 18.927778888888888,
+   "narration_en": "Now every little vibration rubs away at that spot. Eventually the bare copper touches the steel.",
+   "source_audio_sha256": "dc70533e25cfdba58ab57b4bb74e07aaae62e158e2a0d5882ca921e0960be961"
+  },
+  {
+   "start": 18.927778888888888,
+   "end": 24.99501511111111,
+   "narration_en": "That's the short circuit. Most of the current takes a shortcut around the bulb, and the total current surges.",
+   "source_audio_sha256": "d7aa91ab987bb44c0fae3477bbd68e19f490ce08bdd7c42bf534e93461e469fc"
+  },
+  {
+   "start": 24.99501511111111,
+   "end": 32.13275133333333,
+   "narration_en": "All that extra current heats the wire. The insulation could melt. Congratulations, your wiring is now a toaster.",
+   "source_audio_sha256": "b6c8fbd74d55d7caf0089d503ed524e7fbe3f3c265b08cc842c06ddea042a6fb"
+  },
+  {
+   "start": 32.13275133333333,
+   "end": 35.44052955555556,
+   "narration_en": "So how do you cut the power before the wire gets that hot?",
+   "source_audio_sha256": "5236df133fa3a8366b70506405b8f6d972571578e3f2bb979820c97ab0abad55"
+  },
+  {
+   "start": 35.44052955555556,
+   "end": 42.18326577777778,
+   "narration_en": "That's the blade fuse. Too much current for too long melts the thin link inside. The gap breaks the circuit.",
+   "source_audio_sha256": "a1dba69c712ab7c35519bdce7a3800e586101166c4477be1fbcdd24e09744a05"
+  },
+  {
+   "start": 42.18326577777778,
+   "end": 46.056,
+   "narration_en": "You lose a light and save the wire. That's the blade fuse.",
+   "source_audio_sha256": "8f0e31c25ea9c9e48566a6cd75f85d9246edaaf926863cccd4955c0a72fc2a80"
+  }
+ ],
+ "silence_gaps": [
+  0.402938,
+  0.348562,
+  0.435667,
+  0.415833,
+  0.392208,
+  0.390729,
+  0.438708,
+  0.413729,
+  0.30075,
+  0.407542,
+  0.346167
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.0,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.1,
+   -16.9,
+   -15.5,
+   -16.2,
+   -16.6,
+   -16.1,
+   -16.1,
+   -15.5,
+   -16.1
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "24d6a4ac266668005526c68e1ca507dbe78571273bb34817a33f533cb8012880",
+ "first_word_onsets": [
+  0.27,
+  0.275,
+  0.28,
+  0.275,
+  0.275,
+  0.27,
+  0.27,
+  0.28,
+  0.275
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.14
+}

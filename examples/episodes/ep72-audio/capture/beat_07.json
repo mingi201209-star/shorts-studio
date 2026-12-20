@@ -1,0 +1,76 @@
+{
+  "text": "So how do you cut the power before the wire gets that hot?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "how",
+      "start": 0.363875,
+      "end": 0.488875
+    },
+    {
+      "text": "do",
+      "start": 0.502791,
+      "end": 0.586124
+    },
+    {
+      "text": "you",
+      "start": 0.6,
+      "end": 0.725
+    },
+    {
+      "text": "cut",
+      "start": 0.738875,
+      "end": 0.933333
+    },
+    {
+      "text": "the",
+      "start": 0.947208,
+      "end": 1.044416
+    },
+    {
+      "text": "power",
+      "start": 1.058333,
+      "end": 1.502791
+    },
+    {
+      "text": "before",
+      "start": 1.516666,
+      "end": 1.849999
+    },
+    {
+      "text": "the",
+      "start": 1.863875,
+      "end": 1.961083
+    },
+    {
+      "text": "wire",
+      "start": 1.975,
+      "end": 2.336125
+    },
+    {
+      "text": "gets",
+      "start": 2.35,
+      "end": 2.558333
+    },
+    {
+      "text": "that",
+      "start": 2.572208,
+      "end": 2.697208
+    },
+    {
+      "text": "hot",
+      "start": 2.711125,
+      "end": 3.127791
+    }
+  ],
+  "duration": 3.552,
+  "audio_sha256": "5236df133fa3a8366b70506405b8f6d972571578e3f2bb979820c97ab0abad55",
+  "available_seconds": 4.460000000000001,
+  "fits": true
+}

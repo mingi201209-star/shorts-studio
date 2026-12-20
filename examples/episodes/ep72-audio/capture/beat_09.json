@@ -1,0 +1,71 @@
+{
+  "text": "You lose a light and save the wire. That's the blade fuse.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "You",
+      "start": 0.1,
+      "end": 0.308333
+    },
+    {
+      "text": "lose",
+      "start": 0.322208,
+      "end": 0.530541
+    },
+    {
+      "text": "a",
+      "start": 0.544458,
+      "end": 0.613916
+    },
+    {
+      "text": "light",
+      "start": 0.627791,
+      "end": 1.058332
+    },
+    {
+      "text": "and",
+      "start": 1.280541,
+      "end": 1.363874
+    },
+    {
+      "text": "save",
+      "start": 1.377791,
+      "end": 1.697249
+    },
+    {
+      "text": "the",
+      "start": 1.711125,
+      "end": 1.808333
+    },
+    {
+      "text": "wire",
+      "start": 1.822208,
+      "end": 2.252749
+    },
+    {
+      "text": "That's",
+      "start": 2.661125,
+      "end": 2.966666
+    },
+    {
+      "text": "the",
+      "start": 2.980541,
+      "end": 3.091666
+    },
+    {
+      "text": "blade",
+      "start": 3.105541,
+      "end": 3.438874
+    },
+    {
+      "text": "fuse",
+      "start": 3.452791,
+      "end": 4.008332
+    }
+  ],
+  "duration": 4.416,
+  "audio_sha256": "ac60ca379bd21e2c25a2fe24d7e711b5c2b151795bc3c83e43b7b4951ee65aad",
+  "available_seconds": 4.1299999999999955,
+  "fits": false
+}

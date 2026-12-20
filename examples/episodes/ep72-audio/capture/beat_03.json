@@ -1,0 +1,111 @@
+{
+  "text": "But there's a steel edge right under that wire. That's the insulation. It keeps the copper clear of the steel.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.294458
+    },
+    {
+      "text": "there's",
+      "start": 0.308333,
+      "end": 0.502791
+    },
+    {
+      "text": "a",
+      "start": 0.516666,
+      "end": 0.572207
+    },
+    {
+      "text": "steel",
+      "start": 0.586125,
+      "end": 1.1
+    },
+    {
+      "text": "edge",
+      "start": 1.113875,
+      "end": 1.322208
+    },
+    {
+      "text": "right",
+      "start": 1.336125,
+      "end": 1.6
+    },
+    {
+      "text": "under",
+      "start": 1.613875,
+      "end": 1.808333
+    },
+    {
+      "text": "that",
+      "start": 1.822208,
+      "end": 2.002749
+    },
+    {
+      "text": "wire",
+      "start": 2.016666,
+      "end": 2.461124
+    },
+    {
+      "text": "That's",
+      "start": 2.869458,
+      "end": 3.147249
+    },
+    {
+      "text": "the",
+      "start": 3.161125,
+      "end": 3.27225
+    },
+    {
+      "text": "insulation",
+      "start": 3.286125,
+      "end": 4.02225
+    },
+    {
+      "text": "It",
+      "start": 4.425,
+      "end": 4.633333
+    },
+    {
+      "text": "keeps",
+      "start": 4.647208,
+      "end": 4.897208
+    },
+    {
+      "text": "the",
+      "start": 4.911125,
+      "end": 5.008333
+    },
+    {
+      "text": "copper",
+      "start": 5.022208,
+      "end": 5.438874
+    },
+    {
+      "text": "clear",
+      "start": 5.452791,
+      "end": 5.730582
+    },
+    {
+      "text": "of",
+      "start": 5.744458,
+      "end": 5.813916
+    },
+    {
+      "text": "the",
+      "start": 5.827791,
+      "end": 5.897249
+    },
+    {
+      "text": "steel",
+      "start": 5.911125,
+      "end": 6.383333
+    }
+  ],
+  "duration": 6.792,
+  "audio_sha256": "6ce5b6fb78e8ba190e16f202095a4ac28867d31f8ac5b25c7072994701f77968",
+  "available_seconds": 6.09,
+  "fits": false
+}

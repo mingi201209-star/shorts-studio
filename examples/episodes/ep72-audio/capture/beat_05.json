@@ -1,0 +1,106 @@
+{
+  "text": "That's the short circuit. Most of the current takes a shortcut around the bulb, and the total current surges.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "the",
+      "start": 0.391666,
+      "end": 0.488874
+    },
+    {
+      "text": "short",
+      "start": 0.502791,
+      "end": 0.836124
+    },
+    {
+      "text": "circuit",
+      "start": 0.85,
+      "end": 1.322208
+    },
+    {
+      "text": "Most",
+      "start": 1.730541,
+      "end": 2.063874
+    },
+    {
+      "text": "of",
+      "start": 2.077791,
+      "end": 2.147249
+    },
+    {
+      "text": "the",
+      "start": 2.161125,
+      "end": 2.244458
+    },
+    {
+      "text": "current",
+      "start": 2.258333,
+      "end": 2.633333
+    },
+    {
+      "text": "takes",
+      "start": 2.647208,
+      "end": 2.924999
+    },
+    {
+      "text": "a",
+      "start": 2.938875,
+      "end": 2.9805409
+    },
+    {
+      "text": "shortcut",
+      "start": 2.994458,
+      "end": 3.619458
+    },
+    {
+      "text": "around",
+      "start": 3.647208,
+      "end": 3.980541
+    },
+    {
+      "text": "the",
+      "start": 3.994458,
+      "end": 4.063916
+    },
+    {
+      "text": "bulb",
+      "start": 4.077791,
+      "end": 4.438916
+    },
+    {
+      "text": "and",
+      "start": 4.758333,
+      "end": 4.7999989
+    },
+    {
+      "text": "the",
+      "start": 4.813875,
+      "end": 4.897208
+    },
+    {
+      "text": "total",
+      "start": 4.911125,
+      "end": 5.313916
+    },
+    {
+      "text": "current",
+      "start": 5.327791,
+      "end": 5.688916
+    },
+    {
+      "text": "surges",
+      "start": 5.702791,
+      "end": 6.299999
+    }
+  ],
+  "duration": 6.72,
+  "audio_sha256": "2834f4dae261c545eb7e7beddff589f390ee5c8d364d118cf7cecd1be7b6da7e",
+  "available_seconds": 6.41,
+  "fits": false
+}

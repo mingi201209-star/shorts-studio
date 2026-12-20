@@ -1,0 +1,111 @@
+{
+  "text": "That's the blade fuse. Too much current for too long melts the thin link inside. The gap breaks the circuit.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.405541
+    },
+    {
+      "text": "the",
+      "start": 0.419458,
+      "end": 0.530583
+    },
+    {
+      "text": "blade",
+      "start": 0.544458,
+      "end": 0.877791
+    },
+    {
+      "text": "fuse",
+      "start": 0.891666,
+      "end": 1.447207
+    },
+    {
+      "text": "Too",
+      "start": 1.855541,
+      "end": 2.119416
+    },
+    {
+      "text": "much",
+      "start": 2.133333,
+      "end": 2.397208
+    },
+    {
+      "text": "current",
+      "start": 2.411125,
+      "end": 2.758333
+    },
+    {
+      "text": "for",
+      "start": 2.772208,
+      "end": 2.924999
+    },
+    {
+      "text": "too",
+      "start": 2.938875,
+      "end": 3.20275
+    },
+    {
+      "text": "long",
+      "start": 3.216666,
+      "end": 3.591666
+    },
+    {
+      "text": "melts",
+      "start": 3.605541,
+      "end": 3.883332
+    },
+    {
+      "text": "the",
+      "start": 3.897208,
+      "end": 4.008333
+    },
+    {
+      "text": "thin",
+      "start": 4.022208,
+      "end": 4.383333
+    },
+    {
+      "text": "link",
+      "start": 4.397208,
+      "end": 4.591666
+    },
+    {
+      "text": "inside",
+      "start": 4.605541,
+      "end": 5.202749
+    },
+    {
+      "text": "The",
+      "start": 5.605541,
+      "end": 5.786082
+    },
+    {
+      "text": "gap",
+      "start": 5.8,
+      "end": 6.105541
+    },
+    {
+      "text": "breaks",
+      "start": 6.147208,
+      "end": 6.452749
+    },
+    {
+      "text": "the",
+      "start": 6.466666,
+      "end": 6.549999
+    },
+    {
+      "text": "circuit",
+      "start": 6.563875,
+      "end": 7.063875
+    }
+  ],
+  "duration": 7.488,
+  "audio_sha256": "35f8ef5923b1b331ad4957218f917327ca94ab73c1b34645f383c4d4e02e4c09",
+  "available_seconds": 6.740000000000002,
+  "fits": false
+}

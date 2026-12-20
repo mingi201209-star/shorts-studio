@@ -1,0 +1,101 @@
+{
+  "text": "All that extra current heats the wire. The insulation could melt. Congratulations, your wiring is now a toaster.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "All",
+      "start": 0.1,
+      "end": 0.35
+    },
+    {
+      "text": "that",
+      "start": 0.363875,
+      "end": 0.530541
+    },
+    {
+      "text": "extra",
+      "start": 0.558333,
+      "end": 0.933333
+    },
+    {
+      "text": "current",
+      "start": 0.947208,
+      "end": 1.336083
+    },
+    {
+      "text": "heats",
+      "start": 1.35,
+      "end": 1.627791
+    },
+    {
+      "text": "the",
+      "start": 1.641666,
+      "end": 1.724999
+    },
+    {
+      "text": "wire",
+      "start": 1.738875,
+      "end": 2.197208
+    },
+    {
+      "text": "The",
+      "start": 2.605541,
+      "end": 2.799999
+    },
+    {
+      "text": "insulation",
+      "start": 2.813875,
+      "end": 3.45275
+    },
+    {
+      "text": "could",
+      "start": 3.466666,
+      "end": 3.674999
+    },
+    {
+      "text": "melt",
+      "start": 3.688875,
+      "end": 4.008333
+    },
+    {
+      "text": "Congratulations",
+      "start": 4.411125,
+      "end": 5.494458
+    },
+    {
+      "text": "your",
+      "start": 5.744458,
+      "end": 5.869458
+    },
+    {
+      "text": "wiring",
+      "start": 5.883333,
+      "end": 6.424999
+    },
+    {
+      "text": "is",
+      "start": 6.438875,
+      "end": 6.57775
+    },
+    {
+      "text": "now",
+      "start": 6.591666,
+      "end": 6.813874
+    },
+    {
+      "text": "a",
+      "start": 6.827791,
+      "end": 6.8694569
+    },
+    {
+      "text": "toaster",
+      "start": 6.883333,
+      "end": 7.438874
+    }
+  ],
+  "duration": 7.848,
+  "audio_sha256": "1e8f8fd6b8f93f2513c176ee570413db7ecf2c88fda14ec4a6d82f4505ff51f6",
+  "available_seconds": 6.09,
+  "fits": false
+}
