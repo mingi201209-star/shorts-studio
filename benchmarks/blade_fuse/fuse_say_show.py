@@ -58,7 +58,7 @@ CLAIMS = [
     seen(8, "current", "link"),
     event(8, "melts", "link", "necking", "MELTDOWN"),
     seen(8, "link", "link"),
-    seen(8, "gap", "link"),
+    event(8, "gap", "link", "slit"),
     event(8, "breaks", "link", "open", "OPEN CIRCUIT"),
     event(9, "lose", "lamp", "dark"),
     event(9, "save", "wire", "safe"),
@@ -86,7 +86,8 @@ def evidence(frame, t, segment, objects, signals, marks=()):
         "melted": s["sag"] > 0.47,
         "necking": s["neck"] > 0.13,
         "warming": s["heat"] > 0.12,
-        "open": s["gap"] > 0.08,
+        "slit": s["gap"] > 0.12,
+        "open": s["gap"] > 0.85,
         "safe": s["heat"] < 0.06,
     }
     return {

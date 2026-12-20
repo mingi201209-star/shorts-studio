@@ -72,6 +72,7 @@ def test_every_word_and_card():
         "heats",
         "melt",
         "melts",
+        "gap",
         "breaks",
         "lose",
         "save",
@@ -103,7 +104,10 @@ def test_captions_and_marks():
         marks = []
         im = Image.new("RGB", (1080, 1920))
         pts = {k: v["centre"] for k, v in sync.show_state(f)["objects"].items()}
+        pts.update(contact_line=[547, 730], neck=[515, 854])
         pic = overlay.frame(im, st, pts, marks, muted=True)
+        if line != 1:
+            assert marks[0]["centre"] == pts["contact_line" if line == 3 else "neck"]
         assert bool(pic.getbbox()) == bool(marks) == (line != 1)
         assert overlay.frame(im, st, pts, []).getbbox()
 
@@ -112,6 +116,7 @@ def test_every_claim_has_a_silent_triptych():
     from benchmarks.blade_fuse import fuse_review
 
     frames = fuse_review.frame_list()
+    assert set(range(420, 428)) | set(range(973, 991)) <= set(frames)
     assert frames[0] == 0 and frames[-1] == tl.frame_count() - 1
     assert len(fuse_review.probes()) == len(sync.CLAIMS)
     for row in fuse_review.probes():
@@ -185,7 +190,12 @@ def test_silent_read_requires_shape_and_current_changes():
     from benchmarks.blade_fuse import fuse_geom as g
 
     rows = [tl.frame_state(f) for f in range(tl.frame_count())]
-    assert all(r["gap"] == 0 for r in rows if r["t"] <= tl.word_at(8, "breaks"))
+    assert all(r["gap"] == 0 for r in rows[:972])
+    assert 0.12 < rows[973]["gap"] < sim.SLIT
+    assert all(0.12 < r["gap"] <= sim.SLIT for r in rows[973:982])
+    assert rows[982]["gap"] > sim.SLIT
+    assert 0.06 < rows[1015]["lamp"] < rows[1012]["lamp"] < rows[1008]["lamp"] < 0.5
+    assert rows[1018]["lamp"] < 0.01
     assert rows[940]["neck"] == 1.0 and rows[987]["gap"] > 1.7
     assert rows[460]["bypass"] == 0 and rows[466]["bypass"] > 0
     assert all(
@@ -220,3 +230,67 @@ def test_full_inspection_section_is_tangent_before_breach():
                 _, y, z = g.jacket_point(1, i * math.tau / 96, u, True, st["wear"], c)
                 assert z + g.R + c >= -1e-8, (f, i, u)
                 assert math.hypot(y, z) >= g.R - 1e-8
+
+
+def test_abrasion_motion_across_contact():
+    """Track matching vertices in world mm, including the 423/424 handover."""
+    import math
+
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    poses = [tl.frame_state(f) for f in range(328, 444)]
+    worst = (0.0, 0)
+    for side in (-1, 1):
+        for i in range(54, 139):
+            a = math.tau * i / 96
+            for outer in (True, False):
+                for u in (0, 0.25, 0.6, 1):
+                    prev = None
+                    cold = g.jacket_point(side, a, u, outer, 0, 1)
+                    for st in poses:
+                        x, y, z = g.jacket_point(side, a, u, outer, st["wear"], st["clearance"])
+                        if math.sin(a) >= 0:
+                            assert (x, y, z) == cold
+                        world = x + st["offset"], y, z + st["clearance"] - 1
+                        if prev is not None:
+                            step = math.dist(prev, world)
+                            worst = max(worst, (step, st["frame"]))
+                            if 420 <= st["frame"] <= 427:
+                                assert step < 0.20, (st["frame"], step)
+                        prev = world
+    assert worst[0] < 0.60, worst
+
+
+def test_early_or_missing_slit_and_early_recoil_fail():
+    rows = [tl.frame_state(i) for i in range(tl.frame_count())]
+    for i, gap in ((951, 0.16), (976, 1.8)):
+        bad = rows.copy()
+        bad[i] = dict(rows[i], gap=gap)
+        assert tl.visible_action(bad)["status"] == "FAIL"
+    assert (
+        tl.visible_action([dict(r, gap=0) if r["frame"] < 982 else r for r in rows])["status"]
+        == "FAIL"
+    )
+
+
+def test_actual_tip_and_lip_markers_follow_evaluated_meshes():
+    import numpy as np
+
+    from benchmarks.blade_fuse import fuse_geom as g
+
+    tab = np.array([[-2, 0, -8], [2, 0, -8], [-0.9, -2.4, -g.J], [0.9, 2.4, -g.J]])
+    for dz in (-0.75, 0):
+        # Far end of the link is much higher than the marker.
+        tip = np.array([[0.16, -0.25, dz - 0.06], [0.16, 0.25, dz + 0.06], [4, 0, 2]])
+        targets = g.marker_targets({"tab": tab, "link1": tip, "link-1": tip * [-1, 1, 1]})
+        assert np.allclose(targets["neck"], (0, 0, dz))
+        assert np.allclose(targets["contact_line"], (0, 0, -g.J))
+    for f in (973, 981, 985):
+        st = tl.frame_state(f)
+        pts = {"link": [540, 690], "neck": [540, 830]}
+        marks = []
+        overlay.frame(Image.new("RGB", (1080, 1920)), st, pts, marks, muted=True)
+        assert marks[0]["centre"] == pts["neck"]
+        marks = []
+        overlay.frame(Image.new("RGB", (1080, 1920)), dict(st, gap=0), pts, marks, muted=True)
+        assert not marks

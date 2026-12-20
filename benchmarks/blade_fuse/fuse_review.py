@@ -36,6 +36,9 @@ def probes():
 def frame_list():
     return sorted(
         set(range(9))
+        | set(range(420, 428))
+        | set(range(973, 991))
+        | {193, 967, 1008, 1012, 1018}
         | set(range(tl.frame_count() - 9, tl.frame_count()))
         | {f for s in probes() for f in s["frames"]}
         | {round((s["t0"] + s["t1"]) * tl.FPS / 2) for s in tl.segments()}
@@ -127,7 +130,7 @@ def build(panels, out):
     details = [
         ("contact", [(3, "keeps"), (4, "rubs"), (4, "touches"), (5, "short")]),
         ("heat", [(5, "takes"), (6, "heats"), (6, "melt"), (7, "gets")]),
-        ("link", [(8, "melts"), (8, "breaks"), (9, "save")]),
+        ("link", [(8, "melts"), (8, "gap"), (8, "breaks"), (9, "save")]),
     ]
     cue_index = {(c["line"], c["word"]): c["frames"] for c in cues}
     for label, keys in details:
@@ -141,6 +144,32 @@ def build(panels, out):
                 with Image.open(recs[f][1]) as raw:
                     native.paste(raw.crop((0, y0, w, y0 + crop_height)), (k * w, j * crop_height))
         native.save(out / f"detail-{label}.png")
+    # Unlabelled sequences in reading order. Keep the marks on the neck
+    # and edge sheets. Preserve the bare image for the contact sequence.
+    sequences = {
+        "breach": (range(420, 428), 4),
+        "opening": (range(973, 991), 3),
+        "edge": ([181, 187, 193, 196], 4),
+        "lamp": ([1008, 1012, 1015, 1018], 4),
+    }
+    for label, (frames, cols) in sequences.items():
+        sheet = Image.new("RGB", (cols * 360, 380 * (len(frames) // cols)))
+        for i, f in enumerate(frames):
+            top = 300 if label == "lamp" else 420
+            crop = picture(f).crop((0, top, 1080, top + 1140))
+            sheet.paste(
+                crop.resize((360, 380), Image.Resampling.LANCZOS), (i % cols * 360, i // cols * 380)
+            )
+        sheet.save(out / f"sequence-{label}.png")
+    (out / "sequences.json").write_text(
+        json.dumps(
+            {
+                label: {"frames": list(frames), "columns": cols}
+                for label, (frames, cols) in sequences.items()
+            },
+            indent=2,
+        )
+    )
     for line in (8, 9):
         f = cue_index[(line, "blade")][2]
         with Image.open(recs[f][1]) as raw:

@@ -162,7 +162,7 @@ SHOTS = [
     shot("G1-rewind", 7, "loom", "wire", 16, -1, -14, 6),
     shot("G2-risk", (7, "before"), "loom", "wire", 14, -1, 9, -9, out="zoom"),
     shot(REVEAL, 8, "fuse", "fuse", 37, -3, 13, 8),
-    shot("H2-filament", (8, "too"), "fuse", "link", 11, 1, -8, 11),
+    shot("H2-filament", (8, "too"), "fuse", "link", 12.3, 1, -8, 11),
     shot("H3-open", (8, "the", 3), "fuse", "link", 11.8, 0, 8, -9),
     shot("I1-black", (9, "you"), "lamp", "lamp", 90, 30, 13, 9),
     shot("I2-spared", (9, "and"), "loom", "wire", 14, -1, -12, 8),
@@ -288,8 +288,15 @@ def visible_action(rows):
     problems = []
     if rows[0]["sparks"] < 0.99:
         problems.append("opening before discharge")
-    if any(r["gap"] > 0 and r["t"] < word_at(8, "breaks") for r in rows):
+    slit, snap = word_at(8, "gap"), word_at(8, "breaks")
+    if any(r["gap"] > 1e-5 and r["t"] < slit - 0.08 for r in rows):
+        problems.append("premature opening")
+    if any(r["gap"] > sim.SLIT + 1e-5 and r["t"] < snap for r in rows):
         problems.append("premature separation")
+    if not any(0.12 <= r["gap"] <= sim.SLIT + 1e-5 and slit <= r["t"] < snap for r in rows):
+        problems.append("missing first opening")
+    if not any(r["gap"] >= 1.7 and snap <= r["t"] <= snap + 0.27 for r in rows):
+        problems.append("missing recoil on breaks")
     for key, limit in [("gap", 1.7), ("heat", 0.9), ("wear", 1.9), ("bypass", 0.9)]:
         if max(r[key] for r in rows) < limit:
             problems.append(f"missing {key}")
@@ -310,16 +317,22 @@ def still_frames():
         for i, w, j in [
             (1, "dark", 6),
             (2, "flows", 8),
+            (3, "edge", 6),
             (3, "insulation", 6),
             (3, "keeps", 7),
             (4, "rubs", 8),
+            (4, "touches", -1),
             (4, "touches", 2),
+            (4, "touches", 5),
             (5, "short", 5),
             (5, "surges", 6),
             (6, "melt", 10),
             (8, "blade", 9),
             (8, "melts", 3),
+            (8, "gap", -6),
+            (8, "gap", 0),
             (8, "breaks", 6),
+            (9, "lose", -6),
             (9, "save", 6),
             (9, "blade", 3),
         ]

@@ -12,10 +12,16 @@ from . import fuse_timeline as tl
 def frame(im, st, points, marks, muted=False):
     im = transition(im, st["fx"])
     t = st["t"]
-    for line, word, name in [(3, "edge", "edge"), (4, "bare", "wire"), (8, "gap", "link")]:
+    for line, word, name, target in [
+        (3, "edge", "edge", "contact_line"),
+        (4, "bare", "wire", "wire"),
+        (8, "gap", "link", "neck"),
+    ]:
         since = tl.word_at(line, word)
         if 0 <= t - since < 0.64 and name in points:
-            x, y = points[name]
+            if word == "gap" and st["gap"] <= 0.12:
+                continue
+            x, y = points[target]
             marker = Image.new("RGBA", im.size)
             small_circle(
                 ImageDraw.Draw(marker),
@@ -26,7 +32,9 @@ def frame(im, st, points, marks, muted=False):
                 col=(255, 222, 64),
             )
             im = Image.alpha_composite(im.convert("RGBA"), marker).convert("RGB")
-            marks.append({"kind": "ring", "on": name, "since": since, "size": 288})
+            marks.append(
+                {"kind": "ring", "on": name, "since": since, "size": 288, "centre": [x, y]}
+            )
     if st["card"] and not muted:
         age = st["card_age"]
         # Same channel lettering and pop, clear of the moving parts.

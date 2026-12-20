@@ -4,6 +4,7 @@ import math
 
 R_CORE, R_SLEEVE = 1.35, 2.35  # mm
 TRAVEL = R_SLEEVE - R_CORE
+SLIT = 0.36  # mm at the first opening, before the tips pull apart
 
 
 def ease(x):
@@ -52,10 +53,14 @@ def pose(label, t, word):
         heat = 1 - cue(7, "how", 0.69) + cue(7, "gets", 0.5)
     elif label.startswith("H"):
         neck = cue(8, "melts", 0.30)
-        gap = 1.8 * cue(8, "breaks", 0.22)
+        # Start two frames into the lead-in. A narrow slit is already
+        # visible on the nearest frame to "gap". The ends recoil on "breaks".
+        gap = SLIT * cue(8, "gap", 0.125, 0.065) + (1.8 - SLIT) * cue(8, "breaks", 0.22)
         link_light = cue(8, "current", 1.3) * (1 - cue(8, "breaks", 0.14))
     elif label.startswith("I1"):
-        lamp = 1 - cue(9, "lose", 0.14)
+        # Pick up the last filament afterglow as the shot starts, then
+        # let it go fully dark on "lose".
+        lamp = 0.40 * (1 - cue(9, "lose", 0.51, 0.36))
     elif label.startswith("I2"):
         wear = drop = 1.0
         heat = 0.96 * (1 - cue(9, "save", 0.18))

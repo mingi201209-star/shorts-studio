@@ -26,7 +26,7 @@ FINISHES = {
     "sleeve": ((0.39, 0.008, 0.003), 0.06, 0.38),
     "copper": ((0.51, 0.173, 0.042), 0.88, 0.27),
     "lug": ((0.36, 0.42, 0.46), 0.87, 0.31),
-    "hot": ((0.85, 0.27, 0.033), 0.73, 0.26),
+    "hot": ((0.48, 0.515, 0.55), 0.84, 0.31),
     "projector": ((0.054, 0.094, 0.136), 0.56, 0.16),
     "dust": ((0.64, 0.047, 0.004), 0.01, 0.68),
     "scar": ((0.072, 0.018, 0.006), 0.07, 0.61),
@@ -37,7 +37,10 @@ FINISHES = {
 
 def material(name):
     colour, metal, rough = FINISHES[name]
-    m = bpy.data.materials.new("EP72 " + name)
+    # Cable jackets and the socket are moulded elastomers. Use the
+    # rubber wear preset, with micro-bump but no pale paint scratches.
+    label = "rubber " + name if name in ("lead", "nylon") else name
+    m = bpy.data.materials.new("EP72 " + label)
     m.use_nodes = True
     nt = m.node_tree
     p = nt.nodes.get("Principled BSDF")
@@ -79,7 +82,7 @@ def material(name):
         trace.operation = "MULTIPLY"
         nt.links.new(mask.outputs[0], trace.inputs[0])
         nt.links.new(trace.outputs[0], p.inputs["Emission Strength"])
-        p.inputs["Emission Color"].default_value = (1, 0.51, 0.016, 1)
+        p.inputs["Emission Color"].default_value = (1, 0.25, 0.008, 1)
     if name in ("copper", "lug"):
         # Cool packets travel on the metal itself. Clip the right half after
         # shunting into the return tab. The mask is separate from the heat ramp.
@@ -126,7 +129,11 @@ def material(name):
         rgb.inputs[1].default_value = (1, 0.062, 0.001, 1)
         rgb.inputs[2].default_value = (0.001, 0.34, 1, 1)
         nt.links.new(rgb.outputs[0], p.inputs["Emission Color"])
-        nt.links.new(op("ADD", intensity, 0, "heat"), p.inputs["Emission Strength"])
+        # Compress luminous flux without hiding the wider surge packets.
+        # The mask above continues to follow the actual current.
+        luminous = op("MINIMUM", intensity, 1.08 if name == "copper" else 0.91, "ceiling")
+        thermal = op("ADD", luminous, 0, "heat")
+        nt.links.new(op("MINIMUM", thermal, 1.33, "headroom"), p.inputs["Emission Strength"])
     return m
 
 
@@ -700,7 +707,9 @@ def pose(parts, st):
         for ob in parts.groups["feed"] + parts.groups["boots"]:
             ob.location.z = (G.J - G.R) * G.MM if st["segment"].startswith("B") else 0.0
     emission(parts, "projector").default_value = 4.6 * st["lamp"]
-    parts.mats["sleeve"].node_tree.nodes["barrier"].inputs[1].default_value = 2.4 * st["barrier"]
+    parts.mats["sleeve"].node_tree.nodes["barrier"].inputs[1].default_value = (
+        G.BARRIER_GAIN * st["barrier"]
+    )
     glow = st["link_light"]
     emission(parts, "hot").default_value = G.HOT_GAIN * glow
     # Suppress reflected white from the softbox as the bridge incandesces.

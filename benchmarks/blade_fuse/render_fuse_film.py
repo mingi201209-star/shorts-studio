@@ -198,7 +198,7 @@ def _signals(p, verts):
         "gap": 0.0,
         "clearance": 1.0,
         "wear": 0.0,
-        "barrier": nodes("sleeve")["barrier"].inputs[1].default_value / 2.4,
+        "barrier": nodes("sleeve")["barrier"].inputs[1].default_value / G.BARRIER_GAIN,
         "sag": 0.0,
         "neck": 0.0,
     }
@@ -271,6 +271,9 @@ def place(ctx, st):
         share = _visibility(cam, box, _tree((v, t)), scene)
         objects[name] = G.metric(box, share)
         points[name] = objects[name]["centre"]
+    # Same final camera, including the frame's drift, as the ray tests.
+    for key, target in G.marker_targets(verts).items():
+        points[key] = G.metric(_box(cam, target[None, :]), None)["centre"]
     signals = _signals(p, verts)
     show = sync.evidence(st["frame"], st["t"], st["segment"], objects, signals)
     show["signals"] = signals

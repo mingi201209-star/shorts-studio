@@ -41,6 +41,24 @@ def bounds(st):
     }
 
 
+def marker_targets(verts):
+    """Contact line and midpoint of the two tip faces, in world metres."""
+    targets = {}
+    if "tab" in verts:
+        tab = verts["tab"]
+        top = tab[tab[:, 2] >= tab[:, 2].max() - 1e-8]
+        targets["contact_line"] = (top.min(axis=0) + top.max(axis=0)) / 2
+    if "link1" in verts:
+        tips = []
+        for key in ("link-1", "link1"):
+            points = verts[key]
+            distance = np.abs(points[:, 0])
+            tip = points[distance <= distance.min() + 1e-8]
+            tips.append((tip.min(axis=0) + tip.max(axis=0)) / 2)
+        targets["neck"] = (tips[0] + tips[1]) / 2
+    return targets
+
+
 def metric(box, visible):
     x0, x1, y0, y1 = box
     return {
@@ -74,6 +92,7 @@ ANCHORS = ("apron", "rail", "socket")
 SEAT_TOL = 0.00003  # 30 micrometres, smaller than two pixels in the macro view
 HOT_GAIN = 0.94
 CORE_GAIN = 1.12
+BARRIER_GAIN = 0.63
 
 
 def loaded_seats(st):
@@ -122,32 +141,35 @@ def jacket_point(side, angle, u, outer, wear, clearance):
     dy, dz = math.cos(angle), math.sin(angle)
     loss = min(1.0, wear)
     melt = max(0.0, wear - 1.0)
-    front = max(0.0, min(1.0, (loss - 0.42 * (1 + dz)) / 0.35))
-    if clearance > 1e-7:
-        front *= max(0.0, min(1.0, (abs(dy) - 0.07) / 0.32))
-    notch = 2.32 * front
+    # Abrasion sweeps the lower quadrant only. A narrow web at the
+    # bottom bears on the steel while the two shoulders wear away.
+    # Keep the same profile as the web reaches zero thickness.
+    under = max(0.0, -dz)
+    footprint = max(0.0, min(1.0, (under - 0.24) / 0.46))
+    front = max(0.0, min(1.0, (loss - 0.34 * (1 - under)) / 0.60))
+    shoulder = min(1.0, abs(dy) / 0.26)
+    shoulder *= shoulder * (3 - 2 * shoulder)
+    notch = footprint * front * (0.32 + 2 * shoulder)
     lip = notch + melt * (0.82 + 0.26 * math.cos(4 * angle + side) + 0.13 * math.sin(7 * angle))
     x = lip + (SPAN - lip) * u
     radius = R
     if outer:
-        # Keep the whole inspection section tangent to the lip. Restore
-        # the full round profile in the tails beyond the steel instead.
-        radius = J
-        if clearance > 1e-7:
-            wall = J - R - clearance
-            radius -= wall * max(0.0, -dz)
+        # Underside abrasion follows the axial rub track. The upper
+        # surface and side walls retain their original radii.
+        radius = J - (J - R - clearance) * under**1.25
     y, z = dy * radius, dz * radius
     if outer and melt and dz < 0:
         # Offset the falling resin toward the viewer, away from the steel.
         centre = 0.25 if side < 0 else 0.29
-        q = ((u - centre) / 0.205) ** 2 + ((dy + 0.205) / 0.42) ** 2
+        q = ((u - centre) / 0.205) ** 2 + ((dy + 0.32144) / 0.285) ** 2
         if q < 1:
             d = (1.0 - q) ** 2
             fall = (3.3 if side < 0 else 1.64) * melt
-            z -= fall * (0.46 * d + 0.54 * d**0.28)
+            # Resin flows from the surviving shoulder into the drop.
+            z -= fall * (0.46 * d + 0.54 * d**0.28) + (J + z) * melt * d
             y -= 0.22 * melt * d
             # Surface tension rounds the bulb just below the thin stem.
             x += 0.34 * melt * (u - centre) / 0.205 * d
-            y += 0.32 * melt * (dy + 0.205) / 0.42 * d
+            y += 0.32 * melt * (dy + 0.32144) / 0.285 * d
 
     return side * x, y, z
