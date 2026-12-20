@@ -8,7 +8,7 @@ name: Still check (key frames at 270x480 from four angles, solid and wireframe, 
 # Starts only when the request file changes. Never uploads anything.
 on:
   push:
-    branches: ['claude/**', 'codex/ep71-differential']
+    branches: ['claude/**', 'codex/ep71-differential', 'codex/ep72-blade-fuse']
     paths:
       - examples/experiments/still-check-request.json
 permissions:

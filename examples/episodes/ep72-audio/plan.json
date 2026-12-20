@@ -1,0 +1,54 @@
+{
+  "variants": [
+    {
+      "id": "a",
+      "beats": [
+        {
+          "narration_en": "One spark, and your headlight goes dark?",
+          "start": 0,
+          "end": 2.5
+        },
+        {
+          "narration_en": "You switch on the light, and current flows along a copper wire to the bulb.",
+          "start": 2.75,
+          "end": 7.86
+        },
+        {
+          "narration_en": "But there's a steel edge right under that wire. That's the insulation. It keeps the copper clear of the steel.",
+          "start": 8.11,
+          "end": 14.2
+        },
+        {
+          "narration_en": "Now every little vibration rubs away at that spot. Eventually the bare copper touches the steel.",
+          "start": 14.45,
+          "end": 19.89
+        },
+        {
+          "narration_en": "That's the short circuit. Most of the current takes a shortcut around the bulb, and the total current surges.",
+          "start": 20.14,
+          "end": 26.55
+        },
+        {
+          "narration_en": "All that extra current heats the wire. The insulation could melt. Congratulations, your wiring is now a toaster.",
+          "start": 26.8,
+          "end": 32.89
+        },
+        {
+          "narration_en": "So how do you cut the power before the wire gets that hot?",
+          "start": 33.14,
+          "end": 37.6
+        },
+        {
+          "narration_en": "That's the blade fuse. Too much current for too long melts the thin link inside. The gap breaks the circuit.",
+          "start": 37.85,
+          "end": 44.59
+        },
+        {
+          "narration_en": "You lose a light and save the wire. That's the blade fuse.",
+          "start": 44.84,
+          "end": 48.97
+        }
+      ]
+    }
+  ]
+}
