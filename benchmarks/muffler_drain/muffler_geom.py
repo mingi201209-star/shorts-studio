@@ -596,14 +596,25 @@ def pail():
 
     def r(z):
         return p["bottom"] + (p["top"] - p["bottom"]) * z / H
-    prof = [(r(0), LIFT), (r(0), 0.0), (r(0), 0.006)]
     prof = [(r(0) - 0.0015, LIFT), (r(0) + 0.0005, LIFT), (r(0.012) + 0.0016, 0.012), (r(0.016), 0.016), (r(0.070), 0.070), (r(0.073) + 0.002, 0.073),
-            (r(0.077), 0.077), (r(H) - 0.0002, H - 0.006), (r(H) + 0.0035, H - 0.005), (r(H) + 0.0045, H - 0.002), (r(H) + 0.0025, H),
-            (r(H) - 0.0010, H - 0.001), (r(0.008) - 0.0012, 0.008), (0.001, 0.008), (0.001, 0.006), (r(0) - 0.0020, 0.006)]
+            (r(0.077), 0.077), (r(0.154), 0.154), (r(0.157) + 0.002, 0.157), (r(0.161), 0.161), (r(H) - 0.0002, H - 0.006), (r(H) + 0.0035, H - 0.005), (r(H) + 0.0045, H - 0.002), (r(H) + 0.0025, H),
+            (r(H) - 0.0010, H - 0.001),
+            *((r(z) - 0.0012, z) for z in np.linspace(H - 0.004, 0.008, 12)), (0.001, 0.008), (0.001, 0.006), (r(0) - 0.0020, 0.006)]
+    # Keep the long sides planar between the ribs and the inner wall straight down to the meniscus.
     body = ring(prof, 96)
-    ears = [moved(lathe([(0.010, 0.0), (0.011, 0.001), (0.011, 0.003), (0.004, 0.006), (0.004, 0.009), (0.001, 0.0092)], 20, "x" if s > 0 else "x"),
+    ears = [moved(lathe([(0.010, 0.0), (0.011, 0.001), (0.011, 0.003), (0.004, 0.006), (0.004, 0.009), (0.001, 0.0092)], 20, "x"),
                   (s * (r(H - 0.022) - 0.0005), 0, H - 0.022), None if s > 0 else rot("z", math.pi)) for s in (-1, 1)]
     return join(body, *ears)
+
+
+def bail():
+    """Bent 3.6 mm wire pivoting at the two ears, with a worn grip resting against the taper."""
+    z = PAIL["height"] - 0.022
+    arc = [(0.100 * math.cos(t), -0.09255 * math.sin(t), z - 0.081 * math.sin(t))
+           for t in np.linspace(0, math.pi, 57)]
+    wire = sweep(arc, 0.0018, 12)
+    grip = sweep(arc[22:35], 0.007, 20, bore=0.0018)
+    return wire, grip
 
 
 def pail_volume(z):
@@ -622,9 +633,9 @@ def pail_level(m3):
 
 
 def liquid(n=72):
-    """A liquid's surface for the pail: a flat disc of radius 1 with a raised meniscus edge (scaled and lifted by the pose)."""
+    """A liquid's surface for the pail: a subdivided disc of radius 1 with a raised meniscus edge (scaled and lifted by the pose)."""
     P = [[(q * math.cos(t), q * math.sin(t), h) for t in np.linspace(0, 2 * math.pi, n, endpoint=False)]
-         for q, h in ((0.001, 0.0), (0.5, 0.0), (0.93, 0.0), (0.975, 0.0004), (0.995, 0.0013))]
+         for q, h in [*((a, 0.0) for a in np.linspace(0.001, 0.93, 36)), (0.975, 0.0004), (0.995, 0.0013)]]
     return grid(P, close_v=True)
 
 

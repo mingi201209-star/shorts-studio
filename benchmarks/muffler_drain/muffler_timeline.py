@@ -202,8 +202,8 @@ def shot(label, cue, stage, cam, card="", part=None, out=None, circle=None, push
 SHOTS = [
     shot("A1-fall", 0.0, "car", OPEN, "RUSTED OFF", "old muffler", push=0.04, close=False),
     shot("A2-inside", (1, "rust"), "car", look((-0.03, CY - 0.13, 0.036), -10, 4, 0.215, 0.60), part="rust hole", out="whip"),
-    shot("B1-burn", (2,), "pails", look((0.0, 0.0, 0.135), -14, 40, 0.50, 1.6)),
-    shot("B2-water", (2, "about"), "pails", look((0.095, 0.0, 0.165), 12, 44, 0.31, 1.2), part="water pail"),
+    shot("B1-burn", (2,), "pails", look((0.0, 0.0, 0.132), -46, 51, 0.445, 1.45)),
+    shot("B2-water", (2, "about"), "pails", look((0.109, 0.0, 0.143), 29, 54, 0.257, 1.05), part="water pail"),
     shot("B3-steam", (2, "it"), "car", look((0.335, -2.11, 0.240), -38, 9, 0.255, 1.1), part="tailpipe", out="zoom"),
     shot("C1-under", (3,), "car", look((0.0, CY, 0.215), -20, -3.0, 0.86, 1.9), part="muffler", close=False),
     shot("C2-muffler", (3, "that's"), "car", look((0.0, CY, 0.215), 14, -1.5, 0.60, 1.5), "MUFFLER", "muffler"),
@@ -475,12 +475,12 @@ def still_frames():
     out = []
     for s in segments():
         a, e = s["t0"], s["t1"]
-        t = {"A1-fall": 0.0, "B2-water": word_at(2, "water") + 0.15, "C3-trip": word_at(3, "trip") + 0.20, "C4-cool": word_at(3, "fully") + 0.10,
+        t = {"A1-fall": 0.0, "B1-burn": word_at(2, "gas") + 0.12, "C1-under": word_at(3, "can"),
+             "D3-trickle": word_at(4, "trickle") + 0.42, "F2-stays": word_at(6, "stays") + 0.12,
+             "B2-water": word_at(2, "water") + 0.15, "C3-trip": word_at(3, "trip") + 0.20, "C4-cool": word_at(3, "fully") + 0.10,
              "E2-strip": word_at(5, "acidic") + 0.36, "F4-through": word_at(6, "through") + 0.45, "G1-add": word_at(7, "hole") + 0.22,
              "G3-drip": word_at(7, "drips") + 0.16, "I2-seal": word_at(9, "shut") + 0.02,
              "I3-loop": (frame_count() - 1) / FPS}.get(s["label"], a + 0.68 * (e - a))
-        if s["label"] in ("B1-burn", "D3-trickle", "F2-stays", "C1-under"):
-            continue
         t = min(t, e - 1.5 / FPS) if s["label"] != "I3-loop" else t
         out.append((max(math.ceil(a * FPS - 1e-9), int(t * FPS)), s["label"]))
     return out

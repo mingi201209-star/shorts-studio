@@ -105,6 +105,9 @@ def parts() -> dict:
         add("Dial " + name, "dial", mesh, mat, name == "case")
     for k in ("gas", "water"):
         add(f"{k} pail", f"{k}_pail", G.pail(), "galv")
+        wire, grip = G.bail()
+        add(f"{k} bail", f"{k}_pail", wire, "rod")
+        add(f"{k} grip", f"{k}_pail", grip, "rubber")
         add(f"{k} in the pail", f"{k}_level", G.liquid(), "gas" if k == "gas" else "clear")
     for name, mesh, mat in zip(("body", "wood", "lead"), G.pencil(), ("cedar", "wood", "lead")):
         add("Pencil " + name, "pencil", mesh, mat, name != "body")
@@ -432,6 +435,7 @@ def pose_of(st) -> dict:
     elif s == "pails":
         for k, x in (("gas", -0.118), ("water", 0.118)):
             out[f"{k} pail"] = T((x, 0, 0), G.rot("z", 0.5 if k == "gas" else 0.2))
+            out[f"{k} bail"] = out[f"{k} grip"] = out[f"{k} pail"]
             z = st[k + "_z"]
             r = G.pail_radius(z) * 1.0035
             if z > 0.0088:
@@ -484,6 +488,16 @@ def inside(V, piece):
 def morph(st) -> dict:
     """{mesh name: its points} of the meshes that change shape in this frame."""
     out = {}
+    if st["set"] == "pails":
+        # Small travelling ripples on a moving level, fading at the rim and as the water settles.
+        for k in ("gas", "water"):
+            name = f"{k} in the pail"
+            v = parts()[name]["mesh"][0].copy()
+            x, y = v[:, 0], v[:, 1]
+            a = min(1.0, max(0.0, (st[k + "_z"] - 0.009) / 0.01))
+            r = np.hypot(x - 0.22, y + 0.12)
+            v[:, 2] += a * 0.00085 * np.maximum(0, 1 - (x*x + y*y) / 0.86) * np.sin(20*r - 9*st["t"])
+            out[name] = v
     if st["set"] == "bench" and st["can"] == "cut":
         if st["depth"] > 5e-4:
             out["Puddle"] = G.pool_points(st["depth"])

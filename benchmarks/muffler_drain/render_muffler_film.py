@@ -192,7 +192,8 @@ def visible_share(ctx, P, own) -> float:
 
 def _lights(ctx, st):
     sun, k = ctx["sun"], st["sun"]
-    sun.data.energy = MS.SUN * k
+    # Keep the low sun, flag the direct glare on the two open metal rims.
+    sun.data.energy = MS.SUN * k * (0.68 if st["set"] == "pails" else 1.0)
     el = math.radians(MS.SUN_ELEV * (0.35 + 0.65 * k))  # it sinks as it fades
     d = Vector((*MS.SUN_FROM, 0.0)).normalized()
     sun.rotation_quaternion = (-Vector((d.x * math.cos(el), d.y * math.cos(el), math.sin(el)))).to_track_quat("-Z", "Y")

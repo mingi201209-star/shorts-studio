@@ -61,6 +61,18 @@ def test_water_stays_in_the_can_and_under_the_tubes():
     assert g.pool_litres(0.009) > g.pool_litres(0.004) > 0
 
 
+def test_pail_grip_clears_the_wall_and_ripples_stay_off_the_rim():
+    grip, _ = g.bail()[1]
+    x, y, z = grip.T
+    assert 0 < (np.hypot(x, y) - g.pail_radius(z) - 0.0012).min() < 0.0005
+    for name in ("gas", "water"):
+        key = f"{name} in the pail"
+        p = sim.parts()[key]["mesh"][0]
+        a, b = (sim.morph(state("B1-burn", u))[key] for u in (0.48, 0.58))
+        assert np.array_equal(a[-72:], p[-72:])
+        assert 0.0001 < np.abs(a[:, 2] - b[:, 2]).max() < 0.002
+
+
 def test_physics():
     p = sim.muffler_physics()
     assert p["status"] == "PASS", p
@@ -260,7 +272,9 @@ def test_visible_action_fails_on_a_frozen_film():
 def test_stills_cover_the_film():
     stills = tl.still_frames()
     assert stills[0] == (0, "A1-fall") and stills[-1][0] == tl.frame_count() - 1
-    assert 20 <= len(stills) <= 28
+    assert len(stills) == 30
+    assert [label for _, label in stills] == [s["label"] for s in tl.segments()]
+    assert [f for f, _ in stills] == sorted({f for f, _ in stills})
     assert all(tl.frame_state(f)["segment"] == label for f, label in stills)
 
 

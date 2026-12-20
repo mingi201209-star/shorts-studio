@@ -235,6 +235,17 @@ jobs:
             ${{ runner.temp }}/still/still-sheet-half.jpg
             ${{ runner.temp }}/still/panels/*_camera_solid.png
           retention-days: 7
+      - name: EP72 camera frames and verdict for visual review
+        if: always() && github.ref == 'refs/heads/ep72-muffler-drain'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ep72-board
+          path: |
+            ${{ runner.temp }}/still/still-check-report.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/still-sheet-half.jpg
+            ${{ runner.temp }}/still/panels/*_camera_solid.png
+          retention-days: 14
       - name: Fail the run if a check failed
         if: steps.sheet.outcome == 'failure'
         run: |

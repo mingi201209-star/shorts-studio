@@ -118,6 +118,23 @@ def inner_steel():
     return mt
 
 
+def galvanised():
+    """Spangled zinc, dull at the base from grit and oxidised along the rolled ribs."""
+    mt = metal("Galvanised sheet", (0.29, 0.30, 0.31), 0.35, 0.28, (1.0, 1.0, 12.0))
+    b, co = R.bsdf(mt), WW._co(mt)
+    grain = WS._n(mt, "ShaderNodeTexVoronoi", Scale=195.0)
+    _l(mt, co, grain.inputs["Vector"])
+    flecks = WW._ramp(mt, grain.outputs["Color"], 0.2, 0.8, 0.0, 0.24)
+    z = WW._sep(mt, co)[2]
+    dust = WW._math(mt, "MULTIPLY", WW._ramp(mt, z, 0.105, 0.015),
+                    WW._ramp(mt, WW._noise(mt, co, 56, 6), 0.33, 0.65, 0.14, 0.82))
+    col, rough = (b.inputs[k].links[0].from_socket for k in ("Base Color", "Roughness"))
+    zinc = WW._mix(mt, flecks, col, (0.52, 0.52, 0.50))
+    _l(mt, WW._mix(mt, dust, zinc, (0.085, 0.062, 0.041)), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, dust, rough, 0.78), b.inputs["Roughness"])
+    return mt
+
+
 def liquid(name, clean, foul=None, rough=0.05):
     """Standing water (or gasoline) as an opaque lit surface: it reflects the sky at water's own strength, never glass, never chrome."""
     mt = R.pbr(name, clean, rough, 0.0)
@@ -195,7 +212,7 @@ def materials(W, pavement) -> dict:
         "stand": metal("Oxidised saddle steel", (0.13, 0.115, 0.10), 0.62, 0.55, rust=0.95),
         "bit": metal("High speed steel", (0.30, 0.29, 0.27), 0.28, 0.08),
         "chuck": metal("Worn black oxide", (0.14, 0.14, 0.14), 0.36, 0.22),
-        "galv": metal("Galvanised sheet", (0.46, 0.47, 0.47), 0.40, 0.30, rust=0.10),
+        "galv": galvanised(),
         "rubber": R.pbr("Hanger rubber", (0.022, 0.021, 0.020), 0.80),
         "dark": R.pbr("Dark recess", (0.012, 0.011, 0.010), 0.85),
         "dialface": R.pbr("Dial card", (0.60, 0.57, 0.49), 0.55),
@@ -203,7 +220,7 @@ def materials(W, pavement) -> dict:
         "cedar": R.pbr("Varnished cedar", (0.23, 0.115, 0.055), 0.34, Coat_Weight=0.5), "wood": R.pbr("Cut cedar", (0.46, 0.29, 0.165), 0.75),
         "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.27, 0.26, 0.225), 0.66),
         "water": liquid("Standing condensate", (0.120, 0.128, 0.120), (0.085, 0.041, 0.018)),
-        "clear": liquid("Pail water", (0.085, 0.100, 0.102)), "gas": liquid("Pail gasoline", (0.34, 0.245, 0.095)),
+        "clear": liquid("Pail water", (0.024, 0.050, 0.060), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
         "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
     }
@@ -218,12 +235,19 @@ def materials(W, pavement) -> dict:
 def sedan(source) -> dict:
     """The pinned CC0 sedan in a dull graphite, its parts tagged, its spindles seated (EP.71's mount)."""
     car = fuel_set.car_load(source)
-    paint = R.bsdf(bpy.data.materials["blue"])
-    for key, value in [("Base Color", (0.060, 0.063, 0.066, 1)), ("Metallic", 0.35), ("Coat Weight", 0.45), ("Roughness", 0.40)]:
-        paint.inputs[key].default_value = value
+    paint = R.pbr("Weathered graphite", (0.018, 0.026, 0.032), 0.46, 0.52, Coat_Weight=0.22, Coat_Roughness=0.29)
+    R.micro(paint, scale=380, bump=0.035, rough_var=0.12, smudge=0.10)
+    lens = R.pbr("Unlit garnet lens", (0.095, 0.012, 0.009), 0.38, Coat_Weight=0.30, Coat_Roughness=0.21)
+    R.micro(lens, scale=650, bump=0.025, rough_var=0.15)
+    replacements = {"blue": paint, "tail": lens, "plate": bpy.data.materials["black"]}
     for o in car["root"].children_recursive:
         if o.type == "MESH":
             o["part"] = "body"
+            for slot in o.material_slots:
+                if o.name.startswith("Blank registration panel"):
+                    slot.material = replacements["plate"]
+                elif slot.material and slot.material.name in replacements:
+                    slot.material = replacements[slot.material.name]
     for key, w in car["wheels"].items():
         for o in w["node"].children_recursive:
             if o.type == "MESH":
