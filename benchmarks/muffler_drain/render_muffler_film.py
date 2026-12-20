@@ -241,8 +241,9 @@ def _lights(ctx, st):
             under.rotation_quaternion = Vector((0.01, 0.04, 0.026)).to_track_quat("-Z", "Y")
             under.data.color = (0.52, 0.69, 1.0) if label.startswith("F") else (0.90, 0.94, 1.0)
             under.data.energy = 0.135 if label.startswith("F") else 0.035
-            pos, size, watts = (aim.x - 0.013, 0.043, tl.LOW + 0.028), 0.26, (0.25 if label.startswith("F") else 0.004)
-            aim = Vector((aim.x, 0.016, tl.LOW + 0.011))
+            # Keep the entire emitter above the free surface. An angled panel cuts a line across the wet wall.
+            pos, size, watts = (aim.x, 0.022, tl.LOW + 0.031), 0.26, (0.085 if label.startswith("F") else 0.004)
+            aim = Vector((aim.x, 0.022, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
         aspect = 0.46 if under.data.energy else 0.12
@@ -282,6 +283,8 @@ def place(ctx, st):
         exterior = st["segment"] == "F4-through"
         shell = ctx["film"][f"cut shell {st['shell']}"]
         shell.data.materials[0] = ctx["M"]["flaking" if exterior else "inner"]
+        if exterior:
+            ctx["film"]["Opposite wall"].data.materials[0] = ctx["M"]["flaking"]
         tube = ctx["film"]["Perforated tubes"]
         tube.data.materials[0] = ctx["M"]["soot" if exterior else "tube"]
     P = sim.pose(st)

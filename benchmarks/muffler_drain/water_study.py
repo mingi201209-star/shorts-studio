@@ -11,5 +11,5 @@ ctx = film.build(a.source, samples=16)
 sc = ctx["sc"]
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 270, 480, 100
 segs = film.tl.segments()
-for f in (547, 585, 682, 736, 776, 784, 794, 800, 808, 812, 814):
+for f in (547, 585, 682, 736, 776, 784, 800, 808, 812):
     film.render_one(ctx, f, segs, a.out / f"{f:05d}_camera_solid.png")
