@@ -632,6 +632,38 @@ def frame_state(f: int, segs=None) -> dict:
     return st
 
 
+# ---------------------------------------------------------------- the still check's key frames
+
+SEATED = math.radians(0.5)              # the pawl's tooth counts as in its notch below this
+
+
+def still_frames() -> list[tuple[int, str]]:
+    """The moments two parts meet, for the still check (benchmarks/still_check.py adds frame 1 and the last frame): the red car's
+    nose reaching the pearl car's tail on the way into the loop, and in the gearbox the first time the pawl's tooth drops into its
+    notch, the first time the gear's tooth comes onto it and the first time the tooth is pushed back out."""
+    segs = segments()
+    fc, out, seen = ps.first_contact(), [], set()
+    for s in segs:
+        kind = s["shot"]["set"]
+        if kind not in ("street", "mech"):
+            continue
+        fr = list(range(int(math.ceil(s["t0"] * FPS)), int(math.ceil(s["t1"] * FPS))))
+        vals = [clock_at(s, f / FPS) if kind == "street" else mech_state(s, f / FPS) for f in fr]
+        for f, a, b in zip(fr[1:], vals, vals[1:]):
+            if kind == "street":
+                events = [("crash", "the red car's nose meets the pearl car's tail")] if a is not None and b is not None and a < fc <= b else []
+            else:
+                events = [(k, what) for k, what, ok in (
+                    ("seated", "the pawl's tooth drops into its notch", a["alpha"] >= SEATED > b["alpha"]),
+                    ("loaded", "the gear's tooth comes onto the pawl's", a["load"] < 0.99 <= b["load"]),
+                    ("out", "the pawl's tooth is pushed out of its notch", a["alpha"] < SEATED <= b["alpha"])) if ok]
+            for k, what in events:
+                if k not in seen:
+                    seen.add(k)
+                    out.append((f, f"{s['label']}: {what}"))
+    return out
+
+
 # ---------------------------------------------------------------- gates decided from the timeline alone
 
 def pace(segs=None) -> dict:
