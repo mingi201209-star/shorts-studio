@@ -228,7 +228,7 @@ SHOTS = [
     shot(REVEAL, (8,), "car", look((CX, CY, sim.HUNG), -16, -38, 0.0235, 0.185), "WEEP HOLE", "weep hole", push=0.10),
     shot("H2-eighth", (8, "it's"), "flip", look((0.001, 0.006, sim.FLIP_Z + G.B + 0.002), -18, 42, 0.036, 0.30), part="pencil"),
     shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.345, -2.085, 0.222), -20, 6, 0.120, 0.75), part="tailpipe mouth", out="whip"),
-    shot("I1-drips", (9,), "car", look((0.0, CY, 0.080), 17, 14, 0.200, 0.85), part="wet patch"),
+    shot("I1-drips", (9,), "car", look((0.0, CY, 0.021), 17, 19, 0.207, 0.85), part="wet patch"),
     shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX, CY, sim.HUNG), 14, -30, 0.055, 0.21), part="putty"),
     shot("I3-loop", (9, "and"), "car", OPEN, part="old muffler", push=0.0, close=False),
 ]

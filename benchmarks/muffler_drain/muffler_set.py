@@ -136,7 +136,7 @@ def galvanised():
 
 
 def liquid(name, clean, foul=None, rough=0.05):
-    """Standing water (or gasoline) as an opaque lit surface: it reflects the sky at water's own strength, never glass, never chrome."""
+    """Standing liquid with surface reflections and fine ripples. Only the open pails transmit light."""
     mt = R.pbr(name, clean, rough, 0.0)
     b, co = R.bsdf(mt), WW._co(mt)
     b.inputs["IOR"].default_value = 1.33
@@ -224,6 +224,9 @@ def materials(W, pavement) -> dict:
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
         "wet": wet_asphalt(W["shoulder"], pavement), "vapour": vapour(),
     }
+    # Let reflections in the zinc show below the moving surface.
+    for k, transmission in (("clear", 0.48), ("gas", 0.28)):
+        R.bsdf(M[k]).inputs["Transmission Weight"].default_value = transmission
     for k in ("rubber", "putty"):
         R.micro(M[k], scale=520, bump=0.16, rough_var=0.2)
     return M
@@ -236,8 +239,10 @@ def sedan(source) -> dict:
     """The pinned CC0 sedan in a dull graphite, its parts tagged, its spindles seated (EP.71's mount)."""
     car = fuel_set.car_load(source)
     paint = R.pbr("Weathered graphite", (0.018, 0.026, 0.032), 0.46, 0.52, Coat_Weight=0.22, Coat_Roughness=0.29)
+    R.bsdf(paint).inputs["Specular IOR Level"].default_value = 0.24
     R.micro(paint, scale=380, bump=0.035, rough_var=0.12, smudge=0.10)
-    lens = R.pbr("Unlit garnet lens", (0.095, 0.012, 0.009), 0.38, Coat_Weight=0.30, Coat_Roughness=0.21)
+    lens = R.pbr("Unlit garnet lens", (0.051, 0.008, 0.006), 0.43, Coat_Weight=0.12, Coat_Roughness=0.27)
+    R.bsdf(lens).inputs["Specular IOR Level"].default_value = 0.20
     R.micro(lens, scale=650, bump=0.025, rough_var=0.15)
     replacements = {"blue": paint, "tail": lens, "plate": bpy.data.materials["black"]}
     for o in car["root"].children_recursive:

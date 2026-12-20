@@ -309,7 +309,11 @@ def test_no_toy_colours_and_nothing_glows():
         # a saturated colour may only be dark (rust, foul water, the turned pH paper), never bright
         assert top - low <= 0.38 and (top < 0.40 or low / top > 0.3), rgb
     render = (ROOT / "benchmarks/muffler_drain/render_muffler_film.py").read_text()
-    assert "R=RP.QUALITY" in render and 'world="keep"' in render and "WW.grade" not in src + render
+    from benchmarks.muffler_drain.render_muffler_film import DAYLIGHT
+    from benchmarks.realism.params import quality_report
+
+    assert quality_report(DAYLIGHT, DAYLIGHT.still_samples, (540, 960), DAYLIGHT.noise_threshold)["quality"]
+    assert "R=DAYLIGHT" in render and 'world="keep"' in render and "WW.grade" not in src + render
 
 
 def test_edit_layer_runs_on_every_shot():

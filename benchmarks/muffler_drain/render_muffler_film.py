@@ -10,12 +10,14 @@ import json
 import math
 import sys
 import time
+from dataclasses import replace
 from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from benchmarks.realism import params as RP  # noqa: E402
 from benchmarks import part_contact  # noqa: E402
 from benchmarks.muffler_drain import muffler_say_show as say  # noqa: E402
 from benchmarks.muffler_drain import muffler_sim as sim  # noqa: E402
@@ -30,13 +32,14 @@ try:
     from benchmarks.lf02_moon import common as c  # noqa: E402
     from benchmarks.muffler_drain import muffler_set as MS  # noqa: E402
     from benchmarks.realism import look as RL  # noqa: E402
-    from benchmarks.realism import params as RP  # noqa: E402
     from benchmarks.wheel_off import wheel_set as WS  # noqa: E402
 except ModuleNotFoundError as e:
     if e.name not in ("bpy", "bpy_extras", "mathutils", "bmesh"):
         raise
     bpy = None  # (a test run)
 
+# In daylight the sky already fills the shadows. Keep the overhead softbox as a small bounce.
+DAYLIGHT = replace(RP.QUALITY, key_w=10.0, rim_w=62.0, exposure=-0.55)
 FRAME = (1080, 1920)
 HERE = Path(__file__).resolve().parent
 NOT_PARTS = (None, "graphic", "scenery", "fx")
@@ -96,7 +99,7 @@ def build(source, samples=16, fx=True, trees=False):
     ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
                shown=[], groups={}, M=M)
     bevelled = [o for o in film.values() if o["part"] in BEVELLED]
-    ctx["realism"] = RL.upgrade(sc, cam, parts=bevelled, R=RP.QUALITY, world="keep")
+    ctx["realism"] = RL.upgrade(sc, cam, parts=bevelled, R=DAYLIGHT, world="keep")
     ctx["sky"] = [n for n in sc.world.node_tree.nodes if n.bl_idname == "ShaderNodeBackground"]
     ctx["sky0"] = [n.inputs["Strength"].default_value for n in ctx["sky"]]
     ctx["sky_linked"] = [n.inputs["Strength"].is_linked for n in ctx["sky"]]
@@ -192,6 +195,8 @@ def visible_share(ctx, P, own) -> float:
 
 def _lights(ctx, st):
     sun, k = ctx["sun"], st["sun"]
+    # The two studio reflectors cannot keep the can lit after sunset.
+    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + math.log2(0.18 + 0.82 * k)
     # Keep the low sun, flag the direct glare on the two open metal rims.
     sun.data.energy = MS.SUN * k * (0.68 if st["set"] == "pails" else 1.0)
     el = math.radians(MS.SUN_ELEV * (0.35 + 0.65 * k))  # it sinks as it fades
