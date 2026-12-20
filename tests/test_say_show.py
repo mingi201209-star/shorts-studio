@@ -352,3 +352,16 @@ def test_rate_from_final_matrices():
     assert ss.drawn_rate(
         rot(0), rot(2), (0, 0, 1), 24, parent_previous=rot(0), parent_current=rot(3)
     ) == pytest.approx(-24)
+
+
+def test_late_marks_cannot_reuse_an_old_timestamp():
+    rows = scene()
+    for r in rows[:11]:
+        r["marks"] = []
+    assert check("mark", rows, True) == "FAIL"
+
+
+def test_trail_comparison_must_survive_the_final_frame():
+    rows = scene()
+    rows[-1]["trails"]["right"]["px"] = 205
+    assert check("trail_compare", rows, True) == "FAIL"

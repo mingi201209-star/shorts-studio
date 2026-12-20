@@ -183,7 +183,7 @@ def _orbit(rows, objs, axis):
     )
 
 
-def _check(c, rows, fps, t, level):
+def _check(c, rows, fps, t, level, last):
     """Test all predicates on the same run. The two subjects are ordered (fast/slow, long/short)."""
     kind, names = c["kind"], c["subjects"]
     need = []
@@ -234,7 +234,7 @@ def _check(c, rows, fps, t, level):
             m["since"] = min(starts, default=None)
             if not all(marks) or not any(
                 -0.100001 <= s - t <= 0.200001
-                and s <= rows[0]["t"] + 1e-6
+                and -1e-6 <= rows[0]["t"] - s <= 1 / fps + 1e-6
                 and all(any(abs(a["since"] - s) < 0.001 for a in group) for group in marks)
                 for s in set(starts)
             ):
@@ -279,16 +279,21 @@ def _check(c, rows, fps, t, level):
         for n in names:
             if any("m" in r["trails"][n] for r in rows):
                 growth.append([r["trails"][n]["m"] for r in rows])
-        if any(min(np.diff(v)) <= 0 for v in growth) or b[-1] < 160 or a[-1] < 1.25 * b[-1]:
+        # Growth can finish early, but the comparison must still read at the end.
+        long, short = [last["trails"][n]["px"] for n in names]
+        measured["final_px"] = [long, short]
+        if any(not min(np.diff(v)) > 0 for v in growth) or not (
+            short >= 160 and long >= 1.25 * short
+        ):
             need.append("both trails growing, ratio >=1.25, shorter >=160px")
     if kind == "slip":
         measured["slip"] = min(r["state"]["slip"] for r in rows)
         measured["skid_px"] = min(r.get("trails", {}).get("skid", {}).get("px", 0) for r in rows)
-        if measured["slip"] < 0.15 or measured["skid_px"] < 160:
+        if not (measured["slip"] >= 0.15 and measured["skid_px"] >= 160):
             need.append("slip >=0.15 and skid >=160px")
     if kind == "stuck":
         measured["body_px_s"] = max(abs(r["state"]["body_px_s"]) for r in rows)
-        if measured["body_px_s"] > 4:
+        if not measured["body_px_s"] <= 4:
             need.append("body <=4px/s")
     return measured, need
 
@@ -317,7 +322,7 @@ def _judge(c, rows, words, fps, level):
     n = max(6, math.ceil(0.4 * fps)) if kind == "mark" else 7 if kind == "event" else 6
     out["need"] = [f"need {n} consecutive frames"]
     for run in _runs(candidates, n, kind in {"orbit", "trail_compare", "rate_change"}):
-        m, errors = _check(c, run, fps, t, level)
+        m, errors = _check(c, run, fps, t, level, candidates[-1])
         if not out["measured"] or len(errors) < len(out["need"]):
             out.update(measured=m, need=errors)
         if not errors:
