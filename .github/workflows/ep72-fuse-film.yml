@@ -55,6 +55,12 @@ jobs:
           sys.path.insert(0, ".")
           from benchmarks.blade_fuse import fuse_timeline as v2
           req = json.load(open("examples/experiments/fuse-film-request.json"))
+          if req.get("still_run"):
+              assert set(req) == {"still_run"} and int(req["still_run"]) > 0
+              print("still_run=" + str(int(req["still_run"])))
+              print("frames_run=skip")
+              print("film=false")
+              sys.exit(0)
           size = int(req.get("shard", 12))
           n, first, script = v2.frame_count(), 0, "render_fuse_film.py"
           # smaller shards where frames are slow (the close-ups at f/8): "shard_ranges": [{"frames": "a-b", "shard": k}, ...];
@@ -99,6 +105,29 @@ jobs:
           print("shards=" + str(len(include)))
           print("matrix=" + json.dumps({"include": include}))
           PY
+      # The shared still job stores three copies of each panel. Transfer one
+      # lossless set plus the original telemetry to clients limited to 32 MiB.
+      - name: Retrieve EP.72 still panels
+        if: steps.p.outputs.still_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.p.outputs.still_run }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq '.head_branch')" = "$GITHUB_REF_NAME"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name still-check --dir "$RUNNER_TEMP/still"
+          python -I -c 'import json,sys; assert json.load(open(sys.argv[1]))["renderer"] == "benchmarks/blade_fuse/render_fuse_film.py"' "$RUNNER_TEMP/still/still-check.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.p.outputs.still_run != ''
+        with:
+          name: fuse-stills
+          path: |
+            ${{ runner.temp }}/still/*.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/verdict.txt
+            ${{ runner.temp }}/still/panels/
+          if-no-files-found: error
+          retention-days: 7
   frames:
     needs: plan
     if: ${{ needs.plan.outputs.frames_run == '' }}
