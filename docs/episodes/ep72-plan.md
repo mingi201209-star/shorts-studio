@@ -1,0 +1,27 @@
+# EP.72 · Why Cars Have Blade Fuses ⚡
+
+**First frame** — a spark at the return tab beneath the headlight. “One spark, and your headlight goes dark?”
+
+A single headlight fails in an instant. In a cutaway, a strand of metal melting is both a failure and the reason the rest of the harness survives. The earlier seatbelt episode already depicted the pretensioner taking up slack, followed by the load limiter. The playbook catalogue, series plan and episodes 65–71 have no headlight short cleared by a sacrificial blade link. The pawl, mudflap, truck turn, air brake chamber, brake squeal, hood catch and differential use different mechanisms.
+
+[Script](../../examples/episodes/ep72-audio/plan.json) · [Sources](../../examples/episodes/ep72-facts/README.md) · [Copy](../../examples/episodes/ep72-publish-kit/README.md)
+
+## Edit
+
+| Cut | Problem and response | Visible evidence |
+|---|---|---|
+| A | The light goes out | The bolt and steel tab stay lit by the shop as the projector dies. |
+| B | You switch it back on in a replay | Blue bands travel along the conductor to the lamp. |
+| C | A steel edge lies under the wire | The jacket rests on the edge. A band of red separates copper and steel. |
+| D | Vibration wears the jacket away | The harness slides, the opening widens, copper touches the edge and arcs. |
+| E | Current takes a shortcut | The illuminated path turns down the grounded tab and brightens. |
+| F | Without protection, the wire heats | The jacket draws back. The wire glows like a toaster. |
+| G | Can you interrupt the current first? | Reverse the damage, then start the heat ramp again. |
+| H | A sacrificial link opens | Show the whole part on its naming line. Push in on the neck as it separates, leaving a dark gap. |
+| I | The lamp goes out and the wire survives | The exposed patch remains. Repeat the part name and loop to the arc. |
+
+[Andrew take](https://github.com/mingi201209-star/shorts-studio/actions/runs/50567962398), 140 words in 46.196 s, 24 shots, 1,109 frames at 24 fps. First sound 0.060 s. First naming line 35.441 s. Sting on “blade”. Two exemptions cover the toaster joke and the question that sets up the reveal. All eleven cards have timed witnesses.
+
+## Review log
+
+- [First still](https://github.com/mingi201209-star/shorts-studio/actions/runs/50568841924) failed. At “vibration” the jacket reached only 49.3% visibility. The CI sheet process also lacked NumPy. Rebuilt the sheet from the original panels. Opened the cutaway wide over the wire and used a narrow inspection slot over the jacket. Kept the fault visible after the fuse opens, added the grille and grip details and increased contrast in the flow bands. Run the episode timeline in the shared preparation step to supply NumPy.
