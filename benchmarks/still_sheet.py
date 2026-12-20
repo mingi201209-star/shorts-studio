@@ -5,7 +5,7 @@ picture, the part's share in view), then two rows of four 270x480 panels: CAMERA
 wireframe. Drawn on the CAMERA picture: the caption's band (where the words will sit), the subject's box (cyan) and the part's box
 (yellow). Also DIR/still-sheet.png (every key frame, one under another), a half-size JPEG of it, DIR/still-check-report.json and
 DIR/summary.md. Exits 1 when a check fails: no_clipping, no_floating (benchmarks/part_contact.py: a renderer made after EP.70
-without a contact check fails it), opening_hook, part_visible or realism (from DIR/still-scan.json when the checks ran in a
+without a contact check fails it), opening_hook, part_visible, say_show or realism (from DIR/still-scan.json when the checks ran in a
 process of their own, or merged from DIR/still-scan-I.json when they ran in N: a missing one fails no_clipping).
 
   python -m benchmarks.still_sheet DIR"""
@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from benchmarks import part_contact as PC
 from benchmarks.realism.params import realism_rule
+from benchmarks import say_show as SS
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "assets/fonts/InterDisplay-Black.otf"
@@ -29,7 +30,7 @@ FILM_H = 1920
 CAPTION_BAND, CAPTION_BAND_LOW = (880, 1200), (1160, 1480)     # assemble_hydro_film's (tests/test_still_check.py keeps them equal)
 ORDER = [("camera_solid", "CAMERA"), ("front_solid", "FRONT"), ("side_solid", "SIDE"), ("top_solid", "TOP"),
          ("camera_wire", "CAMERA wire"), ("front_wire", "FRONT wire"), ("side_wire", "SIDE wire"), ("top_wire", "TOP wire")]
-GATES = ("no_clipping", PC.GATE, "opening_hook", "part_visible")
+GATES = ("no_clipping", PC.GATE, "opening_hook", "part_visible", SS.GATE)
 RED, GREEN, CYAN, YELLOW, WHITE = (255, 70, 60), (90, 220, 120), (60, 230, 255), (255, 214, 0), (240, 240, 240)
 ORANGE = (255, 150, 40)
 MAGENTA = (255, 60, 255)
@@ -155,6 +156,7 @@ def scan_report(out: Path) -> dict | None:
 def verdict(rep: dict) -> dict:
     gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
     gates[PC.GATE] = PC.contact_rule(rep.get("renderer", ""), rep.get(PC.GATE))     # EP.71 on: parts seated, nothing floats
+    gates[SS.GATE] = SS.say_show_rule(rep.get("renderer", ""), rep.get(SS.GATE))
     gates["realism"] = realism_rule(rep.get("renderer", ""), rep.get("realism"))     # EP.70 on: built with benchmarks/realism
     failed = [k for k, v in gates.items() if v.get("status") == "FAIL"]
     rows = [{**{k: r.get(k) for k in ("frame", "label", "segment", "clips", "gaps", "subject_inside", "part", "part_visible")},

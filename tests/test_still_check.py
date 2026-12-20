@@ -77,6 +77,7 @@ def _fake_run(tmp: Path, clips: list[str], scan_status: str) -> Path:
            "clips": clips, "gaps": [], "subject_box": [0.1, 0.9, 0.2, 0.6], "subject_inside": 1.0, "subject_width": 0.8, "part": None,
            "part_box": None, "part_visible": None, "panels": panels}
     (tmp / "still-check.json").write_text(json.dumps({"renderer": "benchmarks/x/render_x_film.py", "realism": {"on": True}, "size": [270, 480],
+                                                      "say_show": {"status": "PASS", "level": "B", "problems": []},
                                                       "key_frames": [row], "seconds": {"total": 1.0}}))
     gate = {"status": scan_status, "problems": [] if scan_status == "PASS" else ["frame 9 (B1): a x b"]}
     (tmp / "still-scan.json").write_text(json.dumps({"no_clipping": gate, "no_floating": {"status": "PASS", "problems": [], "frames_checked": 9},
@@ -241,3 +242,30 @@ def test_every_clip_check_of_the_renderer_counts(monkeypatch):
     R.clip_check_cab = lambda ctx, st: []
     assert m.clips_of(R, {}, {"frame": 5}) == ["Tyre x Road", "Pushrod x Chamber"]
     assert m.clips_of(R, {}, {"frame": 6}) == ["Pushrod x Chamber"]
+
+
+def test_say_show_requires_measured_poses(monkeypatch):
+    from benchmarks.say_show import claim
+    m = _still_check(monkeypatch)
+    tl = _Timeline()
+    tl.__name__ = "benchmarks.example_timeline"
+    tl.CLAIMS = [claim(1, "wheel", "visible", ("wheel",))]
+    tl.LINES = ["Wheel."]
+    tl.cards = lambda: []
+    tl.word_at = lambda *_: 1.
+    tl.word_end = lambda *_: 1.25
+    def pose(visibility):
+        return {"objects": {"wheel": {"size": (110, 110), "inside": .9, "visible": visibility}}}
+
+    tl.show_state = lambda f: dict(pose(None), frame=f, t=f/24, segment="A1-open")
+    R = _Renderer()
+    path = "benchmarks/example/render_example.py"
+    assert m.check_show(path, R, {}, tl, tl.SEGS)["status"] == "FAIL"
+    R.place = lambda *_: {"show": pose(None)}
+    assert m.check_show(path, R, {}, tl, tl.SEGS)["status"] == "FAIL"
+    R.place = lambda *_: {"show": pose(.51)}
+    result = m.check_show(path, R, {}, tl, tl.SEGS)
+    assert result["status"] == "PASS" and result["level"] == "B"
+    assert result["prediction"]["visibility"] == "UNMEASURED"
+    assert m.check_show("benchmarks/open_diff/render_diff_film.py", R, {}, tl, tl.SEGS)["status"] == "SKIP"
+    assert still_sheet.verdict({"renderer": path, "key_frames": []})["gates"]["say_show"]["status"] == "FAIL"

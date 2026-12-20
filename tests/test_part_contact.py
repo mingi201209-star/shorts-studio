@@ -129,6 +129,7 @@ def _sheet_run(tmp: Path, renderer: str, floating: dict | None) -> Path:
            "gaps": (floating or {}).get("problems", [])[:1], "subject_box": [0.1, 0.9, 0.6, 0.9], "subject_inside": 1.0,
            "subject_width": 0.8, "part": None, "part_box": None, "part_visible": None, "panels": panels}
     (tmp / "still-check.json").write_text(json.dumps({"renderer": renderer, "realism": {"on": True}, "size": [270, 480],
+                                                      "say_show": {"status": "PASS", "level": "B", "problems": []},
                                                       "key_frames": [row], "seconds": {"total": 1.0}}))
     scan = {"no_clipping": {"status": "PASS", "problems": []}, "opening_hook": {"status": "PASS", "problems": []},
             "part_visible": {"status": "PASS", "problems": []}, "seconds": {"total": 1.0}}

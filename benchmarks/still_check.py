@@ -41,6 +41,7 @@ from mathutils import Euler, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from benchmarks import say_show as SS  # noqa: E402
 from benchmarks import hook_gate  # noqa: E402
 from benchmarks import part_contact as PC  # noqa: E402
 
@@ -614,6 +615,61 @@ def contacts_of_any(R) -> bool:
     return any((n == "contact_check" or n.startswith("contact_check_")) and callable(v) for n, v in vars(R).items())
 
 
+def _predictor(tl):
+    """Use a sibling <prefix>_say_show when present, otherwise the timeline itself."""
+    name = tl.__name__.removesuffix("_timeline") + "_say_show"
+    try:
+        return importlib.import_module(name)
+    except ModuleNotFoundError as e:
+        if e.name != name:
+            raise
+        return tl
+
+
+def check_show(renderer_path, R, ctx, tl, segs):
+    """Visit dense word windows in the camera process, with its scene and without the clip scan budget."""
+    missing = SS.say_show_rule(renderer_path, None)
+    if missing["status"] == "SKIP":
+        return missing
+    predictor = _predictor(tl)
+    claims = getattr(predictor, "CLAIMS", None)
+    if not claims:
+        return {"status": "FAIL", "problems": ["missing CLAIMS"]}
+    lines = getattr(predictor, "LINES", getattr(tl, "LINES", None))
+    if not lines:
+        return {"status": "FAIL", "problems": ["missing script LINES"]}
+    frames = set()
+    for c in claims:
+        if c["kind"] == "exempt":
+            continue
+        lo, hi = SS.window(c, tl.word_at, tl.word_end)
+        frames.update(range(max(0, math.ceil(lo * tl.FPS - 1e-9)),
+                            min(tl.frame_count(), math.floor(hi * tl.FPS + 1e-9) + 1)))
+    args = tl, lines, tl.cards(), tl.FPS
+    prediction = None
+    if hasattr(predictor, "show_state"):
+        predicted = [predictor.show_state(f) for f in sorted(frames)]
+        prediction = SS.say_show(claims, predicted, *args)
+    elif hasattr(predictor, "rows"):
+        prediction = SS.say_show(claims, predictor.rows(), *args)
+    measured = []
+    for f in sorted(frames):
+        st = tl.frame_state(f, segs)
+        show = R.place(ctx, st).get("show")
+        if not show or any(o.get("visible") is None for o in show.get("objects", {}).values()):
+            return dict(missing, note=f"frame {f} needs show and raycast visibility", prediction=prediction)
+        measured.append(dict(show, frame=f, t=f / tl.FPS, segment=st["segment"]))
+    if not measured:
+        return missing
+    result = SS.say_show(claims, measured, *args, level="B")
+    result["prediction"] = prediction
+    result["note"] = f"A {prediction['status'] if prediction else 'unavailable'}, B {result['status']}"
+    if prediction and prediction["status"] != "PASS":
+        result["status"] = "FAIL"
+        result["problems"].extend("prediction: " + p for p in prediction["problems"])
+    return result
+
+
 def realism_report(ctx) -> dict:
     """Whether the renderer built its scene with benchmarks/realism (still_sheet's realism gate) and what it set up."""
     S = ctx.get("realism")
@@ -667,12 +723,16 @@ def main():
         report.update(scan(R, ctx, tl, segs, keys, a.clip_every, clip_rows, a.shard, a.scan_budget))
         report["shard"] = list(a.shard)
         secs["scan"] = round(time.time() - t0, 1)
+    if a.part != "scan":
+        t0 = time.time()
+        report[SS.GATE] = check_show(a.renderer, R, ctx, tl, segs)
+        secs[SS.GATE] = round(time.time() - t0, 1)
     secs["total"] = round(time.time() - t_all, 1)
     report["seconds"] = secs
     name = ("still-check.json" if a.part != "scan" else "still-scan.json" if a.shard[1] == 1 else f"still-scan-{a.shard[0]}.json")
     (out / name).write_text(json.dumps(report, indent=1, default=str))
     print("STILL_DONE " + json.dumps({"part": a.part if a.shard[1] == 1 else f"{a.part} {a.shard[0]}/{a.shard[1]}", "seconds": secs,
-                                      **{k: report[k]["status"] for k in ("no_clipping", PC.GATE, "opening_hook", "part_visible")
+                                      **{k: report[k]["status"] for k in ("no_clipping", PC.GATE, "opening_hook", "part_visible", SS.GATE)
                                          if k in report},
                                       **({"clip_frames": report["no_clipping"]["frames_checked"],
                                           "left_out_for_time": report["no_clipping"]["left_out_for_time"]}
