@@ -312,6 +312,36 @@ def materials(W, pavement) -> dict:
 # ---------------------------------------------------------------- the sets
 
 
+def registration_trim(car):
+    """Fit a rolled frame and two recessed fasteners to the rear panel in vehicle coordinates."""
+    trim = metal("Blackened plate surround", (0.048, 0.046, 0.043), 0.51, 0.42)
+    steel = metal("Plate fasteners", (0.31, 0.30, 0.285), 0.46, 0.42)
+    for panel in car["root"].children_recursive:
+        if not panel.name.startswith("Blank registration panel") or panel.type != "MESH":
+            continue
+        pts = np.array([tuple(panel.matrix_world @ Vector(v)) for v in panel.bound_box])
+        lo, hi = pts.min(0), pts.max(0)
+        if lo[1] >= 0:
+            continue
+        x, z = ((lo + hi) / 2)[[0, 2]]
+        y = lo[1]
+        w, h = (hi - lo)[[0, 2]] / 2
+        # Shallow pressings on the same backing as the two mounting studs.
+        loops = []
+        for inset, proud in ((0.002, -0.001), (0.002, 0.003), (0.004, 0.006), (0.010, 0.006), (0.012, 0.002), (0.012, -0.001)):
+            a, b = w - inset, h - inset
+            rim = G.box((-a, -b, 0), (a, b, 0.001), 0.007)[0]
+            loops.append([(x+u, y-proud, z+v) for u, v, k in rim if k == 0])
+        frame = G.grid(loops, close_u=True, close_v=True)
+        VS.mesh_obj("Pressed registration surround", *frame, [trim], parent=car["body"], part="body")
+        for side in (-1, 1):
+            at = (x + side * 0.72 * w, y, z + 0.42 * h)
+            washer = G.lathe([(0.010, -0.003), (0.011, -0.002), (0.011, 0.001)], axis="y")
+            head = G.lathe([(0.006, -0.008), (0.007, -0.007), (0.007, -0.003)], n=6, axis="y")
+            VS.mesh_obj("Bolt seat", *G.moved(washer, at), [trim], parent=car["body"], part="body")
+            VS.mesh_obj("Plate bolt", *G.moved(head, at), [steel], smooth=False, parent=car["body"], part="body")
+
+
 def sedan(source) -> dict:
     """The pinned CC0 sedan in a dull graphite, its parts tagged, its spindles seated (EP.71's mount)."""
     car = fuel_set.car_load(source)
@@ -339,6 +369,7 @@ def sedan(source) -> dict:
             if o.type == "MESH":
                 o["part"] = key
         w["node"].rotation_mode = "QUATERNION"
+    registration_trim(car)
     mount_hubs(car)
     return car
 

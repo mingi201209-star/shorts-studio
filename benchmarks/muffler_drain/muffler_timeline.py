@@ -188,7 +188,7 @@ def look(aim, az, el, width, dist):
 CX, CY, CZ = G.CAR_AT
 BZ = G.BENCH_AT[2]
 LOW = BZ - G.B  # the sectioned can's underside
-OPEN = look((0.0, CY - 0.05, 0.16), -17, 6, 0.80, 2.1)
+OPEN = look((0.0, CY - 0.05, 0.053), -17, 6, 0.678, 2.1)
 
 P = dict  # (a part: its name in the records, the group it is measured on)
 
@@ -205,7 +205,7 @@ SHOTS = [
     shot("B1-burn", (2,), "pails", look((0.0, 0.0, 0.132), -46, 51, 0.445, 1.45)),
     shot("B2-water", (2, "about"), "pails", look((0.109, 0.0, 0.143), 29, 54, 0.257, 1.05), part="water pail"),
     shot("B3-steam", (2, "it"), "car", look((0.34, -2.15, 0.243), -40, -2, 0.225, 1.05), part="tailpipe", out="zoom"),
-    shot("C1-under", (3,), "car", look((0.0, CY, 0.215), -20, -3.0, 0.86, 1.9), part="muffler", close=False),
+    shot("C1-under", (3,), "car", look((0.0, CY, 0.068), -20, 2.0, 0.655, 1.9), part="muffler", close=False),
     shot("C2-muffler", (3, "that's"), "car", look((0.0, CY, 0.215), 14, -1.5, 0.60, 1.5), "MUFFLER", "muffler"),
     shot("C3-trip", (3, "on"), "car", look((0.135, -1.89, 0.058), 31, 6, 0.516, 2.72)),
     shot("C4-cool", (3, "never"), "bench", look((0.02, -0.080, BZ + 0.039), 10, 26, 0.097, 0.62), part="dial", out="zoom"),
