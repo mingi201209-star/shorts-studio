@@ -228,9 +228,9 @@ SHOTS = [
     shot(REVEAL, (8, "that's", 1, -0.26), "car", look((CX, CY, sim.HUNG), -16, -48, 0.060, 0.185),
          "WEEP HOLE", "weep hole", push=1.85),
     shot("H2-eighth", (8, "about"), "flip", look((0.001, 0.006, sim.FLIP_Z + G.B + 0.002), -18, 42, 0.036, 0.30), part="pencil"),
-    shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.332, -2.085, 0.222), -10, 4, 0.124, 0.61), part="tailpipe mouth", out="whip", push=0.46),
+    shot("H3-pipe", (8, "tailpipe", 1, -0.12), "car", look((0.342, -2.085, 0.222), -10, 4, 0.104, 0.61), part="tailpipe mouth", out="whip", push=0.46),
     shot("I1-drips", (9,), "car", look((0.0, CY, 0.073), 17, 12, 0.117, 0.55), part="wet patch"),
-    shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX + 0.004, CY, sim.HUNG), -13, -51, 0.101, 0.182), part="putty", push=0.93),
+    shot("I2-seal", (9, "seal", 1, -0.14), "car", look((CX + 0.004, CY, sim.HUNG), -13, -51, 0.0595, 0.182), part="putty", push=0.137),
     shot("I3-loop", (9, "and"), "car", OPEN, part="old muffler", push=0.0, close=False),
 ]
 CARDS = [(s["card"], s["card_at"], nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]

@@ -83,8 +83,8 @@ def parts() -> dict:
     # F4 is an exterior view. Close the far side of the cutaway so the leak opens into the can, not the sky.
     add("Opposite wall", "muffler", G.moved(G.shell(True, hole=False), R=G.rot("x", math.pi)), "inner")
     # The return leg is on the removed side of the cutaway, carried by the same two dividers.
-    path = G.arc_path([(-G.TUBE_END, -0.0596, 0.009), (0.004, -0.0596, 0.009),
-                       (0.061, -0.0366, 0.022), (G.TUBE_END, -0.0366, 0.022)], r=0.052)
+    path = G.arc_path([(-G.TUBE_END, -0.058, 0.009), (0.004, -0.058, 0.009),
+                       (0.061, -0.035, 0.022), (G.TUBE_END, -0.035, 0.022)], r=0.052)
     add("Return tube", "muffler", G.sweep(path, 0.014, 48, 0.0126), "soot")
     add("Far dividers", "muffler", G.moved(G.join(*(G.baffle(x) for x in G.BAFFLES)), R=G.rot("z", math.pi)), "soot")
     for i, lv in enumerate(EATEN, 1):
@@ -392,7 +392,7 @@ def pose_of(st) -> dict:
             if st["segment"] == "H3-pipe":
                 # Slide the sample across the lip in its own plane. Keep the drill hole clear of the rim.
                 phase = 0.5 - 0.5 * math.cos(math.pi * st["u"])
-                slide = (0.009 * phase, 0, 0.005 - 0.008 * phase)
+                slide = (0.0015 * phase, 0, 0.0045 - 0.009 * phase)
                 out["Comparison tab"] = out["Sample grip"] = T(np.add(G.GAUGE_AT, slide))
             if st["segment"] == "I2-seal":
                 k, lift = st["putty"], st["lift"]

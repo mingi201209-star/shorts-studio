@@ -269,6 +269,20 @@ def cedar(cut):
     return mt
 
 
+def rolled_stock():
+    """Coarse roll marks across a sheared sheet with a finer longitudinal scratch pattern."""
+    mt = R.pbr("Cold rolled gauge steel", (0.26, 0.26, 0.25), 0.34, 0.96)
+    b, co = R.bsdf(mt), WW._co(mt)
+    streaks = WW._noise(mt, _stretched(mt, co, (0.065, 1, 1)), 660, 4)
+    scratch = WW._noise(mt, _stretched(mt, co, (0.034, 1, 1)), 2700, 3)
+    wear = WW._ramp(mt, streaks, 0.28, 0.72)
+    _l(mt, WW._mix(mt, wear, (0.135, 0.129, 0.119), (0.315, 0.316, 0.307)), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, wear, 0.29, 0.48), b.inputs["Roughness"])
+    relief = WW._math(mt, "ADD", streaks, WW._math(mt, "MULTIPLY", scratch, 0.19))
+    _l(mt, WW._bump(mt, relief, 0.19, 0.00012), b.inputs["Normal"])
+    return mt
+
+
 def epoxy():
     """Scored matte paste. The blade leaves long streaks in x and crumbs in the grooves."""
     mt = R.pbr("Pressed exhaust cement", (0.095, 0.092, 0.082), 0.86)
@@ -294,7 +308,8 @@ def materials(W, pavement) -> dict:
         "rod": metal("Hanger steel", (0.105, 0.10, 0.095), 0.52, 0.5, rust=0.45),
         "bare": metal("Bare drilled steel", (0.62, 0.61, 0.58), 0.24, 0.06, (3.0, 3.0, 40.0)),
         "zinc": metal("Zinc plate", (0.38, 0.37, 0.335), 0.40, 0.40, rust=0.30),
-        "gauge": metal("Scrap steel", (0.095, 0.090, 0.086), 0.56, 0.48, rust=0.24),
+        "gauge": rolled_stock(),
+        "shear": metal("Exposed sheared edge", (0.48, 0.46, 0.42), 0.28, 0.13, bump=0.048),
         "alu": metal("Aluminised shield", (0.52, 0.52, 0.50), 0.40, 0.40),
         "tube": metal("Perforated tube steel", (0.33, 0.315, 0.29), 0.42, 0.25, rust=0.15),
         "stand": metal("Oxidised saddle steel", (0.13, 0.115, 0.10), 0.62, 0.55, rust=0.50),
@@ -355,6 +370,31 @@ def registration_trim(car):
             VS.mesh_obj("Plate bolt", *G.moved(head, at), [steel], smooth=False, parent=car["body"], part="body")
 
 
+def tread(node):
+    """Wheel-space grooves and staggered shoulder blocks rotate with the tyre."""
+    mt = R.pbr("Dusty touring tyre", (0.044, 0.042, 0.038), 0.81)
+    b = R.bsdf(mt)
+    coord = WS._n(mt, "ShaderNodeTexCoord")
+    coord.object = node
+    co = coord.outputs["Object"]
+    x, y, z = WW._sep(mt, co)
+    width = WW._math(mt, "ABSOLUTE", x)
+    theta = WW._math(mt, "ARCTAN2", y, z)
+    phase = WW._math(mt, "ADD", WW._math(mt, "MULTIPLY", theta, 54), WW._math(mt, "MULTIPLY", width, 91))
+    cross = WW._ramp(mt, WW._math(mt, "COSINE", phase), 0.55, 0.91)
+    grooves = WW._math(mt, "MULTIPLY", cross, WW._ramp(mt, width, 0.016, 0.063))
+    for rib in (0.019, 0.055):
+        dist = WW._math(mt, "ABSOLUTE", WW._math(mt, "SUBTRACT", width, rib))
+        grooves = WW._math(mt, "MAXIMUM", grooves, WW._ramp(mt, dist, 0.006, 0.0028))
+    grooves = WW._math(mt, "MULTIPLY", grooves, WW._ramp(mt, width, 0.095, 0.076))
+    grit = WW._noise(mt, co, 93, 4)
+    rubber = WW._mix(mt, grit, (0.029, 0.028, 0.027), (0.078, 0.071, 0.060))
+    _l(mt, WW._mix(mt, grooves, rubber, (0.009, 0.009, 0.009)), b.inputs["Base Color"])
+    height = WW._math(mt, "SUBTRACT", WW._math(mt, "MULTIPLY", grit, 0.10), grooves)
+    _l(mt, WW._bump(mt, height, 0.75, 0.005), b.inputs["Normal"])
+    return mt
+
+
 def sedan(source) -> dict:
     """The pinned CC0 sedan in a dull graphite, its parts tagged, its spindles seated (EP.71's mount)."""
     car = fuel_set.car_load(source)
@@ -381,6 +421,10 @@ def sedan(source) -> dict:
         for o in w["node"].children_recursive:
             if o.type == "MESH":
                 o["part"] = key
+                if "tire" in o.name:
+                    o.data = o.data.copy()
+                    o.data.materials.clear()
+                    o.data.materials.append(tread(w["node"]))
         w["node"].rotation_mode = "QUATERNION"
     registration_trim(car)
     mount_hubs(car)
@@ -426,6 +470,16 @@ def film_parts(M) -> dict:
                     poly = o.data.polygons[int(i)]
                     poly.material_index = 1
                     poly.use_smooth = False
+        if name == "Comparison tab":
+            o.data.materials.append(M["shear"])
+            o.data.materials.append(M["soot"])
+            # Leave the drill wall dark and catch light on the sheared perimeter.
+            for poly in o.data.polygons:
+                section = poly.index // 96
+                if section in (1, 2, 3):
+                    poly.material_index = 1
+                elif section in (5, 6):
+                    poly.material_index = 2
         if name == "Tailpipe":
             # The last annulus joins the outer and inner sweeps. Its worn edge collects carbon.
             o.data.materials.append(M["lip"])

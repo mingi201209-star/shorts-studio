@@ -438,6 +438,15 @@ def test_only_approved_full_delivery():
                 dict(verdict, review_text=None), dict(verdict, review_sha256=None), dict(verdict, review_text=original.strip())):
         with pytest.raises(ValueError):
             delivery_request(request, *args[:-2], bad, VERDICT_PATH)
+    permission = original + "## 본 렌더(1080×1920) 허락 여부\n"
+    for report in ("```md\n" + original + "```", "~~~\n" + original + "~~~", "    ## 최종 판정: 승인",
+                   permission + "**조건부 허락.**", permission + "불허", permission + "허락. 지금은 시작할 수 없습니다."):
+        record = dict(verdict, review_text=report, review_sha256=hashlib.sha256(report.encode()).hexdigest())
+        with pytest.raises(ValueError, match="decision heading"):
+            delivery_request(request, *args[:-2], record, VERDICT_PATH)
+    report = permission + "**허락.**\n```\n## 최종 판정: 반려\n```"
+    record = dict(verdict, review_text=report, review_sha256=hashlib.sha256(report.encode()).hexdigest())
+    assert delivery_request(request, *args[:-2], record, VERDICT_PATH)["samples"] == 64
     with pytest.raises(ValueError):
         delivery_request(request, *args[:-1], VERDICT_PATH + "\nother.py")
     for report in ("승인", "## 최종 판정: 반려", "## 최종 판정: 승인 보류", original + "## 최종 판정: 반려"):
@@ -574,3 +583,16 @@ def test_coupon_is_gripped_and_inside_the_frame_through_the_push():
         xy, _ = say.project(st["cam"], sim.points(st)["Comparison tab"])
         assert xy[:, 0].min() > 60 and xy[:, 0].max() < 1020
         assert xy[:, 1].min() > 0 and xy[:, 1].max() < 1920
+
+
+def test_gauge_hole_sees_the_open_pipe_and_jaws_clear_the_lip():
+    for f in range(1053, 1135, 3):
+        st = tl.frame_state(f)
+        poses = sim.pose(st)
+        centre = poses["Comparison tab"][:3, 3]
+        # Intersect the centre ray with the mouth. The whole bore must clear the lip.
+        ray = centre - np.asarray(st["cam"]["loc"])
+        at = centre + ray * ((-2.085 - centre[1]) / ray[1])
+        assert np.hypot(at[0] - 0.345, at[2] - g.CAR_AT[2]) + g.HOLE_R < g.PIPE_BORE
+        grip = sim.parts()["Sample grip"]["mesh"][0] + centre
+        assert grip[:, 0].max() < 0.345 - g.PIPE_R

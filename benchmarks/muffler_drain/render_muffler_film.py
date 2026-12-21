@@ -216,7 +216,7 @@ def visible_share(ctx, P, own) -> float:
 
 
 ROAD_RIM_W = {"B1-burn": 10.0, "B2-water": 10.0, "G4-drops": 8.0, "I1-drips": 8.0,
-              "I2-seal": 8.0, "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 9.5, "A2-inside": 8.0}
+              "I2-seal": 0.0, "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 9.5, "A2-inside": 8.0}
 
 
 def _lights(ctx, st):
@@ -233,6 +233,13 @@ def _lights(ctx, st):
     under = ctx["under"]
     under.data.size = 0.035 if label == "F4-through" else 0.067
     under.data.energy = bounce.data.energy = 0
+    if label in ("A1-fall", "I3-loop", "C1-under"):
+        # A broad road reflection from below bumper height. Identical rig on either side of the seam.
+        under.location = (0.0, -1.92, 0.09)
+        under.rotation_quaternion = Vector((0, 1.0, 0.19)).to_track_quat("-Z", "Y")
+        under.data.size = 1.43
+        under.data.color = (1.0, 0.88, 0.72)
+        under.data.energy = 2.0
     bounce.visible_glossy = bounce.visible_transmission = label == "A2-inside"
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
@@ -265,6 +272,8 @@ def _lights(ctx, st):
         aspect = 0.12 if label in ("A2-inside", "F4-through") else 0.46
         bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, aspect * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3", "F4")) else (1.0, 0.86, 0.72)
+        if label == "F4-through":
+            bounce.data.color = (0.82, 0.78, 0.72)
         bounce.data.energy = watts
     # Keep the low sun, flag the direct glare on the two open metal rims.
     sun.data.energy = MS.SUN * k * (0.68 if st["set"] == "pails" else 1.0)
@@ -275,6 +284,7 @@ def _lights(ctx, st):
         if not linked:
             n.inputs["Strength"].default_value = s * (0.10 + 0.90 * k)
     fill, w = ctx["fill"], FILL_W.get(st["segment"], 0.0)
+    fill.visible_glossy = label != "I2-seal"
     loc, aim = Vector(st["cam"]["loc"]), Vector(st["cam"]["target"])
     reach = (aim - loc).length
     fill.data.energy = w * reach**2 * 6.0

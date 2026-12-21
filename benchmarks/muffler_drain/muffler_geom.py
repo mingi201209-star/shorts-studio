@@ -199,9 +199,14 @@ BREACH = (0.031, 0.020)
 
 def breach_radius(scale, angle):
     """Torn lip in the bottom tangent plane. Large pits coalesce with small chips along the edge."""
-    return scale * (1 + 0.081 * np.sin(2*angle + 0.54) + 0.053 * np.cos(3*angle - 0.4)
-                    + 0.017 * np.sin(5*angle) + 0.028 * np.cos(11*angle) + 0.012 * np.sin(23*angle + 0.6)
-                    + 0.009 * np.cos(37*angle))
+    # Discrete pits coalesce at uneven intervals. The same radial field grows with the breach.
+    rim = 1 + 0.089*np.sin(2*angle + 0.54) + 0.047*np.cos(3*angle - 0.4)
+    for at, width, amount in ((-2.76, 0.24, -0.11), (-2.39, 0.11, 0.065), (-1.93, 0.07, -0.088),
+                              (-1.19, 0.27, 0.104), (-0.85, 0.053, -0.063), (-0.31, 0.16, -0.085),
+                              (0.32, 0.09, 0.072), (0.88, 0.19, -0.109), (1.08, 0.05, 0.037),
+                              (1.46, 0.09, 0.073), (2.18, 0.32, -0.12), (2.58, 0.065, 0.072)):
+        rim += amount * np.exp(-2 * (1 - np.cos(angle - at)) / width**2)
+    return scale * (rim + 0.013*np.sin(35*angle + 3*np.sin(7*angle)))
 
 
 def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, breach=0):
@@ -718,18 +723,18 @@ def pencil():
     return tuple(moved(m, (0, 0, 0.0035), lie) for m in (body, wood, tip))
 
 
-GAUGE_AT = (0.307, -2.085 - LIFT, CAR_AT[2])
+GAUGE_AT = (0.3275, -2.085 - LIFT, CAR_AT[2])
 
 
 def gauge():
-    """A steel sample carrying the same 1/8 inch bore, its right edge resting against the tailpipe lip."""
+    """A steel sample carrying the same 1/8 inch bore, its left side resting against the tailpipe lip."""
     a = np.linspace(0, 2 * math.pi, 96, endpoint=False)
     x, y = np.cos(a), np.sin(a)
     # Rounded corners, nicks and a chamfer on each face of the sheet.
     rim = (abs(x / 0.015)**10 + abs(y / 0.012)**10)**-0.1
     rim *= 1 - 0.009 * (1 + np.cos(17*a + 0.4)) * np.sin(3*a)**2
-    profile = [(HOLE_R, 0), (rim - 0.00023, 0), (rim, 0.00018), (rim, 0.00102),
-               (rim - 0.00023, 0.0012), (HOLE_R + 0.00011, 0.0012), (HOLE_R, 0.00109)]
+    profile = [(HOLE_R, 0), (rim - 0.00044, 0), (rim, 0.00018), (rim, 0.00089),
+               (rim - 0.00044, 0.0012), (HOLE_R + 0.00011, 0.0012), (HOLE_R, 0.00109)]
     rows = [np.stack((r*x, r*y, np.full_like(a, z)), 1) for r, z in profile]
     return moved(grid(rows, close_u=True, close_v=True), R=rot("x", math.pi / 2))
 
@@ -739,9 +744,9 @@ def sample_grip():
     jaws = []
     for face, sign in ((-0.0012, -1), (0, 1)):
         y = face + sign * 0.001
-        jaws.append(box((-0.012, y - 0.001, -0.018), (-0.005, y + 0.001, -0.0065), 0.00055))
-        jaws.append(sweep([(-0.0085, y, -0.016), (-0.009, y + sign * 0.002, -0.022),
-                           (-0.011, y + sign * 0.002, -0.027), (-0.017, -0.0006, -0.037)], 0.00135))
+        jaws.append(box((-0.0144, y - 0.001, -0.018), (-0.0105, y + 0.001, -0.0065), 0.00055))
+        jaws.append(sweep([(-0.0124, y, -0.016), (-0.0125, y + sign * 0.002, -0.022),
+                           (-0.013, y + sign * 0.002, -0.027), (-0.017, -0.0006, -0.037)], 0.00135))
     return join(*jaws, sweep([(-0.017, -0.0006, -0.036), (-0.023, -0.0006, -0.047),
                               (-0.047, -0.006, -0.15)], 0.0036))
 
