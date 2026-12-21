@@ -50,7 +50,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 4.6, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 3.0}
+FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 4.6, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 5.2}
 
 
 def arguments():
@@ -113,6 +113,19 @@ def build(source, samples=16, fx=True, trees=False):
     cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
     ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, moon=moon, bounce=bounce, under=under, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
                shown=[], groups={}, M=M)
+    # The small cards reflected in the two tools must not light the can or the pipe.
+    ctx["cards"] = {}
+    for shot, name, size in (("H3-pipe", "Comparison tab", 0.029), ("I2-seal", "Blade", 0.034)):
+        lamp = bpy.data.objects.new(name + " softbox", bpy.data.lights.new(name, "AREA"))
+        sc.collection.objects.link(lamp)
+        receiver = bpy.data.collections.new(name + " only")
+        receiver.objects.link(film[name])
+        lamp.light_linking.receiver_collection = receiver
+        lamp.rotation_mode = "QUATERNION"
+        lamp.visible_camera = lamp.visible_transmission = False
+        lamp.data.shape, lamp.data.size = "DISK", size
+        lamp.data.color = (0.91, 0.96, 1.0)
+        ctx["cards"][shot] = lamp
     # Limit road bounce to the tread. A broad unflagged fill leaves a hot spot on the pavement.
     ctx["tyre_fill"] = []
     for axle, offset, power in (("rear_right", (-0.31, -0.32, -0.20), 3.0),
@@ -255,6 +268,18 @@ def _lights(ctx, st):
     under.data.size = 0.035 if label == "F4-through" else 0.067
     under.data.energy = bounce.data.energy = 0
     bounce.visible_glossy = bounce.visible_transmission = label == "A2-inside"
+    for shot, lamp in ctx["cards"].items():
+        lamp.data.energy = 0
+        if shot == label:
+            if shot == "H3-pipe":
+                aim = Vector((0.328, -2.086, 0.222))
+                offset, watts = (0.015, -0.047, 0.008), 0.006
+            else:
+                aim = Vector((0.021, -1.76, 0.151))
+                offset, watts = (-0.009, -0.042, -0.012), 0.030
+            lamp.location = aim + Vector(offset)
+            lamp.rotation_quaternion = (-Vector(offset)).to_track_quat("-Z", "Y")
+            lamp.data.energy = watts
     for lamp, power in ctx["tyre_fill"]:
         lamp.data.energy = power if label in ("A1-fall", "I3-loop", "C1-under") else 0
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):

@@ -270,16 +270,14 @@ def cedar(cut):
 
 
 def rolled_stock():
-    """Coarse roll marks across a sheared sheet with a finer longitudinal scratch pattern."""
-    mt = R.pbr("Cold rolled gauge steel", (0.26, 0.26, 0.25), 0.34, 0.96)
+    """Straight pass lines under a single soft reflection on oxide-darkened sheet."""
+    mt = R.pbr("Cold rolled gauge steel", (0.046, 0.048, 0.05), 0.39, 0.96)
     b, co = R.bsdf(mt), WW._co(mt)
-    streaks = WW._noise(mt, _stretched(mt, co, (0.065, 1, 1)), 660, 4)
-    scratch = WW._noise(mt, _stretched(mt, co, (0.034, 1, 1)), 2700, 3)
-    wear = WW._ramp(mt, streaks, 0.28, 0.72)
-    _l(mt, WW._mix(mt, wear, (0.052, 0.053, 0.052), (0.164, 0.165, 0.160)), b.inputs["Base Color"])
-    _l(mt, WW._mixf(mt, wear, 0.35, 0.54), b.inputs["Roughness"])
-    relief = WW._math(mt, "ADD", streaks, WW._math(mt, "MULTIPLY", scratch, 0.19))
-    _l(mt, WW._bump(mt, relief, 0.20, 0.00016), b.inputs["Normal"])
+    lines = WW._noise(mt, _stretched(mt, co, (0.004, 1, 1)), 3050, 2)
+    wear = WW._ramp(mt, lines, 0.28, 0.72)
+    _l(mt, WW._mix(mt, wear, (0.040, 0.042, 0.044), (0.051, 0.053, 0.055)), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, wear, 0.38, 0.41), b.inputs["Roughness"])
+    _l(mt, WW._bump(mt, lines, 0.05, 0.00008), b.inputs["Normal"])
     return mt
 
 
@@ -289,18 +287,18 @@ def epoxy():
     b, co = R.bsdf(mt), WW._co(mt)
     b.inputs["Specular IOR Level"].default_value = 0.16
     lines = WW._noise(mt, _stretched(mt, co, (0.16, 1, 1)), 1580, 4)
-    grooves = WW._ramp(mt, lines, 0.29, 0.69, 0.19, 0.85)
+    grooves = WW._ramp(mt, lines, 0.29, 0.69, 0.34, 0.67)
     _l(mt, WW._mix(mt, grooves, (0.043, 0.041, 0.036), (0.102, 0.096, 0.086)), b.inputs["Base Color"])
     grain = WW._math(mt, "MULTIPLY", WW._noise(mt, co, 2800, 3), 0.77)
-    _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.36, 0.00031), b.inputs["Normal"])
+    _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.18, 0.00024), b.inputs["Normal"])
     return mt
 
 
 def materials(W, pavement) -> dict:
     M = {
         "can": can_steel(), "old": old_steel(), "inner": inner_steel(), "flaking": inner_steel(exterior=True),
-        "ferrule": metal("Satin tool ferrule", (0.088, 0.083, 0.076), 0.68, 0.42, bump=0.16),
-        "blade": metal("Scuffed spring steel", (0.27, 0.28, 0.29), 0.42, 0.26, (1.0, 14.0, 2.0)),
+        "ferrule": metal("Satin tool ferrule", (0.069, 0.082, 0.097), 0.68, 0.22, bump=0.16),
+        "blade": metal("Scuffed spring steel", (0.33, 0.37, 0.40), 0.37, 0.14, (1.0, 14.0, 2.0), bump=0.06),
         "lip": metal("Carbon on outlet", (0.056, 0.052, 0.046), 0.68, 0.70, rust=0.15),
         "tear": metal("Torn sheet", (0.22, 0.17, 0.12), 0.65, 0.45, bump=0.31, rust=0.75),
         "soot": metal("Pitted carbon scale", (0.039, 0.040, 0.041), 0.77, 0.56, bump=0.29, rust=0.28, metallic=0.22),

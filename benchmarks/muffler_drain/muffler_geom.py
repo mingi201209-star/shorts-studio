@@ -730,9 +730,8 @@ def gauge():
     """A steel sample carrying the same 1/8 inch bore, its left side resting against the tailpipe lip."""
     a = np.linspace(0, 2 * math.pi, 96, endpoint=False)
     x, y = np.cos(a), np.sin(a)
-    # Rounded corners, nicks and a chamfer on each face of the sheet.
-    rim = (abs(x / 0.015)**10 + abs(y / 0.012)**10)**-0.1
-    rim *= 1 - 0.009 * (1 + np.cos(17*a + 0.4)) * np.sin(3*a)**2
+    # Intersect the drill rays with four straight shears. Clip just the sharp tips.
+    rim = 1 / np.maximum.reduce((abs(x) / 0.015, abs(y) / 0.012, (abs(x) + abs(y)) / 0.0262))
     profile = [(HOLE_R, 0), (rim - 0.00044, 0), (rim, 0.00018), (rim, 0.00089),
                (rim - 0.00044, 0.0012), (HOLE_R + 0.00011, 0.0012), (HOLE_R, 0.00109)]
     rows = [np.stack((r*x, r*y, np.full_like(a, z)), 1) for r, z in profile]
@@ -783,7 +782,7 @@ def spatula():
 
 
 def putty(n=64, spread=1.0):
-    """Epoxy drawn into thin, broken tails along the stroke, seated on the oval steel."""
+    """Epoxy feathered along the stroke, seated on the oval steel."""
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     s = np.linspace(0.001, 1, 24)[:, None]
     # Irregular edge, with streaks of paste left behind on the right by the blade travelling left.
@@ -791,7 +790,7 @@ def putty(n=64, spread=1.0):
     r = 0.0105 * s * (1 + scallop + 0.08*np.sin(3*a + 0.65))
     sx, sy = 0.64 + 0.48 * spread, 0.79 + 0.14 * spread
     x, y = sx * r * np.cos(a), sy * r * np.sin(a)
-    tail = np.maximum(0, np.cos(a))**2 * (0.004 + 0.0028*np.sin(14*a) + 0.0013*np.cos(21*a))
+    tail = np.maximum(0, np.cos(a))**2 * (0.0032 + 0.0008*np.sin(8*a) + 0.0004*np.cos(13*a))
     x += spread * s**2 * (tail + 0.0016*np.sin(2*a))
     y *= 1 - 0.17 * spread
     back = B * (1 - np.sqrt(1 - (y / A)**2)) - 0.000012
@@ -799,7 +798,7 @@ def putty(n=64, spread=1.0):
     # Blade pressure flattens two tracks. Fine scratches in the same direction are shaded separately.
     for cy, width in ((-0.0034, 0.00077), (0.0022, 0.00048), (0.0046, 0.00038)):
         track = y - cy + 8*x*x + 0.04*x
-        thickness = thickness * (1 - 0.43 * spread * np.exp(-(track / width)**2))
+        thickness = thickness * (1 - 0.30 * spread * np.exp(-(track / width)**2))
     face, quads = grid(np.stack([x, y, back - thickness - 0.000008], 2), close_v=True)
     seat, _ = grid(np.stack([x, y, back], 2), close_v=True)
     # Close the central disk on both skins so the shadow cannot trace a pinhole.
