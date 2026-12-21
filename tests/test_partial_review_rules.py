@@ -1,11 +1,14 @@
 """The shared rules of partial reviews and job splitting: benchmarks/review_ranges.py and benchmarks/shard_plan.py."""
 import json
 import random
+import sys
+from pathlib import Path
 
 import pytest
 
-from benchmarks import review_ranges as RR
-from benchmarks import shard_plan as SP
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchmarks import review_ranges as RR  # noqa: E402
+from benchmarks import shard_plan as SP  # noqa: E402
 
 SHOTS = {"A": (0, 99), "B": (100, 149), "C": (150, 199), "D": (200, 999)}
 N = 1000

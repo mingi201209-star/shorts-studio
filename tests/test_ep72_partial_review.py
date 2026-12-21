@@ -2,15 +2,18 @@
 import hashlib
 import json
 import shutil
+import sys
+from pathlib import Path
 
 import pytest
 from PIL import Image
 
-from benchmarks import appearance_guard
-from benchmarks import review_ranges as RR
-from benchmarks.muffler_drain import muffler_timeline as tl
-from benchmarks.muffler_drain import review_request as rq
-from benchmarks.muffler_drain import silent_review as review
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchmarks import appearance_guard  # noqa: E402
+from benchmarks import review_ranges as RR  # noqa: E402
+from benchmarks.muffler_drain import muffler_timeline as tl  # noqa: E402
+from benchmarks.muffler_drain import review_request as rq  # noqa: E402
+from benchmarks.muffler_drain import silent_review as review  # noqa: E402
 
 needs_ffmpeg = pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="needs ffmpeg")
 PASS = {"status": "PASS", "problems": []}

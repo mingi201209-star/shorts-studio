@@ -2,12 +2,14 @@
 import json
 import sys
 import types
+from pathlib import Path
 
 import pytest
 from PIL import Image
 
-from benchmarks import appearance_guard, still_sheet
-from tests.test_still_check import _fake_run, _shard, _still_check
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchmarks import appearance_guard, still_sheet  # noqa: E402
+from tests.test_still_check import _fake_run, _shard, _still_check  # noqa: E402
 
 
 def _board(tmp, clips=(), shards=3, frames=4):
