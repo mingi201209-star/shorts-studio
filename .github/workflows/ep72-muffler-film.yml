@@ -106,6 +106,7 @@ jobs:
                                      run, artifacts["artifacts"], v2.frame_count(), verdict, verdict_changed)
               print("review=false")
           elif changed in (review_request.REEL_PATH, review_request.STILLS_PATH):
+              assert read("git", "diff", "--name-only", before, "HEAD") == changed, "the request must be the push's only change"
               req = review_request.plan(changed, json.loads(read("git", "show", "HEAD:" + changed)))
               print("review=false")
           else:

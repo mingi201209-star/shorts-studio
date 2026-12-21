@@ -101,6 +101,24 @@ def test_plan_of_a_reel_and_of_stills(plan):
     assert plan.run(gone)[0] is None
 
 
+@pytest.mark.parametrize("kind,request_", [("reel", {"shots": ["H3-pipe"], "margin": 0}), ("stills", {"stills": [0, 1, 2]})])
+@pytest.mark.parametrize("other", ["docs/x.md", "examples/experiments/still-check-request.json"])
+def test_a_partial_request_must_be_the_only_change_of_its_push(plan, kind, request_, other):
+    path = REQUESTS + f"muffler-review-{kind}.json"
+    before = plan.git("rev-parse", "HEAD")
+    plan.commit(**{path: request_, other: {"changed": True}})
+    out, err = plan.run(before)                            # both in one commit
+    assert out is None and "only change" in err
+    plan.git("reset", "-q", "--hard", before)
+    plan.commit(**{other: {"changed": True}})
+    alone = plan.git("rev-parse", "HEAD")
+    plan.commit(**{path: request_})
+    out, err = plan.run(before)                            # two commits, one push
+    assert out is None and "only change" in err
+    out, err = plan.run(alone)                             # the same request pushed on its own
+    assert out and out[kind] == "true", err
+
+
 def test_plan_of_the_full_review_is_as_it_was_and_no_reel_opens_it(plan):
     before = plan.git("rev-parse", "HEAD")
     plan.commit(**{REQUESTS + "muffler-silent-review.json": {"still_run": 7, "res_scale": 0.5}})
