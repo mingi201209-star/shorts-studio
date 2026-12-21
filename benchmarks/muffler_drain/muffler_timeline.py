@@ -292,7 +292,9 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "F4-through":
         a = word_at(6, "through") - 0.06
         k = 0 if t < a else min(len(sim.EATEN), 1 + int((t - a) * FPS))
-        s.update(can="cut", shell=k, rust=0.955, depth=POOL * (1 - 0.76 * _ease((t - a) / 0.42)), dirt=0.95,
+        # Exterior after repeated wet cycles. Show the remaining beads at the lip, not
+        # the flat cross section of the standing pool from the earlier demonstration.
+        s.update(can="cut", shell=k, rust=0.955, dirt=0.95,
                  leak_t=t - a - len(sim.EATEN) / FPS if t >= a else None)
     elif label == "G1-add":
         hit = word_at(7, "hole") + 0.04  # the bit breaks through

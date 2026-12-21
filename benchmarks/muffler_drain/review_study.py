@@ -17,7 +17,7 @@ normal = film._lights
 def lamps(ctx, st):
     normal(ctx, st)
     if mode in ("low", "high"):
-        ctx["bounce"].data.energy = 0.012 if mode == "low" else 0.030
+        ctx["bounce"].data.energy = 0.006 if mode == "low" else 0.065
 
 
 film._lights = lamps

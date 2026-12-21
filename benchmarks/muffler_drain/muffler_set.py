@@ -274,11 +274,11 @@ def epoxy():
     mt = R.pbr("Pressed exhaust cement", (0.095, 0.092, 0.082), 0.86)
     b, co = R.bsdf(mt), WW._co(mt)
     b.inputs["Specular IOR Level"].default_value = 0.16
-    lines = WW._noise(mt, _stretched(mt, co, (0.078, 1, 1)), 1240, 4)
-    grooves = WW._ramp(mt, lines, 0.37, 0.62, 0.05, 0.93)
-    _l(mt, WW._mix(mt, grooves, (0.036, 0.034, 0.030), (0.11, 0.104, 0.093)), b.inputs["Base Color"])
-    grain = WW._math(mt, "MULTIPLY", WW._noise(mt, co, 2800, 3), 0.24)
-    _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.55, 0.00048), b.inputs["Normal"])
+    lines = WW._noise(mt, _stretched(mt, co, (0.16, 1, 1)), 1580, 4)
+    grooves = WW._ramp(mt, lines, 0.29, 0.69, 0.19, 0.85)
+    _l(mt, WW._mix(mt, grooves, (0.047, 0.045, 0.039), (0.11, 0.104, 0.093)), b.inputs["Base Color"])
+    grain = WW._math(mt, "MULTIPLY", WW._noise(mt, co, 2800, 3), 0.77)
+    _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.36, 0.00031), b.inputs["Normal"])
     return mt
 
 
@@ -287,6 +287,7 @@ def materials(W, pavement) -> dict:
         "can": can_steel(), "old": old_steel(), "inner": inner_steel(), "flaking": inner_steel(exterior=True),
         "blade": metal("Scuffed spring steel", (0.27, 0.28, 0.29), 0.42, 0.26, (1.0, 14.0, 2.0)),
         "lip": metal("Carbon on outlet", (0.056, 0.052, 0.046), 0.68, 0.70, rust=0.15),
+        "tear": metal("Torn sheet", (0.22, 0.17, 0.12), 0.65, 0.45, bump=0.31, rust=0.75),
         "soot": metal("Pitted carbon scale", (0.039, 0.040, 0.041), 0.77, 0.56, bump=0.29, rust=0.28),
         "pipe": metal("Aluminised pipe", (0.47, 0.465, 0.44), 0.44, 0.45, rust=0.35),
         "weld": metal("Weld bead", (0.20, 0.18, 0.155), 0.46, 0.35, rust=0.55),
@@ -414,6 +415,17 @@ def film_parts(M) -> dict:
         o = VS.mesh_obj(name, V, F, [M[p["mat"]]], smooth=p["smooth"], part=p["part"])
         o.rotation_mode = "QUATERNION"
         o.hide_render = True
+        if name.startswith("cut shell ") and name.split()[-1].isdigit() and name != "cut shell 0":
+            # The rim joins the two skins. Leave the open cut plane and end caps alone.
+            o.data.materials.append(M["tear"])
+            faces = np.asarray(F)
+            across = (faces.min(1) < len(V)//2) & (faces.max(1) >= len(V)//2)
+            for i in np.flatnonzero(across):
+                x, y, z = V[faces[i]].mean(0)
+                if abs(x - G.BREACH[0]) < 0.023 and y > 0.001 and z < 0:
+                    poly = o.data.polygons[int(i)]
+                    poly.material_index = 1
+                    poly.use_smooth = False
         if name == "Tailpipe":
             # The last annulus joins the outer and inner sweeps. Its worn edge collects carbon.
             o.data.materials.append(M["lip"])

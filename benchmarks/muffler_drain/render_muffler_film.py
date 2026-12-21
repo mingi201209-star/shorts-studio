@@ -217,7 +217,7 @@ def visible_share(ctx, P, own) -> float:
 
 
 ROAD_RIM_W = {"B1-burn": 10.0, "B2-water": 10.0, "G4-drops": 8.0, "I1-drips": 8.0,
-              "I2-seal": 8.0, "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 11.0, "A2-inside": 8.0}
+              "I2-seal": 8.0, "C3-trip": 10.0, "D1-vapour": 10.0, "F2-stays": 9.5, "A2-inside": 8.0}
 
 
 def _lights(ctx, st):
@@ -240,8 +240,8 @@ def _lights(ctx, st):
             pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.31
             aim = Vector((-0.010, tl.CY + 0.044, 0.045))
         elif label == "F4-through":
-            pos, size, watts = (-0.008, -0.023, tl.LOW + 0.051), 0.036, 0.024
-            aim = Vector((0.038, -0.053, tl.LOW + 0.080))
+            pos, size, watts = (0.052, -0.017, tl.LOW + 0.099), 0.026, 0.024
+            aim = Vector((0.025, -0.042, tl.LOW + 0.084))
         else:
             # Light the surfaces above the pool. Neither emitter should be imaged in its surface.
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
@@ -253,7 +253,7 @@ def _lights(ctx, st):
             # At this angle the small inclined source draws a hard diagonal on the reflection.
             if label == "F2-stays":
                 under.data.energy = 0
-                watts = 0.235
+                watts = 0.318
             aim = Vector((aim.x, 0.022, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
