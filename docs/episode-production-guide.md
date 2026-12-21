@@ -220,6 +220,8 @@ summary (changed / still weak) and continue unless they object.
        seat (magenta = the contact check's floating or unseated parts).
      - The part (yellow box) is not hidden.
    - Fix, push the request again, look again. Only a PASS sheet goes on to the preview.
+   - Only some shots changed since the last silent review? Look at a reel of them first, then this check, then the full review
+     (`docs/partial-reviews.md`; also `board_shards` and `stills_only` for this check). A reel approves nothing.
 1. Copy `.github/workflows/ep60-fuel-film.yml` → `epNN-<x>-film.yml`; change script, grep tag, artifact names, request path.
    Add a retrying asset-fetch step before rendering.
 2. Write `examples/experiments/<x>-film-request.json` (low res first), commit, push. Schedule a check-in (`send_later`), do not
