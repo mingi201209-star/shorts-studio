@@ -242,6 +242,11 @@ def _lights(ctx, st):
         elif label == "F4-through":
             pos, size, watts = (0.052, -0.017, tl.LOW + 0.099), 0.026, 0.024
             aim = Vector((0.025, -0.042, tl.LOW + 0.084))
+            # Weak scatter from the lower wall reveals the underside of the bend.
+            under.location = (0.014, -0.024, tl.LOW + 0.045)
+            under.rotation_quaternion = Vector((0.018, -0.027, 0.033)).to_track_quat("-Z", "Y")
+            under.data.color = (0.79, 0.80, 0.83)
+            under.data.energy = 0.009
         else:
             # Light the surfaces above the pool. Neither emitter should be imaged in its surface.
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
@@ -257,7 +262,7 @@ def _lights(ctx, st):
             aim = Vector((aim.x, 0.022, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        aspect = 0.46 if under.data.energy or label == "F2-stays" else 0.12
+        aspect = 0.12 if label in ("A2-inside", "F4-through") else 0.46
         bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, aspect * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3", "F4")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts

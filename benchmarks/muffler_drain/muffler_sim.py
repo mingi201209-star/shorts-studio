@@ -83,8 +83,9 @@ def parts() -> dict:
     # F4 is an exterior view. Close the far side of the cutaway so the leak opens into the can, not the sky.
     add("Opposite wall", "muffler", G.moved(G.shell(True, hole=False), R=G.rot("x", math.pi)), "inner")
     # The return leg is on the removed side of the cutaway, carried by the same two dividers.
-    add("Return tube", "muffler", G.sweep([(-G.TUBE_END, -0.051, 0.015), (G.TUBE_END, -0.051, 0.015)],
-                                          0.014, 48, 0.0126), "soot")
+    path = G.arc_path([(-G.TUBE_END, -0.063, 0.009), (0.004, -0.063, 0.009),
+                       (0.061, -0.040, 0.022), (G.TUBE_END, -0.040, 0.022)], r=0.052)
+    add("Return tube", "muffler", G.sweep(path, 0.014, 48, 0.0126), "soot")
     add("Far dividers", "muffler", G.moved(G.join(*(G.baffle(x) for x in G.BAFFLES)), R=G.rot("z", math.pi)), "soot")
     for i, lv in enumerate(EATEN, 1):
         add(f"cut shell {i}", "muffler", G.shell(True, hole=False, breach=lv), "inner")
