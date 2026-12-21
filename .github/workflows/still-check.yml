@@ -5,6 +5,9 @@ name: Still check (key frames at 270x480 from four angles, solid and wireframe, 
 # every `clip_every` frames), the opening's subject in frame over the first second, each part shot's part in view.
 # Measured on EP.65 (2026-12-18): 1 min 39 s with the caches filled, 1 min 52 s on a branch's first run (it fills them:
 # Blender, the car, the assets). The checks without rendering run in `scan_shards` processes (3) beside the renders.
+# Two optional request keys (docs/partial-reviews.md): "board_shards": N renders the key frames in N jobs and judges them once, in
+# `board`; "stills_only": true leaves out the checks without rendering, so the run judges nothing and cannot open a silent review
+# (no ep72-board). A request without them is one `still` job, as always.
 # Starts only when the request file changes. Never uploads anything.
 on:
   push:
@@ -19,7 +22,38 @@ env:
   CAR: guardrail-car-cc0-pinned-a82e0582.blend
   CAR_SHA256: a82e05825f907cc99678ab12855527552e34323b31ae801625af4a0f563ed877
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      stills_only: ${{ steps.p.outputs.stills_only }}
+      sharded: ${{ steps.p.outputs.sharded }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/shard_plan.py
+            /examples/experiments/still-check-request.json
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          sys.path.insert(0, ".")
+          from benchmarks.shard_plan import still_plan
+          plan = still_plan(json.load(open("examples/experiments/still-check-request.json")))
+          for k, v in plan.items():
+              print(f"{k}={json.dumps(v)}")
+          PY
+          cat "$GITHUB_OUTPUT"
   still:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.ref_name == 'ep72-muffler-drain' && 30 || 15 }}
     steps:
@@ -169,6 +203,10 @@ jobs:
           FLAGS: ${{ steps.req.outputs.flags }}
           SHARDS: ${{ steps.req.outputs.shards }}
           BUDGET: ${{ steps.req.outputs.budget }}
+          ROLE: ${{ matrix.role }}               # all: everything here; board: one shard of the key frames; scan: the checks only
+          KEY_SHARD: ${{ matrix.shard }}
+          LOG: ${{ matrix.role == 'all' && 'blender.log' || format('blender-{0}.log', matrix.index) }}
+          STILLS_ONLY: ${{ needs.plan.outputs.stills_only }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/still"
@@ -177,30 +215,128 @@ jobs:
                    --renderer "$RENDERER" --source "$RUNNER_TEMP/source/$CAR" --out "$RUNNER_TEMP/still" --frames "$FRAMES" \
                    --clip-every "$CLIP_EVERY" --samples "$SAMPLES" "$@"; }
           pids=()
-          for i in $(seq 0 $((SHARDS - 1))); do
-            bl --part scan --shard "$i/$SHARDS" --scan-budget "$BUDGET" --no-trees --no-fx > "$RUNNER_TEMP/still/scan-$i.log" 2>&1 &
-            pids+=($!)
-          done
-          # shellcheck disable=SC2086
-          bl --part render $FLAGS > "$RUNNER_TEMP/still/blender.log" 2>&1 || { tail -60 "$RUNNER_TEMP/still/blender.log"; kill "${pids[@]}" || true; exit 1; }
+          if [ "$ROLE" != board ] && [ "$STILLS_ONLY" != true ]; then
+            for i in $(seq 0 $((SHARDS - 1))); do
+              bl --part scan --shard "$i/$SHARDS" --scan-budget "$BUDGET" --no-trees --no-fx > "$RUNNER_TEMP/still/scan-$i.log" 2>&1 &
+              pids+=($!)
+            done
+          fi
+          if [ "$ROLE" != scan ]; then
+            # shellcheck disable=SC2086
+            bl --part render --key-shard "$KEY_SHARD" $FLAGS > "$RUNNER_TEMP/still/$LOG" 2>&1 || { tail -60 "$RUNNER_TEMP/still/$LOG"; kill "${pids[@]}" || true; exit 1; }
+          fi
           failed=0
           for i in "${!pids[@]}"; do
             wait "${pids[$i]}" || { echo "scan $i/$SHARDS failed:"; tail -60 "$RUNNER_TEMP/still/scan-$i.log"; failed=1; }
           done
-          grep -hE "_BUILD |STILL_" "$RUNNER_TEMP/still/blender.log" "$RUNNER_TEMP/still"/scan-*.log | cut -c1-400 || true
+          grep -hE "_BUILD |STILL_" "$RUNNER_TEMP/still"/blender*.log "$RUNNER_TEMP/still"/scan-*.log | cut -c1-400 || true
           echo "Blender: $(( $(date +%s) - start )) s"
           exit "$failed"
+      - if: matrix.role == 'all'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Sheets and verdict
+        id: sheet
+        if: matrix.role == 'all'
+        continue-on-error: true
+        env:
+          JUDGE: ${{ needs.plan.outputs.stills_only == 'true' && '--stills-only' || '' }}
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet --disable-pip-version-check Pillow==13.0.0 numpy
+          cd "$GITHUB_WORKSPACE"
+          python -m benchmarks.still_sheet "$RUNNER_TEMP/still" $JUDGE | tee "$RUNNER_TEMP/still/verdict.txt"
+      - name: Summary and a small copy of the sheet in the log
+        if: always() && matrix.role == 'all'
+        run: |
+          s="$RUNNER_TEMP/still"
+          [ -f "$s/summary.md" ] && cat "$s/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$s/still-sheet-half.jpg" ]; then
+            python -c "from PIL import Image; im = Image.open('$s/still-sheet-half.jpg'); im.resize((im.width // 2, im.height // 2)).save('$s/still-sheet-quarter.jpg', quality=70)"
+            echo "SHEET_B64_START"; base64 -w0 "$s/still-sheet-quarter.jpg"; echo ""; echo "SHEET_B64_END"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && matrix.role == 'all'
+        with:
+          name: still-check
+          path: |
+            ${{ runner.temp }}/still/still-sheet*
+            ${{ runner.temp }}/still/*.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/verdict.txt
+            ${{ runner.temp }}/still/blender*.log
+            ${{ runner.temp }}/still/scan-*.log
+            ${{ runner.temp }}/still/panels/
+          if-no-files-found: error
+          retention-days: 14
+      - name: EP71 storyboard for review
+        if: always() && matrix.role == 'all' && github.ref == 'refs/heads/codex/ep71-differential'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ep71-board
+          path: |
+            ${{ runner.temp }}/still/*.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/still-sheet-half.jpg
+            ${{ runner.temp }}/still/panels/*_camera_solid.png
+          retention-days: 7
+      - name: EP72 camera frames and verdict for visual review
+        if: always() && matrix.role == 'all' && needs.plan.outputs.stills_only == 'false' && github.ref == 'refs/heads/ep72-muffler-drain'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ep72-board
+          path: |
+            ${{ runner.temp }}/still/panels/*_rim62.png
+            ${{ runner.temp }}/still/still-check-report.json
+            ${{ runner.temp }}/still/summary.md
+            ${{ runner.temp }}/still/still-sheet-half.jpg
+            ${{ runner.temp }}/still/panels/*_camera_solid.png
+          retention-days: 14
+      - name: Fail the run if a check failed
+        if: steps.sheet.outcome == 'failure'
+        run: |
+          cat "$RUNNER_TEMP/still/verdict.txt" || true
+          exit 1
+      - name: This job's part of the board (the board job judges them together)
+        if: always() && matrix.role != 'all'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: still-part-${{ matrix.index }}
+          path: ${{ runner.temp }}/still/
+          if-no-files-found: error
+          retention-days: 7
+  board:
+    needs: [plan, still]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.sharded == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/
+            /assets/fonts/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: still-part-*
+          path: ${{ runner.temp }}/still
+          merge-multiple: true
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
       - name: Sheets and verdict
         id: sheet
         continue-on-error: true
+        env:
+          JUDGE: ${{ needs.plan.outputs.stills_only == 'true' && '--stills-only' || '' }}
         run: |
           set -euo pipefail
           python -m pip install --quiet --disable-pip-version-check Pillow==13.0.0 numpy
           cd "$GITHUB_WORKSPACE"
-          python -m benchmarks.still_sheet "$RUNNER_TEMP/still" | tee "$RUNNER_TEMP/still/verdict.txt"
+          python -m benchmarks.still_sheet "$RUNNER_TEMP/still" $JUDGE | tee "$RUNNER_TEMP/still/verdict.txt"
       - name: Summary and a small copy of the sheet in the log
         if: always()
         run: |
@@ -219,24 +355,13 @@ jobs:
             ${{ runner.temp }}/still/*.json
             ${{ runner.temp }}/still/summary.md
             ${{ runner.temp }}/still/verdict.txt
-            ${{ runner.temp }}/still/blender.log
+            ${{ runner.temp }}/still/blender*.log
             ${{ runner.temp }}/still/scan-*.log
             ${{ runner.temp }}/still/panels/
           if-no-files-found: error
           retention-days: 14
-      - name: EP71 storyboard for review
-        if: always() && github.ref == 'refs/heads/codex/ep71-differential'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: ep71-board
-          path: |
-            ${{ runner.temp }}/still/*.json
-            ${{ runner.temp }}/still/summary.md
-            ${{ runner.temp }}/still/still-sheet-half.jpg
-            ${{ runner.temp }}/still/panels/*_camera_solid.png
-          retention-days: 7
       - name: EP72 camera frames and verdict for visual review
-        if: always() && github.ref == 'refs/heads/ep72-muffler-drain'
+        if: always() && needs.plan.outputs.stills_only == 'false' && github.ref == 'refs/heads/ep72-muffler-drain'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ep72-board

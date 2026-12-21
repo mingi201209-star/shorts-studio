@@ -8,7 +8,11 @@ DIR/summary.md. Exits 1 when a check fails: no_clipping, no_floating (benchmarks
 without a contact check fails it), opening_hook, part_visible, say_show or realism (from DIR/still-scan.json when the checks ran in a
 process of their own, or merged from DIR/still-scan-I.json when they ran in N: a missing one fails no_clipping).
 
-  python -m benchmarks.still_sheet DIR"""
+When the key frames were rendered in N jobs (still-check-I.json) they are put together first and judged once, as one board; a missing,
+repeated or odd shard fails. --stills-only: the checks without rendering were left out on request, so nothing is judged: the sheets,
+and "판정 아님" where a verdict would be. The run also writes appearance.json (benchmarks/appearance_guard.py), which decides nothing.
+
+  python -m benchmarks.still_sheet DIR [--stills-only]"""
 from __future__ import annotations
 
 import json
@@ -18,6 +22,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from benchmarks import appearance_guard
 from benchmarks import part_contact as PC
 from benchmarks.realism.params import realism_rule
 from benchmarks import say_show as SS
@@ -33,6 +38,9 @@ ORDER = [("camera_solid", "CAMERA"), ("front_solid", "FRONT"), ("side_solid", "S
 GATES = ("no_clipping", PC.GATE, "opening_hook", "part_visible", SS.GATE)
 RED, GREEN, CYAN, YELLOW, WHITE = (255, 70, 60), (90, 220, 120), (60, 230, 255), (255, 214, 0), (240, 240, 240)
 ORANGE = (255, 150, 40)
+NOT_JUDGED = "판정 아님"
+BOARD = "board_shards"
+SAME = ("renderer", "size", "fps", "frame_count", "trees", "fx", "realism", "key_all")     # every shard of a board: one scene
 MAGENTA = (255, 60, 255)
 
 
@@ -153,6 +161,48 @@ def scan_report(out: Path) -> dict | None:
     return merged
 
 
+def board_report(out: Path) -> tuple[dict, list[str]]:
+    """The renders' report and what is wrong with its shards: DIR/still-check.json, or DIR/still-check-I.json put together."""
+    shards = sorted((int(m.group(1)), q) for q in out.glob("still-check-*.json") if (m := re.fullmatch(r"still-check-(\d+)\.json", q.name)))
+    if not shards:
+        return json.loads((out / "still-check.json").read_text()), []
+    parts = [json.loads(q.read_text()) for _i, q in shards]
+    problems, first = [], parts[0]
+    n = max(int(p["key_shard"][1]) for p in parts)
+    got = sorted(int(p["key_shard"][0]) for p in parts)
+    if got != list(range(n)):
+        problems.append(f"board shards {got} of {n}: one is missing or repeated")
+    if any(int(p["key_shard"][1]) != n for p in parts):
+        problems.append("the shards split the board into different numbers of parts")
+    for k in SAME:
+        if any(p.get(k) != first.get(k) for p in parts):
+            problems.append(f"the shards differ in {k}")
+    rows = sorted((r for p in parts for r in p["key_frames"]), key=lambda r: r["frame"])
+    frames = [r["frame"] for r in rows]
+    if twice := sorted({f for f in frames if frames.count(f) > 1}):
+        problems.append(f"key frames rendered twice: {twice[:10]}")
+    if lost := sorted(set(first["key_all"]) - set(frames)):
+        problems.append(f"key frames missing: {lost[:10]}")
+    if odd := sorted(set(frames) - set(first["key_all"])):
+        problems.append(f"key frames nobody asked for: {odd[:10]}")
+    if gone := [r["frame"] for r in rows if not all((out / q).is_file() for q in r["panels"].values())]:
+        problems.append(f"key frames without all their pictures: {gone[:10]}")
+    secs = [p.get("seconds", {}).get("total") for p in parts]
+    rep = {k: v for k, v in first.items() if k not in ("key_shard", "key_all")}
+    rep.update({k: p[k] for k in (SS.GATE,) for p in parts if k in p})
+    rep.update(key_frames=rows, seconds={"total": max((s for s in secs if s is not None), default=None), "shards": secs})
+    return rep, problems
+
+
+def not_judged(rep: dict, v: dict) -> dict:
+    """A --stills-only run's report: no gate has a status, whatever was measured on the way."""
+    why = "stills_only: the checks without rendering were not run"
+    return {**v, "status": NOT_JUDGED, "stills_only": True, "failed": [],
+            "gates": {k: {"status": NOT_JUDGED, "problems": [], "note": why} for k in v["gates"]},
+            "warnings": v["warnings"] + [f"frame {r['frame']} ({r['segment']}): parts clip: {', '.join(r['clips'][:4])}"
+                                         for r in rep["key_frames"] if r["clips"]]}
+
+
 def verdict(rep: dict) -> dict:
     gates = {k: rep.get(k, {"status": "SKIP", "problems": ["not run"]}) for k in GATES}
     gates[PC.GATE] = PC.contact_rule(rep.get("renderer", ""), rep.get(PC.GATE))     # EP.71 on: parts seated, nothing floats
@@ -203,9 +253,11 @@ def summary(rep: dict, v: dict) -> str:
 
 
 def main(argv: list[str]) -> int:
-    out = Path(argv[0])
-    rep = json.loads((out / "still-check.json").read_text())
+    out, stills_only = Path(argv[0]), "--stills-only" in argv[1:]
+    rep, board_problems = board_report(out)
     sc = scan_report(out)
+    if sc is None and "shards" in (rep.get("seconds") or {}) and not stills_only:
+        board_problems.append("the checks without rendering are missing (their job failed?)")
     if sc is not None:                                         # the checks without rendering, run beside the renders (CI)
         rep.update({k: sc[k] for k in GATES if k in sc})
         rep["seconds"] = {"render": rep.get("seconds"), "scan": sc.get("seconds")}
@@ -222,12 +274,20 @@ def main(argv: list[str]) -> int:
     whole.save(out / "still-sheet.png")
     whole.resize((whole.width // 2, whole.height // 2), Image.LANCZOS).save(out / "still-sheet-half.jpg", quality=82)
     v = verdict(rep)
+    if stills_only:
+        v = not_judged(rep, v)
+    if board_problems:                                         # not a board: a failure, also of a run that judges nothing
+        v["status"] = "FAIL"
+        v["failed"].append(BOARD)
+        v["gates"][BOARD] = {"status": "FAIL", "problems": board_problems}
     (out / "still-check-report.json").write_text(json.dumps(v, indent=1))
     (out / "summary.md").write_text(summary(rep, v))
     print(f"STILL_CHECK {v['status']} " + json.dumps({k: g.get("status") for k, g in v["gates"].items()}))
     for k in v["failed"]:
         for p in v["gates"][k].get("problems", [])[:10]:
             print(f"  {k}: {p}")
+    appearance_guard.write(({"frame": r["frame"], "segment": r["segment"], "box": r.get("part_box"), "path": out / r["panels"]["camera_solid"]}
+                            for r in rep["key_frames"]), out)
     return 1 if v["status"] == "FAIL" else 0
 
 
