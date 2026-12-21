@@ -45,7 +45,7 @@ def _stretched(mt, co, scale):
     return m.outputs["Vector"]
 
 
-def metal(name, colour, rough, grime=0.35, grain=None, bump=0.12, rust=0.0):
+def metal(name, colour, rough, grime=0.35, grain=None, bump=0.12, rust=0.0, metallic=1.0):
     """Worn bare metal: a rolled or brushed grain, a film of road dirt in blotches, rust starting where the dirt sits."""
     mt = R.pbr(name, colour, rough, 1.0)
     b, co = R.bsdf(mt), WW._co(mt)
@@ -55,10 +55,10 @@ def metal(name, colour, rough, grime=0.35, grain=None, bump=0.12, rust=0.0):
     if rust:
         spots = WW._ramp(mt, WW._noise(mt, co, 85.0, 9.0, 0.66), 0.60 - 0.12 * rust, 0.74 - 0.12 * rust)
         dirty = WW._mix(mt, spots, dirty, (0.15, 0.066, 0.030))
-        _l(mt, WW._mixf(mt, spots, 1.0, 0.12), b.inputs["Metallic"])
+        _l(mt, WW._mixf(mt, spots, metallic, 0.12), b.inputs["Metallic"])
         film = WW._math(mt, "MAXIMUM", film, spots)
     else:
-        _l(mt, WW._mixf(mt, film, 1.0, 0.25), b.inputs["Metallic"])
+        _l(mt, WW._mixf(mt, film, metallic, 0.25), b.inputs["Metallic"])
     _l(mt, dirty, b.inputs["Base Color"])
     _l(mt, WW._math(mt, "ADD", WW._mixf(mt, film, rough, 0.82), WW._ramp(mt, fine, 0.3, 0.7, -0.06, 0.08), clamp=True), b.inputs["Roughness"])
     _l(mt, WW._bump(mt, fine, bump, 0.0004), b.inputs["Normal"])
@@ -288,7 +288,7 @@ def materials(W, pavement) -> dict:
         "blade": metal("Scuffed spring steel", (0.27, 0.28, 0.29), 0.42, 0.26, (1.0, 14.0, 2.0)),
         "lip": metal("Carbon on outlet", (0.056, 0.052, 0.046), 0.68, 0.70, rust=0.15),
         "tear": metal("Torn sheet", (0.22, 0.17, 0.12), 0.65, 0.45, bump=0.31, rust=0.75),
-        "soot": metal("Pitted carbon scale", (0.039, 0.040, 0.041), 0.77, 0.56, bump=0.29, rust=0.28),
+        "soot": metal("Pitted carbon scale", (0.039, 0.040, 0.041), 0.77, 0.56, bump=0.29, rust=0.28, metallic=0.22),
         "pipe": metal("Aluminised pipe", (0.47, 0.465, 0.44), 0.44, 0.45, rust=0.35),
         "weld": metal("Weld bead", (0.20, 0.18, 0.155), 0.46, 0.35, rust=0.55),
         "rod": metal("Hanger steel", (0.105, 0.10, 0.095), 0.52, 0.5, rust=0.45),

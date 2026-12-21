@@ -21,6 +21,6 @@ def lamps(ctx, st):
 
 
 film._lights = lamps
-for mode in ("base", "003", "015", "026", "042"):
+for mode in ("base", "004", "008", "016", "024"):
     for f in (0, 312, 736, 800, 808, 820, 1080, 1130, 1186, 1194, 1201, 1236) if mode == "base" else (808,):
         film.render_one(ctx, f, segs, a.out / f"{f:05d}_{mode}_camera_solid.png")

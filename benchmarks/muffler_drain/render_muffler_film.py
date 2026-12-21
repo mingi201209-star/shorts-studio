@@ -104,7 +104,6 @@ def build(source, samples=16, fx=True, trees=False):
     under.visible_camera = under.visible_glossy = under.visible_transmission = False
     under.data.specular_factor = 0.0
     under.data.shape = "DISK"
-    under.data.size = 0.067
     fill = bpy.data.objects.new("Sky bounce", bpy.data.lights.new("Sky bounce", "AREA"))
     sc.collection.objects.link(fill)
     fill.data.shape, fill.data.color = "DISK", (0.80, 0.88, 1.0)
@@ -232,6 +231,7 @@ def _lights(ctx, st):
     ctx["moon"].data.energy = MS.SUN * 0.11 * (1 - k)
     bounce = ctx["bounce"]
     under = ctx["under"]
+    under.data.size = 0.035 if label == "F4-through" else 0.067
     under.data.energy = bounce.data.energy = 0
     bounce.visible_glossy = bounce.visible_transmission = label == "A2-inside"
     if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
@@ -243,10 +243,10 @@ def _lights(ctx, st):
             pos, size, watts = (0.052, -0.017, tl.LOW + 0.099), 0.026, 0.024
             aim = Vector((0.025, -0.042, tl.LOW + 0.084))
             # Weak scatter from the lower wall reveals the underside of the bend.
-            under.location = (0.014, -0.024, tl.LOW + 0.045)
-            under.rotation_quaternion = Vector((0.018, -0.027, 0.033)).to_track_quat("-Z", "Y")
+            under.location = (0.035, -0.013, tl.LOW + 0.047)
+            under.rotation_quaternion = Vector((-0.004, -0.038, 0.031)).to_track_quat("-Z", "Y")
             under.data.color = (0.79, 0.80, 0.83)
-            under.data.energy = 0.009
+            under.data.energy = 0.012
         else:
             # Light the surfaces above the pool. Neither emitter should be imaged in its surface.
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
