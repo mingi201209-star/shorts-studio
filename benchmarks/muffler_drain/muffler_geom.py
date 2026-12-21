@@ -786,11 +786,11 @@ def putty(n=64, spread=1.0):
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     s = np.linspace(0.001, 1, 24)[:, None]
     # Irregular edge, with streaks of paste left behind on the right by the blade travelling left.
-    scallop = 0.047*np.sin(7*a) + 0.034*np.sin(13*a + 1) + 0.022*np.sin(23*a)
+    scallop = 0.036*np.sin(7*a) + 0.022*np.sin(13*a + 1) + 0.012*np.sin(23*a)
     r = 0.0105 * s * (1 + scallop + 0.08*np.sin(3*a + 0.65))
     sx, sy = 0.64 + 0.48 * spread, 0.79 + 0.14 * spread
     x, y = sx * r * np.cos(a), sy * r * np.sin(a)
-    tail = np.maximum(0, np.cos(a))**2 * (0.0032 + 0.0008*np.sin(8*a) + 0.0004*np.cos(13*a))
+    tail = np.maximum(0, np.cos(a))**2 * (0.0026 + 0.00048*np.sin(7*a) + 0.00032*np.cos(12*a))
     x += spread * s**2 * (tail + 0.0016*np.sin(2*a))
     y *= 1 - 0.17 * spread
     back = B * (1 - np.sqrt(1 - (y / A)**2)) - 0.000012

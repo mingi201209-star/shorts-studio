@@ -275,7 +275,7 @@ def rolled_stock():
     b, co = R.bsdf(mt), WW._co(mt)
     lines = WW._noise(mt, _stretched(mt, co, (0.004, 1, 1)), 3050, 2)
     wear = WW._ramp(mt, lines, 0.28, 0.72)
-    _l(mt, WW._mix(mt, wear, (0.040, 0.042, 0.044), (0.051, 0.053, 0.055)), b.inputs["Base Color"])
+    _l(mt, WW._mix(mt, wear, (0.030, 0.031, 0.032), (0.038, 0.039, 0.040)), b.inputs["Base Color"])
     _l(mt, WW._mixf(mt, wear, 0.38, 0.41), b.inputs["Roughness"])
     _l(mt, WW._bump(mt, lines, 0.05, 0.00008), b.inputs["Normal"])
     return mt
@@ -286,8 +286,8 @@ def epoxy():
     mt = R.pbr("Pressed exhaust cement", (0.095, 0.092, 0.082), 0.86)
     b, co = R.bsdf(mt), WW._co(mt)
     b.inputs["Specular IOR Level"].default_value = 0.16
-    lines = WW._noise(mt, _stretched(mt, co, (0.16, 1, 1)), 1580, 4)
-    grooves = WW._ramp(mt, lines, 0.29, 0.69, 0.34, 0.67)
+    lines = WW._noise(mt, _stretched(mt, co, (0.41, 1, 1)), 1820, 4)
+    grooves = WW._ramp(mt, lines, 0.29, 0.69, 0.30, 0.62)
     _l(mt, WW._mix(mt, grooves, (0.043, 0.041, 0.036), (0.102, 0.096, 0.086)), b.inputs["Base Color"])
     grain = WW._math(mt, "MULTIPLY", WW._noise(mt, co, 2800, 3), 0.77)
     _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.18, 0.00024), b.inputs["Normal"])

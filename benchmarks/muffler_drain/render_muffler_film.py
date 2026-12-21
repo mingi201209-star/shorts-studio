@@ -50,7 +50,7 @@ SEATS = sim.SEATS
 # bevelled where metal has a machined or folded edge; the rest is too thin, or rounded already
 BEVELLED = ("stand_0", "stand_1", "press", "left_bracket", "right_bracket", "tail_bracket", "left_rubber", "right_rubber", "tail_rubber",
             "left_clamp", "right_clamp", "pencil")
-FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 4.6, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 5.2}
+FILL_W = {"A2-inside": 1.6, "C1-under": 2.5, "C2-muffler": 2.0, "F4-through": 4.6, "H3-pipe": 1.0, "G4-drops": 0.65, "G2-lowest": 1.6, "G3-drip": 1.6, "H1-reveal": 5.8, "F2-stays": 0.8, "F3-nights": 0.6, "I2-seal": 5.7}
 
 
 def arguments():
@@ -125,6 +125,8 @@ def build(source, samples=16, fx=True, trees=False):
         lamp.visible_camera = lamp.visible_transmission = False
         lamp.data.shape, lamp.data.size = "DISK", size
         lamp.data.color = (0.91, 0.96, 1.0)
+        if shot == "H3-pipe":
+            lamp.data.shape, lamp.data.size_y = "ELLIPSE", 0.012
         ctx["cards"][shot] = lamp
     # Limit road bounce to the tread. A broad unflagged fill leaves a hot spot on the pavement.
     ctx["tyre_fill"] = []
@@ -273,10 +275,10 @@ def _lights(ctx, st):
         if shot == label:
             if shot == "H3-pipe":
                 aim = Vector((0.328, -2.086, 0.222))
-                offset, watts = (0.015, -0.047, 0.008), 0.006
+                offset, watts = (0.018, -0.035, 0.005), 0.0065
             else:
                 aim = Vector((0.021, -1.76, 0.151))
-                offset, watts = (-0.009, -0.042, -0.012), 0.030
+                offset, watts = (-0.009, -0.042, -0.012), 0.046
             lamp.location = aim + Vector(offset)
             lamp.rotation_quaternion = (-Vector(offset)).to_track_quat("-Z", "Y")
             lamp.data.energy = watts

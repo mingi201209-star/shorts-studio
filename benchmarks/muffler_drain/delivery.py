@@ -10,11 +10,23 @@ VERDICT_PATH = "docs/episodes/ep72-level-c.json"
 def _report_lines(text):
     """Only prose and headings outside Markdown code examples can carry a decision."""
     fence = None
+    comment = False
     for line in text.expandtabs(4).splitlines():
         if fence:
             if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
                 fence = None
             continue
+        # Hidden text cannot grant permission or close a visible code fence.
+        if comment:
+            _, end, line = line.partition("-->")
+            if not end:
+                continue
+            comment = False
+        while "<!--" in line:
+            before, _, rest = line.partition("<!--")
+            _, end, after = rest.partition("-->")
+            comment = not end
+            line = before + " " + after
         start = re.match(r" {0,3}(`{3,}|~{3,})", line)
         if start:
             fence = start[1]
@@ -23,17 +35,23 @@ def _report_lines(text):
 
 
 def _check_permission(lines):
-    """If the reviewer supplied a separate full-render decision it must explicitly agree."""
-    sections = [i for i, line in enumerate(lines)
-                if re.match(r"^#{1,6}\s+본\s*렌더(?:\s*\([^)]*\))?\s*(?:허락|허용|승인|불허|여부|$)", line)]
-    if not sections:
-        return
+    """Require a separate, unambiguous permission section in the visible review."""
+    sections = [i for i, line in enumerate(lines) if re.fullmatch(
+        r"#{1,6}\s+(?:1080\s*[x×]\s*1920\s*)?본\s*렌더(?:\s*\(1080\s*[x×]\s*1920\))?"
+        r"\s*(?:허락|허용|승인|판정|여부)(?:\s*여부)?", line)]
+    if len(sections) != 1:
+        raise ValueError("Require one full-render permission section alongside the decision heading")
     i = sections[0]
     stop = next((k for k in range(i + 1, len(lines)) if re.match(r"^#{1,6}\s", lines[k])), len(lines))
     body = " ".join(lines[i + 1:stop]).replace("*", "")
-    allow = re.match(r"^(?:본\s*렌더(?:를)?\s*)?(?:허락|허용|승인)(?:합니다|됩니다)?(?:[.!。]|$)", body)
-    contradiction = re.search(r"불허|조건부|반려|보류|허락하지|허용하지|승인하지|시작할 수 없|시작하면 안", body)
-    if len(sections) != 1 or not allow or contradiction:
+    allow = re.match(r"^(?:본\s*렌더(?:를)?\s*)?(?:허락|허용|승인)(?:합니다|됩니다)?(?:[.!。]|\s+[—–-]\s+|$)", body)
+    veto = (r"불허|조건부|반려|보류|금지|(?:허락|허용|승인|시작|진행)\s*하지|"
+            r"(?:시작|진행)\s*(?:할\s*수\s*없|하면\s*안|불가)")
+    # Check outside the section too, including unresolved tasks in a later checklist.
+    prose = "\n".join(lines).replace("*", "")
+    blocked = re.search(r"본\s*렌더[^.。\n]*(?:" + veto + r")", prose)
+    pending = re.search(r"필수\s*[:：]\s*(?!없음|없습니다|0건)\S|\[ \]\s*\(?필수", prose)
+    if not allow or re.search(veto, body) or blocked or pending:
         raise ValueError("Full-render permission must agree with the decision heading")
 
 

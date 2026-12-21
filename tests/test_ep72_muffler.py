@@ -426,8 +426,10 @@ def test_only_approved_full_delivery():
                path=".github/workflows/ep72-muffler-film.yml", id=42)
     artifact = dict(name="ep72-silent-review", expired=False)
     original = "레벨 C 시험 판정\r\n## 최종 판정: 승인\r\n"
+    permission = original + "## 본 렌더(1080×1920) 허락 여부\n"
+    approved = permission + "**허락** — 근거"
     verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42,
-                   review_text=original, review_sha256=hashlib.sha256(original.encode()).hexdigest())
+                   review_text=approved, review_sha256=hashlib.sha256(approved.encode()).hexdigest())
     args = ("a" * 40, "examples/experiments/muffler-film-request.json", run, [artifact], 1237, verdict, VERDICT_PATH)
     assert delivery_request(request, *args) == dict(film=True, res_scale=1, samples=64, shard=12)
     for bad in (dict(film=False), dict(level_c="approved"), dict(approved_review_run=99), dict(approved_review_sha="b" * 40),
@@ -438,8 +440,12 @@ def test_only_approved_full_delivery():
                 dict(verdict, review_text=None), dict(verdict, review_sha256=None), dict(verdict, review_text=original.strip())):
         with pytest.raises(ValueError):
             delivery_request(request, *args[:-2], bad, VERDICT_PATH)
-    permission = original + "## 본 렌더(1080×1920) 허락 여부\n"
-    for report in ("```md\n" + original + "```", "~~~\n" + original + "~~~", "    ## 최종 판정: 승인",
+    for report in (original, original + "본 렌더는 불허한다", original + "## 1080×1920 본 렌더 판정\n불허",
+                   permission + "허락. 단, 본 렌더를 시작하지 마세요",
+                   "<!--\n" + original + "-->\n## 본 렌더 허락 여부\n허락",
+                   approved + "\n## 체크리스트\n- 필수: H3", approved + "\n- [ ] (필수) H3",
+                   approved + "\n## 별도 지시\n본 렌더는 불허한다",
+                   "```md\n" + original + "```", "~~~\n" + original + "~~~", "    ## 최종 판정: 승인",
                    permission + "**조건부 허락.**", permission + "불허", permission + "허락. 지금은 시작할 수 없습니다."):
         record = dict(verdict, review_text=report, review_sha256=hashlib.sha256(report.encode()).hexdigest())
         with pytest.raises(ValueError, match="decision heading"):
@@ -514,6 +520,9 @@ def test_square_steel_comparison_and_pressed_plug_have_closed_surfaces():
     radius = np.hypot(verts[:, 0], verts[:, 2])
     assert radius.min() == pytest.approx(g.HOLE_R)
     assert radius.max() > 0.017
+    # A 30 by 24 mm blank. Only the four clipped corners may leave the straight cuts.
+    x, z = np.abs(verts.reshape(7, -1, 3)[2][:, (0, 2)]).T
+    assert np.allclose(np.maximum.reduce((x / 0.015, z / 0.012, (x + z) / 0.0262)), 1)
 
 
 def test_leak_starts_below_the_opening_and_clears_it_after_release():
