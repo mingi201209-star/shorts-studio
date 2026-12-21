@@ -276,10 +276,10 @@ def rolled_stock():
     streaks = WW._noise(mt, _stretched(mt, co, (0.065, 1, 1)), 660, 4)
     scratch = WW._noise(mt, _stretched(mt, co, (0.034, 1, 1)), 2700, 3)
     wear = WW._ramp(mt, streaks, 0.28, 0.72)
-    _l(mt, WW._mix(mt, wear, (0.135, 0.129, 0.119), (0.315, 0.316, 0.307)), b.inputs["Base Color"])
-    _l(mt, WW._mixf(mt, wear, 0.29, 0.48), b.inputs["Roughness"])
+    _l(mt, WW._mix(mt, wear, (0.052, 0.053, 0.052), (0.164, 0.165, 0.160)), b.inputs["Base Color"])
+    _l(mt, WW._mixf(mt, wear, 0.35, 0.54), b.inputs["Roughness"])
     relief = WW._math(mt, "ADD", streaks, WW._math(mt, "MULTIPLY", scratch, 0.19))
-    _l(mt, WW._bump(mt, relief, 0.19, 0.00012), b.inputs["Normal"])
+    _l(mt, WW._bump(mt, relief, 0.20, 0.00016), b.inputs["Normal"])
     return mt
 
 

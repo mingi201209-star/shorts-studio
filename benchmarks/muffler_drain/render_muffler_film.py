@@ -233,15 +233,18 @@ def _lights(ctx, st):
     under = ctx["under"]
     under.data.size = 0.035 if label == "F4-through" else 0.067
     under.data.energy = bounce.data.energy = 0
-    if label in ("A1-fall", "I3-loop", "C1-under"):
-        # A broad road reflection from below bumper height. Identical rig on either side of the seam.
-        under.location = (0.0, -1.92, 0.09)
-        under.rotation_quaternion = Vector((0, 1.0, 0.19)).to_track_quat("-Z", "Y")
-        under.data.size = 1.43
-        under.data.color = (1.0, 0.88, 0.72)
-        under.data.energy = 2.0
     bounce.visible_glossy = bounce.visible_transmission = label == "A2-inside"
-    if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
+    if label in ("A1-fall", "I3-loop", "C1-under"):
+        # Low, warm road reflections on the two visible tyres. Same positions on both sides of the cut.
+        for lamp, axle, offset, power in ((under, "rear_right", (-0.31, -0.32, -0.20), 0.72),
+                                          (bounce, "front_right", (-0.16, -0.53, -0.21), 0.72)):
+            hub = ctx["C"]["wheels"][axle]["base"]
+            lamp.location = hub + Vector(offset)
+            aim = hub + Vector((-0.04, -0.16, -0.10))
+            lamp.rotation_quaternion = (aim - lamp.location).to_track_quat("-Z", "Y")
+            lamp.data.shape, lamp.data.size = "DISK", 0.24
+            lamp.data.color, lamp.data.energy = (1.0, 0.90, 0.78), power
+    elif label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
         if label == "A2-inside":
             pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.31
