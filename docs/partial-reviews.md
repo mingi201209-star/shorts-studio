@@ -58,7 +58,17 @@ python -m benchmarks.shard_plan PANELS_DIR benchmarks/muffler_drain/shard_costs.
   plan step's log says which (`SHARD_PLAN`).
 - Two estimates: 120 s of set-up a job (assumed, not measured), and the time scaled by pixels × samples when the table comes from
   another size.
-- **There is no table yet.** EP.72's shard records were not at hand when this was written.
+- **The committed table** comes from EP.72's 7th silent review: run `50751970794`, `res_scale` 0.5, 32 samples, renderer sources
+  `921f85b47a6fa4324d4246f9b7c7206541922e79ac93a29fb62720aa776bee3e`, 1,237 frames (16.7 h of rendering) from its 40 shard
+  records, extracted on 2026-12-21 at 20:10 KST.
+- With it in place the full silent review **and the film's final render** are both split by cost; the final render's times are the
+  table's × 8 (4 × the pixels, 2 × the samples). Estimates, not yet measured in CI:
+
+  | Render | Equal split | Cost split | Longest job, equal → cost |
+  |---|---|---|---|
+  | Full silent review (0.5, 32) | 40 jobs, 62.4 min | 20 jobs, 52.5 min | 39.3 → 52.5 min |
+  | Final render (1.0, 64) | 104 jobs, 455.7 min | 100 jobs, 415.7 min | 121.7 → 85.3 min |
+
 - **That a frame is pixel for pixel the same from another shard's start is not proved.** On EP.73's first use, render three or more
   of the same frames from different shard starts and compare them before saying so.
 

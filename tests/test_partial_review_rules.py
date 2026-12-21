@@ -106,6 +106,19 @@ def test_the_equal_split_stays_without_a_table_that_helps(tmp_path):
     assert "120 min" in why(table(tmp_path, [40.0] * 1236 + [7300.0]))             # one frame longer than a job may be
 
 
+@pytest.mark.parametrize("size,res_scale,samples", [(31, 0.5, 32), (12, 1.0, 64)], ids=["silent review", "final render"])
+def test_the_committed_cost_table_splits_ep72(size, res_scale, samples):
+    from benchmarks.muffler_drain.review_request import COSTS
+    rows, note = SP.shard_ranges(COSTS, COST_N, size, res_scale, samples)
+    assert note["split"] == "cost" and note["cost_min"] < note["equal_min"] and note["source"]["run"] == 50751970794
+    spans = [tuple(int(v) for v in r["frames"].split("-")) for r in rows]
+    assert [f for a, b in spans for f in range(a, b + 1)] == list(range(COST_N))      # 0-1236, no gap and no overlap
+    assert [r["shard"] for r in rows] == [b - a + 1 for a, b in spans]                # so the plan step cuts none of them again
+    assert len(rows) == note["jobs"] <= 256
+    costs, _ = SP.read_costs(COSTS, COST_N, res_scale, samples)
+    assert max(SP.job_seconds(costs, spans)) <= 120 * 60
+
+
 def test_a_run_of_frames_shares_a_job():
     assert SP.pack([(0, 23), (66, 69), (113, 113)], 31) == [(0, 23), (66, 69), (113, 113)]
     assert SP.pack([(0, 63)], 31) == [(0, 30), (31, 61), (62, 63)]
