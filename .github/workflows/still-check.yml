@@ -176,7 +176,7 @@ jobs:
           bl() { "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 -P benchmarks/still_check.py -- \
                    --renderer "$RENDERER" --source "$RUNNER_TEMP/source/$CAR" --out "$RUNNER_TEMP/still" --frames "$FRAMES" \
                    --clip-every "$CLIP_EVERY" --samples "$SAMPLES" "$@"; }
-          if [[ "$GITHUB_REF_NAME" == ep72-muffler-drain && "$FRAMES" == "0,312,736,800,808,820,1186,1194,1201,1236" ]]; then
+          if [[ "$GITHUB_REF_NAME" == ep72-muffler-drain && "$FRAMES" == "0,312,802,808,820,1055,1080,1110,1134,1182,1186,1194,1201,1236" ]]; then
             "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 \
               -P benchmarks/muffler_drain/review_study.py -- --source "$RUNNER_TEMP/source/$CAR" \
               --out "$RUNNER_TEMP/still/panels" > "$RUNNER_TEMP/still/blender.log" 2>&1 || { tail -50 "$RUNNER_TEMP/still/blender.log"; exit 1; }
@@ -201,7 +201,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Sheets and verdict
-        if: github.ref_name != 'ep72-muffler-drain' || steps.req.outputs.frames != '0,312,736,800,808,820,1186,1194,1201,1236'
+        if: github.ref_name != 'ep72-muffler-drain' || steps.req.outputs.frames != '0,312,802,808,820,1055,1080,1110,1134,1182,1186,1194,1201,1236'
         id: sheet
         continue-on-error: true
         run: |
@@ -242,6 +242,7 @@ jobs:
             ${{ runner.temp }}/still/summary.md
             ${{ runner.temp }}/still/still-sheet-half.jpg
             ${{ runner.temp }}/still/panels/*_camera_solid.png
+            ${{ runner.temp }}/still/panels/tyres.txt
           retention-days: 7
       - name: EP72 camera frames and verdict for visual review
         if: always() && github.ref == 'refs/heads/ep72-muffler-drain'
@@ -254,6 +255,7 @@ jobs:
             ${{ runner.temp }}/still/summary.md
             ${{ runner.temp }}/still/still-sheet-half.jpg
             ${{ runner.temp }}/still/panels/*_camera_solid.png
+            ${{ runner.temp }}/still/panels/tyres.txt
           retention-days: 14
       - name: Fail the run if a check failed
         if: steps.sheet.outcome == 'failure'

@@ -3,10 +3,14 @@
   "frames": [
     0,
     312,
-    736,
-    800,
+    802,
     808,
     820,
+    1055,
+    1080,
+    1110,
+    1134,
+    1182,
     1186,
     1194,
     1201,
@@ -18,5 +22,5 @@
   "scan_budget": 248,
   "trees": false,
   "fx": true,
-  "note": "EP.72 R5 | G. Full comparison plus F4 onset and final open frame. | Comparison stills only, no video or verdict."
+  "note": "EP.72 R6 | A. Isolate the two reflections and inspect wheel geometry before changing the lamp rig. | Comparison stills only, no video or verdict."
 }
