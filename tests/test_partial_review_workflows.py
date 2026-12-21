@@ -177,7 +177,8 @@ def test_film_workflow_keeps_its_triggers_and_conditions():
     w = FILM.read_text()
     assert "    branches: [ep72-muffler-drain]\n" in w
     paths = re.findall(r"^      - (examples/\S+)$", w.split("permissions:")[0], re.M)
-    assert paths == [REQUESTS + f"muffler-{n}.json" for n in ("silent-review", "film-request", "review-reel", "review-stills")]
+    assert paths == [REQUESTS + f"muffler-{n}.json" for n in ("silent-review", "film-request", "review-reel", "review-stills", "reassembly")]
+    assert 'if not req.get("jobs") and not req.get("frames_run"):' in w
     full, final = _job(w, "silent-review"), _job(w, "final")
     assert "    if: needs.plan.outputs.review == 'true' && needs.plan.outputs.film == 'false' && needs.plan.outputs.res_scale == '0.5'\n" in full
     assert ("    if: ${{ !cancelled() && needs.plan.outputs.review == 'false' && needs.plan.outputs.film == 'true' && needs.plan.result == 'success' "

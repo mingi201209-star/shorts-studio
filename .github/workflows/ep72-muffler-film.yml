@@ -11,6 +11,7 @@ on:
       - examples/experiments/muffler-film-request.json
       - examples/experiments/muffler-review-reel.json
       - examples/experiments/muffler-review-stills.json
+      - examples/experiments/muffler-reassembly.json
 permissions:
   contents: read
   actions: read
@@ -38,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 3
+          fetch-depth: 8
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -74,9 +75,10 @@ jobs:
 
           review_path = "examples/experiments/muffler-silent-review.json"
           film_path = "examples/experiments/muffler-film-request.json"
+          reassembly_path = "examples/experiments/muffler-reassembly.json"
           before = os.environ["BEFORE"]
           changed = read("git", "diff", "--name-only", before, "HEAD", "--", review_path, film_path,
-                         review_request.REEL_PATH, review_request.STILLS_PATH)
+                         review_request.REEL_PATH, review_request.STILLS_PATH, reassembly_path)
           if changed == review_path:
               # Fail closed on deletion, mixed requests or a different cut from the successful still check.
               review = json.loads(Path(review_path).read_text())
@@ -109,12 +111,45 @@ jobs:
               assert read("git", "diff", "--name-only", before, "HEAD") == changed, "the request must be the push's only change"
               req = review_request.plan(changed, json.loads(read("git", "show", "HEAD:" + changed)))
               print("review=false")
+          elif changed == reassembly_path:
+              # Sound-only re-assembly: re-verify the committed approval, then re-use the approved full render's own shards.
+              from benchmarks.muffler_drain.delivery import VERDICT_PATH, delivery_request
+              from benchmarks.muffler_drain.reassembly import reassembly_request
+              request = json.loads(read("git", "show", "HEAD:" + reassembly_path))
+              rid = request.get("reassemble_from_run") if isinstance(request, dict) else None
+              repo_api = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs"
+              base = f"{repo_api}/{rid}" if type(rid) is int and rid > 0 else None
+              frames_run = json.loads(read("gh", "api", base)) if base else {}
+              film_commit = str(frames_run.get("head_sha", ""))
+              if film_commit not in read("git", "rev-list", "HEAD").split():
+                  raise ValueError("The frames run's commit is not in this history")
+              verdict_commit = read("git", "rev-parse", film_commit + "^")
+              verdict_parent = read("git", "rev-parse", verdict_commit + "^")
+              reviewed = verdict_parent
+              verdict = json.loads(read("git", "show", verdict_commit + ":" + VERDICT_PATH))
+              film_request = json.loads(read("git", "show", film_commit + ":" + film_path))
+              silent_api = f"{repo_api}/{int(film_request['approved_review_run'])}"
+              silent_run = json.loads(read("gh", "api", silent_api))
+              silent_artifacts = json.loads(read("gh", "api", silent_api + "/artifacts?name=ep72-silent-review"))
+              approved = delivery_request(film_request, reviewed,
+                                          read("git", "diff", "--name-only", film_commit + "^", film_commit),
+                                          silent_run, silent_artifacts["artifacts"], v2.frame_count(), verdict,
+                                          read("git", "diff", "--name-only", reviewed, verdict_commit))
+              job_pages = json.loads(read("gh", "api", "--paginate", "--slurp", base + "/jobs?per_page=100")) if base else []
+              artifact_pages = json.loads(read("gh", "api", "--paginate", "--slurp", base + "/artifacts?per_page=100")) if base else []
+              reassembly_request(request, film_request, approved, film_commit, verdict_commit,
+                                 verdict, verdict_commit, verdict_parent, reviewed,
+                                 read("git", "diff", "--name-only", before, "HEAD").splitlines(),
+                                 read("git", "diff", "--name-only", film_commit, "HEAD").splitlines(),
+                                 frames_run, job_pages, artifact_pages, v2.frame_count())
+              req = dict(approved, frames_run=rid)
+              print("review=false")
           else:
               raise ValueError("One request per push")
           print("reel=" + ("true" if changed == review_request.REEL_PATH else "false"))
           print("stills=" + ("true" if changed == review_request.STILLS_PATH else "false"))
           size = int(req.get("shard", 12))
-          if not req.get("jobs"):                                 # the same frames split by their measured cost, when there is a table
+          if not req.get("jobs") and not req.get("frames_run"):   # the same frames split by their measured cost, when there is a table
               cost_ranges, note = review_request.shard_ranges(size, float(req["res_scale"]), int(req["samples"]))
               req = dict(req, shard_ranges=cost_ranges)
               print("SHARD_PLAN " + json.dumps(note), file=sys.stderr)

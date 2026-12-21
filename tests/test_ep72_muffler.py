@@ -605,3 +605,70 @@ def test_gauge_hole_sees_the_open_pipe_and_jaws_clear_the_lip():
         assert np.hypot(at[0] - 0.345, at[2] - g.CAR_AT[2]) + g.HOLE_R < g.PIPE_BORE
         grip = sim.parts()["Sample grip"]["mesh"][0] + centre
         assert grip[:, 0].max() < 0.345 - g.PIPE_R
+def test_sound_only_reassembly_reuses_the_approved_frames_run():
+    from benchmarks.muffler_drain.reassembly import expected_shards, reassembly_request
+
+    frames, shard = tl.frame_count(), 12
+    ranges = expected_shards(frames, shard)
+    assert len(ranges) == 104 and ranges[0] == (0, 11) and ranges[-1] == (1236, 1236)
+    film_commit, verdict_commit, reviewed = "d" * 40, "b" * 40, "c" * 40
+    film_request = dict(film=True, approved_review_run=42, approved_review_sha=reviewed, res_scale=1, samples=64, shard=shard)
+    approved = dict(film=True, res_scale=1, samples=64, shard=shard)
+    verdict = dict(verdict="승인", review_sha=reviewed, review_run=42)
+    run = dict(id=77, path=".github/workflows/ep72-muffler-film.yml", head_branch="ep72-muffler-drain", event="push",
+               status="completed", run_attempt=1, head_sha=film_commit)
+    jobs = [dict(name=f"frames ({a}, {b}, render_muffler_film.py)", conclusion="success") for a, b in ranges]
+    jobs += [dict(name="plan", conclusion="success"), dict(name="final", conclusion="failure")]
+    job_pages = [dict(total_count=len(jobs), jobs=jobs[:100]), dict(total_count=len(jobs), jobs=jobs[100:])]
+    artifacts = [dict(name=f"muffler-film-panels-{a}", expired=False) for a, _ in ranges]
+    artifact_pages = [dict(total_count=len(artifacts), artifacts=artifacts[:100]),
+                      dict(total_count=len(artifacts), artifacts=artifacts[100:])]
+
+    def call(request=None, **over):
+        kw = dict(film_request=film_request, approved=approved, film_commit=film_commit, film_parent=verdict_commit,
+                  verdict=verdict, verdict_commit=verdict_commit, verdict_parent=reviewed, reviewed=reviewed,
+                  changed_in_push=["examples/experiments/muffler-reassembly.json"],
+                  changed_since_film=["benchmarks/muffler_drain/muffler_sfx.py", "benchmarks/muffler_drain/reassembly.py",
+                                      ".github/workflows/ep72-muffler-film.yml", "tests/test_ep72_muffler.py",
+                                      "examples/experiments/muffler-reassembly.json"],
+                  run=run, job_pages=job_pages, artifact_pages=artifact_pages, frames=frames)
+        kw.update(over)
+        return reassembly_request(request if request is not None else dict(reassemble_from_run=77), **kw)
+
+    assert call() == 77
+    for bad in (dict(reassemble_from_run=77, extra=1), dict(reassemble_from_run=True), dict(reassemble_from_run=False),
+                dict(reassemble_from_run=0), dict(reassemble_from_run=-5), dict(reassemble_from_run="77"), {}):
+        with pytest.raises(ValueError):
+            call(request=bad)
+    for over in (dict(approved=dict(approved, samples=63)), dict(run=dict(run, path=".github/workflows/other.yml")),
+                 dict(run=dict(run, head_branch="main")), dict(run=dict(run, head_sha="e" * 40)),
+                 dict(run=dict(run, event="workflow_dispatch")), dict(run=dict(run, status="in_progress")),
+                 dict(run=dict(run, run_attempt=2)), dict(run=dict(run, id=78)),
+                 dict(film_parent="e" * 40), dict(verdict_parent="e" * 40), dict(verdict=dict(verdict, review_sha="e" * 40)),
+                 dict(changed_in_push=["examples/experiments/muffler-reassembly.json", "benchmarks/muffler_drain/muffler_sfx.py"]),
+                 dict(changed_since_film=["benchmarks/muffler_drain/muffler_sfx.py", "benchmarks/muffler_drain/assemble_muffler_film.py"]),
+                 dict(changed_since_film=["benchmarks/muffler_drain/muffler_sfx.py"]),
+                 dict(job_pages=[dict(total_count=len(jobs), jobs=jobs[:100])]),
+                 dict(job_pages=[dict(total_count=len(jobs), jobs=[dict(jobs[0], conclusion="failure")] + jobs[1:])]),
+                 dict(job_pages=[dict(total_count=len(jobs), jobs=jobs[1:])]),
+                 dict(artifact_pages=[dict(total_count=len(artifacts), artifacts=artifacts[1:])]),
+                 dict(artifact_pages=[dict(total_count=len(artifacts), artifacts=[dict(artifacts[0], expired=True)] + artifacts[1:])]),
+                 dict(artifact_pages=[dict(total_count=len(artifacts), artifacts=[dict(artifacts[0], name=artifacts[1]["name"])] + artifacts[1:])]),
+                 dict(artifact_pages=[dict(total_count=len(artifacts), artifacts=[dict(artifacts[0], name="muffler-film-panels-999")] + artifacts[1:])]),
+                 dict(job_pages=[]), dict(artifact_pages=[])):
+        with pytest.raises(ValueError):
+            call(**over)
+
+
+def test_ep72_reassembly_request_path_and_frames_reuse():
+    w = (ROOT / ".github/workflows/ep72-muffler-film.yml").read_text()
+    assert "examples/experiments/muffler-reassembly.json" in w and "reassembly_request(" in w
+    assert "changed == reassembly_path" in w and "fetch-depth: 8" in w
+    assert 'print("frames_run=" + str(req.get("frames_run", "")))' in w
+    assert "needs.plan.outputs.frames_run == ''" in w
+    assert 'fetch "${{ needs.plan.outputs.frames_run || github.run_id }}"' in w
+
+
+def test_ep72_scene_sounds_duck_under_the_voice():
+    from benchmarks.muffler_drain import muffler_sfx
+    assert muffler_sfx.SCENE_DUCK_DB == -8.0
