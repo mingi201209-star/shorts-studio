@@ -22,7 +22,7 @@ Writes DIR/still-check.json and DIR/panels/*.png; benchmarks/still_sheet.py draw
 
   blender -b --factory-startup -P benchmarks/still_check.py -- --renderer benchmarks/parking_pawl/render_pawl_film.py \\
           --source CAR.blend --out DIR [--frames 140,300-302] [--size 270x480] [--samples 8] [--clip-every 24] [--no-trees] [--no-fx]
-          [--part all|render|scan] [--shard I/N] [--scan-budget 40]"""
+          [--part all|render|scan] [--shard I/N] [--key-shard I/N] [--scan-budget 40]"""
 from __future__ import annotations
 
 import argparse
@@ -81,11 +81,20 @@ def arguments():
     p.add_argument("--shard", default="0/1",
                    help="scan only: I/N checks every N-th of the clipping frames from the I-th (still-scan-I.json); shard 0 also "
                         "runs opening_hook and part_visible. still_sheet merges the shards")
+    p.add_argument("--key-shard", default="0/1",
+                   help="render only: I/N renders every N-th key frame from the I-th (still-check-I.json); shard 0 also runs "
+                        "say_show. still_sheet merges the shards and fails a missing or repeated one")
     a = p.parse_args(argv)
     i, _, n = a.shard.partition("/")
     a.shard = (int(i), int(n or 1))
     if not 0 <= a.shard[0] < a.shard[1]:
         p.error(f"--shard {a.shard}: I must be in 0..N-1")
+    i, _, n = a.key_shard.partition("/")
+    a.key_shard = (int(i), int(n or 1))
+    if not 0 <= a.key_shard[0] < a.key_shard[1]:
+        p.error(f"--key-shard {a.key_shard}: I must be in 0..N-1")
+    if a.key_shard[1] > 1 and a.part != "render":
+        p.error("--key-shard splits the render part only")
     if a.shard[1] > 1 and a.part != "scan":
         p.error("--shard splits the scan part only")
     return a
@@ -150,6 +159,13 @@ def key_frames(tl, extra: list[int]) -> tuple[dict, bool]:
         if 0 <= f < n:
             keys.setdefault(f, "asked for")
     return dict(sorted(keys.items())), hook is not None
+
+
+def key_share(keys: dict, shard: tuple) -> dict:
+    """Shard (I, N)'s key frames: every N-th of the whole list, picked after key_frames() has added its own (the first, the last,
+    each contact), so no two shards render the same one."""
+    i, n = shard
+    return {f: keys[f] for f in sorted(keys)[i::n]}
 
 
 def seg_frames(seg, fps: int) -> list[int]:
@@ -720,6 +736,9 @@ def main():
     if not has_hook:
         report["warnings"] = ["the timeline has no still_frames(): only frame 1 and the last frame are key frames; "
                               "add its collisions and contacts"]
+    if a.key_shard[1] > 1:
+        report["key_shard"], report["key_all"] = list(a.key_shard), sorted(keys)
+        keys = key_share(keys, a.key_shard)
     clip_rows = {}
     if a.part != "scan":
         t0 = time.time()
@@ -730,13 +749,13 @@ def main():
         report.update(scan(R, ctx, tl, segs, keys, a.clip_every, clip_rows, a.shard, a.scan_budget))
         report["shard"] = list(a.shard)
         secs["scan"] = round(time.time() - t0, 1)
-    if a.part != "scan":
+    if a.part != "scan" and a.key_shard[0] == 0:
         t0 = time.time()
         report[SS.GATE] = check_show(a.renderer, R, ctx, tl, segs)
         secs[SS.GATE] = round(time.time() - t0, 1)
     secs["total"] = round(time.time() - t_all, 1)
     report["seconds"] = secs
-    name = ("still-check.json" if a.part != "scan" else "still-scan.json" if a.shard[1] == 1 else f"still-scan-{a.shard[0]}.json")
+    name = (f"still-check-{a.key_shard[0]}.json" if a.key_shard[1] > 1 else "still-check.json" if a.part != "scan" else "still-scan.json" if a.shard[1] == 1 else f"still-scan-{a.shard[0]}.json")
     (out / name).write_text(json.dumps(report, indent=1, default=str))
     print("STILL_DONE " + json.dumps({"part": a.part if a.shard[1] == 1 else f"{a.part} {a.shard[0]}/{a.shard[1]}", "seconds": secs,
                                       **{k: report[k]["status"] for k in ("no_clipping", PC.GATE, "opening_hook", "part_visible", SS.GATE)

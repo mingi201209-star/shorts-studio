@@ -1,7 +1,18 @@
 name: render-smoke
 # Revalidate current Comet scene-04 evidence fix.
+# A push runs it only when something the Comet render or its suite reads changes: an episode's own fix does not (EP.72 started it 45
+# times). Pull requests always run it: some tests need ffmpeg and are skipped in test.yml.
 on:
   push:
+    paths:
+      - 'shorts_studio/**'
+      - 'assets/**'
+      - 'examples/comet.json'
+      - 'examples/comet_upload_description.txt'
+      - 'pyproject.toml'
+      - 'tests/**'
+      - '!tests/test_ep[0-9]*.py'
+      - '.github/workflows/render-smoke.yml'
   pull_request:
     types: [opened, reopened, ready_for_review]
   workflow_dispatch:
