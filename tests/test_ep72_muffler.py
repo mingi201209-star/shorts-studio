@@ -449,7 +449,7 @@ def test_only_approved_full_delivery():
     assert delivery_request(request, *args[:-2], record, VERDICT_PATH)["samples"] == 64
     with pytest.raises(ValueError):
         delivery_request(request, *args[:-1], VERDICT_PATH + "\nother.py")
-    for report in ("승인", "## 최종 판정: 반려", "## 최종 판정: 승인 보류", original + "## 최종 판정: 반려"):
+    for report in ("승인", "## 최종 판정: 반려", "## 최종 판정: 조건부 승인", "## 최종 판정: 승인 보류", original + "## 최종 판정: 반려"):
         signed = dict(verdict, review_text=report, review_sha256=hashlib.sha256(report.encode()).hexdigest())
         with pytest.raises(ValueError, match="decision heading"):
             delivery_request(request, *args[:-2], signed, VERDICT_PATH)

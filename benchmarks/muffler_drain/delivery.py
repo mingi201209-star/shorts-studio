@@ -24,12 +24,13 @@ def _report_lines(text):
 
 def _check_permission(lines):
     """If the reviewer supplied a separate full-render decision it must explicitly agree."""
-    sections = [i for i, line in enumerate(lines) if re.match(r"^#{1,6}\s+본\s*렌더", line)]
+    sections = [i for i, line in enumerate(lines)
+                if re.match(r"^#{1,6}\s+본\s*렌더(?:\s*\([^)]*\))?\s*(?:허락|허용|승인|불허|여부|$)", line)]
     if not sections:
         return
     i = sections[0]
-    stop = next((k for k in range(i+1, len(lines)) if re.match(r"^#{1,6}\s", lines[k])), len(lines))
-    body = " ".join(lines[i+1:stop]).replace("*", "")
+    stop = next((k for k in range(i + 1, len(lines)) if re.match(r"^#{1,6}\s", lines[k])), len(lines))
+    body = " ".join(lines[i + 1:stop]).replace("*", "")
     allow = re.match(r"^(?:본\s*렌더(?:를)?\s*)?(?:허락|허용|승인)(?:합니다|됩니다)?(?:[.!。]|$)", body)
     contradiction = re.search(r"불허|조건부|반려|보류|허락하지|허용하지|승인하지|시작할 수 없|시작하면 안", body)
     if len(sections) != 1 or not allow or contradiction:
