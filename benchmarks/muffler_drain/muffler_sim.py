@@ -82,6 +82,10 @@ def parts() -> dict:
     add("cut shell 0", "muffler", G.shell(True, hole=False), "inner")
     # F4 is an exterior view. Close the far side of the cutaway so the leak opens into the can, not the sky.
     add("Opposite wall", "muffler", G.moved(G.shell(True, hole=False), R=G.rot("x", math.pi)), "inner")
+    # The return leg is on the removed side of the cutaway, carried by the same two dividers.
+    add("Return tube", "muffler", G.sweep([(-G.TUBE_END, -0.051, 0.015), (G.TUBE_END, -0.051, 0.015)],
+                                          0.014, 48, 0.0126), "soot")
+    add("Far dividers", "muffler", G.moved(G.join(*(G.baffle(x) for x in G.BAFFLES)), R=G.rot("z", math.pi)), "soot")
     for i, lv in enumerate(EATEN, 1):
         add(f"cut shell {i}", "muffler", G.shell(True, hole=False, breach=lv), "inner")
     add("cut shell drilled", "muffler", G.shell(True, hole=True), "inner")
@@ -117,6 +121,7 @@ def parts() -> dict:
         add(f"{k} in the pail", f"{k}_level", G.liquid(), "gas" if k == "gas" else "clear")
     for name, mesh, mat in zip(("body", "wood", "lead"), G.pencil(), ("cedar", "wood", "lead")):
         add("Pencil " + name, "pencil", mesh, mat, name != "body")
+    add("Sample grip", "gauge", G.sample_grip(), "rod")
     add("Comparison tab", "gauge", G.gauge(), "gauge", False)
     add("Putty plug", "putty", G.putty(), "putty")
     for name, mesh, mat in zip(("Blade", "Ferrule", "Grip"), G.spatula(), ("blade", "rod", "rubber")):
@@ -384,14 +389,16 @@ def pose_of(st) -> dict:
             if st["wet"] > 0:
                 out["Wet patch"] = T((G.CAR_AT[0], G.CAR_AT[1], 0.0001), None, (st["wet"], st["wet"], 1))
             if st["segment"] == "H3-pipe":
-                # A thin drilled sample clipped to the left edge of the outlet.
-                out["Comparison tab"] = T(G.GAUGE_AT)
+                # Slide the sample across the lip in its own plane. Keep the drill hole clear of the rim.
+                phase = 0.5 - 0.5 * math.cos(math.pi * st["u"])
+                slide = (0.009 * phase, 0, 0.005 - 0.008 * phase)
+                out["Comparison tab"] = out["Sample grip"] = T(np.add(G.GAUGE_AT, slide))
             if st["segment"] == "I2-seal":
                 k, lift = st["putty"], st["lift"]
                 x = 0.014 * (1 - k)
                 out["Putty plug"] = T((x, G.CAR_AT[1], HUNG))
                 # Spring blade bears on the right shoulder of the patch, then the handle withdraws.
-                tip = (x + 0.0016 + 0.052 * lift, G.CAR_AT[1], HUNG - 0.00155 / ((0.64 + 0.48*k)*(0.79 + 0.14*k)) - 0.016 * lift)
+                tip = (x + 0.0016 + 0.052 * lift, G.CAR_AT[1], HUNG - 0.00072 / ((0.64 + 0.48*k)*(0.79 + 0.14*k)) - 0.016 * lift)
                 blade = T(tip, G.rot("y", math.radians(25 + 14 * lift)))
                 for name in ("Blade", "Ferrule", "Grip"):
                     out[name] = blade
@@ -422,7 +429,7 @@ def pose_of(st) -> dict:
                 out[n] = at
             out[f"cut shell {st['shell']}"] = at
             if st["segment"] == "F4-through":
-                out["Opposite wall"] = at
+                out["Opposite wall"] = out["Return tube"] = out["Far dividers"] = at
             if st["shell"] == "drilled":
                 out["cut hole lip"] = at
             if st["depth"] > 5e-4:

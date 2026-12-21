@@ -240,8 +240,8 @@ def _lights(ctx, st):
             pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.31
             aim = Vector((-0.010, tl.CY + 0.044, 0.045))
         elif label == "F4-through":
-            pos, size, watts = (0.019, 0.014, tl.LOW + 0.039), 0.042, 0.006
-            aim = Vector((0.039, -0.053, tl.LOW + 0.086))
+            pos, size, watts = (-0.008, -0.023, tl.LOW + 0.051), 0.036, 0.024
+            aim = Vector((0.038, -0.053, tl.LOW + 0.080))
         else:
             # Light the surfaces above the pool. Neither emitter should be imaged in its surface.
             under.location = (aim.x - 0.012, 0.012, tl.LOW + 0.018)
@@ -250,10 +250,14 @@ def _lights(ctx, st):
             under.data.energy = 0.135 if label.startswith("F") else 0.035
             # Keep the entire emitter above the free surface. An angled panel cuts a line across the wet wall.
             pos, size, watts = (aim.x, 0.022, tl.LOW + 0.031), 0.26, (0.085 if label.startswith("F") else 0.004)
+            # At this angle the small inclined source draws a hard diagonal on the reflection.
+            if label == "F2-stays":
+                under.data.energy = 0
+                watts = 0.235
             aim = Vector((aim.x, 0.022, tl.LOW + 0.011))
         bounce.location = pos
         bounce.rotation_quaternion = (aim - Vector(pos)).to_track_quat("-Z", "Y")
-        aspect = 0.46 if under.data.energy else 0.12
+        aspect = 0.46 if under.data.energy or label == "F2-stays" else 0.12
         bounce.data.shape, bounce.data.size, bounce.data.size_y = "ELLIPSE", size, aspect * size
         bounce.data.color = (0.55, 0.68, 1.0) if label.startswith(("F2", "F3", "F4")) else (1.0, 0.86, 0.72)
         bounce.data.energy = watts

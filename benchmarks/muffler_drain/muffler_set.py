@@ -269,6 +269,19 @@ def cedar(cut):
     return mt
 
 
+def epoxy():
+    """Scored matte paste. The blade leaves long streaks in x and crumbs in the grooves."""
+    mt = R.pbr("Pressed exhaust cement", (0.095, 0.092, 0.082), 0.86)
+    b, co = R.bsdf(mt), WW._co(mt)
+    b.inputs["Specular IOR Level"].default_value = 0.16
+    lines = WW._noise(mt, _stretched(mt, co, (0.078, 1, 1)), 1240, 4)
+    grooves = WW._ramp(mt, lines, 0.37, 0.62, 0.05, 0.93)
+    _l(mt, WW._mix(mt, grooves, (0.036, 0.034, 0.030), (0.11, 0.104, 0.093)), b.inputs["Base Color"])
+    grain = WW._math(mt, "MULTIPLY", WW._noise(mt, co, 2800, 3), 0.24)
+    _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.55, 0.00048), b.inputs["Normal"])
+    return mt
+
+
 def materials(W, pavement) -> dict:
     M = {
         "can": can_steel(), "old": old_steel(), "inner": inner_steel(), "flaking": inner_steel(exterior=True),
@@ -295,7 +308,7 @@ def materials(W, pavement) -> dict:
         "dialface": R.pbr("Dial card", (0.60, 0.57, 0.49), 0.55),
         "paper": R.pbr("pH paper", (0.64, 0.60, 0.46), 0.82), "pad": ph_pad(),
         "cedar": cedar(False), "wood": cedar(True),
-        "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": R.pbr("Epoxy putty", (0.20, 0.193, 0.17), 0.71),
+        "lead": R.pbr("Graphite", (0.055, 0.055, 0.06), 0.36, 0.5), "putty": epoxy(),
         "water": liquid("Standing condensate", (0.40, 0.435, 0.445), (0.36, 0.235, 0.145)),
         "clear": liquid("Pail water", (0.092, 0.115, 0.121), rough=0.028), "gas": liquid("Pail gasoline", (0.27, 0.155, 0.049)),
         "drop": R.pbr("Water droplet", (0.97, 0.98, 0.98), 0.0, Transmission_Weight=1.0, IOR=1.33),
@@ -304,8 +317,7 @@ def materials(W, pavement) -> dict:
     # Let reflections in the zinc show below the moving surface.
     for k, transmission in (("clear", 0.65), ("gas", 0.28), ("water", 0.94)):
         R.bsdf(M[k]).inputs["Transmission Weight"].default_value = transmission
-    for k in ("rubber", "putty"):
-        R.micro(M[k], scale=520, bump=0.16, rough_var=0.2)
+    R.micro(M["rubber"], scale=520, bump=0.16, rough_var=0.2)
     return M
 
 

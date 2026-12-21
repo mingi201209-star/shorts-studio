@@ -307,8 +307,9 @@ def shell(half=False, hole=True, holes_at=None, nx=116, nphi=96, flank=False, br
     if flank or breach:
         thickness = inner[edge] - outer[edge]
         curl = np.sin(uv[edge, 0] * 415 + uv[edge, 1] * 47)[:, None]
-        outer[edge] += (0.35 + 0.32 * curl) * thickness
-        inner[edge] -= (0.37 - 0.32 * curl) * thickness
+        # Leave a thin exposed cross section on the new tear, distinct from the flakes on the fallen can.
+        outer[edge] += ((0.17 if breach else 0.35) + 0.32 * curl) * thickness
+        inner[edge] -= ((0.19 if breach else 0.37) - 0.32 * curl) * thickness
     if half:  # both skins end exactly on the cut plane
         inner[abs(uv[:, 1]) < 1e-9, 1] = 0.0
         inner[abs(uv[:, 1] - math.pi) < 1e-9, 1] = 0.0
@@ -733,6 +734,18 @@ def gauge():
     return moved(grid(rows, close_u=True, close_v=True), R=rot("x", math.pi / 2))
 
 
+def sample_grip():
+    """Two spring jaws on the lower left corner of the coupon, bent into a long handle."""
+    jaws = []
+    for face, sign in ((-0.0012, -1), (0, 1)):
+        y = face + sign * 0.001
+        jaws.append(box((-0.012, y - 0.001, -0.018), (-0.005, y + 0.001, -0.0065), 0.00055))
+        jaws.append(sweep([(-0.0085, y, -0.016), (-0.009, y + sign * 0.002, -0.022),
+                           (-0.011, y + sign * 0.002, -0.027), (-0.017, -0.0006, -0.037)], 0.00135))
+    return join(*jaws, sweep([(-0.017, -0.0006, -0.036), (-0.023, -0.0006, -0.047),
+                              (-0.047, -0.006, -0.15)], 0.0036))
+
+
 def heat_scale():
     """Three printed temperature sectors below the needle, from cold to hot."""
     for start, end in ((225, 116), (116, 42), (42, -45)):
@@ -765,17 +778,23 @@ def spatula():
 
 
 def putty(n=64, spread=1.0):
-    """Thin pressed patch with two shallow thumb marks and a feathered edge seated on the can."""
+    """Epoxy drawn into thin, broken tails along the stroke, seated on the oval steel."""
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     s = np.linspace(0.001, 1, 24)[:, None]
-    r = 0.011 * s * (1 + 0.037 * np.sin(3*a + 0.7) + 0.029 * np.sin(7*a))
-    # Roughly conserve volume while pushing the initial dab along the can.
+    # Irregular edge, with streaks of paste left behind on the right by the blade travelling left.
+    scallop = 0.047*np.sin(7*a) + 0.034*np.sin(13*a + 1) + 0.022*np.sin(23*a)
+    r = 0.0105 * s * (1 + scallop + 0.08*np.sin(3*a + 0.65))
     sx, sy = 0.64 + 0.48 * spread, 0.79 + 0.14 * spread
     x, y = sx * r * np.cos(a), sy * r * np.sin(a)
+    tail = np.maximum(0, np.cos(a))**2 * (0.004 + 0.0028*np.sin(14*a) + 0.0013*np.cos(21*a))
+    x += spread * s**2 * (tail + 0.0016*np.sin(2*a))
+    y *= 1 - 0.17 * spread
     back = B * (1 - np.sqrt(1 - (y / A)**2)) - 0.000012
-    thickness = 0.00165 * (1 - s**3)**1.65 / (sx * sy)
-    for cx, cy in ((-0.0038, 0.0016), (0.0034, -0.0013)):
-        thickness = thickness * (1 - 0.26 * np.exp(-((x-cx)/0.0038)**2 - ((y-cy)/0.0023)**2))
+    thickness = 0.00076 * (1 - s**2)**1.35 / (sx * sy)
+    # Blade pressure flattens two tracks. Fine scratches in the same direction are shaded separately.
+    for cy, width in ((-0.0034, 0.00077), (0.0022, 0.00048), (0.0046, 0.00038)):
+        track = y - cy + 8*x*x + 0.04*x
+        thickness = thickness * (1 - 0.43 * spread * np.exp(-(track / width)**2))
     face, quads = grid(np.stack([x, y, back - thickness - 0.000008], 2), close_v=True)
     seat, _ = grid(np.stack([x, y, back], 2), close_v=True)
     # Close the central disk on both skins so the shadow cannot trace a pinhole.

@@ -425,7 +425,7 @@ def test_only_approved_full_delivery():
     run = dict(conclusion="success", head_branch="ep72-muffler-drain", head_sha="a" * 40,
                path=".github/workflows/ep72-muffler-film.yml", id=42)
     artifact = dict(name="ep72-silent-review", expired=False)
-    original = "레벨 C 시험 판정\r\n"
+    original = "레벨 C 시험 판정\r\n## 최종 판정: 승인\r\n"
     verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42,
                    review_text=original, review_sha256=hashlib.sha256(original.encode()).hexdigest())
     args = ("a" * 40, "examples/experiments/muffler-film-request.json", run, [artifact], 1237, verdict, VERDICT_PATH)
@@ -440,6 +440,10 @@ def test_only_approved_full_delivery():
             delivery_request(request, *args[:-2], bad, VERDICT_PATH)
     with pytest.raises(ValueError):
         delivery_request(request, *args[:-1], VERDICT_PATH + "\nother.py")
+    for report in ("승인", "## 최종 판정: 반려", "## 최종 판정: 승인 보류", original + "## 최종 판정: 반려"):
+        signed = dict(verdict, review_text=report, review_sha256=hashlib.sha256(report.encode()).hexdigest())
+        with pytest.raises(ValueError, match="decision heading"):
+            delivery_request(request, *args[:-2], signed, VERDICT_PATH)
     run["conclusion"] = "failure"
     with pytest.raises(ValueError):
         delivery_request(request, *args)
@@ -552,3 +556,21 @@ def test_rays_cover_the_whole_patch_when_the_blade_hides_one_side():
     assert len(pts) == 3072
     np.testing.assert_array_equal(visibility_points(pts), pts)
     assert len(visibility_points(np.zeros((12000, 3)))) >= 48
+
+
+def test_epoxy_thins_to_a_film_and_retains_blade_tracks():
+    seat, face = np.split(g.putty()[0], 2)
+    thickness = (seat[:, 2] - face[:, 2]).reshape(24, 64)
+    assert 0.0006 < thickness.max() < 0.0008
+    assert thickness[-1].max() < 0.00001
+    assert np.ptp(thickness[9]) > 0.00015
+
+
+def test_coupon_is_gripped_and_inside_the_frame_through_the_push():
+    for f in range(1053, 1138, 4):
+        st = tl.frame_state(f)
+        poses = sim.pose(st)
+        np.testing.assert_array_equal(poses["Sample grip"], poses["Comparison tab"])
+        xy, _ = say.project(st["cam"], sim.points(st)["Comparison tab"])
+        assert xy[:, 0].min() > 60 and xy[:, 0].max() < 1020
+        assert xy[:, 1].min() > 0 and xy[:, 1].max() < 1920

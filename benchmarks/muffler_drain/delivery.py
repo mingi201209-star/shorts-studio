@@ -1,6 +1,7 @@
 """Validate the producer's approval against the successful review before the separate verdict and request commits."""
 
 import hashlib
+import re
 
 
 VERDICT_PATH = "docs/episodes/ep72-level-c.json"
@@ -19,6 +20,11 @@ def delivery_request(request, parent, changed, run, artifacts, frame_count, verd
     if (not isinstance(original, str) or not original.strip()
             or hashlib.sha256(original.encode("utf-8")).hexdigest() != verdict.get("review_sha256")):
         raise ValueError("Require the original review and matching SHA-256")
+    # Require one unambiguous ATX decision heading in the original Korean report.
+    headings = [line.strip() for line in original.splitlines()
+                if re.match(r"^#{1,6}\s+최종\s*판정", line.strip())]
+    if len(headings) != 1 or not re.fullmatch(r"#{1,6}\s+최종\s*판정\s*[:：]\s*" + re.escape(verdict["verdict"]), headings[0]):
+        raise ValueError("Require a unique final decision heading matching the verdict")
     allowed = {"film", "approved_review_run", "approved_review_sha", "res_scale", "samples", "shard"}
     if (set(request) - allowed or request.get("film") is not True
             or changed != "examples/experiments/muffler-film-request.json"):
