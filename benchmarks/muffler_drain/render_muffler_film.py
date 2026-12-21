@@ -113,6 +113,27 @@ def build(source, samples=16, fx=True, trees=False):
     cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
     ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, moon=moon, bounce=bounce, under=under, sun=light["sun"], to_sun=light["to_sun"], fill=fill, fx=fx, boxes={},
                shown=[], groups={}, M=M)
+    # Limit road bounce to the tread. A broad unflagged fill leaves a hot spot on the pavement.
+    ctx["tyre_fill"] = []
+    for axle, offset, power in (("rear_right", (-0.31, -0.32, -0.20), 3.0),
+                                ("front_right", (-0.16, -0.53, -0.21), 0.72)):
+        lamp = bpy.data.objects.new("Road bounce " + axle, bpy.data.lights.new("Reflected daylight", "AREA"))
+        sc.collection.objects.link(lamp)
+        targets = bpy.data.collections.new("Tread " + axle)
+        for o in cars:
+            if o["part"] == axle and "tire" in o.name:
+                targets.objects.link(o)
+        lamp.light_linking.receiver_collection = targets
+        hub = car["wheels"][axle]["base"]
+        lamp.location = hub + Vector(offset)
+        aim = hub + Vector((-0.04, -0.16, -0.10))
+        lamp.rotation_mode = "QUATERNION"
+        lamp.rotation_quaternion = (aim - lamp.location).to_track_quat("-Z", "Y")
+        lamp.visible_camera = lamp.visible_glossy = lamp.visible_transmission = False
+        lamp.data.specular_factor = 0.0
+        lamp.data.shape, lamp.data.size = "DISK", 0.24
+        lamp.data.color = (1.0, 0.90, 0.78)
+        ctx["tyre_fill"].append((lamp, power))
     bevelled = [o for o in film.values() if o["part"] in BEVELLED]
     ctx["realism"] = RL.upgrade(sc, cam, parts=bevelled, R=DAYLIGHT, world="keep")
     ctx["sky"] = [n for n in sc.world.node_tree.nodes if n.bl_idname == "ShaderNodeBackground"]
@@ -234,17 +255,9 @@ def _lights(ctx, st):
     under.data.size = 0.035 if label == "F4-through" else 0.067
     under.data.energy = bounce.data.energy = 0
     bounce.visible_glossy = bounce.visible_transmission = label == "A2-inside"
-    if label in ("A1-fall", "I3-loop", "C1-under"):
-        # Low, warm road reflections on the two visible tyres. Same positions on both sides of the cut.
-        for lamp, axle, offset, power in ((under, "rear_right", (-0.31, -0.32, -0.20), 0.72),
-                                          (bounce, "front_right", (-0.16, -0.53, -0.21), 0.72)):
-            hub = ctx["C"]["wheels"][axle]["base"]
-            lamp.location = hub + Vector(offset)
-            aim = hub + Vector((-0.04, -0.16, -0.10))
-            lamp.rotation_quaternion = (aim - lamp.location).to_track_quat("-Z", "Y")
-            lamp.data.shape, lamp.data.size = "DISK", 0.24
-            lamp.data.color, lamp.data.energy = (1.0, 0.90, 0.78), power
-    elif label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
+    for lamp, power in ctx["tyre_fill"]:
+        lamp.data.energy = power if label in ("A1-fall", "I3-loop", "C1-under") else 0
+    if label in ("A2-inside", "F4-through", "F2-stays", "F3-nights", "D4-pool", "E1-dirty", "E3-steel"):
         aim = Vector(st["cam"]["target"])
         if label == "A2-inside":
             pos, size, watts = (-0.056, tl.CY - 0.096, 0.065), 0.042, 0.31

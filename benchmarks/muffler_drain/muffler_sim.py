@@ -125,7 +125,7 @@ def parts() -> dict:
     add("Sample grip", "gauge", G.sample_grip(), "rod")
     add("Comparison tab", "gauge", G.gauge(), "gauge", False)
     add("Putty plug", "putty", G.putty(), "putty")
-    for name, mesh, mat in zip(("Blade", "Ferrule", "Grip"), G.spatula(), ("blade", "rod", "rubber")):
+    for name, mesh, mat in zip(("Blade", "Ferrule", "Grip"), G.spatula(), ("blade", "ferrule", "rubber")):
         add(name, "spatula", mesh, mat, name != "Blade")
     for i in range(SPLASH):
         add(f"Splash {i}", "spray", G.ball(1.0, 10, 7), "drop")

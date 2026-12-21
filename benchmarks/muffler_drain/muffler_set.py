@@ -290,7 +290,7 @@ def epoxy():
     b.inputs["Specular IOR Level"].default_value = 0.16
     lines = WW._noise(mt, _stretched(mt, co, (0.16, 1, 1)), 1580, 4)
     grooves = WW._ramp(mt, lines, 0.29, 0.69, 0.19, 0.85)
-    _l(mt, WW._mix(mt, grooves, (0.047, 0.045, 0.039), (0.11, 0.104, 0.093)), b.inputs["Base Color"])
+    _l(mt, WW._mix(mt, grooves, (0.043, 0.041, 0.036), (0.102, 0.096, 0.086)), b.inputs["Base Color"])
     grain = WW._math(mt, "MULTIPLY", WW._noise(mt, co, 2800, 3), 0.77)
     _l(mt, WW._bump(mt, WW._math(mt, "ADD", lines, grain), 0.36, 0.00031), b.inputs["Normal"])
     return mt
@@ -299,6 +299,7 @@ def epoxy():
 def materials(W, pavement) -> dict:
     M = {
         "can": can_steel(), "old": old_steel(), "inner": inner_steel(), "flaking": inner_steel(exterior=True),
+        "ferrule": metal("Satin tool ferrule", (0.088, 0.083, 0.076), 0.68, 0.42, bump=0.16),
         "blade": metal("Scuffed spring steel", (0.27, 0.28, 0.29), 0.42, 0.26, (1.0, 14.0, 2.0)),
         "lip": metal("Carbon on outlet", (0.056, 0.052, 0.046), 0.68, 0.70, rust=0.15),
         "tear": metal("Torn sheet", (0.22, 0.17, 0.12), 0.65, 0.45, bump=0.31, rust=0.75),
