@@ -31,7 +31,7 @@ from benchmarks.signature_sting import RISE_S, reveal_sting
 BEATS = 96
 BASS = (41.2, 49.0, 36.71, 43.65)
 REVEAL_WORD = (8, "weep")
-SCENE_DUCK_DB = -6.0
+SCENE_DUCK_DB = -8.0
 UNDER_DB = -10.0
 HIT_DUCK_DB = -16.0
 MID_WORD_DB = -5.0
