@@ -191,7 +191,7 @@ GREASE = (0.0105, 0.0098, 0.0084)  # molybdenum grease: nearly black, faintly br
 def rubber(name="Boot rubber", aged=True):
     """Matte moulded rubber: a fine grain, road dust on the ribs, hairline cracks across the creases, then the grease that came out."""
     mt = R.pbr(name, (0.021, 0.0205, 0.020), 0.70)
-    R.bsdf(mt).inputs["Specular IOR Level"].default_value = 0.32
+    R.bsdf(mt).inputs["Specular IOR Level"].default_value = 0.27
     co = _rest(mt)
     lay, x, a, r = _around(mt, co)
     _, thrown, wet = _tint(mt)
@@ -199,7 +199,7 @@ def rubber(name="Boot rubber", aged=True):
     crease, crown = _attr(mt, "crease"), _attr(mt, "crown")
     dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 70.0, 8.0, 0.66), 0.40, 0.72), WW._ramp(mt, crease, 0.55, 0.05, 0.25, 1.0), WW._ramp(mt, crown, 0.02, 0.60, 1.0, 0.05), 0.50)
     colour = WW._mix(mt, WW._ramp(mt, grain, 0.35, 0.65), (0.0235, 0.0225, 0.0215), (0.0165, 0.016, 0.0155))
-    colour = WW._mix(mt, _mul(mt, crown, 0.72), colour, (0.0090, 0.0088, 0.0085))  # (the crowns are rubbed clean and dark, the dust stays on the walls)
+    colour = WW._mix(mt, _mul(mt, crown, 0.88), colour, (0.0080, 0.0078, 0.0076))  # (the crowns are rubbed clean and dark, the dust stays on the walls)
     colour = WW._mix(mt, dust, colour, (0.088, 0.077, 0.063))
     rough = WW._ramp(mt, grain, 0.3, 0.7, 0.62, 0.80)
     height = _mul(mt, grain, 0.22)
