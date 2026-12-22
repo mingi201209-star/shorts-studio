@@ -55,7 +55,7 @@ BEVELLED = ("rig_base", "rig_arm", "u_in", "u_out")
 FILL_W = {"corner": 2.4, "bench": 1.6, "ujoint": 1.6, "car": 0.0}
 FILL_SHOT = {"A2-torn": 3.0, "F2-crack": 6.4, "G1-throw": 5.0, "G2-grit": 3.2, "H3-boot": 3.0, "C1-steer": 1.6, "E1-grease": 2.4, "G3-wear": 2.4}
 EXPOSE = {"F2-crack": 0.60, "G1-throw": 0.30, "B1-car": 0.18, "I3-nowhere": 0.18, "B2-drive": 0.25, "B3-shaft": 0.25, "I2-dead": 0.25}  # (stops over the film's own exposure)
-CAR_SKY = 0.70  # (saturation of the evening sky over the whole car; 1 elsewhere)
+CAR_SKY = (0.70, 0.76)  # (saturation and brightness of the evening sky over the whole car; 1 elsewhere)
 CLOSE = {"A2-torn", "F2-crack", "G2-grit", "H3-boot"}  # focused on the tear itself
 
 
@@ -210,7 +210,8 @@ def _lights(ctx, st):
         lamp.R = replace(lamp.R, rim_w=0.0 if st["set"] == "car" else watts)
     turn, by_set = ctx["sky"]
     turn.default_value[2] = by_set["car" if st["set"] == "car" else "bench"]
-    ctx["sky_colour"].default_value = CAR_SKY if st["set"] == "car" else 1.0
+    for socket, much in zip(ctx["sky_colour"], CAR_SKY):
+        socket.default_value = much if st["set"] == "car" else 1.0
     fill, w = ctx["fill"], FILL_SHOT.get(st["segment"], FILL_W[st["set"]])
     loc, aim = Vector(st["cam"]["loc"]), Vector(st["cam"]["target"])
     reach = (aim - loc).length

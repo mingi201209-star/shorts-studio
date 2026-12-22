@@ -482,8 +482,8 @@ def sky_turns(sc, rot):
 
 
 def sky_colour(sc):
-    """The saturation of the sky's picture, a socket the renderer sets for each set: over the whole car its evening clouds glow too orange
-    beside the close-ups' plain daylight."""
+    """The saturation and the brightness of the sky's picture, sockets the renderer sets for each set: over the whole car its evening
+    clouds glow too orange beside the close-ups' plain daylight (and a paler sky is a brighter one, so it is dimmed by as much)."""
     nt = sc.world.node_tree
     env = next(n for n in nt.nodes if n.type == "TEX_ENVIRONMENT")
     tone = nt.nodes.new("ShaderNodeHueSaturation")
@@ -491,4 +491,4 @@ def sky_colour(sc):
     nt.links.new(env.outputs["Color"], tone.inputs["Color"])
     for s in to:
         nt.links.new(tone.outputs["Color"], s)
-    return tone.inputs["Saturation"]
+    return tone.inputs["Saturation"], tone.inputs["Value"]
