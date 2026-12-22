@@ -30,6 +30,7 @@ try:
     from mathutils import Matrix, Vector
     from mathutils.bvhtree import BVHTree
 
+    from benchmarks.cv_boot import cv_boot_car, cv_boot_road  # noqa: E402
     from benchmarks.cv_boot import cv_boot_set as CS  # noqa: E402
     from benchmarks.lf02_moon import common as c  # noqa: E402
     from benchmarks.muffler_drain import muffler_set as MS  # noqa: E402
@@ -52,7 +53,8 @@ SEATS = sim.SEATS
 BEVELLED = ("rig_base", "rig_arm", "u_in", "u_out")
 # a card of open sky beside the lens (W at one metre's reach): black rubber and black grease need something to mirror
 FILL_W = {"corner": 2.4, "bench": 1.6, "ujoint": 1.6, "car": 0.0}
-FILL_SHOT = {"A2-torn": 3.0, "F2-crack": 3.4, "G2-grit": 3.2, "H3-boot": 3.0, "C1-steer": 1.6, "E1-grease": 2.4, "G3-wear": 2.4}
+FILL_SHOT = {"A2-torn": 3.0, "F2-crack": 6.4, "G1-throw": 5.0, "G2-grit": 3.2, "H3-boot": 3.0, "C1-steer": 1.6, "E1-grease": 2.4, "G3-wear": 2.4}
+EXPOSE = {"F2-crack": 0.60, "G1-throw": 0.30, "B1-car": 0.45, "I3-nowhere": 0.45}  # (stops over the film's own exposure)
 CLOSE = {"A2-torn", "F2-crack", "G2-grit", "H3-boot"}  # focused on the tear itself
 
 
@@ -72,7 +74,7 @@ def arguments():
 
 
 def sources_sha():
-    files = ["render_cv_boot_film", "cv_boot_set", "cv_boot_geom", "cv_boot_sim", "cv_boot_timeline", "cv_boot_say_show", "../muffler_drain/muffler_set",
+    files = ["render_cv_boot_film", "cv_boot_set", "cv_boot_car", "cv_boot_road", "cv_boot_geom", "cv_boot_sim", "cv_boot_timeline", "cv_boot_say_show", "../muffler_drain/muffler_set",
              "../muffler_drain/muffler_geom", "../part_contact", "../realism/look", "../realism/params"]
     return hashlib.sha256(b"".join((HERE / (f + ".py")).read_bytes() for f in files)).hexdigest()
 
@@ -82,13 +84,14 @@ def sources_sha():
 
 def build(source, samples=16, fx=True, trees=False):
     """The whole scene once: the car's file opens first (it replaces the scene), then the road, the film's parts, the light."""
-    car = MS.sedan(source)
+    car = cv_boot_car.build(MS.sedan(source), CS.car_materials(), CS.car_tyre)
     sc = bpy.context.scene
     WS.render_setup(sc, samples)
     cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Lens"))
     sc.collection.objects.link(cam)
     sc.camera = cam
     _, _, plane = MS.road()
+    roadside = cv_boot_road.build()
     film = CS.film_parts(CS.materials())
     light = CS.sky(sc)
     fill = bpy.data.objects.new("Open sky card", bpy.data.lights.new("Open sky card", "AREA"))
@@ -98,7 +101,7 @@ def build(source, samples=16, fx=True, trees=False):
     fill.rotation_mode = "QUATERNION"
     bpy.context.view_layer.update()
     cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
-    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, sun=light["sun"], fill=fill, fx=fx, shown=[], groups={})
+    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, roadside=roadside, sun=light["sun"], sky=CS.sky_turns(sc, light["rot"]), fill=fill, fx=fx, shown=[], groups={})
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for o in film.values() if o["part"] in BEVELLED], R=DAYLIGHT, world="keep")
     return ctx
 
@@ -200,6 +203,12 @@ def _lights(ctx, st):
     d = Vector((*(CS.CAR_SUN if st["set"] == "car" else CS.SUN_FROM), 0.0)).normalized()
     el = math.radians(CS.SUN_ELEV)
     ctx["sun"].rotation_quaternion = (-Vector((d.x * math.cos(el), d.y * math.cos(el), math.sin(el)))).to_track_quat("-Z", "Y")
+    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
+    for lamp, watts in ((ctx["realism"].rim, DAYLIGHT.rim_w), (ctx["realism"].key, DAYLIGHT.key_w)):
+        # (the edge lights are for close-ups: on a whole car in the open they would burn out the bonnet, so it has the sun and sky alone)
+        lamp.R = replace(lamp.R, rim_w=0.0 if st["set"] == "car" else watts)
+    turn, by_set = ctx["sky"]
+    turn.default_value[2] = by_set["car" if st["set"] == "car" else "bench"]
     fill, w = ctx["fill"], FILL_SHOT.get(st["segment"], FILL_W[st["set"]])
     loc, aim = Vector(st["cam"]["loc"]), Vector(st["cam"]["target"])
     reach = (aim - loc).length
@@ -254,6 +263,10 @@ def place(ctx, st):
     for o in ctx["car"]:
         if o.hide_render == on_car:
             o.hide_render = not on_car
+    for objs, off in ((ctx["roadside"]["show"], not on_car), (ctx["roadside"]["hide"], on_car)):
+        for o in objs:
+            if o.hide_render != off:
+                o.hide_render = off
     CS.update(ctx["film"], st)
     _lights(ctx, st)
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.004, 6000.0))

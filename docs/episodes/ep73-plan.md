@@ -25,7 +25,8 @@ Cards: CLICK CLICK, HALF SHAFT, CV JOINT. Nothing else is written on screen.
 ## Decisions
 
 - **One light.** Low sun from behind on the open side (24°, strength 6, EP.66's strength) with EP.66's sky. The corner and the rig share it; the arch, the arm and the wheel's
-  inside stay in cool shade. The two car shots turn the sun to rake the car's near side.
+  inside stay in cool shade. The two car shots turn the sun and the sky together to rake the car's near side,
+  and leave out the close-ups' edge lamps, which burned out the bonnet.
 - **Materials.** Matte black rubber with hairline cracks in the creases and road dust on the ribs, near-black grease, ground and worn steel, stainless bands, cast and rusted iron, dusty alloy.
   No enamel colors, nothing that glows, no clear liquid: grease, mud and sand are opaque lit surfaces.
 - **The cutaway.** The engine bay and the inner wing are left out so the sun and the lens reach the joint. On the rig a window is sawn out of the bell; the saw cut stays put while the
@@ -41,3 +42,8 @@ Cards: CLICK CLICK, HALF SHAFT, CV JOINT. Nothing else is written on screen.
   the tie rod ended in the air, a worn ball dug into its track, a falling ball caught the cage, and the tear faced away from the lens. Nothing has been rendered yet: materials, light and the car shots are unseen.
 - The cut is timed from the plan's estimate until Andrew's capture is in. Then run `python -m benchmarks.cv_boot.build_audio` and check the cues again.
 - [Andrew's capture](https://github.com/mingi201209-star/shorts-studio/actions/runs/50934247090) is frozen at -10%. Run `python -m benchmarks.cv_boot.build_audio` to rebuild. 51.685 s (1,240 frames at 24 fps), 182.3 wpm, measured onset 0.06 s. The plan windows do not control the cut; the cues follow the measured words.
+- 2026-12-22, revision 3, from the review stills of run 50938151833. The CC0 sedan's box body and its loose mirror are gone: `cv_boot_car.py` builds a curved hatchback on the same hubs (panels,
+  lamps, grille and glass cut out of one smooth surface; mirror feet start inside the door) and `cv_boot_road.py` gives the two car shots their own road, verge, fence, power line, trees and hills.
+  The hills, fields and trees fade by distance with a haze shader; nothing on the car emits light. The car rolls in at 1.5 m/s (was 1.9) so its front wheel is in the picture sooner.
+- Same revision: the packed grease is pushed in as a plug that spreads over the balls (it used to rise as a sheet through the cage, 38 % visible on its word; now 69 %) and is a dull black paste, not chrome.
+  The crack and the throw got more sky fill and 0.6 and 0.3 stops. Checked on five local stills; the moving shots and the full playback have not been watched.

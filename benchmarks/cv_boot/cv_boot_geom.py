@@ -536,14 +536,25 @@ SMALL_CLAMP = (SEAT_R + 2 * LIFT + BOOT_WALL, BOOT0 + CUFF_B + 0.0030, BOOT0 + C
 
 
 def grease_pack(fill, turn):
-    """The grease packed round the balls, seen in the sawn window: a lumpy body that rises until the balls are half drowned."""
-    xs, ph = np.linspace(-0.0225, 0.0150, 44), np.linspace(math.radians(-158), math.radians(-272), 96)
-    X, P = np.meshgrid(xs, ph, indexing="ij")
-    wave = 0.0009 * np.sin(240 * X + 7 * P) + 0.0007 * np.sin(11 * P - 410 * X + 1.3) + 0.0005 * np.sin(23 * P + 170 * X)
-    near = np.cos(_off(P - turn)) ** 40
-    body = 0.0195 + 0.0142 * fill + wave * (0.4 + 0.9 * fill) - 0.0012 * near
-    ends = np.clip((X - xs[0]) / 0.004, 0, 1) * np.clip((xs[-1] - X) / 0.005, 0, 1)
-    h = 0.0160 + (np.minimum(body, 0.0338) - 0.0160) * np.sqrt(ends) * np.sqrt(np.clip(np.minimum(P.max() - P, P - P.min()) / 0.10, 0.0, 1))
+    """The grease packed round the balls, seen in the sawn window: a thick plug pushed in from the bell's closed end that stands up
+    past the cage first and then spreads over the balls, until they are half drowned. Fat folds, a ragged, drawn-out edge."""
+    fill = float(np.clip(fill, 0.0, 1.0))
+    lift = min(1.0, fill / 0.50)
+    lift, spread = lift * lift * (3 - 2 * lift), fill * fill * (3 - 2 * fill)
+    s, q = np.meshgrid(np.linspace(-1, 1, 44), np.linspace(-1, 1, 96), indexing="ij")
+    ragged = 0.050 * np.sin(5.0 * s + 0.7) + 0.030 * np.sin(11.0 * s + 2.0)
+    P = math.radians(-215) - (q + ragged * np.abs(q) ** 3) * math.radians(55) * (0.72 + 0.28 * spread)
+    front = 0.0126 - 0.0100 * (1 - spread) + 0.0016 * np.sin(5 * P + 0.6) + 0.0007 * np.sin(11 * P + 2.0)
+    X = -0.0225 + (front + 0.0225) * (s + 1) / 2
+    fold = 1 - np.abs(np.sin(120 * X + 2.2 * P + 0.7 * np.sin(4 * P) + 0.4))  # a soft crest where one dollop meets the next
+    lobes = 0.0016 * fold + 0.0009 * np.sin(9 * P - 260 * X + 1.3) + 0.0005 * np.sin(19 * P + 330 * X)
+    off = _off(P - turn)
+    ball, lip = np.cos(off) ** 40, np.exp(-(((np.abs(off) - 0.30) / 0.10) ** 2))
+    body = 0.0192 + 0.0146 * lift + lobes * (0.30 + 0.70 * lift) + 0.0006 * lip - 0.0020 * ball
+    dome = np.clip(1 - np.abs(s) ** 5, 0, 1) ** 0.5 * np.clip(1 - np.abs(q) ** 7, 0, 1) ** 0.5
+    top = 0.0339 + 0.0022 * np.clip(1 - np.abs(q) ** 4, 0, 1)  # (it may stand proud in the middle of the window, not at the sawn edges)
+    soft = top - 0.0006 * np.log1p(np.exp(np.clip((top - body) / 0.0006, -30, 30)))
+    h = 0.0160 + (soft - 0.0160) * dome
     top, bot = around(X, h, P), around(X, np.full_like(h, 0.0150), P)
     return np.concatenate([top.reshape(-1, 3), bot.reshape(-1, 3)])
 

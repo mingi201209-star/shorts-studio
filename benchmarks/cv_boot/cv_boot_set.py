@@ -194,10 +194,10 @@ def rubber(name="Boot rubber", aged=True):
     mud = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 115.0, 7.0, 0.68), 0.50, 0.62), wet, 0.72)
     colour = WW._mix(mt, film, colour, GREASE)
     colour = WW._mix(mt, mud, colour, (0.070, 0.052, 0.036))
-    rough = WW._mixf(mt, film, rough, WW._ramp(mt, lumps, 0.3, 0.7, 0.13, 0.30))
+    rough = WW._mixf(mt, film, rough, WW._ramp(mt, lumps, 0.3, 0.7, 0.36, 0.54))
     rough = WW._mixf(mt, mud, rough, 0.40)
     normal = WW._bump(mt, height, 0.55, 0.00035)
-    normal = WW._bump(mt, _mul(mt, WW._math(mt, "ADD", lumps, 0.6), film), 0.75, 0.0008, normal)
+    normal = WW._bump(mt, _mul(mt, WW._math(mt, "ADD", lumps, 0.6), film), 0.38, 0.0008, normal)
     return _set(mt, colour, rough, normal=normal)
 
 
@@ -210,14 +210,24 @@ def fibre():
 
 
 def grease():
-    """A lit, opaque surface: thick, wet and nearly black, with the ridges of what last moved through it and the iron it carries."""
-    mt = R.pbr("Black joint grease", GREASE, 0.20, Coat_Weight=0.35, Coat_Roughness=0.10)
+    """Molybdenum grease: an opaque, near-black paste. It is dull between its crests, dragged into fine oily strings and gritty close
+    up; only wet spots on the crests catch a small highlight, and it goes faintly brown or blue-grey where it is thin."""
+    mt = R.pbr("Black joint grease", GREASE, 0.50, Coat_Weight=0.2, Coat_Roughness=0.17)
+    b = R.bsdf(mt)
+    b.inputs["Specular IOR Level"].default_value = 0.17
     co = _rest(mt)
-    ridges, fine = WW._noise(mt, co, 210.0, 5.0, 0.55, 0.6), WW._noise(mt, co, 1600.0, 4.0)
+    lay = _around(mt, co)[0]
+    lobes = WW._noise(mt, co, 150.0, 3.0, 0.5, 0.5)
+    strings = WW._noise(mt, MS._stretched(mt, lay, (1.0, 0.14, 0.4)), 480.0, 4.0, 0.55, 0.6)
+    fine = WW._noise(mt, co, 2600.0, 4.0)
+    wet = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 420.0, 3.0), 0.52, 0.64), WW._ramp(mt, lobes, 0.42, 0.60))
     worn = _tint(mt)[0]
-    colour = WW._mix(mt, WW._ramp(mt, ridges, 0.52, 0.80), GREASE, (0.026, 0.021, 0.015))
+    colour = WW._mix(mt, WW._ramp(mt, lobes, 0.50, 0.76), (0.0070, 0.0068, 0.0064), (0.0150, 0.0122, 0.0092))
+    colour = WW._mix(mt, WW._ramp(mt, strings, 0.55, 0.72, 0.0, 0.5), colour, (0.0118, 0.0124, 0.0135))
     colour = WW._mix(mt, _mul(mt, worn, WW._ramp(mt, fine, 0.58, 0.66)), colour, (0.13, 0.10, 0.075))
-    return _set(mt, colour, WW._ramp(mt, ridges, 0.3, 0.7, 0.14, 0.32), normal=WW._bump(mt, WW._math(mt, "ADD", ridges, _mul(mt, fine, 0.08)), 0.42, 0.0010))
+    _l(mt, _mul(mt, wet, 0.75), b.inputs["Coat Weight"])
+    height = WW._math(mt, "ADD", WW._math(mt, "ADD", lobes, _mul(mt, strings, 0.40)), _mul(mt, fine, 0.06))
+    return _set(mt, colour, WW._ramp(mt, strings, 0.3, 0.7, 0.44, 0.62), normal=WW._bump(mt, height, 0.60, 0.0011))
 
 
 def grit(name, a, b, rough, bump=0.5):
@@ -260,8 +270,106 @@ def splattered(mt, amount=1.0, x0=0.040, width=0.055):
     on = _mul(mt, mark, WW._ramp(mt, belt, 0.10, 0.65), _tint(mt)[1], amount)
     normal = R.bsdf(mt).inputs["Normal"]
     before = normal.links[0].from_socket if normal.is_linked else None
-    return _set(mt, WW._mix(mt, on, _now(mt, "Base Color"), GREASE), WW._mixf(mt, on, _now(mt, "Roughness"), 0.17), WW._mixf(mt, on, _now(mt, "Metallic"), 0.0),
+    return _set(mt, WW._mix(mt, on, _now(mt, "Base Color"), GREASE), WW._mixf(mt, on, _now(mt, "Roughness"), 0.27), WW._mixf(mt, on, _now(mt, "Metallic"), 0.0),
                 WW._bump(mt, on, 0.8, 0.0007, before))
+
+
+# ---------------------------------------------------------------- the car
+
+
+def _facing(mt, out, inside):
+    """One look outside and another on the back of the same sheet."""
+    nt = mt.node_tree
+    mix = WS._n(mt, "ShaderNodeMixShader")
+    _l(mt, WS._n(mt, "ShaderNodeNewGeometry").outputs["Backfacing"], mix.inputs[0])
+    _l(mt, out, mix.inputs[1])
+    _l(mt, inside, mix.inputs[2])
+    _l(mt, mix.outputs[0], next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
+    return mt
+
+
+def _dark(mt, colour=(0.012, 0.012, 0.0125)):
+    n = WS._n(mt, "ShaderNodeBsdfDiffuse")
+    n.inputs["Color"].default_value = (*colour, 1)
+    return n.outputs[0]
+
+
+def car_paint(name="Graphite blue metallic", base=(0.011, 0.024, 0.043), glint=(0.036, 0.062, 0.092)):
+    """Metallic base coat under clear lacquer: flakes that glint, a little road film low on the doors, dark inside."""
+    mt = R.pbr(name, base, 0.33, 0.72, Coat_Weight=1.0, Coat_Roughness=0.012)
+    co = WW._co(mt)
+    flake = _cells(mt, co, 1400.0, "F1")
+    layer = WS._n(mt, "ShaderNodeLayerWeight", Blend=0.35).outputs["Facing"]
+    colour = WW._mix(mt, WW._ramp(mt, layer, 0.05, 0.85), glint, tuple(0.55 * c for c in base))
+    colour = WW._mix(mt, WW._ramp(mt, flake, 0.20, 0.55, 0.0, 0.35), colour, base)
+    z = WW._sep(mt, co)[2]
+    film = _mul(mt, WW._ramp(mt, z, 0.52, 0.22), WW._ramp(mt, WW._noise(mt, co, 9.0, 7.0, 0.65), 0.30, 0.75), 0.30)
+    colour = WW._mix(mt, film, colour, (0.105, 0.092, 0.074))
+    _set(mt, colour, WW._mixf(mt, film, 0.36, 0.75), WW._mixf(mt, film, 0.72, 0.05))
+    b = R.bsdf(mt)
+    _l(mt, WW._mixf(mt, film, 0.012, 0.40), b.inputs["Coat Roughness"])
+    _l(mt, WW._bump(mt, WW._noise(mt, co, 260.0, 2.0), 0.006, 0.0006), b.inputs["Coat Normal"])  # (the lacquer's faint orange peel)
+    return _facing(mt, b.outputs[0], _dark(mt))
+
+
+def car_tyre(node):
+    """The hatchback's road tyre in its wheel's own frame: sipes and shoulder slots in the tread, moulded rings and a rim protector on
+    the sidewall, grey road dust."""
+    mt = R.pbr("Hatchback tyre", (0.026, 0.0255, 0.025), 0.80)
+    tc = WS._n(mt, "ShaderNodeTexCoord")
+    tc.object = node
+    co = tc.outputs["Object"]
+    lay, x, a, r = _around(mt, co)
+    w = WW._math(mt, "ABSOLUTE", x)
+    tread = _mul(mt, WW._ramp(mt, r, 0.2655, 0.2700), WW._ramp(mt, w, 0.0860, 0.0800))
+    slots = WW._ramp(mt, WW._math(mt, "COSINE", WW._math(mt, "ADD", _mul(mt, a, 68.0), _mul(mt, w, 60.0))), 0.62, 0.90)
+    slots = _mul(mt, slots, tread, WW._ramp(mt, w, 0.026, 0.036))
+    side = WW._ramp(mt, r, 0.262, 0.257)
+    rings = _mul(mt, WW._ramp(mt, WW._math(mt, "SINE", _mul(mt, r, 1250.0)), 0.2, 0.9), side, WW._ramp(mt, WW._math(mt, "ABSOLUTE", WW._math(mt, "SUBTRACT", r, 0.2440)), 0.0065, 0.0085))
+    letters = _mul(mt, WW._ramp(mt, WW._noise(mt, MS._stretched(mt, lay, (0.0, 1.0, 0.25)), 330.0, 1.0), 0.50, 0.53), WW._ramp(mt, WW._math(mt, "ABSOLUTE", WW._math(mt, "SUBTRACT", r, 0.2345)), 0.0052, 0.0046),
+                   WW._ramp(mt, WW._math(mt, "SINE", _mul(mt, a, 2.0)), 0.55, 0.62))
+    grit = WW._noise(mt, co, 240.0, 6.0, 0.62)
+    dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 14.0, 7.0, 0.65), 0.36, 0.70, 0.12, 0.60), WW._mixf(mt, tread, 0.55, 1.0))
+    colour = WW._mix(mt, WW._ramp(mt, grit, 0.35, 0.65), (0.029, 0.0285, 0.028), (0.018, 0.0178, 0.0175))
+    colour = WW._mix(mt, dust, colour, (0.072, 0.066, 0.057))
+    colour = WW._mix(mt, slots, colour, (0.006, 0.006, 0.006))
+    height = WW._math(mt, "SUBTRACT", WW._math(mt, "ADD", _mul(mt, grit, 0.10), WW._math(mt, "ADD", _mul(mt, rings, 0.18), _mul(mt, letters, 0.25))), slots)
+    return _set(mt, colour, WW._ramp(mt, grit, 0.3, 0.7, 0.66, 0.86), normal=WW._bump(mt, height, 0.7, 0.0035))
+
+
+def clear(name, tint, through, rough=0.004, ior=1.5):
+    """Thin glass: the sky and road mirrored by angle, and what lies behind it seen through its tint."""
+    mt = R.pbr(name, tint, rough)
+    fres = WS._n(mt, "ShaderNodeFresnel")
+    fres.inputs["IOR"].default_value = ior
+    gloss = WS._n(mt, "ShaderNodeBsdfAnisotropic")
+    gloss.inputs["Roughness"].default_value = rough
+    see = WS._n(mt, "ShaderNodeBsdfTransparent")
+    see.inputs["Color"].default_value = (*(through * c for c in tint), 1)
+    mix = WS._n(mt, "ShaderNodeMixShader")
+    _l(mt, WW._math(mt, "ADD", _mul(mt, fres.outputs[0], 1.55), 0.01, clamp=True), mix.inputs[0])
+    _l(mt, see.outputs[0], mix.inputs[1])
+    _l(mt, gloss.outputs[0], mix.inputs[2])
+    return _facing(mt, mix.outputs[0], see.outputs[0])
+
+
+def car_materials() -> dict:
+    """What the hatchback is made of (cv_boot_car): nothing of it glows, the lamps are off."""
+    black = R.pbr("Hollow black", (0.0095, 0.0095, 0.0095), 0.85)
+    trim = plastic("Grained bumper plastic", (0.023, 0.023, 0.0235), 0.58, 0.28)
+    return {
+        "paint": car_paint(), "satin_paint": car_paint("Graphite blue sensor"), "black": black, "plastic": trim,
+        "gloss": R.pbr("Gloss black trim", (0.0075, 0.0075, 0.008), 0.09, Coat_Weight=0.6, Coat_Roughness=0.04),
+        "frit": R.pbr("Black glass edge", (0.006, 0.006, 0.0065), 0.035), "rubber": R.pbr("Window rubber", (0.014, 0.014, 0.014), 0.62),
+        "glass": clear("Tinted window glass", (0.80, 0.88, 0.86), 0.62), "lens": clear("Clear lamp lens", (0.96, 0.97, 0.98), 0.97),
+        "bezel": R.pbr("Black lamp bezel", (0.020, 0.020, 0.021), 0.26), "chrome": R.pbr("Lamp reflector", (0.72, 0.72, 0.71), 0.09, 1.0),
+        "projector": R.pbr("Projector lens", (0.030, 0.036, 0.044), 0.02, Coat_Weight=1.0, Coat_Roughness=0.01),
+        "drl": R.pbr("Unlit light guide", (0.56, 0.57, 0.57), 0.22, Coat_Weight=0.6, Coat_Roughness=0.05), "amber": R.pbr("Unlit amber lens", (0.23, 0.085, 0.018), 0.20, Coat_Weight=0.5),
+        "tail": R.pbr("Unlit tail lens", (0.085, 0.008, 0.007), 0.12, Coat_Weight=1.0, Coat_Roughness=0.03), "satin": R.pbr("Satin metal trim", (0.40, 0.40, 0.395), 0.30, 1.0),
+        "cloth": R.pbr("Dark cabin cloth", (0.030, 0.030, 0.032), 0.85), "liner": R.pbr("Wheel arch felt", (0.013, 0.013, 0.013), 0.93),
+        "alloy": R.pbr("Cast alloy wheel", (0.42, 0.425, 0.43), 0.31, 1.0, Coat_Weight=0.45, Coat_Roughness=0.10),
+        "disc": R.pbr("Swept disc", (0.34, 0.33, 0.32), 0.34, 1.0), "cast": R.pbr("Cast brake iron", (0.055, 0.047, 0.041), 0.72, 0.4),
+    }
 
 
 def materials() -> dict:
@@ -336,3 +444,12 @@ def sky(sc):
     w = WS.world(sc, Vector((*SUN_FROM, 0.0)), sun_elev_deg=SUN_ELEV, strength=SKY, sun_strength=SUN)
     w["sun"].data.color = SUN_COLOUR
     return w
+
+
+def sky_turns(sc, rot):
+    """(the sky's rotation socket, its angle by set): the sky turns with the sun, so its bright side is where the light comes from."""
+    turn = next(n for n in sc.world.node_tree.nodes if n.type == "MAPPING").inputs["Rotation"]
+
+    def bearing(d):
+        return float(np.arctan2(d[1], -d[0]))
+    return turn, {"bench": rot, "car": rot + bearing(SUN_FROM) - bearing(CAR_SUN)}

@@ -115,6 +115,15 @@ def test_wear_turns_with_the_metal_under_a_still_saw_cut():
     assert sim.tint(state("B2-drive"))[1] == 0 and sim.tint(state("A2-torn"))[1] == 1, "clean arch until the boot tears"
 
 
+def test_grease_stands_past_the_cage_by_the_time_it_is_named():
+    top = {f: np.hypot(*g.grease_pack(f, 0.0)[: 44 * 96, 1:].T) for f in (0.02, 0.55, 1.0)}
+    share = {f: (r > 0.0305).mean() for f, r in top.items()}
+    assert share[0.02] == 0 and share[0.55] > 0.55 and share[1.0] > 0.55, share
+    assert max(r.max() for r in top.values()) < g.CUFF_R - 0.004, "below the bell's own outside"
+    reach = [g.grease_pack(f, 0.0)[:, 0].max() for f in (0.1, 0.55, 1.0)]
+    assert reach[0] < reach[1] < reach[2], "it spreads over the balls as it is packed"
+
+
 def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
     real = {p["part"] for p in sim.parts().values()} | {"road"} | {w + e for w in sim.CAR_WHEELS for e in ("", "_support")}
     assert {q for j in sim.JOINTS for q in (j["a"], j["b"])} <= real
@@ -163,6 +172,27 @@ def test_stills_cover_the_film():
     assert {label for _, label in frames} == {s["label"] for s in tl.segments()}
     assert frames[0][0] == 0 and frames[-1][0] == tl.frame_count() - 1
     assert all(tl.frame_state(f)["segment"] == label for f, label in frames)
+
+
+def test_the_still_check_asks_for_the_frozen_cut():
+    request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
+    if request["renderer"].endswith("render_cv_boot_film.py"):
+        assert request["frames"] == [f for f, _ in tl.still_frames()] and max(request["frames"]) == tl.frame_count() - 1
+
+
+def test_the_near_front_wheel_is_in_the_car_shots_still():
+    for f, label in tl.still_frames():
+        st = tl.frame_state(f)
+        if st["set"] == "car":
+            y = 1.08664 + st["car_y"]
+            c = st["cam"]
+            eye, z = np.array(c["loc"]), np.subtract(c["loc"], c["target"])
+            z = z / np.linalg.norm(z)
+            x = np.cross((0, 0, 1), z)
+            x /= np.linalg.norm(x)
+            P = np.array([(-0.80, y + 0.281 * math.cos(a), 0.281 + 0.281 * math.sin(a)) for a in np.linspace(0, 6.28, 24)]) - eye
+            u = 0.5 + c["lens"] / 36 * (P @ x) / -(P @ z)
+            assert 0.02 < u.min() and u.max() < 0.98, (label, u.min(), u.max())
 
 
 def test_say_show_prediction():

@@ -194,6 +194,7 @@ def facing(cam, steer, turn_deg=0.0):
 
 
 JC, JB = G.AXLE_Z, G.BENCH_Z
+CAR_LOOK = look((-0.16, 0.90, 0.66), -128, 9, 2.55, 7.0)  # the front three-quarter: nose, lamp, wing, mirror and front wheel
 OPEN = look((0.040, -0.012, JC - 0.014), 32, 6, 0.300, 0.95)
 P = dict  # (a part: its name in the records, the group it is measured on)
 
@@ -206,7 +207,7 @@ def shot(label, cue, stage, cam, card="", part=None, out=None, circle=None, push
 SHOTS = [
     shot("A1-fling", 0.0, "corner", OPEN, "CLICK CLICK", "torn boot", push=0.04, close=False),
     shot("A2-torn", (1, "something"), "corner", look((0.052, -0.026, JC - 0.004), 14, 12, 0.152, 0.62), part="torn boot", out="whip"),
-    shot("B1-car", (2,), "car", look((-0.30, 1.05, 0.52), -128, 9, 2.10, 7.0), subject="car"),
+    shot("B1-car", (2,), "car", look((-0.16, 0.70, 0.66), -128, 9, 2.95, 7.0), subject="car"),
     shot("B2-drive", (2, "spins", 1, -0.16), "corner", look((0.150, 0.0, JC), 45, 9, 0.240, 0.90), part="half shaft", close=False),
     shot("B3-shaft", (2, "that's"), "corner", look((0.190, 0.0, JC), 40, 16, 0.205, 0.80), "HALF SHAFT", "half shaft", out="zoom"),
     shot("C1-steer", (3,), "corner", look((-0.010, 0.0, JC - 0.020), 24, 14, 0.560, 1.35), subject="wheel"),
@@ -229,7 +230,7 @@ SHOTS = [
     shot("H3-boot", (8, "torn", 1, -0.34), "corner", look((0.054, -0.022, JC - 0.002), 24, 10, 0.160, 0.66), part="torn boot", out="zoom"),
     shot("I1-fail", (9,), "bench", look((-0.002, -0.022, JB - 0.050), 12, 17, 0.150, 0.72), subject="loose balls"),
     shot("I2-dead", (9, "with"), "corner", look((0.090, -0.010, JC), 38, 11, 0.258, 0.92), part="half shaft", close=False),
-    shot("I3-nowhere", (9, "leaves"), "car", look((-0.30, 1.05, 0.52), -128, 9, 2.10, 7.0), subject="car"),
+    shot("I3-nowhere", (9, "leaves"), "car", CAR_LOOK, subject="car"),
     shot("I4-loop", (9, "and", 2), "corner", OPEN, part="torn boot", push=0.0, close=False),
 ]
 CARDS = [(s["card"], s["card_at"], nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]
@@ -261,7 +262,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "I4-loop":
         s.update(TORN, roll=sim.SPIN * (t - film_seconds()))
     elif label == "B1-car":
-        s.update(car_y=1.9 * (t - t1))
+        s.update(car_y=1.5 * (t - t1))
     elif label in ("B2-drive", "B3-shaft"):
         s.update(boot="whole")
     elif label == "C1-steer":
