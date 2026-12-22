@@ -47,3 +47,15 @@ Cards: CLICK CLICK, HALF SHAFT, CV JOINT. Nothing else is written on screen.
   The hills, fields and trees fade by distance with a haze shader; nothing on the car emits light. The car rolls in at 1.5 m/s (was 1.9) so its front wheel is in the picture sooner.
 - Same revision: the packed grease is pushed in as a plug that spreads over the balls (it used to rise as a sheet through the cage, 38 % visible on its word; now 69 %) and is a dull black paste, not chrome.
   The crack and the throw got more sky fill and 0.6 and 0.3 stops. Checked on five local stills; the moving shots and the full playback have not been watched.
+- 2026-12-22, first level-C silent review (Claude, at `f33884d4`): **반려** (rejected). 18 of 26 shots read, 8 partly, none unread; two materials below the EP.66 mark.
+  Five required items: the worn balls looked like speckled stone (H1, H2, I1); G3's middle was a smear; F2's rib crowns shone like metal tape; a stain spread over F2's ribs and the arm
+  before any grease was thrown; G2's sand and water looked like gold beads and beans.
+- Same day, the fix pass for it. Causes found, each checked on local stills:
+  - The sectioned bell's hard edges were marked once, at rest, while its grooves turn through the mesh; and its flat floor was shaded smoothly into its walls. The edges are now found again in every frame, the
+    grooves' lips have a fine chamfer, the mesh is finer and the lands between the grooves go dull with wear.
+  - An opening tear pushed the pleats by row number and folded the next rib's crown over itself: that fold was the bright ribbon. The push now follows the distance along the boot, the crowns are round and rubbed clean.
+  - Worn balls stay steel (darker, softer reflections, a few spalls). No grease film before G1. Sand is half as bright and lies in clots; the water is short drawn-out drops with finer ones behind them.
+  - Also: thrown grease has tails and many sizes; the saw marks are faint and uneven; G3, D1 and H2 sit 45-50 px (of 960) higher, clear of the captions; D4 is wider, both paint marks inside the picture; the failed joint's balls
+    roll out over the cage and bounce once; the car shots are 0.27 stop darker with a less orange sky, B2, B3 and I2 0.25 stop lighter; the rig's bright scratches are gone; the road repair has a crumbled edge;
+    a "필수" row in a review's task table now blocks the full render.
+  - Not done: E3 still shows only the big band, although the line says both ends. Nobody has watched the new shots move; the stills, the half-scale silent review and a second level-C verdict have to be run again.

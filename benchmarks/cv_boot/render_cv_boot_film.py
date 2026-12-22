@@ -54,7 +54,8 @@ BEVELLED = ("rig_base", "rig_arm", "u_in", "u_out")
 # a card of open sky beside the lens (W at one metre's reach): black rubber and black grease need something to mirror
 FILL_W = {"corner": 2.4, "bench": 1.6, "ujoint": 1.6, "car": 0.0}
 FILL_SHOT = {"A2-torn": 3.0, "F2-crack": 6.4, "G1-throw": 5.0, "G2-grit": 3.2, "H3-boot": 3.0, "C1-steer": 1.6, "E1-grease": 2.4, "G3-wear": 2.4}
-EXPOSE = {"F2-crack": 0.60, "G1-throw": 0.30, "B1-car": 0.45, "I3-nowhere": 0.45}  # (stops over the film's own exposure)
+EXPOSE = {"F2-crack": 0.60, "G1-throw": 0.30, "B1-car": 0.18, "I3-nowhere": 0.18, "B2-drive": 0.25, "B3-shaft": 0.25, "I2-dead": 0.25}  # (stops over the film's own exposure)
+CAR_SKY = 0.70  # (saturation of the evening sky over the whole car; 1 elsewhere)
 CLOSE = {"A2-torn", "F2-crack", "G2-grit", "H3-boot"}  # focused on the tear itself
 
 
@@ -101,7 +102,7 @@ def build(source, samples=16, fx=True, trees=False):
     fill.rotation_mode = "QUATERNION"
     bpy.context.view_layer.update()
     cars = [o for o in car["root"].children_recursive if o.type == "MESH"]
-    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, roadside=roadside, sun=light["sun"], sky=CS.sky_turns(sc, light["rot"]), fill=fill, fx=fx, shown=[], groups={})
+    ctx = dict(sc=sc, cam=cam, C=car, car=cars, film=film, plane=plane, roadside=roadside, sun=light["sun"], sky=CS.sky_turns(sc, light["rot"]), sky_colour=CS.sky_colour(sc), fill=fill, fx=fx, shown=[], groups={})
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for o in film.values() if o["part"] in BEVELLED], R=DAYLIGHT, world="keep")
     return ctx
 
@@ -209,6 +210,7 @@ def _lights(ctx, st):
         lamp.R = replace(lamp.R, rim_w=0.0 if st["set"] == "car" else watts)
     turn, by_set = ctx["sky"]
     turn.default_value[2] = by_set["car" if st["set"] == "car" else "bench"]
+    ctx["sky_colour"].default_value = CAR_SKY if st["set"] == "car" else 1.0
     fill, w = ctx["fill"], FILL_SHOT.get(st["segment"], FILL_W[st["set"]])
     loc, aim = Vector(st["cam"]["loc"]), Vector(st["cam"]["target"])
     reach = (aim - loc).length

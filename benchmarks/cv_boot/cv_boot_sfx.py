@@ -160,10 +160,10 @@ def render(n_samples: int) -> tuple[dict, list]:
             one_shot(b["t"], _tick(rng, b["events"]["clicks"]), -13.0 if b["segment"] == "H2-click" else -17.0, "the worn joint clicks", s)
     # the two balls landing on the rig's plate
     for i in sim.FALLEN:
-        z = [(r, sim.pose(r)[sim.BALLS[i]][2, 3]) for r in rows if r["segment"] == "I1-fail"]
-        rest = min(v for _, v in z)
-        r = next(r for r, v in z if v < rest + 1e-5)
-        one_shot(r["t"], _clack(rng, 3100.0 - 260.0 * i, 0.5), -19.0, "a loose ball lands on the plate", next(q for q in segs if q["label"] == "I1-fail"))
+        down = [r for r in rows if r["segment"] == "I1-fail" and r["fallen"] > 0]
+        fail = down[0]["t"] - down[0]["fallen"]
+        for after, loud, what in zip(sim.landings(down[0])[i], (-19.0, -29.0), ("a loose ball lands on the plate", "and settles after a small bounce")):
+            one_shot(fail + after, _clack(rng, 3100.0 - 260.0 * i, 0.5), loud, what, next(q for q in segs if q["label"] == "I1-fail"))
     for s in segs:
         label, long = s["label"], s["t1"] - s["t0"]
         if label in ("A1-fling", "G1-throw", "I4-loop"):

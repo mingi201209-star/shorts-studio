@@ -51,7 +51,11 @@ def _check_permission(lines):
     prose = "\n".join(lines).replace("*", "")
     blocked = re.search(r"본\s*렌더[^.。\n]*(?:" + veto + r")", prose)
     pending = re.search(r"필수\s*[:：]\s*(?!없음|없습니다|0건)\S|\[ \]\s*\(?필수", prose)
-    if not allow or re.search(veto, body) or blocked or pending:
+    # A task table names the priority in a cell of its own: "| 필수 | ... |" or "| 필수(본 렌더 전) | ... |".
+    row = any(line.startswith("|") and any(re.match(r"필수\s*(?:[(（][^)）]*[)）])?\s*$", cell.strip(" *_`~"))
+                                          for cell in line.strip("|").split("|"))
+              for line in prose.splitlines())
+    if not allow or re.search(veto, body) or blocked or pending or row:
         raise ValueError("Full-render permission must agree with the decision heading")
 
 

@@ -6,6 +6,8 @@ road dirt: nothing painted bright, nothing that glows, and no liquid you could s
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 import bpy
@@ -113,8 +115,8 @@ def metal(name, colour, rough, grime=0.35, grain=None, bump=0.12, rust=0.0, meta
 
 
 def running(name, colour, rough, ball=False):
-    """Hardened, ground steel that the balls run on. Wear (object colour) brings the loaded lines: dull bands scored along the
-    track, pits with dark floors, a brown dust round them."""
+    """Hardened, ground steel that the balls run on. Wear (object colour) brings the loaded lines: darker bands scored along the
+    track, a few spalled pits, a thin brown stain. It stays steel: a worn ball still mirrors the sky, only softer and darker."""
     mt = R.pbr(name, colour, rough, 1.0)
     co = _rest(mt)
     lay = _around(mt, co)[0]
@@ -123,17 +125,27 @@ def running(name, colour, rough, ball=False):
     scores = WW._noise(mt, MS._stretched(mt, lay, (0.7, 34.0, 1.0)), 150.0, 4.0, 0.7)
     band = WW._math(mt, "ADD", _mul(mt, WW._noise(mt, co, 260.0, 4.0), 0.55), 0.45) if ball else _attr(mt, "band")
     worn = _mul(mt, band, wear)
-    pits = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 620.0, 5.0, 0.62), 0.545, 0.605), WW._ramp(mt, worn, 0.18, 0.62))
-    pits = _max(mt, pits, _mul(mt, WW._ramp(mt, _cells(mt, co, 430.0, "F1"), 0.40, 0.24), WW._ramp(mt, worn, 0.45, 0.90)))
-    dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 130.0, 7.0, 0.66), 0.46, 0.66), wear, 0.62)
+    # spalls: flakes gone from the loaded line, in a few places only, ragged and drawn out along the rolling
+    where = WW._ramp(mt, WW._noise(mt, co, 95.0, 2.0), *((0.50, 0.58) if ball else (0.43, 0.50)))
+    pits = _mul(mt, WW._ramp(mt, WW._noise(mt, MS._stretched(mt, lay, (1.0, 0.55, 1.0)), 430.0, 4.0, 0.6), *((0.595, 0.63) if ball else (0.55, 0.585))), where, WW._ramp(mt, worn, 0.18, 0.62))
+    dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 130.0, 7.0, 0.66), 0.50, 0.72), wear, 0.16 if ball else 0.25)
     base = WW._mix(mt, WW._ramp(mt, ground, 0.3, 0.7, 0.0, 0.30), colour, tuple(0.66 * c for c in colour))
-    base = WW._mix(mt, _mul(mt, worn, WW._ramp(mt, scores, 0.44, 0.60)), base, (0.17, 0.16, 0.145))
-    base = WW._mix(mt, dust, base, (0.115, 0.058, 0.030))
-    base = WW._mix(mt, pits, base, (0.022, 0.016, 0.012))
-    dull = _max(mt, _mul(mt, worn, 0.60), _max(mt, dust, pits))
-    height = WW._math(mt, "SUBTRACT", _mul(mt, ground, 0.10), WW._math(mt, "ADD", pits, _mul(mt, worn, scores, 0.45)))
-    return _set(mt, base, WW._mixf(mt, dull, WW._ramp(mt, ground, 0.3, 0.7, rough * 0.8, rough * 1.3), 0.66),
-                WW._mixf(mt, _max(mt, dust, pits), 1.0, 0.20), WW._bump(mt, height, 0.55, 0.00025))
+    if ball:  # (the whole ball has gone grey: it rolls on every side of itself)
+        base = WW._mix(mt, _mul(mt, wear, 0.75), base, (0.25, 0.245, 0.235))
+    else:  # old grease has stained the lands no ball reaches, so each groove stands out from the sphere it is cut into
+        base = WW._mix(mt, _mul(mt, _attr(mt, "land"), wear, 0.80), base, (0.120, 0.112, 0.102))
+    if ball:
+        base = WW._mix(mt, _mul(mt, worn, WW._ramp(mt, scores, 0.44, 0.60), 0.85), base, (0.15, 0.145, 0.135))
+    else:
+        base = WW._mix(mt, _mul(mt, WW._ramp(mt, worn, 0.15, 0.70), WW._ramp(mt, scores, 0.36, 0.56, 0.55, 1.0)), base, (0.150, 0.138, 0.124))
+    base = WW._mix(mt, dust, base, (0.115, 0.070, 0.044))
+    base = WW._mix(mt, pits, base, (0.060, 0.052, 0.046) if ball else (0.026, 0.021, 0.017))
+    dull = _max(mt, _mul(mt, worn, 0.42 if ball else 0.90), _max(mt, dust, pits))
+    if not ball:
+        dull = _max(mt, dull, _mul(mt, _attr(mt, "land"), wear, 0.75))
+    height = WW._math(mt, "SUBTRACT", _mul(mt, ground, 0.10), WW._math(mt, "ADD", pits, _mul(mt, worn, scores, 0.20 if ball else 0.45)))
+    return _set(mt, base, WW._mixf(mt, dull, WW._ramp(mt, ground, 0.3, 0.7, rough * 0.8, rough * 1.3), 0.40 if ball else 0.50),
+                WW._mixf(mt, _max(mt, dust, pits), 1.0, 0.70 if ball else 0.45), WW._bump(mt, height, 0.55, 0.00025))
 
 
 def sawn():
@@ -142,9 +154,11 @@ def sawn():
     co = _rest(mt)
     x, y, z = WW._sep(mt, co)
     r = WW._math(mt, "SQRT", WW._math(mt, "ADD", _mul(mt, y, y), _mul(mt, z, z)))
-    arcs = WW._math(mt, "SINE", WW._math(mt, "ADD", _mul(mt, x, 5200.0), _mul(mt, r, r, 90000.0)))
+    # (the feed was by hand: the marks crowd, open and fade, they are no draughtsman's hatching)
+    drift = _mul(mt, WW._noise(mt, co, 70.0, 4.0, 0.6), 34.0)
+    arcs = WW._math(mt, "SINE", WW._math(mt, "ADD", drift, WW._math(mt, "ADD", _mul(mt, x, 5200.0), _mul(mt, r, r, 90000.0))))
     fine = WW._noise(mt, co, 1100.0, 4.0)
-    h = WW._math(mt, "ADD", _mul(mt, arcs, 0.4), fine)
+    h = WW._math(mt, "ADD", _mul(mt, arcs, WW._ramp(mt, WW._noise(mt, co, 120.0, 3.0), 0.35, 0.65, 0.04, 0.14)), fine)
     return _set(mt, WW._mix(mt, WW._ramp(mt, fine, 0.3, 0.7), (0.43, 0.42, 0.40), (0.31, 0.30, 0.285)), WW._ramp(mt, h, 0.0, 1.3, 0.30, 0.48), normal=WW._bump(mt, h, 0.16, 0.0002))
 
 
@@ -170,43 +184,45 @@ GREASE = (0.0105, 0.0098, 0.0084)  # molybdenum grease: nearly black, faintly br
 def rubber(name="Boot rubber", aged=True):
     """Matte moulded rubber: a fine grain, road dust on the ribs, hairline cracks across the creases, then the grease that came out."""
     mt = R.pbr(name, (0.021, 0.0205, 0.020), 0.70)
-    R.bsdf(mt).inputs["Specular IOR Level"].default_value = 0.42
+    R.bsdf(mt).inputs["Specular IOR Level"].default_value = 0.32
     co = _rest(mt)
     lay, x, a, r = _around(mt, co)
     _, thrown, wet = _tint(mt)
     grain = WW._noise(mt, co, 1500.0, 5.0, 0.6)
-    crease = _attr(mt, "crease")
-    dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 70.0, 8.0, 0.66), 0.40, 0.72), WW._ramp(mt, crease, 0.55, 0.05, 0.25, 1.0), 0.46)
+    crease, crown = _attr(mt, "crease"), _attr(mt, "crown")
+    dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 70.0, 8.0, 0.66), 0.40, 0.72), WW._ramp(mt, crease, 0.55, 0.05, 0.25, 1.0), WW._ramp(mt, crown, 0.02, 0.60, 1.0, 0.05), 0.50)
     colour = WW._mix(mt, WW._ramp(mt, grain, 0.35, 0.65), (0.0235, 0.0225, 0.0215), (0.0165, 0.016, 0.0155))
+    colour = WW._mix(mt, _mul(mt, crown, 0.72), colour, (0.0090, 0.0088, 0.0085))  # (the crowns are rubbed clean and dark, the dust stays on the walls)
     colour = WW._mix(mt, dust, colour, (0.088, 0.077, 0.063))
     rough = WW._ramp(mt, grain, 0.3, 0.7, 0.62, 0.80)
     height = _mul(mt, grain, 0.22)
     if aged:
         # ozone cracks: long cells that run round the crease, only where the fold works
-        lines = WW._ramp(mt, _cells(mt, MS._stretched(mt, lay, (3.4, 1.0, 0.0)), 210.0), 0.075, 0.012)
+        lines = WW._ramp(mt, _cells(mt, MS._stretched(mt, lay, (7.0, 0.42, 0.0)), 210.0), 0.060, 0.010)
         fold = WW._ramp(mt, WW._math(mt, "ADD", crease, _mul(mt, WW._noise(mt, co, 120.0, 4.0), 0.35)), 0.55, 0.98)
-        cracks = _mul(mt, lines, fold)
+        cracks = _mul(mt, lines, fold, WW._ramp(mt, WW._noise(mt, co, 240.0, 3.0), 0.42, 0.60, 0.10, 0.75))  # (fine, broken lines: no stitching)
         colour = WW._mix(mt, cracks, colour, (0.0045, 0.0042, 0.004))
         height = WW._math(mt, "SUBTRACT", height, cracks)
     film = _mul(mt, _attr(mt, "grease"), thrown)
     lumps = WW._noise(mt, co, 190.0, 6.0, 0.6)
     film = WW._ramp(mt, WW._math(mt, "ADD", film, _mul(mt, WW._math(mt, "SUBTRACT", lumps, 0.5), 0.9)), 0.40, 0.58)
-    mud = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 115.0, 7.0, 0.68), 0.50, 0.62), wet, 0.72)
+    # road water: it runs round the ribs and lies in the folds, darker and a little shinier than the dust it wets
+    mud = _mul(mt, WW._ramp(mt, WW._noise(mt, MS._stretched(mt, lay, (1.0, 0.30, 1.0)), 115.0, 7.0, 0.66), 0.49, 0.58), wet, 0.80)
     colour = WW._mix(mt, film, colour, GREASE)
-    colour = WW._mix(mt, mud, colour, (0.070, 0.052, 0.036))
-    rough = WW._mixf(mt, film, rough, WW._ramp(mt, lumps, 0.3, 0.7, 0.36, 0.54))
-    rough = WW._mixf(mt, mud, rough, 0.40)
+    colour = WW._mix(mt, mud, colour, (0.040, 0.033, 0.026))
+    rough = WW._mixf(mt, film, rough, WW._ramp(mt, lumps, 0.3, 0.7, 0.58, 0.72))
+    rough = WW._mixf(mt, mud, rough, 0.30)
     normal = WW._bump(mt, height, 0.55, 0.00035)
-    normal = WW._bump(mt, _mul(mt, WW._math(mt, "ADD", lumps, 0.6), film), 0.38, 0.0008, normal)
+    normal = WW._bump(mt, _mul(mt, WW._math(mt, "ADD", lumps, 0.6), film), 0.20, 0.0008, normal)
     return _set(mt, colour, rough, normal=normal)
 
 
 def fibre():
     """Where the rubber gave way: a torn, matte grey-black section with short threads of its cord."""
-    mt = R.pbr("Torn rubber section", (0.046, 0.043, 0.039), 0.92)
+    mt = R.pbr("Torn rubber section", (0.028, 0.026, 0.024), 0.94)
     co = _rest(mt)
     pull = WW._noise(mt, MS._stretched(mt, co, (1.0, 5.0, 5.0)), 520.0, 6.0, 0.7)
-    return _set(mt, WW._mix(mt, WW._ramp(mt, pull, 0.36, 0.68), (0.020, 0.019, 0.018), (0.118, 0.106, 0.090)), normal=WW._bump(mt, pull, 0.9, 0.0006))
+    return _set(mt, WW._mix(mt, WW._ramp(mt, pull, 0.36, 0.68), (0.016, 0.0155, 0.015), (0.052, 0.047, 0.041)), normal=WW._bump(mt, pull, 0.9, 0.0006))
 
 
 def grease():
@@ -245,7 +261,7 @@ def tyre():
     grain = WW._noise(mt, co, 260.0, 7.0, 0.65)
     side = WW._ramp(mt, r, 0.300, 0.288)
     rings = _mul(mt, WW._math(mt, "SINE", _mul(mt, r, 1900.0)), side)
-    dust = WW._ramp(mt, WW._noise(mt, co, 17.0, 8.0, 0.66), 0.40, 0.70, 0.10, 0.70)
+    dust = WW._ramp(mt, WW._noise(mt, co, 17.0, 8.0, 0.66), 0.40, 0.70, 0.10, 0.45)
     c = WW._mix(mt, WW._ramp(mt, grain, 0.35, 0.65), (0.036, 0.034, 0.032), (0.020, 0.0195, 0.019))
     return _set(mt, WW._mix(mt, dust, c, (0.082, 0.072, 0.058)), WW._ramp(mt, grain, 0.3, 0.7, 0.72, 0.92),
                 normal=WW._bump(mt, WW._math(mt, "ADD", _mul(mt, rings, 0.35), grain), 0.45, 0.0007))
@@ -381,8 +397,8 @@ def materials() -> dict:
         "paint": grit("Worn paint dab", (0.42, 0.36, 0.20), (0.29, 0.245, 0.135), 0.66),
         "rubber": rubber(), "fibre": fibre(), "grease": grease(),
         "stainless": metal("Stainless band", (0.52, 0.51, 0.49), 0.27, 0.22, (14.0, 0.10, 1.0), 0.07, turned=True),
-        "sand": grit("Road sand", (0.30, 0.235, 0.160), (0.155, 0.118, 0.080), 0.88),
-        "mud": R.pbr("Muddy water", (0.092, 0.069, 0.047), 0.16),
+        "sand": grit("Road sand", (0.118, 0.099, 0.076), (0.060, 0.050, 0.039), 0.94),
+        "mud": R.pbr("Muddy water", (0.064, 0.060, 0.054), 0.22, Coat_Weight=0.8, Coat_Roughness=0.10),
         "tyre": tyre(), "alloy": metal("Dusty cast alloy", (0.44, 0.435, 0.42), 0.40, 0.62, bump=0.10, dirt=(0.058, 0.046, 0.037)),
         "disc": disc(), "cast": metal("Cast knuckle", (0.115, 0.104, 0.094), 0.68, 0.48, bump=0.42, rust=0.72, metallic=0.75),
         "zinc": metal("Dull zinc plate", (0.33, 0.32, 0.295), 0.44, 0.46, bump=0.14, rust=0.30), "pad": grit("Pad lining", (0.052, 0.047, 0.043), (0.110, 0.094, 0.078), 0.92),
@@ -394,6 +410,7 @@ def materials() -> dict:
     for k, much in (("arm", 1.0), ("cast", 0.9), ("strut", 0.7), ("liner", 1.0), ("hose", 0.8), ("alloy", 0.6)):
         splattered(M[k], much, x0=0.045 if k != "alloy" else -0.02, width=0.060 if k != "arm" else 0.085)
     M["hidden rubber"] = rubber("Inner boot rubber", aged=False)
+    M["rig"]["realism_wear"] = True  # (worn already: the look layer's bright scratches drew lightning on its tall faces)
     return M
 
 
@@ -411,7 +428,7 @@ def film_parts(M) -> dict:
     for name, p in sim.parts().items():
         V, F = p["mesh"]
         mats = [M["hidden rubber" if name == "Inner boot" else k] for k in p["mats"]]
-        o = VS.mesh_obj(name, V, F, mats, fmat=p["fmat"], smooth=p["smooth"], part=p["part"])
+        o = VS.mesh_obj(name, V, F, mats, fmat=p["fmat"], smooth=p["smooth"], part=p["part"], sharp=75.0 if name.startswith("Boot ") else 35.0)  # (moulded rubber has no hard edge but its torn section)
         if p["fmat"] is not None and len({q.material_index for q in o.data.polygons}) != len(set(p["fmat"])):
             raise ValueError(f"{name}: the mesh lost faces, its materials do not fit")
         if len(o.data.vertices) != len(V):
@@ -431,6 +448,8 @@ def update(film, st) -> None:
         me = film[name].data
         me.vertices.foreach_set("co", np.asarray(V, np.float32).ravel())
         me.update()
+        if name == "Sectioned bell":  # its grooves turn through the mesh, so the hard edges are found again where they are now
+            me.set_sharp_from_angle(angle=math.radians(35.0))
     for name, fields in sim.fields(st).items():
         for k, v in fields.items():
             _write(film[name].data, k, v, "FLOAT_VECTOR" if k == "rest" else "FLOAT")
@@ -453,3 +472,16 @@ def sky_turns(sc, rot):
     def bearing(d):
         return float(np.arctan2(d[1], -d[0]))
     return turn, {"bench": rot, "car": rot + bearing(SUN_FROM) - bearing(CAR_SUN)}
+
+
+def sky_colour(sc):
+    """The saturation of the sky's picture, a socket the renderer sets for each set: over the whole car its evening clouds glow too orange
+    beside the close-ups' plain daylight."""
+    nt = sc.world.node_tree
+    env = next(n for n in nt.nodes if n.type == "TEX_ENVIRONMENT")
+    tone = nt.nodes.new("ShaderNodeHueSaturation")
+    to = [k.to_socket for k in env.outputs["Color"].links]
+    nt.links.new(env.outputs["Color"], tone.inputs["Color"])
+    for s in to:
+        nt.links.new(tone.outputs["Color"], s)
+    return tone.inputs["Saturation"]

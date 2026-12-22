@@ -101,7 +101,9 @@ def boot(kind):
 STRANDS, STRAND_K = 14, 26
 DROPS_A_LIP = 7
 N_DROPS = STRANDS * DROPS_A_LIP
-SPLASH, SAND = 70, 60
+SPLASH, SAND = 170, 60
+TRAIL = 4  # a flying water drop and the three finer ones that tear off its tail, and jump off the rubber where it lands
+JUMP_S = 0.040  # real seconds those three stay in the air after it has landed
 
 
 @functools.lru_cache(maxsize=1)
@@ -117,11 +119,11 @@ def parts() -> dict:
     cup = G.cup()
     add("Bell", "bell", cup, "forged", band=G.cup_attr(np.linspace(0, 2 * math.pi, 192, endpoint=False), True).ravel())
     V, F = G.cut_cup()
-    nq = len(F) - 2 * (len(G.CUP_ROWS) + len(G.CUP_OUT) + 1)
-    inner = 1 + len(G.CUP_ROWS)
+    inner = G.CUP_BACK + len(G.CUP_ROWS)
+    nq = len(F) - 2 * (inner + len(G.CUP_OUT))
     n = len(G.cut_phis())
     where = [2 if i >= nq else 0 if i // (n - 1) < inner else 1 for i in range(len(F))]
-    add("Sectioned bell", "bell", (V, F), ("track", "forged", "sawn"), fmat=where, band=G.cup_attr(G.cut_phis(), False).ravel())
+    add("Sectioned bell", "bell", (V, F), ("track", "forged", "sawn"), fmat=where, band=G.cup_attr(G.cut_phis(), False).ravel(), land=G.cup_land(G.cut_phis()).ravel())
     add("Stub shaft", "bell", G.stub(), "forged")
     add("Stub paint", "bell", G.paint_dab(-0.0603, -0.0562, 0.60, 0.0225, 5), "paint")
     add("Inner race", "race", G.inner_race(), "track", band=G.race_attr())
@@ -144,7 +146,7 @@ def parts() -> dict:
     add("Grease strands", "fx", (strands(0.0, 0.0), G.tube_faces(STRANDS, STRAND_K, 8)), "grease")
     drops = _blob(N_DROPS)
     add("Grease drops", "fx", drops, "grease")
-    add("Muddy drops", "fx", _blob(SPLASH), "mud")
+    add("Muddy drops", "fx", _blob(SPLASH * TRAIL), "mud")
     more, mf = G.grain_set(SAND, 11)
     add("Flying sand", "fx", (more.reshape(-1, 3), mf), "sand", False)
     # the wheel end
@@ -187,7 +189,7 @@ def parts() -> dict:
 
 @functools.lru_cache(maxsize=1)
 def _unit_blob():
-    return G.ball(1.0, 12, 8)
+    return G.ball(1.0, 14, 11)
 
 
 def _blob(n):
@@ -217,9 +219,10 @@ def _lip_skin():
     return B.on_skin(np.where(s["side"] == 0, B.k, B.k + 1), s["phi"], -0.0008, 1.0)
 
 
-def flight(turn, steer, ages, which=None):
+def flight(turn, steer, ages, which=None, speed=False):
     """Where grease that left the lips `ages` real seconds ago is now, when the wheel side stands at `turn` (J's frame): it leaves
-    along the lip's own speed, a little outwards, and falls. which: the lip of each age (all lips by default, one age each)."""
+    along the lip's own speed, a little outwards, and falls. which: the lip of each age (all lips by default, one age each).
+    speed: its velocity there as well."""
     s = lips()
     which = np.arange(STRANDS) if which is None else np.asarray(which)
     ages = np.broadcast_to(np.asarray(ages, float), which.shape)
@@ -231,7 +234,8 @@ def flight(turn, steer, ages, which=None):
     radial = p - c
     radial /= np.linalg.norm(radial, axis=-1, keepdims=True)
     v = np.cross(-OMEGA * a, arm) + s["out"][which][..., None] * radial + s["along"][which][..., None] * a
-    return p + v * ages[..., None] + np.array([0, 0, -0.5 * G9]) * (ages * ages)[..., None]
+    at = p + v * ages[..., None] + np.array([0, 0, -0.5 * G9]) * (ages * ages)[..., None]
+    return (at, v + np.array([0, 0, -G9]) * ages[..., None]) if speed else at
 
 
 STRAND_AGE = 0.074  # real seconds until a strand has thinned to drops
@@ -257,20 +261,22 @@ DROP_GAP = 0.031  # real seconds between two drops off one lip
 @functools.lru_cache(maxsize=1)
 def _drop_dice():
     rng = np.random.default_rng(4242)
-    return rng.normal(0, 0.035, (STRANDS, 97, 3)), 0.0008 * 3.6 ** rng.random((STRANDS, 97))
+    # (many specks, a few fat gobs; some still drag a long tail, some have nearly pulled themselves round)
+    return rng.normal(0, 0.035, (STRANDS, 97, 3)), 0.00042 * 6.0 ** (rng.random((STRANDS, 97)) ** 1.35), rng.uniform(0.5, 3.4, (STRANDS, 97))
 
 
 def thrown_drops(turn, steer, roll):
-    """Drops that have left the strands, on their arcs, until they land. (centres, radii)."""
+    """Drops that have left the strands, on their arcs, until they land. (centres, radii, velocities, tails)."""
     clock = roll / OMEGA
     lip, j = np.meshgrid(np.arange(STRANDS), np.arange(DROPS_A_LIP), indexing="ij")
     beat = lips()["beat"][lip]
     n = np.floor(clock / DROP_GAP - beat).astype(int) - j
     age = clock - (n + beat) * DROP_GAP
-    wild, size = _drop_dice()
-    C = flight(turn, steer, age, lip) + wild[lip, n % 97] * age[..., None]
+    wild, size, tail = _drop_dice()
+    C, v = flight(turn, steer, age, lip, speed=True)
+    C = C + wild[lip, n % 97] * age[..., None]
     R = np.where(age < STRAND_AGE * 0.8, 0.0, size[lip, n % 97])
-    return C.reshape(-1, 3), R.ravel()
+    return C.reshape(-1, 3), R.ravel(), (v + wild[lip, n % 97]).reshape(-1, 3), tail[lip, n % 97].ravel()
 
 
 def landed(C, st):
@@ -282,20 +288,38 @@ def landed(C, st):
     return (z < floor) | arm | back
 
 
-def blobs(C, R, stretch=None):
+def blobs(C, R, v, tail):
+    """Drops in flight (never beads): a blunt head along the velocity v, and behind it a tail `tail` radii long that thins, sags and
+    twists a little; the longer the tail, the thinner the drop (its volume stays)."""
     V, _ = _unit_blob()
-    V = V[None] * R[:, None, None]
-    if stretch is not None:
-        d = stretch / (np.linalg.norm(stretch, axis=1)[:, None] + 1e-9)
-        V = V + (V @ d[:, :, None]) * d[:, None, :] * 0.8
-    return (V + C[:, None]).reshape(-1, 3)
+    tail = np.broadcast_to(np.asarray(tail, float), R.shape)
+    d = v / (np.linalg.norm(v, axis=1)[:, None] + 1e-9)
+    s = V @ d.T  # (points, drops): where each point sits from the tail's tip (-1) to the head (+1)
+    side = V[:, None] - s[..., None] * d
+    back = np.clip(-s, 0, 1)
+    slim = (1 + 0.45 * tail) ** -0.5 * (1 - 0.80 * back ** 0.8 * np.minimum(1.0, 0.45 + 0.30 * tail))
+    beat = np.arange(len(R)) * 2.39996  # (no two drops alike: each one flattened and bent its own way)
+    ref = np.stack([np.cos(beat), np.sin(beat), 0.35 * np.sin(1.7 * beat)], 1)
+    bend = ref - np.sum(ref * d, 1)[:, None] * d
+    bend /= np.linalg.norm(bend, axis=1)[:, None] + 1e-9
+    flat = 1 - (0.16 + 0.12 * np.sin(3.1 * beat))
+    side = side + (np.sum(side * bend, -1) * (flat - 1))[..., None] * bend
+    along = np.where(s > 0, 0.92 * s, s * (1 + tail))
+    P = along[..., None] * d + slim[..., None] * side + (0.16 * tail * back ** 2)[..., None] * bend
+    return (np.swapaxes(P, 0, 1) * R[:, None, None] + C[:, None]).reshape(-1, 3)
 
 
 @functools.lru_cache(maxsize=4)
 def splash_seeds(n, seed):
     rng = np.random.default_rng(seed)
-    return dict(when=np.sort(rng.random(n)), v=np.stack([rng.uniform(-0.35, 0.15, n), rng.uniform(1.0, 1.9, n), rng.uniform(-0.15, 1.1, n)], 1),
-                r=0.0006 * 3.4 ** rng.random(n), phi=rng.uniform(-0.75, 0.75, n) * G.TEAR_HALF, spread=rng.normal(0, 0.010, (n, 3)))
+    # the tyre throws it in bursts from the wheel's side (-x) and from below, across the ribs into the open crease
+    m = max(3, n // 5)
+    burst = (np.arange(m) + rng.random(m)) / m
+    own = np.sort(rng.integers(0, len(burst), n))
+    aim, lean = rng.uniform(-0.70, 0.70, len(burst)), rng.normal(0, 0.22, (len(burst), 3))
+    v = np.stack([rng.uniform(0.70, 1.35, n), rng.uniform(0.65, 1.15, n), rng.uniform(-0.05, 1.00, n)], 1) + lean[own]
+    return dict(when=np.clip(burst[own] + rng.normal(0, 0.035, n), 0, 1), v=v, r=0.00060 * 2.9 ** (rng.random(n) ** 1.4), tail=rng.uniform(1.6, 5.5, n),
+                phi=np.clip(aim[own] + rng.normal(0, 0.14, n), -0.85, 0.85) * G.TEAR_HALF, spread=rng.normal(0, 0.006, (n, 3)))
 
 
 def splash(st, n, seed):
@@ -305,20 +329,57 @@ def splash(st, n, seed):
     k = B.on_wall(np.full(n, B.k), s["phi"], -0.001, st["tear"], st["steer"], wheel_angle(st)) + s["spread"] * (s["when"][:, None] > 0.25)
     left = (0.05 + s["when"] * st["splash_s"] - st["splash"]) / SLOW * 1.6  # real seconds until it lands
     C = k - s["v"] * left[:, None] + np.array([0, 0, 0.5 * G9]) * -(left[:, None] ** 2)
-    return C, np.where((left > 0) & (left < 0.16), s["r"], 0.0), s["v"] + np.outer(-G9 * left, [0, 0, 1.0]) * -1
+    return C, np.where((left > 0) & (left < 0.10), s["r"], 0.0), s["v"] + np.outer(-G9 * left, [0, 0, 1.0]) * -1
+
+
+def spray(st):
+    """The road water of splash() as (centres, radii, velocities, tails): each drop drawn out along its path, finer ones strung out behind."""
+    C, R, v = splash(st, SPLASH, 21)
+    s = splash_seeds(SPLASH, 21)
+    rng = np.random.default_rng(23)
+    k = np.arange(TRAIL)
+    since = (st["splash"] - 0.05 - s["when"] * st["splash_s"]) / SLOW * 1.6
+    leap = np.stack([rng.uniform(-0.45, 0.45, (SPLASH, TRAIL)), rng.uniform(-0.75, -0.25, (SPLASH, TRAIL)), rng.uniform(-0.10, 0.60, (SPLASH, TRAIL))], -1)
+    late = k * rng.uniform(0.0022, 0.0060, (SPLASH, TRAIL))  # real seconds behind the first
+    off = rng.normal(0, 0.0007, (SPLASH, TRAIL, 3)) * k[:, None]
+    C = C[:, None] - v[:, None] * late[..., None] + off
+    R = R[:, None] * np.array([1.0, 0.55, 0.40, 0.28])
+    tail = s["tail"][:, None] * np.array([1.0, 0.8, 0.6, 0.5])
+    v = np.repeat(v[:, None], TRAIL, 1)
+    up = (since >= 0) & (since < JUMP_S)
+    if up.any():  # it has hit the lip: what is left of it jumps back off the rubber towards the lens
+        B, age = boot("torn"), since[up][:, None]
+        foot = B.on_wall(np.full(int(up.sum()), B.k), s["phi"][up], 0.0008, st["tear"], st["steer"], wheel_angle(st))[:, None]
+        C[up] = foot + leap[up] * age[..., None] + np.array([0, 0, -0.5 * G9]) * age[..., None] ** 2
+        v[up] = leap[up] + np.array([0, 0, -G9]) * age[..., None]
+        R[up] = s["r"][up][:, None] * np.array([0.0, 0.62, 0.50, 0.38]) * np.clip(1.25 - age / JUMP_S, 0, 1)
+        tail[up] = rng.uniform(0.4, 2.2, tail.shape)[up]
+    return C.reshape(-1, 3), R.ravel(), v.reshape(-1, 3), tail.ravel()
 
 
 @functools.lru_cache(maxsize=1)
 def grit_seeds():
+    """Sand sticks where the wet grease caught it: a few big clots, many small ones, stray grains between. d: rows from the tear."""
     rng = np.random.default_rng(55)
-    d = np.clip(np.round(rng.normal(0, 4.5, G.GRAINS)), -13, 15).astype(int)
-    return dict(d=d, phi=np.clip(rng.normal(0.05, 0.50, G.GRAINS), -1.05, 1.25) * G.TEAR_HALF, deep=rng.uniform(-0.00005, 0.00025, G.GRAINS), rank=rng.permutation(G.GRAINS))
+    size = 1.0 / np.arange(1, 25) ** 0.9
+    own = rng.choice(len(size), G.GRAINS, p=size / size.sum())
+    at_d, at_phi = rng.normal(0, 3.6, len(size)), np.clip(rng.normal(0.05, 0.52, len(size)), -1.0, 1.15)
+    wide = 0.35 + 2.2 * np.sqrt(size)
+    stray = rng.random(G.GRAINS) < 0.16
+    d = np.where(stray, rng.normal(0, 5.0, G.GRAINS), at_d[own] + rng.normal(0, 0.55, G.GRAINS) * wide[own])
+    phi = np.where(stray, rng.normal(0.05, 0.52, G.GRAINS), at_phi[own] + rng.normal(0, 0.030, G.GRAINS) * wide[own])
+    first = np.where(stray, rng.random(G.GRAINS), rng.random(len(size))[own] + rng.normal(0, 0.05, G.GRAINS))  # (a clot lands together)
+    return dict(d=np.clip(d, -13, 14.9), phi=np.clip(phi, -1.05, 1.25) * G.TEAR_HALF, deep=rng.uniform(-0.00012, 0.00022, G.GRAINS), rank=np.argsort(np.argsort(first)))
 
 
 def grit_points(st):
     """Grains stuck in the grease round the tear; `grit` (0..1) is the share that has arrived."""
     B, s = boot("torn"), grit_seeds()
-    P = B.on_wall(np.clip(B.k + s["d"], 0, B.shape[0] - 1), s["phi"], s["deep"], st["tear"], st["steer"], wheel_angle(st), st["slide"])
+    where = np.clip(B.k + s["d"], 0, B.shape[0] - 1.001)
+    row = np.floor(where).astype(int)
+    part = np.where(row == B.k, 0.0, where - row)[:, None]  # (no grain hangs in the gap between the two lips)
+    low, high = (B.on_wall(q, s["phi"], s["deep"], st["tear"], st["steer"], wheel_angle(st), st["slide"]) for q in (row, row + 1))
+    P = low * (1 - part) + high * part
     rest = parts()["Sand in the grease"]["mesh"][0].reshape(G.GRAINS, -1, 3)
     here = (s["rank"] < st["grit"] * G.GRAINS)[:, None, None]
     return (rest * here + P[:, None]).reshape(-1, 3)
@@ -331,6 +392,7 @@ UPRIGHT = ("Steering knuckle", "Caliper", "Brake pads", "Caliper bracket", "Stru
 CAR_SIDE = ("Lower control arm", "Arm bushings", "Lower ball joint", "Gearbox", "Subframe", "Arch liner", "Strut tower", "Front wing")
 BALLS = tuple(f"Steel ball {i + 1}" for i in range(G.N_BALLS))
 FALLEN = (2, 3)  # the balls that drop out through the sawn window when the cage has gone
+FALL_SLOW, BOUNCE = 2.4, 0.24  # their fall is slowed 2.4 times; steel on a steel plate lying on a road
 
 
 def origin(st):
@@ -398,23 +460,51 @@ def pose(st) -> dict:
 
 
 def _drop_out(st, i, c):
-    """Two balls leave the sawn window: straight out past the cage's bars, then down to the plate."""
+    """Two balls leave the sawn window: out past the cage's bars and over its shoulder, down to the plate, one small bounce."""
     if st["fallen"] is None or i not in FALLEN or st["fallen"] <= 0:
         return np.zeros(3)
-    t = st["fallen"] / 2.4 - 0.05 * (i - FALLEN[0])  # (slowed 2.4 times)
+    t = st["fallen"] / FALL_SLOW - 0.022 * (i - FALLEN[0])
     if t <= 0:
         return np.zeros(3)
-    out = c / np.linalg.norm(c)
-    v = 0.55
-    p = out * v * t
-    fall = -0.5 * G9 * max(0.0, t - 0.049) ** 2
-    rest = -G.BENCH_Z + 0.0140 + G.BALL_R + G.LIFT - c[2]
-    z = p[2] + fall
-    if z <= rest:  # it lands and stays by its fellow, rolling a little
-        z = rest
-        p = out * min(v * t, 0.052)
-    p[0] += (i - 2.5) * 0.026 * ease((t - 0.049) / 0.10)  # (they part on the way down)
-    return np.array([p[0], max(p[1], -0.030), z])
+    k = i - FALLEN[0]
+    r0, a0 = math.hypot(c[1], c[2]), math.atan2(c[2], c[1]) % (2 * math.pi)
+    lift, roll, long = (0.0270, math.radians(26), 0.080) if k == 0 else (0.0290, 0.0, 0.062)
+
+    def leave(q):  # the ball's own way out: from its pocket outwards while it rolls down round the cage
+        r, a = r0 + lift * q, a0 + roll * q * q
+        return np.array([r * math.cos(a), r * math.sin(a)])
+    if t < long:
+        y, z = leave(t / long)
+    else:
+        (y, z), before = leave(1.0), leave(0.99)
+        vy, vz = (y - before[0]) / (0.01 * long), (z - before[1]) / (0.01 * long)
+        t -= long
+        rest = -G.BENCH_Z + 0.0140 + G.BALL_R + G.LIFT
+        hit = (vz + math.sqrt(vz * vz + 2 * G9 * (z - rest))) / G9
+        up = BOUNCE * (G9 * hit - vz)
+        after = t - hit
+        if after < 0:
+            z += vz * t - 0.5 * G9 * t * t
+        else:
+            z = rest + max(0.0, up * after - 0.5 * G9 * after * after)
+        edge = -0.0570 - 0.0055 * k  # it comes to rest on the plate, short of its front edge
+        y += (edge - y) * (1 - math.exp(-t * abs(vy / (edge - y))))
+    x = (i - 2.5) * 0.026 * ease((st["fallen"] / FALL_SLOW - 0.030) / 0.20)  # (they part on the way down)
+    return np.array([x, y - c[1], z - c[2]])
+
+
+def landings(st):
+    """{ball: (film seconds after the joint fails when it first touches the plate, and when it does again)}, found on its own path from
+    the pocket it sits in at st (a frame of the failed joint)."""
+    out = {}
+    C, _ = ball_places(shaft_angle(st), st["steer"])
+    ts = np.arange(0.0, 1.6, 0.002)
+    for i in FALLEN:
+        z = np.array([C[i][2] + _drop_out(dict(st, fallen=float(t)), i, C[i])[2] for t in ts])
+        falls = np.append(np.diff(z) < -1e-6, False)
+        touch = np.flatnonzero(falls[:-1] & ~falls[1:]) + 1  # (where a fall ends)
+        out[i] = float(ts[touch[0]]), float(ts[touch[1]])
+    return out
 
 
 def morph(st, only=None) -> dict:
@@ -442,11 +532,10 @@ def morph(st, only=None) -> dict:
     if wants("Grease strands"):
         out["Grease strands"] = strands(tw, steer, st["fling"])
     if wants("Grease drops"):
-        C, R = thrown_drops(tw, steer, st["roll"])
-        out["Grease drops"] = blobs(C, np.where(landed(C, st), 0.0, R * st["fling"]))
+        C, R, v, tail = thrown_drops(tw, steer, st["roll"])
+        out["Grease drops"] = blobs(C, np.where(landed(C, st), 0.0, R * st["fling"]), v, tail)
     if wants("Muddy drops"):
-        C, R, v = splash(st, SPLASH, 21)
-        out["Muddy drops"] = blobs(C, R, v)
+        out["Muddy drops"] = blobs(*spray(st))
     if wants("Flying sand"):
         C, R, _ = splash(st, SAND, 22)
         rest = parts()["Flying sand"]["mesh"][0].reshape(SAND, -1, 3)
@@ -459,15 +548,17 @@ def fields(st) -> dict:
     M, tw, out = pose(st), wheel_angle(st), {}
     if "Sectioned bell" in M:
         V = G.cut_cup_points(tw, 0.0)
-        out["Sectioned bell"] = dict(band=G.cup_attr(G.cut_phis() - tw, False).ravel(), rest=V @ rx(-tw).T)
+        out["Sectioned bell"] = dict(band=G.cup_attr(G.cut_phis() - tw, False).ravel(), land=G.cup_land(G.cut_phis() - tw).ravel(), rest=V @ rx(-tw).T)
     if "Packed grease" in M:
         out["Packed grease"] = dict(rest=G.grease_pack(st["pack"], tw) @ rx(-tw).T)
     return out
 
 
 def tint(st) -> tuple:
-    """What the materials read off each object's colour: (wear of the running surfaces, grease thrown about, wet grit)."""
-    return st["wear"], float(st["boot"] in ("torn", "split") and st["set"] == "corner") * min(1.0, 2 * st["tear"]), st["wet"]
+    """What the materials read off each object's colour: (wear of the running surfaces, grease thrown about, wet grit). A crack that
+    is still opening (F2: up to 0.55) has thrown nothing yet, so the ribs and the arm stay clean until the wheel spins with it open."""
+    thrown = ease((st["tear"] - 0.60) / 0.40) if st["boot"] in ("torn", "split") and st["set"] == "corner" else 0.0
+    return st["wear"], thrown, st["wet"]
 
 
 def tear_point(st):
@@ -489,8 +580,8 @@ def _near_tear(kind="torn", rows=6):
 
 
 def _bell_tracks():
-    n = len(G.cut_phis())
-    return np.arange(n * 18, n * (1 + len(G.CUP_ROWS)))  # the grooves' open ends at the mouth: the balls' cage stands before the rest
+    n, first = len(G.cut_phis()), int(np.searchsorted(G.CUP_ROWS, 0.0047))
+    return np.arange(n * (G.CUP_BACK + first), n * (G.CUP_BACK + len(G.CUP_ROWS)))  # the grooves' open ends at the mouth: the balls' cage stands before the rest
 
 
 BAR = ((0.128, -1, -1), (0.246, 1, 1))

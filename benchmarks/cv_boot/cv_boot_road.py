@@ -78,13 +78,14 @@ def asphalt():
     # repairs: a trench cut across the lane, one farther down the lane
     wob = M(mt, "MULTIPLY", M(mt, "SUBTRACT", WW._noise(mt, co, 1.7, 3.0), 0.5), 0.10)
     sd = M(mt, "MINIMUM", _patch(mt, xyz, (-3.55, 1.95), (-2.25, 3.75)), _patch(mt, xyz, (-0.55, -9.5), (1.60, -4.6)))
-    sd = M(mt, "ADD", sd, M(mt, "MULTIPLY", wob, 0.35))
-    new = WW._ramp(mt, sd, 0.004, -0.004)
-    fresh = WW._hsv(mt, WW._img(mt, "asphalt_pit_lane", "diff", co, 1.5, 33.0), s=0.35, v=1.22)
+    ragged = M(mt, "MULTIPLY", M(mt, "SUBTRACT", WW._noise(mt, co, 9.0, 6.0, 0.68), 0.5), 0.22)  # (its edge has crumbled and been driven in)
+    sd = M(mt, "ADD", sd, M(mt, "ADD", M(mt, "MULTIPLY", wob, 1.6), ragged))
+    new = WW._ramp(mt, sd, 0.030, -0.030, 0.0, 0.80)
+    fresh = WW._hsv(mt, WW._img(mt, "asphalt_pit_lane", "diff", co, 1.5, 33.0), s=0.35, v=1.45)
     colour = WW._scale_rgb(mt, WW._mix(mt, new, old, fresh), blotch)
     # tar: round the repairs, along the joint between lane and shoulder, over cracks
     grain = WW._noise(mt, co, 55.0, 4.0)
-    lines = M(mt, "ABSOLUTE", sd)
+    lines = M(mt, "ADD", M(mt, "ABSOLUTE", sd), WW._ramp(mt, WW._noise(mt, co, 1.4, 3.0), 0.42, 0.52, 0.05, 0.0))  # (the seal round it survives in places)
     fine = M(mt, "MULTIPLY", M(mt, "SUBTRACT", WW._noise(mt, co, 6.0, 5.0, 0.6), 0.5), 0.16)
     for a, b in (((-1.24, -40), (-1.20, 40)), ((-6.0, 0.2), (1.6, -1.1)), ((-0.3, -1.0), (0.5, 9.0)), ((-3.9, 3.0), (-3.3, 12.0)), ((-6.0, -7.6), (1.6, -6.9)), ((-2.9, -8.0), (-2.5, 0.6))):
         lines = M(mt, "MINIMUM", lines, M(mt, "ABSOLUTE", M(mt, "ADD", _segment(mt, xyz, a, b), M(mt, "ADD", wob, fine))))

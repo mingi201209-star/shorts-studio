@@ -7,6 +7,7 @@ Sizes: a six-ball Rzeppa joint of a compact car (16 mm balls on a 56 mm circle, 
 
 from __future__ import annotations
 
+import functools
 import math
 
 import numpy as np
@@ -23,6 +24,7 @@ RACE_R, CAGE_IN, CAGE_OUT, CUP_R = 0.0243, 0.0246, 0.0312, 0.0315
 RACE_X = 0.0105
 TRACK = 1.035  # the Gothic arch's radius over the ball's
 WEAR_M = 0.00075  # how much a fully worn track has opened
+LIP = 0.00011  # softness of the edge between a groove and the bell's sphere (about a third of a millimetre wide)
 MOUTH_X, BACK_X = 0.0165, -0.0235
 CUFF_R, SEAT_R, BAR_R = 0.0425, 0.0145, 0.0135  # the boot's two seats and the bar between them
 BOOT0, BOOT_L = 0.0040, 0.1180  # where the boot's big cuff starts, and its length along the shaft
@@ -30,6 +32,7 @@ CUFF_A, CUFF_B = 0.0165, 0.1040  # the pleats run between these
 PLEATS, BOOT_WALL = 6, 0.0021
 TEAR_PLEAT = 2  # the valley that tears: between the second and third rib from the wheel
 TEAR_HALF = math.radians(66)
+PULL = 0.0098  # how far along the boot an opening tear pushes the pleats beside it
 NPHI = 132
 
 
@@ -64,7 +67,8 @@ def race_surface(x, phi, sign, wear=0.0):
     for _ in range(12):
         lam = np.arctan2(x, h)
         t = track_radius(np.cos(lam) * np.sin(_off(phi)), sign, wear)
-        rho = np.maximum(R, t) if sign > 0 else np.minimum(R, t)
+        # (the bell's groove edges carry the fine chamfer they are ground with, so each one catches its own line of light)
+        rho = LIP * np.logaddexp(R / LIP, t / LIP) if sign > 0 else np.minimum(R, t)
         h = np.sqrt(np.clip(rho * rho - x * x, 1e-8, None))
     return h
 
@@ -80,16 +84,34 @@ def around(x, h, phi):
     return np.stack([x, h * np.cos(phi), h * np.sin(phi)], -1)
 
 
-CUP_ROWS = np.linspace(BACK_X, MOUTH_X, 25)
+CUP_ROWS = np.linspace(BACK_X, MOUTH_X, 61)
+CUP_BACK = 3  # rows on the bell's flat floor before the ball side starts: its middle, and the floor's edge where the wall rises
+
+
 CUP_OUT = ((0.0182, 0.0325), (0.0194, 0.0360), (0.0197, 0.0385), (0.0196, 0.0405), (0.0188, 0.0420), (0.0175, CUFF_R), (0.0030, CUFF_R),
            (0.0022, 0.0431), (-0.0100, 0.0431), (-0.0200, 0.0430), (-0.0270, 0.0408), (-0.0330, 0.0360), (-0.0372, 0.0290), (-0.0395, 0.0220))
 STUB = ((-0.0410, 0.0172), (-0.0430, 0.0150), (-0.0560, 0.0138), (-0.1000, 0.0136), (-0.1040, 0.0122))
 
 
+HALF_TRACK = np.linspace(0, math.pi / N_BALLS, 301)
+
+
+@functools.lru_cache(maxsize=8)
+def _cup_wall(wear):
+    """The ball side's radii on half a groove's share of the ring (it repeats, mirrored, twelve times): (rows, HALF_TRACK)."""
+    return race_surface(CUP_ROWS[:, None], HALF_TRACK[None, :], 1, wear)
+
+
+def cup_wall(phis, wear=0.0):
+    a = np.abs(_off(phis))
+    return [np.interp(a, HALF_TRACK, row) for row in _cup_wall(round(float(wear), 6))]
+
+
 def cup_points(phis, turn=0.0, wear=0.0, stub=True):
     """The outer race's section loop at every phi: the ball side, the mouth, the bell, (the stub shaft). turn: the metal's own angle."""
-    rows = [np.full_like(phis, 0.0005)] + [race_surface(x, phis - turn, 1, wear) for x in CUP_ROWS]
-    xs = [BACK_X] + list(CUP_ROWS)
+    wall = cup_wall(phis - turn, wear)
+    rows = [np.full_like(phis, 0.0005), wall[0] - 0.0050, wall[0] - 0.0004] + wall
+    xs = [BACK_X - 0.0004] * CUP_BACK + list(CUP_ROWS)
     out = CUP_OUT + (STUB if stub else ((-0.0395, 0.0150),))
     end = out[-1][0]
     for x, h in out:
@@ -107,13 +129,23 @@ def cup():
 
 def cup_attr(phis, stub):
     """The wear band on the ball side's rows, 0 elsewhere."""
-    n = 1 + len(CUP_ROWS) + len(CUP_OUT) + (len(STUB) if stub else 1) + 1
+    n = CUP_BACK + len(CUP_ROWS) + len(CUP_OUT) + (len(STUB) if stub else 1) + 1
     a = np.zeros((n, len(phis)))
-    a[1:1 + len(CUP_ROWS)] = track_band(phis)
+    a[CUP_BACK:CUP_BACK + len(CUP_ROWS)] = track_band(phis)
     return a
 
 
-def cut_phis(n=460):
+def cup_land(phis):
+    """0..1 on the cut bell's points: 1 on the sphere between the grooves and on the floor, 0 inside a groove (no ball ever runs on a land)."""
+    a = np.zeros((CUP_BACK + len(CUP_ROWS) + len(CUP_OUT) + 2, len(phis)))
+    a[:CUP_BACK] = 1.0
+    for i, (x, h) in enumerate(zip(CUP_ROWS, cup_wall(phis))):
+        lam = np.arctan2(x, h)
+        a[CUP_BACK + i] = np.clip((CUP_R - track_radius(np.cos(lam) * np.sin(_off(phis)), 1)) / 0.00025 + 0.5, 0, 1)
+    return a
+
+
+def cut_phis(n=640):
     """The part of the bell that is left once the window facing the camera (-y, from 28 degrees below to 100 above) is sawn out."""
     a, b = math.radians(-152), math.radians(80)
     return np.linspace(a, b, n)
@@ -133,7 +165,7 @@ def cut_cup():
     a, b = 0, m - 1
     lace = []
     while b - a > 1:
-        if b - 1 == a or P[a + 1, 0, 0] <= P[b - 1, 0, 0] and a < len(CUP_ROWS):
+        if b - 1 == a or P[a + 1, 0, 0] <= P[b - 1, 0, 0] and a < CUP_BACK + len(CUP_ROWS) - 1:
             lace.append((a, a + 1, b))
             a += 1
         else:
@@ -258,21 +290,25 @@ def _smooth(u):
 
 
 def boot_profile(rows=17):
-    """The boot's wall along its length: (u along the axis, radius of the wall's middle, crease 0..1), every pleat a rounded fold."""
+    """The boot's wall along its length: (u along the axis, radius of the wall's middle, crease 0..1 in a valley and -1..0 on a rib's crown), every pleat a
+    rounded fold."""
     big, small = CUFF_R + LIFT + BOOT_WALL / 2, SEAT_R + LIFT + BOOT_WALL / 2
     p = np.linspace(0, 2 * math.pi * PLEATS, PLEATS * rows + 1)[1:-1]
+    p = p + 0.24 * np.sin(2 * (p - math.pi / 2))  # (twice as many rows round a crown and in a fold as on the straight walls)
     v = p / p[-1] * (p[-1] / (2 * math.pi * PLEATS))
     peak = 0.0470 + (0.0235 - 0.0470) * v ** 0.92
     dale = 0.0352 + (0.0172 - 0.0352) * v ** 0.88
-    fold = np.arcsin(0.95 * np.sin(p - math.pi / 2)) / math.asin(0.95)  # -1 in a valley, +1 on a rib, walls straight between
+    s = np.sin(p - math.pi / 2)
+    k = np.where(s > 0, 0.72, 0.95)  # a rib's crown is moulded round, a valley folds tight
+    fold = np.arcsin(k * s) / np.arcsin(k)  # -1 in a valley, +1 on a rib, walls straight between
     r = (peak + dale) / 2 + (peak - dale) / 2 * fold
-    lean = 0.0011 * np.sin(2 * (p - math.pi / 2))  # the walls stand steeper near the rib's crown
+    lean = 0.0003 * np.sin(2 * (p - math.pi / 2))  # the walls stand a little steeper near the rib's crown (more would pinch it to a ridge)
     u = CUFF_A + (CUFF_B - CUFF_A) * v + lean
     ease_in = _smooth(p / 1.6)
     r = big + (r - big) * ease_in
     ease_out = _smooth((p[-1] - p) / 1.6)
     r = small + (r - small) * ease_out
-    crease = np.clip(-fold, 0, 1) ** 3
+    crease = np.clip(-fold, 0, 1) ** 3 - np.clip(fold, 0, 1) ** 3
     U = np.concatenate([np.linspace(0, CUFF_A - 0.0006, 7), u, np.linspace(CUFF_B + 0.0006, BOOT_L, 7)])
     R = np.concatenate([np.full(7, big), r, np.full(7, small)])
     C = np.concatenate([np.zeros(7), crease, np.zeros(7)])
@@ -306,6 +342,8 @@ class Boot:
             k = _tear_row(U, R)
             U, R, C = (np.insert(a, k, a[k]) for a in (U, R, C))
             self.k = k
+            along = np.append(0.0, np.cumsum(np.hypot(np.diff(U), np.diff(R))))
+            self.arc = np.abs(along - along[k])  # (metres of rubber from the tear)
         self.U, self.R, self.C = U, R, C
         self.phi = np.linspace(-math.pi, math.pi, NPHI, endpoint=False)
         if self.torn:  # finer where it tears
@@ -340,11 +378,11 @@ class Boot:
         if self.torn:
             i = np.arange(len(self.U))[:, None]
             open_ = tear_shape(self.phi[None, :], tear) + (0.0025 * tear * (1 + 0.5 * np.sin(17 * self.phi)) if self.split else 0.0)
-            near = np.where(i <= self.k, self.k - i, i - self.k - 1)
             side = np.where(i <= self.k, -1.0, 1.0)
-            pull = np.exp(-((near / 6.5) ** 2))
+            # (by distance along the boot, not by rows: the next rib is pushed along whole, its crown is never folded over itself)
+            pull = np.exp(-(((self.U - self.U[self.k]) / PULL) ** 2))[:, None]
             U = U + side * open_ * pull
-            curl = np.exp(-((near / 2.2) ** 2)) * open_ * (0.55 + 0.35 * np.sin(11 * self.phi + side))
+            curl = np.exp(-((self.arc / 0.0026) ** 2))[:, None] * open_ * (0.55 + 0.35 * np.sin(11 * self.phi + side))
             R = R + curl
         return U, R
 
@@ -358,8 +396,7 @@ class Boot:
         t = np.full(self.shape, BOOT_WALL / 2)
         if self.torn and tear > 0:  # drawn thin where it gave way
             i = np.arange(len(self.U))[:, None]
-            near = np.where(i <= self.k, self.k - i, i - self.k - 1)
-            t = t * (1 - 0.45 * np.exp(-((near / 1.2) ** 2)) * (tear_shape(self.phi, 1.0) > 0))
+            t = t * (1 - 0.45 * np.exp(-((self.arc / 0.0014) ** 2))[:, None] * (tear_shape(self.phi, 1.0) > 0))
         phi = np.broadcast_to(self.phi, self.shape)
         turns = np.full(self.shape, float(turn))
         if twist is not None:
@@ -428,9 +465,10 @@ def spine(U, steer):
 
 
 def boot_fields(B: Boot):
-    """Per-vertex numbers for the rubber: crease (0..1, where it cracks) and grease (0..1, the film thrown out of the tear)."""
+    """Per-vertex numbers for the rubber: crease (0..1, where it cracks), crown (0..1, the rib's top, rubbed clean) and grease (0..1, the film thrown out of the tear)."""
     nu, nv = B.shape
-    crease = np.repeat(B.C[:, None], nv, 1)
+    crease = np.repeat(np.clip(B.C, 0, 1)[:, None], nv, 1)
+    crown = np.repeat(np.clip(-B.C, 0, 1)[:, None], nv, 1)
     grease = np.zeros(B.shape)
     if B.torn:
         d = np.arange(nu)[:, None] - B.k
@@ -439,7 +477,8 @@ def boot_fields(B: Boot):
         grease = np.exp(-((d / 9.0) ** 2)) * over + 0.75 * np.exp(-(((d - 6) / 22.0) ** 2)) * smear
         grease = np.clip(grease * (0.86 + 0.25 * np.sin(13 * B.phi + 0.21 * d)), 0, 1)
     inner = np.clip(grease * 1.6 + (0.85 if B.torn else 0.0), 0, 1)
-    return {"crease": np.concatenate([crease.ravel(), 0 * crease.ravel()]), "grease": np.concatenate([grease.ravel(), inner.ravel()])}
+    return {"crease": np.concatenate([crease.ravel(), 0 * crease.ravel()]), "crown": np.concatenate([crown.ravel(), 0 * crown.ravel()]),
+            "grease": np.concatenate([grease.ravel(), inner.ravel()])}
 
 
 FIBRES, FIBRE_K = 120, 5

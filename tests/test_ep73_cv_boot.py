@@ -100,9 +100,41 @@ def test_thrown_grease_starts_on_the_lip_and_lands():
     st = state("G1-throw")
     foot = sim.strands(sim.wheel_angle(st), st["steer"]).reshape(sim.STRANDS, sim.STRAND_K, -1, 3)[:, 0].mean(1)
     assert np.allclose(foot, sim.lip_points(sim.wheel_angle(st), st["steer"]), atol=1e-6)
-    C, R = sim.thrown_drops(sim.wheel_angle(st), st["steer"], st["roll"])
+    C, R, v, tail = sim.thrown_drops(sim.wheel_angle(st), st["steer"], st["roll"])
     kept = C[(R > 0) & ~sim.landed(C, st)]
     assert len(kept) > 5 and kept[:, 2].min() + g.AXLE_Z > 0
+    assert tail.min() >= 0.5 and R[R > 0].max() > 3 * R[R > 0].min(), "drawn-out drops of many sizes, not beads"
+
+
+def test_drops_are_drawn_out_along_their_flight():
+    st = state("G2-grit")
+    C, R, v, tail = sim.spray(st)
+    P = sim.blobs(C, R, v, tail).reshape(len(R), -1, 3)
+    for p, d, r in zip(P[R > 0], v[R > 0], R[R > 0]):
+        d = d / np.linalg.norm(d)
+        along = p @ d
+        across = np.linalg.norm(p - p.mean(0) - np.outer(along - along.mean(), d), axis=1).max()
+        assert np.ptp(along) > 2.2 * r and np.ptp(along) > 1.15 * across
+
+
+def test_no_grease_is_thrown_before_the_wheel_spins_with_the_boot_open():
+    t = {f: sim.tint(tl.frame_state(f))[1] for s in tl.segments() if s["label"] == "F2-crack" for f in range(math.ceil(s["t0"] * 24), int(s["t1"] * 24))}
+    assert max(t.values()) <= 0.2
+    for label in ("A1-fling", "A2-torn", "G1-throw", "G2-grit", "H3-boot", "I4-loop"):
+        assert sim.tint(state(label, 0.1))[1] == sim.tint(state(label, 0.9))[1] == 1, label
+
+
+def test_a_fallen_ball_bounces_once_and_never_pops_up_high():
+    rows = [tl.frame_state(f) for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "I1-fail"]
+    fallen = [r for r in rows if r["fallen"] > 0]
+    for i in sim.FALLEN:
+        z = np.array([sim.pose(r)[sim.BALLS[i]][2, 3] for r in fallen])
+        a, b = sim.landings(fallen[0])[i]
+        t = np.array([r["fallen"] for r in fallen])
+        between = z[(t > a) & (t < b)]
+        rest = 0.0140 + g.BALL_R + g.LIFT
+        assert 0.004 < between.max() - rest < 0.020 and np.allclose(z[t > b], rest) and (t > b).any()
+        assert z.max() < g.BENCH_Z + g.CUFF_R
 
 
 def test_wear_turns_with_the_metal_under_a_still_saw_cut():
@@ -318,6 +350,17 @@ def test_only_an_approved_review_starts_the_film(monkeypatch):
         delivery_request(request, *args[:2], dict(run, head_branch="ep72-muffler-drain"), *args[3:])
     with pytest.raises(ValueError):
         delivery_request(request, *args[:4], tl.frame_count() - 1, *args[5:])
+    def reviewed(extra):
+        body = text + "\n" + extra
+        return [*args[:5], dict(verdict, review_text=body, review_sha256=hashlib.sha256(body.encode()).hexdigest()), args[6]]
+    table = "## 남은 항목\n| 우선순위 | 항목 | 파일 |\n|---|---|---|\n"
+    for cell in ("필수", "필수(본 렌더 전)", "**필수**", "필수 (본 렌더 전)"):
+        with pytest.raises(ValueError, match="must agree"):
+            delivery_request(request, *reviewed(table + f"| {cell} | F2 광택 | `rubber()` |"))
+    with pytest.raises(ValueError, match="must agree"):
+        delivery_request(request, *reviewed(table + "| 낮음 | 타이어 | `tyre()` |\n| 1 | 필수 | F2 광택 |"))
+    for cell in ("낮음", "권장", "필수 없음", "필수 아님"):
+        assert delivery_request(request, *reviewed(table + f"| {cell} | 타이어 먼지 | `tyre()` |"))["film"] is True
     monkeypatch.setattr(tl, "estimated", lambda: True)
     with pytest.raises(ValueError, match="recorded narration"):
         delivery_request(request, *args)
