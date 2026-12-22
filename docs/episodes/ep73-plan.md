@@ -53,9 +53,9 @@ Cards: CLICK CLICK, HALF SHAFT, CV JOINT. Nothing else is written on screen.
 - Same day, the fix pass for it. Causes found, each checked on local stills:
   - The sectioned bell's hard edges were marked once, at rest, while its grooves turn through the mesh; and its flat floor was shaded smoothly into its walls. The edges are now found again in every frame, the
     grooves' lips have a fine chamfer, the mesh is finer and the lands between the grooves go dull with wear.
-  - An opening tear pushed the pleats by row number and folded the next rib's crown over itself: that fold was the bright ribbon. The push now follows the distance along the boot, the crowns are round and rubbed clean.
-  - Worn balls stay steel (darker, softer reflections, a few spalls). No grease film before G1. Sand is half as bright and lies in clots; the water is short drawn-out drops with finer ones behind them.
-  - Also: thrown grease has tails and many sizes; the saw marks are faint and uneven; G3, D1 and H2 sit 45-50 px (of 960) higher, clear of the captions; D4 is wider, both paint marks inside the picture; the failed joint's balls
+  - An opening tear pushed the pleats by row number and folded the next rib's crown over itself: that fold was the bright ribbon. The push now follows the distance along the boot, the crowns are round and rubbed clean (crest over valley at f787 and f800: about 1.5, was 2.7).
+  - Worn balls stay steel (a dull running belt, softer reflections, a few separate spalls). No grease film before G1. Sand is half as bright and lies in clots; the water is short drawn-out drops with finer ones behind them.
+  - Also: thrown grease has tails and many sizes; the saw marks are faint and uneven; H2, D1 and G3 sit about 50, 55 and 90 px (of 960) higher, with 18, 9 and 25 % of the subject's box behind the captions (was 28, 23, 32); D4 is wider, both paint marks inside the picture; the failed joint's balls
     roll out over the cage and bounce once; the car shots are 0.27 stop darker with a less orange sky, B2, B3 and I2 0.25 stop lighter; the rig's bright scratches are gone; the road repair has a crumbled edge;
     a "필수" row in a review's task table now blocks the full render.
   - Not done: E3 still shows only the big band, although the line says both ends. Nobody has watched the new shots move; the stills, the half-scale silent review and a second level-C verdict have to be run again.

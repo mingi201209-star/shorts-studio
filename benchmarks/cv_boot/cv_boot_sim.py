@@ -489,7 +489,7 @@ def _drop_out(st, i, c):
             z = rest + max(0.0, up * after - 0.5 * G9 * after * after)
         edge = -0.0570 - 0.0055 * k  # it comes to rest on the plate, short of its front edge
         y += (edge - y) * (1 - math.exp(-t * abs(vy / (edge - y))))
-    x = (i - 2.5) * 0.026 * ease((st["fallen"] / FALL_SLOW - 0.030) / 0.20)  # (they part on the way down)
+    x = (2.5 - i) * 0.026 * ease((st["fallen"] / FALL_SLOW - 0.012) / 0.15)  # (they part on the way down, each to its own side)
     return np.array([x, y - c[1], z - c[2]])
 
 

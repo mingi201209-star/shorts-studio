@@ -135,6 +135,10 @@ def test_a_fallen_ball_bounces_once_and_never_pops_up_high():
         rest = 0.0140 + g.BALL_R + g.LIFT
         assert 0.004 < between.max() - rest < 0.020 and np.allclose(z[t > b], rest) and (t > b).any()
         assert z.max() < g.BENCH_Z + g.CUFF_R
+    for t in np.arange(0.0, 1.05, 0.01):  # and the two never touch, between the frames either
+        M = sim.pose(dict(fallen[0], fallen=float(t)))
+        a, b = (M[sim.BALLS[i]][:3, 3] for i in sim.FALLEN)
+        assert np.linalg.norm(a - b) > 2 * g.BALL_R + 0.0005, t
 
 
 def test_wear_turns_with_the_metal_under_a_still_saw_cut():
