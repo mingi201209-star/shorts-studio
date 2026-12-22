@@ -123,11 +123,18 @@ def running(name, colour, rough, ball=False):
     wear = _tint(mt)[0]
     ground = WW._noise(mt, MS._stretched(mt, lay, (1.0, 14.0, 1.0)), 420.0, 5.0)
     scores = WW._noise(mt, MS._stretched(mt, lay, (0.7, 34.0, 1.0)), 150.0, 4.0, 0.7)
-    band = WW._math(mt, "ADD", _mul(mt, WW._noise(mt, co, 260.0, 4.0), 0.55), 0.45) if ball else _attr(mt, "band")
+    if ball:  # the line this ball has run on since it began to wear: a dull belt round it with a wandering edge
+        q = WW._sep(mt, co)
+        off = WW._math(mt, "ADD", WW._math(mt, "ADD", _mul(mt, q[0], 0.62), _mul(mt, q[1], 0.50)), _mul(mt, q[2], 0.60))
+        off = WW._math(mt, "ADD", off, _mul(mt, WW._math(mt, "SUBTRACT", WW._noise(mt, co, 170.0, 3.0), 0.5), 0.0034))
+        belt = WW._ramp(mt, WW._math(mt, "ABSOLUTE", off), 0.0027, 0.0014)
+        band = WW._math(mt, "ADD", _mul(mt, belt, 0.50), 0.50)
+    else:
+        band = _attr(mt, "band")
     worn = _mul(mt, band, wear)
     # spalls: flakes gone from the loaded line, in a few places only, ragged and drawn out along the rolling
-    where = WW._ramp(mt, WW._noise(mt, co, 95.0, 2.0), *((0.50, 0.58) if ball else (0.43, 0.50)))
-    pits = _mul(mt, WW._ramp(mt, WW._noise(mt, MS._stretched(mt, lay, (1.0, 0.55, 1.0)), 430.0, 4.0, 0.6), *((0.595, 0.63) if ball else (0.55, 0.585))), where, WW._ramp(mt, worn, 0.18, 0.62))
+    where = WW._ramp(mt, WW._noise(mt, co, 210.0 if ball else 95.0, 2.0), *((0.42, 0.50) if ball else (0.43, 0.50)))
+    pits = _mul(mt, WW._ramp(mt, WW._noise(mt, co if ball else MS._stretched(mt, lay, (1.0, 0.55, 1.0)), 430.0, 4.0, 0.6), *((0.572, 0.602) if ball else (0.55, 0.585))), where, WW._ramp(mt, worn, *((0.30, 0.62) if ball else (0.18, 0.62))))
     dust = _mul(mt, WW._ramp(mt, WW._noise(mt, co, 130.0, 7.0, 0.66), 0.50, 0.72), wear, 0.16 if ball else 0.25)
     base = WW._mix(mt, WW._ramp(mt, ground, 0.3, 0.7, 0.0, 0.30), colour, tuple(0.66 * c for c in colour))
     if ball:  # (the whole ball has gone grey: it rolls on every side of itself)
@@ -135,12 +142,12 @@ def running(name, colour, rough, ball=False):
     else:  # old grease has stained the lands no ball reaches, so each groove stands out from the sphere it is cut into
         base = WW._mix(mt, _mul(mt, _attr(mt, "land"), wear, 0.80), base, (0.120, 0.112, 0.102))
     if ball:
-        base = WW._mix(mt, _mul(mt, worn, WW._ramp(mt, scores, 0.44, 0.60), 0.85), base, (0.15, 0.145, 0.135))
+        base = WW._mix(mt, _mul(mt, WW._ramp(mt, worn, 0.40, 0.95), WW._ramp(mt, scores, 0.36, 0.58, 0.65, 1.0)), base, (0.115, 0.108, 0.098))
     else:
         base = WW._mix(mt, _mul(mt, WW._ramp(mt, worn, 0.15, 0.70), WW._ramp(mt, scores, 0.36, 0.56, 0.55, 1.0)), base, (0.150, 0.138, 0.124))
     base = WW._mix(mt, dust, base, (0.115, 0.070, 0.044))
-    base = WW._mix(mt, pits, base, (0.060, 0.052, 0.046) if ball else (0.026, 0.021, 0.017))
-    dull = _max(mt, _mul(mt, worn, 0.42 if ball else 0.90), _max(mt, dust, pits))
+    base = WW._mix(mt, pits, base, (0.034, 0.029, 0.025) if ball else (0.026, 0.021, 0.017))
+    dull = _max(mt, _mul(mt, worn, 0.72 if ball else 0.90), _max(mt, dust, pits))
     if not ball:
         dull = _max(mt, dull, _mul(mt, _attr(mt, "land"), wear, 0.75))
     height = WW._math(mt, "SUBTRACT", _mul(mt, ground, 0.10), WW._math(mt, "ADD", pits, _mul(mt, worn, scores, 0.20 if ball else 0.45)))
