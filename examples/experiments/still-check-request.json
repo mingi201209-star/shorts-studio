@@ -35,5 +35,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.73 | R3 on the frozen Andrew capture (51.685 s, 1,240 frames) | the contact frame of every shot: the rebuilt car and its roadside, the packed grease, the lifted crack and throw shots, and C3-simple seen at az 10 / el 30 so the joint is never hidden."
+  "note": "EP.73 | R3 on the frozen Andrew capture (51.685 s, 1,240 frames) | the contact frame of every shot: the rebuilt car and its roadside, the packed grease, the lifted crack and throw shots, and C3-simple seen at az 10 / el 30 so the joint is never hidden. Re-requested at 44e2df02 (same code as 6dba6b66) so the 0.5x silent review can name this run."
 }
