@@ -212,7 +212,7 @@ SHOTS = [
     shot("B3-shaft", (2, "that's"), "corner", look((0.190, 0.0, JC), 40, 16, 0.205, 0.80), "HALF SHAFT", "half shaft", out="zoom"),
     shot("C1-steer", (3,), "corner", look((-0.010, 0.0, JC - 0.020), 24, 14, 0.560, 1.35), subject="wheel"),
     shot("C2-bend", (3, "shaft"), "corner", look((0.052, -0.006, JC), 12, 24, 0.190, 0.74), part="boot", out="whip"),
-    shot("C3-simple", (3, "and"), "ujoint", look((0.004, -0.004, JB), 27, 20, 0.126, 0.66), part="universal joint", out="zoom"),
+    shot("C3-simple", (3, "and"), "ujoint", look((0.004, -0.004, JB), 10, 30, 0.126, 0.66), part="universal joint", out="zoom"),
     shot("D1-balls", (4,), "bench", look((0.002, 0.0, JB), -26, 14, 0.106, 0.56), part="core", push=0.16),
     shot("D3-grooves", (4, "riding"), "bench", look((-0.004, -0.010, JB + 0.006), 14, 30, 0.104, 0.55), part="grooves", push=0.08),
     shot("D4-same", (4, "they"), "bench", look((0.086, -0.004, JB), 32, 22, 0.258, 1.02), part="half shaft", close=False, out="zoom"),
