@@ -1,0 +1,54 @@
+{
+  "variants": [
+    {
+      "id": "a",
+      "beats": [
+        {
+          "narration_en": "This car clicks every time it turns. And something behind the wheel just tore open.",
+          "start": 0,
+          "end": 4.42
+        },
+        {
+          "narration_en": "On most cars, the engine spins the front wheels through a steel bar. That's the half shaft.",
+          "start": 4.61,
+          "end": 9.59
+        },
+        {
+          "narration_en": "But those wheels also steer, so the shaft has to bend. And a simple joint pulses at steep angles.",
+          "start": 9.78,
+          "end": 15.06
+        },
+        {
+          "narration_en": "The fix is six steel balls in a cage, riding in curved grooves. They keep both sides at the same speed.",
+          "start": 15.25,
+          "end": 20.83
+        },
+        {
+          "narration_en": "Those balls need grease to survive. So a ribbed rubber sleeve seals it in, clamped at both ends.",
+          "start": 21.02,
+          "end": 26.25
+        },
+        {
+          "narration_en": "But every corner flexes that rubber. With age, it cracks right between the ribs.",
+          "start": 26.44,
+          "end": 30.87
+        },
+        {
+          "narration_en": "Now the spinning shaft throws the grease out. Water and sand get in, and the grooves wear away.",
+          "start": 31.06,
+          "end": 36.24
+        },
+        {
+          "narration_en": "That's the CV joint. And the clicking usually starts with a torn boot.",
+          "start": 36.43,
+          "end": 40.2
+        },
+        {
+          "narration_en": "Ignore it, and the joint can fail completely. With an open differential, one dead shaft leaves you going nowhere. And until then…",
+          "start": 40.39,
+          "end": 47.59
+        }
+      ]
+    }
+  ]
+}

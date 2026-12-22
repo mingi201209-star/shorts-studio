@@ -1,0 +1,562 @@
+name: EP73 CV joint boot (silent review or approved film)
+# EP.73: renders every frame of the CV joint boot film (each with its no-clip check and its part's visibility) and, with "film": true,
+# draws the edit layer (the circles, whip and zoom cuts, cards), assembles with word-by-word captions and the sound, and runs
+# every gate. Starts only when the request file changes. Never uploads anything.
+# A partial review (docs/partial-reviews.md) renders only the shots or stills its request names; it can never be approved.
+on:
+  push:
+    branches: [ep73-cv-boot]
+    paths:
+      - examples/experiments/cv-boot-silent-review.json
+      - examples/experiments/cv-boot-film-request.json
+      - examples/experiments/cv-boot-review-reel.json
+      - examples/experiments/cv-boot-review-stills.json
+permissions:
+  contents: read
+  actions: read
+env:
+  BLENDER_TARBALL_SHA256: 8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09
+  CAR: guardrail-car-cc0-pinned-a82e0582.blend
+  CAR_SHA256: a82e05825f907cc99678ab12855527552e34323b31ae801625af4a0f563ed877
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      shards: ${{ steps.p.outputs.shards }}
+      res_scale: ${{ steps.p.outputs.res_scale }}
+      samples: ${{ steps.p.outputs.samples }}
+      review: ${{ steps.p.outputs.review }}
+      film: ${{ steps.p.outputs.film }}
+      reel: ${{ steps.p.outputs.reel }}
+      stills: ${{ steps.p.outputs.stills }}
+      opening_run: ${{ steps.p.outputs.opening_run }}
+      patch_base: ${{ steps.p.outputs.patch_base }}
+      patch_frames: ${{ steps.p.outputs.patch_frames }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 8
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /benchmarks/
+            /shorts_studio/
+            /assets/fonts/
+            /assets/polyhaven/
+            /examples/experiments/cv-boot-silent-review.json
+            /examples/episodes/*-audio/*.json
+            /examples/episodes/*-audio/capture/*.json
+            /examples/episodes/ep73-audio/
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - id: p
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sys
+          sys.path.insert(0, ".")
+          from benchmarks.cv_boot import cv_boot_timeline as v2
+          from benchmarks.cv_boot import review_request
+          import os, subprocess
+          from pathlib import Path
+
+          def read(*args):
+              return subprocess.check_output(args, text=True).strip()
+
+          review_path = "examples/experiments/cv-boot-silent-review.json"
+          film_path = "examples/experiments/cv-boot-film-request.json"
+          before = os.environ["BEFORE"]
+          changed = read("git", "diff", "--name-only", before, "HEAD", "--", review_path, film_path,
+                         review_request.REEL_PATH, review_request.STILLS_PATH)
+          if changed == review_path:
+              # Fail closed on deletion, mixed requests or a different cut from the successful still check.
+              review = json.loads(Path(review_path).read_text())
+              run_id = int(review["still_run"])
+              run = json.loads(read("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}"))
+              assert run["conclusion"] == "success" and run["path"] == ".github/workflows/still-check.yml"
+              assert run["head_branch"] == "ep73-cv-boot" and run["head_sha"] == before
+              assert not v2.estimated() and review["res_scale"] == 0.5
+              assert read("git", "diff", "--name-only", before, "HEAD") == review_path
+              still = json.loads(read("git", "show", before + ":examples/experiments/still-check-request.json"))
+              assert still["renderer"] == "benchmarks/cv_boot/render_cv_boot_film.py"
+              assert {f for f, _ in v2.still_frames()} <= set(still["frames"])
+              board = json.loads(read("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/artifacts?name=ep73-board"))
+              assert any(a["name"] == "ep73-board" and not a["expired"] for a in board["artifacts"])
+              req = dict(shard=31, samples=32, res_scale=0.5, film=False)
+              print("review=true")
+          elif changed == film_path:
+              req = json.loads(read("git", "show", "HEAD:" + film_path))
+              from benchmarks.cv_boot.delivery import VERDICT_PATH, delivery_request
+              reviewed = read("git", "rev-parse", before + "^")
+              verdict = json.loads(read("git", "show", before + ":" + VERDICT_PATH))
+              verdict_changed = read("git", "diff", "--name-only", reviewed, before)
+              api = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{int(req['approved_review_run'])}"
+              run = json.loads(read("gh", "api", api))
+              artifacts = json.loads(read("gh", "api", api + "/artifacts?name=ep73-silent-review"))
+              req = delivery_request(req, reviewed, read("git", "diff", "--name-only", before, "HEAD"),
+                                     run, artifacts["artifacts"], v2.frame_count(), verdict, verdict_changed)
+              print("review=false")
+          elif changed in (review_request.REEL_PATH, review_request.STILLS_PATH):
+              assert read("git", "diff", "--name-only", before, "HEAD") == changed, "the request must be the push's only change"
+              req = review_request.plan(changed, json.loads(read("git", "show", "HEAD:" + changed)))
+              print("review=false")
+          else:
+              raise ValueError("One request per push")
+          print("reel=" + ("true" if changed == review_request.REEL_PATH else "false"))
+          print("stills=" + ("true" if changed == review_request.STILLS_PATH else "false"))
+          size = int(req.get("shard", 12))
+          if not req.get("jobs"):   # the same frames split by their measured cost, when there is a table
+              cost_ranges, note = review_request.shard_ranges(size, float(req["res_scale"]), int(req["samples"]))
+              req = dict(req, shard_ranges=cost_ranges)
+              print("SHARD_PLAN " + json.dumps(note), file=sys.stderr)
+          n, first, script = v2.frame_count(), 0, "render_cv_boot_film.py"
+          # smaller shards where frames are slow (the close-ups at f/8): "shard_ranges": [{"frames": "a-b", "shard": k}, ...];
+          # the frames outside them in shards of `size`
+          ranges = sorted((*(int(v) for v in r["frames"].split("-")), int(r["shard"])) for r in req.get("shard_ranges", []))
+          assert all(0 <= a <= b < n and k > 0 for a, b, k in ranges), "a shard range is outside the film"
+          assert all(p[1] < q[0] for p, q in zip(ranges, ranges[1:])), "shard ranges overlap"
+          include, f = [], first
+          for a, b, k in ranges + [(n, n - 1, size)]:
+              while f < a:
+                  e = min(f + size - 1, a - 1)
+                  include.append({"start": f, "end": e, "script": script})
+                  f = e + 1
+              while f <= b:
+                  e = min(f + k - 1, b)
+                  include.append({"start": f, "end": e, "script": script})
+                  f = e + 1
+          assert [x["start"] for x in include] == sorted({x["start"] for x in include}) and include[-1]["end"] == n - 1
+          assert len(include) <= 256, "a matrix holds at most 256 jobs"
+          if req.get("jobs"):                                     # a partial review: a run of consecutive frames a job, no assembly
+              include = [{"start": a, "end": b, "script": script} for a, b in req["jobs"]]
+          patch = req.get("patch") or {}                          # re-render frames a-b only; the rest from base_run's shards
+          if patch:
+              a, b = (int(v) for v in patch["frames"].split("-"))
+              assert a % size == 0 and ((b + 1) % size == 0 or b == n - 1) and 0 <= a <= b < n, "a patch must cover whole shards"
+              include = [{"start": s, "end": min(n - 1, s + size - 1), "script": script} for s in range(a, b + 1, size)]
+          print("patch_base=" + str(patch.get("base_run", "")))
+          print("patch_frames=" + str(patch.get("frames", "")))
+          print("film=" + ("true" if req.get("film") and not req.get("jobs") else "false"))
+          print("opening_run=" + str(req.get("opening_run", "")))
+          print("res_scale=" + str(float(req["res_scale"])))
+          print("samples=" + str(int(req["samples"])))
+          print("shards=" + str(len(include)))
+          print("matrix=" + json.dumps({"include": include}))
+          PY
+  frames:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /benchmarks/
+            /shorts_studio/
+            /assets/fonts/
+            /assets/polyhaven/
+            /examples/episodes/*-audio/*.json
+            /examples/episodes/*-audio/capture/*.json
+            /examples/episodes/ep73-audio/
+      - name: Blender 5.0.1 (cache)
+        id: blender
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: ${{ runner.temp }}/blender-5.0.1-linux-x64
+          key: blender-5.0.1-linux-x64-${{ env.BLENDER_TARBALL_SHA256 }}
+      - name: Install hash-pinned Blender 5.0.1 (first run on a branch)
+        if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          # official site first, then public mirrors; whatever the source, the pinned SHA-256 decides
+          got=0
+          for base in https://download.blender.org/release https://ftp.nluug.nl/pub/graphics/blender/release \
+                      https://mirror.clarkson.edu/blender/release https://ftp.halifax.rwth-aachen.de/blender/release; do
+            rm -f "$RUNNER_TEMP/blender.tar.xz"
+            if curl -fLsS --retry 2 --retry-delay 10 --retry-all-errors --max-time 280 "$base/Blender5.0/blender-5.0.1-linux-x64.tar.xz" -o "$RUNNER_TEMP/blender.tar.xz" \
+               && echo "$BLENDER_TARBALL_SHA256  $RUNNER_TEMP/blender.tar.xz" | sha256sum -c -; then
+              echo "Blender downloaded from $base"; got=1; break
+            fi
+            echo "download from $base failed or did not match the pinned hash; trying the next source"
+          done
+          test "$got" = 1
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          rm -f "$RUNNER_TEMP/blender.tar.xz"
+      - if: steps.blender.outputs.cache-hit != 'true'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: ${{ runner.temp }}/blender-5.0.1-linux-x64
+          key: blender-5.0.1-linux-x64-${{ env.BLENDER_TARBALL_SHA256 }}
+      - name: Car scene and Poly Haven assets (cache)
+        id: assets
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: |
+            ${{ runner.temp }}/source
+            assets/polyhaven
+          key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+          restore-keys: still-assets-${{ env.CAR_SHA256 }}-
+      - name: Libraries Blender links (only when the image lacks one)
+        run: |
+          missing=$(ldd "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" | awk '/not found/ {print $1}' | tr '\n' ' ')
+          if [ -n "$missing" ]; then
+            echo "missing: $missing"
+            sudo apt-get update -qq || echo "apt-get update reported errors; continuing"
+            sudo apt-get install -y --no-install-recommends libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6 libgl1 libvulkan1
+          fi
+      - name: Car scene and assets, checked against their pinned hashes (fetched only when missing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/source/$CAR"
+          if ! echo "$CAR_SHA256  $f" | sha256sum -c - >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/source"
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/653734824" > "$f" \
+              || gh release download rumble-episode2-scene-a82e0582-20261018 -R "$GITHUB_REPOSITORY" -p "$CAR" -D "$RUNNER_TEMP/source" --clobber
+            echo "$CAR_SHA256  $f" | sha256sum -c -
+          fi
+          # each file is checked against its pinned hash and downloaded only when missing or different
+          for i in 1 2 3 4; do
+            if "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python-expr \
+                 "import sys; sys.path.insert(0, '.'); from benchmarks.wheel_off import wheel_set, wheel_world; from benchmarks.radiator_cap import cap_set; from benchmarks.brake_vanes import vane_set; wheel_set.fetch(); wheel_world.fetch(); cap_set.fetch(); vane_set.fetch(); print('FETCH_OK')" 2>&1 | grep -q FETCH_OK; then
+              echo "assets in place (attempt $i)"; exit 0
+            fi
+            echo "asset fetch failed (attempt $i); retrying in $((i * 15)) s"; sleep $((i * 15))
+          done
+          exit 1
+      - if: steps.assets.outputs.cache-hit != 'true'
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57   # v4.2.0
+        with:
+          path: |
+            ${{ runner.temp }}/source
+            assets/polyhaven
+          key: still-assets-${{ env.CAR_SHA256 }}-${{ hashFiles('benchmarks/doorhandle/door_real.py', 'benchmarks/wheel_off/wheel_set.py', 'benchmarks/wheel_off/wheel_world.py', 'benchmarks/radiator_cap/cap_set.py', 'benchmarks/brake_vanes/vane_set.py') }}
+      - name: Render film frames ${{ matrix.start }}-${{ matrix.end }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native"
+          "$RUNNER_TEMP/blender-5.0.1-linux-x64/blender" -b -t 4 --python-exit-code 1 \
+            -P benchmarks/cv_boot/${{ matrix.script }} -- \
+            --source "$RUNNER_TEMP/source/guardrail-car-cc0-pinned-a82e0582.blend" --frames ${{ matrix.start }}-${{ matrix.end }} \
+            --res-scale ${{ needs.plan.outputs.res_scale }} --samples ${{ needs.plan.outputs.samples }} --clip-check --out "$RUNNER_TEMP/native" > "$RUNNER_TEMP/native/render.log" 2>&1 || { tail -40 "$RUNNER_TEMP/native/render.log"; exit 1; }
+          grep -c "CV_BOOT_FILM_FRAME" "$RUNNER_TEMP/native/render.log"
+          grep "CV_BOOT_FILM_FRAME" "$RUNNER_TEMP/native/render.log" | awk 'NR % 6 == 1' | cut -c1-400
+          grep -E "CV_BOOT_CLIP" "$RUNNER_TEMP/native/render.log" | grep -v '"clips": \[\]' | head -5 || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-film-panels-${{ matrix.start }}
+          path: ${{ runner.temp }}/native/
+          if-no-files-found: error
+          retention-days: 7
+  review-reel:
+    needs: [plan, frames]
+    if: needs.plan.outputs.reel == 'true' && needs.plan.outputs.review == 'false' && needs.plan.outputs.film == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install review dependencies
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update -qq || true
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install -e .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cv-boot-film-panels-*
+          path: ${{ runner.temp }}/panels
+      - name: The requested shots at 540x960 without sound, cards or captions
+        run: python -m benchmarks.cv_boot.silent_review "$RUNNER_TEMP/panels" "$RUNNER_TEMP/reel" --reel examples/experiments/cv-boot-review-reel.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ep73-review-reel
+          path: ${{ runner.temp }}/reel/
+          if-no-files-found: error
+          retention-days: 14
+  review-stills:
+    needs: [plan, frames]
+    if: needs.plan.outputs.stills == 'true' && needs.plan.outputs.review == 'false' && needs.plan.outputs.film == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install review dependencies
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update -qq || true
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install -e .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cv-boot-film-panels-*
+          path: ${{ runner.temp }}/panels
+      - name: The requested frames as rendered, their sheet and the early look at the opening and the loop
+        run: python -m benchmarks.cv_boot.silent_review "$RUNNER_TEMP/panels" "$RUNNER_TEMP/stills" --stills examples/experiments/cv-boot-review-stills.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ep73-review-stills
+          path: ${{ runner.temp }}/stills/
+          if-no-files-found: error
+          retention-days: 14
+  silent-review:
+    needs: [plan, frames]
+    if: needs.plan.outputs.review == 'true' && needs.plan.outputs.film == 'false' && needs.plan.outputs.res_scale == '0.5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install review dependencies
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update -qq || true
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install -e .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cv-boot-film-panels-*
+          path: ${{ runner.temp }}/panels
+      - name: Encode 540x960 without sound, cards or captions and verify every frame
+        run: python -m benchmarks.cv_boot.silent_review "$RUNNER_TEMP/panels" "$RUNNER_TEMP/review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ep73-silent-review
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+          retention-days: 14
+  final:
+    needs: [plan, frames]
+    if: ${{ !cancelled() && needs.plan.outputs.review == 'false' && needs.plan.outputs.film == 'true' && needs.plan.result == 'success' && needs.frames.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            (timeout 90 sudo apt-get update -qq && timeout 150 sudo apt-get install -y --no-install-recommends -o Acquire::Retries=1 -o Acquire::http::Timeout=20 ffmpeg fonts-dejavu-core) || echo "apt failed or too slow"
+          fi
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            python -m pip install imageio-ffmpeg==0.6.0
+            mkdir -p "$HOME/bin" && ln -sf "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$HOME/bin/ffmpeg"
+            echo "$HOME/bin" >> "$GITHUB_PATH"; export PATH="$HOME/bin:$PATH"
+          fi
+          command -v ffmpeg
+          ffmpeg -hide_banner -filters | grep -E " ass " || { echo "this ffmpeg has no libass filter"; exit 1; }
+      - run: python -m pip install Pillow==13.0.0 pydantic==2.14.1 opencv-python-headless==5.0.0.93 numpy
+      - name: Retrieve frame shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # One transient HTTP 503 on a single shard once failed run 48561299417 after every frame had rendered,
+          # so each download pass is retried from an empty directory.
+          fetch() {
+            for i in 1 2 3 4; do
+              rm -rf "${2:?}"; mkdir -p "$2"
+              gh run download "$1" --repo "$GITHUB_REPOSITORY" --pattern 'cv-boot-film-panels-*' --dir "$2" && return 0
+              echo "download of run $1 failed (attempt $i); retrying in $((i * 20)) s"; sleep $((i * 20))
+            done
+            return 1
+          }
+          mkdir -p "$RUNNER_TEMP/native/film"
+          if [ -n "${{ needs.plan.outputs.patch_base }}" ]; then
+            mkdir -p "$RUNNER_TEMP/patch/film"
+            fetch "${{ needs.plan.outputs.patch_base }}" "$RUNNER_TEMP/native/film"
+            fetch "${{ github.run_id }}" "$RUNNER_TEMP/patch/film"
+            echo "base shards: $(ls "$RUNNER_TEMP/native/film" | wc -l); patch shards (frames ${{ needs.plan.outputs.patch_frames }}): $(ls "$RUNNER_TEMP/patch/film" | wc -l)"
+            test "$(ls "$RUNNER_TEMP/patch/film" | wc -l)" = "${{ needs.plan.outputs.shards }}"
+          else
+            fetch "${{ github.run_id }}" "$RUNNER_TEMP/native/film"
+            echo "film shards: $(ls "$RUNNER_TEMP/native/film" | wc -l)"
+            test "$(ls "$RUNNER_TEMP/native/film" | wc -l)" = "${{ needs.plan.outputs.shards }}"
+          fi
+      - name: Compose, mux and run every gate
+        id: gates
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ -n "${{ needs.plan.outputs.patch_frames }}" ]; then
+            extra=(--patch-panels "$RUNNER_TEMP/patch" --patch-frames "${{ needs.plan.outputs.patch_frames }}")
+          fi
+          PYTHONPATH="$PWD" python benchmarks/cv_boot/assemble_cv_boot_film.py --panels "$RUNNER_TEMP/native" --frames-dir "$RUNNER_TEMP/composed" --out "$RUNNER_TEMP/final" "${extra[@]}"
+      - name: Contact sheet and hashes
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/final/cv-boot-film-1080x1920.mp4"
+          ffmpeg -v error -i "$f" -vf "fps=1,scale=144:256,tile=10x6" -frames:v 1 -q:v 5 "$RUNNER_TEMP/sheet.jpg"   # 49 s: one tile a second (10x6 holds 60)
+          echo "SHEET_B64_START"; base64 -w0 "$RUNNER_TEMP/sheet.jpg"; echo ""; echo "SHEET_B64_END"
+          sha256sum "$RUNNER_TEMP"/final/*.mp4
+          python -m benchmarks.cv_boot.thumb_text "$RUNNER_TEMP/native/film/cv-boot-film-panels-0/frame_00000.png" "$RUNNER_TEMP/final"
+          # Separate, lossless parts for clients limited to 32 MiB per transfer.
+          split -d -b 28M "$f" "$RUNNER_TEMP/cv-boot-master-"
+          ls -l "$RUNNER_TEMP"/final/*.mp4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-film-final
+          path: |
+            ${{ runner.temp }}/final/*.mp4
+            ${{ runner.temp }}/final/*.json
+            ${{ runner.temp }}/final/*.wav
+            ${{ runner.temp }}/final/*.ass
+            ${{ runner.temp }}/final/EP73-thumb*.png
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-review
+          path: |
+            ${{ runner.temp }}/final/cv-boot-film-report.json
+            ${{ runner.temp }}/final/*-review.mp4
+            ${{ runner.temp }}/sheet.jpg
+            ${{ runner.temp }}/final/EP73-thumb*.png
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-00
+          path: ${{ runner.temp }}/cv-boot-master-00
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-01
+          path: ${{ runner.temp }}/cv-boot-master-01
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-02
+          path: ${{ runner.temp }}/cv-boot-master-02
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-03
+          path: ${{ runner.temp }}/cv-boot-master-03
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-04
+          path: ${{ runner.temp }}/cv-boot-master-04
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-05
+          path: ${{ runner.temp }}/cv-boot-master-05
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-06
+          path: ${{ runner.temp }}/cv-boot-master-06
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-07
+          path: ${{ runner.temp }}/cv-boot-master-07
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-08
+          path: ${{ runner.temp }}/cv-boot-master-08
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-09
+          path: ${{ runner.temp }}/cv-boot-master-09
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-10
+          path: ${{ runner.temp }}/cv-boot-master-10
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-11
+          path: ${{ runner.temp }}/cv-boot-master-11
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-12
+          path: ${{ runner.temp }}/cv-boot-master-12
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-13
+          path: ${{ runner.temp }}/cv-boot-master-13
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-14
+          path: ${{ runner.temp }}/cv-boot-master-14
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cv-boot-master-15
+          path: ${{ runner.temp }}/cv-boot-master-15
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 7
+      - name: Fail the run if any gate failed
+        if: steps.gates.outcome == 'failure'
+        run: exit 1
