@@ -263,7 +263,8 @@ def place(ctx, st):
     measured = {n: _group_verts(ctx, st, n) for n in names if n in sim.GROUPS}
     if on_car:
         measured["car"] = _car_points(ctx), [o for o in ctx["car"] if o["part"] == "front_left"]
-    ctx["groups"] = {n: V for n, (V, _) in measured.items()}
+    ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}  # (what the still check's set views look at)
+    ctx["points"] = {n: V for n, (V, _) in measured.items()}
     info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "car_y", "steer", "phase", "roll", "worn_play", "boot", "bell", "core", "tear", "slide", "clamps", "grit",
                                "pack", "fling", "wear", "fallen", "stopped", "splash", "events")}
     info["points"] = {"tear": px(ctx, sim.tear_point(st)) if st["boot"] and not on_car else None}
@@ -288,7 +289,7 @@ def hero(ctx, st):
         p, r = sim.tear_point(st), 0.014
         lo, hi = p - r, p + r
     else:
-        V = ctx["groups"][st["subject"][0]]
+        V = ctx["points"][st["subject"][0]]
         lo, hi = V.min(0), V.max(0)
     bounds = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
     return [SimpleNamespace(type="MESH", name="focus box", matrix_world=Matrix.Identity(4), bound_box=bounds, hide_render=False)]

@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from benchmarks.muffler_drain import muffler_timeline
+
 ROOT = Path(__file__).resolve().parents[1]
 FILM, STILL, SMOKE = ((ROOT / ".github/workflows" / f"{n}.yml") for n in ("ep72-muffler-film", "still-check", "render-smoke"))
 REQUESTS = "examples/experiments/"
@@ -41,7 +43,8 @@ class Plan:
         (self.dir / ".git/info/exclude").write_text("benchmarks\n")
         (self.dir / "benchmarks").symlink_to(ROOT / "benchmarks")
         self.costs = tmp / "costs.json"
-        still = json.loads((ROOT / REQUESTS / "still-check-request.json").read_text())
+        # EP.72's own still check: the repository's request file is the episode's in work
+        still = {"renderer": "benchmarks/muffler_drain/render_muffler_film.py", "frames": [f for f, _ in muffler_timeline.still_frames()]}
         self.commit(**{REQUESTS + "still-check-request.json": still})
 
     def git(self, *args):
@@ -205,7 +208,8 @@ def _still_plan(tmp_path, request):
 
 
 def test_still_check_plan(tmp_path):
-    now = json.loads((ROOT / REQUESTS / "still-check-request.json").read_text())
+    assert _still_plan(tmp_path, json.loads((ROOT / REQUESTS / "still-check-request.json").read_text()))   # the episode's in work
+    now = {"renderer": "benchmarks/muffler_drain/render_muffler_film.py", "frames": [0, 1], "scan_budget": 40}
     out = _still_plan(tmp_path, now)
     assert out["stills_only"] == out["sharded"] == "false" and [j["role"] for j in json.loads(out["matrix"])["include"]] == ["all"]
     assert _still_plan(tmp_path, {**now, "scan_budget": 5})["stills_only"] == "false"
@@ -216,7 +220,7 @@ def test_still_check_plan(tmp_path):
 
 def test_stills_only_never_uploads_the_board():
     w = STILL.read_text()
-    assert "    branches: ['claude/**', 'codex/ep71-differential', 'ep72-muffler-drain']\n" in w
+    assert "'ep72-muffler-drain'" in re.search(r"^    branches: \[(.*)\]$", w, re.M)[1]
     steps = [s for s in re.split(r"\n      - ", w) if "name: ep72-board\n" in s]
     assert len(steps) == 2
     for s in steps:

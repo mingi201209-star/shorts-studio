@@ -88,8 +88,9 @@ jobs:
               still = json.loads(read("git", "show", before + ":examples/experiments/still-check-request.json"))
               assert still["renderer"] == "benchmarks/cv_boot/render_cv_boot_film.py"
               assert {f for f, _ in v2.still_frames()} <= set(still["frames"])
-              board = json.loads(read("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/artifacts?name=ep73-board"))
-              assert any(a["name"] == "ep73-board" and not a["expired"] for a in board["artifacts"])
+              assert not still.get("stills_only", False)      # (such a run judges nothing, but leaves a still-check artifact too)
+              board = json.loads(read("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/artifacts?name=still-check"))
+              assert any(a["name"] == "still-check" and not a["expired"] for a in board["artifacts"])
               req = dict(shard=31, samples=32, res_scale=0.5, film=False)
               print("review=true")
           elif changed == film_path:

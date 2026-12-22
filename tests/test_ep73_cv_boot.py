@@ -299,6 +299,7 @@ def test_workflow_and_docs():
     assert not re.search(r"muffler|reassembl|ep72|frames_run", w, re.I)
     for name in REQUESTS:
         assert f"examples/experiments/{name}.json" in w
+    assert "artifacts?name=still-check" in w and 'assert not still.get("stills_only", False)' in w  # the board that opens a review
     for name in ("still-check", "andrew-narration"):
         assert "'ep73-cv-boot'" in (ROOT / f".github/workflows/{name}.yml").read_text()
     plan = (ROOT / "docs/episodes/ep73-plan.md").read_text()
@@ -307,6 +308,12 @@ def test_workflow_and_docs():
         assert (ROOT / "docs/episodes" / link).exists()
     beats = json.loads((tl.AUDIO_DIR / "plan.json").read_text())["variants"][0]["beats"]
     assert [b["narration_en"] for b in beats] == say.LINES
+
+
+def test_renderer_gives_the_still_check_object_groups():
+    """still_check.subject_groups reads each group's objects by name; the lens and the rim read the points."""
+    r = (ROOT / "benchmarks/cv_boot/render_cv_boot_film.py").read_text()
+    assert 'ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}' in r and 'ctx["points"][st["subject"][0]]' in r
 
 
 def test_every_sentence_has_a_source():
