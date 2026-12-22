@@ -1,0 +1,116 @@
+{
+  "text": "The fix is six steel balls in a cage, riding in curved grooves. They keep both sides at the same speed.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.294458
+    },
+    {
+      "text": "fix",
+      "start": 0.308333,
+      "end": 0.697208
+    },
+    {
+      "text": "is",
+      "start": 0.780541,
+      "end": 0.947207
+    },
+    {
+      "text": "six",
+      "start": 0.961125,
+      "end": 1.308333
+    },
+    {
+      "text": "steel",
+      "start": 1.322208,
+      "end": 1.627749
+    },
+    {
+      "text": "balls",
+      "start": 1.641666,
+      "end": 2.002791
+    },
+    {
+      "text": "in",
+      "start": 2.016666,
+      "end": 2.099999
+    },
+    {
+      "text": "a",
+      "start": 2.113875,
+      "end": 2.183333
+    },
+    {
+      "text": "cage",
+      "start": 2.197208,
+      "end": 2.711083
+    },
+    {
+      "text": "riding",
+      "start": 3.002791,
+      "end": 3.377791
+    },
+    {
+      "text": "in",
+      "start": 3.391666,
+      "end": 3.488874
+    },
+    {
+      "text": "curved",
+      "start": 3.502791,
+      "end": 3.891666
+    },
+    {
+      "text": "grooves",
+      "start": 3.905541,
+      "end": 4.349999
+    },
+    {
+      "text": "They",
+      "start": 4.758333,
+      "end": 4.980541
+    },
+    {
+      "text": "keep",
+      "start": 4.994458,
+      "end": 5.258333
+    },
+    {
+      "text": "both",
+      "start": 5.272208,
+      "end": 5.536083
+    },
+    {
+      "text": "sides",
+      "start": 5.55,
+      "end": 6.022208
+    },
+    {
+      "text": "at",
+      "start": 6.036125,
+      "end": 6.105583
+    },
+    {
+      "text": "the",
+      "start": 6.119458,
+      "end": 6.188916
+    },
+    {
+      "text": "same",
+      "start": 6.202791,
+      "end": 6.522249
+    },
+    {
+      "text": "speed",
+      "start": 6.536125,
+      "end": 7.008333
+    }
+  ],
+  "duration": 7.416,
+  "audio_sha256": "e2fd59032f6b721323a6098842680efa748f12b9a3140ef093b2798ef87488fc",
+  "available_seconds": 5.579999999999998,
+  "fits": false
+}

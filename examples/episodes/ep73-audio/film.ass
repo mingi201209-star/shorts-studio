@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.86,Caption,,0,0,0,,This car clicks
+Dialogue: 0,0:00:00.99,0:00:01.49,Caption,,0,0,0,,every time
+Dialogue: 0,0:00:01.50,0:00:02.15,Caption,,0,0,0,,it turns.
+Dialogue: 0,0:00:02.39,0:00:03.41,Caption,,0,0,0,,And something behind
+Dialogue: 0,0:00:03.42,0:00:03.99,Caption,,0,0,0,,the wheel just
+Dialogue: 0,0:00:04.00,0:00:04.56,Caption,,0,0,0,,tore open.
+Dialogue: 0,0:00:05.01,0:00:05.85,Caption,,0,0,0,,On most cars,
+Dialogue: 0,0:00:05.99,0:00:06.80,Caption,,0,0,0,,the engine spins
+Dialogue: 0,0:00:06.81,0:00:07.65,Caption,,0,0,0,,the front wheels
+Dialogue: 0,0:00:07.66,0:00:07.88,Caption,,0,0,0,,through a
+Dialogue: 0,0:00:07.90,0:00:08.66,Caption,,0,0,0,,steel bar.
+Dialogue: 0,0:00:08.82,0:00:09.18,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:09.19,0:00:09.92,Caption,,0,0,0,,half shaft.
+Dialogue: 0,0:00:10.37,0:00:10.97,Caption,,0,0,0,,But those wheels
+Dialogue: 0,0:00:10.98,0:00:12.09,Caption,,0,0,0,,also steer, so
+Dialogue: 0,0:00:12.10,0:00:12.80,Caption,,0,0,0,,the shaft has
+Dialogue: 0,0:00:12.81,0:00:13.30,Caption,,0,0,0,,to bend.
+Dialogue: 0,0:00:13.46,0:00:14.18,Caption,,0,0,0,,And a simple
+Dialogue: 0,0:00:14.19,0:00:15.14,Caption,,0,0,0,,joint pulses at
+Dialogue: 0,0:00:15.15,0:00:16.15,Caption,,0,0,0,,steep angles.
+Dialogue: 0,0:00:16.60,0:00:17.28,Caption,,0,0,0,,The fix is
+Dialogue: 0,0:00:17.29,0:00:18.33,Caption,,0,0,0,,six steel balls
+Dialogue: 0,0:00:18.35,0:00:19.04,Caption,,0,0,0,,in a cage,
+Dialogue: 0,0:00:19.20,0:00:19.69,Caption,,0,0,0,,riding in
+Dialogue: 0,0:00:19.70,0:00:20.55,Caption,,0,0,0,,curved grooves.
+Dialogue: 0,0:00:20.71,0:00:21.49,Caption,,0,0,0,,They keep both
+Dialogue: 0,0:00:21.50,0:00:22.14,Caption,,0,0,0,,sides at the
+Dialogue: 0,0:00:22.15,0:00:22.96,Caption,,0,0,0,,same speed.
+Dialogue: 0,0:00:23.41,0:00:24.22,Caption,,0,0,0,,Those balls need
+Dialogue: 0,0:00:24.23,0:00:25.35,Caption,,0,0,0,,grease to survive.
+Dialogue: 0,0:00:25.51,0:00:26.13,Caption,,0,0,0,,So a ribbed
+Dialogue: 0,0:00:26.14,0:00:27.15,Caption,,0,0,0,,rubber sleeve seals
+Dialogue: 0,0:00:27.17,0:00:28.05,Caption,,0,0,0,,it in, clamped
+Dialogue: 0,0:00:28.06,0:00:28.88,Caption,,0,0,0,,at both ends.
+Dialogue: 0,0:00:29.33,0:00:30.09,Caption,,0,0,0,,But every corner
+Dialogue: 0,0:00:30.10,0:00:31.12,Caption,,0,0,0,,flexes that rubber.
+Dialogue: 0,0:00:31.28,0:00:32.19,Caption,,0,0,0,,With age, it
+Dialogue: 0,0:00:32.21,0:00:33.26,Caption,,0,0,0,,cracks right between
+Dialogue: 0,0:00:33.28,0:00:33.87,Caption,,0,0,0,,the ribs.
+Dialogue: 0,0:00:34.32,0:00:34.88,Caption,,0,0,0,,Now the spinning
+Dialogue: 0,0:00:34.89,0:00:35.76,Caption,,0,0,0,,shaft throws the
+Dialogue: 0,0:00:35.78,0:00:36.39,Caption,,0,0,0,,grease out.
+Dialogue: 0,0:00:36.55,0:00:37.45,Caption,,0,0,0,,Water and sand
+Dialogue: 0,0:00:37.47,0:00:38.10,Caption,,0,0,0,,get in, and
+Dialogue: 0,0:00:38.11,0:00:38.64,Caption,,0,0,0,,the grooves
+Dialogue: 0,0:00:38.65,0:00:39.18,Caption,,0,0,0,,wear away.
+Dialogue: 0,0:00:39.63,0:00:39.86,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:39.87,0:00:40.73,Caption,,0,0,0,,CV joint.
+Dialogue: 0,0:00:40.89,0:00:41.59,Caption,,0,0,0,,And the clicking
+Dialogue: 0,0:00:41.60,0:00:42.58,Caption,,0,0,0,,usually starts with
+Dialogue: 0,0:00:42.59,0:00:43.37,Caption,,0,0,0,,a torn boot.
+Dialogue: 0,0:00:43.82,0:00:44.45,Caption,,0,0,0,,Ignore it, and
+Dialogue: 0,0:00:44.46,0:00:45.10,Caption,,0,0,0,,the joint can
+Dialogue: 0,0:00:45.11,0:00:46.04,Caption,,0,0,0,,fail completely.
+Dialogue: 0,0:00:46.20,0:00:46.84,Caption,,0,0,0,,With an open
+Dialogue: 0,0:00:46.86,0:00:48.20,Caption,,0,0,0,,differential, one dead
+Dialogue: 0,0:00:48.21,0:00:49.04,Caption,,0,0,0,,shaft leaves you
+Dialogue: 0,0:00:49.06,0:00:49.99,Caption,,0,0,0,,going nowhere.
+Dialogue: 0,0:00:50.15,0:00:50.99,Caption,,0,0,0,,And until then…

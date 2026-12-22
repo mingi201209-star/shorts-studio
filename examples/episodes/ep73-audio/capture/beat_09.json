@@ -1,0 +1,121 @@
+{
+  "text": "Ignore it, and the joint can fail completely. With an open differential, one dead shaft leaves you going nowhere. And until then\u2026",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Ignore",
+      "start": 0.1,
+      "end": 0.558333
+    },
+    {
+      "text": "it",
+      "start": 0.572208,
+      "end": 0.683333
+    },
+    {
+      "text": "and",
+      "start": 1.1,
+      "end": 1.155541
+    },
+    {
+      "text": "the",
+      "start": 1.169458,
+      "end": 1.238916
+    },
+    {
+      "text": "joint",
+      "start": 1.252791,
+      "end": 1.641666
+    },
+    {
+      "text": "can",
+      "start": 1.655541,
+      "end": 1.808332
+    },
+    {
+      "text": "fail",
+      "start": 1.822208,
+      "end": 2.099999
+    },
+    {
+      "text": "completely",
+      "start": 2.113875,
+      "end": 2.75275
+    },
+    {
+      "text": "With",
+      "start": 3.161125,
+      "end": 3.411125
+    },
+    {
+      "text": "an",
+      "start": 3.425,
+      "end": 3.508333
+    },
+    {
+      "text": "open",
+      "start": 3.522208,
+      "end": 3.799999
+    },
+    {
+      "text": "differential",
+      "start": 3.813875,
+      "end": 4.466666
+    },
+    {
+      "text": "one",
+      "start": 4.730541,
+      "end": 4.952749
+    },
+    {
+      "text": "dead",
+      "start": 4.966666,
+      "end": 5.258332
+    },
+    {
+      "text": "shaft",
+      "start": 5.272208,
+      "end": 5.744416
+    },
+    {
+      "text": "leaves",
+      "start": 5.758333,
+      "end": 6.008333
+    },
+    {
+      "text": "you",
+      "start": 6.022208,
+      "end": 6.105541
+    },
+    {
+      "text": "going",
+      "start": 6.119458,
+      "end": 6.480583
+    },
+    {
+      "text": "nowhere",
+      "start": 6.494458,
+      "end": 7.049999
+    },
+    {
+      "text": "And",
+      "start": 7.452791,
+      "end": 7.661124
+    },
+    {
+      "text": "until",
+      "start": 7.675,
+      "end": 8.008333
+    },
+    {
+      "text": "then",
+      "start": 8.022208,
+      "end": 8.299999
+    }
+  ],
+  "duration": 9.12,
+  "audio_sha256": "bbed73ac8ba8a9278f6cd1ffac0797a2735c8f9c6ba170f36ce8bc59cfeb10a6",
+  "available_seconds": 7.200000000000003,
+  "fits": false
+}

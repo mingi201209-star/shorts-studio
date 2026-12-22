@@ -1,0 +1,106 @@
+{
+  "text": "But those wheels also steer, so the shaft has to bend. And a simple joint pulses at steep angles.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.308333
+    },
+    {
+      "text": "those",
+      "start": 0.322208,
+      "end": 0.544416
+    },
+    {
+      "text": "wheels",
+      "start": 0.558333,
+      "end": 0.877791
+    },
+    {
+      "text": "also",
+      "start": 0.891666,
+      "end": 1.252791
+    },
+    {
+      "text": "steer",
+      "start": 1.266666,
+      "end": 1.738874
+    },
+    {
+      "text": "so",
+      "start": 2.030541,
+      "end": 2.127749
+    },
+    {
+      "text": "the",
+      "start": 2.141666,
+      "end": 2.197207
+    },
+    {
+      "text": "shaft",
+      "start": 2.211125,
+      "end": 2.613916
+    },
+    {
+      "text": "has",
+      "start": 2.627791,
+      "end": 2.836124
+    },
+    {
+      "text": "to",
+      "start": 2.85,
+      "end": 2.919458
+    },
+    {
+      "text": "bend",
+      "start": 2.933333,
+      "end": 3.336124
+    },
+    {
+      "text": "And",
+      "start": 3.744458,
+      "end": 3.966666
+    },
+    {
+      "text": "a",
+      "start": 3.980541,
+      "end": 4.036082
+    },
+    {
+      "text": "simple",
+      "start": 4.05,
+      "end": 4.466666
+    },
+    {
+      "text": "joint",
+      "start": 4.480541,
+      "end": 4.827749
+    },
+    {
+      "text": "pulses",
+      "start": 4.841666,
+      "end": 5.313874
+    },
+    {
+      "text": "at",
+      "start": 5.327791,
+      "end": 5.424999
+    },
+    {
+      "text": "steep",
+      "start": 5.438875,
+      "end": 5.855541
+    },
+    {
+      "text": "angles",
+      "start": 5.869458,
+      "end": 6.438916
+    }
+  ],
+  "duration": 6.864,
+  "audio_sha256": "a228736100bb05da226a187898b4f9384dec92f60219af0b3025e377905e6f63",
+  "available_seconds": 5.280000000000001,
+  "fits": false
+}

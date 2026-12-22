@@ -1,0 +1,405 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-10%",
+ "seconds": 51.685,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.862249,
+   "text": "This car clicks"
+  },
+  {
+   "start": 0.9872080000000001,
+   "end": 1.487208,
+   "text": "every time"
+  },
+  {
+   "start": 1.501125,
+   "end": 2.153874,
+   "text": "it turns."
+  },
+  {
+   "start": 2.393874,
+   "end": 3.40779,
+   "text": "And something behind"
+  },
+  {
+   "start": 3.421666,
+   "end": 3.991124,
+   "text": "the wheel just"
+  },
+  {
+   "start": 4.004999,
+   "end": 4.56054,
+   "text": "tore open."
+  },
+  {
+   "start": 5.010550222222222,
+   "end": 5.8544662222222215,
+   "text": "On most cars,"
+  },
+  {
+   "start": 5.993341222222222,
+   "end": 6.798883222222222,
+   "text": "the engine spins"
+  },
+  {
+   "start": 6.812758222222222,
+   "end": 7.646133222222222,
+   "text": "the front wheels"
+  },
+  {
+   "start": 7.660008222222221,
+   "end": 7.882216222222222,
+   "text": "through a"
+  },
+  {
+   "start": 7.896091222222222,
+   "end": 8.65996622222222,
+   "text": "steel bar."
+  },
+  {
+   "start": 8.81996622222222,
+   "end": 9.18104922222222,
+   "text": "That's the"
+  },
+  {
+   "start": 9.19496622222222,
+   "end": 9.91717522222222,
+   "text": "half shaft."
+  },
+  {
+   "start": 10.367185444444443,
+   "end": 10.969976444444443,
+   "text": "But those wheels"
+  },
+  {
+   "start": 10.983851444444444,
+   "end": 12.088267444444442,
+   "text": "also steer, so"
+  },
+  {
+   "start": 12.102184444444443,
+   "end": 12.796642444444442,
+   "text": "the shaft has"
+  },
+  {
+   "start": 12.810518444444442,
+   "end": 13.296642444444442,
+   "text": "to bend."
+  },
+  {
+   "start": 13.456642444444443,
+   "end": 14.178850444444443,
+   "text": "And a simple"
+  },
+  {
+   "start": 14.192725444444442,
+   "end": 15.137183444444442,
+   "text": "joint pulses at"
+  },
+  {
+   "start": 15.151059444444442,
+   "end": 16.15110044444444,
+   "text": "steep angles."
+  },
+  {
+   "start": 16.601110666666663,
+   "end": 17.278317666666663,
+   "text": "The fix is"
+  },
+  {
+   "start": 17.292235666666663,
+   "end": 18.333901666666662,
+   "text": "six steel balls"
+  },
+  {
+   "start": 18.347776666666665,
+   "end": 19.042193666666662,
+   "text": "in a cage,"
+  },
+  {
+   "start": 19.202193666666663,
+   "end": 19.688276666666663,
+   "text": "riding in"
+  },
+  {
+   "start": 19.702193666666663,
+   "end": 20.549401666666665,
+   "text": "curved grooves."
+  },
+  {
+   "start": 20.709401666666665,
+   "end": 21.487151666666662,
+   "text": "They keep both"
+  },
+  {
+   "start": 21.501068666666665,
+   "end": 22.139984666666663,
+   "text": "sides at the"
+  },
+  {
+   "start": 22.153859666666662,
+   "end": 22.959401666666665,
+   "text": "same speed."
+  },
+  {
+   "start": 23.40941188888889,
+   "end": 24.215536888888888,
+   "text": "Those balls need"
+  },
+  {
+   "start": 24.22941188888889,
+   "end": 25.35441088888889,
+   "text": "grease to survive."
+  },
+  {
+   "start": 25.51441088888889,
+   "end": 26.12549388888889,
+   "text": "So a ribbed"
+  },
+  {
+   "start": 26.13941088888889,
+   "end": 27.15332788888889,
+   "text": "rubber sleeve seals"
+  },
+  {
+   "start": 27.167202888888887,
+   "end": 28.049367888888888,
+   "text": "it in, clamped"
+  },
+  {
+   "start": 28.063284888888887,
+   "end": 28.88270188888889,
+   "text": "at both ends."
+  },
+  {
+   "start": 29.33271211111111,
+   "end": 30.08825311111111,
+   "text": "But every corner"
+  },
+  {
+   "start": 30.10217011111111,
+   "end": 31.116045111111113,
+   "text": "flexes that rubber."
+  },
+  {
+   "start": 31.276045111111113,
+   "end": 32.192712111111106,
+   "text": "With age, it"
+  },
+  {
+   "start": 32.206587111111105,
+   "end": 33.26217011111111,
+   "text": "cracks right between"
+  },
+  {
+   "start": 33.27604511111111,
+   "end": 33.873295111111105,
+   "text": "the ribs."
+  },
+  {
+   "start": 34.32330533333334,
+   "end": 34.87551333333334,
+   "text": "Now the spinning"
+  },
+  {
+   "start": 34.88943033333334,
+   "end": 35.764388333333336,
+   "text": "shaft throws the"
+  },
+  {
+   "start": 35.778305333333336,
+   "end": 36.38943033333334,
+   "text": "grease out."
+  },
+  {
+   "start": 36.54943033333333,
+   "end": 37.45218033333333,
+   "text": "Water and sand"
+  },
+  {
+   "start": 37.46609733333334,
+   "end": 38.09830433333333,
+   "text": "get in, and"
+  },
+  {
+   "start": 38.112222333333335,
+   "end": 38.639971333333335,
+   "text": "the grooves"
+  },
+  {
+   "start": 38.653888333333335,
+   "end": 39.18168033333333,
+   "text": "wear away."
+  },
+  {
+   "start": 39.63169055555555,
+   "end": 39.859439555555554,
+   "text": "That's the"
+  },
+  {
+   "start": 39.87335655555555,
+   "end": 40.734481555555554,
+   "text": "CV joint."
+  },
+  {
+   "start": 40.89448155555555,
+   "end": 41.58893855555555,
+   "text": "And the clicking"
+  },
+  {
+   "start": 41.602814555555554,
+   "end": 42.57502255555555,
+   "text": "usually starts with"
+  },
+  {
+   "start": 42.588897555555555,
+   "end": 43.36668955555555,
+   "text": "a torn boot."
+  },
+  {
+   "start": 43.81669977777778,
+   "end": 44.445573777777774,
+   "text": "Ignore it, and"
+  },
+  {
+   "start": 44.45949077777777,
+   "end": 45.098364777777775,
+   "text": "the joint can"
+  },
+  {
+   "start": 45.11224077777778,
+   "end": 46.042782777777774,
+   "text": "fail completely."
+  },
+  {
+   "start": 46.20278277777778,
+   "end": 46.84165677777778,
+   "text": "With an open"
+  },
+  {
+   "start": 46.855532777777775,
+   "end": 48.19611477777777,
+   "text": "differential, one dead"
+  },
+  {
+   "start": 48.209990777777776,
+   "end": 49.04332377777777,
+   "text": "shaft leaves you"
+  },
+  {
+   "start": 49.05724077777777,
+   "end": 49.987781777777776,
+   "text": "going nowhere."
+  },
+  {
+   "start": 50.14778177777777,
+   "end": 50.994989777777775,
+   "text": "And until then\u2026"
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.950550222222222,
+   "narration_en": "This car clicks every time it turns. And something behind the wheel just tore open.",
+   "source_audio_sha256": "7dec00f391dd17abedd0f1a9b890eccca5367609b505bad006987e424f6d45e3"
+  },
+  {
+   "start": 4.950550222222222,
+   "end": 10.307185444444443,
+   "narration_en": "On most cars, the engine spins the front wheels through a steel bar. That's the half shaft.",
+   "source_audio_sha256": "5c35b84ebb12643b8536d55bf1fa8fc6185a6b74ef96ce9e8eef850982a7c129"
+  },
+  {
+   "start": 10.307185444444443,
+   "end": 16.541110666666665,
+   "narration_en": "But those wheels also steer, so the shaft has to bend. And a simple joint pulses at steep angles.",
+   "source_audio_sha256": "6c5fed56a110c3655fa29e3f4d4300d77f453fb76b774da3db2e9db664043848"
+  },
+  {
+   "start": 16.541110666666665,
+   "end": 23.349411888888888,
+   "narration_en": "The fix is six steel balls in a cage, riding in curved grooves. They keep both sides at the same speed.",
+   "source_audio_sha256": "876d8b2de35decfa15754447f2334f064338d33fe1c62533f42fcdd3c7f80ab1"
+  },
+  {
+   "start": 23.349411888888888,
+   "end": 29.27271211111111,
+   "narration_en": "Those balls need grease to survive. So a ribbed rubber sleeve seals it in, clamped at both ends.",
+   "source_audio_sha256": "198d96bf13846ee1cf397a9db301d8fd1e2014b91a1f5af52622d9aa99f8c29d"
+  },
+  {
+   "start": 29.27271211111111,
+   "end": 34.263305333333335,
+   "narration_en": "But every corner flexes that rubber. With age, it cracks right between the ribs.",
+   "source_audio_sha256": "9bea2405d740c5393e955d7d521ecec353190d34c5c0176a1e3d30cf2f5af319"
+  },
+  {
+   "start": 34.263305333333335,
+   "end": 39.571690555555556,
+   "narration_en": "Now the spinning shaft throws the grease out. Water and sand get in, and the grooves wear away.",
+   "source_audio_sha256": "889652d4911ae82d5510f9b5a478bde270b9ddb43bce8cf4f9af5a9060012ad9"
+  },
+  {
+   "start": 39.571690555555556,
+   "end": 43.756699777777776,
+   "narration_en": "That's the CV joint. And the clicking usually starts with a torn boot.",
+   "source_audio_sha256": "ae9793804efe9f257d92003be9ed694e8b148cea22d0ce31530bae4a36d6c933"
+  },
+  {
+   "start": 43.756699777777776,
+   "end": 51.385,
+   "narration_en": "Ignore it, and the joint can fail completely. With an open differential, one dead shaft leaves you going nowhere. And until then\u2026",
+   "source_audio_sha256": "e03f500dfdc6099be283d4165eec6bda0e130706c857bdaf493b59b394f64c19"
+  }
+ ],
+ "silence_gaps": [
+  0.362167,
+  0.428937,
+  0.397396,
+  0.401417,
+  0.388625,
+  0.389437,
+  0.301771,
+  0.390521,
+  0.3415,
+  0.4325,
+  0.300292,
+  0.331792
+ ],
+ "loudness": {
+  "integrated_lufs": -16.0,
+  "loudness_range_lu": 2.2,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.1,
+   -16.2,
+   -15.5,
+   -16.4,
+   -15.5,
+   -16.7,
+   -17.1,
+   -15.6,
+   -15.0,
+   -16.3
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "685698527149975d83202eb99c257dfc38b58a8546015503b19e8abb7733bae9",
+ "first_word_onsets": [
+  0.27,
+  0.27,
+  0.275,
+  0.27,
+  0.28,
+  0.275,
+  0.27,
+  0.275,
+  0.27
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.3
+}

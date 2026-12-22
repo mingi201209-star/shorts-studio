@@ -1,0 +1,96 @@
+{
+  "text": "On most cars, the engine spins the front wheels through a steel bar. That's the half shaft.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.322208
+    },
+    {
+      "text": "most",
+      "start": 0.336125,
+      "end": 0.613916
+    },
+    {
+      "text": "cars",
+      "start": 0.627791,
+      "end": 1.113916
+    },
+    {
+      "text": "the",
+      "start": 1.252791,
+      "end": 1.349999
+    },
+    {
+      "text": "engine",
+      "start": 1.363875,
+      "end": 1.683333
+    },
+    {
+      "text": "spins",
+      "start": 1.697208,
+      "end": 2.058333
+    },
+    {
+      "text": "the",
+      "start": 2.072208,
+      "end": 2.169416
+    },
+    {
+      "text": "front",
+      "start": 2.183333,
+      "end": 2.530541
+    },
+    {
+      "text": "wheels",
+      "start": 2.544458,
+      "end": 2.905583
+    },
+    {
+      "text": "through",
+      "start": 2.919458,
+      "end": 3.058333
+    },
+    {
+      "text": "a",
+      "start": 3.072208,
+      "end": 3.141666
+    },
+    {
+      "text": "steel",
+      "start": 3.155541,
+      "end": 3.558332
+    },
+    {
+      "text": "bar",
+      "start": 3.572208,
+      "end": 3.919416
+    },
+    {
+      "text": "That's",
+      "start": 4.327791,
+      "end": 4.591666
+    },
+    {
+      "text": "the",
+      "start": 4.605541,
+      "end": 4.688874
+    },
+    {
+      "text": "half",
+      "start": 4.702791,
+      "end": 4.911124
+    },
+    {
+      "text": "shaft",
+      "start": 4.925,
+      "end": 5.425
+    }
+  ],
+  "duration": 5.832,
+  "audio_sha256": "d6ea6ead8766dc71419b17e309e65abbb750d14f11e98d3da5b3ef1c004e3534",
+  "available_seconds": 4.9799999999999995,
+  "fits": false
+}

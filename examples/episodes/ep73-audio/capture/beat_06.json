@@ -1,0 +1,81 @@
+{
+  "text": "But every corner flexes that rubber. With age, it cracks right between the ribs.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.336125
+    },
+    {
+      "text": "every",
+      "start": 0.391666,
+      "end": 0.641666
+    },
+    {
+      "text": "corner",
+      "start": 0.655541,
+      "end": 1.030541
+    },
+    {
+      "text": "flexes",
+      "start": 1.044458,
+      "end": 1.488916
+    },
+    {
+      "text": "that",
+      "start": 1.502791,
+      "end": 1.669457
+    },
+    {
+      "text": "rubber",
+      "start": 1.683333,
+      "end": 2.058333
+    },
+    {
+      "text": "With",
+      "start": 2.466666,
+      "end": 2.758332
+    },
+    {
+      "text": "age",
+      "start": 2.772208,
+      "end": 3.174999
+    },
+    {
+      "text": "it",
+      "start": 3.3,
+      "end": 3.383333
+    },
+    {
+      "text": "cracks",
+      "start": 3.397208,
+      "end": 3.855541
+    },
+    {
+      "text": "right",
+      "start": 3.869458,
+      "end": 4.077791
+    },
+    {
+      "text": "between",
+      "start": 4.091666,
+      "end": 4.452791
+    },
+    {
+      "text": "the",
+      "start": 4.466666,
+      "end": 4.563874
+    },
+    {
+      "text": "ribs",
+      "start": 4.577791,
+      "end": 5.063916
+    }
+  ],
+  "duration": 5.472,
+  "audio_sha256": "98e19b989c5e8262ef1d27f509b72ee57c124b1ea363a2e0501c5a36edab5167",
+  "available_seconds": 4.43,
+  "fits": false
+}

@@ -1,0 +1,76 @@
+{
+  "text": "That's the CV joint. And the clicking usually starts with a torn boot.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.391666
+    },
+    {
+      "text": "the",
+      "start": 0.405541,
+      "end": 0.502749
+    },
+    {
+      "text": "CV",
+      "start": 0.516666,
+      "end": 0.905541
+    },
+    {
+      "text": "joint",
+      "start": 0.919458,
+      "end": 1.377791
+    },
+    {
+      "text": "And",
+      "start": 1.786125,
+      "end": 1.966666
+    },
+    {
+      "text": "the",
+      "start": 1.980541,
+      "end": 2.063874
+    },
+    {
+      "text": "clicking",
+      "start": 2.077791,
+      "end": 2.480582
+    },
+    {
+      "text": "usually",
+      "start": 2.494458,
+      "end": 2.897249
+    },
+    {
+      "text": "starts",
+      "start": 2.911125,
+      "end": 3.313916
+    },
+    {
+      "text": "with",
+      "start": 3.327791,
+      "end": 3.466666
+    },
+    {
+      "text": "a",
+      "start": 3.480541,
+      "end": 3.536082
+    },
+    {
+      "text": "torn",
+      "start": 3.55,
+      "end": 3.897208
+    },
+    {
+      "text": "boot",
+      "start": 3.911125,
+      "end": 4.258333
+    }
+  ],
+  "duration": 4.68,
+  "audio_sha256": "4ed2c29b406868f71771fa357a151168f92f715a4180d490e4fc5c876c303571",
+  "available_seconds": 3.770000000000003,
+  "fits": false
+}

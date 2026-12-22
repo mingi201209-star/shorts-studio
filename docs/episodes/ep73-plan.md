@@ -40,3 +40,4 @@ Cards: CLICK CLICK, HALF SHAFT, CV JOINT. Nothing else is written on screen.
   tested for overlaps, gaps and hidden subjects. Corrected from them: the folded boot cut into the bar, the bar ran into its bearing block and the inner joint, the control arm's plate crossed its bolts,
   the tie rod ended in the air, a worn ball dug into its track, a falling ball caught the cage, and the tear faced away from the lens. Nothing has been rendered yet: materials, light and the car shots are unseen.
 - The cut is timed from the plan's estimate until Andrew's capture is in. Then run `python -m benchmarks.cv_boot.build_audio` and check the cues again.
+- [Andrew's capture](https://github.com/mingi201209-star/shorts-studio/actions/runs/50934247090) is frozen at -10%. Run `python -m benchmarks.cv_boot.build_audio` to rebuild. 51.685 s (1,240 frames at 24 fps), 182.3 wpm, measured onset 0.06 s. The plan windows do not control the cut; the cues follow the measured words.

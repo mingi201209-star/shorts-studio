@@ -1,0 +1,101 @@
+{
+  "text": "Now the spinning shaft throws the grease out. Water and sand get in, and the grooves wear away.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Now",
+      "start": 0.1,
+      "end": 0.336125
+    },
+    {
+      "text": "the",
+      "start": 0.35,
+      "end": 0.433333
+    },
+    {
+      "text": "spinning",
+      "start": 0.447208,
+      "end": 0.822208
+    },
+    {
+      "text": "shaft",
+      "start": 0.836125,
+      "end": 1.252791
+    },
+    {
+      "text": "throws",
+      "start": 1.266666,
+      "end": 1.599999
+    },
+    {
+      "text": "the",
+      "start": 1.613875,
+      "end": 1.711083
+    },
+    {
+      "text": "grease",
+      "start": 1.725,
+      "end": 2.072208
+    },
+    {
+      "text": "out",
+      "start": 2.086125,
+      "end": 2.336125
+    },
+    {
+      "text": "Water",
+      "start": 2.744458,
+      "end": 3.188916
+    },
+    {
+      "text": "and",
+      "start": 3.202791,
+      "end": 3.286124
+    },
+    {
+      "text": "sand",
+      "start": 3.3,
+      "end": 3.647208
+    },
+    {
+      "text": "get",
+      "start": 3.661125,
+      "end": 3.827791
+    },
+    {
+      "text": "in",
+      "start": 3.841666,
+      "end": 4.077791
+    },
+    {
+      "text": "and",
+      "start": 4.466666,
+      "end": 4.522207
+    },
+    {
+      "text": "the",
+      "start": 4.536125,
+      "end": 4.633333
+    },
+    {
+      "text": "grooves",
+      "start": 4.647208,
+      "end": 5.063874
+    },
+    {
+      "text": "wear",
+      "start": 5.077791,
+      "end": 5.230582
+    },
+    {
+      "text": "away",
+      "start": 5.244458,
+      "end": 5.605583
+    }
+  ],
+  "duration": 6.024,
+  "audio_sha256": "1c3361b4446a0f89e17a54e95efa57b2b925eae34788272673a62a4857886548",
+  "available_seconds": 5.180000000000003,
+  "fits": false
+}
