@@ -258,7 +258,7 @@ SHOTS = [
     shot("B3-slam", (2, "it"), "slam", look((-0.4, -0.70, TZ), 74, 5, 2.5, 6.0, 0.12), part="slam", out="whip"),
     shot("C1-ice", (2, "on"), "ice", look((-0.2, 3.5, 1.45), 38, 5, 6.2, 13.0, 0.10), subject="cab", fixed=True),
     shot("C2-cross", (2, "into"), "ice", look((0.0, 6.0, 1.3), 78, 16, 8.6, 17.0, 0.08), subject="cab", fixed=True),
-    shot("C3-tip", (2, "sideways"), "tip", look((0.0, -10.2, 1.70), 152, 5, 5.2, 13.0, 0.09), subject="left wheels"),
+    shot("C3-tip", (2, "sideways"), "tip", look((0.0, -10.2, 1.70), 135, 5, 5.2, 13.0, 0.09), subject="left wheels"),
     shot("D1-fill", (3,), "fill", look((-0.4, -2.6, TZ), 58, 13, 4.2, 9.5, 0.13), part="near fuel"),
     shot("D2-warm", (3, "fuel"), "warm", look((-0.2, -1.60, TZ + 0.62), 62, 14, 2.3, 6.0, 0.12), part="warm fuel", close=True),
     shot("D3-law", (3, "so", 2), "room", look((-0.4, -1.55, TZ + 0.45), 80, 5, 2.6, 6.5, 0.12), part="gap", circle=(("w", 3, "empty", 1, -0.04), "gap")),

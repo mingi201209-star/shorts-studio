@@ -197,14 +197,16 @@ def root(st):
     """The road's frame to the truck's: along the road, and over on its right-hand tyres by roll."""
     m = T((0, st["truck_y"], 0))
     if st["roll"]:
-        m = m @ T((TIP_X, 0, G.LIFT - _lowest(round(st["roll"], 6)))) @ T(R=ry(st["roll"])) @ T((-TIP_X, 0, 0))
+        m = m @ T((TIP_X, 0, G.LIFT - _lowest(round(st["roll"], 6), round(st["spin"], 6)))) @ T(R=ry(st["roll"])) @ T((-TIP_X, 0, 0))
     return m
 
 
 @functools.lru_cache(maxsize=None)
-def _lowest(roll) -> float:
-    """The lowest point of the right-hand tyres when the truck is over by roll (their shoulders are round)."""
-    return min(float(((_points(f"Wheel {k} tyre") + (x - TIP_X, y, G.AXLE_Z)) @ ry(roll).T)[:, 2].min()) for k, (x, y, side, dual) in G.WHEELS.items() if side > 0 and dual)
+def _lowest(roll, spin) -> float:
+    """The lowest point of the right-hand tyres when the truck is over by roll, their wheels turned by spin (the shoulders are round, and
+    their lugs and grooves move that point by 0.2 mm as they come round: as much as the seat's own gap)."""
+    turn = (ry(roll) @ rx(-spin)).T
+    return min(float((_points(f"Wheel {k} tyre") @ turn + ry(roll) @ (x - TIP_X, y, G.AXLE_Z))[:, 2].min()) for k, (x, y, side, dual) in G.WHEELS.items() if side > 0 and dual)
 
 
 def sprung(st):
