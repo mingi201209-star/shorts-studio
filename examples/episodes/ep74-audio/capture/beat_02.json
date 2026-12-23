@@ -1,0 +1,171 @@
+{
+  "text": "With nothing inside, the fuel becomes one giant wave. It slams the front wall. On ice, that can shove a stopped truck into an intersection. Sideways, it can tip the whole rig.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "With",
+      "start": 0.1,
+      "end": 0.322208
+    },
+    {
+      "text": "nothing",
+      "start": 0.336125,
+      "end": 0.641666
+    },
+    {
+      "text": "inside",
+      "start": 0.655541,
+      "end": 1.211082
+    },
+    {
+      "text": "the",
+      "start": 1.433333,
+      "end": 1.530541
+    },
+    {
+      "text": "fuel",
+      "start": 1.544458,
+      "end": 1.863916
+    },
+    {
+      "text": "becomes",
+      "start": 1.877791,
+      "end": 2.266666
+    },
+    {
+      "text": "one",
+      "start": 2.280541,
+      "end": 2.530541
+    },
+    {
+      "text": "giant",
+      "start": 2.544458,
+      "end": 2.947249
+    },
+    {
+      "text": "wave",
+      "start": 2.961125,
+      "end": 3.363916
+    },
+    {
+      "text": "It",
+      "start": 3.772208,
+      "end": 3.966666
+    },
+    {
+      "text": "slams",
+      "start": 3.980541,
+      "end": 4.383332
+    },
+    {
+      "text": "the",
+      "start": 4.397208,
+      "end": 4.494416
+    },
+    {
+      "text": "front",
+      "start": 4.508333,
+      "end": 4.786124
+    },
+    {
+      "text": "wall",
+      "start": 4.8,
+      "end": 5.119458
+    },
+    {
+      "text": "On",
+      "start": 5.522208,
+      "end": 5.799999
+    },
+    {
+      "text": "ice",
+      "start": 5.813875,
+      "end": 6.313875
+    },
+    {
+      "text": "that",
+      "start": 6.438875,
+      "end": 6.563875
+    },
+    {
+      "text": "can",
+      "start": 6.577791,
+      "end": 6.674999
+    },
+    {
+      "text": "shove",
+      "start": 6.688875,
+      "end": 6.855541
+    },
+    {
+      "text": "a",
+      "start": 6.869458,
+      "end": 6.938916
+    },
+    {
+      "text": "stopped",
+      "start": 6.952791,
+      "end": 7.327791
+    },
+    {
+      "text": "truck",
+      "start": 7.341666,
+      "end": 7.674999
+    },
+    {
+      "text": "into",
+      "start": 7.688875,
+      "end": 7.855541
+    },
+    {
+      "text": "an",
+      "start": 7.869458,
+      "end": 7.980583
+    },
+    {
+      "text": "intersection",
+      "start": 7.994458,
+      "end": 8.716666
+    },
+    {
+      "text": "Sideways",
+      "start": 9.119458,
+      "end": 9.952791
+    },
+    {
+      "text": "it",
+      "start": 10.216666,
+      "end": 10.286124
+    },
+    {
+      "text": "can",
+      "start": 10.3,
+      "end": 10.438875
+    },
+    {
+      "text": "tip",
+      "start": 10.452791,
+      "end": 10.661124
+    },
+    {
+      "text": "the",
+      "start": 10.675,
+      "end": 10.744458
+    },
+    {
+      "text": "whole",
+      "start": 10.758333,
+      "end": 11.077791
+    },
+    {
+      "text": "rig",
+      "start": 11.091666,
+      "end": 11.397207
+    }
+  ],
+  "duration": 11.808,
+  "audio_sha256": "bf8dac9483e5a87d270972cba8a1cbfa478d53000865ee3316cfeab175740b08",
+  "available_seconds": 10.16,
+  "fits": false
+}

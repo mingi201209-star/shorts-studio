@@ -1,0 +1,186 @@
+{
+  "text": "So builders weld metal walls across the tank, and punch big holes in them. Fuel still squeezes through, but the giant wave breaks into short, weak pulses. And a bottom opening lets the tank drain.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.363875
+    },
+    {
+      "text": "builders",
+      "start": 0.377791,
+      "end": 0.836124
+    },
+    {
+      "text": "weld",
+      "start": 0.85,
+      "end": 1.141666
+    },
+    {
+      "text": "metal",
+      "start": 1.155541,
+      "end": 1.488874
+    },
+    {
+      "text": "walls",
+      "start": 1.502791,
+      "end": 1.836124
+    },
+    {
+      "text": "across",
+      "start": 1.85,
+      "end": 2.238875
+    },
+    {
+      "text": "the",
+      "start": 2.252791,
+      "end": 2.363916
+    },
+    {
+      "text": "tank",
+      "start": 2.377791,
+      "end": 2.752791
+    },
+    {
+      "text": "and",
+      "start": 3.086125,
+      "end": 3.169458
+    },
+    {
+      "text": "punch",
+      "start": 3.183333,
+      "end": 3.516666
+    },
+    {
+      "text": "big",
+      "start": 3.544458,
+      "end": 3.794458
+    },
+    {
+      "text": "holes",
+      "start": 3.808333,
+      "end": 4.155541
+    },
+    {
+      "text": "in",
+      "start": 4.169458,
+      "end": 4.280583
+    },
+    {
+      "text": "them",
+      "start": 4.294458,
+      "end": 4.474999
+    },
+    {
+      "text": "Fuel",
+      "start": 4.883333,
+      "end": 5.216666
+    },
+    {
+      "text": "still",
+      "start": 5.230541,
+      "end": 5.466666
+    },
+    {
+      "text": "squeezes",
+      "start": 5.480541,
+      "end": 6.063874
+    },
+    {
+      "text": "through",
+      "start": 6.077791,
+      "end": 6.411124
+    },
+    {
+      "text": "but",
+      "start": 6.744458,
+      "end": 6.869458
+    },
+    {
+      "text": "the",
+      "start": 6.883333,
+      "end": 6.966666
+    },
+    {
+      "text": "giant",
+      "start": 6.980541,
+      "end": 7.411082
+    },
+    {
+      "text": "wave",
+      "start": 7.425,
+      "end": 7.661125
+    },
+    {
+      "text": "breaks",
+      "start": 7.675,
+      "end": 8.022208
+    },
+    {
+      "text": "into",
+      "start": 8.036125,
+      "end": 8.230583
+    },
+    {
+      "text": "short",
+      "start": 8.244458,
+      "end": 8.674999
+    },
+    {
+      "text": "weak",
+      "start": 9.05,
+      "end": 9.258333
+    },
+    {
+      "text": "pulses",
+      "start": 9.272208,
+      "end": 9.869416
+    },
+    {
+      "text": "And",
+      "start": 10.272208,
+      "end": 10.494416
+    },
+    {
+      "text": "a",
+      "start": 10.508333,
+      "end": 10.577791
+    },
+    {
+      "text": "bottom",
+      "start": 10.591666,
+      "end": 10.952791
+    },
+    {
+      "text": "opening",
+      "start": 11.008333,
+      "end": 11.411124
+    },
+    {
+      "text": "lets",
+      "start": 11.425,
+      "end": 11.647208
+    },
+    {
+      "text": "the",
+      "start": 11.661125,
+      "end": 11.77225
+    },
+    {
+      "text": "tank",
+      "start": 11.786125,
+      "end": 12.063916
+    },
+    {
+      "text": "drain",
+      "start": 12.077791,
+      "end": 12.397249
+    }
+  ],
+  "duration": 12.816,
+  "audio_sha256": "98131cddd8dc8931406957d34113dd78b80188ffeca630f62152edac4a5f953d",
+  "available_seconds": 11.290000000000003,
+  "fits": false
+}

@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:01.00,Caption,,0,0,0,,This loaded tanker
+Dialogue: 0,0:00:01.02,0:00:02.04,Caption,,0,0,0,,brakes hard, and
+Dialogue: 0,0:00:02.05,0:00:03.30,Caption,,0,0,0,,still lurches forward.
+Dialogue: 0,0:00:03.75,0:00:04.69,Caption,,0,0,0,,With nothing inside,
+Dialogue: 0,0:00:04.85,0:00:05.68,Caption,,0,0,0,,the fuel becomes
+Dialogue: 0,0:00:05.69,0:00:06.78,Caption,,0,0,0,,one giant wave.
+Dialogue: 0,0:00:06.94,0:00:07.66,Caption,,0,0,0,,It slams the
+Dialogue: 0,0:00:07.67,0:00:08.28,Caption,,0,0,0,,front wall.
+Dialogue: 0,0:00:08.44,0:00:09.49,Caption,,0,0,0,,On ice, that
+Dialogue: 0,0:00:09.50,0:00:09.86,Caption,,0,0,0,,can shove a
+Dialogue: 0,0:00:09.87,0:00:10.78,Caption,,0,0,0,,stopped truck into
+Dialogue: 0,0:00:10.79,0:00:11.64,Caption,,0,0,0,,an intersection.
+Dialogue: 0,0:00:11.80,0:00:13.01,Caption,,0,0,0,,Sideways, it can
+Dialogue: 0,0:00:13.03,0:00:13.32,Caption,,0,0,0,,tip the
+Dialogue: 0,0:00:13.33,0:00:13.97,Caption,,0,0,0,,whole rig.
+Dialogue: 0,0:00:14.42,0:00:14.94,Caption,,0,0,0,,So why not
+Dialogue: 0,0:00:14.96,0:00:15.34,Caption,,0,0,0,,fill it to
+Dialogue: 0,0:00:15.36,0:00:15.87,Caption,,0,0,0,,the top?
+Dialogue: 0,0:00:16.03,0:00:17.02,Caption,,0,0,0,,Fuel expands as
+Dialogue: 0,0:00:17.03,0:00:17.89,Caption,,0,0,0,,it warms, so
+Dialogue: 0,0:00:17.90,0:00:18.82,Caption,,0,0,0,,by law, some
+Dialogue: 0,0:00:18.84,0:00:19.28,Caption,,0,0,0,,of the tank
+Dialogue: 0,0:00:19.30,0:00:20.03,Caption,,0,0,0,,stays empty.
+Dialogue: 0,0:00:20.19,0:00:20.94,Caption,,0,0,0,,And that gap
+Dialogue: 0,0:00:20.96,0:00:21.28,Caption,,0,0,0,,gives the
+Dialogue: 0,0:00:21.29,0:00:21.91,Caption,,0,0,0,,wave room.
+Dialogue: 0,0:00:22.37,0:00:23.24,Caption,,0,0,0,,So builders weld
+Dialogue: 0,0:00:23.25,0:00:24.33,Caption,,0,0,0,,metal walls across
+Dialogue: 0,0:00:24.35,0:00:25.09,Caption,,0,0,0,,the tank, and
+Dialogue: 0,0:00:25.10,0:00:26.08,Caption,,0,0,0,,punch big holes
+Dialogue: 0,0:00:26.09,0:00:26.40,Caption,,0,0,0,,in them.
+Dialogue: 0,0:00:26.56,0:00:27.74,Caption,,0,0,0,,Fuel still squeezes
+Dialogue: 0,0:00:27.75,0:00:28.47,Caption,,0,0,0,,through, but the
+Dialogue: 0,0:00:28.48,0:00:29.52,Caption,,0,0,0,,giant wave breaks
+Dialogue: 0,0:00:29.54,0:00:30.17,Caption,,0,0,0,,into short,
+Dialogue: 0,0:00:30.33,0:00:31.15,Caption,,0,0,0,,weak pulses.
+Dialogue: 0,0:00:31.31,0:00:31.99,Caption,,0,0,0,,And a bottom
+Dialogue: 0,0:00:32.05,0:00:32.81,Caption,,0,0,0,,opening lets the
+Dialogue: 0,0:00:32.83,0:00:33.44,Caption,,0,0,0,,tank drain.
+Dialogue: 0,0:00:33.89,0:00:34.37,Caption,,0,0,0,,But not every
+Dialogue: 0,0:00:34.38,0:00:35.39,Caption,,0,0,0,,wall has holes.
+Dialogue: 0,0:00:35.55,0:00:36.50,Caption,,0,0,0,,Some are solid,
+Dialogue: 0,0:00:36.66,0:00:37.17,Caption,,0,0,0,,and seal the
+Dialogue: 0,0:00:37.19,0:00:37.66,Caption,,0,0,0,,tank into
+Dialogue: 0,0:00:37.67,0:00:38.91,Caption,,0,0,0,,separate compartments.
+Dialogue: 0,0:00:39.07,0:00:39.97,Caption,,0,0,0,,That's a bulkhead.
+Dialogue: 0,0:00:40.13,0:00:40.80,Caption,,0,0,0,,Each gets its
+Dialogue: 0,0:00:40.81,0:00:41.42,Caption,,0,0,0,,own hatch.
+Dialogue: 0,0:00:41.58,0:00:42.53,Caption,,0,0,0,,So regular and
+Dialogue: 0,0:00:42.54,0:00:43.51,Caption,,0,0,0,,diesel can share
+Dialogue: 0,0:00:43.53,0:00:44.06,Caption,,0,0,0,,one truck
+Dialogue: 0,0:00:44.07,0:00:44.86,Caption,,0,0,0,,without mixing.
+Dialogue: 0,0:00:45.31,0:00:45.63,Caption,,0,0,0,,And the wall
+Dialogue: 0,0:00:45.65,0:00:46.37,Caption,,0,0,0,,with the holes?
+Dialogue: 0,0:00:46.53,0:00:47.35,Caption,,0,0,0,,That's a baffle.
+Dialogue: 0,0:00:47.51,0:00:48.70,Caption,,0,0,0,,Baffles can't stop
+Dialogue: 0,0:00:48.72,0:00:49.83,Caption,,0,0,0,,every slosh, but
+Dialogue: 0,0:00:49.85,0:00:50.33,Caption,,0,0,0,,they tame the
+Dialogue: 0,0:00:50.35,0:00:50.89,Caption,,0,0,0,,big one.
+Dialogue: 0,0:00:51.05,0:00:51.47,Caption,,0,0,0,,Take them
+Dialogue: 0,0:00:51.48,0:00:52.01,Caption,,0,0,0,,out, and…

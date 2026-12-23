@@ -1,0 +1,56 @@
+{
+  "text": "This loaded tanker brakes hard, and still lurches forward.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.391666
+    },
+    {
+      "text": "loaded",
+      "start": 0.405541,
+      "end": 0.780541
+    },
+    {
+      "text": "tanker",
+      "start": 0.794458,
+      "end": 1.211124
+    },
+    {
+      "text": "brakes",
+      "start": 1.225,
+      "end": 1.544458
+    },
+    {
+      "text": "hard",
+      "start": 1.558333,
+      "end": 1.947208
+    },
+    {
+      "text": "and",
+      "start": 2.225,
+      "end": 2.363875
+    },
+    {
+      "text": "still",
+      "start": 2.377791,
+      "end": 2.697249
+    },
+    {
+      "text": "lurches",
+      "start": 2.711125,
+      "end": 3.1
+    },
+    {
+      "text": "forward",
+      "start": 3.113875,
+      "end": 3.62775
+    }
+  ],
+  "duration": 4.056,
+  "audio_sha256": "7a3225a455874012b088ea206148561157e41b36dc422001d954b05ecb45c330",
+  "available_seconds": 3.4,
+  "fits": false
+}

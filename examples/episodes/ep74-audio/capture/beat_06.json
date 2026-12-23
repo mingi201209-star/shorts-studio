@@ -1,0 +1,131 @@
+{
+  "text": "And the wall with the holes? That's a baffle. Baffles can't stop every slosh, but they tame the big one. Take them out, and\u2026",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "And",
+      "start": 0.1,
+      "end": 0.294458
+    },
+    {
+      "text": "the",
+      "start": 0.308333,
+      "end": 0.391666
+    },
+    {
+      "text": "wall",
+      "start": 0.405541,
+      "end": 0.599999
+    },
+    {
+      "text": "with",
+      "start": 0.613875,
+      "end": 0.738875
+    },
+    {
+      "text": "the",
+      "start": 0.752791,
+      "end": 0.822249
+    },
+    {
+      "text": "holes",
+      "start": 0.836125,
+      "end": 1.336125
+    },
+    {
+      "text": "That's",
+      "start": 1.744458,
+      "end": 2.008333
+    },
+    {
+      "text": "a",
+      "start": 2.022208,
+      "end": 2.077749
+    },
+    {
+      "text": "baffle",
+      "start": 2.091666,
+      "end": 2.563874
+    },
+    {
+      "text": "Baffles",
+      "start": 2.966666,
+      "end": 3.508332
+    },
+    {
+      "text": "can't",
+      "start": 3.522208,
+      "end": 3.813874
+    },
+    {
+      "text": "stop",
+      "start": 3.827791,
+      "end": 4.161124
+    },
+    {
+      "text": "every",
+      "start": 4.175,
+      "end": 4.383333
+    },
+    {
+      "text": "slosh",
+      "start": 4.397208,
+      "end": 5.008333
+    },
+    {
+      "text": "but",
+      "start": 5.244458,
+      "end": 5.369458
+    },
+    {
+      "text": "they",
+      "start": 5.383333,
+      "end": 5.480541
+    },
+    {
+      "text": "tame",
+      "start": 5.494458,
+      "end": 5.772249
+    },
+    {
+      "text": "the",
+      "start": 5.786125,
+      "end": 5.869458
+    },
+    {
+      "text": "big",
+      "start": 5.883333,
+      "end": 6.119458
+    },
+    {
+      "text": "one",
+      "start": 6.133333,
+      "end": 6.424999
+    },
+    {
+      "text": "Take",
+      "start": 6.827791,
+      "end": 7.105582
+    },
+    {
+      "text": "them",
+      "start": 7.119458,
+      "end": 7.244458
+    },
+    {
+      "text": "out",
+      "start": 7.258333,
+      "end": 7.508333
+    },
+    {
+      "text": "and",
+      "start": 7.772208,
+      "end": 7.897208
+    }
+  ],
+  "duration": 8.688,
+  "audio_sha256": "010b43b6ed2305a15f96ef0198d9ae8e68a1212bb125135a2408b3675604c3c7",
+  "available_seconds": 7.259999999999998,
+  "fits": false
+}

@@ -1,0 +1,156 @@
+{
+  "text": "So why not fill it to the top? Fuel expands as it warms, so by law, some of the tank stays empty. And that gap gives the wave room.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.391666
+    },
+    {
+      "text": "why",
+      "start": 0.405541,
+      "end": 0.558332
+    },
+    {
+      "text": "not",
+      "start": 0.572208,
+      "end": 0.794416
+    },
+    {
+      "text": "fill",
+      "start": 0.808333,
+      "end": 1.030541
+    },
+    {
+      "text": "it",
+      "start": 1.044458,
+      "end": 1.113916
+    },
+    {
+      "text": "to",
+      "start": 1.127791,
+      "end": 1.197249
+    },
+    {
+      "text": "the",
+      "start": 1.211125,
+      "end": 1.32225
+    },
+    {
+      "text": "top",
+      "start": 1.336125,
+      "end": 1.725
+    },
+    {
+      "text": "Fuel",
+      "start": 2.133333,
+      "end": 2.480541
+    },
+    {
+      "text": "expands",
+      "start": 2.494458,
+      "end": 2.980583
+    },
+    {
+      "text": "as",
+      "start": 2.994458,
+      "end": 3.119458
+    },
+    {
+      "text": "it",
+      "start": 3.133333,
+      "end": 3.230541
+    },
+    {
+      "text": "warms",
+      "start": 3.244458,
+      "end": 3.702791
+    },
+    {
+      "text": "so",
+      "start": 4.008333,
+      "end": 4.133333
+    },
+    {
+      "text": "by",
+      "start": 4.147208,
+      "end": 4.313874
+    },
+    {
+      "text": "law",
+      "start": 4.327791,
+      "end": 4.772249
+    },
+    {
+      "text": "some",
+      "start": 5.161125,
+      "end": 5.3
+    },
+    {
+      "text": "of",
+      "start": 5.313875,
+      "end": 5.383333
+    },
+    {
+      "text": "the",
+      "start": 5.397208,
+      "end": 5.466666
+    },
+    {
+      "text": "tank",
+      "start": 5.480541,
+      "end": 5.758332
+    },
+    {
+      "text": "stays",
+      "start": 5.772208,
+      "end": 6.119416
+    },
+    {
+      "text": "empty",
+      "start": 6.133333,
+      "end": 6.508333
+    },
+    {
+      "text": "And",
+      "start": 6.911125,
+      "end": 7.119458
+    },
+    {
+      "text": "that",
+      "start": 7.133333,
+      "end": 7.327791
+    },
+    {
+      "text": "gap",
+      "start": 7.341666,
+      "end": 7.661124
+    },
+    {
+      "text": "gives",
+      "start": 7.675,
+      "end": 7.897208
+    },
+    {
+      "text": "the",
+      "start": 7.911125,
+      "end": 7.994458
+    },
+    {
+      "text": "wave",
+      "start": 8.008333,
+      "end": 8.327791
+    },
+    {
+      "text": "room",
+      "start": 8.341666,
+      "end": 8.633332
+    }
+  ],
+  "duration": 9.048,
+  "audio_sha256": "56049c53689d5bf8d1d93ba620a40f0e7b520476dc635a0cdf2add5f0832c22e",
+  "available_seconds": 7.609999999999999,
+  "fits": false
+}

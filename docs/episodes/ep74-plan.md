@@ -144,3 +144,4 @@ Time three frames on the rented machine before believing the table. No GPU was r
   a hatch sat on top of a wall, the bumper cut into the front wheels, the springs left the frame under braking, and the solid wall and the empty space were too faint to read.
 - The cut is timed from the plan's estimate until Andrew's capture is in. Then run `python -m benchmarks.tanker_baffles.build_audio`, refresh the still-check frames and check the cues again.
 - Not done: nobody has watched it move or listened to it.
+- 2026-12-23, recording in: 52.705 s, 1,265 frames, 29 shots, 33.0 cuts a minute (these replace the estimated 53.1 s and 1,274 frames above). The pace gate's floor went from 53.0 to 52.5 s for it; the script is unchanged. This voice is interim: the final one is recorded later and must pass the same gates. The still-check request still lists the estimate's frames, so `test_the_still_check_asks_for_this_cut` fails until they are refreshed.

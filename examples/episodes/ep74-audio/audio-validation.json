@@ -1,0 +1,389 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-10%",
+ "seconds": 52.705,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 1.0011240000000001,
+   "text": "This loaded tanker"
+  },
+  {
+   "start": 1.0150000000000001,
+   "end": 2.036083,
+   "text": "brakes hard, and"
+  },
+  {
+   "start": 2.049999,
+   "end": 3.299958,
+   "text": "still lurches forward."
+  },
+  {
+   "start": 3.7499603333333336,
+   "end": 4.686042333333334,
+   "text": "With nothing inside,"
+  },
+  {
+   "start": 4.846042333333333,
+   "end": 5.679375333333334,
+   "text": "the fuel becomes"
+  },
+  {
+   "start": 5.693250333333333,
+   "end": 6.7766253333333335,
+   "text": "one giant wave."
+  },
+  {
+   "start": 6.936625333333334,
+   "end": 7.658833333333334,
+   "text": "It slams the"
+  },
+  {
+   "start": 7.672750333333334,
+   "end": 8.283875333333334,
+   "text": "front wall."
+  },
+  {
+   "start": 8.443875333333335,
+   "end": 9.485542333333335,
+   "text": "On ice, that"
+  },
+  {
+   "start": 9.499458333333333,
+   "end": 9.860583333333334,
+   "text": "can shove a"
+  },
+  {
+   "start": 9.874458333333333,
+   "end": 10.777208333333334,
+   "text": "stopped truck into"
+  },
+  {
+   "start": 10.791125333333333,
+   "end": 11.638333333333334,
+   "text": "an intersection."
+  },
+  {
+   "start": 11.798333333333334,
+   "end": 13.013875333333333,
+   "text": "Sideways, it can"
+  },
+  {
+   "start": 13.027791333333333,
+   "end": 13.319458333333333,
+   "text": "tip the"
+  },
+  {
+   "start": 13.333333333333334,
+   "end": 13.972207333333333,
+   "text": "whole rig."
+  },
+  {
+   "start": 14.422209666666667,
+   "end": 14.941625666666667,
+   "text": "So why not"
+  },
+  {
+   "start": 14.955542666666666,
+   "end": 15.344458666666666,
+   "text": "fill it to"
+  },
+  {
+   "start": 15.358334666666668,
+   "end": 15.872209666666667,
+   "text": "the top?"
+  },
+  {
+   "start": 16.032209666666667,
+   "end": 17.018334666666668,
+   "text": "Fuel expands as"
+  },
+  {
+   "start": 17.032209666666667,
+   "end": 17.886667666666668,
+   "text": "it warms, so"
+  },
+  {
+   "start": 17.900542666666666,
+   "end": 18.82445866666667,
+   "text": "by law, some"
+  },
+  {
+   "start": 18.838333666666667,
+   "end": 19.282790666666667,
+   "text": "of the tank"
+  },
+  {
+   "start": 19.296666666666667,
+   "end": 20.032791666666668,
+   "text": "stays empty."
+  },
+  {
+   "start": 20.19279166666667,
+   "end": 20.942790666666667,
+   "text": "And that gap"
+  },
+  {
+   "start": 20.956666666666667,
+   "end": 21.276124666666668,
+   "text": "gives the"
+  },
+  {
+   "start": 21.289999666666667,
+   "end": 21.914998666666666,
+   "text": "wave room."
+  },
+  {
+   "start": 22.365001,
+   "end": 23.236667,
+   "text": "So builders weld"
+  },
+  {
+   "start": 23.250542,
+   "end": 24.333876,
+   "text": "metal walls across"
+  },
+  {
+   "start": 24.347792,
+   "end": 25.091124999999998,
+   "text": "the tank, and"
+  },
+  {
+   "start": 25.105,
+   "end": 26.077208,
+   "text": "punch big holes"
+  },
+  {
+   "start": 26.091124999999998,
+   "end": 26.396666,
+   "text": "in them."
+  },
+  {
+   "start": 26.556666,
+   "end": 27.737206999999998,
+   "text": "Fuel still squeezes"
+  },
+  {
+   "start": 27.751124,
+   "end": 28.466665,
+   "text": "through, but the"
+  },
+  {
+   "start": 28.480539999999998,
+   "end": 29.522207,
+   "text": "giant wave breaks"
+  },
+  {
+   "start": 29.536124,
+   "end": 30.174998000000002,
+   "text": "into short,"
+  },
+  {
+   "start": 30.334998,
+   "end": 31.154414,
+   "text": "weak pulses."
+  },
+  {
+   "start": 31.314414,
+   "end": 31.994996999999998,
+   "text": "And a bottom"
+  },
+  {
+   "start": 32.050539,
+   "end": 32.814456,
+   "text": "opening lets the"
+  },
+  {
+   "start": 32.828331,
+   "end": 33.439455,
+   "text": "tank drain."
+  },
+  {
+   "start": 33.88945733333333,
+   "end": 34.367206333333336,
+   "text": "But not every"
+  },
+  {
+   "start": 34.381123333333335,
+   "end": 35.394998333333334,
+   "text": "wall has holes."
+  },
+  {
+   "start": 35.55499833333334,
+   "end": 36.49945533333334,
+   "text": "Some are solid,"
+  },
+  {
+   "start": 36.659455333333334,
+   "end": 37.17333033333333,
+   "text": "and seal the"
+  },
+  {
+   "start": 37.18720533333333,
+   "end": 37.659455333333334,
+   "text": "tank into"
+  },
+  {
+   "start": 37.67333033333333,
+   "end": 38.909455333333334,
+   "text": "separate compartments."
+  },
+  {
+   "start": 39.06945533333334,
+   "end": 39.97224633333333,
+   "text": "That's a bulkhead."
+  },
+  {
+   "start": 40.132246333333335,
+   "end": 40.798912333333334,
+   "text": "Each gets its"
+  },
+  {
+   "start": 40.81278733333333,
+   "end": 41.423912333333334,
+   "text": "own hatch."
+  },
+  {
+   "start": 41.58391233333333,
+   "end": 42.528370333333335,
+   "text": "So regular and"
+  },
+  {
+   "start": 42.54224633333334,
+   "end": 43.51445433333333,
+   "text": "diesel can share"
+  },
+  {
+   "start": 43.52837133333333,
+   "end": 44.05612033333333,
+   "text": "one truck"
+  },
+  {
+   "start": 44.07003733333333,
+   "end": 44.861704333333336,
+   "text": "without mixing."
+  },
+  {
+   "start": 45.31170666666667,
+   "end": 45.63170566666667,
+   "text": "And the wall"
+  },
+  {
+   "start": 45.64558166666667,
+   "end": 46.367831666666675,
+   "text": "with the holes?"
+  },
+  {
+   "start": 46.52783166666667,
+   "end": 47.347247666666675,
+   "text": "That's a baffle."
+  },
+  {
+   "start": 47.50724766666667,
+   "end": 48.70170566666667,
+   "text": "Baffles can't stop"
+  },
+  {
+   "start": 48.71558166666667,
+   "end": 49.83391466666667,
+   "text": "every slosh, but"
+  },
+  {
+   "start": 49.84778966666667,
+   "end": 50.33391466666667,
+   "text": "they tame the"
+  },
+  {
+   "start": 50.34778966666667,
+   "end": 50.88945566666667,
+   "text": "big one."
+  },
+  {
+   "start": 51.049455666666674,
+   "end": 51.46612266666667,
+   "text": "Take them"
+  },
+  {
+   "start": 51.47999766666667,
+   "end": 52.01499766666667,
+   "text": "out, and\u2026"
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 3.6899603333333335,
+   "narration_en": "This loaded tanker brakes hard, and still lurches forward.",
+   "source_audio_sha256": "50dfd8e5bf0f53140728c3ac7f27db78c7d51177a3fc5e7f3348c2039895a02f"
+  },
+  {
+   "start": 3.6899603333333335,
+   "end": 14.362209666666667,
+   "narration_en": "With nothing inside, the fuel becomes one giant wave. It slams the front wall. On ice, that can shove a stopped truck into an intersection. Sideways, it can tip the whole rig.",
+   "source_audio_sha256": "8a5643d31db40b6a0d67f96fc5b41cffed2d995612c9b37d3c5c4dd51b45e64d"
+  },
+  {
+   "start": 14.362209666666667,
+   "end": 22.305001,
+   "narration_en": "So why not fill it to the top? Fuel expands as it warms, so by law, some of the tank stays empty. And that gap gives the wave room.",
+   "source_audio_sha256": "954961ead979ae2a6498bedee1cb32d9490f9d831a69d5ba54106d516b02db99"
+  },
+  {
+   "start": 22.305001,
+   "end": 33.82945733333334,
+   "narration_en": "So builders weld metal walls across the tank, and punch big holes in them. Fuel still squeezes through, but the giant wave breaks into short, weak pulses. And a bottom opening lets the tank drain.",
+   "source_audio_sha256": "16682c1d7bbf0abb0c68e6381b2d473f5e9d4b10813b70d42f125e3aecd1ff32"
+  },
+  {
+   "start": 33.82945733333334,
+   "end": 45.25170666666667,
+   "narration_en": "But not every wall has holes. Some are solid, and seal the tank into separate compartments. That's a bulkhead. Each gets its own hatch. So regular and diesel can share one truck without mixing.",
+   "source_audio_sha256": "ca211eee7a395cc633dc90d4b531220cd311587a808d66cdc84f04bb5a00f0f2"
+  },
+  {
+   "start": 45.25170666666667,
+   "end": 52.405,
+   "narration_en": "And the wall with the holes? That's a baffle. Baffles can't stop every slosh, but they tame the big one. Take them out, and\u2026",
+   "source_audio_sha256": "43de0e9adfa4fe70e1502b2286d60d39817b3971dc6606907f7b9d33ddcf3708"
+  }
+ ],
+ "silence_gaps": [
+  0.400604,
+  0.370979,
+  0.364312,
+  0.387333,
+  0.301854,
+  0.434375,
+  0.306646
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.2,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -15.9,
+   -16.2,
+   -16.7,
+   -16.8,
+   -15.9,
+   -16.8,
+   -15.7,
+   -16.0,
+   -16.0,
+   -17.1
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "c1d0798bcc90346518cd9e89ebd5ffd1a04039b99fa888ed94dfb2abbfe938d3",
+ "first_word_onsets": [
+  0.27,
+  0.275,
+  0.275,
+  0.27,
+  0.275,
+  0.28
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.3
+}
