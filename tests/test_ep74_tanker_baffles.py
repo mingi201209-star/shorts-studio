@@ -1,0 +1,324 @@
+"""EP.74: the tank's numbers, the baked fuel, the cut's gates, the package's files. No Blender."""
+
+import functools
+import hashlib
+import json
+import math
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from benchmarks import hook_gate, part_contact  # noqa: E402
+from benchmarks.tanker_baffles import tanker_assets as assets  # noqa: E402
+from benchmarks.tanker_baffles import tanker_geom as g  # noqa: E402
+from benchmarks.tanker_baffles import tanker_say_show as say  # noqa: E402
+from benchmarks.tanker_baffles import tanker_sim as sim  # noqa: E402
+from benchmarks.tanker_baffles import tanker_tank as K  # noqa: E402
+from benchmarks.tanker_baffles import tanker_timeline as tl  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "benchmarks/tanker_baffles"
+REQUESTS = ("tanker-baffles-silent-review", "tanker-baffles-film-request", "tanker-baffles-review-reel", "tanker-baffles-review-stills")
+
+
+def state(label, share=0.6):
+    s = next(q for q in tl.segments() if q["label"] == label)
+    return tl.frame_state(math.ceil((s["t0"] + share * (s["t1"] - s["t0"])) * tl.FPS - 1e-9))
+
+
+# ---------------------------------------------------------------- the tank and the truck
+
+
+def test_the_tank_is_a_petrol_trailers():
+    assert 9000 <= K.gallons() <= 9500 and K.LENGTH == 11.0 and 1.55 <= 2 * K.B <= 2.0 and 2 * K.A <= 2.6
+    X, Z = np.meshgrid(np.linspace(-K.A, K.A, 1201), np.linspace(-K.B, K.B, 901))
+    on = K.ellipse(X, Z) < 0
+    assert abs((Z[on] < K.level_z(K.FILL)).mean() - K.FILL) < 0.01
+    assert 2 * g.OUTER_X + g.TYRE_W <= 2.60, "no wider than the road allows (102 in)"
+
+
+def test_walls_have_the_openings_the_script_names():
+    low = [h for h in K.HOLES if h[1] < -0.3]
+    assert low and len(K.HOLES) == 5, "an opening at the bottom, one in the middle, one each at 3, 9 and 12 o'clock"
+    x, z = np.zeros(1), np.array([-K.B + 0.03])
+    assert K.holes(x, z)[0] < 0, "the low opening reaches the floor, so the tank drains"
+    holed, solid = g.wall(2, True), g.wall(2, False)
+    assert len(holed[1]) != len(solid[1]) and K.SOLID == (2, 4)
+
+
+def test_one_hatch_and_one_outlet_a_compartment():
+    edges = [0.0] + [K.WALL_YS[k - 1] for k in K.SOLID] + [-K.LENGTH]
+    for a, b in zip(edges, edges[1:]):
+        assert sum(b < y < a for y in g.HATCH_YS) == 1
+    assert len(g.HATCH_YS) == len(g.VALVE_YS) == len(K.SOLID) + 1
+    assert min(abs(h - w) for h in g.HATCH_YS for w in K.WALL_YS) > 0.32, "no wall under a hatch's collar"
+
+
+@pytest.mark.parametrize("name", ["hatches", "overturn_rails", "walkway", "ladder", "trailer_frame", "valves", "mud_flaps", "tractor_frame", "bumper", "side_tanks", "springs", "exhaust", "cab_guard", "air_lines"])
+def test_meshes_are_usable(name):
+    V, F = getattr(g, name)()
+    assert np.isfinite(V).all() and max(map(max, F)) < len(V) and V[:, 2].min() > 0.05
+
+
+def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
+    truck = (PACKAGE / "tanker_truck.py").read_text()
+    real = set(re.findall(r'"([a-z_]+)", (?:\d|fm|sharp)', truck)) | {"tank", "baffles", "bulkheads", "cab", "road"} | set(sim.WHEEL_PARTS)
+    assert {q for j in sim.JOINTS for q in (j["a"], j["b"])} <= real
+    assert all(j["clearance"] == 0.0 for j in sim.JOINTS), "nothing on this truck is declared free"
+    joints = [part_contact.joint(**j) for j in sim.JOINTS]
+    shown, seat = ["tank", "baffles", "trailer_frame"], {("baffles", "tank"): 0.0, ("tank", "trailer_frame"): 0.0}
+    judged = part_contact.judge(shown + ["road"], {**seat, ("road", "trailer_frame"): 0.0}, joints, sim.ANCHORS)
+    assert judged == []
+    assert any("baffles" in p for p in part_contact.judge(shown + ["road"], {**seat, ("road", "trailer_frame"): 0.0, ("baffles", "tank"): 0.004}, joints, sim.ANCHORS))
+
+
+def test_the_tyres_stand_on_the_road_level_and_tipped():
+    for label in ("A1-lurch", "C3-tip"):
+        st = state(label, 0.98)
+        M = sim.pose(st)
+        low = {k: float((sim._points(f"Wheel {k} tyre") @ M[f"Wheel {k} tyre"][:3, :3].T + M[f"Wheel {k} tyre"][:3, 3])[:, 2].min()) for k in g.WHEELS}
+        assert all(abs(v) < 0.0006 for k, v in low.items() if k.startswith("dual") and "right" in k), low
+        left = [v for k, v in low.items() if "left" in k]
+        assert min(left) > 0.30 if st["roll"] else max(left) < 0.0006
+
+
+# ---------------------------------------------------------------- the baked fuel
+
+
+@pytest.mark.parametrize("mode", sim.MODES)
+def test_the_cache_is_a_bake_and_holds_its_fuel(mode):
+    b, n = sim.bake(mode), sim.bake(mode)["note"]
+    assert n["solver"].startswith("Mantaflow FLIP") and n["resolution_max"] >= 200 and n["bake_seconds"] > 60 and n["frames"] == len(b["q"]) >= 90
+    assert b["q"].max() <= b["levels"] and list(b["q"].shape[1:]) == n["field_shape"] and np.isfinite(b["com"]).all()
+    assert (sim.CACHE / f"{mode}.npz").stat().st_size < 7.5e6
+    wet = b["com"][:, 3]
+    assert np.abs(wet / wet[0] - 1).max() < 0.05, "the fuel neither grows nor drains away"
+    used = [tl.frame_state(f)["bake_f"] for f in range(0, tl.frame_count(), 3) if tl.frame_state(f)["bake"] == mode]
+    assert max(used) <= len(b["q"]) - 1, "no shot runs past the bake"
+
+
+def test_physics():
+    r = sim.tanker_physics()
+    assert r["status"] == "PASS", r["problems"]
+
+
+@pytest.mark.parametrize("mode,frame", [("bare", 24.5), ("baffled", 30.0)])
+def test_the_fuel_mesh_is_whole_and_stays_in_the_tank(mode, frame):
+    m = sim.fuel_mesh((mode, frame, -99.0, 99.0))
+    V, F = m["V"], m["F"]
+    assert 20_000 < len(V) < 700_000 and F.max() < len(V) and np.isfinite(V).all() and np.isfinite(m["N"]).all()
+    assert np.abs(np.linalg.norm(m["N"], axis=1) - 1).max() < 1e-3
+    assert V[:, 0].min() > K.CUT_X - 0.03 and K.ellipse(V[:, 0], V[:, 2] - g.TZ).max() < 0.012, "nothing pokes through the shell"
+    assert V[:, 1].max() < K.HEAD + 0.02 and V[:, 1].min() > -K.LENGTH - K.HEAD - 0.02
+    assert m["foam"].min() >= 0 and m["foam"].max() <= 1
+
+
+# ---------------------------------------------------------------- the cut
+
+
+@functools.lru_cache(maxsize=None)
+def gate(name):
+    return getattr(tl, name)()
+
+
+@pytest.mark.parametrize("name", ["pace", "opening_hook", "first_second", "part_closeup", "caption_clear", "scene_alignment", "visible_action", "loop_seam"])
+def test_timeline_gate(name):
+    assert gate(name)["status"] == "PASS", gate(name)["problems"]
+
+
+def test_script():
+    lines = say.LINES
+    n = sum(len(line.split()) for line in lines)
+    assert len(lines) == 6 and 158 <= n <= 175 and 50 <= tl.total_seconds() <= 58
+    assert not any(re.match(r"^\w+,", line) for line in lines), "no comma right after a line's first word"
+    assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"] == []
+    assert "baffle" not in " ".join(lines[:5]).lower() and "bulkhead" not in " ".join(lines[:4]).lower(), "the names come late"
+    assert gate("pace")["cuts_per_min"] >= 18 and gate("pace")["payoff_at"] >= 0.70
+    assert lines[-1].endswith("and…") and not re.search(r"\b(steel|always|never|all tankers|percent)\b", " ".join(lines).lower())
+
+
+def test_stills_cover_the_film():
+    frames = tl.still_frames()
+    assert {label for _, label in frames} == {s["label"] for s in tl.segments()}
+    assert frames[0][0] == 0 and frames[-1][0] == tl.frame_count() - 1
+    assert all(tl.frame_state(f)["segment"] == label for f, label in frames)
+
+
+def test_the_still_check_asks_for_this_cut():
+    request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
+    if request["renderer"].endswith("render_tanker_film.py"):
+        assert {f for f, _ in tl.still_frames()} | {0, 1} <= set(request["frames"]) and max(request["frames"]) == tl.frame_count() - 1
+        assert len(request["frames"]) == len(set(request["frames"])) <= 40 and request["board_shards"] == 4 and request["fx"] is True
+
+
+def test_say_show_prediction():
+    r = say.predict()
+    assert r["status"] == "PASS", r["problems"]
+    frozen = [dict(row, state={k: False for k in row["state"]}) for row in say.rows()]
+    from benchmarks.say_show import say_show
+
+    assert len(say_show(say.CLAIMS, frozen, tl, say.LINES, tl.cards(), tl.FPS)["problems"]) >= 7, "events that never happen are caught"
+
+
+def test_visible_action_fails_on_a_frozen_film():
+    still = tl.frame_state(0)
+    frozen = [dict(tl.frame_state(f), **{k: still[k] for k in ("truck_y", "roll", "events")}) for f in range(0, tl.frame_count(), 6)]
+    assert len(tl.visible_action(frozen)["problems"]) > 7
+
+
+def test_sound_cues_sit_on_the_picture():
+    from benchmarks.tanker_baffles import tanker_sfx as sfx
+
+    stems, events = sfx.render(int(tl.film_seconds() * sfx.SR))
+    assert set(sfx.CUES) <= {s["label"] for s in tl.segments()}
+    for label, line, word in (("A2-hit", 1, "lurches"), ("B3-slam", 2, "slams")):
+        t = [e["film_s"] for e in events if e["segment"] == label and "hits the front wall" in e["sound"]]
+        assert len(t) == 1 and tl.word_at(line, word) - 0.10 <= t[0] <= tl.word_end(line, word) + 0.25
+    sting = [e for e in events if e["sound"] == "signature reveal sting"]
+    assert len(sting) == 1 and sting[0]["segment"] == tl.REVEAL
+    assert all(np.isfinite(v).all() and np.abs(v).max() < 1.0 for v in stems.values())
+    kinds = " ".join(e["sound"] for e in events)
+    assert all(w in kinds for w in ("air brakes", "tyres scrub", "groan", "squeezing through", "slosh" if "slosh" in kinds else "wave gathers"))
+
+
+# ---------------------------------------------------------------- look, files, workflow
+
+
+def test_assets_are_pinned_and_listed():
+    plan = (ROOT / "docs/episodes/ep74-plan.md").read_text()
+    assert len(assets.PINS) >= 20 and "CC0" in assets.LICENSE
+    for name, sha in assets.PINS.items():
+        assert re.fullmatch(r"[0-9a-f]{64}", sha) and assets.url(name).startswith("https://dl.polyhaven.org/")
+        assert sha[:16] in plan and name.split("/")[-1] in plan, name
+    skies = [n for n in assets.PINS if n.endswith("_4k.exr")]
+    assert len(skies) == 1
+    used = (PACKAGE / "tanker_set.py").read_text() + (PACKAGE / "tanker_road.py").read_text()
+    for scan in {Path(n).name.rsplit("_", 2)[0].removesuffix("_nor").removesuffix("_diff").removesuffix("_rough") for n in assets.PINS if n not in skies}:
+        assert f'"{scan}"' in used, f"{scan} is fetched but never used"
+
+
+def test_no_toy_colours_and_nothing_glows():
+    src = (PACKAGE / "tanker_set.py").read_text() + (PACKAGE / "tanker_road.py").read_text()
+    assert "Emission" not in src
+    body = re.sub(r"(?m)^FUEL = .*$", "", src)
+    for rgb in re.findall(r"\((0\.\d+), (0\.\d+), (0\.\d+)\)", body):
+        v = list(map(float, rgb))
+        assert max(v) - min(v) <= 0.27 or v in ([0.50, 0.315, 0.055], [0.80, 0.66, 0.44]), rgb  # (a road's worn yellow paint, the fuel's froth)
+    from benchmarks.realism.params import quality_report
+    from benchmarks.tanker_baffles.render_tanker_film import DAYLIGHT
+
+    render = (PACKAGE / "render_tanker_film.py").read_text()
+    assert quality_report(DAYLIGHT, DAYLIGHT.still_samples, (540, 960), DAYLIGHT.noise_threshold)["quality"]
+    assert "R=DAYLIGHT" in render and 'world="keep"' in render
+
+
+def test_renderer_reads_without_blender():
+    from benchmarks.tanker_baffles import render_tanker_film as R
+
+    assert len(R.sources_sha()) == 64 and R.JOINTS and R.ANCHORS == sim.ANCHORS and R.SEATS is sim.SEATS and R.tl is tl
+    for name in ("build", "place", "clip_check", "contact_check", "still_setup", "hero", "no_blur", "render_one", "still_camera_picture", "main"):
+        assert callable(getattr(R, name))
+    assert set(R.FILL) | set(R.EXPOSE) <= {s["label"] for s in tl.segments()}
+    r = (PACKAGE / "render_tanker_film.py").read_text()
+    assert 'ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}' in r and 'ctx["points"][st["subject"][0]]' in r
+
+
+def test_edit_layer_runs_on_every_shot():
+    from PIL import Image
+
+    from benchmarks.tanker_baffles import assemble_tanker_film as film
+    from benchmarks.tanker_baffles import tanker_overlay
+
+    assert film.text_on_screen()["status"] == "PASS"
+    for s in tl.segments():
+        st = state(s["label"], 0.96)
+        im = Image.new("RGB", (270, 480), (90, 86, 80))
+        out = tanker_overlay.frame(im, [], st, {"gap": [135, 240]}, im)
+        assert out.size == im.size
+        if s["shot"].get("circle"):
+            assert out.tobytes() != tanker_overlay.frame(im, [], st, {"gap": None}, im).tobytes()
+
+
+def test_review_keeps_the_ring_but_no_words(monkeypatch):
+    from PIL import Image
+
+    from benchmarks.tanker_baffles import silent_review as review
+
+    monkeypatch.setattr(review.overlay, "card", lambda *a: pytest.fail("Title card in silent review"))
+    raw = Image.new("RGB", review.SIZE, (80, 80, 80))
+    review.picture(raw, tl.frame_state(0), {"gap": None})
+    st = state("D3-law", 0.96)
+    with pytest.raises(ValueError, match="Missing screen position"):
+        review.picture(raw, st, {"gap": None})
+    marked = review.picture(raw, st, {"gap": [540, 960]})
+    assert marked.tobytes() != review.picture(raw, dict(st, fx=dict(st["fx"], draw=[])), {"gap": None}).tobytes()
+
+
+def test_review_request_plans_whole_shots():
+    from benchmarks.tanker_baffles import review_request as rr
+
+    assert rr.STILLS_PATH == "examples/experiments/tanker-baffles-review-stills.json" and rr.REEL_PATH == "examples/experiments/tanker-baffles-review-reel.json"
+    assert set(rr.shots()) == {s["label"] for s in tl.segments()} and set(rr.boundary()) <= set(range(tl.frame_count()))
+    ranges, _ = rr.shard_ranges(12, 0.5, 32)
+    assert ranges == [] or all("frames" in r for r in ranges)
+    assert not (PACKAGE / "shard_costs.json").exists(), "costs are measured, not guessed"
+
+
+def test_only_an_approved_review_starts_the_film(monkeypatch):
+    from benchmarks.tanker_baffles.delivery import VERDICT_PATH, delivery_request
+
+    assert VERDICT_PATH == "docs/episodes/ep74-level-c.json"
+    text = "## 최종 판정: 승인\n## 본 렌더(1080×1920) 허락 여부\n**허락** — 근거"
+    request = dict(film=True, approved_review_run=42, approved_review_sha="a" * 40)
+    run = dict(conclusion="success", head_branch="ep74-tanker-baffles", head_sha="a" * 40, path=".github/workflows/ep74-tanker-baffles-film.yml", id=42)
+    verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42, review_text=text, review_sha256=hashlib.sha256(text.encode()).hexdigest())
+    args = ["a" * 40, "examples/experiments/tanker-baffles-film-request.json", run, [dict(name="ep74-silent-review", expired=False)], tl.frame_count(), verdict, VERDICT_PATH]
+    monkeypatch.setattr(tl, "estimated", lambda: False)
+    assert delivery_request(request, *args) == dict(film=True, res_scale=1, samples=64, shard=12)
+    assert delivery_request(dict(request, samples=256), *args)["samples"] == 256, "the GPU film's sample count is accepted"
+    for bad in (dict(film=False), dict(samples=32), dict(samples="256"), dict(res_scale=0.5), dict(approved_review_run=7)):
+        with pytest.raises(ValueError):
+            delivery_request({**request, **bad}, *args)
+    with pytest.raises(ValueError):
+        delivery_request(request, *args[:2], dict(run, head_branch="ep73-cv-boot"), *args[3:])
+    monkeypatch.setattr(tl, "estimated", lambda: True)
+    with pytest.raises(ValueError, match="recorded narration"):
+        delivery_request(request, *args)
+
+
+def test_workflow_and_docs():
+    w = (ROOT / ".github/workflows/ep74-tanker-baffles-film.yml").read_text()
+    assert "branches: [ep74-tanker-baffles]" in w and "render_tanker_film.py" in w and "benchmarks/tanker_baffles/assemble_tanker_film.py" in w
+    assert not re.search(r"muffler|reassembl|ep7[23]|cv.boot|frames_run", w, re.I)
+    for name in REQUESTS:
+        assert f"examples/experiments/{name}.json" in w
+        assert not (ROOT / f"examples/experiments/{name}.json").exists() or not tl.estimated(), "no review or film before the recording"
+    assert "artifacts?name=still-check" in w and 'assert not still.get("stills_only", False)' in w
+    for name in ("still-check", "andrew-narration"):
+        assert "'ep74-tanker-baffles'" in (ROOT / f".github/workflows/{name}.yml").read_text()
+    for text in (w, (ROOT / ".github/workflows/still-check.yml").read_text()):
+        assert text.count("'benchmarks/tanker_baffles/tanker_assets.py'") == 2 and "tanker_assets.fetch()" in text
+    plan = (ROOT / "docs/episodes/ep74-plan.md").read_text()
+    assert "| Cut | Problem and response | Visible evidence |" in plan and "## Decisions" in plan and "## Review log" in plan
+    for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
+        assert (ROOT / "docs/episodes" / link).exists()
+    beats = json.loads((tl.AUDIO_DIR / "plan.json").read_text())["variants"][0]["beats"]
+    assert [b["narration_en"] for b in beats] == say.LINES
+
+
+def test_every_sentence_has_a_source():
+    facts = (ROOT / "examples/episodes/ep74-facts/README.md").read_text()
+    tags = set(re.findall(r"^\* \[(\w)\]", facts, re.M))
+    table = re.findall(r"^\| (\d)([a-z]) · ([^|]+)\| ([^|]+)\|", facts, re.M)
+    spoken = [(i, k.strip()) for i, line in enumerate(say.LINES, 1) for k in re.findall(r"[^.!?…]+[.!?…]+", line)]
+    rows = [(int(i), text.strip()) for i, _, text, _ in table]
+    assert rows == [q for q in spoken if not q[1].endswith("…")], "each sentence word for word (the last one only runs into the opening)"
+    for i, k, _, basis in table:
+        assert set(re.findall(r"\b([A-Z])\b", basis)) & tags, f"{i}{k} names no source"
+    assert Counter(i for i, _ in rows)[4] == 3

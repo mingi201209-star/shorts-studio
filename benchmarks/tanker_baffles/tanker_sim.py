@@ -1,0 +1,398 @@
+"""EP.74. What stands where at a film moment, and the fuel: read from the baked Mantaflow surfaces (fluid_cache/), never solved here.
+
+No Blender import. A moment is a dict (tanker_timeline.frame_state): the truck's place on the road, its pitch and roll, which shell and
+which walls it carries, and the fuel's own state: a bake and a (fractional) frame of it, or a level standing still."""
+
+from __future__ import annotations
+
+import functools
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from . import tanker_geom as G
+from . import tanker_tank as K
+
+CACHE = Path(__file__).with_name("fluid_cache")
+MODES = ("bare", "baffled")
+FINE = 2  # the drawn surface's grid is this many times finer than the committed field
+GROW = 0.003  # the fuel reaches this far into the plate, so no sliver of air shows against the steel
+SPIN_R = G.TYRE_R
+
+
+def ease(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+# ---------------------------------------------------------------- the baked fuel
+
+
+@functools.lru_cache(maxsize=None)
+def bake(mode) -> dict:
+    """The committed field: quantised signed distance, (frame, x, y, z), and what the bake wrote about itself."""
+    with np.load(CACHE / f"{mode}.npz") as d:
+        q = np.cumsum(d["field"], 0, dtype=np.uint8)
+        return dict(q=q, origin=d["origin"].astype(float), voxel=float(d["voxel"]), band=float(d["band"]), levels=int(d["levels"]), com=d["com"], fps=int(d["fps"]),
+                    note=json.loads((CACHE / f"{mode}.json").read_text()))
+
+
+def bake_frames(mode) -> int:
+    return len(bake(mode)["q"])
+
+
+def field(mode, frame) -> np.ndarray:
+    """Signed distance in voxels at a fractional frame of the bake (neighbouring frames mixed)."""
+    b = bake(mode)
+    f = min(max(float(frame), 0.0), len(b["q"]) - 1.0)
+    i = min(int(f), len(b["q"]) - 2)
+    w = f - i
+    q = b["q"][i].astype(np.float32) * (1 - w) + b["q"][i + 1].astype(np.float32) * w
+    return q * (2 * b["band"] / b["levels"]) - b["band"]
+
+
+@functools.lru_cache(maxsize=None)
+def front_height(mode) -> np.ndarray:
+    """How much of the front head above the resting level is wet, for every baked frame (0..1)."""
+    b = bake(mode)
+    z = b["origin"][2] + b["voxel"] * np.arange(b["q"].shape[3])
+    y = b["origin"][1] + b["voxel"] * np.arange(b["q"].shape[2])
+    x = b["origin"][0] + b["voxel"] * np.arange(b["q"].shape[1])
+    X, Z = np.meshgrid(x, z, indexing="ij")
+    on = (K.ellipse(X, Z) < -0.05) & (X > K.CUT_X + 0.05) & (Z > K.level_z(K.FILL) + 0.05)
+    j = (y > -0.32) & (y < -0.06)
+    wet = b["q"][:, :, j] < b["levels"] / 2
+    return wet.transpose(0, 2, 1, 3)[:, :, on].mean((1, 2))
+
+
+def surface_spread(mode) -> np.ndarray:
+    """The highest less the lowest point of the free surface along the tank, for every baked frame (m)."""
+    b = bake(mode)
+    i = int((0.2 - b["origin"][0]) / b["voxel"])
+    wet = (b["q"][:, i] < b["levels"] / 2).sum(2) * b["voxel"]
+    return np.quantile(wet, 0.95, axis=1) - np.quantile(wet, 0.05, axis=1)
+
+
+def _smooth(p):
+    for ax in range(3):
+        a = np.concatenate([np.take(p, [0], ax), p, np.take(p, [-1], ax)], ax)
+        n = p.shape[ax]
+        p = 0.25 * np.take(a, range(n), ax) + 0.5 * np.take(a, range(1, n + 1), ax) + 0.25 * np.take(a, range(2, n + 2), ax)
+    return p
+
+
+def _resample(p, at, origin, h):
+    """p on a new regular grid (axes at), trilinear, held at its edges."""
+    for ax in range(3):
+        u = np.clip((at[ax] - origin[ax]) / h, 0, p.shape[ax] - 1.001)
+        i = u.astype(int)
+        shape = [1, 1, 1]
+        shape[ax] = -1
+        w = (u - i).reshape(shape).astype(np.float32)
+        p = np.take(p, i, ax) * (1 - w) + np.take(p, i + 1, ax) * w
+    return p
+
+
+@functools.lru_cache(maxsize=None)
+def _fine_axes(y0, y1):
+    h = 0.045 / FINE
+    lo = np.array([K.CUT_X - 2.5 * h, max(y0, -K.LENGTH - K.HEAD) - 2 * h, -K.B - 2 * h])
+    hi = np.array([K.A + 2 * h, min(y1, K.HEAD) + 2 * h, K.B + 2 * h])
+    ax = tuple(lo[i] + h * np.arange(int(math.ceil((hi[i] - lo[i]) / h)) + 1) for i in range(3))
+    X, Y, Z = np.meshgrid(*ax, indexing="ij")
+    c = K.container(X, Y, Z) - np.where(X - K.CUT_X > h, GROW, 0.0)
+    c = np.maximum(c, np.maximum(y0 - Y, Y - y1) if y0 > -K.LENGTH - K.HEAD or y1 < K.HEAD else -1e3)
+    return ax, h, c.astype(np.float32)
+
+
+def fuel_mesh(key) -> dict:
+    """The fuel's surface at a moment, in the truck's frame. key (hashable): ("bare" | "baffled", frame, y0, y1) or
+    ("still", ((y0, y1, height, tilt, kind), ...)): compartments at rest, their surface height over the tank's axis."""
+    return _fuel_mesh(key)
+
+
+@functools.lru_cache(maxsize=6)
+def _fuel_mesh(key):
+    if key[0] == "still":
+        parts = [_surface(*_calm(*c)) | {"kind": c[4]} for c in key[1]]
+    else:
+        mode, frame, y0, y1 = key
+        b = bake(mode)
+        ax, h, c = _fine_axes(y0, y1)
+        phi = _resample(_smooth(field(mode, frame)), ax, b["origin"], b["voxel"]) * b["voxel"]
+        parts = [_surface(phi, ax, h, c) | {"kind": "regular"}]
+    out, n = {k: [] for k in ("V", "N", "F", "foam", "depth", "mat")}, 0
+    for p in parts:
+        for k in ("V", "N", "foam", "depth"):
+            out[k].append(p[k])
+        out["F"].append(p["F"] + n)
+        out["mat"].append(np.full(len(p["F"]), 0 if p["kind"] == "regular" else 1))
+        n += len(p["V"])
+    out = {k: np.concatenate(v) for k, v in out.items()}
+    out["V"] = out["V"] + (0, 0, G.TZ)
+    return out
+
+
+def _calm(y0, y1, height, tilt, kind):
+    """Fuel at rest between two walls; tilt (radians) leans it forward."""
+    ax, h, c = _fine_axes(y0, y1)
+    X, Y, Z = np.meshgrid(*ax, indexing="ij")
+    mid = (max(y0, -K.LENGTH) + min(y1, 0.0)) / 2
+    return ((Z - height - (Y - mid) * math.tan(tilt)) * math.cos(tilt)).astype(np.float32), ax, h, c
+
+
+def _surface(phi, ax, h, c):
+    s = np.maximum(phi, c)
+    V, F = K.nets(s, (ax[0][0], ax[1][0], ax[2][0]), h)
+    if not len(V):
+        return dict(V=V, F=F, N=V, foam=np.zeros(0), depth=np.zeros(0))
+    at = np.stack([(V[:, i] - ax[i][0]) / h for i in range(3)], 1)
+    i = np.clip(np.round(at).astype(int), 2, np.array(s.shape) - 3)
+    t = tuple(i.T)
+
+    def step(a, d, q):
+        j = [t[0], t[1], t[2]]
+        j[d] = j[d] + q
+        return a[tuple(j)]
+    N = np.stack([step(s, d, 1) - step(s, d, -1) + 0.5 * (step(s, d, 2) - step(s, d, -2)) for d in range(3)], 1)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+    # torn, thin or tightly curved surface froths: the second difference of the fuel's own field
+    lap = sum(step(phi, d, 2) + step(phi, d, -2) - 2 * phi[t] for d in range(3)) / (4 * h)
+    free = (phi[t] > c[t] - 0.6 * h)
+    foam = np.clip(np.abs(lap) * 1.5 - 0.12, 0, 1) * free
+    wet = phi < 0
+    top = np.where(wet.any(2), ax[2][wet.shape[2] - 1 - np.argmax(wet[:, :, ::-1], 2)], ax[2][0])
+    depth = np.clip(top[t[0], t[1]] - V[:, 2], 0, 2)
+    return dict(V=V, F=F, N=N, foam=foam, depth=depth)
+
+
+# ---------------------------------------------------------------- the pose
+
+
+def T(t=(0, 0, 0), R=None):
+    m = np.eye(4)
+    m[:3, 3] = t
+    if R is not None:
+        m[:3, :3] = R
+    return m
+
+
+def rx(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+
+
+def ry(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+PIVOT = np.array([0.0, -3.0, 0.9])  # the sprung truck pitches about here
+TIP_X = G.OUTER_X + G.TYRE_W / 2 - 0.012  # it rolls over the outer shoulder of the right-hand tyres
+
+
+def root(st):
+    """The road's frame to the truck's: along the road, and over on its right-hand tyres by roll."""
+    m = T((0, st["truck_y"], 0))
+    if st["roll"]:
+        m = m @ T((TIP_X, 0, G.LIFT - _lowest(round(st["roll"], 6)))) @ T(R=ry(st["roll"])) @ T((-TIP_X, 0, 0))
+    return m
+
+
+@functools.lru_cache(maxsize=None)
+def _lowest(roll) -> float:
+    """The lowest point of the right-hand tyres when the truck is over by roll (their shoulders are round)."""
+    return min(float(((_points(f"Wheel {k} tyre") + (x - TIP_X, y, G.AXLE_Z)) @ ry(roll).T)[:, 2].min()) for k, (x, y, side, dual) in G.WHEELS.items() if side > 0 and dual)
+
+
+def sprung(st):
+    return root(st) @ T(PIVOT) @ T(R=rx(-st["pitch"])) @ T(-PIVOT)
+
+
+CUT_ONLY = ("Barrel cut", "Front head cut", "Rear head cut", "Weld seams cut", "Ring stiffeners cut", "Overturn rails cut")
+FULL_ONLY = ("Barrel", "Front head", "Rear head", "Weld seams", "Ring stiffeners", "Overturn rails", "Vapour line")
+SPRUNG = ("Hatches", "Walkway", "Ladder", "Trailer frame", "Saddle bolts", "Landing gear", "Outlet valves", "Trailer fenders", "Mud flaps", "Marker lamps", "Tractor frame", "Fifth wheel",
+          "Grille bars", "Bumper", "Mirrors", "Mirror glass", "Diesel tanks", "Cab steps", "Exhaust stack", "Cab guard", "Air lines", "Drive fenders",
+          "Cab paint", "Cab glass", "Cab gasket", "Cab grille", "Cab lamp", "Cab lines")
+UNSPRUNG = ("Axles", "Springs")
+
+
+def walls_in(st) -> tuple:
+    """The walls this truck carries: none, all perforated, or perforated with solid ones between the compartments."""
+    if st["walls"] == "none" or st["shell"] == "full":
+        return ()
+    if st["walls"] == "baffled":
+        return tuple(f"Baffle {k}" for k in range(1, K.BAYS))
+    return tuple(f"Bulkhead {k}" if k in K.SOLID else f"Baffle {k}" for k in range(1, K.BAYS))
+
+
+def pose(st) -> dict:
+    """{object: its 4x4 matrix in the world} for everything on the truck that is shown."""
+    r, s = root(st), sprung(st)
+    out = {n: s for n in SPRUNG + (CUT_ONLY if st["shell"] == "cut" else FULL_ONLY) + walls_in(st)}
+    out.update({n: r for n in UNSPRUNG})
+    for key, (x, y, _, _) in G.WHEELS.items():
+        m = r @ T((x, y, G.AXLE_Z), rx(-st["spin"]))
+        out.update({f"Wheel {key} {piece}": m for piece in ("tyre", "rim", "lug nuts")})
+    if st["fuel"]:
+        out["Fuel"] = s
+    return out
+
+
+# ---------------------------------------------------------------- what the claims are measured on
+
+
+@functools.lru_cache(maxsize=None)
+def _points(name) -> np.ndarray:
+    make = {"Cab paint": lambda: G.cab()["paint"][0], "Barrel cut": lambda: G.barrel(True)[0], "Barrel": lambda: G.barrel(False)[0], "Front head cut": lambda: G.head(True, True)[0],
+            "Front head": lambda: G.head(True, False)[0], "Hatches": lambda: G.hatches()[0], "Trailer frame": lambda: G.trailer_frame()[0], "Weld seams cut": lambda: G.beads(True)[0]}
+    if name.startswith("Baffle"):
+        return G.wall(int(name[-1]), True)[0]
+    if name.startswith("Bulkhead"):
+        return G.wall(int(name[-1]), False)[0]
+    if name.startswith("Wheel"):
+        _, key, piece = name.split(" ", 1)[0], name.split(" ", 1)[1].rsplit(" ", 1)[0], "tyre"
+        x, y, side, dual = G.WHEELS[key]
+        return G.wheel_pieces(dual)[piece][0] * (side, 1, 1)
+    return make[name]()
+
+
+def _y(lo, hi):
+    return ((1, lo, hi),)
+
+
+ALL = ()
+BAY = K.LENGTH / K.BAYS
+# {subject: ((object, limits in the object's own frame as (axis, from, to)), ...)}
+GROUPS = {
+    "tanker": (("Cab paint", ALL), ("Barrel cut", ALL), ("Barrel", ALL)),
+    "front fuel": (("Fuel", _y(-2.8, 0.3)),),
+    "truck front": (("Cab paint", ALL), ("Barrel cut", _y(-1.6, 0.1)), ("Barrel", _y(-1.6, 0.1))),
+    "cab": (("Cab paint", ALL),),
+    "empty bore": (("Barrel cut", _y(-6.8, -2.2)),),
+    "wave": (("Fuel", _y(-4.6, 0.3)),),
+    "slam": (("Fuel", _y(-1.5, 0.3)),),
+    "front wall": (("Front head cut", ALL),),
+    "fuel": (("Fuel", ALL),),
+    "near fuel": (("Fuel", _y(-3.9, 0.3)),),
+    "warm fuel": (("Fuel", _y(-2.4, -0.7)),),
+    "gap": (("Barrel cut", ((1, -3.0, 0.0), (2, G.TZ + 0.60, G.TZ + 1.0))),),
+    "bay fuel": (("Fuel", _y(-2 * BAY - 0.9, -BAY + 0.9)),),
+    "bays": (("Fuel", _y(-2.25 * BAY, 0.3)),),
+    "low opening": (("Baffle 1", ((0, K.CUT_X, 0.36), (2, G.TZ - 0.90, G.TZ - 0.50))),),
+    "wall one": (("Baffle 1", ALL),), "wall two": (("Baffle 2", ALL),), "wall three": (("Baffle 3", ALL),),
+    "solid wall": (("Bulkhead 2", ALL),),
+    "hatches": (("Hatches", ALL),), "near hatch": (("Hatches", _y(-5.3, -4.4)),),
+    "petrol side": (("Fuel", _y(-2 * BAY, -2 * BAY + 1.2)),), "diesel side": (("Fuel", _y(-2 * BAY - 1.2, -2 * BAY)),),
+    "diesel edge": (("Fuel", _y(-2 * BAY - 0.7, -2 * BAY)),),
+    "left wheels": tuple((f"Wheel dual {k} left tyre", ALL) for k in (3, 4)),
+}
+
+
+def group(st, name) -> list:
+    shown = pose(st)
+    return [(o, lim) for o, lim in GROUPS[name] if o in shown]
+
+
+def inside(V, limits):
+    on = np.ones(len(V), bool)
+    for ax, lo, hi in limits:
+        on &= (V[:, ax] >= lo) & (V[:, ax] <= hi)
+    return V[on]
+
+
+@functools.lru_cache(maxsize=None)
+def _cells():
+    """The solver field's own grid and which of its cells lie in the sawn tank."""
+    b = bake("bare")
+    ax = [b["origin"][i] + b["voxel"] * np.arange(b["q"].shape[i + 1]) for i in range(3)]
+    X, Y, Z = np.meshgrid(*ax, indexing="ij")
+    return ax, K.container(X, Y, Z) < 0
+
+
+@functools.lru_cache(maxsize=64)
+def fuel_cloud(key) -> np.ndarray:
+    """The fuel's outline without its smooth skin: the lowest and highest wet cell of every column (within a cell, 4.5 cm, of the mesh the
+    renderer measures, at a hundredth of its cost)."""
+    (x, y, z), tank = _cells()
+    out = []
+    for part in key[1] if key[0] == "still" else (key,):
+        if key[0] == "still":
+            y0, y1, height, tilt, _ = part
+            mid = (max(y0, -K.LENGTH) + min(y1, 0.0)) / 2
+            wet = z[None, None] < (height + (y - mid) * math.tan(tilt))[None, :, None]
+        else:
+            mode, frame, y0, y1 = part
+            wet = field(mode, frame) < 0
+        wet = wet & tank & ((y >= y0) & (y <= y1))[None, :, None]
+        i, j = np.nonzero(wet.any(2))
+        for k in (np.argmax(wet, 2), wet.shape[2] - 1 - np.argmax(wet[:, :, ::-1], 2)):
+            out.append(np.stack([x[i], y[j], z[k[i, j]] + G.TZ], 1))
+    return np.concatenate(out)
+
+
+def group_points(st, name) -> np.ndarray:
+    """The subject's world points, from the geometry alone."""
+    P, out = pose(st), []
+    for o, lim in group(st, name):
+        V = inside(fuel_cloud(st["fuel"]) if o == "Fuel" else _points(o), lim)
+        if len(V):
+            out.append(V @ P[o][:3, :3].T + P[o][:3, 3])
+    return np.concatenate(out) if out else np.zeros((0, 3))
+
+
+# ---------------------------------------------------------------- seats and clearances
+
+
+def _j(a, b, clearance=0.0, why=""):
+    return dict(a=a, b=b, clearance=clearance, why=why)
+
+
+ANCHORS = ("road",)
+WHEEL_PARTS = tuple("wheel_" + k.replace(" ", "_") for k in G.WHEELS)
+JOINTS = [
+    *[_j(w, "road") for w in WHEEL_PARTS if "right" in w], *[_j(w, "axles") for w in WHEEL_PARTS],
+    _j("axles", "springs"), _j("springs", "tractor_frame"), _j("springs", "trailer_frame"), _j("tank", "trailer_frame"), _j("trailer_frame", "fifth_wheel"), _j("fifth_wheel", "tractor_frame"),
+    _j("baffles", "tank"), _j("bulkheads", "tank"), _j("hatches", "tank"), _j("overturn_rails", "tank"), _j("walkway", "tank"), _j("vapour_line", "tank"), _j("ladder", "tank"), _j("landing_gear", "tank"),
+    _j("valves", "tank"), _j("saddle_bolts", "trailer_frame"), _j("trailer_fenders", "trailer_frame"), _j("lamps", "trailer_frame"), _j("cab", "tractor_frame"), _j("bumper", "tractor_frame"),
+    _j("mirrors", "cab"), _j("side_tanks", "tractor_frame"), _j("steps", "side_tanks"), _j("exhaust", "tractor_frame"), _j("cab_guard", "tractor_frame"), _j("air_lines", "cab_guard"), _j("air_lines", "tank"),
+    _j("drive_fenders", "tractor_frame"), _j("mud_flaps", "trailer_fenders"), _j("mud_flaps", "drive_fenders"),
+]
+# pressed, welded, bolted or strapped together, or sliding one in the other (the springs' tops in the frame's cups)
+SEATS = {frozenset((j["a"], j["b"])) for j in JOINTS if "road" not in (j["a"], j["b"])} | {
+    frozenset(p) for p in [("vapour_line", "hatches"), ("cab_guard", "exhaust"), ("steps", "cab"), ("side_tanks", "cab"), ("exhaust", "cab"), ("cab_guard", "cab"), ("axles", "tractor_frame")]}
+
+
+def joints(st) -> list:
+    """The seats that hold at this moment (a truck going over keeps its right-hand tyres on the road only)."""
+    if st["roll"]:  # the duals' shoulders carry it; the narrower steer tyre hangs off its axle
+        return [j for j in JOINTS if (j["a"], j["b"]) != ("wheel_steer_right", "road")]
+    return JOINTS + [_j(w, "road") for w in WHEEL_PARTS if "left" in w]
+
+
+# ---------------------------------------------------------------- the physics gate
+
+
+def tanker_physics() -> dict:
+    """The set-up's own numbers, and that the bakes show what the film says they show."""
+    p, d = [], {}
+    d["gallons"] = round(K.gallons())
+    if not 9000 <= K.gallons() <= 9500:
+        p.append(f"{K.gallons():.0f} gallons is not a petrol trailer's 9,000-9,500")
+    d["still_level_share"] = round(float((math.asin(K.level_z(K.FILL) / K.B) + K.level_z(K.FILL) / K.B * math.sqrt(1 - (K.level_z(K.FILL) / K.B) ** 2)) / math.pi + 0.5), 3)
+    for m in MODES:
+        n = bake(m)["note"]
+        d[m] = {"frames": bake_frames(m), "resolution": n["resolution_max"], "bake_seconds": n["bake_seconds"], "volume_share_raw": n.get("volume_share_raw")}
+    # through the bare tank's first wave: under a longer hard stop the fuel leaks forward through the holes and both tanks end up leaning alike
+    a, b = 14, 44
+    bare, held = front_height("bare"), front_height("baffled")
+    d["front_wall_wet_max"] = {"bare": round(float(bare[a:b].max()), 2), "baffled": round(float(held[a:b].max()), 2)}
+    if bare[a:b].max() < 0.6:
+        p.append("the bare tank's wave never climbs the front head")
+    shift = {m: float((bake(m)["com"][a:b, 1].max() - bake(m)["com"][0, 1])) for m in MODES}
+    d["fuel_shift_m"] = {k: round(v, 2) for k, v in shift.items()}
+    if shift["baffled"] > 0.75 * shift["bare"]:
+        p.append(f"the walls hold back too little: the fuel's middle moves {shift['baffled']:.2f} m, {shift['bare']:.2f} m without them")
+    return dict(status="FAIL" if p else "PASS", problems=p, **d)

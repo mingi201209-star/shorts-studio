@@ -1,0 +1,36 @@
+{
+ "mode": "bare",
+ "volume_share_raw": [
+  0.614,
+  0.669
+ ],
+ "volume_share_at_rest": 0.628,
+ "volume_shift_voxels": [
+  -0.64,
+  0.4
+ ],
+ "particle_radius": 0.65,
+ "solver": "Mantaflow FLIP, Blender 5.0.1",
+ "resolution_max": 220,
+ "solver_grid": [
+  32,
+  220,
+  34
+ ],
+ "cell_m": 0.05,
+ "mesh_scale": 2,
+ "frames": 100,
+ "fps": 24,
+ "bake_seconds": 684.5,
+ "seconds_a_frame": 6.85,
+ "total_seconds": 921.6,
+ "field_voxel_m": 0.045,
+ "field_shape": [
+  39,
+  248,
+  42
+ ],
+ "field_bits": 3.9,
+ "file_bytes": 2708478,
+ "fill": 0.62
+}

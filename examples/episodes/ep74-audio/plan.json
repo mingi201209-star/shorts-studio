@@ -1,0 +1,39 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This loaded tanker brakes hard, and still lurches forward.",
+     "start": 0.0,
+     "end": 3.4
+    },
+    {
+     "narration_en": "With nothing inside, the fuel becomes one giant wave. It slams the front wall. On ice, that can shove a stopped truck into an intersection. Sideways, it can tip the whole rig.",
+     "start": 3.79,
+     "end": 13.95
+    },
+    {
+     "narration_en": "So why not fill it to the top? Fuel expands as it warms, so by law, some of the tank stays empty. And that gap gives the wave room.",
+     "start": 14.34,
+     "end": 21.95
+    },
+    {
+     "narration_en": "So builders weld metal walls across the tank, and punch big holes in them. Fuel still squeezes through, but the giant wave breaks into short, weak pulses. And a bottom opening lets the tank drain.",
+     "start": 22.34,
+     "end": 33.63
+    },
+    {
+     "narration_en": "But not every wall has holes. Some are solid, and seal the tank into separate compartments. That's a bulkhead. Each gets its own hatch. So regular and diesel can share one truck without mixing.",
+     "start": 34.02,
+     "end": 45.15
+    },
+    {
+     "narration_en": "And the wall with the holes? That's a baffle. Baffles can't stop every slosh, but they tame the big one. Take them out, and…",
+     "start": 45.54,
+     "end": 52.8
+    }
+   ]
+  }
+ ]
+}
