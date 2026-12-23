@@ -368,6 +368,9 @@ def render(n_samples: int) -> tuple[dict, list]:
     }, events
 
 
+CEILING_DB = -2.7  # the limiter works on samples; the true peak between them stands a little higher and must stay under -2.0
+
+
 def build(
     narration_wav: Path,
     out_dir: Path,
@@ -385,13 +388,13 @@ def build(
     peak = np.max(np.abs(fx)) + 1e-9
     if peak > db(-3):
         fx *= db(-3) / peak
-    mix = limit(narr + db(sfx_gain_db) * fx)
+    mix = limit(narr + db(sfx_gain_db) * fx, ceiling_db=CEILING_DB)
     write_wav(out_dir / "mix.wav", mix)
     for _ in range(3):
         i_lufs, _tp = lufs(out_dir / "mix.wav")
         if abs(i_lufs - target_lufs) < 0.3:
             break
-        mix = limit(mix * db(target_lufs - i_lufs), ceiling_db=-2.0)
+        mix = limit(mix * db(target_lufs - i_lufs), ceiling_db=CEILING_DB)
         write_wav(out_dir / "mix.wav", mix)
     i_lufs, tp = lufs(out_dir / "mix.wav")
     write_wav(out_dir / "sfx.wav", fx)

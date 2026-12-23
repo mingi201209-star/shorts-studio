@@ -53,7 +53,7 @@ SEATS = rig.SEATS
 # parts with sheared or machined edges; the rolled, turned and cast ones are rounded already
 BEVELLED = ("tractor_frame", "landing_gear", "van_bogie", "steps", "cab_guard")
 FILL = {"C1-why": 5.0, "C2-weight": 5.0, "C3-plate": 5.0, "C5-work": 8.0, "C6-ring": 9.0, "D1-under": 45.0, "D2-align": 9.0, "D3-snap": 9.0, "D4-clank": 9.0, "D5-plunger": 6.0, "D6-release": 5.0, "D7-nohand": 8.0, "E1-high": 6.0, "E2-skate": 6.0, "E3-air": 9.0, "E7-flash": 14.0, "F2-pushpull": 6.0}  # W at a metre
-EXPOSE = {"C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 1.3}  # (stops over the film's own exposure)
+EXPOSE = {"C1-why": 0.35, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 1.3}  # (stops over the film's own exposure)
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
 TORCH_W = 38.0
 XRAY = ("A2-xray", "E6-tug", "F2-pushpull")  # close x-rays: what is cleared throws no shadow on the coupling either

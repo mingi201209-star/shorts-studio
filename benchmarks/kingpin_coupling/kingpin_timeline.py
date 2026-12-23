@@ -253,7 +253,7 @@ SHOTS = [
     shot("E4-looks", (5, "it"), "looks", look((0, -1.0, 0.55), 52, 1.0, 7.6, 14.0, 0.10), subject="nose", ride=None),
     shot("E5-drop", (5, "until"), "drop", look((0, -1.15, 0.30), 72, 1.5, 5.4, 11.0, 0.10), subject="nose", ride=None, push=0.03),
     shot("E6-tug", (5, "so"), "tug", look((0, -0.02, -0.07), 86, 5, 1.04, 4.0, 0.12), part="coupling", ride=None),
-    shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 0.4, 0.330, 1.55, 0.13), part="jaws", ride=None, out="whip"),
+    shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None, out="whip"),
     shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(("w", 6, "highway", 1, 0.1), "pin"), push=0.06),
     shot("F2-pushpull", (6, "pushes"), "forces", look((0, 0.0, -0.045), 90, 4, 0.47, 2.0, 0.12), part="force", push=0.05),
     shot(REVEAL, (6, "that's"), "hero", look((0, 0, 0.052), 98, 13, 0.150, 0.80, 0.11), "KINGPIN", "pin", push=0.08),
@@ -372,7 +372,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         s.update(force_push=round(push, 4), force_pull=round(pull, 4))
     elif kind == "weight":
         s.update(CUT, lines=False)
-        a, e = W(3, "carrying") - 0.10, W(3, "weight") + 0.06
+        a, e = t0, W(3, "weight") + 0.06  # (coming down all through the line: in the picture by the shot's middle)
         k = min(1.0, max(0.0, (t - a) / (e - a))) ** 1.7
         s["load"] = round(k, 4)
         settle = 0.010 * math.exp(-(t - e) / 0.12) * math.sin((t - e) * 34) if t > e else 0.0
