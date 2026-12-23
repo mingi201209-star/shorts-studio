@@ -39,5 +39,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.74 | R2 on the frozen Andrew capture (52.705 s, 1,265 frames, -10%) | 30 key frames: frame 0, frame 1, every shot key frame and the loop frame at this cut. Replaces the R1 estimated-cut frames."
+  "note": "EP.74 | R3 on the frozen Andrew capture (52.705 s, 1,265 frames): re-requested at 575c5bd9 after the C3-tip fix (tip lift now includes the wheel spin; camera 152->135 deg so the lifted left wheels clear the mud flap). Same 30 key frames."
 }
