@@ -39,5 +39,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.74 | R3 on the frozen Andrew capture (52.705 s, 1,265 frames): re-requested at 575c5bd9 after the C3-tip fix (tip lift now includes the wheel spin; camera 152->135 deg so the lifted left wheels clear the mud flap). Same 30 key frames."
+  "note": "EP.74 | R4 on the frozen Andrew capture (52.705 s, 1,265 frames): re-requested at 7f87f512 after the fuel translucency, frame-0 opening and cab detail fix. Same 30 key frames."
 }
