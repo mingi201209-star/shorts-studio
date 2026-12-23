@@ -54,7 +54,8 @@ SUBJECTS = {
     "F2-pulses": ("bays",), "G1-drain": ("low opening",), "H1-but": ("wall one",), "H2-solid": ("solid wall",), "H3-seal": ("solid wall",), "H4-bulkhead": ("solid wall",), "H5-hatch": ("near hatch",),
     "H6-fuels": ("petrol side", "diesel side"), "H7-apart": ("diesel edge",), "I1-wall": ("wall one",), "I2-baffle": ("wall one",), "I3-slosh": ("bays",), "I4-tame": ("front fuel",), "I5-loop": ("front fuel",),
 }
-RING_PX = {"gap": 210}
+RING_PX = {"gap": 215}  # half the ring's width
+RING_FLAT = {"gap": 0.36}  # its height against its width: it lies along the empty strip
 
 
 def project(cam, V):

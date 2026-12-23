@@ -55,7 +55,8 @@ JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 # parts with sheared or machined edges; the rolled, turned and cast ones are rounded already
 BEVELLED = ("trailer_frame", "tractor_frame", "landing_gear", "valves", "steps", "cab_guard", "walkway", "fifth_wheel")
-FILL = {"E1-walls": 9.0, "E2-holes": 7.0, "H1-but": 9.0, "H2-solid": 7.0, "H3-seal": 8.0, "H4-bulkhead": 7.0, "I2-baffle": 7.0, "G1-drain": 4.0, "F1-squeeze": 6.0, "I1-wall": 6.0}  # W at a metre
+FILL = {"E1-walls": 26.0, "E2-holes": 17.0, "H1-but": 26.0, "H2-solid": 17.0, "H3-seal": 20.0, "H4-bulkhead": 17.0, "I2-baffle": 18.0, "G1-drain": 6.0, "F1-squeeze": 6.0, "I1-wall": 18.0}  # W at a metre, on the walls alone
+DRY_SUN, WET_SUN = 0.25, 2.2  # the bent sun's strength in a dry tank (no fuel to bend it) and through the fuel
 EXPOSE = {}  # (stops over the film's own exposure)
 
 
@@ -103,10 +104,12 @@ def build(source=None, samples=16, fx=True, trees=False):
     truck = TT.build_truck(Mt)
     fuel = TT.Fuel(Mt)
     truck["Fuel"] = fuel.obj
-    TS.bent_sun(sc, light["sun_elevation"], [o for n, o in truck.items() if n in ("Barrel cut", "Front head cut", "Rear head cut") or o["part"] in ("baffles", "bulkheads")])
+    bent = TS.bent_sun(sc, light["sun_elevation"], [o for n, o in truck.items() if n in ("Barrel cut", "Front head cut", "Rear head cut") or o["part"] in ("baffles", "bulkheads")])
+    walls = [o for n, o in truck.items() if o["part"] in ("baffles", "bulkheads") and not n.endswith("bores")]
     bpy.context.view_layer.update()
-    ctx = dict(sc=sc, cam=cam, truck=truck, fuel=fuel, road=road, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={})
+    ctx = dict(sc=sc, cam=cam, truck=truck, fuel=fuel, road=road, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, bent=bent)
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for o in truck.values() if o["part"] in BEVELLED], R=DAYLIGHT, world="keep")
+    TS.only_on(ctx["realism"].key.obj, "Fill on the walls", walls)  # (the close-ups' fill: the walls stand out in front of the darker shell)
     return ctx
 
 
@@ -237,7 +240,12 @@ def pose_only(ctx, st):
         _show([o], on)
         if on:
             o.location.y, o.scale.y = st["truck_y"] + o["from_y"], st["skid"]
+    for o in ctx["road"]["smoke"]:
+        _show([o], st["skid"] > 0.05)
+        o.location.y = st["truck_y"] + o["from_y"]
+    ctx["road"]["smoke_clock"].default_value = st["skid"]
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
+    ctx["bent"].data.energy = WET_SUN if st["fuel"] else DRY_SUN
     w = FILL.get(st["segment"], 0.0)
     ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=w)
@@ -256,8 +264,7 @@ def place(ctx, st):
     ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}  # (what the still check's set views look at)
     ctx["points"] = {n: V for n, (V, _) in measured.items()}
     info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "shell", "walls", "bake", "bake_f", "truck_y", "pitch", "roll", "spin", "skid", "level", "events")}
-    gap = ctx["points"].get("gap")
-    info["points"] = {"gap": px(ctx, gap.mean(0)) if gap is not None and len(gap) else None}
+    info["points"] = {"gap": px(ctx, sim.gap_centre(st)) if "gap" in measured else None}
     boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
     info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))
     seen = {n: visible_share(ctx, V, measured[n][1]) for n, (V, _) in measured.items() if len(V)}
@@ -386,22 +393,23 @@ def still_setup(ctx, out_dir):
 
 
 def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
-    """Frame f the film's way (motion blur from f-1/f+1 inside the shot, the drift, focus on the shot's subject)."""
-    n = tl.frame_count()
+    """Frame f the film's way: motion blur from both sides of it (at a cut the shot's own motion runs on, at the loop's seam the first and
+    last frames are neighbours: tanker_timeline.beside), the drift, focus on the shot's subject."""
     st = tl.frame_state(f, segs)
     info = place(ctx, st)
     seen = hero(ctx, st)
 
-    def pose_at(g):
-        state = st if g == f else tl.frame_state(max(0, min(n - 1, g)), segs)
+    def pose_at(k):  # (render_frame counts from f + 1 here, so that frame 0 has a frame before it)
+        g, shot = tl.beside(f, k - 1, segs)
+        state = st if k - 1 == f else tl.frame_state(g, segs, shot)
         pose_only(ctx, state)
         at = Vector((0, state["truck_y"] - st["truck_y"], 0))
         centre, _ = RL.hero_box(seen)
         RL.organic(ctx["cam"], tl.drift_time(g, state["segment"]), DAYLIGHT, target=centre + at)
         return info
 
-    rec = RL.render_frame(ctx["realism"], pose_at, f, tl.FPS, segment_of=lambda g: tl.frame_state(max(0, min(n - 1, g)), segs)["segment"],
-                          hero=seen, path=path, last=n - 1, drift=False, no_blur=no_blur(ctx, st))
+    rec = RL.render_frame(ctx["realism"], pose_at, f + 1, tl.FPS, segment_of=lambda k: st["segment"], hero=seen, path=path, last=None, drift=False, no_blur=no_blur(ctx, st))
+    rec["blur_from"] = [tl.beside(f, k - 1, segs)[0] for k in rec["blur_from"]]
     details = {k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from", "render_seconds")}
     details.update(samples=ctx["sc"].cycles.samples)
     return info, details

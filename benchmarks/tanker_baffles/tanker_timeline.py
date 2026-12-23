@@ -181,8 +181,8 @@ def _fx(segs, i: int, f: int) -> dict:
 
 V0 = 21.0  # m/s when the brakes go on (47 mph)
 LOCK_F = 15.0  # the bake's frame at which the tyres stop turning
-DIVE = math.radians(0.35)  # the nose goes down this far under full braking
-PRESS = math.radians(0.22)  # and this much more while the fuel stands against the front head
+DIVE = math.radians(1.40)  # the tractor's nose goes down this far under full braking
+PRESS = math.radians(0.30)  # and this much more while the fuel stands against the front head
 
 
 @functools.lru_cache(maxsize=None)
@@ -224,6 +224,17 @@ def peak_frame() -> int:
     return slam_frame() + 4
 
 
+SLOW, SETTLE = 0.08, 3.5  # the opening's wave: its last speed against the bake's, and the frames it takes to slow to it
+
+
+def held_wave(n: float) -> float:
+    """Baked frames the opening's wave has run after n film frames. Full speed over the loop's seam (n <= 2), then it eases into slow
+    motion, so the crest that slammed the head stays in the picture for the whole shot while the truck itself skids on at full speed."""
+    if n <= 2:
+        return n
+    return 2 + SLOW * (n - 2) + (1 - SLOW) * SETTLE * (1 - math.exp(-(n - 2) / SETTLE))
+
+
 # ---------------------------------------------------------------- cameras
 
 
@@ -248,7 +259,7 @@ def shot(label, cue, state, cam, card="", part=None, out=None, circle=None, push
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=circle, push=push, close=bool(part) if close is None else close, fixed=fixed)
 
 
-OPEN = look((-0.40, 1.65, 1.95), 82, 4, 7.7, 7.5, 0.12, -11)
+OPEN = look((-0.40, 0.62, 1.75), 80, 9, 9.3, 9.0, 0.12, -3.5)
 
 SHOTS = [
     shot("A1-lurch", 0.0, "brake", OPEN, "SLOSH", push=0.05, subject="front fuel"),
@@ -272,7 +283,7 @@ SHOTS = [
     shot("H2-solid", (5, "some"), "mixed", look((0.35, -2 * BAY, TZ), 36, 6, 2.25, 4.8, 0.12), part="solid wall"),
     shot("H3-seal", (5, "separate", 1, -0.10), "mixed", look((-0.35, -2 * BAY, TZ), 52, 11, 2.55, 6.0, 0.12), part="solid wall"),
     shot("H4-bulkhead", (5, "that's"), "mixed", look((0.25, -2 * BAY, TZ), 48, 8, 2.35, 5.4, 0.12), "BULKHEAD", "solid wall"),
-    shot("H5-hatch", (5, "each"), "park", look((0.0, -4.87, 3.06), 28, 20, 1.75, 5.2, 0.10), part="near hatch", close=True),
+    shot("H5-hatch", (5, "each"), "park", look((0.0, -5.20, 3.10), 14, 17, 1.75, 2.6, 0.02), part="near hatch", close=True),
     shot("H6-fuels", (5, "so"), "fuels", look((-0.4, -2 * BAY, TZ - 0.05), 74, 11, 3.5, 8.0, 0.12), part="petrol side"),
     shot("H7-apart", (5, "without", 1, -0.10), "fuels", look((-0.4, -2 * BAY, TZ - 0.10), 90, 4, 1.7, 5.0, 0.12), part="diesel edge", out="zoom"),
     shot("I1-wall", (6,), "walls", look((0.0, -BAY - 0.25, TZ), 38, 9, 2.75, 5.6, 0.12), part="wall one"),
@@ -309,6 +320,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     s, n = dict(REST), (t - t0) * FPS
     if kind == "brake":
         s.update(_braking("bare", peak_frame() + n, -40.0))
+        s.update(fuel=("bare", round(peak_frame() + held_wave(n), 2), *WHOLE))
     elif kind == "loop":
         s.update(_braking("bare", peak_frame() + (t - film_seconds()) * FPS, -40.0))
     elif kind == "roll":  # the brakes go on as the shot ends
@@ -320,10 +332,11 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         hit = word_at(1, "lurches") + 0.26 if label == "A2-hit" else word_at(2, "slams") + 0.10
         s.update(_braking("bare", slam_frame() + 0.5 + (t - hit) * FPS * 0.60, -45.0))
     elif kind == "ice":
-        a, e = word_at(2, "shove") + 0.28, word_end(2, "intersection") + 0.25
+        a = word_at(2, "shove") - 0.14
+        e = a + 2.87  # (its nose crosses the line on "intersection")
         go = max(0.0, min(1.0, (t - a) / (e - a)))
         f = 14 + (t - at((2, "on"))) * FPS * 0.62
-        s.update(bake="bare", bake_f=f, fuel=("bare", round(f, 2), *WHOLE), cross=True, truck_y=STAND + 4.6 * go ** 1.7, pitch=0.35 * dive("bare", f))
+        s.update(bake="bare", bake_f=f, fuel=("bare", round(f, 2), *WHOLE), cross=True, truck_y=STAND + 4.6 * go ** 1.6, pitch=0.35 * dive("bare", f))
     elif kind == "tip":
         a, e = word_at(2, "tip") - 0.62, word_end(2, "rig") + 0.30
         y = -30.0 + 15.0 * (t - t0)
@@ -358,10 +371,21 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     return s
 
 
-def frame_state(f, segs=None):
+def beside(f, g, segs=None) -> tuple:
+    """(frame, shot's index) that motion blur reads for g = f - 1 or f + 1: this shot's own motion run on past its cut, and the film's
+    last frame beside its first (they are one motion: loop_seam)."""
+    segs = segs or segments()
+    n = frame_count()
+    if not 0 <= g < n:
+        return g % n, None
+    return g, next(s["index"] for s in reversed(segs) if s["t0"] <= f / FPS + 1e-9)
+
+
+def frame_state(f, segs=None, shot_index=None):
+    """The film at frame f; shot_index holds a shot on past its own cut (its state is a closed form of time)."""
     segs = segs or segments()
     t = f / FPS
-    seg = next(s for s in reversed(segs) if s["t0"] <= t + 1e-9)
+    seg = segs[shot_index] if shot_index is not None else next(s for s in reversed(segs) if s["t0"] <= t + 1e-9)
     sh, label = seg["shot"], seg["label"]
     t0, t1 = seg["t0"], seg["t1"]
     u = (t - t0) / (t1 - t0)

@@ -192,7 +192,9 @@ def ry(a):
     return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
 
-PIVOT = np.array([0.0, -3.0, 0.9])  # the sprung truck pitches about here
+PIVOT = np.array([0.0, sum(G.TRAILER_YS) / 2, 0.9])  # the trailer nods over its own axles ...
+HITCH = np.array([0.0, -1.27, 1.20])  # ... and the tractor, hung on the kingpin, nods about the fifth wheel's trunnion
+TRAILER_NOD = 0.13  # of the tractor's: it is long, and most of its load stands on its own axles
 TIP_X = G.OUTER_X + G.TYRE_W / 2 - 0.012  # it rolls over the outer shoulder of the right-hand tyres
 
 
@@ -213,14 +215,21 @@ def _lowest(roll, spin) -> float:
 
 
 def sprung(st):
-    return root(st) @ T(PIVOT) @ T(R=rx(-st["pitch"])) @ T(-PIVOT)
+    """The trailer on its springs."""
+    return root(st) @ T(PIVOT) @ T(R=rx(-TRAILER_NOD * st["pitch"])) @ T(-PIVOT)
+
+
+def tractor(st):
+    """The tractor on its springs: its nose goes down by pitch, its rear end hangs on the trailer's kingpin."""
+    return sprung(st) @ T(HITCH) @ T(R=rx(-(1 - TRAILER_NOD) * st["pitch"])) @ T(-HITCH)
 
 
 CUT_ONLY = ("Barrel cut", "Front head cut", "Rear head cut", "Weld seams cut", "Ring stiffeners cut", "Overturn rails cut")
 FULL_ONLY = ("Barrel", "Front head", "Rear head", "Weld seams", "Ring stiffeners", "Overturn rails", "Vapour line")
-SPRUNG = ("Hatches", "Walkway", "Ladder", "Trailer frame", "Saddle bolts", "Landing gear", "Outlet valves", "Trailer fenders", "Mud flaps", "Marker lamps", "Tractor frame", "Fifth wheel",
-          "Grille bars", "Bumper", "Mirrors", "Mirror glass", "Diesel tanks", "Cab steps", "Exhaust stack", "Cab guard", "Air lines", "Drive fenders",
-          "Cab paint", "Cab glass", "Cab gasket", "Cab grille", "Cab lamp", "Cab bezel", "Cab lines", "Cab trim", "Cab inside", "Cab seats", "Door handles", "Wipers", "Roof markers")
+SPRUNG = ("Hatches", "Walkway", "Ladder", "Trailer frame", "Saddle bolts", "Landing gear", "Outlet valves", "Trailer fenders", "Mud flaps", "Marker lamps", "Fifth wheel", "Air lines")
+TRACTOR = ("Tractor frame", "Grille bars", "Bumper", "Valance", "Mirrors", "Mirror glass", "Diesel tanks", "Cab steps", "Exhaust stack", "Cab guard", "Drive fenders", "Drive mud flaps",
+           "Cab paint", "Cab glass", "Cab gasket", "Cab grille", "Cab lamp", "Cab lampbox", "Cab bezel", "Cab lines", "Cab trim", "Cab inside", "Cab seats", "Cab visors", "Lamp bowls", "Lamp bulbs", "Lamp rims",
+           "Door handles", "Wipers", "Roof markers")
 UNSPRUNG = ("Axles", "Springs")
 
 
@@ -237,7 +246,9 @@ def pose(st) -> dict:
     """{object: its 4x4 matrix in the world} for everything on the truck that is shown."""
     r, s = root(st), sprung(st)
     out = {n: s for n in SPRUNG + (CUT_ONLY if st["shell"] == "cut" else FULL_ONLY) + walls_in(st)}
-    out.update({n: r for n in UNSPRUNG})
+    out.update({n + " bores": s for n in walls_in(st) if n.startswith("Baffle")})
+    cab = tractor(st)
+    out.update({n: cab for n in TRACTOR} | {n: r for n in UNSPRUNG})
     for key, (x, y, _, _) in G.WHEELS.items():
         m = r @ T((x, y, G.AXLE_Z), rx(-st["spin"]))
         out.update({f"Wheel {key} {piece}": m for piece in ("tyre", "rim", "lug nuts")})
@@ -346,6 +357,12 @@ def group_points(st, name) -> np.ndarray:
         if len(V):
             out.append(V @ P[o][:3, :3].T + P[o][:3, 3])
     return np.concatenate(out) if out else np.zeros((0, 3))
+
+
+def gap_centre(st) -> np.ndarray:
+    """The middle of the empty strip in the pane of the cut, between the resting fuel and the roof (the ring lies on it)."""
+    top = K.B * math.sqrt(1 - (K.CUT_X / K.A) ** 2)
+    return (sprung(st) @ (K.CUT_X, -1.55, G.TZ + (K.level_z(st["level"]) + top) / 2, 1.0))[:3]
 
 
 # ---------------------------------------------------------------- seats and clearances

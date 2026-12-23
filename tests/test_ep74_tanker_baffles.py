@@ -198,6 +198,46 @@ def test_sound_cues_sit_on_the_picture():
     assert all(w in kinds for w in ("air brakes", "tyres scrub", "groan", "squeezing through", "slosh" if "slosh" in kinds else "wave gathers"))
 
 
+def test_the_marker_lamps_sit_on_the_guard_bar():
+    bar = -11.16 - 0.05  # trailer_frame's bar: its rear face
+    assert abs(g.lamps()[0][:, 1].max() - bar) < 1e-9 and np.abs(g.trailer_frame()[0][:, 1] - bar).min() < 1e-9, "no half millimetre between them"
+
+
+def _crest_px(f):
+    """Where the wave's front (the first place behind the head where the fuel no longer reaches the roof) stands across the picture."""
+    st, b = tl.frame_state(f), sim.bake("bare")
+    y = b["origin"][1] + b["voxel"] * np.arange(b["q"].shape[2])
+    z = b["origin"][2] + b["voxel"] * np.arange(b["q"].shape[3])
+    wet = sim.field("bare", st["fuel"][1])[int((-0.3 - b["origin"][0]) / b["voxel"])] < 0
+    low = [v for v, w in zip(y, wet) if v < 0 and not w[(z > 0.45) & (z < 0.70)].any()]
+    px, _ = say.project(st["cam"], (sim.sprung(st) @ (K.CUT_X, max(low), g.TZ + 0.5, 1.0))[:3])
+    return px[0]
+
+
+def test_the_opening_brakes_with_its_wave_in_the_picture():
+    last = math.ceil(tl.segments()[0]["t1"] * tl.FPS - 1e-9) - 1
+    for f in range(0, last + 1, 4):
+        x, y = _crest_px(f)
+        assert 0 < x < 1080 and 0 < y < 1160, f"frame {f}: the wave's front is out of the picture ({x:.0f}, {y:.0f})"
+    a, b = tl.frame_state(0), tl.frame_state(last)
+    assert 1.5 <= math.degrees(a["pitch"]) <= 2.0 and 1.5 <= math.degrees(b["pitch"]) <= 2.0 and abs(a["cam"]["roll"]) <= 4
+    assert b["truck_y"] - a["truck_y"] > 25 and b["fuel"][1] > a["fuel"][1] + 5, "the truck skids on at full speed under the slowed wave"
+
+
+def test_motion_blur_reads_both_sides_of_every_frame():
+    segs, n = tl.segments(), tl.frame_count()
+    assert tl.beside(0, -1, segs) == (n - 1, None) and tl.beside(n - 1, n, segs) == (0, None), "the loop's ends are neighbours"
+    for i, s in enumerate(segs):
+        first = math.ceil(s["t0"] * tl.FPS - 1e-9)
+        last = (math.ceil(segs[i + 1]["t0"] * tl.FPS - 1e-9) if i + 1 < len(segs) else n) - 1
+        for f, k in ((first, -1), (last, 1)):
+            if not 0 <= f + k < n:
+                continue
+            here, in_shot, over = tl.frame_state(f, segs), tl.frame_state(f - k, segs), tl.frame_state(*[tl.beside(f, f + k, segs)[0], segs, tl.beside(f, f + k, segs)[1]])
+            assert over["segment"] == here["segment"] == s["label"]
+            assert abs((over["truck_y"] - here["truck_y"]) - (here["truck_y"] - in_shot["truck_y"])) < 0.06, f"{s['label']}: the truck's motion breaks at frame {f}"
+
+
 # ---------------------------------------------------------------- look, files, workflow
 
 

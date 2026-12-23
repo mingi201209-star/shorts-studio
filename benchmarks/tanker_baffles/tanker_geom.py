@@ -236,6 +236,40 @@ def lip(cx, cz, r, y):
     return tube(P, 0.0125, 10, caps=not ok.all())
 
 
+def flange(cx, cz, r, y, depth=0.065, t=0.005):
+    """The collar an opening is pressed out into: it stands off the wall's rear face, so an opening shows its own depth. The
+    collar's inside, a mesh of its own for its shadowed look, and the rest."""
+    a = np.linspace(0, 2 * math.pi, 97)
+    out = []
+    for q in (r - 0.001, r - 0.001 + t):
+        x, z = cx + q * np.cos(a), cz + q * np.sin(a)
+        out.append((x, z))
+    ok = np.all([(K.ellipse(x, z) < -0.004) & (x > K.CUT_X + 0.004) for x, z in out], 0)
+    if not ok.any():
+        return None
+    order = np.arange(97)
+    if not ok.all():
+        k = np.where(~ok)[0][0]
+        order = np.concatenate([np.arange(k, 97), np.arange(1, k + 1)])
+        order = order[ok[order]]
+    rings = []
+    for (x, z), dy in ((out[0], 0.002), (out[0], -depth), (out[1], -depth), (out[1], 0.0)):
+        x, z = x[order], z[order]
+        rings.append(np.stack([x, y + np.asarray(dish(0.05)(x, z)) + dy, z], 1))
+    n = len(order)
+    strip = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]
+    bore = np.concatenate(rings[:2]), strip
+    rest = merged((np.concatenate(rings[1:3]), strip), (np.concatenate(rings[2:4]), strip))
+    return bore, rest
+
+
+def bores(k):
+    """The insides of the k-th wall's pressed openings: the shadowed face that shows their depth."""
+    y = K.WALL_YS[k - 1]
+    V, F = merged(*[q[0] for q in (flange(*h, y) for h in K.HOLES) if q])
+    return V + (0, 0, TZ), F
+
+
 def fillet(y, side, cut=True):
     """The weld that ties a wall to the shell, one face."""
     phi = np.linspace(-ARC, ARC, 700)
@@ -252,7 +286,7 @@ def wall(k, perforated):
     P2, F = _region(perforated)
     parts = [K.slab(P2, F, y - K.SHELL / 2, y + K.SHELL / 2, dish(0.05)), fillet(y, 1), fillet(y, -1)]
     if perforated:
-        parts += [q for q in (lip(*h, y) for h in K.HOLES) if q]
+        parts += [q for q in (lip(*h, y) for h in K.HOLES) if q] + [q[1] for q in (flange(*h, y) for h in K.HOLES) if q]
     V, F = merged(*parts)
     return V + (0, 0, TZ), F
 
@@ -427,9 +461,10 @@ def trailer_fenders():
     return merged(*out)
 
 
-def mud_flaps():
+def mud_flaps(ys=(TRAILER_YS[1] - 0.598, DRIVE_YS[1] - 0.603), z1=0.72):
+    """Rubber flaps behind the tandems (ys: the trailer's hang on the trailer, the drive axles' on the tractor)."""
     out = []
-    for y, z1 in ((TRAILER_YS[1] - 0.598, 0.72), (DRIVE_YS[1] - 0.603, 0.72)):
+    for y in ys:
         for s in (-1, 1):
             xs = np.linspace(s * 0.63, s * 1.25, 9)
             for a, b in zip(xs, xs[1:]):
@@ -444,9 +479,9 @@ def lamps():
     out = []
     for s in (-1, 1):
         for x in (0.72, 0.88, 1.04):
-            out.append(turned([(0.050, 0.0), (0.050, 0.014), (0.036, 0.021), (0.0, 0.023)], 28, (s * x, -11.2105, 0.55), 1))
+            out.append(turned([(0.050, 0.0), (0.050, 0.014), (0.036, 0.021), (0.0, 0.023)], 28, (s * x, -11.2100, 0.55), 1))  # (on the guard bar's rear face)
     V, F = merged(*out)
-    V[:, 1] = -11.2105 - (V[:, 1] + 11.2105)
+    V[:, 1] = -11.2100 - (V[:, 1] + 11.2100)
     return V, [f[::-1] for f in F]
 
 
@@ -584,7 +619,7 @@ def springs():
         for s in (-1, 1):
             out.append(turned([(0.075, AXLE_Z + 0.09), (0.085, AXLE_Z + 0.16), (0.115, AXLE_Z + 0.18), (0.128, AXLE_Z + 0.24), (0.120, AXLE_Z + 0.30), (0.100, AXLE_Z + 0.33), (0.100, z1)], 32, (s * 0.46, y, 0)))
     for s in (-1, 1):
-        ys = np.linspace(-0.62, 0.62, 13)
+        ys = np.linspace(-0.60, 0.60, 13)
         for i in range(4):
             q = 1 - 0.17 * i
             arc = [(STEER_Y + y * q, AXLE_Z + 0.028 + 0.10 * (y * q / 0.62) ** 2 - 0.013 * i + 0.02) for y in ys]
@@ -640,6 +675,9 @@ def rbox(P, c, h, r):
     return np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(q.max(-1), 0) - r
 
 
+ARCH_R, ARCH_UP = 0.645, 0.105
+
+
 def cab_f(P):
     """The cab as one smooth solid: a raked cabin with tumblehome, a falling bonnet, flared wings, a roof fairing, the wheel arches."""
     x, y, z = np.abs(P[..., 0]), P[..., 1], P[..., 2]
@@ -651,21 +689,22 @@ def cab_f(P):
     cabin = smax(cabin, (z - 3.00) + 0.035 * x**2 + 0.05 * (y - 1.6) ** 2, 0.10)
     t = np.clip((y - 2.3) / 2.5, 0, 1)
     half, top = 1.02 - 0.20 * t**1.6, 2.08 - 0.10 * t - 0.30 * t**2.4
-    hood = np.maximum(rbox(S, (0, 3.35, 1.40), (1.2, 1.47, 1.2), 0.22), 0.80 - z)
-    hood = smax(hood, x - half, 0.16)
-    hood = smax(hood, (z - top) * 0.97 + 0.055 * x**2, 0.20)
-    hood = smax(hood, (y - 4.80) + 0.20 * x**2 + 0.16 * (z - 1.35) ** 2, 0.14)
+    hood = np.maximum(rbox(S, (0, 3.35, 1.40), (1.2, 1.47, 1.2), 0.10), 0.80 - z)
+    hood = smax(hood, x - half, 0.05)
+    hood = smax(hood, (z - top) * 0.97 + 0.055 * x**2 - 0.022 * np.clip((0.50 - x) / 0.05, 0, 1), 0.075)  # (a raised middle panel with its own edge)
+    hood = smax(hood, (y - 4.80) + 0.20 * x**2 + 0.16 * (z - 1.35) ** 2, 0.055)
     f = smin(cabin, hood, 0.10)
-    wing = rbox(S, (0.92, STEER_Y + 0.02, 0.88), (0.315, 0.80, 0.44), 0.24)
+    wing = rbox(S, (0.92, STEER_Y + 0.02, 0.90), (0.315, 0.80, 0.46), 0.15)
     wing = smax(wing, 0.62 - z, 0.03)
-    f = smin(f, wing, 0.13)
+    f = smin(f, wing, 0.045)
     sill = rbox(S, (0.0, 2.05, 0.93), (1.10, 1.15, 0.16), 0.07)
     f = smin(f, sill, 0.05)
     lid = rbox(S, (0, 1.38, 3.02), (0.93, 0.62, 0.20), 0.18)
     lid = smax(lid, (y - 1.82) * 0.62 + (z - 2.98) * 0.78 + 0.05 * x**2, 0.12)
     f = smin(f, lid, 0.12)
-    arch = np.hypot(y - STEER_Y, z - AXLE_Z) - 0.605
+    arch = np.hypot(y - STEER_Y, z - AXLE_Z - ARCH_UP) - ARCH_R  # room for the tyre when the nose goes down under the brakes
     f = smax(f, -np.maximum(arch, 0.66 - x), 0.022)
+    f = smax(f, -np.maximum.reduce([z - 0.90, np.abs(x - 0.47) - 0.09, np.abs(y - STEER_Y) - 0.64]), 0.02)  # and for the leaf springs' ends
     return smax(f, 0.78 - z, 0.03)
 
 
@@ -802,7 +841,7 @@ def cab():
         return np.where(P[:, 1] > 4.2, GRILLE(P[:, 0], P[:, 2]), 1.0)
 
     def lamp(P):
-        return np.where(P[:, 1] > 3.9, LAMP(np.abs(P[:, 0]), P[:, 2]), 1.0)
+        return np.where(P[:, 1] > 4.58, LAMP(np.abs(P[:, 0]), P[:, 2]), 1.0)
 
     def door(P):
         return np.where(np.abs(P[:, 0]) > 0.85, DOOR(P[:, 1], P[:, 2]), 1.0)
@@ -821,6 +860,7 @@ def cab():
     out["grille"] = _sunk(back, 0.030)
     lens, rest = K.cut(*rest, lamp)
     out["lamp"] = (*lens, _normals(lens[0]))
+    out["lampbox"] = _sunk(lens, 0.095)
     out["bezel"], rest = _bead(rest, lamp, 0.020, 0.008)
     grip, rest = K.cut(*rest, pocket)
     lines = [_sunk(grip, 0.016)]
@@ -878,6 +918,14 @@ def cab_inside():
     axis = np.cross(across, up)
     axis *= np.sign(axis[1])
     out += [tube([hub - 0.02 * axis, hub + 0.02 * axis], 0.055, 20), tube([hub, hub + 0.34 * axis], 0.030, 12)]
+    return merged(*out)
+
+
+def visors():
+    """Two sun visors folded down behind the top of the windscreen, on their rods."""
+    out = []
+    for x in (-0.44, 0.44):
+        out += [pillow((x, 2.055, 2.640), (0.30, 0.010, 0.085), 0.35), tube([(x - 0.31, 2.060, 2.722), (x + 0.31, 2.060, 2.722)], 0.007, 8)]
     return merged(*out)
 
 
@@ -953,8 +1001,56 @@ def grille_bars():
     d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
     t = np.linspace(0, d[-1], 90)
     x, z = np.interp(t, d, P[:, 0]), np.interp(t, d, P[:, 2])
-    out.append(tube(np.stack([x, on_cab(x, z) + 0.006, z], 1), 0.016, 10))
+    out.append(tube(np.stack([x, on_cab(x, z) + 0.008, z], 1), 0.026, 12))
+    for x in (-0.22, 0.0, 0.22):  # the bars' uprights
+        z = np.linspace(0.99, 1.61, 15)
+        out.append(tube(np.stack([np.full(15, x), on_cab(np.full(15, x), z) - 0.004, z], 1), 0.010, 8))
     return merged(*out)
+
+
+LAMP_BOWLS = ((0.695, 1.182, 0.088), (0.875, 1.192, 0.080))  # (x, z, radius): dipped and main beam
+
+
+def _paired(make):
+    return mirrored(merged(*[make(x, z, r, float(on_cab(x, z)[0])) for x, z, r in LAMP_BOWLS]))
+
+
+def lamp_bowls():
+    """The reflectors in the headlamp housings: two polished parabolas a side, looking ahead behind the clear lens."""
+    def bowl(x, z, r, y):
+        k = np.linspace(1.0, 0.16, 12)
+        depth = 0.062
+        front = [(r * q, -0.032 - depth * (1 - q * q)) for q in k]
+        V, F = turned(front, 40, (x, y, z), 1)
+        return V, F[:11 * 40] + [tuple(range(11 * 40, 12 * 40))]
+    return _paired(bowl)
+
+
+def lamp_bulbs():
+    """A capsule bulb in its holder at each reflector's throat, unlit."""
+    def bulb(x, z, r, y):
+        return turned([(0.013, -0.092), (0.013, -0.078), (0.0105, -0.076), (0.0105, -0.052), (0.007, -0.045), (0.0, -0.043)], 18, (x, y, z), 1)
+    return _paired(bulb)
+
+
+def lamp_rims():
+    """The dark ring that carries each reflector."""
+    def ring(x, z, r, y):
+        return turned([(r + 0.001, -0.034), (r + 0.001, -0.026), (r + 0.010, -0.026), (r + 0.010, -0.060), (r + 0.001, -0.060)], 40, (x, y, z), 1, closed=True)
+    return _paired(ring)
+
+
+def valance():
+    """The black panel that closes the space between the bumper and the cab's front: it stands on the bumper's top flange and the
+    horns, slotted for the radiator's air, with its top edge turned back under the grille."""
+    xs = np.sort(np.concatenate([np.linspace(-1.10, 1.10, 41), [-0.55, -0.52, 0.52, 0.55]]))
+    lift = 0.022 * np.clip((0.55 - np.abs(xs)) / 0.03, 0, 1)  # (higher between the wings, where the cab's floor is)
+    y = 4.90 - 0.14 * np.abs(xs) ** 2.3
+    rows = [(-0.058, 0.500), (-0.047, 0.500), (-0.047, 0.625), (-0.058, 0.633), (-0.058, 0.655), (-0.047, 0.663), (-0.047, 0.690), (-0.058, 0.698), (-0.058, 0.720), (-0.047, 0.728), (-0.047, 0.772), (-0.110, 0.772), (-0.110, 0.764), (-0.066, 0.764), (-0.066, 0.500)]
+    n, m = len(xs), len(rows)
+    V = np.concatenate([np.stack([xs, y + dy, z + lift * (z > 0.76)], 1) for dy, z in rows])
+    F = [(i * n + k, ((i + 1) % m) * n + k, ((i + 1) % m) * n + k + 1, i * n + k + 1) for i in range(m) for k in range(n - 1)] + [tuple(i * n for i in range(m))[::-1], tuple(i * n + n - 1 for i in range(m))]
+    return V, [f[::-1] for f in F]
 
 
 def bumper():
@@ -1043,7 +1139,7 @@ def air_lines():
         t = np.linspace(0, 1, 240)
         r = 0.045 * np.clip(np.minimum(t, 1 - t) * 9, 0, 1)
         a = t * 2 * math.pi * 11
-        y = 0.594 * (1 - t) + 0.196 * t
+        y = 0.640 * (1 - t) + 0.196 * t  # (through the rack's sheet: the tractor nods against the trailer)
         z = 1.72 - 0.42 * 4 * t * (1 - t) * 0.55 + 0.02 * i
         out.append(tube(np.stack([x + r * np.cos(a), y, z + r * np.sin(a)], 1), 0.0075, 7))
         out.append(turned([(0.030, -0.030), (0.030, 0.034)], 16, (x, 0.206, 1.72 + 0.02 * i), 1))

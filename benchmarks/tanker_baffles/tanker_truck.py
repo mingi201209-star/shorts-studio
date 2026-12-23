@@ -19,9 +19,10 @@ SIMPLE = {
     "Hatches": (G.hatches, "fitting", "hatches", 30), "Overturn rails": (G.overturn_rails, "fitting", "overturn_rails", 30), "Overturn rails cut": (lambda: G.overturn_rails(True), "fitting", "overturn_rails", 30), "Walkway": (G.walkway, "tread", "walkway", 30),
     "Vapour line": (G.vapour_line, "fitting", "vapour_line", 30), "Ladder": (G.ladder, "fitting", "ladder", 40), "Trailer frame": (G.trailer_frame, "frame", "trailer_frame", 30),
     "Saddle bolts": (G.u_bolts, "cast", "saddle_bolts", 30), "Landing gear": (G.landing_gear, "frame", "landing_gear", 30), "Outlet valves": (G.valves, "fitting", "valves", 30),
-    "Trailer fenders": (G.trailer_fenders, "tread", "trailer_fenders", 30), "Mud flaps": (G.mud_flaps, "flap", "mud_flaps", 30), "Marker lamps": (G.lamps, "marker", "lamps", 30),
+    "Trailer fenders": (G.trailer_fenders, "tread", "trailer_fenders", 30), "Mud flaps": (lambda: G.mud_flaps((G.TRAILER_YS[1] - 0.598,)), "flap", "mud_flaps", 30), "Drive mud flaps": (lambda: G.mud_flaps((G.DRIVE_YS[1] - 0.603,)), "flap", "mud_flaps", 30), "Marker lamps": (G.lamps, "marker", "lamps", 30),
     "Axles": (G.axles, "cast", "axles", 35), "Springs": (G.springs, "flap", "springs", 35), "Tractor frame": (G.tractor_frame, "frame", "tractor_frame", 30),
-    "Fifth wheel": (G.fifth_wheel, "cast", "fifth_wheel", 30), "Grille bars": (G.grille_bars, "chrome", "cab", 40), "Bumper": (G.bumper, "chrome", "bumper", 30),
+    "Fifth wheel": (G.fifth_wheel, "cast", "fifth_wheel", 30), "Grille bars": (G.grille_bars, "chrome", "cab", 40), "Bumper": (G.bumper, "chrome", "bumper", 30), "Valance": (G.valance, "valance", "bumper", 30),
+    "Lamp bowls": (G.lamp_bowls, "reflector", "cab", 60), "Lamp bulbs": (G.lamp_bulbs, "bulb", "cab", 40), "Lamp rims": (G.lamp_rims, "grille", "cab", 30), "Cab visors": (G.visors, "seat", "cab", 35),
     "Mirrors": (G.mirrors, "gasket", "mirrors", 40), "Mirror glass": (G.mirror_glass, "mirror", "mirrors", 30), "Diesel tanks": (G.side_tanks, "alloy", "side_tanks", 30),
     "Cab inside": (G.cab_inside, "trim", "cab", 35), "Cab seats": (G.seats, "seat", "cab", 35), "Door handles": (G.door_handles, "chrome", "cab", 40), "Wipers": (G.wipers, "gasket", "cab", 40), "Roof markers": (G.roof_lamps, "amber", "cab", 40),
     "Cab steps": (G.steps, "tread", "steps", 30), "Exhaust stack": (G.exhaust, "chrome", "exhaust", 40), "Cab guard": (G.cab_guard, "fitting", "cab_guard", 30),
@@ -52,9 +53,10 @@ def build_truck(Mt) -> dict:
             out[name] = TS.obj(name, V, F, [Mt["plate"], Mt["inside"], Mt["sawn"]], "tank", fm, 30)
     for k in range(1, K.BAYS):
         out[f"Baffle {k}"] = TS.obj(f"Baffle {k}", *G.wall(k, True), [Mt["wall"]], "baffles", sharp=35)
+        out[f"Baffle {k} bores"] = TS.obj(f"Baffle {k} bores", *G.bores(k), [Mt["bore"]], "baffles", sharp=35)
         if k in K.SOLID:
             out[f"Bulkhead {k}"] = TS.obj(f"Bulkhead {k}", *G.wall(k, False), [Mt["solid"]], "bulkheads", sharp=35)
-    for piece, mat in (("paint", "paint"), ("glass", "glass"), ("gasket", "gasket"), ("grille", "grille"), ("lamp", "lens"), ("bezel", "chrome"), ("lines", "lines"), ("trim", "trim")):
+    for piece, mat in (("paint", "paint"), ("glass", "glass"), ("gasket", "gasket"), ("grille", "grille"), ("lamp", "lamp_glass"), ("lampbox", "grille"), ("bezel", "chrome"), ("lines", "lines"), ("trim", "trim")):
         V, F, N = G.cab()[piece]
         out["Cab " + piece] = TS.obj("Cab " + piece, V, F, [Mt[mat]], "cab", normals=N)
     meshes = {}

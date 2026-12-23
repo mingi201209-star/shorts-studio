@@ -8,9 +8,20 @@ from PIL import Image, ImageDraw
 from benchmarks.brake_squeal.squeal_overlay import _in
 from benchmarks.fuel_breakaway.fuel_overlay import _xy, finish, flash, transition
 from benchmarks.ignition.ignition_overlay import card
-from benchmarks.wheel_off.wheel_overlay import small_circle
+from benchmarks.wheel_off.wheel_overlay import _marker
 
-from .tanker_say_show import RING_PX
+from .tanker_say_show import RING_FLAT, RING_PX
+
+
+def flat_ring(d, c, rx, ry, progress, s, seed, col):
+    """A quick marker loop drawn along a strip: small_circle's hand, flattened."""
+    p = min(1.0, max(0.0, progress))
+    if p <= 0:
+        return
+    th = -2.6 + 2 * np.pi * 1.08 * p * np.linspace(0, 1, max(3, int(70 * p)))
+    k = np.random.default_rng(seed).normal(0, 1, 3)
+    wob = 1 + 0.03 * k[0] * np.sin(2 * th + k[1]) + 0.02 * np.sin(3 * th + k[2])
+    _marker(d, np.stack([c[0] + rx * np.cos(th) * wob, c[1] + ry * np.sin(th) * wob], 1).tolist(), col, max(3, int(10 * s)))
 
 
 def draw(im: Image.Image, fx: dict, pts: dict) -> Image.Image:
@@ -24,7 +35,8 @@ def draw(im: Image.Image, fx: dict, pts: dict) -> Image.Image:
     for it in items:
         c = _xy(pts.get(it["on"]))
         if _in(c, im.size, 0.0):
-            small_circle(d, c, RING_PX[it["on"]] * s, it["progress"], s, seed=11 + len(it["on"]), col=(236, 232, 220))
+            r = RING_PX[it["on"]] * s
+            flat_ring(d, c, r, r * RING_FLAT[it["on"]], it["progress"], s, seed=11 + len(it["on"]), col=(236, 232, 220))
     return Image.alpha_composite(im.convert("RGBA"), layer).convert("RGB")
 
 

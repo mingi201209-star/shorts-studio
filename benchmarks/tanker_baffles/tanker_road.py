@@ -134,13 +134,50 @@ def verge_mat():
 
 def rubber_marks():
     """A locked dual's trace: four dark ribbed bands, broken up by the stones; laid from where the wheel locked to where it stands."""
-    mt = R.pbr("Skid rubber", (0.013, 0.013, 0.013), 0.62)
+    mt = R.pbr("Skid rubber", (0.0065, 0.0065, 0.0065), 0.55)
     co = WW._co(mt)
     xyz = WW._sep(mt, co)
-    ribs = WW._ramp(mt, M(mt, "SINE", mul(mt, xyz[0], 142.0)), -0.9, -0.2, 0.35, 1.0)
-    a = mul(mt, ribs, WW._ramp(mt, WW._bw(mt, tex(mt, "asphalt_02", "diff", co, 2.1)), 0.16, 0.05, 0.35, 0.95), WW._ramp(mt, WW._noise(mt, co, 3.0, 5.0, 0.66), 0.25, 0.60, 0.45, 0.92))
+    ribs = WW._ramp(mt, M(mt, "SINE", mul(mt, xyz[0], 142.0)), -0.9, -0.2, 0.62, 1.0)
+    a = mul(mt, ribs, WW._ramp(mt, WW._bw(mt, tex(mt, "asphalt_02", "diff", co, 2.1)), 0.16, 0.05, 0.62, 0.98), WW._ramp(mt, WW._noise(mt, co, 3.0, 5.0, 0.66), 0.25, 0.60, 0.72, 0.98))
     _l(mt, a, R.bsdf(mt).inputs["Alpha"])
     return mt
+
+
+def tyre_smoke():
+    """The thin blue-grey veil a locked tyre drags along the road: low at the tyre, higher and thinner behind it, torn by a slow noise
+    that drifts back along the truck (its clock is the length of the skid, so it runs on round the loop's seam)."""
+    mt = R.pbr("Tyre smoke", (0.60, 0.61, 0.62), 1.0)
+    b = R.bsdf(mt)
+    b.inputs["Specular IOR Level"].default_value = 0.0
+    xyz = WW._sep(mt, WW._co(mt))
+    clock = _n(mt, "ShaderNodeValue")
+    clock.name = clock.label = "Smoke clock"
+    back = M(mt, "MULTIPLY", xyz[1], -1.0)  # metres behind the tyre's foot
+    mp = _n(mt, "ShaderNodeCombineXYZ")
+    _l(mt, mul(mt, M(mt, "ADD", xyz[1], mul(mt, clock.outputs[0], 0.16)), 0.55), mp.inputs[1])
+    _l(mt, xyz[2], mp.inputs[2])
+    _l(mt, xyz[0], mp.inputs[0])
+    n = _n(mt, "ShaderNodeTexNoise", noise_dimensions="4D", Scale=1.5, Detail=2.5, Roughness=0.45, Distortion=0.2)
+    _l(mt, mp.outputs[0], n.inputs["Vector"])
+    _l(mt, mul(mt, clock.outputs[0], 0.07), n.inputs["W"])
+    rise = M(mt, "ADD", 0.16, mul(mt, M(mt, "SQRT", M(mt, "MAXIMUM", back, 0.0)), 0.42))
+    high = M(mt, "DIVIDE", xyz[2], M(mt, "MULTIPLY", rise, M(mt, "ADD", 0.55, n.outputs["Fac"])))
+    a = mul(mt, WW._ramp(mt, high, 1.10, 0.0), WW._ramp(mt, xyz[2], 0.0, 0.16), WW._ramp(mt, back, -0.28, 0.35), WW._ramp(mt, back, 3.3, 0.3), WW._ramp(mt, n.outputs["Fac"], 0.25, 0.75, 0.30, 1.0), 0.42)
+    _l(mt, a, b.inputs["Alpha"])
+    return mt
+
+
+def smoke(out):
+    """Two upright veils by each axle's tyres on the driver's side, the side every lens in the film looks from."""
+    from . import tanker_geom as G
+    mt = tyre_smoke()
+    for i, y in enumerate((G.STEER_Y, *G.DRIVE_YS, *G.TRAILER_YS)):
+        for x in (-1.27 - 0.015 * i, -0.60 - 0.015 * i):  # (no two veils in one plane: a ray would see only one of them)
+            o = WW.quads_obj(f"Tyre smoke {i} {x}", [(x, -3.4, 0.002), (x, 0.3, 0.002), (x, 0.3, 1.0), (x, -3.4, 1.0)], [(0, 1, 2, 3)], [mt], "graphic", smooth=False)
+            o.visible_shadow = o.visible_glossy = False
+            o["from_y"] = y
+            out.append(o)
+    return mt.node_tree.nodes["Smoke clock"].outputs[0]
 
 
 def beam():
@@ -209,34 +246,92 @@ def tufts(out):
         out.append(o)
 
 
+def tree_mesh(seed, squat=1.0, leaves=20000, low=0.24, puffs=95):
+    """A broadleaf tree 1 m high: a forking trunk, limbs that reach into the crown, and small leaf sprays gathered in many little puffs
+    of uneven size over a lopsided crown, so its outline breaks up as a real one's does. (V, F, material)."""
+    rng = np.random.default_rng(seed)
+    lean = rng.normal(0, 0.02, 2)
+    wood = [WW.tube_mesh([(0, 0, -0.03), (0.3 * lean[0], 0.3 * lean[1], 0.14), (lean[0], lean[1], 0.32), (1.8 * lean[0], 1.8 * lean[1], 0.62)], 0.015, 7)]
+    top = np.array([lean[0], lean[1], low + 0.02])
+    # the crown: a lumpy egg, from low to 1; the puffs sit mostly near its skin
+    d = rng.normal(size=(puffs, 3))
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    lump = 1 + 0.20 * np.sin(3 * np.arctan2(d[:, 1], d[:, 0]) + rng.uniform(0, 6.28)) + 0.14 * np.sin(5 * d[:, 2] + rng.uniform(0, 6.28)) + rng.normal(0, 0.07, puffs)
+    half = (1 - low) / 2
+    r = rng.uniform(0.25, 1.0, puffs) ** 0.45 * lump
+    wide = 0.29 * squat * (1 - 0.22 * d[:, 2])
+    P = np.stack([d[:, 0] * r * wide, d[:, 1] * r * wide, low + half + d[:, 2] * r * half * 0.90], 1) + (*lean, 0)
+    size = rng.uniform(0.030, 0.082, puffs) * (0.75 + 0.35 * squat)
+    for k in rng.choice(puffs, 16, replace=False):
+        a = top + (P[k] - top) * 0.45 + (0, 0, 0.03)
+        wood.append(WW.tube_mesh([(0.7 * lean[0], 0.7 * lean[1], min(0.55, 0.5 * P[k][2])), a, P[k]], 0.0042, 5))
+    V, F = WW.merge_quads(wood)
+    n = len(V)
+    F, C = [tuple(f) for f in F], [0] * len(F)
+    pick = rng.choice(puffs, leaves, p=size**2 / (size**2).sum())
+    d = rng.normal(size=(leaves, 3))
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    Q = P[pick] + d * (size[pick] * rng.uniform(0.25, 1.0, leaves) ** 0.5 * (1 + 0.30 * (rng.random(leaves) < 0.12)))[:, None] * (1.15, 1.15, 0.72)
+    up = 0.6 * d + 0.5 * rng.normal(size=d.shape) + (0, 0, 0.45)
+    t = np.cross(up, rng.normal(size=d.shape))
+    t /= np.linalg.norm(t, axis=1, keepdims=True)
+    q = np.cross(up, t)
+    q /= np.linalg.norm(q, axis=1, keepdims=True)
+    w, h = 0.0042 * rng.uniform(0.6, 1.5, (leaves, 1)), 0.0068 * rng.uniform(0.6, 1.5, (leaves, 1))
+    X = np.stack([Q - h * q, Q + w * t, Q + h * q, Q - w * t], 1).reshape(-1, 3)
+    F += [(n + 4 * i, n + 4 * i + 1, n + 4 * i + 2, n + 4 * i + 3) for i in range(leaves)]
+    C += [1 + int(v) for v in rng.random(leaves) < 0.40]
+    return np.concatenate([V, X]), F, C
+
+
+def leaf(name, tone):
+    """Leaves that let some of the sun through, no two trees and no two boughs quite the same green."""
+    mt = R.pbr(name, tone, 0.62)
+    b = R.bsdf(mt)
+    b.inputs["Specular IOR Level"].default_value = 0.25
+    one = _n(mt, "ShaderNodeObjectInfo").outputs["Random"]
+    k = M(mt, "ADD", mul(mt, WW._noise(mt, WW._co(mt), 7.0, 3.0), 0.6), mul(mt, one, 0.55))
+    col = WW._mix(mt, WW._ramp(mt, k, 0.25, 0.85), tuple(0.72 * v for v in tone), (1.55 * tone[0], 1.22 * tone[1], 1.05 * tone[2]))
+    _l(mt, col, b.inputs["Base Color"])
+    haze(mt, 2600.0)
+    thin, both = _n(mt, "ShaderNodeBsdfTranslucent"), _n(mt, "ShaderNodeMixShader")
+    _l(mt, WW._hsv(mt, col, h=0.485, s=1.05, v=1.5), thin.inputs["Color"])
+    both.inputs[0].default_value = 0.38
+    air = next(ln.to_node for ln in mt.node_tree.links if ln.from_node == b)
+    _l(mt, b.outputs[0], both.inputs[1])
+    _l(mt, thin.outputs[0], both.inputs[2])
+    _l(mt, both.outputs[0], air.inputs[1])
+    return mt
+
+
 def trees(out):
-    mats = [haze(R.pbr("Tree bark", (0.050, 0.041, 0.032), 0.9))]
-    for name, c in (("Leaves in the sun", (0.052, 0.070, 0.022)), ("Leaves in shade", (0.026, 0.038, 0.015))):
-        m = R.pbr(name, c, 0.8)
-        R.bsdf(m).inputs["Specular IOR Level"].default_value = 0.2
-        mats.append(haze(m))
+    """A wood's edge well back from the road: trees of five patterns, turned and sized at random, brush filling in under them."""
+    mats = [haze(R.pbr("Tree bark", (0.060, 0.052, 0.043), 0.9), 2600.0), leaf("Leaves in the sun", (0.048, 0.072, 0.021)), leaf("Leaves in shade", (0.030, 0.043, 0.017))]
     src = []
-    for seed, squat, n in ((3, 1.0, 4200), (8, 1.2, 4200), (15, 0.8, 3000), (21, 1.6, 3000)):
-        V, F, C = CR.tree_mesh(seed, squat, n)
+    for seed, squat, n, low, puffs in ((3, 1.0, 21000, 0.22, 110), (8, 1.25, 23000, 0.20, 125), (15, 0.72, 15000, 0.16, 85), (27, 1.05, 19000, 0.28, 90), (21, 2.1, 9000, 0.02, 60)):
+        V, F, C = tree_mesh(seed, squat, n, low, puffs)
         o = WW.quads_obj(f"Tree pattern {seed}", V, F, mats, "scenery", fmat=C, smooth=False)
         o.location = (0, -5000.0, -200.0)
         src.append(o)
         out.append(o)
     rng = np.random.default_rng(31)
     spots = []
-    for y in np.arange(-380, 880, 5.0):  # the tree line on the right, thick and thin, and a farther one on the left
-        d = 58 + 22 * math.sin(y * 0.013) + 9 * math.sin(y * 0.041 + 1)
+    for y in np.arange(-380, 880, 5.0):  # the wood's edge on the right, thick and thin, and a farther one on the left
+        d = 74 + 20 * math.sin(y * 0.013) + 8 * math.sin(y * 0.041 + 1)
         for _ in range(3):
-            if rng.random() < 0.74:
-                spots.append((d + rng.normal(0, 8), y + rng.normal(0, 3), int(rng.integers(0, 3)), rng.uniform(6.5, 13.0)))
+            if rng.random() < 0.80:
+                spots.append((d + abs(rng.normal(0, 11)), y + rng.normal(0, 3), int(rng.integers(0, 4)), rng.uniform(7.0, 14.5)))
+        for _ in range(2):  # brush at its foot: no bare row of trunks
+            spots.append((d - 3 + rng.normal(0, 3), y + rng.normal(0, 2.5), 4, rng.uniform(1.6, 4.2)))
         if rng.random() < 0.7:
-            spots.append((-78 + 14 * math.sin(y * 0.017) + rng.normal(0, 6), y, int(rng.integers(0, 3)), rng.uniform(6.0, 12.0)))
-        if rng.random() < 0.22:
-            spots.append((rng.uniform(17, 34), y, 3, rng.uniform(1.0, 2.6)))
+            spots.append((-88 + 14 * math.sin(y * 0.017) + rng.normal(0, 6), y, int(rng.integers(0, 4)), rng.uniform(7.0, 13.0)))
+        if rng.random() < 0.18:
+            spots.append((rng.uniform(20, 38), y, 4, rng.uniform(0.8, 1.9)))
     for i, (x, y, k, h) in enumerate(spots):
         o = bpy.data.objects.new(f"Roadside tree {i}", src[k].data)
         bpy.context.collection.objects.link(o)
-        o.matrix_basis = Matrix.Translation((x, y, float(ground_z(x, y)) - 0.05)) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Diagonal((h, h, h, 1.0))
+        w = h * rng.uniform(0.85, 1.15)
+        o.matrix_basis = Matrix.Translation((x, y, float(ground_z(x, y)) - 0.05)) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Diagonal((w, w, h, 1.0))
         o["part"] = "scenery"
         out.append(o)
 
@@ -346,13 +441,15 @@ def build(Mt) -> dict:
     marks = []
     mat = rubber_marks()
     from . import tanker_geom as G
-    for i, y in enumerate((G.DRIVE_YS[0], G.TRAILER_YS[0])):
+    for i, y in enumerate((G.DRIVE_YS[0], G.TRAILER_YS[0], G.STEER_Y)):
         for s in (-1, 1):
-            for x in (G.OUTER_X, G.INNER_X):
-                o = WW.rects_obj(f"Skid mark {i} {s} {x}", [(s * x - 0.112, s * x + 0.112, -1.0, 0.0)], 0.0006 + 0.0004 * i, [mat], "graphic")
+            for x in ((G.STEER_X,) if y == G.STEER_Y else (G.OUTER_X, G.INNER_X)):
+                o = WW.rects_obj(f"Skid mark {i} {s} {x}", [(s * x - 0.128, s * x + 0.128, -1.0, 0.0)], 0.0006 + 0.0004 * i, [mat], "graphic")
                 o.visible_shadow = False
                 o["from_y"] = y
                 marks.append(o)
     for o in cross:
         o.hide_render = True
-    return {"plane": plane, "highway": highway, "cross": cross, "always": always, "marks": marks}
+    veils = []
+    clock = smoke(veils)
+    return {"smoke": veils, "smoke_clock": clock, "plane": plane, "highway": highway, "cross": cross, "always": always, "marks": marks}
