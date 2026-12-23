@@ -28,6 +28,7 @@ RAMP_FROM, RAMP = -0.32, math.tan(math.radians(9))
 SEAT_D = 0.0512  # the closed jaws' bore round the 50.8 mm neck (the design's 52 mm seat, drawn 0.2 mm off the steel)
 PIVOT, PIVOT_R = (-0.048, 0.050), 0.006  # the left jaw's 12 mm hinge pin
 JAW_Z = (-0.0878, -0.0630, -0.0362)  # the jaws' foot, the step from the head's bore to the neck's, their top
+LIP_Z = -0.0150  # the shut jaws' raised rear lip stands round the shoulder, up to just under the plate's skin: from behind it hides the pin
 FLOOR_Z = -0.088
 WINDOW = (0.112, -0.150, 0.300)  # the top-down cut over the jaws: half width, from y, to y
 PLUNGER_D, SPRING_OD, TRAVEL = 0.030, 0.025, 0.052

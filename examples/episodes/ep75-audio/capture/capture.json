@@ -63,9 +63,9 @@
         }
       ],
       "duration": 4.152,
-      "audio_sha256": "6e7e382d25a11075d8d5fa62443ea38b282eca38dd7ce9cbbc71379838bc75da",
-      "available_seconds": 3.31,
-      "fits": false
+      "audio_sha256": "e3b6fa0372ddda3dc68c9e51658b342b38e0b65165924ee74385dc73642af34b",
+      "available_seconds": 4.4,
+      "fits": true
     },
     {
       "text": "Fifty-three feet of trailer. A two-inch steel pin \u2014 fifty-one millimeters. A coffee mug could swallow it.",
@@ -154,12 +154,12 @@
         }
       ],
       "duration": 7.248,
-      "audio_sha256": "97cdfcb828f1199217308de69f870ed02cc7f02ddffc473504bcedfa834df0f0",
-      "available_seconds": 6.0200000000000005,
+      "audio_sha256": "5f5b3386513c4e119fa6450659735c87a3515fe3922a3f91215979e642834682",
+      "available_seconds": 7.0,
       "fits": false
     },
     {
-      "text": "So why doesn't it snap? Because the pin isn't carrying the weight. That rides on a greased steel plate. That's the fifth wheel. The pin only pulls, steers, and holds on \u2014 like a finger through a ring.",
+      "text": "So why doesn't it snap? The pin isn't carrying the weight. That rides on a greased plate. That's the fifth wheel. It only pulls, steers, and holds \u2014 like a finger through a ring.",
       "voice": "en-US-AndrewNeural",
       "rate": "-10%",
       "words": [
@@ -189,173 +189,153 @@
           "end": 1.433333
         },
         {
-          "text": "Because",
+          "text": "The",
           "start": 1.841666,
-          "end": 2.216666
-        },
-        {
-          "text": "the",
-          "start": 2.230541,
-          "end": 2.327749
+          "end": 2.049999
         },
         {
           "text": "pin",
-          "start": 2.341666,
-          "end": 2.674999
+          "start": 2.063875,
+          "end": 2.383333
         },
         {
           "text": "isn't",
-          "start": 2.688875,
-          "end": 2.938875
+          "start": 2.397208,
+          "end": 2.661083
         },
         {
           "text": "carrying",
-          "start": 2.952791,
-          "end": 3.397249
+          "start": 2.675,
+          "end": 3.119458
         },
         {
           "text": "the",
-          "start": 3.411125,
-          "end": 3.494458
+          "start": 3.133333,
+          "end": 3.230541
         },
         {
           "text": "weight",
-          "start": 3.508333,
-          "end": 3.883333
+          "start": 3.244458,
+          "end": 3.619458
         },
         {
           "text": "That",
-          "start": 4.286125,
-          "end": 4.55
+          "start": 4.022208,
+          "end": 4.272208
         },
         {
           "text": "rides",
-          "start": 4.563875,
-          "end": 4.855541
+          "start": 4.286125,
+          "end": 4.591666
         },
         {
           "text": "on",
-          "start": 4.869458,
-          "end": 4.966666
+          "start": 4.605541,
+          "end": 4.702749
         },
         {
           "text": "a",
-          "start": 4.980541,
-          "end": 5.049999
+          "start": 4.716666,
+          "end": 4.786124
         },
         {
           "text": "greased",
-          "start": 5.063875,
-          "end": 5.480541
-        },
-        {
-          "text": "steel",
-          "start": 5.494458,
-          "end": 5.786124
+          "start": 4.8,
+          "end": 5.230541
         },
         {
           "text": "plate",
-          "start": 5.8,
-          "end": 6.216666
+          "start": 5.244458,
+          "end": 5.647249
         },
         {
           "text": "That's",
-          "start": 6.619458,
-          "end": 6.897249
+          "start": 6.05,
+          "end": 6.327791
         },
         {
           "text": "the",
-          "start": 6.911125,
-          "end": 7.02225
+          "start": 6.341666,
+          "end": 6.452791
         },
         {
           "text": "fifth",
-          "start": 7.036125,
-          "end": 7.383333
+          "start": 6.466666,
+          "end": 6.813874
         },
         {
           "text": "wheel",
-          "start": 7.397208,
-          "end": 7.730541
+          "start": 6.827791,
+          "end": 7.161124
         },
         {
-          "text": "The",
-          "start": 8.133333,
-          "end": 8.327791
-        },
-        {
-          "text": "pin",
-          "start": 8.341666,
-          "end": 8.605541
+          "text": "It",
+          "start": 7.563875,
+          "end": 7.786083
         },
         {
           "text": "only",
-          "start": 8.619458,
-          "end": 8.841666
+          "start": 7.8,
+          "end": 8.05
         },
         {
           "text": "pulls",
-          "start": 8.855541,
-          "end": 9.355541
+          "start": 8.063875,
+          "end": 8.57775
         },
         {
           "text": "steers",
-          "start": 9.688875,
-          "end": 10.313875
+          "start": 8.883333,
+          "end": 9.508333
         },
         {
           "text": "and",
-          "start": 10.55,
-          "end": 10.661125
+          "start": 9.730541,
+          "end": 9.827749
         },
         {
           "text": "holds",
-          "start": 10.675,
-          "end": 11.036125
-        },
-        {
-          "text": "on",
-          "start": 11.05,
-          "end": 11.327791
+          "start": 9.841666,
+          "end": 10.383332
         },
         {
           "text": "like",
-          "start": 11.605541,
-          "end": 11.758332
+          "start": 10.702791,
+          "end": 10.855582
         },
         {
           "text": "a",
-          "start": 11.772208,
-          "end": 11.827749
+          "start": 10.869458,
+          "end": 10.924999
         },
         {
           "text": "finger",
-          "start": 11.841666,
-          "end": 12.272207
+          "start": 10.938875,
+          "end": 11.369416
         },
         {
           "text": "through",
-          "start": 12.286125,
-          "end": 12.452791
+          "start": 11.383333,
+          "end": 11.549999
         },
         {
           "text": "a",
-          "start": 12.466666,
-          "end": 12.536124
+          "start": 11.563875,
+          "end": 11.633333
         },
         {
           "text": "ring",
-          "start": 12.55,
-          "end": 12.897208
+          "start": 11.647208,
+          "end": 11.994416
         }
       ],
-      "duration": 13.32,
-      "audio_sha256": "bfb6176ee8ea36e4e9327e7d25e4d0c70f5020f6e1085f524f42a6043281a113",
-      "available_seconds": 11.5,
+      "duration": 12.408,
+      "audio_sha256": "7a4b0137f77ce52b4e3fe7a7d81ba9a72a6516e2bc27aeb6807735ea3ead2cff",
+      "available_seconds": 10.9,
       "fits": false
     },
     {
-      "text": "Underneath. The truck backs in. Two steel jaws snap shut behind a groove in the pin's neck \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it shut \u2014 unless a hand pulls the release handle. No hand, no escape.",
+      "text": "Underneath. The truck backs in. Two steel jaws snap shut behind the pin's neck groove \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it \u2014 unless a hand pulls the handle. No hand, no escape.",
       "voice": "en-US-AndrewNeural",
       "rate": "-10%",
       "words": [
@@ -397,347 +377,362 @@
         {
           "text": "jaws",
           "start": 3.327791,
-          "end": 3.702791
+          "end": 3.674999
         },
         {
           "text": "snap",
-          "start": 3.716666,
-          "end": 4.077791
+          "start": 3.688875,
+          "end": 4.036083
         },
         {
           "text": "shut",
-          "start": 4.091666,
-          "end": 4.327791
+          "start": 4.05,
+          "end": 4.258333
         },
         {
           "text": "behind",
-          "start": 4.341666,
-          "end": 4.758332
-        },
-        {
-          "text": "a",
-          "start": 4.772208,
-          "end": 4.8138739
-        },
-        {
-          "text": "groove",
-          "start": 4.827791,
-          "end": 5.133332
-        },
-        {
-          "text": "in",
-          "start": 5.147208,
-          "end": 5.202749
+          "start": 4.272208,
+          "end": 4.702749
         },
         {
           "text": "the",
-          "start": 5.216666,
-          "end": 5.299999
+          "start": 4.716666,
+          "end": 4.786124
         },
         {
           "text": "pin's",
-          "start": 5.313875,
-          "end": 5.647208
+          "start": 4.8,
+          "end": 5.119458
         },
         {
           "text": "neck",
-          "start": 5.661125,
-          "end": 5.938916
+          "start": 5.133333,
+          "end": 5.355541
+        },
+        {
+          "text": "groove",
+          "start": 5.369458,
+          "end": 5.674999
         },
         {
           "text": "CLANK",
-          "start": 5.980541,
-          "end": 6.452749
+          "start": 5.716666,
+          "end": 6.202791
         },
         {
           "text": "That's",
-          "start": 6.855541,
-          "end": 7.133332
+          "start": 6.605541,
+          "end": 6.883332
         },
         {
           "text": "the",
-          "start": 7.147208,
-          "end": 7.244416
+          "start": 6.897208,
+          "end": 6.994416
         },
         {
           "text": "locking",
-          "start": 7.258333,
-          "end": 7.647208
+          "start": 7.008333,
+          "end": 7.397208
         },
         {
           "text": "jaw",
-          "start": 7.661125,
-          "end": 8.02225
+          "start": 7.411125,
+          "end": 7.77225
         },
         {
           "text": "A",
-          "start": 8.425,
-          "end": 8.591666
+          "start": 8.175,
+          "end": 8.341666
         },
         {
           "text": "spring-loaded",
-          "start": 8.605541,
-          "end": 9.313874
+          "start": 8.355541,
+          "end": 9.049999
         },
         {
           "text": "plunger",
-          "start": 9.327791,
-          "end": 9.744457
+          "start": 9.063875,
+          "end": 9.494416
         },
         {
           "text": "locks",
-          "start": 9.758333,
-          "end": 10.091666
+          "start": 9.508333,
+          "end": 9.883333
         },
         {
           "text": "it",
-          "start": 10.105541,
-          "end": 10.202749
-        },
-        {
-          "text": "shut",
-          "start": 10.216666,
-          "end": 10.633332
+          "start": 9.897208,
+          "end": 10.008333
         },
         {
           "text": "unless",
-          "start": 11.091666,
-          "end": 11.383332
+          "start": 10.397208,
+          "end": 10.702749
         },
         {
           "text": "a",
-          "start": 11.397208,
-          "end": 11.4388739
+          "start": 10.716666,
+          "end": 10.7583319
         },
         {
           "text": "hand",
-          "start": 11.452791,
-          "end": 11.855582
+          "start": 10.772208,
+          "end": 11.174999
         },
         {
           "text": "pulls",
-          "start": 11.869458,
-          "end": 12.161124
+          "start": 11.188875,
+          "end": 11.480541
         },
         {
           "text": "the",
-          "start": 12.175,
-          "end": 12.272208
-        },
-        {
-          "text": "release",
-          "start": 12.286125,
-          "end": 12.633333
+          "start": 11.494458,
+          "end": 11.563916
         },
         {
           "text": "handle",
-          "start": 12.647208,
-          "end": 13.077749
+          "start": 11.577791,
+          "end": 12.049999
         },
         {
           "text": "No",
-          "start": 13.480541,
-          "end": 13.744416
+          "start": 12.452791,
+          "end": 12.716666
         },
         {
           "text": "hand",
-          "start": 13.758333,
-          "end": 14.105541
+          "start": 12.730541,
+          "end": 13.077749
         },
         {
           "text": "no",
-          "start": 14.522208,
-          "end": 14.661083
+          "start": 13.494458,
+          "end": 13.633333
         },
         {
           "text": "escape",
-          "start": 14.675,
-          "end": 15.133333
+          "start": 13.647208,
+          "end": 14.105541
         }
       ],
-      "duration": 15.552,
-      "audio_sha256": "ddc5b162d1d413f6f2b44c559f3000b203d0a79c3bc90e072ae9799fcb3f410f",
-      "available_seconds": 12.729999999999997,
+      "duration": 14.52,
+      "audio_sha256": "c2efc2bf85b37d0200eecac5ca63b14b3c651e82f8b64b3bf24eca1623d96424",
+      "available_seconds": 13.400000000000002,
       "fits": false
     },
     {
-      "text": "Back in too high, and the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. So truckers tug against locked brakes, then check with a flashlight.",
+      "text": "Back in too high, the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. Truckers tug against locked brakes, then check with a flashlight \u2014 if it's locked right, the jaws hide the pin.",
       "voice": "en-US-AndrewNeural",
       "rate": "-10%",
       "words": [
         {
           "text": "Back",
           "start": 0.1,
-          "end": 0.419458
+          "end": 0.433333
         },
         {
           "text": "in",
-          "start": 0.433333,
-          "end": 0.516666
+          "start": 0.447208,
+          "end": 0.530541
         },
         {
           "text": "too",
-          "start": 0.530541,
-          "end": 0.669416
+          "start": 0.544458,
+          "end": 0.697249
         },
         {
           "text": "high",
-          "start": 0.683333,
-          "end": 1.058333
-        },
-        {
-          "text": "and",
-          "start": 1.377791,
-          "end": 1.488916
+          "start": 0.711125,
+          "end": 1.141666
         },
         {
           "text": "the",
-          "start": 1.502791,
-          "end": 1.586124
+          "start": 1.391666,
+          "end": 1.488874
         },
         {
           "text": "pin",
-          "start": 1.6,
-          "end": 1.85
+          "start": 1.502791,
+          "end": 1.752791
         },
         {
           "text": "skates",
-          "start": 1.863875,
-          "end": 2.211083
+          "start": 1.766666,
+          "end": 2.127791
         },
         {
           "text": "across",
-          "start": 2.225,
-          "end": 2.572208
+          "start": 2.141666,
+          "end": 2.488874
         },
         {
           "text": "the",
-          "start": 2.586125,
-          "end": 2.669458
+          "start": 2.502791,
+          "end": 2.586124
         },
         {
           "text": "top",
-          "start": 2.683333,
-          "end": 3.072208
+          "start": 2.6,
+          "end": 3.002791
         },
         {
           "text": "The",
-          "start": 3.480541,
-          "end": 3.674999
+          "start": 3.411125,
+          "end": 3.605583
         },
         {
           "text": "jaws",
-          "start": 3.688875,
-          "end": 4.063875
+          "start": 3.619458,
+          "end": 3.994458
         },
         {
           "text": "clamp",
-          "start": 4.077791,
-          "end": 4.438916
+          "start": 4.008333,
+          "end": 4.369458
         },
         {
           "text": "on",
-          "start": 4.452791,
-          "end": 4.605582
+          "start": 4.383333,
+          "end": 4.536124
         },
         {
           "text": "air",
-          "start": 4.619458,
-          "end": 4.911124
+          "start": 4.55,
+          "end": 4.841666
         },
         {
           "text": "It",
-          "start": 5.313875,
-          "end": 5.522208
+          "start": 5.244458,
+          "end": 5.452791
         },
         {
           "text": "looks",
-          "start": 5.536125,
-          "end": 5.744458
+          "start": 5.466666,
+          "end": 5.674999
         },
         {
           "text": "hooked",
-          "start": 5.758333,
-          "end": 6.133333
+          "start": 5.688875,
+          "end": 6.063875
         },
         {
           "text": "until",
-          "start": 6.452791,
-          "end": 6.730582
+          "start": 6.383333,
+          "end": 6.661124
         },
         {
           "text": "it",
-          "start": 6.744458,
-          "end": 6.827791
+          "start": 6.675,
+          "end": 6.758333
         },
         {
           "text": "drops",
-          "start": 6.841666,
-          "end": 7.438874
+          "start": 6.772208,
+          "end": 7.369416
         },
         {
-          "text": "So",
-          "start": 7.841666,
-          "end": 8.119457
-        },
-        {
-          "text": "truckers",
-          "start": 8.133333,
-          "end": 8.591666
+          "text": "Truckers",
+          "start": 7.772208,
+          "end": 8.258333
         },
         {
           "text": "tug",
-          "start": 8.605541,
-          "end": 8.883332
+          "start": 8.272208,
+          "end": 8.522208
         },
         {
           "text": "against",
-          "start": 8.897208,
-          "end": 9.202749
+          "start": 8.536125,
+          "end": 8.869458
         },
         {
           "text": "locked",
-          "start": 9.216666,
-          "end": 9.494457
+          "start": 8.883333,
+          "end": 9.161124
         },
         {
           "text": "brakes",
-          "start": 9.508333,
-          "end": 10.022208
+          "start": 9.175,
+          "end": 9.675
         },
         {
           "text": "then",
-          "start": 10.3,
-          "end": 10.452791
+          "start": 9.911125,
+          "end": 10.077791
         },
         {
           "text": "check",
-          "start": 10.466666,
-          "end": 10.730541
+          "start": 10.091666,
+          "end": 10.355541
         },
         {
           "text": "with",
-          "start": 10.744458,
-          "end": 10.869458
+          "start": 10.369458,
+          "end": 10.480583
         },
         {
           "text": "a",
-          "start": 10.883333,
-          "end": 10.938874
+          "start": 10.494458,
+          "end": 10.549999
         },
         {
           "text": "flashlight",
-          "start": 10.952791,
-          "end": 11.661124
+          "start": 10.563875,
+          "end": 11.313875
+        },
+        {
+          "text": "if",
+          "start": 11.563875,
+          "end": 11.661083
+        },
+        {
+          "text": "it's",
+          "start": 11.675,
+          "end": 11.786125
+        },
+        {
+          "text": "locked",
+          "start": 11.8,
+          "end": 12.105541
+        },
+        {
+          "text": "right",
+          "start": 12.119458,
+          "end": 12.411124
+        },
+        {
+          "text": "the",
+          "start": 12.730541,
+          "end": 12.827749
+        },
+        {
+          "text": "jaws",
+          "start": 12.841666,
+          "end": 13.244457
+        },
+        {
+          "text": "hide",
+          "start": 13.258333,
+          "end": 13.494458
+        },
+        {
+          "text": "the",
+          "start": 13.508333,
+          "end": 13.563874
+        },
+        {
+          "text": "pin",
+          "start": 13.577791,
+          "end": 13.938916
         }
       ],
-      "duration": 12.072,
-      "audio_sha256": "1249a12f4dede1a7616eb41a0a03e83915247703d4ea90169abf91cb3898dc84",
-      "available_seconds": 10.380000000000003,
+      "duration": 14.352,
+      "audio_sha256": "a3af918b98adb289d307b9a17d6755faa5de00d0b1e493b25e980884e91f85dd",
+      "available_seconds": 13.5,
       "fits": false
     },
     {
-      "text": "On the highway, an eighty-thousand-pound rig pushes and pulls on that one little steel pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
+      "text": "On the highway, an eighty-thousand-pound rig pushes and pulls on one little pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
       "voice": "en-US-AndrewNeural",
       "rate": "-10%",
       "words": [
@@ -758,137 +753,127 @@
         },
         {
           "text": "an",
-          "start": 1.141666,
-          "end": 1.252791
+          "start": 1.169458,
+          "end": 1.280583
         },
         {
           "text": "eighty-thousand-pound",
-          "start": 1.308333,
+          "start": 1.322208,
           "end": 2.280541
         },
         {
           "text": "rig",
           "start": 2.294458,
-          "end": 2.558333
+          "end": 2.544458
         },
         {
           "text": "pushes",
-          "start": 2.572208,
-          "end": 3.002749
+          "start": 2.558333,
+          "end": 3.002791
         },
         {
           "text": "and",
-          "start": 3.016666,
-          "end": 3.127791
+          "start": 3.030541,
+          "end": 3.141666
         },
         {
           "text": "pulls",
-          "start": 3.141666,
-          "end": 3.516666
+          "start": 3.155541,
+          "end": 3.544416
         },
         {
           "text": "on",
-          "start": 3.530541,
-          "end": 3.627749
-        },
-        {
-          "text": "that",
-          "start": 3.641666,
-          "end": 3.808332
+          "start": 3.558333,
+          "end": 3.669458
         },
         {
           "text": "one",
-          "start": 3.822208,
-          "end": 4.030541
+          "start": 3.683333,
+          "end": 3.891666
         },
         {
           "text": "little",
-          "start": 4.044458,
-          "end": 4.280583
-        },
-        {
-          "text": "steel",
-          "start": 4.294458,
-          "end": 4.627791
+          "start": 3.905541,
+          "end": 4.141666
         },
         {
           "text": "pin",
-          "start": 4.641666,
-          "end": 4.961124
+          "start": 4.155541,
+          "end": 4.530541
         },
         {
           "text": "That's",
-          "start": 5.369458,
-          "end": 5.661124
+          "start": 4.938875,
+          "end": 5.230541
         },
         {
           "text": "the",
-          "start": 5.675,
-          "end": 5.786125
+          "start": 5.244458,
+          "end": 5.355583
         },
         {
           "text": "kingpin",
-          "start": 5.8,
-          "end": 6.272208
+          "start": 5.369458,
+          "end": 5.841666
         },
         {
           "text": "So",
-          "start": 6.675,
-          "end": 6.980541
+          "start": 6.244458,
+          "end": 6.549999
         },
         {
           "text": "why",
-          "start": 6.994458,
-          "end": 7.161124
+          "start": 6.563875,
+          "end": 6.730541
         },
         {
           "text": "does",
-          "start": 7.175,
-          "end": 7.313875
+          "start": 6.744458,
+          "end": 6.883333
         },
         {
           "text": "it",
-          "start": 7.327791,
-          "end": 7.411124
+          "start": 6.897208,
+          "end": 6.980541
         },
         {
           "text": "hold",
-          "start": 7.425,
-          "end": 7.855541
+          "start": 6.994458,
+          "end": 7.424999
         },
         {
           "text": "Now",
-          "start": 8.258333,
-          "end": 8.494458
+          "start": 7.827791,
+          "end": 8.063916
         },
         {
           "text": "you",
-          "start": 8.508333,
-          "end": 8.633333
+          "start": 8.077791,
+          "end": 8.202791
         },
         {
           "text": "know",
-          "start": 8.647208,
-          "end": 8.869416
+          "start": 8.216666,
+          "end": 8.438874
         },
         {
           "text": "what's",
-          "start": 8.883333,
-          "end": 9.063874
+          "start": 8.452791,
+          "end": 8.633332
         },
         {
           "text": "underneath",
-          "start": 9.077791,
-          "end": 9.674999
+          "start": 8.647208,
+          "end": 9.244416
         }
       ],
-      "duration": 10.08,
-      "audio_sha256": "bfabc8e3eb348956b9bf08fedbe30b701913ebc091e022f5b8957a173c136175",
-      "available_seconds": 9.46,
+      "duration": 9.648,
+      "audio_sha256": "7cec84f3ef1101177a197484eea1b957982d91756aed0da36b89a5a378e243d2",
+      "available_seconds": 9.199999999999996,
       "fits": false
     }
   ],
-  "total_speech_seconds": 62.424,
+  "total_speech_seconds": 62.328,
   "target_seconds": 30,
   "production_approved": false
 }

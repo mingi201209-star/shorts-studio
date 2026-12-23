@@ -55,6 +55,7 @@ CLAIMS = [
     claim(5, "drops", "event", ("nose",), key="dropped", to=True),
     claim(5, "tug", "event", ("coupling",), key="tugged", to=True),
     claim(5, "locked", "event", ("coupling",), key="tug_held", to=True),
+    claim(5, "locked", "exempt", (), k=2, why="CHP-83.2 10.6.9(b): with the jaws fully engaged the kingpin is not visible; the lock is already home (E6/D4) and this clause shows its result"),
     claim(5, "check", "event", ("jaws",), key="checked", to=True),
     claim(5, "flashlight", "visible", ("jaws",)),
     claim(6, "rig", "visible", ("rig",)),
@@ -70,7 +71,7 @@ CLAIMS = [
 SUBJECTS = {
     "A1-shock": ("rig",), "A2-xray": ("pin", "pin and mug", "ghost mug"), "B1-length": ("trailer",), "B2-pin": ("pin", "neck"), "B3-mug": ("mug", "pin and mug"), "C1-why": ("jaw and pin",), "C2-weight": ("load", "fifth wheel"), "C3-plate": ("greased top",),
     "C4-fifthwheel": ("fifth wheel",), "C5-work": ("jaws",), "C6-ring": ("pin in ring",), "D1-under": ("fifth wheel",), "D2-align": ("jaws",), "D3-snap": ("jaws",), "D4-clank": ("jaws",), "D5-plunger": ("plunger",),
-    "D6-release": ("handle", "hand"), "D7-nohand": ("jaws", "lock"), "E1-high": ("coupling",), "E2-skate": ("pin",), "E3-air": ("jaws",), "E4-looks": ("nose",), "E5-drop": ("nose",), "E6-tug": ("coupling",), "E7-flash": ("jaws",),
+    "D6-release": ("handle", "hand"), "D7-nohand": ("jaws", "lock"), "E1-high": ("coupling",), "E2-skate": ("pin",), "E3-air": ("jaws",), "E4-looks": ("nose",), "E5-drop": ("nose",), "E6-tug": ("coupling",), "E7-flash": ("jaws",), "E8-hidden": ("jaws",),
     "F1-highway": ("rig",), "F2-pushpull": ("force", "pin"), "F3-kingpin": ("pin",), "F4-loop": ("rig",),
 }
 RING_PX = {"pin": 215}  # its radius at 1080 px; the wide highway view asks for a smaller one

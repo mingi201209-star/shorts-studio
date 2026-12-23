@@ -235,16 +235,16 @@ SHOTS = [
     shot("B2-pin", (2, "a"), "pin", look((0, -0.010, 0.050), 90, 9, 0.150, 0.85, 0.11), part="pin", push=0.07),
     shot("B3-mug", (2, "a", 2), "mug", look((0, -0.012, 0.062), 90, 12, 0.300, 1.25, 0.11), part="pin and mug", push=0.04),
     shot("C1-why", (3,), "why", look((0, 0.0, -0.040), 100, 6, 0.290, 1.6, 0.11), part="jaw and pin", push=0.10),
-    shot("C2-weight", (3, "because"), "weight", look((0, -0.02, 0.24), 90, 4, 1.12, 5.0, 0.10), part="load"),
+    shot("C2-weight", (3, "the", 1), "weight", look((0, -0.02, 0.24), 90, 4, 1.12, 5.0, 0.10), part="load"),
     shot("C3-plate", (3, "that"), "grease", look((-0.10, -0.02, 0.0), 62, 43, 1.10, 3.0, 0.12), part="greased top"),
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
-    shot("C5-work", (3, "the", 4), "work", RIDER, part="jaws", push=0.10),
+    shot("C5-work", (3, "it", 2), "work", RIDER, part="jaws", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
     shot("D1-under", (4,), "under", look((0, 1.45, -0.055), 168, -0.4, 1.07, 2.9, 0.09), part="fifth wheel", to=(look((0, 1.18, -0.055), 173, -0.4, 1.05, 2.5, 0.09), 0.0, 1.9), ride=None, push=0.0),
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
-    shot("D5-plunger", (4, "a", 2), "plunger", look((0, 0.120, -0.045), 122, 21, 0.40, 1.8, 0.12), part="plunger"),
+    shot("D5-plunger", (4, "spring-loaded"), "plunger", look((0, 0.120, -0.045), 122, 21, 0.40, 1.8, 0.12), part="plunger"),
     shot("D6-release", (4, "unless"), "release", look((-0.610, 0.310, -0.045), 60, 18, 0.40, 1.5, 0.12), part="handle"),
     shot("D7-nohand", (4, "no"), "nohand", look((-0.09, 0.085, -0.05), 148, 47, 0.70, 2.6, 0.12), part="lock", out="whip"),
     shot("E1-high", (5,), "high", look((0, 0.22, 0.04), 84, 3.0, 1.75, 6.0, 0.10), "HIGH HOOK", subject="coupling", ride=None),
@@ -252,8 +252,9 @@ SHOTS = [
     shot("E3-air", (5, "the", 3), "air", dict(JAWS, az=164, el=44), part="jaws"),
     shot("E4-looks", (5, "it"), "looks", look((0, -1.0, 0.55), 52, 1.0, 7.6, 14.0, 0.10), subject="nose", ride=None),
     shot("E5-drop", (5, "until"), "drop", look((0, -1.15, 0.30), 72, 1.5, 5.4, 11.0, 0.10), subject="nose", ride=None, push=0.03),
-    shot("E6-tug", (5, "so"), "tug", look((0, -0.02, -0.07), 86, 5, 1.04, 4.0, 0.12), part="coupling", ride=None),
-    shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None, out="whip"),
+    shot("E6-tug", (5, "truckers"), "tug", look((0, -0.02, -0.07), 86, 5, 1.04, 4.0, 0.12), part="coupling", ride=None),
+    shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None),
+    shot("E8-hidden", (5, "if"), "flash", look((0.0, -0.05, -0.052), 175, 2.5, 0.235, 0.95, 0.13), part="jaws", ride=None, out="whip"),
     shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(("w", 6, "highway", 1, 0.1), "pin"), push=0.06),
     shot("F2-pushpull", (6, "pushes"), "forces", look((0, 0.0, -0.045), 90, 4, 0.47, 2.0, 0.12), part="force", push=0.05),
     shot(REVEAL, (6, "that's"), "hero", look((0, 0, 0.052), 98, 13, 0.150, 0.80, 0.11), "KINGPIN", "pin", push=0.08),
@@ -372,11 +373,11 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         s.update(force_push=round(push, 4), force_pull=round(pull, 4))
     elif kind == "weight":
         s.update(CUT, lines=False)
-        a, e = t0, W(3, "weight") + 0.06  # (coming down all through the line: in the picture by the shot's middle)
+        a, e = t0, W(3, "weight") + 0.06  # (coming down all through the line, whole in the picture from its first frame)
         k = min(1.0, max(0.0, (t - a) / (e - a))) ** 1.7
         s["load"] = round(k, 4)
         settle = 0.010 * math.exp(-(t - e) / 0.12) * math.sin((t - e) * 34) if t > e else 0.0
-        props["Load arrows"] = ("C", tr(-0.034, 0, 0.004 + 1.15 * (1 - k) + abs(settle)))
+        props["Load arrows"] = ("C", tr(-0.034, 0, 0.004 + 0.40 * (1 - k) + abs(settle)))
         props["Load column"] = ("C", tr(-0.014, 0, 0.0105))
     elif kind == "why":
         s.update(CUT, lines=False)
@@ -513,7 +514,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         a = W(5, "check") + 0.06
         s.update(_yard())
         s["legs"] = rig.legs_down(0.0) - 0.045
-        s["beam"] = 1.0 if t >= t0 + 0.12 else 0.0
+        s["beam"] = 1.0 if label == "E8-hidden" or t >= t0 + 0.12 else 0.0
         k = ramp(t, a - 0.12, a + 0.20)
         sway = 0.012 * math.sin((t - a) * 5.0)
         at = np.array([0.104, -0.40, -0.150])
@@ -522,6 +523,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
         m = tr(*at, aim)
         props.update({"Torch": ("C", m), "Torch lens": ("C", m), "Torch beam": ("C", m @ tr(0, -0.046, 0) @ np.diag([1, 0.84, 1, 1.0]))})
+        props["Lip grease"] = ("F", tr())
         props["Glove"] = ("C", m @ tr(0, 0.068, 0, rot("y", math.radians(-25))) @ np.diag([1, 1, 1, 1.0]))
         s.update(free=("torch", "glove"), on_jaws=round(k, 4))
     s.setdefault("free", ())
@@ -660,7 +662,7 @@ def visible_action(rows=None):
         ("D4-clank", "the jaws home on the clank", ev("jaw_home")), ("D5-plunger", "the plunger driven home", ev("plunger_locked")), ("D6-release", "the handle pulled with the jaws still shut", lambda a: ev("handle_pulled")(a) and all(r["jaw"] == 0 for r in a)),
         ("D7-nohand", "a tug the lock takes", lambda a: any(r["events"]["pulled"] for r in a) and all(r["events"]["jaw_home"] for r in a)), ("E1-high", "daylight over the plate", lambda a: all(r["dz"] > 0.1 for r in a) and goes("gap", 0.2)(a)),
         ("E2-skate", "the pin crossing the plate's top", ev("skated")), ("E3-air", "the jaws shut on nothing", ev("jaws_empty")), ("E4-looks", "a rig that stands still", lambda a: a[0]["gap"] == a[-1]["gap"]), ("E5-drop", "the nose falling", ev("dropped")),
-        ("E6-tug", "the tug against locked wheels", lambda a: ev("tugged")(a) and all(r["locked"] for r in a)), ("E7-flash", "the light on the shut jaws", lambda a: ev("checked")(a) and all(r["events"]["jaw_home"] for r in a)),
+        ("E6-tug", "the tug against locked wheels", lambda a: ev("tugged")(a) and all(r["locked"] for r in a)), ("E7-flash", "the light on the shut jaws", lambda a: ev("checked")(a) and all(r["events"]["jaw_home"] for r in a)), ("E8-hidden", "the shut jaws hiding the pin", lambda a: all(r["events"]["jaw_home"] and r["events"]["checked"] for r in a)),
         ("F2-pushpull", "the push, then the pull", lambda a: a[-1]["events"]["pushed"] and a[-1]["events"]["pulled"] and not a[0]["events"]["pulled"]), (REVEAL, "the kingpin as it is named", lambda a: all(r["events"]["named_kingpin"] for r in a)),
         ("F4-loop", "the shell whole again", lambda a: a[-1]["ghost"] == 0 and a[-1]["s"] < 0),
     ]:
@@ -749,7 +751,7 @@ def still_frames():
         a, e = s["t0"], s["t1"]
         t = {"A1-shock": 0.0, "A2-xray": word_at(1, "mug") + 0.2, "B1-length": a + 0.42, "B3-mug": word_at(2, "swallow") + 0.02, "C2-weight": word_at(3, "weight") + 0.20, "C5-work": word_at(3, "pulls") + 0.35, "C6-ring": word_at(3, "ring") + 0.15,
              "D1-under": word_at(4, "backs") + 0.40, "D4-clank": word_at(4, "clank") + 0.12, "D5-plunger": word_at(4, "locks") + 0.20, "D6-release": word_at(4, "pulls") + 0.36, "D7-nohand": word_at(4, "escape") + 0.15, "E2-skate": word_at(5, "skates") + 0.12,
-             "E3-air": word_at(5, "clamp") + 0.25, "E5-drop": e - 0.10, "E6-tug": word_at(5, "locked") + 0.25, "E7-flash": word_at(5, "flashlight") + 0.10, "F2-pushpull": word_at(6, "pulls") + 0.30, "F4-loop": (frame_count() - 1) / FPS}.get(s["label"], a + 0.62 * (e - a))
+             "E3-air": word_at(5, "clamp") + 0.25, "E5-drop": e - 0.10, "E6-tug": word_at(5, "locked") + 0.25, "E7-flash": word_at(5, "flashlight") + 0.10, "E8-hidden": word_at(5, "hide") + 0.12, "F2-pushpull": word_at(6, "pulls") + 0.30, "F4-loop": (frame_count() - 1) / FPS}.get(s["label"], a + 0.62 * (e - a))
         t = min(t, e - 1.5 / FPS) if s["label"] != "F4-loop" else t
         out.append((max(math.ceil(a * FPS - 1e-9), int(round(t * FPS, 6))), s["label"]))
     return out

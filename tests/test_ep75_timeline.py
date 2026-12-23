@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from benchmarks.kingpin_coupling import build_audio  # noqa: E402
 from benchmarks.kingpin_coupling import kingpin_timeline as tl  # noqa: E402
+from benchmarks.kingpin_coupling.kingpin_say_show import box01  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "benchmarks/kingpin_coupling"
@@ -34,8 +35,8 @@ def test_timeline_gate(name):
 
 
 def test_the_words_are_measured():
-    assert not tl.estimated() and tl.frame_count() == 1337 and 53 <= tl.film_seconds() <= 57 and tl.first_word_s() < 0.15
-    assert len(tl.segments()) == 29 and [c["text"] for c in tl.cards()] == ["40 TONS", "FIFTH WHEEL", "LOCKING JAWS", "HIGH HOOK", "KINGPIN"]
+    assert not tl.estimated() and tl.frame_count() == 1334 and 53 <= tl.film_seconds() <= 57 and tl.first_word_s() < 0.15
+    assert len(tl.segments()) == 30 and [c["text"] for c in tl.cards()] == ["40 TONS", "FIFTH WHEEL", "LOCKING JAWS", "HIGH HOOK", "KINGPIN"]
 
 
 def test_the_voice_is_one_constant():
@@ -58,6 +59,18 @@ def test_events_flip_inside_their_shots():
 def test_the_loaded_pin_is_never_shown_carrying_weight():
     st = [r for r in rows() if r["segment"] == "C2-weight"][-1]
     assert st["load"] == 1.0 and "Load arrows" in st["props"] and st["coupled"]
+
+
+def test_the_load_arrows_are_whole_in_every_frame():
+    for r in rows():
+        if r["segment"] == "C2-weight":
+            x0, x1, y0, y1 = box01(r, "load")
+            assert 0.02 < x0 and x1 < 0.98 and 0.40 < y0 and y1 < 0.97, (r["frame"], x0, x1, y0, y1)
+
+
+def test_the_torch_is_on_from_e8s_first_frame():
+    assert all(r["beam"] == 1.0 for r in rows() if r["segment"] == "E8-hidden")
+    assert [r["beam"] for r in rows() if r["segment"] == "E7-flash"][0] == 0.0
 
 
 def test_visible_action_fails_on_a_frozen_film():

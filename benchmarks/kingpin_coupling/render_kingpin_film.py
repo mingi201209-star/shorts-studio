@@ -52,10 +52,13 @@ NOT_PARTS = (None, "graphic", "scenery", "fx")
 SEATS = rig.SEATS
 # parts with sheared or machined edges; the rolled, turned and cast ones are rounded already
 BEVELLED = ("tractor_frame", "landing_gear", "van_bogie", "steps", "cab_guard")
-FILL = {"C1-why": 5.0, "C2-weight": 5.0, "C3-plate": 5.0, "C5-work": 8.0, "C6-ring": 9.0, "D1-under": 45.0, "D2-align": 9.0, "D3-snap": 9.0, "D4-clank": 9.0, "D5-plunger": 6.0, "D6-release": 5.0, "D7-nohand": 8.0, "E1-high": 6.0, "E2-skate": 6.0, "E3-air": 9.0, "E7-flash": 14.0, "F2-pushpull": 6.0}  # W at a metre
-EXPOSE = {"C1-why": 0.35, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 1.3}  # (stops over the film's own exposure)
+FILL = {"C1-why": 7.0, "C2-weight": 5.0, "C3-plate": 5.0, "C5-work": 8.0, "C6-ring": 9.0, "D1-under": 45.0, "D2-align": 9.0, "D3-snap": 9.0, "D4-clank": 9.0, "D5-plunger": 6.0, "D6-release": 5.0, "D7-nohand": 8.0, "E1-high": 6.0, "E2-skate": 6.0, "E3-air": 9.0, "E7-flash": 14.0, "E8-hidden": 14.0, "F2-pushpull": 6.0}  # W at a metre
+EXPOSE = {"C1-why": 0.85, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 1.3, "E8-hidden": 1.3}  # (stops over the film's own exposure)
+# Daylight come back up off the sunlit ground at the rig's side, where no lamp of the look reaches: (W, from, to, metres across), in the coupling's frame.
+BOUNCE = {"D1-under": (85.0, (0.8, -2.8, -0.85), (0.0, 0.2, 0.0), 1.8), "C1-why": (6.0, (-1.3, -0.5, -0.75), (0.0, 0.0, -0.05), 0.9),
+          "E7-flash": (34.0, (-0.70, -1.45, -0.95), (0.0, 0.0, -0.10), 1.2), "E8-hidden": (8.0, (-0.50, -1.00, -0.45), (0.0, 0.0, -0.06), 0.8)}
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
-TORCH_W = 38.0
+TORCH_W = {"E7-flash": (20.0, 2.2, (0.42, -1.05, -0.12)), "E8-hidden": (11.0, 3.2, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
 XRAY = ("A2-xray", "E6-tug", "F2-pushpull")  # close x-rays: what is cleared throws no shadow on the coupling either
 # hidden once the x-ray is on: what lies behind the outer skin would only be more layers to look through
 INNER = ("Cab inside", "Cab seats", "Cab trim", "Cab lines", "Van beams", "Van deck", "Van rivets", "Van seal", "Van door hardware", "Wipers", "Door handles")
@@ -106,14 +109,17 @@ def build(source=None, samples=16, fx=True, trees=False):
     road = kingpin_road.build(Mt, truck)
     knobs = {k: [n.outputs[0] for m in bpy.data.materials if m.use_nodes for n in m.node_tree.nodes if n.type == "VALUE" and n.name == k] for k in KNOBS}
     lamp = bpy.data.objects.new("Torch lamp", bpy.data.lights.new("Torch lamp", "SPOT"))
-    lamp.data.energy, lamp.data.spot_size, lamp.data.spot_blend, lamp.data.shadow_soft_size, lamp.data.color = TORCH_W, math.radians(21), 0.45, 0.012, (1.0, 0.93, 0.80)
+    lamp.data.energy, lamp.data.spot_size, lamp.data.spot_blend, lamp.data.shadow_soft_size, lamp.data.color = TORCH_W["E7-flash"][0], math.radians(24), 0.80, 0.012, (1.0, 0.93, 0.80)
     lamp.rotation_mode = "QUATERNION"
     sc.collection.objects.link(lamp)
     glow = bpy.data.objects.new("Torch bounce", bpy.data.lights.new("Torch bounce", "POINT"))  # the beam's light come back off the plate
-    glow.data.energy, glow.data.shadow_soft_size, glow.data.color = 2.2, 0.16, (1.0, 0.93, 0.80)
+    glow.data.energy, glow.data.shadow_soft_size, glow.data.color = TORCH_W["E7-flash"][1], 0.16, (1.0, 0.93, 0.80)
     sc.collection.objects.link(glow)
+    bounce = bpy.data.objects.new("Ground bounce", bpy.data.lights.new("Ground bounce", "AREA"))
+    bounce.data.shape, bounce.data.color, bounce.visible_camera, bounce.hide_render = "DISK", (1.0, 0.965, 0.91), False, True
+    sc.collection.objects.link(bounce)
     bpy.context.view_layer.update()
-    ctx = dict(sc=sc, cam=cam, truck=truck, road=road, light=light, knobs=knobs, lamp=lamp, glow=glow, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={})
+    ctx = dict(sc=sc, bounce=bounce, cam=cam, truck=truck, road=road, light=light, knobs=knobs, lamp=lamp, glow=glow, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={})
     ctx["ghosts"] = {Mt[k].name for k in TS.GHOSTS}
     plain = {Mt[k].name: Mt[k + " ghost"] for k in TS.GHOSTS}
     ctx["swaps"] = [(o, s) for o, s in ((o, [(i, plain[m.name]) for i, m in enumerate(o.data.materials) if m.name in plain]) for o in truck.values()) if s]
@@ -249,8 +255,17 @@ def pose_only(ctx, st, keep=None):
         _show([ctx["truck"][name]], False)
     ctx["lamp"].hide_render = ctx["glow"].hide_render = not st["beam"]
     if st["beam"]:
-        ctx["glow"].matrix_world = Matrix((rig.frames(st)["M"] @ rig.tr(0.42, -1.05, -0.12)).tolist())
+        ctx["glow"].matrix_world = Matrix((rig.frames(st)["M"] @ rig.tr(*TORCH_W[st["segment"]][2])).tolist())
+        ctx["lamp"].data.energy, ctx["glow"].data.energy = TORCH_W[st["segment"]][:2]
         ctx["lamp"].matrix_world = Matrix((P["Torch"] @ rig.tr(0, -0.050, 0, rig.rot("x", -math.pi / 2))).tolist())
+    spec = BOUNCE.get(st["segment"])
+    ctx["bounce"].hide_render = spec is None
+    if spec:
+        watts, at, to, size = spec
+        m = rig.frames(st)["M"] if st["place"] == "highway" else rig.tr(*rig.KP)
+        at, to = (Vector((m @ (*p, 1.0))[:3]) for p in (at, to))
+        ctx["bounce"].matrix_world = Matrix.LocRotScale(at, (to - at).to_track_quat("-Z", "Y"), None)
+        ctx["bounce"].data.energy, ctx["bounce"].data.size = watts, size
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     w = FILL.get(st["segment"], 0.0)
     ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=0.0)

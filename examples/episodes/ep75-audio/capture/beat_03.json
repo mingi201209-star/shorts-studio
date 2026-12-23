@@ -1,5 +1,5 @@
 {
-  "text": "So why doesn't it snap? Because the pin isn't carrying the weight. That rides on a greased steel plate. That's the fifth wheel. The pin only pulls, steers, and holds on \u2014 like a finger through a ring.",
+  "text": "So why doesn't it snap? The pin isn't carrying the weight. That rides on a greased plate. That's the fifth wheel. It only pulls, steers, and holds \u2014 like a finger through a ring.",
   "voice": "en-US-AndrewNeural",
   "rate": "-10%",
   "words": [
@@ -29,168 +29,148 @@
       "end": 1.433333
     },
     {
-      "text": "Because",
+      "text": "The",
       "start": 1.841666,
-      "end": 2.216666
-    },
-    {
-      "text": "the",
-      "start": 2.230541,
-      "end": 2.327749
+      "end": 2.049999
     },
     {
       "text": "pin",
-      "start": 2.341666,
-      "end": 2.674999
+      "start": 2.063875,
+      "end": 2.383333
     },
     {
       "text": "isn't",
-      "start": 2.688875,
-      "end": 2.938875
+      "start": 2.397208,
+      "end": 2.661083
     },
     {
       "text": "carrying",
-      "start": 2.952791,
-      "end": 3.397249
+      "start": 2.675,
+      "end": 3.119458
     },
     {
       "text": "the",
-      "start": 3.411125,
-      "end": 3.494458
+      "start": 3.133333,
+      "end": 3.230541
     },
     {
       "text": "weight",
-      "start": 3.508333,
-      "end": 3.883333
+      "start": 3.244458,
+      "end": 3.619458
     },
     {
       "text": "That",
-      "start": 4.286125,
-      "end": 4.55
+      "start": 4.022208,
+      "end": 4.272208
     },
     {
       "text": "rides",
-      "start": 4.563875,
-      "end": 4.855541
+      "start": 4.286125,
+      "end": 4.591666
     },
     {
       "text": "on",
-      "start": 4.869458,
-      "end": 4.966666
+      "start": 4.605541,
+      "end": 4.702749
     },
     {
       "text": "a",
-      "start": 4.980541,
-      "end": 5.049999
+      "start": 4.716666,
+      "end": 4.786124
     },
     {
       "text": "greased",
-      "start": 5.063875,
-      "end": 5.480541
-    },
-    {
-      "text": "steel",
-      "start": 5.494458,
-      "end": 5.786124
+      "start": 4.8,
+      "end": 5.230541
     },
     {
       "text": "plate",
-      "start": 5.8,
-      "end": 6.216666
+      "start": 5.244458,
+      "end": 5.647249
     },
     {
       "text": "That's",
-      "start": 6.619458,
-      "end": 6.897249
+      "start": 6.05,
+      "end": 6.327791
     },
     {
       "text": "the",
-      "start": 6.911125,
-      "end": 7.02225
+      "start": 6.341666,
+      "end": 6.452791
     },
     {
       "text": "fifth",
-      "start": 7.036125,
-      "end": 7.383333
+      "start": 6.466666,
+      "end": 6.813874
     },
     {
       "text": "wheel",
-      "start": 7.397208,
-      "end": 7.730541
+      "start": 6.827791,
+      "end": 7.161124
     },
     {
-      "text": "The",
-      "start": 8.133333,
-      "end": 8.327791
-    },
-    {
-      "text": "pin",
-      "start": 8.341666,
-      "end": 8.605541
+      "text": "It",
+      "start": 7.563875,
+      "end": 7.786083
     },
     {
       "text": "only",
-      "start": 8.619458,
-      "end": 8.841666
+      "start": 7.8,
+      "end": 8.05
     },
     {
       "text": "pulls",
-      "start": 8.855541,
-      "end": 9.355541
+      "start": 8.063875,
+      "end": 8.57775
     },
     {
       "text": "steers",
-      "start": 9.688875,
-      "end": 10.313875
+      "start": 8.883333,
+      "end": 9.508333
     },
     {
       "text": "and",
-      "start": 10.55,
-      "end": 10.661125
+      "start": 9.730541,
+      "end": 9.827749
     },
     {
       "text": "holds",
-      "start": 10.675,
-      "end": 11.036125
-    },
-    {
-      "text": "on",
-      "start": 11.05,
-      "end": 11.327791
+      "start": 9.841666,
+      "end": 10.383332
     },
     {
       "text": "like",
-      "start": 11.605541,
-      "end": 11.758332
+      "start": 10.702791,
+      "end": 10.855582
     },
     {
       "text": "a",
-      "start": 11.772208,
-      "end": 11.827749
+      "start": 10.869458,
+      "end": 10.924999
     },
     {
       "text": "finger",
-      "start": 11.841666,
-      "end": 12.272207
+      "start": 10.938875,
+      "end": 11.369416
     },
     {
       "text": "through",
-      "start": 12.286125,
-      "end": 12.452791
+      "start": 11.383333,
+      "end": 11.549999
     },
     {
       "text": "a",
-      "start": 12.466666,
-      "end": 12.536124
+      "start": 11.563875,
+      "end": 11.633333
     },
     {
       "text": "ring",
-      "start": 12.55,
-      "end": 12.897208
+      "start": 11.647208,
+      "end": 11.994416
     }
   ],
-  "duration": 13.32,
-  "audio_sha256": "bfb6176ee8ea36e4e9327e7d25e4d0c70f5020f6e1085f524f42a6043281a113",
-  "available_seconds": 11.5,
+  "duration": 12.408,
+  "audio_sha256": "7a4b0137f77ce52b4e3fe7a7d81ba9a72a6516e2bc27aeb6807735ea3ead2cff",
+  "available_seconds": 10.9,
   "fits": false
 }

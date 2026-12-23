@@ -180,7 +180,7 @@ CUES = {  # shot: what is heard in it (docs/episodes/ep75-plan.md prints this ta
     "C3-plate": "grease pressed flat, twice", "C4-fifthwheel": "a soft clang", "C5-work": "a tok for the pull, a small squeal for the steer, a clunk for the hold", "C6-ring": "a slide and a clean click", "D1-under": "a deep swell, brake air, a creak",
     "D2-align": "three small ticks", "D3-snap": "a slow sweep and the jaws' creak", "D4-clank": "CLANK, then a splat of grease; a thud for the tug", "D5-plunger": "the plunger's slide, its spring, a click home", "D6-release": "the latch, the handle's slide and stop",
     "D7-nohand": "two dull tugs that move nothing", "E1-high": "a diesel idling in a yard, brake air", "E2-skate": "steel skating over greased steel", "E3-air": "a hollow snap with no ring at all", "E4-looks": "the yard, almost quiet", "E5-drop": "the nose lands on its legs and rattles",
-    "E6-tug": "the engine lugs, the frame creaks", "E7-flash": "the torch's click", "F1-highway": "the rig at speed again", "F2-pushpull": "a thump for the push, a higher one for the pull", "F3-kingpin": "the name's sting", "F4-loop": "the rig at speed, running into frame 0",
+    "E6-tug": "the engine lugs, the frame creaks", "E7-flash": "the torch's click", "E8-hidden": "the yard, almost quiet: only the shut jaws, then a whoosh out", "F1-highway": "the rig at speed again", "F2-pushpull": "a thump for the push, a higher one for the pull", "F3-kingpin": "the name's sting", "F4-loop": "the rig at speed, running into frame 0",
 }
 
 

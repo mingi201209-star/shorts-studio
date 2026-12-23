@@ -36,6 +36,19 @@ def test_shut_jaws_hold_the_head():
     assert bore < head - 8, "the head cannot pull through"
 
 
+def test_shut_jaws_and_grease_leave_no_slit_onto_the_pin():
+    """From behind, down the throat: the jaws' lip and the grease on it cover the pin's whole height ("the jaws hide the pin")."""
+    jaws = np.concatenate([F.jaw(s)[0] for s in (-1, 1)])
+    lip = jaws[jaws[:, 2] > K.JAW_Z[2] + 0.002]
+    assert abs(lip[:, 2].max() - K.LIP_Z) < 5e-4 and K.LIP_Z < -K.SKIN, "it swings under the plate's skin"
+    assert np.hypot(*lip[:, :2].T).min() > K.SHOULDER_D / 2 + 0.001 and lip[:, 1].max() < 0.0, "it clears the shoulder, and stands behind the pin only"
+    assert jaws[:, 2].min() < -K.PIN_H and lip[:, 0].max() > K.SHOULDER_D / 2 and lip[:, 0].min() < -K.SHOULDER_D / 2
+    roll = F.lip_grease()[0]
+    assert roll[:, 2].min() - K.LIP_Z < 5e-4 and roll[:, 2].max() > -5e-4 and roll[:, 0].max() > K.THROAT - 0.001 and roll[:, 0].min() < -K.THROAT + 0.001
+    for label in ("E7-flash", "E8-hidden"):
+        assert "Lip grease" in state(label)["props"] and state(label)["jaw"] == 0.0
+
+
 def test_plate_van_and_mug_sizes():
     V = F.top_plate("full")[0]
     size = 1e3 * (V.max(0) - V.min(0))

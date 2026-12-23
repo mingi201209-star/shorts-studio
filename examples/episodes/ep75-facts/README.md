@@ -134,27 +134,28 @@ often high-hook separations occur (none found that could be read; the script giv
 | 2b · A two-inch steel pin — fifty-one millimeters. | FONTAINE-J700 quoting SAE J700: 2.000 ± .005 in = 50.8 mm. (50.8 rounds to 51 mm.) |
 | 2c · A coffee mug could swallow it. | Scale illustration: a ~3 in wide × 3.5 in tall mug is larger than the 2 in / ~3.35 in tall kingpin (FONTAINE-J700 Fig. H heights). |
 | 3a · So why doesn't it snap? | The question SAF-HOLLAND p. 12–14 answers. |
-| 3b · Because the pin isn't carrying the weight. | SAF-HOLLAND p. 14: "Vertical (or Imposed) Load acting directly on the fifth wheel through the trailer skidplate. There is no vertical load applied through the kingpin." |
-| 3c · That rides on a greased steel plate. | SAF-HOLLAND pp. 12–13: "Large flat surface spreads load, supports weight and allows rotation of trailer through contact with trailer skidplate"; grease grooves in the top plate (CDL6 Step 1: the plate must be greased). |
+| 3b · The pin isn't carrying the weight. | SAF-HOLLAND p. 14: "Vertical (or Imposed) Load acting directly on the fifth wheel through the trailer skidplate. There is no vertical load applied through the kingpin." |
+| 3c · That rides on a greased plate. | SAF-HOLLAND pp. 12–13: "Large flat surface spreads load, supports weight and allows rotation of trailer through contact with trailer skidplate"; grease grooves in the top plate (CDL6 Step 1: the plate must be greased). |
 | 3d · That's the fifth wheel. | CDL6, SAF-HOLLAND, CFR-393.70(b): the coupling's lower half is the fifth wheel. |
-| 3e · The pin only pulls, steers, and holds on. | SAF-HOLLAND pp. 12–13: coupler jaws resist pull, wear-ring/throat resist push, the kingpin's head flange resists lift; the D-value is the horizontal force between tractor and trailer; the fifth wheel allows the trailer to pivot (steer). |
+| 3e · It only pulls, steers, and holds. | SAF-HOLLAND pp. 12–13: coupler jaws resist pull, wear-ring/throat resist push, the kingpin's head flange resists lift; the D-value is the horizontal force between tractor and trailer; the fifth wheel allows the trailer to pivot (steer). |
 | 3f · — like a finger through a ring. | Analogy only: the throat/ring of the fifth wheel around the kingpin (SAF-HOLLAND p. 13, CHP-83.2 10.4.2). |
 | 4a · Underneath. | CDL6 Step 13: inspect from under the trailer looking into the back of the fifth wheel. |
 | 4b · The truck backs in. | CDL6 6.4.1 Steps 3–10: position tractor, back slowly, stop when the kingpin locks into the fifth wheel. |
-| 4c · Two steel jaws snap shut behind a groove in the pin's neck. | CHP-83.2 10.4.1–10.4.2: the coupler jaws lock into a groove cut in the kingpin; the jaws close around the kingpin as it enters. SAF-HOLLAND FW35 has twin split jaws; the film shows this common two-jaw type (US 5,257,796 shows a single-jaw type). FONTAINE-J700 Fig. H: the neck is the 2.000 in section below the 2.875 in head. |
+| 4c · Two steel jaws snap shut behind the pin's neck groove. | CHP-83.2 10.4.1–10.4.2: the coupler jaws lock into a groove cut in the kingpin; the jaws close around the kingpin as it enters. SAF-HOLLAND FW35 has twin split jaws; the film shows this common two-jaw type (US 5,257,796 shows a single-jaw type). FONTAINE-J700 Fig. H: the neck is the 2.000 in section below the 2.875 in head. |
 | 4d · …CLANK! | Sound for the impact frame when the jaws close; CHP-83.2 10.4.2. |
 | 4e · That's the locking jaw. | CDL6 6.5.1 "Locking jaws around the shank, not the head of the kingpin"; CHP-83.2. |
-| 4f · A spring-loaded plunger locks it shut — | CHP-83.2 10.4.3: the jaws are held closed by a mechanical locking device "forced into position and held by spring force"; US 5,257,796: a spring-biased locking plunger engages the jaw and holds it closed. (The film draws a plunger behind the jaw, generic.) |
-| 4g · unless a hand pulls the release handle. | CFR-393.70(b)(2): separation is prevented "unless a positive manual release is activated"; CDL6 6.4.2 Step 6: raise the release handle lock, pull the release handle to the "open" position; a safety latch sits over the locking lever (Step 13). |
+| 4f · A spring-loaded plunger locks it — | CHP-83.2 10.4.3: the jaws are held closed by a mechanical locking device "forced into position and held by spring force"; US 5,257,796: a spring-biased locking plunger engages the jaw and holds it closed. (The film draws a plunger behind the jaw, generic.) |
+| 4g · unless a hand pulls the handle. | CFR-393.70(b)(2): separation is prevented "unless a positive manual release is activated"; CDL6 6.4.2 Step 6: raise the release handle lock, pull the release handle to the "open" position; a safety latch sits over the locking lever (Step 13). |
 | 4h · No hand, no escape. | CFR-393.70(b)(2) + CDL6 Step 13 safety latch. |
-| 5a · Back in too high, and the pin skates across the top. | CDL6 Step 6: if the trailer is too high it may not couple correctly; CDL6 Step 13: "the kingpin may be on top of the closed fifth-wheel jaws"; PRODRIVER: the kingpin hits the fifth wheel, slides across the top; FONTAINE-J700: the kingpin may jump the fifth-wheel throat and locking mechanism altogether. |
+| 5a · Back in too high, the pin skates across the top. | CDL6 Step 6: if the trailer is too high it may not couple correctly; CDL6 Step 13: "the kingpin may be on top of the closed fifth-wheel jaws"; PRODRIVER: the kingpin hits the fifth wheel, slides across the top; FONTAINE-J700: the kingpin may jump the fifth-wheel throat and locking mechanism altogether. |
 | 5b · The jaws clamp on air. | CDL6 Step 13: the jaws can be closed with the kingpin on top of them. An illustration of the closed jaws with nothing in the throat. |
 | 5c · It looks hooked... | PRODRIVER / ELDT: a high-hooked rig looks normal; a tug test may hold on level ground. |
 | 5d · until it drops. | CDL6 Step 13: "the trailer would come loose very easily." The drop onto the landing gear is a staged illustration, not a documented statistic. |
-| 5e · So truckers tug against locked brakes, | CDL6 6.4.1 Step 11 (tug test). |
-| 5f · then check with a flashlight. | CDL6 Step 13: "Use a flashlight, if necessary… make sure the fifth wheel jaws have closed around the shank of the kingpin… locking lever… safety latch." CHP-83.2 10.6.9(b): the kingpin is not visible when the jaws are fully engaged (the film's flashlight shot shows no pin). |
-| 6a · On the highway, an eighty-thousand-pound rig pushes and pulls on that one little steel pin. | CFR-658.17(b): 80,000 lb; SAF-HOLLAND p. 14: the D-value/the longitudinal force between the fifth wheel locks and the kingpin — push under braking, pull under acceleration (pp. 12–13). Note: the weight rides on the plate (line 3), not the pin; this line says pushes and pulls. |
-| 6b · That's the kingpin. | CDL6 Step 13 "the shank of the kingpin"; CHP-83.2 10.3.3; FONTAINE-J700. The title's payoff lands at 93 % of the narration (line 6 starts at 82 %), more than the 70 % the hook gate requires. |
+| 5e · Truckers tug against locked brakes, | CDL6 6.4.1 Step 11 (tug test). |
+| 5f · then check with a flashlight | CDL6 6.4.1 Step 13: "Use a flashlight, if necessary… Go under trailer and look into the back of the fifth wheel. Make sure the fifth wheel jaws have closed around the shank of the kingpin." |
+| 5g · — if it's locked right, the jaws hide the pin. | CHP-83.2 10.6.9(b): "Sight down the throat of the skid plate and determine that the coupler jaw(s) is fully engaged. The kingpin will not be visible if the coupler jaws are fully engaged." CDL6 6.4.1 Step 13: jaws closed around the shank of the kingpin, locking lever in the lock position, safety latch over it. The film's two flashlight shots show no pin. |
+| 6a · On the highway, an eighty-thousand-pound rig pushes and pulls on one little pin. | CFR-658.17(b): 80,000 lb; SAF-HOLLAND p. 14: the D-value/the longitudinal force between the fifth wheel locks and the kingpin — push under braking, pull under acceleration (pp. 12–13). Note: the weight rides on the plate (line 3), not the pin; this line says pushes and pulls. |
+| 6b · That's the kingpin. | CDL6 Step 13 "the shank of the kingpin"; CHP-83.2 10.3.3; FONTAINE-J700. The title's payoff lands at 93 % of the narration (line 6 starts at 84 %), more than the 70 % the hook gate requires. |
 | 6c · So why does it hold? Now you know what's underneath. | Callback to frame 1 / the opening question; loop seam. |
 
 ## Claims kept out or softened (do not overstate)
@@ -171,7 +172,7 @@ often high-hook separations occur (none found that could be read; the script giv
   are not described as spring-loaded to close. The script says "spring-loaded plunger", not "spring-loaded
   jaws".
 - **The greased plate, not the pin**: the grease is on the fifth-wheel top plate (CDL6 Step 1, SAF-HOLLAND
-  p. 13), so line 6 calls it "that one little steel pin", not "greased pin".
+  p. 13), so line 6 calls it "one little pin", not "greased pin".
 - **A 53-ft trailer is a common length, not a federal minimum** (CFR-658.13 says no State may go below 48 ft;
   App. B lists 53-0 for many States).
 - **No statistics are quoted** (e.g. how often high-hook separations or kingpin failures happen): none were
@@ -186,5 +187,6 @@ often high-hook separations occur (none found that could be read; the script giv
 - The jaws are pushed shut by the entering pin's own neck and head; a real lock's cam and spring do part of that work.
 - The coil spring stretches out as the plunger drives home, as a spring that holds a lock shut must.
 - The jaws, the plunger and their house are a plain version of the common two-jaw type, not one maker's part. Kingpin sizes are SAE J700's.
-- The flashlight shot shows a gloved hand and a torch, no driver.
+- The flashlight shots show a gloved hand and a torch, no driver. The jaws' raised rear lip, and the roll of squeezed-out grease that closes
+  the last 15 mm between it and the trailer's plate, are the film's own shapes for what CHP-83.2 10.6.9(b) says an inspector sees: no pin.
 - The nose dropping onto the landing gear, the skating pin and the swallowed pin are staged.

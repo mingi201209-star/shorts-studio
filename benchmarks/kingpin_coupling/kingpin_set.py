@@ -213,9 +213,10 @@ def cast(name="Cast steel", grime=0.75):
 
 
 def greased_plate():
-    """The fifth wheel: rough casting below, and on top a film of old grease over steel that trailers have rubbed bright, thick and
-    amber in the cut grease grooves, thin and glossy where the load sits."""
-    mt = R.pbr("Greased fifth wheel", (0.09, 0.05, 0.035), 0.8, 0.35, Coat_Roughness=0.10)
+    """The fifth wheel: rough casting below, and on top years of chassis grease: a sticky brown-black film, wet where it was smeared
+    last and dull where dust has dried into it, amber and thick in the cut grooves and round the pin. A turning trailer has scraped
+    only thin, broken arcs through it, down to dull steel."""
+    mt = R.pbr("Greased fifth wheel", (0.09, 0.05, 0.035), 0.8, 0.35, Coat_Roughness=0.16)
     co = WW._co(mt)
     xyz = WW._sep(mt, co)
     nz = WW._sep(mt, _n(mt, "ShaderNodeTexCoord").outputs["Normal"])[2]
@@ -228,27 +229,38 @@ def greased_plate():
     for q in (0.165, 0.245, 0.325, 0.405):
         g = WW._ramp(mt, M(mt, "ABSOLUTE", M(mt, "SUBTRACT", r, q)), 0.0062, 0.0040)
         groove = g if groove is None else M(mt, "MAXIMUM", groove, g)
-    turned = _n(mt, "ShaderNodeCombineXYZ")  # scraped in arcs round the pin, the way a turning trailer rubs it
-    for k, v in enumerate((mul(mt, r, 30.0), mul(mt, M(mt, "DIVIDE", xyz[0], r), 1.7), mul(mt, M(mt, "DIVIDE", xyz[1], r), 1.7))):
-        _l(mt, v, turned.inputs[k])
-    arcs = WW._noise(mt, turned.outputs[0], 1.0, 7.0, 0.62)
-    lumps = WW._noise(mt, co, 34.0, 5.0, 0.60)
-    broad = WW._noise(mt, co, 5.0, 3.0, 0.5)
-    film = M(mt, "ADD", mul(mt, arcs, 0.62), M(mt, "ADD", mul(mt, lumps, 0.10), mul(mt, broad, 0.28)))
-    bare = mul(mt, WW._ramp(mt, film, 0.505, 0.40), M(mt, "SUBTRACT", 1.0, groove), WW._ramp(mt, r, 0.56, 0.40), 0.80)
-    thick = M(mt, "MAXIMUM", WW._ramp(mt, film, 0.46, 0.62), groove)
-    grease = WW._mix(mt, thick, tuple(0.30 * v + 0.004 for v in GREASE), tuple(0.72 * v for v in GREASE))
-    steel = WW._mix(mt, WW._ramp(mt, arcs, 0.3, 0.7), (0.300, 0.288, 0.268), (0.190, 0.178, 0.160))
-    top = WW._mix(mt, bare, grease, steel)
-    top_r = M(mt, "ADD", WW._ramp(mt, lumps, 0.25, 0.75, 0.16, 0.36), mul(mt, bare, 0.10))
-    h = M(mt, "ADD", mul(mt, thick, WW._ramp(mt, lumps, 0.2, 0.8, 0.6, 1.0)), mul(mt, groove, -1.6))
+    broad = WW._noise(mt, co, 5.0, 3.0, 0.55)
+    gobs = WW._noise(mt, co, 26.0, 3.0, 0.45)  # smooth heaps a finger wide: no grain, nothing that runs one way
+    fine = WW._noise(mt, co, 120.0, 4.0, 0.60)
+
+    def swept(per_m, along, warp):
+        """Noise drawn out in long arcs round the pin, the way a turning trailer drags over the plate; warped, so that no ring closes."""
+        q = _n(mt, "ShaderNodeCombineXYZ")
+        for k, v in enumerate((mul(mt, M(mt, "ADD", r, mul(mt, broad, warp)), per_m), mul(mt, M(mt, "DIVIDE", xyz[0], r), along), mul(mt, M(mt, "DIVIDE", xyz[1], r), along))):
+            _l(mt, v, q.inputs[k])
+        return WW._noise(mt, q.outputs[0], 1.0, 2.0, 0.5)
+    collar = WW._ramp(mt, r, 0.135, 0.060)  # (pushed up round the pin)
+    film = M(mt, "ADD", mul(mt, gobs, 0.55), mul(mt, broad, 0.45))
+    thick = M(mt, "MAXIMUM", WW._ramp(mt, film, 0.43, 0.60), M(mt, "MAXIMUM", groove, mul(mt, collar, 0.8)))
+    rubbed = mul(mt, WW._ramp(mt, broad, 0.52, 0.40), WW._ramp(mt, r, 0.52, 0.36), M(mt, "SUBTRACT", 1.0, thick))  # where the film is thin
+    bare = mul(mt, WW._ramp(mt, swept(330.0, 1.1, 0.02), 0.62, 0.70), rubbed, 0.60)
+    amber = M(mt, "MAXIMUM", mul(mt, groove, 0.9), mul(mt, collar, 0.5))
+    grease = WW._mix(mt, WW._ramp(mt, film, 0.36, 0.64), (0.0085, 0.0060, 0.0039), (0.0142, 0.0096, 0.0056))
+    grease = WW._mix(mt, amber, grease, (0.0145, 0.0094, 0.0050))
+    top = WW._mix(mt, bare, grease, WW._mix(mt, WW._ramp(mt, fine, 0.35, 0.65), (0.150, 0.140, 0.124), (0.080, 0.072, 0.062)))
+    smear = swept(38.0, 2.2, 0.10)  # (wiped round by the last trailer: soft, wide, never a hard edge)
+    wet = M(mt, "MAXIMUM", WW._ramp(mt, M(mt, "ADD", M(mt, "ADD", mul(mt, broad, 0.35), mul(mt, smear, 0.40)), mul(mt, fine, 0.25)), 0.38, 0.64), mul(mt, amber, 0.8))
+    top_r = M(mt, "ADD", WW._ramp(mt, wet, 0.0, 1.0, 0.44, 0.20), mul(mt, M(mt, "SUBTRACT", fine, 0.5), 0.30))
+    h = M(mt, "ADD", M(mt, "ADD", mul(mt, thick, WW._ramp(mt, gobs, 0.3, 0.75, 0.4, 1.6)), mul(mt, fine, 0.12)), mul(mt, groove, -1.2))
     nor = _n(mt, "ShaderNodeMix", data_type="VECTOR")
     a = WW._bump(mt, WW._noise(mt, co, 420.0, 3.0), 0.22, 0.0005, WW._normal_map(mt, tex(mt, "rust_coarse_01", "nor_gl", co, 0.45), 0.55))
-    b = WW._bump(mt, h, 0.75, 0.0012)
+    b = WW._bump(mt, h, 0.70, 0.0021)
     for sock, v in ((nor.inputs[0], under), (nor.inputs[4], a), (nor.inputs[5], b)):
         _l(mt, v, sock)
     finish(mt, WW._mix(mt, under, rust, top), WW._mixf(mt, under, rust_r, top_r), WW._mixf(mt, under, 0.35, mul(mt, bare, 0.95)), nor.outputs[1])
-    _l(mt, mul(mt, under, M(mt, "SUBTRACT", 1.0, bare), 0.55), R.bsdf(mt).inputs["Coat Weight"])
+    _l(mt, mul(mt, under, M(mt, "SUBTRACT", 1.0, bare), wet, 0.25), R.bsdf(mt).inputs["Coat Weight"])
+    _l(mt, WW._mixf(mt, under, 0.5, WW._mixf(mt, wet, 0.17, 0.44)), R.bsdf(mt).inputs["Specular IOR Level"])  # (dull grease drinks the sky, wet grease shows it)
+    _l(mt, WW._mix(mt, under, (1.0, 1.0, 1.0), (1.0, 0.88, 0.72)), R.bsdf(mt).inputs["Specular Tint"])
     return mt
 
 
@@ -395,7 +407,7 @@ def grease_lump():
     mt = R.pbr("Grease", tuple(1.5 * v for v in GREASE), 0.20, 0.0, Coat_Weight=0.8, Coat_Roughness=0.08, Subsurface_Weight=0.12, Subsurface_Radius=(0.004, 0.002, 0.001))
     co = WW._co(mt)
     n = WW._noise(mt, co, 95.0, 5.0, 0.6)
-    return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.3, 0.7), tuple(0.8 * v for v in GREASE), tuple(1.9 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.14, 0.34), None, WW._bump(mt, n, 0.35, 0.0025))
+    return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.3, 0.7), tuple(0.6 * v for v in GREASE), tuple(1.25 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.14, 0.34), None, WW._bump(mt, n, 0.35, 0.0025))
 
 
 def see_through(mt, clear, name=None):

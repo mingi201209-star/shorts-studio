@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 from . import kingpin_geom as K
-from .kingpin_geom import (BAR_Y, FLOOR_Z, HEAD_D, JAW_Z, LIFT, NECK_D, PIVOT, PIVOT_R, PLATE_X, PLATE_Y, PLUNGER_D, PLUNGER_Z, RAMP, RAMP_FROM, RIM, ROD_Y, SEAT_D, SKIN, SPRING_OD, STOP_Y, THROAT, TRUNNION, WINDOW,
+from .kingpin_geom import (BAR_Y, FLOOR_Z, HEAD_D, JAW_Z, LIFT, LIP_Z, NECK_D, PIVOT, PIVOT_R, PLATE_X, PLATE_Y, PLUNGER_D, PLUNGER_Z, RAMP, RAMP_FROM, RIM, ROD_Y, SEAT_D, SKIN, SPRING_OD, STOP_Y, THROAT, TRUNNION, WINDOW,
                            bend, bolt, box, capsule2, merged, rrect, slab, tube, turned)
 
 HOUSE_X, HOUSE_T, HOUSE_Y = 0.112, 0.010, (-0.110, 0.300)
@@ -134,10 +134,26 @@ def jaw_region(x, y, lower=False):
     return np.maximum(f, PIVOT_R + LIFT - np.hypot(x - PIVOT[0], y - PIVOT[1]))
 
 
+def lip(n=40):
+    """The lip on the left jaw's rear, a sector of a ring with square ends: the foot's own bore (it clears the head, so it clears the
+    narrower shoulder), from the seam 76 degrees round."""
+    V = []
+    for z in (JAW_Z[2] - 0.0004, LIP_Z):
+        for r in (HEAD_D / 2 + 0.0009, 0.0610):
+            t = np.linspace(math.asin(LIFT / 2 / r), math.radians(76), n)
+            V.append(np.stack([-r * np.sin(t), -r * np.cos(t), np.full(n, z)], 1))
+    a, b, c, d = (k * n for k in range(4))  # inner and outer edge below, inner and outer edge above
+    F = [q for i in range(n - 1) for q in ((a + i, a + i + 1, b + i + 1, b + i), (c + i, d + i, d + i + 1, c + i + 1), (b + i, b + i + 1, d + i + 1, d + i), (a + i, c + i, c + i + 1, a + i + 1))]
+    F += [(a, b, d, c), (a + n - 1, c + n - 1, d + n - 1, b + n - 1)]
+    return np.concatenate(V), [f[::-1] for f in F]
+
+
 @functools.lru_cache(maxsize=None)
 def jaw(side):
-    """One jaw, shut, about the coupling's origin; its foot is bored wide, to close round the head as well."""
+    """One jaw, shut, about the coupling's origin; its foot is bored wide, to close round the head as well, and so is the lip on its
+    rear, which stands up round the shoulder: with the jaws shut nobody behind them sees the pin."""
     parts = [slab(lambda x, y, q=q: jaw_region(x, y, q), 2, a, b, 0.0036, (-0.084, -0.064), (0.004, 0.118)) for q, a, b in ((True, JAW_Z[0], JAW_Z[1]), (False, JAW_Z[1] - 0.0004, JAW_Z[2]))]
+    parts.append(lip())
     V, F = merged(*parts)
     return (V, F) if side < 0 else (V * (-1, 1, 1), [tuple(f[::-1]) for f in F])
 
@@ -227,3 +243,17 @@ def bead(length=0.92, r=0.011, half=True):
     n = len(ys)
     F = [(i * 14 + k, i * 14 + k + 1, (i + 1) * 14 + k + 1, (i + 1) * 14 + k) for i in range(n - 1) for k in range(13)]
     return V, F
+
+
+def lip_grease():
+    """What the trailer's plate has squeezed off the wheel into the throat: a roll lying on the shut jaws' lip, across the slit under the
+    coupler plate, edge to edge of the throat."""
+    x = np.linspace(-THROAT + 0.0006, THROAT - 0.0006, 64)
+    mid = -np.sqrt(0.0535 ** 2 - x ** 2)
+    fat = 0.0052 + 0.0011 * np.sin(x * 210) * np.sin(x * 95 + 1) + 0.0006 * np.sin(x * 520 + 2)
+    lo, hi = K.LIP_Z + LIFT, -LIFT
+    a = np.linspace(0, 2 * math.pi, 20, endpoint=False)
+    sq = lambda v: np.sign(v) * np.abs(v) ** 0.6  # (pressed flat between the two steels)
+    V = np.stack([np.repeat(x[:, None], 20, 1), mid[:, None] + fat[:, None] * sq(np.cos(a)), np.repeat(((lo + hi) / 2 + (hi - lo) / 2 * sq(np.sin(a)))[None], 64, 0)], -1).reshape(-1, 3)
+    F = [(i * 20 + k, i * 20 + (k + 1) % 20, (i + 1) * 20 + (k + 1) % 20, (i + 1) * 20 + k) for i in range(63) for k in range(20)]
+    return V, F + [tuple(range(20))[::-1], tuple(range(63 * 20, 64 * 20))]

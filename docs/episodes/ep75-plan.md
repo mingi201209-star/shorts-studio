@@ -14,7 +14,7 @@ Look: EP.66's daylight and worn metal, lit by a real sky and surfaced with scann
 | B1–B3 | How crazy is the scale? | 53 ft of trailer passes by; the pin stands by a ruler (2.00 in · 50.8 mm); a diner mug tips and swallows it. |
 | C1–C6 | "Why doesn't it snap?" The pin is not carrying the weight. | The load column stops on the greased plate, not the pin; `FIFTH WHEEL`; pull / steer / lift arrows; finger-through-a-ring. |
 | D1–D7 | The cutaway payoff: locking jaws and the plunger. | Swoop underneath; open jaws; slow-mo snap into the neck groove; **CLANK** + `LOCKING JAWS`; spring-loaded plunger locks; a gloved hand pulls the release and it stays shut. |
-| E1–E7 | "Back in too high" — the high hook and the checks that catch it. | Air gap; pin skates across the top; jaws clamp on air; `HIGH HOOK`; the nose drops onto the landing gear; tug test; flashlight under the trailer (pin not visible). |
+| E1–E8 | "Back in too high" — the high hook and the checks that catch it. | Air gap; pin skates across the top; jaws clamp on air; `HIGH HOOK`; the nose drops onto the landing gear; tug test; flashlight on the shut jaws, then a closer look down the throat: the jaws hide the pin. |
 | F1–F4 | Payoff name and the loop. | Back on the highway with the pin ghost; push/pull arrows; **"That's the kingpin."** + `KINGPIN`; the loop framing and question. |
 
 Cards: `40 TONS`, `FIFTH WHEEL`, `LOCKING JAWS`, `HIGH HOOK`, `KINGPIN`. Nothing else is written on screen
@@ -23,8 +23,8 @@ Cards: `40 TONS`, `FIFTH WHEEL`, `LOCKING JAWS`, `HIGH HOOK`, `KINGPIN`. Nothing
 ## Decisions
 
 - **Hook without spoiling.** Line 1 ("This 40-ton rig hangs on steel smaller than a coffee mug.") names neither
-  kingpin nor locking jaw. The title's payoff word **kingpin** is first said in line 6: line 6 starts at 82.5 %
-  and the word lands at 93.1 % of the narration (hook gate wants ≥ 70 %).
+  kingpin nor locking jaw. The title's payoff word **kingpin** is first said in line 6: line 6 starts at 83.8 %
+  and the word lands at 92.7 % of the narration (hook gate wants ≥ 70 %).
 - **What carries the weight.** SAF-HOLLAND: "There is no vertical load applied through the kingpin." The
   film draws a load column stopping on the greased fifth-wheel plate and keeps the pin dim in that shot.
 - **What the pin does.** Pull (accelerating), push (braking), steer (pivot), resist lift — the D-value the
@@ -36,9 +36,11 @@ Cards: `40 TONS`, `FIFTH WHEEL`, `LOCKING JAWS`, `HIGH HOOK`, `KINGPIN`. Nothing
   script says "40-ton rig" / "eighty-thousand-pound rig", never "a 40-ton trailer alone".
 - **The drop is an illustration.** CDL: a high-hooked trailer "would come loose very easily". No statistics
   quoted (none readable).
-- **Pace, measured.** 29 shots in 55.72 s (1,337 frames, 31.2 cuts a minute, 0.98-3.49 s each); 164 words at 176.6 wpm on
-  Andrew's own timings (Edge-TTS `en-US-AndrewNeural`, rate -10 %, captured on the build server). *kingpin* lands at 92.7 % of the
-  narration.
+- **Pace, measured.** 30 shots in 55.56 s (1,334 frames, 32.4 cuts a minute, 0.98-3.49 s each); 161 words at 173.9 wpm as the pace gate
+  counts them (166 and 179.3 with the five free-standing dashes counted) on Andrew's own timings (Edge-TTS `en-US-AndrewNeural`, rate
+  -10 %, the second capture on the build server). *kingpin* lands at 92.7 % of the narration.
+- **"The jaws hide the pin"** (line 5) is CHP 83.2, 10.6.9(b). `E8-hidden` shows it and `E7-flash` keeps to it: no ray from either lens
+  reaches the pin. The second `locked` is an exempt claim: the lock is home already, the clause shows its result.
 - **Voice switch.** `benchmarks/kingpin_coupling/build_audio.py`, constant `VOICE`: `"andrew"` now. For ElevenLabs Christopher
   (`G17SuINrv2H9FC6nvetn`) put his six beats in `examples/episodes/ep75-audio/capture-christopher/` (the same `beat_NN` files and
   `capture.json`), set `VOICE = "christopher"`, rerun `python3 -m benchmarks.kingpin_coupling.build_audio`, then the timeline's gates:
@@ -62,8 +64,8 @@ in half so the pin shows inside it. The x-ray
 either.
 
 What the picture simplifies: the entering pin pushes the jaws shut and they snap home on the CLANK; the spring stretches as it drives the
-plunger home; the jaws' feet hide the pin in the flashlight shot, as they should when the lock is good; that shot has a gloved hand and a
-torch, no driver; the drop in E5 is staged.
+plunger home; in the flashlight shots the jaws' raised rear lip and a roll of squeezed-out grease hide the pin, as an inspector should
+find it when the lock is good; those shots have a gloved hand and a torch, no driver; the drop in E5 is staged.
 
 ## Assets
 
@@ -107,7 +109,7 @@ Everything else on screen is made in code.
 ## Sound
 
 `kingpin_sfx.py`, nothing downloaded; 96 beats, -15 LUFS, -2 dB ceiling; under speech the scene drops 8 dB, a cue 10 dB, a hit 16 dB. The
-two loud moments: the **CLANK** on the frame the jaws come home (word at 27.36 s) and the **sting** on "That's the **kingpin**" (51.21 s).
+two loud moments: the **CLANK** on the frame the jaws come home (word at 26.20 s) and the **sting** on "That's the **kingpin**" (51.48 s).
 
 | Shot | Sound |
 |---|---|
@@ -136,6 +138,7 @@ two loud moments: the **CLANK** on the frame the jaws come home (word at 27.36 s
 | E5-drop | the nose lands on its legs and rattles |
 | E6-tug | the engine lugs, the frame creaks |
 | E7-flash | the torch's click |
+| E8-hidden | the yard, almost quiet: only the shut jaws, then a whoosh out |
 | F1-highway | the rig at speed again |
 | F2-pushpull | a thump for the push, a higher one for the pull |
 | F3-kingpin | the name's sting |
@@ -149,5 +152,14 @@ two loud moments: the **CLANK** on the frame the jaws come home (word at 27.36 s
   (too wide), D1 (hidden by the frame; the lens now skims the trailer's floor), C1 (black under the trailer; now the sawn lock up close),
   E1 (now sawn: the air gap shows), E7 (the arm filled the picture), the glove (its cuff was full of holes; it has a sleeve now), the wheels
   (they lifted with the trailer's nose), the jaws' bore (it cut the neck's fillets).
+- 2026-12-24, after the first 540x960 stills (run 51371107968): the reworked script on a second capture, and the owner's notes.
+  Before -> after are the picture's mean luma, share of one colour and clipped share (appearance.json's measures).
+  - Too dark: `D1-under` 29.8 / 0.47 -> 61.7 / 0.13 (daylight comes back up off the ground at the rig's side), `C1-why` 45.9 / 0.43 -> 65.2 / 0.20 (half a stop
+    and the same bounce), `E7-flash` 28.9 / 0.54 / 0.52 % -> 48.0 / 0.20 / 0.56 % (a softer, weaker spot; the house and the frame read round it). `E8-hidden`: 53.2 / 0.25 / 0.49 %.
+  - Grease read as marble: `greased_plate` is now a brown-black film wiped round the pin, wet and dull without hard edges, with thin broken
+    scratches down to dull steel. On the way it read as planks and as granite at 540 px; judge it at full size, not at 270.
+  - `C2-weight`: the arrows started 1.15 m up, over the picture's top edge; they start 0.40 m up and are whole in every frame.
+  - Found here: in `E7-flash` 18 % of the pin was in plain sight, its shoulder over the jaws' top. The jaws have a rear lip now, and the slit
+    between lip and trailer is packed with grease; no ray from either torch shot reaches the pin.
 - Nobody has yet: watched the film play, listened to the voice or the mix, or seen a frame at delivery size. The still check on CI is the
   next look; the silent review, the level-C verdict and the final render come after it.

@@ -60,7 +60,7 @@
     }
   ],
   "duration": 4.152,
-  "audio_sha256": "6e7e382d25a11075d8d5fa62443ea38b282eca38dd7ce9cbbc71379838bc75da",
-  "available_seconds": 3.31,
-  "fits": false
+  "audio_sha256": "e3b6fa0372ddda3dc68c9e51658b342b38e0b65165924ee74385dc73642af34b",
+  "available_seconds": 4.4,
+  "fits": true
 }
