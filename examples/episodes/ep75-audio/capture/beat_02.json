@@ -1,0 +1,91 @@
+{
+  "text": "Fifty-three feet of trailer. A two-inch steel pin \u2014 fifty-one millimeters. A coffee mug could swallow it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Fifty-three",
+      "start": 0.1,
+      "end": 0.752791
+    },
+    {
+      "text": "feet",
+      "start": 0.766666,
+      "end": 0.988874
+    },
+    {
+      "text": "of",
+      "start": 1.002791,
+      "end": 1.072249
+    },
+    {
+      "text": "trailer",
+      "start": 1.086125,
+      "end": 1.586125
+    },
+    {
+      "text": "A",
+      "start": 1.994458,
+      "end": 2.188916
+    },
+    {
+      "text": "two-inch",
+      "start": 2.202791,
+      "end": 2.633332
+    },
+    {
+      "text": "steel",
+      "start": 2.647208,
+      "end": 3.022208
+    },
+    {
+      "text": "pin",
+      "start": 3.036125,
+      "end": 3.369458
+    },
+    {
+      "text": "fifty-one",
+      "start": 3.438875,
+      "end": 3.994416
+    },
+    {
+      "text": "millimeters",
+      "start": 4.008333,
+      "end": 4.758333
+    },
+    {
+      "text": "A",
+      "start": 5.161125,
+      "end": 5.355583
+    },
+    {
+      "text": "coffee",
+      "start": 5.369458,
+      "end": 5.730583
+    },
+    {
+      "text": "mug",
+      "start": 5.744458,
+      "end": 6.022249
+    },
+    {
+      "text": "could",
+      "start": 6.036125,
+      "end": 6.175
+    },
+    {
+      "text": "swallow",
+      "start": 6.188875,
+      "end": 6.675
+    },
+    {
+      "text": "it",
+      "start": 6.688875,
+      "end": 6.82775
+    }
+  ],
+  "duration": 7.248,
+  "audio_sha256": "97cdfcb828f1199217308de69f870ed02cc7f02ddffc473504bcedfa834df0f0",
+  "available_seconds": 6.0200000000000005,
+  "fits": false
+}

@@ -1,0 +1,75 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.97,Caption,,0,0,0,,This 40-ton rig
+Dialogue: 0,0:00:00.99,0:00:01.96,Caption,,0,0,0,,hangs on steel
+Dialogue: 0,0:00:01.97,0:00:02.72,Caption,,0,0,0,,smaller than a
+Dialogue: 0,0:00:02.74,0:00:03.52,Caption,,0,0,0,,coffee mug.
+Dialogue: 0,0:00:03.96,0:00:04.62,Caption,,0,0,0,,Fifty-three feet
+Dialogue: 0,0:00:04.64,0:00:05.22,Caption,,0,0,0,,of trailer.
+Dialogue: 0,0:00:05.38,0:00:06.41,Caption,,0,0,0,,A two-inch steel
+Dialogue: 0,0:00:06.42,0:00:08.14,Caption,,0,0,0,,pin —\Nfifty-one millimeters.
+Dialogue: 0,0:00:08.30,0:00:09.17,Caption,,0,0,0,,A coffee mug
+Dialogue: 0,0:00:09.18,0:00:09.97,Caption,,0,0,0,,could swallow it.
+Dialogue: 0,0:00:10.42,0:00:11.01,Caption,,0,0,0,,So why doesn't
+Dialogue: 0,0:00:11.02,0:00:11.58,Caption,,0,0,0,,it snap?
+Dialogue: 0,0:00:11.74,0:00:12.57,Caption,,0,0,0,,Because the pin
+Dialogue: 0,0:00:12.59,0:00:13.30,Caption,,0,0,0,,isn't carrying
+Dialogue: 0,0:00:13.31,0:00:13.78,Caption,,0,0,0,,the weight.
+Dialogue: 0,0:00:13.94,0:00:14.62,Caption,,0,0,0,,That rides on
+Dialogue: 0,0:00:14.64,0:00:15.14,Caption,,0,0,0,,a greased
+Dialogue: 0,0:00:15.15,0:00:15.87,Caption,,0,0,0,,steel plate.
+Dialogue: 0,0:00:16.03,0:00:16.43,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:16.45,0:00:17.14,Caption,,0,0,0,,fifth wheel.
+Dialogue: 0,0:00:17.30,0:00:18.01,Caption,,0,0,0,,The pin only
+Dialogue: 0,0:00:18.03,0:00:19.58,Caption,,0,0,0,,pulls, steers, and
+Dialogue: 0,0:00:19.60,0:00:20.56,Caption,,0,0,0,,holds on — like
+Dialogue: 0,0:00:20.57,0:00:21.26,Caption,,0,0,0,,a finger through
+Dialogue: 0,0:00:21.27,0:00:21.70,Caption,,0,0,0,,a ring.
+Dialogue: 0,0:00:22.15,0:00:22.70,Caption,,0,0,0,,Underneath.
+Dialogue: 0,0:00:22.86,0:00:23.38,Caption,,0,0,0,,The truck
+Dialogue: 0,0:00:23.40,0:00:23.93,Caption,,0,0,0,,backs in.
+Dialogue: 0,0:00:24.09,0:00:25.09,Caption,,0,0,0,,Two steel jaws
+Dialogue: 0,0:00:25.10,0:00:26.14,Caption,,0,0,0,,snap shut behind
+Dialogue: 0,0:00:26.16,0:00:26.59,Caption,,0,0,0,,a groove in
+Dialogue: 0,0:00:26.60,0:00:27.03,Caption,,0,0,0,,the pin's
+Dialogue: 0,0:00:27.04,0:00:27.84,Caption,,0,0,0,,neck — CLANK!
+Dialogue: 0,0:00:28.00,0:00:28.39,Caption,,0,0,0,,That's the
+Dialogue: 0,0:00:28.40,0:00:29.16,Caption,,0,0,0,,locking jaw.
+Dialogue: 0,0:00:29.32,0:00:30.64,Caption,,0,0,0,,A spring-loaded plunger
+Dialogue: 0,0:00:30.66,0:00:31.53,Caption,,0,0,0,,locks it shut —
+Dialogue: 0,0:00:31.69,0:00:32.46,Caption,,0,0,0,,unless a hand
+Dialogue: 0,0:00:32.47,0:00:32.87,Caption,,0,0,0,,pulls the
+Dialogue: 0,0:00:32.89,0:00:33.68,Caption,,0,0,0,,release handle.
+Dialogue: 0,0:00:33.84,0:00:34.46,Caption,,0,0,0,,No hand,
+Dialogue: 0,0:00:34.62,0:00:35.23,Caption,,0,0,0,,no escape.
+Dialogue: 0,0:00:35.68,0:00:36.09,Caption,,0,0,0,,Back in too
+Dialogue: 0,0:00:36.10,0:00:36.85,Caption,,0,0,0,,high, and the
+Dialogue: 0,0:00:36.86,0:00:37.83,Caption,,0,0,0,,pin skates across
+Dialogue: 0,0:00:37.85,0:00:38.33,Caption,,0,0,0,,the top.
+Dialogue: 0,0:00:38.49,0:00:39.45,Caption,,0,0,0,,The jaws clamp
+Dialogue: 0,0:00:39.46,0:00:39.92,Caption,,0,0,0,,on air.
+Dialogue: 0,0:00:40.08,0:00:40.90,Caption,,0,0,0,,It looks hooked...
+Dialogue: 0,0:00:41.06,0:00:42.05,Caption,,0,0,0,,until it drops.
+Dialogue: 0,0:00:42.21,0:00:43.25,Caption,,0,0,0,,So truckers tug
+Dialogue: 0,0:00:43.26,0:00:44.39,Caption,,0,0,0,,against locked brakes,
+Dialogue: 0,0:00:44.55,0:00:45.12,Caption,,0,0,0,,then check with
+Dialogue: 0,0:00:45.13,0:00:45.91,Caption,,0,0,0,,a flashlight.
+Dialogue: 0,0:00:46.36,0:00:47.12,Caption,,0,0,0,,On the highway,
+Dialogue: 0,0:00:47.23,0:00:48.65,Caption,,0,0,0,,an\Neighty-thousand-pound rig
+Dialogue: 0,0:00:48.66,0:00:49.61,Caption,,0,0,0,,pushes and pulls
+Dialogue: 0,0:00:49.62,0:00:50.12,Caption,,0,0,0,,on that one
+Dialogue: 0,0:00:50.13,0:00:51.05,Caption,,0,0,0,,little steel pin.
+Dialogue: 0,0:00:51.21,0:00:52.11,Caption,,0,0,0,,That's the kingpin.
+Dialogue: 0,0:00:52.27,0:00:52.91,Caption,,0,0,0,,So why does
+Dialogue: 0,0:00:52.93,0:00:53.45,Caption,,0,0,0,,it hold?
+Dialogue: 0,0:00:53.61,0:00:54.22,Caption,,0,0,0,,Now you know
+Dialogue: 0,0:00:54.24,0:00:55.03,Caption,,0,0,0,,what's underneath.

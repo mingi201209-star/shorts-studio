@@ -1,0 +1,407 @@
+{
+ "status": "PASS",
+ "voice": "andrew",
+ "rate": "-10%",
+ "seconds": 55.72,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.973333,
+   "text": "This 40-ton rig"
+  },
+  {
+   "start": 0.9872080000000001,
+   "end": 1.959457,
+   "text": "hangs on steel"
+  },
+  {
+   "start": 1.9733330000000002,
+   "end": 2.723332,
+   "text": "smaller than a"
+  },
+  {
+   "start": 2.737208,
+   "end": 3.515,
+   "text": "coffee mug."
+  },
+  {
+   "start": 3.9649318333333334,
+   "end": 4.623805833333334,
+   "text": "Fifty-three feet"
+  },
+  {
+   "start": 4.637722833333333,
+   "end": 5.221056833333334,
+   "text": "of trailer."
+  },
+  {
+   "start": 5.381056833333334,
+   "end": 6.408806833333333,
+   "text": "A two-inch steel"
+  },
+  {
+   "start": 6.422723833333334,
+   "end": 8.144931833333334,
+   "text": "pin \u2014\\Nfifty-one millimeters."
+  },
+  {
+   "start": 8.304931833333335,
+   "end": 9.166055833333335,
+   "text": "A coffee mug"
+  },
+  {
+   "start": 9.179931833333335,
+   "end": 9.971556833333334,
+   "text": "could swallow it."
+  },
+  {
+   "start": 10.421488666666667,
+   "end": 11.010362666666666,
+   "text": "So why doesn't"
+  },
+  {
+   "start": 11.024279666666667,
+   "end": 11.579821666666666,
+   "text": "it snap?"
+  },
+  {
+   "start": 11.739821666666666,
+   "end": 12.573154666666667,
+   "text": "Because the pin"
+  },
+  {
+   "start": 12.587030666666667,
+   "end": 13.295404666666666,
+   "text": "isn't carrying"
+  },
+  {
+   "start": 13.309280666666666,
+   "end": 13.781488666666666,
+   "text": "the weight."
+  },
+  {
+   "start": 13.941488666666666,
+   "end": 14.622029666666666,
+   "text": "That rides on"
+  },
+  {
+   "start": 14.635904666666667,
+   "end": 15.135904666666667,
+   "text": "a greased"
+  },
+  {
+   "start": 15.149821666666666,
+   "end": 15.872029666666666,
+   "text": "steel plate."
+  },
+  {
+   "start": 16.032029666666666,
+   "end": 16.434821666666668,
+   "text": "That's the"
+  },
+  {
+   "start": 16.448696666666667,
+   "end": 17.143112666666667,
+   "text": "fifth wheel."
+  },
+  {
+   "start": 17.303112666666667,
+   "end": 18.011445666666667,
+   "text": "The pin only"
+  },
+  {
+   "start": 18.025320666666666,
+   "end": 19.581445666666667,
+   "text": "pulls, steers, and"
+  },
+  {
+   "start": 19.595320666666666,
+   "end": 20.560902666666667,
+   "text": "holds on \u2014 like"
+  },
+  {
+   "start": 20.574778666666667,
+   "end": 21.25536166666667,
+   "text": "a finger through"
+  },
+  {
+   "start": 21.269236666666668,
+   "end": 21.699778666666667,
+   "text": "a ring."
+  },
+  {
+   "start": 22.1497105,
+   "end": 22.696918500000002,
+   "text": "Underneath."
+  },
+  {
+   "start": 22.856918500000003,
+   "end": 23.384710500000004,
+   "text": "The truck"
+  },
+  {
+   "start": 23.398585500000003,
+   "end": 23.926376500000003,
+   "text": "backs in."
+  },
+  {
+   "start": 24.086376500000004,
+   "end": 25.086376500000004,
+   "text": "Two steel jaws"
+  },
+  {
+   "start": 25.100251500000002,
+   "end": 26.1419175,
+   "text": "snap shut behind"
+  },
+  {
+   "start": 26.1557935,
+   "end": 26.586334500000003,
+   "text": "a groove in"
+  },
+  {
+   "start": 26.600251500000002,
+   "end": 27.0307935,
+   "text": "the pin's"
+  },
+  {
+   "start": 27.044710500000004,
+   "end": 27.836334500000003,
+   "text": "neck \u2014 CLANK!"
+  },
+  {
+   "start": 27.996334500000003,
+   "end": 28.385209500000002,
+   "text": "That's the"
+  },
+  {
+   "start": 28.399126500000005,
+   "end": 29.163043500000004,
+   "text": "locking jaw."
+  },
+  {
+   "start": 29.3230435,
+   "end": 30.6425005,
+   "text": "A spring-loaded plunger"
+  },
+  {
+   "start": 30.656376500000004,
+   "end": 31.531375500000003,
+   "text": "locks it shut \u2014"
+  },
+  {
+   "start": 31.691375500000003,
+   "end": 32.4552915,
+   "text": "unless a hand"
+  },
+  {
+   "start": 32.4691675,
+   "end": 32.871917499999995,
+   "text": "pulls the"
+  },
+  {
+   "start": 32.8858345,
+   "end": 33.6774585,
+   "text": "release handle."
+  },
+  {
+   "start": 33.8374585,
+   "end": 34.4624585,
+   "text": "No hand,"
+  },
+  {
+   "start": 34.6224585,
+   "end": 35.2335835,
+   "text": "no escape."
+  },
+  {
+   "start": 35.68351533333334,
+   "end": 36.08793133333334,
+   "text": "Back in too"
+  },
+  {
+   "start": 36.101848333333336,
+   "end": 36.845181333333336,
+   "text": "high, and the"
+  },
+  {
+   "start": 36.85905733333334,
+   "end": 37.83126533333334,
+   "text": "pin skates across"
+  },
+  {
+   "start": 37.84518233333334,
+   "end": 38.33126533333334,
+   "text": "the top."
+  },
+  {
+   "start": 38.49126533333334,
+   "end": 39.44964033333334,
+   "text": "The jaws clamp"
+  },
+  {
+   "start": 39.46351533333334,
+   "end": 39.92184833333334,
+   "text": "on air."
+  },
+  {
+   "start": 40.08184833333334,
+   "end": 40.90130633333334,
+   "text": "It looks hooked..."
+  },
+  {
+   "start": 41.06130633333334,
+   "end": 42.04738933333334,
+   "text": "until it drops."
+  },
+  {
+   "start": 42.20738933333334,
+   "end": 43.24905533333334,
+   "text": "So truckers tug"
+  },
+  {
+   "start": 43.26293133333334,
+   "end": 44.38793133333334,
+   "text": "against locked brakes,"
+  },
+  {
+   "start": 44.54793133333334,
+   "end": 45.117389333333335,
+   "text": "then check with"
+  },
+  {
+   "start": 45.13126433333334,
+   "end": 45.90905533333334,
+   "text": "a flashlight."
+  },
+  {
+   "start": 46.35898716666667,
+   "end": 47.11957016666667,
+   "text": "On the highway,"
+  },
+  {
+   "start": 47.23065316666667,
+   "end": 48.64732016666667,
+   "text": "an\\Neighty-thousand-pound rig"
+  },
+  {
+   "start": 48.661195166666666,
+   "end": 49.60565316666667,
+   "text": "pushes and pulls"
+  },
+  {
+   "start": 49.61952816666667,
+   "end": 50.11952816666667,
+   "text": "on that one"
+  },
+  {
+   "start": 50.13344516666667,
+   "end": 51.05011116666667,
+   "text": "little steel pin."
+  },
+  {
+   "start": 51.21011116666667,
+   "end": 52.11286116666667,
+   "text": "That's the kingpin."
+  },
+  {
+   "start": 52.27286116666667,
+   "end": 52.91173616666667,
+   "text": "So why does"
+  },
+  {
+   "start": 52.92565216666667,
+   "end": 53.45340216666667,
+   "text": "it hold?"
+  },
+  {
+   "start": 53.61340216666667,
+   "end": 54.22448516666667,
+   "text": "Now you know"
+  },
+  {
+   "start": 54.23840216666667,
+   "end": 55.03006816666667,
+   "text": "what's underneath."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 3.904931833333334,
+   "narration_en": "This 40-ton rig hangs on steel smaller than a coffee mug.",
+   "source_audio_sha256": "6e7e382d25a11075d8d5fa62443ea38b282eca38dd7ce9cbbc71379838bc75da"
+  },
+  {
+   "start": 3.904931833333334,
+   "end": 10.361488666666666,
+   "narration_en": "Fifty-three feet of trailer. A two-inch steel pin \u2014 fifty-one millimeters. A coffee mug could swallow it.",
+   "source_audio_sha256": "80b67f7d1fac8f911d6fcc12e9f6b86e882183cf31be8b7532bd3dadf6a2b9d5"
+  },
+  {
+   "start": 10.361488666666666,
+   "end": 22.089710500000002,
+   "narration_en": "So why doesn't it snap? Because the pin isn't carrying the weight. That rides on a greased steel plate. That's the fifth wheel. The pin only pulls, steers, and holds on \u2014 like a finger through a ring.",
+   "source_audio_sha256": "de93bf3df862f112e230b3a3d0c518c53b447fc4f5da64a0ea2db95ca9c265e4"
+  },
+  {
+   "start": 22.089710500000002,
+   "end": 35.62351533333334,
+   "narration_en": "Underneath. The truck backs in. Two steel jaws snap shut behind a groove in the pin's neck \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it shut \u2014 unless a hand pulls the release handle. No hand, no escape.",
+   "source_audio_sha256": "f237ce6daf9b70c65d464808d8c83ad83f0b6f2d21039909c00568b706db4ddb"
+  },
+  {
+   "start": 35.62351533333334,
+   "end": 46.29898716666667,
+   "narration_en": "Back in too high, and the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. So truckers tug against locked brakes, then check with a flashlight.",
+   "source_audio_sha256": "68cb781c5cd8696abafff53015203187bb8af76b9c3b6a33693076d89c22410f"
+  },
+  {
+   "start": 46.29898716666667,
+   "end": 55.42,
+   "narration_en": "On the highway, an eighty-thousand-pound rig pushes and pulls on that one little steel pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
+   "source_audio_sha256": "cce8966e931342a80dce852ef1c7097f25de1f4d55f19747328d2735b5617056"
+  }
+ ],
+ "silence_gaps": [
+  0.377083,
+  0.409938,
+  0.368083,
+  0.348354,
+  0.303292,
+  0.359896,
+  0.451437,
+  0.337479
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 2.4,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.8,
+   -16.4,
+   -16.3,
+   -16.4,
+   -16.4,
+   -17.0,
+   -16.0,
+   -16.6,
+   -16.8,
+   -15.8,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "05dbdebce30096d1b20fb21526b20d17d2584fad343eb800cc84f4f0e565ce72",
+ "first_word_onsets": [
+  0.27,
+  0.33,
+  0.275,
+  0.275,
+  0.265,
+  0.27
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.3,
+ "voice_id": "en-US-AndrewNeural"
+}

@@ -1,0 +1,39 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This 40-ton rig hangs on steel smaller than a coffee mug.",
+     "start": 0.0,
+     "end": 3.31
+    },
+    {
+     "narration_en": "Fifty-three feet of trailer. A two-inch steel pin — fifty-one millimeters. A coffee mug could swallow it.",
+     "start": 3.7,
+     "end": 9.72
+    },
+    {
+     "narration_en": "So why doesn't it snap? Because the pin isn't carrying the weight. That rides on a greased steel plate. That's the fifth wheel. The pin only pulls, steers, and holds on — like a finger through a ring.",
+     "start": 10.11,
+     "end": 21.61
+    },
+    {
+     "narration_en": "Underneath. The truck backs in. Two steel jaws snap shut behind a groove in the pin's neck — CLANK! That's the locking jaw. A spring-loaded plunger locks it shut — unless a hand pulls the release handle. No hand, no escape.",
+     "start": 22.0,
+     "end": 34.73
+    },
+    {
+     "narration_en": "Back in too high, and the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. So truckers tug against locked brakes, then check with a flashlight.",
+     "start": 35.12,
+     "end": 45.5
+    },
+    {
+     "narration_en": "On the highway, an eighty-thousand-pound rig pushes and pulls on that one little steel pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
+     "start": 45.89,
+     "end": 55.35
+    }
+   ]
+  }
+ ]
+}

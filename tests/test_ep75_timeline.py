@@ -1,0 +1,83 @@
+"""EP.75: the cut on Andrew's measured words, its states and its review plumbing. No Blender."""
+
+import functools
+import json
+import math
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from benchmarks.kingpin_coupling import build_audio  # noqa: E402
+from benchmarks.kingpin_coupling import kingpin_timeline as tl  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "benchmarks/kingpin_coupling"
+
+
+@functools.lru_cache(maxsize=None)
+def gate(name):
+    return getattr(tl, name)()
+
+
+@functools.lru_cache(maxsize=None)
+def rows():
+    segs = tl.segments()
+    return [tl.frame_state(f, segs) for f in range(tl.frame_count())]
+
+
+@pytest.mark.parametrize("name", ["pace", "part_closeup", "caption_clear", "scene_alignment", "visible_action", "loop_seam", "coupling_fit"])
+def test_timeline_gate(name):
+    assert gate(name)["status"] == "PASS", gate(name)["problems"]
+
+
+def test_the_words_are_measured():
+    assert not tl.estimated() and tl.frame_count() == 1337 and 53 <= tl.film_seconds() <= 57 and tl.first_word_s() < 0.15
+    assert len(tl.segments()) == 29 and [c["text"] for c in tl.cards()] == ["40 TONS", "FIFTH WHEEL", "LOCKING JAWS", "HIGH HOOK", "KINGPIN"]
+
+
+def test_the_voice_is_one_constant():
+    assert build_audio.VOICE == "andrew" and build_audio.VOICES["christopher"] == ("capture-christopher", "G17SuINrv2H9FC6nvetn")
+    assert build_audio.CAPTURE == tl.AUDIO_DIR / "capture" and "CAPTURE" in (PACKAGE / "kingpin_timeline.py").read_text()
+
+
+def test_the_clank_is_on_its_word():
+    at = next(r["t"] for r in rows() if r["segment"] == "D4-clank" and r["events"]["jaw_home"])
+    assert 0 <= at - tl.word_at(4, "clank") < 1.01 / tl.FPS
+
+
+def test_events_flip_inside_their_shots():
+    want = {"mug_swallowed": "B3-mug", "plate_loaded": "C2-weight", "seated": "C6-ring", "backing": "D1-under", "plunger_locked": "D5-plunger", "handle_pulled": "D6-release", "skated": "E2-skate", "jaws_empty": "E3-air", "dropped": "E5-drop", "tugged": "E6-tug", "checked": "E7-flash", "pushed": "F2-pushpull"}
+    for name, label in want.items():
+        flips = [b["segment"] for a, b in zip(rows(), rows()[1:]) if a["segment"] == b["segment"] and b["events"][name] and not a["events"][name]]
+        assert label in flips, (name, flips)
+
+
+def test_the_loaded_pin_is_never_shown_carrying_weight():
+    st = [r for r in rows() if r["segment"] == "C2-weight"][-1]
+    assert st["load"] == 1.0 and "Load arrows" in st["props"] and st["coupled"]
+
+
+def test_visible_action_fails_on_a_frozen_film():
+    still = tl.frame_state(0)
+    frozen = [dict(r, **{k: v for k, v in still.items() if k not in ("frame", "segment", "t", "film_t", "u")}) for r in rows()[::6]]
+    assert len(tl.visible_action(frozen)["problems"]) > 5
+
+
+def test_stills_cover_the_film_and_the_request_asks_for_them():
+    frames = tl.still_frames()
+    assert {label for _, label in frames} == {s["label"] for s in tl.segments()}
+    assert frames[0][0] == 0 and frames[-1][0] == tl.frame_count() - 1
+    assert all(rows()[f]["segment"] == label for f, label in frames)
+    request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
+    if request["renderer"].endswith("render_kingpin_film.py"):
+        assert {f for f, _ in frames} | {0, 1} <= set(request["frames"]) and max(request["frames"]) == tl.frame_count() - 1
+        assert len(request["frames"]) == len(set(request["frames"])) <= 40 and request["board_shards"] == 4 and request["fx"] is True
+
+
+def test_measurement_marks_have_their_points():
+    for r in rows():
+        if r["mark"]:
+            assert {"line a", "line b"} <= set(r["points"]) and r["segment"] in tl.MARKS and math.isfinite(r["mark"]["age"])

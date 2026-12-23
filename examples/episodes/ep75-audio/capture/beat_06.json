@@ -1,0 +1,151 @@
+{
+  "text": "On the highway, an eighty-thousand-pound rig pushes and pulls on that one little steel pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.322208
+    },
+    {
+      "text": "the",
+      "start": 0.336125,
+      "end": 0.405583
+    },
+    {
+      "text": "highway",
+      "start": 0.419458,
+      "end": 1.030583
+    },
+    {
+      "text": "an",
+      "start": 1.141666,
+      "end": 1.252791
+    },
+    {
+      "text": "eighty-thousand-pound",
+      "start": 1.308333,
+      "end": 2.280541
+    },
+    {
+      "text": "rig",
+      "start": 2.294458,
+      "end": 2.558333
+    },
+    {
+      "text": "pushes",
+      "start": 2.572208,
+      "end": 3.002749
+    },
+    {
+      "text": "and",
+      "start": 3.016666,
+      "end": 3.127791
+    },
+    {
+      "text": "pulls",
+      "start": 3.141666,
+      "end": 3.516666
+    },
+    {
+      "text": "on",
+      "start": 3.530541,
+      "end": 3.627749
+    },
+    {
+      "text": "that",
+      "start": 3.641666,
+      "end": 3.808332
+    },
+    {
+      "text": "one",
+      "start": 3.822208,
+      "end": 4.030541
+    },
+    {
+      "text": "little",
+      "start": 4.044458,
+      "end": 4.280583
+    },
+    {
+      "text": "steel",
+      "start": 4.294458,
+      "end": 4.627791
+    },
+    {
+      "text": "pin",
+      "start": 4.641666,
+      "end": 4.961124
+    },
+    {
+      "text": "That's",
+      "start": 5.369458,
+      "end": 5.661124
+    },
+    {
+      "text": "the",
+      "start": 5.675,
+      "end": 5.786125
+    },
+    {
+      "text": "kingpin",
+      "start": 5.8,
+      "end": 6.272208
+    },
+    {
+      "text": "So",
+      "start": 6.675,
+      "end": 6.980541
+    },
+    {
+      "text": "why",
+      "start": 6.994458,
+      "end": 7.161124
+    },
+    {
+      "text": "does",
+      "start": 7.175,
+      "end": 7.313875
+    },
+    {
+      "text": "it",
+      "start": 7.327791,
+      "end": 7.411124
+    },
+    {
+      "text": "hold",
+      "start": 7.425,
+      "end": 7.855541
+    },
+    {
+      "text": "Now",
+      "start": 8.258333,
+      "end": 8.494458
+    },
+    {
+      "text": "you",
+      "start": 8.508333,
+      "end": 8.633333
+    },
+    {
+      "text": "know",
+      "start": 8.647208,
+      "end": 8.869416
+    },
+    {
+      "text": "what's",
+      "start": 8.883333,
+      "end": 9.063874
+    },
+    {
+      "text": "underneath",
+      "start": 9.077791,
+      "end": 9.674999
+    }
+  ],
+  "duration": 10.08,
+  "audio_sha256": "bfabc8e3eb348956b9bf08fedbe30b701913ebc091e022f5b8957a173c136175",
+  "available_seconds": 9.46,
+  "fits": false
+}

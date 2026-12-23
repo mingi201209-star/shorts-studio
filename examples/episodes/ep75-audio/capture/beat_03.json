@@ -1,0 +1,196 @@
+{
+  "text": "So why doesn't it snap? Because the pin isn't carrying the weight. That rides on a greased steel plate. That's the fifth wheel. The pin only pulls, steers, and holds on \u2014 like a finger through a ring.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "why",
+      "start": 0.391666,
+      "end": 0.558332
+    },
+    {
+      "text": "doesn't",
+      "start": 0.572208,
+      "end": 0.863874
+    },
+    {
+      "text": "it",
+      "start": 0.877791,
+      "end": 0.961124
+    },
+    {
+      "text": "snap",
+      "start": 0.975,
+      "end": 1.433333
+    },
+    {
+      "text": "Because",
+      "start": 1.841666,
+      "end": 2.216666
+    },
+    {
+      "text": "the",
+      "start": 2.230541,
+      "end": 2.327749
+    },
+    {
+      "text": "pin",
+      "start": 2.341666,
+      "end": 2.674999
+    },
+    {
+      "text": "isn't",
+      "start": 2.688875,
+      "end": 2.938875
+    },
+    {
+      "text": "carrying",
+      "start": 2.952791,
+      "end": 3.397249
+    },
+    {
+      "text": "the",
+      "start": 3.411125,
+      "end": 3.494458
+    },
+    {
+      "text": "weight",
+      "start": 3.508333,
+      "end": 3.883333
+    },
+    {
+      "text": "That",
+      "start": 4.286125,
+      "end": 4.55
+    },
+    {
+      "text": "rides",
+      "start": 4.563875,
+      "end": 4.855541
+    },
+    {
+      "text": "on",
+      "start": 4.869458,
+      "end": 4.966666
+    },
+    {
+      "text": "a",
+      "start": 4.980541,
+      "end": 5.049999
+    },
+    {
+      "text": "greased",
+      "start": 5.063875,
+      "end": 5.480541
+    },
+    {
+      "text": "steel",
+      "start": 5.494458,
+      "end": 5.786124
+    },
+    {
+      "text": "plate",
+      "start": 5.8,
+      "end": 6.216666
+    },
+    {
+      "text": "That's",
+      "start": 6.619458,
+      "end": 6.897249
+    },
+    {
+      "text": "the",
+      "start": 6.911125,
+      "end": 7.02225
+    },
+    {
+      "text": "fifth",
+      "start": 7.036125,
+      "end": 7.383333
+    },
+    {
+      "text": "wheel",
+      "start": 7.397208,
+      "end": 7.730541
+    },
+    {
+      "text": "The",
+      "start": 8.133333,
+      "end": 8.327791
+    },
+    {
+      "text": "pin",
+      "start": 8.341666,
+      "end": 8.605541
+    },
+    {
+      "text": "only",
+      "start": 8.619458,
+      "end": 8.841666
+    },
+    {
+      "text": "pulls",
+      "start": 8.855541,
+      "end": 9.355541
+    },
+    {
+      "text": "steers",
+      "start": 9.688875,
+      "end": 10.313875
+    },
+    {
+      "text": "and",
+      "start": 10.55,
+      "end": 10.661125
+    },
+    {
+      "text": "holds",
+      "start": 10.675,
+      "end": 11.036125
+    },
+    {
+      "text": "on",
+      "start": 11.05,
+      "end": 11.327791
+    },
+    {
+      "text": "like",
+      "start": 11.605541,
+      "end": 11.758332
+    },
+    {
+      "text": "a",
+      "start": 11.772208,
+      "end": 11.827749
+    },
+    {
+      "text": "finger",
+      "start": 11.841666,
+      "end": 12.272207
+    },
+    {
+      "text": "through",
+      "start": 12.286125,
+      "end": 12.452791
+    },
+    {
+      "text": "a",
+      "start": 12.466666,
+      "end": 12.536124
+    },
+    {
+      "text": "ring",
+      "start": 12.55,
+      "end": 12.897208
+    }
+  ],
+  "duration": 13.32,
+  "audio_sha256": "bfb6176ee8ea36e4e9327e7d25e4d0c70f5020f6e1085f524f42a6043281a113",
+  "available_seconds": 11.5,
+  "fits": false
+}

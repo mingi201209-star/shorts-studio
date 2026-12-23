@@ -1,0 +1,66 @@
+{
+  "text": "This 40-ton rig hangs on steel smaller than a coffee mug.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "This",
+      "start": 0.1,
+      "end": 0.377791
+    },
+    {
+      "text": "40-ton",
+      "start": 0.391666,
+      "end": 0.947249
+    },
+    {
+      "text": "rig",
+      "start": 0.961125,
+      "end": 1.183333
+    },
+    {
+      "text": "hangs",
+      "start": 1.197208,
+      "end": 1.599999
+    },
+    {
+      "text": "on",
+      "start": 1.613875,
+      "end": 1.738875
+    },
+    {
+      "text": "steel",
+      "start": 1.752791,
+      "end": 2.169457
+    },
+    {
+      "text": "smaller",
+      "start": 2.183333,
+      "end": 2.724999
+    },
+    {
+      "text": "than",
+      "start": 2.738875,
+      "end": 2.863875
+    },
+    {
+      "text": "a",
+      "start": 2.877791,
+      "end": 2.933332
+    },
+    {
+      "text": "coffee",
+      "start": 2.947208,
+      "end": 3.349999
+    },
+    {
+      "text": "mug",
+      "start": 3.363875,
+      "end": 3.725
+    }
+  ],
+  "duration": 4.152,
+  "audio_sha256": "6e7e382d25a11075d8d5fa62443ea38b282eca38dd7ce9cbbc71379838bc75da",
+  "available_seconds": 3.31,
+  "fits": false
+}

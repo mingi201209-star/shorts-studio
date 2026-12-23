@@ -1,0 +1,773 @@
+"""EP.75. Cuts keyed to the narration's words: Andrew's measured ones once the capture is in the repo, the plan's estimate until then."""
+
+from __future__ import annotations
+
+import functools
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from . import kingpin_fifthwheel as FW
+from . import kingpin_geom as K
+from . import kingpin_pin as KP_
+from . import kingpin_rig as rig
+from .build_audio import CAPTURE
+from .kingpin_rig import rot, tr
+
+FPS = 24
+AUDIO_DIR = Path(__file__).resolve().parents[2] / "examples/episodes/ep75-audio"
+REVEAL = "F3-kingpin"
+TRANS_FRAMES = 3
+GAP_S, LEAD_S, TAIL_S = 0.25, 0.06, 0.30  # build_audio's own
+CHAR_S, STOP_S, REST_S = 0.0560, 0.04, 0.39  # Andrew at -10 %, fitted to EP.73's nine recorded lines: seconds a letter, a tightened pause, the rest between lines
+
+
+def estimated() -> bool:
+    """Whether the film still runs on the plan's estimated words (no recording built yet)."""
+    return not (AUDIO_DIR / "audio-validation.json").exists()
+
+
+@functools.lru_cache(maxsize=None)
+def _plan() -> tuple:
+    """(beats, words of each line) worked out from plan.json's text alone."""
+    beats, spoken, t = [], [], 0.0
+    lines = [b["narration_en"] for b in json.loads((AUDIO_DIR / "plan.json").read_text())["variants"][0]["beats"]]
+    for text in lines:
+        c, row, ws = t + LEAD_S, [], text.split()
+        for i, w in enumerate(ws):
+            d = CHAR_S * (len(w) + 1)
+            row.append({"text": w, "start": round(c, 6), "end": round(c + d, 6)})
+            c += d + (STOP_S if w[-1] in ".,!?…" and i + 1 < len(ws) else 0.0)
+        beats.append({"narration_en": text, "start": round(t, 4), "end": round(c, 4)})
+        spoken.append(tuple(row))
+        t = c + REST_S
+    return beats, spoken
+
+
+@functools.lru_cache(maxsize=None)
+def _audio() -> dict:
+    if not estimated():
+        return json.loads((AUDIO_DIR / "audio-validation.json").read_text())
+    beats, _ = _plan()
+    return {"beats": beats, "seconds": round(beats[-1]["end"] + TAIL_S, 3), "estimated": True}
+
+
+@functools.lru_cache(maxsize=None)
+def _capture() -> dict:
+    return json.loads((CAPTURE / "capture.json").read_text())  # (the voice build_audio.VOICE names)
+
+
+def line_starts() -> list[float]:
+    return [bt["start"] for bt in _audio()["beats"]]
+
+
+def total_seconds() -> float:
+    return _audio()["seconds"]
+
+
+def _split(words: list, s: float, lead: float) -> tuple:
+    out = []
+    for w in words:
+        parts = w["text"].split()
+        a, e = s + w["start"] - lead, s + w["end"] - lead
+        n = sum(len(q) + 1 for q in parts)
+        cc = 0
+        for q in parts:
+            out.append({"text": q, "start": round(a + (e - a) * cc / n, 6), "end": round(a + (e - a) * (cc + len(q) + 1) / n, 6)})
+            cc += len(q) + 1
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=None)
+def words(line: int) -> tuple:
+    if estimated():
+        return _plan()[1][line - 1]
+    from benchmarks.kingpin_coupling.build_audio import onset_words, tighten_words
+
+    s = line_starts()[line - 1]
+    tw, _, _ = tighten_words(line, _capture()["beats"][line - 1]["words"])
+    onsets = _audio().get("first_word_onsets")
+    tw = onset_words(tw, onsets[line - 1] if onsets else None)
+    return _split(tw, s, tw[0]["start"] - LEAD_S)
+
+
+def first_word_s() -> float:
+    return words(1)[0]["start"]
+
+
+def _norm(t: str) -> str:
+    return t.split()[0].lower().replace("’", "'").replace("‘", "'").strip(".,!?:;'\"“”…")
+
+
+def _hit(line, word, k, key):
+    hits = [w[key] for w in words(line) if _norm(w["text"]) == word]
+    if len(hits) < k:
+        raise ValueError(f"line {line} has no word {word!r} #{k}")
+    return hits[k - 1]
+
+
+def word_at(line: int, word: str, k: int = 1) -> float:
+    return _hit(line, word, k, "start")
+
+
+def word_end(line: int, word: str, k: int = 1) -> float:
+    return _hit(line, word, k, "end")
+
+
+def at(st) -> float:
+    if isinstance(st, float):
+        return st
+    if isinstance(st, int):
+        return max(0.0, line_starts()[st - 1] - 0.06)
+    if len(st) == 1:
+        return max(0.0, line_starts()[st[0] - 1] - 0.06)
+    return word_at(*st[:3]) + (st[3] if len(st) > 3 else -0.04)  # (line, word, occurrence, seconds from the word)
+
+
+def frame_count() -> int:
+    return int(round(total_seconds() * FPS))
+
+
+def film_seconds() -> float:
+    return frame_count() / FPS
+
+
+def cards() -> list[dict]:
+    return [{"text": txt, "t0": at(a), "t1": min(at(e), film_seconds())} for txt, a, e in CARDS]
+
+
+@functools.lru_cache(maxsize=None)
+def segments() -> tuple:
+    tt = [at(s["cue"]) for s in SHOTS] + [total_seconds()]
+    return tuple({"label": s["label"], "t0": tt[i], "t1": tt[i + 1], "lines": s["lines"], "part": s.get("part"), "shot": s, "index": i,
+                  "reveal": s["label"] == REVEAL} for i, s in enumerate(SHOTS))
+
+
+def _t(ref, t0: float, t1: float) -> float:
+    if ref == "start":
+        return t0
+    if ref == "end":
+        return t1
+    if ref == "last":
+        return (frame_count() - 1) / FPS
+    if isinstance(ref, tuple) and ref and ref[0] == "w":
+        return word_at(ref[1], ref[2], ref[3]) + ref[4]
+    return t0 + float(ref)
+
+
+def ease(v):
+    v = min(1.0, max(0.0, v))
+    return v * v * (3 - 2 * v)
+
+
+_ease = ease
+
+
+def ramp(t, a, b):
+    """0 before a, 1 after b, eased between."""
+    return ease((t - a) / (b - a))
+
+
+def _fx(segs, i: int, f: int) -> dict:
+    seg, t = segs[i], f / FPS
+    sh = seg["shot"]
+    fx = {"flash": 0.0, "trans": None, "draw": []}
+    spec = sh.get("circle")
+    if spec:
+        a = _t(spec[0], seg["t0"], seg["t1"])
+        if a <= t < seg["t1"] + 1e-9:
+            fx["draw"].append({"kind": "circle", "on": spec[1], "progress": round(_ease((t - a) / 0.32), 5), "age": round(t - a, 4)})
+    if i + 1 < len(segs) and sh.get("out"):
+        k = int(math.floor(segs[i + 1]["t0"] * FPS - 1e-9)) - f
+        if 0 <= k < TRANS_FRAMES:
+            fx["trans"] = {"kind": sh["out"], "side": "out", "adjacent": f + k + 1, "amount": round(1.0 - k / TRANS_FRAMES, 5)}
+    if i > 0 and segs[i - 1]["shot"].get("out"):
+        k = f - int(math.ceil(seg["t0"] * FPS - 1e-9))
+        if 0 <= k < TRANS_FRAMES:
+            fx["trans"] = {"kind": segs[i - 1]["shot"]["out"], "side": "in", "adjacent": f - k - 1, "amount": round(1.0 - k / TRANS_FRAMES, 5)}
+    return fx
+
+
+# ---------------------------------------------------------------- cameras
+
+
+def look(aim, az, el, width, dist, lift=0.12, roll=0.0):
+    """A camera dist metres from aim, az degrees round from straight ahead of the truck toward the driver's side, el degrees up, its
+    picture width metres across at the aim; the aim sits lift of the picture's height above its middle (the captions take the lower
+    third). Aims are in the coupling's frame (in the studio: the slab's)."""
+    return dict(aim=tuple(map(float, aim)), az=az, el=el, width=width, dist=dist, lift=lift, roll=roll)
+
+
+def between(a, b, k):
+    """A move from one look to another: straight in aim and angle, by ratio in width and distance (an even push)."""
+    out = {q: a[q] + (b[q] - a[q]) * k for q in ("az", "el", "lift", "roll")}
+    out.update({q: a[q] * (b[q] / a[q]) ** k for q in ("width", "dist")})
+    out["aim"] = tuple(p + (q - p) * k for p, q in zip(a["aim"], b["aim"]))
+    return out
+
+
+def lens(L):
+    a, e = math.radians(L["az"]), math.radians(L["el"])
+    d = np.array([-math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e)])
+    up = np.array([0, 0, 1.0]) - d * d[2]
+    aim = np.asarray(L["aim"], float) - up / np.linalg.norm(up) * L["lift"] * L["width"] * 16 / 9
+    return aim + L["dist"] * d, aim, 36 * L["dist"] / L["width"]
+
+
+def shot(label, cue, state, cam, card="", part=None, out=None, circle=None, push=0.05, close=None, card_at=None, subject=None, fixed=False, to=None, ride="tractor"):
+    """to: (a second look, from, until) for a moving camera (seconds from the shot's start, or word references as _t reads them)."""
+    return dict(label=label, cue=cue, lines=[1 if cue == 0.0 else cue[0]], state=state, cam=cam, card=card, card_at=card_at or cue, subject=subject,
+                part=dict(name=part, groups=[part]) if part else None, out=out, circle=circle, push=push, close=bool(part) if close is None else close, fixed=fixed, to=to, ride=ride)
+
+
+OPEN = look((0.0, -5.3, 0.75), 152, 5.5, 12.6, 21.0, 0.08, -1.2)
+INTO = look((0.0, -0.01, -0.030), 97, 1.5, 0.245, 1.75, 0.11)
+RIDER = look((0, 0.02, -0.02), 152, 46, 0.44, 1.9, 0.12)
+JAWS = look((0, 0.012, -0.05), 158, 50, 0.345, 1.6, 0.13)
+SIDE = look((0, 0, 0), 90, 5, 0.5, 2.4, 0.12)
+
+SHOTS = [
+    shot("A1-shock", 0.0, "highway", OPEN, "40 TONS", push=0.05, subject="rig", fixed=True),
+    shot("A2-xray", (1, "smaller", 1, 0.06), "xray", OPEN, part="pin and mug", push=0.0, circle=(("w", 1, "coffee", 1, -0.02), "pin"), to=(INTO, 0.0, 0.66)),
+    shot("B1-length", (2,), "passby", look((0, -7.4, 0.9), 112, 3, 17.6, 11.0, 0.08), subject="trailer", push=0.0, out="whip", to=(look((0, -0.6, 0.45), 66, 3, 5.2, 8.0, 0.10), 0.45, 1.45)),
+    shot("B2-pin", (2, "a"), "pin", look((0, -0.010, 0.050), 90, 9, 0.150, 0.85, 0.11), part="pin", push=0.07),
+    shot("B3-mug", (2, "a", 2), "mug", look((0, -0.012, 0.062), 90, 12, 0.300, 1.25, 0.11), part="pin and mug", push=0.04),
+    shot("C1-why", (3,), "why", look((0, 0.0, -0.040), 100, 6, 0.290, 1.6, 0.11), part="jaw and pin", push=0.10),
+    shot("C2-weight", (3, "because"), "weight", look((0, -0.02, 0.24), 90, 4, 1.12, 5.0, 0.10), part="load"),
+    shot("C3-plate", (3, "that"), "grease", look((-0.10, -0.02, 0.0), 62, 43, 1.10, 3.0, 0.12), part="greased top"),
+    shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
+    shot("C5-work", (3, "the", 4), "work", RIDER, part="jaws", push=0.10),
+    shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
+    shot("D1-under", (4,), "under", look((0, 1.45, -0.055), 168, -0.4, 1.07, 2.9, 0.09), part="fifth wheel", to=(look((0, 1.18, -0.055), 173, -0.4, 1.05, 2.5, 0.09), 0.0, 1.9), ride=None, push=0.0),
+    shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
+    shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
+    shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
+    shot("D5-plunger", (4, "a", 2), "plunger", look((0, 0.120, -0.045), 122, 21, 0.40, 1.8, 0.12), part="plunger"),
+    shot("D6-release", (4, "unless"), "release", look((-0.610, 0.310, -0.045), 60, 18, 0.40, 1.5, 0.12), part="handle"),
+    shot("D7-nohand", (4, "no"), "nohand", look((-0.09, 0.085, -0.05), 148, 47, 0.70, 2.6, 0.12), part="lock", out="whip"),
+    shot("E1-high", (5,), "high", look((0, 0.22, 0.04), 84, 3.0, 1.75, 6.0, 0.10), "HIGH HOOK", subject="coupling", ride=None),
+    shot("E2-skate", (5, "the"), "skate", look((0, 0.0, -0.030), 90, 9, 0.190, 0.95, 0.10), part="pin", ride="trailer", push=0.0),
+    shot("E3-air", (5, "the", 3), "air", dict(JAWS, az=164, el=44), part="jaws"),
+    shot("E4-looks", (5, "it"), "looks", look((0, -1.0, 0.55), 52, 1.0, 7.6, 14.0, 0.10), subject="nose", ride=None),
+    shot("E5-drop", (5, "until"), "drop", look((0, -1.15, 0.30), 72, 1.5, 5.4, 11.0, 0.10), subject="nose", ride=None, push=0.03),
+    shot("E6-tug", (5, "so"), "tug", look((0, -0.02, -0.07), 86, 5, 1.04, 4.0, 0.12), part="coupling", ride=None),
+    shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 0.4, 0.330, 1.55, 0.13), part="jaws", ride=None, out="whip"),
+    shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(("w", 6, "highway", 1, 0.1), "pin"), push=0.06),
+    shot("F2-pushpull", (6, "pushes"), "forces", look((0, 0.0, -0.045), 90, 4, 0.47, 2.0, 0.12), part="force", push=0.05),
+    shot(REVEAL, (6, "that's"), "hero", look((0, 0, 0.052), 98, 13, 0.150, 0.80, 0.11), "KINGPIN", "pin", push=0.08),
+    shot("F4-loop", (6, "so"), "loop", OPEN, push=0.0, subject="rig", fixed=True),
+]
+CARDS = [(s["card"], s["card_at"], nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]
+CAPTION_LOW = tuple(s["label"] for s in SHOTS)
+MARKS = {"B1-length": "53 ft", "B2-pin": "2.00 in · 50.8 mm"}  # the two measurement marks the edit draws
+
+
+# ---------------------------------------------------------------- one frame
+
+SPEED = 27.0  # m/s: 60 mph
+REST = dict(place="highway", s=0.0, gap=0.0, surge=0.0, dz=0.0, yaw=0.0, lean=0.0, tilt=0.0, truck="full", fw="full", van="full", lines=False, jaw=0.0, draw=0.0, out=0.0, latch=0.0, legs=0.0, spin=0.0, locked=False,
+            coupled=True, ghost=0.0, load=0.0, grease=0.0, beam=0.0, mug_alpha=0.0, pin_in_mug=False)
+OPEN_JAW = FW.OPEN
+CUT = dict(truck="cut", fw="half", van="cut")
+TOP = dict(place="yard", fw="window", van="strip")
+G_ = 9.81
+DRAWN = 0.0858  # the pin's head riding on the plate
+
+
+def _road(t, s0=0.0):
+    s = s0 + SPEED * t
+    return dict(place="highway", s=round(s, 5), spin=round(s / K.TYRE_R, 5), lines=True)
+
+
+def _yard(**k):
+    """The parked trailer, its brakes on, its feet as low as its height asks."""
+    k = dict(place="yard", locked=True, legs=rig.legs_down(k.get("dz", 0.0)), **k)
+    k["spin"] = (k.get("surge", 0.0) - k.get("gap", 0.0)) / K.TYRE_R
+    return k
+
+
+@functools.lru_cache(maxsize=4096)
+def _shut_angle(y):
+    """The widest the jaws can stand with the pin y from its seat: its own neck and head push them shut as they come in."""
+    if y <= -0.055:
+        return OPEN_JAW
+    lo = next((a for a in np.linspace(0, OPEN_JAW, 47) if FW.pin_clearance(a, y) > 0.0002), OPEN_JAW)
+    return float(min(OPEN_JAW, lo + math.radians(1.6)))
+
+
+def _mug_gag(t):
+    """The pin hops, the mug leans to look, the pin drops in, both rock once. Matrices on the slab, and whether it is swallowed."""
+    w = word_at(2, "swallow")
+    y0, y1, top = 0.062, -0.062, K.PIN_H + K.LIFT
+    up = ramp(t, w - 0.62, w - 0.30)
+    over = ramp(t, w - 0.42, w - 0.08)
+    fall = min(1.0, max(0.0, t - w) / 0.145) ** 2
+    floor = KP_.MUG_FOOT + K.LIFT
+    z = top + 0.125 * up - (0.125 - floor) * fall
+    lean = -math.radians(13) * (ramp(t, w - 0.66, w - 0.36) - ramp(t, w - 0.30, w - 0.05))
+    q = t - (w + 0.145)
+    if q > 0:
+        lean = math.radians(5.0) * math.exp(-q / 0.16) * math.sin(q * 26)
+    edge = y1 + (0.0345 if lean < 0 else -0.0345)
+    rock = rig.about((0, edge, 0), rot("x", lean))
+    pin = tr(0, y0 + (y1 - y0) * over, z, rot("x", 0.10 * math.sin(math.pi * over)))
+    if q > 0:
+        pin = rock @ pin
+    return pin, tr(0, 0, K.LIFT) @ rock @ tr(0, y1, 0, rot("z", math.pi / 2)), z - K.PIN_H < KP_.MUG_H - 0.02 and over > 0.99
+
+
+def _blobs(age):
+    """Grease flung off the jaws' lips: eight lumps on plain ballistic arcs, each landing where it falls."""
+    out = {}
+    for i in range(8):
+        rng = np.random.default_rng(100 + i)
+        a = math.radians(rng.uniform(150, 390))
+        v = rng.uniform(0.35, 0.75)
+        r = rng.uniform(0.0022, 0.0052)
+        p0 = np.array([0.050 * math.cos(a), 0.050 * math.sin(a), -0.036])
+        up = rng.uniform(0.9, 1.5)
+        q = min(age, 2 * up / G_ * 0.98)  # (it stays where it comes down)
+        p = p0 + np.array([v * math.cos(a) * q, v * math.sin(a) * q, up * q - G_ * q * q / 2])
+        m = np.eye(3) * r * min(1.0, age / 0.03 + 0.05)
+        out[f"Grease blob {i}"] = ("F", tr(*p, rot("z", a) @ m))
+    return out
+
+
+def _pulse(t, a, b, fade=0.16):
+    return ramp(t, a, a + fade) * (1 - ramp(t, b, b + fade))
+
+
+UP = rot("x", math.pi / 2)  # turns an arrow that points ahead to point up
+BACK = rot("z", math.pi)
+
+
+def _set_state(label, kind, t, t0, t1) -> dict:
+    """What has happened by film second t in this shot."""
+    s, props, pts = dict(REST), {}, {}
+    n = t - t0
+    W = word_at
+    if kind in ("highway", "loop", "xray", "passby", "ghosted", "forces", "weight", "grease", "why"):
+        s.update(_road(t - film_seconds() if kind == "loop" else t if label in ("A1-shock", "A2-xray") else n))
+    if kind == "loop":
+        s["ghost"] = round(0.80 * (1 - ramp(t, t0, t0 + 0.55)), 4)
+    elif kind == "xray":
+        s["ghost"] = round(ramp(t, t0, t0 + 0.42), 4)
+        s["mug_alpha"] = round(ramp(t, W(1, "coffee") - 0.12, W(1, "coffee") + 0.18), 4)
+        s["fw"] = "half"
+        props["Ghost mug"] = ("V", tr(0, 0, -K.PIN_H - KP_.MUG_FOOT - 0.0004, rot("z", math.radians(160))))
+    elif kind == "passby":
+        a = ramp(t, t0 + 0.10, t0 + 0.75)
+        pts.update({"line a": ("V", (0, K.TAIL_Y, K.VAN_H + 0.55)), "line b": ("V", (0, K.TAIL_Y + K.VAN_L * max(a, 0.02), K.VAN_H + 0.55))})
+    elif kind == "ghosted":
+        s.update(ghost=round(0.80 * ramp(t, t0 + 0.15, t0 + 0.8), 4))
+    elif kind == "forces":
+        s.update(ghost=1.0, fw="half")
+        a, b = W(6, "pushes"), W(6, "pulls")
+        push, pull = ramp(t, a - 0.02, a + 0.16), ramp(t, b - 0.02, b + 0.16)
+        beat = lambda u: 0.007 * max(0.0, math.sin(2 * math.pi * 1.5 * u)) if u > 0 else 0.0
+        props["Push side arrow"] = ("C", tr(-0.075, -0.040 - 0.10 * (1 - push) - beat(t - a), -0.050) @ np.diag([1, max(push, 0.02), max(push, 0.02), 1.0]))
+        props["Pull side arrow"] = ("C", tr(-0.075, 0.180 - 0.10 * (1 - pull) + beat(t - b), -0.050) @ np.diag([1, max(pull, 0.02), max(pull, 0.02), 1.0]))
+        s.update(force_push=round(push, 4), force_pull=round(pull, 4))
+    elif kind == "weight":
+        s.update(CUT, lines=False)
+        a, e = W(3, "carrying") - 0.10, W(3, "weight") + 0.06
+        k = min(1.0, max(0.0, (t - a) / (e - a))) ** 1.7
+        s["load"] = round(k, 4)
+        settle = 0.010 * math.exp(-(t - e) / 0.12) * math.sin((t - e) * 34) if t > e else 0.0
+        props["Load arrows"] = ("C", tr(-0.034, 0, 0.004 + 1.15 * (1 - k) + abs(settle)))
+        props["Load column"] = ("C", tr(-0.014, 0, 0.0105))
+    elif kind == "why":
+        s.update(CUT, lines=False)
+    elif kind == "grease":
+        k = ramp(t, W(3, "rides") - 0.15, W(3, "greased") + 0.30)
+        s.update(van="cut", lines=False, grease=round(k, 4))  # (it is coupled and loaded all along: only the grease moves)
+        props["Grease bead"] = ("C", tr(0.0015, -0.05, 0.0) @ np.diag([0.15 + 0.85 * k, 1.0, 0.15 + 0.85 * k, 1.0]))
+    elif kind == "bare":
+        s.update(_yard(), van=None, tilt=math.radians(4.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
+    elif kind == "work":
+        s.update(TOP)
+        a, b, c = W(3, "pulls"), W(3, "steers"), W(3, "holds")
+        pull, steer, hold = _pulse(t, a - 0.05, b - 0.15), _pulse(t, b - 0.02, c - 0.15), ramp(t, c - 0.05, c + 0.15)
+        s["yaw"] = round(math.radians(15) * math.sin(min(1.0, max(0.0, (t - b) / (c - 0.05 - b))) * 2 * math.pi) , 5)
+        tap = 0.0
+        if t > c:
+            tap = 0.012 * abs(math.sin(min((t - c) / 0.16, 2) * math.pi)) * math.exp(-(t - c) / 0.25)
+        if pull > 0.01:
+            props["Pull arrow"] = ("F", tr(0, -0.232 - 0.05 * pull, 0.016, BACK) @ np.diag([pull, pull, 1, 1.0]))
+        if steer > 0.01:
+            props["Steer arrow"] = ("F", tr(0, 0, 0.030, rot("z", s["yaw"])) @ np.diag([1, 1, 1, 1.0]))
+        if hold > 0.01:
+            props["Lift arrow"] = ("F", tr(0, 0, 0.140 + tap, UP) @ np.diag([1, 1, 1, 1.0]) @ np.diag([hold, 1, hold, 1.0]))
+        s.update(force_pull=round(pull, 4), force_steer=round(steer, 4), force_lift=round(hold, 4))
+    elif kind in ("pin", "mug", "ring", "hero"):
+        s.update(place="studio", truck=None, fw=None, van=None, coupled=False)
+        if kind == "pin":
+            props["Kingpin"] = ("W", tr(0, 0, K.PIN_H + K.LIFT, rot("z", 0.25 * n)))
+            props["Rule"] = props["Rule marks"] = ("W", tr(0.004, -0.092, K.LIFT, rot("z", math.radians(-8))))
+            r = K.NECK_D / 2
+            z = K.PIN_H + sum(K.NECK_Z) / 2
+            pts.update({"line a": ("W", (0, r, z)), "line b": ("W", (0, -r, z))})
+        elif kind == "mug":
+            pin, mug, s["pin_in_mug"] = _mug_gag(t)
+            props["Kingpin"], props["Mug"] = ("W", pin), ("W", mug)
+            s["free"] = ("kingpin", "mug")
+        elif kind == "ring":
+            hit = W(3, "ring") + 0.02
+            top = 0.125
+            z = 0.098 + 0.010 * math.sin(2 * math.pi * 0.8 * (t - t0)) * (1 - ramp(t, hit - 0.5, hit - 0.2))
+            z *= 1 - min(1.0, max(0.0, (t - hit + 0.20) / 0.20)) ** 2
+            if t > hit:
+                z = 0.006 * abs(math.sin((t - hit) * 22)) * math.exp(-(t - hit) / 0.09)
+            m = tr(0, 0, top + z, rot("z", 0.9 * (t - t0)))
+            props.update({q: ("W", m) for q in ("Kingpin", "Kingpin weld", "Coupler puck")})
+            props["Throat ring"] = props["Ring stand"] = ("W", tr(0, 0, top + K.LIFT))
+            s["free"] = ("kingpin", "coupler", "throat_ring", "ring_stand")
+            s["ring_z"] = round(z, 5)
+        else:
+            m = tr(0, 0, 2 * K.LIFT + K.APRON_T, rot("x", math.pi) @ rot("z", 0.22 * n))
+            props.update({q: ("W", m) for q in ("Kingpin", "Kingpin weld", "Coupler puck")})
+    elif kind == "under":
+        a = W(4, "backs") - 0.20
+        q = max(0.0, t - a)
+        gap = -1.70 + min(0.55, 0.62 * q * q + 0.12 * q)
+        s.update(_yard(gap=gap, dz=-0.006), tilt=math.radians(5.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
+    elif kind in ("align", "snap", "clank", "nohand"):
+        s.update(TOP, jaw=OPEN_JAW, draw=1.0, coupled=False)
+        if kind == "align":
+            s["gap"] = round(-0.34 + 0.262 * ease(n / (t1 - t0) * 0.80 + 0.10) / ease(0.9), 5)
+        elif kind == "snap":
+            u = n / (t1 - t0)
+            c = (W(4, "shut") + 0.08 - t0) / (t1 - t0)  # the head meets the jaws on the word; from there time runs slow
+            y = -0.078 + 0.047 * (u / c) if u < c else -0.031 * (1 - ease(min(1.0, 0.12 + 0.88 * (u - c) / (0.94 - c)))) / (1 - ease(0.12))
+            s.update(gap=round(y, 5), jaw=round(_shut_angle(round(y, 4)) if y < -0.0002 else math.radians(1.6), 5))
+            if u > 0.90:
+                s["jaw"] = round(min(s["jaw"], math.radians(3.2)), 5)
+        else:
+            home = t >= W(4, "clank") - 1e-6 or kind == "nohand"
+            s.update(jaw=0.0 if home else math.radians(3.0), coupled=home)
+            if kind == "clank":
+                h = W(4, "locking")
+                if home:
+                    props.update(_blobs(t - W(4, "clank")))
+                pull = ramp(t, h - 0.06, h + 0.14)
+                if pull > 0.01:
+                    props["Pull arrow"] = ("F", tr(0, -0.232 - 0.03 * pull, 0.016, BACK) @ np.diag([pull, pull, 1, 1.0]))
+                s["force_pull"] = round(pull, 4)
+            else:
+                s["draw"] = 0.0
+                w = [W(4, "escape") - 0.05, W(4, "escape") + 0.40]
+                pull = max(_pulse(t, w[0], w[0] + 0.12, 0.12), ramp(t, w[1], w[1] + 0.12))
+                if pull > 0.01:
+                    props["Pull arrow"] = ("F", tr(0, -0.232 - 0.05 * pull, 0.016, BACK) @ np.diag([pull, pull, 1, 1.0]))
+                s["force_pull"] = round(pull, 4)
+    elif kind == "plunger":
+        a, e = W(4, "plunger") + 0.10, W(4, "locks") + 0.08
+        k = min(1.0, max(0.0, (t - a) / (e - a))) ** 1.8
+        bounce = 0.05 * math.exp(-(t - e) / 0.05) * abs(math.sin((t - e) * 40)) if t > e else 0.0
+        s.update(CUT, place="yard", draw=round(1 - k + bounce, 5))
+    elif kind == "release":
+        s.update(_yard(), van="cut")
+        h, a = W(4, "hand"), W(4, "pulls")
+        near, lift, pull = ramp(t, h - 0.32, h + 0.22), ramp(t, h + 0.10, h + 0.36), ramp(t, a + 0.02, a + 0.30)
+        s.update(latch=round(math.radians(78) * lift, 5), out=round(K.HANDLE_OUT * pull, 5))
+        props["Glove"] = ("F", tr(-0.632 - s["out"] - 0.30 * (1 - near), BAR + 0.004, K.PLUNGER_Z - 0.10 * (1 - near), rot("y", math.radians(-8))))
+        s["free"] = ("glove",)
+    elif kind == "high":
+        k = ease(n / (t1 - t0) * 0.7 + 0.15)
+        s.update(_yard(gap=-1.00 + 0.55 * k, dz=0.16), **CUT, tilt=math.radians(5.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
+    elif kind == "skate":
+        a, b = W(5, "skates") - 0.10, W(5, "top") + 0.10
+        k = min(1.0, max(0.0, (t - a) / (b - a)))
+        s.update(CUT, place="yard", gap=round(-0.36 + 0.56 * (k + 0.012 * math.sin(k * 50)) , 5), dz=DRAWN, jaw=OPEN_JAW, draw=1.0, coupled=False)
+    elif kind == "air":
+        a = W(5, "clamp") + 0.02
+        k = min(1.0, max(0.0, (t - a) / 0.13)) ** 1.6
+        s.update(TOP, van=None, jaw=round(OPEN_JAW * (1 - k), 5), draw=round(1 - min(1.0, max(0.0, (t - a - 0.10) / 0.10)), 5), coupled=False)
+    elif kind == "looks":
+        s.update(_yard(gap=0.20, dz=DRAWN), coupled=False)
+        s["legs"] = rig.legs_down(-0.15)
+    elif kind == "drop":
+        gap = -0.35 - 2.55 * n
+        off = -0.914 + K.PLATE_Y[0]  # the nose leaves the plate's tail
+        tf = (off - gap) / 2.55
+        dz, land = 0.0, math.sqrt(2 * 0.15 / G_)
+        if tf > 0:
+            dz = -min(0.15, G_ * tf * tf / 2)
+        if tf > land:
+            q = tf - land
+            dz = -0.15 + 0.022 * abs(math.sin(q * 17)) * math.exp(-q / 0.13)
+        s.update(_yard(gap=round(gap, 5), dz=round(dz, 5)), tilt=math.radians(5.0) * ramp(tf, 0.0, 0.12), coupled=False)
+        s["legs"] = rig.legs_down(-0.15)
+        s["dust"] = round(ramp(tf, land, land + 0.10), 4)
+    elif kind == "tug":
+        a, b = W(5, "tug") - 0.02, W(5, "locked")
+        pull = ramp(t, a, a + 0.22) * (1 - 0.55 * _pulse(t, a + 0.40, b - 0.12, 0.10))
+        surge = 0.020 * pull + 0.0016 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
+        s.update(_yard(surge=round(surge, 5)), fw="half", ghost=round(0.92 * ramp(t, t0 + 0.12, t0 + 0.55), 4))
+        s["legs"] = rig.legs_down(0.0) - 0.045
+        s["tug"] = round(pull, 4)
+        props["Pull side arrow"] = ("C", tr(-0.150, 0.40 + 0.06 * pull, 0.055) @ np.diag([1, 1.5, 1.5, 1.0]) @ np.diag([1, max(pull, 0.02), max(pull, 0.02), 1.0]))
+    elif kind == "flash":
+        a = W(5, "check") + 0.06
+        s.update(_yard())
+        s["legs"] = rig.legs_down(0.0) - 0.045
+        s["beam"] = 1.0 if t >= t0 + 0.12 else 0.0
+        k = ramp(t, a - 0.12, a + 0.20)
+        sway = 0.012 * math.sin((t - a) * 5.0)
+        at = np.array([0.104, -0.40, -0.150])
+        want = np.array([0.30 * (1 - k) + sway, -0.06, -0.060 - 0.05 * (1 - k)])
+        d = want - at
+        aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
+        m = tr(*at, aim)
+        props.update({"Torch": ("C", m), "Torch lens": ("C", m), "Torch beam": ("C", m @ tr(0, -0.046, 0) @ np.diag([1, 0.84, 1, 1.0]))})
+        props["Glove"] = ("C", m @ tr(0, 0.068, 0, rot("y", math.radians(-25))) @ np.diag([1, 1, 1, 1.0]))
+        s.update(free=("torch", "glove"), on_jaws=round(k, 4))
+    s.setdefault("free", ())
+    if s["van"] and kind in ("xray", "ghosted"):
+        pts["pin"] = ("V", (0, 0, -K.PIN_H / 2))
+    s.update(props=props, points=pts)
+    return s
+
+
+BAR = K.BAR_Y
+
+
+def _base(st, ride) -> np.ndarray:
+    """What the camera rides with: the rig on the highway, the tractor or the trailer in the yard, or the ground."""
+    if st["place"] == "studio":
+        return np.eye(4)
+    W = rig.frames(dict(st, dz=0.0, yaw=0.0))
+    if st["place"] == "highway" or ride == "tractor":
+        return W["M"]
+    if ride == "trailer":
+        return rig.frames(dict(st, yaw=0.0))["M"] @ tr(0, st["gap"], st["dz"])
+    return tr(*K.KP)
+
+
+def camera(sh, st, t, t0, t1) -> dict:
+    L = sh["cam"]
+    if sh["to"]:
+        b, a, e = sh["to"]
+        L = between(L, b, ramp(t, _t(a, t0, t1), _t(e, t0, t1)))
+    loc, target, f = lens(L)
+    B = _base(st, sh["ride"])
+    loc, target = (B[:3, :3] @ v + B[:3, 3] for v in (loc, target))
+    return dict(loc=tuple(round(float(v), 5) for v in loc), target=tuple(round(float(v), 5) for v in target), lens=round(f, 4), fstop=0.0, roll=L["roll"])
+
+
+def frame_state(f, segs=None):
+    segs = segs or segments()
+    t = f / FPS
+    seg = next(s for s in reversed(segs) if s["t0"] <= t + 1e-9)
+    sh, label = seg["shot"], seg["label"]
+    t0, t1 = seg["t0"], seg["t1"]
+    u = (t - t0) / (t1 - t0)
+    st = _set_state(label, sh["state"], t, t0, t1)
+    cam = camera(sh, st, t, t0, t1)
+    push = sh["push"] * u
+    if label == "F4-loop":  # the opening's push, run backwards to meet it at frame 0
+        push = SHOTS[0]["push"] * (t - film_seconds()) / (segs[0]["t1"] - segs[0]["t0"])
+    cam["lens"] = round(cam["lens"] * (1 + push), 5)
+    if label == "D4-clank":  # the blow shakes the lens for three frames
+        k = f - math.ceil(word_at(4, "clank") * FPS - 1e-9)
+        if 0 <= k < 4:
+            j = (0.0042, -0.0026, 0.0014, -0.0006)[k]
+            cam["target"] = (round(cam["target"][0] + 0.4 * j, 5), cam["target"][1], round(cam["target"][2] + j, 5))
+    if label == "D6-release":  # (under the trailer the arm is out of the picture)
+        st["props"]["Sleeve"] = st["props"]["Glove"]
+    st.update(frame=f, segment=label, t=t, film_t=t, u=u, cam=cam, part=sh["part"], set=st["place"], ride=sh["ride"], subject=(sh["subject"] or sh["part"]["name"],), card=None, card_age=0.0, fx=_fx(segs, seg["index"], f), mark=MARKS.get(label))
+    if st["mark"]:
+        on = t0 + 0.10 if label == "B1-length" else word_at(2, "fifty-one") - 0.04
+        st["mark"] = dict(text=st["mark"], age=round(t - on, 4)) if t >= on - 1e-9 else None
+    if sh["card"] and t >= at(sh["card_at"]) - 1e-9:
+        st.update(card=sh["card"], card_age=t - at(sh["card_at"]))
+    st["events"] = events(st)
+    return st
+
+
+def events(st) -> dict:
+    """Plain facts that flip when the thing said happens, read off the pose's own numbers."""
+    k, label = st.get, st["segment"]
+    shut = st["fw"] is not None and st["jaw"] < math.radians(0.5)
+    return dict(
+        mug_swallowed=st["pin_in_mug"], plate_loaded=st["load"] >= 0.999, seated=label == "C6-ring" and k("ring_z", 1) < 0.004,
+        pulled=k("force_pull", 0) > 0.5, steered=abs(st["yaw"]) > math.radians(6), held=k("force_lift", 0) > 0.5, backing=label == "D1-under" and st["gap"] > -1.65,
+        jaws_closing=st["fw"] is not None and st["jaw"] < OPEN_JAW - math.radians(1.2), jaw_home=shut and st["coupled"], jaw_held=shut and label == "D4-clank" and k("force_pull", 0) > 0.5, plunger_locked=st["fw"] is not None and st["draw"] < 0.02,
+        handle_pulled=st["out"] > K.HANDLE_OUT / 2, skated=label == "E2-skate" and st["gap"] > -0.27, jaws_empty=shut and st["van"] is None, dropped=label == "E5-drop" and st["dz"] < -0.10,
+        tugged=k("tug", 0) > 0.5, tug_held=label == "E6-tug" and st["t"] > word_at(5, "locked") + 0.10 and k("tug", 0) > 0.75, checked=k("on_jaws", 0) > 0.7, pushed=k("force_push", 0) > 0.5, named_kingpin=label == REVEAL)
+
+
+# ---------------------------------------------------------------- gates
+
+PARTS = ["fifth wheel", "locking jaw", "kingpin"]
+PAYOFF = ["kingpin"]
+SECONDS = (53.0, 57.0)
+HIDDEN_IN_HOOK = ("kingpin", "jaw", "jaws", "locking")
+
+
+def pace(segs=None):
+    from benchmarks.hook_gate import length_rule, opening_rule, script_rule
+
+    segs = segs or segments()
+    lines = [b["narration_en"] for b in _audio()["beats"]]
+    seconds, starts = total_seconds(), line_starts()
+    script = script_rule(lines, PAYOFF, PARTS, starts, seconds)
+    problems = opening_rule(segs, starts[1]) + length_rule(seconds) + script["problems"]
+    if not SECONDS[0] <= seconds <= SECONDS[1]:
+        problems.append(f"{seconds:.1f} s, outside the brief's {SECONDS[0]:g}-{SECONDS[1]:g} s")
+    problems += [f"line {i}: a comma right after its first word" for i, line in enumerate(lines, 1) if line.split()[0].endswith(",")]
+    problems += [f"line 1 gives {w!r} away" for w in HIDDEN_IN_HOOK if w in lines[0].lower().split()]
+    cuts = 60 * len(segs) / seconds
+    n = sum(len(line.replace("—", " ").split()) for line in lines)
+    wpm = 60 * n / seconds
+    if not 150 <= wpm <= 215 or cuts < 18:
+        problems.append(f"pace: {wpm:.0f} words and {cuts:.0f} cuts a minute")
+    problems += [f"{s['label']} lasts {s['t1'] - s['t0']:.2f} s" for s in segs if not 0.9 <= s["t1"] - s["t0"] <= 3.6]
+    close = sum(s["t1"] - s["t0"] for s in segs if s["shot"]["close"]) / seconds
+    if close < 0.35:
+        problems.append(f"part close-ups fill {close:.0%} of the film (at least 35 %)")
+    return dict(status="FAIL" if problems else "PASS", problems=problems, script=script, cuts_per_min=round(cuts, 1), words=n, wpm=round(wpm, 1), payoff_at=round(word_at(6, "kingpin") / seconds, 3),
+                seconds=seconds, closeup_share=round(close, 3), words_from="the plan's estimate" if estimated() else "the recording")
+
+
+def scene_alignment(segs=None):
+    segs = segs or segments()
+    problems = [f"wrong shot for line {i}" for i, t in enumerate(line_starts(), 1)
+                if not any(i in s["lines"] and s["t0"] <= t + 0.06 < s["t1"] for s in segs)]
+    return dict(status="FAIL" if problems else "PASS", problems=problems)
+
+
+def visible_action(rows=None):
+    """What is said is what happens in its shot, read from the frames' own numbers."""
+    rows = rows or [frame_state(f) for f in range(frame_count())]
+    by = {}
+    for r in rows:
+        by.setdefault(r["segment"], []).append(r)
+    problems = []
+
+    def ev(name):
+        return lambda a: not a[0]["events"][name] and a[-1]["events"][name]
+
+    def goes(key, by_at_least):
+        return lambda a: abs(a[-1][key] - a[0][key]) >= by_at_least
+    for label, what, ok in [
+        ("A1-shock", "the rig at speed from frame 0", lambda a: a[-1]["s"] - a[0]["s"] > 40), ("A2-xray", "the shell clearing", goes("ghost", 0.9)), ("B1-length", "the trailer rolling by", goes("s", 20)),
+        ("B3-mug", "the mug swallowing the pin", ev("mug_swallowed")), ("C2-weight", "the load landing on the plate", ev("plate_loaded")), ("C3-plate", "grease pressed out", goes("grease", 0.9)), ("C6-ring", "the pin landing in the ring", ev("seated")),
+        ("C5-work", "a pull, a turn and a hold", lambda a: all(any(r["events"][k] for r in a) for k in ("pulled", "steered", "held")) and not a[0]["events"]["pulled"]),
+        ("D1-under", "the tractor backing in", ev("backing")), ("D2-align", "the pin sliding in between open jaws", lambda a: goes("gap", 0.15)(a) and all(r["jaw"] == OPEN_JAW for r in a)), ("D3-snap", "the jaws closing round the pin", ev("jaws_closing")),
+        ("D4-clank", "the jaws home on the clank", ev("jaw_home")), ("D5-plunger", "the plunger driven home", ev("plunger_locked")), ("D6-release", "the handle pulled with the jaws still shut", lambda a: ev("handle_pulled")(a) and all(r["jaw"] == 0 for r in a)),
+        ("D7-nohand", "a tug the lock takes", lambda a: any(r["events"]["pulled"] for r in a) and all(r["events"]["jaw_home"] for r in a)), ("E1-high", "daylight over the plate", lambda a: all(r["dz"] > 0.1 for r in a) and goes("gap", 0.2)(a)),
+        ("E2-skate", "the pin crossing the plate's top", ev("skated")), ("E3-air", "the jaws shut on nothing", ev("jaws_empty")), ("E4-looks", "a rig that stands still", lambda a: a[0]["gap"] == a[-1]["gap"]), ("E5-drop", "the nose falling", ev("dropped")),
+        ("E6-tug", "the tug against locked wheels", lambda a: ev("tugged")(a) and all(r["locked"] for r in a)), ("E7-flash", "the light on the shut jaws", lambda a: ev("checked")(a) and all(r["events"]["jaw_home"] for r in a)),
+        ("F2-pushpull", "the push, then the pull", lambda a: a[-1]["events"]["pushed"] and a[-1]["events"]["pulled"] and not a[0]["events"]["pulled"]), (REVEAL, "the kingpin as it is named", lambda a: all(r["events"]["named_kingpin"] for r in a)),
+        ("F4-loop", "the shell whole again", lambda a: a[-1]["ghost"] == 0 and a[-1]["s"] < 0),
+    ]:
+        if not by.get(label) or not ok(by[label]):
+            problems.append(f"{label} does not show {what}")
+    return dict(status="FAIL" if problems else "PASS", problems=problems)
+
+
+def drift_time(frame, segment):
+    return (frame - frame_count() if segment == "F4-loop" else frame) / FPS
+
+
+def loop_seam():
+    """The last frame is one frame before frame 0: the same camera on the rig, the rig one frame further back on the same bend."""
+    a, b, c = frame_state(frame_count() - 1), frame_state(0), frame_state(1)
+    problems, rel = [], []
+    for s in (a, b, c):
+        B = np.linalg.inv(_base(s, "tractor"))
+        rel.append([B[:3, :3] @ np.asarray(s["cam"][k]) + B[:3, 3] for k in ("loc", "target")])
+    if max(np.abs(p - q).max() for p, q in zip(rel[0], rel[1])) > 2e-4 or abs(a["cam"]["lens"] / b["cam"]["lens"] - 1) > 0.004:
+        problems.append("the camera jumps")
+    if any(a[k] != b[k] for k in ("place", "truck", "fw", "van", "ghost", "jaw", "dz", "gap", "lines")) or a["card"]:
+        problems.append("the opening's scene is not the last one")
+    road = [b["s"] - a["s"], c["s"] - b["s"]]
+    if abs(road[0] - road[1]) > 0.01:
+        problems.append(f"the rig covers {road[0]:.2f} and {road[1]:.2f} m round the seam")
+    if not (SHOTS[0]["fixed"] and SHOTS[-1]["fixed"]):
+        problems.append("the lens drifts across the seam")
+    return dict(status="FAIL" if problems else "PASS", problems=problems, road_m=[round(v, 3) for v in road], lens=[a["cam"]["lens"], b["cam"]["lens"]])
+
+
+def opening_rows(frames=None) -> list[dict]:
+    """The opening frames' records for hook_gate.opening_hook, from the predicted picture (the assembly uses the rendered ones)."""
+    from .kingpin_say_show import box01
+
+    return [{"frame": f, "segment": st["segment"], "parts": [{"subject_box": box01(st, "rig")}]}
+            for f in frames or range(FPS) for st in [frame_state(f)]]
+
+
+def opening_hook():
+    from benchmarks import hook_gate
+
+    return hook_gate.opening_hook(opening_rows(range(int(segments()[0]["t1"] * FPS) + 2)), segments(), line_starts()[1], FPS)
+
+
+def part_closeup():
+    from benchmarks import hook_gate
+
+    from .kingpin_say_show import box01
+
+    shots = []
+    for s in segments():
+        if s["shot"]["part"]:
+            fs = [f for f in range(math.ceil(s["t0"] * FPS - 1e-9), math.ceil(s["t1"] * FPS - 1e-9)) if f < frame_count()]
+            fs = sorted({fs[0], fs[len(fs) // 2], fs[-1]} | set(fs[len(fs) // 2:][::6]))
+            shots.append({"label": s["label"], "part": s["shot"]["part"]["name"], "boxes": [box01(frame_state(f), s["shot"]["part"]["name"]) for f in fs]})
+    return hook_gate.part_closeup(shots)
+
+
+def caption_clear():
+    """The subject of every shot stands above the captions: at least 60 % of its height in the picture is over the band's top."""
+    from .kingpin_say_show import box01
+
+    top, problems, out = 1 - 1160 / 1920, [], {}
+    for s in segments():
+        name = s["shot"]["subject"] or s["shot"]["part"]["name"]
+        b = box01(frame_state(math.ceil((s["t0"] + 0.6 * (s["t1"] - s["t0"])) * FPS)), name)
+        lo, hi = max(0.0, b[2]), min(1.0, b[3])
+        share = 1.0 if lo >= top else max(0.0, (hi - top) / max(hi - lo, 1e-6))
+        out[s["label"]] = round(share, 2)
+        if share < 0.60:
+            problems.append(f"{s['label']}: only {share:.0%} of the {name} is above the captions")
+    return dict(status="FAIL" if problems else "PASS", problems=problems, above=out)
+
+
+def first_second():
+    from benchmarks import hook_gate
+
+    return hook_gate.first_second(cards(), first_word_s())
+
+
+def still_frames():
+    """(frame, label): frame 0's picture, each moment something hits, shuts or falls, one look at every other shot, the last frame."""
+    out = []
+    for s in segments():
+        a, e = s["t0"], s["t1"]
+        t = {"A1-shock": 0.0, "A2-xray": word_at(1, "mug") + 0.2, "B1-length": a + 0.42, "B3-mug": word_at(2, "swallow") + 0.02, "C2-weight": word_at(3, "weight") + 0.20, "C5-work": word_at(3, "pulls") + 0.35, "C6-ring": word_at(3, "ring") + 0.15,
+             "D1-under": word_at(4, "backs") + 0.40, "D4-clank": word_at(4, "clank") + 0.12, "D5-plunger": word_at(4, "locks") + 0.20, "D6-release": word_at(4, "pulls") + 0.36, "D7-nohand": word_at(4, "escape") + 0.15, "E2-skate": word_at(5, "skates") + 0.12,
+             "E3-air": word_at(5, "clamp") + 0.25, "E5-drop": e - 0.10, "E6-tug": word_at(5, "locked") + 0.25, "E7-flash": word_at(5, "flashlight") + 0.10, "F2-pushpull": word_at(6, "pulls") + 0.30, "F4-loop": (frame_count() - 1) / FPS}.get(s["label"], a + 0.62 * (e - a))
+        t = min(t, e - 1.5 / FPS) if s["label"] != "F4-loop" else t
+        out.append((max(math.ceil(a * FPS - 1e-9), int(round(t * FPS, 6))), s["label"]))
+    return out
+
+
+def coupling_fit():
+    return rig.coupling_fit()
+
+
+def validate():
+    return {fn.__name__: fn() for fn in (coupling_fit, pace, opening_hook, first_second, part_closeup, caption_clear, scene_alignment, visible_action, loop_seam)}
+
+
+if __name__ == "__main__":
+    from . import kingpin_say_show
+
+    checks = validate()
+    said = kingpin_say_show.predict()
+    checks["say_show (level A: predicted, visibility not measured)"] = {"status": said["status"], "problems": said["problems"], "claims": len(kingpin_say_show.CLAIMS)}
+    print(json.dumps(checks, indent=2, default=float))
+    raise SystemExit(any(r["status"] != "PASS" for r in checks.values()))

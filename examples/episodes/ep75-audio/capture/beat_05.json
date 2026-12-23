@@ -1,0 +1,176 @@
+{
+  "text": "Back in too high, and the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. So truckers tug against locked brakes, then check with a flashlight.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Back",
+      "start": 0.1,
+      "end": 0.419458
+    },
+    {
+      "text": "in",
+      "start": 0.433333,
+      "end": 0.516666
+    },
+    {
+      "text": "too",
+      "start": 0.530541,
+      "end": 0.669416
+    },
+    {
+      "text": "high",
+      "start": 0.683333,
+      "end": 1.058333
+    },
+    {
+      "text": "and",
+      "start": 1.377791,
+      "end": 1.488916
+    },
+    {
+      "text": "the",
+      "start": 1.502791,
+      "end": 1.586124
+    },
+    {
+      "text": "pin",
+      "start": 1.6,
+      "end": 1.85
+    },
+    {
+      "text": "skates",
+      "start": 1.863875,
+      "end": 2.211083
+    },
+    {
+      "text": "across",
+      "start": 2.225,
+      "end": 2.572208
+    },
+    {
+      "text": "the",
+      "start": 2.586125,
+      "end": 2.669458
+    },
+    {
+      "text": "top",
+      "start": 2.683333,
+      "end": 3.072208
+    },
+    {
+      "text": "The",
+      "start": 3.480541,
+      "end": 3.674999
+    },
+    {
+      "text": "jaws",
+      "start": 3.688875,
+      "end": 4.063875
+    },
+    {
+      "text": "clamp",
+      "start": 4.077791,
+      "end": 4.438916
+    },
+    {
+      "text": "on",
+      "start": 4.452791,
+      "end": 4.605582
+    },
+    {
+      "text": "air",
+      "start": 4.619458,
+      "end": 4.911124
+    },
+    {
+      "text": "It",
+      "start": 5.313875,
+      "end": 5.522208
+    },
+    {
+      "text": "looks",
+      "start": 5.536125,
+      "end": 5.744458
+    },
+    {
+      "text": "hooked",
+      "start": 5.758333,
+      "end": 6.133333
+    },
+    {
+      "text": "until",
+      "start": 6.452791,
+      "end": 6.730582
+    },
+    {
+      "text": "it",
+      "start": 6.744458,
+      "end": 6.827791
+    },
+    {
+      "text": "drops",
+      "start": 6.841666,
+      "end": 7.438874
+    },
+    {
+      "text": "So",
+      "start": 7.841666,
+      "end": 8.119457
+    },
+    {
+      "text": "truckers",
+      "start": 8.133333,
+      "end": 8.591666
+    },
+    {
+      "text": "tug",
+      "start": 8.605541,
+      "end": 8.883332
+    },
+    {
+      "text": "against",
+      "start": 8.897208,
+      "end": 9.202749
+    },
+    {
+      "text": "locked",
+      "start": 9.216666,
+      "end": 9.494457
+    },
+    {
+      "text": "brakes",
+      "start": 9.508333,
+      "end": 10.022208
+    },
+    {
+      "text": "then",
+      "start": 10.3,
+      "end": 10.452791
+    },
+    {
+      "text": "check",
+      "start": 10.466666,
+      "end": 10.730541
+    },
+    {
+      "text": "with",
+      "start": 10.744458,
+      "end": 10.869458
+    },
+    {
+      "text": "a",
+      "start": 10.883333,
+      "end": 10.938874
+    },
+    {
+      "text": "flashlight",
+      "start": 10.952791,
+      "end": 11.661124
+    }
+  ],
+  "duration": 12.072,
+  "audio_sha256": "1249a12f4dede1a7616eb41a0a03e83915247703d4ea90169abf91cb3898dc84",
+  "available_seconds": 10.380000000000003,
+  "fits": false
+}
