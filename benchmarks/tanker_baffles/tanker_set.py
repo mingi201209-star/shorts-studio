@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 import bpy
+from mathutils import Vector
 
 from benchmarks.doorhandle import door_real as R
 from benchmarks.wheel_off import wheel_set as WS
@@ -196,23 +197,27 @@ CAB = (0.112, 0.0175, 0.0145)  # an old oxide red, sun-dulled
 
 
 def cab_paint():
-    mt = R.pbr("Cab paint oxide red", CAB, 0.30, 0.0, Coat_Weight=0.65, Coat_Roughness=0.07)
+    """Old enamel under a clear coat that still holds the sky; road dust from the sills up, thrown on behind the wheel, washed down in
+    streaks."""
+    mt = R.pbr("Cab paint oxide red", CAB, 0.30, 0.0, Coat_Weight=1.0, Coat_Roughness=0.035)
     co = WW._co(mt)
     xyz = WW._sep(mt, co)
     fade = WW._ramp(mt, WW._noise(mt, co, 1.1, 6.0, 0.62), 0.30, 0.75)
-    col = WW._mix(mt, fade, CAB, tuple(0.72 * v + 0.012 for v in CAB))
-    low = M(mt, "ADD", xyz[2], mul(mt, M(mt, "SUBTRACT", WW._noise(mt, co, 3.3, 7.0, 0.7), 0.5), 0.9))
-    dirt = mul(mt, WW._ramp(mt, low, 1.45, 0.72, 0.0, 0.82), WW._ramp(mt, WW._noise(mt, co, 30.0, 4.0, 0.7), 0.35, 0.66, 0.55, 1.0))
-    film = WW._ramp(mt, WW._bw(mt, tex(mt, "rusty_metal_04", "rough", co, 2.1)), 0.25, 0.85, 0.0, 0.09)
-    k = M(mt, "MAXIMUM", dirt, film)
+    col = WW._mix(mt, fade, CAB, tuple(0.72 * v + 0.008 for v in CAB))
+    low = M(mt, "ADD", xyz[2], mul(mt, M(mt, "SUBTRACT", WW._noise(mt, co, 3.3, 7.0, 0.7), 0.5), 0.8))
+    dirt = mul(mt, WW._ramp(mt, low, 1.42, 0.74, 0.0, 0.85), WW._ramp(mt, WW._noise(mt, co, 30.0, 4.0, 0.7), 0.35, 0.66, 0.55, 1.0))
+    streak = mul(mt, WW._ramp(mt, stretched(mt, co, (9.0, 9.0, 0.7), 5.0), 0.52, 0.70), WW._ramp(mt, xyz[2], 1.95, 1.05, 0.0, 0.42))
+    film = WW._ramp(mt, WW._bw(mt, tex(mt, "rusty_metal_04", "rough", co, 2.1)), 0.25, 0.85, 0.0, 0.05)
+    k = M(mt, "MAXIMUM", M(mt, "MAXIMUM", dirt, streak), film)
     finish(mt, WW._mix(mt, k, col, (0.150, 0.124, 0.096)), M(mt, "ADD", 0.27, mul(mt, k, 0.55)))
-    _l(mt, M(mt, "SUBTRACT", 0.65, mul(mt, k, 0.65)), R.bsdf(mt).inputs["Coat Weight"])
+    _l(mt, M(mt, "SUBTRACT", 1.0, mul(mt, k, 1.1), True), R.bsdf(mt).inputs["Coat Weight"])
     return mt
 
 
 def cab_glass():
-    """Dark cab behind clean-wiped glass: the sky lies on it, dust outside the wipers' sweep."""
-    mt = R.pbr("Cab glass", (0.010, 0.012, 0.013), 0.03, 0.0, Coat_Weight=1.0, Coat_Roughness=0.01)
+    """A tinted pane as thin as it is: both its faces mirror the sky, more the flatter one looks along them, and the rest goes straight
+    through to the cab behind. Dust lies outside the wipers' sweep and along the rubber."""
+    mt = R.pbr("Cab glass", (0.17, 0.155, 0.13), 0.85, 0.0)
     co = WW._co(mt)
     xyz = WW._sep(mt, co)
     d = None
@@ -221,8 +226,35 @@ def cab_glass():
         c = M(mt, "SUBTRACT", xyz[2], 2.07)
         q = M(mt, "SQRT", M(mt, "ADD", mul(mt, a, a), mul(mt, c, c)))
         d = q if d is None else M(mt, "MINIMUM", d, q)
-    dust = mul(mt, WW._ramp(mt, d, 0.56, 0.63, 0.05, 1.0), WW._ramp(mt, WW._noise(mt, co, 14.0, 6.0, 0.7), 0.35, 0.8, 0.05, 0.30))
-    return finish(mt, WW._mix(mt, dust, (0.010, 0.012, 0.013), (0.20, 0.18, 0.15)), M(mt, "ADD", 0.03, mul(mt, dust, 0.8)))
+    swept = WW._ramp(mt, d, 0.56, 0.63, 0.12, 1.0)
+    speck = WW._ramp(mt, WW._noise(mt, co, 14.0, 6.0, 0.7), 0.35, 0.85, 0.02, 0.16)
+    foot = WW._ramp(mt, M(mt, "ADD", xyz[2], mul(mt, WW._noise(mt, co, 7.0, 5.0), 0.10)), 2.24, 2.07, 0.0, 0.22)
+    dust = M(mt, "ADD", mul(mt, swept, speck), foot)
+    clear, mirror = _n(mt, "ShaderNodeBsdfTransparent"), _n(mt, "ShaderNodeBsdfGlossy")
+    clear.inputs["Color"].default_value = (0.70, 0.73, 0.71, 1)
+    mirror.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1)
+    mirror.inputs["Roughness"].default_value = 0.012
+    fresnel = _n(mt, "ShaderNodeFresnel")
+    fresnel.inputs["IOR"].default_value = 1.52
+    both = M(mt, "MULTIPLY", fresnel.outputs[0], 1.9, True)  # (two faces)
+    pane, dusty = _n(mt, "ShaderNodeMixShader"), _n(mt, "ShaderNodeMixShader")
+    for a, b in ((both, pane.inputs[0]), (clear.outputs[0], pane.inputs[1]), (mirror.outputs[0], pane.inputs[2]),
+                 (dust, dusty.inputs[0]), (pane.outputs[0], dusty.inputs[1]), (R.bsdf(mt).outputs[0], dusty.inputs[2])):
+        _l(mt, a, b)
+    _l(mt, dusty.outputs[0], _output(mt).inputs["Surface"])
+    return mt
+
+
+def _output(mt):
+    return next(n for n in mt.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
+
+
+def lining(name, tone, rough=0.75):
+    """Cloth and moulded plastic inside the cab."""
+    mt = R.pbr(name, tone, rough)
+    co = WW._co(mt)
+    k = WW._ramp(mt, WW._noise(mt, co, 6.0, 5.0), 0.3, 0.7)
+    return finish(mt, WW._mix(mt, k, tone, tuple(0.7 * v for v in tone)), None, None, WW._bump(mt, WW._noise(mt, co, 180.0, 2.0), 0.2, 0.0006))
 
 
 def lamp_lens(name="Headlamp lens", base=(0.42, 0.43, 0.44)):
@@ -234,30 +266,49 @@ def lamp_lens(name="Headlamp lens", base=(0.42, 0.43, 0.44)):
     return finish(mt, WW._mix(mt, WW._ramp(mt, fl, -0.6, 0.8), tuple(0.45 * v for v in base), base), None, None, WW._bump(mt, fl, 0.35, 0.002))
 
 
-FUEL = {"regular": ((0.50, 0.215, 0.030), (0.93, 0.64, 0.23)), "diesel": ((0.20, 0.050, 0.008), (0.52, 0.20, 0.045))}  # (deep, thin): amber petrol, and a browner diesel
+FUEL = {"regular": ((0.98, 0.72, 0.0), 0.80, (0.84, 0.47, 0.12), (1.0, 0.76, 0.34)), "diesel": ((0.72, 0.42, 0.0), 1.1, (0.46, 0.20, 0.05), (0.90, 0.56, 0.24))}  # (what a metre lets through, how strongly, the haze's own colour, the line along the pane): straw-gold petrol, and a browner diesel
+HAZE = 0.05  # of the light at the skin is scattered back: enough for the body to stand off the bright plate on a phone
 
 
 def fuel(kind="regular"):
-    """Fuel by its physics as far as a free runner can pay for it: a refracting body (IOR 1.43, straw to amber) with light scattered
-    back from inside, darker with depth under the surface, a sharp sky on top; froth where the solver's surface is torn (the mesh's
-    'foam' value)."""
-    deep, thin = FUEL[kind]
-    mt = R.pbr(f"Fuel {kind}", deep, 0.035, 0.0)
+    """Fuel by its physics as far as a free runner can pay for it: a clear body (IOR 1.43) that swallows blue first, then green, along
+    the way the light really takes through it: straw at a thin crest, amber through the full width. The sharp sky lies on top. The
+    sun reaches the plate and the walls behind it: what a path tracer without caustics would leave black in there, the skin lets
+    straight through for shadow rays, and the body still tints it. A little froth where the solver's surface is torn (the
+    mesh's 'foam' value), and a bright line where the surface meets the pane of the cut (its 'rim')."""
+    through, dense, haze, line = FUEL[kind]
+    mt = R.pbr(f"Fuel {kind}", (1.0, 1.0, 1.0), 0.015, 0.0)
     b = R.bsdf(mt)
     b.inputs["IOR"].default_value = 1.43
+    b.inputs["Transmission Weight"].default_value = 1.0
     at = {}
-    for name in ("foam", "depth"):
-        n = _n(mt, "ShaderNodeAttribute")
-        n.attribute_name = name
-        at[name] = n.outputs["Fac"]
-    d = WW._ramp(mt, at["depth"], 0.0, 0.95)
-    foam = WW._ramp(mt, at["foam"], 0.25, 0.85, 0.0, 0.80)
-    col = WW._mix(mt, d, thin, deep)
-    _l(mt, WW._mix(mt, foam, col, (0.80, 0.66, 0.44)), b.inputs["Base Color"])
-    _l(mt, M(mt, "SUBTRACT", 0.86, mul(mt, foam, 0.75)), b.inputs["Transmission Weight"])
-    _l(mt, M(mt, "ADD", 0.035, mul(mt, foam, 0.35)), b.inputs["Roughness"])
-    co = WW._co(mt)
-    _l(mt, WW._bump(mt, WW._noise(mt, co, 9.0, 4.0, 0.6), 0.16, 0.012), b.inputs["Normal"])
+    for name in ("foam", "rim"):
+        at[name] = _n(mt, "ShaderNodeAttribute")
+        at[name].attribute_name = name
+    foam = WW._ramp(mt, at["foam"].outputs["Fac"], 0.35, 1.0, 0.0, 0.30)
+    rim = WW._ramp(mt, at["rim"].outputs["Fac"], 0.1, 1.0, 0.0, 0.42)
+    _l(mt, M(mt, "ADD", 0.015, mul(mt, foam, 0.30)), b.inputs["Roughness"])
+    milk = _n(mt, "ShaderNodeBsdfDiffuse")
+    _l(mt, WW._mix(mt, rim, WW._mix(mt, foam, haze, (0.80, 0.66, 0.44)), line), milk.inputs["Color"])
+    body, skin = _n(mt, "ShaderNodeMixShader"), _n(mt, "ShaderNodeMixShader")
+    path, clear = _n(mt, "ShaderNodeLightPath"), _n(mt, "ShaderNodeBsdfTransparent")
+    # what the moving surface does to the sun: a net of bright lines on the plate behind (the light's average stays)
+    clock = _n(mt, "ShaderNodeValue")
+    clock.name = clock.label = "Fuel clock"
+    net = _n(mt, "ShaderNodeTexNoise", noise_dimensions="4D", Scale=3.6, Detail=1.0, Roughness=0.45, Distortion=0.0)  # (cheap: every shadow ray asks for it)
+    _l(mt, WW._co(mt), net.inputs["Vector"])
+    _l(mt, clock.outputs[0], net.inputs["W"])
+    ridge = WW._ramp(mt, M(mt, "ABSOLUTE", M(mt, "SUBTRACT", net.outputs["Fac"], 0.5)), 0.13, 0.0)
+    glint = M(mt, "ADD", 0.55, mul(mt, ridge, ridge, 1.7))
+    _l(mt, WW._mix(mt, path.outputs["Is Shadow Ray"], (0.96, 0.96, 0.96), glint), clear.inputs["Color"])
+    for a, c in ((M(mt, "MAXIMUM", M(mt, "ADD", HAZE, foam), rim), body.inputs[0]), (b.outputs[0], body.inputs[1]), (milk.outputs[0], body.inputs[2]),
+                 (M(mt, "MAXIMUM", path.outputs["Is Shadow Ray"], path.outputs["Is Diffuse Ray"]), skin.inputs[0]), (body.outputs[0], skin.inputs[1]), (clear.outputs[0], skin.inputs[2])):
+        _l(mt, a, c)
+    _l(mt, skin.outputs[0], _output(mt).inputs["Surface"])
+    soak = _n(mt, "ShaderNodeVolumeAbsorption")
+    soak.inputs["Color"].default_value = (*through, 1)
+    soak.inputs["Density"].default_value = dense
+    _l(mt, soak.outputs[0], _output(mt).inputs["Volume"])
     return mt
 
 
@@ -268,6 +319,7 @@ def materials():
             "flap": rubber("Mud flap rubber", 0.8), "alloy": aluminium("Polished wheel", (0.78, 0.78, 0.77), 0.14, 0.30, 0.0, 0.0, (60.0, 3.0, 3.0)),
             "fitting": aluminium("Cast fitting", (0.62, 0.62, 0.61), 0.30, 0.48, 0.5, 0.0, (5.0, 5.0, 5.0)), "paint": cab_paint(), "glass": cab_glass(), "gasket": R.pbr("Window rubber", (0.014, 0.014, 0.014), 0.55),
             "lines": R.pbr("Shut line shadow", (0.006, 0.006, 0.006), 0.8), "grille": R.pbr("Grille backing", (0.010, 0.010, 0.0105), 0.6), "lens": lamp_lens(), "chrome": chrome,
+            "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0), "trim": lining("Cab lining", (0.085, 0.080, 0.073)), "seat": lining("Seat cloth", (0.060, 0.056, 0.054), 0.9), "amber": lamp_lens("Roof marker lens", (0.290, 0.130, 0.032)),
             "marker": lamp_lens("Tail marker lens", (0.110, 0.010, 0.009)), "hose": R.pbr("Brake hose", (0.020, 0.021, 0.024), 0.42), "regular": fuel("regular"), "diesel": fuel("diesel")}
 
 
@@ -296,6 +348,25 @@ def sun_in(env) -> tuple:
     j, i = np.unravel_index(np.argmax(small), small.shape)
     u, v = (i + 0.5) / small.shape[1], (j + 0.5) / small.shape[0]
     return (0.5 - u) * 2 * math.pi, (v - 0.5) * math.pi
+
+
+def bent_sun(sc, elevation, insides, strength=1.5):
+    """The sun as it runs on inside the fuel. Its light bends at the clear pane of the cut (by the fuel's 1.43) and so reaches the far
+    wall, which straight shadow rays never do: a second, weaker sun along the bent direction that falls on the tank's insides only."""
+    e = math.radians(elevation)
+    k = math.hypot(*SUN_FROM)
+    y, z = SUN_FROM[1] / k * math.cos(e) / 1.43, math.sin(e) / 1.43
+    d = bpy.data.lights.new("Sun in the fuel", "SUN")
+    d.energy, d.angle, d.color = strength, math.radians(1.2), (1.0, 0.95, 0.87)
+    o = bpy.data.objects.new(d.name, d)
+    sc.collection.objects.link(o)
+    o.rotation_euler = Vector((-math.sqrt(1 - y * y - z * z), y, z)).to_track_quat("Z", "Y").to_euler()
+    o["part"] = "fx"
+    on = bpy.data.collections.new("Lit through the fuel")
+    for q in insides:
+        on.objects.link(q)
+    o.light_linking.receiver_collection = on
+    return o
 
 
 def sky(sc, strength=0.80):

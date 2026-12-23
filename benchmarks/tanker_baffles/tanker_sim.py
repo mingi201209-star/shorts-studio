@@ -99,10 +99,11 @@ def _resample(p, at, origin, h):
 def _fine_axes(y0, y1):
     h = 0.045 / FINE
     lo = np.array([K.CUT_X - 2.5 * h, max(y0, -K.LENGTH - K.HEAD) - 2 * h, -K.B - 2 * h])
-    hi = np.array([K.A + 2 * h, min(y1, K.HEAD) + 2 * h, K.B + 2 * h])
+    hi = np.array([K.A + 2 * h, min(y1 + 0.05, K.HEAD) + 2 * h, K.B + 2 * h])
     ax = tuple(lo[i] + h * np.arange(int(math.ceil((hi[i] - lo[i]) / h)) + 1) for i in range(3))
     X, Y, Z = np.meshgrid(*ax, indexing="ij")
     c = K.container(X, Y, Z) - np.where(X - K.CUT_X > h, GROW, 0.0)
+    Y = Y - G.dish(0.05)(X, Z)  # (a compartment ends in the middle of its dished wall)
     c = np.maximum(c, np.maximum(y0 - Y, Y - y1) if y0 > -K.LENGTH - K.HEAD or y1 < K.HEAD else -1e3)
     return ax, h, c.astype(np.float32)
 
@@ -123,9 +124,9 @@ def _fuel_mesh(key):
         ax, h, c = _fine_axes(y0, y1)
         phi = _resample(_smooth(field(mode, frame)), ax, b["origin"], b["voxel"]) * b["voxel"]
         parts = [_surface(phi, ax, h, c) | {"kind": "regular"}]
-    out, n = {k: [] for k in ("V", "N", "F", "foam", "depth", "mat")}, 0
+    out, n = {k: [] for k in ("V", "N", "F", "foam", "depth", "rim", "mat")}, 0
     for p in parts:
-        for k in ("V", "N", "foam", "depth"):
+        for k in ("V", "N", "foam", "depth", "rim"):
             out[k].append(p[k])
         out["F"].append(p["F"] + n)
         out["mat"].append(np.full(len(p["F"]), 0 if p["kind"] == "regular" else 1))
@@ -147,7 +148,7 @@ def _surface(phi, ax, h, c):
     s = np.maximum(phi, c)
     V, F = K.nets(s, (ax[0][0], ax[1][0], ax[2][0]), h)
     if not len(V):
-        return dict(V=V, F=F, N=V, foam=np.zeros(0), depth=np.zeros(0))
+        return dict(V=V, F=F, N=V, foam=np.zeros(0), depth=np.zeros(0), rim=np.zeros(0))
     at = np.stack([(V[:, i] - ax[i][0]) / h for i in range(3)], 1)
     i = np.clip(np.round(at).astype(int), 2, np.array(s.shape) - 3)
     t = tuple(i.T)
@@ -165,7 +166,9 @@ def _surface(phi, ax, h, c):
     wet = phi < 0
     top = np.where(wet.any(2), ax[2][wet.shape[2] - 1 - np.argmax(wet[:, :, ::-1], 2)], ax[2][0])
     depth = np.clip(top[t[0], t[1]] - V[:, 2], 0, 2)
-    return dict(V=V, F=F, N=N, foam=foam, depth=depth)
+    # the bright line a liquid draws where its surface climbs the clear pane of the cut
+    rim = np.clip(1.15 - np.abs(phi[t]) / 0.016, 0, 1) * np.clip(1.5 - np.abs(V[:, 0] - K.CUT_X) / 0.03, 0, 1)
+    return dict(V=V, F=F, N=N, foam=foam, depth=depth, rim=rim)
 
 
 # ---------------------------------------------------------------- the pose
@@ -217,7 +220,7 @@ CUT_ONLY = ("Barrel cut", "Front head cut", "Rear head cut", "Weld seams cut", "
 FULL_ONLY = ("Barrel", "Front head", "Rear head", "Weld seams", "Ring stiffeners", "Overturn rails", "Vapour line")
 SPRUNG = ("Hatches", "Walkway", "Ladder", "Trailer frame", "Saddle bolts", "Landing gear", "Outlet valves", "Trailer fenders", "Mud flaps", "Marker lamps", "Tractor frame", "Fifth wheel",
           "Grille bars", "Bumper", "Mirrors", "Mirror glass", "Diesel tanks", "Cab steps", "Exhaust stack", "Cab guard", "Air lines", "Drive fenders",
-          "Cab paint", "Cab glass", "Cab gasket", "Cab grille", "Cab lamp", "Cab lines")
+          "Cab paint", "Cab glass", "Cab gasket", "Cab grille", "Cab lamp", "Cab bezel", "Cab lines", "Cab trim", "Cab inside", "Cab seats", "Door handles", "Wipers", "Roof markers")
 UNSPRUNG = ("Axles", "Springs")
 
 

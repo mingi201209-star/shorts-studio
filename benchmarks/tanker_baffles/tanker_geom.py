@@ -599,7 +599,7 @@ def springs():
 def tractor_frame():
     out = [channel(s * 0.44, -2.62, 4.62, 0.80, 1.055, s=-s) for s in (-1, 1)]
     out += [box((-0.44, y - 0.04, 0.84), (0.44, y + 0.04, 1.01)) for y in (-2.55, -1.27, 0.35, 2.4, 4.45)]
-    out += [box((s * 0.44 - 0.03, 4.50, 0.45), (s * 0.44 + 0.03, float(4.90 - 0.14 * 0.44**2.3) - 0.015, 0.85)) for s in (-1, 1)]  # the horns the bumper is bolted to
+    out += [box((s * 0.44 - 0.03, 4.50, 0.45), (s * 0.44 + 0.03, float(4.90 - 0.14 * 0.44**2.3) - 0.033, 0.85)) for s in (-1, 1)]  # the horns the bumper is bolted to
     out += [box((s * 0.46 - 0.022, STEER_Y + e - 0.03, 0.52), (s * 0.46 + 0.022, STEER_Y + e + 0.03, 0.86)) for s in (-1, 1) for e in (-0.60, 0.60)]  # spring hangers
     for y in DRIVE_YS:  # cups over the air springs
         out += [turned([(0.135, 0.79), (0.135, 0.93), (0.110, 0.945)], 32, (s * 0.46, y, 0)) for s in (-1, 1)]
@@ -698,35 +698,98 @@ QUARTER = rounded([(1.02, 2.06), (1.02, 2.68), (0.86, 2.66), (0.86, 2.08)], 0.03
 SCREEN = rounded([(-0.93, 2.13), (0.93, 2.13), (0.86, 2.79), (-0.86, 2.79)], 0.07)
 GRILLE = rounded([(-0.43, 0.98), (0.43, 0.98), (0.47, 1.62), (-0.47, 1.62)], 0.06)
 LAMP = rounded([(0.56, 1.06), (0.93, 1.09), (1.02, 1.30), (0.60, 1.29)], 0.05)
-DOOR = [(2.44, 1.00), (2.44, 1.98), (2.05, 2.72), (1.06, 2.77), (1.04, 1.00), (2.44, 1.00)]
+DOOR = rounded([(2.44, 1.00), (2.44, 1.98), (2.05, 2.72), (1.06, 2.77), (1.04, 1.00)], 0.03)
 
 
-def _polyline(pts):
-    A = np.asarray(pts, float)
+def _split4(V, F):
+    """Every triangle in four, its new points on the edges' middles."""
+    E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1)
+    U, inv = np.unique(E, axis=0, return_inverse=True)
+    a, b, c = (inv.reshape(3, -1) + len(V))
+    p, q, r = F.T
+    return np.concatenate([V, V[U].mean(1)]), np.concatenate([np.stack(t, 1) for t in ((p, a, c), (a, q, b), (c, b, r), (a, b, c))])
 
-    def d(u, v):
-        p, best = np.stack([u, v], 1), np.full(len(u), 1e9)
-        for a, b in zip(A, A[1:]):
-            e, w = b - a, p - a
-            t = np.clip((w @ e) / (e @ e), 0, 1)
-            best = np.minimum(best, ((w - t[:, None] * e) ** 2).sum(1))
-        return np.sqrt(best)
-    return d
+
+def _onto(V, h, turns):
+    for _ in range(turns):
+        g = _grad(cab_f, V)
+        V = V - np.clip(cab_f(V)[:, None] * g / np.maximum((g * g).sum(1, keepdims=True), 1e-6), -0.6 * h, 0.6 * h)
+    return V
+
+
+def _normals(V):
+    N = _grad(cab_f, V)
+    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+
+
+def _joined(*parts):
+    n = np.cumsum([0] + [len(p[0]) for p in parts])
+    return np.concatenate([p[0] for p in parts]), np.concatenate([p[1] + k for p, k in zip(parts, n)]), np.concatenate([p[2] for p in parts])
+
+
+def _skirt(V, F, N, a, b):
+    """Walls along a patch's open edge, from a to b metres off the skin."""
+    E = K.rim(F, len(V))
+    P, Q, n = V[E[:, 0]], V[E[:, 1]], (N[E[:, 0]] + N[E[:, 1]]) / 2
+    W = np.concatenate([P + a * n, Q + a * n, Q + b * n, P + b * n])
+    m, k = len(E), np.arange(len(E))
+    side = np.cross(n, Q - P)
+    side /= np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 1e-9)
+    return W, np.concatenate([np.stack([k, k + m, k + 2 * m], 1), np.stack([k, k + 2 * m, k + 3 * m], 1)]), np.tile(side, (4, 1))
+
+
+def _sunk(piece, d):
+    """A patch let d metres into the skin, with the walls that close the step."""
+    V, F = piece
+    N = _normals(V)
+    return _joined((V - d * N, F, N), _skirt(V, F, N, 0.0, -d))
+
+
+def _strip(rest, g, half):
+    """(the strip |g| < half, what is left), cut along both its edges: a strip far thinner than the mesh still comes out whole."""
+    near, out = K.cut(*rest, lambda P: g(P) - half)
+    core, strip = K.cut(*near, lambda P: g(P) + half)
+    return strip, (np.concatenate([out[0], core[0]]), np.concatenate([out[1], core[1] + len(out[0])]))
+
+
+def _bead(rest, g, w, up, lo=0.0):
+    """A rounded bead w wide laid along g = 0 .. w, up metres proud, its inner edge lo metres off the skin; and what is left."""
+    band, left = K.cut(*rest, lambda P: g(P) - w)
+    rows = []
+    for q in (0.12, 0.32, 0.5, 0.68, 0.88):
+        got, band = K.cut(*band, lambda P, q=q: g(P) - q * w)
+        rows.append(got)
+    rows.append(band)
+    V = np.concatenate([r[0] for r in rows])
+    n = np.cumsum([0] + [len(r[0]) for r in rows])
+    F = np.concatenate([r[1] + k for r, k in zip(rows, n)])
+    t = np.clip(g(V) / w, 0, 1)
+    N = _normals(V)
+    h = up * np.sqrt(np.clip(1 - (2 * t - 1) ** 2, 0, 1)) + np.where(t < 0.5, lo * (1 - 2 * t), 0.0)
+    e = 1e-3  # the bead's own slope, along the skin away from the opening
+    G = np.stack([(g(V + d) - g(V - d)) / (2 * e) for d in np.eye(3) * e], -1)
+    G -= (G * N).sum(1, keepdims=True) * N
+    tilt = N + 1.6 * (2 * t - 1)[:, None] * G / np.maximum(np.linalg.norm(G, axis=1, keepdims=True), 1e-6)
+    return (V + h[:, None] * N, F, tilt / np.linalg.norm(tilt, axis=1, keepdims=True)), left
+
+
+GLASS_IN = 0.010  # the panes sit this far inside the skin, in their rubber
+TRIM_IN = 0.045  # the thickness of a door and of the roof's lining
 
 
 @functools.lru_cache(maxsize=None)
 def cab():
-    """{piece: (V, F, N)}: paint, glass, rubber, grille, lamp lenses and shut lines, all parted out of one smooth surface."""
+    """{piece: (V, F, N)}: paint, glass, rubber, grille, lamp lenses and their rims, shut lines and handle pockets, all parted out of one
+    smooth surface, and the cab's lining behind it."""
     h = 0.034
     lo, hi = np.array([-1.32, 0.60, 0.50]), np.array([1.32, 5.05, 3.45])
     n = np.ceil((hi - lo) / h).astype(int) + 1
     ax = [lo[i] + h * np.arange(n[i]) for i in range(3)]
     G = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
     V, Q = K.nets(cab_f(G).astype(np.float64), lo, h)
-    for _ in range(6):
-        g = _grad(cab_f, V)
-        V = V - np.clip(cab_f(V)[:, None] * g / np.maximum((g * g).sum(1, keepdims=True), 1e-6), -0.6 * h, 0.6 * h)
-    F = np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]])
+    del G
+    V, F = _split4(_onto(V, h, 6), np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]]))
+    V = _onto(V, h, 1)
 
     def glass(P):
         x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
@@ -741,25 +804,132 @@ def cab():
     def lamp(P):
         return np.where(P[:, 1] > 3.9, LAMP(np.abs(P[:, 0]), P[:, 2]), 1.0)
 
-    def lines(P):
-        x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]
-        door = np.where(x > 0.85, _polyline(DOOR)(y, z), 1.0)
-        hood = np.where((y > 2.45) & (z > 1.0), np.abs(y - 2.83 - 0.10 * x**2), 1.0)
-        return np.minimum(door, hood) - 0.0045
-    out = {}
-    (out["glass"]), rest = K.cut(V, F, glass)
-    out["gasket"], rest = K.cut(*rest, lambda P: glass(P) - 0.020)
-    out["grille"], rest = K.cut(*rest, grille)
-    out["lamp"], rest = K.cut(*rest, lamp)
-    seam = K.cut(*rest, lambda P: lamp(P) - 0.010)
-    out["lines"], rest = seam
-    more, out["paint"] = K.cut(*rest, lines)
-    out["lines"] = (np.concatenate([out["lines"][0], more[0]]), np.concatenate([out["lines"][1], more[1] + len(out["lines"][0])]))
-    done = {}
-    for k, (v, f) in out.items():
-        N = _grad(cab_f, v)
-        done[k] = (v, f, N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9))
-    return done
+    def door(P):
+        return np.where(np.abs(P[:, 0]) > 0.85, DOOR(P[:, 1], P[:, 2]), 1.0)
+
+    def pocket(P):
+        return np.where(np.abs(P[:, 0]) > 0.85, POCKET(P[:, 1], P[:, 2]), 1.0)
+
+    def bonnet(P):
+        return np.where((P[:, 1] > 2.45) & (P[:, 2] > 1.0), P[:, 1] - 2.83 - 0.10 * P[:, 0] ** 2, 1.0)
+    out, whole = {}, (V, F)
+    pane, rest = K.cut(V, F, glass)
+    N = _normals(pane[0])
+    out["glass"] = pane[0] - GLASS_IN * N, pane[1], N
+    out["gasket"], rest = _bead(rest, glass, 0.024, 0.009, -GLASS_IN)
+    back, rest = K.cut(*rest, grille)
+    out["grille"] = _sunk(back, 0.030)
+    lens, rest = K.cut(*rest, lamp)
+    out["lamp"] = (*lens, _normals(lens[0]))
+    out["bezel"], rest = _bead(rest, lamp, 0.020, 0.008)
+    grip, rest = K.cut(*rest, pocket)
+    lines = [_sunk(grip, 0.016)]
+    for g in (door, bonnet):
+        strip, rest = _strip(rest, g, 0.0045)
+        lines.append(_sunk(strip, 0.014))
+    out["lines"] = _joined(*lines)
+    out["paint"] = (*rest, _normals(rest[0]))
+    # the lining: the skin of the cabin again, a door's thickness further in, open at the panes, its reveals run out to them;
+    # it stops at 1.74 m, below what any lens in the film sees over the sills
+    V, F = K.cut(*whole, lambda P: np.maximum(P[:, 1] - 2.56, 1.74 - P[:, 2]))[0]
+    V, F = K.cut(V, F, lambda P: 0.002 - glass(P))[0]
+    N = _normals(V)
+    W, E, M = _skirt(V, F, N, -GLASS_IN - 0.002, -TRIM_IN)
+    out["trim"] = _joined((V - TRIM_IN * N, F[:, ::-1], -N), (W, E, M))
+    return out
+
+
+def side_skin(y, z):
+    """How far out the cab's side stands at (y, z)."""
+    x = 1.5
+    for _ in range(200):
+        x -= 0.8 * max(float(cab_f(np.array([[x, y, z]], float))[0]), 0.0)
+    return x
+
+
+def top_skin(x, y):
+    """The height of the roof at (x, y)."""
+    z = 3.6
+    for _ in range(200):
+        z -= 0.8 * max(float(cab_f(np.array([[x, y, z]], float))[0]), 0.0)
+    return z
+
+
+def pillow(c, half, e=0.35, n=36, m=15):
+    """A box with well rounded sides (a superellipsoid)."""
+    U, W = np.meshgrid(np.linspace(-math.pi, math.pi, n, endpoint=False), np.linspace(-math.pi / 2, math.pi / 2, m))
+    def p(f, t):
+        return np.sign(f(t)) * np.abs(f(t)) ** e
+    P = np.stack([p(np.cos, W) * p(np.cos, U) * half[0], p(np.cos, W) * p(np.sin, U) * half[1], p(np.sin, W) * half[2]], -1).reshape(-1, 3) + c
+    return P, [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(m - 1) for k in range(n)]
+
+
+def cab_inside():
+    """What shows through the glass: floor, dash and its hood, the wheel on its column, (the back wall is the lining's)."""
+    out = [box((-1.04, 0.80, 1.075), (1.04, 2.52, 1.10))]
+    dash = [(2.46, 1.76), (2.16, 1.76), (2.10, 1.80), (2.09, 1.93), (2.13, 1.985), (2.46, 2.005)]
+    out.append(prism(dash, 0, -1.095, 1.095))  # (into the lining at both doors)
+    out.append(pillow((-0.50, 2.17, 1.985), (0.27, 0.10, 0.075), 0.5))
+    hub, tilt = np.array([-0.50, 1.86, 1.93]), math.radians(28)  # the wheel leans back toward the driver
+    a = np.linspace(0, 2 * math.pi, 49)
+    across, up = np.array([1.0, 0, 0]), np.array([0, math.sin(tilt), math.cos(tilt)])
+    out.append(tube(hub + 0.225 * (np.cos(a)[:, None] * across + np.sin(a)[:, None] * up), 0.0155, 10, caps=False))
+    out += [tube([hub, hub + 0.222 * (math.cos(b) * across + math.sin(b) * up)], 0.012, 8) for b in (math.radians(-90), math.radians(20), math.radians(160))]
+    axis = np.cross(across, up)
+    axis *= np.sign(axis[1])
+    out += [tube([hub - 0.02 * axis, hub + 0.02 * axis], 0.055, 20), tube([hub, hub + 0.34 * axis], 0.030, 12)]
+    return merged(*out)
+
+
+def seats():
+    """Two high-backed air seats on their pedestals."""
+    out = []
+    for x in (-0.50, 0.50):
+        out += [box((x - 0.17, 1.20, 1.095), (x + 0.17, 1.62, 1.44)), pillow((x, 1.43, 1.52), (0.26, 0.27, 0.095), 0.5)]
+        V, F = pillow((0, 0, 0.36), (0.25, 0.085, 0.42), 0.5)
+        W, G = pillow((0, 0.012, 0.885), (0.145, 0.060, 0.115), 0.55)
+        t = math.radians(9)
+        for v, f in ((V, F), (W, G)):
+            out.append((np.stack([v[:, 0] + x, 1.22 + v[:, 1] * math.cos(t) - v[:, 2] * math.sin(t), 1.52 + v[:, 1] * math.sin(t) + v[:, 2] * math.cos(t)], 1), f))
+    return merged(*out)
+
+
+HANDLE = (1.205, 1.475)  # (y, z): the doors hang on the mirrors' side, so they open at the rear edge
+POCKET = rounded([(HANDLE[0] - 0.095, HANDLE[1] - 0.042), (HANDLE[0] + 0.095, HANDLE[1] - 0.042), (HANDLE[0] + 0.095, HANDLE[1] + 0.042), (HANDLE[0] - 0.095, HANDLE[1] + 0.042)], 0.03)
+
+
+def door_handles():
+    """A paddle over each door's pocket, held at both ends, with its lock below; two hinges on the front shut line."""
+    y, z = HANDLE
+    x = side_skin(y, z)
+    out = [pillow((x + 0.004, y, z + 0.010), (0.011, 0.107, 0.017), 0.45), turned([(0.013, -0.004), (0.013, 0.003), (0.010, 0.0045), (0.0, 0.0045)], 24, (side_skin(y, z - 0.075), y, z - 0.075), 0)]
+    for q in (1.22, 1.78):
+        out.append(pillow((side_skin(2.44, q) + 0.002, 2.44, q), (0.012, 0.030, 0.042), 0.4))
+    return mirrored(merged(*out))
+
+
+def wipers():
+    """Two parked wipers along the foot of the windscreen."""
+    out = []
+    for s in (-1, 1):
+        xs = np.linspace(s * 0.10, s * 0.72, 15)
+        z = 2.185 + 0.02 * np.abs(xs)
+        out.append(tube(np.stack([xs, on_cab(xs, z) + 0.001, z], 1), 0.0075, 8))
+        px, pz = s * 0.80, 2.105
+        P = np.array([(px, pz), (s * 0.62, 2.150), (s * 0.41, 2.193)])
+        q = np.linspace(0, 1, 9)
+        x, z = np.interp(q, (0, 0.5, 1), P[:, 0]), np.interp(q, (0, 0.5, 1), P[:, 1])
+        out.append(tube(np.stack([x, on_cab(x, z) + 0.011 - 0.006 * (q == 0), z], 1), 0.0065, 8))
+        out.append(turned([(0.020, -0.012), (0.020, 0.014), (0.014, 0.018), (0.0, 0.018)], 20, (px, float(on_cab(px, pz)[0]), pz), 1))
+    return merged(*out)
+
+
+def roof_lamps():
+    """Five sealed marker lamps on the roof's brow, unlit."""
+    out = []
+    for x in (-0.62, -0.20, 0.0, 0.20, 0.62):
+        out.append(pillow((x, 1.93, top_skin(x, 1.93) + 0.008), (0.050, 0.028, 0.022), 0.6, 24, 11))
+    return merged(*out)
 
 
 def on_cab(x, z, y0=5.05, sink=0.0):
@@ -791,7 +961,9 @@ def bumper():
     """A deep curved steel bumper on the frame horns."""
     xs = np.linspace(-1.17, 1.17, 41)
     y = 4.90 - 0.14 * np.abs(xs) ** 2.3
-    rows = [(-0.055, 0.29), (-0.012, 0.295), (0.0, 0.315), (0.0, 0.57), (-0.012, 0.595), (-0.055, 0.60), (-0.055, 0.585), (-0.020, 0.57), (-0.020, 0.315), (-0.055, 0.302)]
+    a = np.linspace(0, math.pi / 2, 7)
+    face = [(-0.030 + 0.030 * math.sin(t), 0.320 - 0.030 * math.cos(t)) for t in a] + [(0.004, 0.445)] + [(-0.030 + 0.030 * math.cos(t), 0.570 + 0.030 * math.sin(t)) for t in a]
+    rows = [(-0.060, 0.290)] + face + [(-0.060, 0.600), (-0.060, 0.585), (-0.030, 0.585), (-0.020, 0.570), (-0.020, 0.320), (-0.030, 0.305), (-0.060, 0.305)]
     n, m = len(xs), len(rows)
     V = np.concatenate([np.stack([xs, y + dy, np.full(n, z)], 1) for dy, z in rows])
     F = [(i * n + k, ((i + 1) % m) * n + k, ((i + 1) % m) * n + k + 1, i * n + k + 1) for i in range(m) for k in range(n - 1)] + [tuple(i * n for i in range(m))[::-1], tuple(i * n + n - 1 for i in range(m))]
@@ -799,19 +971,13 @@ def bumper():
 
 
 def mirrors():
-    """Tall mirrors on two looped arms whose feet are bolted into the doors."""
+    """Tall mirrors on two looped arms whose feet are bolted into the doors: below the pane, and on the door's frame above it."""
     out = []
-    for z in (2.02, 2.62):
-        x = 1.155 - 0.105 * max(0, z - 1.75) - 0.004
-        out += [tube(bend([(x - 0.01, 2.28, z), (x + 0.16, 2.33, z), (1.40, 2.36, z + (0.03 if z < 2.3 else -0.03))], 0.06), 0.0115, 12), turned([(0.030, -0.012), (0.030, 0.007), (0.024, 0.010)], 20, (x, 2.28, z), 0)]
+    for (y, z), end in (((2.28, 1.925), 2.05), ((2.060, 2.620), 2.59)):
+        x = side_skin(y, z) - 0.004
+        out += [tube(bend([(x - 0.01, y, z), (x + 0.15, y + 0.4 * (2.36 - y), z), (1.40, 2.36, end)], 0.06), 0.0115, 12), turned([(0.022, -0.012), (0.022, 0.009), (0.017, 0.012)], 20, (x, y, z), 0)]
     out.append(tube([(1.40, 2.36, 2.04), (1.40, 2.36, 2.60)], 0.0115, 12))
-    u, v = np.linspace(-math.pi, math.pi, 36, endpoint=False), np.linspace(-math.pi / 2, math.pi / 2, 15)
-    U, W = np.meshgrid(u, v)
-    c = lambda t, e=0.35: np.sign(np.cos(t)) * np.abs(np.cos(t)) ** e
-    s = lambda t, e=0.35: np.sign(np.sin(t)) * np.abs(np.sin(t)) ** e
-    P = np.stack([c(W) * c(U) * 0.105, c(W) * s(U) * 0.050, s(W) * 0.235], -1).reshape(-1, 3) + (1.415, 2.395, 2.32)
-    n = 36
-    out.append((P, [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(14) for k in range(n)]))
+    out.append(pillow((1.415, 2.395, 2.32), (0.105, 0.050, 0.235)))
     return mirrored(merged(*out))
 
 
@@ -856,6 +1022,7 @@ def exhaust():
     out = [tube(bend([(x, y, 1.035), (x, y, 3.42), (x + 0.02, y - 0.17, 3.60)], 0.14, 8), 0.0635, 26, caps=False), tube(bend([(x, y - 0.0002, 3.0), (x, y, 3.42), (x + 0.02, y - 0.168, 3.598)], 0.14, 8), 0.0600, 26, caps=False),
            turned([(0.098, 1.35), (0.104, 1.36), (0.104, 2.55), (0.098, 2.56)], 40, (x, y, 0)), turned([(0.062, 1.36), (0.103, 1.36)], 40, (x, y, 0)), turned([(0.062, 2.55), (0.103, 2.55)], 40, (x, y, 0))]
     out += [box((x - 0.05, y + 0.095, z - 0.02), (x + 0.05, 0.735, z + 0.02)) for z in (1.55, 2.40)]
+    out += [turned([(0.1035, z - 0.022), (0.110, z - 0.020), (0.110, z + 0.020), (0.1035, z + 0.022)], 40, (x, y, 0)) for z in (1.55, 2.40)]  # the shield's clamps
     out += [box((0.43, y - 0.05, 1.03), (x + 0.02, y + 0.05, 1.07))]
     return merged(*out)
 

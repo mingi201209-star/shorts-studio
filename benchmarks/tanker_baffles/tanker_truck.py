@@ -14,7 +14,7 @@ from . import tanker_tank as K
 
 # name: (geometry, material, part, sharp angle)
 SIMPLE = {
-    "Weld seams": (lambda: G.beads(False), "weld", "tank", 60), "Weld seams cut": (lambda: G.beads(True), "weld", "tank", 60),
+    "Weld seams": (lambda: G.beads(False), "weld", "tank", 60), "Weld seams cut": (lambda: G.merged(G.beads(True), G.beads(True, True)), "weld", "tank", 60),
     "Ring stiffeners": (lambda: G.rings(False), "plate", "tank", 25), "Ring stiffeners cut": (lambda: G.rings(True), "plate", "tank", 25),
     "Hatches": (G.hatches, "fitting", "hatches", 30), "Overturn rails": (G.overturn_rails, "fitting", "overturn_rails", 30), "Overturn rails cut": (lambda: G.overturn_rails(True), "fitting", "overturn_rails", 30), "Walkway": (G.walkway, "tread", "walkway", 30),
     "Vapour line": (G.vapour_line, "fitting", "vapour_line", 30), "Ladder": (G.ladder, "fitting", "ladder", 40), "Trailer frame": (G.trailer_frame, "frame", "trailer_frame", 30),
@@ -22,7 +22,8 @@ SIMPLE = {
     "Trailer fenders": (G.trailer_fenders, "tread", "trailer_fenders", 30), "Mud flaps": (G.mud_flaps, "flap", "mud_flaps", 30), "Marker lamps": (G.lamps, "marker", "lamps", 30),
     "Axles": (G.axles, "cast", "axles", 35), "Springs": (G.springs, "flap", "springs", 35), "Tractor frame": (G.tractor_frame, "frame", "tractor_frame", 30),
     "Fifth wheel": (G.fifth_wheel, "cast", "fifth_wheel", 30), "Grille bars": (G.grille_bars, "chrome", "cab", 40), "Bumper": (G.bumper, "chrome", "bumper", 30),
-    "Mirrors": (G.mirrors, "gasket", "mirrors", 40), "Mirror glass": (G.mirror_glass, "chrome", "mirrors", 30), "Diesel tanks": (G.side_tanks, "alloy", "side_tanks", 30),
+    "Mirrors": (G.mirrors, "gasket", "mirrors", 40), "Mirror glass": (G.mirror_glass, "mirror", "mirrors", 30), "Diesel tanks": (G.side_tanks, "alloy", "side_tanks", 30),
+    "Cab inside": (G.cab_inside, "trim", "cab", 35), "Cab seats": (G.seats, "seat", "cab", 35), "Door handles": (G.door_handles, "chrome", "cab", 40), "Wipers": (G.wipers, "gasket", "cab", 40), "Roof markers": (G.roof_lamps, "amber", "cab", 40),
     "Cab steps": (G.steps, "tread", "steps", 30), "Exhaust stack": (G.exhaust, "chrome", "exhaust", 40), "Cab guard": (G.cab_guard, "fitting", "cab_guard", 30),
     "Air lines": (G.air_lines, "hose", "air_lines", 40), "Drive fenders": (G.drive_fenders, "tread", "drive_fenders", 30),
 }
@@ -53,7 +54,7 @@ def build_truck(Mt) -> dict:
         out[f"Baffle {k}"] = TS.obj(f"Baffle {k}", *G.wall(k, True), [Mt["wall"]], "baffles", sharp=35)
         if k in K.SOLID:
             out[f"Bulkhead {k}"] = TS.obj(f"Bulkhead {k}", *G.wall(k, False), [Mt["solid"]], "bulkheads", sharp=35)
-    for piece, mat in (("paint", "paint"), ("glass", "glass"), ("gasket", "gasket"), ("grille", "grille"), ("lamp", "lens"), ("lines", "lines")):
+    for piece, mat in (("paint", "paint"), ("glass", "glass"), ("gasket", "gasket"), ("grille", "grille"), ("lamp", "lens"), ("bezel", "chrome"), ("lines", "lines"), ("trim", "trim")):
         V, F, N = G.cab()[piece]
         out["Cab " + piece] = TS.obj("Cab " + piece, V, F, [Mt[mat]], "cab", normals=N)
     meshes = {}
@@ -94,6 +95,8 @@ class Fuel:
         if key == self.key:
             return
         self.key = key
+        for m in self.obj.data.materials:  # the light's net on the plate moves with the bake (and so runs on round the loop's seam)
+            m.node_tree.nodes["Fuel clock"].outputs[0].default_value = key[1] / 24 * 0.9 if key[0] != "still" else 0.0
         me = self.obj.data
         me.clear_geometry()
         V, F = mesh["V"], mesh["F"]
@@ -107,7 +110,7 @@ class Fuel:
         me.polygons.foreach_set("loop_start", np.arange(0, 4 * len(F), 4, dtype=np.int32))
         me.polygons.foreach_set("material_index", np.asarray(mesh["mat"], np.int32))
         me.update(calc_edges=True)
-        for name in ("foam", "depth"):
+        for name in ("foam", "depth", "rim"):
             me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.asarray(mesh[name], np.float32))
         me.shade_smooth()
         me.normals_split_custom_set_from_vertices(np.asarray(mesh["N"], np.float32))

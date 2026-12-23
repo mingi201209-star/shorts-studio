@@ -103,6 +103,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     truck = TT.build_truck(Mt)
     fuel = TT.Fuel(Mt)
     truck["Fuel"] = fuel.obj
+    TS.bent_sun(sc, light["sun_elevation"], [o for n, o in truck.items() if n in ("Barrel cut", "Front head cut", "Rear head cut") or o["part"] in ("baffles", "bulkheads")])
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, truck=truck, fuel=fuel, road=road, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={})
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for o in truck.values() if o["part"] in BEVELLED], R=DAYLIGHT, world="keep")

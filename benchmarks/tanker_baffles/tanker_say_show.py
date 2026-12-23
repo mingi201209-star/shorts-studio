@@ -64,10 +64,13 @@ def project(cam, V):
     f = f / np.linalg.norm(f)
     r = np.cross(f, [0, 0, 1.0])
     r = r / np.linalg.norm(r)
+    up = np.cross(r, f)
+    a = np.radians(cam.get("roll", 0.0))  # (as lf02_moon.common.apply_cam turns the lens about its own axis)
+    r, up = np.cos(a) * r + np.sin(a) * up, np.cos(a) * up - np.sin(a) * r
     v = np.asarray(V, float).reshape(-1, 3) - eye
     d = v @ f
     k = 1080 * cam["lens"] / 36 / np.maximum(d, 1e-6)
-    return np.stack([540 + k * (v @ r), 960 - k * (v @ np.cross(r, f))], 1), d
+    return np.stack([540 + k * (v @ r), 960 - k * (v @ up)], 1), d
 
 
 def measured_box(px):

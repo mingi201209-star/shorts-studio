@@ -227,16 +227,16 @@ def peak_frame() -> int:
 # ---------------------------------------------------------------- cameras
 
 
-def look(aim, az, el, width, dist, lift=0.0):
+def look(aim, az, el, width, dist, lift=0.0, roll=0.0):
     """A camera dist metres from aim (the truck's frame), az degrees round from straight ahead of the truck toward the driver's side,
     el degrees up, its picture width metres across at the aim; the aim sits lift of the picture's height above its middle (the captions
-    take the lower third)."""
+    take the lower third). roll (degrees) leans the camera: negative lets the picture's left side drop."""
     a, e = math.radians(az), math.radians(el)
     d = np.array([-math.cos(e) * math.sin(a), math.cos(e) * math.cos(a), math.sin(e)])
     up = np.array([0, 0, 1.0]) - d * d[2]
     aim = np.asarray(aim, float) - up / np.linalg.norm(up) * lift * width * 16 / 9
     loc = aim + dist * d
-    return dict(loc=tuple(round(float(v), 5) for v in loc), target=tuple(round(float(v), 5) for v in aim), lens=round(36 * dist / width, 4), fstop=0.0, roll=0.0)
+    return dict(loc=tuple(round(float(v), 5) for v in loc), target=tuple(round(float(v), 5) for v in aim), lens=round(36 * dist / width, 4), fstop=0.0, roll=roll)
 
 
 P = dict
@@ -248,7 +248,7 @@ def shot(label, cue, state, cam, card="", part=None, out=None, circle=None, push
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=circle, push=push, close=bool(part) if close is None else close, fixed=fixed)
 
 
-OPEN = look((-0.40, -1.15, 2.04), 55, 8, 4.7, 11.0, 0.13)
+OPEN = look((-0.40, 1.65, 1.95), 82, 4, 7.7, 7.5, 0.12, -11)
 
 SHOTS = [
     shot("A1-lurch", 0.0, "brake", OPEN, "SLOSH", push=0.05, subject="front fuel"),
@@ -260,7 +260,7 @@ SHOTS = [
     shot("C2-cross", (2, "into"), "ice", look((0.0, 6.0, 1.3), 78, 16, 8.6, 17.0, 0.08), subject="cab", fixed=True),
     shot("C3-tip", (2, "sideways"), "tip", look((0.0, -10.2, 1.70), 135, 5, 5.2, 13.0, 0.09), subject="left wheels"),
     shot("D1-fill", (3,), "fill", look((-0.4, -2.6, TZ), 58, 13, 4.2, 9.5, 0.13), part="near fuel"),
-    shot("D2-warm", (3, "fuel"), "warm", look((-0.2, -1.60, TZ + 0.62), 62, 14, 2.3, 6.0, 0.12), part="warm fuel", close=True),
+    shot("D2-warm", (3, "fuel"), "warm", look((-0.2, -1.60, TZ + 0.62), 62, 14, 2.3, 6.0, 0.28), part="warm fuel", close=True),
     shot("D3-law", (3, "so", 2), "room", look((-0.4, -1.55, TZ + 0.45), 80, 5, 2.6, 6.5, 0.12), part="gap", circle=(("w", 3, "empty", 1, -0.04), "gap")),
     shot("D4-room", (3, "and"), "wave", look((-0.4, -2.2, TZ), 128, 12, 4.2, 9.0, 0.13), part="wave", out="whip"),
     shot("E1-walls", (4,), "walls", look((-0.1, -2.35, TZ), 46, 12, 2.95, 6.8, 0.12), part="wall one"),
@@ -477,7 +477,7 @@ def drift_pixels(st):
     z /= np.linalg.norm(z)
     x = np.cross((0, 0, 1), z)
     x /= np.linalg.norm(x)
-    basis = np.stack([x, np.cross(z, x), z], axis=1)
+    basis = np.stack([x, np.cross(z, x), z], axis=1) @ _rz(math.radians(c["roll"]))
     R = rp.QUALITY
     k = rp.organic_offset(drift_time(st["frame"], st["segment"]), 0, R.organic_deg, R.organic_pos, R.organic_hz)
     rot = np.linalg.multi_dot([_rz(math.radians(k["roll"])), sim.ry(math.radians(k["yaw"])), sim.rx(math.radians(k["pitch"]))])
