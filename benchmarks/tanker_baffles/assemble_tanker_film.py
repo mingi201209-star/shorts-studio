@@ -187,7 +187,8 @@ def voice_onset(audio: dict) -> dict:
 
 
 def visible_action(frames: list[dict], segs) -> dict:
-    return tl.visible_action([fr["parts"][0] for fr in frames])
+    # (the records carry no fuel tuple: pose and H6-fuels get the timeline's, so H6-fuels checks the plan, not the render)
+    return tl.visible_action([dict(fr["parts"][0], fuel=tl.frame_state(fr["frame"], segs)["fuel"]) for fr in frames])
 
 
 def say_show(frames: list[dict]) -> dict:

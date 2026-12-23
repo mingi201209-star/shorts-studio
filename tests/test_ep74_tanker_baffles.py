@@ -172,6 +172,17 @@ def test_visible_action_fails_on_a_frozen_film():
     assert len(tl.visible_action(frozen)["problems"]) > 7
 
 
+def test_visible_action_runs_on_the_rendered_telemetry():
+    """The silent review gives the gate each frame's record, which carries no fuel tuple (render_tanker_film.py, place)."""
+    from benchmarks.tanker_baffles import assemble_tanker_film as film
+
+    keys = ("t", "cam", "set", "segment", "u", "card", "shell", "walls", "bake", "bake_f", "truck_y", "pitch", "roll", "spin", "skid", "level", "events")
+    frames = [{"frame": f, "segment": st["segment"], "parts": [{k: st[k] for k in keys}]} for f in range(tl.frame_count()) for st in [tl.frame_state(f)]]
+    assert all("fuel" not in fr["parts"][0] for fr in frames[::97])
+    seen = film.visible_action(frames, tl.segments())
+    assert seen["status"] == "PASS", seen["problems"]
+
+
 def test_sound_cues_sit_on_the_picture():
     from benchmarks.tanker_baffles import tanker_sfx as sfx
 
