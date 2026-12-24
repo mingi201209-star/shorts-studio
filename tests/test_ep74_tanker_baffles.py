@@ -183,6 +183,89 @@ def test_visible_action_runs_on_the_rendered_telemetry():
     assert seen["status"] == "PASS", seen["problems"]
 
 
+def _rows(**change):
+    """Every frame's state, a shot's own changed by change[its label with _](state, frames into the shot)."""
+    out, n = [], Counter()
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f)
+        fn = change.get(st["segment"].replace("-", "_"))
+        if fn:
+            st = dict(st, **fn(st, n[st["segment"]]))
+            st["events"] = tl.events(st)
+        n[st["segment"]] += 1
+        out.append(st)
+    return out
+
+
+def _said(rows, label):
+    return [p for p in tl.visible_action(rows)["problems"] if p.startswith(label)]
+
+
+def test_the_ceiling_share_measures_what_touches_the_roof():
+    bare, held = sim.ceiling_share("bare"), sim.ceiling_share("baffled")
+    assert bare[0] == held[0] == 0.0 and bare.max() == 1.0, "nothing up there at rest, all of it under the bare tank's wave"
+    assert (np.diff(bare[18:40]) >= 0).all() and held[21] < 0.05 < held[23], "the wave runs back along the roof; the walled tank's first rise stays off it"
+
+
+def test_the_pulses_stay_off_the_roof_and_the_gate_would_say_so():
+    """The line: "the giant wave breaks into short, weak pulses". The old check (its highest front <= the bare tank's) could not fail:
+    both bakes wet the whole front head at some time."""
+    rows = [st for st in _rows() if st["segment"] == "F2-pulses"]
+    roof = [tl._at(sim.ceiling_share, r) for r in rows]
+    wet = [tl._at(sim.front_height, r) for r in rows]
+    assert max(roof) <= tl.CALM == 0.05 and max(wet) - min(wet) > 0.3
+    assert not _said(_rows(), "F2-pulses")
+    mode = lambda f: ("baffled", f, *tl.WHOLE)  # noqa: E731
+    bad = {"the cut the review rejected: the bake runs on to the roof": lambda st, n: {"fuel": mode(13.0 + 0.62 * n)}, "a tank that stands still": lambda st, n: {"fuel": mode(13.0)},
+           "one slow rise and no pulse": lambda st, n: {"fuel": mode(13.0 + 0.11 * n)}, "a rise that only just goes over the limit": lambda st, n: {"fuel": mode(13 + (tl.pulse(n / tl.FPS) - 13) * 1.25)}}
+    for why, fn in bad.items():
+        assert _said(_rows(F2_pulses=fn), "F2-pulses"), why
+
+
+def test_the_gate_reads_the_rendered_fuels_own_frame():
+    rows = [{k: v for k, v in st.items() if k != "fuel"} | {"fuel_f": tl.fuel_f(st), "fuel": st["fuel"]} for st in _rows()]
+    assert tl.visible_action(rows)["status"] == "PASS"
+    for r in rows:
+        if r["segment"] == "F2-pulses":
+            r["fuel_f"] = 36.0  # (the timeline's plan says otherwise; the record wins)
+    assert _said(rows, "F2-pulses")
+    assert 'info["fuel_f"] = tl.fuel_f(st)' in (PACKAGE / "render_tanker_film.py").read_text()
+
+
+def test_i3_still_sloshes():
+    assert not _said(_rows(), "I3-slosh")
+    assert _said(_rows(I3_slosh=lambda st, n: {"fuel": ("baffled", 14.0, *tl.WHOLE)}), "I3-slosh"), "\"can't stop every slosh\" over a calm tank"
+
+
+def test_the_opening_wave_runs_forward_and_never_rewinds():
+    """Leans at frame 0, strikes on "brakes", runs on over the cut into A2 and has half of the front roof inside "lurches"."""
+    rows = [st for st in _rows() if st["segment"] in ("A1-lurch", "A2-hit")]
+    steps = np.diff([tl.fuel_f(r) for r in rows])
+    assert steps.min() >= 0.19 and steps[0] == 1.0, "the fuel moves on every frame, at the bake's own speed over the loop's seam"
+    front = [tl._at(sim.front_height, r) for r in rows]
+    assert 0.2 < front[0] < 0.6 and (np.diff(front[:20]) >= 0).all(), "it climbs the front head, it does not fall back from it"
+    hit = next(r["t"] for r in rows if r["events"]["struck"])
+    assert abs(hit - tl.word_at(1, "brakes")) < 0.10
+    over = next(r["t"] for r in rows if r["events"]["rolled"])
+    assert tl.word_at(1, "lurches") <= over <= tl.word_end(1, "lurches")
+    last = tl.frame_state(tl.frame_count() - 1)
+    assert tl.fuel_f(rows[0]) - tl.fuel_f(last) == 1.0
+    fuel = lambda f: {"fuel": ("bare", f, *tl.WHOLE)}  # noqa: E731
+    assert _said(_rows(A1_lurch=lambda st, n: fuel(23.0 + min(n, 5) + 0.08 * n)), "A1-lurch"), "the stalled wave the review rejected"
+    assert _said(_rows(A1_lurch=lambda st, n: fuel(30.0 - 0.2 * n)), "A1-lurch"), "a wave running backwards"
+    assert _said(_rows(A2_hit=lambda st, n: fuel(15.0 + 0.6 * n)), "A2-hit"), "the rewind over the cut the review rejected"
+
+
+def test_the_surface_line_has_no_teeth():
+    """The bright line on the pane: along the free surface every vertex near it carries it, none is left dark between two bright ones."""
+    m = sim.fuel_mesh(("bare", 30.0, -99.0, 99.0))
+    V, rim = m["V"], m["rim"]
+    on = np.abs(V[:, 0] - K.CUT_X) < 0.02
+    y = np.round((V[on][:, 1]) / 0.045).astype(int)
+    best = np.array([rim[on][y == k].max() for k in range(int(-9.0 / 0.045), int(-3.5 / 0.045))])
+    assert sim.RIM >= sim.bake("bare")["voxel"] and best.min() > 0.45, best.min()
+
+
 def test_sound_cues_sit_on_the_picture():
     from benchmarks.tanker_baffles import tanker_sfx as sfx
 

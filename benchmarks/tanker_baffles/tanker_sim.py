@@ -67,6 +67,19 @@ def front_height(mode) -> np.ndarray:
     return wet.transpose(0, 2, 1, 3)[:, :, on].mean((1, 2))
 
 
+@functools.lru_cache(maxsize=None)
+def ceiling_share(mode, front=6.0, near=0.11) -> np.ndarray:
+    """The share of the tank's front metres whose fuel touches the roof, for every baked frame (0..1): a slice of the length counts as
+    soon as any of its cells within `near` of the plate overhead is wet. The crown over the still level is dry at rest, so this rests at 0."""
+    b = bake(mode)
+    x, y, z = (b["origin"][i] + b["voxel"] * np.arange(b["q"].shape[i + 1]) for i in range(3))
+    X, Z = np.meshgrid(x, z, indexing="ij")
+    roof = K.B * np.sqrt(np.clip(1 - (X / K.A) ** 2, 0, 1))
+    on = (X > K.CUT_X + 0.05) & (X < 0.80) & (Z < roof - 0.02) & (Z > roof - near)
+    wet = b["q"][:, :, (y > -front) & (y < 0)] < b["levels"] / 2
+    return wet.transpose(0, 2, 1, 3)[:, :, on].any(2).mean(1)
+
+
 def surface_spread(mode) -> np.ndarray:
     """The highest less the lowest point of the free surface along the tank, for every baked frame (m)."""
     b = bake(mode)
@@ -144,6 +157,20 @@ def _calm(y0, y1, height, tilt, kind):
     return ((Z - height - (Y - mid) * math.tan(tilt)) * math.cos(tilt)).astype(np.float32), ax, h, c
 
 
+RIM = 0.055  # how far (m) from the free surface its bright line on the pane fades out: wider than the baked voxel (0.045)
+
+
+def _sample(p, at):
+    """p at fractional cells (n, 3), trilinear."""
+    i = np.clip(at.astype(int), 0, np.array(p.shape) - 2)
+    w = np.clip(at - i, 0, 1)
+    out = 0.0
+    for q in ((a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)):
+        k = np.prod([w[:, d] if q[d] else 1 - w[:, d] for d in range(3)], 0)
+        out = out + k * p[i[:, 0] + q[0], i[:, 1] + q[1], i[:, 2] + q[2]]
+    return out
+
+
 def _surface(phi, ax, h, c):
     s = np.maximum(phi, c)
     V, F = K.nets(s, (ax[0][0], ax[1][0], ax[2][0]), h)
@@ -165,9 +192,15 @@ def _surface(phi, ax, h, c):
     foam = np.clip(np.abs(lap) * 1.5 - 0.12, 0, 1) * free
     wet = phi < 0
     top = np.where(wet.any(2), ax[2][wet.shape[2] - 1 - np.argmax(wet[:, :, ::-1], 2)], ax[2][0])
+    for ax_, m in ((1, 21), (0, 9), (1, 21)):  # (light comes down from the side too: no step in the tone under a wave's hanging lip)
+        k = np.pad(top, [(m // 2, m // 2) if a == ax_ else (0, 0) for a in (0, 1)], mode="edge").cumsum(ax_)
+        k = np.concatenate([np.zeros_like(np.take(k, [0], ax_)), k], ax_)
+        top = (np.take(k, range(m, k.shape[ax_]), ax_) - np.take(k, range(0, k.shape[ax_] - m), ax_)) / m
     depth = np.clip(top[t[0], t[1]] - V[:, 2], 0, 2)
-    # the bright line a liquid draws where its surface climbs the clear pane of the cut
-    rim = np.clip(1.15 - np.abs(phi[t]) / 0.016, 0, 1) * np.clip(1.5 - np.abs(V[:, 0] - K.CUT_X) / 0.03, 0, 1)
+    # the bright line a liquid draws where its surface climbs the clear pane of the cut: the distance is read at the vertex itself, not at
+    # its nearest cell, and the band is over two cells wide, so every vertex along the line has its share of it and the line has no teeth
+    off = np.abs(_sample(phi, at))
+    rim = np.clip(1 - off / RIM, 0, 1) ** 2 * np.clip(1.5 - np.abs(V[:, 0] - K.CUT_X) / 0.03, 0, 1)
     return dict(V=V, F=F, N=N, foam=foam, depth=depth, rim=rim)
 
 

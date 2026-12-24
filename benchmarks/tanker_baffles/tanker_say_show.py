@@ -16,7 +16,7 @@ LINES = [b["narration_en"] for b in tl._audio()["beats"]]
 
 CLAIMS = [
     claim(1, "brakes", "visible", ("front fuel",), card="SLOSH"),
-    claim(1, "lurches", "event", ("slam",), key="slammed", to=True),
+    claim(1, "lurches", "event", ("wave",), key="rolled", to=True),
     claim(2, "nothing", "visible", ("empty bore",)),
     claim(2, "wave", "visible", ("wave",)),
     claim(2, "slams", "event", ("slam",), key="slammed", to=True),
@@ -49,7 +49,7 @@ CLAIMS = [
 
 # the subjects measured in each shot
 SUBJECTS = {
-    "A1-lurch": ("front fuel",), "A2-hit": ("slam",), "B1-empty": ("empty bore",), "B2-wave": ("wave",), "B3-slam": ("slam",), "C1-ice": ("cab",), "C2-cross": ("cab",), "C3-tip": ("left wheels",),
+    "A1-lurch": ("front fuel",), "A2-hit": ("wave",), "B1-empty": ("empty bore",), "B2-wave": ("wave",), "B3-slam": ("slam",), "C1-ice": ("cab",), "C2-cross": ("cab",), "C3-tip": ("left wheels",),
     "D1-fill": ("near fuel",), "D2-warm": ("warm fuel",), "D3-law": ("gap",), "D4-room": ("wave",), "E1-walls": ("wall one",), "E2-holes": ("wall one",), "F1-squeeze": ("bay fuel",),
     "F2-pulses": ("bays",), "G1-drain": ("low opening",), "H1-but": ("wall one",), "H2-solid": ("solid wall",), "H3-seal": ("solid wall",), "H4-bulkhead": ("solid wall",), "H5-hatch": ("near hatch",),
     "H6-fuels": ("petrol side", "diesel side"), "H7-apart": ("diesel edge",), "I1-wall": ("wall one",), "I2-baffle": ("wall one",), "I3-slosh": ("bays",), "I4-tame": ("front fuel",), "I5-loop": ("front fuel",),

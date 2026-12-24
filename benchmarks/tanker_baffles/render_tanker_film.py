@@ -55,8 +55,9 @@ JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 # parts with sheared or machined edges; the rolled, turned and cast ones are rounded already
 BEVELLED = ("trailer_frame", "tractor_frame", "landing_gear", "valves", "steps", "cab_guard", "walkway", "fifth_wheel")
-FILL = {"E1-walls": 26.0, "E2-holes": 17.0, "H1-but": 26.0, "H2-solid": 17.0, "H3-seal": 20.0, "H4-bulkhead": 17.0, "I2-baffle": 18.0, "G1-drain": 6.0, "F1-squeeze": 6.0, "I1-wall": 18.0}  # W at a metre, on the walls alone
-DRY_SUN, WET_SUN = 0.25, 2.2  # the bent sun's strength in a dry tank (no fuel to bend it) and through the fuel
+FILL = {"E1-walls": 35.0, "E2-holes": 23.0, "H1-but": 35.0, "H2-solid": 24.0, "H3-seal": 30.0, "H4-bulkhead": 24.0, "I2-baffle": 26.0, "G1-drain": 6.0, "F1-squeeze": 6.0, "I1-wall": 25.0}  # W at a metre, on the walls alone
+DRY_SUN, WET_SUN = 0.25, 1.7  # the bent sun's strength in a dry tank (no fuel to bend it) and through the fuel
+SUN = {k: 0.30 for k in ("H1-but", "H2-solid", "H3-seal", "H4-bulkhead")}  # (one full compartment beside dry ones: between the two)
 EXPOSE = {}  # (stops over the film's own exposure)
 
 
@@ -245,7 +246,7 @@ def pose_only(ctx, st):
         o.location.y = st["truck_y"] + o["from_y"]
     ctx["road"]["smoke_clock"].default_value = st["skid"]
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
-    ctx["bent"].data.energy = WET_SUN if st["fuel"] else DRY_SUN
+    ctx["bent"].data.energy = SUN.get(st["segment"], WET_SUN) if st["fuel"] else DRY_SUN
     w = FILL.get(st["segment"], 0.0)
     ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=w)
@@ -264,6 +265,7 @@ def place(ctx, st):
     ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}  # (what the still check's set views look at)
     ctx["points"] = {n: V for n, (V, _) in measured.items()}
     info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "shell", "walls", "bake", "bake_f", "truck_y", "pitch", "roll", "spin", "skid", "level", "events")}
+    info["fuel_f"] = tl.fuel_f(st)  # (the baked frame of the fuel that is drawn; bake_f is the truck's clock)
     info["points"] = {"gap": px(ctx, sim.gap_centre(st)) if "gap" in measured else None}
     boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
     info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))

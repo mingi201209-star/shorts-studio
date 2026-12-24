@@ -169,11 +169,11 @@ def _onsets(rows, name: str) -> list[tuple[float, str]]:
 
 ROAD = -27.0  # dB: tyres and wind over the open road, under every shot that rolls
 CUES = {  # shot: what is heard in it (docs/episodes/ep74-plan.md prints this table)
-    "A1-lurch": "air brake, locked tyres scrubbing, the wave's boom already ringing", "A2-hit": "the boom on the frame the wave covers the head, spray", "B1-empty": "air brake as the pedal goes down",
+    "A1-lurch": "air brake, locked tyres scrubbing, the wave leaning on and its boom on the word", "A2-hit": "the boom on the frame the wave has half of the front roof, spray", "B1-empty": "air brake as the pedal goes down",
     "B2-wave": "a long slosh gathering", "B3-slam": "boom and the shell's groan", "C1-ice": "a thud passed on to the truck, no tyre noise: it stands", "C2-cross": "rubber sliding on ice, wind",
     "C3-tip": "a groan from the springs, tyres", "D1-fill": "fuel running in", "D2-warm": "a low creak as it fills the last inches", "D4-room": "slosh, then the boom", "E1-walls": "plates set down, one a wall",
     "F1-squeeze": "wet slosh through the holes", "F2-pulses": "short soft slaps, one a bay", "G1-drain": "a gurgle as the level passes the low opening", "H2-solid": "one dull plate", "H5-hatch": "the hatch's latch",
-    "I1-wall": "a plate", "I2-baffle": "the name's sting, one plate", "I3-slosh": "short soft slaps", "I4-tame": "engine brake and a clean stop's hiss", "I5-loop": "the wave coming back, running into frame 0's boom",
+    "I1-wall": "a plate", "I2-baffle": "the name's sting, one plate", "I3-slosh": "short soft slaps", "I4-tame": "engine brake and a clean stop's hiss", "I5-loop": "the wave coming back, its swell running on over frame 0",
 }
 
 
@@ -221,12 +221,14 @@ def render(n_samples: int) -> tuple[dict, list]:
     scene += jake * db(-25) * _band_noise(n_samples, 80, 900, rng) * (0.5 + 0.5 * np.cos(2 * np.pi * 27.0 * t_film)) ** 3  # the engine brake's chatter
     by = {s["label"]: s for s in segs}
     # what the picture shows on a frame is heard on that frame
-    seam = _boom(np.random.default_rng(74), 0.9)  # one hit across the loop: it starts under the last frames and rings on under the first
-    for t, label in _onsets(rows, "slammed"):
-        if label == "I5-loop":
-            one_shot(t - 0.02, seam, -13.0, "the wave hits the front wall", by[label])
-            one_shot(0.0, seam[int((film_s - t + 0.02) * SR):], -13.0, "that hit still ringing", by["A1-lurch"])
-            continue
+    # one swell across the loop: the fuel starts forward under the last frames and leans on under the first, until it strikes on "brakes"
+    strike = next(t for t, label in _onsets(rows, "struck") if label == "A1-lurch")
+    swell = _slosh(np.random.default_rng(74), 1.10 + strike, 110.0, 1500.0, 7)
+    one_shot(film_s - 1.10, swell[: int(1.10 * SR)], -16.0, "the wave comes back", by["I5-loop"])
+    one_shot(0.0, swell[int(1.10 * SR):], -16.0, "that wave leaning on forward", by["A1-lurch"])
+    one_shot(strike - 0.02, _boom(rng, 0.9), -13.0, "the wave strikes the front head", by["A1-lurch"])
+    hits_at = [q for q in _onsets(rows, "slammed") if q[1] != "A1-lurch"] + [q for q in _onsets(rows, "rolled") if q[1] == "A2-hit"]  # (A1's fuel is up the head from the start; A2's is its roof)
+    for t, label in sorted(hits_at):
         if rows[int(round(t * tl.FPS))]["bake"] == "baffled":  # what is left of the wave behind three plates with holes
             one_shot(t - 0.02, _boom(rng, 0.5), -24.0, "a short pulse reaches the front wall", by[label])
             continue
@@ -271,7 +273,6 @@ def render(n_samples: int) -> tuple[dict, list]:
         if label == "I4-tame":
             one_shot(s["t1"] - 0.62, _hiss(rng, 0.60, 0.20), -21.0, "the brakes let go", s)
         if label == "I5-loop":
-            one_shot(max(s["t0"], s["t1"] - 1.10), _slosh(rng, 1.10, 110.0, 1500.0), -16.0, "the wave comes back", s)
             one_shot(s["t0"] + 0.1, _squeal(rng, long - 0.1), -23.0, "the tyres lock again", s)
     for s in segs:
         sh = s["shot"]

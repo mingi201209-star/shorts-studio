@@ -21,6 +21,7 @@ from . import tanker_assets as TA
 from . import tanker_geom as G
 
 SKY_TURN = math.radians(0.0)  # set in sky() so that the sun stands where SUN_FROM says
+SUN_AT = [0.0, 0.0, 1.0]  # the direction to that sun, once sky() has found it in the picture (the fuel's material asks for it)
 SUN_FROM = (-0.80, 0.60)  # over the driver's side, a little ahead: it rakes the cab and looks into the sawn-open tank
 _l, M, _n = WS._l, WW._math, WS._n
 
@@ -108,6 +109,9 @@ def aluminium(name, tone=(0.80, 0.80, 0.79), lo=0.15, hi=0.34, belly=1.0, streak
     return b
 
 
+BACKING = 0.40  # how much of the plate behind the fuel turns into that pale backing
+
+
 def inside(name="Tank inside plate", tone=(0.56, 0.535, 0.505), rough=0.42, stain=0.45, metal=1.0):
     """The unpolished side: mill finish, a faint tide mark and film where fuel has stood (stain: how much of them; the walls carry
     none, so that they stand off the shell). metal under 1: a chalky oxide that lies over the plate and takes light from any side."""
@@ -122,11 +126,11 @@ def inside(name="Tank inside plate", tone=(0.56, 0.535, 0.505), rough=0.42, stai
     col = WW._mix(mt, WW._ramp(mt, cloud, 0.35, 0.70), tone, tuple(0.80 * v for v in tone))
     col = WW._mix(mt, M(mt, "MAXIMUM", tide, low), col, (0.235, 0.215, 0.185))
     grain = stretched(mt, co, (3.0, 90.0, 3.0), 3.0)
-    # under fuel the plate loses its dry glints (liquid fills the brushing): seen through the fuel it is a pale, even backing, so the
-    # body in front of it reads as a liquid and not as brass
-    under = _n(mt, "ShaderNodeLightPath").outputs["Is Transmission Ray"]
-    col = WW._mix(mt, mul(mt, under, 0.85), col, (0.88, 0.875, 0.86))
-    return finish(mt, col, M(mt, "ADD", WW._ramp(mt, scan, 0.2, 0.8, rough - 0.10, rough + 0.10), mul(mt, M(mt, "SUBTRACT", grain, 0.5), 0.12)), M(mt, "SUBTRACT", metal, mul(mt, under, 0.85 * metal)), WW._bump(mt, cloud, 0.10, 0.004))
+    # under fuel the plate loses its dry glints (liquid fills the brushing): seen through the fuel it is a more even backing, so the
+    # body in front of it reads as a liquid and not as brass; half of its own metal and stains stay, or it would read as board
+    under = mul(mt, _n(mt, "ShaderNodeLightPath").outputs["Is Transmission Ray"], BACKING)
+    col = WW._mix(mt, under, col, (0.88, 0.875, 0.86))
+    return finish(mt, col, M(mt, "ADD", WW._ramp(mt, scan, 0.2, 0.8, rough - 0.10, rough + 0.10), mul(mt, M(mt, "SUBTRACT", grain, 0.5), 0.12)), M(mt, "SUBTRACT", metal, mul(mt, under, metal)), WW._bump(mt, cloud, 0.10, 0.004))
 
 
 def weld():
@@ -241,7 +245,7 @@ def cab_glass():
     mirror.inputs["Roughness"].default_value = 0.012
     fresnel = _n(mt, "ShaderNodeFresnel")
     fresnel.inputs["IOR"].default_value = 1.52
-    both = M(mt, "ADD", mul(mt, fresnel.outputs[0], 2.1), 0.02, True)  # (a laminated pane's faces, and the sky's film on them)
+    both = M(mt, "ADD", mul(mt, fresnel.outputs[0], 3.0), 0.05, True)  # (a laminated pane's faces, and the sky's film on them)
     pane, dusty = _n(mt, "ShaderNodeMixShader"), _n(mt, "ShaderNodeMixShader")
     for a, b in ((both, pane.inputs[0]), (clear.outputs[0], pane.inputs[1]), (mirror.outputs[0], pane.inputs[2]),
                  (dust, dusty.inputs[0]), (pane.outputs[0], dusty.inputs[1]), (R.bsdf(mt).outputs[0], dusty.inputs[2])):
@@ -284,17 +288,32 @@ def lamp_glass():
     return mt
 
 
-FUEL = {"regular": ((0.99, 0.68, 0.02), 1.0, (0.84, 0.47, 0.12), (1.0, 0.76, 0.34), (1.0, 0.96, 0.78), (1.0, 0.64, 0.25)), "diesel": ((0.74, 0.44, 0.02), 1.3, (0.46, 0.20, 0.05), (0.90, 0.56, 0.24), (0.96, 0.82, 0.60), (0.80, 0.48, 0.24))}  # (what a metre lets through, how strongly, the haze's own colour, the line along the pane, what light keeps near the surface and a metre down): straw-gold petrol, and a browner diesel
-HAZE = 0.05  # of the light at the skin is scattered back: enough for the body to stand off the bright plate on a phone
+FUEL = {"regular": ((1.0, 0.70, 0.02), 1.35, (0.88, 0.52, 0.08), (1.0, 0.80, 0.38), (1.0, 0.96, 0.74), (1.0, 0.64, 0.18), (1.0, 0.76, 0.22)), "diesel": ((0.78, 0.44, 0.02), 1.35, (0.50, 0.21, 0.03), (0.90, 0.56, 0.24), (0.96, 0.82, 0.56), (0.86, 0.46, 0.14), (0.88, 0.52, 0.18))}  # (what a metre lets through, how strongly, the haze's own colour, the line along the pane, what light keeps near the surface and a metre down, the glow under the surface): straw-gold petrol, and a browner diesel
+HAZE = 0.045  # of the light at the skin is scattered back: enough for the body to stand off the plate behind on a phone
+GLOW = 0.07  # and this much more just under the surface, where the sky's light comes in; it fades with the depth
+GLINT, NET = 0.95, 0.06  # the light the skin lets through to the plate behind, and the moving surface's faint net in it
+STRAIGHT = 0.10  # what is left of the sky's own sun on its straight way through the fuel: the light really bends there (bent_sun stands in for it), and the straight one drew a hard bright band along the floor
+MURK = 0.75  # a metre of fuel takes this much (as an exponent) of that light: the plate darkens evenly toward the bottom
+SKY_TINT = (1.0, 0.92, 0.76)  # (blue on amber turns pink: the pane is a warm glass)
+SHEEN, SHEEN_MAX, LEAN = 1.9, 0.048, 12.0  # the sky on the pane of the cut: its strength against bare Fresnel, its most (a slanting view would lose the fuel behind the haze), and how far (degrees) the pane leans back to find the clouds
+
+
+def on_the_cut(mt):
+    """1 where the camera itself looks at the fuel through the pane of the saw cut."""
+    geo, path = _n(mt, "ShaderNodeNewGeometry"), _n(mt, "ShaderNodeLightPath")
+    facing = M(mt, "LESS_THAN", WW._sep(mt, geo.outputs["True Normal"])[0], -0.90)
+    near = M(mt, "LESS_THAN", WW._sep(mt, WW._co(mt))[0], G.K.CUT_X + 0.03)
+    return mul(mt, facing, near, path.outputs["Is Camera Ray"])
 
 
 def fuel(kind="regular"):
     """Fuel by its physics as far as a free runner can pay for it: a clear body (IOR 1.43) that swallows blue first, then green, along
     the way the light really takes through it: straw at a thin crest, amber through the full width. The sharp sky lies on top. The
     sun reaches the plate and the walls behind it: what a path tracer without caustics would leave black in there, the skin lets
-    straight through for shadow rays, and the body still tints it. A little froth where the solver's surface is torn (the
-    mesh's 'foam' value), and a bright line where the surface meets the pane of the cut (its 'rim')."""
-    through, dense, haze, line, shallow, deep = FUEL[kind]
+    straight through for shadow rays, less the deeper they come from, and the body still tints it. The pane of the cut mirrors the
+    clouds. A little froth where the solver's surface is torn (the mesh's 'foam' value), and a bright line where the surface meets
+    the pane (its 'rim')."""
+    through, dense, haze, line, shallow, deep, gold = FUEL[kind]
     mt = R.pbr(f"Fuel {kind}", (1.0, 1.0, 1.0), 0.015, 0.0)
     b = R.bsdf(mt)
     b.inputs["IOR"].default_value = 1.43
@@ -304,28 +323,48 @@ def fuel(kind="regular"):
         at[name] = _n(mt, "ShaderNodeAttribute")
         at[name].attribute_name = name
     # light from the sky dies on its way down: pale straw under the surface, amber at the bottom
-    _l(mt, WW._mix(mt, WW._ramp(mt, at["depth"].outputs["Fac"], 0.0, 1.15), shallow, deep), b.inputs["Base Color"])
+    down = at["depth"].outputs["Fac"]
+    _l(mt, WW._mix(mt, WW._ramp(mt, down, 0.0, 1.15), shallow, deep), b.inputs["Base Color"])
     foam = WW._ramp(mt, at["foam"].outputs["Fac"], 0.35, 1.0, 0.0, 0.30)
     rim = WW._ramp(mt, at["rim"].outputs["Fac"], 0.1, 1.0, 0.0, 0.42)
     _l(mt, M(mt, "ADD", 0.015, mul(mt, foam, 0.30)), b.inputs["Roughness"])
     milk = _n(mt, "ShaderNodeBsdfDiffuse")
-    _l(mt, WW._mix(mt, rim, WW._mix(mt, foam, haze, (0.80, 0.66, 0.44)), line), milk.inputs["Color"])
-    body, skin = _n(mt, "ShaderNodeMixShader"), _n(mt, "ShaderNodeMixShader")
+    glow = WW._ramp(mt, down, 0.75, 0.0, 0.0, GLOW)
+    _l(mt, WW._mix(mt, rim, WW._mix(mt, foam, WW._mix(mt, WW._ramp(mt, down, 0.0, 0.8), gold, haze), (0.80, 0.66, 0.44)), line), milk.inputs["Color"])
+    body, skin, pane = (_n(mt, "ShaderNodeMixShader") for _ in range(3))
     path, clear = _n(mt, "ShaderNodeLightPath"), _n(mt, "ShaderNodeBsdfTransparent")
-    # what the moving surface does to the sun: a net of bright lines on the plate behind (the light's average stays)
     # What has bounced off the plate leaves the fuel again untinted: polished metal over a lit amber bath would otherwise mirror it and
     # paint the empty space above it amber too; so would sunlight tinted on its way down to that plate. The lens's own way in tints the body.
     rebound = path.outputs["Is Reflection Ray"]  # ("Is Glossy Ray" is also set on the slightly rough way in)
+    # what the moving surface does to the sun: a faint net of brighter light on the plate behind
     clock = _n(mt, "ShaderNodeValue")
     clock.name = clock.label = "Fuel clock"
-    net = _n(mt, "ShaderNodeTexNoise", noise_dimensions="4D", Scale=3.6, Detail=1.0, Roughness=0.45, Distortion=0.0)  # (cheap: every shadow ray asks for it)
+    net = _n(mt, "ShaderNodeTexNoise", noise_dimensions="4D", Scale=2.2, Detail=0.0, Roughness=0.45, Distortion=0.0)  # (cheap: every shadow ray asks for it)
     _l(mt, WW._co(mt), net.inputs["Vector"])
     _l(mt, clock.outputs[0], net.inputs["W"])
-    ridge = WW._ramp(mt, M(mt, "ABSOLUTE", M(mt, "SUBTRACT", net.outputs["Fac"], 0.5)), 0.13, 0.0)
-    glint = M(mt, "ADD", 0.28, mul(mt, ridge, ridge, 0.36))
+    ridge = WW._ramp(mt, M(mt, "ABSOLUTE", M(mt, "SUBTRACT", net.outputs["Fac"], 0.5)), 0.22, 0.0)
+    # (a shadow ray starts on the plate: its length to the skin is its way through the fuel)
+    sunk = M(mt, "EXPONENT", mul(mt, M(mt, "MINIMUM", path.outputs["Ray Length"], 2.5), -MURK))
+    along = _n(mt, "ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    _l(mt, _n(mt, "ShaderNodeNewGeometry").outputs["Incoming"], along.inputs[0])
+    along.inputs[1].default_value = tuple(-v for v in SUN_AT)
+    sun = WW._ramp(mt, along.outputs["Value"], math.cos(math.radians(16.0)), math.cos(math.radians(7.0)), 1.0, STRAIGHT)
+    glint = mul(mt, M(mt, "ADD", GLINT, mul(mt, ridge, NET)), sunk, sun)
     _l(mt, WW._mix(mt, path.outputs["Is Shadow Ray"], (0.96, 0.96, 0.96), glint), clear.inputs["Color"])
-    for a, c in ((M(mt, "MAXIMUM", M(mt, "ADD", HAZE, foam), rim), body.inputs[0]), (b.outputs[0], body.inputs[1]), (milk.outputs[0], body.inputs[2]),
-                 (M(mt, "MAXIMUM", path.outputs["Is Shadow Ray"], rebound), skin.inputs[0]), (body.outputs[0], skin.inputs[1]), (clear.outputs[0], skin.inputs[2])):
+    # the clouds on the pane of the cut: a clean gloss by Fresnel, seen by the lens alone
+    gloss, fresnel, up = _n(mt, "ShaderNodeBsdfGlossy"), _n(mt, "ShaderNodeFresnel"), _n(mt, "ShaderNodeCombineXYZ")
+    gloss.inputs["Color"].default_value = (*SKY_TINT, 1)
+    gloss.inputs["Roughness"].default_value = 0.015
+    fresnel.inputs["IOR"].default_value = 1.43
+    up.inputs[0].default_value, up.inputs[2].default_value = -math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))
+    _l(mt, up.outputs[0], gloss.inputs["Normal"])
+    cut = on_the_cut(mt)
+    sheen = mul(mt, cut, M(mt, "MINIMUM", M(mt, "MULTIPLY", fresnel.outputs[0], SHEEN), SHEEN_MAX))
+    # (the body's own mirror is off there: it drew the far guardrail as a white line straight across the fuel)
+    _l(mt, WW._mix(mt, cut, (1.0, 1.0, 1.0), (0.0, 0.0, 0.0)), b.inputs["Specular Tint"])
+    for a, c in ((M(mt, "MAXIMUM", M(mt, "ADD", M(mt, "ADD", HAZE, glow), foam), rim), body.inputs[0]), (b.outputs[0], body.inputs[1]), (milk.outputs[0], body.inputs[2]),
+                 (sheen, pane.inputs[0]), (body.outputs[0], pane.inputs[1]), (gloss.outputs[0], pane.inputs[2]),
+                 (M(mt, "MAXIMUM", path.outputs["Is Shadow Ray"], rebound), skin.inputs[0]), (pane.outputs[0], skin.inputs[1]), (clear.outputs[0], skin.inputs[2])):
         _l(mt, a, c)
     _l(mt, skin.outputs[0], _output(mt).inputs["Surface"])
     soak = _n(mt, "ShaderNodeVolumeAbsorption")
@@ -337,13 +376,13 @@ def fuel(kind="regular"):
 
 def materials():
     chrome = R.pbr("Chrome", (0.72, 0.72, 0.71), 0.13, 1.0)
-    return {"plate": aluminium("Tank plate brushed"), "inside": inside(), "weld": weld(), "sawn": sawn(), "wall": inside("Perforated wall plate", (0.78, 0.78, 0.77), 0.45, 0.0, 0.45),
-            "solid": inside("Solid wall plate", (0.62, 0.635, 0.65), 0.48, 0.0, 0.45), "bore": R.pbr("Opening's inside", (0.055, 0.055, 0.057), 0.6, 0.4), "frame": chassis(), "cast": cast_rust(), "tread": tread_plate(), "galv": galvanised(), "rubber": rubber(),
+    return {"plate": aluminium("Tank plate brushed"), "inside": inside(), "weld": weld(), "sawn": sawn(), "wall": inside("Perforated wall plate", (0.80, 0.80, 0.79), 0.38, 0.0, 0.60),
+            "solid": inside("Solid wall plate", (0.66, 0.675, 0.69), 0.40, 0.0, 0.60), "bore": R.pbr("Opening's inside", (0.055, 0.055, 0.057), 0.6, 0.4), "frame": chassis(), "cast": cast_rust(), "tread": tread_plate(), "galv": galvanised(), "rubber": rubber(),
             "flap": rubber("Mud flap rubber", 0.8), "alloy": aluminium("Polished wheel", (0.78, 0.78, 0.77), 0.14, 0.30, 0.0, 0.0, (60.0, 3.0, 3.0)),
             "fitting": aluminium("Cast fitting", (0.62, 0.62, 0.61), 0.30, 0.48, 0.5, 0.0, (5.0, 5.0, 5.0)), "paint": cab_paint(), "glass": cab_glass(), "gasket": R.pbr("Window rubber", (0.014, 0.014, 0.014), 0.55),
             "lines": R.pbr("Shut line shadow", (0.006, 0.006, 0.006), 0.8), "grille": R.pbr("Grille backing", (0.010, 0.010, 0.0105), 0.6), "lamp_glass": lamp_glass(), "reflector": R.pbr("Lamp reflector", (0.84, 0.84, 0.83), 0.10, 1.0), "bulb": R.pbr("Lamp bulb", (0.62, 0.63, 0.63), 0.12, Coat_Weight=1.0),
             "valance": R.pbr("Black valance plastic", (0.020, 0.020, 0.021), 0.58), "chrome": chrome,
-            "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0), "trim": lining("Cab lining", (0.185, 0.175, 0.160)), "seat": lining("Seat cloth", (0.115, 0.110, 0.106), 0.9), "amber": lamp_lens("Roof marker lens", (0.290, 0.130, 0.032)),
+            "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0), "trim": lining("Cab lining", (0.340, 0.325, 0.300)), "seat": lining("Seat cloth", (0.260, 0.250, 0.240), 0.9), "amber": lamp_lens("Roof marker lens", (0.290, 0.130, 0.032)),
             "marker": lamp_lens("Tail marker lens", (0.110, 0.010, 0.009)), "hose": R.pbr("Brake hose", (0.020, 0.021, 0.024), 0.42), "regular": fuel("regular"), "diesel": fuel("diesel")}
 
 
@@ -381,7 +420,7 @@ def bent_sun(sc, elevation, insides, strength=1.5):
     k = math.hypot(*SUN_FROM)
     y, z = SUN_FROM[1] / k * math.cos(e) / 1.43, math.sin(e) / 1.43
     d = bpy.data.lights.new("Sun in the fuel", "SUN")
-    d.energy, d.angle, d.color = strength, math.radians(4.0), (1.0, 0.975, 0.945)
+    d.energy, d.angle, d.color = strength, math.radians(16.0), (1.0, 0.985, 0.965)
     o = bpy.data.objects.new(d.name, d)
     sc.collection.objects.link(o)
     o.rotation_euler = Vector((-math.sqrt(1 - y * y - z * z), y, z)).to_track_quat("Z", "Y").to_euler()
@@ -408,6 +447,8 @@ def sky(sc, strength=0.80):
     env.image = bpy.data.images.load(str(TA.PH / f"{TA.SKY}_4k.exr"), check_existing=True)
     az, el = sun_in(env.image)
     turn = math.atan2(SUN_FROM[1], SUN_FROM[0]) - az
+    k = math.cos(el) / math.hypot(*SUN_FROM)
+    SUN_AT[:] = k * SUN_FROM[0], k * SUN_FROM[1], math.sin(el)
     tc, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
     mp.vector_type = "POINT"
     mp.inputs["Rotation"].default_value = (0.0, 0.0, -turn)

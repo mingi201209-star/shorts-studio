@@ -219,20 +219,35 @@ def slam_frame(mode="bare") -> int:
     return int(np.argmax(sim.front_height(mode) > 0.5))
 
 
-def peak_frame() -> int:
-    """The bake's frame under film frame 0: the wave is up the front head and turning over."""
-    return slam_frame() + 4
-
-
-SLOW, SETTLE = 0.08, 3.5  # the opening's wave: its last speed against the bake's, and the frames it takes to slow to it
+SEAM = 18.5  # the bake's frame under film frame 0: the fuel leans forward, halfway up the front head
+STRIKE = 24.0  # and the one at which it has filled the head to the roof and turns over (the surface's spread leaps there: 0.81 to 1.22 m)
+SLOW, SETTLE = 0.20, 0.3  # the opening's wave: its last speed against the bake's, and the frames it takes to slow to it
+ROLL = 0.25  # its speed in A2, where it runs back along the roof
 
 
 def held_wave(n: float) -> float:
-    """Baked frames the opening's wave has run after n film frames. Full speed over the loop's seam (n <= 2), then it eases into slow
-    motion, so the crest that slammed the head stays in the picture for the whole shot while the truck itself skids on at full speed."""
-    if n <= 2:
+    """Baked frames the opening's wave has run after n film frames. Full speed over the loop's seam (n <= 1), then slow motion: it leans
+    on, strikes the front head on "brakes" and fills the tank's front, never slower than a fifth of the bake's own speed."""
+    if n <= 1:
         return n
-    return 2 + SLOW * (n - 2) + (1 - SLOW) * SETTLE * (1 - math.exp(-(n - 2) / SETTLE))
+    return 1 + SLOW * (n - 1) + (1 - SLOW) * SETTLE * (1 - math.exp(-(n - 1) / SETTLE))
+
+
+def rolling_wave(n: float) -> float:
+    """The same wave n film frames after the end of A1's: no cut in the fuel's own time."""
+    last = math.ceil(segments()[1]["t0"] * FPS - 1e-9) - 1
+    return SEAM + held_wave(last) + ROLL * (n + segments()[1]["t0"] * FPS - last)
+
+
+SWING, SWING_S, DAMP = (13.0, 21.0), 1.57, 0.55  # F2: the baked frames between still and the first pulse's top, a bay's own period (s), and the pulses' decay (1/s)
+
+
+def pulse(s: float) -> float:
+    """The baffled bake's frame s seconds into F2. Fuel shut in a bay 1.83 m long and 1 m deep swings about its leaning rest once in
+    1.57 s (w^2 = g k tanh kh); the bake's first rise, run up and down at that pace and dying out, is that swing."""
+    w = 1 - math.exp(-DAMP * s) * math.cos(2 * math.pi * s / SWING_S)
+    top = 1 + math.exp(-DAMP * SWING_S / 2)
+    return SWING[0] + (SWING[1] - SWING[0]) * w / top
 
 
 # ---------------------------------------------------------------- cameras
@@ -259,11 +274,11 @@ def shot(label, cue, state, cam, card="", part=None, out=None, circle=None, push
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=circle, push=push, close=bool(part) if close is None else close, fixed=fixed)
 
 
-OPEN = look((-0.40, 0.62, 1.75), 80, 9, 9.3, 9.0, 0.12, -3.5)
+OPEN = look((-0.40, 1.02, 2.75), 80, 9, 8.4, 9.0, 0.12, -3.5)
 
 SHOTS = [
     shot("A1-lurch", 0.0, "brake", OPEN, "SLOSH", push=0.05, subject="front fuel"),
-    shot("A2-hit", (1, "lurches"), "slam", look((-0.40, -0.95, TZ), 112, 7, 2.9, 6.5, 0.12), part="slam", out="whip"),
+    shot("A2-hit", (1, "lurches"), "surge", look((-0.40, -2.55, TZ), 108, 9, 5.3, 11.0, 0.13), part="wave", out="whip"),
     shot("B1-empty", (2,), "roll", look((-0.4, -4.6, TZ), 68, 13, 5.2, 13.0, 0.13), subject="empty bore"),
     shot("B2-wave", (2, "fuel", 1, -0.10), "wave", look((-0.4, -2.3, TZ), 118, 9, 4.4, 9.5, 0.13), part="wave"),
     shot("B3-slam", (2, "it"), "slam", look((-0.4, -0.70, TZ), 74, 5, 2.5, 6.0, 0.12), part="slam", out="whip"),
@@ -319,17 +334,20 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     """What has happened by film second t in this shot."""
     s, n = dict(REST), (t - t0) * FPS
     if kind == "brake":
-        s.update(_braking("bare", peak_frame() + n, -40.0))
-        s.update(fuel=("bare", round(peak_frame() + held_wave(n), 2), *WHOLE))
+        s.update(_braking("bare", SEAM + n, -40.0))
+        s.update(fuel=("bare", round(SEAM + held_wave(n), 2), *WHOLE))
     elif kind == "loop":
-        s.update(_braking("bare", peak_frame() + (t - film_seconds()) * FPS, -40.0))
+        s.update(_braking("bare", SEAM + (t - film_seconds()) * FPS, -40.0))
+    elif kind == "surge":  # A1 goes on: truck and wave both start from where the cut left them (the truck's clock eased to 0.74, or it would outrun the bake)
+        s.update(_braking("bare", SEAM + t0 * FPS + 0.74 * n, -40.0))
+        s.update(fuel=("bare", round(rolling_wave(n), 2), *WHOLE))
     elif kind == "roll":  # the brakes go on as the shot ends
         s.update(_braking("bare", 11 + (t - t1) * FPS * 0.9, -45.0))
     elif kind == "wave":
         a, rate = (9.0, 0.62) if label == "B2-wave" else (9.0, 0.55)
         s.update(_braking("bare", a + n * rate, -45.0))
     elif kind == "slam":
-        hit = word_at(1, "lurches") + 0.26 if label == "A2-hit" else word_at(2, "slams") + 0.10
+        hit = word_at(2, "slams") + 0.10
         s.update(_braking("bare", slam_frame() + 0.5 + (t - hit) * FPS * 0.60, -45.0))
     elif kind == "ice":
         a = word_at(2, "shove") - 0.14
@@ -354,8 +372,10 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     elif kind == "walls":
         s.update(walls="baffled")
     elif kind == "held":
-        a, rate = {"F1-squeeze": (17.0, 0.60), "F2-pulses": (13.0, 0.62), "I3-slosh": (16.0, 0.62)}[label]
+        a, rate = {"F1-squeeze": (17.0, 0.60), "F2-pulses": (15.0, 1.0), "I3-slosh": (16.0, 0.62)}[label]
         s.update(_braking("baffled", a + n * rate, -45.0), walls="baffled")
+        if label == "F2-pulses":
+            s.update(fuel=("baffled", round(pulse(t - t0), 2), *WHOLE))
     elif kind == "tamed":
         s.update(_braking("baffled", 2 + n, -40.0), walls="baffled")
     elif kind == "drain":
@@ -363,7 +383,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         q = 0.39 - 0.385 * min(1.0, (t - a) / (e - a))
         s.update(walls="baffled", level=round(q, 5), fuel=calm([(-99.0, 99.0, q, "regular")], tilt=0.012))
     elif kind == "mixed":
-        s.update(walls="mixed")
+        s.update(walls="mixed", fuel=calm([(-4 * BAY, -2 * BAY, K.FILL, "regular")]))  # one compartment holds its fuel, the next stays dry: the solid wall seals
     elif kind == "park":
         s.update(shell="full")
     elif kind == "fuels":
@@ -406,14 +426,26 @@ def frame_state(f, segs=None, shot_index=None):
     return st
 
 
+def fuel_f(st) -> float:
+    """The baked frame of the fuel that is drawn. The renderer writes it into its records ("fuel_f"); in the timeline's own states it is in
+    the fuel's key. (bake_f is the truck's clock: the two part in A1, A2 and F2.)"""
+    if st.get("fuel_f") is not None:
+        return st["fuel_f"]
+    return st["fuel"][1] if st.get("fuel") and st["fuel"][0] in sim.MODES else st["bake_f"]
+
+
+def _at(measure, st) -> float:
+    """A measure of the bakes (one value a baked frame) at the drawn fuel's frame."""
+    h = measure(st["bake"])
+    return float(np.interp(fuel_f(st), np.arange(len(h)), h))
+
+
 def events(st) -> dict:
     """Plain facts that flip when the thing said happens, read off the bake and the pose's own numbers."""
-    wet = 0.0
-    if st["bake"]:
-        h = sim.front_height(st["bake"])
-        wet = float(np.interp(st["bake_f"], np.arange(len(h)), h))
+    wet = _at(sim.front_height, st) if st["bake"] else 0.0
+    roof = _at(sim.ceiling_share, st) if st["bake"] else 0.0
     q = st["level"]
-    return dict(slammed=wet > 0.5, over_line=st["cross"] and st["truck_y"] + 4.9 > 1.2, tipped=st["roll"] > math.radians(3.0), filled=q is not None and q > 0.93, expanded=q is not None and q > 0.990,
+    return dict(slammed=wet > 0.5, struck=st["bake"] == "bare" and fuel_f(st) >= STRIKE, rolled=roof > 0.5, over_line=st["cross"] and st["truck_y"] + 4.9 > 1.2, tipped=st["roll"] > math.radians(3.0), filled=q is not None and q > 0.93, expanded=q is not None and q > 0.990,
                 drained=q is not None and q < 0.115)
 
 
@@ -455,6 +487,9 @@ def scene_alignment(segs=None):
     return dict(status="FAIL" if problems else "PASS", problems=problems)
 
 
+CALM = 0.05  # F2: the most of the front six metres' roof that fuel may touch (the still tank: 0; the bare tank's wave: 1.0)
+
+
 def visible_action(rows=None):
     """What is said is what happens in its shot, read from the frames' own numbers."""
     rows = rows or [frame_state(f) for f in range(frame_count())]
@@ -465,22 +500,58 @@ def visible_action(rows=None):
 
     def ev(name):
         return lambda a: not a[0]["events"][name] and a[-1]["events"][name]
-    baked = {n: sim.front_height(n) for n in sim.MODES}
+
+    def roof(r):
+        return _at(sim.ceiling_share, r)
+
+    def rises(v, least):
+        """How often a curve climbs by at least that much from a low point before it falls back."""
+        n, low, high, up = 0, v[0], v[0], False
+        for x in v:
+            if up:
+                high = max(high, x)
+                if x < high - least / 2:
+                    up, low = False, x
+            else:
+                low = min(low, x)
+                if x > low + least:
+                    n, up, high = n + 1, True, x
+        return n
+
+    def brakes(a):
+        """The truck skids on; the fuel starts leaning, off the roof, strikes on "brakes" and never stops or runs back."""
+        w, hit = [fuel_f(r) for r in a], next((r["t"] for r in a if r["events"]["struck"]), -9.0)
+        n = (len(a) - 1) / max((a[-1]["t"] - a[0]["t"]) * FPS, 1e-9)  # (every frame, or a sample of them)
+        steady = all(y - x >= 0.19 / n for x, y in zip(w, w[1:]))
+        return (steady and a[0]["truck_y"] + 15 < a[-1]["truck_y"] and a[0]["spin"] == a[-1]["spin"] and roof(a[0]) < 0.02 and roof(a[-1]) > 0.30
+                and abs(hit - word_at(1, "brakes")) < 0.25)
+
+    def runs_on(a):
+        """A2 opens on the fuel's next moment (no rewind over the cut), then the wave closes half of the tank's front roof."""
+        last = by.get("A1-lurch", [None])[-1]
+        gap = fuel_f(a[0]) - fuel_f(last) if last else -1.0
+        return 0 < gap <= 1.0 and ev("rolled")(a)
+
+    def pulses(a):
+        """Two swings one can see, and never more than a twentieth of the front roof touched: a wave that slams would run along it."""
+        wet = [_at(sim.front_height, r) for r in a]
+        return rises(wet, 0.15) >= 2 and max(wet) - min(wet) > 0.30 and max(roof(r) for r in a) <= CALM < 0.1 * max(roof(r) for r in by.get("B2-wave", a))
     for label, what, ok in [
-        ("A1-lurch", "the braking truck skidding on with the wave up its front head from frame 0", lambda a: a[0]["events"]["slammed"] and a[0]["truck_y"] + 15 < a[-1]["truck_y"] and a[0]["spin"] == a[-1]["spin"]),
-        ("A2-hit", "the wave hitting the front head", ev("slammed")), ("B3-slam", "the wave hitting the front head", ev("slammed")),
+        ("A1-lurch", "the braking truck skidding on while its fuel leans forward and strikes the front head on the word", brakes),
+        ("A2-hit", "the same wave running on along the roof", runs_on), ("B3-slam", "the wave hitting the front head", ev("slammed")),
         ("B1-empty", "a bare tank, its fuel still level", lambda a: all(r["walls"] == "none" for r in a) and a[0]["bake_f"] < 7),
         ("B2-wave", "the wave building in one length", lambda a: sim.surface_spread("bare")[min(int(a[-1]["bake_f"]), 160)] > 0.45),
         ("C1-ice", "the standing truck starting to slide, its wheels still", lambda a: a[0]["truck_y"] == STAND < a[-1]["truck_y"] and all(r["spin"] == 0 for r in a)),
         ("C2-cross", "the nose over the line", lambda a: a[-1]["events"]["over_line"]), ("C3-tip", "the left-hand wheels leaving the road", ev("tipped")),
         ("D1-fill", "the tank filling", ev("filled")), ("D2-warm", "the fuel swelling to the roof", ev("expanded")), ("D3-law", "room left at the top", lambda a: all(0.85 < r["level"] < 0.95 for r in a)),
         ("E1-walls", "walls across the tank", lambda a: all(r["walls"] == "baffled" for r in a)),
-        ("F2-pulses", "a lower wave than the bare tank's", lambda a: max(np.interp(r["bake_f"], range(len(baked["baffled"])), baked["baffled"]) for r in a) <= baked["bare"].max()),
+        ("F2-pulses", "short pulses that stay off the roof", pulses),
+        ("I3-slosh", "fuel still sloshing up to the roof, less of it than without walls", lambda a: roof(a[0]) < 0.05 and 0.30 < max(roof(r) for r in a) < 0.90 * sim.ceiling_share("bare").max()),
         ("G1-drain", "the level falling past the low opening", ev("drained")), ("H2-solid", "a wall without holes", lambda a: all("Bulkhead 2" in sim.pose(r) for r in a[:1] + a[-1:])),
         ("H5-hatch", "the closed tank's hatches", lambda a: all(r["shell"] == "full" for r in a)), ("H6-fuels", "two fuels in one tank", lambda a: len({c[4] for c in a[0]["fuel"][1]}) == 2),
         (REVEAL, "the perforated wall as it is named", lambda a: all("Baffle 1" in sim.pose(r) for r in a[:1] + a[-1:])),
         ("I4-tame", "the walled truck braking", lambda a: a[-1]["bake"] == "baffled" and a[-1]["pitch"] > a[0]["pitch"]),
-        ("I5-loop", "the walls gone and the wave on its way", lambda a: all(r["walls"] == "none" for r in a) and a[0]["bake_f"] < a[-1]["bake_f"] < peak_frame()),
+        ("I5-loop", "the walls gone and the wave on its way", lambda a: all(r["walls"] == "none" for r in a) and a[0]["bake_f"] < a[-1]["bake_f"] < SEAM),
     ]:
         if not by.get(label) or not ok(by[label]):
             problems.append(f"{label} does not show {what}")

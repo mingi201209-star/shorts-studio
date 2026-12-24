@@ -96,8 +96,8 @@ Made in `tanker_sfx.py`, nothing downloaded. Hits sit on the frame their event f
 
 | Shot | Heard |
 |---|---|
-| A1-lurch | air brake, locked tyres scrubbing, the wave's boom already ringing |
-| A2-hit | the boom on the frame the wave covers the head, spray |
+| A1-lurch | air brake, locked tyres scrubbing, the wave leaning on and its boom on the word |
+| A2-hit | the boom on the frame the wave has half of the front roof, spray |
 | B1-empty | air brake as the pedal goes down |
 | B2-wave | a long slosh gathering |
 | B3-slam | boom and the shell's groan |
@@ -117,7 +117,7 @@ Made in `tanker_sfx.py`, nothing downloaded. Hits sit on the frame their event f
 | I2-baffle | the name's sting, one plate |
 | I3-slosh | short soft slaps |
 | I4-tame | engine brake and a clean stop's hiss |
-| I5-loop | the wave coming back, running into frame 0's boom |
+| I5-loop | the wave coming back, its swell running on over frame 0 |
 
 Under them: tyres and wind that follow the truck's speed, a low diesel in the rolling shots, and the usual beat. Nobody has listened to it yet.
 
@@ -150,3 +150,7 @@ Time three frames on the rented machine before believing the table. No GPU was r
   at full speed), the lens leans 3.5 degrees instead of 11, the tractor nods 1.7 degrees about its fifth wheel over the trailer, and locked tyres leave darker marks and a thin smoke; the empty space over the fuel is bare metal (the polished plate had been mirroring the lit
   fuel); the cab has sharper edges, lamps with bowls and bulbs, a panel behind the bumper and sun visors; the walls have pressed collars and a light of their own; the trees are EP.74's own; motion blur runs on past every cut and over the loop's seam. Also the ring is an
   ellipse on the empty strip, the ice slide starts ten frames earlier and H5 shows two hatches. Not done: the walls being taken out in I5 (seen edge-on from that lens, and they would hang free of the tank). Nobody has watched it at speed or listened to it.
+- 2026-12-24, after the second 0.5× silent review was rejected (five fixes): the fuel's light now dies with its depth instead of stopping at a hard edge, the bright net on the plate behind is almost gone, and the pane of the cut mirrors the clouds;
+  the line where the surface meets the pane is drawn wider than a baked cell, so it has no teeth; F2 plays two dying pulses of the walled tank's first rise at a bay's own period (at most 3.8 % of the front six metres' roof is touched, the gate allows 5 %);
+  the opening's fuel leans at frame 0, strikes the front head on "brakes", never runs slower than a fifth of its speed and goes on over the cut into A2, where it has half of the front roof inside "lurches"; the opening's lens is closer.
+  Also one compartment holds fuel behind the solid wall in H1-H4. Not done: the walls being taken out in I5 (any wall on its way out would hang free of the tank). Nobody has watched it at speed or listened to it.
