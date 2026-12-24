@@ -10,6 +10,7 @@ import bpy
 
 from . import tanker_geom as G
 from . import tanker_set as TS
+from . import tanker_sim as sim
 from . import tanker_tank as K
 
 # name: (geometry, material, part, sharp angle)
@@ -47,7 +48,7 @@ def build_truck(Mt) -> dict:
         for front in (True, False):
             V, F = G.head(front, cut)
             name = ("Front head" if front else "Rear head") + tail
-            per = 20 * n
+            per = (len(V) // (2 * (n + cut)) - 1) * n  # (the strips between a skin's rings: the saw needs more of them)
             fm = np.full(len(F), 2)
             fm[:per], fm[per:2 * per], fm[2 * per], fm[2 * per + 1] = 1, 0, 1, 0
             out[name] = TS.obj(name, V, F, [Mt["plate"], Mt["inside"], Mt["sawn"]], "tank", fm, 30)
@@ -112,7 +113,7 @@ class Fuel:
         me.polygons.foreach_set("loop_start", np.arange(0, 4 * len(F), 4, dtype=np.int32))
         me.polygons.foreach_set("material_index", np.asarray(mesh["mat"], np.int32))
         me.update(calc_edges=True)
-        for name in ("foam", "depth", "rim"):
+        for name in sim.ON_SKIN:
             me.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.asarray(mesh[name], np.float32))
         me.shade_smooth()
         me.normals_split_custom_set_from_vertices(np.asarray(mesh["N"], np.float32))

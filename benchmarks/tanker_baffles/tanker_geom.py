@@ -147,14 +147,17 @@ def barrel(cut):
 
 
 def head(front, cut):
-    """A dished head with a knuckle, its flange seated on the barrel's end."""
-    phi = _arc(cut)
+    """A dished head with a knuckle, its flange seated on the barrel's end; sawn off along the same plane as the barrel."""
     s = 1 if front else -1
     y0 = 0.0 if front else -K.LENGTH
     k = np.concatenate([[1.0, 0.998, 0.992, 0.98, 0.955, 0.92], np.linspace(0.86, 0.04, 15)])
-    n, rings = len(phi), []
+    shut = -K.CUT_X / K.A  # the ring that just touches the saw's plane; the ones inside it are whole
+    if cut:
+        k = np.sort(np.append(k, [shut, 1.03 * shut, 1.10 * shut]))[::-1]
+    arcs = [np.linspace(-1, 1, 121) * (math.acos(K.CUT_X / K.A / q) if q > shut else math.pi) if cut else _arc(False) for q in k]
+    n, rings = len(arcs[0]), []
     for off in (0.0, K.SHELL):
-        for q in k:
+        for q, phi in zip(k, arcs):
             P = oval(phi, 0.0) * q
             h = K.HEAD * np.sqrt(max(0.0, 1 - q * q)) + (off if q < 0.999 else 0.0)
             rings.append(np.insert(P + (oval(phi, off) - oval(phi, 0.0)) * (1 if q > 0.97 else 0), 1, y0 + s * h, 1))
@@ -168,13 +171,14 @@ def head(front, cut):
                 q = (a, b, b + n, a + n)
                 F.append(q if (side == 1) != front else q[::-1])
     for side in (0, 1):  # the middle of each skin
-        ring = tuple((side * m + m - 1) * n + j for j in range(n))
+        ring = tuple((side * m + m - 1) * n + j for j in range(last))
         F.append(ring if (side == 1) != front else ring[::-1])
     F += [(j, (j + 1) % n, m * n + (j + 1) % n, m * n + j) for j in range(last)]
     if cut:  # the sawn edge
         for i in range(m - 1):
-            for j in (0, n - 1):
-                F.append((i * n + j, (i + 1) * n + j, (m + i + 1) * n + j, (m + i) * n + j))
+            if k[i] > shut:
+                for j in (0, n - 1):
+                    F.append((i * n + j, (i + 1) * n + j, (m + i + 1) * n + j, (m + i) * n + j))
     return V, F
 
 
@@ -1142,7 +1146,8 @@ def air_lines():
         y = 0.640 * (1 - t) + 0.196 * t  # (through the rack's sheet: the tractor nods against the trailer)
         z = 1.72 - 0.42 * 4 * t * (1 - t) * 0.55 + 0.02 * i
         out.append(tube(np.stack([x + r * np.cos(a), y, z + r * np.sin(a)], 1), 0.0075, 7))
-        out.append(turned([(0.030, -0.030), (0.030, 0.034)], 16, (x, 0.206, 1.72 + 0.02 * i), 1))
+        foot = -0.028 if i == 0 else -0.023  # (its foot ends inside the head's 7 mm plate: 3 mm further it showed in the tank)
+        out.append(turned([(0.030, foot), (0.030, 0.034)], 16, (x, 0.206, 1.72 + 0.02 * i), 1))
     return merged(*out)
 
 

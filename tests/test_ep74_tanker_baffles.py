@@ -66,6 +66,27 @@ def test_meshes_are_usable(name):
     assert np.isfinite(V).all() and max(map(max, F)) < len(V) and V[:, 2].min() > 0.05
 
 
+@pytest.mark.parametrize("front", [True, False])
+def test_the_heads_are_sawn_along_the_barrels_plane(front):
+    """They used to be cut like a slice of cake, toward the axis: clear fuel showed the wedge that was missing."""
+    V, F = g.head(front, True)
+    x, y, z = V[:, 0], np.abs(V[:, 1] + (0 if front else K.LENGTH)), V[:, 2] - g.TZ
+    assert x.min() > K.CUT_X - 0.004 and max(map(max, F)) < len(V)
+    for at in (-0.5, -0.3, 0.0, 0.3, 0.5):
+        assert x[np.abs(z - at) < 0.06].min() < K.CUT_X + 0.01, f"the plate stops short of the saw's plane at z {at}"
+    k = np.hypot(x / K.A, z / K.B)
+    dish = k < 0.9
+    assert np.abs(y - K.HEAD * np.sqrt(np.clip(1 - k**2, 0, 1)))[dish].max() < K.SHELL + 1e-6, "it is the same dish"
+
+
+def test_the_brake_hoses_end_in_the_heads_plate():
+    V = g.air_lines()[0]
+    c = K.container(V[:, 0], V[:, 1], V[:, 2] - g.TZ)
+    assert c.min() > 0, "nothing of them shows inside the tank"
+    for x in (-0.18, 0.0, 0.18):
+        assert c[np.abs(V[:, 0] - x) < 0.031].min() < K.SHELL, "each is seated in the plate"
+
+
 def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
     truck = (PACKAGE / "tanker_truck.py").read_text()
     real = set(re.findall(r'"([a-z_]+)", (?:\d|fm|sharp)', truck)) | {"tank", "baffles", "bulkheads", "cab", "road"} | set(sim.WHEEL_PARTS)
@@ -117,6 +138,30 @@ def test_the_fuel_mesh_is_whole_and_stays_in_the_tank(mode, frame):
     assert V[:, 0].min() > K.CUT_X - 0.03 and K.ellipse(V[:, 0], V[:, 2] - g.TZ).max() < 0.012, "nothing pokes through the shell"
     assert V[:, 1].max() < K.HEAD + 0.02 and V[:, 1].min() > -K.LENGTH - K.HEAD - 0.02
     assert m["foam"].min() >= 0 and m["foam"].max() <= 1
+
+
+@pytest.mark.parametrize("frame", [30.99, 32.0, 34.0])
+def test_no_bubble_is_left_under_the_roof(frame):
+    """The baked wave curls over and shuts air in from frame 31 on: on the pane of the cut it was a dark hole with a bright edge."""
+    ax, h, c = sim._fine_axes(-99.0, 99.0)
+    b = sim.bake("bare")
+    raw = sim._resample(sim._smooth(sim.field("bare", frame)), ax, b["origin"], b["voxel"]) * b["voxel"]
+    pane = int(np.argmin(np.abs(ax[0] - (K.CUT_X + 0.02))))
+    hole = sim.shut_in(raw, ax[1], c)
+    assert hole.sum() * h**3 > 0.015 and hole[pane].sum() * h**2 > 0.05, "the bake does shut air in"
+    phi, near = sim.drawn_field("bare", frame, ax, h, c)
+    assert not sim.shut_in(phi, ax[1], c).any() and (near & hole).sum() == hole.sum()
+    assert ((raw >= 0) & (c < 0) & ~hole == (phi >= 0) & (c < 0)).all(), "the open air over the fuel is left as it was"
+    m = sim._surface(phi, ax, h, c, near)
+    V = m["V"]
+    i = tuple(np.clip(np.round((V[:, d] - ax[d][0]) / h).astype(int), 2, c.shape[d] - 3) for d in range(3))  # (as _surface reads its cells)
+    assert m["foam"][near[i]].max(initial=0.0) == 0.0 == m["rim"][near[i]].max(initial=0.0), "no froth and no bright line where the air was"
+    assert np.abs(np.linalg.norm(m["N"], axis=1) - 1).max() < 1e-3 and K.ellipse(V[:, 0], V[:, 2]).max() < 0.012 and V[:, 0].min() > K.CUT_X - 0.03
+
+
+@pytest.mark.parametrize("mode,frame", [("bare", 30.0), ("baffled", 34.0)])
+def test_the_fill_leaves_the_other_bakes_alone(mode, frame):
+    assert sim.drawn_field(mode, frame, *sim._fine_axes(-99.0, 99.0))[1] is None
 
 
 # ---------------------------------------------------------------- the cut
@@ -237,6 +282,31 @@ def test_i3_still_sloshes():
     assert _said(_rows(I3_slosh=lambda st, n: {"fuel": ("baffled", 14.0, *tl.WHOLE)}), "I3-slosh"), "\"can't stop every slosh\" over a calm tank"
 
 
+def test_i4_tames_the_wave_and_the_gate_would_say_so():
+    """ "But they can tame it": the old check read only the truck's nose, and passed while the fuel ran along 69 % of the roof."""
+    rows = [st for st in _rows() if st["segment"] == "I4-tame"]
+    wet = [tl._at(sim.front_height, r) for r in rows]
+    assert max(tl._at(sim.ceiling_share, r) for r in rows) <= tl.CALM and wet[-1] - wet[0] > 0.30 and (np.diff(wet) >= 0).all()
+    assert not _said(_rows(), "I4-tame")
+    fuel = lambda f: {"fuel": ("baffled", f, *tl.WHOLE)}  # noqa: E731
+    bad = {"the run-away wave": lambda st, n: fuel(40.0), "the cut the review rejected: the fuel on the truck's own clock": lambda st, n: fuel(2.0 + n), "fuel that stands still": lambda st, n: fuel(14.0),
+           "a truck that does not brake": lambda st, n: {"pitch": 0.0}, "a tank without walls": lambda st, n: {"walls": "none"}}
+    for why, fn in bad.items():
+        assert _said(_rows(I4_tame=fn), "I4-tame"), why
+
+
+def test_the_slam_does_not_rewind_the_wave():
+    """The cut from the gathering wave to the slam: the fuel used to jump 24 baked frames back, from a full front to a half empty one."""
+    rows = _rows()
+    a, b = ([st for st in rows if st["segment"] == k] for k in ("B2-wave", "B3-slam"))
+    step = tl.fuel_f(b[0]) - tl.fuel_f(a[-1])
+    assert -4.5 <= step <= 1.0, step
+    assert (np.diff([tl.fuel_f(r) for r in a]) > 0).all() and (np.diff([tl.fuel_f(r) for r in b]) > 0).all()
+    assert not b[0]["events"]["slammed"] and b[-1]["events"]["slammed"] and tl._at(sim.front_height, b[-1]) == 1.0
+    f1, f2 = ([st for st in rows if st["segment"] == k] for k in ("F1-squeeze", "F2-pulses"))
+    assert tl.fuel_f(f2[0]) - tl.fuel_f(f1[-1]) >= -10.5, "nor does the walled tank's fuel fall from the roof to rest over a cut"
+
+
 def test_the_opening_wave_runs_forward_and_never_rewinds():
     """Leans at frame 0, strikes on "brakes", runs on over the cut into A2 and has half of the front roof inside "lurches"."""
     rows = [st for st in _rows() if st["segment"] in ("A1-lurch", "A2-hit")]
@@ -254,6 +324,16 @@ def test_the_opening_wave_runs_forward_and_never_rewinds():
     assert _said(_rows(A1_lurch=lambda st, n: fuel(23.0 + min(n, 5) + 0.08 * n)), "A1-lurch"), "the stalled wave the review rejected"
     assert _said(_rows(A1_lurch=lambda st, n: fuel(30.0 - 0.2 * n)), "A1-lurch"), "a wave running backwards"
     assert _said(_rows(A2_hit=lambda st, n: fuel(15.0 + 0.6 * n)), "A2-hit"), "the rewind over the cut the review rejected"
+
+
+@pytest.mark.parametrize("key", [("bare", 30.99, -99.0, 99.0), ("baffled", 21.0, -99.0, 99.0)])
+def test_fuel_against_the_plate_has_no_skin(key):
+    """Between fuel and plate there is no air: the light finds a skin on the free surface and on the pane of the cut alone."""
+    m = sim.fuel_mesh(key)
+    V, seat = m["V"] - (0, 0, g.TZ), m["seat"] > 0.5
+    c = K.container(V[:, 0], V[:, 1], V[:, 2])
+    pane = V[:, 0] < K.CUT_X + 0.005
+    assert not seat[pane].any() and seat[(c > -0.004) & (V[:, 0] > K.CUT_X + 0.03)].mean() > 0.995 and not seat[c < -0.03].any()
 
 
 def test_the_surface_line_has_no_teeth():
@@ -352,6 +432,14 @@ def test_no_toy_colours_and_nothing_glows():
     assert "R=DAYLIGHT" in render and 'world="keep"' in render
 
 
+def test_the_pane_of_the_cut_mirrors_nothing():
+    """The owner's note: clouds stood on the sawn face of the fuel, as on a shop window. Its real surface keeps its mirror."""
+    src = (PACKAGE / "tanker_set.py").read_text()
+    body = src[src.index("def fuel("):src.index("def materials(")]
+    assert "BsdfGlossy" not in body and "ShaderNodeFresnel" not in body and not re.search(r"SHEEN|SKY_TINT|LEAN", src)
+    assert 'on_the_cut(mt), (1.0, 1.0, 1.0), (0.0, 0.0, 0.0)), b.inputs["Specular Tint"]' in body and "(body.outputs[0], skin.inputs[1])" in body
+
+
 def test_renderer_reads_without_blender():
     from benchmarks.tanker_baffles import render_tanker_film as R
 
@@ -424,6 +512,19 @@ def test_only_an_approved_review_starts_the_film(monkeypatch):
     monkeypatch.setattr(tl, "estimated", lambda: True)
     with pytest.raises(ValueError, match="recorded narration"):
         delivery_request(request, *args)
+
+
+@pytest.mark.parametrize("row,open_", [("| 필수 1 | 연료 | 고칠 것 |", True), ("| 필수 수정 | 연료 | 고칠 것 |", True), ("| **필수1** | 연료 |", True), ("| 필수(본 렌더 전) | 연료 |", True), ("| 필수 | 연료 |", True),
+                                       ("| 권장 | 연료 |", False), ("| 필수 없음 | - |", False), ("| 필수적이지 않음 | - |", False)])
+def test_an_open_task_in_a_table_blocks_the_film(row, open_):
+    from benchmarks.tanker_baffles.delivery import _check_permission, _report_lines
+
+    lines = list(_report_lines("## 최종 판정: 승인\n## 남은 수정\n| 우선순위 | 항목 |\n|---|---|\n" + row + "\n## 본 렌더(1080×1920) 허락 여부\n**허락** — 근거"))
+    if open_:
+        with pytest.raises(ValueError, match="permission must agree"):
+            _check_permission(lines)
+    else:
+        _check_permission(lines)
 
 
 def test_workflow_and_docs():

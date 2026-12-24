@@ -121,6 +121,62 @@ def _fine_axes(y0, y1):
     return ax, h, c.astype(np.float32)
 
 
+SHUT = 30.5  # the bare bake's frame from which its curling wave shuts air in under the roof
+FILLED = 1.5 * 0.045  # (m) how deep in the fuel the filled air counts as lying: more than RIM, so no line is drawn round it
+
+
+def _flood(air, seed):
+    """The air (x, y, z) that hangs together with seed inside its own lengthwise section (one x): whole runs along y and z at a time."""
+    got = air & seed
+    while True:
+        n = np.count_nonzero(got)
+        for ax in (1, 2):
+            at = np.arange(air.shape[ax], dtype=np.int16).reshape([-1 if d == ax else 1 for d in range(3)])
+            for turn in (slice(None), slice(None, None, -1)):
+                k = tuple(turn if d == ax else slice(None) for d in range(3))
+                a, g = air[k], got[k]
+                last = [np.maximum.accumulate(np.where(q, at, np.int16(-1)), ax) for q in (g, ~a)]
+                got = (a & (last[0] > last[1]))[k]
+        if np.count_nonzero(got) == n:
+            return got
+
+
+def shut_in(phi, y, c):
+    """The air cells in the tank (phi over 0 where c is under 0) that no way inside their own section leads from to the tank's rear end,
+    where the big empty space always is."""
+    air = (phi >= 0) & (c < 0)
+    return air & ~_flood(air, np.broadcast_to((y < -K.LENGTH + 0.6)[None, :, None], air.shape))
+
+
+def _grown(on, n):
+    """on and its neighbours up to n cells away."""
+    for _ in range(n):
+        out = on.copy()
+        for ax in range(3):
+            a, b = (tuple(q if d == ax else slice(None) for d in range(3)) for q in (slice(1, None), slice(None, -1)))
+            out[a] |= on[b]
+            out[b] |= on[a]
+        on = out
+    return on
+
+
+def drawn_field(mode, frame, ax, h, c):
+    """(the bake's signed distance in metres on the fine grid, the cells whose shut-in air was filled up or None). The bare bake's wave
+    curls over from SHUT on and slides a bubble along under the roof: on the pane of the cut it was a dark hole with a bright edge."""
+    b = bake(mode)
+    phi = _resample(_smooth(field(mode, frame)), ax, b["origin"], b["voxel"]) * b["voxel"]
+    if mode != "bare" or frame <= SHUT:
+        return phi, None
+    hole = shut_in(phi, ax[1], c)
+    n = int(math.ceil(RIM / h))
+    kept = _grown((phi >= 0) & (c < 0) & ~hole, n)
+    near = hole | (_grown(hole, n) & ~kept)  # (what lies round the bubble too, or its edge would stay in the normals and the bright line)
+    return np.where(near, np.minimum(phi, -FILLED), phi), near
+
+
+ON_SKIN = ("foam", "depth", "rim", "seat")  # what the shader reads at each of the skin's points
+
+
 def fuel_mesh(key) -> dict:
     """The fuel's surface at a moment, in the truck's frame. key (hashable): ("bare" | "baffled", frame, y0, y1) or
     ("still", ((y0, y1, height, tilt, kind), ...)): compartments at rest, their surface height over the tank's axis."""
@@ -133,13 +189,12 @@ def _fuel_mesh(key):
         parts = [_surface(*_calm(*c)) | {"kind": c[4]} for c in key[1]]
     else:
         mode, frame, y0, y1 = key
-        b = bake(mode)
         ax, h, c = _fine_axes(y0, y1)
-        phi = _resample(_smooth(field(mode, frame)), ax, b["origin"], b["voxel"]) * b["voxel"]
-        parts = [_surface(phi, ax, h, c) | {"kind": "regular"}]
-    out, n = {k: [] for k in ("V", "N", "F", "foam", "depth", "rim", "mat")}, 0
+        phi, filled = drawn_field(mode, frame, ax, h, c)
+        parts = [_surface(phi, ax, h, c, filled) | {"kind": "regular"}]
+    out, n = {k: [] for k in ("V", "N", "F", *ON_SKIN, "mat")}, 0
     for p in parts:
-        for k in ("V", "N", "foam", "depth", "rim"):
+        for k in ("V", "N", *ON_SKIN):
             out[k].append(p[k])
         out["F"].append(p["F"] + n)
         out["mat"].append(np.full(len(p["F"]), 0 if p["kind"] == "regular" else 1))
@@ -171,11 +226,11 @@ def _sample(p, at):
     return out
 
 
-def _surface(phi, ax, h, c):
+def _surface(phi, ax, h, c, filled=None):
     s = np.maximum(phi, c)
     V, F = K.nets(s, (ax[0][0], ax[1][0], ax[2][0]), h)
     if not len(V):
-        return dict(V=V, F=F, N=V, foam=np.zeros(0), depth=np.zeros(0), rim=np.zeros(0))
+        return dict(V=V, F=F, N=V, **{k: np.zeros(0) for k in ON_SKIN})
     at = np.stack([(V[:, i] - ax[i][0]) / h for i in range(3)], 1)
     i = np.clip(np.round(at).astype(int), 2, np.array(s.shape) - 3)
     t = tuple(i.T)
@@ -186,6 +241,8 @@ def _surface(phi, ax, h, c):
         return a[tuple(j)]
     N = np.stack([step(s, d, 1) - step(s, d, -1) + 0.5 * (step(s, d, 2) - step(s, d, -2)) for d in range(3)], 1)
     N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+    # the pane of the cut is flat to its very edge (its normals used to lean over beside a wall: a thin dotted line along it)
+    N[V[:, 0] < K.CUT_X + 0.02 * h] = (-1.0, 0.0, 0.0)
     # torn, thin or tightly curved surface froths: the second difference of the fuel's own field
     lap = sum(step(phi, d, 2) + step(phi, d, -2) - 2 * phi[t] for d in range(3)) / (4 * h)
     free = (phi[t] > c[t] - 0.6 * h)
@@ -201,7 +258,12 @@ def _surface(phi, ax, h, c):
     # its nearest cell, and the band is over two cells wide, so every vertex along the line has its share of it and the line has no teeth
     off = np.abs(_sample(phi, at))
     rim = np.clip(1 - off / RIM, 0, 1) ** 2 * np.clip(1.5 - np.abs(V[:, 0] - K.CUT_X) / 0.03, 0, 1)
-    return dict(V=V, F=F, N=N, foam=foam, depth=depth, rim=rim)
+    if filled is not None:  # (no froth and no line where air was filled up)
+        dry = ~filled[t]
+        foam, rim = foam * dry, rim * dry
+    # where the fuel lies against the plate: no air between them, so the light must find no skin there
+    seat = ((_sample(c, at) > -0.4 * h) & (V[:, 0] > K.CUT_X + 0.6 * h)).astype(float)
+    return dict(V=V, F=F, N=N, foam=foam, depth=depth, rim=rim, seat=seat)
 
 
 # ---------------------------------------------------------------- the pose

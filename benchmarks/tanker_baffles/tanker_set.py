@@ -109,7 +109,7 @@ def aluminium(name, tone=(0.80, 0.80, 0.79), lo=0.15, hi=0.34, belly=1.0, streak
     return b
 
 
-BACKING = 0.40  # how much of the plate behind the fuel turns into that pale backing
+BACKING = 0.25  # how much of the plate behind the fuel turns into that pale backing
 
 
 def inside(name="Tank inside plate", tone=(0.56, 0.535, 0.505), rough=0.42, stain=0.45, metal=1.0):
@@ -288,14 +288,13 @@ def lamp_glass():
     return mt
 
 
-FUEL = {"regular": ((1.0, 0.70, 0.02), 1.35, (0.88, 0.52, 0.08), (1.0, 0.80, 0.38), (1.0, 0.96, 0.74), (1.0, 0.64, 0.18), (1.0, 0.76, 0.22)), "diesel": ((0.78, 0.44, 0.02), 1.35, (0.50, 0.21, 0.03), (0.90, 0.56, 0.24), (0.96, 0.82, 0.56), (0.86, 0.46, 0.14), (0.88, 0.52, 0.18))}  # (what a metre lets through, how strongly, the haze's own colour, the line along the pane, what light keeps near the surface and a metre down, the glow under the surface): straw-gold petrol, and a browner diesel
-HAZE = 0.045  # of the light at the skin is scattered back: enough for the body to stand off the plate behind on a phone
-GLOW = 0.07  # and this much more just under the surface, where the sky's light comes in; it fades with the depth
-GLINT, NET = 0.95, 0.06  # the light the skin lets through to the plate behind, and the moving surface's faint net in it
+FUEL = {"regular": ((0.99, 0.86, 0.35), 0.80, (0.96, 0.84, 0.48), (1.0, 0.95, 0.74), (1.0, 0.99, 0.92), (1.0, 0.95, 0.74), (1.0, 0.92, 0.62)), "diesel": ((0.95, 0.70, 0.18), 0.95, (0.86, 0.62, 0.26), (0.97, 0.84, 0.52), (1.0, 0.96, 0.82), (0.98, 0.86, 0.56), (0.94, 0.76, 0.40))}  # (what a metre lets through, how strongly, the haze's own colour, the line along the pane, what light keeps near the surface and a metre down, the glow under the surface): clear straw-gold petrol, and a browner diesel
+HAZE = 0.015  # of the light at the skin is scattered back: petrol and diesel are clear, more than this reads as milk or as a painted plate
+GLOW = 0.02  # and this much more just under the surface, where the sky's light comes in; it fades with the depth
+GLINT, NET = 0.95, 0.0  # the light the skin lets through to the plate behind, and the moving surface's net in it (none: it read as sand)
 STRAIGHT = 0.10  # what is left of the sky's own sun on its straight way through the fuel: the light really bends there (bent_sun stands in for it), and the straight one drew a hard bright band along the floor
-MURK = 0.75  # a metre of fuel takes this much (as an exponent) of that light: the plate darkens evenly toward the bottom
-SKY_TINT = (1.0, 0.92, 0.76)  # (blue on amber turns pink: the pane is a warm glass)
-SHEEN, SHEEN_MAX, LEAN = 1.9, 0.048, 12.0  # the sky on the pane of the cut: its strength against bare Fresnel, its most (a slanting view would lose the fuel behind the haze), and how far (degrees) the pane leans back to find the clouds
+MURK = 0.25  # a metre of fuel takes this much (as an exponent) of that light: the plate darkens evenly toward the bottom
+IOR = 1.45
 
 
 def on_the_cut(mt):
@@ -307,22 +306,22 @@ def on_the_cut(mt):
 
 
 def fuel(kind="regular"):
-    """Fuel by its physics as far as a free runner can pay for it: a clear body (IOR 1.43) that swallows blue first, then green, along
-    the way the light really takes through it: straw at a thin crest, amber through the full width. The sharp sky lies on top. The
+    """Fuel by its physics as far as a free runner can pay for it: a clear body that swallows blue first, then green, along the way the
+    light really takes through it: nearly water at a thin crest, straw through the full width. The sharp sky lies on its surface. The
     sun reaches the plate and the walls behind it: what a path tracer without caustics would leave black in there, the skin lets
-    straight through for shadow rays, less the deeper they come from, and the body still tints it. The pane of the cut mirrors the
-    clouds. A little froth where the solver's surface is torn (the mesh's 'foam' value), and a bright line where the surface meets
+    straight through for shadow rays, less the deeper they come from, and the body still tints it. The pane of the cut mirrors
+    nothing. A little froth where the solver's surface is torn (the mesh's 'foam' value), and a bright line where the surface meets
     the pane (its 'rim')."""
     through, dense, haze, line, shallow, deep, gold = FUEL[kind]
     mt = R.pbr(f"Fuel {kind}", (1.0, 1.0, 1.0), 0.015, 0.0)
     b = R.bsdf(mt)
-    b.inputs["IOR"].default_value = 1.43
+    b.inputs["IOR"].default_value = IOR
     b.inputs["Transmission Weight"].default_value = 1.0
     at = {}
-    for name in ("foam", "rim", "depth"):
+    for name in ("foam", "rim", "depth", "seat"):
         at[name] = _n(mt, "ShaderNodeAttribute")
         at[name].attribute_name = name
-    # light from the sky dies on its way down: pale straw under the surface, amber at the bottom
+    # light from the sky dies on its way down: nearly clear under the surface, straw at the bottom
     down = at["depth"].outputs["Fac"]
     _l(mt, WW._mix(mt, WW._ramp(mt, down, 0.0, 1.15), shallow, deep), b.inputs["Base Color"])
     foam = WW._ramp(mt, at["foam"].outputs["Fac"], 0.35, 1.0, 0.0, 0.30)
@@ -330,12 +329,15 @@ def fuel(kind="regular"):
     _l(mt, M(mt, "ADD", 0.015, mul(mt, foam, 0.30)), b.inputs["Roughness"])
     milk = _n(mt, "ShaderNodeBsdfDiffuse")
     glow = WW._ramp(mt, down, 0.75, 0.0, 0.0, GLOW)
-    _l(mt, WW._mix(mt, rim, WW._mix(mt, foam, WW._mix(mt, WW._ramp(mt, down, 0.0, 0.8), gold, haze), (0.80, 0.66, 0.44)), line), milk.inputs["Color"])
-    body, skin, pane = (_n(mt, "ShaderNodeMixShader") for _ in range(3))
+    _l(mt, WW._mix(mt, rim, WW._mix(mt, foam, WW._mix(mt, WW._ramp(mt, down, 0.0, 0.8), gold, haze), (0.92, 0.90, 0.82)), line), milk.inputs["Color"])
+    body, skin = (_n(mt, "ShaderNodeMixShader") for _ in range(2))
     path, clear = _n(mt, "ShaderNodeLightPath"), _n(mt, "ShaderNodeBsdfTransparent")
     # What has bounced off the plate leaves the fuel again untinted: polished metal over a lit amber bath would otherwise mirror it and
     # paint the empty space above it amber too; so would sunlight tinted on its way down to that plate. The lens's own way in tints the body.
     rebound = path.outputs["Is Reflection Ray"]  # ("Is Glossy Ray" is also set on the slightly rough way in)
+    # against the plate the fuel has no surface of its own: the skin there bent the light once more in the corners it does not quite fill,
+    # a dotted line along every wall and seam behind the fuel
+    seat = M(mt, "GREATER_THAN", at["seat"].outputs["Fac"], 0.5)
     # what the moving surface does to the sun: a faint net of brighter light on the plate behind
     clock = _n(mt, "ShaderNodeValue")
     clock.name = clock.label = "Fuel clock"
@@ -351,20 +353,11 @@ def fuel(kind="regular"):
     sun = WW._ramp(mt, along.outputs["Value"], math.cos(math.radians(16.0)), math.cos(math.radians(7.0)), 1.0, STRAIGHT)
     glint = mul(mt, M(mt, "ADD", GLINT, mul(mt, ridge, NET)), sunk, sun)
     _l(mt, WW._mix(mt, path.outputs["Is Shadow Ray"], (0.96, 0.96, 0.96), glint), clear.inputs["Color"])
-    # the clouds on the pane of the cut: a clean gloss by Fresnel, seen by the lens alone
-    gloss, fresnel, up = _n(mt, "ShaderNodeBsdfGlossy"), _n(mt, "ShaderNodeFresnel"), _n(mt, "ShaderNodeCombineXYZ")
-    gloss.inputs["Color"].default_value = (*SKY_TINT, 1)
-    gloss.inputs["Roughness"].default_value = 0.015
-    fresnel.inputs["IOR"].default_value = 1.43
-    up.inputs[0].default_value, up.inputs[2].default_value = -math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))
-    _l(mt, up.outputs[0], gloss.inputs["Normal"])
-    cut = on_the_cut(mt)
-    sheen = mul(mt, cut, M(mt, "MINIMUM", M(mt, "MULTIPLY", fresnel.outputs[0], SHEEN), SHEEN_MAX))
-    # (the body's own mirror is off there: it drew the far guardrail as a white line straight across the fuel)
-    _l(mt, WW._mix(mt, cut, (1.0, 1.0, 1.0), (0.0, 0.0, 0.0)), b.inputs["Specular Tint"])
+    # the pane of the cut is no surface of the fuel's: it mirrors nothing (neither the clouds nor the far guardrail's white line). The
+    # fuel's real surface keeps its Fresnel mirror
+    _l(mt, WW._mix(mt, on_the_cut(mt), (1.0, 1.0, 1.0), (0.0, 0.0, 0.0)), b.inputs["Specular Tint"])
     for a, c in ((M(mt, "MAXIMUM", M(mt, "ADD", M(mt, "ADD", HAZE, glow), foam), rim), body.inputs[0]), (b.outputs[0], body.inputs[1]), (milk.outputs[0], body.inputs[2]),
-                 (sheen, pane.inputs[0]), (body.outputs[0], pane.inputs[1]), (gloss.outputs[0], pane.inputs[2]),
-                 (M(mt, "MAXIMUM", path.outputs["Is Shadow Ray"], rebound), skin.inputs[0]), (pane.outputs[0], skin.inputs[1]), (clear.outputs[0], skin.inputs[2])):
+                 (M(mt, "MAXIMUM", M(mt, "MAXIMUM", path.outputs["Is Shadow Ray"], rebound), seat), skin.inputs[0]), (body.outputs[0], skin.inputs[1]), (clear.outputs[0], skin.inputs[2])):
         _l(mt, a, c)
     _l(mt, skin.outputs[0], _output(mt).inputs["Surface"])
     soak = _n(mt, "ShaderNodeVolumeAbsorption")
@@ -414,11 +407,11 @@ def sun_in(env) -> tuple:
 
 
 def bent_sun(sc, elevation, insides, strength=1.5):
-    """The sun as it runs on inside the fuel. Its light bends at the clear pane of the cut (by the fuel's 1.43) and so reaches the far
+    """The sun as it runs on inside the fuel. Its light bends at the clear pane of the cut (by the fuel's IOR) and so reaches the far
     wall, which straight shadow rays never do: a second, weaker sun along the bent direction that falls on the tank's insides only."""
     e = math.radians(elevation)
     k = math.hypot(*SUN_FROM)
-    y, z = SUN_FROM[1] / k * math.cos(e) / 1.43, math.sin(e) / 1.43
+    y, z = SUN_FROM[1] / k * math.cos(e) / IOR, math.sin(e) / IOR
     d = bpy.data.lights.new("Sun in the fuel", "SUN")
     d.energy, d.angle, d.color = strength, math.radians(16.0), (1.0, 0.985, 0.965)
     o = bpy.data.objects.new(d.name, d)

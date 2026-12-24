@@ -51,8 +51,9 @@ def _check_permission(lines):
     prose = "\n".join(lines).replace("*", "")
     blocked = re.search(r"본\s*렌더[^.。\n]*(?:" + veto + r")", prose)
     pending = re.search(r"필수\s*[:：]\s*(?!없음|없습니다|0건)\S|\[ \]\s*\(?필수", prose)
-    # A task table names the priority in a cell of its own: "| 필수 | ... |" or "| 필수(본 렌더 전) | ... |".
-    row = any(line.startswith("|") and any(re.match(r"필수\s*(?:[(（][^)）]*[)）])?\s*$", cell.strip(" *_`~"))
+    # A task table names the priority in a cell of its own: "| 필수 | ... |", "| 필수(본 렌더 전) | ... |", "| 필수 1 | ... |" or
+    # "| 필수 수정 | ... |". Every cell that starts with the word blocks, unless it says there is none.
+    row = any(line.startswith("|") and any(re.match(r"필수(?!\s*(?:없음|0건)\s*$)(?![가-힣])", cell.strip(" *_`~"))
                                           for cell in line.strip("|").split("|"))
               for line in prose.splitlines())
     if not allow or re.search(veto, body) or blocked or pending or row:
