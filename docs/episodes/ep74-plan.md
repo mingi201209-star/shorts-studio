@@ -29,7 +29,7 @@ Cards: SLOSH, BULKHEAD, BAFFLE. One ring, round the empty space in D3. Nothing e
   Sun-dulled oxide red cab, chassis paint chipped to rust, chalky galvanised rail, dusty rubber. AgX. No lamp is lit and no material emits light, except the haze that fades far hills, fields and trees.
 - **The cutaway.** The near side of the tank is sawn off 40 cm left of its middle, all along. The saw cut shows as a bright edge. The fuel ends at the cut as if at a clear pane; the simulation has a wall there too.
 - **The fuel is simulated, not drawn.** See the next section. It is shaded as a clear body (IOR 1.43) that absorbs light along the real path through it: straw at a crest, amber through the full width, the plate and the walls visible behind. Four things are set by hand, not traced: sunlight passes the skin for shadow rays, a second sun along the direction the fuel bends it to lights the tank's insides only, a moving net of light lies on the plate behind, and a thin line marks where the surface meets the cut. Real petrol is much paler; the amber is for reading it on a phone.
-- **The film's truck.** A 9,421 US gallon trailer 62 % full, stopping at 5 m/s². The close wave shots run at 55 to 62 % of real speed; the opening and the last shots run at full speed.
+- **The film's truck.** A 9,421 US gallon trailer 62 % full, stopping at 5 m/s². The close wave shots run in slow motion (their fuel at 15 to 38 % of real speed); the opening and the last shots start and end at full speed.
 - **The names come late.** "Bulkhead" at 75 %, "baffle" at 90 % of the film. The hook says neither.
 - **Loop and pace.** 29 shots in 53.1 s (32.8 a minute, 1.0 to 2.9 s each). The last frame is one baked frame before frame 0: same lens on the truck, same skid, and the hit's boom rings across the seam.
 - **The empty space is drawn bigger than the law's.** The rule is 1 %; D3 leaves 10 % so it can be seen from the side, and the line gives no number.
@@ -97,7 +97,7 @@ Made in `tanker_sfx.py`, nothing downloaded. Hits sit on the frame their event f
 | Shot | Heard |
 |---|---|
 | A1-lurch | air brake, locked tyres scrubbing, the wave leaning on and its boom on the word |
-| A2-hit | the boom on the frame the wave has half of the front roof, spray |
+| A2-hit | the boom as the truck is thrown forward, spray |
 | B1-empty | air brake as the pedal goes down |
 | B2-wave | a long slosh gathering |
 | B3-slam | boom and the shell's groan |
@@ -157,3 +157,7 @@ Time three frames on the rented machine before believing the table. No GPU was r
 - 2026-12-24, after the third 0.5× silent review was rejected (five fixes): the fuel is a clear straw petrol and a browner diesel (about half the absorption, a third of the haze, no net on the plate), and the pane of the cut mirrors nothing any more, clouds included;
   the bubble that the baked wave shuts in under the roof is filled when the mesh is read (the bakes are unchanged); I4's fuel runs at 0.6 of its bake, so it climbs the front head and stays off the roof, and the gate now measures both; B2 and B3 run slower, so the cut between them goes 4 baked frames back instead of 24.
   Also F1's fuel is slowed (its cut into F2 goes 10 frames back instead of 28), A2, D2 and D3 are framed nearer the front head, and an open task in a table blocks the film whatever follows the word. Clear fuel also showed what opaque fuel had hidden, corrected with it: the heads were sawn toward the axis instead of along the barrel's plane, the brake hoses' feet came 3 mm through the front head, and a dotted line ran along every wall behind the fuel. Not done: D2's warmth is still only the vanishing strip, and the walls in I5 still go by a cut. Nobody has watched it at speed or listened to it.
+- 2026-12-25, after the fourth silent review was rejected (seven fixes): the second sun leaves no glint on the plate behind the fuel (it had read as a sheet of brass) and that plate is a paler backing; the pane of the cut is flat and sharp to its very edge (its last cell used to slant back,
+  a square band beside every wall); D2 stands close under the front hatch, and its surface climbs 11 cm up the pane from D1's level without leaving it (at the proposed 0.992 it would leave: the pane's top edge stands at 0.9918); I3's fuel stops before its crest can shut air in, and the gate measures that air on every frame;
+  B2 is two thirds up the head on "wave", B3 goes on from there, and the gate compares its roof with I3's; A2 looks at the front head, its torn crest out of the picture, while the truck is thrown 20 cm forward under the lens on "lurches"; D4 ends before its crest tears.
+  Also C1's crest stays whole and F2 opens on a pulse's top. Not done: the walls being taken out in I5, and D2's warmth has no cue but the rising surface. Nobody has watched it at speed or listened to it.

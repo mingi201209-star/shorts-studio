@@ -148,6 +148,22 @@ def shut_in(phi, y, c):
     return air & ~_flood(air, np.broadcast_to((y < -K.LENGTH + 0.6)[None, :, None], air.shape))
 
 
+@functools.lru_cache(maxsize=512)
+def _trapped(mode, frame):
+    ax, h, c = _fine_axes(-99.0, 99.0)
+    if mode == "bare" and frame > SHUT:
+        phi = drawn_field(mode, frame, ax, h, c)[0][3:4]
+    else:  # (nothing is filled up there, and two layers of points are a hundredth of the work)
+        b = bake(mode)
+        phi = _resample(_smooth(field(mode, frame)), (ax[0][3:4], ax[1], ax[2]), b["origin"], b["voxel"])
+    return float(shut_in(phi, ax[1], c[3:4]).sum()) * h * h
+
+
+def trapped_air(mode, frame) -> float:
+    """The air (m2) that the drawn fuel shuts in on the pane of the cut: what no way in that plane leads from to the big empty space."""
+    return _trapped(mode, round(float(frame), 2))
+
+
 def _grown(on, n):
     """on and its neighbours up to n cells away."""
     for _ in range(n):
@@ -186,12 +202,12 @@ def fuel_mesh(key) -> dict:
 @functools.lru_cache(maxsize=6)
 def _fuel_mesh(key):
     if key[0] == "still":
-        parts = [_surface(*_calm(*c)) | {"kind": c[4]} for c in key[1]]
+        parts = [_surface(*_calm(*c), ends=c[:2]) | {"kind": c[4]} for c in key[1]]
     else:
         mode, frame, y0, y1 = key
         ax, h, c = _fine_axes(y0, y1)
         phi, filled = drawn_field(mode, frame, ax, h, c)
-        parts = [_surface(phi, ax, h, c, filled) | {"kind": "regular"}]
+        parts = [_surface(phi, ax, h, c, filled, (y0, y1)) | {"kind": "regular"}]
     out, n = {k: [] for k in ("V", "N", "F", *ON_SKIN, "mat")}, 0
     for p in parts:
         for k in ("V", "N", *ON_SKIN):
@@ -212,6 +228,7 @@ def _calm(y0, y1, height, tilt, kind):
     return ((Z - height - (Y - mid) * math.tan(tilt)) * math.cos(tilt)).astype(np.float32), ax, h, c
 
 
+SEAT = 20.0
 RIM = 0.055  # how far (m) from the free surface its bright line on the pane fades out: wider than the baked voxel (0.045)
 
 
@@ -226,23 +243,95 @@ def _sample(p, at):
     return out
 
 
-def _surface(phi, ax, h, c, filled=None):
+def _steel(y, z, ends):
+    """Distance-like function of the space the pane of the cut fills in its own plane: up to the plate, the heads and the near faces of the
+    two walls that end this fuel (0.2 mm into them, so that no sliver of light stands between)."""
+    dome = K.HEAD * np.sqrt(np.clip(1 - np.hypot(K.CUT_X / K.A, z / K.B) ** 2, 0, 1))
+    out = np.maximum.reduce([K.ellipse(K.CUT_X, z), y - dome, -K.LENGTH - dome - y])
+    y0, y1 = ends
+    if y0 > -K.LENGTH - K.HEAD or y1 < K.HEAD:
+        y = y - G.dish(0.05)(K.CUT_X, z)
+        out = np.maximum(out, np.maximum(y0 - y, y - y1) + K.SHELL / 2)
+    return out - 0.0002
+
+
+def _pane(V, F, phi, ax, h, ends):
+    """The pane of the cut, flat and sharp to its very edge. The net gives a cell one vertex: where the pane meets a wall, the plate or the
+    fuel's own surface that vertex stood up to a cell behind the pane, a slanted strip one cell wide along every edge. A wall is
+    dished, so the strip stepped from one row of cells to the next: a band with blunt ends beside it. Here the edge's vertices go onto
+    the pane's plane and onto the line where it really ends, and the skin behind gets vertices of its own there.
+    Returns V, F and which vertices are the pane's."""
+    pane = V[:, 0] < K.CUT_X + 0.5 * h - 1e-9  # (the one layer of cells the cut runs through)
+    cell = np.floor((V[:, 1:] - (ax[1][0], ax[2][0])) / h + 1e-9).astype(int)
+    j, k = (np.clip(cell[:, i], 0, phi.shape[i + 1] - 2) for i in (0, 1))
+    first = phi[3]  # (the first layer of points inside the cut)
+    lo = np.stack([ax[1][j], ax[2][k]], 1)
+
+    def fuel_at(p):
+        u = np.clip((p - lo[edge]) / h, -0.5, 1.5)
+        a, b, q, r = (first[j[edge] + d, k[edge] + e] for d, e in ((0, 0), (1, 0), (0, 1), (1, 1)))
+        return (a * (1 - u[:, 0]) + b * u[:, 0]) * (1 - u[:, 1]) + (q * (1 - u[:, 0]) + r * u[:, 0]) * u[:, 1]
+
+    def steel_at(p):
+        return _steel(p[:, 0], p[:, 1], ends)
+
+    def onto(g, p, on):
+        e = 1e-4
+        v = g(p)
+        d = np.stack([g(p + (e, 0)) - g(p - (e, 0)), g(p + (0, e)) - g(p - (0, e))], 1) / (2 * e)
+        step = -(v / np.maximum((d**2).sum(1), 0.05))[:, None] * d
+        return p + np.clip(step, -0.5 * h, 0.5 * h) * on[:, None]
+
+    inner = np.stack([first[j + d, k + e] for d in (0, 1) for e in (0, 1)], 1)
+    sides = np.stack([_steel(ax[1][j + d], ax[2][k + e], ends) for d in (0, 1) for e in (0, 1)], 1)
+    crossed = lambda q: (q.min(1) < 0) & (q.max(1) >= 0)  # noqa: E731
+    wet, held = crossed(inner), crossed(sides)
+    edge = pane & (V[:, 0] > K.CUT_X + 1e-6)
+    wet, held = wet[edge], held[edge]
+    start = V[edge, 1:]
+    p = start.copy()
+    for _ in range(8):  # the nearer of the two lines ...
+        a = fuel_at(p) >= steel_at(p)
+        p = onto(fuel_at, p, a)
+        p = onto(steel_at, p, ~a)
+    corner = start.copy()
+    for _ in range(12):  # ... and where they cross in this very cell, the corner itself
+        corner = onto(steel_at, onto(fuel_at, corner, wet & held), wet & held)
+    own = wet & held & (np.abs(corner - lo[edge] - h / 2) < 0.55 * h).all(1)
+    p = np.where(own[:, None], corner, p)
+    good = np.abs(p - start).max(1) < 1.5 * h
+    p = np.where(good[:, None], p, start)
+    V = V.copy()
+    V[edge, 1:] = p
+    V[pane, 0] = K.CUT_X
+    # the skin behind the edge
+    at = np.flatnonzero(edge)
+    second = np.arange(len(V))
+    second[at] = len(V) + np.arange(len(at))
+    flat = pane[F].all(1)
+    F = np.where(flat[:, None], F, second[F])
+    return np.concatenate([V, V[at]]), F, np.concatenate([pane, np.zeros(len(at), bool)])
+
+
+def _surface(phi, ax, h, c, filled=None, ends=(-99.0, 99.0)):
     s = np.maximum(phi, c)
     V, F = K.nets(s, (ax[0][0], ax[1][0], ax[2][0]), h)
     if not len(V):
         return dict(V=V, F=F, N=V, **{k: np.zeros(0) for k in ON_SKIN})
+    V, F, pane = _pane(V, F, phi, ax, h, ends)
     at = np.stack([(V[:, i] - ax[i][0]) / h for i in range(3)], 1)
     i = np.clip(np.round(at).astype(int), 2, np.array(s.shape) - 3)
     t = tuple(i.T)
 
-    def step(a, d, q):
+    def step(a, d, q, t=t):
         j = [t[0], t[1], t[2]]
         j[d] = j[d] + q
         return a[tuple(j)]
-    N = np.stack([step(s, d, 1) - step(s, d, -1) + 0.5 * (step(s, d, 2) - step(s, d, -2)) for d in range(3)], 1)
+    # (the skin's own slope is read two cells in from the pane: nearer than that the pane's own distance leans into it)
+    deep = (np.where(pane, t[0], np.maximum(t[0], 5)), t[1], t[2])
+    N = np.stack([step(s, d, 1, deep) - step(s, d, -1, deep) + 0.5 * (step(s, d, 2, deep) - step(s, d, -2, deep)) for d in range(3)], 1)
     N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
-    # the pane of the cut is flat to its very edge (its normals used to lean over beside a wall: a thin dotted line along it)
-    N[V[:, 0] < K.CUT_X + 0.02 * h] = (-1.0, 0.0, 0.0)
+    N[pane] = (-1.0, 0.0, 0.0)  # the pane of the cut is flat to its very edge
     # torn, thin or tightly curved surface froths: the second difference of the fuel's own field
     lap = sum(step(phi, d, 2) + step(phi, d, -2) - 2 * phi[t] for d in range(3)) / (4 * h)
     free = (phi[t] > c[t] - 0.6 * h)
@@ -261,8 +350,9 @@ def _surface(phi, ax, h, c, filled=None):
     if filled is not None:  # (no froth and no line where air was filled up)
         dry = ~filled[t]
         foam, rim = foam * dry, rim * dry
-    # where the fuel lies against the plate: no air between them, so the light must find no skin there
-    seat = ((_sample(c, at) > -0.4 * h) & (V[:, 0] > K.CUT_X + 0.6 * h)).astype(float)
+    # where the fuel lies against the plate: no air between them, so the light must find no skin there. (The shader asks for over a half;
+    # the pane's edge itself has none, so the high value ends the skin within half a millimetre of it, not half a cell away)
+    seat = SEAT * ((_sample(c, at) > -0.4 * h) & (V[:, 0] > K.CUT_X + 0.6 * h))
     return dict(V=V, F=F, N=N, foam=foam, depth=depth, rim=rim, seat=seat)
 
 
@@ -388,7 +478,7 @@ GROUPS = {
     "front wall": (("Front head cut", ALL),),
     "fuel": (("Fuel", ALL),),
     "near fuel": (("Fuel", _y(-3.9, 0.3)),),
-    "warm fuel": (("Fuel", _y(-2.4, -0.7)),),
+    "warm fuel": (("Fuel", _y(-1.75, -0.05)),),
     "gap": (("Barrel cut", ((1, -3.0, 0.0), (2, G.TZ + 0.60, G.TZ + 1.0))),),
     "bay fuel": (("Fuel", _y(-2 * BAY - 0.9, -BAY + 0.9)),),
     "bays": (("Fuel", _y(-2.25 * BAY, 0.3)),),

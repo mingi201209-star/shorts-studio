@@ -277,9 +277,127 @@ def test_the_gate_reads_the_rendered_fuels_own_frame():
     assert 'info["fuel_f"] = tl.fuel_f(st)' in (PACKAGE / "render_tanker_film.py").read_text()
 
 
-def test_i3_still_sloshes():
+def _clock(mode, start, rate, label):
+    """A shot's fuel on another clock (counted from the cut itself, as the timeline does)."""
+    t0 = next(s["t0"] for s in tl.segments() if s["label"] == label)
+    return lambda st, n: {"fuel": (mode, round(start + rate * (st["t"] - t0) * tl.FPS, 2), *tl.WHOLE)}
+
+
+def test_i3_still_sloshes_and_shuts_no_air_in():
+    """The review found holes in the pane (f1160, f1164, f1180): the walled bake shuts air in from its frame 25 on."""
+    rows = [st for st in _rows() if st["segment"] == "I3-slosh"]
+    assert max(sim.trapped_air("baffled", tl.fuel_f(r)) for r in rows) == 0.0 and tl.fuel_f(rows[-1]) < 24.5
+    assert 0.15 < max(tl._at(sim.ceiling_share, r) for r in rows) < 0.25
     assert not _said(_rows(), "I3-slosh")
-    assert _said(_rows(I3_slosh=lambda st, n: {"fuel": ("baffled", 14.0, *tl.WHOLE)}), "I3-slosh"), "\"can't stop every slosh\" over a calm tank"
+    still = lambda f: lambda st, n: {"fuel": ("baffled", f, *tl.WHOLE)}  # noqa: E731
+    bad = {"\"can't stop every slosh\" over a calm tank": still(14.0), "the clock the review rejected": _clock("baffled", 16.0, 0.62, "I3-slosh"), "a frozen wave with holes in it": still(34.0),
+           "another": still(36.0), "a slosh that never reaches the roof": _clock("baffled", 16.0, 0.05, "I3-slosh")}
+    for why, fn in bad.items():
+        assert _said(_rows(I3_slosh=fn), "I3-slosh"), why
+
+
+def test_only_the_shut_in_air_fails_the_old_i3_clock():
+    """The rate the review rejected passes every other bound of the gate: the hole itself is what is measured."""
+    rows = [st for st in _rows(I3_slosh=_clock("baffled", 16.0, 0.62, "I3-slosh")) if st["segment"] == "I3-slosh"]
+    roof = [tl._at(sim.ceiling_share, r) for r in rows]
+    assert roof[0] < 0.05 and 0.10 < max(roof) < 0.90 * sim.ceiling_share("bare").max()
+    assert max(sim.trapped_air("baffled", tl.fuel_f(r)) for r in rows) > 0.3 > tl.AIR == 0.01
+
+
+def test_trapped_air_is_an_area_of_the_pane():
+    ax, h, c = sim._fine_axes(-99.0, 99.0)
+    for mode, frame in (("baffled", 23.0), ("baffled", 27.0), ("bare", 34.0)):  # (the bare bake's bubble is filled when it is drawn)
+        phi = sim.drawn_field(mode, frame, ax, h, c)[0]
+        assert sim.trapped_air(mode, frame) == pytest.approx(sim.shut_in(phi, ax[1], c)[3].sum() * h * h)
+    assert sim.trapped_air("baffled", 23.0) == 0.0 == sim.trapped_air("bare", 34.0) and sim.trapped_air("baffled", 27.0) > 0.1
+
+
+def test_the_giant_wave_is_the_bare_tanks():
+    """Seen without sound the walled tank's slosh was wilder than "one giant wave": 79 % of the roof against 6 %."""
+    rows = _rows()
+    by = {k: [st for st in rows if st["segment"] == k] for k in ("B2-wave", "B3-slam", "I3-slosh", "I4-tame")}
+    top = {k: max(tl._at(sim.ceiling_share, r) for r in v) for k, v in by.items()}
+    said = next(r for r in by["B2-wave"] if r["t"] >= tl.word_at(2, "wave") - 1e-6)
+    assert tl._at(sim.front_height, said) >= 0.65 and top["B3-slam"] > 1.2 * top["I3-slosh"] > top["I4-tame"]
+    assert all(tl.fuel_f(r) < 28.0 for r in by["B2-wave"] + by["B3-slam"]), "its crest is whole"
+    bare = lambda label, a, rate: _clock("bare", a, rate, label)  # noqa: E731
+    assert _said(_rows(B2_wave=bare("B2-wave", 9.0, 0.25)), "B2-wave"), "the low wave the review rejected: 0.46 of the head on the word"
+    assert _said(_rows(B2_wave=lambda st, n: {"fuel": ("bare", 9.0, *tl.WHOLE)}), "B2-wave"), "no wave at all"
+    assert _said(_rows(I3_slosh=_clock("baffled", 16.0, 0.62, "I3-slosh")), "B3-slam"), "a walled slosh wilder than the giant wave"
+    assert _said(_rows(B3_slam=bare("B3-slam", 14.0, 0.10)), "B3-slam"), "a wave that never strikes the roof"
+
+
+def test_the_crests_stay_whole():
+    """From the bare bake's frame 28 on the wave's crest is torn: crumpled film, not fuel. A2 shows such frames, with the crest out of the picture."""
+    for st in _rows():
+        if st["segment"] in ("B2-wave", "B3-slam", "C1-ice", "D4-room"):
+            assert st["fuel"][0] == "bare" and tl.fuel_f(st) < 28.0, (st["frame"], tl.fuel_f(st))
+        if st["segment"] == "A2-hit":
+            assert _crest_px(st["frame"])[0] > 1080, f"frame {st['frame']}: the torn crest is in the picture"
+
+
+def test_the_truck_lurches_on_the_word():
+    """ "And still lurches forward": the review saw only the wave run back. Now the truck itself is thrown forward under its lens."""
+    rows = [st for st in _rows() if st["segment"] == "A2-hit"]
+    d = [tl.thrown(r) for r in rows]
+    assert abs(d[0]) < 0.01 and 0.15 < max(d) < 0.35 and abs(d[-1] - tl.SHOVE) < 0.02 and np.abs(np.diff(d)).max() < 0.08, "thrown, then at rest, without a jump"
+    assert math.radians(1.92) > max(r["pitch"] for r in rows) > rows[0]["pitch"] + math.radians(0.15), "its nose dips, and the cab stays off the springs (they meet at 1.95)"
+    assert (np.diff([r["truck_y"] for r in rows]) > 0).all()
+    on = next(r["t"] for r in rows if r["events"]["lurched"])
+    assert tl.word_at(1, "lurches") <= on <= tl.word_end(1, "lurches")
+    assert all(abs(tl.thrown(st)) < 1e-4 for st in _rows() if st["segment"] not in ("A2-hit", "C1-ice", "C2-cross")), "every other lens rides with its truck"
+    assert not _said(_rows(), "A2-hit")
+
+    def rides(st, n):  # the lens goes along with the throw, as in the cut the review rejected: nothing is seen of it
+        return {"cam": dict(st["cam"], loc=(st["cam"]["loc"][0], st["cam"]["loc"][1] + tl.thrown(st), st["cam"]["loc"][2]))}
+    bad = {"no lurch": rides, "a truck thrown back": lambda st, n: {"truck_y": st["truck_y"] - 2 * tl.thrown(st)}, "thrown before the word": lambda st, n: {"truck_y": st["truck_y"] - tl.thrown(st) + tl.SHOVE},
+           "a truck that falls back again": lambda st, n: {"truck_y": st["truck_y"] - (tl.thrown(st) if n > 12 else 0.0)}, "a nose that does not dip": lambda st, n: {"pitch": rows[0]["pitch"]}}
+    for why, fn in bad.items():
+        assert _said(_rows(A2_hit=fn), "A2-hit"), why
+
+
+def test_the_warm_fuels_line_climbs_and_stays_on_the_pane():
+    """D2's surface used to leave the pane halfway: a plain panel. It rises through the shot, over a cut without a step, and never leaves."""
+    rows = _rows()
+    a, b = ([st for st in rows if st["segment"] == k] for k in ("D1-fill", "D2-warm"))
+    edge = K.B * math.sqrt(1 - (K.CUT_X / K.A) ** 2)
+    z = [K.level_z(r["level"]) for r in b]
+    assert abs(a[-1]["level"] - b[0]["level"]) < 0.002 and z[-1] - z[0] > 0.10 and (np.diff(z) >= 0).all()
+    assert max(z) < edge - 0.004 and b[-1]["events"]["expanded"] and not b[0]["events"]["expanded"]
+
+
+def _pane_outline(part):
+    """The outer vertices of one compartment's pane: (points, their normals, how far each lies behind the cut)."""
+    m = sim._surface(*sim._calm(*part), ends=part[:2])
+    V, F = m["V"], m["F"]
+    h = 0.045 / sim.FINE
+    q = F[(V[:, 0] < K.CUT_X + 0.5 * h - 1e-6)[F].all(1)]
+    E = np.sort(np.concatenate([q[:, [a, (a + 1) % 4]] for a in range(4)]), 1)
+    edge, n = np.unique(E, axis=0, return_counts=True)
+    rim = np.unique(edge[n == 1])
+    return V[rim], m["N"][rim]
+
+
+def test_the_pane_ends_in_a_straight_line_on_every_wall():
+    """A strip one cell wide used to stand beside each wall, stepping with the grid: a square band with blunt ends (f1033, f1073)."""
+    parts = tl.frame_state(1033)["fuel"][1]
+    assert len(parts) == 3
+    for part in parts:
+        y0, y1, level = part[:3]
+        P, N = _pane_outline(part)
+        assert np.abs(P[:, 0] - K.CUT_X).max() < 1e-9 and (N[:, 0] == -1).all(), "flat to its very edge"
+        y = P[:, 1] - g.dish(0.05)(K.CUT_X, P[:, 2])
+        low = (P[:, 2] < level - 0.03) & (np.abs(P[:, 2]) < 0.77)
+        for wall, into in ((y0, 1), (y1, -1)):
+            if abs(wall) < 50:
+                d = (y - wall)[low & (np.abs(y - wall) < 0.022)] * into
+                assert len(d) > 30 and np.abs(d - (K.SHELL / 2 - 0.0002)).max() < 1e-4, "on the wall's near face, all the way down"
+        if y1 > 50:
+            head = P[:, 1] - K.HEAD * np.sqrt(np.clip(1 - np.hypot(K.CUT_X / K.A, P[:, 2] / K.B) ** 2, 0, 1))
+            on = low & (np.abs(head) < 0.022) & (np.abs(P[:, 2]) < 0.6)
+            assert on.sum() > 30 and np.abs(head[on]).max() < 5e-4, "and on the front head"
+        top = (P[:, 1] > max(y0, -10.9) + 0.12) & (P[:, 1] < min(y1, 0.0) - 0.05) & (np.abs(P[:, 2] - level) < 0.022)
+        assert top.sum() > 100 and np.abs(P[top, 2] - level).max() < 1e-4, "its upper edge is the surface itself"
 
 
 def test_i4_tames_the_wave_and_the_gate_would_say_so():
@@ -300,11 +418,12 @@ def test_the_slam_does_not_rewind_the_wave():
     rows = _rows()
     a, b = ([st for st in rows if st["segment"] == k] for k in ("B2-wave", "B3-slam"))
     step = tl.fuel_f(b[0]) - tl.fuel_f(a[-1])
-    assert -4.5 <= step <= 1.0, step
+    assert -0.5 <= step <= 1.0, step
+    assert abs(tl._at(sim.front_height, b[0]) - tl._at(sim.front_height, a[-1])) < 0.05, "nor does it fall down the head over the cut"
     assert (np.diff([tl.fuel_f(r) for r in a]) > 0).all() and (np.diff([tl.fuel_f(r) for r in b]) > 0).all()
     assert not b[0]["events"]["slammed"] and b[-1]["events"]["slammed"] and tl._at(sim.front_height, b[-1]) == 1.0
     f1, f2 = ([st for st in rows if st["segment"] == k] for k in ("F1-squeeze", "F2-pulses"))
-    assert tl.fuel_f(f2[0]) - tl.fuel_f(f1[-1]) >= -10.5, "nor does the walled tank's fuel fall from the roof to rest over a cut"
+    assert -2.5 <= tl.fuel_f(f2[0]) - tl.fuel_f(f1[-1]) <= 1.0 and tl._at(sim.front_height, f1[-1]) - tl._at(sim.front_height, f2[0]) < 0.25, "nor does the walled tank's fuel fall from the roof to rest over a cut"
 
 
 def test_the_opening_wave_runs_forward_and_never_rewinds():

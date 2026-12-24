@@ -109,7 +109,7 @@ def aluminium(name, tone=(0.80, 0.80, 0.79), lo=0.15, hi=0.34, belly=1.0, streak
     return b
 
 
-BACKING = 0.25  # how much of the plate behind the fuel turns into that pale backing
+BACKING = 0.60  # how much of the plate behind the fuel turns into that pale backing
 
 
 def inside(name="Tank inside plate", tone=(0.56, 0.535, 0.505), rough=0.42, stain=0.45, metal=1.0):

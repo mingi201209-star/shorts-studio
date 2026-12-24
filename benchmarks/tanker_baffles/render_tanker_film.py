@@ -106,6 +106,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     fuel = TT.Fuel(Mt)
     truck["Fuel"] = fuel.obj
     bent = TS.bent_sun(sc, light["sun_elevation"], [o for n, o in truck.items() if n in ("Barrel cut", "Front head cut", "Rear head cut") or o["part"] in ("baffles", "bulkheads")])
+    bent.visible_glossy = False  # (its glint on the plate behind the fuel was a bright band lengthwise: a sheet of brass, not a liquid)
     walls = [o for n, o in truck.items() if o["part"] in ("baffles", "bulkheads") and not n.endswith("bores")]
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, truck=truck, fuel=fuel, road=road, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, bent=bent)

@@ -169,7 +169,7 @@ def _onsets(rows, name: str) -> list[tuple[float, str]]:
 
 ROAD = -27.0  # dB: tyres and wind over the open road, under every shot that rolls
 CUES = {  # shot: what is heard in it (docs/episodes/ep74-plan.md prints this table)
-    "A1-lurch": "air brake, locked tyres scrubbing, the wave leaning on and its boom on the word", "A2-hit": "the boom on the frame the wave has half of the front roof, spray", "B1-empty": "air brake as the pedal goes down",
+    "A1-lurch": "air brake, locked tyres scrubbing, the wave leaning on and its boom on the word", "A2-hit": "the boom as the truck is thrown forward, spray", "B1-empty": "air brake as the pedal goes down",
     "B2-wave": "a long slosh gathering", "B3-slam": "boom and the shell's groan", "C1-ice": "a thud passed on to the truck, no tyre noise: it stands", "C2-cross": "rubber sliding on ice, wind",
     "C3-tip": "a groan from the springs, tyres", "D1-fill": "fuel running in", "D2-warm": "a low creak as it fills the last inches", "D4-room": "slosh, then the boom", "E1-walls": "plates set down, one a wall",
     "F1-squeeze": "wet slosh through the holes", "F2-pulses": "short soft slaps, one a bay", "G1-drain": "a gurgle as the level passes the low opening", "H2-solid": "one dull plate", "H5-hatch": "the hatch's latch",
@@ -227,7 +227,8 @@ def render(n_samples: int) -> tuple[dict, list]:
     one_shot(film_s - 1.10, swell[: int(1.10 * SR)], -16.0, "the wave comes back", by["I5-loop"])
     one_shot(0.0, swell[int(1.10 * SR):], -16.0, "that wave leaning on forward", by["A1-lurch"])
     one_shot(strike - 0.02, _boom(rng, 0.9), -13.0, "the wave strikes the front head", by["A1-lurch"])
-    hits_at = [q for q in _onsets(rows, "slammed") if q[1] != "A1-lurch"] + [q for q in _onsets(rows, "rolled") if q[1] == "A2-hit"]  # (A1's fuel is up the head from the start; A2's is its roof)
+    walled = {r["segment"] for r in rows if r["bake"] == "baffled"}
+    hits_at = [q for q in _onsets(rows, "slammed") if q[1] != "A1-lurch" and q[1] not in walled] + [q for q in _onsets(rows, "climbed") if q[1] in walled] + [q for q in _onsets(rows, "rolled") if q[1] == "A2-hit"]  # (A1's fuel is up the head from the start; A2's is its roof)
     for t, label in sorted(hits_at):
         if rows[int(round(t * tl.FPS))]["bake"] == "baffled":  # what is left of the wave behind three plates with holes
             one_shot(t - 0.02, _boom(rng, 0.5), -24.0, "a short pulse reaches the front wall", by[label])
