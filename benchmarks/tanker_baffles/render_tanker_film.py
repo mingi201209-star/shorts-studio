@@ -47,6 +47,10 @@ except ModuleNotFoundError as e:
 # No part is kept out of the motion blur by name here: the lens rides with the truck, so a bolt that did not move with it in the shutter
 # would be the one thing that smears. What rides along is sharp, the road is not.
 DAYLIGHT = replace(RP.QUALITY, bevel_mm=3.0, world_light=1.0, world_seen=0.62, key_w=14.0, rim_w=62.0, exposure=0.35, organic_deg=0.08, sharp_names=())
+# The light film profile (--film-light): the 1080 x 1920 film on one rented GPU for a dollar or two (docs/episodes/ep74-plan.md, "The final
+# render"). Only that flag turns it on; every other call renders as DAYLIGHT says, and neither goes below the samples asked for.
+FILM_LIGHT = replace(DAYLIGHT, noise_threshold=0.03)
+LIGHT_MIN = 16  # the samples every pixel gets before it may stop
 FRAME = (1080, 1920)
 HERE = Path(__file__).resolve().parent
 NOT_PARTS = (None, "graphic", "scenery", "fx")
@@ -72,6 +76,7 @@ def arguments():
     p.add_argument("--telemetry-only", action="store_true")
     p.add_argument("--clip-check", action="store_true")
     p.add_argument("--no-trees", action="store_true")
+    p.add_argument("--film-light", action="store_true", help="the light film profile: a higher noise threshold, on the graphics card if there is one")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
@@ -112,6 +117,29 @@ def build(source=None, samples=16, fx=True, trees=False):
     ctx = dict(sc=sc, cam=cam, truck=truck, fuel=fuel, road=road, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, bent=bent)
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for o in truck.values() if o["part"] in BEVELLED], R=DAYLIGHT, world="keep")
     TS.only_on(ctx["realism"].key.obj, "Fill on the walls", walls)  # (the close-ups' fill: the walls stand out in front of the darker shell)
+    return ctx
+
+
+def graphics_card(sc) -> list[str]:
+    """Hands the path tracing to the machine's graphics cards and returns their names (none found: the CPU keeps it). It has to come after
+    build(): that starts from Blender's factory settings, which forget a card switched on before, and the shared setup asks for the CPU."""
+    addon = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "CUDA"):
+        found = [d for d in addon.get_devices_for_type(kind) if d.type == kind]
+        if found:
+            addon.compute_device_type = kind
+            for d in addon.devices:
+                d.use = d.type == kind
+            sc.cycles.device = "GPU"
+            return [d.name for d in found]
+    return []
+
+
+def film_light(ctx):
+    """Turns the light film profile on for a built scene. The bounces stay as they are: fewer of them saved nothing measurable."""
+    ctx["realism"].R = FILM_LIGHT  # (render_frame reads the noise threshold from here before every frame)
+    ctx["profile"], ctx["cards"] = "light", graphics_card(ctx["sc"])
+    print("TANKER_LIGHT " + json.dumps({"cards": ctx["cards"], "device": ctx["sc"].cycles.device}), flush=True)
     return ctx
 
 
@@ -395,6 +423,14 @@ def still_setup(ctx, out_dir):
     return ctx
 
 
+def light_record(ctx) -> dict:
+    """What the light profile really rendered a frame with, for its record: a film on the wrong device costs ten times the money."""
+    if ctx.get("profile") != "light":
+        return {}
+    cy = ctx["sc"].cycles
+    return dict(profile="light", device=cy.device, cards=ctx["cards"], denoiser=cy.denoiser, noise_threshold=round(cy.adaptive_threshold, 5), adaptive_min_samples=cy.adaptive_min_samples)
+
+
 def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
     """Frame f the film's way: motion blur from both sides of it (at a cut the shot's own motion runs on, at the loop's seam the first and
     last frames are neighbours: tanker_timeline.beside), the drift, focus on the shot's subject."""
@@ -406,6 +442,8 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
         g, shot = tl.beside(f, k - 1, segs)
         state = st if k - 1 == f else tl.frame_state(g, segs, shot)
         pose_only(ctx, state)
+        if ctx.get("profile") == "light":
+            ctx["sc"].cycles.adaptive_min_samples = min(LIGHT_MIN, ctx["sc"].cycles.samples)
         at = Vector((0, state["truck_y"] - st["truck_y"], 0))
         centre, _ = RL.hero_box(seen)
         RL.organic(ctx["cam"], tl.drift_time(g, state["segment"]), DAYLIGHT, target=centre + at)
@@ -414,7 +452,7 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
     rec = RL.render_frame(ctx["realism"], pose_at, f + 1, tl.FPS, segment_of=lambda k: st["segment"], hero=seen, path=path, last=None, drift=False, no_blur=no_blur(ctx, st))
     rec["blur_from"] = [tl.beside(f, k - 1, segs)[0] for k in rec["blur_from"]]
     details = {k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from", "render_seconds")}
-    details.update(samples=ctx["sc"].cycles.samples)
+    details.update(samples=ctx["sc"].cycles.samples, **light_record(ctx))
     return info, details
 
 
@@ -427,6 +465,8 @@ def main():
     a = arguments()
     a.out.mkdir(parents=True, exist_ok=True)
     ctx = build(a.source, a.samples, trees=not a.no_trees)
+    if a.film_light:
+        film_light(ctx)
     sc = ctx["sc"]
     sc.render.resolution_x, sc.render.resolution_y = round(FRAME[0] * a.res_scale), round(FRAME[1] * a.res_scale)
     sc.render.resolution_percentage = 100

@@ -570,6 +570,63 @@ def test_renderer_reads_without_blender():
     assert 'ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}' in r and 'ctx["points"][st["subject"][0]]' in r
 
 
+def test_the_light_film_profile_is_a_flag_and_changes_nothing_else(monkeypatch):
+    """The 1080 x 1920 film for a dollar or two: --film-light. Without the flag every render is the one the reviews judged."""
+    from dataclasses import asdict
+    from types import SimpleNamespace as NS
+
+    from benchmarks.realism import params as RP
+    from benchmarks.tanker_baffles import render_tanker_film as R
+
+    std, light = asdict(R.DAYLIGHT), asdict(R.FILM_LIGHT)
+    assert std["noise_threshold"] == RP.QUALITY.noise_threshold == 0.005 and std["still_samples"] == 32, "the default is what it was"
+    assert RP.quality_report(R.DAYLIGHT, 256, R.FRAME, std["noise_threshold"])["quality"] is True
+    assert RP.quality_report(R.FILM_LIGHT, 64, R.FRAME, light["noise_threshold"])["below_quality"] == ["sampling"], "the noise threshold alone is under the tier, and it says so"
+    assert {k for k in std if std[k] != light[k]} == {"noise_threshold"} and light["noise_threshold"] == 0.03, "same lens, blur, light and grade"
+    assert R.LIGHT_MIN >= 16, "no pixel stops on a guess"
+    monkeypatch.setattr(sys, "argv", ["blender", "--", "--out", "x"])
+    assert R.arguments().film_light is False
+    monkeypatch.setattr(sys, "argv", ["blender", "--", "--out", "x", "--film-light", "--samples", "64", "--res-scale", "1"])
+    assert R.arguments().film_light is True
+    for asked in (64, 96, 256):
+        assert RP.sample_budget(R.DAYLIGHT, asked, R.FRAME) == asked, "never under the samples asked for"
+    assert RP.sample_budget(R.DAYLIGHT, 16, R.FRAME) == 64
+
+    class Cards(list):
+        """Blender's Cycles preferences on a machine with these devices."""
+        compute_device_type = "NONE"
+        devices = property(lambda self: self)
+
+        def get_devices_for_type(self, kind):
+            return [d for d in self if d.type in (kind, "CPU")]
+
+    def scene(*kinds):
+        cards = Cards(NS(name=f"{k} device", type=k, use=False) for k in kinds)
+        monkeypatch.setattr(R, "bpy", NS(context=NS(preferences=NS(addons={"cycles": NS(preferences=cards)}))), raising=False)
+        cy = NS(device="CPU", denoiser="OPENIMAGEDENOISE", samples=64, adaptive_threshold=0.03, adaptive_min_samples=16, max_bounces=9, transmission_bounces=7)
+        return cards, dict(realism=NS(R=R.DAYLIGHT), sc=NS(cycles=cy))
+
+    cards, ctx = scene("CPU", "CUDA", "OPTIX")
+    before = dict(vars(ctx["sc"].cycles))
+    assert R.light_record(ctx) == {}, "a standard frame's record is what it was"
+    R.film_light(ctx)
+    after = vars(ctx["sc"].cycles)
+    assert ctx["realism"].R is R.FILM_LIGHT and {k for k in after if after[k] != before[k]} == {"device"} and after["device"] == "GPU"
+    assert cards.compute_device_type == "OPTIX" and [d.type for d in cards if d.use] == ["OPTIX"]
+    assert R.light_record(ctx)["cards"] == ["OPTIX device"] and R.light_record(ctx)["device"] == "GPU"
+    cards, ctx = scene("CPU")
+    R.film_light(ctx)
+    assert ctx["sc"].cycles.device == "CPU" and ctx["cards"] == [] and cards.compute_device_type == "NONE", "no card: the CPU, and the record says so"
+
+    src = (PACKAGE / "render_tanker_film.py").read_text()
+    main = src[src.index("def main("):]
+    assert main.index("build(a.source") < main.index("    if a.film_light:\n        film_light(ctx)") < main.index("render_one("), "after build(), which forgets the card"
+    assert src.count("film_light(ctx)") == 2, "the flag is the only way in"
+    assert "read_factory_settings" in src[src.index("def build("):src.index("def graphics_card(")]
+    assert "--film-light" in (ROOT / "docs/episodes/ep74-plan.md").read_text()
+    assert "film-light" not in (ROOT / ".github/workflows/ep74-tanker-baffles-film.yml").read_text()
+
+
 def test_edit_layer_runs_on_every_shot():
     from PIL import Image
 

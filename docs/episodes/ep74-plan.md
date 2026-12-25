@@ -123,20 +123,23 @@ Under them: tyres and wind that follow the truck's speed, a low diesel in the ro
 
 ## The final render
 
-Target: 1080×1920, 256 samples, OPTIX on a rented GPU. `delivery.py` accepts it (`"samples": 256`). Depth of field follows the subject (f/2.4 to f/18 by shot), the shutter is EP.73's, and the noise threshold and denoiser come from `RP.QUALITY`.
+Two ways to render the 1080×1920 film; `delivery.py` accepts both (`"samples"` 64 or more).
 
-**Measured** on the working server (2 virtual Skylake CPUs, Cycles on the CPU, 540×960, 32 samples, nothing else running): F1 289 s, B1 219 s, C1 146 s, mean 218 s a frame. A 1080×1920 frame at 256 samples has 4 times the pixels and 8 times the samples,
-so about 7,000 s on the same CPUs. 1274 frames.
+| | Standard (no flag) | Light (`--film-light --samples 64`) |
+|---|---|---|
+| Samples a pixel | 256, noise threshold 0.005 (nearly every pixel takes them all) | 64 at most, 16 at least, noise threshold 0.03 (about 49 on average) |
+| Bounces, lens, motion blur, light, grade, denoiser | as built | the same |
+| Path tracing on | whatever the caller leaves set after `build()` | the machine's graphics card, switched on by the flag itself; `device` and `cards` are in every frame's record |
 
-**Assumed**, not measured: Blender Open Data medians of 11,553 for the RTX 4090 and 16,111 for the RTX 5090 (Blender 5.2, [quoted by iRender](https://irendering.net/how-does-the-rtx-5090-perform-in-blender/)), a guessed score of 15 to 30 for these two virtual CPUs
-(no published figure was found), and 8 s a frame on the host's CPU for the fuel mesh, the scene sync and the contact checks.
+**Measured on the rented RTX 4090** (2 frames, 2026-12): the standard film took 194 and 200 s a frame, 69 hours, $29.93. That is eight times this plan's first estimate and only about 30 times this 2-CPU server. A likely cause, not proven: `build()` starts from
+Blender's factory settings, which forget a card switched on before it (tested), and the shared setup then asks for the CPU; so the paths may have been traced on the host's CPU, with only the denoiser on the card.
 
-| GPU | Seconds a frame | Whole film | At $0.33–0.50 an hour |
-|---|---|---|---|
-| RTX 4090 | 17–26 | 6–9 h | $2.0–4.6 |
-| RTX 5090 | 15–21 | 5–7.5 h | $1.7–3.8 |
+**Expected for the light film** at $0.4322 an hour: 6–11 s a frame, 2–4 hours, **$0.9–1.7** if the card really traces the paths (an estimate from published card scores). If those two frames did run on the card, it is about 40 s a frame and $6 (the light frames took 0.20 of the standard's time on this CPU), and the flag alone does not reach $2.
 
-Time three frames on the rented machine before believing the table. No GPU was rented and no film was started.
+**Seen side by side** at 540×960 (frames 1033 and 923, denoised on the CPU): the fuel, its line, the walls and the plate look the same; the road loses about 5 % of its finest grain. Stills do not show flicker, which is the remaining risk, on the road and the bare plate.
+
+Render frames 1033 and 923 on the rented machine first and read `render_seconds` and `device`; over 15 s a frame, stop. A request file has no key for the
+flag, so the CI film workflow still renders the standard way. No light film has been rendered yet.
 
 ## Review log
 
