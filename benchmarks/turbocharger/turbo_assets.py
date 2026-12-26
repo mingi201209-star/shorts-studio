@@ -1,7 +1,7 @@
 """EP.76. The film's Poly Haven assets, each pinned by SHA-256 and fetched only when missing (assets/polyhaven is not in git).
 
 All are CC0 (https://polyhaven.com/license: "Our assets are all licensed as CC0"). No bpy here: CI and the tests import this alone. The files and their
-hashes are the ones EP.74 pinned: one sky, asphalt, brushed plate and three rust scans.
+hashes are the ones EP.74 pinned: one sky, asphalt, brushed plate and two rust scans.
 
   python -m benchmarks.turbocharger.turbo_assets"""
 
@@ -23,9 +23,6 @@ PINS = {
     "tex/asphalt_02_rough_2k.jpg": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c",
     "tex/blue_metal_plate_nor_gl_2k.jpg": "4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550",
     "tex/blue_metal_plate_rough_2k.jpg": "dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69",
-    "tex/rusty_metal_02_diff_2k.jpg": "4c887dd400ed8a5964377c65e20654262307d6888443eae85feb80cc6e72287a",
-    "tex/rusty_metal_02_nor_gl_2k.jpg": "a7aa9c3e4b6859c723c8e9dc5b96d7ed6eed863271358a91641c727555da75ce",
-    "tex/rusty_metal_02_rough_2k.jpg": "1d0748dfe7754d8b18c1dea5a2dff2da30848787d35abeb916c34b804decca3a",
     "tex/rusty_metal_04_diff_2k.jpg": "dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22",
     "tex/rusty_metal_04_rough_2k.jpg": "b59cb33b478c70404b14294e39979c7a12db25e8f7fac3688cf665fcb0fdd19d",
     "tex/rust_coarse_01_diff_2k.jpg": "5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392",

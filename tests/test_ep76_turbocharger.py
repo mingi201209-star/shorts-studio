@@ -1,0 +1,427 @@
+"""EP.76: the script's gates and numbers, the turbo's parts and seats, captions, the graphics card, the package's files. No Blender."""
+
+import functools
+import hashlib
+import json
+import math
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from benchmarks import hook_gate, part_contact  # noqa: E402
+from benchmarks.turbocharger import turbo_assets as assets  # noqa: E402
+from benchmarks.turbocharger import turbo_geom as G  # noqa: E402
+from benchmarks.turbocharger import turbo_say_show as say  # noqa: E402
+from benchmarks.turbocharger import turbo_sim as sim  # noqa: E402
+from benchmarks.turbocharger import turbo_timeline as tl  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "benchmarks/turbocharger"
+FACTS = ROOT / "examples/episodes/ep76-facts/README.md"
+PLAN = ROOT / "docs/episodes/ep76-plan.md"
+REQUESTS = ("turbocharger-silent-review", "turbocharger-film-request", "turbocharger-review-reel", "turbocharger-review-stills")
+GATES = ["pace", "opening_hook", "first_second", "part_closeup", "caption_clear", "scene_alignment", "visible_action", "loop_seam"]
+
+
+def state(label, share=0.6):
+    s = next(q for q in tl.segments() if q["label"] == label)
+    return tl.frame_state(math.ceil((s["t0"] + share * (s["t1"] - s["t0"])) * tl.FPS - 1e-9))
+
+
+@functools.lru_cache(maxsize=None)
+def gate(name):
+    return getattr(tl, name)()
+
+
+# ---------------------------------------------------------------- the script
+
+
+def test_script():
+    lines = say.LINES
+    n = sum(len(line.split()) for line in lines)
+    assert len(lines) == 7 and n == 242 and 60 <= tl.total_seconds() <= 90
+    assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"] == []
+    assert hook_gate.length_rule(tl.total_seconds(), extended=True) == []
+    assert "turbo" not in " ".join(lines[:6]).lower(), "the name comes last"
+    assert gate("pace")["payoff_at"] >= 0.70 and gate("pace")["cuts_per_min"] >= 18
+    for name in ("turbine", "compressor", "journal bearing", "wastegate", "intercooler", "turbocharger"):
+        assert f"That's the {name}." in " ".join(lines), name
+
+
+def test_the_name_gate_would_catch_an_early_name():
+    lines = list(say.LINES)
+    lines[1] = "This turbocharger packs in more air. " + lines[1]
+    assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"]
+    lines = [line.replace("That's the wastegate.", "") for line in say.LINES]
+    assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"]
+
+
+def test_the_numbers_are_the_sources():
+    text, facts = " ".join(say.LINES), FACTS.read_text()
+    said = set(re.findall(r"\d(?:[\d,]*\d)?", text))
+    assert said == {"200,000", "25", "1,050", "1962", "15", "180", "70", "80"}, "a new number needs a source"
+    assert 200_000 / 8_000 == sim.RATIO == 25
+    for quote in ("200,000 to 300,000 RPM", "8,000 or 9,000 RPM", "1050 °C", "14.5 psi", "6 psi", "180 degrees", "70 to 80-percent", "7 microns", "April 1962"):
+        assert quote in facts, quote
+    assert "up to 1,050 degrees" in text and "it can gain 180" in text, "the sources say 'at most' and 'could'"
+
+
+def test_every_sentence_has_a_source():
+    facts = FACTS.read_text()
+    tags = set(re.findall(r"^\* \[(\w)\]", facts, re.M))
+    table = re.findall(r"^\| (\d)([a-z]) · ([^|]+)\| ([^|]+)\|", facts, re.M)
+    spoken = [(i, k.strip()) for i, line in enumerate(say.LINES, 1) for k in re.findall(r"[^.!?]+[.!?]+", line)]
+    assert [(int(i), text.strip()) for i, _, text, _ in table] == spoken, "each sentence word for word"
+    for i, k, _, basis in table:
+        assert set(re.findall(r"\b([A-Z])\b", basis)) & tags, f"{i}{k} names no source"
+    assert Counter(int(i) for i, *_ in table)[4] == 7 and "pages 1 to 19 read" in facts
+
+
+# ---------------------------------------------------------------- the cut
+
+
+@pytest.mark.parametrize("name", GATES)
+def test_timeline_gate(name):
+    assert gate(name)["status"] == "PASS", gate(name)["problems"]
+
+
+def test_the_cut_runs_on_the_recording():
+    assert not tl.estimated() and tl.frame_count() == round(tl.total_seconds() * tl.FPS)
+
+
+def test_cards():
+    cards = tl.cards()
+    assert [c["text"] for c in cards] == ["200,000 RPM", "1,050°C", "WASTEGATE", "INTERCOOLER", "TURBOCHARGER"]
+    assert cards[0]["t0"] == 0.0 and cards[0]["t1"] >= 1.0 and tl.frame_state(0)["card"] == "200,000 RPM"
+    assert cards[-1]["t0"] >= 0.70 * tl.total_seconds()
+
+
+def test_stills_cover_the_film():
+    frames = tl.still_frames()
+    assert {label for _, label in frames} == {s["label"] for s in tl.segments()}
+    assert frames[0][0] == 0 and frames[-1][0] == tl.frame_count() - 1
+    assert all(tl.frame_state(f)["segment"] == label for f, label in frames)
+
+
+def test_the_still_check_asks_for_this_cut():
+    request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
+    if request["renderer"].endswith("render_turbo_film.py"):
+        assert set(request["frames"]) == {f for f, _ in tl.still_frames()} | {0, 1}
+        assert request["prepare"] == ["benchmarks.turbocharger.turbo_assets"] and request["fx"] is True
+        assert not request.get("stills_only", False)
+
+
+def test_the_review_stills_are_this_cuts():
+    from benchmarks.turbocharger import review_request as rr
+
+    path = ROOT / rr.STILLS_PATH
+    if path.exists():
+        request = json.loads(path.read_text())
+        frames = rr.stills(request)
+        assert set(frames) <= set(range(tl.frame_count())) and request["samples"] == 32 and request["res_scale"] == 0.5
+        shown = {tl.frame_state(f)["segment"] for f in frames}
+        assert {"A1-hook", "D2-hot", "D3-oil", "D6-bearing", "E4-flap", "F5-fins", "G5-reveal", "G6-loop"} <= shown
+
+
+def test_say_show_prediction():
+    from benchmarks.say_show import say_show
+
+    r = say.predict()
+    assert r["status"] == "PASS", r["problems"]
+    frozen = [dict(row, state={k: False for k in row["state"]}) for row in say.rows()]
+    assert len(say_show(say.CLAIMS, frozen, tl, say.LINES, tl.cards(), tl.FPS)["problems"]) >= 7, "events that never happen are caught"
+
+
+def test_the_loop_meets_itself():
+    n = tl.frame_count()
+    turns = n * tl.wheel_step() / 360
+    assert abs(turns - round(turns)) < 1e-9, "whole turns over the film"
+    first, last = tl.frame_state(0), tl.frame_state(n - 1)
+    assert np.allclose(first["cam"]["loc"], last["cam"]["loc"], atol=1e-4) and abs(first["cam"]["lens"] / last["cam"]["lens"] - 1) < 1e-3
+    step = (first["spin"] - last["spin"]) % 360
+    assert abs(step - tl.wheel_step()) < 1e-6, "frame 0 is the next step of the last frame"
+    a, b = sim.arrows(first), sim.arrows(last)
+    assert len(a) and abs(len(a) - len(b)) <= 3
+
+
+def test_the_crank_turns_at_a_25th_of_the_wheel():
+    s = next(q for q in tl.segments() if q["label"] == "A2-engine")
+    f = math.ceil(s["t0"] * tl.FPS) + 3
+    a, b = tl.frame_state(f), tl.frame_state(f + 1)
+    assert abs((b["crank"] - a["crank"]) * sim.RATIO - (b["spin"] - a["spin"]) % 360) < 1e-6
+
+
+def test_events_happen_on_their_words():
+    for line, word, label, key in ((5, "opens", "E4-flap", "flap"), (5, "sprayed", "E9-spray", "mist"), (4, "bake", "D7-coke", "baked")):
+        t = tl.word_at(line, word)
+        end = next(s["t1"] for s in tl.segments() if s["label"] == label)
+        before, after = tl.frame_state(int((t - 0.3) * tl.FPS)), tl.frame_state(math.ceil(end * tl.FPS - 1e-9) - 1)
+        assert after["segment"] == label and after[key] > 0.8 * (G.OPEN_DEG if key == "flap" else 1.0), label
+        assert before["segment"] != label or before[key] < 0.05, label
+
+
+# ---------------------------------------------------------------- the parts
+
+
+@pytest.mark.parametrize("name", list(G.parts()))
+def test_meshes_are_usable(name):
+    (V, F, fm), station, part, mats = G.parts()[name]
+    assert np.isfinite(V).all() and 0 <= min(map(min, F)) and max(map(max, F)) < len(V) and len(fm) == len(F)
+    assert max(fm) < len(mats) and (station in G.STATIONS or station == "world")
+
+
+def test_the_covers_clear_their_wheels():
+    """The compressor's cover used to cut into the wheel's blades."""
+    for H, wheel in ((G.TURBINE, G.turbine_wheel()), (G.COMPRESSOR, G.compressor_wheel())):
+        V = np.asarray(wheel[0]) * ((1 if H is G.TURBINE else -1), 1, 1)
+        loop = [p for p in G.housing_loop(H, 0.0)]
+        k = next(i for i, p in enumerate(loop) if p == (H["xm"] + H["h"], H["tip"] + 3.0))
+        x, r = np.array(loop[k + 1:k + 20]).T
+        assert (np.diff(x) > 0).all()
+        near = (V[:, 0] > x[0]) & (V[:, 0] < x[-1])
+        gap = np.interp(V[near, 0], x, r) - np.hypot(V[near, 1], V[near, 2])
+        assert 0.3 < gap.min() < 1.2, f"{gap.min():.2f} mm"
+
+
+def test_the_bearing_has_two_films():
+    assert G.SHAFT_R < G.FILM_IN < G.BEARING_OUT < G.BORE
+    for inner, (a, b) in ((True, (G.SHAFT_R, G.FILM_IN)), (False, (G.BEARING_OUT, G.BORE))):
+        V = np.asarray(G.slice_film(inner)[0])
+        r = np.hypot(V[:, 0], V[:, 2]) / G.SL
+        assert a < r.min() < r.max() < b, "a film touches both walls and crosses neither"
+
+
+def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
+    real = {p for _, _, p, _ in G.parts().values()}
+    assert {q for j in sim.JOINTS for q in (j["a"], j["b"])} <= real and {q for p in sim.SEATS for q in p} <= real
+    assert real - {q for j in sim.JOINTS for q in (j["a"], j["b"])} == set(), "every part has its seat"
+    joints = [part_contact.joint(**j) for j in sim.JOINTS]
+    assert all(j["clearance"] == 0.0 for j in joints), "nothing on the bench is declared free"
+    near = {("bench", "crankcase"): 0.0, ("barrel", "crankcase"): 0.0, ("barrel", "piston"): 0.0}
+    shown = ["bench", "crankcase", "barrel", "piston"]
+    assert part_contact.judge(shown, near, joints, sim.ANCHORS) == []
+    assert part_contact.judge(shown, {**near, ("barrel", "piston"): 0.00075}, joints, sim.ANCHORS), "the 0.7 mm the first scan found"
+
+
+# ---------------------------------------------------------------- captions and sound
+
+
+@functools.lru_cache(maxsize=None)
+def burned():
+    from benchmarks.turbocharger import assemble_turbo_film as film
+
+    audio = json.loads((tl.AUDIO_DIR / "audio-validation.json").read_text())
+    return audio, film.captions_ass(audio, (tl.AUDIO_DIR / "film.ass").read_text())
+
+
+def test_captions_fit_and_carry_no_dash():
+    from benchmarks.identity import captions
+    from benchmarks.turbocharger import turbo_overlay as ov
+
+    audio, text = burned()
+    r = ov.caption_check(audio, text)
+    assert r["status"] == "PASS" and r["widest_px"] <= captions.MAX_LINE_PX == 900, r
+    assert not any(c in " ".join(say.LINES) + text for c in "\u2014\u2013")
+    rows = ov.caption_lines(text)
+    assert rows and all(1 <= len(c) <= 2 for c in rows)
+
+
+@pytest.mark.parametrize("spoil,problem", [(lambda t, w: t.replace(w, w + "\u2014", 1), "dash"), (lambda t, w: t.replace(w, w + " and a great many more words than one row can hold", 1), "px wide"),
+                                           (lambda t, w: t.replace(w, w + r"\N\N" + w, 1), "row")])
+def test_a_broken_caption_fails(spoil, problem):
+    from benchmarks.turbocharger import turbo_overlay as ov
+
+    audio, text = burned()
+    word = next(row for c in ov.caption_lines(text) for row in c).split()[0]
+    head, _, events = text.partition("[Events]")
+    r = ov.caption_check(audio, head + "[Events]" + spoil(events, word))
+    assert r["status"] == "FAIL" and any(problem in p for p in r["problems"]), r["problems"]
+
+
+def test_the_audio_is_the_frozen_take():
+    audio = json.loads((tl.AUDIO_DIR / "audio-validation.json").read_text())
+    beats = json.loads((tl.AUDIO_DIR / "plan.json").read_text())["variants"][0]["beats"]
+    assert [b["narration_en"] for b in beats] == say.LINES == [b["narration_en"] for b in audio["beats"]]
+    assert (tl.AUDIO_DIR / "narration.wav").stat().st_size > 1_000_000 and all((tl.AUDIO_DIR / f"voice_{i:02d}.wav").exists() for i in range(1, 8))
+
+
+def test_sound_cues_sit_on_the_picture():
+    from benchmarks.turbocharger import turbo_sfx as sfx
+
+    labels = {s["label"] for s in tl.segments()}
+    plan = PLAN.read_text()
+    assert set(sfx.CUES) <= labels and all(f"| {k} | {v} |" in plan for k, v in sfx.CUES.items())
+    segs, rows = sfx._states()
+    at = {name: sfx._onsets(rows, name) for name in ("open", "knocking", "burning", "inlet_open")}
+    assert {label for _, label in at["open"]} >= {"E4-flap", "G3-limits"} and [label for _, label in at["knocking"]] == ["E2-knock"]
+    assert abs(at["knocking"][0][0] - tl.word_at(5, "knock")) < 0.25
+    assert sfx.SCENE_DUCK_DB <= -8 and sfx.HIT_DUCK_DB <= -16
+
+
+# ---------------------------------------------------------------- the renderer
+
+
+def test_renderer_reads_without_blender():
+    from benchmarks.turbocharger import render_turbo_film as R
+
+    assert len(R.sources_sha()) == 64 and len(R.JOINTS) == len(sim.JOINTS) and R.tl is tl
+    for name in ("build", "place", "clip_check", "contact_check", "still_setup", "hero", "no_blur", "render_one", "still_camera_picture", "main"):
+        assert callable(getattr(R, name))
+
+
+def test_look_is_the_quality_tier():
+    from benchmarks.realism.params import quality_report
+    from benchmarks.turbocharger.render_turbo_film import DAYLIGHT
+
+    assert quality_report(DAYLIGHT, DAYLIGHT.still_samples, (540, 960), DAYLIGHT.noise_threshold)["quality"]
+    src = (PACKAGE / "render_turbo_film.py").read_text()
+    assert 'world="keep"' in src and "R=DAYLIGHT" in src
+    assert not re.search(r"mantaflow|fluid_type|FLUID|bpy\.ops\.fluid", "".join(p.read_text() for p in PACKAGE.glob("*.py"))), "no fluid simulation"
+
+
+class Cards(list):
+    """Blender's Cycles preferences on a machine with these devices."""
+
+    compute_device_type = "NONE"
+    devices = property(lambda self: self)
+
+    def __init__(self, *kinds):
+        super().__init__(NS(name=f"{k} device", type=k, use=False) for k in kinds)
+
+    def get_devices_for_type(self, kind):
+        return [d for d in self if d.type in (kind, "CPU")]
+
+
+def scene(*kinds):
+    cards = Cards(*kinds)
+    return cards, NS(addons={"cycles": NS(preferences=cards)}), NS(cycles=NS(device="CPU", denoiser="OPENIMAGEDENOISE", adaptive_threshold=0.005, adaptive_min_samples=0))
+
+
+@pytest.mark.parametrize("kinds,want", [(("CPU", "CUDA", "OPTIX"), "OPTIX"), (("CPU", "CUDA"), "CUDA")])
+def test_a_graphics_card_is_taken(kinds, want):
+    from benchmarks.turbocharger import render_turbo_film as R
+
+    cards, prefs, sc = scene(*kinds)
+    assert R.force_gpu(sc, prefs) == [f"{want} device"]
+    assert sc.cycles.device == "GPU" and cards.compute_device_type == want and [d.type for d in cards if d.use] == [want]
+
+
+def test_without_a_card_the_cpu_keeps_the_work():
+    from benchmarks.turbocharger import render_turbo_film as R
+
+    cards, prefs, sc = scene("CPU")
+    assert R.force_gpu(sc, prefs) == [] and sc.cycles.device == "CPU" and cards.compute_device_type == "NONE"
+
+
+def test_the_card_is_forced_again_after_build_whatever_the_profile():
+    """EP.74: build() starts from Blender's factory settings, which forget the card, and the film was traced on the CPU."""
+    src = (PACKAGE / "render_turbo_film.py").read_text()
+    build = src[src.index("def build("):src.index("def film_light(")]
+    assert build.index("read_factory_settings") < build.index("RL.upgrade(") < build.index('ctx["cards"] = force_gpu(sc)'), "last, after everything that sets the CPU"
+    main = src[src.index("def main("):]
+    line = '\n    ctx["cards"] = force_gpu(ctx["sc"])'
+    assert main.index("ctx = build(") < main.index(line) < main.index("if a.film_light:"), "outside the light film's branch"
+
+
+def test_every_record_names_its_device():
+    from benchmarks.turbocharger import assemble_turbo_film as film
+    from benchmarks.turbocharger import render_turbo_film as R
+
+    _, prefs, sc = scene("CPU", "OPTIX")
+    ctx = dict(sc=sc, cards=R.force_gpu(sc, prefs))
+    assert R.device_record(ctx)["device"] == "GPU" and R.device_record(ctx)["cards"] == ["OPTIX device"]
+    src = (PACKAGE / "render_turbo_film.py").read_text()
+    assert "**device_record(ctx)" in src[src.index("def render_one("):src.index("def still_camera_picture(")]
+
+    def frames(*rows):
+        return [dict(frame=i, parts=[dict(realism=dict(device=d, cards=c))]) for i, (d, c) in enumerate(rows)]
+
+    assert film.devices(frames(("GPU", ["x"]), ("GPU", ["x"])))["status"] == "PASS" and film.devices(frames(("CPU", [])))["status"] == "PASS"
+    for bad in ([("CPU", ["x"])], [("GPU", ["x"]), ("CPU", [])], [(None, [])]):
+        assert film.devices(frames(*bad))["status"] == "FAIL", bad
+
+
+# ---------------------------------------------------------------- files, reviews, workflow
+
+
+def test_assets_are_pinned_listed_and_used():
+    plan, used = PLAN.read_text(), (PACKAGE / "turbo_set.py").read_text()
+    assert "CC0" in assets.LICENSE and f"{assets.SKY}_4k.exr" in assets.PINS
+    for name, sha in assets.PINS.items():
+        assert re.fullmatch(r"[0-9a-f]{64}", sha) and assets.url(name).startswith("https://dl.polyhaven.org/")
+        assert sha in plan and Path(name).name in plan, name
+        if name.endswith(".jpg"):
+            scan, kind = re.fullmatch(r"(.+?)_(diff|nor_gl|rough)_2k", Path(name).stem).groups()
+            assert f'"{scan}", "{kind}"' in used, f"{name} is fetched but never used"
+
+
+def test_edit_layer_runs_on_every_shot():
+    from PIL import Image
+
+    from benchmarks.turbocharger import assemble_turbo_film as film
+    from benchmarks.turbocharger import turbo_overlay
+
+    assert film.text_on_screen()["status"] == "PASS"
+    im = Image.new("RGB", (270, 480), (90, 86, 80))
+    for s in tl.segments():
+        assert turbo_overlay.frame(im, [], state(s["label"], 0.96), {}, im).size == im.size
+
+
+def test_the_silent_review_writes_no_words(monkeypatch):
+    from PIL import Image
+
+    from benchmarks.turbocharger import silent_review as review
+
+    monkeypatch.setattr(review.overlay, "card", lambda *a: pytest.fail("Title card in silent review"))
+    review.picture(Image.new("RGB", review.SIZE, (80, 80, 80)), tl.frame_state(0), {})
+
+
+def test_review_request_plans_whole_shots():
+    from benchmarks.turbocharger import review_request as rr
+
+    assert set(rr.shots()) == {s["label"] for s in tl.segments()} and set(rr.boundary()) <= set(range(tl.frame_count()))
+    jobs = rr.plan(rr.STILLS_PATH, dict(stills=[f for f, _ in tl.still_frames()], res_scale=0.5, samples=32))
+    assert jobs["film"] is False and jobs["samples"] == 32 and jobs["res_scale"] == 0.5
+    with pytest.raises(ValueError):
+        rr.plan("examples/experiments/turbocharger-film-request.json", {})
+
+
+def test_only_an_approved_review_starts_the_film(monkeypatch):
+    from benchmarks.turbocharger.delivery import VERDICT_PATH, delivery_request
+
+    assert VERDICT_PATH == "docs/episodes/ep76-level-c.json" and not (ROOT / VERDICT_PATH).exists() or not tl.estimated()
+    text = "## 최종 판정: 승인\n## 본 렌더(1080×1920) 허락 여부\n**허락** — 근거"
+    request = dict(film=True, approved_review_run=42, approved_review_sha="a" * 40)
+    run = dict(conclusion="success", head_branch="ep76-turbocharger", head_sha="a" * 40, path=".github/workflows/ep76-turbocharger-film.yml", id=42)
+    verdict = dict(verdict="승인", review_sha="a" * 40, review_run=42, review_text=text, review_sha256=hashlib.sha256(text.encode()).hexdigest())
+    args = ["a" * 40, "examples/experiments/turbocharger-film-request.json", run, [dict(name="ep76-silent-review", expired=False)], tl.frame_count(), verdict, VERDICT_PATH]
+    assert delivery_request(request, *args)["film"] is True
+    for bad in (dict(film=False), dict(samples=32), dict(res_scale=0.5), dict(approved_review_run=7)):
+        with pytest.raises(ValueError):
+            delivery_request({**request, **bad}, *args)
+    with pytest.raises(ValueError):
+        delivery_request(request, *args[:2], dict(run, head_branch="ep74-tanker-baffles"), *args[3:])
+    monkeypatch.setattr(tl, "estimated", lambda: True)
+    with pytest.raises(ValueError, match="recorded narration"):
+        delivery_request(request, *args)
+
+
+def test_workflow_and_docs():
+    w = (ROOT / ".github/workflows/ep76-turbocharger-film.yml").read_text()
+    assert "branches: [ep76-turbocharger]" in w and "render_turbo_film.py" in w and "benchmarks/turbocharger/assemble_turbo_film.py" in w and "ep76-review-stills" in w
+    assert not re.search(r"tanker|baffle|ep7[2-5]", w, re.I)
+    for name in REQUESTS:
+        assert f"examples/experiments/{name}.json" in w
+    for name in ("still-check", "andrew-narration"):
+        assert "'ep76-turbocharger'" in (ROOT / f".github/workflows/{name}.yml").read_text()
+    plan = PLAN.read_text()
+    assert "| Cut | Problem and response | Visible evidence |" in plan and all(f"## {h}" in plan for h in ("Decisions", "Assets", "Sound", "Review log"))
+    for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
+        assert (ROOT / "docs/episodes" / link).exists()

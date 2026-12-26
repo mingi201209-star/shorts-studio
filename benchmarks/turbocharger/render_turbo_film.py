@@ -43,7 +43,7 @@ except ModuleNotFoundError as e:
 
 # The sky and its own sun light everything; the module's two lamps only fill the sawn faces and draw an edge. The bevel is 0.6 mm of the
 # part's own size (the bench is built SCALE times as large).
-DAYLIGHT = replace(RP.QUALITY, bevel_mm=0.6 * G.SCALE, world_light=1.0, world_seen=0.92, key_w=14.0, rim_w=16.0, exposure=0.12, organic_deg=0.08, sharp_names=("bolt",))
+DAYLIGHT = replace(RP.QUALITY, bevel_mm=0.6 * G.SCALE, world_light=1.0, world_seen=0.92, key_w=14.0, rim_w=62.0, exposure=0.08, organic_deg=0.08, sharp_names=("bolt",))
 # The light film profile (--film-light), as EP.74's: only that flag turns it on, and it never goes below the samples asked for.
 FILM_LIGHT = replace(DAYLIGHT, noise_threshold=0.03)
 LIGHT_MIN = 16  # the samples every pixel gets before it may stop
