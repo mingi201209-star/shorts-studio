@@ -224,7 +224,7 @@ def shot(label, cue, state, cam, card="", part=None, out=None, circle=None, push
 
 OPEN = look((0.0, -5.3, 0.75), 152, 5.5, 12.6, 21.0, 0.08, -1.2)
 INTO = look((0.0, -0.01, -0.030), 97, 1.5, 0.245, 1.75, 0.11)
-RIDER = look((0, 0.02, -0.02), 148, 30, 0.44, 1.9, 0.12)
+RIDER = look((0, 0.02, -0.02), 152, 46, 0.44, 1.9, 0.12)
 JAWS = look((0, 0.012, -0.05), 158, 50, 0.345, 1.6, 0.13)
 SIDE = look((0, 0, 0), 90, 5, 0.5, 2.4, 0.12)
 
@@ -240,7 +240,7 @@ SHOTS = [
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
     shot("C5-work", (3, "pin", 2), "work", RIDER, part="jaws", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
-    shot("D1-under", (4,), "under", look((0, 0.55, -0.055), 175, -62, 0.95, 1.22, 0.65), part="fifth wheel", to=(look((0, 0.30, -0.055), 175, -57, 0.84, 1.15, 0.65), 0.0, 1.9), ride=None, push=0.0),
+    shot("D1-under", (4,), "under", look((0, 1.45, -0.055), 168, -0.4, 1.07, 2.9, 0.09), part="fifth wheel", to=(look((0, 1.18, -0.055), 173, -0.4, 1.05, 2.5, 0.09), 0.0, 1.9), ride=None, push=0.0),
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
@@ -605,6 +605,25 @@ def frame_state(f, segs=None):
     segs = segs or segments()
     t = f / FPS
     seg = next(s for s in reversed(segs) if s["t0"] <= t + 1e-9)
+    return _state_in(seg, f, t, segs)
+
+
+def carried_state(f, g, segs=None):
+    """Frame g as frame f's own shot carries it there: the real frame when g is in the same shot, otherwise this shot's motion
+    extrapolated one frame past its edge (the motion blur at a cut reads the shot's own movement, not the frame itself)."""
+    segs = segs or segments()
+    n = frame_count()
+    own = next(s for s in reversed(segs) if s["t0"] <= f / FPS + 1e-9)
+    if 0 <= g < n:
+        seg = next(s for s in reversed(segs) if s["t0"] <= g / FPS + 1e-9)
+        if seg is own:
+            return frame_state(g, segs)
+    if own["label"] == "F4-loop" and g >= n:  # the loop seam: frame n is frame 0 of A1-shock, the same drop curve
+        return frame_state(0, segs)
+    return _state_in(own, g, max(0.0, g / FPS), segs)
+
+
+def _state_in(seg, f, t, segs):
     sh, label = seg["shot"], seg["label"]
     t0, t1 = seg["t0"], seg["t1"]
     u = (t - t0) / (t1 - t0)

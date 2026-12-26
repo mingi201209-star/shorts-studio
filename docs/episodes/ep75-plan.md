@@ -170,5 +170,13 @@ two loud moments: the **CLANK** on the frame the jaws come home (word at 26.20 s
   - `C2-weight`: the arrows started 1.15 m up, over the picture's top edge; they start 0.40 m up and are whole in every frame.
   - Found here: in `E7-flash` 18 % of the pin was in plain sight, its shoulder over the jaws' top. The jaws have a rear lip now, and the slit
     between lip and trailer is packed with grease; no ray from either torch shot reaches the pin.
+- 2026-12-26, R3 after the level-C rejection of run 51466284152 (`work/ep75/claude-review-1.txt`): the three stop bugs (INFO `locked`,
+  a lone dash caption chunk, the 1,100 px word "eighty-thousand-pound"), the fact-fixed script on its third Andrew capture (1,357 frames,
+  56.56 s), frame 1 is the drop itself (`A1-shock`/`F4-loop` share one drop curve), `C5-work` now pushes as well as pulls, steers and
+  holds, `F2-pushpull`'s two arrows point opposite ways, `E6-tug`/`F2-pushpull` leave the cleared shell out instead of drawing see-through
+  glass, `E6-tug` re-framed taller, `D6-release` pulls 50 mm and the plunger rides back, `D7-nohand` homes the plunger, `E8-hidden` torch
+  5 W / 34 deg / 24 W bounce, the blur at a cut reads the shot's own motion carried one frame past the cut (`carried_state`).
+  Still open: the gloves' clay fingers, the tyre tread, D1-under's and C5-work's framing (their taller framings failed `part_visible`
+  in still-check run 51967833332 and were put back), the floating pin and the dust dome, and the grade-C look at 540x960.
 - Nobody has yet: watched the film play, listened to the voice or the mix, or seen a frame at delivery size. The still check on CI is the
   next look; the silent review, the level-C verdict and the final render come after it.

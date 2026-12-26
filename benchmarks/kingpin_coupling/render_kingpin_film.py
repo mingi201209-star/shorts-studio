@@ -58,7 +58,7 @@ EXPOSE = {"C1-why": 0.85, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-
 BOUNCE = {"D1-under": (85.0, (0.8, -2.8, -0.85), (0.0, 0.2, 0.0), 1.8), "C1-why": (6.0, (-1.3, -0.5, -0.75), (0.0, 0.0, -0.05), 0.9),
           "E7-flash": (34.0, (-0.70, -1.45, -0.95), (0.0, 0.0, -0.10), 1.2), "E8-hidden": (24.0, (-0.50, -1.00, -0.45), (0.0, 0.0, -0.06), 0.8)}
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
-TORCH_W = {"E7-flash": (20.0, 2.2, (0.42, -1.05, -0.12)), "E8-hidden": (5.0, 24.0, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
+TORCH_W = {"E7-flash": (20.0, 2.2, (0.42, -1.05, -0.12)), "E8-hidden": (5.0, 3.2, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
 TORCH_SPOT = {"E7-flash": 24.0, "E8-hidden": 34.0}  # the spot's full angle, degrees
 XRAY = ("A2-xray", "E6-tug", "F2-pushpull")  # close x-rays: what is cleared throws no shadow on the coupling either
 HIDDEN_XRAY = ("E6-tug", "F2-pushpull")  # here the cleared shell is left out of the picture: no glass-like wheels or ghost trailer over the coupling
@@ -428,7 +428,8 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
     seen = hero(ctx, st)
 
     def pose_at(g):
-        state = st if g == f else tl.frame_state(max(0, min(n - 1, g)), segs)
+        # a neighbour across a cut is this shot's own move carried a frame past its edge (no frame is its own blur neighbour)
+        state = st if g == f else tl.carried_state(f, g, segs)
         pose_only(ctx, state, st)
         if state["segment"] not in STILL:  # (the two ends of the loop meet on a steady lens)
             centre, _ = RL.hero_box(seen)
@@ -436,8 +437,8 @@ def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
             RL.organic(ctx["cam"], tl.drift_time(g, state["segment"]), DAYLIGHT, target=Vector(at[:3]))
         return info
 
-    rec = RL.render_frame(ctx["realism"], pose_at, f, tl.FPS, segment_of=lambda g: tl.frame_state(max(0, min(n - 1, g)), segs)["segment"],
-                          hero=seen, path=path, last=n - 1, drift=False, no_blur=no_blur(ctx, st))
+    rec = RL.render_frame(ctx["realism"], pose_at, f, tl.FPS, segment_of=lambda g: st["segment"],
+                          hero=seen, path=path, last=n, drift=False, no_blur=no_blur(ctx, st))
     details = {k: rec.get(k) for k in ("dof", "keyed", "kept_sharp", "blur_from", "render_seconds")}
     details.update(samples=ctx["sc"].cycles.samples)
     return info, details
