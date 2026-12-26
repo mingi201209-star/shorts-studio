@@ -135,8 +135,9 @@ def _joined_capture(dst: Path) -> list[float]:
         for w in b["words"]:
             if " " in w["text"].strip():
                 text = text.replace(w["text"].strip(), w["text"].strip().replace(" ", JOIN), 1)
-        # a dash standing alone is a breath, not a word: it stays with the word before it
-        b["text"] = text.replace(" \u2014 ", f"{JOIN}\u2014 ")
+        # a dash standing alone is a breath, not a word: it stays with the word before it ("pin— fifty-one"), so no caption chunk
+        # holds a lone dash token the spoken words do not have (the caption word check reads Space-separated tokens)
+        b["text"] = text.replace(" \u2014 ", "\u2014 ")
     (dst / "capture.json").write_text(json.dumps(cap, indent=1))
     _tighten(dst)
     cap = json.loads((dst / "capture.json").read_text())
@@ -157,6 +158,11 @@ def main() -> dict:
         cma.build(Path(tmp) / "capture", raw, 60, trim=True, gap_s=GAP_S)
         for f in (raw / "audio-validation.json", raw / "film.ass"):
             f.write_text(f.read_text().replace(JOIN, " "))
+        # the beats' own text back to the script's spacing (a caption chunk keeps its dash on the word before it, so no lone dash token)
+        av = json.loads((raw / "audio-validation.json").read_text())
+        for b in av["beats"]:
+            b["narration_en"] = b["narration_en"].replace("\u2014 ", " \u2014 ")
+        (raw / "audio-validation.json").write_text(json.dumps(av, indent=2) + "\n")
         lead = raw
         for f in lead.glob("voice_*.wav"):
             shutil.copy(f, OUT / f.name)

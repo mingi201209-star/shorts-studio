@@ -1,5 +1,5 @@
 {
-  "text": "So why doesn't it snap? The pin isn't carrying the weight. That rides on a greased plate. That's the fifth wheel. It only pulls, steers, and holds \u2014 like a finger through a ring.",
+  "text": "So why doesn't it snap? The pin isn't carrying the weight. That rides on a greased plate. That's the fifth wheel. The pin only pushes, pulls, steers, and holds \u2014 like a finger through a ring.",
   "voice": "en-US-AndrewNeural",
   "rate": "-10%",
   "words": [
@@ -109,68 +109,78 @@
       "end": 7.161124
     },
     {
-      "text": "It",
+      "text": "The",
       "start": 7.563875,
-      "end": 7.786083
+      "end": 7.772208
+    },
+    {
+      "text": "pin",
+      "start": 7.786125,
+      "end": 8.036125
     },
     {
       "text": "only",
-      "start": 7.8,
-      "end": 8.05
+      "start": 8.05,
+      "end": 8.286125
+    },
+    {
+      "text": "pushes",
+      "start": 8.3,
+      "end": 8.897208
     },
     {
       "text": "pulls",
-      "start": 8.063875,
-      "end": 8.57775
+      "start": 9.175,
+      "end": 9.661125
     },
     {
       "text": "steers",
-      "start": 8.883333,
-      "end": 9.508333
+      "start": 9.980541,
+      "end": 10.577749
     },
     {
       "text": "and",
-      "start": 9.730541,
-      "end": 9.827749
+      "start": 10.813875,
+      "end": 10.911083
     },
     {
       "text": "holds",
-      "start": 9.841666,
-      "end": 10.383332
+      "start": 10.925,
+      "end": 11.466666
     },
     {
       "text": "like",
-      "start": 10.702791,
-      "end": 10.855582
+      "start": 11.813875,
+      "end": 11.966666
     },
     {
       "text": "a",
-      "start": 10.869458,
-      "end": 10.924999
+      "start": 11.980541,
+      "end": 12.049999
     },
     {
       "text": "finger",
-      "start": 10.938875,
-      "end": 11.369416
+      "start": 12.063875,
+      "end": 12.494416
     },
     {
       "text": "through",
-      "start": 11.383333,
-      "end": 11.549999
+      "start": 12.508333,
+      "end": 12.661124
     },
     {
       "text": "a",
-      "start": 11.563875,
-      "end": 11.633333
+      "start": 12.675,
+      "end": 12.744458
     },
     {
       "text": "ring",
-      "start": 11.647208,
-      "end": 11.994416
+      "start": 12.758333,
+      "end": 13.119458
     }
   ],
-  "duration": 12.408,
-  "audio_sha256": "7a4b0137f77ce52b4e3fe7a7d81ba9a72a6516e2bc27aeb6807735ea3ead2cff",
+  "duration": 13.536,
+  "audio_sha256": "cdea79699a9cec573c22e74ebe6cf2119adf812376f76c6636ee002418d8032f",
   "available_seconds": 10.9,
   "fits": false
 }

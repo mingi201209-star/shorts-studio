@@ -1,5 +1,5 @@
 {
-  "text": "Underneath. The truck backs in. Two steel jaws snap shut behind the pin's neck groove \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it \u2014 unless a hand pulls the handle. No hand, no escape.",
+  "text": "Underneath. The truck backs in. Two steel jaws snap shut around the pin's neck \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it \u2014 unless a hand pulls the handle. No hand, no escape.",
   "voice": "en-US-AndrewNeural",
   "rate": "-10%",
   "words": [
@@ -41,146 +41,141 @@
     {
       "text": "jaws",
       "start": 3.327791,
-      "end": 3.674999
+      "end": 3.702791
     },
     {
       "text": "snap",
-      "start": 3.688875,
-      "end": 4.036083
+      "start": 3.716666,
+      "end": 4.049999
     },
     {
       "text": "shut",
-      "start": 4.05,
+      "start": 4.063875,
       "end": 4.258333
     },
     {
-      "text": "behind",
+      "text": "around",
       "start": 4.272208,
-      "end": 4.702749
+      "end": 4.563874
     },
     {
       "text": "the",
-      "start": 4.716666,
-      "end": 4.786124
+      "start": 4.577791,
+      "end": 4.647249
     },
     {
       "text": "pin's",
-      "start": 4.8,
-      "end": 5.119458
+      "start": 4.661125,
+      "end": 5.008333
     },
     {
       "text": "neck",
-      "start": 5.133333,
-      "end": 5.355541
-    },
-    {
-      "text": "groove",
-      "start": 5.369458,
-      "end": 5.674999
+      "start": 5.022208,
+      "end": 5.299999
     },
     {
       "text": "CLANK",
-      "start": 5.716666,
-      "end": 6.202791
+      "start": 5.341666,
+      "end": 5.827791
     },
     {
       "text": "That's",
-      "start": 6.605541,
-      "end": 6.883332
+      "start": 6.230541,
+      "end": 6.508332
     },
     {
       "text": "the",
-      "start": 6.897208,
-      "end": 6.994416
+      "start": 6.522208,
+      "end": 6.619416
     },
     {
       "text": "locking",
-      "start": 7.008333,
-      "end": 7.397208
+      "start": 6.633333,
+      "end": 7.022208
     },
     {
       "text": "jaw",
-      "start": 7.411125,
-      "end": 7.77225
+      "start": 7.036125,
+      "end": 7.39725
     },
     {
       "text": "A",
-      "start": 8.175,
-      "end": 8.341666
+      "start": 7.8,
+      "end": 7.966666
     },
     {
       "text": "spring-loaded",
-      "start": 8.355541,
-      "end": 9.049999
+      "start": 7.980541,
+      "end": 8.674999
     },
     {
       "text": "plunger",
-      "start": 9.063875,
-      "end": 9.494416
+      "start": 8.688875,
+      "end": 9.119416
     },
     {
       "text": "locks",
-      "start": 9.508333,
-      "end": 9.883333
+      "start": 9.133333,
+      "end": 9.508333
     },
     {
       "text": "it",
-      "start": 9.897208,
-      "end": 10.008333
+      "start": 9.522208,
+      "end": 9.633333
     },
     {
       "text": "unless",
-      "start": 10.397208,
-      "end": 10.702749
+      "start": 10.022208,
+      "end": 10.327749
     },
     {
       "text": "a",
-      "start": 10.716666,
-      "end": 10.7583319
+      "start": 10.341666,
+      "end": 10.3833319
     },
     {
       "text": "hand",
-      "start": 10.772208,
-      "end": 11.174999
+      "start": 10.397208,
+      "end": 10.799999
     },
     {
       "text": "pulls",
-      "start": 11.188875,
-      "end": 11.480541
+      "start": 10.813875,
+      "end": 11.105541
     },
     {
       "text": "the",
-      "start": 11.494458,
-      "end": 11.563916
+      "start": 11.119458,
+      "end": 11.188916
     },
     {
       "text": "handle",
-      "start": 11.577791,
-      "end": 12.049999
+      "start": 11.202791,
+      "end": 11.674999
     },
     {
       "text": "No",
-      "start": 12.452791,
-      "end": 12.716666
+      "start": 12.077791,
+      "end": 12.341666
     },
     {
       "text": "hand",
-      "start": 12.730541,
-      "end": 13.077749
+      "start": 12.355541,
+      "end": 12.702749
     },
     {
       "text": "no",
-      "start": 13.494458,
-      "end": 13.633333
+      "start": 13.119458,
+      "end": 13.258333
     },
     {
       "text": "escape",
-      "start": 13.647208,
-      "end": 14.105541
+      "start": 13.272208,
+      "end": 13.730541
     }
   ],
-  "duration": 14.52,
-  "audio_sha256": "c2efc2bf85b37d0200eecac5ca63b14b3c651e82f8b64b3bf24eca1623d96424",
+  "duration": 14.16,
+  "audio_sha256": "85fcb6128a270d5632fefaee84fa7186e82e9e15c4051dcc8840e9833c4829c9",
   "available_seconds": 13.400000000000002,
   "fits": false
 }

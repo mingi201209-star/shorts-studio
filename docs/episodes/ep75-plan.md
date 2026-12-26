@@ -1,18 +1,19 @@
-# EP.75 · How One Tiny Steel Pin Holds a 40-Ton Semi Trailer 🔩
+# EP.75 · How One Tiny Steel Pin Holds a 40-Ton Semi Truck 🔩
 
 Stage 1 build on branch `ep75-kingpin-coupling`, from `12e2d562` (EP.73's branch; EP.74's modules were read as the template).
 Look: EP.66's daylight and worn metal, lit by a real sky and surfaced with scanned maps. Package and gates: EP.73/EP.74.
 
-**First frame:** an 80,000-lb loaded 53-ft dry van sweeping a highway curve, seen rear-three-quarter; card `40 TONS`.
+**First frame:** the drop itself — the tractor has eased out from under the 53-ft van, its kingpin has left the fifth wheel, and the nose is
+coming down onto the landing gear (yard, rear three-quarter, the same framing as `OPEN`); card `40 TONS`.
 **Last frame:** the same shot one frame before frame 0 (loop seam).
 
 [Narration plan](../../examples/episodes/ep75-audio/plan.json) · [Sources & facts](../../examples/episodes/ep75-facts/README.md)
 
 | Cut | Problem and response | Visible evidence |
 |---|---|---|
-| A1–A2 | A giant rig hangs on a sliver of steel. | The highway curve from frame 0; the x-ray dive to the greasy pin in the fifth wheel; a ghost mug silhouette around it. |
+| A1–A2 | A giant rig is held together by a sliver of steel. | The nose dropping from frame 0; the x-ray dive to the greasy pin in the fifth wheel; a ghost mug silhouette around it. |
 | B1–B3 | How crazy is the scale? | 53 ft of trailer passes by; the pin stands by a ruler (2.00 in · 50.8 mm); a diner mug tips and swallows it. |
-| C1–C6 | "Why doesn't it snap?" The pin is not carrying the weight. | The load column stops on the greased plate, not the pin; `FIFTH WHEEL`; pull / steer / lift arrows; finger-through-a-ring. |
+| C1–C6 | "Why doesn't it snap?" The pin is not carrying the weight. | The load column stops on the greased plate, not the pin; `FIFTH WHEEL`; push / pull / steer / lift arrows; finger-through-a-ring. |
 | D1–D7 | The cutaway payoff: locking jaws and the plunger. | Swoop underneath; open jaws; slow-mo snap into the neck groove; **CLANK** + `LOCKING JAWS`; spring-loaded plunger locks; a gloved hand pulls the release and it stays shut. |
 | E1–E8 | "Back in too high" — the high hook and the checks that catch it. | Air gap; pin skates across the top; jaws clamp on air; `HIGH HOOK`; the nose drops onto the landing gear; tug test; flashlight on the shut jaws, then a closer look down the throat: the jaws hide the pin. |
 | F1–F4 | Payoff name and the loop. | Back on the highway with the pin ghost; push/pull arrows; **"That's the kingpin."** + `KINGPIN`; the loop framing and question. |
@@ -22,30 +23,37 @@ Cards: `40 TONS`, `FIFTH WHEEL`, `LOCKING JAWS`, `HIGH HOOK`, `KINGPIN`. Nothing
 
 ## Decisions
 
-- **Hook without spoiling.** Line 1 ("This 40-ton rig hangs on steel smaller than a coffee mug.") names neither
+- **Hook without spoiling.** Line 1 ("This 40-ton rig is held together by steel smaller than a coffee mug.") names neither
   kingpin nor locking jaw. The title's payoff word **kingpin** is first said in line 6: line 6 starts at 83.8 %
-  and the word lands at 92.7 % of the narration (hook gate wants ≥ 70 %).
+  and the word lands at 92.8 % of the narration (hook gate wants ≥ 70 %).
 - **What carries the weight.** SAF-HOLLAND: "There is no vertical load applied through the kingpin." The
   film draws a load column stopping on the greased fifth-wheel plate and keeps the pin dim in that shot.
-- **What the pin does.** Pull (accelerating), push (braking), steer (pivot), resist lift — the D-value the
-  manufacturer describes.
+- **What the pin does.** The pin only pushes, pulls, steers, and holds: push (the wear ring ahead of it, braking), pull (the jaws
+  behind it, accelerating), steer (pivot), resist lift — the D-value the manufacturer describes. The line names the pin, not "it"
+  (the fifth wheel), so the reversal of line 3b is not undone by a pronoun.
+- **"No gap up top"** — the two flashlight shots of the old cut ("the jaws hide the pin") could not tell a good lock from a high hook:
+  a high-hooked fifth wheel has its jaws shut too. The new line is what an inspector checks: the joint is flush and the jaws sit around
+  the neck.
 - **The 2-inch pin is real size.** SAE J700: neck 2.000 in (50.80 mm), head 2.875 in, shoulder 2.812 in.
 - **Spring-loaded plunger, not spring-loaded jaws.** CHP 83.2: the locking device is held by spring force.
 - **Two jaw halves** (the common type); the single-jaw type exists (US 5,257,796) and is noted in the facts.
 - **"40-ton"** = 80,000 lb = 40 US short tons, the legal **gross combination** weight (23 CFR 658.17(b)); the
-  script says "40-ton rig" / "eighty-thousand-pound rig", never "a 40-ton trailer alone".
+  script says "40-ton rig" / "eighty thousand pounds", never "a 40-ton trailer alone".
 - **The drop is an illustration.** CDL: a high-hooked trailer "would come loose very easily". No statistics
   quoted (none readable).
-- **Pace, measured.** 30 shots in 55.56 s (1,334 frames, 32.4 cuts a minute, 0.98-3.49 s each); 161 words at 173.9 wpm as the pace gate
-  counts them (166 and 179.3 with the five free-standing dashes counted) on Andrew's own timings (Edge-TTS `en-US-AndrewNeural`, rate
-  -10 %, the second capture on the build server). *kingpin* lands at 92.7 % of the narration.
-- **"The jaws hide the pin"** (line 5) is CHP 83.2, 10.6.9(b). `E8-hidden` shows it and `E7-flash` keeps to it: no ray from either lens
-  reaches the pin. The second `locked` is an exempt claim: the lock is home already, the clause shows its result.
+- **Pace, measured.** 30 shots in 56.56 s (1,357 frames, 31.8 cuts a minute, 0.98-3.49 s each); 164 words at 174.0 wpm as the pace gate
+  counts them (179.3 with the free-standing dashes counted) on Andrew's own timings (Edge-TTS `en-US-AndrewNeural`, rate
+  -10 %, the third capture on the build server, 2026-12-26). *kingpin* lands at 92.8 % of the narration.
+- **"No gap up top, jaws shut around the pin"** (line 5) is CDL6 6.4.1 Step 13 (no space between the upper and lower fifth wheel; the
+  jaws closed around the shank) with CHP 83.2 10.6.9(b) (the kingpin is not visible when the jaws are fully engaged). `E8-hidden` shows
+  it and `E7-flash` keeps to it: no ray from either lens reaches the pin. The lone exemption left is `carrying` (line 3, a denial).
 - **Voice switch.** `benchmarks/kingpin_coupling/build_audio.py`, constant `VOICE`: `"andrew"` now. For ElevenLabs Christopher
   (`G17SuINrv2H9FC6nvetn`) put his six beats in `examples/episodes/ep75-audio/capture-christopher/` (the same `beat_NN` files and
   `capture.json`), set `VOICE = "christopher"`, rerun `python3 -m benchmarks.kingpin_coupling.build_audio`, then the timeline's gates:
   every cut, card and sound is keyed to words, so they move with him. `kingpin_timeline` reads the same constant.
-- **Loop.** `F4-loop` uses `A1-shock`'s exact camera; last frame is one frame before frame 0.
+- **Loop.** `F4-loop` uses `A1-shock`'s exact camera and the same drop curve: the tractor eases out over 2.8 s, the pin leaves the plate's
+  tail just before the seam, and frame 0 opens with the nose already 11 cm down; the last frame is one frame before frame 0
+  (`loop_seam` reads `gap` and `dz` as one-frame steps, the rest equal).
 
 ## The cutaway
 
@@ -60,7 +68,8 @@ Cards: `40 TONS`, `FIFTH WHEEL`, `LOCKING JAWS`, `HIGH HOOK`, `KINGPIN`. Nothing
 
 The lock is sawn in two ways: down the centreline (A2, C1, C2, D5, E1, E2, E6, F2) and with a window in the plate's top (C5, D2-D4, D7, E3); the ring in C6 is sawn
 in half so the pin shows inside it. The x-ray
-(A2, E6, F1, F2) fades the outer parts to clear edges. The loop: `F4-loop` runs `A1-shock`'s camera and road into frame 0, with no drift on
+(A2, E6, F1, F2) fades the outer parts to clear edges; in `E6-tug` and `F2-pushpull` the cleared shell (wheels, van, frame) is left out of
+ the picture rather than drawn as see-through glass. The loop: `F4-loop` runs `A1-shock`'s camera and drop into frame 0, with no drift on
 either.
 
 What the picture simplifies: the entering pin pushes the jaws shut and they snap home on the CLANK; the spring stretches as it drives the
@@ -113,7 +122,7 @@ two loud moments: the **CLANK** on the frame the jaws come home (word at 26.20 s
 
 | Shot | Sound |
 |---|---|
-| A1-shock | the rig at speed: tyres, wind, a diesel's throb |
+| A1-shock | the tractor eases out, the nose drops onto its legs and rattles |
 | A2-xray | a rising whoosh and a few glints as the steel clears, a breath as the mug appears |
 | B1-length | 53 feet of air going by |
 | B2-pin | struck steel on the cut, two ruler ticks on 'fifty-one' |
@@ -142,7 +151,7 @@ two loud moments: the **CLANK** on the frame the jaws come home (word at 26.20 s
 | F1-highway | the rig at speed again |
 | F2-pushpull | a thump for the push, a higher one for the pull |
 | F3-kingpin | the name's sting |
-| F4-loop | the rig at speed, running into frame 0 |
+| F4-loop | the tractor eases out, the top of the nose tips into frame 0 |
 
 ## Review log
 

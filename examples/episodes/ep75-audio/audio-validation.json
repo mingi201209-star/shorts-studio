@@ -2,387 +2,397 @@
  "status": "PASS",
  "voice": "andrew",
  "rate": "-10%",
- "seconds": 55.563,
+ "seconds": 56.557,
  "cues": [
   {
    "start": 0.06,
-   "end": 0.973333,
+   "end": 1.028875,
    "text": "This 40-ton rig"
   },
   {
-   "start": 0.9872080000000001,
-   "end": 1.959457,
-   "text": "hangs on steel"
+   "start": 1.042791,
+   "end": 1.889999,
+   "text": "is held together"
   },
   {
-   "start": 1.9733330000000002,
-   "end": 2.723332,
-   "text": "smaller than a"
+   "start": 1.9038750000000002,
+   "end": 3.153916,
+   "text": "by steel smaller"
   },
   {
-   "start": 2.737208,
-   "end": 3.515,
+   "start": 3.1677910000000002,
+   "end": 3.362207,
+   "text": "than a"
+  },
+  {
+   "start": 3.376125,
+   "end": 4.16775,
    "text": "coffee mug."
   },
   {
-   "start": 3.9649596666666667,
-   "end": 4.623833666666668,
+   "start": 4.617813999999999,
+   "end": 5.276687999999998,
    "text": "Fifty-three feet"
   },
   {
-   "start": 4.637750666666667,
-   "end": 5.221084666666668,
+   "start": 5.290604999999999,
+   "end": 5.873938999999998,
    "text": "of trailer."
   },
   {
-   "start": 5.381084666666666,
-   "end": 6.408834666666667,
+   "start": 6.033938999999998,
+   "end": 7.061688999999999,
    "text": "A two-inch steel"
   },
   {
-   "start": 6.422751666666667,
-   "end": 8.144959666666667,
-   "text": "pin \u2014\\Nfifty-one millimeters."
+   "start": 7.075605999999999,
+   "end": 8.797813999999999,
+   "text": "pin\u2014\\Nfifty-one millimeters."
   },
   {
-   "start": 8.304959666666667,
-   "end": 9.166083666666667,
+   "start": 8.957813999999999,
+   "end": 9.818938,
    "text": "A coffee mug"
   },
   {
-   "start": 9.179959666666667,
-   "end": 9.971584666666667,
+   "start": 9.832813999999999,
+   "end": 10.624438999999999,
    "text": "could swallow it."
   },
   {
-   "start": 10.421544333333333,
-   "end": 11.010418333333334,
+   "start": 11.074502999999998,
+   "end": 11.663376999999997,
    "text": "So why doesn't"
   },
   {
-   "start": 11.024335333333333,
-   "end": 11.579877333333332,
+   "start": 11.677293999999998,
+   "end": 12.232835999999997,
    "text": "it snap?"
   },
   {
-   "start": 11.739877333333332,
-   "end": 12.559294333333334,
+   "start": 12.392835999999997,
+   "end": 13.212252999999997,
    "text": "The pin isn't"
   },
   {
-   "start": 12.573211333333333,
-   "end": 13.517669333333334,
+   "start": 13.226169999999998,
+   "end": 14.170627999999997,
    "text": "carrying the weight."
   },
   {
-   "start": 13.677669333333332,
-   "end": 14.358210333333332,
+   "start": 14.330627999999997,
+   "end": 15.011168999999999,
    "text": "That rides on"
   },
   {
-   "start": 14.372127333333333,
-   "end": 15.302710333333334,
+   "start": 15.025085999999998,
+   "end": 15.955668999999997,
    "text": "a greased plate."
   },
   {
-   "start": 15.462710333333334,
-   "end": 15.86550133333333,
+   "start": 16.115668999999997,
+   "end": 16.518459999999997,
    "text": "That's the"
   },
   {
-   "start": 15.879376333333333,
-   "end": 16.573834333333334,
+   "start": 16.532335,
+   "end": 17.226792999999997,
    "text": "fifth wheel."
   },
   {
-   "start": 16.733834333333334,
-   "end": 17.747709333333333,
-   "text": "It only pulls,"
+   "start": 17.386792999999997,
+   "end": 18.109042999999996,
+   "text": "The pin only"
   },
   {
-   "start": 17.907709333333333,
-   "end": 19.345500333333334,
-   "text": "steers, and holds \u2014"
+   "start": 18.122918,
+   "end": 20.123459,
+   "text": "pushes, pulls, steers,"
   },
   {
-   "start": 19.505500333333334,
-   "end": 20.172125333333334,
-   "text": "like a finger"
+   "start": 20.283458999999997,
+   "end": 21.249041,
+   "text": "and holds\u2014 like"
   },
   {
-   "start": 20.186042333333333,
-   "end": 20.797125333333334,
-   "text": "through a ring."
+   "start": 21.262915999999997,
+   "end": 21.943499,
+   "text": "a finger through"
   },
   {
-   "start": 21.247085000000002,
-   "end": 21.794293000000003,
+   "start": 21.957374999999995,
+   "end": 22.401833,
+   "text": "a ring."
+  },
+  {
+   "start": 22.851896999999997,
+   "end": 23.399105,
    "text": "Underneath."
   },
   {
-   "start": 21.954293000000003,
-   "end": 22.482085000000005,
+   "start": 23.559105,
+   "end": 24.086897,
    "text": "The truck"
   },
   {
-   "start": 22.495960000000004,
-   "end": 23.023751000000004,
+   "start": 24.100772,
+   "end": 24.628563,
    "text": "backs in."
   },
   {
-   "start": 23.183751000000004,
-   "end": 24.155959000000003,
+   "start": 24.788563,
+   "end": 25.788563,
    "text": "Two steel jaws"
   },
   {
-   "start": 24.169835000000003,
-   "end": 25.183709000000004,
-   "text": "snap shut behind"
+   "start": 25.802438,
+   "end": 26.649646,
+   "text": "snap shut around"
   },
   {
-   "start": 25.197626000000003,
-   "end": 25.836501000000002,
-   "text": "the pin's neck"
+   "start": 26.663563,
+   "end": 27.094105,
+   "text": "the pin's"
   },
   {
-   "start": 25.850418,
-   "end": 26.683751000000004,
-   "text": "groove \u2014 CLANK!"
+   "start": 27.107979999999998,
+   "end": 27.913563,
+   "text": "neck\u2014 CLANK!"
   },
   {
-   "start": 26.843751000000005,
-   "end": 27.232626000000003,
+   "start": 28.073563,
+   "end": 28.462438,
    "text": "That's the"
   },
   {
-   "start": 27.246543000000003,
-   "end": 28.010460000000005,
+   "start": 28.476354999999998,
+   "end": 29.240272,
    "text": "locking jaw."
   },
   {
-   "start": 28.170460000000002,
-   "end": 29.489876000000006,
+   "start": 29.400271999999998,
+   "end": 30.719688,
    "text": "A spring-loaded plunger"
   },
   {
-   "start": 29.503793000000005,
-   "end": 30.469334000000003,
-   "text": "locks it \u2014 unless"
+   "start": 30.733605,
+   "end": 31.699146,
+   "text": "locks it\u2014 unless"
   },
   {
-   "start": 30.483251000000003,
-   "end": 31.247126000000005,
+   "start": 31.713063,
+   "end": 32.476938,
    "text": "a hand pulls"
   },
   {
-   "start": 31.261043000000004,
-   "end": 31.816584000000002,
+   "start": 32.490854999999996,
+   "end": 33.046395999999994,
    "text": "the handle."
   },
   {
-   "start": 31.976584000000006,
-   "end": 32.601542,
+   "start": 33.206396,
+   "end": 33.831354,
    "text": "No hand,"
   },
   {
-   "start": 32.761542,
-   "end": 33.372625,
+   "start": 33.991353999999994,
+   "end": 34.602436999999995,
    "text": "no escape."
   },
   {
-   "start": 33.82258466666667,
-   "end": 34.24983366666667,
+   "start": 35.052501,
+   "end": 35.479749999999996,
    "text": "Back in too"
   },
   {
-   "start": 34.26370966666667,
-   "end": 35.21537566666667,
+   "start": 35.493626,
+   "end": 36.445291999999995,
    "text": "high, the pin"
   },
   {
-   "start": 35.229250666666665,
-   "end": 35.95145866666667,
+   "start": 36.459166999999994,
+   "end": 37.181374999999996,
    "text": "skates across"
   },
   {
-   "start": 35.96537566666667,
-   "end": 36.46537566666667,
+   "start": 37.195291999999995,
+   "end": 37.695291999999995,
    "text": "the top."
   },
   {
-   "start": 36.62537566666667,
-   "end": 37.583708666666666,
+   "start": 37.855292,
+   "end": 38.813624999999995,
    "text": "The jaws clamp"
   },
   {
-   "start": 37.597583666666665,
-   "end": 38.05591666666667,
+   "start": 38.82749999999999,
+   "end": 39.285833,
    "text": "on air."
   },
   {
-   "start": 38.215916666666665,
-   "end": 39.035333666666666,
+   "start": 39.44583299999999,
+   "end": 40.265249999999995,
    "text": "It looks hooked..."
   },
   {
-   "start": 39.19533366666667,
-   "end": 40.18141666666667,
+   "start": 40.42525,
+   "end": 41.411333,
    "text": "until it drops."
   },
   {
-   "start": 40.34141666666667,
-   "end": 41.43866666666667,
+   "start": 41.571332999999996,
+   "end": 42.696332999999996,
    "text": "Truckers tug against"
   },
   {
-   "start": 41.45254166666667,
-   "end": 42.57087466666667,
+   "start": 42.710249999999995,
+   "end": 43.828582,
    "text": "locked brakes, then"
   },
   {
-   "start": 42.58474966666667,
-   "end": 43.04308266666667,
+   "start": 43.842458,
+   "end": 44.314665999999995,
    "text": "check with a"
   },
   {
-   "start": 43.05695866666667,
-   "end": 44.189208666666666,
-   "text": "flashlight \u2014 if it's"
+   "start": 44.328582999999995,
+   "end": 45.683040999999996,
+   "text": "flashlight\u2014 no gap"
   },
   {
-   "start": 44.203083666666664,
-   "end": 45.07141566666667,
-   "text": "locked right, the"
+   "start": 45.696915999999995,
+   "end": 46.634707,
+   "text": "up top, jaws"
   },
   {
-   "start": 45.085332666666666,
-   "end": 45.73812466666667,
-   "text": "jaws hide"
+   "start": 46.648582,
+   "end": 47.148582,
+   "text": "shut around"
   },
   {
-   "start": 45.75199966666667,
-   "end": 46.18258266666667,
+   "start": 47.162499,
+   "end": 47.59304099999999,
    "text": "the pin."
   },
   {
-   "start": 46.63254233333334,
-   "end": 47.39312533333334,
+   "start": 48.043105,
+   "end": 48.789770999999995,
    "text": "On the highway,"
   },
   {
-   "start": 47.532000333333336,
-   "end": 48.907000333333336,
-   "text": "an\\Neighty-thousand-pound rig"
+   "start": 48.886979999999994,
+   "end": 49.914770999999995,
+   "text": "eighty thousand pounds"
   },
   {
-   "start": 48.920875333333335,
-   "end": 49.906958333333336,
+   "start": 49.92864599999999,
+   "end": 50.90085499999999,
    "text": "pushes and pulls"
   },
   {
-   "start": 49.920875333333335,
-   "end": 50.25420833333334,
+   "start": 50.914770999999995,
+   "end": 51.261979,
    "text": "on one"
   },
   {
-   "start": 50.26808333333334,
-   "end": 50.89308333333334,
+   "start": 51.275895999999996,
+   "end": 51.886979999999994,
    "text": "little pin."
   },
   {
-   "start": 51.05308333333334,
-   "end": 51.955874333333334,
+   "start": 52.04698,
+   "end": 52.94977099999999,
    "text": "That's the kingpin."
   },
   {
-   "start": 52.11587433333334,
-   "end": 52.754749333333336,
+   "start": 53.109770999999995,
+   "end": 53.748645999999994,
    "text": "So why does"
   },
   {
-   "start": 52.768624333333335,
-   "end": 53.296415333333336,
+   "start": 53.76252099999999,
+   "end": 54.29031199999999,
    "text": "it hold?"
   },
   {
-   "start": 53.45641533333334,
-   "end": 54.06749833333334,
+   "start": 54.450312,
+   "end": 55.061395,
    "text": "Now you know"
   },
   {
-   "start": 54.08141533333334,
-   "end": 54.873040333333336,
+   "start": 55.075312,
+   "end": 55.866935999999995,
    "text": "what's underneath."
   }
  ],
  "beats": [
   {
    "start": 0,
-   "end": 3.904959666666667,
-   "narration_en": "This 40-ton rig hangs on steel smaller than a coffee mug.",
-   "source_audio_sha256": "e3b6fa0372ddda3dc68c9e51658b342b38e0b65165924ee74385dc73642af34b"
+   "end": 4.557813999999999,
+   "narration_en": "This 40-ton rig is held together by steel smaller than a coffee mug.",
+   "source_audio_sha256": "a21b87dede1fcde9d3a38d0ddab95755d6cfdd1d16edf2d555b10c6e7f897bfc"
   },
   {
-   "start": 3.904959666666667,
-   "end": 10.361544333333333,
+   "start": 4.557813999999999,
+   "end": 11.014502999999998,
    "narration_en": "Fifty-three feet of trailer. A two-inch steel pin \u2014 fifty-one millimeters. A coffee mug could swallow it.",
-   "source_audio_sha256": "870c582f4d18216b399559567c2f23f293d898c90110ddce03b394f1421c9e02"
+   "source_audio_sha256": "41ebbf7f84fb8001af8bd36bc246b6c7151faa727f0daebd2ea68648605e785c"
   },
   {
-   "start": 10.361544333333333,
-   "end": 21.187085000000003,
-   "narration_en": "So why doesn't it snap? The pin isn't carrying the weight. That rides on a greased plate. That's the fifth wheel. It only pulls, steers, and holds \u2014 like a finger through a ring.",
-   "source_audio_sha256": "e4d0666577981d54f8ae89cc75b2e578af168ca5a2261c4787113358cc5385c0"
+   "start": 11.014502999999998,
+   "end": 22.791897,
+   "narration_en": "So why doesn't it snap? The pin isn't carrying the weight. That rides on a greased plate. That's the fifth wheel. The pin only pushes, pulls, steers, and holds \u2014 like a finger through a ring.",
+   "source_audio_sha256": "445d4608ce20a2de60ae64e86cdc75032b7d1632135023990893cd2493432738"
   },
   {
-   "start": 21.187085000000003,
-   "end": 33.76258466666667,
-   "narration_en": "Underneath. The truck backs in. Two steel jaws snap shut behind the pin's neck groove \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it \u2014 unless a hand pulls the handle. No hand, no escape.",
-   "source_audio_sha256": "f606de03a6a1980d367a18cd62d4942d45d36924d1fc22dae848aa7934f8e743"
+   "start": 22.791897,
+   "end": 34.992501,
+   "narration_en": "Underneath. The truck backs in. Two steel jaws snap shut around the pin's neck \u2014 CLANK! That's the locking jaw. A spring-loaded plunger locks it \u2014 unless a hand pulls the handle. No hand, no escape.",
+   "source_audio_sha256": "5b9d1def5a83afa89b984229bc1ce3b3507ea6d626c742390ca19fc9a613f556"
   },
   {
-   "start": 33.76258466666667,
-   "end": 46.57254233333334,
-   "narration_en": "Back in too high, the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. Truckers tug against locked brakes, then check with a flashlight \u2014 if it's locked right, the jaws hide the pin.",
-   "source_audio_sha256": "062e52d93b3a5b450ae4e11ca93679611f2a18dc181277bf99d046ddac7a7a1a"
+   "start": 34.992501,
+   "end": 47.983104999999995,
+   "narration_en": "Back in too high, the pin skates across the top. The jaws clamp on air. It looks hooked... until it drops. Truckers tug against locked brakes, then check with a flashlight \u2014 no gap up top, jaws shut around the pin.",
+   "source_audio_sha256": "7377b9f65ce2a70a23f474654bc919a4205b4222fbba35c77975125dd45d4289"
   },
   {
-   "start": 46.57254233333334,
-   "end": 55.263,
-   "narration_en": "On the highway, an eighty-thousand-pound rig pushes and pulls on one little pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
-   "source_audio_sha256": "983d36dad0e184789a7fc8541bf73718d980978d0c5d8593b660ff7df73bc84a"
+   "start": 47.983104999999995,
+   "end": 56.257,
+   "narration_en": "On the highway, eighty thousand pounds pushes and pulls on one little pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
+   "source_audio_sha256": "33fc0035fee9605869eda15e6ed240f009d7071ade3ab88b9c1bcb47adc26d54"
   }
  ],
  "silence_gaps": [
-  0.377104,
-  0.409958,
-  0.364708,
-  0.378771,
-  0.303271,
-  0.350438,
-  0.402562,
-  0.345187
+  0.364646,
+  0.409167,
+  0.364771,
+  0.333937,
+  0.30325,
+  0.39775,
+  0.385979,
+  0.357667
  ],
  "loudness": {
   "integrated_lufs": -16.4,
   "loudness_range_lu": 2.5,
   "true_peak_dbfs": -1.5,
   "shot_integrated_lufs": [
-   -16.8,
+   -17.0,
    -16.4,
    -16.2,
-   -16.9,
-   -15.6,
-   -16.9,
-   -15.8,
-   -16.6,
-   -17.1,
-   -15.6,
-   -16.3
+   -17.3,
+   -16.8,
+   -16.3,
+   -15.7,
+   -16.7,
+   -16.7,
+   -16.1,
+   -15.9
   ]
  },
  "production_approved": false,
- "narration_sha256": "ee896ac854c18fc6b8c3ac579b6128e3c63661525f69097de13a5662728179d3",
+ "narration_sha256": "6eecf603f942d1927b0c3f74c023c62d2c1c6258e0b5d7397240c0fd09396a92",
  "first_word_onsets": [
   0.27,
   0.33,

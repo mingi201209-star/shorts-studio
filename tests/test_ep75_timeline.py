@@ -35,7 +35,7 @@ def test_timeline_gate(name):
 
 
 def test_the_words_are_measured():
-    assert not tl.estimated() and tl.frame_count() == 1334 and 53 <= tl.film_seconds() <= 57 and tl.first_word_s() < 0.15
+    assert not tl.estimated() and tl.frame_count() == 1357 and 53 <= tl.film_seconds() <= 57 and tl.first_word_s() < 0.15
     assert len(tl.segments()) == 30 and [c["text"] for c in tl.cards()] == ["40 TONS", "FIFTH WHEEL", "LOCKING JAWS", "HIGH HOOK", "KINGPIN"]
 
 
@@ -77,6 +77,31 @@ def test_visible_action_fails_on_a_frozen_film():
     still = tl.frame_state(0)
     frozen = [dict(r, **{k: v for k, v in still.items() if k not in ("frame", "segment", "t", "film_t", "u")}) for r in rows()[::6]]
     assert len(tl.visible_action(frozen)["problems"]) > 5
+
+
+def test_visible_action_runs_on_the_renderers_info_keys_alone():
+    """The silent review's rows hold only what render_kingpin_film.INFO writes: the render record carries nothing else."""
+    from benchmarks.kingpin_coupling import render_kingpin_film as R
+
+    info = [{k: r[k] for k in R.INFO} for r in rows()]
+    assert set(R.INFO) == set(info[0]) and "locked" in R.INFO
+    assert tl.visible_action(info)["status"] == "PASS", tl.visible_action(info)["problems"]
+
+
+def test_captions_build_from_the_audio_and_fit_the_margins():
+    """The final assembly's captions: every caption chunk matches the spoken words (no lone dash), and no line passes the margins."""
+    import re as _re
+
+    from benchmarks.kingpin_coupling import assemble_kingpin_film as film
+
+    audio = json.loads((tl.AUDIO_DIR / "audio-validation.json").read_text())
+    for cue in audio["cues"]:
+        tokens = cue["text"].replace(r"\N", " ").split(" ")
+        assert "\u2014" not in tokens, cue["text"]
+        assert not _re.search(r"(^|\s)\u2014", cue["text"]), cue["text"]
+    ass = film.captions_ass(audio, (tl.AUDIO_DIR / "film.ass").read_text(encoding="utf8"))
+    widest = film.base.widest_popped_px(ass)
+    assert widest <= film.base.captions.MAX_LINE_PX, f"a caption line is {widest:.0f} px with its word popped (max {film.base.captions.MAX_LINE_PX})"
 
 
 def test_stills_cover_the_film_and_the_request_asks_for_them():

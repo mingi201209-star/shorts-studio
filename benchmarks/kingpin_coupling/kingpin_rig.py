@@ -92,7 +92,7 @@ REG = {
     "Mug": (P.mug, "ceramic", "mug", 35, "S"), "Ghost mug": (P.mug, "ghost_mug", "fx", 35, "S"), "Rule": (lambda: P.ruler()[0], "machined", "rule", 30, "S"), "Rule marks": (lambda: P.ruler()[1], "ink", "rule", 0, "S"),
     "Throat ring": (lambda: P.ring_block()[0], "cast", "throat_ring", 30, "S"), "Ring stand": (lambda: P.ring_block()[1], "bracket", "ring_stand", 30, "S"),
     "Glove": (P.glove, "leather", "glove", 0, "S"), "Sleeve": (P.sleeve, "cloth", "glove", 0, "S"), "Torch": (lambda: P.torch()[0], "anodised", "torch", 30, "S"), "Torch lens": (lambda: P.torch()[1], "lens", "torch", 30, "S"),
-    "Load arrows": (X.load_arrows, "chalk", "graphic", 30, "S"), "Load column": (X.load_column, "column", "graphic", 30, "S"), "Pull arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Steer arrow": (X.arc_arrow, "chalk", "graphic", 30, "S"),
+    "Load arrows": (X.load_arrows, "chalk", "graphic", 30, "S"), "Load column": (X.load_column, "column", "graphic", 30, "S"), "Push arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Pull arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Steer arrow": (X.arc_arrow, "chalk", "graphic", 30, "S"),
     "Lift arrow": (lambda: X.arrow(0.115, 0.055), "chalk", "graphic", 30, "S"), "Push side arrow": (lambda: X.arrow(0.135, 0.050), "chalk", "graphic", 30, "S"), "Pull side arrow": (lambda: X.arrow(0.135, 0.050), "chalk", "graphic", 30, "S"),
     "Torch beam": (X.beam, "beam", "fx", 0, "S"), "Grease bead": (F.bead, "grease", "fx", 0, "S"), "Lip grease": (F.lip_grease, "grease", "fx", 40, "S"),
     **{f"Grease blob {i}": ((lambda i=i: P.grease_blob(i)), "grease", "fx", 0, "S") for i in range(8)},

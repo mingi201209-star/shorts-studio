@@ -175,12 +175,12 @@ def _onsets(rows, name: str) -> list[tuple[float, str]]:
 
 ROAD, YARD = -23.0, -30.0  # dB: the rig at speed under every highway shot; an idling diesel in the yard
 CUES = {  # shot: what is heard in it (docs/episodes/ep75-plan.md prints this table)
-    "A1-shock": "the rig at speed: tyres, wind, a diesel's throb", "A2-xray": "a rising whoosh and a few glints as the steel clears, a breath as the mug appears", "B1-length": "53 feet of air going by",
+    "A1-shock": "the tractor eases out, the nose drops onto its legs and rattles", "A2-xray": "a rising whoosh and a few glints as the steel clears, a breath as the mug appears", "B1-length": "53 feet of air going by",
     "B2-pin": "struck steel on the cut, two ruler ticks on 'fifty-one'", "B3-mug": "the mug's knock, then the pin dropping into it", "C1-why": "the rig again, one tight tick of stress", "C2-weight": "the load lands on the plate, a low creak",
     "C3-plate": "grease pressed flat, twice", "C4-fifthwheel": "a soft clang", "C5-work": "a tok for the pull, a small squeal for the steer, a clunk for the hold", "C6-ring": "a slide and a clean click", "D1-under": "a deep swell, brake air, a creak",
     "D2-align": "three small ticks", "D3-snap": "a slow sweep and the jaws' creak", "D4-clank": "CLANK, then a splat of grease; a thud for the tug", "D5-plunger": "the plunger's slide, its spring, a click home", "D6-release": "the latch, the handle's slide and stop",
     "D7-nohand": "two dull tugs that move nothing", "E1-high": "a diesel idling in a yard, brake air", "E2-skate": "steel skating over greased steel", "E3-air": "a hollow snap with no ring at all", "E4-looks": "the yard, almost quiet", "E5-drop": "the nose lands on its legs and rattles",
-    "E6-tug": "the engine lugs, the frame creaks", "E7-flash": "the torch's click", "E8-hidden": "the yard, almost quiet: only the shut jaws, then a whoosh out", "F1-highway": "the rig at speed again", "F2-pushpull": "a thump for the push, a higher one for the pull", "F3-kingpin": "the name's sting", "F4-loop": "the rig at speed, running into frame 0",
+    "E6-tug": "the engine lugs, the frame creaks", "E7-flash": "the torch's click", "E8-hidden": "the yard, almost quiet: only the shut jaws, then a whoosh out", "F1-highway": "the rig at speed again", "F2-pushpull": "a thump for the push, a higher one for the pull", "F3-kingpin": "the name's sting", "F4-loop": "the tractor eases out, the top of the nose tips into frame 0",
 }
 
 
@@ -222,7 +222,7 @@ def render(n_samples: int) -> tuple[dict, list]:
     gust = track(lambda r: 0.75 + 0.25 * math.sin(2 * math.pi * 3 / film_s * r["t"] + 0.7))
     throb = 0.62 + 0.38 * np.sin(2 * np.pi * round(22.0 * film_s) / film_s * t_film)  # (whole turns over the film, so the loop meets itself)
     scene += road * db(ROAD) * (_band_noise(n_samples, 70, 900, rng) * throb + 0.30 * gust * _band_noise(n_samples, 1000, 5000, rng))
-    yard = track(lambda r: {"E4-looks": 0.55, "E6-tug": 1.8}.get(r["segment"], 1.0) if r["segment"][0] in "DE" and r["place"] == "yard" else 0.0)
+    yard = track(lambda r: {"E4-looks": 0.55, "E6-tug": 1.8, "A1-shock": 1.3, "F4-loop": 1.2}.get(r["segment"], 1.0) if (r["segment"][0] in "DE" or r["segment"] in ("A1-shock", "F4-loop")) and r["place"] == "yard" else 0.0)
     lug = np.interp(np.arange(len(rows)), np.arange(len(rows)), [1 - 0.06 * r.get("tug", 0.0) for r in rows])[fi]
     ph = 2 * np.pi * np.cumsum(27.0 * lug) / SR
     scene += yard * db(YARD) * (np.sin(ph) + 0.7 * np.sin(2 * ph + 0.4) + 0.4 * np.sin(3 * ph) + 0.5 * _band_noise(n_samples, 60, 300, rng))
@@ -243,6 +243,7 @@ def render(n_samples: int) -> tuple[dict, list]:
         one_shot(by[label]["t0"] + late, sig, gain, what, by[label])
     W = tl.word_at
     # one: the rig, the x-ray, the mug
+    start("A1-shock", _boom(rng), -12.0, "the nose lands on its legs", 0.23)
     start("A2-xray", _sweep(rng, 400, 6000, 0.60, 0.6), -22.0, "the lens dives in")
     glints = np.zeros(int(0.7 * SR))
     for at in np.sort(rng.uniform(0.0, 0.5, 9)):

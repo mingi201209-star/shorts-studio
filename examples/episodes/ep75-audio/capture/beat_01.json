@@ -1,5 +1,5 @@
 {
-  "text": "This 40-ton rig hangs on steel smaller than a coffee mug.",
+  "text": "This 40-ton rig is held together by steel smaller than a coffee mug.",
   "voice": "en-US-AndrewNeural",
   "rate": "-10%",
   "words": [
@@ -11,56 +11,66 @@
     {
       "text": "40-ton",
       "start": 0.391666,
-      "end": 0.947249
+      "end": 0.961124
     },
     {
       "text": "rig",
-      "start": 0.961125,
-      "end": 1.183333
+      "start": 0.975,
+      "end": 1.238875
     },
     {
-      "text": "hangs",
-      "start": 1.197208,
-      "end": 1.599999
+      "text": "is",
+      "start": 1.252791,
+      "end": 1.377791
     },
     {
-      "text": "on",
-      "start": 1.613875,
-      "end": 1.738875
+      "text": "held",
+      "start": 1.391666,
+      "end": 1.627791
+    },
+    {
+      "text": "together",
+      "start": 1.641666,
+      "end": 2.099999
+    },
+    {
+      "text": "by",
+      "start": 2.113875,
+      "end": 2.280541
     },
     {
       "text": "steel",
-      "start": 1.752791,
-      "end": 2.169457
+      "start": 2.294458,
+      "end": 2.780583
     },
     {
       "text": "smaller",
-      "start": 2.183333,
-      "end": 2.724999
+      "start": 2.794458,
+      "end": 3.363916
     },
     {
       "text": "than",
-      "start": 2.738875,
-      "end": 2.863875
+      "start": 3.377791,
+      "end": 3.502791
     },
     {
       "text": "a",
-      "start": 2.877791,
-      "end": 2.933332
+      "start": 3.516666,
+      "end": 3.572207
     },
     {
       "text": "coffee",
-      "start": 2.947208,
-      "end": 3.349999
+      "start": 3.586125,
+      "end": 3.975
     },
     {
       "text": "mug",
-      "start": 3.363875,
-      "end": 3.725
+      "start": 3.988875,
+      "end": 4.37775
     }
   ],
-  "duration": 4.152,
-  "audio_sha256": "e3b6fa0372ddda3dc68c9e51658b342b38e0b65165924ee74385dc73642af34b",
+  "duration": 4.8,
+  "audio_sha256": "a21b87dede1fcde9d3a38d0ddab95755d6cfdd1d16edf2d555b10c6e7f897bfc",
   "available_seconds": 4.4,
-  "fits": true
+  "fits": false
 }
