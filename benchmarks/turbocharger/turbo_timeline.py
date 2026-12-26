@@ -329,7 +329,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "E1-boost":
         s.update(flows=BREATH + _packed(gap=8.5))
     elif label == "E2-knock":
-        s.update(crank=turn(28, 62), fire=0.6, knock=go(5, "knock", 1, -0.06, 0.12))
+        s.update(crank=turn(28, 62), fire=0.95, knock=go(5, "knock", 1, -0.06, 0.12))
     elif label == "E3-pressure":
         s.update(flap=0.0, flows=EXHAUST[:1])
     elif label == "E4-flap":

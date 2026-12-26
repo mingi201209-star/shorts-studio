@@ -199,10 +199,11 @@ def motes(st) -> tuple[np.ndarray, np.ndarray]:
     shake = 1.0 + 3.0 * st["knock"]
     P = np.stack([x, y, low + h * z], 1) + shake * np.stack([np.sin(2 * math.pi * (1.1 * f + j[:, k]) * (1 + j[:, k])) for k in range(3)], 1) * (1.4, 0.5, 1.4)
     P[:, 2] = np.clip(P[:, 2], low, top + 8.0)
+    P[:, :2] *= np.minimum(1.0, 41.5 / np.maximum(np.hypot(P[:, 0], P[:, 1]), 1e-9))[:, None]  # (inside the liner, however hard it shakes)
     n = np.arange(MOTES) / MOTES
     R = np.where(n < max(st["air"], st["fire"]), 0.40 + 0.55 * size, 0.0)
     if st["fire"] > 0:
-        R = R * 1.35
+        R = R * 0.85
     return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
 
 

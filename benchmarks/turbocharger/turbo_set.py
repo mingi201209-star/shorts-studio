@@ -298,7 +298,7 @@ def _ico():
     global _ICO
     if _ICO is None:
         bm = bmesh.new()
-        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
         _ICO = np.array([v.co for v in bm.verts]), [tuple(v.index for v in f.verts) for f in bm.faces]
         bm.free()
     return _ICO

@@ -283,7 +283,7 @@ def wastegate():
     flap = moved(lathe([(9.4, 0.0), (9.6, 0.6), (9.6, 2.6), (8.4, 3.4), (4.0, 3.6), (4.0, 7.0), (3.2, 7.8)], 48, "x"), (x0, 0, rv - pz))
     arm = xprism([(-3.6, 0.0), (3.8, 0.0), (3.4, -36.0), (2.0, -48.5), (-4.6, -48.5), (-4.9, -36.0)], -3.2, 3.2)
     lever = xprism([(4.2, -4.2), (4.6, 4.2), (-LEVER, 3.6), (-LEVER - 3.4, 1.8), (-LEVER - 3.4, -1.8), (-LEVER, -3.6)], -3.6, 3.6)
-    pin = moved(lathe([(3.0, 0.0), (3.0, 21.0)], 24, "y"), (0, -6.0, 0))
+    pin = moved(lathe([(3.0, 0.0), (3.0, 20.0)], 24, "y"), (0, -5.0, 0))
     head = moved(lathe([(4.6, 0.0), (4.6, 2.4)], 24, "y"), (0, -6.0, 0))
     end = moved(lathe([(1.9, 0.0), (1.9, 11.0)], 20, "y"), (-LEVER, -5.5, 0))
     return join(flap, arm, lever, pin, head, end)
@@ -292,8 +292,8 @@ def wastegate():
 def actuator_rod():
     """The rod, its eye at the origin and its length up along z."""
     eye = moved(ring([(2.0, 0), (4.6, 0), (4.6, 2.6), (2.0, 2.6)], 28, "y"), (0, -6.9, 0))
-    neck = box((-1.6, -6.9, 4.2), (1.6, -4.3, 12.0))
-    bridge = box((-1.6, -6.9, 9.0), (1.6, 1.6, 12.2))
+    neck = box((-1.6, -6.8, 4.2), (1.6, -4.4, 12.0))
+    bridge = box((-1.9, -7.2, 9.0), (1.9, 1.9, 12.4))
     return join(eye, neck, bridge, lathe([(1.8, 10.5), (1.8, 58.0)], 24))
 
 
@@ -306,7 +306,7 @@ def actuator():
 def bracket():
     strip = box((1.6, 10.0, 25.0), (10.6, 13.0, 131.5))
     plate = box((1.6, -14.0, 128.9), (56.0, 14.0, 131.97), 3.0)
-    gusset = xprism([(1.6, 112.0), (4.6, 112.0), (24.0, 129.2), (1.6, 129.2)], 10.0, 13.0)
+    gusset = xprism([(2.0, 112.0), (4.6, 112.0), (24.0, 129.2), (2.0, 129.2)], 10.4, 12.6)
     studs = [moved(prism([(2.6 * math.cos(math.radians(60 * k)), 2.6 * math.sin(math.radians(60 * k))) for k in range(6)], 0, 3.0), (CAN_X + d, 0, 126.0)) for d in (-9.0, 9.0)]
     return join(strip, plate, gusset, *studs)
 
@@ -336,7 +336,7 @@ def _yr(r0, r1, y0, y1, n=96, a0=0.0, a1=2 * math.pi):
 
 def slice_housing():
     body = _yr(BORE, 23.0, 0.0, 26.0)
-    lug = box((-24.0, 0.0, -61.98), (24.0, 26.0, -40.0), 3.0)
+    lug = box((-24.0, 0.4, -61.9), (24.0, 25.6, -40.0), 3.0)
     base = box((-40.0, -10.0, -61.98), (40.0, 46.0, -55.0), 5.0)
     return merge(plain(body, CUT), lug, base)
 
