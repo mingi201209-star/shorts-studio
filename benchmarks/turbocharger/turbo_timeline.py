@@ -244,7 +244,7 @@ SHOTS = [
     shot("G2-floats", (7, "oil"), look("slice", (0, 0, 0), -16, 8, 40, 0.10), part="inner film"),
     shot("G3-limits", (7, "a"), look("turbo", (54, 0, 68), 38, 8, 64, 0.10), part="flap"),
     shot("G4-cools", (7, "fins"), look("cooler", (30, 20, TZ8 - 14), 16, 8, 120, 0.09), part="open tubes"),
-    shot(REVEAL, (7, "that's"), look("turbo", (0, 0, 36), 24, 11, 184, 0.09), "TURBOCHARGER", "turbocharger"),
+    shot(REVEAL, (7, "that's"), look("turbo", (0, 0, 36), 8, 11, 184, 0.09), "TURBOCHARGER", "turbocharger"),
     shot("G6-loop", (7, "and"), OPEN, push=0.0, subject="both wheels"),
 ]
 CARDS = [(s["card"], s["card_at"], nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]
@@ -329,7 +329,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "E1-boost":
         s.update(flows=BREATH + _packed(gap=8.5))
     elif label == "E2-knock":
-        s.update(crank=turn(22, 58), fire=0.9, knock=go(5, "knock", 1, -0.06, 0.12))
+        s.update(crank=turn(28, 62), fire=0.6, knock=go(5, "knock", 1, -0.06, 0.12))
     elif label == "E3-pressure":
         s.update(flap=0.0, flows=EXHAUST[:1])
     elif label == "E4-flap":

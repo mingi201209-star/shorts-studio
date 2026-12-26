@@ -120,7 +120,7 @@ def hot_wheel():
     return shine(mt, WW._mix(mt, k, (0.55, 0.018, 0.002), (1.0, 0.125, 0.010)), mul(mt, k, spots, HEAT["wheel"]))
 
 
-HEAT = {"wheel": 1.25, "scroll": 0.55, "arrow": 0.55, "ember": 2.2}
+HEAT = {"wheel": 1.25, "scroll": 0.55, "arrow": 0.55, "ember": 1.5}
 
 
 def hot_iron():
@@ -282,6 +282,8 @@ def build_parts(Mt) -> dict:
         if name == "Turbine housing":
             drilled(o, [(np.asarray(v) * K, f) for v, f in [G.port_cutter()]])
             heat_attribute(o)
+        if name == "Coolant":
+            drilled(o, [(np.asarray(v) * K, f) for v, f in G.boss_cutters()])
         if name == "Head":
             drilled(o, [(np.asarray(v) * K, f) for v, f in G.port_cutters()])
             for p in o.data.polygons:  # (the sawn front of the block)

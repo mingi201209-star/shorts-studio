@@ -260,7 +260,7 @@ def pose_only(ctx, st):
     ctx["marks"]["air"].set(C, none if burn or not ctx["fx"] else r)
     ctx["marks"]["fire"].set(C, r if burn and ctx["fx"] else none)
     ctx["marks"]["air"].obj.color = (*((0.72, 0.47, 0.30) if st["heat"] > 0.5 else sim.AIR), 1)
-    ctx["marks"]["fire"].obj.color = (*((1.0, 0.62, 0.30) if st["knock"] > 0.5 else sim.HOT), 1)
+    ctx["marks"]["fire"].obj.color = (*((1.0, 0.30, 0.05) if st["knock"] > 0.5 else sim.HOT), 1)
     ctx["marks"]["mist"].set(*sim.spray(st))
     ctx["marks"]["mist"].obj.color = (0.86, 0.93, 1.0, 1)
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)

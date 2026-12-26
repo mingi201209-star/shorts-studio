@@ -41,7 +41,7 @@ def crown(phi):
     return crank_slider(phi)[1] + 29.8
 
 
-OPEN_SIDE = ("turbine_wheel", "turbine_housing", "wastegate", "actuator_rod")  # taken off in D9, to look at the shield behind them
+OPEN_SIDE = ("turbine_wheel", "compressor_wheel", "turbine_housing", "wastegate", "actuator_rod")  # taken off in D9, to look at the shield behind them
 
 
 def pose(st) -> dict:
@@ -80,7 +80,7 @@ def pose(st) -> dict:
     phi = math.radians(st["crank"])
     (cx, cz), pin = crank_slider(phi)
     put("Crank", (0, 0, G.CRANK_Z), G.rot("y", phi))
-    jar = 0.35 * math.sin(2.1 * st["frame"]) if st["knock"] > 0.5 else 0.0
+    jar = 0.08 * math.sin(2.1 * st["frame"]) if st["knock"] > 0.5 else 0.0
     put("Piston", (jar, 0, pin))
     put("Rod", (jar, 0, pin), G.rot("y", math.atan2(jar - cx, pin - cz)))
     for name, s, lift in (("Intake valve", -1, st["inlet"]), ("Exhaust valve", 1, st["outlet"])):
@@ -202,7 +202,7 @@ def motes(st) -> tuple[np.ndarray, np.ndarray]:
     n = np.arange(MOTES) / MOTES
     R = np.where(n < max(st["air"], st["fire"]), 0.40 + 0.55 * size, 0.0)
     if st["fire"] > 0:
-        R = R * 1.7
+        R = R * 1.35
     return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
 
 
@@ -224,16 +224,16 @@ def spray(st) -> tuple[np.ndarray, np.ndarray]:
 # ---------------------------------------------------------------- groups: what a shot is about
 
 ALL = lambda V: np.ones(len(V), bool)  # noqa: E731
-_front = lambda V: V[:, 1] < 30.0  # noqa: E731  (the pipes that run off behind are left out)
+_front = lambda V: V[:, 1] < 3.0  # noqa: E731  (the sawn faces: they carry the whole outline)
 GROUPS = {
     "compressor wheel": [("Compressor wheel", ALL)], "turbine wheel": [("Turbine wheel", lambda V: V[:, 0] > 24.0)],
     "both wheels": [("Compressor wheel", ALL), ("Turbine wheel", ALL)],
     "shaft end": [("Slice shaft", lambda V: V[:, 1] < 1.0)], "crank": [("Crank", lambda V: V[:, 1] < 26.0)],
     "piston": [("Piston", lambda V: V[:, 1] < 20.0)], "cylinder": [("Barrel", lambda V: (V[:, 1] < 30) & (np.abs(V[:, 0]) < 54))],
     "intake valve": [("Intake valve", ALL)], "exhaust valve": [("Exhaust valve", ALL)], "runner": [("Runner", ALL)], "exhaust stub": [("Exhaust stub", ALL)],
-    "outer film": [("Slice outer film", lambda V: V[:, 1] < 1.0)], "inner film": [("Slice inner film", lambda V: V[:, 1] < 1.0)],
-    "journal bearing": [("Slice bearing", lambda V: V[:, 1] < 1.0)], "oil films": [("Oil films", lambda V: (V[:, 1] < 3.0) & (np.abs(V[:, 2]) < 8.0))],
-    "coolant": [("Coolant", lambda V: V[:, 1] < 4.0)], "heat shield": [("Heat shield", ALL)],
+    "outer film": [("Slice outer film", lambda V: V[:, 1] < 1.0)], "inner film": [("Slice inner film", lambda V: V[:, 1] < 1.0), ("Coke inner", ALL)],
+    "journal bearing": [("Slice bearing", lambda V: V[:, 1] < 1.0)], "oil films": [("Oil films", lambda V: (V[:, 1] < 0.6) & (np.abs(V[:, 2]) < 8.0))],
+    "coolant": [("Coolant", lambda V: V[:, 1] < 0.6)], "heat shield": [("Heat shield", ALL)],
     "actuator": [("Actuator", ALL)], "flap": [("Wastegate", lambda V: V[:, 2] < 6.0)], "wastegate": [("Wastegate", ALL)],
     "nozzle": [("Nozzle", ALL)], "compressor": [("Compressor housing", lambda V: (V[:, 1] < 30) & (V[:, 0] > -72))],
     "scroll": [("Compressor housing", lambda V: (V[:, 1] < 12) & (V[:, 2] > 30) & (V[:, 2] < 69))],
@@ -268,7 +268,7 @@ def group_points(st, name, P=None) -> np.ndarray:
 TURNS = {
     "compressor wheel": ("Compressor wheel", (1, 0, 0), (-38.0, 0, 0), (-28.0, 0.0, 25.4)),
     "turbine wheel": ("Turbine wheel", (1, 0, 0), (38.0, 0, 0), (34.0, 0.0, 22.8)),
-    "shaft end": ("Slice shaft", (0, 1, 0), (0, -5.0, 0), (0, -7.0, 6.6)),
+    "shaft end": ("Slice shaft", (0, 1, 0), (0, -2.2, 0), (0, -4.0, 6.6)),
     "crank": ("Crank", (0, 1, 0), (0, 11.0, 0), (0, 11.0, 66.0)),
 }
 

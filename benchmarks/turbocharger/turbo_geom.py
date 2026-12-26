@@ -22,8 +22,10 @@ AXIS = 105.0  # the shaft's height over the bench
 STATIONS = {"turbo": (0.0, 0.0, AXIS), "slice": (420.0, 0.0, 62.0), "engine": (900.0, 0.0, 0.0), "cooler": (1420.0, 0.0, 0.0)}
 CUT = 1  # the material slot of a sawn face
 
-TURBINE = dict(xm=30.25, rv=48.0, h=4.75, a0=13.5, a1=9.5, wall=4.5, collar=16.0, face=23.2, lip=28.5, back=25.5, out=20.2, tube=26.5, end=66.0, tip=24.2)
-COMPRESSOR = dict(xm=26.0, rv=50.0, h=2.5, a0=14.5, a1=9.0, wall=3.5, collar=15.0, face=22.2, lip=29.0, back=23.5, out=19.2, tube=23.0, end=74.0, tip=26.8)
+TURBINE = dict(xm=30.25, rv=48.0, h=4.75, a0=13.5, a1=9.5, wall=4.5, collar=16.0, face=23.2, lip=28.5, back=25.5, out=20.2, tube=26.5, end=66.0, tip=24.2,
+               shroud=((37.0, 21.6), (41.5, 20.2)))
+COMPRESSOR = dict(xm=26.0, rv=50.0, h=2.5, a0=14.5, a1=9.0, wall=3.5, collar=15.0, face=22.2, lip=29.0, back=23.5, out=19.2, tube=23.0, end=74.0, tip=26.8,
+                  shroud=((30.5, 23.1), (33.0, 21.6), (36.0, 20.6), (40.0, 19.8), (45.0, 19.3)))  # (follows its wheel's tips 0.7 mm off)
 SHAFT_R, FILM_IN, BEARING_OUT, BORE = 4.0, 4.6, 7.0, 7.6
 PIVOT = (60.0, 92.0)  # the wastegate's pin (x, z over the shaft)
 LEVER, OPEN_DEG = 24.0, 30.0
@@ -120,7 +122,7 @@ def housing_loop(H, a):
     out += [(xm - c * math.sin(q), rv - c * math.cos(q)) for q in np.linspace(p, 2 * math.pi - p, 44)]
     right = xm + h
     out += [(right, H["tip"] + 3.0)]
-    out += [tuple(q) for q in curve([(right, H["tip"]), (right + 2.0, H["out"] + 1.4), (right + 6.5, H["out"]), (H["end"] - 8, H["out"])], 7)]
+    out += [tuple(q) for q in curve([(right, H["tip"])] + [tuple(q) for q in H["shroud"]] + [(H["end"] - 8, H["out"])], 7)]
     out += [(H["end"], H["out"] + 1.6), (H["end"], H["tube"] + 1.6), (H["end"] - 4.0, H["tube"] + 1.6), (H["end"] - 5.0, H["tube"])]
     q0 = -math.radians(62)
     q1 = -2 * math.pi + math.acos(min((rv - 34.5) / skin, math.cos(math.radians(22))))
@@ -159,8 +161,7 @@ def compressor_housing():
 def centre_housing():
     """The iron between the two wheels: a sleeve for the bearing, a water jacket round it, an oil way in at the top and a wide one out."""
     parts = [half_ring(-22, 22, BORE, 11.5), half_ring(-22, -14, 11.5, 30.0), half_ring(18, 22, 11.5, 30.0), half_ring(-14, 18, 22.5, 30.0)]
-    boss = box((-7.5, -0.5, 10.5), (1.5, 8.0, 24.0))
-    sump = box((-6.0, -0.5, -24.0), (10.0, 10.0, -10.5))
+    boss, sump = box(*BOSS), box(*SUMP)
     foot = box((-10.0, -0.02, -40.0), (13.0, 24.0, -28.5), 2.0)
     union = moved(prism([(6.2 * math.cos(math.radians(60 * k)), 6.2 * math.sin(math.radians(60 * k))) for k in range(6)], 0, 7.0), (-3.0, 7.0, 27.5))
     bolts = []
@@ -177,8 +178,16 @@ def heat_shield():
     return half_lathe(lambda a: [(22.15, 9.0), (22.9, 9.0), (22.9, 20.0), (23.05, 28.0), (23.05, 29.9), (22.3, 29.9), (22.15, 20.0)])
 
 
+BOSS, SUMP = ((-7.5, -0.5, 10.5), (1.5, 8.0, 24.0)), ((-6.0, -0.5, -24.0), (10.0, 10.0, -10.5))  # the iron round the oil's way in and its way out
+
+
+def boss_cutters():
+    """The room those two take in the water jacket, right in to the sleeve (whose round side falls away under a square boss)."""
+    return [box(tuple(np.array(a) - LIFT - (0, 2, z0)), tuple(np.array(b) + LIFT + (0, 0, z1))) for (a, b), z0, z1 in ((BOSS, 2.5, 0.0), (SUMP, 0.0, 2.5))]
+
+
 def coolant():
-    """The water in the jacket, its sawn face just proud of nothing: it ends with the iron."""
+    """The water in the jacket: it ends with the iron, and goes round the two oil ways (boss_cutters)."""
     g = LIFT * 2
     return half_ring(-14 + g, 18 - g, 11.5 + g, 22.5 - g)
 
@@ -349,9 +358,9 @@ def slice_film(inner):
 def slice_shaft():
     """The shaft's end with the two flats and the balancing cut one can follow."""
     r = SHAFT_R * SL
-    body = lathe([(0.0, -5.0), (r - 1.0, -5.0), (r, -4.0), (r, 32.0), (0.0, 32.0)], 96, "y")
-    key = box((-1.3, -7.4, 1.6), (1.3, -4.8, r - 1.1))
-    hub = lathe([(0.0, -6.2), (2.4, -6.2), (2.4, -4.8), (0.0, -4.8)], 32, "y")
+    body = lathe([(0.0, -2.2), (r - 0.8, -2.2), (r, -1.4), (r, 32.0), (0.0, 32.0)], 96, "y")
+    key = box((-1.3, -4.0, 1.6), (1.3, -2.0, r - 1.1))
+    hub = lathe([(0.0, -3.2), (2.4, -3.2), (2.4, -2.0), (0.0, -2.0)], 32, "y")
     return join(body, key, hub)
 
 
@@ -430,7 +439,7 @@ def valve_spring():
 
 def piston():
     """The pin at the origin; the crown 32 mm above it, three rings let into the wall."""
-    r = 42.9
+    r = 43.08
     prof = [(0.0, 26.0), (34.0, 26.0), (38.0, -26.0), (r, -26.0)]
     for z in (12.0, 18.0, 24.0):
         prof += [(r, z), (r - 2.2, z), (r - 2.2, z + 1.8), (r, z + 1.8)]
@@ -453,7 +462,7 @@ def crank():
     arc = [(62.0 * math.cos(a), 62.0 * math.sin(a)) for a in np.linspace(math.radians(200), math.radians(340), 20)]
     web = arc + [(40.0, 10.0), (28.0, THROW + 12.0), (18.0, THROW + 24.0), (0.0, THROW + 28.0), (-18.0, THROW + 24.0), (-28.0, THROW + 12.0), (-40.0, 10.0)]
     body = xprism(web, 11.0, 25.0)
-    pin = moved(lathe([(16.98, -12.0), (16.98, 12.0)], 40, "y"), (0, 0, THROW))
+    pin = moved(lathe([(16.9, -12.0), (16.9, 12.0)], 40, "y"), (0, 0, THROW))
     cap = moved(lathe([(7.0, -13.2), (7.0, -11.5)], 24, "y"), (0, 0, THROW))
     journal = lathe([(21.0, 24.0), (21.0, 44.5)], 48, "y")
     marks = [moved(lathe([(4.6, 9.6), (4.6, 11.5)], 24, "y"), (x, 0, -38.0)) for x in (-24.0, 0.0, 24.0)]
@@ -463,7 +472,7 @@ def crank():
 def crankcase():
     """The plate behind that carries the crank and the cylinder."""
     plate = box((-78.0, 45.0, LIFT), (78.0, 57.0, 169.98), 0.0)
-    foot = box((-90.0, 24.0, LIFT), (90.0, 90.0, 9.0), 5.0)
+    foot = box((-90.0, 26.5, LIFT), (90.0, 90.0, 9.0), 5.0)
     boss = moved(ring([(21.1, 0), (32.0, 0), (32.0, 11.2), (21.1, 11.2)], 48, "y"), (0, 34.0, CRANK_Z))
     return join(plate, foot, boss)
 
