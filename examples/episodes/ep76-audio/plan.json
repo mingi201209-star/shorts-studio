@@ -1,0 +1,44 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "This tiny fan spins 200,000 RPM, 25 times faster than the engine turning it.",
+     "start": 0,
+     "end": 4.41
+    },
+    {
+     "narration_en": "More power means burning more fuel. And more fuel needs more air. But a normal engine only gets air at atmospheric pressure. No extra air, no extra power.",
+     "start": 4.8,
+     "end": 13.7
+    },
+    {
+     "narration_en": "So it uses exhaust it was throwing away. Hot gas spins this wheel. That's the turbine. A second wheel, on the same shaft, packs fresh air into the engine. That's the compressor. More air. More power.",
+     "start": 14.09,
+     "end": 25.67
+    },
+    {
+     "narration_en": "But that shaft can top 200,000 RPM, next to exhaust at up to 1,050 degrees Celsius. So it rides on oil. One film outside the bearing. One film inside. That's the journal bearing. Shut off hot, and that oil can bake into carbon. So coolant and a heat shield hold the heat back.",
+     "start": 26.06,
+     "end": 41.95
+    },
+    {
+     "narration_en": "Next problem. Too much boost. The engine can knock, and get damaged. So at a set pressure, like one bar, a flap opens. Exhaust skips the turbine. Boost stops climbing. That's the wastegate. In 1962, Oldsmobile held boost to six PSI, and still sprayed in water and alcohol to stop knock.",
+     "start": 42.34,
+     "end": 58.96
+    },
+    {
+     "narration_en": "But squeezed air gets hot. At 15 pounds of boost, it can gain 180 degrees Fahrenheit. Hot air is thinner, and knocks sooner. So it goes through these thin fins first. Good ones are 70 to 80 percent effective. That's the intercooler.",
+     "start": 59.35,
+     "end": 72.73
+    },
+    {
+     "narration_en": "Exhaust spins it. Oil floats it. A flap limits it. Fins cool its air. That's the turbocharger. And it all hangs on one part.",
+     "start": 73.12,
+     "end": 80.38
+    }
+   ]
+  }
+ ]
+}
