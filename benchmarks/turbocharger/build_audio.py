@@ -31,6 +31,49 @@ MAX_PAUSE = 0.16  # a pause inside a line longer than this is cut down to it (as
 KEEP = {}  # (line, word): a longer breath after this word
 
 
+WEAK = {"a", "an", "the", "to", "of", "at", "by", "in", "on", "and", "its", "it's", "that's", "than", "like", "so", "but", "up", "this", "these", "one", "each", "no", "as", "it", "through", "more", "can", "and", "from"}
+UNITS = {"rpm", "psi", "degrees", "percent", "pounds", "bar", "times"}
+CHUNK_PX = 890  # a caption chunk's width at the burned size with its widest word popped: one row
+
+
+def _px(text: str) -> float:
+    from benchmarks.hydrolock.assemble_hydro_film import CAPTION_SIZE
+    from benchmarks.identity import captions
+
+    keep, captions.SIZE = captions.SIZE, CAPTION_SIZE
+    try:
+        return captions.line_px(text)
+    finally:
+        captions.SIZE = keep
+
+
+def caption_chunks(text: str) -> list[tuple[int, int]]:
+    """[(first word, end)] of the caption chunks: two to four words that belong together. A chunk ends at a comma or a full stop when it
+    can, never parts a number from its unit when it need not, does not end on a small word that leans on the next, and fits one row (or, a short sentence of its own, two)."""
+    w = text.split()
+    core = [t.lower().strip(".,!?") for t in w]
+    best = {0: (0.0, None)}
+    for k in range(1, len(w) + 1):
+        for j in range(max(0, k - 4), k):
+            if j not in best:
+                continue
+            chunk = " ".join(w[j:k])
+            if len(chunk) > 24:
+                continue
+            two_rows = k - j > 1 and _px(chunk.replace(JOIN, " ")) + 0.14 * max(map(_px, w[j:k])) > CHUNK_PX
+            cost = 0.8 * two_rows + 1.0 + {1: 1.6, 2: 0.25, 3: 0.0, 4: 0.2}[k - j]
+            cost += 4.0 * sum(t[-1] in ".!?" for t in w[j:k - 1]) + 1.5 * sum(t[-1] == "," for t in w[j:k - 1])
+            if k < len(w) and w[k - 1][-1] not in ".,!?":
+                cost += 0.6 + (1.2 if core[k - 1] in WEAK else 0.0) + (2.5 if core[k] in UNITS else 0.0)
+            if best[j][0] + cost < best.get(k, (1e9,))[0]:
+                best[k] = (best[j][0] + cost, j)
+    out, k = [], len(w)
+    while k:
+        out.append((best[k][1], k))
+        k = best[k][1]
+    return out[::-1]
+
+
 def tighten_words(
     line: int, words: list[dict]
 ) -> tuple[list[dict], list[tuple[float, float]], float]:
@@ -146,7 +189,7 @@ def main() -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp) / "raw"
         onsets = _joined_capture(Path(tmp) / "capture")
-        cma.build(Path(tmp) / "capture", raw, 60, trim=True, gap_s=GAP_S)
+        cma.build(Path(tmp) / "capture", raw, 90, grouper=caption_chunks, trim=True, gap_s=GAP_S)  # (trim: the length is the voice's own)
         for f in (raw / "audio-validation.json", raw / "film.ass"):
             f.write_text(f.read_text().replace(JOIN, " "))
         lead = raw

@@ -196,7 +196,7 @@ def oil_films():
     inner = half_lathe(lambda a: [(-18, SHAFT_R + g), (18, SHAFT_R + g), (18, FILM_IN - g), (7, FILM_IN - g), (6, FILM_IN + 0.9 - g), (-6, FILM_IN + 0.9 - g), (-7, FILM_IN - g), (-18, FILM_IN - g)])
     feed = box((-4.6, -0.75, 7.2), (-1.4, 1.5, 30.0))
     cross = box((-3.8, -0.75, 4.2), (-2.2, 1.0, 7.4))
-    drain = box((-3.0, -0.75, -40.0), (7.0, 5.0, -7.2))
+    drain = box((-1.5, -0.75, -40.0), (5.5, 5.0, -7.2))
     return merge(outer, inner, plain(feed, CUT), plain(cross, CUT), plain(drain, CUT))
 
 
@@ -578,7 +578,7 @@ def parts() -> dict:
         "Turbine housing": (turbine_housing(), "turbo", "turbine_housing", ("hot iron", "sawn iron")),
         "Compressor housing": (compressor_housing(), "turbo", "compressor_housing", (alu, "sawn aluminium")),
         "Centre housing": (centre_housing(), "turbo", "centre_housing", (iron, "sawn iron")),
-        "Heat shield": (heat_shield(), "turbo", "heat_shield", ("stainless", "sawn iron")),
+        "Heat shield": (heat_shield(), "turbo", "heat_shield", ("scorched", "sawn iron")),
         "Coolant": (coolant(), "turbo", "coolant", ("coolant", "coolant")),
         "Journal bearing": (bearing(), "turbo", "journal_bearing", ("bronze", "bronze")),
         "Oil films": (oil_films(), "turbo", "oil", ("oil", "oil")),

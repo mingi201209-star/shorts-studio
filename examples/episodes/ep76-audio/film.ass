@@ -1,0 +1,90 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.86,Caption,,0,0,0,,This tiny fan
+Dialogue: 0,0:00:00.88,0:00:03.60,Caption,,0,0,0,,spins 200,000 RPM,
+Dialogue: 0,0:00:03.76,0:00:05.36,Caption,,0,0,0,,25 times faster
+Dialogue: 0,0:00:05.37,0:00:05.97,Caption,,0,0,0,,than the engine
+Dialogue: 0,0:00:05.98,0:00:06.56,Caption,,0,0,0,,turning it.
+Dialogue: 0,0:00:07.01,0:00:07.61,Caption,,0,0,0,,More power
+Dialogue: 0,0:00:07.62,0:00:09.00,Caption,,0,0,0,,means burning more fuel.
+Dialogue: 0,0:00:09.16,0:00:09.85,Caption,,0,0,0,,And more fuel
+Dialogue: 0,0:00:09.87,0:00:10.70,Caption,,0,0,0,,needs more air.
+Dialogue: 0,0:00:10.86,0:00:11.57,Caption,,0,0,0,,But a normal
+Dialogue: 0,0:00:11.58,0:00:12.68,Caption,,0,0,0,,engine only gets air
+Dialogue: 0,0:00:12.69,0:00:14.07,Caption,,0,0,0,,at atmospheric pressure.
+Dialogue: 0,0:00:14.23,0:00:15.23,Caption,,0,0,0,,No extra air,
+Dialogue: 0,0:00:15.39,0:00:16.37,Caption,,0,0,0,,no extra power.
+Dialogue: 0,0:00:16.82,0:00:17.95,Caption,,0,0,0,,So it uses exhaust
+Dialogue: 0,0:00:17.96,0:00:18.93,Caption,,0,0,0,,it was throwing away.
+Dialogue: 0,0:00:19.09,0:00:19.66,Caption,,0,0,0,,Hot gas
+Dialogue: 0,0:00:19.68,0:00:20.61,Caption,,0,0,0,,spins this wheel.
+Dialogue: 0,0:00:20.77,0:00:21.80,Caption,,0,0,0,,That's the turbine.
+Dialogue: 0,0:00:21.96,0:00:22.87,Caption,,0,0,0,,A second wheel,
+Dialogue: 0,0:00:23.03,0:00:24.05,Caption,,0,0,0,,on the same shaft,
+Dialogue: 0,0:00:24.20,0:00:25.05,Caption,,0,0,0,,packs fresh air
+Dialogue: 0,0:00:25.06,0:00:25.78,Caption,,0,0,0,,into the engine.
+Dialogue: 0,0:00:25.94,0:00:27.08,Caption,,0,0,0,,That's the compressor.
+Dialogue: 0,0:00:27.24,0:00:27.83,Caption,,0,0,0,,More air.
+Dialogue: 0,0:00:27.99,0:00:28.80,Caption,,0,0,0,,More power.
+Dialogue: 0,0:00:29.25,0:00:30.22,Caption,,0,0,0,,But that shaft spins
+Dialogue: 0,0:00:30.23,0:00:31.47,Caption,,0,0,0,,right beside exhaust,
+Dialogue: 0,0:00:31.63,0:00:31.93,Caption,,0,0,0,,at up to
+Dialogue: 0,0:00:31.95,0:00:34.16,Caption,,0,0,0,,1,050 degrees Celsius.
+Dialogue: 0,0:00:34.32,0:00:35.05,Caption,,0,0,0,,So it rides
+Dialogue: 0,0:00:35.07,0:00:35.57,Caption,,0,0,0,,on oil.
+Dialogue: 0,0:00:35.73,0:00:36.96,Caption,,0,0,0,,One film outside
+Dialogue: 0,0:00:36.98,0:00:37.50,Caption,,0,0,0,,the bearing.
+Dialogue: 0,0:00:37.66,0:00:38.89,Caption,,0,0,0,,One film inside.
+Dialogue: 0,0:00:39.05,0:00:39.87,Caption,,0,0,0,,That's the journal
+Dialogue: 0,0:00:39.88,0:00:40.32,Caption,,0,0,0,,bearing.
+Dialogue: 0,0:00:40.48,0:00:41.33,Caption,,0,0,0,,Shut off hot,
+Dialogue: 0,0:00:41.49,0:00:42.12,Caption,,0,0,0,,and that oil
+Dialogue: 0,0:00:42.13,0:00:43.27,Caption,,0,0,0,,can bake into carbon.
+Dialogue: 0,0:00:43.43,0:00:44.44,Caption,,0,0,0,,So coolant and
+Dialogue: 0,0:00:44.45,0:00:45.56,Caption,,0,0,0,,a heat shield hold
+Dialogue: 0,0:00:45.58,0:00:46.27,Caption,,0,0,0,,the heat back.
+Dialogue: 0,0:00:46.72,0:00:47.32,Caption,,0,0,0,,Next problem.
+Dialogue: 0,0:00:47.48,0:00:48.50,Caption,,0,0,0,,Too much boost.
+Dialogue: 0,0:00:48.66,0:00:49.67,Caption,,0,0,0,,The engine can knock,
+Dialogue: 0,0:00:49.83,0:00:50.66,Caption,,0,0,0,,and get damaged.
+Dialogue: 0,0:00:50.82,0:00:51.23,Caption,,0,0,0,,So at
+Dialogue: 0,0:00:51.24,0:00:52.06,Caption,,0,0,0,,a set pressure,
+Dialogue: 0,0:00:52.22,0:00:53.00,Caption,,0,0,0,,like one bar,
+Dialogue: 0,0:00:53.16,0:00:54.09,Caption,,0,0,0,,a flap opens.
+Dialogue: 0,0:00:54.25,0:00:55.16,Caption,,0,0,0,,Exhaust skips
+Dialogue: 0,0:00:55.18,0:00:55.87,Caption,,0,0,0,,the turbine.
+Dialogue: 0,0:00:56.03,0:00:57.20,Caption,,0,0,0,,Boost stops climbing.
+Dialogue: 0,0:00:57.36,0:00:58.46,Caption,,0,0,0,,That's the wastegate.
+Dialogue: 0,0:00:58.62,0:01:01.32,Caption,,0,0,0,,In 1962, Oldsmobile held
+Dialogue: 0,0:01:01.33,0:01:02.71,Caption,,0,0,0,,boost to six PSI,
+Dialogue: 0,0:01:02.87,0:01:03.69,Caption,,0,0,0,,and still sprayed
+Dialogue: 0,0:01:03.70,0:01:05.05,Caption,,0,0,0,,in water and alcohol.
+Dialogue: 0,0:01:05.50,0:01:06.00,Caption,,0,0,0,,But squeezed
+Dialogue: 0,0:01:06.02,0:01:06.80,Caption,,0,0,0,,air gets hot.
+Dialogue: 0,0:01:06.96,0:01:08.55,Caption,,0,0,0,,At 15 pounds of boost,
+Dialogue: 0,0:01:08.66,0:01:09.18,Caption,,0,0,0,,it can gain
+Dialogue: 0,0:01:09.19,0:01:11.22,Caption,,0,0,0,,180 degrees Fahrenheit.
+Dialogue: 0,0:01:11.38,0:01:12.32,Caption,,0,0,0,,Hot air is thinner,
+Dialogue: 0,0:01:12.48,0:01:13.32,Caption,,0,0,0,,and knocks sooner.
+Dialogue: 0,0:01:13.48,0:01:14.19,Caption,,0,0,0,,So it goes
+Dialogue: 0,0:01:14.20,0:01:14.84,Caption,,0,0,0,,through these thin
+Dialogue: 0,0:01:14.85,0:01:15.71,Caption,,0,0,0,,fins first.
+Dialogue: 0,0:01:15.87,0:01:17.07,Caption,,0,0,0,,Good ones are 70
+Dialogue: 0,0:01:17.08,0:01:18.47,Caption,,0,0,0,,to 80 percent effective.
+Dialogue: 0,0:01:18.63,0:01:19.73,Caption,,0,0,0,,That's the intercooler.
+Dialogue: 0,0:01:20.18,0:01:21.11,Caption,,0,0,0,,Exhaust spins it.
+Dialogue: 0,0:01:21.27,0:01:22.18,Caption,,0,0,0,,Oil floats it.
+Dialogue: 0,0:01:22.34,0:01:23.43,Caption,,0,0,0,,A flap limits it.
+Dialogue: 0,0:01:23.59,0:01:24.68,Caption,,0,0,0,,Fins cool its air.
+Dialogue: 0,0:01:24.84,0:01:26.25,Caption,,0,0,0,,That's the turbocharger.
+Dialogue: 0,0:01:26.41,0:01:26.95,Caption,,0,0,0,,And it all
+Dialogue: 0,0:01:26.96,0:01:27.92,Caption,,0,0,0,,hangs on one part.

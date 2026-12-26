@@ -1,0 +1,371 @@
+"""EP.76. The meshes of turbo_geom as Blender objects, their materials and the light.
+
+The light and the colour rule are EP.66's: one real sky with its sun, muted worn metal, nothing painted bright. The castings read Poly
+Haven's scans (turbo_assets, CC0) box-mapped in the part's own coordinates. The only things that shine by themselves are what is hot:
+the turbine wheel and the scroll's skin (a gradient that follows the gas, brightest where it arrives), the embers and the small arrows."""
+
+from __future__ import annotations
+
+import math
+
+import bmesh
+import bpy
+import numpy as np
+
+from benchmarks.doorhandle import door_real as R
+from benchmarks.wheel_off import wheel_set as WS
+from benchmarks.wheel_off import wheel_world as WW
+
+from . import turbo_assets as TA
+from . import turbo_geom as G
+from . import turbo_sim as sim
+
+SUN_FROM = (-0.62, -0.78)  # over the lens's left shoulder: it looks into the sawn-open housings
+K = G.MM * G.SCALE  # metres a drawn millimetre
+_l, M, _n = WS._l, WW._math, WS._n
+
+
+def tex(mt, name, kind, vec, size, blend=0.25):
+    """A 2K scan box-mapped at size metres a tile."""
+    mp = _n(mt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.0 / size,) * 3
+    _l(mt, vec, mp.inputs["Vector"])
+    n = mt.node_tree.nodes.new("ShaderNodeTexImage")
+    n.image = bpy.data.images.load(str(TA.PH / "tex" / f"{name}_{kind}_2k.jpg"), check_existing=True)
+    n.projection, n.projection_blend = "BOX", blend
+    if kind != "diff":
+        n.image.colorspace_settings.name = "Non-Color"
+    _l(mt, mp.outputs["Vector"], n.inputs["Vector"])
+    return n.outputs["Color"]
+
+
+def mul(mt, *v):
+    out = v[0]
+    for w in v[1:]:
+        out = M(mt, "MULTIPLY", out, w)
+    return out
+
+
+def stretched(mt, co, scale, detail=4.0):
+    mp = _n(mt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = scale
+    _l(mt, co, mp.inputs["Vector"])
+    return WW._noise(mt, mp.outputs["Vector"], 1.0, detail)
+
+
+def finish(mt, colour=None, rough=None, metallic=None, normal=None):
+    b = R.bsdf(mt)
+    for v, name in ((colour, "Base Color"), (rough, "Roughness"), (metallic, "Metallic"), (normal, "Normal")):
+        if v is not None:
+            if isinstance(v, (int, float)):
+                b.inputs[name].default_value = v
+            elif isinstance(v, tuple):
+                b.inputs[name].default_value = (*v, 1)
+            else:
+                _l(mt, v, b.inputs[name])
+    return mt
+
+
+def info_colour(mt):
+    return _n(mt, "ShaderNodeObjectInfo").outputs["Color"]
+
+
+def shine(mt, colour, strength):
+    b = R.bsdf(mt)
+    for v, name in ((colour, "Emission Color"), (strength, "Emission Strength")):
+        if isinstance(v, (int, float)):
+            b.inputs[name].default_value = v
+        elif isinstance(v, tuple):
+            b.inputs[name].default_value = (*v, 1)
+        else:
+            _l(mt, v, b.inputs[name])
+    return mt
+
+
+# ---------------------------------------------------------------- metals
+
+
+def cast(name, tone, rough=0.62, metal=0.85, rust=0.0, size=0.16, bump=0.55):
+    """A sand casting: the scan's grain in the relief, soot and dust in the low spots, a little rust where there is iron."""
+    mt = R.pbr(name, tone, rough, metal)
+    co = WW._co(mt)
+    blotch = WW._noise(mt, co, 14.0, 6.0, 0.62)
+    col = WW._mix(mt, WW._ramp(mt, blotch, 0.32, 0.70), tone, tuple(0.58 * v for v in tone))
+    if rust:
+        k = WW._ramp(mt, WW._noise(mt, co, 19.0, 7.0, 0.68), 0.52, 0.70, 0.0, rust)
+        col = WW._mix(mt, k, col, WW._hsv(mt, tex(mt, "rust_coarse_01", "diff", co, size), s=0.80, v=0.70))
+    r = WW._ramp(mt, WW._bw(mt, tex(mt, "rust_coarse_01", "rough", co, size)), 0.2, 0.9, rough - 0.14, rough + 0.20)
+    grain = WW._noise(mt, co, 420.0, 3.0)
+    return finish(mt, col, r, None, WW._bump(mt, grain, 0.35, 0.0006, WW._normal_map(mt, tex(mt, "rust_coarse_01", "nor_gl", co, size), bump)))
+
+
+def machined(name, tone, rough=0.26, lines=(420.0, 30.0, 30.0), metal=1.0, smear=0.10):
+    """A milled, turned or sawn face: fine tool lines, a hand's smears from a scan."""
+    mt = R.pbr(name, tone, rough, metal)
+    co = WW._co(mt)
+    line = stretched(mt, co, lines, 2.0)
+    s = WW._bw(mt, tex(mt, "blue_metal_plate", "rough", co, 0.30))
+    r = M(mt, "ADD", WW._ramp(mt, s, 0.12, 0.60, rough - smear * 0.6, rough + smear), mul(mt, M(mt, "SUBTRACT", line, 0.5), 0.16))
+    col = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 9.0, 5.0), 0.35, 0.72), tone, tuple(0.80 * v for v in tone))
+    return finish(mt, col, r, None, WW._bump(mt, line, 0.10, 0.0003))
+
+
+def hot_wheel():
+    """Cast nickel alloy, dark with scale; it glows where the gas strikes it (the blades' outer tips) and fades to the hub and the outlet."""
+    mt = cast("Hot turbine wheel", (0.25, 0.215, 0.19), 0.46, 0.9, size=0.10, bump=0.25)
+    x, y, z = WW._sep(mt, WW._co(mt))[:3]
+    r = M(mt, "SQRT", M(mt, "ADD", mul(mt, y, y), mul(mt, z, z)))
+    k = mul(mt, WW._ramp(mt, r, 9.0 * K, 23.0 * K), WW._ramp(mt, x, 56.0 * K, 27.0 * K, 0.30, 1.0), WW._ramp(mt, x, 20.0 * K, 25.0 * K))
+    spots = WW._ramp(mt, WW._noise(mt, WW._co(mt), 30.0, 4.0), 0.25, 0.75, 0.72, 1.0)
+    return shine(mt, WW._mix(mt, k, (0.55, 0.018, 0.002), (1.0, 0.125, 0.010)), mul(mt, k, spots, HEAT["wheel"]))
+
+
+HEAT = {"wheel": 1.25, "scroll": 0.55, "arrow": 0.55, "ember": 2.2}
+
+
+def hot_iron():
+    """The turbine's casting: rusty iron outside; the scroll's skin inside dull red (the mesh carries where: "heat")."""
+    mt = cast("Hot cast iron", (0.105, 0.088, 0.078), 0.70, 0.55, rust=0.75)
+    a = _n(mt, "ShaderNodeAttribute")
+    a.attribute_name = "heat"
+    k = mul(mt, a.outputs["Fac"], WW._ramp(mt, WW._noise(mt, WW._co(mt), 26.0, 4.0), 0.25, 0.75, 0.55, 1.0))
+    return shine(mt, (1.0, 0.13, 0.018), mul(mt, k, HEAT["scroll"]))
+
+
+def scorched():
+    """Thin stainless sheet that has been hot: straw, brown and blue temper colours in rings from its hot middle out."""
+    mt = machined("Scorched stainless", (0.60, 0.53, 0.44), 0.26, (90.0, 90.0, 300.0))
+    x, y, z = WW._sep(mt, WW._co(mt))[:3]
+    r = M(mt, "SQRT", M(mt, "ADD", mul(mt, y, y), mul(mt, z, z)))
+    r = M(mt, "ADD", r, mul(mt, M(mt, "SUBTRACT", WW._noise(mt, WW._co(mt), 26.0, 5.0), 0.5), 9.0 * K))
+    col = WW._mix(mt, WW._ramp(mt, r, 9.0 * K, 17.0 * K), (0.15, 0.17, 0.27), (0.42, 0.22, 0.13))
+    col = WW._mix(mt, WW._ramp(mt, r, 16.0 * K, 24.0 * K), col, (0.62, 0.47, 0.25))
+    return finish(mt, WW._mix(mt, WW._ramp(mt, r, 23.0 * K, 30.0 * K), col, (0.60, 0.56, 0.50)))
+
+
+def oil():
+    """Fresh engine oil lying in a gap: honey over the metal, wet; the object's colour (red) says how far it has baked."""
+    mt = R.pbr("Engine oil", (0.42, 0.17, 0.018), 0.10, 0.0, Coat_Weight=1.0, Coat_Roughness=0.03)
+    k = WW._sep(mt, info_colour(mt))[0]
+    streak = WW._ramp(mt, WW._noise(mt, WW._co(mt), 40.0, 3.0), 0.3, 0.7)
+    fresh = WW._mix(mt, streak, (0.36, 0.135, 0.012), (0.20, 0.062, 0.006))
+    return finish(mt, WW._mix(mt, k, fresh, (0.012, 0.009, 0.007)), WW._mixf(mt, k, 0.09, 0.75))
+
+
+def coolant():
+    mt = R.pbr("Coolant", (0.030, 0.17, 0.145), 0.08, 0.0, Coat_Weight=1.0, Coat_Roughness=0.03)
+    wave = WW._noise(mt, WW._co(mt), 34.0, 3.0)
+    return finish(mt, WW._mix(mt, WW._ramp(mt, wave, 0.3, 0.7), (0.020, 0.105, 0.088), (0.011, 0.060, 0.054)))
+
+
+def carbon():
+    mt = R.pbr("Baked carbon", (0.011, 0.010, 0.009), 0.85)
+    co = WW._co(mt)
+    return finish(mt, WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 160.0, 5.0), 0.45, 0.70), (0.010, 0.009, 0.008), (0.045, 0.034, 0.026)), None, None, WW._bump(mt, WW._noise(mt, co, 260.0, 5.0, 0.7), 0.9, 0.0012))
+
+
+def rubber():
+    mt = R.pbr("Rubber hose", (0.020, 0.020, 0.021), 0.66)
+    co = WW._co(mt)
+    dust = WW._ramp(mt, WW._noise(mt, co, 22.0, 5.0), 0.40, 0.75, 0.0, 0.35)
+    return finish(mt, WW._mix(mt, dust, (0.019, 0.019, 0.020), (0.11, 0.10, 0.088)), None, None, WW._bump(mt, WW._noise(mt, co, 380.0, 2.0), 0.2, 0.0004))
+
+
+def mark():
+    """An arrow: a matt body in the flow's own colour, just bright enough to stay that colour in shade."""
+    mt = R.pbr("Flow arrow", (0.8, 0.8, 0.8), 0.55)
+    c = info_colour(mt)
+    _l(mt, c, R.bsdf(mt).inputs["Base Color"])
+    return shine(mt, c, HEAT["arrow"])
+
+
+def mote(name, k):
+    mt = R.pbr(name, (0.8, 0.8, 0.8), 0.5)
+    c = info_colour(mt)
+    _l(mt, c, R.bsdf(mt).inputs["Base Color"])
+    return shine(mt, c, k)
+
+
+def bench_steel():
+    """The bench's plate: hot-rolled, oiled and scratched, rust at its edges."""
+    mt = R.pbr("Bench steel", (0.16, 0.155, 0.15), 0.46, 0.8)
+    co = WW._co(mt)
+    d = tex(mt, "rusty_metal_04", "diff", co, 1.3)
+    big = WW._noise(mt, co, 1.6, 7.0, 0.66)
+    col = WW._mix(mt, WW._ramp(mt, big, 0.50, 0.74, 0.15, 0.62), (0.150, 0.145, 0.140), WW._hsv(mt, d, s=0.55, v=0.55))
+    r = WW._ramp(mt, WW._bw(mt, tex(mt, "rusty_metal_04", "rough", co, 1.3)), 0.2, 0.9, 0.34, 0.74)
+    return finish(mt, col, r, None, WW._normal_map(mt, tex(mt, "blue_metal_plate", "nor_gl", co, 0.9), 0.35))
+
+
+def ground():
+    mt = R.pbr("Yard asphalt", (0.10, 0.10, 0.10), 0.85)
+    co = WW._co(mt)
+    return finish(mt, WW._hsv(mt, tex(mt, "asphalt_02", "diff", co, 2.6), s=0.9, v=1.7), WW._bw(mt, tex(mt, "asphalt_02", "rough", co, 2.6)), None, WW._normal_map(mt, tex(mt, "asphalt_02", "nor_gl", co, 2.6), 0.8))
+
+
+def materials() -> dict:
+    return {
+        "cast iron": cast("Cast iron", (0.150, 0.142, 0.135), 0.60, 0.7, rust=0.30), "hot iron": hot_iron(), "sawn iron": machined("Sawn iron", (0.47, 0.455, 0.435), 0.34),
+        "cast aluminium": cast("Cast aluminium", (0.46, 0.46, 0.45), 0.48, 0.95, size=0.13, bump=0.35), "sawn aluminium": machined("Sawn aluminium", (0.83, 0.83, 0.82), 0.27),
+        "milled aluminium": machined("Milled aluminium", (0.86, 0.86, 0.855), 0.20, (60.0, 260.0, 260.0)), "stainless": machined("Stainless steel", (0.55, 0.52, 0.48), 0.32, (90.0, 90.0, 300.0)), "scorched": scorched(),
+        "steel": machined("Ground steel", (0.56, 0.56, 0.565), 0.24, (240.0, 60.0, 60.0)), "zinc": machined("Zinc plate", (0.62, 0.60, 0.53), 0.38, (30.0, 30.0, 30.0)), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.50, 0.3, rust=0.15),
+        "bronze": machined("Bearing bronze", (0.62, 0.36, 0.155), 0.28, (300.0, 40.0, 40.0)), "brass": machined("Brass", (0.66, 0.47, 0.19), 0.30), "oil": oil(), "coolant": coolant(), "carbon": carbon(), "rubber hose": rubber(),
+        "hot wheel": hot_wheel(), "brazed aluminium": machined("Brazed aluminium", (0.40, 0.40, 0.395), 0.42), "fin foil": machined("Fin foil", (0.46, 0.455, 0.445), 0.40), "bench steel": bench_steel(),
+        "arrow": mark(), "air mote": mote("Air fx", 0.22), "ember": mote("Ember fx", HEAT["ember"]), "ground": ground(),
+    }
+
+
+# ---------------------------------------------------------------- objects
+
+
+def obj(name, V, F, mats, part, fmat=None, sharp=32.0):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.asarray(V, float).tolist(), [], [tuple(int(i) for i in f) for f in F])
+    for m in mats:
+        me.materials.append(m)
+    if fmat is not None:
+        me.polygons.foreach_set("material_index", np.asarray(fmat, np.int32))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.shade_smooth()
+    me.set_sharp_from_angle(angle=math.radians(sharp))
+    o = bpy.data.objects.new(name, me)
+    o.rotation_mode = "QUATERNION"
+    o["part"] = part
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def drilled(o, cutters, slot=0, sharp=32.0):
+    """Takes solids (V, F in the part's own metres) out of a part; the walls they leave get material slot `slot`."""
+    for i, (V, F) in enumerate(cutters):
+        c = obj(f"cutter {i}", V, F, list(o.data.materials), "fx", [slot] * len(F))
+        m = o.modifiers.new("drill", "BOOLEAN")
+        m.operation, m.solver, m.object = "DIFFERENCE", "EXACT", c
+        bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        o.modifiers.remove(m)
+        o.data = me
+        bpy.data.objects.remove(c)
+    o.data.shade_smooth()
+    o.data.set_sharp_from_angle(angle=math.radians(sharp))
+    return o
+
+
+def heat_attribute(o):
+    """Where the turbine's casting is hot: the scroll's own skin, less along the bore the gas leaves by."""
+    T = G.TURBINE
+    co = np.empty(3 * len(o.data.vertices), np.float32)
+    o.data.vertices.foreach_get("co", co)
+    x, y, z = (co.reshape(-1, 3) / K).T
+    r = np.hypot(y, z)
+    a = np.arctan2(np.maximum(y, 0), z)
+    c = T["a0"] + (T["a1"] - T["a0"]) * a / math.pi
+    skin = np.hypot(x - T["xm"], r - T["rv"]) < c + 0.4
+    port = np.hypot(y, z - T["rv"]) < G.PORT_R + 0.4
+    bore = (r < T["tip"] + 3.2) & (x > T["back"] - 0.5)
+    heat = np.maximum(np.where((skin | port) & (y < 60), 1.0, 0.0), np.where(bore, 0.55 * np.clip((62 - x) / 30, 0, 1), 0.0))
+    at = o.data.attributes.new("heat", "FLOAT", "POINT")
+    at.data.foreach_set("value", heat.astype(np.float32))
+
+
+def build_parts(Mt) -> dict:
+    out = {}
+    for name, ((V, F, fm), _, part, mats) in G.parts().items():
+        slots = [Mt[m] for m in mats]
+        if len(slots) == 1:
+            fm = [0] * len(F)
+        o = out[name] = obj(name, np.asarray(V) * K, F, slots, part, fm)
+        if name == "Turbine housing":
+            drilled(o, [(np.asarray(v) * K, f) for v, f in [G.port_cutter()]])
+            heat_attribute(o)
+        if name == "Head":
+            drilled(o, [(np.asarray(v) * K, f) for v, f in G.port_cutters()])
+            for p in o.data.polygons:  # (the sawn front of the block)
+                p.material_index = 1 if p.normal.y < -0.99 and p.center.y < 1e-4 else 0
+    return out
+
+
+_ICO = None
+
+
+def _ico():
+    global _ICO
+    if _ICO is None:
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+        _ICO = np.array([v.co for v in bm.verts]), [tuple(v.index for v in f.verts) for f in bm.faces]
+        bm.free()
+    return _ICO
+
+
+class Cloud:
+    """A fixed number of small round grains; set() moves and sizes them (radius 0: gone)."""
+
+    def __init__(self, name, n, mat):
+        V, F = _ico()
+        self.n, self.V = n, V
+        faces = [tuple(i + k * len(V) for i in f) for k in range(n) for f in F]
+        self.obj = obj(name, np.zeros((n * len(V), 3)), faces, [mat], "fx")
+        self.obj.data.shade_smooth()
+
+    def set(self, C, r):
+        P = (C[:, None, :] + self.V[None] * r[:, None, None]).astype(np.float32)
+        self.obj.data.vertices.foreach_set("co", P.reshape(-1))
+        self.obj.data.update()
+        self.obj.hide_render = not np.any(r > 0)
+
+
+def build_marks(Mt) -> dict:
+    V, F = G.arrow_mark()
+    arrows = [obj(f"Flow arrow {i:02d}", np.asarray(V), F, [Mt["arrow"]], "fx") for i in range(sim.ARROWS)]
+    for o in arrows:
+        o.visible_shadow = False
+    air, fire, mist = Cloud("Air fx", sim.MOTES, Mt["air mote"]), Cloud("Ember fx", sim.MOTES, Mt["ember"]), Cloud("Mist fx", 360, Mt["air mote"])
+    for c in (air, fire, mist):
+        c.obj.visible_shadow = False
+    return dict(arrows=arrows, air=air, fire=fire, mist=mist)
+
+
+def build_yard(Mt):
+    s = 60.0
+    return obj("Yard", [(-s, -s, -2.2), (s, -s, -2.2), (s, s, -2.2), (-s, s, -2.2)], [(0, 1, 2, 3)], [Mt["ground"]], "scenery")
+
+
+# ---------------------------------------------------------------- the sky
+
+
+def sun_in(env) -> tuple:
+    """Where the picture's own sun stands: (azimuth, elevation) of its brightest spot."""
+    w, h = env.size
+    px = np.empty(w * h * env.channels, np.float32)
+    env.pixels.foreach_get(px)
+    lum = px.reshape(h, w, -1)[..., :3].sum(-1)
+    b = 16
+    small = lum[: h // b * b, : w // b * b].reshape(h // b, b, w // b, b).mean((1, 3))
+    j, i = np.unravel_index(int(np.argmax(small)), small.shape)
+    return math.pi - 2 * math.pi * (i + 0.5) * b / w, math.pi * ((j + 0.5) * b / h - 0.5)
+
+
+def sky(sc, strength=0.80):
+    """The pinned 4K sky as the world: it lights the set, the lens sees its clouds, and its own sun is the only sun."""
+    w = bpy.data.worlds.new("Yard sky")
+    sc.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(str(TA.PH / f"{TA.SKY}_4k.exr"), check_existing=True)
+    az, el = sun_in(env.image)
+    turn = math.atan2(SUN_FROM[1], SUN_FROM[0]) - az
+    tc, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
+    mp.vector_type = "POINT"
+    mp.inputs["Rotation"].default_value = (0.0, 0.0, -turn)
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
+    bg = nt.nodes["Background"]
+    bg.inputs["Strength"].default_value = strength
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    return {"bg": bg, "sun_elevation": math.degrees(el), "turn": turn}

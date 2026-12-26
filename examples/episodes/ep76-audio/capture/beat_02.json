@@ -1,0 +1,151 @@
+{
+  "text": "More power means burning more fuel. And more fuel needs more air. But a normal engine only gets air at atmospheric pressure. No extra air, no extra power.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "More",
+      "start": 0.1,
+      "end": 0.405541
+    },
+    {
+      "text": "power",
+      "start": 0.419458,
+      "end": 0.863916
+    },
+    {
+      "text": "means",
+      "start": 0.877791,
+      "end": 1.169457
+    },
+    {
+      "text": "burning",
+      "start": 1.183333,
+      "end": 1.544458
+    },
+    {
+      "text": "more",
+      "start": 1.558333,
+      "end": 1.752791
+    },
+    {
+      "text": "fuel",
+      "start": 1.766666,
+      "end": 2.252791
+    },
+    {
+      "text": "And",
+      "start": 2.661125,
+      "end": 2.869458
+    },
+    {
+      "text": "more",
+      "start": 2.883333,
+      "end": 3.063874
+    },
+    {
+      "text": "fuel",
+      "start": 3.077791,
+      "end": 3.355582
+    },
+    {
+      "text": "needs",
+      "start": 3.369458,
+      "end": 3.633333
+    },
+    {
+      "text": "more",
+      "start": 3.647208,
+      "end": 3.897208
+    },
+    {
+      "text": "air",
+      "start": 3.911125,
+      "end": 4.202791
+    },
+    {
+      "text": "But",
+      "start": 4.605541,
+      "end": 4.813874
+    },
+    {
+      "text": "a",
+      "start": 4.827791,
+      "end": 4.855582
+    },
+    {
+      "text": "normal",
+      "start": 4.869458,
+      "end": 5.313916
+    },
+    {
+      "text": "engine",
+      "start": 5.327791,
+      "end": 5.633332
+    },
+    {
+      "text": "only",
+      "start": 5.661125,
+      "end": 5.938916
+    },
+    {
+      "text": "gets",
+      "start": 5.952791,
+      "end": 6.216666
+    },
+    {
+      "text": "air",
+      "start": 6.244458,
+      "end": 6.424999
+    },
+    {
+      "text": "at",
+      "start": 6.438875,
+      "end": 6.536083
+    },
+    {
+      "text": "atmospheric",
+      "start": 6.563875,
+      "end": 7.272208
+    },
+    {
+      "text": "pressure",
+      "start": 7.286125,
+      "end": 7.813916
+    },
+    {
+      "text": "No",
+      "start": 8.216666,
+      "end": 8.508332
+    },
+    {
+      "text": "extra",
+      "start": 8.522208,
+      "end": 8.883333
+    },
+    {
+      "text": "air",
+      "start": 8.897208,
+      "end": 9.216666
+    },
+    {
+      "text": "no",
+      "start": 9.577791,
+      "end": 9.744457
+    },
+    {
+      "text": "extra",
+      "start": 9.758333,
+      "end": 10.077791
+    },
+    {
+      "text": "power",
+      "start": 10.091666,
+      "end": 10.563874
+    }
+  ],
+  "duration": 10.968,
+  "audio_sha256": "892630257acc874c83c4f8cc5029e9817df08a90df4a3e926c3106ef8210255c",
+  "available_seconds": 8.899999999999999,
+  "fits": false
+}

@@ -1,0 +1,1265 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "This tiny fan spins 200,000 RPM, 25 times faster than the engine turning it.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "This",
+          "start": 0.1,
+          "end": 0.377791
+        },
+        {
+          "text": "tiny",
+          "start": 0.391666,
+          "end": 0.724999
+        },
+        {
+          "text": "fan",
+          "start": 0.738875,
+          "end": 1.072208
+        },
+        {
+          "text": "spins",
+          "start": 1.086125,
+          "end": 1.502791
+        },
+        {
+          "text": "200,000 RPM",
+          "start": 1.516666,
+          "end": 3.808333
+        },
+        {
+          "text": "25",
+          "start": 4.169458,
+          "end": 4.822208
+        },
+        {
+          "text": "times",
+          "start": 4.836125,
+          "end": 5.225
+        },
+        {
+          "text": "faster",
+          "start": 5.238875,
+          "end": 5.766666
+        },
+        {
+          "text": "than",
+          "start": 5.780541,
+          "end": 5.905541
+        },
+        {
+          "text": "the",
+          "start": 5.919458,
+          "end": 6.030583
+        },
+        {
+          "text": "engine",
+          "start": 6.044458,
+          "end": 6.377791
+        },
+        {
+          "text": "turning",
+          "start": 6.391666,
+          "end": 6.836124
+        },
+        {
+          "text": "it",
+          "start": 6.85,
+          "end": 6.975
+        }
+      ],
+      "duration": 7.392,
+      "audio_sha256": "ddacc42c68b8c88a0d08d9e6e0926d88f5eca6697fc7a42279935b076b1ae3ba",
+      "available_seconds": 4.41,
+      "fits": false
+    },
+    {
+      "text": "More power means burning more fuel. And more fuel needs more air. But a normal engine only gets air at atmospheric pressure. No extra air, no extra power.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "More",
+          "start": 0.1,
+          "end": 0.405541
+        },
+        {
+          "text": "power",
+          "start": 0.419458,
+          "end": 0.863916
+        },
+        {
+          "text": "means",
+          "start": 0.877791,
+          "end": 1.169457
+        },
+        {
+          "text": "burning",
+          "start": 1.183333,
+          "end": 1.544458
+        },
+        {
+          "text": "more",
+          "start": 1.558333,
+          "end": 1.752791
+        },
+        {
+          "text": "fuel",
+          "start": 1.766666,
+          "end": 2.252791
+        },
+        {
+          "text": "And",
+          "start": 2.661125,
+          "end": 2.869458
+        },
+        {
+          "text": "more",
+          "start": 2.883333,
+          "end": 3.063874
+        },
+        {
+          "text": "fuel",
+          "start": 3.077791,
+          "end": 3.355582
+        },
+        {
+          "text": "needs",
+          "start": 3.369458,
+          "end": 3.633333
+        },
+        {
+          "text": "more",
+          "start": 3.647208,
+          "end": 3.897208
+        },
+        {
+          "text": "air",
+          "start": 3.911125,
+          "end": 4.202791
+        },
+        {
+          "text": "But",
+          "start": 4.605541,
+          "end": 4.813874
+        },
+        {
+          "text": "a",
+          "start": 4.827791,
+          "end": 4.855582
+        },
+        {
+          "text": "normal",
+          "start": 4.869458,
+          "end": 5.313916
+        },
+        {
+          "text": "engine",
+          "start": 5.327791,
+          "end": 5.633332
+        },
+        {
+          "text": "only",
+          "start": 5.661125,
+          "end": 5.938916
+        },
+        {
+          "text": "gets",
+          "start": 5.952791,
+          "end": 6.216666
+        },
+        {
+          "text": "air",
+          "start": 6.244458,
+          "end": 6.424999
+        },
+        {
+          "text": "at",
+          "start": 6.438875,
+          "end": 6.536083
+        },
+        {
+          "text": "atmospheric",
+          "start": 6.563875,
+          "end": 7.272208
+        },
+        {
+          "text": "pressure",
+          "start": 7.286125,
+          "end": 7.813916
+        },
+        {
+          "text": "No",
+          "start": 8.216666,
+          "end": 8.508332
+        },
+        {
+          "text": "extra",
+          "start": 8.522208,
+          "end": 8.883333
+        },
+        {
+          "text": "air",
+          "start": 8.897208,
+          "end": 9.216666
+        },
+        {
+          "text": "no",
+          "start": 9.577791,
+          "end": 9.744457
+        },
+        {
+          "text": "extra",
+          "start": 9.758333,
+          "end": 10.077791
+        },
+        {
+          "text": "power",
+          "start": 10.091666,
+          "end": 10.563874
+        }
+      ],
+      "duration": 10.968,
+      "audio_sha256": "892630257acc874c83c4f8cc5029e9817df08a90df4a3e926c3106ef8210255c",
+      "available_seconds": 8.899999999999999,
+      "fits": false
+    },
+    {
+      "text": "So it uses exhaust it was throwing away. Hot gas spins this wheel. That's the turbine. A second wheel, on the same shaft, packs fresh air into the engine. That's the compressor. More air. More power.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.391666
+        },
+        {
+          "text": "it",
+          "start": 0.405541,
+          "end": 0.502749
+        },
+        {
+          "text": "uses",
+          "start": 0.516666,
+          "end": 0.891666
+        },
+        {
+          "text": "exhaust",
+          "start": 0.905541,
+          "end": 1.405541
+        },
+        {
+          "text": "it",
+          "start": 1.419458,
+          "end": 1.488916
+        },
+        {
+          "text": "was",
+          "start": 1.502791,
+          "end": 1.641666
+        },
+        {
+          "text": "throwing",
+          "start": 1.655541,
+          "end": 1.974999
+        },
+        {
+          "text": "away",
+          "start": 1.988875,
+          "end": 2.391666
+        },
+        {
+          "text": "Hot",
+          "start": 2.8,
+          "end": 3.077791
+        },
+        {
+          "text": "gas",
+          "start": 3.091666,
+          "end": 3.369457
+        },
+        {
+          "text": "spins",
+          "start": 3.383333,
+          "end": 3.730541
+        },
+        {
+          "text": "this",
+          "start": 3.744458,
+          "end": 3.938916
+        },
+        {
+          "text": "wheel",
+          "start": 3.952791,
+          "end": 4.313916
+        },
+        {
+          "text": "That's",
+          "start": 4.716666,
+          "end": 4.994457
+        },
+        {
+          "text": "the",
+          "start": 5.008333,
+          "end": 5.119458
+        },
+        {
+          "text": "turbine",
+          "start": 5.133333,
+          "end": 5.744458
+        },
+        {
+          "text": "A",
+          "start": 6.147208,
+          "end": 6.327749
+        },
+        {
+          "text": "second",
+          "start": 6.341666,
+          "end": 6.730541
+        },
+        {
+          "text": "wheel",
+          "start": 6.744458,
+          "end": 7.063916
+        },
+        {
+          "text": "on",
+          "start": 7.230541,
+          "end": 7.313874
+        },
+        {
+          "text": "the",
+          "start": 7.327791,
+          "end": 7.397249
+        },
+        {
+          "text": "same",
+          "start": 7.411125,
+          "end": 7.702791
+        },
+        {
+          "text": "shaft",
+          "start": 7.716666,
+          "end": 8.244457
+        },
+        {
+          "text": "packs",
+          "start": 8.397208,
+          "end": 8.758333
+        },
+        {
+          "text": "fresh",
+          "start": 8.772208,
+          "end": 9.077749
+        },
+        {
+          "text": "air",
+          "start": 9.091666,
+          "end": 9.244457
+        },
+        {
+          "text": "into",
+          "start": 9.258333,
+          "end": 9.424999
+        },
+        {
+          "text": "the",
+          "start": 9.438875,
+          "end": 9.536083
+        },
+        {
+          "text": "engine",
+          "start": 9.55,
+          "end": 9.980541
+        },
+        {
+          "text": "That's",
+          "start": 10.383333,
+          "end": 10.688874
+        },
+        {
+          "text": "the",
+          "start": 10.702791,
+          "end": 10.799999
+        },
+        {
+          "text": "compressor",
+          "start": 10.813875,
+          "end": 11.522208
+        },
+        {
+          "text": "More",
+          "start": 11.925,
+          "end": 12.230541
+        },
+        {
+          "text": "air",
+          "start": 12.244458,
+          "end": 12.508333
+        },
+        {
+          "text": "More",
+          "start": 12.911125,
+          "end": 13.188916
+        },
+        {
+          "text": "power",
+          "start": 13.202791,
+          "end": 13.730582
+        }
+      ],
+      "duration": 14.136,
+      "audio_sha256": "7ae47aa0b541ce320e7d6392d37c4e9b0e3dc53a7e12cbaf5b072008ddc0fdb3",
+      "available_seconds": 11.580000000000002,
+      "fits": false
+    },
+    {
+      "text": "But that shaft spins right beside exhaust, at up to 1,050 degrees Celsius. So it rides on oil. One film outside the bearing. One film inside. That's the journal bearing. Shut off hot, and that oil can bake into carbon. So coolant and a heat shield hold the heat back.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.280541
+        },
+        {
+          "text": "that",
+          "start": 0.294458,
+          "end": 0.447249
+        },
+        {
+          "text": "shaft",
+          "start": 0.461125,
+          "end": 0.836125
+        },
+        {
+          "text": "spins",
+          "start": 0.85,
+          "end": 1.238875
+        },
+        {
+          "text": "right",
+          "start": 1.252791,
+          "end": 1.502791
+        },
+        {
+          "text": "beside",
+          "start": 1.516666,
+          "end": 1.905541
+        },
+        {
+          "text": "exhaust",
+          "start": 1.919458,
+          "end": 2.488916
+        },
+        {
+          "text": "at",
+          "start": 2.766666,
+          "end": 2.849999
+        },
+        {
+          "text": "up",
+          "start": 2.863875,
+          "end": 2.975
+        },
+        {
+          "text": "to",
+          "start": 2.988875,
+          "end": 3.072208
+        },
+        {
+          "text": "1,050 degrees",
+          "start": 3.086125,
+          "end": 4.558332
+        },
+        {
+          "text": "Celsius",
+          "start": 4.572208,
+          "end": 5.294416
+        },
+        {
+          "text": "So",
+          "start": 5.702791,
+          "end": 6.008332
+        },
+        {
+          "text": "it",
+          "start": 6.022208,
+          "end": 6.133333
+        },
+        {
+          "text": "rides",
+          "start": 6.147208,
+          "end": 6.438874
+        },
+        {
+          "text": "on",
+          "start": 6.452791,
+          "end": 6.605582
+        },
+        {
+          "text": "oil",
+          "start": 6.619458,
+          "end": 6.952791
+        },
+        {
+          "text": "One",
+          "start": 7.355541,
+          "end": 7.661082
+        },
+        {
+          "text": "film",
+          "start": 7.675,
+          "end": 8.063875
+        },
+        {
+          "text": "outside",
+          "start": 8.105541,
+          "end": 8.591666
+        },
+        {
+          "text": "the",
+          "start": 8.605541,
+          "end": 8.688874
+        },
+        {
+          "text": "bearing",
+          "start": 8.702791,
+          "end": 9.133332
+        },
+        {
+          "text": "One",
+          "start": 9.536125,
+          "end": 9.827791
+        },
+        {
+          "text": "film",
+          "start": 9.841666,
+          "end": 10.161124
+        },
+        {
+          "text": "inside",
+          "start": 10.175,
+          "end": 10.758333
+        },
+        {
+          "text": "That's",
+          "start": 11.161125,
+          "end": 11.452791
+        },
+        {
+          "text": "the",
+          "start": 11.466666,
+          "end": 11.563874
+        },
+        {
+          "text": "journal",
+          "start": 11.577791,
+          "end": 11.980582
+        },
+        {
+          "text": "bearing",
+          "start": 11.994458,
+          "end": 12.438916
+        },
+        {
+          "text": "Shut",
+          "start": 12.841666,
+          "end": 13.133332
+        },
+        {
+          "text": "off",
+          "start": 13.147208,
+          "end": 13.313874
+        },
+        {
+          "text": "hot",
+          "start": 13.327791,
+          "end": 13.688916
+        },
+        {
+          "text": "and",
+          "start": 14.05,
+          "end": 14.119458
+        },
+        {
+          "text": "that",
+          "start": 14.147208,
+          "end": 14.313874
+        },
+        {
+          "text": "oil",
+          "start": 14.327791,
+          "end": 14.674999
+        },
+        {
+          "text": "can",
+          "start": 14.688875,
+          "end": 14.855541
+        },
+        {
+          "text": "bake",
+          "start": 14.869458,
+          "end": 15.147249
+        },
+        {
+          "text": "into",
+          "start": 15.161125,
+          "end": 15.327791
+        },
+        {
+          "text": "carbon",
+          "start": 15.341666,
+          "end": 15.827791
+        },
+        {
+          "text": "So",
+          "start": 16.230541,
+          "end": 16.522207
+        },
+        {
+          "text": "coolant",
+          "start": 16.536125,
+          "end": 16.980583
+        },
+        {
+          "text": "and",
+          "start": 17.202791,
+          "end": 17.299999
+        },
+        {
+          "text": "a",
+          "start": 17.313875,
+          "end": 17.341666
+        },
+        {
+          "text": "heat",
+          "start": 17.355541,
+          "end": 17.688874
+        },
+        {
+          "text": "shield",
+          "start": 17.730541,
+          "end": 18.105541
+        },
+        {
+          "text": "hold",
+          "start": 18.119458,
+          "end": 18.424999
+        },
+        {
+          "text": "the",
+          "start": 18.438875,
+          "end": 18.494416
+        },
+        {
+          "text": "heat",
+          "start": 18.508333,
+          "end": 18.772208
+        },
+        {
+          "text": "back",
+          "start": 18.786125,
+          "end": 19.133333
+        }
+      ],
+      "duration": 19.56,
+      "audio_sha256": "7f3594f72e77cd52ab7556075ae6c7511b1c21df3e6bb7ed3d366c5744177ce1",
+      "available_seconds": 15.390000000000004,
+      "fits": false
+    },
+    {
+      "text": "Next problem. Too much boost. The engine can knock, and get damaged. So at a set pressure, like one bar, a flap opens. Exhaust skips the turbine. Boost stops climbing. That's the wastegate. In 1962, Oldsmobile held boost to six PSI, and still sprayed in water and alcohol.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "Next",
+          "start": 0.1,
+          "end": 0.461125
+        },
+        {
+          "text": "problem",
+          "start": 0.475,
+          "end": 0.877791
+        },
+        {
+          "text": "Too",
+          "start": 1.286125,
+          "end": 1.55
+        },
+        {
+          "text": "much",
+          "start": 1.563875,
+          "end": 1.82775
+        },
+        {
+          "text": "boost",
+          "start": 1.841666,
+          "end": 2.299999
+        },
+        {
+          "text": "The",
+          "start": 2.702791,
+          "end": 2.897249
+        },
+        {
+          "text": "engine",
+          "start": 2.911125,
+          "end": 3.188916
+        },
+        {
+          "text": "can",
+          "start": 3.202791,
+          "end": 3.355582
+        },
+        {
+          "text": "knock",
+          "start": 3.369458,
+          "end": 3.716666
+        },
+        {
+          "text": "and",
+          "start": 4.091666,
+          "end": 4.147207
+        },
+        {
+          "text": "get",
+          "start": 4.161125,
+          "end": 4.355583
+        },
+        {
+          "text": "damaged",
+          "start": 4.369458,
+          "end": 4.924999
+        },
+        {
+          "text": "So",
+          "start": 5.327791,
+          "end": 5.647249
+        },
+        {
+          "text": "at",
+          "start": 5.661125,
+          "end": 5.730583
+        },
+        {
+          "text": "a",
+          "start": 5.744458,
+          "end": 5.799999
+        },
+        {
+          "text": "set",
+          "start": 5.813875,
+          "end": 6.063875
+        },
+        {
+          "text": "pressure",
+          "start": 6.077791,
+          "end": 6.563916
+        },
+        {
+          "text": "like",
+          "start": 6.813875,
+          "end": 6.966666
+        },
+        {
+          "text": "one",
+          "start": 6.980541,
+          "end": 7.202749
+        },
+        {
+          "text": "bar",
+          "start": 7.216666,
+          "end": 7.591666
+        },
+        {
+          "text": "a",
+          "start": 8.008333,
+          "end": 8.036124
+        },
+        {
+          "text": "flap",
+          "start": 8.05,
+          "end": 8.411125
+        },
+        {
+          "text": "opens",
+          "start": 8.425,
+          "end": 8.938875
+        },
+        {
+          "text": "Exhaust",
+          "start": 9.341666,
+          "end": 9.924999
+        },
+        {
+          "text": "skips",
+          "start": 9.938875,
+          "end": 10.258333
+        },
+        {
+          "text": "the",
+          "start": 10.272208,
+          "end": 10.369416
+        },
+        {
+          "text": "turbine",
+          "start": 10.383333,
+          "end": 10.966666
+        },
+        {
+          "text": "Boost",
+          "start": 11.369458,
+          "end": 11.716666
+        },
+        {
+          "text": "stops",
+          "start": 11.730541,
+          "end": 12.063874
+        },
+        {
+          "text": "climbing",
+          "start": 12.077791,
+          "end": 12.536124
+        },
+        {
+          "text": "That's",
+          "start": 12.938875,
+          "end": 13.230541
+        },
+        {
+          "text": "the",
+          "start": 13.244458,
+          "end": 13.355583
+        },
+        {
+          "text": "wastegate",
+          "start": 13.369458,
+          "end": 14.036124
+        },
+        {
+          "text": "In 1962",
+          "start": 14.438875,
+          "end": 15.9527909
+        },
+        {
+          "text": "Oldsmobile",
+          "start": 16.133333,
+          "end": 16.841666
+        },
+        {
+          "text": "held",
+          "start": 16.855541,
+          "end": 17.161082
+        },
+        {
+          "text": "boost",
+          "start": 17.175,
+          "end": 17.466666
+        },
+        {
+          "text": "to",
+          "start": 17.480541,
+          "end": 17.563874
+        },
+        {
+          "text": "six",
+          "start": 17.577791,
+          "end": 17.897249
+        },
+        {
+          "text": "PSI",
+          "start": 17.911125,
+          "end": 18.55
+        },
+        {
+          "text": "and",
+          "start": 18.841666,
+          "end": 18.952791
+        },
+        {
+          "text": "still",
+          "start": 18.966666,
+          "end": 19.258332
+        },
+        {
+          "text": "sprayed",
+          "start": 19.272208,
+          "end": 19.661083
+        },
+        {
+          "text": "in",
+          "start": 19.675,
+          "end": 19.772208
+        },
+        {
+          "text": "water",
+          "start": 19.786125,
+          "end": 20.216666
+        },
+        {
+          "text": "and",
+          "start": 20.230541,
+          "end": 20.369416
+        },
+        {
+          "text": "alcohol",
+          "start": 20.383333,
+          "end": 21.022208
+        }
+      ],
+      "duration": 21.432,
+      "audio_sha256": "9bfb1521f44c4edaedb20ee270925f974cab359b990bb481119555bc552a9722",
+      "available_seconds": 15.829999999999998,
+      "fits": false
+    },
+    {
+      "text": "But squeezed air gets hot. At 15 pounds of boost, it can gain 180 degrees Fahrenheit. Hot air is thinner, and knocks sooner. So it goes through these thin fins first. Good ones are 70 to 80 percent effective. That's the intercooler.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.308333
+        },
+        {
+          "text": "squeezed",
+          "start": 0.322208,
+          "end": 0.780541
+        },
+        {
+          "text": "air",
+          "start": 0.794458,
+          "end": 0.933333
+        },
+        {
+          "text": "gets",
+          "start": 0.947208,
+          "end": 1.169416
+        },
+        {
+          "text": "hot",
+          "start": 1.183333,
+          "end": 1.572208
+        },
+        {
+          "text": "At",
+          "start": 1.980541,
+          "end": 2.188874
+        },
+        {
+          "text": "15 pounds",
+          "start": 2.202791,
+          "end": 3.0361249
+        },
+        {
+          "text": "of",
+          "start": 3.05,
+          "end": 3.133333
+        },
+        {
+          "text": "boost",
+          "start": 3.147208,
+          "end": 3.577749
+        },
+        {
+          "text": "it",
+          "start": 3.688875,
+          "end": 3.772208
+        },
+        {
+          "text": "can",
+          "start": 3.786125,
+          "end": 3.925
+        },
+        {
+          "text": "gain",
+          "start": 3.938875,
+          "end": 4.20275
+        },
+        {
+          "text": "180 degrees",
+          "start": 4.216666,
+          "end": 5.508332
+        },
+        {
+          "text": "Fahrenheit",
+          "start": 5.522208,
+          "end": 6.244416
+        },
+        {
+          "text": "Hot",
+          "start": 6.647208,
+          "end": 6.911083
+        },
+        {
+          "text": "air",
+          "start": 6.925,
+          "end": 7.05
+        },
+        {
+          "text": "is",
+          "start": 7.063875,
+          "end": 7.216666
+        },
+        {
+          "text": "thinner",
+          "start": 7.230541,
+          "end": 7.591666
+        },
+        {
+          "text": "and",
+          "start": 7.925,
+          "end": 8.008333
+        },
+        {
+          "text": "knocks",
+          "start": 8.022208,
+          "end": 8.299999
+        },
+        {
+          "text": "sooner",
+          "start": 8.313875,
+          "end": 8.758333
+        },
+        {
+          "text": "So",
+          "start": 9.161125,
+          "end": 9.438916
+        },
+        {
+          "text": "it",
+          "start": 9.452791,
+          "end": 9.549999
+        },
+        {
+          "text": "goes",
+          "start": 9.563875,
+          "end": 9.869416
+        },
+        {
+          "text": "through",
+          "start": 9.883333,
+          "end": 10.022208
+        },
+        {
+          "text": "these",
+          "start": 10.036125,
+          "end": 10.258333
+        },
+        {
+          "text": "thin",
+          "start": 10.272208,
+          "end": 10.522208
+        },
+        {
+          "text": "fins",
+          "start": 10.536125,
+          "end": 10.855583
+        },
+        {
+          "text": "first",
+          "start": 10.869458,
+          "end": 11.397249
+        },
+        {
+          "text": "Good",
+          "start": 11.8,
+          "end": 12.036125
+        },
+        {
+          "text": "ones",
+          "start": 12.05,
+          "end": 12.327791
+        },
+        {
+          "text": "are",
+          "start": 12.341666,
+          "end": 12.466666
+        },
+        {
+          "text": "70",
+          "start": 12.480541,
+          "end": 12.994416
+        },
+        {
+          "text": "to",
+          "start": 13.008333,
+          "end": 13.091666
+        },
+        {
+          "text": "80 percent",
+          "start": 13.105541,
+          "end": 13.813875
+        },
+        {
+          "text": "effective",
+          "start": 13.827791,
+          "end": 14.397249
+        },
+        {
+          "text": "That's",
+          "start": 14.8,
+          "end": 15.105541
+        },
+        {
+          "text": "the",
+          "start": 15.119458,
+          "end": 15.230583
+        },
+        {
+          "text": "intercooler",
+          "start": 15.244458,
+          "end": 15.897249
+        }
+      ],
+      "duration": 16.32,
+      "audio_sha256": "934363c0d937074d3c90695803b58a0b46c4a247361fc075c9e6c97bffca23dc",
+      "available_seconds": 13.39,
+      "fits": false
+    },
+    {
+      "text": "Exhaust spins it. Oil floats it. A flap limits it. Fins cool its air. That's the turbocharger. And it all hangs on one part.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-10%",
+      "words": [
+        {
+          "text": "Exhaust",
+          "start": 0.1,
+          "end": 0.683333
+        },
+        {
+          "text": "spins",
+          "start": 0.697208,
+          "end": 1.044416
+        },
+        {
+          "text": "it",
+          "start": 1.058333,
+          "end": 1.197208
+        },
+        {
+          "text": "Oil",
+          "start": 1.605541,
+          "end": 1.952749
+        },
+        {
+          "text": "floats",
+          "start": 1.966666,
+          "end": 2.341666
+        },
+        {
+          "text": "it",
+          "start": 2.355541,
+          "end": 2.522207
+        },
+        {
+          "text": "A",
+          "start": 2.925,
+          "end": 3.105541
+        },
+        {
+          "text": "flap",
+          "start": 3.119458,
+          "end": 3.466666
+        },
+        {
+          "text": "limits",
+          "start": 3.480541,
+          "end": 3.827749
+        },
+        {
+          "text": "it",
+          "start": 3.841666,
+          "end": 4.008332
+        },
+        {
+          "text": "Fins",
+          "start": 4.411125,
+          "end": 4.744458
+        },
+        {
+          "text": "cool",
+          "start": 4.758333,
+          "end": 5.022208
+        },
+        {
+          "text": "its",
+          "start": 5.036125,
+          "end": 5.202791
+        },
+        {
+          "text": "air",
+          "start": 5.216666,
+          "end": 5.508332
+        },
+        {
+          "text": "That's",
+          "start": 5.911125,
+          "end": 6.188916
+        },
+        {
+          "text": "the",
+          "start": 6.202791,
+          "end": 6.313916
+        },
+        {
+          "text": "turbocharger",
+          "start": 6.327791,
+          "end": 7.313916
+        },
+        {
+          "text": "And",
+          "start": 7.716666,
+          "end": 7.911124
+        },
+        {
+          "text": "it",
+          "start": 7.925,
+          "end": 8.008333
+        },
+        {
+          "text": "all",
+          "start": 8.022208,
+          "end": 8.258333
+        },
+        {
+          "text": "hangs",
+          "start": 8.272208,
+          "end": 8.549999
+        },
+        {
+          "text": "on",
+          "start": 8.563875,
+          "end": 8.675
+        },
+        {
+          "text": "one",
+          "start": 8.688875,
+          "end": 8.841666
+        },
+        {
+          "text": "part",
+          "start": 8.855541,
+          "end": 9.230541
+        }
+      ],
+      "duration": 9.648,
+      "audio_sha256": "7604e1c694d87ff667a40f00d0f5e698270b9323749b996d48f8f1325c3c4099",
+      "available_seconds": 7.259999999999991,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 99.456,
+  "target_seconds": 30,
+  "production_approved": false
+}

@@ -1,0 +1,191 @@
+{
+  "text": "So it uses exhaust it was throwing away. Hot gas spins this wheel. That's the turbine. A second wheel, on the same shaft, packs fresh air into the engine. That's the compressor. More air. More power.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.391666
+    },
+    {
+      "text": "it",
+      "start": 0.405541,
+      "end": 0.502749
+    },
+    {
+      "text": "uses",
+      "start": 0.516666,
+      "end": 0.891666
+    },
+    {
+      "text": "exhaust",
+      "start": 0.905541,
+      "end": 1.405541
+    },
+    {
+      "text": "it",
+      "start": 1.419458,
+      "end": 1.488916
+    },
+    {
+      "text": "was",
+      "start": 1.502791,
+      "end": 1.641666
+    },
+    {
+      "text": "throwing",
+      "start": 1.655541,
+      "end": 1.974999
+    },
+    {
+      "text": "away",
+      "start": 1.988875,
+      "end": 2.391666
+    },
+    {
+      "text": "Hot",
+      "start": 2.8,
+      "end": 3.077791
+    },
+    {
+      "text": "gas",
+      "start": 3.091666,
+      "end": 3.369457
+    },
+    {
+      "text": "spins",
+      "start": 3.383333,
+      "end": 3.730541
+    },
+    {
+      "text": "this",
+      "start": 3.744458,
+      "end": 3.938916
+    },
+    {
+      "text": "wheel",
+      "start": 3.952791,
+      "end": 4.313916
+    },
+    {
+      "text": "That's",
+      "start": 4.716666,
+      "end": 4.994457
+    },
+    {
+      "text": "the",
+      "start": 5.008333,
+      "end": 5.119458
+    },
+    {
+      "text": "turbine",
+      "start": 5.133333,
+      "end": 5.744458
+    },
+    {
+      "text": "A",
+      "start": 6.147208,
+      "end": 6.327749
+    },
+    {
+      "text": "second",
+      "start": 6.341666,
+      "end": 6.730541
+    },
+    {
+      "text": "wheel",
+      "start": 6.744458,
+      "end": 7.063916
+    },
+    {
+      "text": "on",
+      "start": 7.230541,
+      "end": 7.313874
+    },
+    {
+      "text": "the",
+      "start": 7.327791,
+      "end": 7.397249
+    },
+    {
+      "text": "same",
+      "start": 7.411125,
+      "end": 7.702791
+    },
+    {
+      "text": "shaft",
+      "start": 7.716666,
+      "end": 8.244457
+    },
+    {
+      "text": "packs",
+      "start": 8.397208,
+      "end": 8.758333
+    },
+    {
+      "text": "fresh",
+      "start": 8.772208,
+      "end": 9.077749
+    },
+    {
+      "text": "air",
+      "start": 9.091666,
+      "end": 9.244457
+    },
+    {
+      "text": "into",
+      "start": 9.258333,
+      "end": 9.424999
+    },
+    {
+      "text": "the",
+      "start": 9.438875,
+      "end": 9.536083
+    },
+    {
+      "text": "engine",
+      "start": 9.55,
+      "end": 9.980541
+    },
+    {
+      "text": "That's",
+      "start": 10.383333,
+      "end": 10.688874
+    },
+    {
+      "text": "the",
+      "start": 10.702791,
+      "end": 10.799999
+    },
+    {
+      "text": "compressor",
+      "start": 10.813875,
+      "end": 11.522208
+    },
+    {
+      "text": "More",
+      "start": 11.925,
+      "end": 12.230541
+    },
+    {
+      "text": "air",
+      "start": 12.244458,
+      "end": 12.508333
+    },
+    {
+      "text": "More",
+      "start": 12.911125,
+      "end": 13.188916
+    },
+    {
+      "text": "power",
+      "start": 13.202791,
+      "end": 13.730582
+    }
+  ],
+  "duration": 14.136,
+  "audio_sha256": "7ae47aa0b541ce320e7d6392d37c4e9b0e3dc53a7e12cbaf5b072008ddc0fdb3",
+  "available_seconds": 11.580000000000002,
+  "fits": false
+}

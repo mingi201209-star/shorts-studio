@@ -1,0 +1,246 @@
+{
+  "text": "Next problem. Too much boost. The engine can knock, and get damaged. So at a set pressure, like one bar, a flap opens. Exhaust skips the turbine. Boost stops climbing. That's the wastegate. In 1962, Oldsmobile held boost to six PSI, and still sprayed in water and alcohol.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Next",
+      "start": 0.1,
+      "end": 0.461125
+    },
+    {
+      "text": "problem",
+      "start": 0.475,
+      "end": 0.877791
+    },
+    {
+      "text": "Too",
+      "start": 1.286125,
+      "end": 1.55
+    },
+    {
+      "text": "much",
+      "start": 1.563875,
+      "end": 1.82775
+    },
+    {
+      "text": "boost",
+      "start": 1.841666,
+      "end": 2.299999
+    },
+    {
+      "text": "The",
+      "start": 2.702791,
+      "end": 2.897249
+    },
+    {
+      "text": "engine",
+      "start": 2.911125,
+      "end": 3.188916
+    },
+    {
+      "text": "can",
+      "start": 3.202791,
+      "end": 3.355582
+    },
+    {
+      "text": "knock",
+      "start": 3.369458,
+      "end": 3.716666
+    },
+    {
+      "text": "and",
+      "start": 4.091666,
+      "end": 4.147207
+    },
+    {
+      "text": "get",
+      "start": 4.161125,
+      "end": 4.355583
+    },
+    {
+      "text": "damaged",
+      "start": 4.369458,
+      "end": 4.924999
+    },
+    {
+      "text": "So",
+      "start": 5.327791,
+      "end": 5.647249
+    },
+    {
+      "text": "at",
+      "start": 5.661125,
+      "end": 5.730583
+    },
+    {
+      "text": "a",
+      "start": 5.744458,
+      "end": 5.799999
+    },
+    {
+      "text": "set",
+      "start": 5.813875,
+      "end": 6.063875
+    },
+    {
+      "text": "pressure",
+      "start": 6.077791,
+      "end": 6.563916
+    },
+    {
+      "text": "like",
+      "start": 6.813875,
+      "end": 6.966666
+    },
+    {
+      "text": "one",
+      "start": 6.980541,
+      "end": 7.202749
+    },
+    {
+      "text": "bar",
+      "start": 7.216666,
+      "end": 7.591666
+    },
+    {
+      "text": "a",
+      "start": 8.008333,
+      "end": 8.036124
+    },
+    {
+      "text": "flap",
+      "start": 8.05,
+      "end": 8.411125
+    },
+    {
+      "text": "opens",
+      "start": 8.425,
+      "end": 8.938875
+    },
+    {
+      "text": "Exhaust",
+      "start": 9.341666,
+      "end": 9.924999
+    },
+    {
+      "text": "skips",
+      "start": 9.938875,
+      "end": 10.258333
+    },
+    {
+      "text": "the",
+      "start": 10.272208,
+      "end": 10.369416
+    },
+    {
+      "text": "turbine",
+      "start": 10.383333,
+      "end": 10.966666
+    },
+    {
+      "text": "Boost",
+      "start": 11.369458,
+      "end": 11.716666
+    },
+    {
+      "text": "stops",
+      "start": 11.730541,
+      "end": 12.063874
+    },
+    {
+      "text": "climbing",
+      "start": 12.077791,
+      "end": 12.536124
+    },
+    {
+      "text": "That's",
+      "start": 12.938875,
+      "end": 13.230541
+    },
+    {
+      "text": "the",
+      "start": 13.244458,
+      "end": 13.355583
+    },
+    {
+      "text": "wastegate",
+      "start": 13.369458,
+      "end": 14.036124
+    },
+    {
+      "text": "In 1962",
+      "start": 14.438875,
+      "end": 15.9527909
+    },
+    {
+      "text": "Oldsmobile",
+      "start": 16.133333,
+      "end": 16.841666
+    },
+    {
+      "text": "held",
+      "start": 16.855541,
+      "end": 17.161082
+    },
+    {
+      "text": "boost",
+      "start": 17.175,
+      "end": 17.466666
+    },
+    {
+      "text": "to",
+      "start": 17.480541,
+      "end": 17.563874
+    },
+    {
+      "text": "six",
+      "start": 17.577791,
+      "end": 17.897249
+    },
+    {
+      "text": "PSI",
+      "start": 17.911125,
+      "end": 18.55
+    },
+    {
+      "text": "and",
+      "start": 18.841666,
+      "end": 18.952791
+    },
+    {
+      "text": "still",
+      "start": 18.966666,
+      "end": 19.258332
+    },
+    {
+      "text": "sprayed",
+      "start": 19.272208,
+      "end": 19.661083
+    },
+    {
+      "text": "in",
+      "start": 19.675,
+      "end": 19.772208
+    },
+    {
+      "text": "water",
+      "start": 19.786125,
+      "end": 20.216666
+    },
+    {
+      "text": "and",
+      "start": 20.230541,
+      "end": 20.369416
+    },
+    {
+      "text": "alcohol",
+      "start": 20.383333,
+      "end": 21.022208
+    }
+  ],
+  "duration": 21.432,
+  "audio_sha256": "9bfb1521f44c4edaedb20ee270925f974cab359b990bb481119555bc552a9722",
+  "available_seconds": 15.829999999999998,
+  "fits": false
+}

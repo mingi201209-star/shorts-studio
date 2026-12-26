@@ -1,0 +1,131 @@
+{
+  "text": "Exhaust spins it. Oil floats it. A flap limits it. Fins cool its air. That's the turbocharger. And it all hangs on one part.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-10%",
+  "words": [
+    {
+      "text": "Exhaust",
+      "start": 0.1,
+      "end": 0.683333
+    },
+    {
+      "text": "spins",
+      "start": 0.697208,
+      "end": 1.044416
+    },
+    {
+      "text": "it",
+      "start": 1.058333,
+      "end": 1.197208
+    },
+    {
+      "text": "Oil",
+      "start": 1.605541,
+      "end": 1.952749
+    },
+    {
+      "text": "floats",
+      "start": 1.966666,
+      "end": 2.341666
+    },
+    {
+      "text": "it",
+      "start": 2.355541,
+      "end": 2.522207
+    },
+    {
+      "text": "A",
+      "start": 2.925,
+      "end": 3.105541
+    },
+    {
+      "text": "flap",
+      "start": 3.119458,
+      "end": 3.466666
+    },
+    {
+      "text": "limits",
+      "start": 3.480541,
+      "end": 3.827749
+    },
+    {
+      "text": "it",
+      "start": 3.841666,
+      "end": 4.008332
+    },
+    {
+      "text": "Fins",
+      "start": 4.411125,
+      "end": 4.744458
+    },
+    {
+      "text": "cool",
+      "start": 4.758333,
+      "end": 5.022208
+    },
+    {
+      "text": "its",
+      "start": 5.036125,
+      "end": 5.202791
+    },
+    {
+      "text": "air",
+      "start": 5.216666,
+      "end": 5.508332
+    },
+    {
+      "text": "That's",
+      "start": 5.911125,
+      "end": 6.188916
+    },
+    {
+      "text": "the",
+      "start": 6.202791,
+      "end": 6.313916
+    },
+    {
+      "text": "turbocharger",
+      "start": 6.327791,
+      "end": 7.313916
+    },
+    {
+      "text": "And",
+      "start": 7.716666,
+      "end": 7.911124
+    },
+    {
+      "text": "it",
+      "start": 7.925,
+      "end": 8.008333
+    },
+    {
+      "text": "all",
+      "start": 8.022208,
+      "end": 8.258333
+    },
+    {
+      "text": "hangs",
+      "start": 8.272208,
+      "end": 8.549999
+    },
+    {
+      "text": "on",
+      "start": 8.563875,
+      "end": 8.675
+    },
+    {
+      "text": "one",
+      "start": 8.688875,
+      "end": 8.841666
+    },
+    {
+      "text": "part",
+      "start": 8.855541,
+      "end": 9.230541
+    }
+  ],
+  "duration": 9.648,
+  "audio_sha256": "7604e1c694d87ff667a40f00d0f5e698270b9323749b996d48f8f1325c3c4099",
+  "available_seconds": 7.259999999999991,
+  "fits": false
+}
