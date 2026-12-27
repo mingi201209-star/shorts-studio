@@ -104,7 +104,7 @@ TRACTOR = ("Tractor frame", "Axles", "Springs", "Flap hangers", "Mud flaps", "Gr
 VAN = ("Coupler", "Van skin", "Van posts", "Van rivets", "Van rails", "Van beams", "Van deck", "Van door", "Van seal", "Van door hardware", "Underride guard", "Bogie", "Bogie axles", "Bogie springs", "Van flaps", "Landing gear", "Landing legs",
        "Van red lamps", "Van amber lamps", "Tape red", "Tape grey", "Kingpin", "Kingpin weld")
 VAN_CUT = ("Coupler cut", "Van skin cut", "Van posts cut", "Van rails cut", "Van beams cut", "Van deck cut", "Pallets", "Cartons", "Carton tape", "Kingpin", "Kingpin weld")
-VANS = {"full": VAN, "cut": VAN_CUT, "strip": ("Coupler strip", "Kingpin", "Kingpin weld"), "pin": ("Kingpin", "Kingpin weld"), None: ()}
+VANS = {"full": VAN, "cut": VAN_CUT, "strip": ("Coupler strip", "Kingpin", "Kingpin weld"), "pin": ("Kingpin", "Kingpin weld"), "plate": ("Coupler cut", "Kingpin", "Kingpin weld"), None: ()}
 WHEELS_PLATE = {"full": "Fifth wheel", "half": "Fifth wheel half", "window": "Fifth wheel window"}
 WHEEL_PIECES = ("tyre", "rim", "lug nuts")
 
@@ -279,7 +279,7 @@ def anchors(st) -> tuple:
     out = ["road"]
     if st["truck"] == "cut":
         out.append("tractor_frame")
-    if st["van"] in ("cut", "strip"):
+    if st["van"] in ("cut", "strip", "plate"):
         out.append("coupler")
     return tuple(out)
 

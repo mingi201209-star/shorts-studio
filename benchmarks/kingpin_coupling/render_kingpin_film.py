@@ -59,16 +59,17 @@ BOUNCE = {"D1-under": (18.0, (-1.5, 0.9, -0.55), (0.1, 1.35, -0.05), 1.6), "C1-w
           "E7-flash": (12.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1), "E8-hidden": (30.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1)}  # E7/E8: the right casting flank filled from the left (E7: 12 W so the hand keeps its shape and stays under 60)
 # Side fills: (W, from, to, metres across) in the coupling's frame, the second and third lamps. Each flank of the lock's casting faces inward,
 # so a lamp to its own side (grazing the jaws' rear lip, not the face) lights it without adding to the jaw face the torch already hits.
-SIDEFILL = {"E7-flash": [(46.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
+SIDEFILL = {"E7-flash": [(66.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
             "E8-hidden": [(50.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (60.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)]}  # (each flank faces inward: the right disk lights the left housing, the left one the right housing)
 # What the side lights and the ground bounce leave alone: the hand and the torch are held right in front of the right side-fill and
 # read as polished chrome once that lamp hits them (R6); they take the sky and the torch's own spill only.
 HAND_NAMES = ("Glove", "Sleeve", "Torch", "Torch lens", "Torch beam")
 FAR_PARTS = ("cab_guard", "exhaust", "cab", "bumper", "mirrors", "side_tanks", "air_lines", "steps")  # (behind the coupling: the right side fill leaves them out)
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
-TORCH_W = {"E7-flash": (0.70, 0.16, (0.42, -1.05, -0.12)), "E8-gap": (0.55, 0.16, (0.30, -0.60, -0.02)), "E8-hidden": (0.62, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
-TORCH_SPOT = {"E7-flash": 36.0, "E8-gap": 40.0, "E8-hidden": 34.0}  # the spot's full angle, degrees (E8-hidden: the beam ends on the jaws, not on the cab guard behind)
+TORCH_W = {"E7-flash": (0.70, 0.16, (0.42, -1.05, -0.12)), "E8-gap": (0.55, 0.16, (-0.08, -0.05, -0.03)), "E8-hidden": (0.62, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
+TORCH_SPOT = {"E7-flash": 36.0, "E8-gap": 34.0, "E8-hidden": 34.0}  # the spot's full angle, degrees (E8-hidden: the beam ends on the jaws, not on the cab guard behind)
 XRAY = ("A2-xray", "F1-highway", "F1-pin")  # close x-rays: what is cleared throws no shadow on the coupling either
+TRACTOR_WHEELS = tuple(f"Wheel {k} " for k in rig.T.WHEELS)
 HIDDEN_XRAY = ()  # (no shot leaves the cleared shell out any more: E6-tug and F2-pushpull stand on the tractor's own cut frame)
 # hidden once the x-ray is on: what lies behind the outer skin would only be more layers to look through
 INNER = ("Cab inside", "Cab seats", "Cab trim", "Cab lines", "Van beams", "Van deck", "Van rivets", "Van seal", "Van door hardware", "Wipers", "Door handles")
@@ -272,7 +273,7 @@ def pose_only(ctx, st, keep=None):
         for sock in ctx["knobs"][k]:
             sock.default_value = float(st.get(key, 0.0))
     ctx["ghost"] = st["ghost"]
-    xray = st["ghost"] > (0.90 if st["segment"] == "F1-highway" else 0.5)  # (F1 keeps its ghost's shadow through the wide shot and drops it once the push-in clears to an x-ray)
+    xray = st["segment"] == "A2-xray" or st["ghost"] > 0.5  # (A2's shell throws no shadow from its first frame: the switch sits at the cut, not inside the shot)
     clear = (st["ghost"] > 0.5, xray and st["segment"] in XRAY)
     if clear != ctx["clear"]:
         for o, slots in ctx["swaps"]:
@@ -285,6 +286,10 @@ def pose_only(ctx, st, keep=None):
     # (the x-ray frames keep their inner parts: cleared to a ghost they are seen through, and a hidden floor could not hold the box it carries)
     if clear[0] and st["segment"] in HIDDEN_XRAY:
         _show([o for o, _ in ctx["swaps"]], False)  # (the cleared shell is simply not there: no see-through wheels or trailer wall)
+    if st["segment"] == "A2-xray":  # (the tractor and its wheels stay out of the x-ray: their ghost was a glass wedge under the plate)
+        for name, o in ctx["truck"].items():
+            if name in rig.TRACTOR or name.startswith(TRACTOR_WHEELS):
+                o.hide_render = True
     shown = [o for o in shown if not o.hide_render]  # only what stands in the picture holds anything: a hidden shell cannot support the coupling
     ctx["lamp"].hide_render = ctx["glow"].hide_render = not st["beam"]
     if st["beam"]:

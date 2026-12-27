@@ -229,6 +229,8 @@ INTO = look((0.0, -0.01, -0.030), 97, 1.5, 0.245, 1.75, 0.11)
 RIDER = look((0, 0.02, -0.02), 152, 46, 0.44, 1.9, 0.12)
 JAWS = look((0, 0.012, -0.05), 158, 50, 0.345, 1.6, 0.13)
 SIDE = look((0, 0, 0), 90, 5, 0.5, 2.4, 0.12)
+F1_WIDE = look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2)  # F1-highway's wide look, carried on through F1-pin's first frames
+F1_PIN_CUT = 1184  # the frame F1-pin cuts from the highway wide to the x-ray lock window (the rig stays in view through "a forty-ton")
 
 SHOTS = [
     shot("A1-shock", 0.0, "loopdrop", HOOK, "40 TONS", push=0.05, subject="nose", fixed=True, ride=None, to=(OPEN, 22 / FPS, 25 / FPS)),  # (close on the drop for twenty-two frames, then a whip back to the whole rig standing in the yard: the trailer on its legs, the tractor braking to a stop ahead of it)
@@ -256,10 +258,10 @@ SHOTS = [
     shot("E5-drop", (5, "until"), "drop", look((0, -1.15, 0.30), 72, 1.5, 5.4, 11.0, 0.10), subject="nose", ride=None, push=0.03),
     shot("E6-tug", (5, "truckers"), "tug", look((0, -0.05, -0.03), 96, 28, 1.25, 3.6, 0.12), part="coupling", ride=None),
     shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None),
-    shot("E8-gap", (5, "no"), "topcheck", look((0.0, 0.0, -0.050), 118, 60, 0.46, 2.0, 0.10), part="lock"),  # (the lock window from above: the coupler strip sits flush, no gap, the pin standing in the shut jaws)
+    shot("E8-gap", (5, "no"), "topcheck", look((0.0, 0.03, -0.020), 104, 7, 0.40, 2.0, 0.11), part="lock"),  # (a low side cut through the joint: the trailer's coupler plate sits flush on the fifth wheel's top plate, no gap, the shut jaws and the pin in the cut)
     shot("E8-hidden", (5, "jaws", 2, -0.04), "flash", look((0.0, -0.05, -0.052), 175, 2.5, 0.235, 0.95, 0.13), part="jaws", ride=None, out="whip"),  # (from behind: the shut jaws hide the pin)
-    shot("F1-highway", (6,), "highway", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", push=0.06),  # (the whole rig rolling on the highway)
-    shot("F1-pin", (6, "a", 1, -0.03), "ghosted", look((0.0, 0.02, -0.03), 112, 56, 0.50, 3.4, 0.12), subject="pin", circle=(("w", 6, "a", 1, 0.28), "pin"), push=0.04),  # (a cut to an x-ray look into the lock window on the highway: the pin standing in the shut jaws, the ring drawn round it)
+    shot("F1-highway", (6,), "highway", F1_WIDE, subject="rig", push=0.06),  # (the whole rig rolling on the highway)
+    shot("F1-pin", (6, "a", 1, -0.03), "ghosted", look((0.0, 0.02, -0.03), 112, 56, 0.50, 3.4, 0.12), subject="pin", circle=(("w", 6, "a", 1, 0.36), "pin"), push=0.04),  # (the highway wide runs on to f1184, then a cut to an x-ray look into the lock window: the pin standing in the shut jaws, the ring drawn round it)
     shot("F2-pushpull", (6, "pushes"), "forces", look((0, -0.015, -0.045), 90, 4, 0.50, 2.0, 0.12), part="force", push=0.07),
     shot(REVEAL, (6, "that's"), "hero", look((0, 0, 0.052), 98, 13, 0.150, 0.80, 0.11), "KINGPIN", "pin", push=0.08),
     shot("F4-loop", (6, "so"), "loopdrop", OPEN, push=0.0, subject="nose", fixed=True, ride=None, to=(HOOK, 1.15, 1.95)),  # (the whole rig through "why does it hold", the lens pushing in on the nose as "underneath" is said; the jaws open over f1328-1337, then the tractor eases out to the seam)
@@ -340,26 +342,22 @@ def _drop_dz(tf: float) -> float:
 
 
 def _mug_gag(t):
-    """The pin drops from above the frame and lands flat on the mug's rim, stands there while the mug is named, then slips off the
-    lip and falls straight into it on 'swallow' — no hovering, no bounce; the mug stands still. Matrices on the slab, and whether it
-    is swallowed."""
+    """The pin comes straight down the mug's own axis from above the frame and is swallowed on 'swallow': it crosses the mouth at
+    the word and drops to the inner floor — no landing on the rim, no sideways slip, no hover, no bounce; the mug stands still.
+    Matrices on the slab, and whether it is swallowed."""
     w = word_at(2, "swallow")
     t0 = at((2, "a", 2))  # (B3-mug's first frame)
-    y1 = -0.062  # the mug's centre on y (the world of the slab)
+    y1 = -0.062  # the mug's centre on y (the world of the slab); the pin's own axis comes down it exactly
     rim = K.LIFT + KP_.MUG_H  # the top of its rim
     floor = K.LIFT + KP_.MUG_FOOT + 0.0005  # the mug's inner floor, 0.5 mm clear of its fillet
-    d0 = 0.040  # the pin's foot comes down centred on the rim ring (r 38.5-42.5 mm): standing on the lip across a 108-degree arc
-    u = min(1.0, max(0.0, (t - t0 - 0.02) / 0.30))
-    drop_in = 0.40 * (1 - u * u)  # (it enters falling from above the frame and comes to rest exactly on the rim at t0 + 0.32)
-    creep = 0.06 * ramp(t, t0 + 0.45, w)  # (it creeps 2.4 mm inward on the lip while it sits there)
-    slip = min(1.0, max(0.0, (t - w) / 0.06))  # (off the lip: 60 ms, a frame and a half; from then it is under gravity)
-    ft = max(0.0, t - w - 0.06)
-    fall = min(rim - floor, 0.5 * G_ * ft * ft)
-    d = d0 * (1 - creep) * (1 - slip ** 2)
-    y = y1 + d if t >= w else 0.062 + (y1 + d0 - 0.062) * u
-    z = rim + 0.0002 + drop_in - fall  # the pin's foot: 0.2 mm clear of the rim it rests on, falling from 0.40 m above it
-    pin = tr(0, y, z + K.PIN_H)
-    return pin, tr(0, 0, K.LIFT) @ tr(0, y1, 0, rot("z", math.pi / 2)), (z - K.LIFT) < KP_.MUG_H - 0.02 and slip >= 1.0
+    v = 0.183  # m/s: a steady descent from above the frame that enters the picture at about 'coffee' and reaches the mouth at 'swallow'
+    if t <= w:
+        z = rim + 0.0002 + v * (w - t)  # (the pin's foot: above the rim, falling straight down at a constant speed)
+    else:
+        q = t - w
+        z = max(floor, rim + 0.0002 - v * q - 0.5 * G_ * q * q)  # (through the mouth and down to the floor: the same speed carried on, then gravity)
+    pin = tr(0, y1, z + K.PIN_H)
+    return pin, tr(0, 0, K.LIFT) @ tr(0, y1, 0, rot("z", math.pi / 2)), z < rim - 0.02
 
 
 def _blobs(age):
@@ -387,7 +385,7 @@ UP = rot("x", math.pi / 2)  # turns an arrow that points ahead to point up
 BACK = rot("z", math.pi)
 
 
-def _set_state(label, kind, t, t0, t1) -> dict:
+def _set_state(label, kind, t, t0, t1, f=None) -> dict:
     """What has happened by film second t in this shot."""
     s, props, pts = dict(REST), {}, {}
     n = t - t0
@@ -419,8 +417,10 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     elif kind == "passby":
         a = ramp(t, t0 + 0.10, t0 + 0.75)
         pts.update({"line a": ("V", (0, K.TAIL_Y, K.VAN_H + 0.55)), "line b": ("V", (0, K.TAIL_Y + K.VAN_L * max(a, 0.02), K.VAN_H + 0.55))})
-    elif kind == "ghosted":  # (F1-pin: an x-ray look into the lock window on the highway, steady from the cut: no shadow switch inside the shot)
-        s.update(_road(n), ghost=0.985, fw="window", van="strip")
+    elif kind == "ghosted":  # (F1-pin: the highway wide runs on until F1_PIN_CUT, then an x-ray look into the lock window, steady from that cut: no shadow switch inside the shot)
+        s.update(_road(n))
+        if f is None or f >= F1_PIN_CUT:
+            s.update(ghost=0.985, fw="window", van="strip")
     elif kind == "forces":
         s.update(_road(n), truck="cut", fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (cut frame + mount hold the coupling; the half plate leaves the arrows clear, nothing floats, nothing is hidden)
         a, b = W(6, "pushes"), W(6, "pulls")
@@ -444,7 +444,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     elif kind == "grease":
         k = ramp(t, W(3, "rides") - 0.15, W(3, "greased") + 0.30)
         s.update(van="cut", lines=False, grease=round(k, 4))  # (it is coupled and loaded all along: only the grease moves)
-        props["Grease bead"] = ("C", tr(-0.05 - 0.10 * k, 0.04 + 0.10 * k, 0.0, rot("z", math.radians(-25))) @ np.diag([1.3 + 0.5 * k, 0.34 + 0.10 * k, 0.26 + 0.30 * k, 1.0]))  # (a low, wide bead squeezed out across the plate as the trailer's plate drags over it)
+        props["Grease bead"] = ("C", tr(-0.05 - 0.10 * k, 0.04 + 0.10 * k, 0.0, rot("z", math.radians(-25))) @ np.diag([1.0 + 0.12 * k, 1.0 + 0.10 * k, 1.0 + 0.35 * k, 1.0]))  # (a smooth roll of grease squeezed out across the plate at its own proportions as the trailer's plate drags over it)
     elif kind == "bare":
         s.update(_yard(), van=None, tilt=math.radians(4.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
     elif kind == "work":
@@ -573,7 +573,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         a, b = W(5, "tug") - 0.02, W(5, "locked")
         stroke1 = ramp(t, a, a + 0.16) * (1 - ramp(t, a + 0.30, a + 0.42))
         stroke2 = ramp(t, a + 0.42, a + 0.60)
-        hold = 0.30 * ramp(t, a, a + 0.16)  # (the arrow stays long between the two tugs: no shrink to nothing)
+        hold = 0.55 * ramp(t, a, a + 0.16)  # (the arrow stays long between the two tugs: no shrink to a dot)
         pull = max(hold, stroke1, stroke2)  # two tugs: the first slips back, the second holds against the locked wheels
         surge = 0.036 * pull + 0.0016 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
         # the whole tractor (its frame, its wheels) with the half fifth wheel seen from the side: the cut frame holds the coupling, the axle breathes under the tug
@@ -588,7 +588,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         s["beam"] = 1.0 if label == "E8-hidden" or t >= t0 + 0.12 else 0.0
         k = ramp(t, a - 0.12, a + 0.20)
         sway = 0.012 * math.sin((t - a) * 5.0)
-        at = np.array([0.155, -0.36, -0.155] if label == "E7-flash" else [0.104, -0.40, -0.150])  # (E7: the torch held closer to the jaws so the hand stays under a quarter of the frame)
+        at = np.array([0.085, -0.36, -0.155] if label == "E7-flash" else [0.104, -0.40, -0.150])  # (E7: the torch 7 cm further in, so the torch and the hand stay in the picture through 'flashlight')
         want = np.array([0.30 * (1 - k) + sway, -0.06, -0.060 - 0.05 * (1 - k)])
         d = want - at
         aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
@@ -597,17 +597,16 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         props["Lip grease"] = ("F", tr())
         props["Glove"] = ("C", m @ tr(0, 0.068, 0, rot("y", math.radians(-25))) @ np.diag([1, 1, 1, 1.0]))
         s.update(free=("torch", "glove"), on_jaws=round(k, 4))
-    elif kind == "topcheck":  # (E8-gap: the coupler strip sits flush on the plate, no gap, the pin standing in the shut jaws, the torch on them)
-        s.update(_yard(fw="window", van="strip"), beam=1.0, on_jaws=1.0)
+    elif kind == "topcheck":  # (E8-gap: a low side cut through the joint — the coupler plate sits flush on the top plate, no gap, the shut jaws and pin in the cut, the torch on them; no hand in the picture)
+        s.update(_yard(fw="half", van="plate"), beam=1.0, on_jaws=1.0)
         s["legs"] = rig.legs_down(0.0) - 0.045
-        at = np.array([0.10, -0.10, 0.24])
-        want = np.array([0.0, -0.02, -0.05])
+        at = np.array([-0.55, -0.34, 0.30])
+        want = np.array([0.0, 0.02, -0.06])
         d = want - at
         aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
         m = tr(*at, aim)
         props.update({"Torch": ("C", m), "Torch lens": ("C", m), "Torch beam": ("C", m @ tr(0, -0.046, 0) @ np.diag([1, 0.84, 1, 1.0]))})
-        props["Glove"] = ("C", m @ tr(0, 0.068, 0, rot("y", math.radians(-25))))
-        s.update(free=("torch", "glove"))
+        s.update(free=("torch",))
     s.setdefault("free", ())
     if s["van"] and kind in ("xray", "ghosted"):
         pts["pin"] = ("V", (0, 0, -K.PIN_H / 2))
@@ -632,7 +631,7 @@ def _base(st, ride) -> np.ndarray:
 
 
 def camera(sh, st, t, t0, t1) -> dict:
-    L = sh["cam"]
+    L = F1_WIDE if sh["label"] == "F1-pin" and st.get("ghost", 0.0) < 0.5 else sh["cam"]
     if sh["to"]:
         b, a, e = sh["to"]
         L = between(L, b, ramp(t, _t(a, t0, t1), _t(e, t0, t1)))
@@ -661,6 +660,8 @@ def carried_state(f, g, segs=None):
             return frame_state(g, segs)
     if own["label"] == "F4-loop" and g >= n:  # the loop seam: frame n is frame 0 of A1-shock, the same drop curve
         return frame_state(0, segs)
+    if own["label"] == "F1-pin" and (f >= F1_PIN_CUT) != (g >= F1_PIN_CUT):  # the cut inside F1-pin: each side keeps its own move
+        return _state_in(own, f, max(0.0, g / FPS), segs)
     return _state_in(own, g, max(0.0, g / FPS), segs)
 
 
@@ -668,9 +669,15 @@ def _state_in(seg, f, t, segs):
     sh, label = seg["shot"], seg["label"]
     t0, t1 = seg["t0"], seg["t1"]
     u = (t - t0) / (t1 - t0)
-    st = _set_state(label, sh["state"], t, t0, t1)
+    st = _set_state(label, sh["state"], t, t0, t1, f)
     cam = camera(sh, st, t, t0, t1)
     push = sh["push"] * u
+    if label == "F1-pin":  # (the wide hold carries F1-highway's own push on; the x-ray look pushes in from the cut)
+        if st["ghost"] < 0.5:
+            prev = segs[seg["index"] - 1]
+            push = prev["shot"]["push"] * (t - prev["t0"]) / (prev["t1"] - prev["t0"])
+        else:
+            push = sh["push"] * (t - F1_PIN_CUT / FPS) / (t1 - F1_PIN_CUT / FPS)
     if label == "F4-loop":  # the opening's push, run backwards to meet it at frame 0
         push = SHOTS[0]["push"] * (t - film_seconds()) / (segs[0]["t1"] - segs[0]["t0"])
     cam["lens"] = round(cam["lens"] * (1 + push), 5)
@@ -683,7 +690,7 @@ def _state_in(seg, f, t, segs):
         st["props"]["Sleeve"] = st["props"]["Glove"]
     st.update(frame=f, segment=label, t=t, film_t=t, u=u, cam=cam, part=sh["part"], set=st["place"], ride=sh["ride"], subject=(sh["subject"] or sh["part"]["name"],), card=None, card_age=0.0, fx=_fx(segs, seg["index"], f), mark=MARKS.get(label))
     if label == "F1-pin":
-        st["subject"] = ("pin",)
+        st["subject"] = ("pin",) if st["ghost"] >= 0.5 else ("rig",)
     if st["mark"]:
         on = t0 + 0.10 if label == "B1-length" else word_at(2, "fifty-one") - 0.04
         st["mark"] = dict(text=st["mark"], age=round(t - on, 4)) if t >= on - 1e-9 else None

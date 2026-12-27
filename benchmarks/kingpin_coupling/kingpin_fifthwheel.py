@@ -232,17 +232,18 @@ def latch():
 # ---------------------------------------------------------------- grease
 
 
-def bead(length=0.92, r=0.011, half=True):
-    """The lip of grease a trailer's plate pushes out ahead of its edge (its own frame: along y, growing toward -x and up)."""
-    ys = np.linspace(-0.5, 0.5, 180) * length
-    fat = 1 + 0.35 * np.sin(ys * 61) * np.sin(ys * 23 + 1) + 0.25 * np.sin(ys * 131 + 2)
-    taper = np.clip(np.minimum(ys + length / 2, length / 2 - ys) * 30, 0.05, 1)
-    a = np.linspace(0, math.pi, 14)
-    R = r * fat * taper
-    V = np.stack([(-R[:, None] * np.sin(a) * (1.25 + 0.2 * np.sin(ys * 47))[:, None]), np.repeat(ys[:, None], 14, 1), R[:, None] * 0.52 * (1 - np.cos(a))], -1).reshape(-1, 3)
-    n = len(ys)
-    F = [(i * 14 + k, i * 14 + k + 1, (i + 1) * 14 + k + 1, (i + 1) * 14 + k) for i in range(n - 1) for k in range(13)]
-    return V, F
+def bead(length=0.26, w=0.012, h=0.011):
+    """A smooth roll of grease squeezed out ahead of the trailer's plate edge (its own frame: along y, half-sunk in the plate at z = 0
+    so only the rounded top stands proud). Slow swells only: no ripples, no sawteeth."""
+    ys = np.linspace(-0.5, 0.5, 96) * length
+    fat = 1 + 0.10 * np.sin(ys * 16 + 0.6) + 0.05 * np.sin(ys * 27 + 2.0)
+    taper = np.clip(np.minimum(ys + length / 2, length / 2 - ys) / 0.050, 0.0, 1) ** 0.55
+    a = np.linspace(0, 2 * math.pi, 20, endpoint=False)
+    W, H = w * fat * taper, h * fat * taper
+    V = np.stack([np.repeat(np.cos(a)[None], len(ys), 0) * W[:, None], np.repeat(ys[:, None], len(a), 1), np.repeat(np.sin(a)[None], len(ys), 0) * H[:, None]], -1).reshape(-1, 3)
+    n, m = len(ys), len(a)
+    F = [(i * m + k, (i + 1) * m + k, (i + 1) * m + (k + 1) % m, i * m + (k + 1) % m) for i in range(n - 1) for k in range(m)]
+    return V, F + [tuple(range(m))[::-1], tuple(range((n - 1) * m, n * m))]
 
 
 def lip_grease():
