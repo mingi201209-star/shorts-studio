@@ -4,7 +4,7 @@
    "id": "a",
    "beats": [
     {
-     "narration_en": "This tiny fan spins 200,000 RPM, 25 times faster than the engine turning it.",
+     "narration_en": "This tiny fan can spin 200,000 RPM. That's 25 times an engine at 8,000.",
      "start": 0,
      "end": 4.41
     },
@@ -19,17 +19,17 @@
      "end": 25.67
     },
     {
-     "narration_en": "But that shaft spins right beside exhaust, at up to 1,050 degrees Celsius. So it rides on oil. One film outside the bearing. One film inside. That's the journal bearing. Shut off hot, and that oil can bake into carbon. So coolant and a heat shield hold the heat back.",
+     "narration_en": "But that shaft spins that fast right beside exhaust, at up to 1,050 degrees Celsius. So it rides on oil. One film outside the bearing. One film inside. That's the journal bearing. Shut off hot, and that oil can bake into carbon. So coolant and a heat shield hold the heat back.",
      "start": 26.06,
      "end": 41.45
     },
     {
-     "narration_en": "Next problem. Too much boost. The engine can knock, and get damaged. So at a set pressure, like one bar, a flap opens. Exhaust skips the turbine. Boost stops climbing. That's the wastegate. In 1962, Oldsmobile held boost to six PSI, and still sprayed in water and alcohol.",
+     "narration_en": "Next problem. Too much boost. The engine can knock, and get damaged. So at a set pressure, like one bar, a flap opens. Extra exhaust skips the turbine. Boost stops climbing. That's the wastegate. In 1962, Oldsmobile held boost to six PSI, and still sprayed in water and alcohol.",
      "start": 41.84,
      "end": 57.67
     },
     {
-     "narration_en": "But squeezed air gets hot. At 15 pounds of boost, it can gain 180 degrees Fahrenheit. Hot air is thinner, and knocks sooner. So it goes through these thin fins first. Good ones are 70 to 80 percent effective. That's the intercooler.",
+     "narration_en": "But squeezed air gets hot. At 15 pounds of boost, it can gain 180 degrees Fahrenheit. Hot air is thinner, and the engine knocks sooner. So it goes through these thin fins first. Good ones are 70 to 80 percent effective. That's the intercooler.",
      "start": 58.06,
      "end": 71.45
     },

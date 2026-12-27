@@ -6,7 +6,7 @@ Branch `ep76-turbocharger` from `ep74-tanker-baffles` at `183f5d82`. Stage 1: sc
 Look: EP.66's daylight and worn metal, EP.74's real sky and scanned maps. Package and gates: EP.74.
 
 **First frame:** a turbocharger sawn in half, seen from the front: the silver compressor wheel on the left, the glowing turbine wheel on the right, one shaft between them, both streaking round. Card `200,000 RPM`.
-"This tiny fan spins 200,000 RPM, 25 times faster than the engine turning it." The last shot is the same picture, ending one frame before it; its line, "And it all hangs on one part", runs into "This tiny fan".
+"This tiny fan can spin 200,000 RPM. That's 25 times an engine at 8,000." The last shot is the same picture, ending one frame before it; its line, "And it all hangs on one part", runs into "This tiny fan": both point at the turbine wheel.
 
 [Script](../../examples/episodes/ep76-audio/plan.json) · [Sources](../../examples/episodes/ep76-facts/README.md)
 
@@ -21,7 +21,7 @@ Look: EP.66's daylight and worn metal, EP.74's real sky and scanned maps. Packag
 | E1–E3 | **New problem 2:** too much boost, and the engine knocks. | More arrows in the scroll; the burn jumping bright and jittering on "knock"; the actuator and its rod. |
 | E4–E7 | **Fix:** a flap lets exhaust go round the turbine. | The flap swinging open on "opens"; hot arrows leaving by it; fewer arrows in the compressor. |
 | E8–E9 | 1962: 6 psi, and a spray of water and alcohol. | The wastegate again (no Oldsmobile is drawn); mist from the nozzle on "sprayed". |
-| F1–F4 | **New problem 3:** squeezed air is hot, thinner, and knocks sooner. | The scroll's arrows turning from pale to orange on "gets hot"; hot air reaching the cooler; the cylinder a third full of orange motes. |
+| F1–F4 | **New problem 3:** squeezed air is hot, thinner, and the engine knocks sooner. | The scroll's arrows turning from pale to orange on "gets hot"; hot air reaching the cooler; the cylinder a third full of orange motes. |
 | F5–F7 | **Fix:** thin fins cool it on the way. | Arrows through three opened tubes, orange to blue; the cool tank; the whole intercooler. |
 | G1–G4 | The four parts again, a short line each. | Turbine, inner film, flap, fins: each in the state its line names. |
 | G5–G6 | Payoff, and the loop. | The whole sectioned unit with its name; then the opening. |
@@ -30,7 +30,7 @@ Cards: 200,000 RPM, 1,050°C, WASTEGATE, INTERCOOLER, TURBOCHARGER. Nothing else
 
 ## Decisions
 
-- **Script.** 7 lines, 242 words. The first Andrew take ran 91.5 s, past the 60 to 90 s asked for, so lines 4 and 5 were cut down and read again: 88.6 s, 163.9 words a minute. Longer than a usual episode by the owner's go-ahead for a domino chain (`length_rule(extended=True)`).
+- **Script.** 7 lines, 247 words. The first Andrew take ran 91.5 s, past the 60 to 90 s asked for, so lines 4 and 5 were cut down and read again: 88.6 s, 163.9 words a minute. Longer than a usual episode by the owner's go-ahead for a domino chain (`length_rule(extended=True)`).
 - **Light.** One Poly Haven sky (4K EXR) is the world, and its own sun is the only sun. `RL.upgrade` keeps it (`world="keep"`). AgX. The two lamps of the shared look only fill the sawn faces and draw an edge, at EP.74's power.
 - **Materials.** Cast iron, cast and milled aluminium, bronze, zinc and stainless read scans or brushed grain through image nodes, box-mapped in the part's own space. Every edge carries a 0.6 mm bevel (at the set's 2.5 times scale). Sawn faces are brighter and finer than the skin round them.
 - **The cutaway.** Everything in front of the shaft's middle plane is sawn off the castings, the bearing and the films; the wheels and the shaft stay whole, so that they can turn. In D9 the turbine's side is taken off, or the shield could not be seen.

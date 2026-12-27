@@ -29,7 +29,8 @@ part. The wheels and the crank are drawn in slow motion, and the two oil films a
 
 | Line and sentence | Basis |
 |---|---|
-| 1a · This tiny fan spins 200,000 RPM, 25 times faster than the engine turning it. | F: 200,000 rpm against 8,000 is 25. E, M: the same speeds. The 8,000 is F's typical engine; many road engines turn slower, which only widens the gap. |
+| 1a · This tiny fan can spin 200,000 RPM. | F: "A turbo fan typically rotates at 200,000 to 300,000 RPM". E: a turbine over 280,000 rpm. M: up to 200,000 rpm. "Can" holds F's range and M's lower top figure. |
+| 1b · That's 25 times an engine at 8,000. | F: the same page's naturally aspirated engine "usually spins at 8,000 or 9,000 RPM"; 200,000 against 8,000 is 25. It is F's typical engine, not the turbo's; many road engines turn slower, which only widens the gap. |
 | 2a · More power means burning more fuel. | F: more fuel burned a stroke is where the power comes from. |
 | 2b · And more fuel needs more air. | F: the extra air is what lets the extra fuel burn. |
 | 2c · But a normal engine only gets air at atmospheric pressure. | M: p. 13, naturally aspirated. |
@@ -41,8 +42,8 @@ part. The wheels and the crank are drawn in slow motion, and the two oil films a
 | 3e · That's the compressor. | F, M. |
 | 3f · More air. | F. |
 | 3g · More power. | F. |
-| 4a · But that shaft spins right beside exhaust, at up to 1,050 degrees Celsius. | M: at most 1,050 °C at the turbine's inlet. E: it can go beyond in gasoline engines. |
-| 4b · So it rides on oil. | B, L: hydrodynamic bearings. |
+| 4a · But that shaft spins that fast right beside exhaust, at up to 1,050 degrees Celsius. | M: at most 1,050 °C at the turbine's inlet. E: it can go beyond in gasoline engines. F, E, M: the shaft turns at 200,000 rpm or more (1a). |
+| 4b · So it rides on oil. | B, L: hydrodynamic (oil film) bearings are what nearly all turbos use; the oil keeps the metal apart; L: films as thin as 7 microns. B does not give heat as the reason. |
 | 4c · One film outside the bearing. | B, L. |
 | 4d · One film inside. | B, L. |
 | 4e · That's the journal bearing. | B, L: the usual name of this bearing, which most turbos have. |
@@ -52,13 +53,13 @@ part. The wheels and the crank are drawn in slow motion, and the two oil films a
 | 5b · Too much boost. | G, M. |
 | 5c · The engine can knock, and get damaged. | G: overboost can damage the engine. H: higher cylinder pressure brings on detonation, which is knock. |
 | 5d · So at a set pressure, like one bar, a flap opens. | G: the spring's pressure, 14.5 psi or 1 bar in its example. |
-| 5e · Exhaust skips the turbine. | G, M. |
+| 5e · Extra exhaust skips the turbine. | G: a spring-loaded valve that lets exhaust bypass the turbine once boost reaches its setting. M p. 14: a wastegate lets exhaust bypass the turbine. |
 | 5f · Boost stops climbing. | G, M: that is the wastegate's purpose. |
 | 5g · That's the wastegate. | G, M. |
 | 5h · In 1962, Oldsmobile held boost to six PSI, and still sprayed in water and alcohol. | O. J has "under about 7 psi" and gives the mix. |
 | 6a · But squeezed air gets hot. | H, M. |
 | 6b · At 15 pounds of boost, it can gain 180 degrees Fahrenheit. | H: its worked example, so the script says "can". |
-| 6c · Hot air is thinner, and knocks sooner. | H: the heat's share of the boost is no extra air; a hotter charge detonates earlier. |
+| 6c · Hot air is thinner, and the engine knocks sooner. | H: the heat's share of the boost is no extra air; a hotter charge lowers the point at which the engine detonates (knocks). |
 | 6d · So it goes through these thin fins first. | H, M: an intercooler between compressor and intake. |
 | 6e · Good ones are 70 to 80 percent effective. | H: air-to-air exchangers can be. |
 | 6f · That's the intercooler. | H, M. |
@@ -67,7 +68,7 @@ part. The wheels and the crank are drawn in slow motion, and the two oil films a
 | 7c · A flap limits it. | G, M. |
 | 7d · Fins cool its air. | H, M. |
 | 7e · That's the turbocharger. | F, M. |
-| 7f · And it all hangs on one part. | It runs into the opening's "This tiny fan": the wheel that F and M call the turbine drives all the rest. |
+| 7f · And it all hangs on one part. | It runs into the opening's "This tiny fan": the turbine wheel. F: exhaust drives the turbine, which spins the compressor; M p. 7: turbine and compressor on one shaft. |
 
 Where the sources differ:
 
