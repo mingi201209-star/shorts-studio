@@ -58,7 +58,7 @@ SKY = {"E7-flash": 0.25}  # (the world's light over TS.sky's own strength: E7 is
 # E7: until the torch clicks on at f1054 (the timeline's on_jaws scalar runs 0->1 over the sweep) the lamps that would light the steel are
 # held at a fraction, so the click and the torch's sweep are what bring the shut jaws up; the right side fill (the left housing's own lamp) stays.
 PRE = {"E7-flash": {"bounce": 0.15, "side0": 0.90, "side1": 0.15, "key": 0.30}}
-PRE_CAP = 0.40  # (after the click the held-down lamps rise only to 40 % of their full level — the tight torch spot, not the room, lights the jaws)
+PRE_CAP = {"bounce": 0.25, "side1": 0.25, "key": 0.35}  # (after the click the held-down lamps rise only to these levels — ~25-35 % of full — so the trailer underside stays within +15 of its pre-click level and the 20 deg torch spot lights the jaws)
 # E7: a small disk on the torch's own lens side that lights the torch head only (light-linked to Torch / Torch lens), so the bezel that peeks in at
 # the right edge keeps its shape and sheen while the jaws around it are still dark.
 KICK = {"E7-flash": (3.0, (0.02, -0.58, -0.24), (0.12, -0.12, -0.091), 0.35)}
@@ -74,9 +74,9 @@ SIDEFILL = {"E7-flash": [(105.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.
 HAND_NAMES = ("Glove", "Sleeve", "Torch", "Torch lens", "Torch beam")
 FAR_PARTS = ("cab_guard", "exhaust", "cab", "bumper", "mirrors", "side_tanks", "air_lines", "steps")  # (behind the coupling: the right side fill leaves them out)
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
-TORCH_W = {"E7-flash": (0.85, 0.20, (0.42, -1.05, -0.12)), "E8-gap": (0.55, 0.16, (-0.08, -0.05, -0.03)), "E8-hidden": (0.62, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
+TORCH_W = {"E7-flash": (0.62, 0.20, (0.42, -1.05, -0.12)), "E8-gap": (0.55, 0.16, (-0.08, -0.05, -0.03)), "E8-hidden": (0.62, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
 TORCH_SPOT = {"E7-flash": 20.0, "E8-gap": 34.0, "E8-hidden": 34.0}  # the spot's full angle, degrees (E7: a 20 deg pool whose round edge sweeps from the right jaw to the pin; E8-hidden: the beam ends on the jaws, not on the cab guard behind)
-TORCH_BLEND = {"E7-flash": 0.45}  # (the spot's edge falls off over the outer 45 %, so its round pool reads on the steel)
+TORCH_BLEND = {"E7-flash": 0.30}  # (the spot's edge falls off over the outer 30 %, so its round pool reads on the steel)
 XRAY = ("A2-xray", "F1-highway", "F1-pin")  # close x-rays: what is cleared throws no shadow on the coupling either
 TRACTOR_WHEELS = tuple(f"Wheel {k} " for k in rig.T.WHEELS)
 HIDDEN_XRAY = ()  # (no shot leaves the cleared shell out any more: E6-tug and F2-pushpull stand on the tractor's own cut frame)
@@ -320,7 +320,7 @@ def pose_only(ctx, st, keep=None):
             return 1.0
         if name == "side0":  # (the left housing's own fill holds its pre level through the shot: left housing stays >= 35)
             return v
-        return v + (max(v, PRE_CAP) - v) * k_torch
+        return v + (max(v, PRE_CAP.get(name, 1.0)) - v) * k_torch
 
     ctx["bounce"].hide_render = spec is None
     if spec:

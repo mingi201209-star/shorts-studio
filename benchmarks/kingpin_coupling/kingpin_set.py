@@ -441,13 +441,20 @@ def grease_smear():
 
 
 def _lens_glow(mt, strength):
-    """Warm white emission on a Principled BSDF, driven by the timeline's Lens glow value (0 off, 1 on)."""
+    """Warm white glow seen by the camera only, driven by the timeline's Lens glow value (0 off, 1 on): the torch's lens rim and glass
+    read as lit from the click on, while the BSDF stays the dark anodised metal to every other ray (no light spills on the trailer's underside)."""
     b = R.bsdf(mt)
-    b.inputs["Emission Color"].default_value = (1.0, 0.90, 0.72, 1.0)
+    em = _n(mt, "ShaderNodeEmission")
+    em.inputs["Color"].default_value = (1.0, 0.90, 0.72, 1.0)
     v = _n(mt, "ShaderNodeValue")
     v.name = v.label = "Lens glow"
     v.outputs[0].default_value = 0.0
-    _l(mt, M(mt, "MULTIPLY", v.outputs[0], strength), b.inputs["Emission Strength"])
+    _l(mt, M(mt, "MULTIPLY", v.outputs[0], strength), em.inputs["Strength"])
+    lp, mix = _n(mt, "ShaderNodeLightPath"), _n(mt, "ShaderNodeMixShader")
+    _l(mt, lp.outputs["Is Camera Ray"], mix.inputs[0])
+    _l(mt, b.outputs[0], mix.inputs[1])
+    _l(mt, em.outputs[0], mix.inputs[2])
+    _l(mt, mix.outputs[0], _output(mt).inputs["Surface"])
     return mt
 
 
