@@ -33,14 +33,14 @@ def tyre():
     X = np.array([[x] * N for x, _ in prof])
     x0 = X[:, 0]
     k = np.arange(N)
-    zig = 0.0018 * np.where((k // 3) % 2, 1, -1)
+    zig = 0.0012 * np.where((k // 3) % 2, 1, -1)
     for g in (-0.066, -0.023, 0.023, 0.066):
         for i in np.where(np.abs(x0 - g) < 0.0062)[0]:
-            R[i] -= np.where(np.abs(x0[i] + zig - g) < 0.0062, 0.0135, 0.002)
+            R[i] -= np.where(np.abs(x0[i] + zig - g) < 0.0062, 0.0155, 0.002)
     shoulder = (np.abs(x0) > 0.074) & (R[:, 0] > 0.497)
-    R[np.ix_(shoulder, k % 6 == 0)] -= 0.0100
+    R[np.ix_(shoulder, k % 6 == 0)] -= 0.0115
     ribs = (np.abs(x0) < 0.074) & (R[:, 0] > 0.512)
-    R[np.ix_(ribs, k % 4 == 0)] -= 0.0022
+    R[np.ix_(ribs, k % 4 == 0)] -= 0.0026
     P = np.stack([X, R * np.cos(phi), R * np.sin(phi)], -1).reshape(-1, 3)
     m = len(prof)
     F = [(i * N + j, i * N + (j + 1) % N, (i + 1) * N + (j + 1) % N, (i + 1) * N + j) for i in range(m - 1) for j in range(N)]

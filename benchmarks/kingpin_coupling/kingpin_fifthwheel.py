@@ -152,7 +152,7 @@ def lip(n=40):
 def jaw(side):
     """One jaw, shut, about the coupling's origin; its foot is bored wide, to close round the head as well, and so is the lip on its
     rear, which stands up round the shoulder: with the jaws shut nobody behind them sees the pin."""
-    parts = [slab(lambda x, y, q=q: jaw_region(x, y, q), 2, a, b, 0.0036, (-0.084, -0.064), (0.004, 0.118)) for q, a, b in ((True, JAW_Z[0], JAW_Z[1]), (False, JAW_Z[1] - 0.0004, JAW_Z[2]))]
+    parts = [slab(lambda x, y, q=q: jaw_region(x, y, q), 2, a, b, 0.0036, (-0.084, -0.064), (0.004, 0.118)) for q, a, b in ((True, JAW_Z[0], JAW_Z[1] + 0.0018), (False, JAW_Z[1] - 0.0004, JAW_Z[2]))]
     parts.append(lip())
     V, F = merged(*parts)
     return (V, F) if side < 0 else (V * (-1, 1, 1), [tuple(f[::-1]) for f in F])

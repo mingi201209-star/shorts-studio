@@ -192,3 +192,7 @@ often high-hook separations occur (none found that could be read; the script giv
   the last 15 mm between it and the trailer's plate, are the film's own shapes for what an inspector looks for: the flush joint between the
   two fifth-wheel halves (CDL6 Step 13) and the jaws shut around the neck (CHP-83.2 10.6.9(b): the kingpin is not visible).
 - The nose dropping onto the landing gear, the skating pin and the swallowed pin are staged.
+- **The loop's pull-away has no hand on the release handle.** In the last shot the jaws open and the plunger slides back by themselves, so the
+  tractor can ease out and the first shot's fall follows from the seam. A real fifth wheel cannot open without a hand on the handle (49 CFR
+  393.70(b)(2)); the film says so two shots earlier ("No hand, no escape") and shows the handle drawn again at the release. The opening
+  fall is the one unstaged-looking moment that is a staged illustration, not a check an inspector can rely on.

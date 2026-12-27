@@ -119,7 +119,7 @@ def rubber(name="Tyre rubber", dust=0.7, size=1.3):
     band = WW._ramp(mt, radius, 0.40, 0.50, 0.75, 0.30) if name == "Tyre rubber" else 0.7
     k = mul(mt, WW._ramp(mt, WW._noise(mt, co, 11.0, 6.0, 0.68), 0.30, 0.72, 0.15, 0.9), band, dust)
     col = WW._mix(mt, k, WW._mix(mt, 0.55, (0.019, 0.019, 0.0195), d), (0.118, 0.104, 0.086))
-    mt = finish(mt, col, WW._ramp(mt, WW._bw(mt, tex(mt, "rubber_tiles", "rough", co, size)), 0.2, 0.9, 0.62, 0.90), None, WW._bump(mt, WW._noise(mt, co, 240.0, 3.0), 0.18, 0.0005))
+    mt = finish(mt, col, WW._ramp(mt, WW._bw(mt, tex(mt, "rubber_tiles", "rough", co, size)), 0.2, 0.9, 0.60, 0.86), None, WW._bump(mt, WW._noise(mt, co, 240.0, 3.0), 0.30, 0.0006))
     R.bsdf(mt).inputs["Specular IOR Level"].default_value = 0.35
     return mt
 
@@ -251,10 +251,10 @@ def greased_plate():
     smear = swept(38.0, 2.2, 0.10)  # (wiped round by the last trailer: soft, wide, never a hard edge)
     wet = M(mt, "MAXIMUM", WW._ramp(mt, M(mt, "ADD", M(mt, "ADD", mul(mt, broad, 0.35), mul(mt, smear, 0.40)), mul(mt, fine, 0.25)), 0.38, 0.64), mul(mt, amber, 0.8))
     top_r = M(mt, "ADD", WW._ramp(mt, wet, 0.0, 1.0, 0.44, 0.20), mul(mt, M(mt, "SUBTRACT", fine, 0.5), 0.30))
-    h = M(mt, "ADD", M(mt, "ADD", mul(mt, thick, WW._ramp(mt, gobs, 0.3, 0.75, 0.4, 1.6)), mul(mt, fine, 0.12)), mul(mt, groove, -1.2))
+    h = M(mt, "ADD", M(mt, "ADD", mul(mt, thick, WW._ramp(mt, gobs, 0.3, 0.75, 0.30, 0.85)), mul(mt, fine, 0.12)), mul(mt, groove, -1.2))
     nor = _n(mt, "ShaderNodeMix", data_type="VECTOR")
     a = WW._bump(mt, WW._noise(mt, co, 420.0, 3.0), 0.22, 0.0005, WW._normal_map(mt, tex(mt, "rust_coarse_01", "nor_gl", co, 0.45), 0.55))
-    b = WW._bump(mt, h, 0.70, 0.0021)
+    b = WW._bump(mt, h, 0.34, 0.0015)  # (a grease film, not a rock face: soft, shallow relief)
     for sock, v in ((nor.inputs[0], under), (nor.inputs[4], a), (nor.inputs[5], b)):
         _l(mt, v, sock)
     finish(mt, WW._mix(mt, under, rust, top), WW._mixf(mt, under, rust_r, top_r), WW._mixf(mt, under, 0.35, mul(mt, bare, 0.95)), nor.outputs[1])
@@ -393,9 +393,10 @@ def ceramic():
 
 
 def leather():
-    """A dark mechanic's work glove: a matte charcoal knit back and cuff, a darker nitrile-coated palm and fingers, scuffs at the knuckles."""
-    back_t, palm_t, worn_t = (0.050, 0.052, 0.055), (0.022, 0.022, 0.024), (0.12, 0.12, 0.12)
-    mt = R.pbr("Work glove", back_t, 0.85)
+    """A dark mechanic's work glove: a matte charcoal knit back and cuff, a darker matte nitrile palm and fingers (no coat, no
+    sheen), a ribbed cuff band in its own dull olive-grey webbing, soft scuffs at the knuckles."""
+    back_t, palm_t, worn_t, band_t = (0.030, 0.031, 0.033), (0.021, 0.021, 0.023), (0.070, 0.070, 0.070), (0.052, 0.047, 0.036)
+    mt = R.pbr("Work glove", back_t, 0.88)
     co = WW._co(mt)
     x, y, z = WW._sep(mt, co)
     n = WW._noise(mt, co, 42.0, 6.0, 0.66)
@@ -405,12 +406,14 @@ def leather():
     scuff = mul(mt, WW._ramp(mt, WW._noise(mt, co, 68.0, 5.0, 0.62), 0.56, 0.72), knuckle, 0.15)
     col = WW._mix(mt, grip, knit, palm_t)
     col = WW._mix(mt, scuff, col, worn_t)
-    rough = WW._mixf(mt, grip, 0.85, 0.45)
+    rough = WW._mixf(mt, grip, 0.88, 0.78)
+    # the ribbed cuff band (glove x -0.2025 .. -0.1935): a dull olive-grey webbing, matte
+    off = M(mt, "ABSOLUTE", M(mt, "ADD", x, 0.198))
+    band = WW._ramp(mt, off, 0.0052, 0.0042)
+    col = WW._mix(mt, band, col, band_t)
+    rough = WW._mixf(mt, band, rough, 0.94)
     nor = WW._bump(mt, WW._noise(mt, co, 340.0, 3.0, 0.6), 0.22, 0.0004, WW._bump(mt, n, 0.28, 0.0014))
-    mt = finish(mt, col, rough, None, nor)
-    _l(mt, mul(mt, grip, 0.30), R.bsdf(mt).inputs["Coat Weight"])
-    R.bsdf(mt).inputs["Coat Roughness"].default_value = 0.28
-    return mt
+    return finish(mt, col, rough, None, nor)
 
 
 def grease_lump():
@@ -426,6 +429,11 @@ def lip_grease_mat():
     co = WW._co(mt)
     n = WW._noise(mt, co, 95.0, 5.0, 0.6)
     return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.3, 0.7), tuple(0.55 * v for v in GREASE), tuple(1.0 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.52, 0.82), None, WW._bump(mt, n, 0.35, 0.0025))
+
+
+def torch_lens():
+    """The flashlight's glass: a clear coated lens, brighter than the unlit truck lamps it would otherwise share (nothing glows)."""
+    return R.pbr("Torch lens glass", (0.60, 0.575, 0.53), 0.08, 0.0, Coat_Weight=0.85, Coat_Roughness=0.04)
 
 
 def see_through(mt, clear, name=None):
@@ -507,8 +515,8 @@ def materials():
            "machined": worn_metal("Ground steel", (0.52, 0.51, 0.49), 0.20, 0.38, 6.0, 0.35, 0.25), "spring": worn_metal("Spring steel", (0.22, 0.225, 0.235), 0.28, 0.46, 9.0, 0.30, 0.18), "skid": worn_metal("Skid plate", (0.36, 0.33, 0.29), 0.28, 0.50, 2.0, 0.70, 0.6),
            "bar": painted("Release bar paint", (0.235, 0.080, 0.030), 0.42, 0.40, 0.3), "latch": painted("Latch paint", (0.225, 0.165, 0.045), 0.40, 0.45, 0.3), "tread": tread_plate(), "galv": galvanised(), "rubber": rubber(), "flap": rubber("Mud flap rubber", 0.8),
            "alloy": worn_metal("Polished wheel", (0.70, 0.70, 0.69), 0.16, 0.32, 1.2, 0.35, 0.8, dirt_tone=ROAD_DIRT, bump=0.04), "fitting": worn_metal("Cast fitting", (0.56, 0.56, 0.55), 0.30, 0.48, 1.0, 0.45, 0.9, dirt_tone=ROAD_DIRT), "paint": cab_paint(), "glass": cab_glass(),
-           "gasket": R.pbr("Window rubber", (0.014, 0.014, 0.014), 0.55), "lines": R.pbr("Shut line shadow", (0.006, 0.006, 0.006), 0.8), "grille": R.pbr("Grille backing", (0.010, 0.010, 0.0105), 0.6), "lens": lamp_lens(), "chrome": R.pbr("Chrome", steel and (0.66, 0.66, 0.65), 0.14, 1.0),
-           "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0), "trim": lining("Cab lining", (0.085, 0.080, 0.073)), "seat": lining("Seat cloth", (0.060, 0.056, 0.054), 0.9), "amber": lamp_lens("Roof marker lens", (0.290, 0.130, 0.032)),
+           "gasket": R.pbr("Window rubber", (0.014, 0.014, 0.014), 0.55), "lines": R.pbr("Shut line shadow", (0.006, 0.006, 0.006), 0.8), "grille": R.pbr("Grille backing", (0.010, 0.010, 0.0105), 0.6), "lens": lamp_lens(), "chrome": R.pbr("Chrome", (0.60, 0.60, 0.59), 0.30, 1.0),
+           "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0), "torchlens": torch_lens(), "trim": lining("Cab lining", (0.085, 0.080, 0.073)), "seat": lining("Seat cloth", (0.060, 0.056, 0.054), 0.9), "amber": lamp_lens("Roof marker lens", (0.290, 0.130, 0.032)),
            "marker": lamp_lens("Tail marker lens", (0.110, 0.010, 0.009)), "hose": R.pbr("Brake hose", (0.020, 0.021, 0.024), 0.42), "van": van_paint(), "rail": worn_metal("Van rail aluminium", (0.50, 0.50, 0.49), 0.30, 0.50, 0.8, 0.55, 1.1, dirt_tone=ROAD_DIRT),
            "tape_red": painted("Conspicuity red", (0.190, 0.022, 0.018), 0.10, 0.34), "tape_grey": painted("Conspicuity grey", (0.42, 0.42, 0.41), 0.10, 0.34), "oak": wood("Oak deck", (0.300, 0.190, 0.095), (0.165, 0.098, 0.047)),
            "pallet": wood("Pallet pine", (0.330, 0.235, 0.135), (0.190, 0.127, 0.070), "x"), "carton": carton(), "carton_tape": R.pbr("Carton tape", (0.290, 0.225, 0.150), 0.32), "ceramic": ceramic(), "ghost_mug": ghost_mug(), "ink": R.pbr("Rule ink", (0.012, 0.012, 0.013), 0.5),

@@ -106,8 +106,8 @@ def torch():
 
 def glove(r=0.0090):
     """A dark mechanic's work glove closed round a bar of radius r along y; the arm leaves toward -x and a little down.
-    Index, middle, ring and little finger of their own girths, each tapering 15 % to the tip and bent at its knuckles; seams
-    stand along the back of the hand and a ribbed band closes the cuff. 1.8 mm grid."""
+    Index, middle, ring and little finger of their own girths, each tapering 15 % to the tip and bent at its knuckles (0.6 mm
+    proud, not plates); 5 mm welts 1.5 mm high run along the back of the hand and a ribbed band closes the cuff. 1.8 mm grid."""
     lo, h = np.array([-0.235, -0.075, -0.075]), 0.0018
     n = (np.array([0.060, 0.075, 0.070]) - lo) / h
     G = np.stack(np.meshgrid(*[lo[i] + h * np.arange(int(n[i]) + 1) for i in range(3)], indexing="ij"), -1)
@@ -132,12 +132,12 @@ def _glove_sdf(X, r):
 
     f = np.full(len(X), 1.0)
     for j, (y, thick, reach) in enumerate(((0.033, 0.0105, 3.95), (0.0115, 0.0110, 4.15), (-0.0105, 0.0102, 4.05), (-0.0315, 0.0088, 3.72))):
-        # knuckle over the bar, round its far side and back under it; the tip 15 % thinner, the three knuckles 1.5 mm proud
+        # knuckle over the bar, round its far side and back under it; the tip 15 % thinner, the three knuckles 0.6 mm proud
         R = r + thick + 0.0004
         a = np.linspace(math.radians(158), math.radians(158) - reach, 15)
         t = np.linspace(0.0, 1.0, 15)
         P = np.stack([R * np.cos(a), np.full(15, y) + 0.0012 * np.sin(a * 2 + j), R * np.sin(a)], 1)
-        rad = thick * (1.0 - 0.15 * t) + 0.0015 * sum(np.exp(-((t - c) / 0.055) ** 2) for c in (0.0, 0.30, 0.62, 0.90))
+        rad = thick * (1.0 - 0.15 * t) + 0.0006 * sum(np.exp(-((t - c) / 0.055) ** 2) for c in (0.0, 0.30, 0.62, 0.90))
         finger = np.full(len(X), 1.0)
         for i in range(14):
             finger = np.minimum(finger, cap(P[i], P[i + 1], rad[i], rad[i + 1]))
@@ -156,12 +156,12 @@ def _glove_sdf(X, r):
     cuff -= 0.0009 * band * (0.5 + 0.5 * np.cos((X[:, 0] + 0.2025) * 2 * math.pi / 0.0026))
     f = smin(f, np.maximum(cuff, X[:, 0] + 0.132), 0.006)
     f += 0.0006 * np.sin(X[:, 0] * 210 + 3 * np.sin(X[:, 1] * 90)) * np.sin(X[:, 2] * 170 + 1.3)  # creased glove
-    # the seams along the back of the hand: three 3 mm strips standing 0.8 mm proud, knuckle to wrist
+    # the seams along the back of the hand: three 5 mm welts standing 1.5 mm proud, knuckle to wrist
     span = np.clip((X[:, 0] + 0.138) / 0.004, 0, 1) * np.clip((-0.030 - X[:, 0]) / 0.004, 0, 1)
     back = span * (X[:, 2] > 0.004)
     for yline in (0.0225, 0.0005, -0.0215):
-        f -= 0.0008 * back * np.exp(-((X[:, 1] - yline) / 0.0015) ** 2)
-    f -= 0.0008 * np.exp(-((X[:, 0] + 0.139) / 0.0015) ** 2)  # the cuff seam round the wrist
+        f -= 0.0015 * back * np.exp(-((X[:, 1] - yline) / 0.0022) ** 2)
+    f -= 0.0012 * np.exp(-((X[:, 0] + 0.139) / 0.0018) ** 2)  # the cuff seam round the wrist
     f = np.maximum(f, r + LIFT - np.hypot(X[:, 0], X[:, 2]))  # never into the bar
     return f
 

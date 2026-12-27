@@ -36,7 +36,7 @@ def test_timeline_gate(name):
 
 def test_the_words_are_measured():
     assert not tl.estimated() and tl.frame_count() == 1357 and 53 <= tl.film_seconds() <= 57 and tl.first_word_s() < 0.15
-    assert len(tl.segments()) == 30 and [c["text"] for c in tl.cards()] == ["40 TONS", "FIFTH WHEEL", "LOCKING JAWS", "HIGH HOOK", "KINGPIN"]
+    assert len(tl.segments()) == 32 and [c["text"] for c in tl.cards()] == ["40 TONS", "FIFTH WHEEL", "LOCKING JAWS", "HIGH HOOK", "KINGPIN"]
 
 
 def test_the_voice_is_one_constant():

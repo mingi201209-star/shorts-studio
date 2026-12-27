@@ -71,11 +71,11 @@ CLAIMS = [
 SUBJECTS = {
     "A1-shock": ("rig", "nose"), "A2-xray": ("pin", "pin and mug", "ghost mug"), "B1-length": ("trailer",), "B2-pin": ("pin", "neck"), "B3-mug": ("mug", "pin and mug"), "C1-why": ("jaw and pin",), "C2-weight": ("load", "fifth wheel"), "C3-plate": ("greased top",),
     "C4-fifthwheel": ("fifth wheel",), "C5-work": ("jaws",), "C6-ring": ("pin in ring",), "D1-under": ("fifth wheel",), "D2-align": ("jaws",), "D3-snap": ("jaws",), "D4-clank": ("jaws",), "D5-plunger": ("plunger",),
-    "D6-release": ("handle", "hand"), "D7-nohand": ("jaws", "lock"), "E1-high": ("coupling",), "E2-skate": ("pin",), "E3-air": ("jaws",), "E4-looks": ("nose",), "E5-drop": ("nose",), "E6-tug": ("coupling",), "E7-flash": ("jaws",), "E8-hidden": ("jaws",),
-    "F1-highway": ("rig",), "F2-pushpull": ("force", "pin"), "F3-kingpin": ("pin",), "F4-loop": ("nose", "rig"),
+    "D6-release": ("handle", "hand"), "D7-nohand": ("jaws", "lock"), "E1-high": ("coupling",), "E2-skate": ("pin",), "E3-air": ("jaws",), "E4-looks": ("nose",), "E5-drop": ("nose",), "E6-tug": ("coupling",), "E7-flash": ("jaws",), "E8-gap": ("jaws", "pin"), "E8-hidden": ("jaws",),
+    "F1-highway": ("rig",), "F1-pin": ("pin",), "F2-pushpull": ("force", "pin"), "F3-kingpin": ("pin",), "F4-loop": ("nose", "rig"),
 }
 RING_PX = {"pin": 215}  # its radius at 1080 px; the wide highway view asks for a smaller one
-RING_SMALL = {"F1-highway": 110}  # (the shot pushes in on the pin: the ring sits round a 60+ px pin)
+RING_SMALL = {"F1-highway": 110, "F1-pin": 215}  # (F1-pin: the ring sits round the whole pin head inside the lock window)
 
 
 def ring_px(st, on):
