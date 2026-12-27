@@ -332,27 +332,137 @@ def test_no_ember_dips_into_the_piston(monkeypatch):
     assert not shows("F4-thin")
 
 
-def test_the_knock_is_a_thin_torn_front_that_dies_away():
-    """Review 2: at 3.2, on a band half its radius wide, it was an orange pillar."""
-    assert 1.0 <= sim.SHOCK_EMIT <= 1.5
-    r, k = np.array(sim.SHOCK_RING_R), np.array(sim.SHOCK_RING_K)
+KNOCKS = ("E2-knock", "F4-thin")
 
-    def band(r, k):
-        u = np.linspace(r[0], r[-1], 2001)
-        lit = u[np.interp(u, r, k) >= 0.2]
-        return lit[-1] - lit[0]
 
-    old = band(np.array([0.50, 0.66, 0.80, 0.90, 0.955, 1.0]), np.array([0.0, 0.10, 0.35, 0.80, 1.0, 0.0]))
-    assert r[-1] - r[0] <= 0.25 and band(r, k) <= 0.5 * old < old and k.argmax() >= len(k) // 2
-    P, light = sim.shock_ring()
-    edge = np.hypot(P[:, -1, 0], P[:, -1, 2])
-    assert 0.03 < np.ptp(edge) < 0.20 and edge.std() > 0.008 and edge.max() <= 1.0 + 1e-9 and np.ptp(light.max(1)) > 0.2, "no circle, and not evenly bright"
-    left = [sim.shock_fade(p) for p in np.linspace(0, 1, 21)]
-    assert left[0] == 1.0 and left[-1] == 0.0 and all(a > b for a, b in zip(left, left[1:]))
-    src = (PACKAGE / "turbo_set.py").read_text()
+def ring(rows, k, teeth, flat, first=6, last=76, reach=1.0):
+    """A front as it was drawn up to review 3: a ragged ring whose band is a share of its radius."""
+    def sheet(st, n=360):
+        g = np.random.default_rng(77)
+        q = np.linspace(0, 2 * math.pi, n, endpoint=False)
+        waves = zip(teeth * g.normal(size=last - first), range(first, last), g.uniform(0, 2 * math.pi, last - first))
+        edge = sum(a * f ** -0.8 * np.sin(f * q + p) for a, f, p in waves)
+        r = reach * sim.shock_radius(st) * np.array(rows)[None] * (1 + edge - edge.max())[:, None]
+        P = np.stack([sim.SHOCK_FROM[0] + r * np.cos(q)[:, None], np.full_like(r, sim.SHOCK_FROM[1]), sim.SHOCK_FROM[2] + flat(st) * r * np.sin(q)[:, None]], -1)
+        return P, np.tile(np.array(k, float), (n, 1))
+    return sheet
+
+
+THIN_FLAT = lambda st: 0.0130 * (G.HEAD_Z - sim.crown_at(st))  # noqa: E731
+THIN = ring((1.0, 0.983, 0.962, 0.935, 0.905, 0.87), (0.0, 0.70, 1.0, 0.45, 0.12, 0.0), 0.030, THIN_FLAT)  # review 3's wire and lightning
+WIDE = ring((1.0, 0.955, 0.90, 0.80, 0.66, 0.50), (0.0, 1.0, 0.80, 0.35, 0.10, 0.0), 0.0, lambda st: 1.0)  # review 2's pillar
+
+
+def shining(label):
+    """(row, the front's shape) of a shot's frames on which the front's edge can be seen."""
+    out = [(r, sim.shock_shape(r)) for r in real_rows()[label] if r["shock"] >= 0]
+    return [(r, m) for r, m in out if m and m["peak"] >= 0.02]
+
+
+@pytest.mark.parametrize("label", KNOCKS)
+def test_the_knock_is_a_soft_wide_front_that_dies_away(label):
+    """Review 3: a line of 0.9 to 3.1 mm with teeth 1.7 times as big was a wire loop, then lightning. Review 2: at 3.2, half its radius wide, it was a pillar."""
+    assert 0.6 <= sim.SHOCK_EMIT <= 0.9
+    seen = shining(label)
+    blows = [r for r in real_rows()[label] if r["shock"] >= 0]
+    assert len(seen) >= 0.7 * len(blows) and {"E2-knock": {1158, 1160, 1166, 1176, 1185}, "F4-thin": {1717, 1719, 1725}}[label] <= {r["frame"] for r, _ in seen}
+    for r, m in seen:
+        assert m["wobble"] <= 0.5 * m["width"] and 5.0 <= m["width"] <= 9.0, (r["frame"], m)
+        assert sim.shock_radius(r) < tl.FRONT_GROWN or m["width"] >= 6.0, (r["frame"], m)
+    # the same width wherever the front stands, and an edge that is no perfect bow
+    grown = [m for r, m in seen if sim.shock_radius(r) >= tl.FRONT_GROWN]
+    assert np.ptp([m["width"] for m in grown]) < 1.5 and all(m["wobble"] > 0.5 for m in grown)
+    assert sim.SHOCK_K[1] == max(sim.SHOCK_K) and sim.SHOCK_BACK[1] <= 2.0 and list(sim.SHOCK_K[1:]) == sorted(sim.SHOCK_K[1:], reverse=True) and sim.SHOCK_BACK[-1] >= 20.0, "crisp in front, a long glow behind"
+
+
+def test_the_front_comes_up_and_dies_away():
+    p = np.linspace(0, 1, 101)
+    fade, intro, left = (np.array([f(x) for x in p]) for f in (sim.shock_fade, sim.shock_intro, sim.shock_left))
+    assert fade[0] == 1.0 and fade[-1] == 0.0 and (np.diff(fade) < 0).all()
+    assert intro[0] == 0.0 and (intro[25:] == 1.0).all() and (np.diff(intro[:26]) > 0).all() and np.diff(intro).max() < 0.07 and sim.shock_intro(0.05) < 0.15
+    top = left.argmax()
+    assert left[0] == left[-1] == 0.0 and p[top] <= 0.25 and (np.diff(left[top:]) < 0).all() and np.allclose(left, intro * fade)
+    r = real_rows()["E2-knock"][-1]
+    assert r["shock"] == pytest.approx(0.02, abs=0.01) and sim.shock_colour(r)[1] == sim.shock_left(r["shock"]) < 0.05, "a new front's first small ring is not seen"
+
+
+@pytest.mark.parametrize("label", KNOCKS)
+def test_the_old_fronts_fail_the_gate(label, monkeypatch):
+    rows = real_rows()[label]
+    assert tl.soft_front(rows) and shows(label)
+    monkeypatch.setattr(sim, "shock_sheet", THIN)
+    monkeypatch.setattr(sim, "shock_flat", THIN_FLAT)
+    old = shining(label)
+    assert len(old) >= 10 and all(m["width"] < 3.1 and m["wobble"] > 1.4 * m["width"] for _, m in old), "review 3's own numbers: a band of 0.9 to 3.1 mm, teeth 1.7 times as big"
+    assert not tl.soft_front(rows) and not shows(label)
+    # as wide as asked for, but with the old teeth; and the old line without its teeth
+    monkeypatch.undo()
+    even = sim.shock_edge
+    monkeypatch.setattr(sim, "shock_edge", lambda q: 1.0 + 6.0 * (even(q) - 1.0))
+    assert not tl.soft_front(rows), "torn"
+    monkeypatch.undo()
+    monkeypatch.setattr(sim, "shock_sheet", ring((1.0, 0.983, 0.962, 0.935, 0.905, 0.87), (0.0, 0.70, 1.0, 0.45, 0.12, 0.0), 0.0, sim.shock_flat))
+    assert not tl.soft_front(rows), "a smooth wire"
+    monkeypatch.setattr(sim, "shock_sheet", WIDE)
+    monkeypatch.setattr(sim, "shock_flat", lambda st: 1.0)
+    assert not tl.soft_front(rows), "a pillar"
+
+
+def test_a_ring_that_pops_in_fails(monkeypatch):
+    rows = real_rows()["E2-knock"]
+    monkeypatch.setattr(sim, "shock_intro", lambda p: 1.0)
+    assert not tl.soft_front(rows) and not shows("E2-knock"), "no fade-in"
+    monkeypatch.undo()
+    monkeypatch.setattr(sim, "SHOCK_CORE", 0.0)
+    assert not tl.soft_front(rows), "an outline with a dark middle"
+
+
+@pytest.mark.parametrize("label", KNOCKS)
+def test_the_embers_flare_where_the_front_runs_through(label, monkeypatch):
+    rows = [r for r, _ in shining(label) if sim.shock_radius(r) >= tl.FRONT_GROWN]
+    for r in rows:
+        P, up = sim._grains(r), sim.flare(r)
+        d = sim.shock_behind(r, P[:, 0], P[:, 2])
+        assert up.min() >= 0 and up.max() <= 1 and (up[(d < -3) | (d > 21)] == 0).all() and up[(d > 0) & (d < 7)] == pytest.approx(sim.shock_left(r["shock"]))
+        near, far = tl.ember_light(r)
+        assert near > 1.4 * far, r["frame"]
+    st = dict(rows[0], shock=-1.0)
+    assert not sim.flare(st).any() and np.array_equal(sim.motes(st)[1], sim.motes(rows[0])[1]), "none between blows, and the front takes no ember away"
+    # up to review 3: a dark lane round the front, and no ember brighter than the rest
+    motes = sim.motes
+
+    def lane(st):
+        C, R = motes(st)
+        P = sim._grains(st)
+        d = sim.shock_behind(st, P[:, 0], P[:, 2]) if st["shock"] >= 0 else np.full(len(R), 99.0)
+        return C, R * np.clip(np.abs(d - 4.0) / 3.0 - 1.3, 0.0, 1.0)
+
+    monkeypatch.setattr(sim, "motes", lane)
+    assert not tl.soft_front(real_rows()[label])
+    monkeypatch.undo()
+    monkeypatch.setattr(sim, "flare", lambda st: np.zeros(sim.MOTES))
+    assert not tl.soft_front(real_rows()[label])
+
+
+def test_the_embers_colour_follows_the_knock():
+    """Review 3: it changed in one frame (f1157 to f1158)."""
+    rows = real_rows()["E2-knock"]
+    c = np.array([sim.ember_colour(r) for r in rows])
+    step = np.abs(np.diff(c[:, 0]))
+    assert tuple(c[0]) == pytest.approx(sim.HOT) and tuple(c[-1]) == pytest.approx(sim.EMBER_KNOCK)
+    assert (step > 0.005).sum() >= 3 and step.max() < 0.75 * (sim.HOT[0] - sim.EMBER_KNOCK[0]) and (np.diff(c[:, 0]) <= 0).all()
+    assert all(sim.ember_colour(r) == sim.HOT for s in tl.segments() if s["label"] not in KNOCKS for r in (tl.frame_state(f) for f in tl._frames(s)))
+
+
+def test_the_renderer_draws_what_the_gate_measures():
+    src, film = (PACKAGE / "turbo_set.py").read_text(), (PACKAGE / "render_turbo_film.py").read_text()
     front = src[src.index("def front("):src.index("def sawn_rubber(")]
-    assert "mul(mt, k, left, sim.SHOCK_EMIT)" in front and "floor, left = WW._sep(mt, info_colour(mt))[:2]" in front and "3.2" not in front
-    assert 'ctx["marks"]["shock"].color = (*sim.shock_colour(st), 1)' in (PACKAGE / "render_turbo_film.py").read_text() and "ring, k = sim.shock_ring()" in src
+    assert "mul(mt, k, sim.SHOCK_EMIT)" in front and "floor, left = WW._sep(mt, info_colour(mt))[:2]" in front
+    assert "mul(mt, WW._ramp(mt, k, 0.0, sim.SHOCK_COVER[0], 0.0, sim.SHOCK_COVER[1]), left, room)" in front and "0.0, sim.SHOCK_SOFT * K)" in front
+    sheet = src[src.index("class Sheet"):src.index("def build_marks(")]
+    assert "P, k = sim.shock_sheet(st)" in sheet and "(*sim.shock_colour(st), 1)" in sheet and 'ctx["marks"]["shock"].set(st)' in film
+    assert 'mote("Ember fx", sim.HEAT["ember"], (sim.EMBER_FLARE, sim.HEAT["flare"]))' in src and 'carry("flare", sim.flare(st))' in film and "(*sim.ember_colour(st), 1)" in film
+    assert "SHOCK_RING" not in src + film + (PACKAGE / "turbo_sim.py").read_text()
 
 
 def test_the_bite_is_torn_metal_not_flesh():

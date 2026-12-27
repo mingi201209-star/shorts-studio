@@ -524,6 +524,41 @@ def above_the_piston(a) -> bool:
     return True
 
 
+FRONT_WIDE, FRONT_WOBBLE = (5.0, 9.0), 0.5  # mm that shine at least half as bright as the front's brightest; the edge's straying, in such widths
+FRONT_GROWN = 25.0  # mm: a front that has run less far is a pocket of fire in its corner
+
+
+def soft_front(a) -> bool:
+    """The knock's front is a soft sheet of flame, measured off its drawn points on every frame it shines: wide for its edge's teeth (review 3:
+    a thin torn line was a wire loop, then lightning) and no pillar (review 2), filled while it is small, come up and not popped in, and the
+    embers it runs through flare."""
+    shapes = []
+    for r in (r for r in a if r["shock"] >= 0):
+        st = drawn(r)
+        m = sim.shock_shape(st)
+        if m is None or m["peak"] < 0.02:  # (its edge has run into the far wall, or it has not come up yet)
+            continue
+        shapes.append((r["shock"], m["peak"]))
+        grown = sim.shock_radius(st) >= FRONT_GROWN
+        if m["width"] < FRONT_WIDE[0] or m["wobble"] > FRONT_WOBBLE * m["width"] or (grown and m["width"] > FRONT_WIDE[1]) or (not grown and m["hollow"] > 0.65):
+            return False
+        near, far = ember_light(st)
+        if grown and not near > 1.4 * far:
+            return False
+    top = max((peak for _, peak in shapes), default=0.0)
+    return len(shapes) >= 0.7 * sum(r["shock"] >= 0 for r in a) > 0 and all(peak <= 0.5 * top for p, peak in shapes if p < 0.10)
+
+
+def ember_light(st) -> tuple[float, float]:
+    """(just behind the front's edge, well ahead of it) the light the embers there give: the mean of a grain's face times its glow and its colour's brightness."""
+    P, (_, R), up = sim._grains(st), sim.motes(st), sim.flare(st)
+    seen = lambda c: float(np.dot(c, (0.2126, 0.7152, 0.0722)))  # noqa: E731
+    glow = seen(sim.ember_colour(st)) * (1 - up) + seen(sim.EMBER_FLARE) * up
+    light = (R / (G.MM * G.SCALE)) ** 2 * glow * (sim.HEAT["ember"] * (1 - up) + sim.HEAT["flare"] * up)
+    d, on = sim.shock_behind(st, P[:, 0], P[:, 2]), np.arange(sim.MOTES) < 0.95 * sim.MOTES * st["fire"]
+    return tuple(float(light[on & where].mean()) if (on & where).any() else 0.0 for where in ((d > 0) & (d < 8), d < -8))
+
+
 SIX_PSI = 0.41  # bar
 
 
@@ -652,11 +687,11 @@ def visible_action(rows=None):
         ("C5-packs", "air going into the compressor and out to its scroll", lambda a: flows("breath")(a) and flows("packed top")(a)), ("C7-more", "the cylinder filling with far more air", ev("packed")),
         ("D4-outer", "the outer film filling, the inner one dry", fills("film_out", "film_in", 0.0)), ("D5-inner", "the inner film filling, the outer one full", fills("film_in", "film_out", 1.0)),
         ("D7-coke", "the shaft stopping and the oil baking black", lambda a: ev("baked")(a) and a[-1]["shaft"] == a[-2]["shaft"]), ("D8-coolant", "water moving in the jacket, inside its walls, beside a wheel gone cold", in_water), ("D8-coolant", "whole arrows, none edge-on", whole_arrows),
-        ("E1-boost", "more air than the compressor gave before, the needle in the red", too_much), ("E2-knock", "the burn turning into knock, a blow, and a damaged piston", knocks), ("E2-knock", "the flame between the piston and the head", above_the_piston),
+        ("E1-boost", "more air than the compressor gave before, the needle in the red", too_much), ("E2-knock", "the burn turning into knock, a blow, and a damaged piston", knocks), ("E2-knock", "the flame between the piston and the head", above_the_piston), ("E2-knock", "a soft sheet of flame for the knock's front", soft_front),
         ("E3-pressure", "the pressure reaching the can and the rod starting down, the flap still shut", presses), ("E4-flap", "the flap opening", ev("open")),
         ("E5-skips", "part of the exhaust going round the wheel, part still through it", split), ("E6-stops", "the boost climbing, then standing", stops), ("E7-gate", "the same split", split), ("E8-1962", "the same split", split), ("E8-1962", "the needle at 6 psi and the flap, both in the picture", six_psi),
         ("E9-spray", "the mist starting", ev("sprayed")),
-        ("F1-heats", "the squeezed air turning hot", ev("heated")), ("F4-thin", "the air thinning out, then the knock", thins), ("F4-thin", "the flame between the piston and the head", above_the_piston), ("F5-fins", "the hot air crossing the core", ev("through")),
+        ("F1-heats", "the squeezed air turning hot", ev("heated")), ("F4-thin", "the air thinning out, then the knock", thins), ("F4-thin", "the flame between the piston and the head", above_the_piston), ("F4-thin", "a soft sheet of flame for the knock's front", soft_front), ("F5-fins", "the hot air crossing the core", ev("through")),
         ("F6-good", "three quarters of the heat gone", three_quarters),
         ("G3-limits", "the flap opening again", lambda a: ev("open")(a) and amount(a[0], "scroll top") > 0),
         ("G6-loop", "the opening's own state", lambda a: all(r["flows"] == by["A1-hook"][0]["flows"] and r["flap"] == 0 for r in a)),
