@@ -70,7 +70,7 @@ def cargo(half):
 
 
 REG = {
-    "Tractor frame": (T.tractor_frame, "frame", "tractor_frame", 30, "T"), "Cut frame": (T.cut_frame, "frame", "tractor_frame", 30, "T"), "Axles": (T.axles, "cast", "axles", 35, "T"), "Springs": (T.springs, "flap", "springs", 35, "T"),
+    "Tractor frame": (T.tractor_frame, "frame", "tractor_frame", 30, "T"), "Cut frame": (T.cut_frame, "cradle", "tractor_frame", 30, "T"), "Axles": (T.axles, "cast", "axles", 35, "T"), "Springs": (T.springs, "flap", "springs", 35, "T"),
     "Flap hangers": (T.flap_hangers, "frame", "tractor_frame", 30, "T"), "Mud flaps": (T.mud_flaps, "flap", "mud_flaps", 30, "T"),
     "Grille bars": (T.grille_bars, "chrome", "cab", 40, "T"), "Bumper": (T.bumper, "chrome", "bumper", 30, "T"), "Mirrors": (T.mirrors, "gasket", "mirrors", 40, "T"), "Mirror glass": (T.mirror_glass, "mirror", "mirrors", 30, "T"),
     "Diesel tanks": (T.side_tanks, "alloy", "side_tanks", 30, "T"), "Cab inside": (T.cab_inside, "trim", "cab", 35, "T"), "Cab seats": (T.seats, "seat", "cab", 35, "T"), "Door handles": (T.door_handles, "chrome", "cab", 40, "T"),
@@ -94,7 +94,7 @@ REG = {
     "Glove": (P.glove, "leather", "glove", 0, "S"), "Sleeve": (P.sleeve, "cloth", "glove", 0, "S"), "Torch": (lambda: P.torch()[0], "anodised", "torch", 30, "S"), "Torch lens": (lambda: P.torch()[1], "torchlens", "torch", 30, "S"),
     "Load arrows": (X.load_arrows, "chalk", "graphic", 30, "S"), "Load column": (X.load_column, "column", "graphic", 30, "S"), "Push arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Pull arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Steer arrow": (X.arc_arrow, "chalk", "graphic", 30, "S"),
     "Lift arrow": (lambda: X.arrow(0.115, 0.055), "chalk", "graphic", 30, "S"), "Push side arrow": (lambda: X.arrow(0.135, 0.050), "chalk", "graphic", 30, "S"), "Pull side arrow": (lambda: X.arrow(0.135, 0.050), "chalk", "graphic", 30, "S"),
-    "Torch beam": (X.beam, "beam", "fx", 0, "S"), "Grease bead": (F.bead, "grease", "fx", 0, "S"), "Lip grease": (F.lip_grease, "lipgrease", "fx", 40, "S"),
+    "Torch beam": (X.beam, "beam", "fx", 0, "S"), "Grease bead": (F.bead, "smear", "fx", 0, "S"), "Lip grease": (F.lip_grease, "lipgrease", "fx", 40, "S"),
     **{f"Grease blob {i}": ((lambda i=i: P.grease_blob(i)), "grease", "fx", 0, "S") for i in range(8)},
 }
 CAB_PIECES = {"paint": "paint", "glass": "glass", "gasket": "gasket", "grille": "grille", "lamp": "lens", "bezel": "chrome", "lines": "lines", "trim": "trim"}
@@ -129,7 +129,8 @@ def frames(st) -> dict:
     if st["lean"]:  # the bodies lean on their springs; the tyres do not (all of it is a fraction of a degree)
         v = v @ about((0, 0, -0.55), rot("y", st["lean"]))
     m = t @ tr(*KP)
-    return {"T": t, "M": m, "F": m @ about(TRUNNION, rot("x", st["tilt"])), "V": v, "B": level}
+    tt = t @ tr(0, st.get("flex", 0.0), 0)  # (the tractor's own body, shifted on its frame under a tug: the coupling and what bolts to it stay with the road)
+    return {"T": t, "TT": tt, "M": m, "F": m @ about(TRUNNION, rot("x", st["tilt"])), "V": v, "B": level}
 
 
 def pose(st) -> dict:
@@ -138,15 +139,20 @@ def pose(st) -> dict:
     W = frames(st)
     F_ = W["F"]
     if st["truck"] == "full":
-        out.update({n: W["T"] for n in TRACTOR})
+        out.update({n: W["TT"] for n in TRACTOR})
         for key, (hub, _, _) in T.WHEELS.items():
-            m = W["T"] @ tr(*hub, rot("x", -st["spin"]))
+            m = W["TT"] @ tr(*hub, rot("x", -st["spin"]))
             out.update({f"Wheel {key} {p}": m for p in WHEEL_PIECES})
         out["Mount half" if st["fw"] == "half" else "Mount"] = W["M"]
         if st["lines"]:
-            out["Air lines"] = W["T"]
+            out["Air lines"] = W["TT"]
     elif st["truck"] == "cut":
-        out["Cut frame"], out["Mount half"] = W["T"], W["M"]
+        out["Cut frame"], out["Mount half"] = W["TT"], W["M"]
+        if st.get("cutwheels"):  # (D1-under: the far-side wheels turn behind the saw cut, so the backing truck reads as one)
+            for key, (hub, side, _) in T.WHEELS.items():
+                if side > 0:
+                    m = W["TT"] @ tr(*hub, rot("x", -st["spin"]))
+                    out.update({f"Wheel {key} {p}": m for p in WHEEL_PIECES})
     if st["fw"]:
         out[WHEELS_PLATE[st["fw"]]] = F_
         th = st["jaw"]

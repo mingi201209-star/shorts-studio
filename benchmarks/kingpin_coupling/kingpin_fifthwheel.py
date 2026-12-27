@@ -136,14 +136,16 @@ def jaw_region(x, y, lower=False):
 
 def lip(n=40, bevel=0.0015, run=0.14):
     """The lip on the left jaw's rear: the foot's own bore (it clears the head, so it clears the narrower shoulder), from the seam 76
-    degrees round. Its top edge is chamfered (bevel) and its far end eases down onto the jaw top over `run` radians: no square step."""
+    degrees round. Its top edge is chamfered (bevel) and its far end eases down onto the jaw top over `run` radians: no square step.
+    At the seam the chamfer dies away so the two halves close on a hairline, not a V-groove."""
     ri, ro = HEAD_D / 2 + 0.0009, 0.0610
     t0, t1 = math.asin(LIFT / 2 / ri), math.radians(76)
     t = np.linspace(t0, t1, n)
     zlo = JAW_Z[2] - 0.0004
     e = np.clip((t1 - t) / run, 0.0, 1.0)
     zhi = JAW_Z[2] + (LIP_Z - JAW_Z[2]) * (e * e * (3 - 2 * e))
-    b = np.minimum(bevel, 0.6 * (zhi - zlo))
+    seam = 0.02 + 0.98 * np.clip((t - t0) / 0.085, 0.0, 1.0) ** 0.7  # (0.03 mm at the seam, full by 5 degrees: no zero-width face)
+    b = np.minimum(bevel * seam, 0.6 * (zhi - zlo))
     rings = [(ri * np.ones(n), np.full(n, zlo)), (ro * np.ones(n), np.full(n, zlo)), (ro * np.ones(n), zhi - b), (ro - b, zhi), (ri * np.ones(n), zhi)]
     V = np.concatenate([np.stack([-r * np.sin(t), -r * np.cos(t), z], 1) for r, z in rings])
     a, b_, m, d, c = (k * n for k in range(5))  # inner bottom, outer bottom, outer chamfer start, outer top, inner top
@@ -237,18 +239,30 @@ def latch():
 # ---------------------------------------------------------------- grease
 
 
-def bead(length=0.26, w=0.012, h=0.011):
-    """A smooth roll of grease squeezed out ahead of the trailer's plate edge (its own frame: along y, half-sunk in the plate at z = 0
-    so only the rounded top stands proud). Slow swells only: no ripples, no sawteeth."""
-    ys = np.linspace(-0.5, 0.5, 96) * length
-    fat = 1 + 0.10 * np.sin(ys * 16 + 0.6) + 0.05 * np.sin(ys * 27 + 2.0)
-    taper = np.clip(np.minimum(ys + length / 2, length / 2 - ys) / 0.050, 0.0, 1) ** 0.55
-    a = np.linspace(0, 2 * math.pi, 20, endpoint=False)
-    W, H = w * fat * taper, h * fat * taper
-    V = np.stack([np.repeat(np.cos(a)[None], len(ys), 0) * W[:, None], np.repeat(ys[:, None], len(a), 1), np.repeat(np.sin(a)[None], len(ys), 0) * H[:, None]], -1).reshape(-1, 3)
-    n, m = len(ys), len(a)
-    F = [(i * m + k, (i + 1) * m + k, (i + 1) * m + (k + 1) % m, i * m + (k + 1) % m) for i in range(n - 1) for k in range(m)]
-    return V, F + [tuple(range(m))[::-1], tuple(range((n - 1) * m, n * m))]
+def bead(length=0.24, w=0.026, h=0.0036):
+    """The smear the trailer's plate drags off the fifth wheel: a thin flat film lying on the plate (its own frame: along y, on z = 0).
+    3-4 mm thick, some 50 mm across, its edge blunt and wavy and its ends rounded — a wiped film, not a roll with points on it."""
+    u = np.linspace(-1.0, 1.0, 73)
+    ys = 0.5 * length * u
+    blunt = np.clip(1.0 - np.abs(u) ** 3.0, 0.0, 1.0) ** 0.5  # (superellipse ends: where it stops, it stops square, no point)
+    fat = 1.0 + 0.15 * np.sin(ys * 24 + 0.7) + 0.08 * np.sin(ys * 51 + 2.3)
+    Wd = w * fat * blunt
+    Hh = h * (0.70 + 0.30 * blunt) * (1.0 + 0.10 * np.sin(ys * 33 + 1.1))
+    xc = 0.003 * np.sin(ys * 14 + 0.4)
+    xi = np.linspace(-1.0, 1.0, 17)
+    X = xc[:, None] + Wd[:, None] * xi[None, :]
+    Y = np.repeat(ys[:, None], len(xi), 1)
+    Zt = 0.0002 + Hh[:, None] * np.clip(1.0 - xi[None, :] ** 2, 0.0, 1.0) ** 0.55
+    Zb = np.full_like(Zt, -0.0005)
+    top = np.stack([X, Y, Zt], -1).reshape(-1, 3)
+    bot = np.stack([X, Y, Zb], -1).reshape(-1, 3)
+    ny, nx = len(u), len(xi)
+    n = ny * nx
+    f = [(i * nx + j, (i + 1) * nx + j, (i + 1) * nx + j + 1, i * nx + j + 1) for i in range(ny - 1) for j in range(nx - 1)]
+    fb = [tuple(n + k for k in q[::-1]) for q in f]
+    ring = [j for j in range(nx)] + [i * nx + nx - 1 for i in range(1, ny)] + [(ny - 1) * nx + j for j in range(nx - 2, -1, -1)] + [i * nx for i in range(ny - 2, 0, -1)]
+    rim = [(ring[(k + 1) % len(ring)], ring[k], ring[k] + n, ring[(k + 1) % len(ring)] + n) for k in range(len(ring))]
+    return np.concatenate([top, bot]), f + fb + rim
 
 
 def lip_grease():

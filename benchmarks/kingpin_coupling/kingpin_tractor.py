@@ -174,7 +174,7 @@ RAIL = (0.44, -2.62, 4.62, 0.80, 1.055)  # a frame rail's web x, its ends, its f
 
 def tractor_frame():
     out = [channel(s * 0.44, -2.62, 4.62, 0.80, 1.055, s=-s) for s in (-1, 1)]
-    out += [box((-0.44, y - 0.04, 0.84), (0.44, y + 0.04, 1.01)) for y in (-2.55, -1.27, 0.35, 2.4, 4.45)]
+    out += [box((-0.435, y - 0.04, 0.84), (0.435, y + 0.04, 1.01)) for y in (-2.55, -1.27, 0.35, 2.4, 4.45)]  # (ends 5 mm inside the rail web: no coplanar face to flicker against x = ±0.44)
     out += [box((s * 0.44 - 0.03, 4.50, 0.45), (s * 0.44 + 0.03, float(4.90 - 0.14 * 0.44**2.3) - 0.033, 0.85)) for s in (-1, 1)]  # the horns the bumper is bolted to
     out += [box((s * 0.46 - 0.022, STEER_Y + e - 0.03, 0.52), (s * 0.46 + 0.022, STEER_Y + e + 0.03, 0.86)) for s in (-1, 1) for e in (-0.60, 0.60)]  # spring hangers
     for y in DRIVE_YS:  # cups over the air springs
@@ -184,7 +184,7 @@ def tractor_frame():
 
 def cut_frame():
     """What stands behind the saw cut: the right-hand rail with stubs of its cross members."""
-    out = [channel(0.44, -2.62, 0.62, 0.80, 1.055, s=-1)] + [box((0.0, y - 0.04, 0.84), (0.44, y + 0.04, 1.01)) for y in (-2.55, 0.35)]
+    out = [channel(0.44, -2.62, 0.62, 0.80, 1.055, s=-1)] + [box((0.0, y - 0.04, 0.84), (0.435, y + 0.04, 1.01)) for y in (-2.55, 0.35)]
     return merged(*out)
 
 

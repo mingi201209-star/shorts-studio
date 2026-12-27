@@ -431,6 +431,14 @@ def lip_grease_mat():
     return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.3, 0.7), tuple(0.55 * v for v in GREASE), tuple(1.0 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.52, 0.82), None, WW._bump(mt, n, 0.35, 0.0025))
 
 
+def grease_smear():
+    """A thin film of the plate's own brown-black grease dragged flat over it: a wet wipe, not a bar of metal (no mirror edge to catch a white line). """
+    mt = R.pbr("Grease smear", tuple(1.30 * v for v in GREASE), 0.42, 0.0, Coat_Weight=0.28, Coat_Roughness=0.22)
+    co = WW._co(mt)
+    n = WW._noise(mt, co, 62.0, 5.0, 0.62)
+    return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.32, 0.68), tuple(0.62 * v for v in GREASE), tuple(1.28 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.34, 0.58), None, WW._bump(mt, n, 0.30, 0.0012))
+
+
 def torch_lens():
     """The flashlight's glass: a clear coated lens, brighter than the unlit truck lamps it would otherwise share (nothing glows)."""
     return R.pbr("Torch lens glass", (0.60, 0.575, 0.53), 0.08, 0.0, Coat_Weight=0.85, Coat_Roughness=0.04)
@@ -511,7 +519,7 @@ GHOSTS = ("frame", "cast", "tread", "galv", "rubber", "flap", "alloy", "fitting"
 
 def materials():
     steel = (0.42, 0.41, 0.39)
-    out = {"frame": chassis(), "cast": cast("Cast iron rust"), "bracket": cast("Bracket casting", 0.85), "plate": greased_plate(), "sawn": sawn(), "pin": forged_pin(), "jaw": jaw_steel(), "weld": worn_metal("Weld bead", (0.34, 0.32, 0.29), 0.34, 0.55, 9.0, 0.45, 0.10),
+    out = {"frame": chassis(), "cradle": chassis("Cut frame black", rust=0.55), "cast": cast("Cast iron rust"), "bracket": cast("Bracket casting", 0.85), "plate": greased_plate(), "sawn": sawn(), "pin": forged_pin(), "jaw": jaw_steel(), "weld": worn_metal("Weld bead", (0.34, 0.32, 0.29), 0.34, 0.55, 9.0, 0.45, 0.10),
            "machined": worn_metal("Ground steel", (0.52, 0.51, 0.49), 0.20, 0.38, 6.0, 0.35, 0.25), "spring": worn_metal("Spring steel", (0.22, 0.225, 0.235), 0.28, 0.46, 9.0, 0.30, 0.18), "skid": worn_metal("Skid plate", (0.36, 0.33, 0.29), 0.28, 0.50, 2.0, 0.70, 0.6),
            "bar": painted("Release bar paint", (0.235, 0.080, 0.030), 0.42, 0.40, 0.3), "latch": painted("Latch paint", (0.225, 0.165, 0.045), 0.40, 0.45, 0.3), "tread": tread_plate(), "galv": galvanised(), "rubber": rubber(), "flap": rubber("Mud flap rubber", 0.8),
            "alloy": worn_metal("Polished wheel", (0.70, 0.70, 0.69), 0.16, 0.32, 1.2, 0.35, 0.8, dirt_tone=ROAD_DIRT, bump=0.04), "fitting": worn_metal("Cast fitting", (0.56, 0.56, 0.55), 0.30, 0.48, 1.0, 0.45, 0.9, dirt_tone=ROAD_DIRT), "paint": cab_paint(), "glass": cab_glass(),
@@ -520,7 +528,7 @@ def materials():
            "marker": lamp_lens("Tail marker lens", (0.110, 0.010, 0.009)), "hose": R.pbr("Brake hose", (0.020, 0.021, 0.024), 0.42), "van": van_paint(), "rail": worn_metal("Van rail aluminium", (0.50, 0.50, 0.49), 0.30, 0.50, 0.8, 0.55, 1.1, dirt_tone=ROAD_DIRT),
            "tape_red": painted("Conspicuity red", (0.190, 0.022, 0.018), 0.10, 0.34), "tape_grey": painted("Conspicuity grey", (0.42, 0.42, 0.41), 0.10, 0.34), "oak": wood("Oak deck", (0.300, 0.190, 0.095), (0.165, 0.098, 0.047)),
            "pallet": wood("Pallet pine", (0.330, 0.235, 0.135), (0.190, 0.127, 0.070), "x"), "carton": carton(), "carton_tape": R.pbr("Carton tape", (0.290, 0.225, 0.150), 0.32), "ceramic": ceramic(), "ghost_mug": ghost_mug(), "ink": R.pbr("Rule ink", (0.012, 0.012, 0.013), 0.5),
-           "leather": leather(), "cloth": lining("Coverall sleeve", (0.040, 0.050, 0.066), 0.92), "anodised": painted("Black anodising", (0.018, 0.018, 0.020), 0.22, 0.34, 0.2, (0.42, 0.42, 0.41)), "grease": grease_lump(), "lipgrease": lip_grease_mat(), "chalk": R.pbr("Chalk white", (0.60, 0.585, 0.535), 0.85), "column": column(),
+           "leather": leather(), "cloth": lining("Coverall sleeve", (0.040, 0.050, 0.066), 0.92), "anodised": painted("Black anodising", (0.018, 0.018, 0.020), 0.22, 0.34, 0.2, (0.42, 0.42, 0.41)), "grease": grease_lump(), "smear": grease_smear(), "lipgrease": lip_grease_mat(), "chalk": R.pbr("Chalk white", (0.60, 0.585, 0.535), 0.85), "column": column(),
            "beam": thin_air("Dust in the light", (0.62, 0.59, 0.52), "Beam", 0.055, 14.0), "dust": thin_air("Concrete dust", (0.42, 0.385, 0.33), "Dust", 0.10, 11.0)}
     for name in GHOSTS:
         out[name + " ghost"] = plain_ghost(out[name])

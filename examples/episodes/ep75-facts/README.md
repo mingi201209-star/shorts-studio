@@ -188,10 +188,16 @@ often high-hook separations occur (none found that could be read; the script giv
 - The jaws are pushed shut by the entering pin's own neck and head; a real lock's cam and spring do part of that work.
 - The coil spring stretches out as the plunger drives home, as a spring that holds a lock shut must.
 - The jaws, the plunger and their house are a plain version of the common two-jaw type, not one maker's part. Kingpin sizes are SAE J700's.
-- The flashlight shots show a torch (a gloved hand on it in E7, and in E8-hidden out of frame), no driver. The jaws' raised rear lip, and the roll of squeezed-out grease that closes
+- The flashlight shots show a torch and its beam, no driver and no hand in the frame (E7 and E8-hidden alike). The jaws' raised rear lip, and the roll of squeezed-out grease that closes
   the last 15 mm between it and the trailer's plate, are the film's own shapes for what an inspector looks for: the flush joint between the
   two fifth-wheel halves (CDL6 Step 13) and the jaws shut around the neck (CHP-83.2 10.6.9(b): the kingpin is not visible).
-- The nose dropping onto the landing gear, the skating pin and the swallowed pin are staged.
+- The grease dragged over the plate at C3 is a thin flat smear (3–4 mm), not a greased ribbon.
+- The nose dropping onto the landing gear (E5-drop), the skating pin and the swallowed pin are staged. In the opening (A1) the nose only sags
+  16 cm on to the tractor's own tail while the brake jolts the truck to a stop: the rig stays one piece through "held together", so the full
+  30 cm fall is left to E5-drop.
+- D1's backing truck is its sawn half: the cut frame, the mount and the far-side wheels, no cab. The cutaway is how the underside is shown.
+- E6's tug: the trailer sits on its locked brakes and does not move; the tractor's own body (frame, cab, wheels) strains forward 3 cm on its
+  frame and springs back while the fifth wheel stays on the pin. A real tractor's frame flexes less than that.
 - **The loop's pull-away has no hand on the release handle.** In the last shot the jaws open and the plunger slides back by themselves, so the
   tractor can ease out and the first shot's fall follows from the seam. A real fifth wheel cannot open without a hand on the handle (49 CFR
   393.70(b)(2)); the film says so at D7 ("No hand, no escape") and shows the handle drawn again at the release. The opening

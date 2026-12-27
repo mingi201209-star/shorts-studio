@@ -286,10 +286,6 @@ def pose_only(ctx, st, keep=None):
     # (the x-ray frames keep their inner parts: cleared to a ghost they are seen through, and a hidden floor could not hold the box it carries)
     if clear[0] and st["segment"] in HIDDEN_XRAY:
         _show([o for o, _ in ctx["swaps"]], False)  # (the cleared shell is simply not there: no see-through wheels or trailer wall)
-    if st["segment"] == "A2-xray":  # (the tractor and its wheels stay out of the x-ray: their ghost was a glass wedge under the plate)
-        for name, o in ctx["truck"].items():
-            if name in rig.TRACTOR or name.startswith(TRACTOR_WHEELS):
-                o.hide_render = True
     shown = [o for o in shown if not o.hide_render]  # only what stands in the picture holds anything: a hidden shell cannot support the coupling
     ctx["lamp"].hide_render = ctx["glow"].hide_render = not st["beam"]
     if st["beam"]:
@@ -316,6 +312,8 @@ def pose_only(ctx, st, keep=None):
             lamp.data.energy, lamp.data.size = watts, size
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     w = FILL.get(st["segment"], 0.0)
+    if st["segment"] == "F1-pin" and st.get("ghost", 0.0) < 0.5:  # (the wide hold is still F1-highway's daylight: the close-up's fill switches on at the cut, not at the shot line)
+        w = 0.0
     ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=w)
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.05, 9000.0))
@@ -323,7 +321,7 @@ def pose_only(ctx, st, keep=None):
     bpy.context.view_layer.update()
 
 
-INFO = ("t", "cam", "place", "segment", "u", "card", "mark", "truck", "fw", "van", "s", "gap", "surge", "dz", "yaw", "tilt", "jaw", "draw", "out", "latch", "spin", "coupled", "locked", "ghost", "load", "grease", "beam", "mug_alpha", "pin_in_mug", "events")
+INFO = ("t", "cam", "place", "segment", "u", "card", "mark", "truck", "fw", "van", "s", "gap", "surge", "dz", "yaw", "tilt", "flex", "jaw", "draw", "out", "latch", "spin", "coupled", "locked", "ghost", "load", "grease", "beam", "mug_alpha", "pin_in_mug", "events")
 
 
 def place(ctx, st):
