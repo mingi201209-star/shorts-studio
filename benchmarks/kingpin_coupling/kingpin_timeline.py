@@ -242,7 +242,7 @@ SHOTS = [
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
     shot("C5-work", (3, "pin", 2), "work", RIDER, part="jaws", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
-    shot("D1-under", (4,), "under", look((0, 1.0, -0.055), 170, -16, 1.0, 2.0, 0.09), part="fifth wheel", ride=None, push=0.0),  # (from below, the camera 0.5 m above the ground: the fifth wheel 11 % of the height, the pin in frame from its first frame)
+    shot("D1-under", (4,), "under", look((0, 1.0, -0.055), 170, -16, 1.0, 2.0, 0.09), part="fifth wheel", ride=None, push=0.0),  # (from below, the camera 0.5 m above the ground: the fifth wheel 12.5 % of the height; the mount hides most of its face from below - part_visible still fails at 28 %)
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
