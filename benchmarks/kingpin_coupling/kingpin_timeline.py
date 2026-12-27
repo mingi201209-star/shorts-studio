@@ -658,6 +658,8 @@ def _state_in(seg, f, t, segs):
     if label == "D6-release":  # (under the trailer the arm is out of the picture)
         st["props"]["Sleeve"] = st["props"]["Glove"]
     st.update(frame=f, segment=label, t=t, film_t=t, u=u, cam=cam, part=sh["part"], set=st["place"], ride=sh["ride"], subject=(sh["subject"] or sh["part"]["name"],), card=None, card_age=0.0, fx=_fx(segs, seg["index"], f), mark=MARKS.get(label))
+    if label == "F1-highway" and t >= t0 + 1.05:
+        st["subject"] = ("pin",)  # (the lens pulls focus on the pin as it pushes in: the rig it held through the wide shot is out of reach at 3.4 m)
     if st["mark"]:
         on = t0 + 0.10 if label == "B1-length" else word_at(2, "fifty-one") - 0.04
         st["mark"] = dict(text=st["mark"], age=round(t - on, 4)) if t >= on - 1e-9 else None
