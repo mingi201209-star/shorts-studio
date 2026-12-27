@@ -871,7 +871,7 @@ def still_frames():
         a, e = s["t0"], s["t1"]
         t = {"A1-shock": 0.0, "A2-xray": word_at(1, "mug") + 0.2, "B1-length": a + 0.42, "B3-mug": word_at(2, "swallow") + 0.02, "C2-weight": word_at(3, "weight") + 0.20, "C5-work": word_at(3, "pulls") + 0.35, "C6-ring": word_at(3, "ring") + 0.15,
              "D1-under": word_at(4, "backs") + 0.40, "D4-clank": word_at(4, "clank") + 0.12, "D5-plunger": word_at(4, "locks") + 0.20, "D6-release": word_at(4, "pulls") + 0.36, "D7-nohand": word_at(4, "escape") + 0.15, "E2-skate": word_at(5, "skates") + 0.12,
-             "E3-air": word_at(5, "clamp") + 0.25, "E5-drop": e - 0.10, "E6-tug": word_at(5, "locked") + 0.25, "E7-flash": word_at(5, "flashlight") + 0.10, "E8-gap": word_at(5, "gap") + 0.22, "E8-hidden": word_at(5, "shut") + 0.24, "F1-pin": word_at(6, "forty-ton") + 0.30, "F2-pushpull": word_at(6, "pulls") + 0.30, "F4-loop": (frame_count() - 1) / FPS}.get(s["label"], a + 0.62 * (e - a))
+             "E3-air": word_at(5, "clamp") + 0.25, "E5-drop": e - 0.10, "E6-tug": word_at(5, "locked") + 0.25, "E7-flash": word_at(5, "flashlight") + 0.10, "E8-gap": word_at(5, "gap") + 0.22, "E8-hidden": word_at(5, "shut") + 0.24, "F1-pin": (F1_PIN_CUT + 2) / FPS, "F2-pushpull": word_at(6, "pulls") + 0.30, "F4-loop": (frame_count() - 1) / FPS}.get(s["label"], a + 0.62 * (e - a))
         t = min(t, e - 1.5 / FPS) if s["label"] != "F4-loop" else t
         out.append((max(math.ceil(a * FPS - 1e-9), int(round(t * FPS, 6))), s["label"]))
     return out
