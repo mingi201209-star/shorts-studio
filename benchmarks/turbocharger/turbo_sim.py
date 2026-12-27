@@ -38,8 +38,16 @@ def crank_slider(phi):
     return (x, z), z + math.sqrt(G.ROD ** 2 - x * x)
 
 
+RIM = 2.2  # mm: the piston's rim stands this far over the middle of its crown
+
+
 def crown(phi):
     return crank_slider(phi)[1] + 29.8
+
+
+def crown_at(st) -> float:
+    """The crown's height as the piston is drawn on this frame: a knock's jolt moves it too."""
+    return crown(math.radians(st["crank"] + st["jolt"]))
 
 
 JOLT_DEG = 1.6  # how far a knock's blow throws the crank against its turning (the piston jumps with it)
@@ -134,8 +142,9 @@ PATHS = {
     "packed top": _turbo([(-_c["xm"], -3, 26), (-_c["xm"], -3, 38), (-_c["xm"] - 1, 0, 49), (-_c["xm"] - 1, 6, 53), (-_c["xm"], 12, 54)]),
     "packed low": _turbo([(-_c["xm"], -3, -26), (-_c["xm"], -3, -37), (-_c["xm"] - 1, 0, -46), (-_c["xm"] - 1, 6, -50), (-_c["xm"], 12, -51)]),
     # coolant: along the sawn face where the jacket is open, then round behind the oil's way in (above) and way out (below)
-    "jacket": _turbo([(14.4, -0.5, 17), (10, -0.5, 17), (6.2, -0.3, 17), (4.4, 4, 16.4), (3.4, 9, 13.6), (0, 12.6, 11.4), (-6, 12.6, 11.4), (-9.6, 9, 13.6), (-10.7, 4, 17), (-10.8, -0.3, 19.2), (-10.8, -0.5, 17), (-10.8, -0.5, 13.6)]),
-    "jacket low": _turbo([(-10, -0.5, -13.6), (-10, -0.5, -17), (-10, -0.3, -19.2), (-9.6, 4, -17), (-8.4, 9, -13.8), (-4, 13.4, -10.8), (5, 13.6, -11.2), (12.6, 10, -14.2), (13.8, 4, -17), (14, -0.3, -19.2), (14, -0.5, -17), (14, -0.5, -13.6)]),
+    # (straight runs in the face from wall to wall, a short turn, and straight back: review 2 saw a long slow turn break every arrow up)
+    "jacket": ("turbo", G.arc_path([(17.1, -0.5, 17), (3.4, -0.5, 17), (3.4, 11.5, 17), (-10.8, 11.5, 17), (-10.8, -0.5, 20.2), (-10.8, -0.5, 12.4)], 1.5, 8)),
+    "jacket low": ("turbo", G.arc_path([(-10, -0.5, -12.4), (-10, -0.5, -20.2), (-10, 12.6, -16), (14, 12.6, -16), (14, -0.5, -20.2), (14, -0.5, -12.4)], 1.5, 8)),
     # the compressor's own pressure, up the sawn-open hose and down into the can
     "pressure": ("turbo", G.hose_path()[1:] - (0, 0.4, 0)),
     "glare": _turbo([(78, -2, 8), (56, -2, 8), (28, -2, 8)]), "glare low": _turbo([(78, -2, -10), (56, -2, -10), (28, -2, -10)]), "glare top": _turbo([(78, 0, 23), (56, 0, 23), (28, 0, 23)]),
@@ -167,7 +176,26 @@ def along(name, q):
 
 
 ARROWS = 44
-FADE = {"jacket": 3.0, "jacket low": 3.0}  # mm over which an arrow grows and shrinks at its path's ends (the others: 9)
+FADE = {"jacket": 2.4, "jacket low": 2.4}  # mm over which an arrow grows and shrinks at its path's ends (the others: 9)
+PHASE = {"jacket low": 2.7}  # mm its arrows run ahead: while one pocket's arrow turns away the others show theirs whole
+
+
+TURN_AWAY = {"jacket": (14.0, 34.0), "jacket low": (14.0, 34.0)}  # degrees an arrow's flat side has turned from the lens: whole, and gone. (Review
+# 2 asked for "gone by about 50"; at 38 the nose of a coolant arrow is already 1.8 mm under the water's face, and what is left of it is a sliver)
+END_ON = (62.0, 76.0)  # the same for the open paths, where nothing cuts an arrow: only one that flies at the lens or away from it goes
+SINK = {"jacket": (-0.48, 0.05), "jacket low": (-0.48, 0.05)}  # mm behind the sawn face: whole, and gone (behind it the water hides them)
+
+
+def turned(d, view) -> float:
+    """How far an arrow's flat side is turned away from the lens, in degrees (it flies along d; view: from it to the eye)."""
+    return math.degrees(math.asin(min(1.0, abs(float(np.dot(d, view))) / max(np.linalg.norm(d) * np.linalg.norm(view), 1e-12))))
+
+
+def whole(path, angle, y) -> float:
+    """The size an arrow is drawn at, 0..1, by how far it has turned from the lens and how deep it has gone."""
+    a, b = TURN_AWAY.get(path, END_ON)
+    near, far = SINK.get(path, (1e6, 2e6))
+    return min(ease((b - angle) / (b - a)), ease((far - y) / (far - near)))
 
 
 def arrows(st) -> list:
@@ -181,7 +209,7 @@ def arrows(st) -> list:
         total = _length(path)[1][-1]
         n = max(1, int(total / gap))
         for i in range(n):
-            q = ((i * gap + speed * (st["clock"] + st["ahead"])) % (n * gap)) / (n * gap)
+            q = ((i * gap + speed * (st["clock"] + st["ahead"]) + PHASE.get(path, 0.0)) % (n * gap)) / (n * gap)
             if q > reach:
                 continue
             p, d = along(path, q)
@@ -192,7 +220,7 @@ def arrows(st) -> list:
                 continue
             up /= np.linalg.norm(up)
             face = np.cross(up, d)  # toward the lens
-            s = size * k / 1.0 * ease(min(q, 1 - q, max(reach - q, 0) + (1e9 if reach >= 1 else 0)) * total / FADE.get(path, 9.0))
+            s = size * k / 1.0 * ease(min(q, 1 - q, max(reach - q, 0) + (1e9 if reach >= 1 else 0)) * total / FADE.get(path, 9.0)) * whole(path, turned(d, view), p[1])
             if s < 0.12 * size * k:
                 continue
             m = np.eye(4)
@@ -231,16 +259,22 @@ def in_jacket(P, margin=0.0) -> np.ndarray:
     return ok
 
 
+def jacket_arrows(st) -> list:
+    """[(nose, tail and barbs in mm in the turbo's frame, degrees its flat side is turned from the lens, its size)] of the coolant's arrows."""
+    out, k = [], G.MM * G.SCALE
+    corners = np.array([(8.0, 0, 0), (-8.0, 0, 1.7), (-8.0, 0, -1.7), (0.5, 0, 4.6), (0.5, 0, -4.6)])
+    for m, _ in arrows(dict(st, flows=[f for f in st["flows"] if f[0].startswith("jacket")])):
+        out.append(((corners @ m[:3, :3].T + m[:3, 3]) / k - G.STATIONS["turbo"], turned(m[:3, 0], np.subtract(st["cam"]["loc"], m[:3, 3])), float(np.linalg.norm(m[:3, 0])) / k))
+    return out
+
+
 def jacket_marks(st) -> np.ndarray:
     """The nose, the tail and the two barbs of every coolant arrow drawn (mm, the turbo's frame)."""
-    out = []
-    for m, _ in arrows(dict(st, flows=[f for f in st["flows"] if f[0].startswith("jacket")])):
-        corners = np.array([(8.0, 0, 0), (-8.0, 0, 1.7), (-8.0, 0, -1.7), (0.5, 0, 4.6), (0.5, 0, -4.6)])
-        out.append((corners @ m[:3, :3].T + m[:3, 3]) / (G.MM * G.SCALE) - G.STATIONS["turbo"])
+    out = [P for P, _, _ in jacket_arrows(st)]
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
-MOTES, MIST, TANK = 1500, 2200, 1100
+MOTES, MIST, TANK = 1500, 2200, 3600
 
 
 @functools.lru_cache(maxsize=None)
@@ -252,20 +286,27 @@ def _seeds():
 
 
 MOTE_R, MIST_R = (0.17, 0.26), (0.09, 0.15)  # mm: the least radius and its spread (review 1: 0.40 + 0.55 and 0.30 + 0.45 were beads)
+TANK_R = (0.15, 0.22)  # the opened tank's air is a mist too (review 2: 1,100 grains of 0.55 + 0.45 were beads)
+TANK_COOL, TANK_HOT = (0.40, 0.54, 0.70), (0.80, 0.53, 0.45)  # and a pale one: a fine cloud carries less colour than an arrow does
+EMBER_TALL = 1.6  # embers are drawn out upward by this
 
 
 def motes(st) -> tuple[np.ndarray, np.ndarray]:
     """(centres in the world, radii) of what fills the cylinder: st['air'] of the MOTES of air, or st['fire'] embers."""
     x, y, z, j, size = _seeds()
-    top, low = G.HEAD_Z - 14.0, crown(math.radians(st["crank"])) + 3.0
+    top, low = G.HEAD_Z - 14.0, crown_at(st) + 3.0  # (clear of the piston's rim, however the blow throws it)
     h = max(top - low, 1.0)
     f = st["clock"] / FPS
     shake = 1.0 + 3.0 * st["knock"]
     P = np.stack([x, y, low + h * z], 1) + shake * np.stack([np.sin(2 * math.pi * (1.1 * f + j[:, k]) * (1 + j[:, k])) for k in range(3)], 1) * (1.4, 0.5, 1.4)
-    P[:, 2] = np.clip(P[:, 2], low, top + 8.0)
+    P[:, 2] = np.clip(low + np.abs(P[:, 2] - low), low, top + 8.0)  # (thrown back off the crown: stopped at it, they stood on it in a row)
     P[:, :2] *= np.minimum(1.0, 41.5 / np.maximum(np.hypot(P[:, 0], P[:, 1]), 1e-9))[:, None]  # (inside the liner, however hard it shakes)
     n = np.arange(MOTES) / MOTES
     R = (MOTE_R[0] + MOTE_R[1] * size) * np.clip((max(st["air"], st["fire"]) - n) / 0.02, 0, 1)  # (the last few shrink away or grow in: none pops)
+    if st["shock"] >= 0:  # (the knock's front burns what it runs through: a dark lane with the bright line in it, or the line is lost among the grains)
+        r = shock_radius(st)
+        d = np.hypot((P[:, 0] - SHOCK_FROM[0]) / r, (P[:, 2] - SHOCK_FROM[2]) / (SHOCK_FLAT * r))
+        R = R * np.clip(np.abs(d - 0.90) / 0.05 - 1.4, 0.0, 1.0)
     return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
 
 
@@ -296,12 +337,69 @@ def tank(st) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     q, j, size = _tank_seeds()
     f = st["clock"] / FPS
     P = G.tank_air(np.clip(q + 0.016 * np.sin(2 * math.pi * (0.6 * f * (0.6 + j) + j)), 0.0, 1.0))
-    R = (0.55 + 0.45 * size) * (1.0 if st["tank"] > 0 else 0.0)
+    R = (TANK_R[0] + TANK_R[1] * size) * (1.0 if st["tank"] > 0 else 0.0)
     cool = q[:, 2] < st["tank"]
     return (P + np.asarray(G.STATIONS["cooler"])) * G.MM * G.SCALE, np.where(cool, R, 0.0) * G.MM * G.SCALE, np.where(cool, 0.0, R) * G.MM * G.SCALE
 
 
-SHOCK_FROM, SHOCK_R = (35.0, 4.0, G.HEAD_Z - 5.0), (6.0, 92.0)  # mm: the corner where the last of the charge goes off by itself; the front's radius there and across
+SHOCK_FROM, SHOCK_R = (36.0, -3.5, G.HEAD_Z - 9.0), (6.0, 92.0)  # mm: the corner where the last of the charge goes off by itself; the front's radius there and across
+
+
+SHOCK_RING_R, SHOCK_RING_K = (0.80, 0.86, 0.91, 0.95, 0.98, 1.0), (0.0, 0.12, 0.45, 1.0, 0.70, 0.0)  # the front across its own band: how bright, at shares of its radius
+SHOCK_EMIT = 1.5  # (review 2: 3.2 on a band half its radius wide was an orange pillar)
+SHOCK_FLAT = 0.50  # its height for its width: it runs out sideways in a chamber far wider than it is high, a bow across it and no upright band
+SHOCK_CLEAR = 3.0  # mm over the crown where the front's light ends: over the piston's rim too
+
+
+def shock_ring(n=360):
+    """(points n x rows x 3, brightness n x rows) of the knock's front at radius 1, facing the lens: ragged, like a flame's edge, no circle."""
+    g = np.random.default_rng(77)
+    q = np.linspace(0, 2 * math.pi, n, endpoint=False)
+    edge = sum(a * f ** -0.8 * np.sin(f * q + p) for a, f, p in zip(0.030 * g.normal(size=70), range(6, 76), g.uniform(0, 2 * math.pi, 70)))  # (every pitch at once: one alone is a zigzag)
+    torn = np.clip(0.72 + 0.34 * np.sin(11 * q + g.uniform(0, 6)) * np.sin(17 * q + g.uniform(0, 6)) + 0.16 * np.sin(41 * q + g.uniform(0, 6)), 0.60, 1.0)
+    r = np.asarray(SHOCK_RING_R)[None] * (1 + edge - edge.max())[:, None]
+    return np.stack([r * np.cos(q)[:, None], np.zeros_like(r), r * np.sin(q)[:, None]], -1), np.asarray(SHOCK_RING_K)[None] * torn[:, None]
+
+
+def shock_fade(p) -> float:
+    """How much of the front is left when it has crossed a share p of the chamber: all in its corner, nothing at the far wall."""
+    return max(0.0, 1.0 - max(p, 0.0)) ** 0.35
+
+
+def shock_room(st) -> tuple:
+    """(x from, x to, z from, z to) in the engine's mm: where the front may shine, between the piston as it stands on this frame and the head,
+    inside the bore. The shader reads it (shock_colour) and so does the gate (shock_lit)."""
+    return -G.BORE_R, G.BORE_R, crown_at(st) + SHOCK_CLEAR, G.HEAD_Z
+
+
+def shock_colour(st) -> tuple:
+    """What turbo_set.front reads off the object: the room's floor (the world's metres) and how much of the front is left."""
+    return (G.STATIONS["engine"][2] + shock_room(st)[2]) * G.MM * G.SCALE, shock_fade(st["shock"]), 0.0
+
+
+@functools.lru_cache(maxsize=None)
+def _ring_points():
+    """The ring's lit points, as fine across its band as round it."""
+    P, k = shock_ring(720)
+    u = np.linspace(0, len(SHOCK_RING_R) - 1, 41)
+    i, w = np.minimum(u.astype(int), len(SHOCK_RING_R) - 2), u - np.minimum(u.astype(int), len(SHOCK_RING_R) - 2)
+    at = lambda A: A[:, i] * (1 - w).reshape((1, -1) + (1,) * (A.ndim - 2)) + A[:, i + 1] * w.reshape((1, -1) + (1,) * (A.ndim - 2))  # noqa: E731
+    return at(P)[at(k) > 0.02]
+
+
+def shock_lit(st) -> np.ndarray:
+    """The points of the knock's front that shine on this frame (mm, the engine's frame): the drawn ring, cut to its room."""
+    m = shock(st)
+    if m is None:
+        return np.zeros((0, 3))
+    P = (_ring_points() @ m[:3, :3].T + m[:3, 3]) / (G.MM * G.SCALE) - G.STATIONS["engine"]
+    x0, x1, z0, z1 = shock_room(st)
+    return P[(P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 2] > z0) & (P[:, 2] < z1)]
+
+
+def shock_radius(st) -> float:
+    """How far the front has run from its corner, mm (sideways)."""
+    return SHOCK_R[0] + (SHOCK_R[1] - SHOCK_R[0]) * st["shock"]
 
 
 def shock(st):
@@ -309,8 +407,8 @@ def shock(st):
     if st["shock"] < 0:
         return None
     k = G.MM * G.SCALE
-    r = SHOCK_R[0] + (SHOCK_R[1] - SHOCK_R[0]) * st["shock"]
-    return mat((np.asarray(G.STATIONS["engine"]) + SHOCK_FROM) * k, np.diag([r * k, k, r * k]))
+    r = shock_radius(st)
+    return mat((np.asarray(G.STATIONS["engine"]) + SHOCK_FROM) * k, np.diag([r * k, k, SHOCK_FLAT * r * k]))
 
 
 # ---------------------------------------------------------------- groups: what a shot is about
@@ -327,6 +425,7 @@ GROUPS = {
     "journal bearing": [("Slice bearing", lambda V: V[:, 1] < 1.0)], "oil films": [("Oil films", lambda V: (V[:, 1] < 0.6) & (np.abs(V[:, 2]) < 8.0))],
     "coolant": [("Coolant", lambda V: V[:, 1] < 0.6)], "heat shield": [("Heat shield", ALL)],
     "actuator": [("Actuator", ALL)], "gauge": [("Gauge", lambda V: V[:, 2] > 66.0)], "coin": [("Coin", ALL)], "flap": [("Wastegate", lambda V: V[:, 2] < 6.0)], "wastegate": [("Wastegate", ALL)],
+    "gauge and wastegate": [("Gauge", ALL), ("Wastegate", ALL)],
     "nozzle": [("Nozzle", ALL)], "compressor": [("Compressor housing", lambda V: (V[:, 1] < 30) & (V[:, 0] > -72))],
     "scroll": [("Compressor housing", lambda V: (V[:, 1] < 12) & (V[:, 2] > 30) & (V[:, 2] < 69))],
     "turbine": [("Turbine housing", lambda V: V[:, 1] < 12)],

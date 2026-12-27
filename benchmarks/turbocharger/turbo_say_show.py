@@ -73,7 +73,7 @@ CLAIMS = [
 # the subjects measured in each shot
 SUBJECTS = {s["label"]: ((s["subject"] or s["part"]["name"]),) for s in tl.SHOTS}
 SUBJECTS.update({"A1-hook": ("turbine wheel", "coin"), "C4-shaft": ("both wheels", "compressor wheel", "turbine wheel"), "G6-loop": ("turbine wheel", "coin"),
-                 "E1-boost": ("compressor", "gauge"), "E2-knock": ("cylinder", "piston"), "E6-stops": ("compressor", "gauge")})
+                 "E1-boost": ("compressor", "gauge"), "E2-knock": ("cylinder", "piston"), "E6-stops": ("compressor", "gauge"), "E8-1962": ("wastegate", "gauge", "flap")})
 
 
 def project(cam, V):

@@ -197,7 +197,7 @@ def shot(label, cue, cam, card="", part=None, out=None, push=0.05, close=None, c
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=None, push=push, close=bool(part) if close is None else close)
 
 
-OPEN_AIM, OPEN_AZ, OPEN_W = (40, 0, -1), 40, 130
+OPEN_AIM, OPEN_AZ, OPEN_W = (45, 0, -1), 40, 130
 OPEN_MOVE = dict(push=0.26, turn=-14.0, back=0.42, turn_back=10.0)  # the opening pushes in and swings to the front; the last shot dives from wide and from the outlet's side
 
 
@@ -225,7 +225,7 @@ SHOTS = [
     shot("C2-spins", (3, "hot"), look("turbo", (40, 0, 4), 25, 8, 96, 0.10), part="turbine wheel"),
     shot("C3-turbine", (3, "that's"), look("turbo", (42, 0, 1), 56, 10, 78, 0.10), part="turbine wheel"),
     shot("C4-shaft", (3, "a"), look("turbo", (0, 0, 0), -30, 14, 160, 0.10), subject="both wheels"),
-    shot("C5-packs", (3, "packs"), look("turbo", (-46, 0, 6), -32, 8, 120, 0.10), part="compressor wheel"),
+    shot("C5-packs", (3, "packs"), look("turbo", (-46, 0, 6), 2, 8, 108, 0.10), part="compressor wheel"),
     shot("C6-compressor", (3, "that's", 2), look("turbo", (-42, 0, 1), -63, 10, 88, 0.10), part="compressor wheel"),
     shot("C7-more", (3, "more"), look("engine", (0, 0, 240), 12, 7, 140, 0.11), subject="cylinder", out="whip"),
     shot("D1-beside", (4,), look("turbo", (22, 0, 2), 24, 9, 104, 0.10), part="turbine wheel"),
@@ -245,10 +245,10 @@ SHOTS = [
     shot("E6-stops", (5, "boost", 2), look("turbo", (-38, 0, 14), -36, 9, 134, 0.10), part="compressor"),
     shot("E7-gate", (5, "that's"), look("turbo", (52, 0, 72), 30, 9, 100, 0.09), "WASTEGATE", "wastegate"),
     # (the shot starts on "1962", not on "In": from "In" to E9 is 4.1 s, over the 3.6 s a shot may last)
-    shot("E8-1962", (5, "1962"), look("turbo", (52, 0, 64), -8, 13, 92, 0.10), "1962", "wastegate", close=False),
+    shot("E8-1962", (5, "1962"), look("turbo", (4, 0, 80), -8, 11, 180, 0.10), "1962", "gauge and wastegate", close=False),
     shot("E9-spray", (5, "and", 2), look("engine", (-134, 0, 350), -16, 9, 66, 0.09), part="nozzle", out="whip"),
     shot("F1-heats", (6,), look("turbo", (-28, 0, 48), -20, 8, 78, 0.10), part="scroll"),
-    shot("F2-gain", (6, "at"), look("turbo", (-34, 0, 6), -28, 10, 150, 0.09), part="compressor"),
+    shot("F2-gain", (6, "at"), look("turbo", (-34, 0, 6), -54, 10, 150, 0.09), part="compressor"),
     shot("F3-degrees", (6, "180"), look("cooler", (-118, 20, 120), -26, 10, 170, 0.10), part="hot tank"),
     shot("F4-thin", (6, "hot", 2), look("engine", (0, 0, 246), 10, 7, 146, 0.11), subject="cylinder", out="whip"),
     shot("F5-fins", (6, "so"), look("cooler", (0, 20, TZ8 - 10), -14, 7, 130, 0.09), part="open tubes"),
@@ -362,7 +362,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "D5-inner":
         s.update(film_in=go(4, "inside", 1, -0.28, 0.62), dim=1.0)
     elif label == "D8-coolant":  # (the engine is shut off: nothing glows)
-        s.update(glow=0.0, boost=0.0, flows=(_flow("jacket", 8.8, 0.36, 0.42, COOL), _flow("jacket low", 8.4, 0.36, 0.42, COOL)))
+        s.update(glow=0.0, boost=0.0, flows=(_flow("jacket", 5.6, 0.30, 0.42, COOL), _flow("jacket low", 5.6, 0.30, 0.42, COOL)))
     elif label == "D9-shield":
         s.update(open_side=True, glow=0.0, boost=0.0, flows=tuple(_flow(p, 13, 0.62, 0.5, HOT) for p in ("glare", "glare low", "glare top")))
     elif label == "D7-coke":
@@ -384,7 +384,7 @@ def _set_state(label, t, t0, t1) -> dict:
         w = ease((t - t0) / (word_at(5, "stops") + 0.10 - t0))
         s.update(boost=0.45 + 0.55 * w, flap=G.OPEN_DEG, flows=BREATH[:2] + tuple((*f[:6], round(0.45 + 0.55 * w, 4)) for f in _packed()))
     elif label == "E8-1962":
-        s.update(boost=0.41, flap=0.7 * G.OPEN_DEG, flows=(AROUND,) + THROUGH)
+        s.update(boost=SIX_PSI, flap=0.7 * G.OPEN_DEG, flows=(AROUND,) + THROUGH)
     elif label == "E9-spray":
         s.update(crank=turn(60, 130), inlet=1.0, mist=go(5, "sprayed", 1, -0.10, 0.40), flows=(_flow("intake", 40, 0.8, 1.6),))
     elif label == "F1-heats":
@@ -403,7 +403,8 @@ def _set_state(label, t, t0, t1) -> dict:
         s.update(reach=round(w, 4), flows=tuple(_flow(f"tube {i}", 21, 0.56, 1.5, HOT, END, w) for i in G.OPEN_TUBES))
     elif label in ("F6-good", "F7-cooler", "G4-cools"):
         filled = COOLED if label != "F6-good" else 0.04 + (COOLED - 0.04) * go(6, "70", 1, -0.10, 0.95)
-        s.update(tank=round(filled, 4), flows=(_flow("out pipe", 26, 1.25, 1.6, END),) + (() if label == "F6-good" else (_flow("in pipe", 20, 1.25, 1.6, HOT),)) + tuple(_flow(f"tube {i}", 21, 0.56, 1.5, HOT, END) for i in G.OPEN_TUBES))
+        now = _mix(HOT, COOL, filled)  # (what comes out of the tubes and leaves is as cool as the tank it crosses, on every frame: review 2)
+        s.update(tank=round(filled, 4), flows=(_flow("out pipe", 26, 1.25, 1.6, now),) + (() if label == "F6-good" else (_flow("in pipe", 20, 1.25, 1.6, HOT),)) + tuple(_flow(f"tube {i}", 21, 0.56, 1.5, HOT, now) for i in G.OPEN_TUBES))
     elif label == "G3-limits":
         s.update(boost=1.0, slack=go(7, "limits", 1, -0.22, 0.20), flap=G.OPEN_DEG * go(7, "limits", 1, -0.10, 0.25), flows=(AROUND[:6] + (0.25 + 0.75 * go(7, "limits", 1, -0.05, 0.3),),) + THROUGH)
     elif label == REVEAL:
@@ -505,6 +506,43 @@ def scene_alignment(segs=None):
     return dict(status="FAIL" if problems else "PASS", problems=problems)
 
 
+def drawn(r) -> dict:
+    """The state a frame's record was drawn from: the timeline's at that frame, under the record's own camera and numbers."""
+    return {**frame_state(r["frame"]), **{k: r[k] for k in ("cam", "spin", "shaft", "crank", "flap", "inlet", "outlet", "air", *ACTS)}, "flows": r["flows"]}
+
+
+def above_the_piston(a) -> bool:
+    """The knock's light and every ember stay in the chamber: over the piston's rim as it stands on that frame, under the head."""
+    for r in a:
+        st = drawn(r)
+        rim = sim.crown_at(st) + sim.RIM
+        P = sim.shock_lit(st)
+        C, R = sim.motes(st)
+        low = C[:, 2] / (G.MM * G.SCALE) - sim.EMBER_TALL * R / (G.MM * G.SCALE)
+        if (len(P) and not (P[:, 2].min() >= rim + 0.5 and P[:, 2].max() <= G.HEAD_Z)) or low[R > 0].min(initial=1e9) < rim:
+            return False
+    return True
+
+
+SIX_PSI = 0.41  # bar
+
+
+def six_psi(a) -> bool:
+    """The gauge and the wastegate's flap are both whole in the picture on every frame, over the captions and big enough to read, and the needle holds 6 psi."""
+    from .turbo_say_show import project
+
+    for r in a:
+        st = drawn(r)
+        for name, size in (("gauge", 0.17), ("wastegate", 0.20)):
+            px = project(st["cam"], sim.group_points(st, name))[0] / (1080, 1920)
+            lo, hi = px.min(0), px.max(0)
+            if lo.min() < 0.02 or hi[0] > 0.98 or hi[1] > 1160 / 1920 or hi[0] - lo[0] < size:
+                return False
+        if abs(r["boost"] - SIX_PSI) > 0.01:
+            return False
+    return any(r["t"] >= word_at(5, "six") for r in a)
+
+
 def visible_action(rows=None):
     """What is said is what happens in its shot, read from the frames' own numbers."""
     rows = rows or [frame_state(f) for f in range(frame_count())]
@@ -580,13 +618,30 @@ def visible_action(rows=None):
         return k > 0 and v[0] > 0.9 and v[k] < 0.4 and all(y <= x + 1e-9 for x, y in zip(v, v[1:])) and blows(a)
 
     def three_quarters(a):
-        """The tank's cooled share rises to 70 to 80 percent, and the arrows that leave have lost as much of their colour's way from hot to cool."""
-        out = [f for f in a[-1]["flows"] if f[0] == "out pipe"]
-        lost = [(c - h) / (k - h) for c, h, k in zip(out[0][5], HOT, COOL)] if out else [0.0]
-        return a[0]["tank"] < 0.1 and rising(a, "tank") and 0.70 <= a[-1]["tank"] <= 0.80 and all(0.70 <= x <= 0.80 for x in lost)
+        """The tank's cooled share rises to 70 to 80 percent, and the arrows that leave have lost as much of their colour's way from hot to cool:
+        on the last frame, and on every frame before it as much as the tank they cross."""
+        def lost(colour):
+            return [(c - h) / (k - h) for c, h, k in zip(colour, HOT, COOL)]
+
+        def together(r):
+            out = [f for f in r["flows"] if f[0] == "out pipe"]
+            seen = [x for f in out for c in (f[4], f[5]) for x in lost(c)] + [x for f in r["flows"] if f[0].startswith("tube") for x in lost(f[5])]
+            return bool(out) and all(abs(x - r["tank"]) <= 0.05 for x in seen)
+
+        end = [x for f in a[-1]["flows"] if f[0] == "out pipe" for x in lost(f[5])]
+        return a[0]["tank"] < 0.1 and rising(a, "tank") and 0.70 <= a[-1]["tank"] <= 0.80 and bool(end) and all(0.70 <= x <= 0.80 for x in end) and all(together(r) for r in a)
 
     def in_water(a):
-        return flows("jacket")(a) and all(sim.in_jacket(sim.jacket_marks(frame_state(r["frame"])), 0.1).all() for r in a) and all(r["glow"] == 0 for r in a)
+        return flows("jacket")(a) and all(sim.in_jacket(sim.jacket_marks(drawn(r)), 0.1).all() for r in a) and all(r["glow"] == 0 for r in a)
+
+    def whole_arrows(a):
+        """No coolant arrow is seen edge-on or cut off by the water's face, and at least three stand whole in it on every frame."""
+        for r in a:
+            marks = sim.jacket_arrows(drawn(r))
+            full = 0.6 * max(f[2] for f in r["flows"] if f[0].startswith("jacket"))
+            if any(turn > 50.0 or P[:, 1].max() > 0.3 for P, turn, _ in marks) or sum(size >= full for _, _, size in marks) < 3:
+                return False
+        return True
 
     for label, what, ok in [
         ("A1-hook", "both wheels turning with gas and air on the move from frame 0", lambda a: a[-1]["spin"] - a[0]["spin"] > 360 and len(a[0]["flows"]) == 7),
@@ -596,12 +651,12 @@ def visible_action(rows=None):
         ("C1-waste", "hot gas leaving by the exhaust valve", lambda a: flows("exhaust")(a) and all(r["outlet"] == 1 for r in a)), ("C2-spins", "gas reaching the turbine wheel", flows("scroll top")),
         ("C5-packs", "air going into the compressor and out to its scroll", lambda a: flows("breath")(a) and flows("packed top")(a)), ("C7-more", "the cylinder filling with far more air", ev("packed")),
         ("D4-outer", "the outer film filling, the inner one dry", fills("film_out", "film_in", 0.0)), ("D5-inner", "the inner film filling, the outer one full", fills("film_in", "film_out", 1.0)),
-        ("D7-coke", "the shaft stopping and the oil baking black", lambda a: ev("baked")(a) and a[-1]["shaft"] == a[-2]["shaft"]), ("D8-coolant", "water moving in the jacket, inside its walls, beside a wheel gone cold", in_water),
-        ("E1-boost", "more air than the compressor gave before, the needle in the red", too_much), ("E2-knock", "the burn turning into knock, a blow, and a damaged piston", knocks),
+        ("D7-coke", "the shaft stopping and the oil baking black", lambda a: ev("baked")(a) and a[-1]["shaft"] == a[-2]["shaft"]), ("D8-coolant", "water moving in the jacket, inside its walls, beside a wheel gone cold", in_water), ("D8-coolant", "whole arrows, none edge-on", whole_arrows),
+        ("E1-boost", "more air than the compressor gave before, the needle in the red", too_much), ("E2-knock", "the burn turning into knock, a blow, and a damaged piston", knocks), ("E2-knock", "the flame between the piston and the head", above_the_piston),
         ("E3-pressure", "the pressure reaching the can and the rod starting down, the flap still shut", presses), ("E4-flap", "the flap opening", ev("open")),
-        ("E5-skips", "part of the exhaust going round the wheel, part still through it", split), ("E6-stops", "the boost climbing, then standing", stops), ("E7-gate", "the same split", split), ("E8-1962", "the same split", split),
+        ("E5-skips", "part of the exhaust going round the wheel, part still through it", split), ("E6-stops", "the boost climbing, then standing", stops), ("E7-gate", "the same split", split), ("E8-1962", "the same split", split), ("E8-1962", "the needle at 6 psi and the flap, both in the picture", six_psi),
         ("E9-spray", "the mist starting", ev("sprayed")),
-        ("F1-heats", "the squeezed air turning hot", ev("heated")), ("F4-thin", "the air thinning out, then the knock", thins), ("F5-fins", "the hot air crossing the core", ev("through")),
+        ("F1-heats", "the squeezed air turning hot", ev("heated")), ("F4-thin", "the air thinning out, then the knock", thins), ("F4-thin", "the flame between the piston and the head", above_the_piston), ("F5-fins", "the hot air crossing the core", ev("through")),
         ("F6-good", "three quarters of the heat gone", three_quarters),
         ("G3-limits", "the flap opening again", lambda a: ev("open")(a) and amount(a[0], "scroll top") > 0),
         ("G6-loop", "the opening's own state", lambda a: all(r["flows"] == by["A1-hook"][0]["flows"] and r["flap"] == 0 for r in a)),
