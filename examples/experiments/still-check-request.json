@@ -14,8 +14,11 @@
     369,
     408,
     461,
+    487,
+    494,
     504,
     532,
+    570,
     588,
     609,
     641,
@@ -28,7 +31,9 @@
     928,
     960,
     994,
+    1012,
     1031,
+    1056,
     1066,
     1094,
     1110,
@@ -49,5 +54,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.75 | R9: A1 held (16 cm sag on to the tractor's tail, truck jolted to a stop under it), A2's cut frame stays under the mount in the x-ray, C3 thin flat grease smear, C5 'holds' cut to the low side cutaway with the lift arrow under the pin, D1 from behind the pin with the cut frame, the mount and the far-side wheels backing in, D7 arrow on the pin in the lock window (same camera as D6) with a recoil, E6 forward pull arrow and the tractor's body straining on its frame (trailer parked still), E7 torch alone (no glove), E8-gap/E8-hidden jaw lip chamfer dies at the seam, F1-pin's wide hold keeps F1-highway's daylight (no fill until the f1184 cut)"
+  "note": "EP.75 | R10: D1 push-in finishes by f577 (window-cut plate height 0.108 on every frame f570-593) with the aim moved to the cut flank; loop landing legs follow dz (same length f1356 and f0, feet down through the loop); E7 torch stands off the right edge (beam only, no floating body or spin); housing floor inset 1.5 mm (no z-fight squares at its lower corners); D6 aims at the handle (glove and sleeve whole in frame) while D7 keeps the pin-side arrow look; C5 'holds' arrow stands on the trailer's coupler plate and the trailer lifts 1.8 mm on to the jaws' seat (pin neck-to-head taper trimmed to 0.2 mm); E6 rocks the tractor half a degree on the trunnion shaft (mount bolted to the frame, tyres planted) in a tighter look; C3 grease at the plate's tone in four flat streaks; README A1/E6/C5 wording"
 }
