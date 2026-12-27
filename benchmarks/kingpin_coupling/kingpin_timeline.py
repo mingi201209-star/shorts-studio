@@ -288,7 +288,7 @@ MARKS = {"B1-length": "53 ft", "B2-pin": "2.00 in · 50.8 mm"}  # the two measur
 
 SPEED = 27.0  # m/s: 60 mph
 REST = dict(place="highway", s=0.0, gap=0.0, surge=0.0, dz=0.0, yaw=0.0, lean=0.0, tilt=0.0, flex=0.0, truck="full", fw="full", van="full", lines=False, jaw=0.0, draw=0.0, out=0.0, latch=0.0, legs=0.0, spin=0.0, locked=False,
-            coupled=True, ghost=0.0, load=0.0, grease=0.0, beam=0.0, mug_alpha=0.0, pin_in_mug=False, cutwheels=False, rock=0.0, vlift=0.0)
+            coupled=True, ghost=0.0, load=0.0, grease=0.0, beam=0.0, lens_glow=0.0, mug_alpha=0.0, pin_in_mug=False, cutwheels=False, rock=0.0, vlift=0.0)
 OPEN_JAW = FW.OPEN
 CUT = dict(truck="cut", fw="half", van="cut")
 TOP = dict(place="yard", fw="window", van="strip")
@@ -630,14 +630,18 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         s["legs"] = rig.legs_down(0.0) - 0.045
         props["Lip grease"] = ("F", tr())
         if label == "E7-flash":
-            # (the torch clicks on at f1054 — t0 + 0.28 s, where kingpin_sfx puts the click: only its front bezel and head peek in at the far right edge,
-            # the grip and tail off frame, and the beam sweeps from the right jaw to the pin as "a flashlight" is said; nothing lights the jaws before that)
+            # (the torch clicks on at f1054 — t0 + 0.28 s, where kingpin_sfx puts the click: its head stands sideways in at the far right edge,
+            # the lens and metallic bezel facing left into the lock — the axis meets the camera's way at dot(torch_axis, camera_dir) about -0.42..-0.48,
+            # the viewer's side clear of the old head-on view — the front knurled ring of the grip still in frame and the tail off frame; the lens rim
+            # and lens light warm white from the click, and the 20 deg beam sweeps from the right jaw to the pin as "a flashlight" is said; nothing lights
+            # the jaws before that)
             t_on = t0 + 0.28
             s["beam"] = 1.0 if t >= t_on else 0.0
+            s["lens_glow"] = 1.0 if t >= t_on else 0.0
             k = ramp(t, t_on, t_on + 0.25)
-            sway = 0.012 * math.sin((t - t_on) * 5.0)
-            lens = np.array([0.121, -0.36, -0.150])  # (the lens centre on the coupling: the head fills the right edge, 16-18 % of the picture width, grip and tail out of frame)
-            want = np.array([0.045 * (1 - k) + sway, -0.06, -0.070 + 0.010 * k])
+            sway = 0.003 * math.sin((t - t_on) * 5.0)
+            lens = np.array([0.120, -0.120, -0.091])  # (the lens centre on the coupling, 0.82-1.0 of the picture width: the front bezel and lens rim in frame at the right edge, tail off frame)
+            want = np.array([0.045 * (1 - k) + 0.015 * k + sway, -0.070 * (1 - k) - 0.055 * k, -0.060 * (1 - k) - 0.050 * k])
             d = want - lens
             aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
             m = tr(*lens, aim) @ tr(0, 0.035, 0)  # (the lens centre is the torch's local y = -0.035)

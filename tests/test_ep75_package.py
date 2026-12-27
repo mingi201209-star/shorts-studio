@@ -44,8 +44,13 @@ def test_assets_are_pinned_and_listed():
 
 
 def test_no_toy_colours_and_nothing_glows():
-    assert "Emission" not in LOOK
-    for rgb in re.findall(r"\((0\.\d+), (0\.\d+), (0\.\d+)\)", LOOK):
+    # (R12: E7's torch is the one thing in the film that lights — its lens rim and glass glow warm white from the click, driven by
+    # the timeline's Lens glow value; nothing else in the look emits)
+    glow = re.search(r"def _lens_glow\(.*?\n\n\n", LOOK, flags=re.S)
+    assert glow and "Emission" in glow.group(0) and "\"Lens glow\"" in glow.group(0)
+    rest = LOOK.replace(glow.group(0), "")
+    assert "Emission" not in rest and "ShaderNodeEmission" not in rest
+    for rgb in re.findall(r"\((0\.\d+), (0\.\d+), (0\.\d+)\)", rest):
         v = list(map(float, rgb))
         assert max(v) - min(v) <= 0.27 or v == [0.50, 0.315, 0.055], rgb  # (a road's worn yellow paint)
     from benchmarks.kingpin_coupling.render_kingpin_film import DAYLIGHT

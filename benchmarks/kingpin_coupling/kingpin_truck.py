@@ -8,6 +8,7 @@ import numpy as np
 import bpy
 
 from . import kingpin_fifthwheel as F
+from . import kingpin_pin as P
 from . import kingpin_rig as rig
 from . import kingpin_set as TS
 from . import kingpin_tractor as T
@@ -37,7 +38,11 @@ def build_truck(Mt) -> dict:
     for name, (make, mat, part, sharp, _) in rig.REG.items():
         V, Fs = make()
         fm = sawn_faces(name, V, Fs)
-        out[name] = TS.obj(name, V, Fs, [Mt[mat]] + ([Mt["sawn"]] if fm is not None else []), part, fm, sharp=sharp)
+        mats = [Mt[mat]] + ([Mt["sawn"]] if fm is not None else [])
+        if name == "Torch":  # (the lens rim is its own material: the lit rim on E7, the same anodised face when off)
+            fm = P.torch_rim_faces(V, Fs)
+            mats = [Mt[mat], Mt["torchrim"]]
+        out[name] = TS.obj(name, V, Fs, mats, part, fm, sharp=sharp)
     for piece, mat in rig.CAB_PIECES.items():
         V, Fs, N = rig.cab()[piece]
         out["Cab " + piece] = TS.obj("Cab " + piece, V, Fs, [Mt[mat]], "cab", normals=N)
