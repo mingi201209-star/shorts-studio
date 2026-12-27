@@ -217,6 +217,7 @@ def along(name, q):
 
 
 END_ON = (62.0, 76.0)  # degrees an arrow's flat side has turned from the lens: whole, and gone
+SPECK = 0.34  # the share of its size under which an arrow is not drawn: it would read as a white dot, not as an arrow
 FADE = 6.0  # units over which an arrow grows and shrinks at an open path's ends
 
 
@@ -257,7 +258,7 @@ def arrows(st) -> list:
             s = size * K * ease((END_ON[1] - turned(d, view)) / (END_ON[1] - END_ON[0]))
             if not closed:
                 s *= ease(min(q, 1 - q, max(reach - q, 0) + (1e9 if reach >= 1 else 0)) * total / FADE)
-            if s < 0.12 * size * K:
+            if s < SPECK * size * K:
                 continue
             m = np.eye(4)
             m[:3, :3] = np.stack([d, -face, up], 1) * s

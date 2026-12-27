@@ -364,7 +364,7 @@ def _set_state(label, t, t0, t1) -> dict:
         s.update(spin_d=turn + shake, spin_c=turn + shake, clamp=1.0, brake=ease(n / 7.0), left=IDLE * (1 - ease(first / 11.0)), props=(("rev", 4.0, -80.0, 0.0),))
     elif label in ("C1a-1905", "C1b-propeller", "C2-vanes"):
         w = go(3, "drop", 1, -0.10, 1.00) if label == "C2-vanes" else 0.0
-        s.update(hide=THIRD, spin_t=0.8 * step * n, vanes=w, flows=_across(WATER, NEAR, back=False) + (tuple(_flow(f"vane {k}", 13.0, 0.74, 1.1, WATER) for k in sim.VANE_WAYS) if label != "C2-vanes" else ()))
+        s.update(hide=THIRD, spin_t=0.8 * step * n, vanes=w, flows=_across(WATER, NEAR if label == "C2-vanes" else (0, 180), back=False) + (tuple(_flow(f"vane {k}", 13.0, 0.74, 1.1, WATER) for k in sim.VANE_WAYS) if label != "C2-vanes" else ()))
     elif label == "C3a-coupling":
         s.update(hide=(*THIRD, "guide_vanes"), spin_t=0.8 * step * n, flows=_across(GOLD, NEAR))
     elif label == "C3b-facing":
