@@ -57,7 +57,7 @@ EXPOSE = {"C1-why": 0.85, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 0.6, "D2-
 SKY = {"E7-flash": 0.25}  # (the world's light over TS.sky's own strength: E7 is cut in the shade under the trailer so the torch beam, not the sky, lights the shut jaws)
 # E7: until the torch clicks on at f1054 (the timeline's on_jaws scalar runs 0->1 over the sweep) the lamps that would light the steel are
 # held at a fraction, so the click and the torch's sweep are what bring the shut jaws up; the right side fill (the left housing's own lamp) stays.
-PRE = {"E7-flash": {"bounce": 0.15, "side0": 0.90, "side1": 0.15, "key": 0.30}}
+PRE = {"E7-flash": {"bounce": 0.15, "side0": 0.96, "side1": 0.15, "key": 0.30}}
 PRE_CAP = {"bounce": 0.25, "side1": 0.25, "key": 0.35}  # (after the click the held-down lamps rise only to these levels — ~25-35 % of full — so the trailer underside stays within +15 of its pre-click level and the 20 deg torch spot lights the jaws)
 # E7: a small disk on the torch's own lens side that lights the torch head only (light-linked to Torch / Torch lens), so the bezel that peeks in at
 # the right edge keeps its shape and sheen while the jaws around it are still dark.
