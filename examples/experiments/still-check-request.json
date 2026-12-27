@@ -45,5 +45,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.75 | R4 fix 2: D1-under from below (height 12.5 % passes the floor; raycast visibility 28 % still fails - D1 unresolved); everything else as fix 1"
+  "note": "EP.75 | R5: D1-under half cutaway from below the left side, D6/D7 shared lock-window frame (hand vs no hand), E8-hidden glare and flank light, gap claim state check"
 }
