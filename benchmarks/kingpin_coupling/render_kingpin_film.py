@@ -64,6 +64,7 @@ SIDEFILL = {"E7-flash": [(46.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.7
 # What the side lights and the ground bounce leave alone: the hand and the torch are held right in front of the right side-fill and
 # read as polished chrome once that lamp hits them (R6); they take the sky and the torch's own spill only.
 HAND_NAMES = ("Glove", "Sleeve", "Torch", "Torch lens", "Torch beam")
+FAR_PARTS = ("cab_guard", "exhaust", "cab", "bumper", "mirrors", "side_tanks", "air_lines", "steps")  # (behind the coupling: the right side fill leaves them out)
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
 TORCH_W = {"E7-flash": (0.70, 0.16, (0.42, -1.05, -0.12)), "E8-gap": (0.55, 0.16, (0.30, -0.60, -0.02)), "E8-hidden": (0.62, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
 TORCH_SPOT = {"E7-flash": 36.0, "E8-gap": 40.0, "E8-hidden": 34.0}  # the spot's full angle, degrees (E8-hidden: the beam ends on the jaws, not on the cab guard behind)
@@ -134,13 +135,19 @@ def build(source=None, samples=16, fx=True, trees=False):
         sc.collection.objects.link(b)
         extra.append(b)
     # light linking: both side fills skip the gloved hand and the torch (they stay matte dark; the ground bounce still reaches them,
-    # which gives the hand its shape without any glare)
+    # which gives the hand its shape without any glare). The right side fill (extra[0], the one that lights the left housing)
+    # also skips the cab guard and the exhaust stack far behind the coupling: their faces caught its disk and glinted past 235.
     receivers = bpy.data.collections.new("Side light receivers")
+    far = bpy.data.collections.new("Right side light receivers")
     for name, o in truck.items():
-        if name not in HAND_NAMES:
-            receivers.objects.link(o)
+        if name in HAND_NAMES:
+            continue
+        receivers.objects.link(o)
+        if o["part"] not in FAR_PARTS:
+            far.objects.link(o)
     for b in extra:
         b.light_linking.receiver_collection = receivers
+    extra[0].light_linking.receiver_collection = far
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, bounce=bounce, extra=extra, cam=cam, truck=truck, road=road, light=light, knobs=knobs, lamp=lamp, glow=glow, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={})
     ctx["ghosts"] = {Mt[k].name for k in TS.GHOSTS}
