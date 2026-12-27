@@ -206,12 +206,12 @@ def opening(tau, before, after):
     round the seam, so that the loop is no cut."""
     g = (max(0.0, abs(tau) - 0.09) / ((after if tau > 0 else before) - 0.09)) ** 1.35
     m = OPEN_MOVE
-    cam = look("turbo", OPEN_AIM, OPEN_AZ + g * (m["turn"] if tau > 0 else m["turn_back"]), 9, OPEN_W, 0.10)
+    cam = look("turbo", OPEN_AIM, OPEN_AZ + g * (m["turn"] if tau > 0 else m["turn_back"]), 9, OPEN_W, 0.07)
     cam["lens"] = round(cam["lens"] * (1 + (m["push"] if tau > 0 else -m["back"]) * g), 5)
     return cam
 
 
-OPEN = look("turbo", OPEN_AIM, OPEN_AZ, 9, OPEN_W, 0.10)
+OPEN = look("turbo", OPEN_AIM, OPEN_AZ, 9, OPEN_W, 0.07)
 CYL, RUN, TZ8 = (0, 0, 262), (-105, 0, 340), G._tz(8)
 
 SHOTS = [
@@ -407,7 +407,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "G3-limits":
         s.update(boost=1.0, slack=go(7, "limits", 1, -0.22, 0.20), flap=G.OPEN_DEG * go(7, "limits", 1, -0.10, 0.25), flows=(AROUND[:6] + (0.25 + 0.75 * go(7, "limits", 1, -0.05, 0.3),),) + THROUGH)
     elif label == REVEAL:
-        s.update(flap=0.0, flows=EXHAUST + BREATH[:2], coin=True)
+        s.update(flap=0.0, flows=EXHAUST + BREATH[:2])
     if s["flap"] > 0:
         s["slack"] = 1.0  # (the slot is used up before the lever moves)
     return s

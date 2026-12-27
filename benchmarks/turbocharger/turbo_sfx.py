@@ -131,8 +131,8 @@ COOLER = {"F3-degrees", "F5-fins", "F6-good", "F7-cooler", "G4-cools"}
 CUES = {  # shot: what is heard in it (docs/episodes/ep76-plan.md prints this table)
     "A1-hook": "the wheels' whistle and the gas, already up on frame 0", "A2-engine": "a slow engine turning over", "B1-burn": "the fuel catching: a soft thump", "B2-need": "the inlet valve's click, a breath of air",
     "B4-empty": "the breath running out", "C1-waste": "exhaust rushing out", "C2-spins": "the whistle comes in with the gas", "C7-more": "a full breath rushing in", "D7-coke": "the whistle running down, oil sizzling",
-    "D8-coolant": "a low trickle", "E2-knock": "hard metallic taps", "E4-flap": "the flap's click and gas let out", "E7-gate": "gas by the open flap", "E9-spray": "a fine spray", "F1-heats": "air squeezed: a rising rush",
-    "F5-fins": "air through the fins", "G3-limits": "the flap's click", "G5-reveal": "the name's sting", "G6-loop": "the opening's whistle, running on over frame 0",
+    "D8-coolant": "a low trickle", "E2-knock": "hard metallic taps", "E3-pressure": "the rod's click as it starts down", "E4-flap": "the flap's click and gas let out", "E7-gate": "gas by the open flap", "E9-spray": "a fine spray", "F1-heats": "air squeezed: a rising rush",
+    "F4-thin": "the taps again", "F5-fins": "air through the fins", "G3-limits": "the flap's click", "G5-reveal": "the name's sting", "G6-loop": "the opening's whistle, running on over frame 0",
 }
 
 
@@ -171,6 +171,8 @@ def render(n_samples: int) -> tuple[dict, list]:
     for i, r in enumerate(rows):
         if r["segment"] == "D7-coke":  # the shaft runs down as the engine is shut off
             run[i] = max(0.0, 1.0 - (r["u"] * next(s["t1"] - s["t0"] for s in segs if s["label"] == "D7-coke")) / 0.5)
+        elif r["segment"] in ("D8-coolant", "D9-shield"):  # (and the engine is still off)
+            run[i] = 0.0
     by_frame = {id(r): run[i] for i, r in enumerate(rows)}
     spin = level(lambda r: 0.0 if r["segment"] in ENGINE | COOLER else (0.45 if r["segment"] in SLICE else 1.0) * by_frame[id(r)])
     # the whistle: a whole number of turns over the film, so that its phase meets itself at the loop
@@ -191,6 +193,7 @@ def render(n_samples: int) -> tuple[dict, list]:
         ("burning", _whoof(rng), -14.0, "the fuel catches"), ("inlet_open", _click(rng, 1300.0), -19.0, "the inlet valve opens"), ("packed", _rush(rng, 0.7), -20.0, "a full charge of air"),
         ("baked", _sizzle(rng, 1.0), -19.0, "the oil bakes"), ("open", _click(rng, 900.0), -16.0, "the flap leaves its seat"), ("heated", _rush(rng, 0.6, 500, 3000), -22.0, "the air is squeezed"),
         ("sprayed", _rush(rng, 1.1, 3500, 11000), -21.0, "water and alcohol sprayed in"), ("through", _rush(rng, 0.8, 900, 5000), -22.0, "air through the core"),
+        ("pressed", _click(rng, 1900.0), -23.0, "the actuator's rod starts down"),
     ]:
         for t, label in _onsets(rows, name):
             one_shot(t - 0.02, sig, gain, what, by[label])

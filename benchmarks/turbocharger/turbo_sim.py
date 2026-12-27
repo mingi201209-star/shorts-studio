@@ -88,8 +88,8 @@ def pose(st) -> dict:
     if "Wastegate" in out:
         put("Wastegate", (px, 0, pz), G.rot("y", -f))
     e = np.array([px - G.LEVER * math.cos(f), pz - G.LEVER * math.sin(f)])
-    e[1] -= G.SLACK * st["slack"]  # (the slot in its eye: the rod starts down before it pushes the lever)
     lean = math.atan2(G.CAN_X - e[0], 134.0 - e[1])
+    e -= G.SLACK * st["slack"] * np.array([math.sin(lean), math.cos(lean)])  # (the slot in its eye: the rod starts down, along itself, before it pushes the lever)
     if "Actuator rod" in out:
         put("Actuator rod", (e[0], 0, e[1]), G.rot("y", lean))
     put("Actuator spring", (G.CAN_X, 0, G.SPRING_Z), np.diag([1.0, 1.0, (e[1] + G.PLATE - G.SPRING_Z) / G.SPRING_H]))
