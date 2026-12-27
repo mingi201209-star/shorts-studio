@@ -573,7 +573,8 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         a, b = W(5, "tug") - 0.02, W(5, "locked")
         stroke1 = ramp(t, a, a + 0.16) * (1 - ramp(t, a + 0.30, a + 0.42))
         stroke2 = ramp(t, a + 0.42, a + 0.60)
-        pull = max(stroke1, stroke2)  # two tugs: the first slips back, the second holds against the locked wheels
+        hold = 0.30 * ramp(t, a, a + 0.16)  # (the arrow stays long between the two tugs: no shrink to nothing)
+        pull = max(hold, stroke1, stroke2)  # two tugs: the first slips back, the second holds against the locked wheels
         surge = 0.036 * pull + 0.0016 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
         # the whole tractor (its frame, its wheels) with the half fifth wheel seen from the side: the cut frame holds the coupling, the axle breathes under the tug
         s.update(_yard(surge=round(surge, 5)), fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (the whole tractor and its wheels; the coupler strip + pin on the half fifth wheel)
