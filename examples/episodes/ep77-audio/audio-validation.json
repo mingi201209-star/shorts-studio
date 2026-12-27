@@ -1,0 +1,499 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "seconds": 83.643,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.7595829999999999,
+   "text": "Put it in Drive."
+  },
+  {
+   "start": 0.889583,
+   "end": 1.827083,
+   "text": "Hold the brakes."
+  },
+  {
+   "start": 1.957083,
+   "end": 2.609249,
+   "text": "This donut"
+  },
+  {
+   "start": 2.622833,
+   "end": 3.601125,
+   "text": "multiplies torque"
+  },
+  {
+   "start": 3.6147080000000003,
+   "end": 5.394582,
+   "text": "up to 2.5 times,"
+  },
+  {
+   "start": 5.524582,
+   "end": 6.448498,
+   "text": "through oil alone."
+  },
+  {
+   "start": 6.868518222222222,
+   "end": 7.608809222222221,
+   "text": "A clutch can't."
+  },
+  {
+   "start": 7.738809222222222,
+   "end": 8.60835122222222,
+   "text": "Connect the engine"
+  },
+  {
+   "start": 8.62193422222222,
+   "end": 9.65455922222222,
+   "text": "straight to the wheels,"
+  },
+  {
+   "start": 9.78455922222222,
+   "end": 10.314434222222221,
+   "text": "it stalls"
+  },
+  {
+   "start": 10.32801722222222,
+   "end": 10.96664222222222,
+   "text": "when you stop."
+  },
+  {
+   "start": 11.386662444444443,
+   "end": 12.417328444444443,
+   "text": "In 1905,"
+  },
+  {
+   "start": 12.547328444444442,
+   "end": 13.729370444444443,
+   "text": "Hermann F\u00f6ttinger linked"
+  },
+  {
+   "start": 13.742995444444443,
+   "end": 14.694037444444442,
+   "text": "a ship's turbine"
+  },
+  {
+   "start": 14.707662444444443,
+   "end": 15.495703444444443,
+   "text": "to its propeller"
+  },
+  {
+   "start": 15.509287444444443,
+   "end": 16.107120444444444,
+   "text": "with water."
+  },
+  {
+   "start": 16.237120444444443,
+   "end": 17.473536444444445,
+   "text": "Drop the guide vanes:"
+  },
+  {
+   "start": 17.603536444444444,
+   "end": 18.581786444444447,
+   "text": "a fluid coupling,"
+  },
+  {
+   "start": 18.622578444444443,
+   "end": 20.089994444444443,
+   "text": "two bladed wheels facing"
+  },
+  {
+   "start": 20.103536444444444,
+   "end": 20.973119444444443,
+   "text": "each other in oil."
+  },
+  {
+   "start": 21.103119444444445,
+   "end": 22.469535444444446,
+   "text": "Engine turns the pump."
+  },
+  {
+   "start": 22.599535444444445,
+   "end": 23.360368444444447,
+   "text": "That's the pump."
+  },
+  {
+   "start": 23.490368444444442,
+   "end": 24.916993444444444,
+   "text": "Oil drives the turbine."
+  },
+  {
+   "start": 25.046993444444446,
+   "end": 26.052409444444443,
+   "text": "That's the turbine."
+  },
+  {
+   "start": 26.182409444444446,
+   "end": 27.011201444444445,
+   "text": "Idle in gear,"
+  },
+  {
+   "start": 27.141201444444448,
+   "end": 27.739035444444447,
+   "text": "no stall."
+  },
+  {
+   "start": 28.159055666666664,
+   "end": 29.084596666666666,
+   "text": "But a fluid coupling"
+  },
+  {
+   "start": 29.098180666666664,
+   "end": 29.818305666666664,
+   "text": "is 1 to 1."
+  },
+  {
+   "start": 29.948305666666666,
+   "end": 30.478180666666663,
+   "text": "It can't"
+  },
+  {
+   "start": 30.491763666666664,
+   "end": 31.483596666666664,
+   "text": "multiply torque."
+  },
+  {
+   "start": 31.903616888888887,
+   "end": 32.176991888888885,
+   "text": "So add"
+  },
+  {
+   "start": 32.19057488888888,
+   "end": 33.141657888888886,
+   "text": "a third wheel, held"
+  },
+  {
+   "start": 33.15524188888889,
+   "end": 34.29653288888888,
+   "text": "by a one-way clutch."
+  },
+  {
+   "start": 34.426532888888886,
+   "end": 34.997199888888886,
+   "text": "It throws"
+  },
+  {
+   "start": 35.01078288888888,
+   "end": 35.934699888888886,
+   "text": "the returning oil"
+  },
+  {
+   "start": 35.94828288888888,
+   "end": 36.912990888888885,
+   "text": "back into the pump."
+  },
+  {
+   "start": 37.04299088888889,
+   "end": 37.95328188888889,
+   "text": "That's the stator."
+  },
+  {
+   "start": 38.083281888888884,
+   "end": 38.572406888888885,
+   "text": "Torque out"
+  },
+  {
+   "start": 38.58598988888888,
+   "end": 39.52348988888888,
+   "text": "equals torque in,"
+  },
+  {
+   "start": 39.653489888888885,
+   "end": 40.930655888888886,
+   "text": "plus the stator's share."
+  },
+  {
+   "start": 41.06065588888889,
+   "end": 42.663905888888884,
+   "text": "Up to 2.5 times"
+  },
+  {
+   "start": 42.67753088888888,
+   "end": 43.207405888888886,
+   "text": "at stall."
+  },
+  {
+   "start": 43.62742611111111,
+   "end": 44.15534211111111,
+   "text": "At speed,"
+  },
+  {
+   "start": 44.28534211111111,
+   "end": 45.10055011111111,
+   "text": "oil hits the back"
+  },
+  {
+   "start": 45.11413411111111,
+   "end": 45.75271711111111,
+   "text": "of the stator."
+  },
+  {
+   "start": 45.88271711111111,
+   "end": 47.32296711111111,
+   "text": "Around 85 percent"
+  },
+  {
+   "start": 47.33655111111111,
+   "end": 48.24688311111111,
+   "text": "speed ratio,"
+  },
+  {
+   "start": 48.37688311111111,
+   "end": 49.287216111111114,
+   "text": "it spins free,"
+  },
+  {
+   "start": 49.41721611111111,
+   "end": 50.66725811111111,
+   "text": "multiplication ends."
+  },
+  {
+   "start": 50.79725811111111,
+   "end": 51.77550711111111,
+   "text": "But slip stays:"
+  },
+  {
+   "start": 51.90550711111111,
+   "end": 54.595716111111116,
+   "text": "2,500 rpm in,"
+  },
+  {
+   "start": 54.72571611111111,
+   "end": 57.062716111111115,
+   "text": "2,375 out."
+  },
+  {
+   "start": 57.19271611111111,
+   "end": 57.99434111111111,
+   "text": "Five percent,"
+  },
+  {
+   "start": 58.124341111111114,
+   "end": 58.92596611111111,
+   "text": "lost as heat."
+  },
+  {
+   "start": 59.34598633333333,
+   "end": 59.82315233333333,
+   "text": "So a plate"
+  },
+  {
+   "start": 59.83673633333333,
+   "end": 60.54323533333333,
+   "text": "clamps the pump"
+  },
+  {
+   "start": 60.55686133333333,
+   "end": 61.34490233333333,
+   "text": "to the turbine."
+  },
+  {
+   "start": 61.47490233333333,
+   "end": 62.18144433333333,
+   "text": "No slip."
+  },
+  {
+   "start": 62.31144433333333,
+   "end": 62.69190233333333,
+   "text": "That's the"
+  },
+  {
+   "start": 62.70544433333333,
+   "end": 63.56144433333333,
+   "text": "lock-up clutch."
+  },
+  {
+   "start": 63.69144433333333,
+   "end": 64.81919333333333,
+   "text": "About 4 percent"
+  },
+  {
+   "start": 64.83277733333333,
+   "end": 65.89252733333333,
+   "text": "better fuel economy."
+  },
+  {
+   "start": 66.02252733333333,
+   "end": 66.57961033333333,
+   "text": "Packard's"
+  },
+  {
+   "start": 66.59319433333333,
+   "end": 68.52252633333333,
+   "text": "1949 Ultramatic"
+  },
+  {
+   "start": 68.53611033333333,
+   "end": 69.33777733333334,
+   "text": "had the first."
+  },
+  {
+   "start": 69.46777733333333,
+   "end": 71.72319433333332,
+   "text": "Most 1978 Chryslers"
+  },
+  {
+   "start": 71.73677733333334,
+   "end": 72.22590233333332,
+   "text": "got one."
+  },
+  {
+   "start": 72.64592255555556,
+   "end": 72.96504755555556,
+   "text": "But locked"
+  },
+  {
+   "start": 72.97863055555557,
+   "end": 73.61721355555557,
+   "text": "at a stop,"
+  },
+  {
+   "start": 73.74721355555556,
+   "end": 74.73908855555557,
+   "text": "it stalls the engine."
+  },
+  {
+   "start": 74.86908855555556,
+   "end": 75.72508755555556,
+   "text": "Packard's let go"
+  },
+  {
+   "start": 75.73867155555556,
+   "end": 77.47779555555556,
+   "text": "below 13 mph."
+  },
+  {
+   "start": 77.89781577777778,
+   "end": 78.57018977777778,
+   "text": "Oil spins it."
+  },
+  {
+   "start": 78.70018977777778,
+   "end": 80.11323077777779,
+   "text": "A stator multiplies it."
+  },
+  {
+   "start": 80.24323077777778,
+   "end": 81.24864677777778,
+   "text": "A clutch locks it."
+  },
+  {
+   "start": 81.37864677777779,
+   "end": 81.77268877777779,
+   "text": "That's the"
+  },
+  {
+   "start": 81.78623077777779,
+   "end": 82.68297977777779,
+   "text": "torque converter."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 6.808518222222221,
+   "narration_en": "Put it in Drive. Hold the brakes. This donut multiplies torque up to 2.5 times, through oil alone.",
+   "source_audio_sha256": "c5c55124b421d502d922222bd7e372fda68338c3eb6e19320ff932c2a1d26f67"
+  },
+  {
+   "start": 6.808518222222221,
+   "end": 11.326662444444443,
+   "narration_en": "A clutch can't. Connect the engine straight to the wheels, it stalls when you stop.",
+   "source_audio_sha256": "425d68556f92a5d67f59e34f61e50272dd39963945c310c85e2dfc74f897cbd4"
+  },
+  {
+   "start": 11.326662444444443,
+   "end": 28.099055666666665,
+   "narration_en": "In 1905, Hermann F\u00f6ttinger linked a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling, two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
+   "source_audio_sha256": "abaa2282ca2daee202cfc6b7cf7afca0ece4fd2f3a807f594210d91946c5e83f"
+  },
+  {
+   "start": 28.099055666666665,
+   "end": 31.84361688888889,
+   "narration_en": "But a fluid coupling is 1 to 1. It can't multiply torque.",
+   "source_audio_sha256": "e846b769a62906685af59f3e681fb99fd1949b68d7fdad8b44edf6babf1d3319"
+  },
+  {
+   "start": 31.84361688888889,
+   "end": 43.56742611111111,
+   "narration_en": "So add a third wheel, held by a one-way clutch. It throws the returning oil back into the pump. That's the stator. Torque out equals torque in, plus the stator's share. Up to 2.5 times at stall.",
+   "source_audio_sha256": "800d6ed1f9466d72b456f7e2e8f3d32009ae7e58a23cbde2f308fc46736c69c1"
+  },
+  {
+   "start": 43.56742611111111,
+   "end": 59.285986333333334,
+   "narration_en": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free, multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+   "source_audio_sha256": "c07b2c6696431b8ccd0ddbfbd761d895e6f25369d5e59fc7fdc4e2db9eb075ab"
+  },
+  {
+   "start": 59.285986333333334,
+   "end": 72.58592255555556,
+   "narration_en": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+   "source_audio_sha256": "0c8ab20cc5aed86c1b1573e7c6d5ce86dff24cb9c4ca3ab8031a99a1f556ca9f"
+  },
+  {
+   "start": 72.58592255555556,
+   "end": 77.83781577777778,
+   "narration_en": "But locked at a stop, it stalls the engine. Packard's let go below 13 mph.",
+   "source_audio_sha256": "784d7206e28169f18a21cda12cbe58110c7deb1346673b63b54c49efeaa77835"
+  },
+  {
+   "start": 77.83781577777778,
+   "end": 83.043,
+   "narration_en": "Oil spins it. A stator multiplies it. A clutch locks it. That's the torque converter.",
+   "source_audio_sha256": "c85d395d930fe78bd186818702a820b47130f6d5e48504a092210ebe53099b67"
+  }
+ ],
+ "silence_gaps": [
+  0.400979,
+  0.365063,
+  0.37825,
+  0.367167,
+  0.401021,
+  0.430958,
+  0.340333,
+  0.379937,
+  0.304083,
+  0.346
+ ],
+ "loudness": {
+  "integrated_lufs": -16.4,
+  "loudness_range_lu": 1.9,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.5,
+   -16.6,
+   -16.5,
+   -16.6,
+   -16.8,
+   -16.2,
+   -16.7,
+   -16.2,
+   -16.1,
+   -15.7,
+   -16.6,
+   -17.0,
+   -16.3,
+   -16.6,
+   -16.2,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "c322655af25a7a4e3024e53108b361acf604b6c45df2a9f71bd9845b83806370",
+ "first_word_onsets": [
+  0.27,
+  0.27,
+  0.265,
+  0.275,
+  0.275,
+  0.265,
+  0.275,
+  0.27,
+  0.27
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.6
+}

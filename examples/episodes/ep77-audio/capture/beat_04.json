@@ -1,0 +1,71 @@
+{
+  "text": "But a fluid coupling is 1 to 1. It can't multiply torque.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.276625
+    },
+    {
+      "text": "a",
+      "start": 0.290208,
+      "end": 0.344541
+    },
+    {
+      "text": "fluid",
+      "start": 0.358166,
+      "end": 0.765791
+    },
+    {
+      "text": "coupling",
+      "start": 0.779333,
+      "end": 1.200541
+    },
+    {
+      "text": "is",
+      "start": 1.214125,
+      "end": 1.322833
+    },
+    {
+      "text": "1",
+      "start": 1.336416,
+      "end": 1.499457
+    },
+    {
+      "text": "to",
+      "start": 1.513041,
+      "end": 1.608166
+    },
+    {
+      "text": "1",
+      "start": 1.62175,
+      "end": 1.93425
+    },
+    {
+      "text": "It",
+      "start": 2.332625,
+      "end": 2.536416
+    },
+    {
+      "text": "can't",
+      "start": 2.55,
+      "end": 2.8625
+    },
+    {
+      "text": "multiply",
+      "start": 2.876083,
+      "end": 3.392374
+    },
+    {
+      "text": "torque",
+      "start": 3.405958,
+      "end": 3.867916
+    }
+  ],
+  "duration": 4.272,
+  "audio_sha256": "3a417eafb8358b34ecdcffc850512738d55f24e4573ed5f34003437d5191b49d",
+  "available_seconds": 4.23,
+  "fits": false
+}

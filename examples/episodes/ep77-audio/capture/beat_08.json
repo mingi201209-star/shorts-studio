@@ -1,0 +1,81 @@
+{
+  "text": "But locked at a stop, it stalls the engine. Packard's let go below 13 mph.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.303791
+    },
+    {
+      "text": "locked",
+      "start": 0.317375,
+      "end": 0.589125
+    },
+    {
+      "text": "at",
+      "start": 0.602708,
+      "end": 0.697833
+    },
+    {
+      "text": "a",
+      "start": 0.711416,
+      "end": 0.765749
+    },
+    {
+      "text": "stop",
+      "start": 0.779333,
+      "end": 1.241291
+    },
+    {
+      "text": "it",
+      "start": 1.513041,
+      "end": 1.594582
+    },
+    {
+      "text": "stalls",
+      "start": 1.608166,
+      "end": 1.988582
+    },
+    {
+      "text": "the",
+      "start": 2.002166,
+      "end": 2.083707
+    },
+    {
+      "text": "engine",
+      "start": 2.097291,
+      "end": 2.504916
+    },
+    {
+      "text": "Packard's",
+      "start": 2.90325,
+      "end": 3.433125
+    },
+    {
+      "text": "let",
+      "start": 3.44675,
+      "end": 3.582625
+    },
+    {
+      "text": "go",
+      "start": 3.596208,
+      "end": 3.759249
+    },
+    {
+      "text": "below",
+      "start": 3.772833,
+      "end": 4.030999
+    },
+    {
+      "text": "13 mph",
+      "start": 4.044583,
+      "end": 5.511957
+    }
+  ],
+  "duration": 5.928,
+  "audio_sha256": "3e8f993dd16fd874a7b73c48924cf70fab51f7ca114b4fc45ba0056e2ac76f73",
+  "available_seconds": 5.289999999999992,
+  "fits": false
+}

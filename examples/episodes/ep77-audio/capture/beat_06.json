@@ -1,0 +1,161 @@
+{
+  "text": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "At",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "speed",
+      "start": 0.303791,
+      "end": 0.792916
+    },
+    {
+      "text": "oil",
+      "start": 1.200541,
+      "end": 1.390749
+    },
+    {
+      "text": "hits",
+      "start": 1.404333,
+      "end": 1.594541
+    },
+    {
+      "text": "the",
+      "start": 1.608166,
+      "end": 1.716874
+    },
+    {
+      "text": "back",
+      "start": 1.730416,
+      "end": 2.015749
+    },
+    {
+      "text": "of",
+      "start": 2.029333,
+      "end": 2.097249
+    },
+    {
+      "text": "the",
+      "start": 2.110875,
+      "end": 2.178791
+    },
+    {
+      "text": "stator",
+      "start": 2.192375,
+      "end": 2.667916
+    },
+    {
+      "text": "Around",
+      "start": 3.066291,
+      "end": 3.473916
+    },
+    {
+      "text": "85 percent",
+      "start": 3.52825,
+      "end": 4.506541
+    },
+    {
+      "text": "speed",
+      "start": 4.520125,
+      "end": 4.846208
+    },
+    {
+      "text": "ratio",
+      "start": 4.859791,
+      "end": 5.430457
+    },
+    {
+      "text": "it",
+      "start": 5.756541,
+      "end": 5.838082
+    },
+    {
+      "text": "spins",
+      "start": 5.851625,
+      "end": 6.232041
+    },
+    {
+      "text": "free",
+      "start": 6.245666,
+      "end": 6.666874
+    },
+    {
+      "text": "multiplication",
+      "start": 6.802708,
+      "end": 7.631499
+    },
+    {
+      "text": "ends",
+      "start": 7.645125,
+      "end": 8.05275
+    },
+    {
+      "text": "But",
+      "start": 8.44675,
+      "end": 8.650541
+    },
+    {
+      "text": "slip",
+      "start": 8.664125,
+      "end": 8.935875
+    },
+    {
+      "text": "stays",
+      "start": 8.949458,
+      "end": 9.424999
+    },
+    {
+      "text": "2,500 rpm",
+      "start": 9.723916,
+      "end": 12.183166
+    },
+    {
+      "text": "in",
+      "start": 12.19675,
+      "end": 12.414125
+    },
+    {
+      "text": "2,375",
+      "start": 12.780958,
+      "end": 14.832583
+    },
+    {
+      "text": "out",
+      "start": 14.846208,
+      "end": 15.117958
+    },
+    {
+      "text": "Five",
+      "start": 15.511958,
+      "end": 15.810874
+    },
+    {
+      "text": "percent",
+      "start": 15.824458,
+      "end": 16.313583
+    },
+    {
+      "text": "lost",
+      "start": 16.761958,
+      "end": 17.088041
+    },
+    {
+      "text": "as",
+      "start": 17.101625,
+      "end": 17.223916
+    },
+    {
+      "text": "heat",
+      "start": 17.2375,
+      "end": 17.563583
+    }
+  ],
+  "duration": 17.976,
+  "audio_sha256": "1aae269b0aa5ea875e4878b37c2f5dd61bab116589183c17e46012a9d6e1d904",
+  "available_seconds": 11.29,
+  "fits": false
+}

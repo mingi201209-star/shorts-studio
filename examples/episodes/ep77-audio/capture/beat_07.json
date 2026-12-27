@@ -1,0 +1,166 @@
+{
+  "text": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.37175
+    },
+    {
+      "text": "a",
+      "start": 0.385333,
+      "end": 0.439666
+    },
+    {
+      "text": "plate",
+      "start": 0.45325,
+      "end": 0.752166
+    },
+    {
+      "text": "clamps",
+      "start": 0.76575,
+      "end": 1.119
+    },
+    {
+      "text": "the",
+      "start": 1.132625,
+      "end": 1.22775
+    },
+    {
+      "text": "pump",
+      "start": 1.241291,
+      "end": 1.472249
+    },
+    {
+      "text": "to",
+      "start": 1.485875,
+      "end": 1.567416
+    },
+    {
+      "text": "the",
+      "start": 1.580958,
+      "end": 1.676083
+    },
+    {
+      "text": "turbine",
+      "start": 1.689666,
+      "end": 2.273916
+    },
+    {
+      "text": "No",
+      "start": 2.672291,
+      "end": 2.944041
+    },
+    {
+      "text": "slip",
+      "start": 2.957625,
+      "end": 3.378833
+    },
+    {
+      "text": "That's",
+      "start": 3.772833,
+      "end": 4.044583
+    },
+    {
+      "text": "the",
+      "start": 4.058166,
+      "end": 4.153291
+    },
+    {
+      "text": "lock-up",
+      "start": 4.166833,
+      "end": 4.547249
+    },
+    {
+      "text": "clutch",
+      "start": 4.560875,
+      "end": 5.022833
+    },
+    {
+      "text": "About",
+      "start": 5.416833,
+      "end": 5.783666
+    },
+    {
+      "text": "4 percent",
+      "start": 5.797291,
+      "end": 6.5445819
+    },
+    {
+      "text": "better",
+      "start": 6.558166,
+      "end": 6.802749
+    },
+    {
+      "text": "fuel",
+      "start": 6.816291,
+      "end": 7.060874
+    },
+    {
+      "text": "economy",
+      "start": 7.074458,
+      "end": 7.617916
+    },
+    {
+      "text": "Packard's",
+      "start": 8.011958,
+      "end": 8.569041
+    },
+    {
+      "text": "1949",
+      "start": 8.582625,
+      "end": 9.886958
+    },
+    {
+      "text": "Ultramatic",
+      "start": 9.900541,
+      "end": 10.511957
+    },
+    {
+      "text": "had",
+      "start": 10.525541,
+      "end": 10.674999
+    },
+    {
+      "text": "the",
+      "start": 10.688583,
+      "end": 10.756499
+    },
+    {
+      "text": "first",
+      "start": 10.770125,
+      "end": 11.327208
+    },
+    {
+      "text": "Most",
+      "start": 11.721208,
+      "end": 12.115249
+    },
+    {
+      "text": "1978",
+      "start": 12.128791,
+      "end": 13.338041
+    },
+    {
+      "text": "Chryslers",
+      "start": 13.351625,
+      "end": 13.976625
+    },
+    {
+      "text": "got",
+      "start": 13.990208,
+      "end": 14.234791
+    },
+    {
+      "text": "one",
+      "start": 14.248375,
+      "end": 14.479333
+    }
+  ],
+  "duration": 14.88,
+  "audio_sha256": "4924669bc548b33764e0a4c511e0f6876063b4ae059b7d299f3ad26124462aea",
+  "available_seconds": 11.300000000000004,
+  "fits": false
+}

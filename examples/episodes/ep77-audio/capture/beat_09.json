@@ -1,0 +1,86 @@
+{
+  "text": "Oil spins it. A stator multiplies it. A clutch locks it. That's the torque converter.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Oil",
+      "start": 0.1,
+      "end": 0.4125
+    },
+    {
+      "text": "spins",
+      "start": 0.426083,
+      "end": 0.779333
+    },
+    {
+      "text": "it",
+      "start": 0.792916,
+      "end": 0.942374
+    },
+    {
+      "text": "A",
+      "start": 1.34075,
+      "end": 1.517375
+    },
+    {
+      "text": "stator",
+      "start": 1.530958,
+      "end": 1.938583
+    },
+    {
+      "text": "multiplies",
+      "start": 1.952166,
+      "end": 2.604332
+    },
+    {
+      "text": "it",
+      "start": 2.617916,
+      "end": 2.753791
+    },
+    {
+      "text": "A",
+      "start": 3.147833,
+      "end": 3.324458
+    },
+    {
+      "text": "clutch",
+      "start": 3.338041,
+      "end": 3.636957
+    },
+    {
+      "text": "locks",
+      "start": 3.650541,
+      "end": 3.990207
+    },
+    {
+      "text": "it",
+      "start": 4.003791,
+      "end": 4.153249
+    },
+    {
+      "text": "That's",
+      "start": 4.547291,
+      "end": 4.819041
+    },
+    {
+      "text": "the",
+      "start": 4.832625,
+      "end": 4.941333
+    },
+    {
+      "text": "torque",
+      "start": 4.954875,
+      "end": 5.240208
+    },
+    {
+      "text": "converter",
+      "start": 5.253791,
+      "end": 5.851624
+    }
+  ],
+  "duration": 6.264,
+  "audio_sha256": "b2fad26c95bb3f7f67fafd5b97683413d92e76a7adf3c67547586a603b6d8130",
+  "available_seconds": 5.299999999999997,
+  "fits": false
+}

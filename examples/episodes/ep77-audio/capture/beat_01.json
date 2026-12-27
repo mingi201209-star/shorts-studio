@@ -1,0 +1,101 @@
+{
+  "text": "Put it in Drive. Hold the brakes. This donut multiplies torque up to 2.5 times \u2014 through oil alone.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Put",
+      "start": 0.1,
+      "end": 0.317375
+    },
+    {
+      "text": "it",
+      "start": 0.330958,
+      "end": 0.412499
+    },
+    {
+      "text": "in",
+      "start": 0.426083,
+      "end": 0.493999
+    },
+    {
+      "text": "Drive",
+      "start": 0.507625,
+      "end": 0.969583
+    },
+    {
+      "text": "Hold",
+      "start": 1.367916,
+      "end": 1.680416
+    },
+    {
+      "text": "the",
+      "start": 1.694041,
+      "end": 1.761957
+    },
+    {
+      "text": "brakes",
+      "start": 1.775541,
+      "end": 2.305416
+    },
+    {
+      "text": "This",
+      "start": 2.699458,
+      "end": 2.971208
+    },
+    {
+      "text": "donut",
+      "start": 2.984791,
+      "end": 3.351624
+    },
+    {
+      "text": "multiplies",
+      "start": 3.365208,
+      "end": 4.058124
+    },
+    {
+      "text": "torque",
+      "start": 4.07175,
+      "end": 4.3435
+    },
+    {
+      "text": "up",
+      "start": 4.357083,
+      "end": 4.438624
+    },
+    {
+      "text": "to",
+      "start": 4.452166,
+      "end": 4.533707
+    },
+    {
+      "text": "2.5",
+      "start": 4.547291,
+      "end": 5.607082
+    },
+    {
+      "text": "times",
+      "start": 5.620666,
+      "end": 6.136957
+    },
+    {
+      "text": "through",
+      "start": 6.354333,
+      "end": 6.544541
+    },
+    {
+      "text": "oil",
+      "start": 6.57175,
+      "end": 6.829916
+    },
+    {
+      "text": "alone",
+      "start": 6.843458,
+      "end": 7.278249
+    }
+  ],
+  "duration": 7.68,
+  "audio_sha256": "95e197fb9b5c10f5cea6ae26d9ecfac892e827473d71f3da86358ceee50f805a",
+  "available_seconds": 6.35,
+  "fits": false
+}

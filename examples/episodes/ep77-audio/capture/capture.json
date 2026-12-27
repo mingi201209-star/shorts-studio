@@ -1,0 +1,1197 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "Put it in Drive. Hold the brakes. This donut multiplies torque up to 2.5 times \u2014 through oil alone.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Put",
+          "start": 0.1,
+          "end": 0.317375
+        },
+        {
+          "text": "it",
+          "start": 0.330958,
+          "end": 0.412499
+        },
+        {
+          "text": "in",
+          "start": 0.426083,
+          "end": 0.493999
+        },
+        {
+          "text": "Drive",
+          "start": 0.507625,
+          "end": 0.969583
+        },
+        {
+          "text": "Hold",
+          "start": 1.367916,
+          "end": 1.680416
+        },
+        {
+          "text": "the",
+          "start": 1.694041,
+          "end": 1.761957
+        },
+        {
+          "text": "brakes",
+          "start": 1.775541,
+          "end": 2.305416
+        },
+        {
+          "text": "This",
+          "start": 2.699458,
+          "end": 2.971208
+        },
+        {
+          "text": "donut",
+          "start": 2.984791,
+          "end": 3.351624
+        },
+        {
+          "text": "multiplies",
+          "start": 3.365208,
+          "end": 4.058124
+        },
+        {
+          "text": "torque",
+          "start": 4.07175,
+          "end": 4.3435
+        },
+        {
+          "text": "up",
+          "start": 4.357083,
+          "end": 4.438624
+        },
+        {
+          "text": "to",
+          "start": 4.452166,
+          "end": 4.533707
+        },
+        {
+          "text": "2.5",
+          "start": 4.547291,
+          "end": 5.607082
+        },
+        {
+          "text": "times",
+          "start": 5.620666,
+          "end": 6.136957
+        },
+        {
+          "text": "through",
+          "start": 6.354333,
+          "end": 6.544541
+        },
+        {
+          "text": "oil",
+          "start": 6.57175,
+          "end": 6.829916
+        },
+        {
+          "text": "alone",
+          "start": 6.843458,
+          "end": 7.278249
+        }
+      ],
+      "duration": 7.68,
+      "audio_sha256": "95e197fb9b5c10f5cea6ae26d9ecfac892e827473d71f3da86358ceee50f805a",
+      "available_seconds": 6.35,
+      "fits": false
+    },
+    {
+      "text": "A clutch can't. Connect the engine straight to the wheels \u2014 it stalls when you stop.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "clutch",
+          "start": 0.303791,
+          "end": 0.616291
+        },
+        {
+          "text": "can't",
+          "start": 0.629875,
+          "end": 1.010291
+        },
+        {
+          "text": "Connect",
+          "start": 1.408708,
+          "end": 1.843499
+        },
+        {
+          "text": "the",
+          "start": 1.857083,
+          "end": 1.952208
+        },
+        {
+          "text": "engine",
+          "start": 1.96575,
+          "end": 2.27825
+        },
+        {
+          "text": "straight",
+          "start": 2.291833,
+          "end": 2.617916
+        },
+        {
+          "text": "to",
+          "start": 2.631541,
+          "end": 2.713082
+        },
+        {
+          "text": "the",
+          "start": 2.726625,
+          "end": 2.848916
+        },
+        {
+          "text": "wheels",
+          "start": 2.8625,
+          "end": 3.324458
+        },
+        {
+          "text": "it",
+          "start": 3.596208,
+          "end": 3.664124
+        },
+        {
+          "text": "stalls",
+          "start": 3.677708,
+          "end": 4.126083
+        },
+        {
+          "text": "when",
+          "start": 4.139666,
+          "end": 4.248374
+        },
+        {
+          "text": "you",
+          "start": 4.261958,
+          "end": 4.343499
+        },
+        {
+          "text": "stop",
+          "start": 4.357083,
+          "end": 4.778291
+        }
+      ],
+      "duration": 5.184,
+      "audio_sha256": "5ee8da1b0b9e157104b68b3d71d69e6efcb687d0b3f600b353e648d1aad33e74",
+      "available_seconds": 5.300000000000001,
+      "fits": true
+    },
+    {
+      "text": "In 1905, Hermann F\u00f6ttinger linked a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "In 1905",
+          "start": 0.1,
+          "end": 1.295666
+        },
+        {
+          "text": "Hermann",
+          "start": 1.513041,
+          "end": 1.879874
+        },
+        {
+          "text": "F\u00f6ttinger",
+          "start": 1.893458,
+          "end": 2.464124
+        },
+        {
+          "text": "linked",
+          "start": 2.477708,
+          "end": 2.695083
+        },
+        {
+          "text": "a",
+          "start": 2.708708,
+          "end": 2.735874
+        },
+        {
+          "text": "ship's",
+          "start": 2.749458,
+          "end": 3.116291
+        },
+        {
+          "text": "turbine",
+          "start": 3.129875,
+          "end": 3.65975
+        },
+        {
+          "text": "to",
+          "start": 3.673375,
+          "end": 3.795666
+        },
+        {
+          "text": "its",
+          "start": 3.80925,
+          "end": 3.931541
+        },
+        {
+          "text": "propeller",
+          "start": 3.945125,
+          "end": 4.461416
+        },
+        {
+          "text": "with",
+          "start": 4.475,
+          "end": 4.610875
+        },
+        {
+          "text": "water",
+          "start": 4.624458,
+          "end": 5.072833
+        },
+        {
+          "text": "Drop",
+          "start": 5.471208,
+          "end": 5.824458
+        },
+        {
+          "text": "the",
+          "start": 5.838041,
+          "end": 5.919582
+        },
+        {
+          "text": "guide",
+          "start": 5.933166,
+          "end": 6.232082
+        },
+        {
+          "text": "vanes",
+          "start": 6.245666,
+          "end": 6.707624
+        },
+        {
+          "text": "a",
+          "start": 6.979333,
+          "end": 7.006499
+        },
+        {
+          "text": "fluid",
+          "start": 7.020125,
+          "end": 7.400541
+        },
+        {
+          "text": "coupling",
+          "start": 7.414125,
+          "end": 7.957583
+        },
+        {
+          "text": "two",
+          "start": 7.998375,
+          "end": 8.270125
+        },
+        {
+          "text": "bladed",
+          "start": 8.283708,
+          "end": 8.704916
+        },
+        {
+          "text": "wheels",
+          "start": 8.718458,
+          "end": 9.030958
+        },
+        {
+          "text": "facing",
+          "start": 9.044583,
+          "end": 9.465791
+        },
+        {
+          "text": "each",
+          "start": 9.479333,
+          "end": 9.642374
+        },
+        {
+          "text": "other",
+          "start": 9.655958,
+          "end": 9.873333
+        },
+        {
+          "text": "in",
+          "start": 9.886958,
+          "end": 9.982083
+        },
+        {
+          "text": "oil",
+          "start": 9.995666,
+          "end": 10.348916
+        },
+        {
+          "text": "Engine",
+          "start": 10.742916,
+          "end": 11.191291
+        },
+        {
+          "text": "turns",
+          "start": 11.34075,
+          "end": 11.65325
+        },
+        {
+          "text": "the",
+          "start": 11.666833,
+          "end": 11.761958
+        },
+        {
+          "text": "pump",
+          "start": 11.775541,
+          "end": 12.128791
+        },
+        {
+          "text": "That's",
+          "start": 12.522833,
+          "end": 12.794583
+        },
+        {
+          "text": "the",
+          "start": 12.808166,
+          "end": 12.903291
+        },
+        {
+          "text": "pump",
+          "start": 12.916833,
+          "end": 13.283666
+        },
+        {
+          "text": "Oil",
+          "start": 13.677708,
+          "end": 14.017374
+        },
+        {
+          "text": "drives",
+          "start": 14.030958,
+          "end": 14.357041
+        },
+        {
+          "text": "the",
+          "start": 14.370666,
+          "end": 14.465791
+        },
+        {
+          "text": "turbine",
+          "start": 14.479333,
+          "end": 15.104333
+        },
+        {
+          "text": "That's",
+          "start": 15.498375,
+          "end": 15.770125
+        },
+        {
+          "text": "the",
+          "start": 15.783708,
+          "end": 15.892416
+        },
+        {
+          "text": "turbine",
+          "start": 15.905958,
+          "end": 16.503791
+        },
+        {
+          "text": "Idle",
+          "start": 16.897833,
+          "end": 17.264666
+        },
+        {
+          "text": "in",
+          "start": 17.27825,
+          "end": 17.400541
+        },
+        {
+          "text": "gear",
+          "start": 17.414125,
+          "end": 17.726625
+        },
+        {
+          "text": "no",
+          "start": 18.066291,
+          "end": 18.161416
+        },
+        {
+          "text": "stall",
+          "start": 18.175,
+          "end": 18.664125
+        }
+      ],
+      "duration": 19.08,
+      "audio_sha256": "d9af8a4c2b2f342e87679b2f6939a8c3b059ee3ba642c74bec9cb73f5735f071",
+      "available_seconds": 16.589999999999996,
+      "fits": false
+    },
+    {
+      "text": "But a fluid coupling is 1 to 1. It can't multiply torque.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.276625
+        },
+        {
+          "text": "a",
+          "start": 0.290208,
+          "end": 0.344541
+        },
+        {
+          "text": "fluid",
+          "start": 0.358166,
+          "end": 0.765791
+        },
+        {
+          "text": "coupling",
+          "start": 0.779333,
+          "end": 1.200541
+        },
+        {
+          "text": "is",
+          "start": 1.214125,
+          "end": 1.322833
+        },
+        {
+          "text": "1",
+          "start": 1.336416,
+          "end": 1.499457
+        },
+        {
+          "text": "to",
+          "start": 1.513041,
+          "end": 1.608166
+        },
+        {
+          "text": "1",
+          "start": 1.62175,
+          "end": 1.93425
+        },
+        {
+          "text": "It",
+          "start": 2.332625,
+          "end": 2.536416
+        },
+        {
+          "text": "can't",
+          "start": 2.55,
+          "end": 2.8625
+        },
+        {
+          "text": "multiply",
+          "start": 2.876083,
+          "end": 3.392374
+        },
+        {
+          "text": "torque",
+          "start": 3.405958,
+          "end": 3.867916
+        }
+      ],
+      "duration": 4.272,
+      "audio_sha256": "3a417eafb8358b34ecdcffc850512738d55f24e4573ed5f34003437d5191b49d",
+      "available_seconds": 4.23,
+      "fits": false
+    },
+    {
+      "text": "So add a third wheel \u2014 held by a one-way clutch. It throws the returning oil back into the pump. That's the stator. Torque out equals torque in, plus the stator's share. Up to 2.5 times at stall.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.439666
+        },
+        {
+          "text": "add",
+          "start": 0.45325,
+          "end": 0.548375
+        },
+        {
+          "text": "a",
+          "start": 0.561958,
+          "end": 0.616291
+        },
+        {
+          "text": "third",
+          "start": 0.629875,
+          "end": 1.023916
+        },
+        {
+          "text": "wheel",
+          "start": 1.0375,
+          "end": 1.227708
+        },
+        {
+          "text": "held",
+          "start": 1.295666,
+          "end": 1.513041
+        },
+        {
+          "text": "by",
+          "start": 1.526625,
+          "end": 1.6625
+        },
+        {
+          "text": "a",
+          "start": 1.676083,
+          "end": 1.757624
+        },
+        {
+          "text": "one-way",
+          "start": 1.771208,
+          "end": 2.151624
+        },
+        {
+          "text": "clutch",
+          "start": 2.165208,
+          "end": 2.667916
+        },
+        {
+          "text": "It",
+          "start": 3.066291,
+          "end": 3.270082
+        },
+        {
+          "text": "throws",
+          "start": 3.283708,
+          "end": 3.636958
+        },
+        {
+          "text": "the",
+          "start": 3.650541,
+          "end": 3.745666
+        },
+        {
+          "text": "returning",
+          "start": 3.75925,
+          "end": 4.316333
+        },
+        {
+          "text": "oil",
+          "start": 4.329875,
+          "end": 4.574458
+        },
+        {
+          "text": "back",
+          "start": 4.588041,
+          "end": 4.873374
+        },
+        {
+          "text": "into",
+          "start": 4.886958,
+          "end": 5.036416
+        },
+        {
+          "text": "the",
+          "start": 5.05,
+          "end": 5.145125
+        },
+        {
+          "text": "pump",
+          "start": 5.158708,
+          "end": 5.552749
+        },
+        {
+          "text": "That's",
+          "start": 5.94675,
+          "end": 6.245666
+        },
+        {
+          "text": "the",
+          "start": 6.25925,
+          "end": 6.340791
+        },
+        {
+          "text": "stator",
+          "start": 6.354333,
+          "end": 6.857041
+        },
+        {
+          "text": "Torque",
+          "start": 7.251083,
+          "end": 7.590749
+        },
+        {
+          "text": "out",
+          "start": 7.604333,
+          "end": 7.740208
+        },
+        {
+          "text": "equals",
+          "start": 7.753791,
+          "end": 8.134207
+        },
+        {
+          "text": "torque",
+          "start": 8.147833,
+          "end": 8.473916
+        },
+        {
+          "text": "in",
+          "start": 8.4875,
+          "end": 8.691291
+        },
+        {
+          "text": "plus",
+          "start": 8.895125,
+          "end": 9.180458
+        },
+        {
+          "text": "the",
+          "start": 9.194041,
+          "end": 9.289166
+        },
+        {
+          "text": "stator's",
+          "start": 9.302708,
+          "end": 9.710333
+        },
+        {
+          "text": "share",
+          "start": 9.723916,
+          "end": 10.172291
+        },
+        {
+          "text": "Up",
+          "start": 10.566291,
+          "end": 10.756499
+        },
+        {
+          "text": "to",
+          "start": 10.770125,
+          "end": 10.851666
+        },
+        {
+          "text": "2.5",
+          "start": 10.865208,
+          "end": 11.7891239
+        },
+        {
+          "text": "times",
+          "start": 11.802708,
+          "end": 12.169541
+        },
+        {
+          "text": "at",
+          "start": 12.183166,
+          "end": 12.264707
+        },
+        {
+          "text": "stall",
+          "start": 12.27825,
+          "end": 12.713041
+        }
+      ],
+      "duration": 13.128,
+      "audio_sha256": "7b99151dfbbc121b27278e9cacf14cc061818a00826f283724acbb3210b229d2",
+      "available_seconds": 13.060000000000002,
+      "fits": false
+    },
+    {
+      "text": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "At",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "speed",
+          "start": 0.303791,
+          "end": 0.792916
+        },
+        {
+          "text": "oil",
+          "start": 1.200541,
+          "end": 1.390749
+        },
+        {
+          "text": "hits",
+          "start": 1.404333,
+          "end": 1.594541
+        },
+        {
+          "text": "the",
+          "start": 1.608166,
+          "end": 1.716874
+        },
+        {
+          "text": "back",
+          "start": 1.730416,
+          "end": 2.015749
+        },
+        {
+          "text": "of",
+          "start": 2.029333,
+          "end": 2.097249
+        },
+        {
+          "text": "the",
+          "start": 2.110875,
+          "end": 2.178791
+        },
+        {
+          "text": "stator",
+          "start": 2.192375,
+          "end": 2.667916
+        },
+        {
+          "text": "Around",
+          "start": 3.066291,
+          "end": 3.473916
+        },
+        {
+          "text": "85 percent",
+          "start": 3.52825,
+          "end": 4.506541
+        },
+        {
+          "text": "speed",
+          "start": 4.520125,
+          "end": 4.846208
+        },
+        {
+          "text": "ratio",
+          "start": 4.859791,
+          "end": 5.430457
+        },
+        {
+          "text": "it",
+          "start": 5.756541,
+          "end": 5.838082
+        },
+        {
+          "text": "spins",
+          "start": 5.851625,
+          "end": 6.232041
+        },
+        {
+          "text": "free",
+          "start": 6.245666,
+          "end": 6.666874
+        },
+        {
+          "text": "multiplication",
+          "start": 6.802708,
+          "end": 7.631499
+        },
+        {
+          "text": "ends",
+          "start": 7.645125,
+          "end": 8.05275
+        },
+        {
+          "text": "But",
+          "start": 8.44675,
+          "end": 8.650541
+        },
+        {
+          "text": "slip",
+          "start": 8.664125,
+          "end": 8.935875
+        },
+        {
+          "text": "stays",
+          "start": 8.949458,
+          "end": 9.424999
+        },
+        {
+          "text": "2,500 rpm",
+          "start": 9.723916,
+          "end": 12.183166
+        },
+        {
+          "text": "in",
+          "start": 12.19675,
+          "end": 12.414125
+        },
+        {
+          "text": "2,375",
+          "start": 12.780958,
+          "end": 14.832583
+        },
+        {
+          "text": "out",
+          "start": 14.846208,
+          "end": 15.117958
+        },
+        {
+          "text": "Five",
+          "start": 15.511958,
+          "end": 15.810874
+        },
+        {
+          "text": "percent",
+          "start": 15.824458,
+          "end": 16.313583
+        },
+        {
+          "text": "lost",
+          "start": 16.761958,
+          "end": 17.088041
+        },
+        {
+          "text": "as",
+          "start": 17.101625,
+          "end": 17.223916
+        },
+        {
+          "text": "heat",
+          "start": 17.2375,
+          "end": 17.563583
+        }
+      ],
+      "duration": 17.976,
+      "audio_sha256": "1aae269b0aa5ea875e4878b37c2f5dd61bab116589183c17e46012a9d6e1d904",
+      "available_seconds": 11.29,
+      "fits": false
+    },
+    {
+      "text": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.37175
+        },
+        {
+          "text": "a",
+          "start": 0.385333,
+          "end": 0.439666
+        },
+        {
+          "text": "plate",
+          "start": 0.45325,
+          "end": 0.752166
+        },
+        {
+          "text": "clamps",
+          "start": 0.76575,
+          "end": 1.119
+        },
+        {
+          "text": "the",
+          "start": 1.132625,
+          "end": 1.22775
+        },
+        {
+          "text": "pump",
+          "start": 1.241291,
+          "end": 1.472249
+        },
+        {
+          "text": "to",
+          "start": 1.485875,
+          "end": 1.567416
+        },
+        {
+          "text": "the",
+          "start": 1.580958,
+          "end": 1.676083
+        },
+        {
+          "text": "turbine",
+          "start": 1.689666,
+          "end": 2.273916
+        },
+        {
+          "text": "No",
+          "start": 2.672291,
+          "end": 2.944041
+        },
+        {
+          "text": "slip",
+          "start": 2.957625,
+          "end": 3.378833
+        },
+        {
+          "text": "That's",
+          "start": 3.772833,
+          "end": 4.044583
+        },
+        {
+          "text": "the",
+          "start": 4.058166,
+          "end": 4.153291
+        },
+        {
+          "text": "lock-up",
+          "start": 4.166833,
+          "end": 4.547249
+        },
+        {
+          "text": "clutch",
+          "start": 4.560875,
+          "end": 5.022833
+        },
+        {
+          "text": "About",
+          "start": 5.416833,
+          "end": 5.783666
+        },
+        {
+          "text": "4 percent",
+          "start": 5.797291,
+          "end": 6.5445819
+        },
+        {
+          "text": "better",
+          "start": 6.558166,
+          "end": 6.802749
+        },
+        {
+          "text": "fuel",
+          "start": 6.816291,
+          "end": 7.060874
+        },
+        {
+          "text": "economy",
+          "start": 7.074458,
+          "end": 7.617916
+        },
+        {
+          "text": "Packard's",
+          "start": 8.011958,
+          "end": 8.569041
+        },
+        {
+          "text": "1949",
+          "start": 8.582625,
+          "end": 9.886958
+        },
+        {
+          "text": "Ultramatic",
+          "start": 9.900541,
+          "end": 10.511957
+        },
+        {
+          "text": "had",
+          "start": 10.525541,
+          "end": 10.674999
+        },
+        {
+          "text": "the",
+          "start": 10.688583,
+          "end": 10.756499
+        },
+        {
+          "text": "first",
+          "start": 10.770125,
+          "end": 11.327208
+        },
+        {
+          "text": "Most",
+          "start": 11.721208,
+          "end": 12.115249
+        },
+        {
+          "text": "1978",
+          "start": 12.128791,
+          "end": 13.338041
+        },
+        {
+          "text": "Chryslers",
+          "start": 13.351625,
+          "end": 13.976625
+        },
+        {
+          "text": "got",
+          "start": 13.990208,
+          "end": 14.234791
+        },
+        {
+          "text": "one",
+          "start": 14.248375,
+          "end": 14.479333
+        }
+      ],
+      "duration": 14.88,
+      "audio_sha256": "4924669bc548b33764e0a4c511e0f6876063b4ae059b7d299f3ad26124462aea",
+      "available_seconds": 11.300000000000004,
+      "fits": false
+    },
+    {
+      "text": "But locked at a stop, it stalls the engine. Packard's let go below 13 mph.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.303791
+        },
+        {
+          "text": "locked",
+          "start": 0.317375,
+          "end": 0.589125
+        },
+        {
+          "text": "at",
+          "start": 0.602708,
+          "end": 0.697833
+        },
+        {
+          "text": "a",
+          "start": 0.711416,
+          "end": 0.765749
+        },
+        {
+          "text": "stop",
+          "start": 0.779333,
+          "end": 1.241291
+        },
+        {
+          "text": "it",
+          "start": 1.513041,
+          "end": 1.594582
+        },
+        {
+          "text": "stalls",
+          "start": 1.608166,
+          "end": 1.988582
+        },
+        {
+          "text": "the",
+          "start": 2.002166,
+          "end": 2.083707
+        },
+        {
+          "text": "engine",
+          "start": 2.097291,
+          "end": 2.504916
+        },
+        {
+          "text": "Packard's",
+          "start": 2.90325,
+          "end": 3.433125
+        },
+        {
+          "text": "let",
+          "start": 3.44675,
+          "end": 3.582625
+        },
+        {
+          "text": "go",
+          "start": 3.596208,
+          "end": 3.759249
+        },
+        {
+          "text": "below",
+          "start": 3.772833,
+          "end": 4.030999
+        },
+        {
+          "text": "13 mph",
+          "start": 4.044583,
+          "end": 5.511957
+        }
+      ],
+      "duration": 5.928,
+      "audio_sha256": "3e8f993dd16fd874a7b73c48924cf70fab51f7ca114b4fc45ba0056e2ac76f73",
+      "available_seconds": 5.289999999999992,
+      "fits": false
+    },
+    {
+      "text": "Oil spins it. A stator multiplies it. A clutch locks it. That's the torque converter.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Oil",
+          "start": 0.1,
+          "end": 0.4125
+        },
+        {
+          "text": "spins",
+          "start": 0.426083,
+          "end": 0.779333
+        },
+        {
+          "text": "it",
+          "start": 0.792916,
+          "end": 0.942374
+        },
+        {
+          "text": "A",
+          "start": 1.34075,
+          "end": 1.517375
+        },
+        {
+          "text": "stator",
+          "start": 1.530958,
+          "end": 1.938583
+        },
+        {
+          "text": "multiplies",
+          "start": 1.952166,
+          "end": 2.604332
+        },
+        {
+          "text": "it",
+          "start": 2.617916,
+          "end": 2.753791
+        },
+        {
+          "text": "A",
+          "start": 3.147833,
+          "end": 3.324458
+        },
+        {
+          "text": "clutch",
+          "start": 3.338041,
+          "end": 3.636957
+        },
+        {
+          "text": "locks",
+          "start": 3.650541,
+          "end": 3.990207
+        },
+        {
+          "text": "it",
+          "start": 4.003791,
+          "end": 4.153249
+        },
+        {
+          "text": "That's",
+          "start": 4.547291,
+          "end": 4.819041
+        },
+        {
+          "text": "the",
+          "start": 4.832625,
+          "end": 4.941333
+        },
+        {
+          "text": "torque",
+          "start": 4.954875,
+          "end": 5.240208
+        },
+        {
+          "text": "converter",
+          "start": 5.253791,
+          "end": 5.851624
+        }
+      ],
+      "duration": 6.264,
+      "audio_sha256": "b2fad26c95bb3f7f67fafd5b97683413d92e76a7adf3c67547586a603b6d8130",
+      "available_seconds": 5.299999999999997,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 94.392,
+  "target_seconds": 30,
+  "production_approved": false
+}

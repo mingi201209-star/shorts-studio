@@ -1,0 +1,88 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.76,Caption,,0,0,0,,Put it in Drive.
+Dialogue: 0,0:00:00.89,0:00:01.83,Caption,,0,0,0,,Hold the brakes.
+Dialogue: 0,0:00:01.96,0:00:02.61,Caption,,0,0,0,,This donut
+Dialogue: 0,0:00:02.62,0:00:03.60,Caption,,0,0,0,,multiplies torque
+Dialogue: 0,0:00:03.61,0:00:05.39,Caption,,0,0,0,,up to 2.5 times,
+Dialogue: 0,0:00:05.52,0:00:06.45,Caption,,0,0,0,,through oil alone.
+Dialogue: 0,0:00:06.87,0:00:07.61,Caption,,0,0,0,,A clutch can't.
+Dialogue: 0,0:00:07.74,0:00:08.61,Caption,,0,0,0,,Connect the engine
+Dialogue: 0,0:00:08.62,0:00:09.65,Caption,,0,0,0,,straight to the wheels,
+Dialogue: 0,0:00:09.78,0:00:10.31,Caption,,0,0,0,,it stalls
+Dialogue: 0,0:00:10.33,0:00:10.97,Caption,,0,0,0,,when you stop.
+Dialogue: 0,0:00:11.39,0:00:12.42,Caption,,0,0,0,,In 1905,
+Dialogue: 0,0:00:12.55,0:00:13.73,Caption,,0,0,0,,Hermann Föttinger linked
+Dialogue: 0,0:00:13.74,0:00:14.69,Caption,,0,0,0,,a ship's turbine
+Dialogue: 0,0:00:14.71,0:00:15.50,Caption,,0,0,0,,to its propeller
+Dialogue: 0,0:00:15.51,0:00:16.11,Caption,,0,0,0,,with water.
+Dialogue: 0,0:00:16.24,0:00:17.47,Caption,,0,0,0,,Drop the guide vanes:
+Dialogue: 0,0:00:17.60,0:00:18.58,Caption,,0,0,0,,a fluid coupling,
+Dialogue: 0,0:00:18.62,0:00:20.09,Caption,,0,0,0,,two bladed wheels facing
+Dialogue: 0,0:00:20.10,0:00:20.97,Caption,,0,0,0,,each other in oil.
+Dialogue: 0,0:00:21.10,0:00:22.47,Caption,,0,0,0,,Engine turns the pump.
+Dialogue: 0,0:00:22.60,0:00:23.36,Caption,,0,0,0,,That's the pump.
+Dialogue: 0,0:00:23.49,0:00:24.92,Caption,,0,0,0,,Oil drives the turbine.
+Dialogue: 0,0:00:25.05,0:00:26.05,Caption,,0,0,0,,That's the turbine.
+Dialogue: 0,0:00:26.18,0:00:27.01,Caption,,0,0,0,,Idle in gear,
+Dialogue: 0,0:00:27.14,0:00:27.74,Caption,,0,0,0,,no stall.
+Dialogue: 0,0:00:28.16,0:00:29.08,Caption,,0,0,0,,But a fluid coupling
+Dialogue: 0,0:00:29.10,0:00:29.82,Caption,,0,0,0,,is 1 to 1.
+Dialogue: 0,0:00:29.95,0:00:30.48,Caption,,0,0,0,,It can't
+Dialogue: 0,0:00:30.49,0:00:31.48,Caption,,0,0,0,,multiply torque.
+Dialogue: 0,0:00:31.90,0:00:32.18,Caption,,0,0,0,,So add
+Dialogue: 0,0:00:32.19,0:00:33.14,Caption,,0,0,0,,a third wheel, held
+Dialogue: 0,0:00:33.16,0:00:34.30,Caption,,0,0,0,,by a one-way clutch.
+Dialogue: 0,0:00:34.43,0:00:35.00,Caption,,0,0,0,,It throws
+Dialogue: 0,0:00:35.01,0:00:35.93,Caption,,0,0,0,,the returning oil
+Dialogue: 0,0:00:35.95,0:00:36.91,Caption,,0,0,0,,back into the pump.
+Dialogue: 0,0:00:37.04,0:00:37.95,Caption,,0,0,0,,That's the stator.
+Dialogue: 0,0:00:38.08,0:00:38.57,Caption,,0,0,0,,Torque out
+Dialogue: 0,0:00:38.59,0:00:39.52,Caption,,0,0,0,,equals torque in,
+Dialogue: 0,0:00:39.65,0:00:40.93,Caption,,0,0,0,,plus the stator's share.
+Dialogue: 0,0:00:41.06,0:00:42.66,Caption,,0,0,0,,Up to 2.5 times
+Dialogue: 0,0:00:42.68,0:00:43.21,Caption,,0,0,0,,at stall.
+Dialogue: 0,0:00:43.63,0:00:44.16,Caption,,0,0,0,,At speed,
+Dialogue: 0,0:00:44.29,0:00:45.10,Caption,,0,0,0,,oil hits the back
+Dialogue: 0,0:00:45.11,0:00:45.75,Caption,,0,0,0,,of the stator.
+Dialogue: 0,0:00:45.88,0:00:47.32,Caption,,0,0,0,,Around 85 percent
+Dialogue: 0,0:00:47.34,0:00:48.25,Caption,,0,0,0,,speed ratio,
+Dialogue: 0,0:00:48.38,0:00:49.29,Caption,,0,0,0,,it spins free,
+Dialogue: 0,0:00:49.42,0:00:50.67,Caption,,0,0,0,,multiplication ends.
+Dialogue: 0,0:00:50.80,0:00:51.78,Caption,,0,0,0,,But slip stays:
+Dialogue: 0,0:00:51.91,0:00:54.60,Caption,,0,0,0,,2,500 rpm in,
+Dialogue: 0,0:00:54.73,0:00:57.06,Caption,,0,0,0,,2,375 out.
+Dialogue: 0,0:00:57.19,0:00:57.99,Caption,,0,0,0,,Five percent,
+Dialogue: 0,0:00:58.12,0:00:58.93,Caption,,0,0,0,,lost as heat.
+Dialogue: 0,0:00:59.35,0:00:59.82,Caption,,0,0,0,,So a plate
+Dialogue: 0,0:00:59.84,0:01:00.54,Caption,,0,0,0,,clamps the pump
+Dialogue: 0,0:01:00.56,0:01:01.34,Caption,,0,0,0,,to the turbine.
+Dialogue: 0,0:01:01.47,0:01:02.18,Caption,,0,0,0,,No slip.
+Dialogue: 0,0:01:02.31,0:01:02.69,Caption,,0,0,0,,That's the
+Dialogue: 0,0:01:02.71,0:01:03.56,Caption,,0,0,0,,lock-up clutch.
+Dialogue: 0,0:01:03.69,0:01:04.82,Caption,,0,0,0,,About 4 percent
+Dialogue: 0,0:01:04.83,0:01:05.89,Caption,,0,0,0,,better fuel economy.
+Dialogue: 0,0:01:06.02,0:01:06.58,Caption,,0,0,0,,Packard's
+Dialogue: 0,0:01:06.59,0:01:08.52,Caption,,0,0,0,,1949 Ultramatic
+Dialogue: 0,0:01:08.54,0:01:09.34,Caption,,0,0,0,,had the first.
+Dialogue: 0,0:01:09.47,0:01:11.72,Caption,,0,0,0,,Most 1978 Chryslers
+Dialogue: 0,0:01:11.74,0:01:12.23,Caption,,0,0,0,,got one.
+Dialogue: 0,0:01:12.65,0:01:12.97,Caption,,0,0,0,,But locked
+Dialogue: 0,0:01:12.98,0:01:13.62,Caption,,0,0,0,,at a stop,
+Dialogue: 0,0:01:13.75,0:01:14.74,Caption,,0,0,0,,it stalls the engine.
+Dialogue: 0,0:01:14.87,0:01:15.73,Caption,,0,0,0,,Packard's let go
+Dialogue: 0,0:01:15.74,0:01:17.48,Caption,,0,0,0,,below 13 mph.
+Dialogue: 0,0:01:17.90,0:01:18.57,Caption,,0,0,0,,Oil spins it.
+Dialogue: 0,0:01:18.70,0:01:20.11,Caption,,0,0,0,,A stator multiplies it.
+Dialogue: 0,0:01:20.24,0:01:21.25,Caption,,0,0,0,,A clutch locks it.
+Dialogue: 0,0:01:21.38,0:01:21.77,Caption,,0,0,0,,That's the
+Dialogue: 0,0:01:21.79,0:01:22.68,Caption,,0,0,0,,torque converter.

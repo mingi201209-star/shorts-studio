@@ -1,0 +1,86 @@
+{
+  "text": "A clutch can't. Connect the engine straight to the wheels \u2014 it stalls when you stop.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "clutch",
+      "start": 0.303791,
+      "end": 0.616291
+    },
+    {
+      "text": "can't",
+      "start": 0.629875,
+      "end": 1.010291
+    },
+    {
+      "text": "Connect",
+      "start": 1.408708,
+      "end": 1.843499
+    },
+    {
+      "text": "the",
+      "start": 1.857083,
+      "end": 1.952208
+    },
+    {
+      "text": "engine",
+      "start": 1.96575,
+      "end": 2.27825
+    },
+    {
+      "text": "straight",
+      "start": 2.291833,
+      "end": 2.617916
+    },
+    {
+      "text": "to",
+      "start": 2.631541,
+      "end": 2.713082
+    },
+    {
+      "text": "the",
+      "start": 2.726625,
+      "end": 2.848916
+    },
+    {
+      "text": "wheels",
+      "start": 2.8625,
+      "end": 3.324458
+    },
+    {
+      "text": "it",
+      "start": 3.596208,
+      "end": 3.664124
+    },
+    {
+      "text": "stalls",
+      "start": 3.677708,
+      "end": 4.126083
+    },
+    {
+      "text": "when",
+      "start": 4.139666,
+      "end": 4.248374
+    },
+    {
+      "text": "you",
+      "start": 4.261958,
+      "end": 4.343499
+    },
+    {
+      "text": "stop",
+      "start": 4.357083,
+      "end": 4.778291
+    }
+  ],
+  "duration": 5.184,
+  "audio_sha256": "5ee8da1b0b9e157104b68b3d71d69e6efcb687d0b3f600b353e648d1aad33e74",
+  "available_seconds": 5.300000000000001,
+  "fits": true
+}
