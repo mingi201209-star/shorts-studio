@@ -12,11 +12,13 @@
     240,
     244,
     245,
+    246,
     283,
     335,
     369,
     408,
     461,
+    504,
     532,
     588,
     609,
@@ -33,7 +35,14 @@
     1031,
     1066,
     1094,
+    1110,
+    1111,
+    1125,
+    1165,
+    1174,
+    1175,
     1179,
+    1183,
     1218,
     1263,
     1356
@@ -45,5 +54,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.75 | R6 final (fix 1-3): dark work glove (D6/E7), D1-under cut-open trailer + window plate from 0.23-0.34 m, F4/A1 loop jaws open from f1328 and ease-out from f1338 (no clip), A1 whip-out to the rig, D5 lock window, D6/D7 shared lock-window frame + in-frame pull arrow + spring return, F2 width 0.50, A2 clear mug, B3 pin drops in, F1 x-ray push-in onto the pin, E7/E8 light"
+  "note": "EP.75 | R7: dark matte work glove without side-fill glare (D6/E7), glove close to the jaws (E7 hand <=25% of frame), F1 wide -> x-ray window cut with the pin 22 frames sharp and the ring round it, B3 lands on the mug rim then slips in (no hover/bounce), E8 = window top (no gap, pin in the shut jaws) then rear hidden view, D7 pull arrow beside the handle shown once, D1 aim lower with the backing across the shot, C3 greased plate centered without the handle + sliding grease, C5 lift tried at the pin, E6 two tugs with a 40+ px arrow, matte plate/tread/chrome/jaw edge"
 }
