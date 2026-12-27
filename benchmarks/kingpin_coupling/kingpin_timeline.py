@@ -239,9 +239,11 @@ F1_WIDE = look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2)  # F1-highway'
 F1_PIN_CUT = 1184  # the frame F1-pin cuts from the highway wide to the x-ray lock window (the rig stays in view through "a forty-ton")
 C5_HOLD_CUT = math.ceil(word_at(3, "and") * FPS - 1e-9)  # f487: C5 cuts at "and holds" from the top-down work view to a low side cut through the joint
 C5_HOLD_LOOK = look((0.0, 0.03, -0.020), 104, 7, 0.40, 2.0, 0.11)  # E8-gap's low side cut: the pin's head stands under the shut jaws' lip
-D1_LOOK = look((0.05, 0.60, 0.00), 150, -12, 1.55, 2.8, 0.08)  # D1: 0.44 m up, below the trailer's cut-open flank behind the hanging pin: the sawn frame, its wheels and the window-cut fifth wheel back in under it
-D1_END = look((0.05, 0.60, 0.00), 150, -12, 1.26, 2.8, 0.08)
-LOCK_LOOK = look((-0.42, 0.04, -0.05), 118, 60, 0.92, 2.2, 0.10)  # D6 and D7 share it: the lock window with the pin in it, the release handle beside it
+D1_LOOK = look((0.00, 0.60, 0.00), 150, -12, 1.55, 2.8, 0.08)  # D1: 0.44 m up, below the trailer's cut-open flank behind the hanging pin: the sawn frame, its wheels and the window-cut fifth wheel back in under it
+D1_END = look((0.00, 0.60, 0.00), 150, -12, 1.00, 2.8, 0.08)
+D1_PUSH_END = 1.30  # s: the push-in is done by f577, so from f570 the window-cut plate fills a tenth of the picture's height on every frame (f570 was a 9 % sliver)
+D6_LOOK = look((-0.58, 0.10, -0.05), 118, 60, 0.90, 2.2, 0.10)  # D6: the lock window with the handle pulled, aimed toward the handle so the gloved hand and the coverall sleeve stay whole inside the frame
+LOCK_LOOK = look((-0.42, 0.04, -0.05), 118, 60, 0.92, 2.2, 0.10)  # D7: the lock window with the pin in it and the pull arrow on the pin
 
 SHOTS = [
     shot("A1-shock", 0.0, "loopdrop", HOOK, "40 TONS", push=0.05, subject="nose", fixed=True, ride=None, to=(OPEN, 22 / FPS, 25 / FPS)),  # (close on the drop for twenty-two frames, then a whip back to the whole rig in the yard: the nose sagged on to the tractor's tail and the truck jolted to a stop with its frame still under it)
@@ -255,19 +257,19 @@ SHOTS = [
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
     shot("C5-work", (3, "pin", 2), "work", RIDER, part="lock", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
-    shot("D1-under", (4,), "under", D1_LOOK, part="fifth wheel", ride=None, push=0.0, to=(D1_END, 0.0, 1.983)),  # (from behind the hanging kingpin at the height of the trailer's cut-open flank: its coupler cut and the pin in frame from frame 1, and the tractor's sawn frame, its far-side wheels and the window-cut fifth wheel backing in under them)
+    shot("D1-under", (4,), "under", D1_LOOK, part="fifth wheel", ride=None, push=0.0, to=(D1_END, 0.0, D1_PUSH_END)),  # (from behind the hanging kingpin at the height of the trailer's cut-open flank: its coupler cut and the pin in frame from frame 1, and the tractor's sawn frame, its far-side wheels and the window-cut fifth wheel backing in under them)
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
     shot("D5-plunger", (4, "spring-loaded"), "plunger", look((0.0, 0.18, -0.050), 144, 58, 0.42, 1.9, 0.12), part="plunger"),  # (the same lock window as D6: both jaw tails stand open and the wedge on its spring-driven plunger slides home between them)
-    shot("D6-release", (4, "unless"), "release", LOCK_LOOK, part="lock"),  # (the gloved hand on the handle and the open lock window in one frame: the handle pulls, the plunger slides back)
+    shot("D6-release", (4, "unless"), "release", D6_LOOK, part="lock"),  # (the gloved hand on the handle and the open lock window in one frame: the handle pulls, the plunger slides back)
     shot("D7-nohand", (4, "no"), "nohand", LOCK_LOOK, part="lock", out="whip"),  # (the same frame without the hand: the handle and the plunger home, a tug that cannot open the jaws)
     shot("E1-high", (5,), "high", look((0, 0.22, 0.04), 84, 3.0, 1.75, 6.0, 0.10), "HIGH HOOK", subject="coupling", ride=None),
     shot("E2-skate", (5, "the"), "skate", look((0, 0.0, -0.030), 90, 9, 0.190, 0.95, 0.10), part="pin", ride="trailer", push=0.0),
     shot("E3-air", (5, "the", 3), "air", dict(JAWS, az=164, el=44), part="jaws"),
     shot("E4-looks", (5, "it"), "looks", look((0, -1.0, 0.55), 52, 1.0, 7.6, 14.0, 0.10), subject="nose", ride=None),
     shot("E5-drop", (5, "until"), "drop", look((0, -1.15, 0.30), 72, 1.5, 5.4, 11.0, 0.10), subject="nose", ride=None, push=0.03),
-    shot("E6-tug", (5, "truckers"), "tug", look((0, -0.05, -0.03), 96, 28, 1.25, 3.6, 0.12), part="coupling", ride=None),
+    shot("E6-tug", (5, "truckers"), "tug", look((0, 0.05, -0.03), 96, 30, 0.88, 3.6, 0.12), part="coupling", ride=None),  # (tight on the coupling: the plate, pin and arrow fill the frame and the drive tyres are a tenth of it, not a third)
     shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None),
     shot("E8-gap", (5, "no"), "topcheck", look((0.0, 0.03, -0.020), 104, 7, 0.40, 2.0, 0.11), part="lock"),  # (a low side cut through the joint: the trailer's coupler plate sits flush on the fifth wheel's top plate, no gap, the shut jaws and the pin in the cut)
     shot("E8-hidden", (5, "jaws", 2, -0.04), "flash", look((0.0, -0.05, -0.052), 175, 2.5, 0.235, 0.95, 0.13), part="jaws", ride=None, out="whip"),  # (from behind: the shut jaws hide the pin)
@@ -286,7 +288,7 @@ MARKS = {"B1-length": "53 ft", "B2-pin": "2.00 in · 50.8 mm"}  # the two measur
 
 SPEED = 27.0  # m/s: 60 mph
 REST = dict(place="highway", s=0.0, gap=0.0, surge=0.0, dz=0.0, yaw=0.0, lean=0.0, tilt=0.0, flex=0.0, truck="full", fw="full", van="full", lines=False, jaw=0.0, draw=0.0, out=0.0, latch=0.0, legs=0.0, spin=0.0, locked=False,
-            coupled=True, ghost=0.0, load=0.0, grease=0.0, beam=0.0, mug_alpha=0.0, pin_in_mug=False, cutwheels=False)
+            coupled=True, ghost=0.0, load=0.0, grease=0.0, beam=0.0, mug_alpha=0.0, pin_in_mug=False, cutwheels=False, rock=0.0, vlift=0.0)
 OPEN_JAW = FW.OPEN
 CUT = dict(truck="cut", fw="half", van="cut")
 TOP = dict(place="yard", fw="window", van="strip")
@@ -435,7 +437,6 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
             s.update(draw=round(ramp(tau, -T_GO - T_OPEN, -T_GO - 0.45 * T_OPEN), 6), jaw=round(OPEN_JAW * ramp(tau, -T_GO - 0.70 * T_OPEN, -T_GO), 6))
         else:
             s.update(draw=1.0, jaw=round(OPEN_JAW, 6))  # (the seam continues with the jaws open: nothing is holding the pin)
-        s["legs"] = rig.legs_down(-drop_h)
         s["dust"] = round(ramp(tf, land, land + 0.10), 4)
     elif kind == "passby":
         a = ramp(t, t0 + 0.10, t0 + 0.75)
@@ -476,14 +477,18 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         pull, steer, hold = _pulse(t, a - 0.05, b - 0.15, 0.12), _pulse(t, b - 0.02, c - 0.15, 0.12), ramp(t, c - 0.05, c + 0.15)
         s.update(force_push=round(push, 4), force_pull=round(pull, 4), force_steer=round(steer, 4), force_lift=round(hold, 4))
         if (f is not None and f >= C5_HOLD_CUT) or (f is None and t >= C5_HOLD_CUT / FPS - 1e-9):
-            # ("and holds": a hard cut to E8-gap's low side cut: the pin's head stands under the shut jaws' lip; an arrow below it rises to try the lift and the jaws stop it)
+            # ("and holds": a hard cut to E8-gap's low side cut: the pin's head stands under the shut jaws' lip. The arrow stands on the trailer's
+            # coupler plate beside the pin — the trailer trying to lift off, not a load into the pin — and the trailer and pin rise 1.8 mm until
+            # the pin's head meets the shut jaws' seat, rattle and settle: the jaws hold the pin)
             s.update(_yard(fw="half", van="plate"))
             s["holdcut"] = True
             q = max(0.0, t - c)
-            tap = 0.004 * abs(math.sin(min(q / 0.16, 2.0) * math.pi)) * math.exp(-q / 0.25) if t > c else 0.0
-            rise = 0.008 * ramp(t, c - 0.06, c + 0.16) * (1 - ramp(t, c + 0.42, c + 0.62)) + tap
+            up = ramp(t, c + 0.06, c + 0.22) * (1 - ramp(t, c + 0.54, c + 0.74))
+            rattle = 0.00035 * abs(math.sin(q * 34)) * math.exp(-q / 0.09) if q > 0.22 else 0.0
+            lift = max(0.0, 0.0018 * up - rattle * min(1.0, up / 0.9))
+            s["vlift"] = round(lift, 6)
             if hold > 0.01:
-                props["Lift arrow"] = ("C", tr(-0.030, 0.0, -0.210 + 0.115 * hold + rise, UP) @ np.diag([1.0, hold, hold, 1.0]))  # (under the pin, its tip rising to the head and stopping short: the jaws hold)
+                props["Lift arrow"] = ("C", tr(0.04, 0.13, 0.0097 + 0.115 * hold + lift, UP) @ np.diag([1.0, hold, hold, 1.0]))  # (standing on the coupler plate beside the pin: the trailer lifting off, not a load into the pin)
         else:
             s.update(TOP)
             s["yaw"] = round(math.radians(15) * math.sin(min(1.0, max(0.0, (t - b) / (c - 0.05 - b))) * 2 * math.pi) , 5)
@@ -610,13 +615,13 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         stroke2 = ramp(t, a + 0.42, a + 0.60)
         hold = 0.55 * ramp(t, a, a + 0.16)  # (the arrow stays long between the two tugs: no shrink to a dot)
         pull = max(hold, stroke1, stroke2)  # two tugs: the first slips back, the second holds against the locked wheels
-        # the trailer sits on its locked brakes: nothing of it moves. The tractor's own body (frame, cab, wheels) strains forward on its
-        # frame a few centimetres and springs back while the mount and the fifth wheel stay on the pin; the arrow shows the pull, forward.
-        flex = 0.034 * pull + 0.0016 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
-        # the whole tractor (its frame, its wheels) with the half fifth wheel seen from the side: the cut frame holds the coupling, the axle breathes under the tug
-        s.update(_yard(surge=0.0), fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (the whole tractor and its wheels; the coupler strip + pin on the half fifth wheel)
-        s["flex"] = round(flex, 5)
-        s["spin"] = round(flex / K.TYRE_R, 5)  # (the tractor's wheels roll the few degrees its body moves; the locked trailer's do not turn)
+        # the trailer sits on its locked brakes: nothing of it moves, and the tractor does not slide on its own frame either — the mount stays
+        # bolted to the frame rails. The tractor's body rocks a quarter of a degree on the fifth wheel's trunnion shaft (nose up, tail down) and
+        # settles back, its tyres planted; the arrow shows the pull, forward.
+        rock = 0.0036 * pull + 0.00022 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
+        # the whole tractor with the half fifth wheel seen from the side: the cut frame holds the coupling, the mount and frame move as one piece
+        s.update(_yard(surge=0.0), fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)
+        s["rock"] = round(rock, 6)
         s["legs"] = rig.legs_down(0.0) - 0.045
         s["tug"] = round(pull, 4)
         props["Pull side arrow"] = ("C", tr(-0.10, 0.115 + 0.16 * pull, 0.012) @ np.diag([1, max(pull, 0.02), max(pull, 0.02), 1.0]))  # (on the plate ahead of the pin, pointing forward the way the tractor pulls: its tip travels 60 px as it grows)
@@ -627,7 +632,7 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         s["beam"] = 1.0 if label == "E8-hidden" or t >= t0 + 0.12 else 0.0
         k = ramp(t, a - 0.12, a + 0.20)
         sway = 0.012 * math.sin((t - a) * 5.0)
-        at = np.array([0.085, -0.36, -0.155] if label == "E7-flash" else [0.104, -0.40, -0.150])  # (E7: the torch 7 cm further in, so the torch and the hand stay in the picture through 'flashlight')
+        at = np.array([0.25, -0.36, -0.155] if label == "E7-flash" else [0.104, -0.40, -0.150])  # (E7: the torch stands off the right of the picture: its body never enters the frame, only its beam sweeps in to the jaws)
         want = np.array([0.30 * (1 - k) + sway, -0.06, -0.060 - 0.05 * (1 - k)])
         d = want - at
         aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))

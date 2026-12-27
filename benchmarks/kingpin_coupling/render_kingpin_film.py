@@ -321,7 +321,7 @@ def pose_only(ctx, st, keep=None):
     bpy.context.view_layer.update()
 
 
-INFO = ("t", "cam", "place", "segment", "u", "card", "mark", "truck", "fw", "van", "s", "gap", "surge", "dz", "yaw", "tilt", "flex", "jaw", "draw", "out", "latch", "spin", "coupled", "locked", "ghost", "load", "grease", "beam", "mug_alpha", "pin_in_mug", "events")
+INFO = ("t", "cam", "place", "segment", "u", "card", "mark", "truck", "fw", "van", "s", "gap", "surge", "dz", "yaw", "tilt", "flex", "rock", "vlift", "jaw", "draw", "out", "latch", "spin", "coupled", "locked", "ghost", "load", "grease", "beam", "mug_alpha", "pin_in_mug", "events")
 
 
 def place(ctx, st):

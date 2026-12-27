@@ -66,7 +66,7 @@ def top_plate(kind="full"):
             bars.append(((x0, -0.055, -0.113), (x1, 0.055, -SKIN + 0.0005)))
         x0, x1 = a(HOUSE_X, HOUSE_X + HOUSE_T)
         bars.append(((x0, HOUSE_Y[0], FLOOR_Z - 0.008), (x1, HOUSE_Y[1], -SKIN + 0.0005)))
-    floor = ((0.0 if kind == "half" else -HOUSE_X - HOUSE_T, HOUSE_Y[0], FLOOR_Z - 0.008), (HOUSE_X + HOUSE_T, HOUSE_Y[1], FLOOR_Z))
+    floor = ((0.0 if kind == "half" else -HOUSE_X - HOUSE_T + 0.0015, HOUSE_Y[0] + 0.0015, FLOOR_Z - 0.0065), (HOUSE_X + HOUSE_T - 0.0015, HOUSE_Y[1] - 0.0015, FLOOR_Z))  # (inset 1.5 mm inside the walls' outer faces, end faces and underside: no face of the floor lies on a face of the housing, so no z-fighting black square at its lower corners)
     out.append(merged(*[box(*b) for b in bars], box(*floor)))
     top = -SKIN + 0.0005 if kind != "window" else -0.026  # (in the window they are sawn lower, to look over)
     for y0, y1, r in ((0.150, 0.170, PLUNGER_D / 2 + LIFT), (STOP_Y, STOP_Y + 0.010, 0.0060 + LIFT)):  # the plunger's guide and the spring's stop, bored
@@ -239,21 +239,22 @@ def latch():
 # ---------------------------------------------------------------- grease
 
 
-def bead(length=0.23, w=0.029, h=0.0038):
-    """The smear the trailer's plate drags off the fifth wheel: a thin flat film lying on the plate (its own frame: along y, on z = 0).
-    3-4 mm thick, some 55 mm across, its edge ragged and blunt-ended — a wiped film meeting the plate with no wall to catch the light."""
-    u = np.linspace(-1.0, 1.0, 81)
-    ys = 0.5 * length * u
-    blunt = np.clip(1.0 - np.abs(u) ** 5.0, 0.0, 1.0) ** 0.42  # (nearly square ends with rounded corners: no point)
-    fat = 1.0 + 0.20 * np.sin(ys * 19 + 0.7) + 0.11 * np.sin(ys * 44 + 2.3) + 0.05 * np.sin(ys * 97 + 1.1)
-    Wd = w * fat * blunt
-    Hh = h * (0.55 + 0.45 * blunt) * (1.0 + 0.14 * np.sin(ys * 37 + 0.9) + 0.06 * np.sin(ys * 83 + 0.3))
-    xc = 0.004 * np.sin(ys * 17 + 0.4) + 0.002 * np.sin(ys * 53 + 1.7)
-    xi = np.linspace(-1.0, 1.0, 19)
+def _streak(xc0, yc, L, half_w, hh, lean):
+    """One finger-wide streak of the smear: a flat film along y (on z = 0) with a soft, nearly square end at both sides, a flat top that
+    falls to nothing at its edges with no slope and no wall (the film ends in the steel itself: nothing to catch a light) and an underside
+    0.4 mm inside the plate."""
+    u = np.linspace(-1.0, 1.0, 41)
+    ys = yc + 0.5 * L * u
+    blunt = np.clip(1.0 - np.abs(u) ** 3.0, 0.0, 1.0) ** 0.5
+    fat = 1.0 + 0.18 * np.sin(ys * 61 + 0.7 + xc0 * 100) + 0.10 * np.sin(ys * 133 + 2.3)
+    Wd = half_w * fat * blunt
+    Hh = hh * (0.45 + 0.55 * blunt) * (1.0 + 0.12 * np.sin(ys * 71 + 0.9 + xc0 * 60))
+    xc = xc0 + lean * ys + 0.0015 * np.sin(ys * 97 + 1.1)
+    xi = np.linspace(-1.0, 1.0, 15)
     X = xc[:, None] + Wd[:, None] * xi[None, :]
     Y = np.repeat(ys[:, None], len(xi), 1)
-    Zt = Hh[:, None] * np.clip(1.0 - xi[None, :] ** 2, 0.0, 1.0) ** 0.5
-    Zb = np.full_like(Zt, -0.0003)
+    Zt = Hh[:, None] * np.clip(1.0 - xi[None, :] ** 2, 0.0, 1.0) ** 2.0
+    Zb = -0.0004 * np.clip(1.0 - xi ** 2, 0.0, 1.0)[None, :] * blunt[:, None]
     top = np.stack([X, Y, Zt], -1).reshape(-1, 3)
     bot = np.stack([X, Y, Zb], -1).reshape(-1, 3)
     ny, nx = len(u), len(xi)
@@ -263,6 +264,19 @@ def bead(length=0.23, w=0.029, h=0.0038):
     ring = [j for j in range(nx)] + [i * nx + nx - 1 for i in range(1, ny)] + [(ny - 1) * nx + j for j in range(nx - 2, -1, -1)] + [i * nx for i in range(ny - 2, 0, -1)]
     rim = [(ring[(k + 1) % len(ring)], ring[k], ring[k] + n, ring[(k + 1) % len(ring)] + n) for k in range(len(ring))]
     return np.concatenate([top, bot]), f + fb + rim
+
+
+def bead(length=0.23, w=0.029, h=0.0038):
+    """The smear the trailer's plate drags off the fifth wheel: a thin film lying on the plate (its own frame: along y, on z = 0) in four
+    finger-wide streaks dragged along the wipe — each of its own length, width and drift — so the smear reads as streaks of grease wiped
+    over the steel, not one piece cut out of something. 2–4 mm thick, some 55 mm across, no edge wall to catch a light."""
+    k = w / 0.029
+    return merged(*[
+        _streak(-0.017, -0.030, 0.150, 0.0088 * k, 1.00 * h, 0.020),
+        _streak(-0.006, -0.005, 0.175, 0.0105 * k, 1.15 * h, -0.015),
+        _streak(0.008, 0.015, 0.140, 0.0095 * k, 0.95 * h, 0.010),
+        _streak(0.019, -0.020, 0.105, 0.0072 * k, 0.80 * h, 0.030),
+    ])
 
 
 def lip_grease():

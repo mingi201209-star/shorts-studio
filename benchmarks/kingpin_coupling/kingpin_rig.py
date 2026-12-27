@@ -126,11 +126,15 @@ def frames(st) -> dict:
     phi = math.atan2(st["dz"], -BOGIE_Y)
     level = v @ tr(R=rot("z", st["yaw"]))  # (the bogie's springs give: its wheels stay on the ground whatever the nose does)
     v = v @ about((0, BOGIE_Y, AXLE_Z - KP[2]), rot("x", phi)) @ tr(R=rot("z", st["yaw"]))
+    if st.get("vlift"):  # (C5 "holds": the trailer tries to lift off the fifth wheel and stops a millimetre or two up, the pin's head caught on the shut jaws' seat)
+        v = v @ tr(0, 0, st["vlift"])
     if st["lean"]:  # the bodies lean on their springs; the tyres do not (all of it is a fraction of a degree)
         v = v @ about((0, 0, -0.55), rot("y", st["lean"]))
     m = t @ tr(*KP)
     tt = t @ tr(0, st.get("flex", 0.0), 0)  # (the tractor's own body, shifted on its frame under a tug: the coupling and what bolts to it stay with the road)
-    return {"T": t, "TT": tt, "M": m, "F": m @ about(TRUNNION, rot("x", st["tilt"])), "V": v, "B": level}
+    if st.get("rock"):  # (E6: the tractor rocks on the fifth wheel's trunnion shaft: its frame, cab, springs and mount tilt together — the mount stays bolted to the frame rails and the fifth wheel stays on the pin; the tyres stay planted)
+        tt = t @ about((KP[0] + TRUNNION[0], KP[1] + TRUNNION[1], KP[2] + TRUNNION[2]), rot("x", st["rock"]))
+    return {"T": t, "TT": tt, "TW": t, "M": m, "TM": m @ about(TRUNNION, rot("x", st.get("rock", 0.0))) if st.get("rock") else m, "F": m @ about(TRUNNION, rot("x", st["tilt"])), "V": v, "B": level}
 
 
 def pose(st) -> dict:
@@ -141,9 +145,9 @@ def pose(st) -> dict:
     if st["truck"] == "full":
         out.update({n: W["TT"] for n in TRACTOR})
         for key, (hub, _, _) in T.WHEELS.items():
-            m = W["TT"] @ tr(*hub, rot("x", -st["spin"]))
+            m = W["TW"] @ tr(*hub, rot("x", -st["spin"]))
             out.update({f"Wheel {key} {p}": m for p in WHEEL_PIECES})
-        out["Mount half" if st["fw"] == "half" else "Mount"] = W["M"]
+        out["Mount half" if st["fw"] == "half" else "Mount"] = W["TM"]
         if st["lines"]:
             out["Air lines"] = W["TT"]
     elif st["truck"] == "cut":
@@ -291,7 +295,11 @@ def anchors(st) -> tuple:
 
 
 def joints(st) -> list:
-    return JOINTS + (COUPLED if st["coupled"] else [])
+    out = JOINTS + (COUPLED if st["coupled"] else [])
+    lift = st.get("vlift", 0.0)
+    if lift > 0.0:  # (the trailer lifts off the fifth wheel by vlift in C5's "holds": the coupler plate stands that far clear of the top plate while the pin's head stops on the jaws' seat)
+        out = [dict(j, clearance=max(j["clearance"], lift + 0.0002)) if {j["a"], j["b"]} == {"coupler", "fifth_wheel"} else j for j in out]
+    return out
 
 
 def free(st) -> tuple:

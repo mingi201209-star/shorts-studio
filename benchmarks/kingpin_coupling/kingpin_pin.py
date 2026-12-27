@@ -21,7 +21,7 @@ def kingpin():
     mid = (a + b) / 2
     groove = [(k, mid + 0.0066), (k - 0.0009, mid + 0.0058), (k - 0.0009, mid - 0.0058), (k, mid - 0.0066)]  # the jaws' seat, illustrative: SAE fixes the neck, not this line
     prof = [(0.0, 0.0), (s, 0.0), (s, a + 0.0022), (s - 0.0022, a), (k + 0.0022, a), (k, a - 0.0022)] + groove + \
-           [(k, b + 0.0022), (k + 0.0022, b), (h - 0.0022, b), (h, b - 0.0022), (h, -PIN_H + 0.0034), (h - 0.0034, -PIN_H), (0.0095, -PIN_H), (0.0075, -PIN_H + 0.0040), (0.0, -PIN_H + 0.0040)]
+           [(k, b + 0.0002), (k + 0.0022, b), (h - 0.0022, b), (h, b - 0.0022), (h, -PIN_H + 0.0034), (h - 0.0034, -PIN_H), (0.0095, -PIN_H), (0.0075, -PIN_H + 0.0040), (0.0, -PIN_H + 0.0040)]
     return turned(prof[::-1], N)
 
 

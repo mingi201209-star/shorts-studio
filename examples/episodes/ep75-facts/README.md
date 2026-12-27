@@ -165,8 +165,10 @@ often high-hook separations occur (none found that could be read; the script giv
   never "a 40-ton trailer" and never that 80,000 lb hangs on the pin. The title is "40-Ton Semi Truck" (or "Semi Rig"),
   not "Semi Trailer", for the same reason.
 - **The plate carries the weight; the pin does not.** SAF-HOLLAND p. 14 is explicit: "There is no vertical load
-  applied through the kingpin." Do not draw a vertical load arrow into the pin, and do not say the pin
-  "carries the load".
+  applied through the kingpin." Do not draw a vertical load arrow into the pin — a downward arrow sinking the trailer's weight
+  on to the pin — and do not say the pin "carries the load". (C5's "holds" arrow is the opposite: it stands on the trailer's
+  own coupler plate pointing up, the trailer trying to lift off; the trailer and pin rise 1.8 mm and stop with the pin's head
+  caught on the shut jaws' seat. Nothing pushes up into the pin from below.)
 - **Not every fifth wheel has two jaws; some have one swinging jaw** (US 5,257,796). The film shows the common
   two-jaw type and the script says "two steel jaws".
 - **"spring-loaded"**: the locking device (plunger) is held in place by spring force (CHP-83.2 10.4.3); the jaws
@@ -193,11 +195,12 @@ often high-hook separations occur (none found that could be read; the script giv
   two fifth-wheel halves (CDL6 Step 13) and the jaws shut around the neck (CHP-83.2 10.6.9(b): the kingpin is not visible).
 - The grease dragged over the plate at C3 is a thin flat smear (3–4 mm), not a greased ribbon.
 - The nose dropping onto the landing gear (E5-drop), the skating pin and the swallowed pin are staged. In the opening (A1) the nose only sags
-  16 cm on to the tractor's own tail while the brake jolts the truck to a stop: the rig stays one piece through "held together", so the full
-  30 cm fall is left to E5-drop.
+  16 cm and stops 15 mm clear above the tractor's frame tail — the trailer stands on its landing gear — while the brake jolts the truck to a
+  stop with its frame still under it: the rig stays one piece through "held together", so the full 30 cm fall is left to E5-drop.
 - D1's backing truck is its sawn half: the cut frame, the mount and the far-side wheels, no cab. The cutaway is how the underside is shown.
-- E6's tug: the trailer sits on its locked brakes and does not move; the tractor's own body (frame, cab, wheels) strains forward 3 cm on its
-  frame and springs back while the fifth wheel stays on the pin. A real tractor's frame flexes less than that.
+- E6's tug: the trailer sits on its locked brakes and does not move; the tractor's frame, springs and mount move as one piece, rocking a
+  quarter of a degree on the fifth wheel's trunnion shaft (nose up, tail down) and settling back while the fifth wheel stays on the pin and
+  the tyres stay planted. A real tractor's suspension gives less than that.
 - **The loop's pull-away has no hand on the release handle.** In the last shot the jaws open and the plunger slides back by themselves, so the
   tractor can ease out and the first shot's fall follows from the seam. A real fifth wheel cannot open without a hand on the handle (49 CFR
   393.70(b)(2)); the film says so at D7 ("No hand, no escape") and shows the handle drawn again at the release. The opening
