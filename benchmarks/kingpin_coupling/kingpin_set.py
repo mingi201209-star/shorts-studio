@@ -216,7 +216,7 @@ def greased_plate():
     """The fifth wheel: rough casting below, and on top years of chassis grease: a sticky brown-black film, wet where it was smeared
     last and dull where dust has dried into it, amber and thick in the cut grooves and round the pin. A turning trailer has scraped
     only thin, broken arcs through it, down to dull steel."""
-    mt = R.pbr("Greased fifth wheel", (0.09, 0.05, 0.035), 0.8, 0.35, Coat_Roughness=0.16)
+    mt = R.pbr("Greased fifth wheel", (0.045, 0.034, 0.026), 0.8, 0.35, Coat_Roughness=0.16)  # (dark wet chassis grease, not varnished brown)
     co = WW._co(mt)
     xyz = WW._sep(mt, co)
     nz = WW._sep(mt, _n(mt, "ShaderNodeTexCoord").outputs["Normal"])[2]
@@ -258,9 +258,9 @@ def greased_plate():
     for sock, v in ((nor.inputs[0], under), (nor.inputs[4], a), (nor.inputs[5], b)):
         _l(mt, v, sock)
     finish(mt, WW._mix(mt, under, rust, top), WW._mixf(mt, under, rust_r, top_r), WW._mixf(mt, under, 0.35, mul(mt, bare, 0.95)), nor.outputs[1])
-    _l(mt, mul(mt, under, M(mt, "SUBTRACT", 1.0, bare), wet, 0.25), R.bsdf(mt).inputs["Coat Weight"])
+    _l(mt, mul(mt, under, M(mt, "SUBTRACT", 1.0, bare), wet, 0.12), R.bsdf(mt).inputs["Coat Weight"])
     _l(mt, WW._mixf(mt, under, 0.5, WW._mixf(mt, wet, 0.17, 0.44)), R.bsdf(mt).inputs["Specular IOR Level"])  # (dull grease drinks the sky, wet grease shows it)
-    _l(mt, WW._mix(mt, under, (1.0, 1.0, 1.0), (1.0, 0.88, 0.72)), R.bsdf(mt).inputs["Specular Tint"])
+    _l(mt, WW._mix(mt, under, (1.0, 1.0, 1.0), (1.0, 0.95, 0.88)), R.bsdf(mt).inputs["Specular Tint"])
     return mt
 
 
@@ -455,7 +455,7 @@ def ghost_mug():
     mt = R.pbr("Ghost mug", (0.70, 0.68, 0.63), 0.25, 0.0)
     v = _n(mt, "ShaderNodeValue")
     v.name = v.label = "Mug"
-    keep = mul(mt, v.outputs[0], edge_on(mt, 0.10, 0.62))
+    keep = mul(mt, v.outputs[0], edge_on(mt, 0.34, 0.86))  # (reads as a glass coffee mug, not a bottle: the wall stays mostly solid)
     return see_through(mt, M(mt, "SUBTRACT", 1.0, keep))
 
 
@@ -495,7 +495,7 @@ def materials():
            "tape_red": painted("Conspicuity red", (0.190, 0.022, 0.018), 0.10, 0.34), "tape_grey": painted("Conspicuity grey", (0.42, 0.42, 0.41), 0.10, 0.34), "oak": wood("Oak deck", (0.300, 0.190, 0.095), (0.165, 0.098, 0.047)),
            "pallet": wood("Pallet pine", (0.330, 0.235, 0.135), (0.190, 0.127, 0.070), "x"), "carton": carton(), "carton_tape": R.pbr("Carton tape", (0.290, 0.225, 0.150), 0.32), "ceramic": ceramic(), "ghost_mug": ghost_mug(), "ink": R.pbr("Rule ink", (0.012, 0.012, 0.013), 0.5),
            "leather": leather(), "cloth": lining("Coverall sleeve", (0.040, 0.050, 0.066), 0.92), "anodised": painted("Black anodising", (0.018, 0.018, 0.020), 0.22, 0.34, 0.2, (0.42, 0.42, 0.41)), "grease": grease_lump(), "chalk": R.pbr("Chalk white", (0.60, 0.585, 0.535), 0.85), "column": column(),
-           "beam": thin_air("Dust in the light", (0.62, 0.59, 0.52), "Beam", 0.055, 14.0), "dust": thin_air("Concrete dust", (0.42, 0.385, 0.33), "Dust", 0.20, 5.0)}
+           "beam": thin_air("Dust in the light", (0.62, 0.59, 0.52), "Beam", 0.055, 14.0), "dust": thin_air("Concrete dust", (0.42, 0.385, 0.33), "Dust", 0.10, 11.0)}
     for name in GHOSTS:
         out[name + " ghost"] = plain_ghost(out[name])
         ghostly(out[name])

@@ -428,8 +428,9 @@ def puffs(Mt, truck_y):
     for s in (-1, 1):
         th, ph = np.linspace(0, 2 * math.pi, 49), np.linspace(0, math.pi / 2, 12)
         A, B = np.meshgrid(th, ph, indexing="ij")
-        r = 1 + 0.14 * np.sin(3 * A + s) * np.cos(B) + 0.09 * np.sin(7 * A + 2 * B)
-        o = WW.grid_obj(f"Dust {s}", 0.62 * r * np.cos(A) * np.cos(B), 0.62 * r * np.sin(A) * np.cos(B), 0.26 * r * np.sin(B) + 0.002, [Mt["dust"]], "fx")
+        r = 1 + 0.22 * np.sin(3 * A + s) * np.cos(B) + 0.15 * np.sin(7 * A + 2 * B) + 0.08 * np.sin(13 * A + 5 * B)
+        # a low ragged puff of grit off the concrete, not a smooth dome
+        o = WW.grid_obj(f"Dust {s}", 0.62 * r * np.cos(A) * np.cos(B), 0.62 * r * np.sin(A) * np.cos(B), 0.085 * r * np.sin(B) + 0.002, [Mt["dust"]], "fx")
         o.location = (s * 0.72, truck_y, 0)
         o.visible_shadow = False
         out.append(o)

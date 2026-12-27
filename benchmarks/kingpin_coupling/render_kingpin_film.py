@@ -53,15 +53,15 @@ SEATS = rig.SEATS
 # parts with sheared or machined edges; the rolled, turned and cast ones are rounded already
 BEVELLED = ("tractor_frame", "landing_gear", "van_bogie", "steps", "cab_guard")
 FILL = {"C1-why": 7.0, "C2-weight": 5.0, "C3-plate": 5.0, "C5-work": 8.0, "C6-ring": 9.0, "D1-under": 45.0, "D2-align": 9.0, "D3-snap": 9.0, "D4-clank": 9.0, "D5-plunger": 6.0, "D6-release": 5.0, "D7-nohand": 8.0, "E1-high": 6.0, "E2-skate": 6.0, "E3-air": 9.0, "E7-flash": 14.0, "E8-hidden": 14.0, "F2-pushpull": 6.0}  # W at a metre
-EXPOSE = {"C1-why": 0.85, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 1.3, "E8-hidden": 1.3}  # (stops over the film's own exposure)
+EXPOSE = {"C1-why": 0.85, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 1.8, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 1.3, "E8-hidden": 1.0}  # (stops over the film's own exposure)
 # Daylight come back up off the sunlit ground at the rig's side, where no lamp of the look reaches: (W, from, to, metres across), in the coupling's frame.
 BOUNCE = {"D1-under": (85.0, (0.8, -2.8, -0.85), (0.0, 0.2, 0.0), 1.8), "C1-why": (6.0, (-1.3, -0.5, -0.75), (0.0, 0.0, -0.05), 0.9),
-          "E7-flash": (34.0, (-0.70, -1.45, -0.95), (0.0, 0.0, -0.10), 1.2), "E8-hidden": (24.0, (-0.50, -1.00, -0.45), (0.0, 0.0, -0.06), 0.8)}
+          "E7-flash": (34.0, (-0.70, -1.45, -0.95), (0.0, 0.0, -0.10), 1.2), "E8-hidden": (55.0, (-0.55, -0.95, -0.40), (0.0, 0.0, -0.06), 0.9)}  # E8: the left housing filled so its shadow detail reads
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
-TORCH_W = {"E7-flash": (20.0, 2.2, (0.42, -1.05, -0.12)), "E8-hidden": (5.0, 3.2, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
-TORCH_SPOT = {"E7-flash": 24.0, "E8-hidden": 34.0}  # the spot's full angle, degrees
-XRAY = ("A2-xray", "E6-tug", "F2-pushpull")  # close x-rays: what is cleared throws no shadow on the coupling either
-HIDDEN_XRAY = ("E6-tug", "F2-pushpull")  # here the cleared shell is left out of the picture: no glass-like wheels or ghost trailer over the coupling
+TORCH_W = {"E7-flash": (20.0, 2.2, (0.42, -1.05, -0.12)), "E8-hidden": (2.0, 0.8, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
+TORCH_SPOT = {"E7-flash": 24.0, "E8-hidden": 40.0}  # the spot's full angle, degrees
+XRAY = ("A2-xray",)  # close x-rays: what is cleared throws no shadow on the coupling either
+HIDDEN_XRAY = ()  # (no shot leaves the cleared shell out any more: E6-tug and F2-pushpull stand on the tractor's own cut frame)
 # hidden once the x-ray is on: what lies behind the outer skin would only be more layers to look through
 INNER = ("Cab inside", "Cab seats", "Cab trim", "Cab lines", "Van beams", "Van deck", "Van rivets", "Van seal", "Van door hardware", "Wipers", "Door handles")
 KNOBS = {"Ghost": "ghost", "Load": "load", "Mug": "mug_alpha", "Beam": "beam", "Dust": "dust"}  # the materials' value nodes: the timeline's scalars
@@ -257,6 +257,7 @@ def pose_only(ctx, st, keep=None):
         _show([ctx["truck"][name]], False)
     if clear[0] and st["segment"] in HIDDEN_XRAY:
         _show([o for o, _ in ctx["swaps"]], False)  # (the cleared shell is simply not there: no see-through wheels or trailer wall)
+    shown = [o for o in shown if not o.hide_render]  # only what stands in the picture holds anything: a hidden shell cannot support the coupling
     ctx["lamp"].hide_render = ctx["glow"].hide_render = not st["beam"]
     if st["beam"]:
         ctx["glow"].matrix_world = Matrix((rig.frames(st)["M"] @ rig.tr(*TORCH_W[st["segment"]][2])).tolist())

@@ -15,8 +15,8 @@ from . import kingpin_timeline as tl
 LINES = [b["narration_en"] for b in tl._audio()["beats"]]
 
 CLAIMS = [
-    claim(1, "rig", "visible", ("rig",), card="40 TONS"),
-    claim(1, "held", "visible", ("rig",)),
+    claim(1, "rig", "visible", ("nose",), card="40 TONS"),
+    claim(1, "held", "visible", ("nose",)),
     claim(1, "coffee", "mark", ("pin",), mark="ring"),
     claim(1, "mug", "visible", ("ghost mug",)),
     claim(2, "feet", "visible", ("trailer",)),
@@ -63,19 +63,19 @@ CLAIMS = [
     claim(6, "pulls", "event", ("force",), key="pulled", to=True),
     claim(6, "pin", "visible", ("pin",)),
     claim(6, "kingpin", "visible", ("pin",), card="KINGPIN"),
-    claim(6, "hold", "visible", ("rig",)),
-    claim(6, "underneath", "visible", ("rig",)),
+    claim(6, "hold", "visible", ("nose",)),
+    claim(6, "underneath", "visible", ("nose",)),
 ]
 
 # the subjects measured in each shot
 SUBJECTS = {
-    "A1-shock": ("rig",), "A2-xray": ("pin", "pin and mug", "ghost mug"), "B1-length": ("trailer",), "B2-pin": ("pin", "neck"), "B3-mug": ("mug", "pin and mug"), "C1-why": ("jaw and pin",), "C2-weight": ("load", "fifth wheel"), "C3-plate": ("greased top",),
+    "A1-shock": ("nose",), "A2-xray": ("pin", "pin and mug", "ghost mug"), "B1-length": ("trailer",), "B2-pin": ("pin", "neck"), "B3-mug": ("mug", "pin and mug"), "C1-why": ("jaw and pin",), "C2-weight": ("load", "fifth wheel"), "C3-plate": ("greased top",),
     "C4-fifthwheel": ("fifth wheel",), "C5-work": ("jaws",), "C6-ring": ("pin in ring",), "D1-under": ("fifth wheel",), "D2-align": ("jaws",), "D3-snap": ("jaws",), "D4-clank": ("jaws",), "D5-plunger": ("plunger",),
     "D6-release": ("handle", "hand"), "D7-nohand": ("jaws", "lock"), "E1-high": ("coupling",), "E2-skate": ("pin",), "E3-air": ("jaws",), "E4-looks": ("nose",), "E5-drop": ("nose",), "E6-tug": ("coupling",), "E7-flash": ("jaws",), "E8-hidden": ("jaws",),
-    "F1-highway": ("rig",), "F2-pushpull": ("force", "pin"), "F3-kingpin": ("pin",), "F4-loop": ("rig",),
+    "F1-highway": ("rig",), "F2-pushpull": ("force", "pin"), "F3-kingpin": ("pin",), "F4-loop": ("nose",),
 }
 RING_PX = {"pin": 215}  # its radius at 1080 px; the wide highway view asks for a smaller one
-RING_SMALL = {"F1-highway": 78}
+RING_SMALL = {"F1-highway": 110}  # (the shot pushes in on the pin: the ring sits round a 60+ px pin)
 
 
 def ring_px(st, on):

@@ -161,7 +161,9 @@ def telemetry_matches_timeline(frames: list[dict], segs) -> dict:
 
 
 def part_closeup(frames: list[dict], segs) -> dict:
-    return base.part_closeup(frames, segs)
+    shots = [{"label": s["label"], "part": s["shot"]["part"]["name"],
+              "boxes": [fr["parts"][0]["part_box"] for fr in frames if fr["segment"] == s["label"]]} for s in segs if s["shot"].get("part")]
+    return hook_gate.part_closeup(shots, min_height=tl.PART_MIN_HEIGHT)  # (the height floor: D1-under's edge-on plate was 6 %)
 
 
 def part_visible(frames: list[dict], segs) -> dict:

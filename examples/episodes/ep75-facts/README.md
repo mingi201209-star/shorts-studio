@@ -154,15 +154,16 @@ often high-hook separations occur (none found that could be read; the script giv
 | 5e · Truckers tug against locked brakes, | CDL6 6.4.1 Step 11 (tug test). |
 | 5f · then check with a flashlight | CDL6 6.4.1 Step 13: "Use a flashlight, if necessary… Go under trailer and look into the back of the fifth wheel. Make sure the fifth wheel jaws have closed around the shank of the kingpin." |
 | 5g · — no gap up top, jaws shut around the pin.  | CDL6 6.4.1 Step 13: "Make sure there is no space between the upper and lower fifth wheel. If there is space, something is wrong… Make sure that the fifth wheel jaws have closed around the shank of the kingpin." CHP-83.2 10.6.9(b): "The kingpin will not be visible if the coupler jaws are fully engaged." The film's two flashlight shots show the flush joint and no pin. |
-| 6a · On the highway, eighty thousand pounds pushes and pulls on one little pin.  | CFR-658.17(b): 80,000 lb; SAF-HOLLAND p. 14: the D-value/the longitudinal force between the fifth wheel locks and the kingpin — push under braking, pull under acceleration (pp. 12–13). Note: the weight rides on the plate (line 3), not the pin; this line says pushes and pulls. |
+| 6a · On the highway, a forty-ton rig pushes and pulls on one little pin.  | CFR-658.17(b): 80,000 lb (40 short tons) is the whole combination's gross weight — the rig, not the pin alone (R4: "eighty thousand pounds pushes and pulls on one little pin" read as 80,000 lb on the pin, so the line says "a forty-ton rig"); SAF-HOLLAND p. 14: the D-value/the longitudinal force between the fifth wheel locks and the kingpin — push under braking, pull under acceleration (pp. 12–13). Note: the weight rides on the plate (line 3), not the pin; this line says pushes and pulls. |
 | 6b · That's the kingpin. | CDL6 Step 13 "the shank of the kingpin"; CHP-83.2 10.3.3; FONTAINE-J700. The title's payoff lands at 93 % of the narration (line 6 starts at 85 %), more than the 70 % the hook gate requires. |
 | 6c · So why does it hold? Now you know what's underneath. | Callback to frame 1 / the opening question; loop seam. |
 
 ## Claims kept out or softened (do not overstate)
 
 - **"40 tons" is the whole combination's legal gross weight** (23 CFR 658.17(b): 80,000 lb = 40 short tons),
-  including tractor, trailer and cargo — not the trailer alone. The film's lines say "40-ton rig" and "eighty thousand pounds",
-  never "a 40-ton trailer". The title is "40-Ton Semi Truck" (or "Semi Rig"), not "Semi Trailer", for the same reason.
+  including tractor, trailer and cargo — not the trailer alone. The film's lines say "a forty-ton rig" (lines 1 and 6),
+  never "a 40-ton trailer" and never that 80,000 lb hangs on the pin. The title is "40-Ton Semi Truck" (or "Semi Rig"),
+  not "Semi Trailer", for the same reason.
 - **The plate carries the weight; the pin does not.** SAF-HOLLAND p. 14 is explicit: "There is no vertical load
   applied through the kingpin." Do not draw a vertical load arrow into the pin, and do not say the pin
   "carries the load".

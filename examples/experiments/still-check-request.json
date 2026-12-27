@@ -3,10 +3,15 @@
   "frames": [
     0,
     1,
+    2,
+    4,
+    6,
     95,
     118,
     187,
     240,
+    244,
+    245,
     283,
     335,
     369,
@@ -29,7 +34,7 @@
     1066,
     1094,
     1179,
-    1219,
+    1218,
     1263,
     1356
   ],
@@ -40,5 +45,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.75 | R3 re-check after C5-work and D1-under cameras were put back (still-check 51967833332 flagged part_visible on them)"
+  "note": "EP.75 | R4: hook drop from frame 0 (new close opening), loop coupled until the end, arrows push front / pull rear, E6 & F2 on the cut frame (no hidden shell), D1 from below, mug floor clearance; scan includes 244-245"
 }

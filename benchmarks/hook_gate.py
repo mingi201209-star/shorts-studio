@@ -224,27 +224,32 @@ PART_MIN_SIZE = 0.35          # the part's visible width or height, as a share o
 PART_MIN_INSIDE = 0.70        # how much of the part must be inside the picture
 
 
-def part_closeup(shots: list[dict]) -> dict:
+def part_closeup(shots: list[dict], min_height: float = 0.0) -> dict:
     """Owner rule 2026-12-05 ("when explaining an important part, zoom in on it"): every shot whose line explains a part (a brake,
     the stability computer, a spring...) frames that part big. Each shot: {"label", "part", "boxes": [part_box per frame]}, the part's
     projected box as subject_box. Over the shot's last half (a push-in may start wider) the part is at least PART_MIN_SIZE of the
-    picture's width or height and at least PART_MIN_INSIDE of it is in frame."""
+    picture's width or height and at least PART_MIN_INSIDE of it is in frame. min_height: when set, the part's box must also be at
+    least that share of the picture's height on every frame (a flat plate seen edge-on is no close-up: EP.75 D1-under)."""
     problems, rows = [], []
     for s in shots:
         boxes = s["boxes"][len(s["boxes"]) // 2:]
         if not boxes:
             problems.append(f"{s['label']}: no frames with a box for the {s['part']}")
             continue
-        sizes, insides = [], []
+        sizes, insides, heights = [], [], []
         for b in boxes:
             inside, width = box_metrics(b)
             height = max(0.0, min(1.0, b[3]) - max(0.0, b[2]))
             sizes.append(max(width, height))
             insides.append(inside)
-        rows.append({"label": s["label"], "part": s["part"], "size_min": round(min(sizes), 3), "inside_min": round(min(insides), 3)})
+            heights.append(height)
+        rows.append({"label": s["label"], "part": s["part"], "size_min": round(min(sizes), 3), "inside_min": round(min(insides), 3),
+                     "height_min": round(min(heights), 3)})
         if min(sizes) < PART_MIN_SIZE:
             problems.append(f"{s['label']}: the {s['part']} is too small ({min(sizes):.0%} of the picture; rule {PART_MIN_SIZE:.0%})")
         if min(insides) < PART_MIN_INSIDE:
             problems.append(f"{s['label']}: the {s['part']} is cut off ({min(insides):.0%} in frame)")
+        if min_height > 0 and min(heights) < min_height:
+            problems.append(f"{s['label']}: the {s['part']} is a sliver ({min(heights):.0%} of the picture's height; floor {min_height:.0%})")
     return {"status": "FAIL" if problems or not shots else "PASS", "problems": problems or ([] if shots else ["no part close-ups"]),
             "shots": rows}
