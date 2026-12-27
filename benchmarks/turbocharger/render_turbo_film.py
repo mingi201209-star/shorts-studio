@@ -263,18 +263,18 @@ def pose_only(ctx, st):
     ctx["marks"]["air"].set(C, none if burn or not ctx["fx"] else r)
     ctx["marks"]["fire"].set(C, r if burn and ctx["fx"] else none)
     ctx["marks"]["air"].obj.color = (*((0.72, 0.47, 0.30) if st["heat"] > 0.5 else sim.AIR), 1)
-    ctx["marks"]["fire"].obj.color = (*((0.50, 0.060, 0.006) if st["knock"] > 0.5 else sim.HOT), 1)
+    ctx["marks"]["fire"].carry("flare", sim.flare(st))
+    ctx["marks"]["fire"].obj.color = (*sim.ember_colour(st), 1)
     ctx["marks"]["mist"].set(*sim.spray(st))
     ctx["marks"]["mist"].obj.color = (0.86, 0.93, 1.0, 1)
     C, cooled, hot = sim.tank(st)
     ctx["marks"]["cooled"].set(C, cooled if ctx["fx"] else 0 * cooled)
     ctx["marks"]["hot"].set(C, hot if ctx["fx"] else 0 * hot)
     ctx["marks"]["cooled"].obj.color, ctx["marks"]["hot"].obj.color = (*sim.TANK_COOL, 1), (*sim.TANK_HOT, 1)
-    m = sim.shock(st) if ctx["fx"] else None
-    _show(ctx["marks"]["shock"], m is not None)
-    if m is not None:
-        ctx["marks"]["shock"].matrix_world = Matrix(m.tolist())
-        ctx["marks"]["shock"].color = (*sim.shock_colour(st), 1)
+    knocks = ctx["fx"] and st["shock"] >= 0
+    _show(ctx["marks"]["shock"].obj, knocks)
+    if knocks:
+        ctx["marks"]["shock"].set(st)
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 400.0))
@@ -327,7 +327,7 @@ def hero(ctx, st):
 
 def no_blur(ctx, st):
     """The arrows and the knock's front: one that reaches its path's end starts again at the other, and would smear across the picture."""
-    return [*ctx["marks"]["arrows"], ctx["marks"]["shock"]]
+    return [*ctx["marks"]["arrows"], ctx["marks"]["shock"].obj]
 
 
 # ---------------------------------------------------------------- the checks

@@ -163,7 +163,7 @@ def burnt_aluminium():
     return shine(mt, (0.55, 0.090, 0.012), mul(mt, bare, hot, WW._ramp(mt, lumps, 0.35, 0.65), HEAT["bite"]))
 
 
-HEAT = {"wheel": 0.55, "scroll": 0.40, "arrow": 0.55, "ember": 1.35, "bite": 0.14}  # (the piston's bite at 0.75 looked like pink flesh: review 2)
+HEAT = {"wheel": 0.55, "scroll": 0.40, "arrow": 0.55, "bite": 0.14}  # (the piston's bite at 0.75 looked like pink flesh: review 2)
 
 
 def hot_iron():
@@ -254,29 +254,34 @@ def mark():
     return shine(mt, c, HEAT["arrow"])
 
 
-def mote(name, k):
-    """A speck, not a bead: solid only in its middle, gone at its edge."""
+def mote(name, k, flare=None):
+    """A speck, not a bead: solid only in its middle, gone at its edge. flare: (colour, strength) of a grain that has flared up ("flare" on the mesh)."""
     mt = R.pbr(name, (0.8, 0.8, 0.8), 0.9)
     c = info_colour(mt)
     _l(mt, c, R.bsdf(mt).inputs["Base Color"])
-    shine(mt, c, k)
+    if flare:
+        up = attribute(mt, "flare")
+        shine(mt, WW._mix(mt, up, c, flare[0]), WW._mixf(mt, up, k, flare[1]))
+    else:
+        shine(mt, c, k)
     edge = _n(mt, "ShaderNodeLayerWeight", Blend=0.5).outputs["Facing"]
     return see_through(mt, WW._ramp(mt, edge, 0.20, 0.85, 1.0, 0.0))
 
 
 def front():
-    """The knock's own flame front: a thin torn line, brightest just behind its leading edge ("front" on the mesh), paler the further it has
-    come. The object's colour carries this frame's floor and how much of the front is left (turbo_sim.shock_colour)."""
+    """The knock's own flame front: a soft sheet, brightest and most orange just behind its leading edge, redder and dimmer behind it ("front"
+    on the mesh, by the millimetre: turbo_sim.shock_sheet). The object's colour carries this frame's floor and how much of the front shines
+    (turbo_sim.shock_colour)."""
     mt = R.pbr("Shock fx", (0.0, 0.0, 0.0), 1.0)
     k = attribute(mt, "front")
     floor, left = WW._sep(mt, info_colour(mt))[:2]
-    shine(mt, WW._mix(mt, k, (1.0, 0.08, 0.004), (1.0, 0.36, 0.055)), mul(mt, k, left, sim.SHOCK_EMIT))
+    shine(mt, WW._mix(mt, k, (0.90, 0.045, 0.002), (1.0, 0.19, 0.016)), mul(mt, k, sim.SHOCK_EMIT))
     x, _, z = WW._sep(mt, _n(mt, "ShaderNodeNewGeometry").outputs["Position"])[:3]
     # it stays in the chamber (turbo_sim.shock_room): the head's sawn ports would show it above, it runs out past the barrel, and under the piston
     # it lit the open crankcase (review 2)
     room = mul(mt, M(mt, "LESS_THAN", z, G.HEAD_Z * K), M(mt, "LESS_THAN", M(mt, "ABSOLUTE", M(mt, "SUBTRACT", x, G.STATIONS["engine"][0] * K)), G.BORE_R * K),
-               WW._ramp(mt, M(mt, "SUBTRACT", z, floor), 0.0, 1.5 * K))
-    return see_through(mt, mul(mt, WW._ramp(mt, k, 0.0, 0.8, 0.0, 0.92), left, room))
+               WW._ramp(mt, M(mt, "SUBTRACT", z, floor), 0.0, sim.SHOCK_SOFT * K))
+    return see_through(mt, mul(mt, WW._ramp(mt, k, 0.0, sim.SHOCK_COVER[0], 0.0, sim.SHOCK_COVER[1]), left, room))
 
 
 def sawn_rubber():
@@ -316,7 +321,7 @@ def materials() -> dict:
         "steel": machined("Ground steel", (0.56, 0.56, 0.565), 0.24, (240.0, 60.0, 60.0)), "zinc": machined("Zinc plate", (0.62, 0.60, 0.53), 0.38, (30.0, 30.0, 30.0)), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.50, 0.6, rust=0.15),
         "bronze": machined("Bearing bronze", (0.70, 0.49, 0.32), 0.30, (300.0, 40.0, 40.0)), "brass": machined("Brass", (0.66, 0.47, 0.19), 0.30), "oil": oil(), "film oil": oil("Film oil", ring=True), "coolant": coolant(), "carbon": carbon(), "rubber hose": rubber(),
         "hot wheel": hot_wheel(), "brazed aluminium": machined("Brazed aluminium", (0.40, 0.40, 0.395), 0.42), "fin foil": machined("Fin foil", (0.46, 0.455, 0.445), 0.40), "bench steel": bench_steel(),
-        "arrow": mark(), "air mote": mote("Air fx", 0.22), "ember": mote("Ember fx", HEAT["ember"]), "ground": ground(),
+        "arrow": mark(), "air mote": mote("Air fx", 0.22), "ember": mote("Ember fx", sim.HEAT["ember"], (sim.EMBER_FLARE, sim.HEAT["flare"])), "ground": ground(),
         "wheel aluminium": wheel_aluminium(), "burnt aluminium": burnt_aluminium(), "sawn rubber": sawn_rubber(), "shock": front(), "coin nickel": nickel(),
         "dial white": R.pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": R.pbr("Dial black", (0.012, 0.012, 0.012), 0.45), "dial red": R.pbr("Dial red", (0.42, 0.020, 0.012), 0.45),
     }
@@ -428,11 +433,33 @@ class Cloud:
         self.obj = obj(name, np.zeros((n * len(V), 3)), faces, [mat], "fx")
         self.obj.data.shade_smooth()
 
+    def carry(self, name, each):
+        """A number for every grain, on all of its points."""
+        self.obj.data.attributes[name].data.foreach_set("value", np.repeat(np.asarray(each, np.float32), len(self.V)))
+
     def set(self, C, r):
         P = (C[:, None, :] + self.V[None] * r[:, None, None]).astype(np.float32)
         self.obj.data.vertices.foreach_set("co", P.reshape(-1))
         self.obj.data.update()
         self.obj.hide_render = not np.any(r > 0)
+
+
+class Sheet:
+    """The knock's front: a flat sheet facing the lens, shaped afresh on every frame (turbo_sim.shock_sheet)."""
+
+    def __init__(self, name, mat):
+        n = 240
+        V, F = G.grid(np.zeros((n, len(sim.SHOCK_ROWS), 3)), close_u=True)
+        self.obj = obj(name, V, F, [mat], "fx")
+        points_carry(self.obj, "front", np.zeros(len(V)))
+
+    def set(self, st):
+        P, k = sim.shock_sheet(st)
+        me = self.obj.data
+        me.vertices.foreach_set("co", ((P + np.asarray(G.STATIONS["engine"])) * K).astype(np.float32).reshape(-1))
+        me.attributes["front"].data.foreach_set("value", k.astype(np.float32).reshape(-1))
+        me.update()
+        self.obj.color = (*sim.shock_colour(st), 1)
 
 
 def build_marks(Mt) -> dict:
@@ -443,12 +470,9 @@ def build_marks(Mt) -> dict:
     air, fire = Cloud("Air fx", sim.MOTES, Mt["air mote"]), Cloud("Ember fx", sim.MOTES, Mt["ember"], tall=sim.EMBER_TALL)
     mist = Cloud("Mist fx", sim.MIST, Mt["air mote"], fine=1)
     cooled, hot = Cloud("Tank cool fx", sim.TANK, Mt["air mote"], fine=1), Cloud("Tank hot fx", sim.TANK, Mt["air mote"], fine=1)
-    # the knock's front: a flat torn ring of radius 1 facing the lens
-    ring, k = sim.shock_ring()
-    V, F = G.grid(ring, close_u=True)
-    shock = obj("Shock fx", V, F, [Mt["shock"]], "fx")
-    points_carry(shock, "front", k.reshape(-1))
-    for o in (air.obj, fire.obj, mist.obj, cooled.obj, hot.obj, shock):
+    points_carry(fire.obj, "flare", np.zeros(len(fire.obj.data.vertices)))
+    shock = Sheet("Shock fx", Mt["shock"])
+    for o in (air.obj, fire.obj, mist.obj, cooled.obj, hot.obj, shock.obj):
         o.visible_shadow = False
     return dict(arrows=arrows, air=air, fire=fire, mist=mist, cooled=cooled, hot=hot, shock=shock)
 

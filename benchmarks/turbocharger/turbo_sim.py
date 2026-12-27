@@ -292,9 +292,9 @@ TANK_COOL, TANK_HOT = (0.235, 0.335, 0.425), (0.66, 0.415, 0.365)  # and a muted
 EMBER_TALL = 1.6  # embers are drawn out upward by this
 
 
-def motes(st) -> tuple[np.ndarray, np.ndarray]:
-    """(centres in the world, radii) of what fills the cylinder: st['air'] of the MOTES of air, or st['fire'] embers."""
-    x, y, z, j, size = _seeds()
+def _grains(st) -> np.ndarray:
+    """Where the cylinder's MOTES grains hang on this frame, mm in the engine's frame."""
+    x, y, z, j, _ = _seeds()
     top, low = G.HEAD_Z - 14.0, crown_at(st) + 3.0  # (clear of the piston's rim, however the blow throws it)
     h = max(top - low, 1.0)
     f = st["clock"] / FPS
@@ -302,13 +302,29 @@ def motes(st) -> tuple[np.ndarray, np.ndarray]:
     P = np.stack([x, y, low + h * z], 1) + shake * np.stack([np.sin(2 * math.pi * (1.1 * f + j[:, k]) * (1 + j[:, k])) for k in range(3)], 1) * (1.4, 0.5, 1.4)
     P[:, 2] = np.clip(low + np.abs(P[:, 2] - low), low, top + 8.0)  # (thrown back off the crown: stopped at it, they stood on it in a row)
     P[:, :2] *= np.minimum(1.0, 41.5 / np.maximum(np.hypot(P[:, 0], P[:, 1]), 1e-9))[:, None]  # (inside the liner, however hard it shakes)
+    return P
+
+
+def motes(st) -> tuple[np.ndarray, np.ndarray]:
+    """(centres in the world, radii) of what fills the cylinder: st['air'] of the MOTES of air, or st['fire'] embers."""
     n = np.arange(MOTES) / MOTES
-    R = (MOTE_R[0] + MOTE_R[1] * size) * np.clip((max(st["air"], st["fire"]) - n) / 0.02, 0, 1)  # (the last few shrink away or grow in: none pops)
-    if st["shock"] >= 0:  # (the knock's front burns what it runs through: a dark lane with the bright line in it, or the line is lost among the grains)
-        r = shock_radius(st)
-        d = np.hypot((P[:, 0] - SHOCK_FROM[0]) / r, (P[:, 2] - SHOCK_FROM[2]) / (shock_flat(st) * r))
-        R = R * np.clip(np.abs(d - 0.92) / 0.045 - 1.3, 0.0, 1.0)
-    return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
+    R = (MOTE_R[0] + MOTE_R[1] * _seeds()[4]) * np.clip((max(st["air"], st["fire"]) - n) / 0.02, 0, 1)  # (the last few shrink away or grow in: none pops)
+    return (_grains(st) + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
+
+
+def flare(st) -> np.ndarray:
+    """How far each grain has flared up, 0..1: the knock's front lights the embers it runs through, and they die down behind it. (Up to
+    review 3 it put them out: a dark lane, and the front had to be read off its own thin line.)"""
+    if st["shock"] < 0:
+        return np.zeros(MOTES)
+    P = _grains(st)
+    return np.interp(shock_behind(st, P[:, 0], P[:, 2]), *FLARE) * shock_left(st["shock"])
+
+
+def ember_colour(st) -> tuple:
+    """The embers' colour: HOT in a burn, dimmer once it knocks, so that the front stands out. It follows the knock over its 3 or 4 frames (review 3: it jumped in one)."""
+    k = min(max(st["knock"], 0.0), 1.0)
+    return tuple(a + (b - a) * k for a, b in zip(HOT, EMBER_KNOCK))
 
 
 def spray(st) -> tuple[np.ndarray, np.ndarray]:
@@ -343,22 +359,62 @@ def tank(st) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return (P + np.asarray(G.STATIONS["cooler"])) * G.MM * G.SCALE, np.where(cool, R, 0.0) * G.MM * G.SCALE, np.where(cool, 0.0, R) * G.MM * G.SCALE
 
 
-SHOCK_FROM, SHOCK_R = (36.0, -3.5, G.HEAD_Z - 9.0), (6.0, 92.0)  # mm: the corner where the last of the charge goes off by itself; the front's radius there and across
+SHOCK_FROM, SHOCK_R = (36.0, 3.0, G.HEAD_Z - 9.0), (6.0, 92.0)  # mm: the corner where the last of the charge goes off by itself; the front's radius there and across. It stands 3 mm behind the sawn face: in front of it, its light lay on the barrel's edge
 
 
-SHOCK_RING_R, SHOCK_RING_K = (0.87, 0.905, 0.935, 0.962, 0.983, 1.0), (0.0, 0.12, 0.45, 1.0, 0.70, 0.0)  # the front across its own band: how bright, at shares of its radius
-SHOCK_EMIT = 1.5  # (review 2: 3.2 on a band half its radius wide was an orange pillar)
-SHOCK_CLEAR = 3.0  # mm over the crown where the front's light ends: over the piston's rim too
+# The front is a sheet of flame seen from its side, in millimetres however far it has run: how bright it is at so many mm behind its leading edge.
+# (Review 2: a band half its radius wide was an orange pillar. Review 3: 5 % of its radius, 0.9 to 3.1 mm, with teeth 1.7 times as big, was a wire loop and then lightning.)
+SHOCK_BACK, SHOCK_K = (0.0, 2.0, 4.5, 8.0, 13.0, 20.0, 28.0, 38.0), (0.0, 1.0, 0.94, 0.77, 0.48, 0.28, 0.12, 0.0)
+SHOCK_ROWS = (0.0, 0.5, 1.0, 1.5, 2.0, 2.6, 3.4, 4.5, 5.8, 7.2, 8.5, 10.0, 12.0, 14.5, 17.0, 20.0, 24.0, 29.0, 35.0, 42.0, 52.0)  # the mesh's own rows, mm back along its rays
+SHOCK_EMIT = 0.85
+SHOCK_COVER = (0.8, 0.75)  # it hides what is behind it in full from this brightness on, and then this much of it
+SHOCK_CORE, SHOCK_GROWN = 0.64, (20.0, 38.0)  # how bright the middle of the small new flame is, and the radii (mm) between which it burns out: a pocket of fire, no ring
+SHOCK_YOUNG = 0.35  # and how much softer its edge is
+SHOCK_LICK = 0.25  # how much of its glow the darkest places behind its edge lack
+SHOCK_CLEAR, SHOCK_SOFT = 3.0, 1.5  # mm over the crown where the front's light ends, over the piston's rim too; and the mm over which it does
+SHOCK_IN = 0.25  # the share of its way over which it comes up: the small round start is never seen as an outline
+FLARE = (-2.5, 0.0, 7.0, 20.0), (0.0, 1.0, 1.0, 0.0)  # embers: how far they flare at so many mm behind the front's edge
+HEAT = {"ember": 1.35, "flare": 1.7}  # how strongly an ember glows, and one that has flared up
+EMBER_KNOCK, EMBER_FLARE = (0.50, 0.060, 0.006), (1.0, 0.21, 0.020)  # embers once it knocks, and those the front is running through
 
 
-def shock_ring(n=360):
-    """(points n x rows x 3, brightness n x rows) of the knock's front at radius 1, facing the lens: ragged, like a flame's edge, no circle."""
+@functools.lru_cache(maxsize=None)
+def _edge_waves():
     g = np.random.default_rng(77)
+    return 0.010 * g.normal(size=22), np.arange(3, 25), g.uniform(0, 2 * math.pi, 22)
+
+
+def shock_edge(q) -> np.ndarray:
+    """The leading edge's distance from the corner at angles q, as a share of the front's radius: a flame's slow billows, no teeth and no circle."""
+    q = np.asarray(q, float)
+    return 1.0 + sum(a * (3.0 / f) ** 0.8 * np.sin(f * q + p) for a, f, p in zip(*_edge_waves()))
+
+
+def shock_behind(st, x, z) -> np.ndarray:
+    """How many mm points of the engine's frame lie behind the front's leading edge on this frame (under 0: it has not come yet)."""
+    flat = shock_flat(st)
+    dx, dz = np.asarray(x, float) - SHOCK_FROM[0], (np.asarray(z, float) - SHOCK_FROM[2]) / flat
+    rho = np.maximum(np.hypot(dx, dz), 1e-6)
+    edge = shock_radius(st) * shock_edge(np.arctan2(dz, dx))
+    steep = np.hypot(dx / rho, dz / rho / flat)  # (across the squashed bow a mm is more than a mm of its radius; at its middle there is no across)
+    return (edge - rho) / steep ** np.clip(2.0 * rho / edge, 0.0, 1.0)
+
+
+def shock_glow(st, x, z) -> np.ndarray:
+    """The front's brightness, 0..1, at points of the engine's frame: SHOCK_K by the millimetre, uneven behind its edge as a flame is."""
+    d = shock_behind(st, x, z)
+    lick = 0.5 + 0.5 * np.sin(0.42 * x + 1.4 * np.sin(0.55 * z)) * np.sin(0.95 * z + 1.2 * np.sin(0.35 * x))
+    young = 1.0 - ease((shock_radius(st) - SHOCK_GROWN[0]) / (SHOCK_GROWN[1] - SHOCK_GROWN[0]))
+    k = np.maximum(np.interp(d * (1.0 - SHOCK_YOUNG * young), SHOCK_BACK, SHOCK_K), SHOCK_CORE * young * (d > 2 * SHOCK_BACK[1]))
+    return k * (1.0 - SHOCK_LICK * lick * np.clip((d - 4.0) / 6.0, 0.0, 1.0))
+
+
+def shock_sheet(st, n=240) -> tuple[np.ndarray, np.ndarray]:
+    """(points n x rows x 3 in the engine's mm, brightness n x rows) of the knock's front on this frame: what the renderer draws and the gate measures."""
     q = np.linspace(0, 2 * math.pi, n, endpoint=False)
-    edge = sum(a * f ** -0.8 * np.sin(f * q + p) for a, f, p in zip(0.030 * g.normal(size=70), range(6, 76), g.uniform(0, 2 * math.pi, 70)))  # (every pitch at once: one alone is a zigzag)
-    torn = np.clip(0.72 + 0.34 * np.sin(11 * q + g.uniform(0, 6)) * np.sin(17 * q + g.uniform(0, 6)) + 0.16 * np.sin(41 * q + g.uniform(0, 6)), 0.60, 1.0)
-    r = np.asarray(SHOCK_RING_R)[None] * (1 + edge - edge.max())[:, None]
-    return np.stack([r * np.cos(q)[:, None], np.zeros_like(r), r * np.sin(q)[:, None]], -1), np.asarray(SHOCK_RING_K)[None] * torn[:, None]
+    rho = np.maximum((shock_radius(st) * shock_edge(q))[:, None] - np.asarray(SHOCK_ROWS)[None], 0.02)
+    x, z = SHOCK_FROM[0] + rho * np.cos(q)[:, None], SHOCK_FROM[2] + shock_flat(st) * rho * np.sin(q)[:, None]
+    return np.stack([x, np.full_like(x, SHOCK_FROM[1]), z], -1), shock_glow(st, x, z)
 
 
 def shock_fade(p) -> float:
@@ -366,55 +422,86 @@ def shock_fade(p) -> float:
     return max(0.0, 1.0 - max(p, 0.0)) ** 0.35
 
 
+def shock_intro(p) -> float:
+    """How far the front has come up when it has crossed a share p of the chamber."""
+    return ease(p / SHOCK_IN)
+
+
+def shock_left(p) -> float:
+    """What the front shines with at p: come up, and not yet died away."""
+    return shock_intro(p) * shock_fade(p)
+
+
 def shock_room(st) -> tuple:
     """(x from, x to, z from, z to) in the engine's mm: where the front may shine, between the piston as it stands on this frame and the head,
-    inside the bore. The shader reads it (shock_colour) and so does the gate (shock_lit)."""
+    inside the bore. The shader reads it (shock_colour) and so does the gate (shock_light)."""
     return -G.BORE_R, G.BORE_R, crown_at(st) + SHOCK_CLEAR, G.HEAD_Z
 
 
 def shock_colour(st) -> tuple:
-    """What turbo_set.front reads off the object: the room's floor (the world's metres) and how much of the front is left."""
-    return (G.STATIONS["engine"][2] + shock_room(st)[2]) * G.MM * G.SCALE, shock_fade(st["shock"]), 0.0
+    """What turbo_set.front reads off the object: the room's floor (the world's metres) and how much of the front shines."""
+    return (G.STATIONS["engine"][2] + shock_room(st)[2]) * G.MM * G.SCALE, shock_left(st["shock"]), 0.0
 
 
-@functools.lru_cache(maxsize=None)
-def _ring_points():
-    """The ring's lit points, as fine across its band as round it."""
-    P, k = shock_ring(720)
-    u = np.linspace(0, len(SHOCK_RING_R) - 1, 41)
-    i, w = np.minimum(u.astype(int), len(SHOCK_RING_R) - 2), u - np.minimum(u.astype(int), len(SHOCK_RING_R) - 2)
-    at = lambda A: A[:, i] * (1 - w).reshape((1, -1) + (1,) * (A.ndim - 2)) + A[:, i + 1] * w.reshape((1, -1) + (1,) * (A.ndim - 2))  # noqa: E731
-    return at(P)[at(k) > 0.02]
+def shock_light(st, sheet=None) -> tuple[np.ndarray, np.ndarray]:
+    """(points, light) of the front as turbo_set.front draws it: its brightness times how much it covers, cut to its room."""
+    P, k = sheet or shock_sheet(st)
+    x0, x1, z0, z1 = shock_room(st)
+    room = ((P[..., 0] > x0) & (P[..., 0] < x1) & (P[..., 2] < z1)) * np.clip((P[..., 2] - z0) / SHOCK_SOFT, 0.0, 1.0)
+    return P, SHOCK_EMIT * k * np.clip(k / SHOCK_COVER[0], 0.0, 1.0) * SHOCK_COVER[1] * shock_left(st["shock"]) * room
 
 
 def shock_lit(st) -> np.ndarray:
-    """The points of the knock's front that shine on this frame (mm, the engine's frame): the drawn ring, cut to its room."""
-    m = shock(st)
-    if m is None:
+    """The points of the knock's front that shine on this frame (mm, the engine's frame)."""
+    if st["shock"] < 0:
         return np.zeros((0, 3))
-    P = (_ring_points() @ m[:3, :3].T + m[:3, 3]) / (G.MM * G.SCALE) - G.STATIONS["engine"]
-    x0, x1, z0, z1 = shock_room(st)
-    return P[(P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 2] > z0) & (P[:, 2] < z1)]
+    P, light = shock_light(st)
+    return P[light > 0.002]
+
+
+def shock_shape(st, sheet=None) -> dict | None:
+    """The front measured off its own drawn points and light, in mm: `width`, how wide the part of it is that shines at least half as bright as its
+    brightest (the median and the least along its edge); `wobble`, how far that edge strays from a smooth bow, from its furthest forward to its
+    furthest back; `peak`, its brightest light; `hollow`, how dark its inside is beside its edge (1: an outline). None: nothing of its edge is in the room."""
+    sheet = sheet or shock_sheet(st)
+    P, light = shock_light(st, sheet)
+    peak = float(light.max())
+    if peak <= 0:
+        return None
+    P, (x0, x1, z0, z1) = P[..., [0, 2]], shock_room(st)
+    # the brightness along each ray without the room's cut, so that a ray that runs out through the head is not taken for a narrow front
+    k = sheet[1]
+    glow = k * np.clip(k / SHOCK_COVER[0], 0.0, 1.0)
+    half, rays = 0.5 * glow.max(), []
+    for p, g in zip(P, glow):
+        on = np.nonzero(g >= half)[0]
+        if not len(on):
+            continue
+        i, j = on[0], on[-1]
+        cut = lambda a, b: p[a] + (p[b] - p[a]) * (half - g[a]) / (g[b] - g[a])  # noqa: E731
+        rays.append((cut(i - 1, i) if i else p[0], cut(j + 1, j) if j + 1 < len(p) else p[-1]))
+    if not rays:
+        return None
+    lead, back = (np.array(v) for v in zip(*rays))
+    seen = (lead[:, 0] > x0) & (lead[:, 0] < x1) & (lead[:, 1] > z0 + SHOCK_SOFT) & (lead[:, 1] < z1)
+    if seen.sum() < 5:
+        return None
+    width = np.sqrt(((lead[seen][:, None] - back[None]) ** 2).sum(-1)).min(1)
+    d = (lead[seen] - (SHOCK_FROM[0], SHOCK_FROM[2])) / (1.0, shock_flat(st))
+    rho = np.hypot(*d.T)
+    off = (rho - rho.mean()) / np.hypot(d[:, 0] / rho, d[:, 1] / rho / shock_flat(st))
+    return dict(width=float(np.median(width)), least=float(width.min()), wobble=float(np.ptp(off)), peak=peak, hollow=float(1.0 - np.median(glow[:, -1]) / glow.max()))
 
 
 def shock_flat(st) -> float:
-    """The front's height for its width: it runs out sideways in a chamber wider than it is high, a bow from the head to the piston however deep
-    the chamber stands on this frame, and no upright band."""
-    return 0.0130 * (G.HEAD_Z - crown_at(st))
+    """The front's height for its width: a bow from the head to the piston however deep the chamber stands on this frame, and no upright band."""
+    r = shock_radius(st)
+    return max(0.021 * (G.HEAD_Z - crown_at(st)), min(r, 10.0) / r)  # (small, it is a round pocket and no flat slit)
 
 
 def shock_radius(st) -> float:
     """How far the front has run from its corner, mm (sideways)."""
     return SHOCK_R[0] + (SHOCK_R[1] - SHOCK_R[0]) * st["shock"]
-
-
-def shock(st):
-    """The matrix of the knock's front (a unit ring facing the lens), or None between blows."""
-    if st["shock"] < 0:
-        return None
-    k = G.MM * G.SCALE
-    r = shock_radius(st)
-    return mat((np.asarray(G.STATIONS["engine"]) + SHOCK_FROM) * k, np.diag([r * k, k, shock_flat(st) * r * k]))
 
 
 # ---------------------------------------------------------------- groups: what a shot is about
