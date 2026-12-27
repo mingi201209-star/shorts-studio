@@ -432,12 +432,12 @@ def lip_grease_mat():
 
 
 def grease_smear():
-    """The plate's own brown-black grease dragged flat over it: at the plate's tone (0.42 of what it was: it read 55 against the plate's 30),
-    matte and uncoated so no edge or rim carries a highlight."""
-    mt = R.pbr("Grease smear", tuple(0.42 * v for v in GREASE), 0.62, 0.0, Coat_Weight=0.0, Coat_Roughness=0.50)
+    """The plate's own brown-black grease dragged flat over it: at the plate's tone (0.30 of what it read before, when it stood out 55
+    against the plate's 30), matte, no coat and low specular so the sky does not turn it grey."""
+    mt = R.pbr("Grease smear", tuple(0.30 * v for v in GREASE), 0.72, 0.0, Coat_Weight=0.0, Coat_Roughness=0.50, Specular_IOR_Level=0.22)
     co = WW._co(mt)
     n = WW._noise(mt, co, 62.0, 5.0, 0.62)
-    return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.32, 0.68), tuple(0.28 * v for v in GREASE), tuple(0.50 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.56, 0.76), None, WW._bump(mt, n, 0.26, 0.0010))
+    return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.32, 0.68), tuple(0.20 * v for v in GREASE), tuple(0.36 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.62, 0.84), None, WW._bump(mt, n, 0.26, 0.0010))
 
 
 def torch_lens():

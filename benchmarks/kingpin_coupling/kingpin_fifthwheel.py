@@ -269,13 +269,13 @@ def _streak(xc0, yc, L, half_w, hh, lean):
 def bead(length=0.23, w=0.029, h=0.0038):
     """The smear the trailer's plate drags off the fifth wheel: a thin film lying on the plate (its own frame: along y, on z = 0) in four
     finger-wide streaks dragged along the wipe — each of its own length, width and drift — so the smear reads as streaks of grease wiped
-    over the steel, not one piece cut out of something. 2–4 mm thick, some 55 mm across, no edge wall to catch a light."""
+    over the steel, not one piece cut out of something. Under 1.5 mm thick (a film, not a roll), some 55 mm across, no edge wall to catch a light."""
     k = w / 0.029
     return merged(*[
-        _streak(-0.017, -0.030, 0.150, 0.0088 * k, 1.00 * h, 0.020),
-        _streak(-0.006, -0.005, 0.175, 0.0105 * k, 1.15 * h, -0.015),
-        _streak(0.008, 0.015, 0.140, 0.0095 * k, 0.95 * h, 0.010),
-        _streak(0.019, -0.020, 0.105, 0.0072 * k, 0.80 * h, 0.030),
+        _streak(-0.017, -0.030, 0.150, 0.0096 * k, 0.30 * h, 0.020),
+        _streak(-0.006, -0.005, 0.175, 0.0115 * k, 0.36 * h, -0.015),
+        _streak(0.008, 0.015, 0.140, 0.0104 * k, 0.30 * h, 0.010),
+        _streak(0.019, -0.020, 0.105, 0.0080 * k, 0.24 * h, 0.030),
     ])
 
 

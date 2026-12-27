@@ -198,9 +198,9 @@ often high-hook separations occur (none found that could be read; the script giv
   16 cm and stops 15 mm clear above the tractor's frame tail — the trailer stands on its landing gear — while the brake jolts the truck to a
   stop with its frame still under it: the rig stays one piece through "held together", so the full 30 cm fall is left to E5-drop.
 - D1's backing truck is its sawn half: the cut frame, the mount and the far-side wheels, no cab. The cutaway is how the underside is shown.
-- E6's tug: the trailer sits on its locked brakes and does not move; the tractor's frame, springs and mount move as one piece, rocking a
-  quarter of a degree on the fifth wheel's trunnion shaft (nose up, tail down) and settling back while the fifth wheel stays on the pin and
-  the tyres stay planted. A real tractor's suspension gives less than that.
+- E6's tug: the trailer sits on its locked brakes and does not move; the tractor's frame, springs and mount move as one piece, rocking half a
+  degree on the fifth wheel's trunnion shaft (nose up, tail down) and settling back while the fifth wheel stays on the pin and the tyres
+  stay planted. A real tractor's suspension gives less than that.
 - **The loop's pull-away has no hand on the release handle.** In the last shot the jaws open and the plunger slides back by themselves, so the
   tractor can ease out and the first shot's fall follows from the seam. A real fifth wheel cannot open without a hand on the handle (49 CFR
   393.70(b)(2)); the film says so at D7 ("No hand, no escape") and shows the handle drawn again at the release. The opening

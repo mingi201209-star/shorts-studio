@@ -616,9 +616,9 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         hold = 0.55 * ramp(t, a, a + 0.16)  # (the arrow stays long between the two tugs: no shrink to a dot)
         pull = max(hold, stroke1, stroke2)  # two tugs: the first slips back, the second holds against the locked wheels
         # the trailer sits on its locked brakes: nothing of it moves, and the tractor does not slide on its own frame either — the mount stays
-        # bolted to the frame rails. The tractor's body rocks a quarter of a degree on the fifth wheel's trunnion shaft (nose up, tail down) and
+        # bolted to the frame rails. The tractor's body rocks half a degree on the fifth wheel's trunnion shaft (nose up, tail down) and
         # settles back, its tyres planted; the arrow shows the pull, forward.
-        rock = 0.0036 * pull + 0.00022 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
+        rock = 0.010 * pull + 0.0006 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
         # the whole tractor with the half fifth wheel seen from the side: the cut frame holds the coupling, the mount and frame move as one piece
         s.update(_yard(surge=0.0), fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)
         s["rock"] = round(rock, 6)
