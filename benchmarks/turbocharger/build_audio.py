@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "examples/episodes/ep76-audio"
-GAP_S = 0.25
+GAP_S = 0.22
 ONSET_DB = (
     -45.0
 )  # a line's sound starts at its first 5 ms frame above this (or 40 dB under its loudest frame)
@@ -27,7 +27,7 @@ TAIL_S = 0.30  # (the last shot runs into the first frame)
 
 
 JOIN = "~"
-MAX_PAUSE = 0.16  # a pause inside a line longer than this is cut down to it (as EP.65)
+MAX_PAUSE = 0.13  # a pause inside a line longer than this is cut down to it (as EP.65)
 KEEP = {}  # (line, word): a longer breath after this word
 
 

@@ -1,131 +1,131 @@
 {
   "text": "Exhaust spins it. Oil floats it. A flap limits it. Fins cool its air. That's the turbocharger. And it all hangs on one part.",
   "voice": "en-US-AndrewNeural",
-  "rate": "-10%",
+  "rate": "-8%",
   "words": [
     {
       "text": "Exhaust",
       "start": 0.1,
-      "end": 0.683333
+      "end": 0.670666
     },
     {
       "text": "spins",
-      "start": 0.697208,
-      "end": 1.044416
+      "start": 0.68425,
+      "end": 1.023916
     },
     {
       "text": "it",
-      "start": 1.058333,
-      "end": 1.197208
+      "start": 1.0375,
+      "end": 1.173375
     },
     {
       "text": "Oil",
-      "start": 1.605541,
-      "end": 1.952749
+      "start": 1.57175,
+      "end": 1.911416
     },
     {
       "text": "floats",
-      "start": 1.966666,
-      "end": 2.341666
+      "start": 1.925,
+      "end": 2.291833
     },
     {
       "text": "it",
-      "start": 2.355541,
-      "end": 2.522207
+      "start": 2.305416,
+      "end": 2.468457
     },
     {
       "text": "A",
-      "start": 2.925,
-      "end": 3.105541
+      "start": 2.8625,
+      "end": 3.039125
     },
     {
       "text": "flap",
-      "start": 3.119458,
-      "end": 3.466666
+      "start": 3.052708,
+      "end": 3.392374
     },
     {
       "text": "limits",
-      "start": 3.480541,
-      "end": 3.827749
+      "start": 3.405958,
+      "end": 3.745624
     },
     {
       "text": "it",
-      "start": 3.841666,
-      "end": 4.008332
+      "start": 3.75925,
+      "end": 3.922291
     },
     {
       "text": "Fins",
-      "start": 4.411125,
-      "end": 4.744458
+      "start": 4.316291,
+      "end": 4.642374
     },
     {
       "text": "cool",
-      "start": 4.758333,
-      "end": 5.022208
+      "start": 4.655958,
+      "end": 4.914124
     },
     {
       "text": "its",
-      "start": 5.036125,
-      "end": 5.202791
+      "start": 4.927708,
+      "end": 5.090749
     },
     {
       "text": "air",
-      "start": 5.216666,
-      "end": 5.508332
+      "start": 5.104333,
+      "end": 5.389666
     },
     {
       "text": "That's",
-      "start": 5.911125,
-      "end": 6.188916
+      "start": 5.783708,
+      "end": 6.055458
     },
     {
       "text": "the",
-      "start": 6.202791,
-      "end": 6.313916
+      "start": 6.069041,
+      "end": 6.177749
     },
     {
       "text": "turbocharger",
-      "start": 6.327791,
-      "end": 7.313916
+      "start": 6.191291,
+      "end": 7.155957
     },
     {
       "text": "And",
-      "start": 7.716666,
-      "end": 7.911124
+      "start": 7.55,
+      "end": 7.740208
     },
     {
       "text": "it",
-      "start": 7.925,
-      "end": 8.008333
+      "start": 7.753791,
+      "end": 7.835332
     },
     {
       "text": "all",
-      "start": 8.022208,
-      "end": 8.258333
+      "start": 7.848916,
+      "end": 8.079874
     },
     {
       "text": "hangs",
-      "start": 8.272208,
-      "end": 8.549999
+      "start": 8.093458,
+      "end": 8.365208
     },
     {
       "text": "on",
-      "start": 8.563875,
-      "end": 8.675
+      "start": 8.378791,
+      "end": 8.487499
     },
     {
       "text": "one",
-      "start": 8.688875,
-      "end": 8.841666
+      "start": 8.501083,
+      "end": 8.650541
     },
     {
       "text": "part",
-      "start": 8.855541,
-      "end": 9.230541
+      "start": 8.664125,
+      "end": 9.030958
     }
   ],
-  "duration": 9.648,
-  "audio_sha256": "7604e1c694d87ff667a40f00d0f5e698270b9323749b996d48f8f1325c3c4099",
+  "duration": 9.432,
+  "audio_sha256": "8ee74f2110e5d1825e46c1a1e3a386f9e169d3ef6aabbab2e6c76cdcc43d933b",
   "available_seconds": 7.259999999999991,
   "fits": false
 }
