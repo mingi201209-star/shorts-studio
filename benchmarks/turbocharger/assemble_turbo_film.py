@@ -44,7 +44,10 @@ def _with_timeline(fn, *args):
 
 
 def caption_band(t: float, audio: dict) -> tuple[int, int]:
-    return _with_timeline(base.caption_band, t, audio)
+    """The rows the caption at film time t fills. Where no caption stands (a silent gap) the shared helper gives its default band; this
+    film's captions are all low, so the band there is the low one."""
+    shot = tl.frame_state(min(max(round(t * tl.FPS), 0), tl.frame_count() - 1))["segment"]
+    return base.CAPTION_BAND_LOW if shot in tl.CAPTION_LOW else _with_timeline(base.caption_band, t, audio)
 
 
 def captions_ass(audio: dict, film_ass: str) -> str:
@@ -143,7 +146,7 @@ def telemetry_matches_timeline(frames: list[dict], segs) -> dict:
             )
         if not bad:
             bad = (
-                any(abs(p[k] - st[k]) > 2e-5 for k in ("spin", "shaft", "crank", "flap", "inlet", "outlet", "air", "fire", "knock", "mist", "baked", "heat", "reach"))
+                any(abs(p[k] - st[k]) > 2e-5 for k in ("spin", "shaft", "crank", "flap", "inlet", "outlet", "air", "fire", "knock", "mist", "baked", "heat", "reach", *tl.ACTS))
                 or p["set"] != st["set"]
             )
         if bad:

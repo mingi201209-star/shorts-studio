@@ -30,6 +30,11 @@ SHAFT_R, FILM_IN, BEARING_OUT, BORE = 4.0, 4.6, 7.0, 7.6
 PIVOT = (60.0, 92.0)  # the wastegate's pin (x, z over the shaft)
 LEVER, OPEN_DEG = 24.0, 30.0
 CAN_X = 37.4
+SLACK = 3.5  # the slot in the rod's eye: the rod starts down this far before it pushes the lever, so the can is seen working while the flap is shut
+SPRING_Z, SPRING_H, PLATE = 133.2, 18.7, 60.0  # the can's spring: its foot over the shaft, its height at rest, the plate it carries (up the rod)
+GAUGE, GAUGE_TURN = (-57.0, 20.0, 84.0), -24.0  # the boost gauge's middle and how far its face is turned to the compressor's side (degrees)
+GAUGE_FULL, GAUGE_RED = 2.0, 1.3  # bar: the dial's end (three quarters of a turn; 1 bar stands straight up), where its red band begins
+COIN, COIN_R, COIN_TURN = (83.0, -12.0, -26.0), 12.13, 32.0  # a coin 24.3 mm across, stood beside the wheel for its size
 PORT_R = 7.0
 CRANK_Z, THROW, ROD = 75.0, 40.0, 135.0  # the engine's
 BORE_R = 43.2
@@ -198,14 +203,21 @@ def bearing():
     return half_lathe(lambda a: [(-18, r), (-7, r), (-6, r + 0.9), (6, r + 0.9), (7, r), (18, r), (18, BEARING_OUT), (-18, BEARING_OUT)])
 
 
+def bead(x0, x1, y0, y1, z0, z1, bulge):
+    """Oil standing in a sawn passage: its free face swells a little toward the lens, so that light runs over it."""
+    m = (x0 + x1) / 2
+    front = [(m + (x1 - m) * math.sin(q), y0 - bulge * math.cos(q)) for q in np.linspace(-math.pi / 2, math.pi / 2, 11)]
+    return prism(front + [(x1, y1), (x0, y1)], z0, z1)
+
+
 def oil_films():
     """Both films, the way in from the top and the way out below."""
     g = LIFT
     outer = half_ring(-18, 18, BEARING_OUT + g, BORE - g)
     inner = half_lathe(lambda a: [(-18, SHAFT_R + g), (18, SHAFT_R + g), (18, FILM_IN - g), (7, FILM_IN - g), (6, FILM_IN + 0.9 - g), (-6, FILM_IN + 0.9 - g), (-7, FILM_IN - g), (-18, FILM_IN - g)])
-    feed = box((-4.6, -0.75, 7.2), (-1.4, 1.5, 30.0))
+    feed = bead(-4.6, -1.4, -0.55, 1.5, 7.2, 30.0, 0.7)
     cross = box((-3.8, -0.75, 4.2), (-2.2, 1.0, 7.4))
-    drain = box((-1.5, -0.75, -40.0), (5.5, 5.0, -7.2))
+    drain = bead(-1.5, 5.5, -0.55, 5.0, -40.0, -7.2, 1.1)
     return merge(outer, inner, plain(feed, CUT), plain(cross, CUT), plain(drain, CUT))
 
 
@@ -272,6 +284,26 @@ def turbine_wheel():
     return join(core, shaft, nose, *[turned(b, 2 * math.pi * i / 11) for i in range(11)])
 
 
+UP = np.array([0, 0.25, 0.5, 0.75, 1, 1, 0.75, 0.5, 0.25, 0])  # how far up the blade each point of a blade()'s section stands
+
+
+def wheel_marks(name):
+    """(how far up its blade, how far along it from the gas's side) of every point of a wheel, 0..1; both 0 and -1 on the hub and the shaft."""
+    n = len(parts()[name][0][0])
+    rows = [22] * 11 if name == "Turbine wheel" else [22] * 6 + [15] * 6
+    up = np.concatenate([np.tile(UP, k) for k in rows])
+    along = np.concatenate([np.repeat(np.linspace(0, 1, 22)[22 - k:], 10) for k in rows])
+    m = n - len(up)
+    return np.concatenate([np.zeros(m), up]), np.concatenate([-np.ones(m), along])
+
+
+def wheel_glow():
+    """Where the turbine wheel shines, 0..1: the blades' outer tips the gas strikes, gone a fifth of the way along; nothing on the hub."""
+    up, along = wheel_marks("Turbine wheel")
+    fade = lambda v, w: np.clip(1 - v / w, 0, 1) ** 1.5  # noqa: E731
+    return np.where(along < 0, 0.0, fade(along, 0.30) * (0.45 + 0.55 * up) + 0.30 * np.clip((up - 0.7) / 0.3, 0, 1) * fade(along, 0.75) * (along > 0.05)).clip(0, 1)
+
+
 # ---------------------------------------------------------------- the wastegate
 
 
@@ -290,17 +322,37 @@ def wastegate():
 
 
 def actuator_rod():
-    """The rod, its eye at the origin and its length up along z."""
-    eye = moved(ring([(2.0, 0), (4.6, 0), (4.6, 2.6), (2.0, 2.6)], 28, "y"), (0, -6.9, 0))
-    neck = box((-1.6, -6.8, 4.2), (1.6, -4.4, 12.0))
-    bridge = box((-1.9, -7.2, 9.0), (1.9, 1.9, 12.4))
-    return join(eye, neck, bridge, lathe([(1.8, 10.5), (1.8, 58.0)], 24))
+    """The rod, its eye at the origin and its length up along z: a slotted eye for the lever's pin at the foot, and inside the can the plate
+    and the rubber skirt (sawn like the can) that the pressure pushes down."""
+    n = 40
+    q = np.linspace(0, 2 * math.pi, n, endpoint=False)
+    eye = grid([[(r * math.cos(a), y, r * math.sin(a) + (SLACK if 1e-9 < a < math.pi - 1e-9 else 0.0)) for r, y in ((2.0, -6.9), (4.6, -6.9), (4.6, -4.3), (2.0, -4.3))] for a in q], close_u=True, close_v=True)
+    top = SLACK + 4.2
+    neck = box((-1.6, -6.8, top), (1.6, -4.4, top + 7.8))
+    bridge = box((-1.9, -7.2, top + 4.8), (1.9, 1.9, top + 8.2))
+    steel = join(eye, neck, bridge, lathe([(1.8, top + 6.3), (1.8, PLATE + 0.6)], 24))
+    plate = upright(half_lathe(lambda a: [(PLATE, 0.0), (PLATE, 15.5), (PLATE + 1.4, 15.5), (PLATE + 1.4, 0.0)], 48))
+    skirt = upright(half_lathe(lambda a: [(PLATE + 0.3, 15.45), (PLATE - 1.2, 17.0), (PLATE + 1.0, 18.7), (PLATE + 2.2, 18.7), (PLATE + 0.2, 17.0), (PLATE + 1.2, 15.45)], 48))
+    return merge(plain(steel), plain(plate[:2]), plain(skirt[:2], 1))
+
+
+def upright(mesh):
+    """A half_lathe turned to stand on the z axis: its (x, r) outline read as (z, r)."""
+    return mesh[0][:, [2, 1, 0]], [tuple(f)[::-1] for f in mesh[1]], *mesh[2:]
 
 
 def actuator():
-    """The pressed-steel can with its rolled seam, standing on the bracket."""
-    can = lathe([(0.0, 132.0), (13.0, 132.0), (20.0, 134.0), (20.6, 149.0), (22.6, 149.6), (22.6, 153.0), (20.4, 153.6), (19.0, 163.0), (14.5, 168.0), (4.4, 169.0), (4.4, 172.0), (2.6, 172.0), (2.6, 181.0), (0.0, 181.0)], 72)
-    return moved(can, (CAN_X, 0, 0))
+    """The pressed-steel can with its rolled seam, standing on the bracket; its front half sawn off like the housings'."""
+    skin = [(132.0, 2.7), (132.0, 13.0), (134.0, 20.0), (149.0, 20.6), (149.6, 22.6), (153.0, 22.6), (153.6, 20.4), (163.0, 19.0), (168.0, 14.5), (169.0, 4.4), (172.0, 4.4), (172.0, 2.6), (181.0, 2.6),
+            (181.0, 1.4), (167.9, 1.4), (166.9, 13.7), (162.4, 17.8), (153.0, 19.2), (135.1, 18.8), (133.2, 12.6), (133.2, 2.7)]
+    V, F, fm = upright(half_lathe(lambda a: skin, 60))
+    return V + (CAN_X, 0, 0), F, fm
+
+
+def actuator_spring():
+    """Its foot at the origin; the picture squeezes it between the can's floor and the plate (turbo_sim.pose)."""
+    t = np.linspace(0, 1, 170)
+    return sweep(np.stack([9.0 * np.cos(2 * math.pi * 4.5 * t), 9.0 * np.sin(2 * math.pi * 4.5 * t), 0.8 + (SPRING_H - 1.6) * t], 1), 0.8, 8)
 
 
 def bracket():
@@ -311,11 +363,76 @@ def bracket():
     return join(strip, plate, gusset, *studs)
 
 
-def hose():
-    """Carries the compressor's own pressure to the can."""
+def hose_path():
     xm, rv = -COMPRESSOR["xm"], COMPRESSOR["rv"]
-    p = arc_path([(xm, 6.0, rv + 21.0), (xm, 6.0, 196.0), (CAN_X, 0.0, 196.0), (CAN_X, 0.0, 173.0)], 16.0, 10)
-    return sweep(p, 4.3, 24, 2.7)
+    return arc_path([(xm, 6.0, rv + 21.0), (xm, 6.0, 196.0), (CAN_X, 0.0, 196.0), (CAN_X, 0.0, 173.0)], 16.0, 10)
+
+
+def hose():
+    """Carries the compressor's own pressure to the can; sawn open along its length, so that the pressure is seen on its way."""
+    return tube_half(hose_path(), 4.3, 2.7, 18)
+
+
+# ---------------------------------------------------------------- the boost gauge, and the coin
+
+
+def dial_angle(bar):
+    """Where the needle stands, radians clockwise from straight up."""
+    return math.radians(-135.0 + 270.0 * min(max(bar / GAUGE_FULL, 0.0), 1.0))
+
+
+def on_dial(mesh):
+    """From the dial's own frame (its face toward -y, its middle at the origin) to the turbo's."""
+    return moved(mesh, GAUGE, rot("z", math.radians(GAUGE_TURN)))
+
+
+def gauge():
+    """The case and the stem that screws it into the compressor's outlet pipe."""
+    case = lathe([(0.0, 9.0), (14.6, 9.0), (16.0, 7.6), (16.0, -1.6), (14.5, -1.6), (14.5, 1.0), (0.0, 1.0)], 72, "y")
+    foot = np.array([-COMPRESSOR["xm"] - 11.4, 24.0, COMPRESSOR["rv"] + 11.0])
+    top = on_dial((np.array([[0.0, 5.0, 0.0]]), []))[0][0]
+    d = (top - foot) / np.linalg.norm(top - foot)
+    return join(on_dial(case), sweep([foot, foot + 12 * d, top], 2.4, 20), sweep([foot + 5.0 * d, foot + 7.0 * d, foot + 10.0 * d], 4.4, 6))
+
+
+def gauge_face():
+    """White enamel, black strokes every fifth of a bar, a red band from GAUGE_RED on."""
+    def stroke(bar, r0, r1, w):
+        return moved(box((-w / 2, 0.45, r0), (w / 2, 0.75, r1)), R=rot("y", dial_angle(bar)))
+
+    plate = lathe([(0.0, 0.7), (14.45, 0.7), (14.45, 0.98), (0.0, 0.98)], 72, "y")
+    strokes = [stroke(0.2 * i, 9.4 if i % 5 else 7.6, 13.4, 0.55 if i % 5 else 1.1) for i in range(11)]
+    a = np.linspace(dial_angle(GAUGE_RED), dial_angle(GAUGE_FULL), 24)
+    band = grid([[(r * math.sin(q), y, r * math.cos(q)) for r, y in ((10.6, 0.50), (13.6, 0.50), (13.6, 0.72), (10.6, 0.72))] for q in a], close_v=True)
+    band = (band[0], band[1] + [(3, 2, 1, 0), tuple(4 * 23 + i for i in range(4))])
+    V, F, fm = merge(plain(plate), *[plain(m, 1) for m in strokes], plain(band, 2))
+    return (*on_dial((V, F)), fm)
+
+
+def gauge_needle():
+    """Its pivot at the origin, pointing straight up."""
+    hand = xprism([(-1.0, -3.6), (1.0, -3.6), (0.35, 12.2), (-0.35, 12.2)], -0.35, 0.05)
+    return join(hand, lathe([(0.0, -0.9), (2.0, -0.9), (2.0, 0.9), (0.0, 0.9)], 32, "y"))
+
+
+def coin():
+    """A plain coin, 24.3 mm: a raised rim, a milled edge, a ring of beads and a star. No country's."""
+    n = 160
+    V, F = lathe([(0.0, -0.62), (10.9, -0.62), (11.2, -0.90), (COIN_R, -0.90), (COIN_R, 0.90), (11.2, 0.90), (10.9, 0.62), (0.0, 0.62)], n, "y")
+    V = np.array(V)
+    for row in (3, 4):
+        V[row * n + 1:(row + 1) * n:2, 0::2] *= 1 - 0.16 / COIN_R
+    star = xprism([(r * math.sin(k * math.pi / 5), r * math.cos(k * math.pi / 5)) for k in range(10) for r in [6.6 if k % 2 == 0 else 2.7]], -0.86, -0.55)
+    beads = [moved(lathe([(0.0, -0.86), (0.34, -0.80), (0.46, -0.55), (0.0, -0.55)], 10, "y"), (9.4 * math.sin(a), 0, 9.4 * math.cos(a))) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
+    return moved(join((V, F), star, *beads), COIN, rot("z", math.radians(COIN_TURN)))
+
+
+def coin_stand():
+    """A small foot on the bench, a thin post and the slotted block the coin is pressed into."""
+    x, y, z = COIN
+    post = lathe([(0.0, -AXIS + LIFT), (12.0, -AXIS + LIFT), (12.0, -AXIS + 3.0), (10.5, -AXIS + 4.5), (1.5, -AXIS + 5.5), (1.5, z - COIN_R - 2.0), (0.0, z - COIN_R - 2.0)], 48)
+    block = moved(box((-4.5, -2.6, z - COIN_R - 2.6), (4.5, 2.6, z - COIN_R + 2.4)), R=rot("z", math.radians(COIN_TURN)))
+    return join(moved(post, (x, y, 0)), moved(block, (x, y, 0)))
 
 
 def stand():
@@ -342,7 +459,7 @@ def slice_housing():
 
 
 def slice_feed():
-    return box((-3.2, -0.5, BORE * SL - 0.3), (3.2, 8.0, 23.0 * SL + 0.2))
+    return bead(-3.2, 3.2, -0.40, 8.0, BORE * SL - 0.3, 23.0 * SL + 0.2, 0.9)
 
 
 def slice_bearing():
@@ -383,12 +500,14 @@ def coke(inner=True, seed=4):
 # ---------------------------------------------------------------- one engine cylinder
 
 
-def tube_half(path, r, bore, n=28):
-    """The back half (y >= 0) of a tube along a path in the plane y = 0."""
+def tube_half(path, r, bore, n=28, flat=False):
+    """The back half (away from the lens) of a tube along a path; flat cuts its first end square to x, to sit flush on an upright face."""
     P = np.asarray(path, float)
     T = np.gradient(P, axis=0)
     T /= np.linalg.norm(T, axis=1)[:, None]
     side = np.stack([-T[:, 2], np.zeros(len(T)), T[:, 0]], 1)
+    if flat:
+        side[0] = 0.0, 0.0, 1.0 / T[0, 0]
     a = np.linspace(0, math.pi, n)
     rows = []
     for p, s in zip(P, side):
@@ -447,6 +566,45 @@ def piston():
     return lathe(prof, 96)
 
 
+BITE = math.radians(-68.0)  # where the crown's rim is eaten away: in front, a little to the right (angle round z from +x)
+
+
+def bite(a, seed=11):
+    """How deep the damage goes at an angle round the piston: 0 none, 1 the worst; ragged, about 50 degrees wide."""
+    d = (np.asarray(a) - BITE + math.pi) % (2 * math.pi) - math.pi
+    rng = np.random.default_rng(seed)
+    rough = sum(rng.uniform(0.05, 0.14) * np.sin(rng.integers(9, 60) * d + rng.uniform(0, 6)) for _ in range(6))
+    return np.clip(1.25 * np.clip(1 - np.abs(d / math.radians(27)) ** 2.4, 0, 1) * (0.86 + rough), 0, 1)
+
+
+def damaged_piston():
+    """The same piston after knock: a bite melted out of the crown's rim, down to the top ring. Only metal is taken away, so it still
+    clears its wall. Returns the mesh; piston_burn gives where it is burnt."""
+    r = 43.08
+    prof = [(0.0, 26.0), (34.0, 26.0), (38.0, -26.0), (r, -26.0)]
+    for z in (12.0, 18.0, 24.0):
+        prof += [(r, z), (r - 2.2, z), (r - 2.2, z + 1.8), (r, z + 1.8)]
+    prof += [(r, 26.6), (r, 27.6), (r, 28.8), (r, 30.2), (r, 32.0), (41.0, 32.0), (38.5, 32.0), (36.0, 32.0), (33.0, 32.0), (30.0, 32.0), (26.0, 29.8), (0.0, 29.8)]
+    V, F = lathe(prof, 288)
+    V = np.array(V)
+    rad, a, z = np.hypot(V[:, 0], V[:, 1]), np.arctan2(V[:, 1], V[:, 0]), V[:, 2].copy()
+    w = bite(a) * (z > 26.0) * np.clip((rad - 29.0) / 9.0, 0, 1)
+    lump = 0.8 * np.sin(23 * a + 0.9 * rad) + 0.6 * np.sin(41 * a - 1.7 * rad)
+    V[:, 2] -= w * np.maximum((z - 26.3) * 0.92 + lump * np.clip((z - 27.0) / 3, 0, 1), 0)
+    k = 1 - w * np.clip((z - 26.0) / 6.0, 0, 1) * 0.17
+    V[:, :2] *= k[:, None]
+    return V, F
+
+
+def piston_burn():
+    """0..1 a point of damaged_piston: soot round the bite, bare melted metal in it (over 0.75)."""
+    V = np.asarray(parts()["Piston damaged"][0][0], float)
+    a, rad, z = np.arctan2(V[:, 1], V[:, 0]), np.hypot(V[:, 0], V[:, 1]), V[:, 2]
+    d = np.abs((a - BITE + math.pi) % (2 * math.pi) - math.pi)
+    soot = np.clip(1 - (d / math.radians(48)) ** 2, 0, 1) * np.clip((z - 11.0) / 9.0, 0, 1) * np.clip((rad - 12.0) / 14.0, 0, 1)
+    return np.where(bite(a) * (z > 26.0) * (rad > 30.0) > 0.35, 1.0, 0.70 * soot)
+
+
 def rod():
     """The connecting rod, its small end at the origin, its big end ROD below."""
     small = ring([(9.0, -9.0), (15.0, -9.0), (15.0, 9.0), (9.0, 9.0)], 40, "y")
@@ -477,13 +635,20 @@ def crankcase():
     return join(plate, foot, boss)
 
 
+def port_flange(s):
+    """The collar that covers the joint between a pipe and the head (its sawn face a little behind the pipe's own: no two faces in one plane)."""
+    ring_ = half_ring(62.02, 67.6, 14.6, 24.6, 48)
+    return shift(ring_ if s > 0 else mirrored(ring_), (0, 0.35, HEAD_Z + 36.7))
+
+
 def runner():
-    return tube_half(RUNNER, 16.0, 12.5)
+    return merge(tube_half(RUNNER, 16.0, 12.5, flat=True), port_flange(-1))
 
 
 def exhaust_stub():
+    """Flush on the head's side: its first end used to be cut square to the pipe, which left a gap above and buried teeth below."""
     p = arc_path([(62.02, 0, HEAD_Z + 36.7), (118.0, 0, HEAD_Z + 52.0), (170.0, 0, HEAD_Z + 52.0)], 50.0, 8)
-    return tube_half(p, 16.0, 12.5)
+    return merge(tube_half(p, 16.0, 12.5, flat=True), port_flange(1))
 
 
 def nozzle():
@@ -544,7 +709,7 @@ def cooler_fins(step=5.0):
 
 
 def cooler_tank(side):
-    """A cast end tank with its pipe stub; side -1 takes the hot air in, +1 gives it back cool."""
+    """A cast end tank with its pipe stub; side -1 takes the hot air in (cool_tank gives it back)."""
     X, d = CORE["x"], CORE["depth"]
     z0, z1 = _tz(0) - 12.0, _tz(CORE["tubes"] - 1) + 12.0
     prof = [(0.0, z0), (0.0, z1), (18.0, z1), (30.0, z1 - 10.0), (34.0, (z0 + z1) / 2), (30.0, z0 + 10.0), (18.0, z0)]
@@ -555,6 +720,38 @@ def cooler_tank(side):
     foot = box((min(side * (X + 4), side * (X + 26)), 4.0, LIFT), (max(side * (X + 4), side * (X + 26)), d - 4.0, z0 + 2.0), 3.0)
     pad = box((min(side * (X - 4), side * (X + 40)), -6.0, LIFT), (max(side * (X - 4), side * (X + 40)), d + 6.0, 6.0), 4.0)
     return join(body, *ribs, pipe, foot, pad)
+
+
+def cool_tank():
+    """The tank the cooled air leaves by, its front half sawn off with its pipe's: a back, a wall all round but where the pipe lets in."""
+    X, d = CORE["x"], CORE["depth"]
+    m, zp = d / 2, _tz(8)
+    z0, z1 = _tz(0) - 12.0, _tz(CORE["tubes"] - 1) + 12.0
+    mid = (z0 + z1) / 2
+    slope = lambda z: 30.0 + 4.0 * (z1 - 10.0 - z) / (z1 - 10.0 - mid)  # noqa: E731  (the outer wall's x above the middle)
+    lo, hi = zp - 17.2, zp + 17.2
+    out = [(slope(hi), hi), (30.0, z1 - 10.0), (18.0, z1), (0.0, z1), (0.0, z0), (18.0, z0), (30.0, z0 + 10.0), (34.0, mid), (slope(lo), lo)]
+    inn = [(slope(hi) - 3.0, hi), (27.0, z1 - 11.6), (16.9, z1 - 3.0), (3.0, z1 - 3.0), (3.0, z0 + 3.0), (16.9, z0 + 3.0), (27.0, z0 + 11.6), (31.0, mid), (slope(lo) - 3.0, lo)]
+    at = lambda p, y: (X + 0.02 + p[0], y, p[1])  # noqa: E731
+    V, F = grid([[at(o, m), at(o, d + 2.0), at(i, d + 2.0), at(i, m)] for o, i in zip(out, inn)], close_v=True)
+    k = 4 * (len(out) - 1)
+    wall = V, F + [(3, 2, 1, 0), (k, k + 1, k + 2, k + 3)], [CUT if j % 4 == 3 else 0 for j in range(len(F))] + [0, 0]
+    prof = [(0.0, z0), (0.0, z1), (18.0, z1), (30.0, z1 - 10.0), (34.0, mid), (30.0, z0 + 10.0), (18.0, z0)]
+    back = xprism([(X + 0.06 + x * 0.997, z) for x, z in prof], d - 1.0, d + 1.96)
+    pipe = tube_half(arc_path([(X + 29.6, m, zp), (X + 66.0, m, zp), (X + 92.0, m, zp + 70.0)], 30.0, 10), 19.0, 15.5, 30, flat=True)
+    foot = box((X + 4, m + 0.6, LIFT), (X + 26, d - 4.0, z0 + 0.6), 3.0)
+    pad = box((X - 4, -6.0, LIFT), (X + 40, d + 6.0, 6.0), 4.0)
+    return merge(wall, plain(back), pipe, plain(foot), plain(pad))
+
+
+def tank_air(q):
+    """Points inside the opened tank for shares q (n x 3, 0..1): across, from the sawn face back, and up."""
+    X, d = CORE["x"], CORE["depth"]
+    z0, z1 = _tz(0) - 7.5, _tz(CORE["tubes"] - 1) + 7.5
+    q = np.asarray(q, float)
+    z = z0 + (z1 - z0) * q[:, 2]
+    wide = np.interp(z, [z0, z0 + 7.5, (z0 + z1) / 2, z1 - 7.5, z1], [12.0, 21.5, 25.5, 21.5, 12.0])
+    return np.stack([X + 4.5 + wide * q[:, 0], d / 2 + 0.6 + (d / 2 - 4.0) * q[:, 1], z], 1)
 
 
 def cooler_plates():
@@ -592,19 +789,25 @@ def parts() -> dict:
         "Journal bearing": (bearing(), "turbo", "journal_bearing", ("bronze", "bronze")),
         "Oil films": (oil_films(), "turbo", "oil", ("oil", "oil")),
         "Oil pipe": (oil_pipe(), "turbo", "oil_pipe", ("stainless",)),
-        "Compressor wheel": (compressor_wheel(), "turbo", "compressor_wheel", ("milled aluminium",)),
+        "Compressor wheel": (compressor_wheel(), "turbo", "compressor_wheel", ("wheel aluminium",)),
         "Turbine wheel": (turbine_wheel(), "turbo", "turbine_wheel", ("hot wheel",)),
         "Wastegate": (wastegate(), "turbo", "wastegate", ("stainless",)),
-        "Actuator rod": (actuator_rod(), "turbo", "actuator_rod", (steel,)),
-        "Actuator": (actuator(), "turbo", "actuator", ("zinc",)),
+        "Actuator rod": (actuator_rod(), "turbo", "actuator_rod", (steel, "rubber hose")),
+        "Actuator": (actuator(), "turbo", "actuator", ("zinc", "sawn iron")),
+        "Actuator spring": (actuator_spring(), "turbo", "actuator", (steel,)),
         "Bracket": (bracket(), "turbo", "bracket", ("zinc",)),
-        "Hose": (hose(), "turbo", "hose", ("rubber hose",)),
+        "Hose": (hose(), "turbo", "hose", ("rubber hose", "sawn rubber")),
+        "Gauge": (gauge(), "turbo", "gauge", ("stainless",)),
+        "Gauge face": (gauge_face(), "turbo", "gauge", ("dial white", "dial black", "dial red")),
+        "Gauge needle": (gauge_needle(), "turbo", "gauge", ("dial black",)),
+        "Coin": (coin(), "turbo", "coin", ("coin nickel",)),
+        "Coin stand": (coin_stand(), "turbo", "coin_stand", (steel,)),
         "Stand": (stand(), "turbo", "stand", ("black steel",)),
         "Slice housing": (slice_housing(), "slice", "slice_housing", (iron, "sawn iron")),
         "Slice feed": (slice_feed(), "slice", "slice_oil", ("oil",)),
-        "Slice outer film": (slice_film(False), "slice", "slice_oil", ("oil",)),
+        "Slice outer film": (slice_film(False), "slice", "slice_oil", ("film oil",)),
         "Slice bearing": (slice_bearing(), "slice", "slice_bearing", ("bronze",)),
-        "Slice inner film": (slice_film(True), "slice", "slice_oil", ("oil",)),
+        "Slice inner film": (slice_film(True), "slice", "slice_oil", ("film oil",)),
         "Slice shaft": (slice_shaft(), "slice", "slice_shaft", (steel,)),
         "Coke inner": (coke(True), "slice", "coke", ("carbon",)),
         "Coke outer": (coke(False, 9), "slice", "coke", ("carbon",)),
@@ -615,6 +818,7 @@ def parts() -> dict:
         "Intake spring": (valve_spring(), "engine", "head", (steel,)),
         "Exhaust spring": (valve_spring(), "engine", "head", (steel,)),
         "Piston": (piston(), "engine", "piston", ("milled aluminium",)),
+        "Piston damaged": (damaged_piston(), "engine", "piston", ("burnt aluminium",)),
         "Rod": (rod(), "engine", "rod", (steel,)),
         "Crank": (crank(), "engine", "crank", (steel,)),
         "Crankcase": (crankcase(), "engine", "crankcase", (iron,)),
@@ -625,7 +829,7 @@ def parts() -> dict:
         "Cooler fins": (cooler_fins(), "cooler", "cooler_fins", ("fin foil",)),
         "Cooler plates": (cooler_plates(), "cooler", "cooler_tubes", ("brazed aluminium",)),
         "Hot tank": (cooler_tank(-1), "cooler", "hot_tank", (alu,)),
-        "Cool tank": (cooler_tank(1), "cooler", "cool_tank", (alu,)),
+        "Cool tank": (cool_tank(), "cooler", "cool_tank", (alu, "sawn aluminium")),
         "Bench": (bench(), "world", "bench", ("bench steel",)),
     }
     return {k: ((m if len(m) == 3 else plain(m)), st, part, mats) for k, (m, st, part, mats) in P.items()}

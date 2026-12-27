@@ -13,8 +13,9 @@ import numpy as np
 from . import turbo_geom as G
 
 FPS = 24
-WHEEL_STEP = 24.0  # degrees a film frame, about (the timeline rounds it so that the film's turns are whole): the shutter smears a blade over
-# nine of the 33 degrees between two, so it streaks and still reads as a blade; at 40 the turbine was one glowing lump
+WHEEL_STEP = 12.0  # degrees a film frame, about (the timeline rounds it so that the film's turns are whole). The turbine's blades stand 32.7
+# degrees apart and the compressor's 30: a step under half of that reads as turning forward, and the shutter smears a blade over a fifth of the
+# gap. At 24 (review 1) both wheels seemed to turn backward, 8.7 and 6 degrees a frame, and were a smear; at 40 the turbine was one lump
 RATIO = 25.0  # 200,000 rpm over a typical engine's 8,000 (Garrett)
 
 ease = lambda x: (lambda u: u * u * (3 - 2 * u))(max(0.0, min(1.0, x)))  # noqa: E731
@@ -41,6 +42,18 @@ def crown(phi):
     return crank_slider(phi)[1] + 29.8
 
 
+JOLT_DEG = 1.6  # how far a knock's blow throws the crank against its turning (the piston jumps with it)
+SHOCK_S, SHOCK_EVERY = 0.21, 0.34  # a blow's front crosses the chamber in this long; the next follows
+
+
+def blow(age):
+    """(how far the shock's front has crossed the chamber, 0..1, or -1 between blows; the crank's jolt in degrees) `age` seconds after the knock."""
+    if age < 0:
+        return -1.0, 0.0
+    a = age % SHOCK_EVERY
+    return (a / SHOCK_S if a < SHOCK_S else -1.0), -JOLT_DEG * math.exp(-a / 0.075) * math.cos(2 * math.pi * 11.0 * a)
+
+
 OPEN_SIDE = ("turbine_wheel", "compressor_wheel", "turbine_housing", "wastegate", "actuator_rod")  # taken off in D9, to look at the shield behind them
 
 
@@ -56,7 +69,9 @@ def pose(st) -> dict:
         out[name] = mat((np.asarray(base, float) + p) * k, R)
 
     for name, (_, _, part, _) in G.parts().items():
-        if part == "coke" or (st["open_side"] and part in OPEN_SIDE):
+        if part == "coke" or (st["open_side"] and part in OPEN_SIDE) or (part in ("coin", "coin_stand") and not st["coin"]):
+            continue
+        if name == ("Piston" if st["hurt"] > 0.5 else "Piston damaged"):
             continue
         put(name)
     for name in ("Compressor wheel", "Turbine wheel"):
@@ -73,15 +88,18 @@ def pose(st) -> dict:
     if "Wastegate" in out:
         put("Wastegate", (px, 0, pz), G.rot("y", -f))
     e = np.array([px - G.LEVER * math.cos(f), pz - G.LEVER * math.sin(f)])
+    e[1] -= G.SLACK * st["slack"]  # (the slot in its eye: the rod starts down before it pushes the lever)
     lean = math.atan2(G.CAN_X - e[0], 134.0 - e[1])
     if "Actuator rod" in out:
         put("Actuator rod", (e[0], 0, e[1]), G.rot("y", lean))
+    put("Actuator spring", (G.CAN_X, 0, G.SPRING_Z), np.diag([1.0, 1.0, (e[1] + G.PLATE - G.SPRING_Z) / G.SPRING_H]))
+    put("Gauge needle", G.GAUGE, G.rot("z", math.radians(G.GAUGE_TURN)) @ G.rot("y", G.dial_angle(st["boost"])))
     # the engine
-    phi = math.radians(st["crank"])
+    phi = math.radians(st["crank"] + st["jolt"])
     (cx, cz), pin = crank_slider(phi)
     put("Crank", (0, 0, G.CRANK_Z), G.rot("y", phi))
     jar = 0.08 * math.sin(2.1 * st["frame"]) if st["knock"] > 0.5 else 0.0
-    put("Piston", (jar, 0, pin))
+    put("Piston damaged" if st["hurt"] > 0.5 else "Piston", (jar, 0, pin))
     put("Rod", (jar, 0, pin), G.rot("y", math.atan2(jar - cx, pin - cz)))
     for name, s, lift in (("Intake valve", -1, st["inlet"]), ("Exhaust valve", 1, st["outlet"])):
         put(name, (s * 19.0, 0, G.HEAD_Z - 1.2 - 8.5 * lift))
@@ -102,25 +120,29 @@ def _turbo(points):
 
 
 PATHS = {
-    # exhaust: round the scroll, in between the blades (hidden there), out along the shaft
-    "scroll top": _turbo([(_t["xm"], 46, _t["rv"]), (_t["xm"], 20, _t["rv"] + 1), (_t["xm"], 4, _t["rv"]), (_t["xm"], -3, 38), (_t["xm"], -4, 27)]),
-    "scroll low": _turbo([(_t["xm"], 34, -38), (_t["xm"], 16, -46), (_t["xm"], 3, -46), (_t["xm"], -3, -36), (_t["xm"], -4, -27)]),
+    # exhaust: out of the scroll's sawn face (never from deep behind it, where the first arrows seemed to come out of the wastegate), in
+    # between the blades (hidden there), out along the shaft
+    "scroll top": _turbo([(_t["xm"] - 5, 8, _t["rv"] + 5), (_t["xm"] - 4, 2, _t["rv"] - 1), (_t["xm"] - 1, -3, 39), (_t["xm"], -4, 30), (_t["xm"], -5, 22)]),
+    "scroll low": _turbo([(_t["xm"] - 4, 8, -50), (_t["xm"] - 3, 2, -45), (_t["xm"] - 1, -3, -37), (_t["xm"], -4, -29), (_t["xm"], -5, -22)]),
     "tail": _turbo([(60, -4, 9), (76, -4, 9.5), (112, -4, 12)]),
     "tail low": _turbo([(60, -4, -9), (76, -4, -9.5), (112, -4, -12)]),
-    "bypass": _turbo([(_t["xm"], 40, _t["rv"]), (_t["xm"], 14, _t["rv"]), (_t["xm"] + 4, -1, _t["rv"]), (48, -3, _t["rv"] - 0.5), (62, -5, 41), (84, -6, 38), (112, -6, 40)]),
-    # air: in along the shaft, out through the narrow gap into the other scroll
+    "bypass": _turbo([(_t["xm"] + 3, 8, _t["rv"] + 4), (_t["xm"] + 7, 2, _t["rv"] + 2), (47, -2, _t["rv"]), (62, -5, 41), (84, -6, 38), (112, -6, 40)]),
+    # air: in along the shaft, out through the narrow gap into the other scroll and off down its pipe
     "breath": _turbo([(-122, -6, 5), (-96, -5, 4), (-64, -4, 3)]),
     "breath low": _turbo([(-122, -6, -9), (-96, -5, -8), (-64, -4, -6)]),
     "breath top": _turbo([(-120, -7, 16), (-96, -6, 13), (-64, -4, 11)]),
-    "packed top": _turbo([(-_c["xm"], -3, 28), (-_c["xm"], -3, 38), (-_c["xm"] - 2, 2, 50), (-_c["xm"], 22, 51), (-_c["xm"], 60, 50)]),
-    "packed low": _turbo([(-_c["xm"], -3, -28), (-_c["xm"], -3, -38), (-_c["xm"] - 1, 2, -49), (-_c["xm"], 18, -46), (-_c["xm"], 36, -36)]),
-    "jacket": _turbo([(16, 0.5, 17.5), (6, -0.8, 17.5), (-11, -0.8, 17.5)]),
-    "jacket low": _turbo([(-11, -0.8, -17), (0, -0.8, -17.5), (16, -0.8, -17.5)]),
+    "packed top": _turbo([(-_c["xm"], -3, 26), (-_c["xm"], -3, 38), (-_c["xm"] - 1, 0, 49), (-_c["xm"] - 1, 6, 53), (-_c["xm"], 12, 54)]),
+    "packed low": _turbo([(-_c["xm"], -3, -26), (-_c["xm"], -3, -37), (-_c["xm"] - 1, 0, -46), (-_c["xm"] - 1, 6, -50), (-_c["xm"], 12, -51)]),
+    # coolant: along the sawn face where the jacket is open, then round behind the oil's way in (above) and way out (below)
+    "jacket": _turbo([(14.4, -0.5, 17), (10, -0.5, 17), (6.2, -0.3, 17), (4.4, 4, 16.4), (3.4, 9, 13.6), (0, 12.6, 11.4), (-6, 12.6, 11.4), (-9.6, 9, 13.6), (-10.7, 4, 17), (-10.8, -0.3, 19.2), (-10.8, -0.5, 17), (-10.8, -0.5, 13.6)]),
+    "jacket low": _turbo([(-10, -0.5, -13.6), (-10, -0.5, -17), (-10, -0.3, -19.2), (-9.6, 4, -17), (-8.4, 9, -13.8), (-4, 13.4, -10.8), (5, 13.6, -11.2), (12.6, 10, -14.2), (13.8, 4, -17), (14, -0.3, -19.2), (14, -0.5, -17), (14, -0.5, -13.6)]),
+    # the compressor's own pressure, up the sawn-open hose and down into the can
+    "pressure": ("turbo", G.hose_path()[1:] - (0, 0.4, 0)),
     "glare": _turbo([(78, -2, 8), (56, -2, 8), (28, -2, 8)]), "glare low": _turbo([(78, -2, -10), (56, -2, -10), (28, -2, -10)]), "glare top": _turbo([(78, 0, 23), (56, 0, 23), (28, 0, 23)]),
     "intake": ("engine", np.concatenate([[(-262, 0, G.HEAD_Z + 52.6), (-240, 0, G.HEAD_Z + 52.6)], G.RUNNER[::-1], G.PORTS[-1][::-1][1:-1]]) + (0, -1.0, 0)),
     "exhaust": ("engine", np.concatenate([G.PORTS[1][1:], G.arc_path([(62, 0, G.HEAD_Z + 36.7), (118, 0, G.HEAD_Z + 52), (240, 0, G.HEAD_Z + 52)], 50.0, 8)[1:]]) + (0, -1.0, 0)),
     "in pipe": ("cooler", G.curve([(-(G.CORE["x"] + 104), 23, 332), (-(G.CORE["x"] + 97), 23, 290), (-(G.CORE["x"] + 91), 23, 252)], 14)),
-    "out pipe": ("cooler", G.curve([(G.CORE["x"] + 91, 23, 252), (G.CORE["x"] + 97, 23, 290), (G.CORE["x"] + 104, 23, 332)], 14)),
+    "out pipe": ("cooler", G.arc_path([(G.CORE["x"] + 12, 21.5, G._tz(8)), (G.CORE["x"] + 66.0, 21.5, G._tz(8)), (G.CORE["x"] + 95.5, 21.5, G._tz(8) + 80.0)], 30.0, 10)),
 }
 for _i in G.OPEN_TUBES:
     PATHS[f"tube {_i}"] = ("cooler", np.array([(x, 27.0, G._tz(_i)) for x in np.linspace(-G.CORE["x"] + 1, G.CORE["x"] - 1, 30)]))
@@ -145,6 +167,7 @@ def along(name, q):
 
 
 ARROWS = 44
+FADE = {"jacket": 3.0, "jacket low": 3.0}  # mm over which an arrow grows and shrinks at its path's ends (the others: 9)
 
 
 def arrows(st) -> list:
@@ -158,7 +181,7 @@ def arrows(st) -> list:
         total = _length(path)[1][-1]
         n = max(1, int(total / gap))
         for i in range(n):
-            q = ((i * gap + speed * st["clock"]) % (n * gap)) / (n * gap)
+            q = ((i * gap + speed * (st["clock"] + st["ahead"])) % (n * gap)) / (n * gap)
             if q > reach:
                 continue
             p, d = along(path, q)
@@ -169,7 +192,7 @@ def arrows(st) -> list:
                 continue
             up /= np.linalg.norm(up)
             face = np.cross(up, d)  # toward the lens
-            s = size * k / 1.0 * ease(min(q, 1 - q, max(reach - q, 0) + (1e9 if reach >= 1 else 0)) * total / 9.0)
+            s = size * k / 1.0 * ease(min(q, 1 - q, max(reach - q, 0) + (1e9 if reach >= 1 else 0)) * total / FADE.get(path, 9.0))
             if s < 0.12 * size * k:
                 continue
             m = np.eye(4)
@@ -179,7 +202,45 @@ def arrows(st) -> list:
     return out[:ARROWS]
 
 
-MOTES = 520
+def drawn_rate(flow) -> float:
+    """How much gas a flow's arrows stand for, by eye: their area times how many pass in a frame (an arrow's own length is 16 mm at size 1)."""
+    path, gap, size, speed = flow[0], *flow[1:4]
+    n = max(1, int(_length(path)[1][-1] / gap))
+    return size ** 2 * speed * n / _length(path)[1][-1]
+
+
+def bypass_share(flows) -> float | None:
+    """The share of the exhaust in the top of the scroll that goes round the wheel (None: neither way is drawn)."""
+    by = {f[0]: drawn_rate(f) for f in flows}
+    a, b = by.get("bypass", 0.0), by.get("scroll top", 0.0)
+    return a / (a + b) if a + b else None
+
+
+JACKET = dict(x=(-14.0, 18.0), r=(11.5, 22.5), face=-3.2)  # the water's own bounds (turbo_geom.coolant), and how far a mark may tip out of its sawn face where it dives or comes up
+
+
+def in_jacket(P, margin=0.0) -> np.ndarray:
+    """Which points (mm, the turbo's frame) are in the water, `margin` mm from every wall. What lies on the sawn face counts as in it: the
+    two oil ways are iron there however near the lens a mark floats."""
+    P = np.asarray(P, float).reshape(-1, 3)
+    x, y, z = P[:, 0], np.maximum(P[:, 1], 0.0), P[:, 2]
+    r = np.hypot(y, z)
+    ok = (P[:, 1] >= JACKET["face"]) & (x >= JACKET["x"][0] + margin) & (x <= JACKET["x"][1] - margin) & (r >= JACKET["r"][0] + margin) & (r <= JACKET["r"][1] - margin)
+    for lo, hi in (G.BOSS, G.SUMP):
+        ok &= ~((x > lo[0] - margin) & (x < hi[0] + margin) & (y < hi[1] + margin) & (z > lo[2] - margin) & (z < hi[2] + margin))
+    return ok
+
+
+def jacket_marks(st) -> np.ndarray:
+    """The nose, the tail and the two barbs of every coolant arrow drawn (mm, the turbo's frame)."""
+    out = []
+    for m, _ in arrows(dict(st, flows=[f for f in st["flows"] if f[0].startswith("jacket")])):
+        corners = np.array([(8.0, 0, 0), (-8.0, 0, 1.7), (-8.0, 0, -1.7), (0.5, 0, 4.6), (0.5, 0, -4.6)])
+        out.append((corners @ m[:3, :3].T + m[:3, 3]) / (G.MM * G.SCALE) - G.STATIONS["turbo"])
+    return np.concatenate(out) if out else np.zeros((0, 3))
+
+
+MOTES, MIST, TANK = 1500, 2200, 1100
 
 
 @functools.lru_cache(maxsize=None)
@@ -188,6 +249,9 @@ def _seeds():
     r = 40.0 * np.sqrt(g.random(MOTES))
     a = g.random(MOTES) * math.pi
     return r * np.cos(a), np.maximum(r * np.sin(a), 0.5) - 3.0, g.random(MOTES), g.random((MOTES, 3)), g.random(MOTES)
+
+
+MOTE_R, MIST_R = (0.17, 0.26), (0.09, 0.15)  # mm: the least radius and its spread (review 1: 0.40 + 0.55 and 0.30 + 0.45 were beads)
 
 
 def motes(st) -> tuple[np.ndarray, np.ndarray]:
@@ -201,25 +265,52 @@ def motes(st) -> tuple[np.ndarray, np.ndarray]:
     P[:, 2] = np.clip(P[:, 2], low, top + 8.0)
     P[:, :2] *= np.minimum(1.0, 41.5 / np.maximum(np.hypot(P[:, 0], P[:, 1]), 1e-9))[:, None]  # (inside the liner, however hard it shakes)
     n = np.arange(MOTES) / MOTES
-    R = np.where(n < max(st["air"], st["fire"]), 0.40 + 0.55 * size, 0.0)
-    if st["fire"] > 0:
-        R = R * 0.85
+    R = (MOTE_R[0] + MOTE_R[1] * size) * np.clip((max(st["air"], st["fire"]) - n) / 0.02, 0, 1)  # (the last few shrink away or grow in: none pops)
     return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
 
 
 def spray(st) -> tuple[np.ndarray, np.ndarray]:
     """The water and alcohol: a fine mist from the nozzle down the runner."""
     g = np.random.default_rng(9)
-    n = 360
+    n = MIST
     q = (g.random(n) + 0.055 * st["frame"] * (0.7 + 0.6 * g.random(n))) % 1.0
     q = q * st["mist"]
     tip = np.array([-145.6, 1.0, G.HEAD_Z + 58.0])
     d = np.array([0.93, 0.0, -0.36])
-    a, r = g.random(n) * 2 * math.pi, np.sqrt(g.random(n))
-    P = tip + q[:, None] * 62.0 * d + np.stack([np.zeros(n), np.abs(np.sin(a)) * r, np.cos(a) * r], 1) * (0.6 + 9.0 * q)[:, None]
+    a, r = g.random(n) * 2 * math.pi, g.random(n) ** 0.8
+    P = tip + q[:, None] * 62.0 * d + np.stack([np.zeros(n), np.abs(np.sin(a)) * r, np.cos(a) * r], 1) * (0.5 + 10.0 * q)[:, None]
     P[:, 2] += 9.5 * q ** 2 * 1.4
-    R = np.where(np.arange(n) / n < min(1.0, 3 * st["mist"]), 0.30 + 0.45 * g.random(n), 0.0) if st["mist"] > 0 else np.zeros(n)
+    R = np.where(np.arange(n) / n < min(1.0, 3 * st["mist"]), MIST_R[0] + MIST_R[1] * g.random(n), 0.0) if st["mist"] > 0 else np.zeros(n)
     return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
+
+
+@functools.lru_cache(maxsize=None)
+def _tank_seeds():
+    g = np.random.default_rng(80)
+    return g.random((TANK, 3)), g.random((TANK, 3)), g.random(TANK)
+
+
+def tank(st) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(centres in the world, radii of the cooled motes, radii of those still hot) in the opened tank: it is full of air all along, and the
+    cooled share st['tank'] of it stands as a level from the floor up."""
+    q, j, size = _tank_seeds()
+    f = st["clock"] / FPS
+    P = G.tank_air(np.clip(q + 0.016 * np.sin(2 * math.pi * (0.6 * f * (0.6 + j) + j)), 0.0, 1.0))
+    R = (0.55 + 0.45 * size) * (1.0 if st["tank"] > 0 else 0.0)
+    cool = q[:, 2] < st["tank"]
+    return (P + np.asarray(G.STATIONS["cooler"])) * G.MM * G.SCALE, np.where(cool, R, 0.0) * G.MM * G.SCALE, np.where(cool, 0.0, R) * G.MM * G.SCALE
+
+
+SHOCK_FROM, SHOCK_R = (35.0, 4.0, G.HEAD_Z - 5.0), (6.0, 92.0)  # mm: the corner where the last of the charge goes off by itself; the front's radius there and across
+
+
+def shock(st):
+    """The matrix of the knock's front (a unit ring facing the lens), or None between blows."""
+    if st["shock"] < 0:
+        return None
+    k = G.MM * G.SCALE
+    r = SHOCK_R[0] + (SHOCK_R[1] - SHOCK_R[0]) * st["shock"]
+    return mat((np.asarray(G.STATIONS["engine"]) + SHOCK_FROM) * k, np.diag([r * k, k, r * k]))
 
 
 # ---------------------------------------------------------------- groups: what a shot is about
@@ -230,12 +321,12 @@ GROUPS = {
     "compressor wheel": [("Compressor wheel", ALL)], "turbine wheel": [("Turbine wheel", lambda V: V[:, 0] > 24.0)],
     "both wheels": [("Compressor wheel", ALL), ("Turbine wheel", ALL)],
     "shaft end": [("Slice shaft", lambda V: V[:, 1] < 1.0)], "crank": [("Crank", lambda V: V[:, 1] < 26.0)],
-    "piston": [("Piston", lambda V: V[:, 1] < 20.0)], "cylinder": [("Barrel", lambda V: (V[:, 1] < 30) & (np.abs(V[:, 0]) < 54))],
+    "piston": [("Piston", lambda V: V[:, 1] < 20.0), ("Piston damaged", lambda V: V[:, 1] < 20.0)], "cylinder": [("Barrel", lambda V: (V[:, 1] < 30) & (np.abs(V[:, 0]) < 54))],
     "intake valve": [("Intake valve", ALL)], "exhaust valve": [("Exhaust valve", ALL)], "runner": [("Runner", ALL)], "exhaust stub": [("Exhaust stub", ALL)],
     "outer film": [("Slice outer film", lambda V: V[:, 1] < 1.0)], "inner film": [("Slice inner film", lambda V: V[:, 1] < 1.0), ("Coke inner", ALL)],
     "journal bearing": [("Slice bearing", lambda V: V[:, 1] < 1.0)], "oil films": [("Oil films", lambda V: (V[:, 1] < 0.6) & (np.abs(V[:, 2]) < 8.0))],
     "coolant": [("Coolant", lambda V: V[:, 1] < 0.6)], "heat shield": [("Heat shield", ALL)],
-    "actuator": [("Actuator", ALL)], "flap": [("Wastegate", lambda V: V[:, 2] < 6.0)], "wastegate": [("Wastegate", ALL)],
+    "actuator": [("Actuator", ALL)], "gauge": [("Gauge", lambda V: V[:, 2] > 66.0)], "coin": [("Coin", ALL)], "flap": [("Wastegate", lambda V: V[:, 2] < 6.0)], "wastegate": [("Wastegate", ALL)],
     "nozzle": [("Nozzle", ALL)], "compressor": [("Compressor housing", lambda V: (V[:, 1] < 30) & (V[:, 0] > -72))],
     "scroll": [("Compressor housing", lambda V: (V[:, 1] < 12) & (V[:, 2] > 30) & (V[:, 2] < 69))],
     "turbine": [("Turbine housing", lambda V: V[:, 1] < 12)],
@@ -290,12 +381,12 @@ JOINTS = [dict(a=a, b=b) for a, b in [
     ("slice_housing", "bench"), ("slice_oil", "slice_housing"), ("slice_bearing", "slice_oil"), ("slice_shaft", "slice_oil"), ("coke", "slice_oil"),
     ("crankcase", "bench"), ("barrel", "crankcase"), ("head", "barrel"), ("intake_valve", "head"), ("exhaust_valve", "head"), ("piston", "barrel"), ("rod", "piston"), ("crank", "rod"), ("crank", "crankcase"),
     ("runner", "head"), ("exhaust_stub", "head"), ("nozzle", "runner"),
-    ("hot_tank", "bench"), ("cool_tank", "bench"), ("cooler_tubes", "hot_tank"), ("cooler_tubes", "cool_tank"), ("cooler_fins", "cooler_tubes")]]
+    ("hot_tank", "bench"), ("cool_tank", "bench"), ("cooler_tubes", "hot_tank"), ("cooler_tubes", "cool_tank"), ("cooler_fins", "cooler_tubes"), ("gauge", "compressor_housing"), ("coin_stand", "bench"), ("coin", "coin_stand")]]
 # pairs whose surfaces may cross: a liquid in its passage, a pin in its hole, a press fit, a bolted flange, a pipe let into a wall
 SEATS = {frozenset(p) for p in [
     ("compressor_wheel", "turbine_wheel"), ("oil", "centre_housing"), ("oil", "journal_bearing"), ("oil", "stand"), ("coolant", "centre_housing"), ("wastegate", "turbine_housing"), ("actuator_rod", "bracket"),
     ("actuator_rod", "actuator"), ("bracket", "centre_housing"), ("slice_oil", "slice_housing"), ("slice_oil", "coke"), ("coke", "slice_housing"), ("coke", "slice_bearing"), ("intake_valve", "head"), ("exhaust_valve", "head"),
-    ("runner", "head"), ("exhaust_stub", "head"), ("nozzle", "runner"), ("piston", "rod")]}
+    ("runner", "head"), ("exhaust_stub", "head"), ("nozzle", "runner"), ("piston", "rod"), ("gauge", "compressor_housing"), ("coin", "coin_stand")]}
 
 
 def joints(st) -> list:

@@ -33,27 +33,33 @@ CLAIMS = [
     claim(4, "spins", "spin", ("turbine wheel",)),
     claim(4, "degrees", "visible", ("turbine wheel",), card="1,050°C"),
     claim(4, "oil", "visible", ("oil films",)),
-    claim(4, "outside", "visible", ("outer film",)),
-    claim(4, "inside", "visible", ("inner film",)),
+    claim(4, "outside", "event", ("outer film",), key="outer", to=True),
+    claim(4, "inside", "event", ("inner film",), key="inner", to=True),
     claim(4, "journal", "visible", ("journal bearing",)),
     claim(4, "bake", "event", ("inner film",), key="baked", to=True),
     claim(4, "coolant", "visible", ("coolant",)),
     claim(4, "shield", "visible", ("heat shield",)),
     claim(5, "problem", "visible", ("compressor",)),
-    claim(5, "boost", "visible", ("compressor",)),
+    claim(5, "boost", "event", ("gauge",), key="overboost", to=True),
     claim(5, "knock", "event", ("cylinder",), key="knocking", to=True),
+    claim(5, "damaged", "event", ("piston",), key="damaged", to=True),
     claim(5, "pressure", "visible", ("actuator",)),
+    claim(5, "one", "event", ("actuator",), key="pressed", to=True),
     claim(5, "opens", "event", ("flap",), key="open", to=True),
     claim(5, "skips", "visible", ("flap",)),
     claim(5, "climbing", "visible", ("compressor",)),
+    claim(5, "stops", "visible", ("gauge",)),
     claim(5, "wastegate", "visible", ("wastegate",), card="WASTEGATE"),
-    claim(5, "held", "visible", ("flap",)),
+    claim(5, "1962", "visible", ("wastegate",), card="1962"),
+    claim(5, "held", "visible", ("wastegate",)),
     claim(5, "sprayed", "event", ("nozzle",), key="sprayed", to=True),
     claim(6, "gets", "event", ("scroll",), key="heated", to=True),
     claim(6, "boost", "visible", ("compressor",)),
     claim(6, "fahrenheit", "visible", ("hot tank",)),
     claim(6, "thinner", "visible", ("cylinder",)),
+    claim(6, "knocks", "event", ("cylinder",), key="knocking", to=True),
     claim(6, "through", "event", ("open tubes",), key="through", to=True),
+    claim(6, "70", "event", ("cool tank",), key="cooled", to=True),
     claim(6, "effective", "visible", ("cool tank",)),
     claim(6, "intercooler", "visible", ("intercooler",), card="INTERCOOLER"),
     claim(7, "spins", "spin", ("turbine wheel",)),
@@ -66,7 +72,8 @@ CLAIMS = [
 
 # the subjects measured in each shot
 SUBJECTS = {s["label"]: ((s["subject"] or s["part"]["name"]),) for s in tl.SHOTS}
-SUBJECTS.update({"A1-hook": ("both wheels", "compressor wheel", "turbine wheel"), "C4-shaft": ("both wheels", "compressor wheel", "turbine wheel"), "G6-loop": ("both wheels", "turbine wheel")})
+SUBJECTS.update({"A1-hook": ("turbine wheel", "coin"), "C4-shaft": ("both wheels", "compressor wheel", "turbine wheel"), "G6-loop": ("turbine wheel", "coin"),
+                 "E1-boost": ("compressor", "gauge"), "E2-knock": ("cylinder", "piston"), "E6-stops": ("compressor", "gauge")})
 
 
 def project(cam, V):

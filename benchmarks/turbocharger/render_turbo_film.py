@@ -110,6 +110,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     sc.cycles.max_bounces, sc.cycles.transmission_bounces, sc.cycles.glossy_bounces, sc.cycles.diffuse_bounces = 7, 2, 4, 3
     sc.cycles.caustics_refractive = sc.cycles.caustics_reflective = False
     sc.cycles.sample_clamp_indirect = 5.0
+    sc.cycles.transparent_max_bounces = 32  # (the mist is specks with soft edges, many deep)
     sc.render.fps = tl.FPS
     cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Lens"))
     cam.rotation_mode = "QUATERNION"
@@ -122,7 +123,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     yard = TS.build_yard(Mt)
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, marks=marks, yard=yard, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
-    ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in ("Oil films", "Slice outer film", "Slice inner film", "Slice feed", "Coolant", "Coke inner", "Coke outer")], R=DAYLIGHT, world="keep")
+    ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in ("Oil films", "Slice outer film", "Slice inner film", "Slice feed", "Coolant", "Coke inner", "Coke outer", "Gauge face", "Gauge needle", "Coin")], R=DAYLIGHT, world="keep")
     ctx["cards"] = force_gpu(sc)
     return ctx
 
@@ -246,8 +247,10 @@ def pose_only(ctx, st):
             o.matrix_world = Matrix(P[name].tolist())
             shown.append(o)
     baked = sim.ease(st["baked"])
-    for name in ("Oil films", "Slice outer film", "Slice inner film", "Slice feed"):
-        ctx["objs"][name].color = (baked if name.startswith("Slice") else 0.0, 0, 0, 1)
+    # (turbo_set.oil reads baked, filled and put back; the turbine's metal how hot it is; the damaged piston its molten edge)
+    for name, colour in (("Oil films", (0.0, 1.0, 0.0)), ("Slice feed", (baked, 1.0, 0.0)), ("Slice outer film", (baked, st["film_out"], st["dim"])), ("Slice inner film", (baked, st["film_in"], 0.0)),
+                         ("Turbine wheel", (st["glow"], 0, 0)), ("Turbine housing", (st["glow"], 0, 0)), ("Piston damaged", (st["melt"], 0, 0))):
+        ctx["objs"][name].color = (*colour, 1)
     marks = sim.arrows(st) if ctx["fx"] else []
     for i, o in enumerate(ctx["marks"]["arrows"]):
         _show(o, i < len(marks))
@@ -260,9 +263,17 @@ def pose_only(ctx, st):
     ctx["marks"]["air"].set(C, none if burn or not ctx["fx"] else r)
     ctx["marks"]["fire"].set(C, r if burn and ctx["fx"] else none)
     ctx["marks"]["air"].obj.color = (*((0.72, 0.47, 0.30) if st["heat"] > 0.5 else sim.AIR), 1)
-    ctx["marks"]["fire"].obj.color = (*((1.0, 0.30, 0.05) if st["knock"] > 0.5 else sim.HOT), 1)
+    ctx["marks"]["fire"].obj.color = (*((1.0, 0.26, 0.035) if st["knock"] > 0.5 else sim.HOT), 1)
     ctx["marks"]["mist"].set(*sim.spray(st))
     ctx["marks"]["mist"].obj.color = (0.86, 0.93, 1.0, 1)
+    C, cooled, hot = sim.tank(st)
+    ctx["marks"]["cooled"].set(C, cooled if ctx["fx"] else 0 * cooled)
+    ctx["marks"]["hot"].set(C, hot if ctx["fx"] else 0 * hot)
+    ctx["marks"]["cooled"].obj.color, ctx["marks"]["hot"].obj.color = (*sim.COOL, 1), (*sim.WARM, 1)
+    m = sim.shock(st) if ctx["fx"] else None
+    _show(ctx["marks"]["shock"], m is not None)
+    if m is not None:
+        ctx["marks"]["shock"].matrix_world = Matrix(m.tolist())
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 400.0))
@@ -283,8 +294,8 @@ def place(ctx, st):
     measured = {n: _group_verts(ctx, st, n) for n in names}
     ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}  # (what the still check's set views look at)
     ctx["points"] = {n: V for n, (V, _) in measured.items()}
-    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "spin", "shaft", "crank", "flap", "inlet", "outlet", "air", "fire", "knock", "mist", "baked", "heat", "reach", "events")}
-    info["flows"] = [list(f[:1]) + list(f[1:4]) for f in st["flows"]]
+    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "spin", "shaft", "crank", "flap", "inlet", "outlet", "air", "fire", "knock", "mist", "baked", "heat", "reach", "events", *tl.ACTS)}
+    info["flows"] = [[*f[:4], list(f[4]), list(f[5]), f[6]] for f in st["flows"]]
     info["points"] = {}
     boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
     info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))
@@ -314,8 +325,8 @@ def hero(ctx, st):
 
 
 def no_blur(ctx, st):
-    """The arrows: one that reaches its path's end starts again at the other, and would smear across the picture."""
-    return ctx["marks"]["arrows"]
+    """The arrows and the knock's front: one that reaches its path's end starts again at the other, and would smear across the picture."""
+    return [*ctx["marks"]["arrows"], ctx["marks"]["shock"]]
 
 
 # ---------------------------------------------------------------- the checks

@@ -70,6 +70,25 @@ def info_colour(mt):
     return _n(mt, "ShaderNodeObjectInfo").outputs["Color"]
 
 
+def attribute(mt, name):
+    """A number the mesh carries at its points (0 on a mesh without it)."""
+    a = _n(mt, "ShaderNodeAttribute")
+    a.attribute_name = name
+    return a.outputs["Fac"]
+
+
+def see_through(mt, share):
+    """Lets the picture behind through where share (0..1) falls short of 1."""
+    nt = mt.node_tree
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    mix, clear = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeBsdfTransparent")
+    nt.links.new(share, mix.inputs[0])
+    nt.links.new(clear.outputs[0], mix.inputs[1])
+    nt.links.new(R.bsdf(mt).outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return mt
+
+
 def shine(mt, colour, strength):
     b = R.bsdf(mt)
     for v, name in ((colour, "Emission Color"), (strength, "Emission Strength")):
@@ -111,16 +130,40 @@ def machined(name, tone, rough=0.26, lines=(420.0, 30.0, 30.0), metal=1.0, smear
 
 
 def hot_wheel():
-    """Cast nickel alloy, dark with scale; it glows where the gas strikes it (the blades' outer tips) and fades to the hub and the outlet."""
-    mt = cast("Hot turbine wheel", (0.25, 0.215, 0.19), 0.46, 0.9, size=0.10, bump=0.25)
-    x, y, z = WW._sep(mt, WW._co(mt))[:3]
-    r = M(mt, "SQRT", M(mt, "ADD", mul(mt, y, y), mul(mt, z, z)))
-    k = mul(mt, WW._ramp(mt, r, 9.0 * K, 23.0 * K), WW._ramp(mt, x, 56.0 * K, 27.0 * K, 0.30, 1.0), WW._ramp(mt, x, 20.0 * K, 25.0 * K))
-    spots = WW._ramp(mt, WW._noise(mt, WW._co(mt), 30.0, 4.0), 0.25, 0.75, 0.72, 1.0)
-    return shine(mt, WW._mix(mt, k, (0.55, 0.018, 0.002), (1.0, 0.125, 0.010)), mul(mt, k, spots, HEAT["wheel"]))
+    """Cast nickel alloy: worn bright up the blades, dark with scale down at the hub. Only the outer tips glow, where the gas strikes them
+    (the mesh carries where: "glow"); the object's colour (red) says how hot the wheel is, 0 with the engine off."""
+    mt = cast("Hot turbine wheel", (0.40, 0.37, 0.345), 0.36, 1.0, size=0.10, bump=0.18)
+    b = R.bsdf(mt)
+    scale = b.inputs["Base Color"].links[0].from_socket
+    finish(mt, WW._mix(mt, WW._ramp(mt, attribute(mt, "up"), 0.0, 0.75), WW._hsv(mt, scale, s=0.9, v=0.26), scale))
+    spots = WW._ramp(mt, WW._noise(mt, WW._co(mt), 30.0, 4.0), 0.25, 0.75, 0.75, 1.0)
+    k = mul(mt, attribute(mt, "glow"), spots, WW._sep(mt, info_colour(mt))[0])
+    return shine(mt, WW._mix(mt, k, (0.50, 0.012, 0.001), (1.0, 0.085, 0.004)), mul(mt, k, HEAT["wheel"]))
 
 
-HEAT = {"wheel": 1.25, "scroll": 0.55, "arrow": 0.55, "ember": 1.5}
+def wheel_aluminium():
+    """The compressor's: milled, then blasted; its hub and the floor between the blades are darker, so that each blade stands out."""
+    mt = machined("Wheel aluminium", (0.74, 0.74, 0.735), 0.35, (60.0, 260.0, 260.0), smear=0.05)
+    skin = R.bsdf(mt).inputs["Base Color"].links[0].from_socket
+    return finish(mt, WW._mix(mt, WW._ramp(mt, attribute(mt, "up"), 0.0, 0.9), WW._hsv(mt, skin, v=0.24), skin))
+
+
+def burnt_aluminium():
+    """A piston after knock ("burn" on the mesh): soot round the bite, bare torn metal in it, red while it is still hot (the object's colour)."""
+    mt = machined("Burnt aluminium", (0.86, 0.86, 0.855), 0.20, (60.0, 260.0, 260.0))
+    skin, burn = R.bsdf(mt).inputs["Base Color"].links[0].from_socket, attribute(mt, "burn")
+    co = WW._co(mt)
+    bare = WW._ramp(mt, burn, 0.80, 0.97)
+    soot = WW._ramp(mt, M(mt, "ADD", burn, mul(mt, M(mt, "SUBTRACT", WW._noise(mt, co, 40.0, 5.0), 0.5), 0.80)), 0.12, 0.62)
+    lumps = WW._noise(mt, co, 90.0, 4.0, 0.6)
+    col = WW._mix(mt, bare, WW._mix(mt, soot, skin, (0.018, 0.016, 0.015)), WW._mix(mt, WW._ramp(mt, lumps, 0.40, 0.62), (0.022, 0.019, 0.017), (0.20, 0.185, 0.17)))
+    fine = R.bsdf(mt).inputs["Normal"].links[0].from_socket
+    finish(mt, col, WW._mixf(mt, soot, 0.24, 0.62), None, WW._bump(mt, mul(mt, lumps, burn), 0.55, 0.004, fine))
+    hot = WW._sep(mt, info_colour(mt))[0]
+    return shine(mt, (1.0, 0.070, 0.004), mul(mt, bare, hot, WW._ramp(mt, lumps, 0.35, 0.65), 0.75))
+
+
+HEAT = {"wheel": 0.55, "scroll": 0.40, "arrow": 0.55, "ember": 1.35}
 
 
 def hot_iron():
@@ -128,7 +171,7 @@ def hot_iron():
     mt = cast("Hot cast iron", (0.105, 0.088, 0.078), 0.70, 0.55, rust=0.75)
     a = _n(mt, "ShaderNodeAttribute")
     a.attribute_name = "heat"
-    k = mul(mt, a.outputs["Fac"], WW._ramp(mt, WW._noise(mt, WW._co(mt), 26.0, 4.0), 0.25, 0.75, 0.55, 1.0))
+    k = mul(mt, a.outputs["Fac"], WW._ramp(mt, WW._noise(mt, WW._co(mt), 26.0, 4.0), 0.25, 0.75, 0.55, 1.0), WW._sep(mt, info_colour(mt))[0])
     return shine(mt, (1.0, 0.13, 0.018), mul(mt, k, HEAT["scroll"]))
 
 
@@ -143,19 +186,51 @@ def scorched():
     return finish(mt, WW._mix(mt, WW._ramp(mt, r, 23.0 * K, 30.0 * K), col, (0.60, 0.56, 0.50)))
 
 
-def oil():
-    """Fresh engine oil lying in a gap: honey over the metal, wet; the object's colour (red) says how far it has baked."""
-    mt = R.pbr("Engine oil", (0.42, 0.17, 0.018), 0.10, 0.0, Coat_Weight=1.0, Coat_Roughness=0.03)
-    k = WW._sep(mt, info_colour(mt))[0]
-    streak = WW._ramp(mt, WW._noise(mt, WW._co(mt), 40.0, 3.0), 0.3, 0.7)
-    fresh = WW._mix(mt, streak, (0.36, 0.135, 0.012), (0.20, 0.062, 0.006))
-    return finish(mt, WW._mix(mt, k, fresh, (0.012, 0.009, 0.007)), WW._mixf(mt, k, 0.09, 0.75))
+DEEP, AMBER = (0.040, 0.0150, 0.0020), (0.150, 0.0560, 0.0060)
+
+
+def oil(name="Engine oil", ring=False):
+    """Fresh engine oil in a gap: dark and wet, amber only where it stands thick, with streaks along its flow. The object's colour says how far
+    it has baked (red), how much of the gap is filled, from the feed at the top down both sides (green), and whether it is put back so
+    that the other film leads (blue). ring: a film of the end-on slice, thin and dark at its two metal walls."""
+    mt = R.pbr(name, AMBER, 0.07, 0.0, Coat_Weight=1.0, Coat_Roughness=0.02, IOR=1.48)
+    co = WW._co(mt)
+    baked, full, back = WW._sep(mt, info_colour(mt))[:3]
+    x, y, z = WW._sep(mt, co)[:3]
+    streak = stretched(mt, co, (46.0, 46.0, 9.0), 1.5)  # (long folds down the passage: blotches read as rust)
+    thick = WW._ramp(mt, streak, 0.25, 0.80)
+    dry = None
+    if ring:
+        r = M(mt, "SQRT", M(mt, "ADD", mul(mt, x, x), mul(mt, z, z)))
+        off = lambda a, b: M(mt, "ABSOLUTE", M(mt, "SUBTRACT", r, (a + b) / 2 * G.SL * K))  # noqa: E731
+        wall = M(mt, "MINIMUM", off(G.SHAFT_R, G.FILM_IN), off(G.BEARING_OUT, G.BORE))
+        way = M(mt, "DIVIDE", M(mt, "ARCCOSINE", M(mt, "MULTIPLY", M(mt, "DIVIDE", z, r), 0.9999)), math.pi)  # 0 at the feed, 1 at the bottom
+        vec = _n(mt, "ShaderNodeCombineXYZ")
+        for v, sock in ((mul(mt, way, 5.0), "X"), (mul(mt, r, 160.0), "Y"), (M(mt, "SIGN", x), "Z")):
+            _l(mt, v, vec.inputs[sock])
+        thick = mul(mt, WW._ramp(mt, wall, 0.60 * K, 0.12 * K), WW._ramp(mt, WW._noise(mt, vec.outputs[0], 1.6, 4.0, 0.6, 0.8), 0.30, 0.62, 0.35, 1.0))
+        dry = WW._ramp(mt, M(mt, "SUBTRACT", way, mul(mt, full, 1.04)), -0.03, 0.0)
+    fresh = WW._mix(mt, thick, DEEP, AMBER)
+    fresh = WW._mix(mt, mul(mt, back, 0.80), fresh, (0.012, 0.0085, 0.006))
+    col, rough = WW._mix(mt, baked, fresh, (0.012, 0.009, 0.007)), WW._mixf(mt, baked, 0.07, 0.75)
+    if ring:
+        col, rough = WW._mix(mt, dry, col, (0.008, 0.008, 0.008)), WW._mixf(mt, dry, rough, 0.85)
+        b = R.bsdf(mt)
+        _l(mt, M(mt, "SUBTRACT", 1.0, dry), b.inputs["Coat Weight"])
+    return finish(mt, col, rough, None, WW._bump(mt, streak, 0.10, 0.0012))
 
 
 def coolant():
-    mt = R.pbr("Coolant", (0.030, 0.17, 0.145), 0.08, 0.0, Coat_Weight=1.0, Coat_Roughness=0.03)
-    wave = WW._noise(mt, WW._co(mt), 34.0, 3.0)
-    return finish(mt, WW._mix(mt, WW._ramp(mt, wave, 0.3, 0.7), (0.020, 0.105, 0.088), (0.011, 0.060, 0.054)))
+    """Water with antifreeze in cast iron: a dull grey green, deeper at its walls, light lying in slow folds. (0.030, 0.17, 0.145) was paper."""
+    mt = R.pbr("Coolant", (0.06, 0.08, 0.075), 0.07, 0.0, Coat_Weight=1.0, Coat_Roughness=0.02, IOR=1.33)
+    co = WW._co(mt)
+    x, y, z = WW._sep(mt, co)[:3]
+    r = M(mt, "SQRT", M(mt, "ADD", mul(mt, y, y), mul(mt, z, z)))
+    deep = mul(mt, WW._ramp(mt, r, 11.5 * K, 15.0 * K), WW._ramp(mt, r, 22.5 * K, 18.0 * K, 0.25, 1.0))
+    fold = WW._noise(mt, co, 26.0, 3.0, 0.5, 2.2)
+    light = mul(mt, WW._ramp(mt, fold, 0.44, 0.60), WW._ramp(mt, fold, 0.76, 0.60))
+    col = WW._mix(mt, deep, (0.014, 0.020, 0.0195), (0.060, 0.082, 0.078))
+    return finish(mt, WW._mix(mt, mul(mt, light, 0.55), col, (0.150, 0.185, 0.178)), None, None, WW._bump(mt, fold, 0.22, 0.004))
 
 
 def carbon():
@@ -180,10 +255,36 @@ def mark():
 
 
 def mote(name, k):
-    mt = R.pbr(name, (0.8, 0.8, 0.8), 0.5)
+    """A speck, not a bead: solid only in its middle, gone at its edge."""
+    mt = R.pbr(name, (0.8, 0.8, 0.8), 0.9)
     c = info_colour(mt)
     _l(mt, c, R.bsdf(mt).inputs["Base Color"])
-    return shine(mt, c, k)
+    shine(mt, c, k)
+    edge = _n(mt, "ShaderNodeLayerWeight", Blend=0.5).outputs["Facing"]
+    return see_through(mt, WW._ramp(mt, edge, 0.20, 0.85, 1.0, 0.0))
+
+
+def front():
+    """The knock's own flame front: brightest just behind its leading edge ("front" on the mesh), nothing in front of it."""
+    mt = R.pbr("Shock fx", (0.0, 0.0, 0.0), 1.0)
+    k = attribute(mt, "front")
+    shine(mt, WW._mix(mt, k, (1.0, 0.08, 0.004), (1.0, 0.36, 0.055)), mul(mt, k, 3.2))
+    x, _, z = WW._sep(mt, _n(mt, "ShaderNodeNewGeometry").outputs["Position"])[:3]
+    # it stays in the chamber: the head's sawn ports would show it above, and it runs out past the barrel
+    room = mul(mt, M(mt, "LESS_THAN", z, G.HEAD_Z * K), M(mt, "LESS_THAN", M(mt, "ABSOLUTE", M(mt, "SUBTRACT", x, G.STATIONS["engine"][0] * K)), G.BORE_R * K))
+    return see_through(mt, mul(mt, WW._ramp(mt, k, 0.0, 0.8, 0.0, 0.92), room))
+
+
+def sawn_rubber():
+    return finish(R.pbr("Sawn rubber", (0.085, 0.083, 0.080), 0.80))
+
+
+def nickel():
+    """A coin's: worn cupronickel, dirt in its low places."""
+    mt = machined("Coin nickel", (0.66, 0.62, 0.56), 0.30, (30.0, 30.0, 30.0), smear=0.06)
+    skin = R.bsdf(mt).inputs["Base Color"].links[0].from_socket
+    ao = _n(mt, "ShaderNodeAmbientOcclusion", Distance=0.004)
+    return finish(mt, WW._mix(mt, WW._ramp(mt, ao.outputs["AO"], 0.35, 0.95), (0.055, 0.048, 0.040), skin))
 
 
 def bench_steel():
@@ -208,10 +309,12 @@ def materials() -> dict:
         "cast iron": cast("Cast iron", (0.150, 0.142, 0.135), 0.60, 0.7, rust=0.30), "hot iron": hot_iron(), "sawn iron": machined("Sawn iron", (0.47, 0.455, 0.435), 0.34),
         "cast aluminium": cast("Cast aluminium", (0.46, 0.46, 0.45), 0.48, 0.95, size=0.13, bump=0.35), "sawn aluminium": machined("Sawn aluminium", (0.83, 0.83, 0.82), 0.27),
         "milled aluminium": machined("Milled aluminium", (0.86, 0.86, 0.855), 0.20, (60.0, 260.0, 260.0)), "stainless": machined("Stainless steel", (0.55, 0.52, 0.48), 0.32, (90.0, 90.0, 300.0)), "scorched": scorched(),
-        "steel": machined("Ground steel", (0.56, 0.56, 0.565), 0.24, (240.0, 60.0, 60.0)), "zinc": machined("Zinc plate", (0.62, 0.60, 0.53), 0.38, (30.0, 30.0, 30.0)), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.50, 0.3, rust=0.15),
-        "bronze": machined("Bearing bronze", (0.62, 0.36, 0.155), 0.28, (300.0, 40.0, 40.0)), "brass": machined("Brass", (0.66, 0.47, 0.19), 0.30), "oil": oil(), "coolant": coolant(), "carbon": carbon(), "rubber hose": rubber(),
+        "steel": machined("Ground steel", (0.56, 0.56, 0.565), 0.24, (240.0, 60.0, 60.0)), "zinc": machined("Zinc plate", (0.62, 0.60, 0.53), 0.38, (30.0, 30.0, 30.0)), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.50, 0.6, rust=0.15),
+        "bronze": machined("Bearing bronze", (0.70, 0.49, 0.32), 0.30, (300.0, 40.0, 40.0)), "brass": machined("Brass", (0.66, 0.47, 0.19), 0.30), "oil": oil(), "film oil": oil("Film oil", ring=True), "coolant": coolant(), "carbon": carbon(), "rubber hose": rubber(),
         "hot wheel": hot_wheel(), "brazed aluminium": machined("Brazed aluminium", (0.40, 0.40, 0.395), 0.42), "fin foil": machined("Fin foil", (0.46, 0.455, 0.445), 0.40), "bench steel": bench_steel(),
         "arrow": mark(), "air mote": mote("Air fx", 0.22), "ember": mote("Ember fx", HEAT["ember"]), "ground": ground(),
+        "wheel aluminium": wheel_aluminium(), "burnt aluminium": burnt_aluminium(), "sawn rubber": sawn_rubber(), "shock": front(), "coin nickel": nickel(),
+        "dial white": R.pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": R.pbr("Dial black", (0.012, 0.012, 0.012), 0.45), "dial red": R.pbr("Dial red", (0.42, 0.020, 0.012), 0.45),
     }
 
 
@@ -272,6 +375,11 @@ def heat_attribute(o):
     at.data.foreach_set("value", heat.astype(np.float32))
 
 
+def points_carry(o, name, values):
+    """Gives a mesh a number at each of its points (the order is turbo_geom's own)."""
+    o.data.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.asarray(values, np.float32))
+
+
 def build_parts(Mt) -> dict:
     out = {}
     for name, ((V, F, fm), _, part, mats) in G.parts().items():
@@ -279,6 +387,12 @@ def build_parts(Mt) -> dict:
         if len(slots) == 1:
             fm = [0] * len(F)
         o = out[name] = obj(name, np.asarray(V) * K, F, slots, part, fm)
+        if name in ("Turbine wheel", "Compressor wheel"):
+            points_carry(o, "up", G.wheel_marks(name)[0])
+        if name == "Turbine wheel":
+            points_carry(o, "glow", G.wheel_glow())
+        if name == "Piston damaged":
+            points_carry(o, "burn", G.piston_burn())
         if name == "Turbine housing":
             drilled(o, [(np.asarray(v) * K, f) for v, f in [G.port_cutter()]])
             heat_attribute(o)
@@ -291,24 +405,20 @@ def build_parts(Mt) -> dict:
     return out
 
 
-_ICO = None
-
-
-def _ico():
-    global _ICO
-    if _ICO is None:
-        bm = bmesh.new()
-        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
-        _ICO = np.array([v.co for v in bm.verts]), [tuple(v.index for v in f.verts) for f in bm.faces]
-        bm.free()
-    return _ICO
+def _ico(fine):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=fine, radius=1.0)
+    out = np.array([v.co for v in bm.verts]), [tuple(v.index for v in f.verts) for f in bm.faces]
+    bm.free()
+    return out
 
 
 class Cloud:
-    """A fixed number of small round grains; set() moves and sizes them (radius 0: gone)."""
+    """A fixed number of small round grains; set() moves and sizes them (radius 0: gone). tall: how far they are drawn out upward (sparks)."""
 
-    def __init__(self, name, n, mat):
-        V, F = _ico()
+    def __init__(self, name, n, mat, fine=2, tall=1.0):
+        V, F = _ico(fine)
+        V = V * (1.0, 1.0, tall)
         self.n, self.V = n, V
         faces = [tuple(i + k * len(V) for i in f) for k in range(n) for f in F]
         self.obj = obj(name, np.zeros((n * len(V), 3)), faces, [mat], "fx")
@@ -326,10 +436,18 @@ def build_marks(Mt) -> dict:
     arrows = [obj(f"Flow arrow {i:02d}", np.asarray(V), F, [Mt["arrow"]], "fx") for i in range(sim.ARROWS)]
     for o in arrows:
         o.visible_shadow = False
-    air, fire, mist = Cloud("Air fx", sim.MOTES, Mt["air mote"]), Cloud("Ember fx", sim.MOTES, Mt["ember"]), Cloud("Mist fx", 360, Mt["air mote"])
-    for c in (air, fire, mist):
-        c.obj.visible_shadow = False
-    return dict(arrows=arrows, air=air, fire=fire, mist=mist)
+    air, fire = Cloud("Air fx", sim.MOTES, Mt["air mote"]), Cloud("Ember fx", sim.MOTES, Mt["ember"], tall=1.6)
+    mist = Cloud("Mist fx", sim.MIST, Mt["air mote"], fine=1)
+    cooled, hot = Cloud("Tank cool fx", sim.TANK, Mt["air mote"]), Cloud("Tank hot fx", sim.TANK, Mt["air mote"])
+    # the knock's front: a flat ring of radius 1 facing the lens
+    r, k = np.array([0.50, 0.66, 0.80, 0.90, 0.955, 1.0]), np.array([0.0, 0.10, 0.35, 0.80, 1.0, 0.0])
+    q = np.linspace(0, 2 * math.pi, 120, endpoint=False)
+    V, F = G.grid(np.stack([r[None] * np.cos(q)[:, None], np.zeros((120, 6)), r[None] * np.sin(q)[:, None]], -1), close_u=True)
+    shock = obj("Shock fx", V, F, [Mt["shock"]], "fx")
+    points_carry(shock, "front", np.tile(k, 120))
+    for o in (air.obj, fire.obj, mist.obj, cooled.obj, hot.obj, shock):
+        o.visible_shadow = False
+    return dict(arrows=arrows, air=air, fire=fire, mist=mist, cooled=cooled, hot=hot, shock=shock)
 
 
 def build_yard(Mt):
