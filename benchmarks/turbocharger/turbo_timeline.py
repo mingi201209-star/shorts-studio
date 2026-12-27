@@ -202,7 +202,7 @@ CYL, RUN, TZ8 = (0, 0, 262), (-105, 0, 340), G._tz(8)
 
 SHOTS = [
     shot("A1-hook", 0.0, OPEN, "200,000 RPM", push=0.05, subject="both wheels"),
-    shot("A2-engine", (1, "25", 1, -0.30), look("engine", (0, 10, 96), -22, 5, 190, 0.08), part="crank", out="whip"),
+    shot("A2-engine", (1, "that's", 1, -0.50), look("engine", (0, 10, 96), -22, 5, 190, 0.08), part="crank", out="whip"),
     shot("B1-burn", (2,), look("engine", (0, 0, 250), 16, 8, 150, 0.10), subject="cylinder"),
     shot("B2-need", (2, "and"), look("engine", (-14, 0, 300), -14, 6, 96, 0.11), part="intake valve"),
     shot("B3-atmosphere", (2, "but"), look("engine", (-128, 0, 338), -24, 10, 150, 0.10), part="runner"),
@@ -227,7 +227,7 @@ SHOTS = [
     shot("E2-knock", (5, "the"), look("engine", (0, 0, 262), 12, 6, 118, 0.11), subject="cylinder"),
     shot("E3-pressure", (5, "so"), look("turbo", (22, 0, 136), 18, 7, 118, 0.08), part="actuator"),
     shot("E4-flap", (5, "a", 2), look("turbo", (54, 0, 68), 34, 6, 66, 0.10), part="flap"),
-    shot("E5-skips", (5, "exhaust"), look("turbo", (54, 0, 64), 28, 10, 70, 0.10), part="flap"),
+    shot("E5-skips", (5, "extra"), look("turbo", (54, 0, 64), 28, 10, 70, 0.10), part="flap"),
     shot("E6-stops", (5, "boost", 2), look("turbo", (-34, 0, 4), -36, 9, 124, 0.10), part="compressor"),
     shot("E7-gate", (5, "that's"), look("turbo", (52, 0, 72), 30, 9, 100, 0.09), "WASTEGATE", "wastegate"),
     shot("E8-1962", (5, "in"), look("turbo", (46, 0, 70), 42, 12, 84, 0.10), part="wastegate", close=False),

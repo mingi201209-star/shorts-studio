@@ -16,8 +16,8 @@ from . import turbo_timeline as tl
 LINES = [b["narration_en"] for b in tl._audio()["beats"]]
 
 CLAIMS = [
-    claim(1, "spins", "spin", ("compressor wheel",), card="200,000 RPM"),
-    claim(1, "turning", "spin", ("crank",)),
+    claim(1, "spin", "spin", ("turbine wheel",), card="200,000 RPM"),
+    claim(1, "engine", "spin", ("crank",)),
     claim(2, "burning", "event", ("cylinder",), key="burning", to=True),
     claim(2, "air", "event", ("intake valve",), key="inlet_open", to=True),
     claim(2, "atmospheric", "visible", ("runner",)),
@@ -61,12 +61,12 @@ CLAIMS = [
     claim(7, "limits", "event", ("flap",), key="open", to=True),
     claim(7, "cool", "visible", ("open tubes",)),
     claim(7, "turbocharger", "visible", ("turbocharger",), card="TURBOCHARGER"),
-    claim(7, "part", "visible", ("compressor wheel",)),
+    claim(7, "part", "visible", ("turbine wheel",)),
 ]
 
 # the subjects measured in each shot
 SUBJECTS = {s["label"]: ((s["subject"] or s["part"]["name"]),) for s in tl.SHOTS}
-SUBJECTS.update({"A1-hook": ("both wheels", "compressor wheel", "turbine wheel"), "C4-shaft": ("both wheels", "compressor wheel", "turbine wheel"), "G6-loop": ("both wheels", "compressor wheel")})
+SUBJECTS.update({"A1-hook": ("both wheels", "compressor wheel", "turbine wheel"), "C4-shaft": ("both wheels", "compressor wheel", "turbine wheel"), "G6-loop": ("both wheels", "turbine wheel")})
 
 
 def project(cam, V):
