@@ -1,0 +1,54 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Put it in Drive. Hold the brakes. This donut multiplies torque up to 2.5 times — through oil alone.",
+     "start": 0,
+     "end": 6.35
+    },
+    {
+     "narration_en": "A clutch can't. Connect the engine straight to the wheels — it stalls when you stop.",
+     "start": 6.6,
+     "end": 11.9
+    },
+    {
+     "narration_en": "In 1905, Hermann Föttinger linked a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling — two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
+     "start": 12.15,
+     "end": 28.74
+    },
+    {
+     "narration_en": "But a fluid coupling is 1 to 1. It can't multiply torque.",
+     "start": 28.99,
+     "end": 33.22
+    },
+    {
+     "narration_en": "So add a third wheel — held by a one-way clutch. It throws the returning oil back into the pump. That's the stator. Torque out equals torque in, plus the stator's share. Up to 2.5 times at stall.",
+     "start": 33.47,
+     "end": 46.53
+    },
+    {
+     "narration_en": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free — multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+     "start": 46.78,
+     "end": 58.07
+    },
+    {
+     "narration_en": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+     "start": 58.32,
+     "end": 69.62
+    },
+    {
+     "narration_en": "But locked at a stop, it stalls the engine. Packard's let go below 13 mph.",
+     "start": 69.87,
+     "end": 75.16
+    },
+    {
+     "narration_en": "Oil spins it. A stator multiplies it. A clutch locks it. That's the torque converter.",
+     "start": 75.41,
+     "end": 80.71
+    }
+   ]
+  }
+ ]
+}
