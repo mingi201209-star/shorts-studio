@@ -393,14 +393,24 @@ def ceramic():
 
 
 def leather():
-    mt = R.pbr("Work glove leather", (0.250, 0.165, 0.085), 0.78)
+    """A dark mechanic's work glove: a matte charcoal knit back and cuff, a darker nitrile-coated palm and fingers, scuffs at the knuckles."""
+    back_t, palm_t, worn_t = (0.050, 0.052, 0.055), (0.022, 0.022, 0.024), (0.12, 0.12, 0.12)
+    mt = R.pbr("Work glove", back_t, 0.85)
     co = WW._co(mt)
-    n = WW._noise(mt, co, 22.0, 7.0, 0.66)
-    col = WW._mix(mt, WW._ramp(mt, n, 0.32, 0.70), (0.290, 0.198, 0.108), (0.165, 0.104, 0.054))
-    grime = WW._ramp(mt, WW._noise(mt, co, 34.0, 6.0, 0.7), 0.48, 0.66, 0.0, 0.80)
-    fingers = WW._ramp(mt, WW._sep(mt, co)[0], -0.07, -0.01, 0.25, 1.0)
-    col = WW._mix(mt, mul(mt, grime, fingers), col, (0.034, 0.026, 0.019))
-    return finish(mt, col, WW._ramp(mt, n, 0.3, 0.7, 0.62, 0.90), None, WW._bump(mt, WW._noise(mt, co, 330.0, 4.0, 0.7), 0.35, 0.0008, WW._bump(mt, n, 0.30, 0.0030)))
+    x, y, z = WW._sep(mt, co)
+    n = WW._noise(mt, co, 42.0, 6.0, 0.66)
+    knit = WW._mix(mt, WW._ramp(mt, n, 0.30, 0.70), tuple(0.80 * v for v in back_t), tuple(1.16 * v for v in back_t))
+    grip = WW._ramp(mt, x, -0.072, -0.032)  # the coated palm and fingers from the knuckles forward
+    knuckle = mul(mt, WW._ramp(mt, x, -0.080, -0.050), WW._ramp(mt, x, -0.008, -0.038))
+    scuff = mul(mt, WW._ramp(mt, WW._noise(mt, co, 68.0, 5.0, 0.62), 0.56, 0.72), knuckle, 0.15)
+    col = WW._mix(mt, grip, knit, palm_t)
+    col = WW._mix(mt, scuff, col, worn_t)
+    rough = WW._mixf(mt, grip, 0.85, 0.45)
+    nor = WW._bump(mt, WW._noise(mt, co, 340.0, 3.0, 0.6), 0.22, 0.0004, WW._bump(mt, n, 0.28, 0.0014))
+    mt = finish(mt, col, rough, None, nor)
+    _l(mt, mul(mt, grip, 0.30), R.bsdf(mt).inputs["Coat Weight"])
+    R.bsdf(mt).inputs["Coat Roughness"].default_value = 0.28
+    return mt
 
 
 def grease_lump():
@@ -463,7 +473,7 @@ def ghost_mug():
     mt = R.pbr("Ghost mug", (0.70, 0.68, 0.63), 0.25, 0.0)
     v = _n(mt, "ShaderNodeValue")
     v.name = v.label = "Mug"
-    keep = mul(mt, v.outputs[0], edge_on(mt, 0.34, 0.86))  # (reads as a glass coffee mug, not a bottle: the wall stays mostly solid)
+    keep = mul(mt, v.outputs[0], edge_on(mt, 0.18, 0.70))  # (reads as a clear glass coffee mug: the pin hangs in plain sight inside it)
     return see_through(mt, M(mt, "SUBTRACT", 1.0, keep))
 
 
