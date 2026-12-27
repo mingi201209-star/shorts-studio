@@ -58,12 +58,15 @@ SKY = {"E7-flash": 0.25}  # (the world's light over TS.sky's own strength: E7 is
 # E7: until the torch clicks on at f1054 (the timeline's on_jaws scalar runs 0->1 over the sweep) the lamps that would light the steel are
 # held at a fraction, so the click and the torch's sweep are what bring the shut jaws up; the right side fill (the left housing's own lamp) stays.
 PRE = {"E7-flash": {"bounce": 0.15, "side0": 0.90, "side1": 0.15, "key": 0.30}}
+# E7: a small disk on the torch's own lens side that lights the torch head only (light-linked to Torch / Torch lens), so the bezel that peeks in at
+# the right edge keeps its shape and sheen while the jaws around it are still dark.
+KICK = {"E7-flash": (2.5, (0.02, -0.75, -0.28), (0.14, -0.36, -0.15), 0.50)}
 # Daylight come back up off the sunlit ground at the rig's side, where no lamp of the look reaches: (W, from, to, metres across), in the coupling's frame.
 BOUNCE = {"D1-under": (18.0, (-1.5, 0.9, -0.55), (0.1, 1.35, -0.05), 1.6), "C1-why": (6.0, (-1.3, -0.5, -0.75), (0.0, 0.0, -0.05), 0.9),
           "E7-flash": (12.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1), "E8-hidden": (30.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1)}  # E7/E8: the right casting flank filled from the left (E7: 12 W so the hand keeps its shape and stays under 60)
 # Side fills: (W, from, to, metres across) in the coupling's frame, the second and third lamps. Each flank of the lock's casting faces inward,
 # so a lamp to its own side (grazing the jaws' rear lip, not the face) lights it without adding to the jaw face the torch already hits.
-SIDEFILL = {"E7-flash": [(90.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
+SIDEFILL = {"E7-flash": [(105.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
             "E8-hidden": [(50.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (60.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)]}  # (each flank faces inward: the right disk lights the left housing, the left one the right housing)
 # What the side lights and the ground bounce leave alone: the hand and the torch are held right in front of the right side-fill and
 # read as polished chrome once that lamp hits them (R6); they take the sky and the torch's own spill only.
@@ -139,6 +142,13 @@ def build(source=None, samples=16, fx=True, trees=False):
         b.data.shape, b.data.color, b.visible_camera, b.hide_render = "DISK", (1.0, 0.965, 0.91), False, True
         sc.collection.objects.link(b)
         extra.append(b)
+    kick = bpy.data.objects.new("Torch kicker", bpy.data.lights.new("Torch kicker", "AREA"))
+    kick.data.shape, kick.data.color, kick.visible_camera, kick.hide_render = "DISK", (1.0, 0.95, 0.88), False, True
+    sc.collection.objects.link(kick)
+    torch_receivers = bpy.data.collections.new("Torch light receivers")
+    for nm in ("Torch", "Torch lens"):
+        torch_receivers.objects.link(truck[nm])
+    kick.light_linking.receiver_collection = torch_receivers
     # light linking: both side fills skip the gloved hand and the torch (they stay matte dark; the ground bounce still reaches them,
     # which gives the hand its shape without any glare). The right side fill (extra[0], the one that lights the left housing)
     # also skips the cab guard and the exhaust stack far behind the coupling: their faces caught its disk and glinted past 235.
@@ -154,7 +164,7 @@ def build(source=None, samples=16, fx=True, trees=False):
         b.light_linking.receiver_collection = receivers
     extra[0].light_linking.receiver_collection = far
     bpy.context.view_layer.update()
-    ctx = dict(sc=sc, bounce=bounce, extra=extra, cam=cam, truck=truck, road=road, light=light, knobs=knobs, lamp=lamp, glow=glow, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, sky0=light["bg"].inputs["Strength"].default_value)
+    ctx = dict(sc=sc, bounce=bounce, extra=extra, kick=kick, cam=cam, truck=truck, road=road, light=light, knobs=knobs, lamp=lamp, glow=glow, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, sky0=light["bg"].inputs["Strength"].default_value)
     ctx["ghosts"] = {Mt[k].name for k in TS.GHOSTS}
     plain = {Mt[k].name: Mt[k + " ghost"] for k in TS.GHOSTS}
     ctx["swaps"] = [(o, s) for o, s in ((o, [(i, plain[m.name]) for i, m in enumerate(o.data.materials) if m.name in plain]) for o in truck.values()) if s]
@@ -312,6 +322,14 @@ def pose_only(ctx, st, keep=None):
         at, to = (Vector((m @ (*p, 1.0))[:3]) for p in (at, to))
         ctx["bounce"].matrix_world = Matrix.LocRotScale(at, (to - at).to_track_quat("-Z", "Y"), None)
         ctx["bounce"].data.energy, ctx["bounce"].data.size = watts * pre_f("bounce"), size
+    kick = KICK.get(st["segment"])
+    ctx["kick"].hide_render = kick is None
+    if kick:
+        watts, at, to, size = kick
+        m = rig.tr(*rig.KP)
+        at, to = (Vector((m @ (*p, 1.0))[:3]) for p in (at, to))
+        ctx["kick"].matrix_world = Matrix.LocRotScale(at, (to - at).to_track_quat("-Z", "Y"), None)
+        ctx["kick"].data.energy, ctx["kick"].data.size = watts, size
     sides = SIDEFILL.get(st["segment"], ())
     for i, (lamp, spec2) in enumerate(zip(ctx["extra"], list(sides) + [None] * len(ctx["extra"]))):
         lamp.hide_render = spec2 is None
