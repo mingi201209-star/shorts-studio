@@ -59,12 +59,12 @@ BOUNCE = {"D1-under": (18.0, (-1.5, 0.9, -0.55), (0.1, 1.35, -0.05), 1.6), "C1-w
           "E7-flash": (18.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1), "E8-hidden": (18.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1)}  # E7/E8: the right casting flank filled from the left
 # Side fills: (W, from, to, metres across) in the coupling's frame, the second and third lamps. Each flank of the lock's casting faces inward,
 # so a lamp to its own side (grazing the jaws' rear lip, not the face) lights it without adding to the jaw face the torch already hits.
-SIDEFILL = {"E7-flash": [(50.0, (1.02, -0.30, -0.12), (-0.06, -0.22, -0.05), 0.90), (42.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.90)],
-            "E8-hidden": [(50.0, (1.02, -0.30, -0.12), (-0.06, -0.22, -0.05), 0.90), (42.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.90)]}  # (wide soft disks: the flanks lit, no hot glint on the right lip edge)
+SIDEFILL = {"E7-flash": [(46.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (42.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
+            "E8-hidden": [(46.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (42.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)]}  # (soft disk on the right flank: the flank stays lit while the glint on the right lip edge breaks up)
 STILL = tuple(s["label"] for s in tl.SHOTS if s["fixed"])
-TORCH_W = {"E7-flash": (0.70, 0.16, (0.42, -1.05, -0.12)), "E8-hidden": (0.55, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
-TORCH_SPOT = {"E7-flash": 36.0, "E8-hidden": 36.0}  # the spot's full angle, degrees
-XRAY = ("A2-xray",)  # close x-rays: what is cleared throws no shadow on the coupling either
+TORCH_W = {"E7-flash": (0.70, 0.16, (0.42, -1.05, -0.12)), "E8-hidden": (0.62, 0.15, (-0.16, -0.72, -0.060))}  # its spot; its light come back off the steel, and from where (the second lens stands closer: that lamp is behind it)
+TORCH_SPOT = {"E7-flash": 36.0, "E8-hidden": 44.0}  # the spot's full angle, degrees
+XRAY = ("A2-xray", "F1-highway")  # close x-rays: what is cleared throws no shadow on the coupling either
 HIDDEN_XRAY = ()  # (no shot leaves the cleared shell out any more: E6-tug and F2-pushpull stand on the tractor's own cut frame)
 # hidden once the x-ray is on: what lies behind the outer skin would only be more layers to look through
 INNER = ("Cab inside", "Cab seats", "Cab trim", "Cab lines", "Van beams", "Van deck", "Van rivets", "Van seal", "Van door hardware", "Wipers", "Door handles")
@@ -254,7 +254,8 @@ def pose_only(ctx, st, keep=None):
         for sock in ctx["knobs"][k]:
             sock.default_value = float(st.get(key, 0.0))
     ctx["ghost"] = st["ghost"]
-    clear = (st["ghost"] > 0.5, st["ghost"] > 0.5 and st["segment"] in XRAY)
+    xray = st["ghost"] > (0.90 if st["segment"] == "F1-highway" else 0.5)  # (F1 keeps its ghost's shadow through the wide shot and drops it once the push-in clears to an x-ray)
+    clear = (st["ghost"] > 0.5, xray and st["segment"] in XRAY)
     if clear != ctx["clear"]:
         for o, slots in ctx["swaps"]:
             o.visible_shadow = not clear[1]

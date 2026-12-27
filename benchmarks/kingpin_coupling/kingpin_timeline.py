@@ -242,7 +242,7 @@ SHOTS = [
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
     shot("C5-work", (3, "pin", 2), "work", RIDER, part="jaws", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
-    shot("D1-under", (4,), "under", look((0.0, 1.20, -0.09), 90, -30, 3.0, 1.8, 0.20), part="fifth wheel", ride=None, push=0.0, to=(look((0.0, 0.95, -0.09), 90, -30, 2.2, 1.8, 0.20), 0.0, 1.983)),  # (below the trailer's cut-open left side: the coupler cut and the hanging kingpin at frame 1, the window-cut fifth wheel backing in under them; the lens follows the plate toward the pin)
+    shot("D1-under", (4,), "under", look((0.0, 1.25, 0.10), 66, -15, 2.8, 2.4, 0.10), part="fifth wheel", ride=None, push=0.0, to=(look((0.0, 0.95, 0.10), 66, -15, 2.2, 2.4, 0.10), 0.0, 1.983)),  # (0.23 m above the yard, below the trailer's cut-open driver side: the coupler cut and the hanging kingpin in frame from frame 1, the window-cut fifth wheel backing in under them; the lens follows the plate toward the pin)
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
@@ -257,7 +257,7 @@ SHOTS = [
     shot("E6-tug", (5, "truckers"), "tug", look((0, -0.05, -0.03), 96, 28, 1.25, 3.6, 0.12), part="coupling", ride=None),
     shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None),
     shot("E8-hidden", (5, "no"), "flash", look((0.0, -0.05, -0.052), 175, 2.5, 0.235, 0.95, 0.13), part="jaws", ride=None, out="whip"),
-    shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(1.50, "pin"), push=0.06, to=(look((0.0, 0.02, -0.025), 150, 60, 0.55, 2.2, 0.12), 1.05, 1.90)),  # (pushes in and over onto the pin: the window cut in the plate leaves the pin's shoulder standing clear inside the shut jaws)
+    shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(1.50, "pin"), push=0.06, to=(look((0.0, 0.02, -0.03), 112, 50, 0.55, 3.4, 0.12), 1.05, 1.90)),  # (pushes in and over onto the pin from 2.03 m off the driver's side, outside the van: the shell clears to a full x-ray and the plate's window cut leaves the pin standing clear inside the shut jaws)
     shot("F2-pushpull", (6, "pushes"), "forces", look((0, -0.015, -0.045), 90, 4, 0.50, 2.0, 0.12), part="force", push=0.07),
     shot(REVEAL, (6, "that's"), "hero", look((0, 0, 0.052), 98, 13, 0.150, 0.80, 0.11), "KINGPIN", "pin", push=0.08),
     shot("F4-loop", (6, "so"), "loopdrop", OPEN, push=0.0, subject="nose", fixed=True, ride=None, to=(HOOK, 1.15, 1.95)),  # (the whole rig through "why does it hold", the lens pushing in on the nose as "underneath" is said; the jaws open over f1328-1337, then the tractor eases out to the seam)
@@ -411,8 +411,8 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         a = ramp(t, t0 + 0.10, t0 + 0.75)
         pts.update({"line a": ("V", (0, K.TAIL_Y, K.VAN_H + 0.55)), "line b": ("V", (0, K.TAIL_Y + K.VAN_L * max(a, 0.02), K.VAN_H + 0.55))})
     elif kind == "ghosted":
-        s.update(ghost=round(0.80 * ramp(t, t0 + 0.15, t0 + 0.8), 4))
-        if t >= t0 + 1.15:  # the push-in: the same window cut in the plate as the lock shots, so the pin's neck stands clear inside the shut jaws
+        s.update(ghost=round(min(0.985, 0.80 * ramp(t, t0 + 0.15, t0 + 0.8) + 0.185 * ramp(t, t0 + 1.05, t0 + 1.50)), 4))  # (the push-in clears the shell almost wholly to an x-ray, as A2: the deck and clever would otherwise grey out the pin)
+        if t >= t0 + 1.15:  # the same window cut in the plate as the lock shots, so the pin's shoulder stands clear inside the shut jaws
             s.update(fw="window")
     elif kind == "forces":
         s.update(_road(n), truck="cut", fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (cut frame + mount hold the coupling; the half plate leaves the arrows clear, nothing floats, nothing is hidden)
