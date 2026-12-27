@@ -1,5 +1,5 @@
 {
-  "text": "On the highway, eighty thousand pounds pushes and pulls on one little pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
+  "text": "On the highway, a forty-ton rig pushes and pulls on one little pin. That's the kingpin. So why does it hold? Now you know what's underneath.",
   "voice": "en-US-AndrewNeural",
   "rate": "-10%",
   "words": [
@@ -16,126 +16,126 @@
     {
       "text": "highway",
       "start": 0.405541,
-      "end": 1.016666
+      "end": 1.044416
     },
     {
-      "text": "eighty",
-      "start": 1.113875,
-      "end": 1.294416
+      "text": "a",
+      "start": 1.280541,
+      "end": 1.308332
     },
     {
-      "text": "thousand",
-      "start": 1.308333,
-      "end": 1.738874
+      "text": "forty-ton",
+      "start": 1.322208,
+      "end": 1.919416
     },
     {
-      "text": "pounds",
-      "start": 1.752791,
-      "end": 2.141666
+      "text": "rig",
+      "start": 1.933333,
+      "end": 2.197208
     },
     {
       "text": "pushes",
-      "start": 2.155541,
-      "end": 2.613874
+      "start": 2.211125,
+      "end": 2.641666
     },
     {
       "text": "and",
-      "start": 2.627791,
-      "end": 2.724999
+      "start": 2.655541,
+      "end": 2.766666
     },
     {
       "text": "pulls",
-      "start": 2.738875,
-      "end": 3.12775
+      "start": 2.780541,
+      "end": 3.155541
     },
     {
       "text": "on",
-      "start": 3.141666,
-      "end": 3.266666
+      "start": 3.169458,
+      "end": 3.294458
     },
     {
       "text": "one",
-      "start": 3.280541,
-      "end": 3.488874
+      "start": 3.308333,
+      "end": 3.516666
     },
     {
       "text": "little",
-      "start": 3.502791,
-      "end": 3.724999
+      "start": 3.530541,
+      "end": 3.766666
     },
     {
       "text": "pin",
-      "start": 3.738875,
-      "end": 4.113875
+      "start": 3.780541,
+      "end": 4.169416
     },
     {
       "text": "That's",
-      "start": 4.522208,
-      "end": 4.813874
+      "start": 4.577791,
+      "end": 4.869457
     },
     {
       "text": "the",
-      "start": 4.827791,
-      "end": 4.938916
+      "start": 4.883333,
+      "end": 4.994458
     },
     {
       "text": "kingpin",
-      "start": 4.952791,
-      "end": 5.424999
+      "start": 5.008333,
+      "end": 5.480541
     },
     {
       "text": "So",
-      "start": 5.827791,
-      "end": 6.133332
+      "start": 5.883333,
+      "end": 6.188874
     },
     {
       "text": "why",
-      "start": 6.147208,
-      "end": 6.313874
+      "start": 6.202791,
+      "end": 6.369457
     },
     {
       "text": "does",
-      "start": 6.327791,
-      "end": 6.466666
+      "start": 6.383333,
+      "end": 6.522208
     },
     {
       "text": "it",
-      "start": 6.480541,
-      "end": 6.563874
+      "start": 6.536125,
+      "end": 6.619458
     },
     {
       "text": "hold",
-      "start": 6.577791,
-      "end": 7.008332
+      "start": 6.633333,
+      "end": 7.063874
     },
     {
       "text": "Now",
-      "start": 7.411125,
-      "end": 7.64725
+      "start": 7.466666,
+      "end": 7.702791
     },
     {
       "text": "you",
-      "start": 7.661125,
-      "end": 7.786125
+      "start": 7.716666,
+      "end": 7.841666
     },
     {
       "text": "know",
-      "start": 7.8,
-      "end": 8.022208
+      "start": 7.855541,
+      "end": 8.077749
     },
     {
       "text": "what's",
-      "start": 8.036125,
-      "end": 8.216666
+      "start": 8.091666,
+      "end": 8.272207
     },
     {
       "text": "underneath",
-      "start": 8.230541,
-      "end": 8.827749
+      "start": 8.286125,
+      "end": 8.883333
     }
   ],
-  "duration": 9.24,
-  "audio_sha256": "763da5668016690eb9952bd5bf07898a02146c71bd505afab3ec369f67a03b2f",
+  "duration": 9.288,
+  "audio_sha256": "024dcf8b7f7e846883f61449b5f86280dc20e97ac5fdddce01dc50783f3079b2",
   "available_seconds": 9.199999999999996,
   "fits": false
 }
