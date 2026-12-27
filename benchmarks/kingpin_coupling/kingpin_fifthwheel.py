@@ -239,21 +239,21 @@ def latch():
 # ---------------------------------------------------------------- grease
 
 
-def bead(length=0.24, w=0.026, h=0.0036):
+def bead(length=0.23, w=0.029, h=0.0038):
     """The smear the trailer's plate drags off the fifth wheel: a thin flat film lying on the plate (its own frame: along y, on z = 0).
-    3-4 mm thick, some 50 mm across, its edge blunt and wavy and its ends rounded — a wiped film, not a roll with points on it."""
-    u = np.linspace(-1.0, 1.0, 73)
+    3-4 mm thick, some 55 mm across, its edge ragged and blunt-ended — a wiped film meeting the plate with no wall to catch the light."""
+    u = np.linspace(-1.0, 1.0, 81)
     ys = 0.5 * length * u
-    blunt = np.clip(1.0 - np.abs(u) ** 3.0, 0.0, 1.0) ** 0.5  # (superellipse ends: where it stops, it stops square, no point)
-    fat = 1.0 + 0.15 * np.sin(ys * 24 + 0.7) + 0.08 * np.sin(ys * 51 + 2.3)
+    blunt = np.clip(1.0 - np.abs(u) ** 5.0, 0.0, 1.0) ** 0.42  # (nearly square ends with rounded corners: no point)
+    fat = 1.0 + 0.20 * np.sin(ys * 19 + 0.7) + 0.11 * np.sin(ys * 44 + 2.3) + 0.05 * np.sin(ys * 97 + 1.1)
     Wd = w * fat * blunt
-    Hh = h * (0.70 + 0.30 * blunt) * (1.0 + 0.10 * np.sin(ys * 33 + 1.1))
-    xc = 0.003 * np.sin(ys * 14 + 0.4)
-    xi = np.linspace(-1.0, 1.0, 17)
+    Hh = h * (0.55 + 0.45 * blunt) * (1.0 + 0.14 * np.sin(ys * 37 + 0.9) + 0.06 * np.sin(ys * 83 + 0.3))
+    xc = 0.004 * np.sin(ys * 17 + 0.4) + 0.002 * np.sin(ys * 53 + 1.7)
+    xi = np.linspace(-1.0, 1.0, 19)
     X = xc[:, None] + Wd[:, None] * xi[None, :]
     Y = np.repeat(ys[:, None], len(xi), 1)
-    Zt = 0.0002 + Hh[:, None] * np.clip(1.0 - xi[None, :] ** 2, 0.0, 1.0) ** 0.55
-    Zb = np.full_like(Zt, -0.0005)
+    Zt = Hh[:, None] * np.clip(1.0 - xi[None, :] ** 2, 0.0, 1.0) ** 0.5
+    Zb = np.full_like(Zt, -0.0003)
     top = np.stack([X, Y, Zt], -1).reshape(-1, 3)
     bot = np.stack([X, Y, Zb], -1).reshape(-1, 3)
     ny, nx = len(u), len(xi)
