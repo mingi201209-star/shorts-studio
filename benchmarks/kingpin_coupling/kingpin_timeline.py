@@ -444,7 +444,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     elif kind == "grease":
         k = ramp(t, W(3, "rides") - 0.15, W(3, "greased") + 0.30)
         s.update(van="cut", lines=False, grease=round(k, 4))  # (it is coupled and loaded all along: only the grease moves)
-        props["Grease bead"] = ("C", tr(-0.04 - 0.13 * k, 0.04 + 0.10 * k, 0.0, rot("z", math.radians(-22 - 10 * k))) @ np.diag([0.30 + 0.70 * k, 0.55 + 0.45 * k, 0.30 + 0.70 * k, 1.0]))  # (the bead squeezed out across the plate as the trailer's plate drags over it)
+        props["Grease bead"] = ("C", tr(-0.05 - 0.10 * k, 0.04 + 0.10 * k, 0.0, rot("z", math.radians(-25))) @ np.diag([1.0 + 0.5 * k, 0.34 + 0.10 * k, 0.50 + 0.50 * k, 1.0]))  # (a short thick bead squeezed out across the plate as the trailer's plate drags over it)
     elif kind == "bare":
         s.update(_yard(), van=None, tilt=math.radians(4.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
     elif kind == "work":
