@@ -46,7 +46,7 @@ def gate(name):
 def test_script():
     lines = say.LINES
     n = sum(len(line.split()) for line in lines)
-    assert len(lines) == 7 and n == 242 and 60 <= tl.total_seconds() <= 90
+    assert len(lines) == 7 and n == 247 and 60 <= tl.total_seconds() <= 90
     assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"] == []
     assert hook_gate.length_rule(tl.total_seconds(), extended=True) == []
     assert "turbo" not in " ".join(lines[:6]).lower(), "the name comes last"
@@ -66,7 +66,7 @@ def test_the_name_gate_would_catch_an_early_name():
 def test_the_numbers_are_the_sources():
     text, facts = " ".join(say.LINES), FACTS.read_text()
     said = set(re.findall(r"\d(?:[\d,]*\d)?", text))
-    assert said == {"200,000", "25", "1,050", "1962", "15", "180", "70", "80"}, "a new number needs a source"
+    assert said == {"200,000", "25", "8,000", "1,050", "1962", "15", "180", "70", "80"}, "a new number needs a source"
     assert 200_000 / 8_000 == sim.RATIO == 25
     for quote in ("200,000 to 300,000 RPM", "8,000 or 9,000 RPM", "1050 °C", "14.5 psi", "6 psi", "180 degrees", "70 to 80-percent", "7 microns", "April 1962"):
         assert quote in facts, quote
@@ -98,9 +98,11 @@ def test_the_cut_runs_on_the_recording():
 
 def test_cards():
     cards = tl.cards()
-    assert [c["text"] for c in cards] == ["200,000 RPM", "1,050°C", "WASTEGATE", "INTERCOOLER", "TURBOCHARGER"]
+    assert [c["text"] for c in cards] == ["200,000 RPM", "1,050°C", "WASTEGATE", "1962", "INTERCOOLER", "TURBOCHARGER"]
     assert cards[0]["t0"] == 0.0 and cards[0]["t1"] >= 1.0 and tl.frame_state(0)["card"] == "200,000 RPM"
     assert cards[-1]["t0"] >= 0.70 * tl.total_seconds()
+    shot = next(s for s in tl.segments() if s["label"] == "E8-1962")
+    assert (cards[3]["t0"], cards[3]["t1"]) == (shot["t0"], shot["t1"]) and "E8-six" not in {s["label"] for s in tl.segments()}, "one shot for 1962, its card up all through"
 
 
 def test_stills_cover_the_film():
@@ -165,6 +167,217 @@ def test_events_happen_on_their_words():
         before, after = tl.frame_state(int((t - 0.3) * tl.FPS)), tl.frame_state(math.ceil(end * tl.FPS - 1e-9) - 1)
         assert after["segment"] == label and after[key] > 0.8 * (G.OPEN_DEG if key == "flap" else 1.0), label
         assert before["segment"] != label or before[key] < 0.05, label
+
+
+# ---------------------------------------------------------------- what review 1 asked for: each gate measures the new picture, and the old one fails it
+
+
+def shot_rows(label):
+    s = next(q for q in tl.segments() if q["label"] == label)
+    return [tl.frame_state(f) for f in tl._frames(s)]
+
+
+ROWS = ("A1-hook", "C5-packs", "D4-outer", "D5-inner", "D8-coolant", "E1-boost", "E2-knock", "E3-pressure", "E4-flap", "E5-skips", "E6-stops", "E7-gate", "E8-1962", "F4-thin", "F6-good", "G6-loop")
+
+
+@functools.lru_cache(maxsize=None)
+def real_rows():
+    return {label: shot_rows(label) for label in ROWS}
+
+
+def shows(label, change=None):
+    """Whether visible_action accepts this shot when its frames are drawn differently (change: row, share of the shot -> new values)."""
+    rows = dict(real_rows())
+    if change:
+        a = rows[label]
+        new = [{**r, **change(r, i / (len(a) - 1))} for i, r in enumerate(a)]
+        rows[label] = [{**r, "events": {**r["events"], **tl.events(r)}} for r in new]
+    return not any(p.startswith(label) for p in tl.visible_action([r for a in rows.values() for r in a])["problems"])
+
+
+def without(r, path):
+    return tuple(f for f in r["flows"] if f[0] != path)
+
+
+FULL = dict(flows=tl.EXHAUST[:1])
+FAKES = {
+    "all of the exhaust round the wheel": ("E5-skips", lambda r, u: dict(flows=(tl.AROUND,))),
+    "none of it round the wheel": ("E5-skips", lambda r, u: dict(flows=tl.EXHAUST)),
+    "the wheel's stream not thinner": ("E5-skips", lambda r, u: dict(flows=(tl.AROUND, *tl.EXHAUST))),
+    "E7 all round": ("E7-gate", lambda r, u: dict(flows=(tl.AROUND,))),
+    "E8 all round": ("E8-1962", lambda r, u: dict(flows=(tl.AROUND,))),
+    "only a brighter ember": ("E2-knock", lambda r, u: dict(hurt=0.0, melt=0.0, shock=-1.0, jolt=0.0)),
+    "a knock without damage": ("E2-knock", lambda r, u: dict(hurt=0.0, melt=0.0)),
+    "damage without a blow": ("E2-knock", lambda r, u: dict(shock=-1.0, jolt=0.0)),
+    "a front that hangs in the air": ("E2-knock", lambda r, u: dict(shock=0.5 if r["knock"] > 0.5 else -1.0)),
+    "56 still frames": ("E3-pressure", lambda r, u: dict(FULL, slack=0.0)),
+    "a rod that moves before the pressure": ("E3-pressure", lambda r, u: dict(slack=min(1.0, 4 * u))),
+    "the flap already open": ("E3-pressure", lambda r, u: dict(flap=5.0)),
+    "C5's own air again": ("E1-boost", lambda r, u: dict(flows=tl.BREATH + tl._packed())),
+    "a needle that stays out of the red": ("E1-boost", lambda r, u: dict(boost=0.8 + 0.4 * u)),
+    "a boost that climbs on": ("E6-stops", lambda r, u: dict(boost=0.45 + 0.55 * u)),
+    "a boost that never moved": ("E6-stops", lambda r, u: dict(boost=1.0)),
+    "both films full": ("D4-outer", lambda r, u: dict(film_out=1.0, film_in=1.0)),
+    "both films filling together": ("D4-outer", lambda r, u: dict(film_in=r["film_out"])),
+    "the inner film full already": ("D5-inner", lambda r, u: dict(film_in=1.0)),
+    "the outer film dry": ("D5-inner", lambda r, u: dict(film_out=0.0)),
+    "a third of the air all along": ("F4-thin", lambda r, u: dict(air=0.30, knock=0.0, shock=-1.0, jolt=0.0)),
+    "thin air and no knock": ("F4-thin", lambda r, u: dict(knock=0.0, shock=-1.0, jolt=0.0)),
+    "all of the heat gone": ("F6-good", lambda r, u: dict(tank=u, flows=(tl._flow("out pipe", 20, 1.25, 1.6, tl.COOL),))),
+    "an empty tank": ("F6-good", lambda r, u: dict(tank=0.0)),
+    "arrows cooled right through": ("F6-good", lambda r, u: dict(flows=(tl._flow("out pipe", 20, 1.25, 1.6, tl.COOL), *without(r, "out pipe")))),
+    "a wheel still glowing after shut-off": ("D8-coolant", lambda r, u: dict(glow=1.0)),
+}
+
+
+@pytest.mark.parametrize("name", list(FAKES))
+def test_the_old_picture_fails_its_gate(name):
+    label, change = FAKES[name]
+    assert shows(label) and not shows(label, change), name
+
+
+def test_the_gates_read_the_records_json():
+    """The assembly hands the gates each frame's record after JSON: lists for tuples, nothing else changed."""
+    rows = [json.loads(json.dumps(dict({k: r[k] for k in ("t", "segment", "cam", "spin", "shaft", "crank", "flap", "inlet", "outlet", "air", "events", *tl.ACTS)}, frame=r["frame"],
+                                       flows=[[*f[:4], list(f[4]), list(f[5]), f[6]] for f in r["flows"]]))) for a in real_rows().values() for r in a]
+    assert not [p for p in tl.visible_action(rows)["problems"] if p.split()[0] in ROWS]
+    src = (PACKAGE / "render_turbo_film.py").read_text()
+    assert '*tl.ACTS)}' in src and '[[*f[:4], list(f[4]), list(f[5]), f[6]] for f in st["flows"]]' in src
+
+
+OLD_JACKET = {"jacket": [(16, 0.5, 17.5), (6, -0.8, 17.5), (-11, -0.8, 17.5)], "jacket low": [(-11, -0.8, -17), (0, -0.8, -17.5), (16, -0.8, -17.5)]}
+
+
+def test_the_coolant_stays_in_its_jacket(monkeypatch):
+    """Review 1: the arrows ran through the oil's passage and the iron for the whole shot."""
+    for name in OLD_JACKET:
+        P = np.array([sim.along(name, q)[0] for q in np.linspace(0, 1, 400)])
+        assert sim.in_jacket(P, 0.8).all(), name
+        assert not sim.in_jacket(sim._turbo(OLD_JACKET[name])[1]).all(), "the old path"
+    for r in shot_rows("D8-coolant"):
+        assert sim.in_jacket(sim.jacket_marks(r), 0.1).all(), "nose, tail and barbs of every arrow"
+    for x, z, wet in ((8, 17, True), (-3, 17, False), (-10.8, 17, True), (2, -17, False), (14, -17, True), (8, 10, False), (8, 26, False)):
+        assert sim.in_jacket([(x, -0.5, z)]).all() == wet
+    for name, points in OLD_JACKET.items():
+        monkeypatch.setitem(sim.PATHS, name, sim._turbo(points))
+    sim._length.cache_clear()
+    try:
+        assert not shows("D8-coolant")
+    finally:
+        monkeypatch.undo()
+        sim._length.cache_clear()
+
+
+def spacing(st, path):
+    """The least distance on the picture between two arrows of a path, in lengths of the longer one."""
+    ends = []
+    for m, _ in sim.arrows(dict(st, flows=[f for f in st["flows"] if f[0] == path])):
+        ends.append(say.project(st["cam"], (np.array([(8.0, 0, 0), (-8.0, 0, 0)]) @ m[:3, :3].T + m[:3, 3]))[0])
+    out = [np.linalg.norm(a.mean(0) - b.mean(0)) / max(np.linalg.norm(a[0] - a[1]), np.linalg.norm(b[0] - b[1])) for i, a in enumerate(ends) for b in ends[i + 1:]]
+    return min(out, default=9.0)
+
+
+def test_arrows_stand_apart():
+    """Review 1: they overlapped like a saw's teeth, and came out of the wastegate's side."""
+    for name, y in (("scroll top", 8), ("scroll low", 8), ("bypass", 8), ("packed top", 12), ("packed low", 12)):
+        P = sim.PATHS[name][1]
+        assert (P[-1] if "packed" in name else P[0])[1] == y and P[:, 1].max() <= y + 1.0, name
+    for label in ("C5-packs", "C6-compressor", "E1-boost", "E6-stops", "F1-heats", "F2-gain", "C2-spins", "C3-turbine", "D2-hot", "G1-spins", "E5-skips", "E8-1962"):
+        for st in shot_rows(label)[::6]:
+            for f in st["flows"]:
+                assert f[1] >= 13 and spacing(st, f[0]) >= 0.8, (label, st["frame"], f[0])
+
+
+def test_the_drawn_split_is_most_not_all():
+    share = sim.bypass_share(state("E5-skips")["flows"])
+    left = sim.drawn_rate(tl.THROUGH[0]) / sim.drawn_rate(tl.EXHAUST[0])
+    assert 0.55 <= share <= 0.75 and 0.3 <= left <= 0.6, (share, left)
+
+
+def test_the_wheels_read_as_turning_forward():
+    step = tl.wheel_step()
+    for blades in (11, 12):
+        assert step < 0.5 * 360 / blades, "past half a gap the eye takes the shorter way back"
+    assert 11 < step < 13 and not 24.0 < 0.5 * 360 / 11
+
+
+def test_only_the_blades_tips_glow():
+    up, along = G.wheel_marks("Turbine wheel")
+    glow, V = G.wheel_glow(), np.asarray(G.parts()["Turbine wheel"][0][0])
+    assert glow[along < 0].max() == 0.0 and glow.max() > 0.9 and (glow > 0.1).mean() < 0.15
+    assert np.hypot(V[:, 1], V[:, 2])[glow > 0.2].min() > 17.0, "the gas's side only"
+    hub = np.hypot(V[:, 1], V[:, 2])[(along >= 0) & (up == 0)]
+    assert hub.max() < 23.0 and len(up) == len(V) == len(glow)
+    src = (PACKAGE / "turbo_set.py").read_text()
+    assert 0.5 <= float(re.search(r'HEAT = \{"wheel": ([\d.]+)', src)[1]) <= 0.6
+    assert 0.32 <= float(re.search(r'machined\("Wheel aluminium", \([^)]*\), ([\d.]+)', src)[1]) <= 0.38
+    assert re.search(r'cast\("Black steel", \([^)]*\), 0\.50, 0\.6,', src), "0.3 read as paint, and its scratches were drawn bright"
+
+
+def test_the_opening_is_about_one_wheel_beside_a_coin():
+    a, b = tl.frame_state(0), tl.frame_state(tl.frame_count() - 1)
+    assert a["subject"] == b["subject"] == ("turbine wheel",) and a["coin"] and b["coin"]
+    assert {c["subjects"] for c in say.CLAIMS if (c["line"], c["word"]) in ((1, "spin"), (7, "part"))} == {("turbine wheel",)}
+    w, c = say.box01(a, "turbine wheel"), say.box01(a, "coin")
+    assert w[1] - w[0] >= 0.30 and min(c[0], c[2]) >= 0 and c[1] <= 1, "both whole in the first picture"
+    assert max(0.0, min(w[1], c[1]) - max(w[0], c[0])) * max(0.0, min(w[3], c[3]) - max(w[2], c[2])) < 0.05 * (w[1] - w[0]) * (w[3] - w[2]), "the coin hides none of it"
+    assert abs(2 * G.COIN_R - 24.26) < 0.01, "a common coin's size"
+    end = tl.frame_state(tl._frames(tl.segments()[0])[-1])
+    e = say.box01(end, "turbine wheel")
+    assert (e[1] - e[0]) / (w[1] - w[0]) > 1.15, "the picture moves in on it"
+
+
+def angle(a, b):
+    u, v = (np.subtract(s["cam"]["loc"], s["cam"]["target"]) for s in (state(a, 0.0), state(b, 0.0)))
+    return math.degrees(math.acos(u @ v / np.linalg.norm(u) / np.linalg.norm(v)))
+
+
+@pytest.mark.parametrize("a,b", [("C2-spins", "C3-turbine"), ("C5-packs", "C6-compressor"), ("D1-beside", "D2-hot"), ("D4-outer", "D5-inner"), ("E4-flap", "E5-skips"), ("E7-gate", "E8-1962"), ("G5-reveal", "G6-loop")])
+def test_a_cut_on_the_same_part_changes_the_angle(a, b):
+    assert angle(a, b) >= 30.0, f"{angle(a, b):.0f} degrees reads as a jump"
+
+
+def test_specks_not_beads():
+    assert sum(sim.MOTE_R) <= 0.5 * (0.40 + 0.55) and sum(sim.MIST_R) <= 0.5 * (0.30 + 0.45) and sim.MOTES > 2 * 520 and sim.MIST > 2 * 360
+    st = state("E2-knock")
+    r = sim.motes(st)[1] / (G.MM * G.SCALE)
+    assert 0 < r.max() <= sum(sim.MOTE_R) + 1e-9 and (r > 0).sum() > 1000
+
+
+def test_the_damaged_piston_only_lost_metal():
+    good, bad = (np.asarray(G.parts()[n][0][0]) for n in ("Piston", "Piston damaged"))
+    assert np.hypot(bad[:, 0], bad[:, 1]).max() <= np.hypot(good[:, 0], good[:, 1]).max() + 1e-9 and bad[:, 2].max() <= good[:, 2].max() + 1e-9
+    rim = (np.abs(np.arctan2(bad[:, 1], bad[:, 0]) - G.BITE) < 0.2) & (bad[:, 2] > 25.9) & (np.hypot(bad[:, 0], bad[:, 1]) > 35.0)
+    assert bad[rim, 2].max() < 30.0 < good[:, 2].max() and G.piston_burn().max() == 1.0
+    before, after = sim.pose(state("E2-knock", 0.1)), sim.pose(state("E2-knock", 0.95))
+    assert "Piston" in before and "Piston damaged" not in before and "Piston damaged" in after and "Piston" not in after
+
+
+def test_the_rod_takes_up_its_slack_before_the_flap_moves():
+    rows = real_rows()["E3-pressure"]
+    z = [sim.pose(r)["Actuator rod"][2, 3] / (G.MM * G.SCALE) for r in rows]
+    assert 3.0 < z[0] - z[-1] < 4.0 and all(r["flap"] == 0 for r in rows)
+    start = next(i for i, r in enumerate(rows) if r["slack"] > 0.02)
+    assert abs(rows[start]["t"] - tl.word_at(5, "one")) < 0.15
+    for label in ("E3-pressure", "E4-flap", "G3-limits"):
+        for r in shot_rows(label):
+            m, f = sim.pose(r)["Actuator rod"], math.radians(r["flap"])
+            pin = np.array([G.PIVOT[0] - G.LEVER * math.cos(f), 0, G.AXIS + G.PIVOT[1] - G.LEVER * math.sin(f)]) * G.MM * G.SCALE
+            q = m[:3, :3].T @ (pin - m[:3, 3]) / (G.MM * G.SCALE)
+            assert abs(q[0]) < 0.02 and -0.02 < q[2] < G.SLACK + 0.02, f"{label}: the pin leaves its slot ({q.round(2)})"
+
+
+def test_the_exhaust_pipe_sits_flush_on_the_head():
+    for part, sign in ((G.tube_half(G.RUNNER, 16.0, 12.5, flat=True), -1), (G.exhaust_stub(), 1)):
+        first = np.asarray(part[0])[:56]
+        assert np.allclose(first[:, 0], sign * 62.02), "the end lies on the head's face: no gap above, no teeth below"
+
+
+def test_the_silent_gaps_have_the_low_caption_band():
+    from benchmarks.turbocharger import assemble_turbo_film as film
+
+    audio = json.loads((tl.AUDIO_DIR / "audio-validation.json").read_text())
+    assert {film.caption_band(f / tl.FPS, audio) for f in range(0, tl.frame_count(), 5)} == {(1160, 1480)}
 
 
 # ---------------------------------------------------------------- the parts
@@ -260,8 +473,8 @@ def test_sound_cues_sit_on_the_picture():
     assert set(sfx.CUES) <= labels and all(f"| {k} | {v} |" in plan for k, v in sfx.CUES.items())
     segs, rows = sfx._states()
     at = {name: sfx._onsets(rows, name) for name in ("open", "knocking", "burning", "inlet_open")}
-    assert {label for _, label in at["open"]} >= {"E4-flap", "G3-limits"} and [label for _, label in at["knocking"]] == ["E2-knock"]
-    assert abs(at["knocking"][0][0] - tl.word_at(5, "knock")) < 0.25
+    assert {label for _, label in at["open"]} >= {"E4-flap", "G3-limits"} and [label for _, label in at["knocking"]] == ["E2-knock", "F4-thin"]
+    assert abs(at["knocking"][0][0] - tl.word_at(5, "knock")) < 0.25 and abs(at["knocking"][1][0] - tl.word_at(6, "knocks")) < 0.25
     assert sfx.SCENE_DUCK_DB <= -8 and sfx.HIT_DUCK_DB <= -16
 
 
