@@ -59,7 +59,7 @@ BOUNCE = {"D1-under": (18.0, (-1.5, 0.9, -0.55), (0.1, 1.35, -0.05), 1.6), "C1-w
           "E7-flash": (12.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1), "E8-hidden": (30.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1)}  # E7/E8: the right casting flank filled from the left (E7: 12 W so the hand keeps its shape and stays under 60)
 # Side fills: (W, from, to, metres across) in the coupling's frame, the second and third lamps. Each flank of the lock's casting faces inward,
 # so a lamp to its own side (grazing the jaws' rear lip, not the face) lights it without adding to the jaw face the torch already hits.
-SIDEFILL = {"E7-flash": [(66.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
+SIDEFILL = {"E7-flash": [(80.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
             "E8-hidden": [(50.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (60.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)]}  # (each flank faces inward: the right disk lights the left housing, the left one the right housing)
 # What the side lights and the ground bounce leave alone: the hand and the torch are held right in front of the right side-fill and
 # read as polished chrome once that lamp hits them (R6); they take the sky and the torch's own spill only.

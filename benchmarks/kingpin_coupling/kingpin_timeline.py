@@ -145,6 +145,12 @@ def segments() -> tuple:
                   "reveal": s["label"] == REVEAL} for i, s in enumerate(SHOTS))
 
 
+@functools.lru_cache(maxsize=None)
+def _f1_wide_t0() -> float:
+    """F1-highway's start: F1-pin's highway hold runs the road on from the same s = 0."""
+    return next(s["t0"] for s in segments() if s["label"] == "F1-highway")
+
+
 def _t(ref, t0: float, t1: float) -> float:
     if ref == "start":
         return t0
@@ -418,7 +424,7 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         a = ramp(t, t0 + 0.10, t0 + 0.75)
         pts.update({"line a": ("V", (0, K.TAIL_Y, K.VAN_H + 0.55)), "line b": ("V", (0, K.TAIL_Y + K.VAN_L * max(a, 0.02), K.VAN_H + 0.55))})
     elif kind == "ghosted":  # (F1-pin: the highway wide runs on until F1_PIN_CUT, then an x-ray look into the lock window, steady from that cut: no shadow switch inside the shot)
-        s.update(_road(n))
+        s.update(_road(t - _f1_wide_t0()))  # (the road carries on from F1-highway's own start: no jump at the shot line)
         if f is None or f >= F1_PIN_CUT:
             s.update(ghost=0.985, fw="window", van="strip")
     elif kind == "forces":
@@ -654,14 +660,14 @@ def carried_state(f, g, segs=None):
     segs = segs or segments()
     n = frame_count()
     own = next(s for s in reversed(segs) if s["t0"] <= f / FPS + 1e-9)
+    if own["label"] == "F1-pin" and (f >= F1_PIN_CUT) != (g >= F1_PIN_CUT):  # the cut inside F1-pin: each side keeps its own move
+        return _state_in(own, f, max(0.0, g / FPS), segs)
     if 0 <= g < n:
         seg = next(s for s in reversed(segs) if s["t0"] <= g / FPS + 1e-9)
         if seg is own:
             return frame_state(g, segs)
     if own["label"] == "F4-loop" and g >= n:  # the loop seam: frame n is frame 0 of A1-shock, the same drop curve
         return frame_state(0, segs)
-    if own["label"] == "F1-pin" and (f >= F1_PIN_CUT) != (g >= F1_PIN_CUT):  # the cut inside F1-pin: each side keeps its own move
-        return _state_in(own, f, max(0.0, g / FPS), segs)
     return _state_in(own, g, max(0.0, g / FPS), segs)
 
 

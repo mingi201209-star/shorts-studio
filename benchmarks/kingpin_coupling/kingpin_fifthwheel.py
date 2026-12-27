@@ -134,18 +134,23 @@ def jaw_region(x, y, lower=False):
     return np.maximum(f, PIVOT_R + LIFT - np.hypot(x - PIVOT[0], y - PIVOT[1]))
 
 
-def lip(n=40):
-    """The lip on the left jaw's rear, a sector of a ring with square ends: the foot's own bore (it clears the head, so it clears the
-    narrower shoulder), from the seam 76 degrees round."""
-    V = []
-    for z in (JAW_Z[2] - 0.0004, LIP_Z):
-        for r in (HEAD_D / 2 + 0.0009, 0.0610):
-            t = np.linspace(math.asin(LIFT / 2 / r), math.radians(76), n)
-            V.append(np.stack([-r * np.sin(t), -r * np.cos(t), np.full(n, z)], 1))
-    a, b, c, d = (k * n for k in range(4))  # inner and outer edge below, inner and outer edge above
-    F = [q for i in range(n - 1) for q in ((a + i, a + i + 1, b + i + 1, b + i), (c + i, d + i, d + i + 1, c + i + 1), (b + i, b + i + 1, d + i + 1, d + i), (a + i, c + i, c + i + 1, a + i + 1))]
-    F += [(a, b, d, c), (a + n - 1, c + n - 1, d + n - 1, b + n - 1)]
-    return np.concatenate(V), [f[::-1] for f in F]
+def lip(n=40, bevel=0.0015, run=0.14):
+    """The lip on the left jaw's rear: the foot's own bore (it clears the head, so it clears the narrower shoulder), from the seam 76
+    degrees round. Its top edge is chamfered (bevel) and its far end eases down onto the jaw top over `run` radians: no square step."""
+    ri, ro = HEAD_D / 2 + 0.0009, 0.0610
+    t0, t1 = math.asin(LIFT / 2 / ri), math.radians(76)
+    t = np.linspace(t0, t1, n)
+    zlo = JAW_Z[2] - 0.0004
+    e = np.clip((t1 - t) / run, 0.0, 1.0)
+    zhi = JAW_Z[2] + (LIP_Z - JAW_Z[2]) * (e * e * (3 - 2 * e))
+    b = np.minimum(bevel, 0.6 * (zhi - zlo))
+    rings = [(ri * np.ones(n), np.full(n, zlo)), (ro * np.ones(n), np.full(n, zlo)), (ro * np.ones(n), zhi - b), (ro - b, zhi), (ri * np.ones(n), zhi)]
+    V = np.concatenate([np.stack([-r * np.sin(t), -r * np.cos(t), z], 1) for r, z in rings])
+    a, b_, m, d, c = (k * n for k in range(5))  # inner bottom, outer bottom, outer chamfer start, outer top, inner top
+    F = [q for i in range(n - 1) for q in ((a + i, a + i + 1, b_ + i + 1, b_ + i), (b_ + i, b_ + i + 1, m + i + 1, m + i), (m + i, m + i + 1, d + i + 1, d + i),
+                                             (c + i, d + i, d + i + 1, c + i + 1), (a + i, c + i, c + i + 1, a + i + 1))]
+    F += [(a, b_, m, d, c), (a + n - 1, c + n - 1, d + n - 1, m + n - 1, b_ + n - 1)]
+    return V, [f[::-1] for f in F]
 
 
 @functools.lru_cache(maxsize=None)

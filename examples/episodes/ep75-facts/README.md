@@ -153,7 +153,7 @@ often high-hook separations occur (none found that could be read; the script giv
 | 5d · until it drops. | CDL6 Step 13: "the trailer would come loose very easily." The drop onto the landing gear is a staged illustration, not a documented statistic. |
 | 5e · Truckers tug against locked brakes, | CDL6 6.4.1 Step 11 (tug test). |
 | 5f · then check with a flashlight | CDL6 6.4.1 Step 13: "Use a flashlight, if necessary… Go under trailer and look into the back of the fifth wheel. Make sure the fifth wheel jaws have closed around the shank of the kingpin." |
-| 5g · — no gap up top, jaws shut around the pin.  | CDL6 6.4.1 Step 13: "Make sure there is no space between the upper and lower fifth wheel. If there is space, something is wrong… Make sure that the fifth wheel jaws have closed around the shank of the kingpin." CHP-83.2 10.6.9(b): "The kingpin will not be visible if the coupler jaws are fully engaged." The film's two flashlight shots show the flush joint and no pin. |
+| 5g · — no gap up top, jaws shut around the pin.  | CDL6 6.4.1 Step 13: "Make sure there is no space between the upper and lower fifth wheel. If there is space, something is wrong… Make sure that the fifth wheel jaws have closed around the shank of the kingpin." CHP-83.2 10.6.9(b): "The kingpin will not be visible if the coupler jaws are fully engaged." The film's two flashlight shots show the flush joint first (E8-gap: a low side cut where the trailer's coupler plate rests on the fifth wheel's top plate with no gap, the shut jaws and the pin's position in the cut) and then the shut jaws hiding the pin (E8-hidden: from behind, the jaws hide the pin that E8-gap showed standing in them). |
 | 6a · On the highway, a forty-ton rig pushes and pulls on one little pin.  | CFR-658.17(b): 80,000 lb (40 short tons) is the whole combination's gross weight — the rig, not the pin alone (R4: "eighty thousand pounds pushes and pulls on one little pin" read as 80,000 lb on the pin, so the line says "a forty-ton rig"); SAF-HOLLAND p. 14: the D-value/the longitudinal force between the fifth wheel locks and the kingpin — push under braking, pull under acceleration (pp. 12–13). Note: the weight rides on the plate (line 3), not the pin; this line says pushes and pulls. |
 | 6b · That's the kingpin. | CDL6 Step 13 "the shank of the kingpin"; CHP-83.2 10.3.3; FONTAINE-J700. The title's payoff lands at 93 % of the narration (line 6 starts at 85 %), more than the 70 % the hook gate requires. |
 | 6c · So why does it hold? Now you know what's underneath. | Callback to frame 1 / the opening question; loop seam. |
@@ -188,11 +188,11 @@ often high-hook separations occur (none found that could be read; the script giv
 - The jaws are pushed shut by the entering pin's own neck and head; a real lock's cam and spring do part of that work.
 - The coil spring stretches out as the plunger drives home, as a spring that holds a lock shut must.
 - The jaws, the plunger and their house are a plain version of the common two-jaw type, not one maker's part. Kingpin sizes are SAE J700's.
-- The flashlight shots show a gloved hand and a torch, no driver. The jaws' raised rear lip, and the roll of squeezed-out grease that closes
+- The flashlight shots show a torch (a gloved hand on it in E7, and in E8-hidden out of frame), no driver. The jaws' raised rear lip, and the roll of squeezed-out grease that closes
   the last 15 mm between it and the trailer's plate, are the film's own shapes for what an inspector looks for: the flush joint between the
   two fifth-wheel halves (CDL6 Step 13) and the jaws shut around the neck (CHP-83.2 10.6.9(b): the kingpin is not visible).
 - The nose dropping onto the landing gear, the skating pin and the swallowed pin are staged.
 - **The loop's pull-away has no hand on the release handle.** In the last shot the jaws open and the plunger slides back by themselves, so the
   tractor can ease out and the first shot's fall follows from the seam. A real fifth wheel cannot open without a hand on the handle (49 CFR
-  393.70(b)(2)); the film says so two shots earlier ("No hand, no escape") and shows the handle drawn again at the release. The opening
+  393.70(b)(2)); the film says so at D7 ("No hand, no escape") and shows the handle drawn again at the release. The opening
   fall is the one unstaged-looking moment that is a staged illustration, not a check an inspector can rely on.
