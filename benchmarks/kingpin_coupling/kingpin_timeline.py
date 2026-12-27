@@ -433,6 +433,7 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         land = math.sqrt(2 * drop_h / G_)
         gap = _pull_gap(tf) if label == "F4-loop" else _a1_gap(t)
         s.update(_yard(gap=round(gap, 5), dz=round(_drop_dz(max(tf, 0.0), drop_h), 5)), tilt=round(math.radians(5.0) * ramp(tf, 0.0, 0.12), 5), coupled=False)
+        s["legs"] = rig.legs_down(-A1_DROP)  # (wound out as for the 16 cm sag, fixed through the drop: the feet hang 12 cm clear and meet the ground as the nose lands — no telescoping; F4-loop and A1 frame 0 match at the seam, as E5-drop's own DROP_H legs do)
         if label == "F4-loop":
             s.update(draw=round(ramp(tau, -T_GO - T_OPEN, -T_GO - 0.45 * T_OPEN), 6), jaw=round(OPEN_JAW * ramp(tau, -T_GO - 0.70 * T_OPEN, -T_GO), 6))
         else:
@@ -467,8 +468,7 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         s.update(CUT, lines=False)
     elif kind == "grease":
         k = ramp(t, W(3, "rides") - 0.15, W(3, "greased") + 0.30)
-        s.update(van="cut", lines=False, grease=round(k, 4))  # (it is coupled and loaded all along: only the grease moves)
-        props["Grease bead"] = ("C", tr(-0.05 - 0.10 * k, 0.04 + 0.10 * k, 0.0, rot("z", math.radians(-25))) @ np.diag([1.0 + 0.14 * k, 1.0 + 0.16 * k, 1.0 + 0.06 * k, 1.0]))  # (a thin flat smear dragged across the plate, spreading as the trailer's plate wipes over it)
+        s.update(van="cut", lines=False, grease=round(k, 4))  # (it is coupled and loaded all along: only the grease moves; the plate's own greased surface carries the wear arcs — no separate chunk slides over it)
     elif kind == "bare":
         s.update(_yard(), van=None, tilt=math.radians(4.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
     elif kind == "work":
@@ -626,24 +626,36 @@ def _set_state(label, kind, t, t0, t1, f=None) -> dict:
         s["tug"] = round(pull, 4)
         props["Pull side arrow"] = ("C", tr(-0.10, 0.115 + 0.16 * pull, 0.012) @ np.diag([1, max(pull, 0.02), max(pull, 0.02), 1.0]))  # (on the plate ahead of the pin, pointing forward the way the tractor pulls: its tip travels 60 px as it grows)
     elif kind == "flash":
-        a = W(5, "check") + 0.06
         s.update(_yard())
         s["legs"] = rig.legs_down(0.0) - 0.045
-        s["beam"] = 1.0 if label == "E8-hidden" or t >= t0 + 0.12 else 0.0
-        k = ramp(t, a - 0.12, a + 0.20)
-        sway = 0.012 * math.sin((t - a) * 5.0)
-        at = np.array([0.25, -0.36, -0.155] if label == "E7-flash" else [0.104, -0.40, -0.150])  # (E7: the torch stands off the right of the picture: its body never enters the frame, only its beam sweeps in to the jaws)
-        want = np.array([0.30 * (1 - k) + sway, -0.06, -0.060 - 0.05 * (1 - k)])
-        d = want - at
-        aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
-        m = tr(*at, aim)
-        props.update({"Torch": ("C", m), "Torch lens": ("C", m), "Torch beam": ("C", m @ tr(0, -0.046, 0) @ np.diag([1, 0.84, 1, 1.0]))})
         props["Lip grease"] = ("F", tr())
-        if label == "E8-hidden":  # (behind the shut jaws anyway: the hand never enters the picture)
+        if label == "E7-flash":
+            # (the torch clicks on at f1054 — t0 + 0.28 s, where kingpin_sfx puts the click: only its front bezel and head peek in at the far right edge,
+            # the grip and tail off frame, and the beam sweeps from the right jaw to the pin as "a flashlight" is said; nothing lights the jaws before that)
+            t_on = t0 + 0.28
+            s["beam"] = 1.0 if t >= t_on else 0.0
+            k = ramp(t, t_on, t_on + 0.25)
+            sway = 0.012 * math.sin((t - t_on) * 5.0)
+            lens = np.array([0.121, -0.36, -0.150])  # (the lens centre on the coupling: the head fills the right edge, 16-18 % of the picture width, grip and tail out of frame)
+            want = np.array([0.045 * (1 - k) + sway, -0.06, -0.070 + 0.010 * k])
+            d = want - lens
+            aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
+            m = tr(*lens, aim) @ tr(0, 0.035, 0)  # (the lens centre is the torch's local y = -0.035)
+            props.update({"Torch": ("C", m), "Torch lens": ("C", m), "Torch beam": ("C", m @ tr(0, -0.046, 0) @ np.diag([1, 0.84, 1, 1.0]))})
+            s.update(free=("torch",), on_jaws=round(k, 4))
+        else:  # (E8-hidden: the torch behind the shut jaws, the hand held out of the picture)
+            a = W(5, "check") + 0.06
+            k = ramp(t, a - 0.12, a + 0.20)
+            sway = 0.012 * math.sin((t - a) * 5.0)
+            at = np.array([0.104, -0.40, -0.150])
+            want = np.array([0.30 * (1 - k) + sway, -0.06, -0.060 - 0.05 * (1 - k)])
+            d = want - at
+            aim = rot("z", math.pi + math.atan2(-d[0], d[1])) @ rot("x", -math.atan2(d[2], math.hypot(d[0], d[1])))
+            m = tr(*at, aim)
+            s["beam"] = 1.0
+            props.update({"Torch": ("C", m), "Torch lens": ("C", m), "Torch beam": ("C", m @ tr(0, -0.046, 0) @ np.diag([1, 0.84, 1, 1.0]))})
             props["Glove"] = ("C", m @ tr(0, 0.068, 0, rot("y", math.radians(-25))) @ np.diag([1, 1, 1, 1.0]))
             s.update(free=("torch", "glove"), on_jaws=round(k, 4))
-        else:  # (E7: the torch alone in the picture, no hand: the glove stays out of frame and out of the light)
-            s.update(free=("torch",), on_jaws=round(k, 4))
     elif kind == "topcheck":  # (E8-gap: a low side cut through the joint — the coupler plate sits flush on the top plate, no gap, the shut jaws and pin in the cut, the torch on them; no hand in the picture)
         s.update(_yard(fw="half", van="plate"), beam=1.0, on_jaws=1.0)
         s["legs"] = rig.legs_down(0.0) - 0.045

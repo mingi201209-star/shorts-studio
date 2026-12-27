@@ -190,12 +190,13 @@ often high-hook separations occur (none found that could be read; the script giv
 - The jaws are pushed shut by the entering pin's own neck and head; a real lock's cam and spring do part of that work.
 - The coil spring stretches out as the plunger drives home, as a spring that holds a lock shut must.
 - The jaws, the plunger and their house are a plain version of the common two-jaw type, not one maker's part. Kingpin sizes are SAE J700's.
-- The flashlight shots show a torch and its beam, no driver and no hand in the frame (E7 and E8-hidden alike). The jaws' raised rear lip, and the roll of squeezed-out grease that closes
+- The flashlight shots show a torch and its beam, no driver and no hand in the frame: in E7 only the torch's front head and bezel peek in from the far right edge (grip and tail out of frame) and its beam sweeps on to the shut jaws; in E8-hidden the torch stands behind the jaws. The jaws' raised rear lip, and the roll of squeezed-out grease that closes
   the last 15 mm between it and the trailer's plate, are the film's own shapes for what an inspector looks for: the flush joint between the
   two fifth-wheel halves (CDL6 Step 13) and the jaws shut around the neck (CHP-83.2 10.6.9(b): the kingpin is not visible).
-- The grease dragged over the plate at C3 is a thin flat smear (3–4 mm), not a greased ribbon.
+- C3 shows the fifth-wheel top plate's own greased surface — its dark film, the grease grooves and the wear arcs the trailer has wiped — with no separate smear, ribbon or raised chunk laid on it.
 - The nose dropping onto the landing gear (E5-drop), the skating pin and the swallowed pin are staged. In the opening (A1) the nose only sags
-  16 cm and stops 15 mm clear above the tractor's frame tail — the trailer stands on its landing gear — while the brake jolts the truck to a
+  16 cm and stops 15 mm clear above the tractor's frame tail — its landing gear is wound out for that 16 cm, so the feet hang about 12 cm clear at the
+  first frame and meet the ground as the nose comes down, the legs holding their length as in E5-drop — while the brake jolts the truck to a
   stop with its frame still under it: the rig stays one piece through "held together", so the full 30 cm fall is left to E5-drop.
 - D1's backing truck is its sawn half: the cut frame, the mount and the far-side wheels, no cab. The cutaway is how the underside is shown.
 - E6's tug: the trailer sits on its locked brakes and does not move; the tractor's frame, springs and mount move as one piece, rocking half a

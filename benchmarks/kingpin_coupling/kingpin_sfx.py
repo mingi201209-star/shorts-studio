@@ -315,7 +315,7 @@ def render(n_samples: int) -> tuple[dict, list]:
     put("E5-drop", "dropped", _boom(rng), -12.0, "the nose lands on its legs", -0.04)
     put("E6-tug", "tugged", _creak(rng, 58, 84, 0.9), -18.0, "the frame takes the strain")
     put("E6-tug", "tugged", _thud(rng, 62.0, 0.45, 210.0, 0.7), -18.0, "the slack comes out")
-    start("E7-flash", _click(rng, 10, 2600.0), -23.0, "the torch clicks on", 0.12)
+    start("E7-flash", _click(rng, 10, 2600.0), -23.0, "the torch clicks on", 0.28)
     # six: both ways
     start("F1-highway", _sweep(rng, 500, 3500, 0.45, 0.6), -26.0, "back on the road")
     put("F2-pushpull", "pushed", _thud(rng, 58.0, 0.45, 130.0, 0.8), -17.0, "it pushes")
