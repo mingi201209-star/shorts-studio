@@ -88,7 +88,7 @@ def test_every_tyre_stands_on_the_road(label):
 
 
 def test_the_parked_trailers_feet_reach_the_ground():
-    st = state("D1-under")
+    st = state("E5-drop")  # (the parked trailer standing on its landing gear; D1-under is a cutaway without it)
     M = rig.pose(st)["Landing legs"]
     assert abs((rig.points("Landing legs") @ M[:3, :3].T + M[:3, 3])[:, 2].min()) < 0.004
 

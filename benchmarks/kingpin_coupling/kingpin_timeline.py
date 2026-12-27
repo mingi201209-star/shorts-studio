@@ -242,13 +242,13 @@ SHOTS = [
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
     shot("C5-work", (3, "pin", 2), "work", RIDER, part="jaws", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
-    shot("D1-under", (4,), "under", look((0, 1.0, -0.055), 170, -16, 1.0, 2.0, 0.09), part="fifth wheel", ride=None, push=0.0),  # (from below, the camera 0.5 m above the ground: the fifth wheel 12.5 % of the height; the mount hides most of its face from below - part_visible still fails at 28 %)
+    shot("D1-under", (4,), "under", look((0.0, 1.30, -0.03), 98, -24, 1.28, 2.2, 0.09), part="fifth wheel", ride=None, push=0.0),  # (half cutaway from below the left side: the sawn half plate and its mount stand clear of the frame; plate 12-13 % of the height, 70-80 % in view)
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
     shot("D5-plunger", (4, "spring-loaded"), "plunger", look((0, 0.180, -0.050), 165, 40, 0.24, 1.5, 0.12), part="plunger"),
-    shot("D6-release", (4, "unless"), "release", look((-0.610, 0.310, -0.045), 60, 28, 0.40, 1.5, 0.12), part="handle"),
-    shot("D7-nohand", (4, "no"), "nohand", look((-0.09, 0.085, -0.05), 148, 47, 0.70, 2.6, 0.12), part="lock", out="whip"),
+    shot("D6-release", (4, "unless"), "release", look((-0.45, 0.18, -0.05), 120, 62, 0.92, 2.2, 0.10), part="lock"),  # (the gloved hand on the handle and the open lock window in one frame: the handle pulls, the plunger slides back)
+    shot("D7-nohand", (4, "no"), "nohand", look((-0.45, 0.18, -0.05), 120, 62, 0.92, 2.2, 0.10), part="lock", out="whip"),  # (the same frame without the hand: the handle and the plunger home, a tug that cannot open the jaws)
     shot("E1-high", (5,), "high", look((0, 0.22, 0.04), 84, 3.0, 1.75, 6.0, 0.10), "HIGH HOOK", subject="coupling", ride=None),
     shot("E2-skate", (5, "the"), "skate", look((0, 0.0, -0.030), 90, 9, 0.190, 0.95, 0.10), part="pin", ride="trailer", push=0.0),
     shot("E3-air", (5, "the", 3), "air", dict(JAWS, az=164, el=44), part="jaws"),
@@ -466,7 +466,8 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         a = W(4, "backs") - 0.20
         q = max(0.0, t - a)
         gap = -1.70 + min(0.55, 0.62 * q * q + 0.12 * q)
-        s.update(_yard(gap=gap, dz=-0.006), tilt=math.radians(5.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
+        # half cutaway seen from below: the driver's half of the fifth wheel and its mount are sawn away, so the plate is exposed as the tractor backs in under the parked trailer's pin
+        s.update(_yard(gap=gap, dz=-0.006, fw="half", van="strip", truck="cut"), tilt=math.radians(5.0), jaw=OPEN_JAW, draw=1.0, coupled=False)
     elif kind in ("align", "snap", "clank", "nohand"):
         s.update(TOP, jaw=OPEN_JAW, draw=1.0, coupled=False)
         if kind == "align":
@@ -483,6 +484,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
             s.update(jaw=0.0 if home else math.radians(3.0), coupled=home)
             if kind == "nohand":
                 s["draw"] = 0.0  # (no hand on the handle: the spring has driven the plunger home again)
+                s["van"] = "pin"  # (the pin hangs in the shut jaws; the coupler strip would hide it from above)
             if kind == "clank":
                 h = W(4, "locking")
                 if home:
@@ -504,7 +506,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         bounce = 0.05 * math.exp(-(t - e) / 0.05) * abs(math.sin((t - e) * 40)) if t > e else 0.0
         s.update(CUT, place="yard", draw=round(1 - k + bounce, 5))
     elif kind == "release":
-        s.update(_yard(), van="cut")
+        s.update(_yard(van="pin"), fw="window")  # (the lock's window is open: the handle, the plunger and the jaws share the frame)
         h, a = W(4, "hand"), W(4, "pulls")
         near, lift, pull = ramp(t, h - 0.32, h + 0.22), ramp(t, h + 0.10, h + 0.36), ramp(t, a + 0.02, a + 0.30)
         s.update(latch=round(math.radians(78) * lift, 5), out=round(D6_OUT * pull, 5), draw=round(pull, 5))  # (the handle pulled 50 mm: the plunger rides back with it)
@@ -649,6 +651,7 @@ def events(st) -> dict:
         pulled=k("force_pull", 0) > 0.5, steered=abs(st["yaw"]) > math.radians(6), held=k("force_lift", 0) > 0.5, backing=label == "D1-under" and st["gap"] > -1.65,
         jaws_closing=st["fw"] is not None and st["jaw"] < OPEN_JAW - math.radians(1.2), jaw_home=shut and st["coupled"], jaw_held=shut and label == "D4-clank" and k("force_pull", 0) > 0.5, plunger_locked=st["fw"] is not None and st["draw"] < 0.02,
         handle_pulled=st["out"] > K.HANDLE_OUT / 2, skated=label == "E2-skate" and st["gap"] > -0.27, jaws_empty=shut and st["van"] is None, dropped=label == "E5-drop" and st["dz"] < -0.10,
+        top_gap_closed=st["fw"] is not None and st["van"] is not None and st["coupled"] and shut and abs(st["dz"]) < 5e-4 and abs(st["gap"]) < 5e-4,
         tugged=k("tug", 0) > 0.5, tug_held=label == "E6-tug" and st["t"] > word_at(5, "locked") + 0.10 and k("tug", 0) > 0.75, checked=k("on_jaws", 0) > 0.7, pushed=k("force_push", 0) > 0.5, named_kingpin=label == REVEAL)
 
 

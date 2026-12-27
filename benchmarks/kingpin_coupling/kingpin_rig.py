@@ -94,7 +94,7 @@ REG = {
     "Glove": (P.glove, "leather", "glove", 0, "S"), "Sleeve": (P.sleeve, "cloth", "glove", 0, "S"), "Torch": (lambda: P.torch()[0], "anodised", "torch", 30, "S"), "Torch lens": (lambda: P.torch()[1], "lens", "torch", 30, "S"),
     "Load arrows": (X.load_arrows, "chalk", "graphic", 30, "S"), "Load column": (X.load_column, "column", "graphic", 30, "S"), "Push arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Pull arrow": (lambda: X.flat_arrow(0.17, 0.060), "chalk", "graphic", 30, "S"), "Steer arrow": (X.arc_arrow, "chalk", "graphic", 30, "S"),
     "Lift arrow": (lambda: X.arrow(0.115, 0.055), "chalk", "graphic", 30, "S"), "Push side arrow": (lambda: X.arrow(0.135, 0.050), "chalk", "graphic", 30, "S"), "Pull side arrow": (lambda: X.arrow(0.135, 0.050), "chalk", "graphic", 30, "S"),
-    "Torch beam": (X.beam, "beam", "fx", 0, "S"), "Grease bead": (F.bead, "grease", "fx", 0, "S"), "Lip grease": (F.lip_grease, "grease", "fx", 40, "S"),
+    "Torch beam": (X.beam, "beam", "fx", 0, "S"), "Grease bead": (F.bead, "grease", "fx", 0, "S"), "Lip grease": (F.lip_grease, "lipgrease", "fx", 40, "S"),
     **{f"Grease blob {i}": ((lambda i=i: P.grease_blob(i)), "grease", "fx", 0, "S") for i in range(8)},
 }
 CAB_PIECES = {"paint": "paint", "glass": "glass", "gasket": "gasket", "grille": "grille", "lamp": "lens", "bezel": "chrome", "lines": "lines", "trim": "trim"}
@@ -104,7 +104,7 @@ TRACTOR = ("Tractor frame", "Axles", "Springs", "Flap hangers", "Mud flaps", "Gr
 VAN = ("Coupler", "Van skin", "Van posts", "Van rivets", "Van rails", "Van beams", "Van deck", "Van door", "Van seal", "Van door hardware", "Underride guard", "Bogie", "Bogie axles", "Bogie springs", "Van flaps", "Landing gear", "Landing legs",
        "Van red lamps", "Van amber lamps", "Tape red", "Tape grey", "Kingpin", "Kingpin weld")
 VAN_CUT = ("Coupler cut", "Van skin cut", "Van posts cut", "Van rails cut", "Van beams cut", "Van deck cut", "Pallets", "Cartons", "Carton tape", "Kingpin", "Kingpin weld")
-VANS = {"full": VAN, "cut": VAN_CUT, "strip": ("Coupler strip", "Kingpin", "Kingpin weld"), None: ()}
+VANS = {"full": VAN, "cut": VAN_CUT, "strip": ("Coupler strip", "Kingpin", "Kingpin weld"), "pin": ("Kingpin", "Kingpin weld"), None: ()}
 WHEELS_PLATE = {"full": "Fifth wheel", "half": "Fifth wheel half", "window": "Fifth wheel window"}
 WHEEL_PIECES = ("tyre", "rim", "lug nuts")
 

@@ -57,7 +57,7 @@ CLAIMS = [
     claim(5, "locked", "event", ("coupling",), key="tug_held", to=True),
     claim(5, "check", "event", ("jaws",), key="checked", to=True),
     claim(5, "flashlight", "visible", ("jaws",)),
-    claim(5, "gap", "visible", ("jaws",)),
+    claim(5, "gap", "visible", ("jaws",), state_key="top_gap_closed"),  # (not only the jaws in view: the plate sits on the fifth wheel with no gap and the jaws are shut)
     claim(5, "jaws", "visible", ("jaws",), k=2),
     claim(6, "pushes", "event", ("force",), key="pushed", to=True),
     claim(6, "pulls", "event", ("force",), key="pulled", to=True),

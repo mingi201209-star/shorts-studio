@@ -31,3 +31,24 @@ def test_every_sentence_has_a_source():
     assert len(tags) >= 6
     for i, k, text, basis in table:
         assert basis.strip(), f"{i}{k} has no basis"
+
+
+def test_the_gap_claim_needs_the_plate_down_and_the_jaws_shut():
+    """'no gap up top' is not just the jaws in view: the state fact has to hold on every judged frame too."""
+    from benchmarks.say_show import _judge, window
+
+    gap = next(c for c in say.CLAIMS if c["word"] == "gap" and c["line"] == 5)
+    assert gap["kind"] == "visible" and gap["state_key"] == "top_gap_closed"
+    rows = say.rows()
+    lo, hi = window(gap, tl.word_at, tl.word_end)
+    near = [dict(r, state=dict(r["state"])) for r in rows if lo - 1e-9 <= r["t"] <= hi + 1e-9]
+    for r in near:
+        r["state"]["top_gap_closed"] = True
+    assert _judge(gap, near, tl, tl.FPS, "A")["status"] == "PASS"
+    for r in near:
+        r["state"]["top_gap_closed"] = False
+    res = _judge(gap, near, tl, tl.FPS, "A")
+    assert res["status"] == "FAIL" and any("top_gap_closed" in n for n in res["need"])
+    # the real film: shut at its word, and open only where the plate rides high (E1-high's 16 cm gap)
+    assert all(tl.frame_state(f)["events"]["top_gap_closed"] for f in range(1090, 1146))
+    assert not tl.frame_state(845)["events"]["top_gap_closed"]

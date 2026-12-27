@@ -282,6 +282,11 @@ def _check(c, rows, fps, t, level, last):
                 for s in set(starts)
             ):
                 need.append(f"{n}: simultaneous mark onset -0.10..+0.20s, held 0.40s")
+    if c.get("state_key"):
+        # A visible claim may also name a state fact that must hold on every judged frame (e.g. "no gap" is not just the jaws in view).
+        key = c["state_key"]
+        if not all(r.get("state", {}).get(key) is True for r in rows):
+            need.append(f"{key} must hold on every frame")
     if kind in {"together", "contrast", "rate_change"} and len(rates) == 2:
         a, b = rates
         if kind == "together" and any(

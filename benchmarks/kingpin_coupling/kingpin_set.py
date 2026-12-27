@@ -410,6 +410,14 @@ def grease_lump():
     return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.3, 0.7), tuple(0.6 * v for v in GREASE), tuple(1.25 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.14, 0.34), None, WW._bump(mt, n, 0.35, 0.0025))
 
 
+def lip_grease_mat():
+    """The old grease squeezed flat on the jaws' lip: dark, dry and matte, so a torch leaves a dull brown line and no golden glare."""
+    mt = R.pbr("Lip grease", tuple(0.95 * v for v in GREASE), 0.60, 0.0)
+    co = WW._co(mt)
+    n = WW._noise(mt, co, 95.0, 5.0, 0.6)
+    return finish(mt, WW._mix(mt, WW._ramp(mt, n, 0.3, 0.7), tuple(0.55 * v for v in GREASE), tuple(1.0 * v for v in GREASE)), WW._ramp(mt, n, 0.3, 0.7, 0.52, 0.82), None, WW._bump(mt, n, 0.35, 0.0025))
+
+
 def see_through(mt, clear, name=None):
     """Lets a share of every ray straight through (clear: a socket). name: a value node driven from the timeline."""
     out = _output(mt)
@@ -494,7 +502,7 @@ def materials():
            "marker": lamp_lens("Tail marker lens", (0.110, 0.010, 0.009)), "hose": R.pbr("Brake hose", (0.020, 0.021, 0.024), 0.42), "van": van_paint(), "rail": worn_metal("Van rail aluminium", (0.50, 0.50, 0.49), 0.30, 0.50, 0.8, 0.55, 1.1, dirt_tone=ROAD_DIRT),
            "tape_red": painted("Conspicuity red", (0.190, 0.022, 0.018), 0.10, 0.34), "tape_grey": painted("Conspicuity grey", (0.42, 0.42, 0.41), 0.10, 0.34), "oak": wood("Oak deck", (0.300, 0.190, 0.095), (0.165, 0.098, 0.047)),
            "pallet": wood("Pallet pine", (0.330, 0.235, 0.135), (0.190, 0.127, 0.070), "x"), "carton": carton(), "carton_tape": R.pbr("Carton tape", (0.290, 0.225, 0.150), 0.32), "ceramic": ceramic(), "ghost_mug": ghost_mug(), "ink": R.pbr("Rule ink", (0.012, 0.012, 0.013), 0.5),
-           "leather": leather(), "cloth": lining("Coverall sleeve", (0.040, 0.050, 0.066), 0.92), "anodised": painted("Black anodising", (0.018, 0.018, 0.020), 0.22, 0.34, 0.2, (0.42, 0.42, 0.41)), "grease": grease_lump(), "chalk": R.pbr("Chalk white", (0.60, 0.585, 0.535), 0.85), "column": column(),
+           "leather": leather(), "cloth": lining("Coverall sleeve", (0.040, 0.050, 0.066), 0.92), "anodised": painted("Black anodising", (0.018, 0.018, 0.020), 0.22, 0.34, 0.2, (0.42, 0.42, 0.41)), "grease": grease_lump(), "lipgrease": lip_grease_mat(), "chalk": R.pbr("Chalk white", (0.60, 0.585, 0.535), 0.85), "column": column(),
            "beam": thin_air("Dust in the light", (0.62, 0.59, 0.52), "Beam", 0.055, 14.0), "dust": thin_air("Concrete dust", (0.42, 0.385, 0.33), "Dust", 0.10, 11.0)}
     for name in GHOSTS:
         out[name + " ghost"] = plain_ghost(out[name])
