@@ -45,5 +45,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.75 | R4: hook drop from frame 0 (new close opening), loop coupled until the end, arrows push front / pull rear, E6 & F2 on the cut frame (no hidden shell), D1 from below, mug floor clearance; scan includes 244-245"
+  "note": "EP.75 | R4 fix1: mug z fixed (head bottom above the floor), F4 coupled off (contact), x-ray inner parts kept (no floating floor), E6/F2 on half plate + strip (visible), B1 camera above ground, D1 camera above ground (el -16), F1 push from the driver side, E8 torch 1 W / bounce 30 W"
 }

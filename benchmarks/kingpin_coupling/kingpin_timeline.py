@@ -233,7 +233,7 @@ SIDE = look((0, 0, 0), 90, 5, 0.5, 2.4, 0.12)
 SHOTS = [
     shot("A1-shock", 0.0, "loopdrop", HOOK, "40 TONS", push=0.05, subject="nose", fixed=True, ride=None),
     shot("A2-xray", (1, "smaller", 1, 0.06), "xray", A2_OPEN, part="pin and mug", push=0.0, circle=(("w", 1, "coffee", 1, -0.02), "pin"), to=(INTO, 0.0, 0.36)),
-    shot("B1-length", (2,), "passby", look((0, -9.0, 0.9), 112, 3, 20.0, 11.0, 0.12), subject="trailer", push=0.0, out="whip"),  # (a steady wide view: the 53 ft line runs from x 165 to 943 for its last 18 frames)
+    shot("B1-length", (2,), "passby", look((0, -11.0, 0.9), 116, 2, 21.0, 11.0, 0.04), subject="trailer", push=0.0, out="whip"),  # (a steady wide view from 1 m up: the 53 ft line runs x 164-778 for its last 18 frames)
     shot("B2-pin", (2, "a"), "pin", look((0, -0.010, 0.050), 90, 9, 0.150, 0.85, 0.11), part="pin", push=0.07),
     shot("B3-mug", (2, "a", 2), "mug", look((0, -0.012, 0.062), 90, 12, 0.300, 1.25, 0.11), part="pin and mug", push=0.04),
     shot("C1-why", (3,), "why", look((0, 0.0, -0.040), 100, 6, 0.290, 1.6, 0.11), part="jaw and pin", push=0.10),
@@ -242,7 +242,7 @@ SHOTS = [
     shot("C4-fifthwheel", (3, "that's"), "bare", look((0, -0.08, -0.05), 136, 30, 1.42, 5.0, 0.12), "FIFTH WHEEL", "fifth wheel", push=0.08),
     shot("C5-work", (3, "pin", 2), "work", RIDER, part="jaws", push=0.10),
     shot("C6-ring", (3, "like"), "ring", look((0, 0, 0.115), 90, 17, 0.330, 1.4, 0.10), part="pin in ring"),
-    shot("D1-under", (4,), "under", look((0, 1.0, -0.055), 155, -45, 1.4, 2.6, 0.09), part="fifth wheel", ride=None, push=0.0),  # (from below: the fifth wheel fills a quarter of the height, the pin in frame from its first frame)
+    shot("D1-under", (4,), "under", look((0, 1.0, -0.055), 170, -16, 1.0, 2.0, 0.09), part="fifth wheel", ride=None, push=0.0),  # (from below, the camera 0.5 m above the ground: the fifth wheel 11 % of the height, the pin in frame from its first frame)
     shot("D2-align", (4, "two"), "align", dict(JAWS, width=0.37), part="jaws"),
     shot("D3-snap", (4, "snap"), "snap", dict(JAWS, az=164, el=46), part="jaws", push=0.10),
     shot("D4-clank", (4, "clank", 1, -0.10), "clank", dict(JAWS, az=150, el=42, width=0.31), "LOCKING JAWS", "jaws", push=0.06, card_at=(4, "clank", 1, 0.0)),
@@ -257,7 +257,7 @@ SHOTS = [
     shot("E6-tug", (5, "truckers"), "tug", look((0, -0.05, -0.03), 96, 28, 1.25, 3.6, 0.12), part="coupling", ride=None),
     shot("E7-flash", (5, "then"), "flash", look((0.0, -0.05, -0.058), 182, 3.0, 0.330, 1.55, 0.13), part="jaws", ride=None),
     shot("E8-hidden", (5, "no"), "flash", look((0.0, -0.05, -0.052), 175, 2.5, 0.235, 0.95, 0.13), part="jaws", ride=None, out="whip"),
-    shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(1.50, "pin"), push=0.06, to=(look((0.0, -0.10, -0.01), 146, 5, 0.55, 3.2, 0.11), 0.85, 1.85)),  # (pushes in on the pin: 60+ px for the last 11 frames)
+    shot("F1-highway", (6,), "ghosted", look((0.0, -5.0, 0.75), 146, 6, 13.0, 21.0, 0.08, -1.2), subject="rig", circle=(1.50, "pin"), push=0.06, to=(look((0.0, 0.0, -0.02), 100, 4.0, 0.55, 2.6, 0.12), 0.85, 1.85)),  # (pushes in on the pin from the driver's side: 60+ px for the last 11 frames)
     shot("F2-pushpull", (6, "pushes"), "forces", look((0, 0.0, -0.045), 90, 4, 0.47, 2.0, 0.12), part="force", push=0.05),
     shot(REVEAL, (6, "that's"), "hero", look((0, 0, 0.052), 98, 13, 0.150, 0.80, 0.11), "KINGPIN", "pin", push=0.08),
     shot("F4-loop", (6, "so"), "loopdrop", OPEN, push=0.0, subject="nose", fixed=True, ride=None, to=(HOOK, 0.0, 0.70)),
@@ -302,7 +302,7 @@ def _shut_angle(y):
 
 DROP_OFF = -0.914 + K.PLATE_Y[0]  # the pin's last seat on the plate's tail edge
 DROP_H = 0.30  # m: how far the nose falls once the pin leaves the plate's tail (the landing gear has the travel)
-GO_V = 2.55  # m/s: the tractor's speed when the pin leaves the plate (and through the fall)
+GO_V = 4.0  # m/s: the tractor's speed when the pin leaves the plate (it is clear of the falling nose: the frame top sits 4 cm under it)
 T_GO = 2 * abs(DROP_OFF) / GO_V  # s: the eased pull-away that ends at the seam (frame 0 is the instant the pin leaves the tail)
 
 
@@ -332,7 +332,7 @@ def _mug_gag(t):
     over = ramp(t, w - 0.44, w - 0.10)
     fall = min(1.0, max(0.0, t - w) / 0.145) ** 2
     floor = KP_.MUG_FOOT + K.LIFT + 0.0005  # (0.5 mm clear of the mug's inner floor fillet: the head corner never touches it as the mug stood still)
-    z = top + 0.125 + (floor - top - 0.125) * fall
+    z = top + 0.125 + (floor - 0.125) * fall  # (at fall=1 the pin stands on 'top + floor': head bottom at LIFT + MUG_FOOT + LIFT + 0.5 mm)
     pin = tr(0, y0 + (y1 - y0) * over, z, rot("x", 0.10 * math.sin(math.pi * over)))
     return pin, tr(0, 0, K.LIFT) @ tr(0, y1, 0, rot("z", math.pi / 2)), z - K.PIN_H < KP_.MUG_H - 0.02 and over > 0.99
 
@@ -383,7 +383,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         tau = t - film_seconds() if label == "F4-loop" else t
         tf = _loop_tf(tau)
         land = math.sqrt(2 * DROP_H / G_)
-        s.update(_yard(gap=round(DROP_OFF - GO_V * tf, 5), dz=round(_drop_dz(max(tf, 0.0)), 5)), tilt=round(math.radians(5.0) * ramp(tf, 0.0, 0.12), 5), coupled=tf < 0.0)
+        s.update(_yard(gap=round(DROP_OFF - GO_V * tf, 5), dz=round(_drop_dz(max(tf, 0.0)), 5)), tilt=round(math.radians(5.0) * ramp(tf, 0.0, 0.12), 5), coupled=False)
         s["legs"] = rig.legs_down(-DROP_H)
         s["dust"] = round(ramp(tf, land, land + 0.10), 4)
     elif kind == "passby":
@@ -392,7 +392,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
     elif kind == "ghosted":
         s.update(ghost=round(0.80 * ramp(t, t0 + 0.15, t0 + 0.8), 4))
     elif kind == "forces":
-        s.update(_road(n), truck="cut", fw="window", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (cut frame + mount hold the coupling: nothing floats, nothing is hidden)
+        s.update(_road(n), truck="cut", fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (cut frame + mount hold the coupling; the half plate leaves the arrows clear, nothing floats, nothing is hidden)
         a, b = W(6, "pushes"), W(6, "pulls")
         push = ramp(t, a - 0.02, a + 0.12) * (1 - ramp(t, b - 0.12, b - 0.02))
         pull = ramp(t, b + 0.02, b + 0.16)
@@ -537,7 +537,7 @@ def _set_state(label, kind, t, t0, t1) -> dict:
         pull = ramp(t, a, a + 0.22) * (1 - 0.55 * _pulse(t, a + 0.40, b - 0.12, 0.10))
         surge = 0.020 * pull + 0.0016 * math.sin(2 * math.pi * 7 * (t - a)) * _pulse(t, a, b + 0.5)
         # the whole tractor (its frame, its wheels) with the half fifth wheel seen from the side: the cut frame holds the coupling, the axle breathes under the tug
-        s.update(_yard(surge=round(surge, 5)), fw="half", van="cut", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)
+        s.update(_yard(surge=round(surge, 5)), fw="half", van="strip", ghost=0.0, coupled=True, jaw=0.0, draw=0.0)  # (the whole tractor and its wheels; the coupler strip + pin on the half fifth wheel)
         s["legs"] = rig.legs_down(0.0) - 0.045
         s["tug"] = round(pull, 4)
         props["Pull side arrow"] = ("C", tr(-0.10, -0.235 - 0.05 * pull, -0.050, BACK) @ np.diag([1, max(pull, 0.02), max(pull, 0.02), 1.0]))
