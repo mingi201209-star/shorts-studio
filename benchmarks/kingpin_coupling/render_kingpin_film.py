@@ -55,12 +55,15 @@ BEVELLED = ("tractor_frame", "landing_gear", "van_bogie", "steps", "cab_guard")
 FILL = {"C1-why": 7.0, "C2-weight": 5.0, "C3-plate": 5.0, "C5-work": 8.0, "C6-ring": 9.0, "D1-under": 18.0, "D2-align": 9.0, "D3-snap": 9.0, "D4-clank": 9.0, "D5-plunger": 6.0, "D6-release": 8.0, "D7-nohand": 8.0, "E1-high": 6.0, "E2-skate": 6.0, "E3-air": 9.0, "E7-flash": 10.0, "E8-gap": 8.0, "E8-hidden": 14.0, "F1-pin": 6.0, "F2-pushpull": 6.0}  # W at a metre (D6 takes D7's own 8 W and +0.35 stop so the cut between them holds its brightness)
 EXPOSE = {"C1-why": 0.85, "C6-ring": 0.55, "C5-work": 0.3, "D1-under": 0.6, "D2-align": 0.35, "D3-snap": 0.35, "D4-clank": 0.35, "D6-release": 0.35, "D7-nohand": 0.35, "E3-air": 0.35, "E7-flash": 0.95, "E8-gap": 0.35, "E8-hidden": 0.9}  # (stops over the film's own exposure)
 SKY = {"E7-flash": 0.25}  # (the world's light over TS.sky's own strength: E7 is cut in the shade under the trailer so the torch beam, not the sky, lights the shut jaws)
+# E7: until the torch clicks on at f1054 (the timeline's on_jaws scalar runs 0->1 over the sweep) the lamps that would light the steel are
+# held at a fraction, so the click and the torch's sweep are what bring the shut jaws up; the right side fill (the left housing's own lamp) stays.
+PRE = {"E7-flash": {"bounce": 0.15, "side0": 0.90, "side1": 0.15, "key": 0.30}}
 # Daylight come back up off the sunlit ground at the rig's side, where no lamp of the look reaches: (W, from, to, metres across), in the coupling's frame.
 BOUNCE = {"D1-under": (18.0, (-1.5, 0.9, -0.55), (0.1, 1.35, -0.05), 1.6), "C1-why": (6.0, (-1.3, -0.5, -0.75), (0.0, 0.0, -0.05), 0.9),
           "E7-flash": (12.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1), "E8-hidden": (30.0, (-0.55, -0.95, -0.40), (0.0, -0.05, -0.06), 1.1)}  # E7/E8: the right casting flank filled from the left (E7: 12 W so the hand keeps its shape and stays under 60)
 # Side fills: (W, from, to, metres across) in the coupling's frame, the second and third lamps. Each flank of the lock's casting faces inward,
 # so a lamp to its own side (grazing the jaws' rear lip, not the face) lights it without adding to the jaw face the torch already hits.
-SIDEFILL = {"E7-flash": [(170.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
+SIDEFILL = {"E7-flash": [(90.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (52.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)],
             "E8-hidden": [(50.0, (1.06, -0.34, -0.14), (-0.06, -0.20, -0.05), 0.70), (60.0, (-1.02, -0.30, -0.12), (0.06, -0.22, -0.05), 0.55)]}  # (each flank faces inward: the right disk lights the left housing, the left one the right housing)
 # What the side lights and the ground bounce leave alone: the hand and the torch are held right in front of the right side-fill and
 # read as polished chrome once that lamp hits them (R6); they take the sky and the torch's own spill only.
@@ -295,29 +298,36 @@ def pose_only(ctx, st, keep=None):
         ctx["lamp"].data.spot_size = math.radians(TORCH_SPOT[st["segment"]])
         ctx["lamp"].matrix_world = Matrix((P["Torch"] @ rig.tr(0, -0.050, 0, rig.rot("x", -math.pi / 2))).tolist())
     spec = BOUNCE.get(st["segment"])
+    k_torch = float(st.get("on_jaws", 0.0)) if st["segment"] == "E7-flash" else 1.0
+    pre = PRE.get(st["segment"], {})
+
+    def pre_f(name):
+        v = pre.get(name)
+        return 1.0 if v is None else v + (1.0 - v) * k_torch
+
     ctx["bounce"].hide_render = spec is None
     if spec:
         watts, at, to, size = spec
         m = rig.frames(st)["M"] if st["place"] == "highway" else rig.tr(*rig.KP)
         at, to = (Vector((m @ (*p, 1.0))[:3]) for p in (at, to))
         ctx["bounce"].matrix_world = Matrix.LocRotScale(at, (to - at).to_track_quat("-Z", "Y"), None)
-        ctx["bounce"].data.energy, ctx["bounce"].data.size = watts, size
+        ctx["bounce"].data.energy, ctx["bounce"].data.size = watts * pre_f("bounce"), size
     sides = SIDEFILL.get(st["segment"], ())
-    for lamp, spec2 in zip(ctx["extra"], list(sides) + [None] * len(ctx["extra"])):
+    for i, (lamp, spec2) in enumerate(zip(ctx["extra"], list(sides) + [None] * len(ctx["extra"]))):
         lamp.hide_render = spec2 is None
         if spec2:
             watts, at, to, size = spec2
             m = rig.frames(st)["M"] if st["place"] == "highway" else rig.tr(*rig.KP)
             at, to = (Vector((m @ (*p, 1.0))[:3]) for p in (at, to))
             lamp.matrix_world = Matrix.LocRotScale(at, (to - at).to_track_quat("-Z", "Y"), None)
-            lamp.data.energy, lamp.data.size = watts, size
+            lamp.data.energy, lamp.data.size = watts * pre_f(f"side{i}"), size
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     ctx["light"]["bg"].inputs["Strength"].default_value = ctx["sky0"] * SKY.get(st["segment"], 1.0)
     w = FILL.get(st["segment"], 0.0)
     if st["segment"] == "F1-pin" and st.get("ghost", 0.0) < 0.5:  # (the wide hold is still F1-highway's daylight: the close-up's fill switches on at the cut, not at the shot line)
         w = 0.0
     ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=0.0)
-    ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=w)
+    ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=w * pre_f("key"))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.05, 9000.0))
     ctx["shown"] = shown
     bpy.context.view_layer.update()
