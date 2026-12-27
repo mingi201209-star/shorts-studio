@@ -54,6 +54,7 @@ ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 FILL = {}  # W at a metre, over the key's own (by shot)
+UNMIRRORED = {"F2-gain"}  # shots whose hot arrows are not mirrored: beside the sawn face, polished, each one had a red smudge for a twin (review 3)
 EXPOSE = {"E1-boost": -0.45, "C3-turbine": -0.35, "D2-hot": -0.35, "F1-heats": -0.35, "F2-gain": -0.35}  # stops over the film's own exposure (by shot): the sun on these shots' pipes and sawn edges was pure white (review 2)
 
 
@@ -257,6 +258,7 @@ def pose_only(ctx, st):
         if i < len(marks):
             o.matrix_world = Matrix(marks[i][0].tolist())
             o.color = (*marks[i][1], 1)
+            o.visible_glossy = not (st["segment"] in UNMIRRORED and marks[i][1][0] > 2 * marks[i][1][2])
     C, r = sim.motes(st)
     none = np.zeros_like(r)
     burn = st["fire"] > 0

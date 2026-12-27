@@ -518,6 +518,15 @@ def test_the_sun_is_held_back_where_it_clipped():
     assert set(R.EXPOSE) == {"E1-boost", "C3-turbine", "D2-hot", "F1-heats", "F2-gain"} and all(-0.5 <= v <= -0.3 for v in R.EXPOSE.values()) and R.DAYLIGHT.exposure == 0.08
 
 
+def test_only_f2s_hot_arrows_lose_their_mirror_image():
+    """Review 3: a red smudge on the sawn face beside each hot arrow (f1575, f1607, f1620)."""
+    from benchmarks.turbocharger import render_turbo_film as R
+
+    assert R.UNMIRRORED == {"F2-gain"} and 'o.visible_glossy = not (st["segment"] in UNMIRRORED and marks[i][1][0] > 2 * marks[i][1][2])' in (PACKAGE / "render_turbo_film.py").read_text()
+    hot = [c[0] > 2 * c[2] for _, c in sim.arrows(state("F2-gain"))]
+    assert any(hot) and not all(hot), "the cool air going in keeps its own"
+
+
 def spacing(st, path):
     """The least distance on the picture between two arrows of a path, in lengths of the longer one."""
     ends = []
