@@ -227,7 +227,21 @@ FAKES = {
     "an empty tank": ("F6-good", lambda r, u: dict(tank=0.0)),
     "arrows cooled right through": ("F6-good", lambda r, u: dict(flows=(tl._flow("out pipe", 20, 1.25, 1.6, tl.COOL), *without(r, "out pipe")))),
     "a wheel still glowing after shut-off": ("D8-coolant", lambda r, u: dict(glow=1.0)),
+    # review 2
+    "cool arrows over a hot tank": ("F6-good", lambda r, u: dict(flows=(tl._flow("out pipe", 26, 1.25, 1.6, tl.END), *without(r, "out pipe")))),
+    "cooled tubes into a hot tank": ("F6-good", lambda r, u: dict(flows=(r["flows"][0], *(tl._flow(f"tube {i}", 21, 0.56, 1.5, tl.HOT, tl.END) for i in G.OPEN_TUBES)))),
+    "the gauge out of the picture": ("E8-1962", lambda r, u: dict(cam=pushed(OLD_E8, u))),
+    "the flap out of the picture": ("E8-1962", lambda r, u: dict(cam=pushed(tl.look("turbo", (-60, 0, 80), -8, 11, 180, 0.10), u))),
+    "a gauge too small to read": ("E8-1962", lambda r, u: dict(cam=pushed(tl.look("turbo", (4, 0, 80), -8, 11, 300, 0.10), u))),
+    "both under the captions": ("E8-1962", lambda r, u: dict(cam=pushed(tl.look("turbo", (4, 0, 150), -8, 11, 180, 0.10), u))),
+    "a needle at one bar in 1962": ("E8-1962", lambda r, u: dict(boost=1.0)),
+    "a needle that climbs past 6 psi": ("E8-1962", lambda r, u: dict(boost=0.41 + 0.2 * u)),
 }
+OLD_E8 = tl.look("turbo", (52, 0, 64), -8, 13, 92, 0.10)
+
+
+def pushed(cam, u):
+    return dict(cam, lens=cam["lens"] * (1 + 0.05 * u))
 
 
 @pytest.mark.parametrize("name", list(FAKES))
@@ -266,6 +280,132 @@ def test_the_coolant_stays_in_its_jacket(monkeypatch):
     finally:
         monkeypatch.undo()
         sim._length.cache_clear()
+
+
+def test_no_coolant_arrow_is_a_sliver(monkeypatch):
+    """Review 2: arrows that turned round behind the oil ways were drawn edge-on and cut off by the water's face: diamonds and slivers."""
+    rows = real_rows()["D8-coolant"]
+    for r in rows:
+        marks = sim.jacket_arrows(r)
+        assert marks and max(turn for _, turn, _ in marks) <= 35.0 and max(P[:, 1].max() for P, _, _ in marks) <= 0.3, r["frame"]
+        assert sum(size >= 0.6 * 0.30 for _, _, size in marks) >= 4, f"{r['frame']}: whole arrows in the cut face"
+    path = "jacket"
+    sizes = [sim.whole(path, a, -0.5) for a in range(0, 91, 2)]
+    assert sizes[0] == 1.0 and sizes == sorted(sizes, reverse=True) and sim.whole(path, 70, -0.5) == sim.whole(path, 50, -0.5) == 0.0
+    assert sim.whole("scroll top", 60, 8) == 1.0 and sim.whole("scroll top", 80, 8) == 0.0, "an open path loses only what flies at the lens"
+    eye = np.array([0.0, -1.0, 0.0])
+    assert abs(sim.turned((1, 0, 0), eye)) < 1e-6 and abs(sim.turned((0, 1, 0), eye) - 90) < 1e-6 and abs(sim.turned((1, 1, 0), eye) - 45) < 1e-6
+    monkeypatch.setattr(sim, "whole", lambda *a: 1.0)  # the old way: every arrow at its full size wherever it is
+    assert max(turn for r in rows for _, turn, _ in sim.jacket_arrows(r)) > 70 and not shows("D8-coolant")
+
+
+OLD_ROOM = lambda st: (-G.BORE_R, G.BORE_R, -1e9, G.HEAD_Z)  # noqa: E731  (review 2: no floor)
+
+
+@pytest.mark.parametrize("label", ["E2-knock", "F4-thin"])
+def test_the_knock_stays_over_the_piston(label, monkeypatch):
+    """Review 2: the front's light ran down past the piston into the open crankcase (f1162, f1721, f1729)."""
+    blows = [r for r in real_rows()[label] if r["shock"] >= 0]
+    assert len(blows) >= 10 and shows(label)
+    for r in blows:
+        top = 32.0 + sim.crank_slider(math.radians(r["crank"] + r["jolt"]))[1]  # (the piston's own rim)
+        P = sim.shock_lit(r)
+        assert (P[:, 2] > top + 0.5).all() and (P[:, 2] < G.HEAD_Z).all() and (abs(P[:, 0]) < G.BORE_R).all(), r["frame"]
+        assert len(P) or r["shock"] < 0.1 or r["shock"] > 0.85, f"{r['frame']}: nothing is left to see"
+        assert sim.shock_colour(r)[0] == pytest.approx((sim.crown_at(r) + sim.SHOCK_CLEAR) * 0.0025), "the shader's floor is the gate's"
+    monkeypatch.setattr(sim, "shock_room", OLD_ROOM)
+    assert not shows(label), "the new front without its floor"
+    monkeypatch.setattr(sim, "SHOCK_FLAT", 1.0)
+    low = {r["frame"] for r in blows if len(P := sim.shock_lit(r)) and P[:, 2].min() < sim.crank_slider(math.radians(r["crank"]))[1] - 26.0}
+    assert low & {1162, 1721, 1729} and not shows(label), "the old front shone under the skirt"
+
+
+def test_no_ember_dips_into_the_piston(monkeypatch):
+    k = G.MM * G.SCALE
+    for label in ("B1-burn", "B2-need", "B4-empty", "C1-waste", "C7-more", "E2-knock", "F4-thin"):
+        for r in shot_rows(label):
+            C, R = sim.motes(r)
+            assert (C[:, 2] / k - sim.EMBER_TALL * R / k)[R > 0].min(initial=1e9) >= sim.crown_at(r) + sim.RIM, (label, r["frame"])
+    assert float(np.asarray(G.parts()["Piston"][0][0])[:, 2].max()) - 29.8 == pytest.approx(sim.RIM)
+    motes = sim.motes
+    monkeypatch.setattr(sim, "motes", lambda st: motes(dict(st, jolt=0.0)))  # (as before: the blow moved the piston and not its embers)
+    assert not shows("F4-thin")
+
+
+def test_the_knock_is_a_thin_torn_front_that_dies_away():
+    """Review 2: at 3.2, on a band half its radius wide, it was an orange pillar."""
+    assert 1.0 <= sim.SHOCK_EMIT <= 1.5
+    r, k = np.array(sim.SHOCK_RING_R), np.array(sim.SHOCK_RING_K)
+
+    def band(r, k):
+        u = np.linspace(r[0], r[-1], 2001)
+        lit = u[np.interp(u, r, k) >= 0.2]
+        return lit[-1] - lit[0]
+
+    old = band(np.array([0.50, 0.66, 0.80, 0.90, 0.955, 1.0]), np.array([0.0, 0.10, 0.35, 0.80, 1.0, 0.0]))
+    assert r[-1] - r[0] <= 0.25 and band(r, k) <= 0.5 * old < old and k.argmax() >= len(k) // 2
+    P, light = sim.shock_ring()
+    edge = np.hypot(P[:, -1, 0], P[:, -1, 2])
+    assert 0.03 < np.ptp(edge) < 0.20 and edge.std() > 0.008 and edge.max() <= 1.0 + 1e-9 and np.ptp(light.max(1)) > 0.2, "no circle, and not evenly bright"
+    left = [sim.shock_fade(p) for p in np.linspace(0, 1, 21)]
+    assert left[0] == 1.0 and left[-1] == 0.0 and all(a > b for a, b in zip(left, left[1:]))
+    src = (PACKAGE / "turbo_set.py").read_text()
+    front = src[src.index("def front("):src.index("def sawn_rubber(")]
+    assert "mul(mt, k, left, sim.SHOCK_EMIT)" in front and "floor, left = WW._sep(mt, info_colour(mt))[:2]" in front and "3.2" not in front
+    assert 'ctx["marks"]["shock"].color = (*sim.shock_colour(st), 1)' in (PACKAGE / "render_turbo_film.py").read_text() and "ring, k = sim.shock_ring()" in src
+
+
+def test_the_bite_is_torn_metal_not_flesh():
+    src = (PACKAGE / "turbo_set.py").read_text()
+    burnt = src[src.index("def burnt_aluminium("):src.index("HEAT = {")]
+    r, g, b = map(float, re.search(r"return shine\(mt, \(([\d.]+), ([\d.]+), ([\d.]+)\)", burnt).groups())
+    assert 'HEAT["bite"]))' in burnt and 0 < float(re.search(r'"bite": ([\d.]+)', src)[1]) <= 0.2 and r <= 0.6, "0.75 of a bright red was pink"
+    grey = tuple(map(float, re.search(r"\(([\d.]+), ([\d.]+), ([\d.]+)\)\)\)\n    fine", burnt).groups()))
+    assert saturation(grey) < 0.15 and grey[0] > 0.15
+
+
+def saturation(c):
+    return (max(c) - min(c)) / max(c)
+
+
+def test_the_tank_holds_a_mist():
+    """Review 2: 1,100 grains of 0.55 + 0.45 mm in full orange and blue were beads."""
+    assert sim.TANK >= 2500 and sum(sim.TANK_R) <= 0.17 + 0.26 and max(saturation(c) for c in (sim.TANK_COOL, sim.TANK_HOT)) <= 0.45 < saturation(sim.COOL)
+    k = G.MM * G.SCALE
+    for label in ("F6-good", "F7-cooler"):
+        st = tl.frame_state(tl._frames(next(s for s in tl.segments() if s["label"] == label))[-1])
+        C, cool, hot = (v / k for v in sim.tank(st))
+        assert max(cool.max(), hot.max()) <= 0.43 and ((cool > 0) ^ (hot > 0)).all() and 0.70 <= (cool > 0).mean() <= 0.80
+        assert C[cool > 0, 2].max() <= C[hot > 0, 2].min() + 6.0, "(each grain drifts 2.9 mm either way) the cooled air stands under what is still hot"
+    src = (PACKAGE / "render_turbo_film.py").read_text() + (PACKAGE / "turbo_set.py").read_text()
+    assert "(*sim.TANK_COOL, 1), (*sim.TANK_HOT, 1)" in src and len(re.findall(r'Cloud\("Tank (?:cool|hot) fx", sim\.TANK, Mt\["air mote"\], fine=1\)', src)) == 2
+
+
+def test_the_leaving_air_cools_with_the_tank():
+    rows = real_rows()["F6-good"]
+    for r in rows:
+        out = next(f for f in r["flows"] if f[0] == "out pipe")
+        for c, h, k in zip(out[4], tl.HOT, tl.COOL):
+            assert (c - h) / (k - h) == pytest.approx(r["tank"], abs=0.001)
+    assert np.allclose(next(f for f in rows[-1]["flows"] if f[0] == "out pipe")[5], tl.END, atol=1e-3)
+    assert {f[4] for f in state("F7-cooler")["flows"] if f[0] == "out pipe"} == {tl.END}
+
+
+def test_1962_shows_six_psi_on_the_gauge():
+    assert abs(tl.SIX_PSI / 0.0689476 - 6) < 0.1
+    for r in real_rows()["E8-1962"]:
+        g, w = say.box01(r, "gauge"), say.box01(r, "wastegate")
+        assert min(g[0], 1 - w[1]) > 0.02 and min(g[2], w[2]) > 1 - 1160 / 1920 and max(g[3], w[3]) < 1 - 616 / 1920, "between the card and the captions"
+        assert r["boost"] == 0.41
+    needle = sim.pose(state("E8-1962"))["Gauge needle"][:3, :3] @ (0, 0, 1)
+    assert math.degrees(math.acos(needle[2])) == pytest.approx(135 - 270 * 0.41 / 2, abs=0.01) and needle[0] < 0, "left of straight up: under one bar"
+    assert say.box01(dict(state("E8-1962"), cam=OLD_E8), "gauge")[1] < 0, "the old camera left it out"
+
+
+def test_the_sun_is_held_back_where_it_clipped():
+    from benchmarks.turbocharger import render_turbo_film as R
+
+    assert set(R.EXPOSE) == {"E1-boost", "C3-turbine", "D2-hot", "F1-heats", "F2-gain"} and all(-0.5 <= v <= -0.3 for v in R.EXPOSE.values()) and R.DAYLIGHT.exposure == 0.08
 
 
 def spacing(st, path):
@@ -324,6 +464,7 @@ def test_the_opening_is_about_one_wheel_beside_a_coin():
     assert abs(2 * G.COIN_R - 24.26) < 0.01, "a common coin's size"
     end = tl.frame_state(tl._frames(tl.segments()[0])[-1])
     e = say.box01(end, "turbine wheel")
+    assert say.box01(end, "coin")[1] <= 0.93 and e[0] >= 0.05, "neither runs into the frame's edge"
     assert (e[1] - e[0]) / (w[1] - w[0]) > 1.15, "the picture moves in on it"
 
 
@@ -332,7 +473,7 @@ def angle(a, b):
     return math.degrees(math.acos(u @ v / np.linalg.norm(u) / np.linalg.norm(v)))
 
 
-@pytest.mark.parametrize("a,b", [("C2-spins", "C3-turbine"), ("C5-packs", "C6-compressor"), ("D1-beside", "D2-hot"), ("D4-outer", "D5-inner"), ("E4-flap", "E5-skips"), ("E7-gate", "E8-1962"), ("G5-reveal", "G6-loop")])
+@pytest.mark.parametrize("a,b", [("C2-spins", "C3-turbine"), ("C5-packs", "C6-compressor"), ("D1-beside", "D2-hot"), ("D4-outer", "D5-inner"), ("E4-flap", "E5-skips"), ("E7-gate", "E8-1962"), ("G5-reveal", "G6-loop"), ("C4-shaft", "C5-packs"), ("F1-heats", "F2-gain")])
 def test_a_cut_on_the_same_part_changes_the_angle(a, b):
     assert angle(a, b) >= 30.0, f"{angle(a, b):.0f} degrees reads as a jump"
 
