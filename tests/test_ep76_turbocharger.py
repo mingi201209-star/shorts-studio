@@ -315,7 +315,7 @@ def test_the_knock_stays_over_the_piston(label, monkeypatch):
         assert sim.shock_colour(r)[0] == pytest.approx((sim.crown_at(r) + sim.SHOCK_CLEAR) * 0.0025), "the shader's floor is the gate's"
     monkeypatch.setattr(sim, "shock_room", OLD_ROOM)
     assert not shows(label), "the new front without its floor"
-    monkeypatch.setattr(sim, "SHOCK_FLAT", 1.0)
+    monkeypatch.setattr(sim, "shock_flat", lambda st: 1.0)
     low = {r["frame"] for r in blows if len(P := sim.shock_lit(r)) and P[:, 2].min() < sim.crank_slider(math.radians(r["crank"]))[1] - 26.0}
     assert low & {1162, 1721, 1729} and not shows(label), "the old front shone under the skirt"
 

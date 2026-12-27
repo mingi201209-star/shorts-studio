@@ -177,6 +177,7 @@ def along(name, q):
 
 ARROWS = 44
 FADE = {"jacket": 2.4, "jacket low": 2.4}  # mm over which an arrow grows and shrinks at its path's ends (the others: 9)
+CRUMB = {"jacket": 0.35, "jacket low": 0.35}  # the least share of its size an arrow is drawn at (the others: 0.12): smaller, in a pocket as small, it is a speck
 PHASE = {"jacket low": 2.7}  # mm its arrows run ahead: while one pocket's arrow turns away the others show theirs whole
 
 
@@ -221,7 +222,7 @@ def arrows(st) -> list:
             up /= np.linalg.norm(up)
             face = np.cross(up, d)  # toward the lens
             s = size * k / 1.0 * ease(min(q, 1 - q, max(reach - q, 0) + (1e9 if reach >= 1 else 0)) * total / FADE.get(path, 9.0)) * whole(path, turned(d, view), p[1])
-            if s < 0.12 * size * k:
+            if s < CRUMB.get(path, 0.12) * size * k:
                 continue
             m = np.eye(4)
             m[:3, :3] = np.stack([d, -face, up], 1) * s
@@ -274,7 +275,7 @@ def jacket_marks(st) -> np.ndarray:
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 
-MOTES, MIST, TANK = 1500, 2200, 3600
+MOTES, MIST, TANK = 1500, 2200, 4400
 
 
 @functools.lru_cache(maxsize=None)
@@ -286,8 +287,8 @@ def _seeds():
 
 
 MOTE_R, MIST_R = (0.17, 0.26), (0.09, 0.15)  # mm: the least radius and its spread (review 1: 0.40 + 0.55 and 0.30 + 0.45 were beads)
-TANK_R = (0.15, 0.22)  # the opened tank's air is a mist too (review 2: 1,100 grains of 0.55 + 0.45 were beads)
-TANK_COOL, TANK_HOT = (0.40, 0.54, 0.70), (0.80, 0.53, 0.45)  # and a pale one: a fine cloud carries less colour than an arrow does
+TANK_R = (0.17, 0.26)  # the opened tank's air is a mist too (review 2: 1,100 grains of 0.55 + 0.45 were beads)
+TANK_COOL, TANK_HOT = (0.235, 0.335, 0.425), (0.66, 0.415, 0.365)  # and a muted one, deep enough to show its level against bright aluminium
 EMBER_TALL = 1.6  # embers are drawn out upward by this
 
 
@@ -305,8 +306,8 @@ def motes(st) -> tuple[np.ndarray, np.ndarray]:
     R = (MOTE_R[0] + MOTE_R[1] * size) * np.clip((max(st["air"], st["fire"]) - n) / 0.02, 0, 1)  # (the last few shrink away or grow in: none pops)
     if st["shock"] >= 0:  # (the knock's front burns what it runs through: a dark lane with the bright line in it, or the line is lost among the grains)
         r = shock_radius(st)
-        d = np.hypot((P[:, 0] - SHOCK_FROM[0]) / r, (P[:, 2] - SHOCK_FROM[2]) / (SHOCK_FLAT * r))
-        R = R * np.clip(np.abs(d - 0.90) / 0.05 - 1.4, 0.0, 1.0)
+        d = np.hypot((P[:, 0] - SHOCK_FROM[0]) / r, (P[:, 2] - SHOCK_FROM[2]) / (shock_flat(st) * r))
+        R = R * np.clip(np.abs(d - 0.92) / 0.045 - 1.3, 0.0, 1.0)
     return (P + np.asarray(G.STATIONS["engine"])) * G.MM * G.SCALE, R * G.MM * G.SCALE
 
 
@@ -345,9 +346,8 @@ def tank(st) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 SHOCK_FROM, SHOCK_R = (36.0, -3.5, G.HEAD_Z - 9.0), (6.0, 92.0)  # mm: the corner where the last of the charge goes off by itself; the front's radius there and across
 
 
-SHOCK_RING_R, SHOCK_RING_K = (0.80, 0.86, 0.91, 0.95, 0.98, 1.0), (0.0, 0.12, 0.45, 1.0, 0.70, 0.0)  # the front across its own band: how bright, at shares of its radius
+SHOCK_RING_R, SHOCK_RING_K = (0.87, 0.905, 0.935, 0.962, 0.983, 1.0), (0.0, 0.12, 0.45, 1.0, 0.70, 0.0)  # the front across its own band: how bright, at shares of its radius
 SHOCK_EMIT = 1.5  # (review 2: 3.2 on a band half its radius wide was an orange pillar)
-SHOCK_FLAT = 0.50  # its height for its width: it runs out sideways in a chamber far wider than it is high, a bow across it and no upright band
 SHOCK_CLEAR = 3.0  # mm over the crown where the front's light ends: over the piston's rim too
 
 
@@ -397,6 +397,12 @@ def shock_lit(st) -> np.ndarray:
     return P[(P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 2] > z0) & (P[:, 2] < z1)]
 
 
+def shock_flat(st) -> float:
+    """The front's height for its width: it runs out sideways in a chamber wider than it is high, a bow from the head to the piston however deep
+    the chamber stands on this frame, and no upright band."""
+    return 0.0130 * (G.HEAD_Z - crown_at(st))
+
+
 def shock_radius(st) -> float:
     """How far the front has run from its corner, mm (sideways)."""
     return SHOCK_R[0] + (SHOCK_R[1] - SHOCK_R[0]) * st["shock"]
@@ -408,7 +414,7 @@ def shock(st):
         return None
     k = G.MM * G.SCALE
     r = shock_radius(st)
-    return mat((np.asarray(G.STATIONS["engine"]) + SHOCK_FROM) * k, np.diag([r * k, k, SHOCK_FLAT * r * k]))
+    return mat((np.asarray(G.STATIONS["engine"]) + SHOCK_FROM) * k, np.diag([r * k, k, shock_flat(st) * r * k]))
 
 
 # ---------------------------------------------------------------- groups: what a shot is about
