@@ -174,6 +174,7 @@ def _group_verts(ctx, st, name) -> tuple[np.ndarray, list]:
             m = np.array(o.matrix_world)
             out.append(sim.cut_away(st, mesh, V @ m[:3, :3].T + m[:3, 3]))
             objs.append(o)
+    objs += [ctx["objs"][n] for n in sim.OWN.get(name, ()) if ctx["objs"][n] not in objs]
     return (np.concatenate(out) if out else np.zeros((0, 3))), objs
 
 

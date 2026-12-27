@@ -583,3 +583,19 @@ def test_workflow_and_docs():
     assert "| Cut | Problem and response | Visible evidence |" in plan and all(f"## {h}" in plan for h in ("Decisions", "Assets", "Sound", "Review log"))
     for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
         assert (ROOT / "docs/episodes" / link).exists()
+
+
+def test_only_a_subjects_own_parts_are_let_through_its_view():
+    """The ray casts skip a subject's own shell, rim or needle and nobody else's part, and a wheel in the section is measured at the cut."""
+    whose = {"pump": "Pump", "turbine": "Turbine", "stator": "Stator"}
+    for name, parts in sim.OWN.items():
+        assert name in sim.GROUPS
+        if name in whose:
+            assert all(p.startswith(whose[name]) for p in parts), name
+        elif name == "both wheels":
+            assert set(parts) == {"Pump shell", "Turbine shell"}
+        else:
+            assert name.endswith("dial") and all(p.startswith(("Dial ", "Needle ")) for p in parts), name
+    st = next(s for s in map(tl.frame_state, range(tl.frame_count())) if s["set"] == "unit")
+    y = sim.group_points(st, "pump")[:, 1] / sim.K
+    assert G.CUT_BLADES < y.min() and y.max() < sim.SAWN <= 20.0

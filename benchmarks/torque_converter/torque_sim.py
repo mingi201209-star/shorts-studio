@@ -280,6 +280,7 @@ def arrow_points(st) -> np.ndarray:
 
 ALL = lambda V: np.ones(len(V), bool)  # noqa: E731
 _front = lambda V: V[:, 1] < 0.5  # noqa: E731  (the sawn faces: they carry the whole outline)
+SAWN = 20.0  # how deep behind the cut a wheel counts as seen (of 66): from there the blades run on behind their own shell
 CLIPPED = ("Pump blades", "Turbine blades", "Unit stator blades", "Flexplate")  # whole wheels in the section: the picture leaves out what is in front of the cut
 _bars = [(f"{a} {b}", ALL) for a in ("Bar", "Head") for b in ("in", "stator", "out")]
 _dial = lambda V: V[:, 2] > G.DIAL_Z - G.DIAL_R - 1  # noqa: E731
@@ -307,8 +308,16 @@ def inside(V, keep):
 
 
 def cut_away(st, name, W):
-    """Of a part's world points, those the picture shows: a whole wheel in the section is seen behind the cut only."""
-    return W[W[:, 1] > G.CUT_BLADES * K] if name in CLIPPED else W
+    """Of a part's world points, those the picture shows: a whole wheel in the section is seen where the saw opened it, from the cut
+    to SAWN behind it (its far side stands behind its own shell from every side of the cut)."""
+    return W[(W[:, 1] > G.CUT_BLADES * K) & (W[:, 1] < SAWN * K)] if name in CLIPPED else W
+
+
+# a subject's own other parts, which cannot stand in its way: a wheel's shell, a dial's rim and needle, the stator's shroud. They add
+# no points, so the share is still that of the blades and of the face; anybody else's part in front counts against it.
+_DIAL = ("Dial one", "Dial pair")
+OWN = {"pump": ("Pump shell",), "turbine": ("Turbine shell",), "both wheels": ("Pump shell", "Turbine shell"), "stator": ("Stator shroud whole",),
+       "engine dial": (*_DIAL, "Needle left"), "ratio dial": (*_DIAL, "Needle left"), "turbine dial": (*_DIAL, "Needle right"), "speed dial": (*_DIAL, "Needle right")}
 
 
 def group(st, name):
