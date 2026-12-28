@@ -30,7 +30,7 @@ Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and sc
   (`-c:v copy`); if they do not, the cut is timed again.
 - **The cutaway: a quarter, not a half.** The package asked for a half cut and for turning parts that stay whole. With the near half gone no tooth would be left in front to be seen turning, so only the near upper quarter is out of the picture (`sync_set.sawn`). The section above the shaft is the same as in a half cut; below it whole teeth turn. The shaft is not cut,
   as in a section drawing. The sawn faces are thin plates that slide with their part and do not turn.
-- **The window.** In B2, B3, D1 to D5 and F5 the sleeve's wall is left out in front too, or nobody would see teeth meet inside it.
+- **The window.** In B2, B3, D1 to D5 and F5 the sleeve's wall is left out in front too, or nobody would see teeth meet inside it. Below, the window ends in the wall's own sawn face.
 - **Which unit.** The 0.27 s belongs to a double cone, so the opening (A1, A2) and the answer (G3, G4) are on the double cone. B to E1 use the single one: that is the part they explain.
 - **The answer.** G3 opens with the needles apart; they meet on "0.27" in 0.27 s. In G4 they stay together while it is said, and part over 0.9 s after the last word, so that the last frame is one step before frame 0 in every number. That parting is the loop's, not a claim.
 - **The push (D3).** The sleeve must not move, so what gives is the fork: the ram drives the rail 5 units on, and the arm between rail and sleeve bends by as much. Seen from 32 degrees up, over the sleeve, where rail, arm and ring are in one picture. A real fork gives far less. D4, E1, F5 and G1 hold the same load; in D5 the arm springs back as the sleeve goes through.
@@ -73,7 +73,7 @@ All from [Poly Haven](https://polyhaven.com/license), CC0. Fetched and checked b
 
 ## Sound
 
-Made in `sync_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops 8 dB and a hit 16 dB, and a hit in the middle of a word 5 dB more. Measured on the whole mix (2026-12-28): −15.1 LUFS, true peak −2.1 dB; no word is under 6 dB over the effects.
+Made in `sync_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops 8 dB and a hit 16 dB, and a hit in the middle of a word 5 dB more. Measured on the whole mix (2026-12-29): −15.1 LUFS, true peak −2.3 dB; no word is under 6 dB over the effects.
 
 | Shot | Heard |
 |---|---|
@@ -118,5 +118,23 @@ Nobody has listened to it yet.
 - **Review stills, take 1** (run 52304825911, `8e9ddfa`, 170 frames at half size, 32 samples). Opened: the key frame of each of the 29 shots, both sides of every cut, the last three frames and frame 0, as contact sheets of 250 to 300 px a frame. The loop: frame 1429 to 0 differs by 4.72 of 255 a pixel, its neighbours by 4.63 to 5.12. With the cards and captions laid on, one fault: 0.27 SEC covered the opening's sawn sleeve and ring, and BLOCKER RING touched its ring. Now this film's cards stand 72 px higher (SHIFT SLEEVE alone keeps the old height), the opening's dial 24 px higher, and A1, A2, C3 and E5 sit a little lower in the picture. Seen again at 0.25 of full size: 0, 81, 398, 942.
 - **Still check, take 4** (run 52311198713, `64f2959`): PASS, all six, on the final picture. **Review stills, take 2** (run 52311211332, `25b1a8a`, 173 frames). Opened with cards and captions on: 0, 60, 71, 81, 145, 377, 398, 628, 878, 916, 942, 1101, 1268, 1335, 1353, 1429. The sleeve and the ring are clear of the card in A1; in A2 the card still touches the sleeve's top edge, the ring is clear; SHIFT SLEEVE lies on the sawn ring in D6. The loop: 1429 to 0 differs by 4.78, its neighbours by 4.65 to 5.15.
 - **Correction.** The captions laid on the stills in the two entries above were the frozen `film.ass` as it stands, smaller and lower than the film's own (`assemble_sync_film.captions_ass`). Laid on again with the film's own captions, one frame of 28 shots: they cover part of the lower ring and sleeve in A1, A2, C2, C3, D3, E1 and G3; the sawn faces, the roofs, the gap and the dials stay clear. Widest row 873 px.
-- **Open:** the still check and the review stills of this cut are still to be asked for.
+- **Review 1** (level C, on take 2's 173 stills): rejected, eleven faults. All eleven put right in this round (R2), and five things it recommended:
+  1. The double cone's brass looked like wood: two of its parts were missing from `STATED`, so they were drawn as worn as a ring can be. They are in it now, and wear is a few fine lines at the ends of the roofs.
+  2. Lines 1 and 5 said more than their sources (see Script). Andrew's take 3 is run 52330390243.
+  3. F2 opened the clutch the whole way on "doesn't fully release". It opens by a third there and the disc turns on; the rest of the way, and the disc stopping, are F3's.
+  4. "0.27 seconds" was said over a single cone, and in the answer the needles stood apart (see Which unit, The answer).
+  5. The two discs did not look like five to one (see The two inertias).
+  6. D3's push moved nothing (see The push).
+  7. In B2 and D1 the sleeve's wall hid the teeth, and the cone looked like a second brass ring (see The window, Steel is grey).
+  8. E2's steel ring moved 6 units in 0.24 s, grey on grey. Now 14 units in 0.50 s, a bright ring on a darker cone.
+  9. The clutch was small in the picture and its gap black (see The clutch). F1 is 74 units wide (was 158), F3 24 (was 40), F4 50 (was 152).
+  10. F5's ring moved 0.45 degrees and its flakes hung in the air, too small to see (see The worn ring).
+  11. The sleeve was blue, and the heat had the brass's colour, 9 units deep (see Heat).
+
+  Recommended and done: E3 and E4 look from 32 degrees apart (was 7); E4's two dials are smaller and stand below the card; D6's card is as high as the others; after a render the checks set the pose only; `sources_sha` covers four more modules.
+- **Still check, take 5** (run 52350173534, `d388fe2`): five of six passed. no_clipping: E1's dial had its foot in the ram's new, wider one (666 to 700). It stands 40 units further back now and looks the same; a test holds every dial clear of the ram, the rail and the fork. E5's bright ring no longer has the lamp behind it (it bloomed white).
+- **Still check, take 6** (run 52354023150, `38bd226`): PASS, all six, 195 frames for clipping and contact.
+- **Review stills, take 3** (run 52355361112, `6cd14d6`, 205 frames). Opened with cards and captions on: 44 frames, one or more of every shot. Two faults, both this round's own: the sleeve's sawn face was still a quarter bluer than the gear's, and under the open window one looked into its hollow wall, half black, half sky (now neutral tones, and a plate that closes the wall there); the end of a damper spring stood under F3's gap like a white ball (the springs were solid barrels; now coils in windows of the disc's plate).
+- **Still check, take 7** (run 52364696089, `783f7f3`): PASS, all six, 195 frames for clipping and contact. Scanned locally besides: 158 frames before the last change of shape (the sill's plate, the coils), 74 after it; no clip, no gap.
+- **Review stills, take 4** (run 52366236217, `e7472e3`, 210 frames). Opened with cards and captions on: 32 frames, one or more of every shot; nine of them at their own size. Against take 3 only the shots with the open window and the clutch's changed. The sleeve's sawn face is nearly as neutral as the gear's (colour saturation 0.10 to 0.15, was 0.25; the gear 0.07). The loop: 1407 to 0 differs by 4.41 of 255 a pixel, its neighbours by 4.57. These are the stills for the second review.
 - **Not done:** nobody has played the film through or listened to it; there is no moving picture yet, only stills.
