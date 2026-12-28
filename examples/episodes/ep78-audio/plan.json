@@ -1,0 +1,54 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "One wheel on ice. This differential gives the gripping wheel up to four times the slipping wheel's torque.",
+     "start": 0.0,
+     "end": 6.09
+    },
+    {
+     "narration_en": "An open differential splits torque evenly. On ice, that caps the whole axle at twice the ice wheel's torque.",
+     "start": 6.48,
+     "end": 12.73
+    },
+    {
+     "narration_en": "Lock the axle solid, and both wheels turn together — so in a corner, one tire must scrub.",
+     "start": 13.12,
+     "end": 18.24
+    },
+    {
+     "narration_en": "So stack friction plates that let them slip. That's a clutch pack. But friction wears, and its preload fights the ABS.",
+     "start": 18.63,
+     "end": 25.47
+    },
+    {
+     "narration_en": "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+     "start": 25.86,
+     "end": 34.11
+    },
+    {
+     "narration_en": "Four to one — two and a half times an open axle's pull.",
+     "start": 34.5,
+     "end": 37.64
+    },
+    {
+     "narration_en": "It only multiplies. Lift one wheel, and four times zero is still zero.",
+     "start": 38.03,
+     "end": 42.14
+    },
+    {
+     "narration_en": "Touch the brake — drag on the lifted wheel gives it load, and the planted wheel gets four times that.",
+     "start": 42.53,
+     "end": 48.29
+    },
+    {
+     "narration_en": "Pass four to one, and it opens again. Beat that with a locker — infinite bias — and the scrub is back. That's the Torsen differential.",
+     "start": 48.68,
+     "end": 56.31
+    }
+   ]
+  }
+ ]
+}
