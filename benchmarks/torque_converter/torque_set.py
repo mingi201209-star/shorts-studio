@@ -1,8 +1,9 @@
 """EP.77. The meshes of torque_geom as Blender objects, their materials and the light.
 
 The light, the sky and the metals are EP.76's own (turbo_set: one real sky with its sun, muted worn metal, Poly Haven scans box-mapped
-in the part's own coordinates). The place is this film's: a garage with its door open to the sky behind the lens (build_yard). Nothing here
-shines by itself: no material has any emission, the arrows are matt paint in daylight."""
+in the part's own coordinates). The place is this film's: a garage with its door open to the sky behind the lens (build_yard); behind the
+set a shut roller door, tyres, drums and racks, and no car. Nothing here shines by itself: no material has any emission, the arrows are
+matt paint in daylight."""
 
 from __future__ import annotations
 
@@ -134,7 +135,8 @@ def materials() -> dict:
         "blued steel": machined("Blued steel", (0.100, 0.155, 0.275), 0.34, (60.0, 90.0, 90.0)), "turbine blades": section(machined("Turbine blade steel", (0.150, 0.360, 0.800), 0.38, (60.0, 200.0, 200.0), metal=0.20)),
         "sawn blued steel": machined("Sawn blued steel", (0.135, 0.255, 0.520), 0.30), "propeller bronze": bronze_casting(), "steam turbine": machined("Turbine rotor steel", (0.44, 0.43, 0.41), 0.34, (60.0, 160.0, 160.0)),
         "stator aluminium": machined("Stator aluminium", (0.70, 0.66, 0.56), 0.33, (90.0, 160.0, 160.0)), "stator blades": section(machined("Stator blade aluminium", (0.72, 0.67, 0.56), 0.33, (90.0, 160.0, 160.0))),
-        "steel": machined("Ground steel", (0.56, 0.56, 0.565), 0.24, (240.0, 60.0, 60.0)), "sawn steel": machined("Sawn steel", (0.66, 0.66, 0.665), 0.26), "flexplate": section(machined("Flexplate steel", (0.40, 0.39, 0.37), 0.36, (30.0, 90.0, 90.0))),
+        "steel": machined("Ground steel", (0.56, 0.56, 0.565), 0.24, (240.0, 60.0, 60.0)), "sawn steel": machined("Sawn steel", (0.66, 0.66, 0.665), 0.26), "flexplate": machined("Flexplate steel", (0.40, 0.39, 0.37), 0.36, (30.0, 90.0, 90.0)),
+        "flexplate bolts": section(machined("Flexplate bolt steel", (0.40, 0.39, 0.37), 0.36, (30.0, 90.0, 90.0))),
         "cast iron": cast("Cast iron", (0.150, 0.142, 0.135), 0.60, 0.7, rust=0.30), "sawn iron": machined("Sawn iron", (0.47, 0.455, 0.435), 0.34), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.52, 0.6, bump=0.30),
         "zinc": machined("Zinc plate", (0.62, 0.60, 0.53), 0.38, (30.0, 30.0, 30.0)), "milled aluminium": machined("Milled aluminium", (0.80, 0.80, 0.795), 0.24, (60.0, 60.0, 60.0)),
         "bronze": machined("Bearing bronze", (0.70, 0.49, 0.32), 0.30, (300.0, 40.0, 40.0)), "brass": machined("Brass", (0.66, 0.47, 0.19), 0.30), "friction paper": friction(), "tyre": tyre(), "oil": oil(),
@@ -183,7 +185,6 @@ def build_marks(Mt) -> dict:
 
 
 BACK, LEFT, RIGHT, HIGH, ROOF = 4.30, -4.2, 7.9, 3.1, 2.75  # (the roof covers the back of it only: the sky lights the rest)
-CAR_AT = (3.55, 2.95)  # where the parked car's middle stands
 
 
 def _box(x0, y0, z0, x1, y1, z1, bevel=0.0):
@@ -207,10 +208,39 @@ def _tool(kind, x, y, z):
     return G.shift(G.xprism(out, -s, 0.0), (x, y, z))
 
 
-def _tyre(x, y, z, lying=True):
-    t = G.ring([(0.19, -0.095), (0.29, -0.105), (0.315, -0.075), (0.315, 0.075), (0.29, 0.105), (0.19, 0.095)], 48, "z" if lying else "y")
-    ribs = [G.ring([(0.306, a), (0.322, a), (0.322, a + 0.026), (0.306, a + 0.026)], 48, "z" if lying else "y") for a in (-0.070, -0.031, 0.008, 0.047)]
-    return G.shift(G.join(t, *ribs), (x, y, z))
+def _tyre(x, y, z, axis="z", r=0.315, half=0.105):
+    """A tyre by its axis: round sidewalls, a bead, a tread of four ribs with shoulder blocks."""
+    wall = [(0.62 * r + 0.30 * r * math.sin(a), half * (0.80 + 0.20 * math.sin(2 * a))) for a in np.linspace(0, math.pi / 2, 7)]
+    crown = [(0.965 * r, 0.62 * half), (0.985 * r, 0.40 * half)]
+    side = [(0.60 * r, 0.62 * half), *wall, *crown]
+    out = [G.ring([(q, -w) for q, w in side] + [(q, w) for q, w in side[::-1]], 56, axis)]
+    out += [G.ring([(0.95 * r, a - 0.2 * half), (r, a - 0.2 * half), (r, a + 0.2 * half), (0.95 * r, a + 0.2 * half)], 56, axis) for a in (-0.27 * half, 0.27 * half)]
+    block = G.box((-0.0135, -0.24 * half, 0.93 * r), (0.0135, 0.24 * half, 0.995 * r))  # (its length lies along y)
+    lay = {"y": np.eye(3), "z": G.rot("x", math.pi / 2), "x": G.rot("z", math.pi / 2)}[axis]
+    out += [G.moved(G.shift(block, (0, s * 0.72 * half, 0)), R=lay @ G.rot("y", 2 * math.pi * (k + 0.25 * s) / 54)) for k in range(54) for s in (1, -1)]
+    return G.shift(G.join(*out), (x, y, z))
+
+
+def _drum(x, y, r=0.29, h=0.88):
+    """A steel drum: two rolling hoops, a chime round its lid, the bungs."""
+    out = [(0.0, 0.0), (r + 0.004, 0.0), (r + 0.004, 0.016), (r, 0.022)]
+    for z in (0.34 * h, 0.67 * h):
+        out += [(r + 0.013 * math.sin(a), z - 0.022 * math.cos(a)) for a in np.linspace(0, math.pi, 7)]
+    out += [(r, h - 0.022), (r + 0.004, h - 0.016), (r + 0.004, h), (r - 0.008, h), (r - 0.010, h - 0.018), (0.0, h - 0.018)]
+    bungs = [G.moved(G.lathe([(0.0, h - 0.019), (q, h - 0.019), (q, h - 0.004), (0.0, h - 0.004)], 20), (dx, dy, 0)) for q, dx, dy in ((0.034, 0.17, -0.05), (0.020, -0.18, 0.04))]
+    return G.moved(G.join(G.lathe(out, 56), *bungs), (x, y, 0.0))
+
+
+def _slats(x0, x1, y, z0, z1, pitch=0.098):
+    """A roller door's curtain: slats that belly out toward the room, each hooked in the next, its face at y."""
+    out = []
+    a = np.linspace(0, math.pi, 7)
+    for k in range(int(round((z1 - z0) / pitch))):
+        z = z0 + pitch * k
+        face = [(y - 0.006 - 0.020 * math.sin(q), z + 0.041 - 0.041 * math.cos(q)) for q in a] + [(y - 0.004, z + pitch), (y, z + pitch), (y, z)]
+        V, F = G.prism(face, x0, x1)
+        out.append((V[:, [2, 0, 1]], F))
+    return out
 
 
 def _can(x, y, z, r, h):
@@ -285,18 +315,51 @@ def garage() -> dict:
     # tyres, a drum, a trolley jack, cans on the floor
     for k in range(3):
         add("rubber", _tyre(-0.98 + 0.02 * k, b - 1.02, 0.105 + 0.212 * k))
-    add("tin", _can(6.95, b - 0.55, 0.0, 0.29, 0.88))
-    add("tin grey", _can(7.45, b - 0.42, 0.0, 0.29, 0.88), _can(-2.02, b - 0.98, 0.0, 0.14, 0.34))
+    add("tin", _drum(6.95, b - 0.55))
+    add("tin grey", _drum(7.45, b - 0.42), _can(-2.02, b - 0.98, 0.0, 0.14, 0.34))
     for k in range(4):
         add("rubber", _tyre(6.55 + 0.02 * (k % 2), b - 1.35, 0.105 + 0.212 * k))
     add("chest", _box(6.05, 3.92, 0.0, 6.42, b - 0.02, 1.62, 0.02))
     add("vice", _box(-0.35, b - 1.30, 0.06, 0.32, b - 1.08, 0.13, 0.03), _box(-0.35, b - 1.26, 0.12, -0.18, b - 1.12, 0.22))
     add("dark steel", G.sweep([(0.28, b - 1.19, 0.11), (0.55, b - 1.19, 0.40), (0.82, b - 1.19, 0.72)], 0.016, 12))
-    # the back wall's right half: a roller door, shut
-    for k in range(26):
-        z = 0.05 + 0.098 * k
-        add("shutter", G.shift(G.xprism([(2.42, 0.0), (6.0, 0.0), (6.0, 0.086), (2.42, 0.086)], -0.035, 0.0), (0, b, z)), G.shift(G.xprism([(2.42, 0.086), (6.0, 0.086), (6.0, 0.098), (2.42, 0.098)], -0.014, 0.0), (0, b, z)))
-    add("dark steel", _box(2.34, b - 0.09, 0.0, 2.43, b, 2.62), _box(5.99, b - 0.09, 0.0, 6.02, b, 2.62), _box(2.34, b - 0.30, 2.58, 6.02, b, 2.92))
+    # the back wall's right half: a roller door, shut, in its rails; its bottom bar and handles, the hood over it, the chain that lifts it
+    x0, x1 = 2.42, 6.0
+    add("shutter", *_slats(x0, x1, b - 0.012, 0.10, 2.62))
+    add("dark steel", _box(x0, b - 0.055, 0.012, x1, b - 0.005, 0.10), _box(x0, b - 0.045, 0.0, x1, b - 0.015, 0.012))
+    for x, s in ((x0, -1), (x1, 1)):  # (each rail a channel: its back, its two lips)
+        lo, hi = sorted((x - s * 0.030, x + s * 0.055))
+        add("dark steel", _box(lo, b - 0.095, 0.0, hi, b - 0.075, 2.62), _box(min(x + s * 0.035, x + s * 0.055), b - 0.095, 0.0, max(x + s * 0.035, x + s * 0.055), b, 2.62))
+        for z in np.arange(0.35, 2.6, 0.55):
+            add("bright steel", G.moved(G.lathe([(0.0, 0.0), (0.011, 0.0), (0.011, 0.008), (0.0, 0.008)], 6, "y"), (x + s * 0.012, b - 0.103, float(z))))
+    add("shutter", _box(x0 - 0.08, b - 0.32, 2.58, x1 + 0.08, b, 2.94))
+    for x in (3.35, 5.05):
+        add("bright steel", G.sweep([(x - 0.07, b - 0.05, 0.055), (x - 0.07, b - 0.10, 0.055), (x + 0.07, b - 0.10, 0.055), (x + 0.07, b - 0.05, 0.055)], 0.007, 10))
+    add("dark steel", _box(4.05, b - 0.060, 1.02, 4.37, b - 0.030, 1.07), G.moved(G.lathe([(0.0, -0.062), (0.034, -0.062), (0.034, -0.03), (0.0, -0.03)], 24, "y"), (4.21, b, 1.045)))
+    for x in (x0 - 0.115, x0 - 0.165):
+        add("bright steel", G.sweep([(x, b - 0.13, 0.75), (x, b - 0.13, 2.62)], 0.006, 8))
+    # before it: tyres, two drums, a wheeled rack of tyres, boxes on a pallet
+    for k, (dx, dy) in enumerate(((0.0, 0.0), (0.018, -0.012), (-0.012, 0.010), (0.010, 0.016), (-0.006, -0.010))):
+        add("rubber", _tyre(2.20 + dx, b - 0.80 + dy, 0.106 + 0.211 * k))
+    add("tin", _drum(2.86, b - 0.50))
+    add("crate", _drum(3.49, b - 0.46))
+    x0, x1, y0, y1 = 3.92, 5.42, b - 0.84, b - 0.36
+    for x in (x0, x1):
+        for y in (y0, y1):
+            add("dark steel", _box(x - 0.022, y - 0.022, 0.11, x + 0.022, y + 0.022, 1.52), _box(x - 0.012, y - 0.022, 0.045, x + 0.012, y + 0.022, 0.115))
+            add("rubber", G.shift(G.lathe([(0.0, -0.016), (0.05, -0.016), (0.05, 0.016), (0.0, 0.016)], 24, "y"), (x + 0.03, y, 0.05)))
+        for z in (0.16, 0.86, 1.49):
+            add("dark steel", _box(x - 0.018, y0, z - 0.018, x + 0.018, y1, z + 0.018))
+    for z in (0.20, 0.90):
+        for y in (y0 + 0.06, y1 - 0.06):  # (the two rails a row of tyres stands in)
+            add("dark steel", _box(x0, y - 0.018, z - 0.018, x1, y + 0.018, z + 0.018))
+        up = z + 0.018 + math.sqrt(0.315 ** 2 - (0.18 - 0.018) ** 2)
+        for k in range(6):
+            add("rubber", _tyre(x0 + 0.155 + 0.238 * k, (y0 + y1) / 2, up, "x"))
+    for y in (b - 0.72, b - 0.46, b - 0.20):
+        add("bench wood", _box(5.50, y - 0.045, 0.0, 5.97, y + 0.045, 0.095))
+    for x in np.arange(5.50, 5.93, 0.125):
+        add("bench wood", _box(float(x), b - 0.78, 0.095, float(x) + 0.095, b - 0.14, 0.115))
+    add("cardboard", _box(5.52, b - 0.76, 0.115, 5.95, b - 0.18, 0.50), _box(5.54, b - 0.72, 0.50, 5.90, b - 0.26, 0.82))
     return {m: G.join(*meshes) for m, meshes in out.items()}
 
 
@@ -309,48 +372,11 @@ def garage_materials() -> dict:
     }
 
 
-CAR_ROOT = "CC0 detailed sedan animated as a rigid car"
-
-
-def parked_car(source):
-    """The pinned CC0 sedan the workflows hand to every renderer, parked across the back of the garage: one still mesh, in dull dark paint."""
-    with bpy.data.libraries.load(str(source), link=False) as (have, take):
-        take.objects = list(have.objects)
-    got = [o for o in take.objects if o is not None]
-    parts = [o for o in got if o.type == "MESH" and o.parent is not None and o.parent.name == CAR_ROOT]
-    if not parts:
-        raise ValueError(f"no {CAR_ROOT!r} in {source}")
-    paint = R.pbr("Car paint", (0.040, 0.047, 0.053), 0.30, 0.35, Coat_Weight=0.8, Coat_Roughness=0.06)
-    skin = {"blue": paint, "glass": R.pbr("Car window", (0.010, 0.012, 0.013), 0.06), "rubber": tyre(), "chrome": R.pbr("Car chrome", (0.62, 0.62, 0.62), 0.20, 1.0), "steel": R.pbr("Car steel", (0.30, 0.30, 0.30), 0.35, 1.0),
-            "lamp": R.pbr("Car lamp", (0.085, 0.088, 0.090), 0.10), "tail": R.pbr("Car tail lamp", (0.16, 0.012, 0.010), 0.15), "white": R.pbr("Car plate", (0.35, 0.35, 0.33), 0.5)}
-    dark = R.pbr("Car black", (0.014, 0.014, 0.015), 0.5)
-    V, F, slot, mats = [], [], [], [dark, *skin.values()]
-    where = {None: 0, **{k: i for i, k in enumerate(skin, 1)}}
-    n = 0
-    for o in parts:
-        m = np.array(o.matrix_parent_inverse @ o.matrix_basis)
-        co = np.empty(3 * len(o.data.vertices), np.float32)
-        o.data.vertices.foreach_get("co", co)
-        V.append(co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3])
-        names = [(q.name.split(".")[0] if q else "") for q in o.data.materials]
-        for p in o.data.polygons:
-            F.append(tuple(i + n for i in p.vertices))
-            slot.append(where.get(names[p.material_index] if p.material_index < len(names) else "", 0))
-        n += len(o.data.vertices)
-    V = np.concatenate(V)
-    V = np.stack([-V[:, 1], V[:, 0], V[:, 2] - V[:, 2].min()], 1)  # (it lies along y, its nose at -y: turned to lie along x, nose at +x)
-    V[:, 0] *= -1  # (nose at -x, toward the picture's middle)
-    V[:, 1] *= -1
-    for o in got:
-        bpy.data.objects.remove(o)
-    return TS.obj("Parked car", V + (*CAR_AT, 0.0), F, mats, "scenery", slot)
-
-
-def build_yard(Mt, source) -> list:
-    """The garage round the set: walls, roof, what stands along them, and the parked car. All of it is scenery: out of focus, never measured."""
+def build_yard(Mt, source=None) -> list:
+    """The garage round the set: walls, roof and what stands along them. All of it is scenery: out of focus, never measured.
+    (source: a car file the workflows still hand over. It is not opened.)"""
     Gm = garage_materials()
-    out = [TS.obj(f"Garage {name}", V, F, [Gm[name]], "scenery") for name, (V, F) in garage().items()]
-    return out + [parked_car(source)]
+    return [TS.obj(f"Garage {name}", V, F, [Gm[name]], "scenery") for name, (V, F) in garage().items()]
 
 
 def emitters() -> list[str]:
