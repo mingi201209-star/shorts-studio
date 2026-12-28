@@ -649,3 +649,22 @@ def test_only_a_subjects_own_parts_are_let_through_its_view():
     st = state("A1-hook")
     W = sim.group_points(st, "synchronizer")
     assert not sim.left_out(W).any() and W[:, 1].max() / sim.K < sim.SAWN
+
+
+def test_a_dog_tooth_stands_straight_from_its_root():
+    """Its roof ran back to the gear's web once, and the sleeve cut through that slope (still check take 1, frames 240 and 257)."""
+    loop = G.gear_loop(G.TIP, 6.2, G.GEAR_TIP, 0.0)
+    assert (6.2, 40.6) in loop and loop[loop.index((6.2, 40.6)) + 1] == (6.2, G.TIP)
+    V = np.asarray(G.parts()["Gear"][0][0], float)
+    r = np.hypot(V[:, 1], V[:, 2])
+    lean = V[(r > 40.61) & (r < G.TIP + 0.1) & (V[:, 0] < 13.9)]
+    assert len(lean) and lean[:, 0].min() >= G.DOG_TIP - 1e-6
+
+
+def test_the_renderer_follows_a_subject_where_the_timeline_does():
+    """Take 1 measured the roof teeth over the whole ring: the reach was the timeline's alone."""
+    st = tl.frame_state(next(f for f, s in tl.still_frames() if s == "D2-roof"))
+    low, high = sim.REACH["roof teeth"]
+    W = np.array([[0.0, -0.1, (sim.G.AXIS + z) * sim.K] for z in (low - 1, low + 1, high - 1, high + 1)])
+    assert len(sim.followed(st, "roof teeth", W)) == 2
+    assert "sim.followed(st, name, sim.cut_away(" in (ROOT / "benchmarks/synchronizer/render_sync_film.py").read_text()

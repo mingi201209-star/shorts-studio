@@ -281,8 +281,8 @@ def corner(cam, station, px, py, radius, y=100.0, side=0):
 
 
 DIALS = {  # shot: ((which, px, py, radius px, plane, the side its arm comes from),)
-    "A1-hook": (("dial", 800, 214, 138, 100.0),), "A2-snap": (("dial", 800, 214, 138, 100.0),), "B1-gearbox": (("dial", 250, 300, 170, 100.0),), "B2-gap": (("dial", 845, 300, 185, -46.0, 1),),
-    "C2-friction": (("dial", 250, 185, 148, 100.0),), "D4-nopass": (("dial", 845, 300, 185, -46.0, 1),), "D5-letsgo": (("dial", 235, 300, 185, -46.0, -1),), "E1-notenough": (("dial", 235, 168, 140, 100.0),),
+    "A1-hook": (("dial", 800, 214, 138, 100.0),), "A2-snap": (("dial", 800, 214, 138, 100.0),), "B1-gearbox": (("dial", 250, 300, 170, 100.0),), "B2-gap": (("dial", 845, 300, 185, -71.0, 1),),
+    "C2-friction": (("dial", 250, 185, 148, 100.0),), "D4-nopass": (("dial", 845, 300, 185, -65.0, 1),), "D5-letsgo": (("dial", 235, 300, 185, -59.0, -1),), "E1-notenough": (("dial", 235, 168, 140, 100.0),),
     "E3-rig": (("dial", 760, 330, 175, 100.0),), "E4-027": (("dial", 290, 830, 210, -165.0, -1), ("timer", 790, 830, 210, -165.0, 1)),
 }
 DIALS[REVEAL] = DIALS[LOOP] = DIALS["A1-hook"]

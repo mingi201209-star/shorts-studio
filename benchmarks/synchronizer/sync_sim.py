@@ -202,10 +202,17 @@ def group(st, name):
     return GROUPS[name]
 
 
+def followed(st, name, W):
+    """Of a subject's world points, those at the height it is looked at (REACH)."""
+    if st["set"] == "show" or name not in REACH:
+        return W
+    z, (low, high) = W[:, 2] / K - G.AXIS, REACH[name]
+    return W[(z > low) & (z < high)]
+
+
 def group_points(st, name, P=None) -> np.ndarray:
     P = P or pose(st)
-    low, high = (-1e9, 1e9) if st["set"] == "show" else REACH.get(name, (-1e9, 1e9))
-    out = [(lambda W: W[(W[:, 2] / K - G.AXIS > low) & (W[:, 2] / K - G.AXIS < high)])(cut_away(st, o, V @ P[o][:3, :3].T + P[o][:3, 3])) for o, keep in group(st, name) if o in P for V in [_own(o, keep)]]
+    out = [followed(st, name, cut_away(st, o, V @ P[o][:3, :3].T + P[o][:3, 3])) for o, keep in group(st, name) if o in P for V in [_own(o, keep)]]
     return np.concatenate(out) if out else np.zeros((0, 3))
 
 

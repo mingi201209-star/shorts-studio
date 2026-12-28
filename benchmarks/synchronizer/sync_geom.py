@@ -237,7 +237,7 @@ def sleeve_cap():
 def gear_loop(dog, front, tip, pocket=0.03):
     x0, x1 = GEAR
     cone = [(CONE_X0, BORE), (CONE_X0, CONE_R0 - 0.5), (CONE_X0 + 0.5, float(cone_r(CONE_X0 + 0.5))), (CONE_X1, float(cone_r(CONE_X1)))]
-    return [*cone, (5.0, 35.6), (5.0 + pocket, 35.7), (5.0 + pocket, 38.3), (5.0, 38.4), (5.0, 40.6), (front, dog), (DOG_END, dog), (DOG_END, 39.0), (x0 + 5.0, 37.0), (x0 + 5.0, 49.0), (x0, 51.0), (x0, tip), (x1, tip), (x1, 51.0), (x1 - 6.0, 49.0), (x1 - 6.0, 26.0), (x1, 24.0), (x1, BORE)]
+    return [*cone, (5.0, 35.6), (5.0 + pocket, 35.7), (5.0 + pocket, 38.3), (5.0, 38.4), (5.0, 40.6), (front, 40.6), (front, dog), (DOG_END, dog), (DOG_END, 39.0), (x0 + 5.0, 37.0), (x0 + 5.0, 49.0), (x0, 51.0), (x0, tip), (x1, tip), (x1, 51.0), (x1 - 6.0, 49.0), (x1 - 6.0, 26.0), (x1, 24.0), (x1, BORE)]
 
 
 SLOTS = tuple(60.0 + 120.0 * k for k in range(3))  # the gear's three slots, for the intermediate ring's tabs
