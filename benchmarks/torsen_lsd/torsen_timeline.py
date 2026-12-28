@@ -185,12 +185,17 @@ def _fx(segs, i: int, f: int) -> dict:
 # ---------------------------------------------------------------- cameras
 
 
+def to_lens(az, el):
+    """From a point to the lens: az degrees round from straight in front of the cut (positive: toward the dry side), el degrees up."""
+    a, e = math.radians(az), math.radians(el)
+    return np.array([math.cos(e) * math.sin(a), -math.cos(e) * math.cos(a), math.sin(e)])
+
+
 def look(station, aim, az, el, width, lift=0.0, roll=0.0, away=2.6):
     """A camera on a station's point (units): az degrees round from straight in front of the cut (positive: toward the dry side), el
     degrees up, its picture width units across at the aim, standing `away` widths off; the aim sits lift of the picture's height above its
     middle (the captions take the lower third)."""
-    a, e = math.radians(az), math.radians(el)
-    d = np.array([math.cos(e) * math.sin(a), -math.cos(e) * math.cos(a), math.sin(e)])
+    d = to_lens(az, el)
     up = np.array([0, 0, 1.0]) - d * d[2]
     k = G.MM * G.SCALE
     at = G.world(station, aim) - up / np.linalg.norm(up) * lift * width * k * 16 / 9
@@ -203,7 +208,7 @@ def shot(label, cue, cam, card="", part=None, push=0.05, close=True, card_at=Non
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=None, push=push, close=close)
 
 
-OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT = (-1, 0, 1), -14, 9, 160, 0.055
+OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT = (-12, 0, 1), -14, 9, 180, 0.055
 OPEN_MOVE = dict(push=0.05, turn=4.0, back=0.10, turn_back=-7.0)  # the opening pushes in slowly; the last shot dives to it from a little wider
 
 
@@ -221,6 +226,10 @@ OPEN = look("unit", OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT)
 COLLAR = look("open", (-64, 0, 1), -34, 15, 84, 0.10)  # one view for the lock, the first time and the second
 CORNER = look("corner", (118, 14, 4), 10, 50, 205, 0.09)  # one view for the scrub, the first time and when it is back
 MESH_AIM = (-6, -20, 32)  # the front pair of element gears over the side gears
+_n1, _t1 = G.across(G.PAIRS[0])
+A1 = np.array([-G.EL_X, 0, 0]) + G.CENTRE * _n1  # the middle of the gear the close shots look at
+END_A = A1 + _t1 * G.FACE  # where its end is pressed on the housing
+FROM_ABOVE = (-26, 62)  # degrees round and up: from here the gap that closes lies on the picture
 
 SHOTS = [
     shot("A1-hook", 0.0, OPEN, "4:1 TORQUE", push=0.0, subject="torsen differential"),
@@ -234,22 +243,22 @@ SHOTS = [
     shot("D1-stack", (4,), look("pack", (10, 0, 0), 40, 13, 158, 0.10), subject="clutch pack", push=0.10),
     shot("D2-stamp", (4, "that's"), look("pack", (-3, 0, 0), 33, 14, 124, 0.09), "CLUTCH PACK", part="clutch pack"),
     shot("D3-wear", (4, "but"), look("pack", (-4, -38, 22), 24, 16, 62, 0.10), subject="friction plates"),
-    shot("D4-preload", (4, "and"), look("pack", (14, 0, 42), 20, 8, 182, 0.10), subject="clutch pack"),
+    shot("D4-preload", (4, "and"), look("pack", (4, 0, 42), -45, 8, 182, 0.10), subject="clutch pack"),
     shot("E1-swap", (5,), look("unit", (0, -20, 8), -10, 15, 176, 0.11), subject="worm gears"),
     shot("E2-stamp", (5, "that's"), look("unit", MESH_AIM, -16, 30, 96, 0.045), "WORM GEAR", part="worm gear pair"),
-    shot("E3-wedge", (5, "they"), look("unit", (-10, -2, 40), -26, 24, 66, 0.10), part="worm gear", push=0.10),
+    shot("E3-wedge", (5, "they"), look("unit", END_A, *FROM_ABOVE, 40, 0.18), part="worm gear end", push=0.10),
     shot("E4-proportion", (5, "as"), look("unit", (18, -30, 26), 14, 20, 128, 0.10), part="worm gear pair"),
     shot("E5-four", (5, "proportion"), look("unit", (0, 0, 46), 15, 8, 214, 0.10), subject="torsen differential"),
-    shot("F1-ratio", (5, "end", "torque", 2), look("unit", (0, -120, -14), 9, 6, 104, 0.09), "4:1", subject="bar board", line=6, card_at=(5, "end", "torque", 2)),
-    shot("F2-compare", (6, "two"), look("unit", (0, -120, 0), -8, 6, 138, 0.09), "2.5\u00d7 MORE", subject="two axles' bars", push=0.07),
+    shot("F1-ratio", (5, "end", "torque", 2), look("unit", (0, -120, -14), 9, 6, 160, 0.0), "4:1", subject="bar board", line=6, card_at=(5, "end", "torque", 2)),
+    shot("F2-compare", (6, "two"), look("unit", (0, -120, 0), -8, 6, 190, 0.0), "2.5\u00d7 MORE", subject="two axles' bars", push=0.07),
     shot("G1-multiplies", (7,), look("unit", (0, -20, 30), 0, 30, 114, 0.09), part="worm gear pair"),
     shot("G2-zero", (7, "lift"), look("axle", (-4, -10, 20), -50, 7, 350, 0.07, away=2.2), "0 \u00d7 4 = 0", subject="lifted wheel", card_at=(7, "four"), close=False),
-    shot("H1-brake", (8,), look("axle", (-116, 0, G.LIFT_Z), 43, 9, 112, 0.10), part="brake"),
+    shot("H1-brake", (8,), look("axle", (-116, -30, G.LIFT_Z + 18), 45, 35, 60, 0.05), part="brake"),
     shot("H2-load", (8, "drag", 1, 0.02), look("unit", (-8, 0, 44), -20, 9, 206, 0.10), subject="torsen differential"),
     shot("H3-planted", (8, "and"), look("axle", (48, -4, 18), 50, 8, 372, 0.07, away=2.2), "4\u00d7", subject="planted wheel", card_at=(8, "gets"), close=False),
     shot("I1-opens", (9,), look("axle", (-12, -10, 14), -44, 13, 335, 0.07, away=2.2), subject="ice wheel", close=False),
     shot("I2-locker", (9, "beat"), COLLAR, part="lock collar"),
-    shot("I3-infinite", (9, "infinite"), look("open", (-60, 0, 54), -20, 9, 156, 0.10), "INFINITE BIAS", subject="bar board"),
+    shot("I3-infinite", (9, "infinite"), look("open", (-60, 0, 70), -20, 9, 215, -0.03), "INFINITE BIAS", subject="bar board"),
     shot("I4-scrub", (9, "and", 2), CORNER, subject="corner", close=False, push=0.03),
     shot(REVEAL, (9, "that's"), OPEN, "TORSEN DIFFERENTIAL", push=0.0, subject="torsen differential", card_to=(9, "end", "differential")),
 ]
@@ -287,15 +296,22 @@ def gained(n: float, over: float, more: float = 1.0) -> float:
 
 BARS_FRONT = lambda x, y, turn=0.0: (("bars", x, y, turn),)  # noqa: E731  (beside the axle the board is turned to the lens)
 OVER_UNIT, OVER_OPEN = (("tall bars", -28.0, 104.0, 0.0),), (("tall bars", 0.0, 80.0, 0.0),)
-_n1, _t1 = G.across(G.PAIRS[0])
-A1 = np.array([-G.EL_X, 0, 0]) + G.CENTRE * _n1  # the middle of the gear the close shots look at
-END_A = A1 + _t1 * G.FACE  # where its end is pressed on the housing
+OVER_UNIT_LEFT = (("tall bars", -44.0, 104.0, 0.0),)  # (its long column clear of the ring gear's rim as E5 sees them)
+
+
+FAR = 1.4  # (E5 and H2 stand twice as far off as E2: an arrow drawn at the close shots' size would be 70 px long there)
 
 
 def pressing(k, big=1.0):
     """The load arrows of a pressed gear: along it onto the housing's face, and off the side gear's teeth into the housing's bore."""
-    out = [(END_A - _t1 * 31.0 + _n1 * 17.0, _t1, 24.0 * k * big, sim.RED), (A1 + _n1 * 34.0 + _t1 * 4.0, _n1, 19.0 * k * big, sim.RED)]
+    out = [(END_A - _t1 * 31.0 + _n1 * 17.0, _t1, 14.0 * k * big, sim.RED), (A1 + _n1 * 34.0 + _t1 * 4.0, _n1, 11.0 * k * big, sim.RED)]
     return tuple(o for o in out if o[2] > 1.5)
+
+
+def pushing(k):
+    """The one of them that lies on the picture when the pressed end is seen from above: over the worm, its tip behind the end that goes home
+    (the gap and the face stay free), its tail over the captions."""
+    return ((END_A - _t1 * 8.5 + to_lens(*FROM_ABOVE) * 14.0, _t1, 11.0 * k, sim.RED),) if k > 0.14 else ()
 
 
 def _set_state(label, t, t0, t1) -> dict:
@@ -346,7 +362,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "D2-stamp":
         s.update(slip=SLIP * n)
     elif label == "D3-wear":
-        w = go(4, "wears", 1, 0.0, 0.40)
+        w = go(4, "wears", 1, -0.45, 0.85)
         s.update(slip=SLIP * n, worn=w, crumbs=max(0.0, since(4, "wears", 1, 0.02)), props=(("crumbs", 0.0, 0.0, 0.0),))
     elif label == "D4-preload":
         p = go(4, "preload", 1, 0.0, 0.25)
@@ -359,14 +375,14 @@ def _set_state(label, t, t0, t1) -> dict:
         s["side"] = side * gained(since(5, "gears", 1, 0.10), 5.0)
     elif label == "E3-wedge":
         w = go(5, "wedge", 1, 0.0, 0.22)
-        s.update(wedge=w, side=side * (0.45 * n), loads=pressing(w))
+        s.update(wedge=w, side=side * (0.45 * n), loads=pushing(w))
     elif label == "E4-proportion":  # a small torque, a small wedge; a big one, a big wedge: the bar and the arrows keep the same proportion
         a, b = go(5, "torque", 1, -0.05, 0.25), go(5, "resisting", 1, 0.0, 0.35)
         q = 0.30 * a + 0.70 * b
         s.update(wedge=q, resist=0.12 + 2.6 * q, side=side * 0.4 * n, loads=pressing(0.35 * a + 0.65 * b, 1.25), props=(("meter", 45.5, -78.0, 0.0),))
     elif label == "E5-four":
         g = ease((t - t0) / 0.55)
-        s.update(wedge=1.0, low=1.0, high=1.0 + 3.0 * g, props=OVER_UNIT, loads=pressing(1.0))
+        s.update(wedge=1.0, low=1.0, high=1.0 + 3.0 * g, props=OVER_UNIT_LEFT, loads=pressing(1.0, FAR))
     elif label == "F1-ratio":
         s.update(high=3.35 + 0.65 * go(6, "four", 1, -0.10, 0.14), wedge=1.0, props=BARS_FRONT(0.0, -120.0))
     elif label == "F2-compare":
@@ -379,12 +395,12 @@ def _set_state(label, t, t0, t1) -> dict:
         z = go(7, "four", 1, 0.10, 0.45)
         s.update(lift=go(7, "lift", 1, 0.0, 0.42), low=1.0 - z, high=4.0 * (1.0 - z), props=BARS_FRONT(-66.0, -106.0, -42.0), ice=ice * n, dry=0.0)
     elif label == "H1-brake":
-        first = since(8, "brake", 1, 0.03)
-        s.update(lift=1.0, brake=go(8, "brake", 1, -0.05, 0.10), ice=ice * (min(n, n - first) + (run_down(first, 12.0) if first > 0 else 0.0)), dry=0.0)
+        first = since(8, "brake", 1, 0.07)  # (the pads are on their way for four frames; the wheel slows from the moment they touch)
+        s.update(lift=1.0, brake=go(8, "brake", 1, -0.05, 0.18), ice=ice * (min(n, n - first) + (run_down(first, 12.0) if first > 0 else 0.0)), dry=0.0)
     elif label == "H2-load":
         d, w = go(8, "drag", 1, 0.05, 0.25), go(8, "load", 1, -0.05, 0.28)
         slow = 0.35 * run_down(n, 36.0)  # the lifted wheel, in the air (its ice is away), dragged to a stop
-        s.update(low=d, high=1.6 * w, wedge=w, side=side * slow, ice=ice * slow, dry=0.0, hide=("ice",), props=OVER_UNIT, loads=(((-80.0, -77.0, -6.0), (0.0, 0.0, -1.0), 40.0 * d, sim.STEEL_BLUE), *pressing(w)))
+        s.update(low=d, high=1.6 * w, wedge=w, side=side * slow, ice=ice * slow, dry=0.0, hide=("ice", "ice_base"), props=OVER_UNIT, loads=(((-80.0, -77.0, -6.0), (0.0, 0.0, -1.0), 40.0 * d, sim.STEEL_BLUE), *pressing(w, FAR)))
     elif label == "H3-planted":
         first = gained(since(8, "gets", 1, 0.02), 5.0)
         s.update(lift=1.0, brake=1.0, low=1.0, high=1.6 + 2.4 * go(8, "planted", 1, 0.0, 0.45), ice=0.0, dry=CRAWL * first, creep=math.radians(CRAWL * first) * G.WHEEL_R, props=BARS_FRONT(81.0, -112.0, 42.0))
@@ -392,7 +408,7 @@ def _set_state(label, t, t0, t1) -> dict:
         less, opened = go(9, "pass", 1, 0.05, 0.55), go(9, "opens", 1, 0.0, 0.35)
         s.update(low=1.0 - 0.45 * less, high=4.0 - 1.8 * opened, ice=ice * gained(since(9, "opens", 1, 0.0), 6.0), dry=0.0, props=BARS_FRONT(-60.0, -110.0, -38.0))
     elif label == "I3-infinite":
-        s.update(side=0.0, locked=1.0, low=1.0 + 3.0 * ease((t - t0 - 0.06) / 0.30), high=4.0, props=(("tall bars", -62.0, 70.0, 0.0),))
+        s.update(side=0.0, locked=1.0, low=1.0 - ease((t - t0 - 0.06) / 0.30), high=4.0, props=(("tall bars", -62.0, 70.0, 0.0),))  # (all there is goes to the wheel that grips)
     return s
 
 
@@ -566,7 +582,7 @@ def visible_action(rows=None):
         ("G2-zero", "the wheel off the ground, both bars gone", lambda a: ev("lifted")(a) and ev("zero")(a) and ends(a, 0.0, 0.0) and turns("ice", 3.0)(a) and still("dry")(a)), ("H1-brake", "the pads biting and the wheel stopping", lambda a: ev("biting")(a) and a[-1]["ice"] - a[-2]["ice"] < 0.6),
         ("H2-load", "one unit of drag, and the gears pressed", lambda a: ev("dragged")(a) and ev("wedged")(a)), ("H3-planted", "four times that, and the axle creeping", lambda a: ends(a, 1.0, 4.0) and ev("creeping")(a) and rolls(a)),
         ("I1-opens", "less than a quarter of the dry side's, then the ice wheel running away", lambda a: ev("opened")(a) and any(r["low"] < 0.9 and r["high"] > 3.99 for r in a) and ratio(a[-2:], 4.0) and a[0]["ice"] == 0 and a[-1]["ice"] > 20),
-        ("I2-locker", "the collar locking the axle", slams), ("I3-infinite", "two equal bars, the axle locked", lambda a: ends(a, 4.0, 4.0) and all(r["locked"] == 1 for r in a)), ("I4-scrub", "the outer tyre scrubbing again", scrubs),
+        ("I2-locker", "the collar locking the axle", slams), ("I3-infinite", "four at the gripping wheel and none at the slipping one, the axle locked", lambda a: ends(a, 0.0, 4.0) and all(r["locked"] == 1 for r in a)), ("I4-scrub", "the outer tyre scrubbing again", scrubs),
         (LOOP, "the opening's own state", lambda a: turns("ice", 3.0)(a) and all(r["wedge"] == 0 and r["seated"] == 1 for r in a) and not a[-1]["card"]),
     ]:
         if not by.get(label) or not ok(by[label]):
@@ -677,7 +693,7 @@ def first_second():
 MOMENTS = {"A2-wheels": ("times", 1, 0.20), "B1-open": ("evenly", 1, 0.10), "B2-ice": ("whole", 1, 0.15), "B3-cap": ("wheel's", 1, 0.15), "C1-lock": ("solid", 1, 0.30), "C2-scrub": ("scrub", 1, 0.45), "D1-stack": ("slip", 1, 0.25), "D3-wear": ("wears", 1, 0.45),
            "D4-preload": ("abs", 1, 0.35), "E1-swap": ("gears", 1, 0.45), "E3-wedge": ("against", 1, 0.20), "E4-proportion": ("resisting", 1, 0.45), "F1-ratio": ("one", 1, 0.10), "F2-compare": ("open", 1, 0.10), "G1-multiplies": ("multiplies", 1, 0.35),
            "G2-zero": ("zero", 1, 0.25), "H1-brake": ("brake", 1, 0.25), "H2-load": ("load", 1, 0.25), "H3-planted": ("times", 1, 0.30), "I1-opens": ("again", 1, 0.15), "I2-locker": ("locker", 1, 0.40), "I4-scrub": ("back", 1, 0.25)}
-MORE = {"E1-swap": (("plates", 1, 0.05), ("for", 1, 0.10)), "C2-scrub": (("turn", 1, 0.30), ("corner", 1, 0.20)), "E4-proportion": (("torque", 1, 0.35),), "G2-zero": (("lift", 1, 0.35),), "D1-stack": (("stack", 1, 0.05),), "B1-open": (("differential", 1, 0.10),)}  # second looks
+MORE = {"E1-swap": (("plates", 1, -0.05), ("for", 1, 0.06)), "C2-scrub": (("turn", 1, 0.30), ("corner", 1, 0.20)), "E4-proportion": (("torque", 1, 0.35),), "G2-zero": (("lift", 1, 0.35),), "D1-stack": (("stack", 1, 0.05),), "B1-open": (("differential", 1, 0.10),)}  # second looks
 
 
 def still_frames():

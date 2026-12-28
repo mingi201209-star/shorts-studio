@@ -53,10 +53,10 @@ NOT_PARTS = (None, "graphic", "scenery", "fx")
 ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
-FILL = {"E1-swap": 20.0, "E2-stamp": 30.0, "E3-wedge": 50.0, "E4-proportion": 40.0, "G1-multiplies": 24.0, "D3-wear": 25.0}  # W at a metre, over the key's own (by shot): into the housing, where the gears lie
+FILL = {"E1-swap": 20.0, "E2-stamp": 30.0, "E3-wedge": 6.0, "E4-proportion": 40.0, "G1-multiplies": 24.0, "D3-wear": 14.0, "H1-brake": 22.0}  # W at a metre, over the key's own (by shot): into the housing, where the gears lie
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the film's own exposure (by shot)
-NO_BEVEL = ("Bench", "Inner line", "Outer line", "Spring", "Half shaft left", "Half shaft right", "Fork", *(f"Skid {k:02d}" for k in range(G.SKID_N)), *(f"Trace {k:02d}" for k in range(G.TRACE_N)), *(f"Crumb {k}" for k in range(G.CRUMBS)),
+NO_BEVEL = ("Bench", "Inner line", "Outer line", "Spring", "Half shaft left", "Half shaft right", "Fork", *(f"Skid {k:02d}" for k in range(G.SKID_N)), *sim.TRACES, *(f"Crumb {k}" for k in range(G.CRUMBS)),
             *(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "Bar low", "Bar high", "Meter bar", *(f"Tower {t} {n}" for t in ("open", "torsen") for n in ("low", "high")))
 # (thin or stretched things: a bevel would eat them or be stretched with them)
 
@@ -74,6 +74,7 @@ def arguments():
     p.add_argument("--no-trees", action="store_true")
     p.add_argument("--probe", action="store_true", help="a quick look: exactly the samples asked for, no checks, never for a review")
     p.add_argument("--film-light", action="store_true", help="the light film profile: a higher noise threshold")
+    p.add_argument("--require-gpu", action="store_true", help="stop before the first frame when no graphics card is found (a film paid by the hour is never traced on a processor)")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
@@ -102,11 +103,23 @@ def force_gpu(sc, preferences=None) -> list[str]:
             for d in addon.devices:
                 d.use = d.type == kind
             sc.cycles.device = "GPU"
+            sc.cycles.denoising_use_gpu = True  # (off by default: the denoiser would go back to the processor for every frame)
             return [d.name for d in found]
     return []
 
 
-def build(source=None, samples=16, fx=True, trees=False):
+NO_CARD = 3  # the exit code of a run that asked for a graphics card and found none
+
+
+def need_card(ctx):
+    """With --require-gpu: no card, no picture. The run ends here, before a frame is drawn, and says why (without the flag the CPU keeps the work)."""
+    if ctx.get("require_gpu") and not (ctx["cards"] and ctx["sc"].cycles.device == "GPU"):
+        print("TORSEN_REQUIRE_GPU: no graphics card found; refusing to render on the CPU", flush=True)
+        raise SystemExit(NO_CARD)
+    return ctx
+
+
+def build(source=None, samples=16, fx=True, trees=False, require_gpu=False):
     """The whole scene once, from nothing (source: a car file the workflows still pass; the garage has no car, and it is not opened)."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -126,11 +139,11 @@ def build(source=None, samples=16, fx=True, trees=False):
     marks = TS.build_marks(Mt)
     yard = TS.build_yard(Mt, source)
     bpy.context.view_layer.update()
-    ctx = dict(sc=sc, cam=cam, objs=objs, marks=marks, yard=yard, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
+    ctx = dict(sc=sc, cam=cam, objs=objs, marks=marks, yard=yard, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[], require_gpu=require_gpu)
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in NO_BEVEL], R=DAYLIGHT, world="keep")
     ctx["emitters"] = TS.emitters()
     ctx["cards"] = force_gpu(sc)
-    return ctx
+    return need_card(ctx)
 
 
 def film_light(ctx):
@@ -138,7 +151,7 @@ def film_light(ctx):
     ctx["realism"].R = FILM_LIGHT  # (render_frame reads the noise threshold from here before every frame)
     ctx["profile"], ctx["cards"] = "light", force_gpu(ctx["sc"])
     print("TORSEN_LIGHT " + json.dumps({"cards": ctx["cards"], "device": ctx["sc"].cycles.device}), flush=True)
-    return ctx
+    return need_card(ctx)
 
 
 # ---------------------------------------------------------------- measuring
@@ -319,8 +332,9 @@ def hero(ctx, st):
 
 
 def no_blur(ctx, st):
-    """The arrows: one that begins to grow would smear across the picture."""
-    return list(ctx["marks"]["arrows"])
+    """The arrows: one that begins to grow would smear across the picture. The sensor's line: a stretch that leaves the strip at one end comes
+    back at the other."""
+    return [*ctx["marks"]["arrows"], *(ctx["objs"][n] for n in sim.TRACES)]
 
 
 # ---------------------------------------------------------------- the checks
@@ -403,15 +417,16 @@ def gaps(ctx) -> tuple[list, dict]:
     return list(by), out
 
 
-def contact_check(ctx, st=None):
-    """Every part on its seat (benchmarks/part_contact.py); only gears on their way into the housing are free (torsen_sim.in_flight)."""
-    parts, near = gaps(ctx)
+def contact_check(ctx, st=None, found=None):
+    """Every part on its seat (benchmarks/part_contact.py); only gears on their way into the housing are free (torsen_sim.in_flight).
+    found: this frame's gaps(ctx), when they are known already."""
+    parts, near = found or gaps(ctx)
     return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS, free=() if st is None else sim.in_flight(st))
 
 
-def clip_check(ctx, st=None):
+def clip_check(ctx, st=None, found=None):
     """Pairs of shown parts whose surfaces cross, except the declared seats (welded, bolted, strapped or pressed)."""
-    return [f"{a} x {b}" for (a, b), g in gaps(ctx)[1].items() if g == 0.0 and frozenset((a, b)) not in SEATS]
+    return [f"{a} x {b}" for (a, b), g in (found or gaps(ctx))[1].items() if g == 0.0 and frozenset((a, b)) not in SEATS]
 
 
 # ---------------------------------------------------------------- frames
@@ -423,9 +438,10 @@ def still_setup(ctx, out_dir):
 
 
 def device_record(ctx) -> dict:
-    """What a frame was really rendered on, for its record (always): a film on the wrong device costs ten times the money."""
+    """What a frame was really rendered on, and whether a graphics card was asked for (assemble_torsen_film.devices compares the two), for
+    its record (always): a film on the wrong device costs ten times the money."""
     cy = ctx["sc"].cycles
-    return dict(profile=ctx.get("profile", "quality"), device=cy.device, cards=ctx["cards"], denoiser=cy.denoiser, noise_threshold=round(cy.adaptive_threshold, 5), adaptive_min_samples=cy.adaptive_min_samples)
+    return dict(profile=ctx.get("profile", "quality"), device=cy.device, cards=ctx["cards"], require_gpu=bool(ctx.get("require_gpu")), denoiser=cy.denoiser, noise_threshold=round(cy.adaptive_threshold, 5), adaptive_min_samples=cy.adaptive_min_samples)
 
 
 def render_one(ctx, f: int, segs, path: Path | None) -> tuple[dict, dict]:
@@ -460,8 +476,9 @@ def still_camera_picture(ctx, f, segs, path):
 def main():
     a = arguments()
     a.out.mkdir(parents=True, exist_ok=True)
-    ctx = build(a.source, a.samples, trees=not a.no_trees)
+    ctx = build(a.source, a.samples, trees=not a.no_trees, require_gpu=a.require_gpu)
     ctx["cards"] = force_gpu(ctx["sc"])  # (again, whatever the profile: see force_gpu)
+    need_card(ctx)
     if a.film_light:
         film_light(ctx)
     sc = ctx["sc"]
@@ -494,9 +511,9 @@ def main():
         if a.probe:
             print("TORSEN_PROBE " + json.dumps({"frame": f, "segment": st["segment"], "s": round(time.time() - t0, 1), "part_visible": info.get("part_visible"), "box": info["subject_box"], "dof": real["dof"]}), flush=True)
             continue
-        place(ctx, st)
-        info["clips"] = clip_check(ctx, st)  # (every rendered frame carries its clip and contact checks)
-        info["gaps"] = contact_check(ctx, st)
+        pose_only(ctx, st)  # (back on the frame itself: render_one measured it before the motion blur's own poses)
+        found = gaps(ctx)
+        info["clips"], info["gaps"] = clip_check(ctx, st, found), contact_check(ctx, st, found)  # (every rendered frame carries both)
         print("TORSEN_CLIP " + json.dumps({"frame": f, "segment": st["segment"], "clips": info["clips"], "gaps": info["gaps"]}), flush=True)
         info["realism"] = real
         info["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()

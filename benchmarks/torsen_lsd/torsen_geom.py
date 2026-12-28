@@ -16,7 +16,7 @@ import numpy as np
 
 from benchmarks.muffler_drain.muffler_geom import ball, box, grid, join, lathe, moved, prism, ring, rot, sweep
 from benchmarks.open_diff import diff_geom as OD
-from benchmarks.torque_converter.torque_geom import ARROW, arrow_mark, bench
+from benchmarks.torque_converter.torque_geom import ARROW, bench
 from benchmarks.turbocharger.turbo_geom import CUT, LIFT, half_lathe, half_ring, hexagon, merge, mirrored, plain, shift, xprism
 
 SCALE = 2.5
@@ -24,7 +24,7 @@ MM = 0.001
 K = MM * SCALE
 FIT = 0.07  # a round fit's play: two round faces drawn with straight facets never cross, and still touch
 AXIS = 96.0  # the opened units' axle over the floor
-AXLE_Z, SLAB = 74.0, 4.0  # the wheels' own axle over the floor, on a sheet this thick
+AXLE_Z, SLAB = 74.0, 4.0  # the wheels' own axle over the floor, on a sheet this thick (the ice under the opened unit is as thick)
 STATIONS = {"unit": (0.0, 0.0, AXIS), "open": (520.0, 0.0, AXIS), "pack": (1010.0, 0.0, AXIS), "axle": (1560.0, 0.0, AXLE_Z), "corner": (2240.0, 0.0, 0.0)}
 
 
@@ -396,7 +396,7 @@ def sensor():
     return shift(join(nose, lead, *arm), (71.0, 0, 0))
 
 
-TRACE_N, TRACE_W, TRACE_H = 16, 6.4, 13.0
+TRACE_N, TRACE_W, TRACE_H, TRACE_LINE = 16, 6.4, 13.0, 1.5  # the strip's steps, a step's width, half the wave's height, the line's own width
 TRACE_AT = (22.0, 60.0, 92.0)  # the strip's middle over the pack
 
 
@@ -409,9 +409,14 @@ def trace_board():
     return merge(plain(panel, 1), *rim, *[shift(p, (0, -LIFT, 0)) for p in posts], foot)
 
 
-def trace_step():
-    """One step of the sensor's wave, one high: the strip's sixteen are these at two heights."""
-    return box((-TRACE_W / 2 + 0.25, -1.4, 0.0), (TRACE_W / 2 - 0.25, -LIFT, 1.0))
+def trace_line():
+    """One stretch of the sensor's line, one long along x (the picture draws its length and its slope): the strip's wave is these end to end."""
+    return box((0.0, -1.0, -TRACE_LINE / 2), (1.0, -LIFT, TRACE_LINE / 2))
+
+
+def trace_bend():
+    """The round corner where two stretches of the line meet."""
+    return lathe([(0.0, -1.02), (TRACE_LINE / 2, -1.02), (TRACE_LINE / 2, -LIFT), (0.0, -LIFT)], 20, "y")
 
 
 def crumb():
@@ -459,33 +464,43 @@ def outer_hub(s):
 
 
 CAL = math.radians(62.0)  # where the caliper sits round the disc: up and toward the lens
+CAL_FACE = DISC_X[0] - 5.2  # the face the piston comes out of: the pad, its plate and its whole way fit between it and the disc
+CAL_BACK, CAL_LEG = 107.4, 3.4  # the housing's back; a leg of the bridge, along the disc's edge
+PAD_GAP = 3.0  # how far the open pad stands off its disc (far more than a real one, or no picture could show it close)
+PAD_BACK = 1.9  # its lining and its steel plate together
 
 
 def caliper(s):
-    """The knuckle (a bearing ring on a sliding block) and the caliper's bridge over the disc."""
+    """The knuckle (a bearing ring on a sliding block) and a floating caliper: the piston's housing, two legs over the disc's edge with the
+    open window between them that the pad and the disc are seen through, and the thin claw behind the disc."""
     x0, x1 = 108.0, 115.0
     ring_ = ring_x(x0, x1, 7.0 + FIT, 15.0, 48)
     arm = box((x0, 10.0, -7.0), (x1, 30.0, 7.0))
     shoe = box((x0 - 5.0, 28.0, -16.0), (x1 + 1.0, 33.0 - LIFT, 16.0))
-    bridge = [box((x0 + 0.5, -8.5, 26.0), (DISC_X[0] - 3.4, 8.5, 50.0), 1.5), box((DISC_X[1] + 1.1, -8.5, 30.0), (DISC_X[1] + 1.9, 8.5, 50.0)), box((x0 + 0.5, -9.0, DISC_R + 1.6), (DISC_X[1] + 1.9, 9.0, 51.0), 1.5)]
-    arm2 = box((x0 + 0.5, -4.0, 13.0), (x1 - 0.5, 4.0, 28.0))
-    cal = moved(join(*bridge, arm2), R=rot("x", CAL))
-    out = join(ring_, arm, shoe, cal)
+    top, wide = 50.6, 9.4
+    body = [box((CAL_BACK, -wide, 26.0), (CAL_FACE, wide, DISC_R + 1.0), 1.6), box((CAL_BACK + 0.5, -4.6, 13.0), (CAL_FACE - 0.2, 4.6, 28.0), 1.0)]
+    cylinder = moved(turned_x([(CAL_BACK - 3.4, 0.0), (CAL_BACK - 3.4, 6.2), (CAL_BACK - 2.6, 7.2), (CAL_BACK + 0.6, 7.2), (CAL_BACK + 0.6, 0.0)], 40), (0, 0, 34.0))
+    leg = box((CAL_BACK, -CAL_LEG / 2, DISC_R + 0.6), (DISC_X[1] + 1.9, CAL_LEG / 2, top), 0.8)
+    legs = [shift(leg, (0, k * (wide - CAL_LEG / 2), 0)) for k in (-1, 1)]
+    claw = box((DISC_X[1] + 1.0, -wide, 30.0), (DISC_X[1] + 1.9, wide, top))
+    bolts = [moved(hexagon(1.9, 1.7), (CAL_BACK - 1.7, k * (wide - CAL_LEG / 2 - 0.3), 46.8)) for k in (-1, 1)]
+    cal = moved(join(*body, cylinder, *legs, claw), R=rot("x", CAL))
+    out = merge(plain(join(ring_, arm, shoe, cal)), plain(moved(join(*bolts), R=rot("x", CAL)), 1))
     return out if s > 0 else mirrored(out)
 
 
-PAD_GAP = 0.8
-
-
 def pad(s):
-    """The pad on the disc's near face, pressed on (its own frame's x = 0)."""
-    a = np.linspace(-0.30, 0.30, 8)
-    out = [(40.5 * math.sin(q), 40.5 * math.cos(q)) for q in a] + [(28.0 * math.sin(q), 28.0 * math.cos(q)) for q in a[::-1]]
+    """The pad on the disc's near face, pressed on (its own frame's x = 0): the lining, the steel plate that carries it with its tab up in the
+    caliper's window (there one sees the pad go), the piston behind."""
+    def sector(r0, r1, w):
+        a = np.linspace(-w, w, 12)
+        return [(r1 * math.sin(q), r1 * math.cos(q)) for q in a] + [(r0 * math.sin(q), r0 * math.cos(q)) for q in a[::-1]]
+
     x0 = DISC_X[0]
-    lining = prism_x(out, x0 - 1.7, x0 - 0.10)
-    piston = moved(turned_x([(x0 - 5.0, 0.0), (x0 - 5.0, 5.0), (x0 - 1.6, 5.0), (x0 - 1.6, 0.0)], 28), (0, 0, 34.0))
-    m = moved(join(lining, piston), R=rot("x", CAL))
-    m = merge(plain(m))
+    lining = prism_x(sector(29.4, 41.4, 0.40), x0 - PAD_BACK + 0.7, x0 - 0.10)
+    plate_ = join(prism_x(sector(28.8, 41.0, 0.43), x0 - PAD_BACK, x0 - PAD_BACK + 0.7), box((x0 - PAD_BACK + 0.05, -4.6, 40.0), (x0 - PAD_BACK + 0.65, 4.6, 47.6)))
+    piston = moved(turned_x([(x0 - 6.4, 0.0), (x0 - 6.4, 5.0), (x0 - PAD_BACK + 0.1, 5.0), (x0 - PAD_BACK + 0.1, 0.0)], 36), (0, 0, 34.0))
+    m = merge(plain(moved(lining, R=rot("x", CAL))), plain(moved(join(plate_, piston), R=rot("x", CAL)), 1))
     return m if s > 0 else mirrored(m)
 
 
@@ -554,7 +569,7 @@ def corner_wheel():
 UNIT = 22.0  # the height that stands for a torque of one
 METER_Z = 104.0  # the resistance's own board, beside the gears
 TALL_Z = 160.0  # the same, on long legs behind an opened unit: its columns stand over it
-BOARD_Z, COL, COL_X = 40.0, 21.0, 17.0  # the columns' foot over the floor; a column's width; its place beside the middle
+BOARD_Z, COL, COL_X, COL_EDGE = 40.0, 21.0, 17.0, 0.9  # the columns' foot over the floor; a column's width; its place beside the middle; its edges' rounding
 
 
 def board(half, units, foot_z=BOARD_Z):
@@ -569,14 +584,32 @@ def board(half, units, foot_z=BOARD_Z):
 
 
 def column():
-    """A column one high on z = 0, its back on the board."""
-    return box((-COL / 2, -11.0, 0.0), (COL / 2, -0.12 - LIFT, 1.0))
+    """A column one high on z = 0, its back on the board, its four standing edges rounded (the picture stretches it along them, so they keep their shape)."""
+    return box((-COL / 2, -11.0, 0.0), (COL / 2, -0.12 - LIFT, 1.0), COL_EDGE)
 
 
 def bracket():
     """A bracket two units high, open to the left: what it holds together is all the axle gets."""
     h, w, y0, y1 = 2 * UNIT, 3.2, -9.0, -0.12 - LIFT
     return join(box((9.0, y0, 0.2), (9.0 + w, y1, h - 0.2)), box((0.0, y0, h - 0.2 - w), (9.4, y1, h - 0.2)), box((0.0, y0, 0.2), (9.4, y1, 0.2 + w)))
+
+
+ARROW_T, ARROW_EDGE = 0.9, 0.45  # half an arrow's thickness, and its edges' chamfer (the picture sizes it all round alike: nothing is stretched)
+
+
+def arrow_mark():
+    """A solid arrow along +x, its flat face toward -y (EP.77's outline), cut from plate: its edges are chamfered, so that they catch the light."""
+    P = np.asarray(ARROW, float)
+    way = np.roll(P, -1, 0) - P
+    way /= np.linalg.norm(way, axis=1)[:, None]
+    area = 0.5 * np.sum(P[:, 0] * np.roll(P[:, 1], -1) - np.roll(P[:, 0], -1) * P[:, 1])
+    out = np.stack([way[:, 1], -way[:, 0]], 1) * np.sign(area)  # each edge's outward normal
+    a, b = np.roll(out, 1, 0), out
+    inner = P - ARROW_EDGE * (a + b) / (1.0 + np.sum(a * b, 1))[:, None]  # (each edge moved in by the chamfer: they meet here)
+    rows = [np.column_stack([q[:, 0], np.full(len(q), y), q[:, 1]]) for q, y in ((inner, -ARROW_T), (P, ARROW_EDGE - ARROW_T), (P, ARROW_T - ARROW_EDGE), (inner, ARROW_T))]
+    V, F = grid(np.array(rows), close_v=True)
+    n = len(P)
+    return V, F + [tuple(range(n))[::-1], tuple(3 * n + i for i in range(n))]
 
 
 # ---------------------------------------------------------------- the parts
@@ -597,7 +630,8 @@ def parts() -> dict:
         "Thrust washers": (thrust_washers(), "unit", "thrust_washers", ("bronze", "bronze")),
         **{n: (element_gear(s > 0), "unit", "element_gears", ("element steel", "spur steel")) for n, _, s in ELEMENTS},
         "Unit stands": (stands(47.0, 56.0, HUB_R + FIT, 21.0, wide=24.0), "unit", "unit_stands", ("black steel",)),
-        "Unit ice": (slab(62.5, 99.0, -78.0, 78.0, AXIS - WHEEL_R, 0.0), "unit", "ice", ("ice",)),
+        "Unit ice": (slab(62.5, 99.0, -78.0, 78.0, AXIS - WHEEL_R, AXIS - WHEEL_R - SLAB), "unit", "ice", ("ice",)),
+        "Unit base": (slab(62.5, 99.0, -78.0, 78.0, AXIS - WHEEL_R - SLAB, 0.0), "unit", "ice_base", ("concrete",)),
         "Unit dry": (slab(62.5, 99.0, -78.0, 78.0, AXIS - WHEEL_R, 0.0), "unit", "dry_floor", ("concrete",)),
         "Unit wheel left": (wheel(-1), "unit", "ice_wheel", RUBBER),
         "Unit wheel right": (wheel(1), "unit", "dry_wheel", RUBBER),
@@ -615,7 +649,7 @@ def parts() -> dict:
         "Open end stands": (stands(102.0, 109.0, OSHAFT + LIFT, 13.0, wide=16.0), "open", "open_stands", ("black steel",)),
         "Pack hub": (pack_hub(), "pack", "pack_hub", ("steel",)),
         "Tone ring": (tone_ring(), "pack", "pack_hub", ("collar steel",)),
-        **{f"Steel plate {k}": (steel_plate(), "pack", "steel_plates", ("steel", "black steel")) for k in range(STEELS)},
+        **{f"Steel plate {k}": (steel_plate(), "pack", "steel_plates", ("plate steel", "black steel")) for k in range(STEELS)},
         **{f"Friction core {k}": (friction_core(), "pack", "friction_plates", ("collar steel",)) for k in range(FRICTIONS)},
         **{f"Paper {k}{ab}": (friction_paper(), "pack", "friction_plates", ("friction paper",)) for k in range(FRICTIONS) for ab in "lr"},
         "Spring": (spring(), "pack", "spring", ("spring steel",)),
@@ -625,13 +659,14 @@ def parts() -> dict:
         "Pack stands": (join(pedestal(-54.0, -46.0, 9.0 + LIFT, 16.0, 18.0), pedestal(80.0, 88.0, 9.0 + LIFT, 16.0, 18.0)), "pack", "pack_stands", ("black steel",)),
         "Sensor": (sensor(), "prop", "abs_sensor", ("black plastic",)),
         "Trace board": (trace_board(), "prop", "trace", ("dial case", "dial white")),
-        **{f"Trace {k:02d}": (trace_step(), "prop", "trace", ("needle blue",)) for k in range(TRACE_N)},
+        **{f"Trace {k:02d}": (trace_line(), "prop", "trace", ("wave ink",)) for k in range(TRACE_N + 1)},
+        **{f"Trace bend {k:02d}": (trace_bend(), "prop", "trace", ("wave ink",)) for k in range(TRACE_N + 1)},
         **{f"Crumb {k}": (crumb(), "prop", "fx", ("friction paper",)) for k in range(CRUMBS)},
         "Axle case": (axle_case(), "axle", "axle_case", ("cast iron",)),
         "Axle ice": (slab(124.0, 178.0, -120.0, 190.0, SLAB, 0.0), "axle", "ice", ("ice",)),
         "Axle dry": (slab(124.0, 178.0, -120.0, 190.0, SLAB, 0.0), "axle", "dry_floor", ("concrete",)),
         **{f"{n} {side}": (f(s), "axle", f"{q}_{side}", m) for side, s in (("left", -1), ("right", 1)) for n, f, q, m in (
-            ("Inner stub", inner_stub, "stub", ("steel",)), ("Hub", outer_hub, "hub", ("disc iron", "black steel")), ("Caliper", caliper, "caliper", ("caliper paint",)), ("Pad", pad, "pad", ("friction paper",)),
+            ("Inner stub", inner_stub, "stub", ("steel",)), ("Hub", outer_hub, "hub", ("disc iron", "black steel")), ("Caliper", caliper, "caliper", ("caliper iron", "steel")), ("Pad", pad, "pad", ("friction paper", "plate steel")),
             ("Upright", upright, "upright", ("black steel",)), ("Wheel", wheel, "wheel", RUBBER))},
         **{f"Half shaft {side}": (half_shaft(), "axle", f"shaft_{side}", ("steel",)) for side in ("left", "right")},
         "Corner floor": (corner_floor(), "corner", "corner_floor", ("asphalt",)),
@@ -654,6 +689,7 @@ def parts() -> dict:
         "Bench": (bench(), "world", "bench", ("floor",)),
     }
     P["Unit ice"] = (shift(P["Unit ice"][0], (-161.5, 0, -AXIS)), *P["Unit ice"][1:])
+    P["Unit base"] = (shift(P["Unit base"][0], (-161.5, 0, -AXIS)), *P["Unit base"][1:])
     P["Unit dry"] = (shift(P["Unit dry"][0], (0, 0, -AXIS)), *P["Unit dry"][1:])
     P["Axle ice"] = (shift(P["Axle ice"][0], (-302.0, 0, -AXLE_Z)), *P["Axle ice"][1:])
     P["Axle dry"] = (shift(P["Axle dry"][0], (0, 0, -AXLE_Z)), *P["Axle dry"][1:])

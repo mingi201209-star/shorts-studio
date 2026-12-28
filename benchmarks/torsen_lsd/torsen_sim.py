@@ -64,7 +64,7 @@ def element_place(st, deg, s):
 def pack_places(st) -> dict:
     """{part: (x of its left face, or its middle; its stretch along x)} of the plate pack: everything is stacked from the nut inward, the spring takes what is left."""
     room = G.SPREAD * (1 - st["stack"])
-    paper = G.PAPER_T * (1 - 0.55 * st["worn"])
+    paper = G.PAPER_T * (1 - 0.75 * st["worn"])
     out, n = {}, 0
     x = G.NUT_X - 2.6 * st["preload"] + room * 9
     out["Pack nut"] = (x, 1.0)
@@ -93,6 +93,23 @@ def trace_height(i, broken_at) -> float:
         return 0.86 if i % 4 < 2 else 0.12
     j = i - broken_at
     return (0.12, 0.12, 0.48, 0.12, 0.92, 0.92, 0.92, 0.30, 0.12, 0.70, 0.12, 0.40)[j % 12]
+
+
+def trace_way(st) -> tuple:
+    """The sensor's wave as one line on its strip: ({k: its stretch, from one step's middle to the next's, (x0, z0, x1, z1)}, {k: a bend between
+    two of them, (x, z)}), in units from the strip's middle. The strip moves on by `wave` steps; a step keeps its number, so its stretch keeps its object."""
+    n = G.TRACE_N
+    at = lambda i: np.array([(i - st["wave"] + 0.5 - n / 2) * G.TRACE_W, (2 * trace_height(i, st["broken_at"]) - 1) * G.TRACE_H])  # noqa: E731
+    half, lines, bends = n * G.TRACE_W / 2, {}, {}
+    for i in range(math.floor(st["wave"] - 0.5), math.ceil(st["wave"] + n - 0.5)):
+        a, b = at(i), at(i + 1)
+        cut = lambda x: a + (b - a) * (x - a[0]) / (b[0] - a[0])  # noqa: B023, E731
+        p, q = cut(max(a[0], -half)), cut(min(b[0], half))
+        if q[0] - p[0] > 0.02:
+            lines[i % (n + 1)] = (*p, *q)
+        if -half + G.TRACE_LINE / 2 < b[0] < half - G.TRACE_LINE / 2:
+            bends[(i + 1) % (n + 1)] = tuple(b)
+    return lines, bends
 
 
 def bar_boxes(st) -> dict:
@@ -141,7 +158,7 @@ def pose(st) -> dict:
 
     set_ = st["set"]
     if set_ == "unit":
-        for n in ("Housing", "Ring gear", "Thrust washers", "Unit stands", "Unit ice", "Unit dry"):
+        for n in ("Housing", "Ring gear", "Thrust washers", "Unit stands", "Unit ice", "Unit base", "Unit dry"):
             put(n)
         put("Side gear left", R=rx(-st["side"]))
         put("Side gear right", R=rx(st["side"]))
@@ -212,11 +229,11 @@ def pose(st) -> dict:
             put("Sensor")
             tx, ty, tz = G.TRACE_AT
             put("Trace board", (tx, ty, tz))
-            for k in range(G.TRACE_N):
-                pos = (k - st["wave"]) % G.TRACE_N
-                i = math.floor(st["wave"] + pos + 1e-6)
-                h = trace_height(i, st["broken_at"]) * 2 * G.TRACE_H
-                put(f"Trace {k:02d}", (tx + (pos - (G.TRACE_N - 1) / 2) * G.TRACE_W, ty, tz - G.TRACE_H), np.diag([1.0, 1.0, h]))
+            lines, bends = trace_way(st)
+            for k, (x0, z0, x1, z1) in lines.items():
+                put(f"Trace {k:02d}", (tx + x0, ty, tz + z0), G.rot("y", -math.atan2(z1 - z0, x1 - x0)) @ np.diag([math.hypot(x1 - x0, z1 - z0), 1.0, 1.0]))
+            for k, (x, z) in bends.items():
+                put(f"Trace bend {k:02d}", (tx + x, ty, tz + z))
         elif kind == "crumbs":
             for k in range(G.CRUMBS):
                 n = st["crumbs"] - 1.7 * k
@@ -274,11 +291,12 @@ _near = [n for n in _elements if n[8] != "2"]  # (the pair behind is hidden by t
 _teeth = lambda V: (np.abs(V[:, 0]) < 28.0) & (V[:, 1] < 6.0)  # noqa: E731
 _discs = [*(f"Steel plate {k}" for k in range(G.STEELS)), *(f"Friction core {k}" for k in range(G.FRICTIONS))]
 _open_side = lambda V: V[:, 1] < 2.0  # noqa: E731
+_pressed_end = lambda V: (V[:, 0] > G.SPUR_IN - 0.1) & (V[:, 0] < G.SPUR_OUT + 0.1)  # noqa: E731  (the spur end that goes home on the housing's face; its pin is in the iron)
 _rim = lambda V: (V[:, 1] < 2.0) & (np.hypot(V[:, 1], V[:, 2]) > G.FRICTION_R - 6.0)  # noqa: E731  (between the plates only their rims are seen, and that is where the lining goes)
 GROUPS = {
     "torsen differential": [("Housing", _front), ("Ring gear", _front)],
     "side gears": [("Side gear left", _teeth), ("Side gear right", _teeth)],
-    "worm gears": [(n, ALL) for n in _near], "worm gear": [("Element 1A", ALL)], "worm gear pair": [("Element 1A", ALL), ("Element 1B", ALL)],
+    "worm gears": [(n, ALL) for n in _near], "worm gear": [("Element 1A", ALL)], "worm gear end": [("Element 1A", _pressed_end)], "worm gear pair": [("Element 1A", ALL), ("Element 1B", ALL)],
     "ice wheel": [("Unit wheel left", ALL), ("Wheel left", ALL)], "dry wheel": [("Unit wheel right", ALL), ("Wheel right", ALL)], "lifted wheel": [("Wheel left", ALL)], "planted wheel": [("Wheel right", ALL)],
     "both wheels": [("Wheel left", ALL), ("Wheel right", ALL)], "ice": [("Axle ice", ALL)],
     "open differential": [("Open case", _front), ("Open ring", _front)], "spider gears": [("Spider top", ALL), ("Spider low", ALL)],
@@ -290,7 +308,8 @@ GROUPS = {
     "brake": [("Hub left", lambda V: V[:, 0] < -G.DISC_X[0] + 0.5), ("Caliper left", lambda V: V[:, 2] > 8.0)], "outer tyre": [("Corner wheel out", ALL)], "inner tyre": [("Corner wheel in", ALL)],
     "corner": [("Corner wheel out", ALL), ("Corner wheel in", ALL)], "load arrows": [],
 }
-OWN = {"friction plates": tuple(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "lock collar": ("Fork", "Bevel left"), "steel plates": ("Pack nut", "Pack hub"), "clutch pack": (*_discs, *(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "Pack nut", "Spring"), "abs trace": tuple(f"Trace {k:02d}" for k in range(G.TRACE_N)),
+TRACES = tuple(f"Trace {q}{k:02d}" for q in ("", "bend ") for k in range(G.TRACE_N + 1))
+OWN = {"friction plates": tuple(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "lock collar": ("Fork", "Bevel left"), "steel plates": ("Pack nut", "Pack hub"), "clutch pack": (*_discs, *(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "Pack nut", "Spring"), "abs trace": TRACES,
        "worm gears": tuple(_elements), "torsen differential": (), "resistance bar": ("Meter bar",), "bar board": ("Bar low", "Bar high", "Bracket"), "brake": ("Pad left",), "ice wheel": ("Hub left",), "lifted wheel": ("Hub left",), "planted wheel": ("Hub right",), "dry wheel": ("Hub right",)}
 # (a subject's own other parts, which cannot stand in its way: they add no points)
 
@@ -341,7 +360,7 @@ _axle = [(a.format(s=s), b.format(s=s)) for s in ("left", "right") for a, b in (
 _pack = [("basket", "bench"), ("pack_hub", "pack_stands"), ("pack_stands", "bench"), ("steel_plates", "pack_hub"), ("friction_plates", "pack_hub"), ("pack_nut", "pack_hub"), ("spring", "basket")]
 BY_SET = {
     "unit": [("unit_stands", "bench"), ("housing", "unit_stands"), ("ring_gear", "housing"), ("side_gear_left", "housing"), ("side_gear_right", "housing"), ("thrust_washers", "housing"), ("element_gears", "housing"),
-             ("ice", "bench"), ("dry_floor", "bench"), ("ice_wheel", "ice"), ("dry_wheel", "dry_floor"), ("ice_wheel", "side_gear_left"), ("dry_wheel", "side_gear_right")],
+             ("ice", "ice_base"), ("ice_base", "bench"), ("dry_floor", "bench"), ("ice_wheel", "ice"), ("dry_wheel", "dry_floor"), ("ice_wheel", "side_gear_left"), ("dry_wheel", "side_gear_right")],
     "open": [("open_stands", "bench"), ("open_case", "open_stands"), ("open_ring", "open_case"), ("cross_pin", "open_case"), ("spider_gears", "cross_pin"), ("bevel_left", "open_case"), ("bevel_right", "open_case"), ("lock_collar", "bevel_left"), ("fork", "lock_collar"), ("fork", "fork_rail"), ("fork_rail", "bench")],
     "pack": _pack, "axle": [("axle_case", "bench"), ("ice", "bench"), ("dry_floor", "bench"), ("wheel_right", "dry_floor"), *_axle],
     "corner": [("corner_floor", "bench"), ("corner_post", "corner_floor"), ("corner_axle", "corner_post"), ("corner_wheel_in", "corner_axle"), ("corner_wheel_out", "corner_axle"), ("corner_wheel_out", "corner_floor"), ("corner_wheel_in", "corner_floor")],

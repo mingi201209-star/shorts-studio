@@ -40,7 +40,7 @@ CLAIMS = [
     claim(5, "swap", "event", ("torsen differential",), key="swapped", to=True),
     claim(5, "gears", "event", ("worm gears",), key="seated", to=True),
     claim(5, "gear", "visible", ("worm gear pair",), card="WORM GEAR"),
-    claim(5, "wedge", "event", ("worm gear",), key="wedged", to=True),
+    claim(5, "wedge", "event", ("worm gear end",), key="wedged", to=True),
     claim(5, "resisting", "event", ("resistance bar",), key="wedged", to=True),
     claim(6, "one", "visible", ("bar board",), card="4:1"),
     claim(6, "half", "visible", ("two axles' bars",), card="2.5\u00d7 MORE"),
