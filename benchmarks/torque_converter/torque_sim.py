@@ -128,7 +128,7 @@ FUEL_FULL = 0.90
 
 # ---------------------------------------------------------------- the oil's arrows
 
-GOLD, HEATED, WATER = (0.66, 0.36, 0.085), (0.46, 0.060, 0.022), (0.42, 0.49, 0.48)
+GOLD, HEATED, WATER = (0.66, 0.36, 0.085), (0.27, 0.050, 0.026), (0.42, 0.49, 0.48)
 
 
 def _loop(up):
@@ -298,7 +298,7 @@ GROUPS = {
     "both wheels": [("Pump blades", ALL), ("Turbine blades", ALL), ("Pump wheel", lambda V: V[:, 0] < 20.0), ("Turbine wheel", lambda V: V[:, 0] > -20.0)],
     "stator": [("Unit stator blades", ALL), ("Stator", ALL)], "stator blades": [("Stator", lambda V: (V[:, 1] < -14.0) & (np.hypot(V[:, 1], V[:, 2]) > 21.5))],
     "one-way clutch": [("Rollers", lambda V: V[:, 0] < -6.2), ("Roller springs", lambda V: V[:, 0] < -4.2)], "stator support": [("Unit support", _front), ("Stator post", lambda V: V[:, 2] > -14)],
-    "lock-up clutch": [("Lock-up plate", lambda V: (V[:, 1] < 6.0) & (V[:, 2] > 10.0))], "guide vanes": [("Guide vanes", lambda V: V[:, 2] > -56.0)], "oil": [("Oil", ALL)],
+    "lock-up clutch": [("Lock-up plate", lambda V: (V[:, 1] < 6.0) & (V[:, 2] > 10.0))], "guide vanes": [("Guide vanes", lambda V: V[:, 2] > -56.0)], "guide vanes and their stand": [("Guide vanes", ALL)], "oil": [("Oil", ALL)],
     "output shaft": [("Output shaft", lambda V: V[:, 0] > 60.0)], "engine crank": [("Crank", ALL), ("Pump crank", ALL), ("Flywheel", ALL)],
     "plate clutch": [("Flywheel", lambda V: (V[:, 0] > -35.0) & (np.hypot(V[:, 1], V[:, 2]) > 43.0) & (V[:, 1] < 20.0)), ("Clutch cover", _front), ("Pressure plate", lambda V: (V[:, 0] > 8.0) & (V[:, 1] < 0.0))], "clutch disc": [("Clutch disc", ALL)], "pressure plate": [("Pressure plate", ALL)],
     "wheels": [("Axle wheels", _near)], "torque bars": _bars, "input bar": [("Bar in", ALL), ("Head in", ALL)], "output bar": [("Bar out", ALL), ("Head out", ALL)], "stator share": [("Bar stator", ALL), ("Head stator", ALL)],

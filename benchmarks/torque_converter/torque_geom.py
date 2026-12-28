@@ -429,7 +429,7 @@ def guide_ring():
     hub = ring([(12.0, -8.0), (r0 + 0.8, -8.0), (r0 + 0.8, 8.0), (12.0, 8.0)], 72, "x")
     rim = half_ring(-8.0, 8.0, r1, r1 + 4.0)
     post = box((-6.0, 1.0, -AXIS + 5.0), (6.0, 14.0, -r1 - 1.6))
-    foot = box((-16.0, -9.0, -AXIS + LIFT), (16.0, 26.0, -AXIS + 5.4), 4.0)
+    foot = box((-8.0, -12.0, -AXIS + LIFT), (8.0, 29.0, -AXIS + 5.4), 3.0)  # (no wider than the ring: it leaves with it, behind the wheel)
     return merge(vanes, hub, rim, post, foot)
 
 

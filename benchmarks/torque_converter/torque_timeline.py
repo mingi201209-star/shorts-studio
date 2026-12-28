@@ -231,14 +231,14 @@ SHOTS = [
     shot("C1a-1905", (3,), look("pair", (-24, 0, 0), 10, 9, 190, 0.08), "1905", subject="guide vanes", card_at=(3, "1905"), push=0.08),
     shot("C1a2-ship", (3, "link"), look("pair", (66, 0, 0), 38, 9, 164, 0.09), subject="ship's turbine", push=0.05),
     shot("C1b-propeller", (3, "to", 2), look("pair", (-58, 0, 0), -40, 9, 150, 0.09), subject="propeller", push=-0.06),
-    shot("C2-vanes", (3, "drop"), look("pair", (0, 0, 6), -8, 5, 96, 0.09, away=6.0), subject="guide vanes", close=True),
+    shot("C2-vanes", (3, "drop"), look("pair", (0, 0, 6), -7.5, 5, 96, 0.09, away=6.0), subject="guide vanes", close=True),
     shot("C3a-coupling", (3, "a", 3), look("pair", (0, 0, 0), -26, 9, 158, 0.09), subject="both wheels"),
     shot("C3b-facing", (3, "facing"), look("unit", (0, 0, 4), 24, 7, 130, 0.09), subject="oil", push=0.08),
     shot("C4-pump", (3, "engine"), look("pair", (20, 0, 0), -44, 9, 146, 0.08), part="pump"),
     shot("C5-turbine", (3, "oil", 2), look("pair", (-20, 0, 0), 44, 9, 146, 0.08), part="turbine"),
     shot("C6-idle", (3, "idle"), HELD, subject="both wheels", out="whip"),
     shot("D1-oneone", (4,), look("unit", (4, -40, -20), 8, 7, 124, **BY_BARS), subject="torque bars", close=True),
-    shot("D2-nomult", (4, "it"), look("unit", (-44, -80, -30), -20, 5, 92, **BY_BARS), subject="torque bars", close=True),
+    shot("D2-nomult", (4, "it"), look("unit", (56, -80, -30), 34, 6, 96, **BY_BARS), subject="torque bars", close=True),
     shot("E1-thirdwheel", (5,), look("pair", (0, 0, 0), -9, 10, 158, 0.09), subject="stator"),
     shot("E2-oneway", (5, "held"), look("pair", (0, 0, 0), -58, 8, 58, 0.09), part="one-way clutch"),
     shot("E3-redirect", (5, "it"), look("pair", (0, 0, 0), -8, 5, 74, 0.09), part="stator blades", push=0.08),
@@ -386,7 +386,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "D1-oneone":
         s.update(hide=NO_STATOR, props=_bars(8))
     elif label == "D2-nomult":
-        s.update(hide=NO_STATOR, props=_bars(-20))
+        s.update(hide=NO_STATOR, props=_bars(34, -36.0))
     elif label == "E1-thirdwheel":
         s.update(hide=("guide_vanes",), third=ease((t - t0 - 0.05) / (word_at(5, "third") + 0.42 - t0)), flows=_across(GOLD, (0, 180), back=False))
     elif label == "E2-oneway":  # the oil tries to push it backward: it gives a little, the rollers run into their wedge, and it stands
@@ -656,8 +656,8 @@ def visible_action(rows=None):
         return len(lens) == 2 and all(lens[0][k] == lens[1][k] for k in ("loc", "target")) and min(b[0], 1 - b[1]) > 0 and b[3] - b[2] > 0.15 and b[1] - b[0] > 0.10
 
     def out_of_sight(a):
-        """The vanes leave, and on the last frame nothing of them is left in the picture."""
-        return ev("removed")(a) and left_in_sight(drawn(a[0])) > 0.5 and left_in_sight(drawn(a[-1])) == 0.0
+        """The vanes leave, and on the last frame nothing of them is left in the picture, nor of the foot they stand on."""
+        return ev("removed")(a) and left_in_sight(drawn(a[0])) > 0.5 and left_in_sight(drawn(a[-1]), "guide vanes and their stand") == 0.0
 
     def shuts_and_holds(a):
         """The plate goes from open to shut inside the shot, and then pump and turbine turn as one piece."""

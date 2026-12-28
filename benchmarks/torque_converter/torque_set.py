@@ -320,9 +320,9 @@ def parked_car(source):
     parts = [o for o in got if o.type == "MESH" and o.parent is not None and o.parent.name == CAR_ROOT]
     if not parts:
         raise ValueError(f"no {CAR_ROOT!r} in {source}")
-    paint = R.pbr("Car paint", (0.085, 0.100, 0.112), 0.30, 0.35, Coat_Weight=0.8, Coat_Roughness=0.06)
+    paint = R.pbr("Car paint", (0.040, 0.047, 0.053), 0.30, 0.35, Coat_Weight=0.8, Coat_Roughness=0.06)
     skin = {"blue": paint, "glass": R.pbr("Car window", (0.010, 0.012, 0.013), 0.06), "rubber": tyre(), "chrome": R.pbr("Car chrome", (0.62, 0.62, 0.62), 0.20, 1.0), "steel": R.pbr("Car steel", (0.30, 0.30, 0.30), 0.35, 1.0),
-            "lamp": R.pbr("Car lamp", (0.55, 0.55, 0.52), 0.12), "tail": R.pbr("Car tail lamp", (0.16, 0.012, 0.010), 0.15), "white": R.pbr("Car plate", (0.35, 0.35, 0.33), 0.5)}
+            "lamp": R.pbr("Car lamp", (0.085, 0.088, 0.090), 0.10), "tail": R.pbr("Car tail lamp", (0.16, 0.012, 0.010), 0.15), "white": R.pbr("Car plate", (0.35, 0.35, 0.33), 0.5)}
     dark = R.pbr("Car black", (0.014, 0.014, 0.015), 0.5)
     V, F, slot, mats = [], [], [], [dark, *skin.values()]
     where = {None: 0, **{k: i for i, k in enumerate(skin, 1)}}

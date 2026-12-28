@@ -289,7 +289,7 @@ def test_the_ships_parts_are_in_1905_only():
 
 def test_nothing_of_the_vanes_is_left_in_sight():
     rows = shot_rows("C2-vanes")
-    assert tl.left_in_sight(rows[0]) > 0.9 and tl.left_in_sight(rows[-1]) == 0.0
+    assert tl.left_in_sight(rows[0]) > 0.9 and tl.left_in_sight(rows[-1], "guide vanes and their stand") == 0.0
 
 
 def test_the_oil_turns_the_way_the_words_say():
