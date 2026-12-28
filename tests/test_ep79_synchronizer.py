@@ -497,6 +497,18 @@ def test_the_fork_bends_and_stays_bolted():
     assert np.allclose(shift[np.hypot(bent[:, 1], bent[:, 2]) < G.S_OUT + 1.0], 0.0), "nothing in the groove moves"
 
 
+def test_no_dial_stands_in_the_forks_drive():
+    """E1's dial had its foot in the ram's (still check take 5): every dial's box stays clear of the ram's, the rail's and the fork's."""
+    for label in tl.DIALS:
+        for st in (shot_rows(label)[0], shot_rows(label)[-1]):
+            P = sim.pose(st)
+            box = {n: (W.min(0), W.max(0)) for n in P if n.startswith(("Dial", "Timer", "Fork", "Actuator")) for W in [(G.verts(n) @ P[n][:3, :3].T + P[n][:3, 3]) / sim.K]}
+            for a in (n for n in box if n.startswith(("Dial", "Timer"))):
+                for b in ("Fork", "Fork rail", "Actuator"):
+                    gap = np.maximum(np.maximum(box[b][0] - box[a][1], box[a][0] - box[b][1]), 0)
+                    assert np.linalg.norm(gap) > 2.0, (label, st["frame"], a, b)
+
+
 def test_nothing_is_written_on_the_dials():
     """No number is printed on a dial, a bar or a gauge: strokes and one red mark only."""
     src = "".join((PACKAGE / f"{n}.py").read_text() for n in ("sync_geom", "sync_set", "sync_sim"))
