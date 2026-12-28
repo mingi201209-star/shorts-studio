@@ -326,6 +326,22 @@ def test_the_open_pad_has_its_room():
         assert plate - G.CAL_FACE > 0.25 and steel[0].min() < G.CAL_FACE - 1.0, "the open plate is clear of the housing, the pressed piston still in it"
 
 
+def test_a_pressed_gear_lies_on_the_iron():
+    """The gears' ends are pressed on flat faces: past the pin the iron lies in the face's own plane, and a pressed end stands a hair off it.
+    (The contact check is content with the pin, which sits in the iron.)"""
+    V = np.asarray(G.rib(1)[0])
+    for pair, up in ((60.0, 1), (180.0, -1)):  # (the front pair and the back one; up: which way along its axis the upper iron stands)
+        n, t = G.across(pair)
+        h = (V @ n)[abs(up * V @ t - G.FACE) < 1e-9]
+        assert (up * V @ t).min() > G.FACE - 1e-9 and h.min() < G.CENTRE - 1.25 * G.EL_X and h.max() > G.CENTRE + G.NECK + 1.0, pair
+    rows = {name: (np.asarray(G.parts()[name][0][0]), G.across(deg)[1]) for name, deg in (("Element 1A", 60.0), ("Element 2A", 180.0), ("Element 2B", 180.0))}
+    for name, (M, t) in rows.items():
+        P = sim.pose(dict(state("E3-wedge"), wedge=1.0))[name]
+        spur = ((M @ P[:3, :3].T + P[:3, 3] / sim.K - np.asarray(G.STATIONS["unit"])) @ t)[abs(M[:, 0]) < G.SPUR_OUT + 0.1]
+        gaps = (G.FACE - spur.max(), G.FACE + spur.min())
+        assert 0.0 < (gaps[0] if name == "Element 1A" else min(gaps)) < 0.1, (name, gaps)
+
+
 def test_the_sensor_wave_is_one_line():
     """From end to end without a gap, each step's height on it, and a stretch keeps its object while the strip moves on."""
     half = G.TRACE_N * G.TRACE_W / 2

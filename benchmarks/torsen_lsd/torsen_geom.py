@@ -130,16 +130,14 @@ IN_R, OUT_R, WALL, HUB_R, HUB_END = 62.0, 69.0, (32.0, 40.0), 16.0, 60.0
 
 
 def rib(sign):
-    """The iron between the back pair and a front one: two faces the element gears are pressed on, from the drum's wall in (sign: 1 above)."""
+    """The iron between the back pair and a front one: two flat faces the element gears' ends are pressed on, from where their planes meet out
+    to the drum's wall (sign: 1 above). The front one is flat past the gear's pin, as far as the cut."""
     n1, t1 = across(60.0)
-    mid = across(120.0)[0]
     apex = FACE / math.sin(math.radians(60.0))  # (the two faces' planes meet this far out)
-    p1 = lambda r: (lambda h: h * n1 + FACE * t1)(math.sqrt(r * r - FACE * FACE))  # noqa: E731
-    first = p1(IN_R + 1.0)
-    a0 = math.atan2(first[2], -first[1])
-    a = np.linspace(max(a0, math.radians(91.0)), math.radians(240.0) - max(a0, math.radians(91.0)), 16)
-    pts = [apex * mid]
-    pts += [np.array([0, -math.cos(q), math.sin(q)]) * (IN_R + 1.0) for q in a]
+    r, cut = IN_R + 1.0, math.radians(91.0)  # (a little behind the saw's cut)
+    corner = (-r * math.cos(cut) - FACE * t1[1]) / n1[1] * n1 + FACE * t1  # where the front face's plane comes out there
+    rim = np.linspace(cut, math.pi - math.asin(FACE / r), 16)
+    pts = [apex * across(120.0)[0], corner, *(np.array([0, -math.cos(q), math.sin(q)]) * r for q in rim)]
     out = [(p[1], sign * p[2]) for p in pts]
     if sign > 0:
         out = out[::-1]
