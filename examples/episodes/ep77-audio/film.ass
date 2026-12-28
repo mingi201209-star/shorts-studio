@@ -10,79 +10,79 @@ Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.06,0:00:00.76,Caption,,0,0,0,,Put it in Drive.
-Dialogue: 0,0:00:00.89,0:00:01.83,Caption,,0,0,0,,Hold the brakes.
-Dialogue: 0,0:00:01.96,0:00:02.61,Caption,,0,0,0,,This donut
-Dialogue: 0,0:00:02.62,0:00:03.60,Caption,,0,0,0,,multiplies torque
-Dialogue: 0,0:00:03.61,0:00:05.39,Caption,,0,0,0,,up to 2.5 times,
-Dialogue: 0,0:00:05.52,0:00:06.45,Caption,,0,0,0,,through oil alone.
-Dialogue: 0,0:00:06.87,0:00:07.61,Caption,,0,0,0,,A clutch can't.
-Dialogue: 0,0:00:07.74,0:00:08.61,Caption,,0,0,0,,Connect the engine
-Dialogue: 0,0:00:08.62,0:00:09.65,Caption,,0,0,0,,straight to the wheels,
-Dialogue: 0,0:00:09.78,0:00:10.31,Caption,,0,0,0,,it stalls
-Dialogue: 0,0:00:10.33,0:00:10.97,Caption,,0,0,0,,when you stop.
-Dialogue: 0,0:00:11.39,0:00:12.42,Caption,,0,0,0,,In 1905,
-Dialogue: 0,0:00:12.55,0:00:13.73,Caption,,0,0,0,,Hermann Föttinger linked
-Dialogue: 0,0:00:13.74,0:00:14.69,Caption,,0,0,0,,a ship's turbine
-Dialogue: 0,0:00:14.71,0:00:15.50,Caption,,0,0,0,,to its propeller
-Dialogue: 0,0:00:15.51,0:00:16.11,Caption,,0,0,0,,with water.
-Dialogue: 0,0:00:16.24,0:00:17.47,Caption,,0,0,0,,Drop the guide vanes:
-Dialogue: 0,0:00:17.60,0:00:18.58,Caption,,0,0,0,,a fluid coupling,
-Dialogue: 0,0:00:18.62,0:00:20.09,Caption,,0,0,0,,two bladed wheels facing
-Dialogue: 0,0:00:20.10,0:00:20.97,Caption,,0,0,0,,each other in oil.
-Dialogue: 0,0:00:21.10,0:00:22.47,Caption,,0,0,0,,Engine turns the pump.
-Dialogue: 0,0:00:22.60,0:00:23.36,Caption,,0,0,0,,That's the pump.
-Dialogue: 0,0:00:23.49,0:00:24.92,Caption,,0,0,0,,Oil drives the turbine.
-Dialogue: 0,0:00:25.05,0:00:26.05,Caption,,0,0,0,,That's the turbine.
-Dialogue: 0,0:00:26.18,0:00:27.01,Caption,,0,0,0,,Idle in gear,
-Dialogue: 0,0:00:27.14,0:00:27.74,Caption,,0,0,0,,no stall.
-Dialogue: 0,0:00:28.16,0:00:29.08,Caption,,0,0,0,,But a fluid coupling
-Dialogue: 0,0:00:29.10,0:00:29.82,Caption,,0,0,0,,is 1 to 1.
-Dialogue: 0,0:00:29.95,0:00:30.48,Caption,,0,0,0,,It can't
-Dialogue: 0,0:00:30.49,0:00:31.48,Caption,,0,0,0,,multiply torque.
-Dialogue: 0,0:00:31.90,0:00:32.18,Caption,,0,0,0,,So add
-Dialogue: 0,0:00:32.19,0:00:33.14,Caption,,0,0,0,,a third wheel, held
-Dialogue: 0,0:00:33.16,0:00:34.30,Caption,,0,0,0,,by a one-way clutch.
-Dialogue: 0,0:00:34.43,0:00:35.00,Caption,,0,0,0,,It throws
-Dialogue: 0,0:00:35.01,0:00:35.93,Caption,,0,0,0,,the returning oil
-Dialogue: 0,0:00:35.95,0:00:36.91,Caption,,0,0,0,,back into the pump.
-Dialogue: 0,0:00:37.04,0:00:37.95,Caption,,0,0,0,,That's the stator.
-Dialogue: 0,0:00:38.08,0:00:38.57,Caption,,0,0,0,,Torque out
-Dialogue: 0,0:00:38.59,0:00:39.52,Caption,,0,0,0,,equals torque in,
-Dialogue: 0,0:00:39.65,0:00:40.93,Caption,,0,0,0,,plus the stator's share.
-Dialogue: 0,0:00:41.06,0:00:42.66,Caption,,0,0,0,,Up to 2.5 times
-Dialogue: 0,0:00:42.68,0:00:43.21,Caption,,0,0,0,,at stall.
-Dialogue: 0,0:00:43.63,0:00:44.16,Caption,,0,0,0,,At speed,
-Dialogue: 0,0:00:44.29,0:00:45.10,Caption,,0,0,0,,oil hits the back
-Dialogue: 0,0:00:45.11,0:00:45.75,Caption,,0,0,0,,of the stator.
-Dialogue: 0,0:00:45.88,0:00:47.32,Caption,,0,0,0,,Around 85 percent
-Dialogue: 0,0:00:47.34,0:00:48.25,Caption,,0,0,0,,speed ratio,
-Dialogue: 0,0:00:48.38,0:00:49.29,Caption,,0,0,0,,it spins free,
-Dialogue: 0,0:00:49.42,0:00:50.67,Caption,,0,0,0,,multiplication ends.
-Dialogue: 0,0:00:50.80,0:00:51.78,Caption,,0,0,0,,But slip stays:
-Dialogue: 0,0:00:51.91,0:00:54.60,Caption,,0,0,0,,2,500 rpm in,
-Dialogue: 0,0:00:54.73,0:00:57.06,Caption,,0,0,0,,2,375 out.
-Dialogue: 0,0:00:57.19,0:00:57.99,Caption,,0,0,0,,Five percent,
-Dialogue: 0,0:00:58.12,0:00:58.93,Caption,,0,0,0,,lost as heat.
-Dialogue: 0,0:00:59.35,0:00:59.82,Caption,,0,0,0,,So a plate
-Dialogue: 0,0:00:59.84,0:01:00.54,Caption,,0,0,0,,clamps the pump
-Dialogue: 0,0:01:00.56,0:01:01.34,Caption,,0,0,0,,to the turbine.
-Dialogue: 0,0:01:01.47,0:01:02.18,Caption,,0,0,0,,No slip.
-Dialogue: 0,0:01:02.31,0:01:02.69,Caption,,0,0,0,,That's the
-Dialogue: 0,0:01:02.71,0:01:03.56,Caption,,0,0,0,,lock-up clutch.
-Dialogue: 0,0:01:03.69,0:01:04.82,Caption,,0,0,0,,About 4 percent
-Dialogue: 0,0:01:04.83,0:01:05.89,Caption,,0,0,0,,better fuel economy.
-Dialogue: 0,0:01:06.02,0:01:06.58,Caption,,0,0,0,,Packard's
-Dialogue: 0,0:01:06.59,0:01:08.52,Caption,,0,0,0,,1949 Ultramatic
-Dialogue: 0,0:01:08.54,0:01:09.34,Caption,,0,0,0,,had the first.
-Dialogue: 0,0:01:09.47,0:01:11.72,Caption,,0,0,0,,Most 1978 Chryslers
-Dialogue: 0,0:01:11.74,0:01:12.23,Caption,,0,0,0,,got one.
-Dialogue: 0,0:01:12.65,0:01:12.97,Caption,,0,0,0,,But locked
-Dialogue: 0,0:01:12.98,0:01:13.62,Caption,,0,0,0,,at a stop,
-Dialogue: 0,0:01:13.75,0:01:14.74,Caption,,0,0,0,,it stalls the engine.
-Dialogue: 0,0:01:14.87,0:01:15.73,Caption,,0,0,0,,Packard's let go
-Dialogue: 0,0:01:15.74,0:01:17.48,Caption,,0,0,0,,below 13 mph.
-Dialogue: 0,0:01:17.90,0:01:18.57,Caption,,0,0,0,,Oil spins it.
-Dialogue: 0,0:01:18.70,0:01:20.11,Caption,,0,0,0,,A stator multiplies it.
-Dialogue: 0,0:01:20.24,0:01:21.25,Caption,,0,0,0,,A clutch locks it.
-Dialogue: 0,0:01:21.38,0:01:21.77,Caption,,0,0,0,,That's the
-Dialogue: 0,0:01:21.79,0:01:22.68,Caption,,0,0,0,,torque converter.
+Dialogue: 0,0:00:00.86,0:00:01.80,Caption,,0,0,0,,Hold the brakes.
+Dialogue: 0,0:00:01.90,0:00:02.55,Caption,,0,0,0,,This donut
+Dialogue: 0,0:00:02.56,0:00:03.54,Caption,,0,0,0,,multiplies torque
+Dialogue: 0,0:00:03.55,0:00:05.33,Caption,,0,0,0,,up to 2.5 times,
+Dialogue: 0,0:00:05.43,0:00:06.36,Caption,,0,0,0,,through oil alone.
+Dialogue: 0,0:00:06.78,0:00:07.52,Caption,,0,0,0,,A clutch can't.
+Dialogue: 0,0:00:07.62,0:00:08.49,Caption,,0,0,0,,Connect the engine
+Dialogue: 0,0:00:08.50,0:00:09.53,Caption,,0,0,0,,straight to the wheels,
+Dialogue: 0,0:00:09.63,0:00:10.16,Caption,,0,0,0,,it stalls
+Dialogue: 0,0:00:10.18,0:00:10.82,Caption,,0,0,0,,when you stop.
+Dialogue: 0,0:00:11.24,0:00:12.77,Caption,,0,0,0,,In 1905, Hermann
+Dialogue: 0,0:00:12.79,0:00:14.19,Caption,,0,0,0,,Föttinger patented a way
+Dialogue: 0,0:00:14.20,0:00:14.99,Caption,,0,0,0,,to link a ship's
+Dialogue: 0,0:00:15.00,0:00:16.36,Caption,,0,0,0,,turbine to its propeller
+Dialogue: 0,0:00:16.38,0:00:16.97,Caption,,0,0,0,,with water.
+Dialogue: 0,0:00:17.07,0:00:18.31,Caption,,0,0,0,,Drop the guide vanes:
+Dialogue: 0,0:00:18.41,0:00:19.39,Caption,,0,0,0,,a fluid coupling,
+Dialogue: 0,0:00:19.43,0:00:20.90,Caption,,0,0,0,,two bladed wheels facing
+Dialogue: 0,0:00:20.91,0:00:21.78,Caption,,0,0,0,,each other in oil.
+Dialogue: 0,0:00:21.88,0:00:23.22,Caption,,0,0,0,,Engine turns the pump.
+Dialogue: 0,0:00:23.32,0:00:24.08,Caption,,0,0,0,,That's the pump.
+Dialogue: 0,0:00:24.18,0:00:25.60,Caption,,0,0,0,,Oil drives the turbine.
+Dialogue: 0,0:00:25.70,0:00:26.71,Caption,,0,0,0,,That's the turbine.
+Dialogue: 0,0:00:26.81,0:00:27.64,Caption,,0,0,0,,Idle in gear,
+Dialogue: 0,0:00:27.74,0:00:28.34,Caption,,0,0,0,,no stall.
+Dialogue: 0,0:00:28.76,0:00:29.68,Caption,,0,0,0,,But a fluid coupling
+Dialogue: 0,0:00:29.69,0:00:30.41,Caption,,0,0,0,,is 1 to 1.
+Dialogue: 0,0:00:30.51,0:00:31.04,Caption,,0,0,0,,It can't
+Dialogue: 0,0:00:31.06,0:00:32.05,Caption,,0,0,0,,multiply torque.
+Dialogue: 0,0:00:32.47,0:00:32.74,Caption,,0,0,0,,So add
+Dialogue: 0,0:00:32.76,0:00:33.71,Caption,,0,0,0,,a third wheel, held
+Dialogue: 0,0:00:33.72,0:00:34.86,Caption,,0,0,0,,by a one-way clutch.
+Dialogue: 0,0:00:34.96,0:00:35.53,Caption,,0,0,0,,It throws
+Dialogue: 0,0:00:35.55,0:00:36.47,Caption,,0,0,0,,the returning oil
+Dialogue: 0,0:00:36.48,0:00:37.45,Caption,,0,0,0,,back into the pump.
+Dialogue: 0,0:00:37.55,0:00:38.46,Caption,,0,0,0,,That's the stator.
+Dialogue: 0,0:00:38.56,0:00:39.05,Caption,,0,0,0,,Torque out
+Dialogue: 0,0:00:39.06,0:00:40.00,Caption,,0,0,0,,equals torque in,
+Dialogue: 0,0:00:40.10,0:00:41.38,Caption,,0,0,0,,plus the stator's share.
+Dialogue: 0,0:00:41.48,0:00:43.08,Caption,,0,0,0,,Up to 2.5 times
+Dialogue: 0,0:00:43.09,0:00:43.62,Caption,,0,0,0,,at stall.
+Dialogue: 0,0:00:44.04,0:00:44.57,Caption,,0,0,0,,At speed,
+Dialogue: 0,0:00:44.67,0:00:45.49,Caption,,0,0,0,,oil hits the back
+Dialogue: 0,0:00:45.50,0:00:46.14,Caption,,0,0,0,,of the stator.
+Dialogue: 0,0:00:46.24,0:00:47.68,Caption,,0,0,0,,Around 85 percent
+Dialogue: 0,0:00:47.69,0:00:48.60,Caption,,0,0,0,,speed ratio,
+Dialogue: 0,0:00:48.70,0:00:49.61,Caption,,0,0,0,,it spins free,
+Dialogue: 0,0:00:49.71,0:00:50.96,Caption,,0,0,0,,multiplication ends.
+Dialogue: 0,0:00:51.06,0:00:51.96,Caption,,0,0,0,,But slip stays:
+Dialogue: 0,0:00:52.06,0:00:55.33,Caption,,0,0,0,,say, 2,500 rpm in,
+Dialogue: 0,0:00:55.43,0:00:57.81,Caption,,0,0,0,,2,375 out.
+Dialogue: 0,0:00:57.91,0:00:58.71,Caption,,0,0,0,,Five percent,
+Dialogue: 0,0:00:58.81,0:00:59.62,Caption,,0,0,0,,lost as heat.
+Dialogue: 0,0:01:00.04,0:01:00.51,Caption,,0,0,0,,So a plate
+Dialogue: 0,0:01:00.53,0:01:01.23,Caption,,0,0,0,,clamps the pump
+Dialogue: 0,0:01:01.25,0:01:02.03,Caption,,0,0,0,,to the turbine.
+Dialogue: 0,0:01:02.13,0:01:02.84,Caption,,0,0,0,,No slip.
+Dialogue: 0,0:01:02.94,0:01:03.32,Caption,,0,0,0,,That's the
+Dialogue: 0,0:01:03.34,0:01:04.19,Caption,,0,0,0,,lock-up clutch.
+Dialogue: 0,0:01:04.29,0:01:05.41,Caption,,0,0,0,,About 4 percent
+Dialogue: 0,0:01:05.42,0:01:06.55,Caption,,0,0,0,,better fuel economy
+Dialogue: 0,0:01:06.56,0:01:07.61,Caption,,0,0,0,,at cruising speeds.
+Dialogue: 0,0:01:07.71,0:01:09.54,Caption,,0,0,0,,Packard's 1949
+Dialogue: 0,0:01:09.55,0:01:10.41,Caption,,0,0,0,,Ultramatic was
+Dialogue: 0,0:01:10.42,0:01:11.76,Caption,,0,0,0,,the first production car
+Dialogue: 0,0:01:11.77,0:01:12.86,Caption,,0,0,0,,transmission with one.
+Dialogue: 0,0:01:13.28,0:01:13.60,Caption,,0,0,0,,But locked
+Dialogue: 0,0:01:13.61,0:01:14.25,Caption,,0,0,0,,at a stop,
+Dialogue: 0,0:01:14.35,0:01:15.34,Caption,,0,0,0,,it stalls the engine.
+Dialogue: 0,0:01:15.44,0:01:16.30,Caption,,0,0,0,,Packard's let go
+Dialogue: 0,0:01:16.31,0:01:18.05,Caption,,0,0,0,,below 13 mph.
+Dialogue: 0,0:01:18.47,0:01:19.14,Caption,,0,0,0,,Oil spins it.
+Dialogue: 0,0:01:19.24,0:01:20.65,Caption,,0,0,0,,A stator multiplies it.
+Dialogue: 0,0:01:20.75,0:01:21.76,Caption,,0,0,0,,A clutch locks it.
+Dialogue: 0,0:01:21.86,0:01:22.25,Caption,,0,0,0,,That's the
+Dialogue: 0,0:01:22.27,0:01:23.16,Caption,,0,0,0,,torque converter.

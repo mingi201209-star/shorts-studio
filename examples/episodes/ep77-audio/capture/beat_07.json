@@ -1,5 +1,5 @@
 {
-  "text": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+  "text": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy at cruising speeds. Packard's 1949 Ultramatic was the first production car transmission with one.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
@@ -81,86 +81,101 @@
     {
       "text": "About",
       "start": 5.416833,
-      "end": 5.783666
+      "end": 5.756499
     },
     {
       "text": "4 percent",
-      "start": 5.797291,
-      "end": 6.5445819
+      "start": 5.770125,
+      "end": 6.5309579
     },
     {
       "text": "better",
-      "start": 6.558166,
+      "start": 6.544583,
       "end": 6.802749
     },
     {
       "text": "fuel",
       "start": 6.816291,
-      "end": 7.060874
+      "end": 7.088041
     },
     {
       "text": "economy",
-      "start": 7.074458,
-      "end": 7.617916
+      "start": 7.101625,
+      "end": 7.672291
+    },
+    {
+      "text": "at",
+      "start": 7.685875,
+      "end": 7.767416
+    },
+    {
+      "text": "cruising",
+      "start": 7.780958,
+      "end": 8.147791
+    },
+    {
+      "text": "speeds",
+      "start": 8.161416,
+      "end": 8.732082
     },
     {
       "text": "Packard's",
-      "start": 8.011958,
-      "end": 8.569041
+      "start": 9.126083,
+      "end": 9.683166
     },
     {
       "text": "1949",
-      "start": 8.582625,
-      "end": 9.886958
+      "start": 9.69675,
+      "end": 10.960333
     },
     {
       "text": "Ultramatic",
-      "start": 9.900541,
-      "end": 10.511957
+      "start": 10.973916,
+      "end": 11.680457
     },
     {
-      "text": "had",
-      "start": 10.525541,
-      "end": 10.674999
+      "text": "was",
+      "start": 11.694041,
+      "end": 11.829916
     },
     {
       "text": "the",
-      "start": 10.688583,
-      "end": 10.756499
+      "start": 11.843458,
+      "end": 11.938583
     },
     {
       "text": "first",
-      "start": 10.770125,
-      "end": 11.327208
+      "start": 11.952166,
+      "end": 12.414124
     },
     {
-      "text": "Most",
-      "start": 11.721208,
-      "end": 12.115249
+      "text": "production",
+      "start": 12.427708,
+      "end": 12.916833
     },
     {
-      "text": "1978",
-      "start": 12.128791,
-      "end": 13.338041
+      "text": "car",
+      "start": 12.930416,
+      "end": 13.174999
     },
     {
-      "text": "Chryslers",
-      "start": 13.351625,
-      "end": 13.976625
+      "text": "transmission",
+      "start": 13.188583,
+      "end": 13.840749
     },
     {
-      "text": "got",
-      "start": 13.990208,
-      "end": 14.234791
+      "text": "with",
+      "start": 13.854333,
+      "end": 13.990208
     },
     {
       "text": "one",
-      "start": 14.248375,
-      "end": 14.479333
+      "start": 14.003791,
+      "end": 14.275541
     }
   ],
-  "duration": 14.88,
-  "audio_sha256": "4924669bc548b33764e0a4c511e0f6876063b4ae059b7d299f3ad26124462aea",
+  "duration": 14.688,
+  "audio_sha256": "02ffdf71bd309020f55ac70d820f54a22f8ce38e5a720ac3a481600d3533cc46",
   "available_seconds": 11.300000000000004,
   "fits": false
 }

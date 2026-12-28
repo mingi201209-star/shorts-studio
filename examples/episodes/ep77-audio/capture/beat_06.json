@@ -1,5 +1,5 @@
 {
-  "text": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+  "text": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: say, 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
@@ -96,66 +96,71 @@
     {
       "text": "But",
       "start": 8.44675,
-      "end": 8.650541
+      "end": 8.636958
     },
     {
       "text": "slip",
-      "start": 8.664125,
-      "end": 8.935875
+      "start": 8.650541,
+      "end": 8.922291
     },
     {
       "text": "stays",
-      "start": 8.949458,
-      "end": 9.424999
+      "start": 8.935875,
+      "end": 9.3435
+    },
+    {
+      "text": "say",
+      "start": 9.7375,
+      "end": 10.199458
     },
     {
       "text": "2,500 rpm",
-      "start": 9.723916,
-      "end": 12.183166
+      "start": 10.294583,
+      "end": 12.7809999
     },
     {
       "text": "in",
-      "start": 12.19675,
-      "end": 12.414125
+      "start": 12.794583,
+      "end": 13.011958
     },
     {
       "text": "2,375",
-      "start": 12.780958,
-      "end": 14.832583
+      "start": 13.378791,
+      "end": 15.457583
     },
     {
       "text": "out",
-      "start": 14.846208,
-      "end": 15.117958
+      "start": 15.471208,
+      "end": 15.756541
     },
     {
       "text": "Five",
-      "start": 15.511958,
-      "end": 15.810874
+      "start": 16.150541,
+      "end": 16.449457
     },
     {
       "text": "percent",
-      "start": 15.824458,
-      "end": 16.313583
+      "start": 16.463041,
+      "end": 16.952166
     },
     {
       "text": "lost",
-      "start": 16.761958,
-      "end": 17.088041
+      "start": 17.400541,
+      "end": 17.726624
     },
     {
       "text": "as",
-      "start": 17.101625,
-      "end": 17.223916
+      "start": 17.740208,
+      "end": 17.862499
     },
     {
       "text": "heat",
-      "start": 17.2375,
-      "end": 17.563583
+      "start": 17.876083,
+      "end": 18.202166
     }
   ],
-  "duration": 17.976,
-  "audio_sha256": "1aae269b0aa5ea875e4878b37c2f5dd61bab116589183c17e46012a9d6e1d904",
+  "duration": 18.6,
+  "audio_sha256": "00982881a992dad762909931de66ac1cf725efc22ccf903120e2eb5b15af01a8",
   "available_seconds": 11.29,
   "fits": false
 }

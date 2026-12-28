@@ -27,7 +27,7 @@ TAIL_S = 0.60  # (the name is said, its card goes, and the last shot runs into t
 
 
 JOIN = "~"
-MAX_PAUSE = 0.13  # a pause inside a line longer than this is cut down to it (as EP.65)
+MAX_PAUSE = 0.10  # a pause inside a line longer than this is cut down to it (EP.65: 0.13; the corrected lines are eight words longer and have to end by 85 s)
 KEEP = {}  # (line, word): a longer breath after this word
 
 

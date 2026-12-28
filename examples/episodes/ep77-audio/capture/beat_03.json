@@ -1,241 +1,261 @@
 {
-  "text": "In 1905, Hermann F\u00f6ttinger linked a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
+  "text": "In 1905, Hermann F\u00f6ttinger patented a way to link a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
     {
       "text": "In 1905",
       "start": 0.1,
-      "end": 1.295666
+      "end": 1.322833
     },
     {
       "text": "Hermann",
-      "start": 1.513041,
-      "end": 1.879874
+      "start": 1.540208,
+      "end": 1.920624
     },
     {
       "text": "F\u00f6ttinger",
-      "start": 1.893458,
-      "end": 2.464124
+      "start": 1.93425,
+      "end": 2.491333
     },
     {
-      "text": "linked",
-      "start": 2.477708,
-      "end": 2.695083
+      "text": "patented",
+      "start": 2.504875,
+      "end": 3.021166
     },
     {
       "text": "a",
-      "start": 2.708708,
-      "end": 2.735874
+      "start": 3.034791,
+      "end": 3.116332
     },
     {
-      "text": "ship's",
-      "start": 2.749458,
-      "end": 3.116291
-    },
-    {
-      "text": "turbine",
+      "text": "way",
       "start": 3.129875,
-      "end": 3.65975
+      "end": 3.333666
     },
     {
       "text": "to",
-      "start": 3.673375,
-      "end": 3.795666
+      "start": 3.347291,
+      "end": 3.469582
     },
     {
-      "text": "its",
-      "start": 3.80925,
-      "end": 3.931541
-    },
-    {
-      "text": "propeller",
-      "start": 3.945125,
-      "end": 4.461416
-    },
-    {
-      "text": "with",
-      "start": 4.475,
-      "end": 4.610875
-    },
-    {
-      "text": "water",
-      "start": 4.624458,
-      "end": 5.072833
-    },
-    {
-      "text": "Drop",
-      "start": 5.471208,
-      "end": 5.824458
-    },
-    {
-      "text": "the",
-      "start": 5.838041,
-      "end": 5.919582
-    },
-    {
-      "text": "guide",
-      "start": 5.933166,
-      "end": 6.232082
-    },
-    {
-      "text": "vanes",
-      "start": 6.245666,
-      "end": 6.707624
+      "text": "link",
+      "start": 3.483166,
+      "end": 3.700541
     },
     {
       "text": "a",
+      "start": 3.714125,
+      "end": 3.754875
+    },
+    {
+      "text": "ship's",
+      "start": 3.768458,
+      "end": 4.135291
+    },
+    {
+      "text": "turbine",
+      "start": 4.148916,
+      "end": 4.692374
+    },
+    {
+      "text": "to",
+      "start": 4.705958,
+      "end": 4.828249
+    },
+    {
+      "text": "its",
+      "start": 4.841833,
+      "end": 4.977708
+    },
+    {
+      "text": "propeller",
+      "start": 4.991291,
+      "end": 5.507582
+    },
+    {
+      "text": "with",
+      "start": 5.521208,
+      "end": 5.657083
+    },
+    {
+      "text": "water",
+      "start": 5.670666,
+      "end": 6.119041
+    },
+    {
+      "text": "Drop",
+      "start": 6.517375,
+      "end": 6.870625
+    },
+    {
+      "text": "the",
+      "start": 6.88425,
+      "end": 6.965791
+    },
+    {
+      "text": "guide",
       "start": 6.979333,
-      "end": 7.006499
+      "end": 7.278249
+    },
+    {
+      "text": "vanes",
+      "start": 7.291833,
+      "end": 7.753791
+    },
+    {
+      "text": "a",
+      "start": 8.025541,
+      "end": 8.052707
     },
     {
       "text": "fluid",
-      "start": 7.020125,
-      "end": 7.400541
+      "start": 8.066291,
+      "end": 8.446707
     },
     {
       "text": "coupling",
-      "start": 7.414125,
-      "end": 7.957583
+      "start": 8.460333,
+      "end": 9.003791
     },
     {
       "text": "two",
-      "start": 7.998375,
-      "end": 8.270125
+      "start": 9.044583,
+      "end": 9.316333
     },
     {
       "text": "bladed",
-      "start": 8.283708,
-      "end": 8.704916
+      "start": 9.329875,
+      "end": 9.751083
     },
     {
       "text": "wheels",
-      "start": 8.718458,
-      "end": 9.030958
+      "start": 9.764666,
+      "end": 10.077166
     },
     {
       "text": "facing",
-      "start": 9.044583,
-      "end": 9.465791
+      "start": 10.09075,
+      "end": 10.511958
     },
     {
       "text": "each",
-      "start": 9.479333,
-      "end": 9.642374
+      "start": 10.525541,
+      "end": 10.688582
     },
     {
       "text": "other",
-      "start": 9.655958,
-      "end": 9.873333
+      "start": 10.702166,
+      "end": 10.919541
     },
     {
       "text": "in",
-      "start": 9.886958,
-      "end": 9.982083
+      "start": 10.933166,
+      "end": 11.028291
     },
     {
       "text": "oil",
-      "start": 9.995666,
-      "end": 10.348916
+      "start": 11.041833,
+      "end": 11.395083
     },
     {
       "text": "Engine",
-      "start": 10.742916,
-      "end": 11.191291
+      "start": 11.789125,
+      "end": 12.2375
     },
     {
       "text": "turns",
-      "start": 11.34075,
-      "end": 11.65325
+      "start": 12.386958,
+      "end": 12.699458
     },
     {
       "text": "the",
-      "start": 11.666833,
-      "end": 11.761958
+      "start": 12.713041,
+      "end": 12.808166
     },
     {
       "text": "pump",
-      "start": 11.775541,
-      "end": 12.128791
+      "start": 12.82175,
+      "end": 13.175
     },
     {
       "text": "That's",
-      "start": 12.522833,
-      "end": 12.794583
+      "start": 13.569041,
+      "end": 13.840791
     },
     {
       "text": "the",
-      "start": 12.808166,
-      "end": 12.903291
+      "start": 13.854333,
+      "end": 13.949458
     },
     {
       "text": "pump",
-      "start": 12.916833,
-      "end": 13.283666
+      "start": 13.963041,
+      "end": 14.329874
     },
     {
       "text": "Oil",
-      "start": 13.677708,
-      "end": 14.017374
+      "start": 14.723916,
+      "end": 15.063582
     },
     {
       "text": "drives",
-      "start": 14.030958,
-      "end": 14.357041
+      "start": 15.077166,
+      "end": 15.403249
     },
     {
       "text": "the",
-      "start": 14.370666,
-      "end": 14.465791
+      "start": 15.416833,
+      "end": 15.511958
     },
     {
       "text": "turbine",
-      "start": 14.479333,
-      "end": 15.104333
+      "start": 15.525541,
+      "end": 16.150541
     },
     {
       "text": "That's",
-      "start": 15.498375,
-      "end": 15.770125
+      "start": 16.544583,
+      "end": 16.816333
     },
     {
       "text": "the",
-      "start": 15.783708,
-      "end": 15.892416
+      "start": 16.829875,
+      "end": 16.938583
     },
     {
       "text": "turbine",
-      "start": 15.905958,
-      "end": 16.503791
+      "start": 16.952166,
+      "end": 17.549999
     },
     {
       "text": "Idle",
-      "start": 16.897833,
-      "end": 17.264666
+      "start": 17.944041,
+      "end": 18.310874
     },
     {
       "text": "in",
-      "start": 17.27825,
-      "end": 17.400541
+      "start": 18.324458,
+      "end": 18.446749
     },
     {
       "text": "gear",
-      "start": 17.414125,
-      "end": 17.726625
+      "start": 18.460333,
+      "end": 18.772833
     },
     {
       "text": "no",
-      "start": 18.066291,
-      "end": 18.161416
+      "start": 19.1125,
+      "end": 19.207625
     },
     {
       "text": "stall",
-      "start": 18.175,
-      "end": 18.664125
+      "start": 19.221208,
+      "end": 19.710333
     }
   ],
-  "duration": 19.08,
-  "audio_sha256": "d9af8a4c2b2f342e87679b2f6939a8c3b059ee3ba642c74bec9cb73f5735f071",
+  "duration": 20.112,
+  "audio_sha256": "7a4fd7a3c22609b7e96fc8a701cd6431766ab3388813bc4eb4e9e23d1debf184",
   "available_seconds": 16.589999999999996,
   "fits": false
 }

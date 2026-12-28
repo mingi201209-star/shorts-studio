@@ -98,7 +98,7 @@
         }
       ],
       "duration": 7.68,
-      "audio_sha256": "95e197fb9b5c10f5cea6ae26d9ecfac892e827473d71f3da86358ceee50f805a",
+      "audio_sha256": "50670131ba2bc75b67bb5a400e28d0824d29eeb1f946ca2469f7592e7441c566",
       "available_seconds": 6.35,
       "fits": false
     },
@@ -184,248 +184,268 @@
         }
       ],
       "duration": 5.184,
-      "audio_sha256": "5ee8da1b0b9e157104b68b3d71d69e6efcb687d0b3f600b353e648d1aad33e74",
+      "audio_sha256": "7ec21c51d201d3496d2244c0311d950ffe9cae832ba05acb4f38527860db7065",
       "available_seconds": 5.300000000000001,
       "fits": true
     },
     {
-      "text": "In 1905, Hermann F\u00f6ttinger linked a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
+      "text": "In 1905, Hermann F\u00f6ttinger patented a way to link a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
         {
           "text": "In 1905",
           "start": 0.1,
-          "end": 1.295666
+          "end": 1.322833
         },
         {
           "text": "Hermann",
-          "start": 1.513041,
-          "end": 1.879874
+          "start": 1.540208,
+          "end": 1.920624
         },
         {
           "text": "F\u00f6ttinger",
-          "start": 1.893458,
-          "end": 2.464124
+          "start": 1.93425,
+          "end": 2.491333
         },
         {
-          "text": "linked",
-          "start": 2.477708,
-          "end": 2.695083
+          "text": "patented",
+          "start": 2.504875,
+          "end": 3.021166
         },
         {
           "text": "a",
-          "start": 2.708708,
-          "end": 2.735874
+          "start": 3.034791,
+          "end": 3.116332
         },
         {
-          "text": "ship's",
-          "start": 2.749458,
-          "end": 3.116291
-        },
-        {
-          "text": "turbine",
+          "text": "way",
           "start": 3.129875,
-          "end": 3.65975
+          "end": 3.333666
         },
         {
           "text": "to",
-          "start": 3.673375,
-          "end": 3.795666
+          "start": 3.347291,
+          "end": 3.469582
         },
         {
-          "text": "its",
-          "start": 3.80925,
-          "end": 3.931541
-        },
-        {
-          "text": "propeller",
-          "start": 3.945125,
-          "end": 4.461416
-        },
-        {
-          "text": "with",
-          "start": 4.475,
-          "end": 4.610875
-        },
-        {
-          "text": "water",
-          "start": 4.624458,
-          "end": 5.072833
-        },
-        {
-          "text": "Drop",
-          "start": 5.471208,
-          "end": 5.824458
-        },
-        {
-          "text": "the",
-          "start": 5.838041,
-          "end": 5.919582
-        },
-        {
-          "text": "guide",
-          "start": 5.933166,
-          "end": 6.232082
-        },
-        {
-          "text": "vanes",
-          "start": 6.245666,
-          "end": 6.707624
+          "text": "link",
+          "start": 3.483166,
+          "end": 3.700541
         },
         {
           "text": "a",
+          "start": 3.714125,
+          "end": 3.754875
+        },
+        {
+          "text": "ship's",
+          "start": 3.768458,
+          "end": 4.135291
+        },
+        {
+          "text": "turbine",
+          "start": 4.148916,
+          "end": 4.692374
+        },
+        {
+          "text": "to",
+          "start": 4.705958,
+          "end": 4.828249
+        },
+        {
+          "text": "its",
+          "start": 4.841833,
+          "end": 4.977708
+        },
+        {
+          "text": "propeller",
+          "start": 4.991291,
+          "end": 5.507582
+        },
+        {
+          "text": "with",
+          "start": 5.521208,
+          "end": 5.657083
+        },
+        {
+          "text": "water",
+          "start": 5.670666,
+          "end": 6.119041
+        },
+        {
+          "text": "Drop",
+          "start": 6.517375,
+          "end": 6.870625
+        },
+        {
+          "text": "the",
+          "start": 6.88425,
+          "end": 6.965791
+        },
+        {
+          "text": "guide",
           "start": 6.979333,
-          "end": 7.006499
+          "end": 7.278249
+        },
+        {
+          "text": "vanes",
+          "start": 7.291833,
+          "end": 7.753791
+        },
+        {
+          "text": "a",
+          "start": 8.025541,
+          "end": 8.052707
         },
         {
           "text": "fluid",
-          "start": 7.020125,
-          "end": 7.400541
+          "start": 8.066291,
+          "end": 8.446707
         },
         {
           "text": "coupling",
-          "start": 7.414125,
-          "end": 7.957583
+          "start": 8.460333,
+          "end": 9.003791
         },
         {
           "text": "two",
-          "start": 7.998375,
-          "end": 8.270125
+          "start": 9.044583,
+          "end": 9.316333
         },
         {
           "text": "bladed",
-          "start": 8.283708,
-          "end": 8.704916
+          "start": 9.329875,
+          "end": 9.751083
         },
         {
           "text": "wheels",
-          "start": 8.718458,
-          "end": 9.030958
+          "start": 9.764666,
+          "end": 10.077166
         },
         {
           "text": "facing",
-          "start": 9.044583,
-          "end": 9.465791
+          "start": 10.09075,
+          "end": 10.511958
         },
         {
           "text": "each",
-          "start": 9.479333,
-          "end": 9.642374
+          "start": 10.525541,
+          "end": 10.688582
         },
         {
           "text": "other",
-          "start": 9.655958,
-          "end": 9.873333
+          "start": 10.702166,
+          "end": 10.919541
         },
         {
           "text": "in",
-          "start": 9.886958,
-          "end": 9.982083
+          "start": 10.933166,
+          "end": 11.028291
         },
         {
           "text": "oil",
-          "start": 9.995666,
-          "end": 10.348916
+          "start": 11.041833,
+          "end": 11.395083
         },
         {
           "text": "Engine",
-          "start": 10.742916,
-          "end": 11.191291
+          "start": 11.789125,
+          "end": 12.2375
         },
         {
           "text": "turns",
-          "start": 11.34075,
-          "end": 11.65325
+          "start": 12.386958,
+          "end": 12.699458
         },
         {
           "text": "the",
-          "start": 11.666833,
-          "end": 11.761958
+          "start": 12.713041,
+          "end": 12.808166
         },
         {
           "text": "pump",
-          "start": 11.775541,
-          "end": 12.128791
+          "start": 12.82175,
+          "end": 13.175
         },
         {
           "text": "That's",
-          "start": 12.522833,
-          "end": 12.794583
+          "start": 13.569041,
+          "end": 13.840791
         },
         {
           "text": "the",
-          "start": 12.808166,
-          "end": 12.903291
+          "start": 13.854333,
+          "end": 13.949458
         },
         {
           "text": "pump",
-          "start": 12.916833,
-          "end": 13.283666
+          "start": 13.963041,
+          "end": 14.329874
         },
         {
           "text": "Oil",
-          "start": 13.677708,
-          "end": 14.017374
+          "start": 14.723916,
+          "end": 15.063582
         },
         {
           "text": "drives",
-          "start": 14.030958,
-          "end": 14.357041
+          "start": 15.077166,
+          "end": 15.403249
         },
         {
           "text": "the",
-          "start": 14.370666,
-          "end": 14.465791
+          "start": 15.416833,
+          "end": 15.511958
         },
         {
           "text": "turbine",
-          "start": 14.479333,
-          "end": 15.104333
+          "start": 15.525541,
+          "end": 16.150541
         },
         {
           "text": "That's",
-          "start": 15.498375,
-          "end": 15.770125
+          "start": 16.544583,
+          "end": 16.816333
         },
         {
           "text": "the",
-          "start": 15.783708,
-          "end": 15.892416
+          "start": 16.829875,
+          "end": 16.938583
         },
         {
           "text": "turbine",
-          "start": 15.905958,
-          "end": 16.503791
+          "start": 16.952166,
+          "end": 17.549999
         },
         {
           "text": "Idle",
-          "start": 16.897833,
-          "end": 17.264666
+          "start": 17.944041,
+          "end": 18.310874
         },
         {
           "text": "in",
-          "start": 17.27825,
-          "end": 17.400541
+          "start": 18.324458,
+          "end": 18.446749
         },
         {
           "text": "gear",
-          "start": 17.414125,
-          "end": 17.726625
+          "start": 18.460333,
+          "end": 18.772833
         },
         {
           "text": "no",
-          "start": 18.066291,
-          "end": 18.161416
+          "start": 19.1125,
+          "end": 19.207625
         },
         {
           "text": "stall",
-          "start": 18.175,
-          "end": 18.664125
+          "start": 19.221208,
+          "end": 19.710333
         }
       ],
-      "duration": 19.08,
-      "audio_sha256": "d9af8a4c2b2f342e87679b2f6939a8c3b059ee3ba642c74bec9cb73f5735f071",
+      "duration": 20.112,
+      "audio_sha256": "7a4fd7a3c22609b7e96fc8a701cd6431766ab3388813bc4eb4e9e23d1debf184",
       "available_seconds": 16.589999999999996,
       "fits": false
     },
@@ -496,7 +516,7 @@
         }
       ],
       "duration": 4.272,
-      "audio_sha256": "3a417eafb8358b34ecdcffc850512738d55f24e4573ed5f34003437d5191b49d",
+      "audio_sha256": "9bb76185c1e275c2f1d7e9fd8ccba35554acf9588e5c70e31ed2bb3aea3b7a2e",
       "available_seconds": 4.23,
       "fits": false
     },
@@ -692,12 +712,12 @@
         }
       ],
       "duration": 13.128,
-      "audio_sha256": "7b99151dfbbc121b27278e9cacf14cc061818a00826f283724acbb3210b229d2",
+      "audio_sha256": "7170011713a6066bd8109010055450d46f68e40fe6a41e971c56899c46901e29",
       "available_seconds": 13.060000000000002,
       "fits": false
     },
     {
-      "text": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+      "text": "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: say, 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
@@ -794,71 +814,76 @@
         {
           "text": "But",
           "start": 8.44675,
-          "end": 8.650541
+          "end": 8.636958
         },
         {
           "text": "slip",
-          "start": 8.664125,
-          "end": 8.935875
+          "start": 8.650541,
+          "end": 8.922291
         },
         {
           "text": "stays",
-          "start": 8.949458,
-          "end": 9.424999
+          "start": 8.935875,
+          "end": 9.3435
+        },
+        {
+          "text": "say",
+          "start": 9.7375,
+          "end": 10.199458
         },
         {
           "text": "2,500 rpm",
-          "start": 9.723916,
-          "end": 12.183166
+          "start": 10.294583,
+          "end": 12.7809999
         },
         {
           "text": "in",
-          "start": 12.19675,
-          "end": 12.414125
+          "start": 12.794583,
+          "end": 13.011958
         },
         {
           "text": "2,375",
-          "start": 12.780958,
-          "end": 14.832583
+          "start": 13.378791,
+          "end": 15.457583
         },
         {
           "text": "out",
-          "start": 14.846208,
-          "end": 15.117958
+          "start": 15.471208,
+          "end": 15.756541
         },
         {
           "text": "Five",
-          "start": 15.511958,
-          "end": 15.810874
+          "start": 16.150541,
+          "end": 16.449457
         },
         {
           "text": "percent",
-          "start": 15.824458,
-          "end": 16.313583
+          "start": 16.463041,
+          "end": 16.952166
         },
         {
           "text": "lost",
-          "start": 16.761958,
-          "end": 17.088041
+          "start": 17.400541,
+          "end": 17.726624
         },
         {
           "text": "as",
-          "start": 17.101625,
-          "end": 17.223916
+          "start": 17.740208,
+          "end": 17.862499
         },
         {
           "text": "heat",
-          "start": 17.2375,
-          "end": 17.563583
+          "start": 17.876083,
+          "end": 18.202166
         }
       ],
-      "duration": 17.976,
-      "audio_sha256": "1aae269b0aa5ea875e4878b37c2f5dd61bab116589183c17e46012a9d6e1d904",
+      "duration": 18.6,
+      "audio_sha256": "00982881a992dad762909931de66ac1cf725efc22ccf903120e2eb5b15af01a8",
       "available_seconds": 11.29,
       "fits": false
     },
     {
-      "text": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+      "text": "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy at cruising speeds. Packard's 1949 Ultramatic was the first production car transmission with one.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
@@ -940,86 +965,101 @@
         {
           "text": "About",
           "start": 5.416833,
-          "end": 5.783666
+          "end": 5.756499
         },
         {
           "text": "4 percent",
-          "start": 5.797291,
-          "end": 6.5445819
+          "start": 5.770125,
+          "end": 6.5309579
         },
         {
           "text": "better",
-          "start": 6.558166,
+          "start": 6.544583,
           "end": 6.802749
         },
         {
           "text": "fuel",
           "start": 6.816291,
-          "end": 7.060874
+          "end": 7.088041
         },
         {
           "text": "economy",
-          "start": 7.074458,
-          "end": 7.617916
+          "start": 7.101625,
+          "end": 7.672291
+        },
+        {
+          "text": "at",
+          "start": 7.685875,
+          "end": 7.767416
+        },
+        {
+          "text": "cruising",
+          "start": 7.780958,
+          "end": 8.147791
+        },
+        {
+          "text": "speeds",
+          "start": 8.161416,
+          "end": 8.732082
         },
         {
           "text": "Packard's",
-          "start": 8.011958,
-          "end": 8.569041
+          "start": 9.126083,
+          "end": 9.683166
         },
         {
           "text": "1949",
-          "start": 8.582625,
-          "end": 9.886958
+          "start": 9.69675,
+          "end": 10.960333
         },
         {
           "text": "Ultramatic",
-          "start": 9.900541,
-          "end": 10.511957
+          "start": 10.973916,
+          "end": 11.680457
         },
         {
-          "text": "had",
-          "start": 10.525541,
-          "end": 10.674999
+          "text": "was",
+          "start": 11.694041,
+          "end": 11.829916
         },
         {
           "text": "the",
-          "start": 10.688583,
-          "end": 10.756499
+          "start": 11.843458,
+          "end": 11.938583
         },
         {
           "text": "first",
-          "start": 10.770125,
-          "end": 11.327208
+          "start": 11.952166,
+          "end": 12.414124
         },
         {
-          "text": "Most",
-          "start": 11.721208,
-          "end": 12.115249
+          "text": "production",
+          "start": 12.427708,
+          "end": 12.916833
         },
         {
-          "text": "1978",
-          "start": 12.128791,
-          "end": 13.338041
+          "text": "car",
+          "start": 12.930416,
+          "end": 13.174999
         },
         {
-          "text": "Chryslers",
-          "start": 13.351625,
-          "end": 13.976625
+          "text": "transmission",
+          "start": 13.188583,
+          "end": 13.840749
         },
         {
-          "text": "got",
-          "start": 13.990208,
-          "end": 14.234791
+          "text": "with",
+          "start": 13.854333,
+          "end": 13.990208
         },
         {
           "text": "one",
-          "start": 14.248375,
-          "end": 14.479333
+          "start": 14.003791,
+          "end": 14.275541
         }
       ],
-      "duration": 14.88,
-      "audio_sha256": "4924669bc548b33764e0a4c511e0f6876063b4ae059b7d299f3ad26124462aea",
+      "duration": 14.688,
+      "audio_sha256": "02ffdf71bd309020f55ac70d820f54a22f8ce38e5a720ac3a481600d3533cc46",
       "available_seconds": 11.300000000000004,
       "fits": false
     },
@@ -1100,7 +1140,7 @@
         }
       ],
       "duration": 5.928,
-      "audio_sha256": "3e8f993dd16fd874a7b73c48924cf70fab51f7ca114b4fc45ba0056e2ac76f73",
+      "audio_sha256": "664a9ea00ec5be5566914863d20b191395210201d2e7b080281910ffadcf3212",
       "available_seconds": 5.289999999999992,
       "fits": false
     },
@@ -1186,12 +1226,12 @@
         }
       ],
       "duration": 6.264,
-      "audio_sha256": "b2fad26c95bb3f7f67fafd5b97683413d92e76a7adf3c67547586a603b6d8130",
+      "audio_sha256": "f32a15c9b9e3193e3726210e8b6248084fbb5e0717d6a3a7d1efb4935993c155",
       "available_seconds": 5.299999999999997,
       "fits": false
     }
   ],
-  "total_speech_seconds": 94.392,
+  "total_speech_seconds": 95.856,
   "target_seconds": 30,
   "production_approved": false
 }
