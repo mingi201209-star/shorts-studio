@@ -98,7 +98,7 @@
         }
       ],
       "duration": 6.0,
-      "audio_sha256": "117b8ca949cf4957073a3afec369506867aec4991a35d6de78b5205d07c5a5f2",
+      "audio_sha256": "617c969cffb7d44ccc165bb33fb8304f391e03a384f1b20b681e69bc0acd82bf",
       "available_seconds": 6.09,
       "fits": false
     },
@@ -204,7 +204,7 @@
         }
       ],
       "duration": 7.128,
-      "audio_sha256": "7acae89823230331537e6bff84682800addf4bf1ab426d88954e8f53fa9040a4",
+      "audio_sha256": "951a7cb8368361ef3f638514314c32306e8d956d3de082fe92488ec8b5ffb3a6",
       "available_seconds": 6.25,
       "fits": false
     },
@@ -300,7 +300,7 @@
         }
       ],
       "duration": 6.384,
-      "audio_sha256": "310c12b3c32cb0eb59e4c9fac8ded887d0330198e24eff9b0f96c5ae1bfdf9ea",
+      "audio_sha256": "c44e6e4c32176b61f15dc6fca6349d3c51f336edf891789e436343d9f5979c70",
       "available_seconds": 5.119999999999999,
       "fits": false
     },
@@ -416,33 +416,38 @@
         }
       ],
       "duration": 8.136,
-      "audio_sha256": "bda48e8553a535349c52267a05576cd4b01b0545c6c7a57380ca8eee43c40990",
+      "audio_sha256": "a40aea079ba35704b285300717661d440de13d85d602ec4a007c48994b512e3f",
       "available_seconds": 6.84,
       "fits": false
     },
     {
-      "text": "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+      "text": "So swap the plates for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
         {
           "text": "So",
           "start": 0.1,
-          "end": 0.385333
+          "end": 0.37175
         },
         {
           "text": "swap",
-          "start": 0.398916,
-          "end": 0.684249
+          "start": 0.385333,
+          "end": 0.697833
         },
         {
-          "text": "friction",
-          "start": 0.697833,
-          "end": 1.119041
+          "text": "the",
+          "start": 0.711416,
+          "end": 0.792957
+        },
+        {
+          "text": "plates",
+          "start": 0.806541,
+          "end": 1.132624
         },
         {
           "text": "for",
-          "start": 1.132625,
+          "start": 1.146208,
           "end": 1.295666
         },
         {
@@ -552,7 +557,7 @@
         }
       ],
       "duration": 9.216,
-      "audio_sha256": "c38953371b3218b78032ea8cbc47621db15ae021b713ab786b824d593a201cca",
+      "audio_sha256": "795b50e8f5c35676864d40f0391f018876a4aa49c79ebf86721839991c0d073e",
       "available_seconds": 8.25,
       "fits": false
     },
@@ -623,7 +628,7 @@
         }
       ],
       "duration": 3.936,
-      "audio_sha256": "097c8c36529aa56ab7ba83421e69eb1f88b014c9d70875c021d086dfe39ea3df",
+      "audio_sha256": "fba25b41800a3a6cc2c3ba78d9e3d42dc85c9276c14452ff025bf5e238158344",
       "available_seconds": 3.1400000000000006,
       "fits": false
     },
@@ -699,7 +704,7 @@
         }
       ],
       "duration": 5.616,
-      "audio_sha256": "2bc6e3aee3eb97152aed21232b75b3cddb9c7cbc0eb46f7ea953e65087343a28",
+      "audio_sha256": "adf1214024ed102117db77b18c72a8ae4069ed87f2d0f7acf25baa3bc7c5672b",
       "available_seconds": 4.109999999999999,
       "fits": false
     },
@@ -805,7 +810,7 @@
         }
       ],
       "duration": 6.072,
-      "audio_sha256": "59b8b3a9246b2ff8c09dc599dc015f878c3f7f3fe35b864b99a7e070cab1c984",
+      "audio_sha256": "d09334d73dfcaa50293648968d83abfc130c6bb03bf9682eafba0b97d8e002bb",
       "available_seconds": 5.759999999999998,
       "fits": false
     },
@@ -936,7 +941,7 @@
         }
       ],
       "duration": 8.928,
-      "audio_sha256": "e8b447a106b7e28b3403e06389e08c60ffac58772ef10f77c038b07fed8c3047",
+      "audio_sha256": "10953c158b081b7373889bd8ed34ad1b8babe883d2a7e8615560399eaccf77b2",
       "available_seconds": 7.630000000000003,
       "fits": false
     }

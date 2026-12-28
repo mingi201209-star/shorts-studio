@@ -7,7 +7,7 @@ tooth counts are drawing counts. The gears are drawn in slow motion. The columns
 "Read" below means the page's or document's own text was fetched (2026-12-28, for the episode's source package) and the parts named were read. Anything less is said so.
 The pages were not fetched again while the film was built.
 
-**The voice of this round** is Andrew (edge-tts, en-US-AndrewNeural, −8 %), recorded by the repository's own capture workflow, run 52288060342. The package was written for
+**The voice of this round** is Andrew (edge-tts, en-US-AndrewNeural, −8 %), recorded by the repository's own capture workflow, run 52349763475 (take 2: line 5a was changed after the first review). The package was written for
 ElevenLabs' Christopher; ElevenLabs could not be reached in this round, so the swap to Christopher is a separate round, and every cut has to be timed again on that recording.
 
 * [A] [S. E. Chocholek (Gleason Corporation), The development of a differential for the improvement of traction control, IMechE C368/88, 1988 (PDF)](https://www.flashoffroad.com/features/Torsen/Torsen_white_paper.pdf)

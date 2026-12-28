@@ -1,26 +1,31 @@
 {
-  "text": "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+  "text": "So swap the plates for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
     {
       "text": "So",
       "start": 0.1,
-      "end": 0.385333
+      "end": 0.37175
     },
     {
       "text": "swap",
-      "start": 0.398916,
-      "end": 0.684249
+      "start": 0.385333,
+      "end": 0.697833
     },
     {
-      "text": "friction",
-      "start": 0.697833,
-      "end": 1.119041
+      "text": "the",
+      "start": 0.711416,
+      "end": 0.792957
+    },
+    {
+      "text": "plates",
+      "start": 0.806541,
+      "end": 1.132624
     },
     {
       "text": "for",
-      "start": 1.132625,
+      "start": 1.146208,
       "end": 1.295666
     },
     {
@@ -130,7 +135,7 @@
     }
   ],
   "duration": 9.216,
-  "audio_sha256": "c38953371b3218b78032ea8cbc47621db15ae021b713ab786b824d593a201cca",
+  "audio_sha256": "795b50e8f5c35676864d40f0391f018876a4aa49c79ebf86721839991c0d073e",
   "available_seconds": 8.25,
   "fits": false
 }

@@ -121,11 +121,11 @@
   },
   {
    "start": 25.179629666666667,
-   "end": 26.023670666666668,
-   "text": "So swap friction"
+   "end": 26.03725366666667,
+   "text": "So swap the plates"
   },
   {
-   "start": 26.03725466666667,
+   "start": 26.05083766666667,
    "end": 26.67583766666667,
    "text": "for gears."
   },
@@ -285,63 +285,63 @@
    "start": 0,
    "end": 5.518699666666667,
    "narration_en": "One wheel on ice. This differential gives the gripping wheel up to four times the slipping wheel's torque.",
-   "source_audio_sha256": "ec14a82943518e0ef859810f0fee5f966f8cd7043305dec1b7ac01299326caea"
+   "source_audio_sha256": "83c864896df1d35a74ffe8f70e51f4c2155afbb85b7e79401366c8992b0c60a5"
   },
   {
    "start": 5.518699666666667,
    "end": 12.146482333333333,
    "narration_en": "An open differential splits torque evenly. On ice, that caps the whole axle at twice the ice wheel's torque.",
-   "source_audio_sha256": "d9cbc66c8cc8cf435187f7fd313f015e92d7cf5c4316bf90e2e959957c23662b"
+   "source_audio_sha256": "e0600f9956264c9136bae27413738d0ad4d9fe74c71993149d3e4728463deef2"
   },
   {
    "start": 12.146482333333333,
    "end": 17.75918,
    "narration_en": "Lock the axle solid, and both wheels turn together, so in a corner, one tire must scrub.",
-   "source_audio_sha256": "67351a24ab276a7305d112e5711a6d74837710c9fb481e9698b75a1790c6176c"
+   "source_audio_sha256": "e995d751469c28768e7160a0ef68e66e2015830657c5cbee96909837508f1211"
   },
   {
    "start": 17.75918,
    "end": 25.11962966666667,
    "narration_en": "So stack friction plates that let them slip. That's a clutch pack. But friction wears, and its preload fights the ABS.",
-   "source_audio_sha256": "b0a1ce60be5a3dc1d5cbac947918746b44cf940f99e34c2e58f648f86c270365"
+   "source_audio_sha256": "d0311bf30d0b46fd6ee407269709210a16ff7d2654f179db033c8cd46e8b1c29"
   },
   {
    "start": 25.11962966666667,
    "end": 33.49412133333334,
-   "narration_en": "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
-   "source_audio_sha256": "5aefb253b8e44b299a70b9b7618235e90152b61e80ed2a5190c0eb11b429db8b"
+   "narration_en": "So swap the plates for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+   "source_audio_sha256": "6b0f5aebc03e9409593a37b82bfba9b202fa37a8060a96fef3a5ac633c6dd291"
   },
   {
    "start": 33.49412133333334,
    "end": 37.124778000000006,
    "narration_en": "Four to one, two and a half times an open axle's pull.",
-   "source_audio_sha256": "6f8de2bb97386dc0f7100f08cc74d2a3c5e2eb8eeef766ee5fcf6f8a64786123"
+   "source_audio_sha256": "1f2788534a48c94f5a7a8af89b76d24690b75b6aeb551445c84032f38b322230"
   },
   {
    "start": 37.124778000000006,
    "end": 42.14626866666667,
    "narration_en": "It only multiplies. Lift one wheel, and four times zero is still zero.",
-   "source_audio_sha256": "e4b895a1c217e070f5f9768a2946c95a35808a48d99ed8fdb71c1bab79d44dcf"
+   "source_audio_sha256": "72fa00b7be887af54ea1e702973e780276f034a927028631851178ac382493ee"
   },
   {
    "start": 42.14626866666667,
    "end": 47.490301333333335,
    "narration_en": "Touch the brake, drag on the lifted wheel gives it load, and the planted wheel gets four times that.",
-   "source_audio_sha256": "1dc15974cc337ce47645fc774879d5ff9265448f0de38b75adb998d08c90ca9f"
+   "source_audio_sha256": "7262e43fd4d311c466a1d43bc50d11557096bcd0a498713681e64f581eb8bc07"
   },
   {
    "start": 47.490301333333335,
    "end": 55.225,
    "narration_en": "Pass four to one, and it opens again. Beat that with a locker, infinite bias, and the scrub is back. That's the Torsen differential.",
-   "source_audio_sha256": "89d059125fe3f3ec7d1eb99f78f73a3aa30f6b910c1cb05c31e6ed3125629669"
+   "source_audio_sha256": "5b32afa299046555c41ad8bc26c38f4aa5a832f42aad84878c0f48d029c67529"
   }
  ],
  "silence_gaps": [
-  0.376604,
+  0.376542,
   0.386625,
-  0.344312,
+  0.344292,
   0.314708,
-  0.35025,
+  0.350167,
   0.393104,
   0.344042,
   0.353354,
@@ -355,10 +355,10 @@
    -16.7,
    -15.5,
    -16.6,
-   -16.3,
+   -16.2,
    -16.5,
    -16.4,
-   -16.1,
+   -16.2,
    -16.0,
    -16.5,
    -15.4,
@@ -366,7 +366,7 @@
   ]
  },
  "production_approved": false,
- "narration_sha256": "68fb74602b45a143346320bb2e63428e43df097008d6ab5cf049f96af71b462e",
+ "narration_sha256": "2c8fdaee3ec9ef279af62616bf683d6f775af811b1ed3c3ed79e23eb98f131fe",
  "first_word_onsets": [
   0.27,
   0.275,
