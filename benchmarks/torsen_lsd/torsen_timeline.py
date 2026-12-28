@@ -677,7 +677,7 @@ def first_second():
 MOMENTS = {"A2-wheels": ("times", 1, 0.20), "B1-open": ("evenly", 1, 0.10), "B2-ice": ("whole", 1, 0.15), "B3-cap": ("wheel's", 1, 0.15), "C1-lock": ("solid", 1, 0.30), "C2-scrub": ("scrub", 1, 0.45), "D1-stack": ("slip", 1, 0.25), "D3-wear": ("wears", 1, 0.45),
            "D4-preload": ("abs", 1, 0.35), "E1-swap": ("gears", 1, 0.45), "E3-wedge": ("against", 1, 0.20), "E4-proportion": ("resisting", 1, 0.45), "F1-ratio": ("one", 1, 0.10), "F2-compare": ("open", 1, 0.10), "G1-multiplies": ("multiplies", 1, 0.35),
            "G2-zero": ("zero", 1, 0.25), "H1-brake": ("brake", 1, 0.25), "H2-load": ("load", 1, 0.25), "H3-planted": ("times", 1, 0.30), "I1-opens": ("again", 1, 0.15), "I2-locker": ("locker", 1, 0.40), "I4-scrub": ("back", 1, 0.25)}
-MORE = {"E1-swap": (("friction", 1, 0.05), ("for", 1, 0.10)), "C2-scrub": (("turn", 1, 0.30), ("corner", 1, 0.20)), "E4-proportion": (("torque", 1, 0.35),), "G2-zero": (("lift", 1, 0.35),), "D1-stack": (("stack", 1, 0.05),), "B1-open": (("differential", 1, 0.10),)}  # second looks
+MORE = {"E1-swap": (("plates", 1, 0.05), ("for", 1, 0.10)), "C2-scrub": (("turn", 1, 0.30), ("corner", 1, 0.20)), "E4-proportion": (("torque", 1, 0.35),), "G2-zero": (("lift", 1, 0.35),), "D1-stack": (("stack", 1, 0.05),), "B1-open": (("differential", 1, 0.10),)}  # second looks
 
 
 def still_frames():

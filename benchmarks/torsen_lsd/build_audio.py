@@ -54,7 +54,7 @@ SCRIPT_CHUNKS = (
     "An open differential|splits torque evenly.|On ice, that caps|the whole axle|at twice|the ice wheel's torque.",
     "Lock the axle solid,|and both wheels|turn together,|so in a corner,|one tire must scrub.",
     "So stack friction plates|that let them slip.|That's a clutch pack.|But friction wears,|and its preload|fights the ABS.",
-    "So swap friction|for gears.|That's a worm gear.|They wedge against|the housing|as torque tries|to cross,|resisting in proportion|to the torque.",
+    "So swap the plates|for gears.|That's a worm gear.|They wedge against|the housing|as torque tries|to cross,|resisting in proportion|to the torque.",
     "Four to one,|two and a half|times an open|axle's pull.",
     "It only multiplies.|Lift one wheel,|and four times zero|is still zero.",
     "Touch the brake,|drag on|the lifted wheel|gives it load,|and the planted wheel|gets four times that.",

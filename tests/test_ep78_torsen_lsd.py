@@ -48,7 +48,7 @@ SCRIPT = [
     "An open differential splits torque evenly. On ice, that caps the whole axle at twice the ice wheel's torque.",
     "Lock the axle solid, and both wheels turn together \u2014 so in a corner, one tire must scrub.",
     "So stack friction plates that let them slip. That's a clutch pack. But friction wears, and its preload fights the ABS.",
-    "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+    "So swap the plates for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
     "Four to one \u2014 two and a half times an open axle's pull.",
     "It only multiplies. Lift one wheel, and four times zero is still zero.",
     "Touch the brake \u2014 drag on the lifted wheel gives it load, and the planted wheel gets four times that.",
@@ -64,7 +64,7 @@ def planned():
 def test_script():
     lines = say.LINES
     assert planned() == SCRIPT, "the nine lines, word for word"
-    assert sum(len(line.replace("\u2014", " ").split()) for line in SCRIPT) == sum(len(line.split()) for line in lines) == 168
+    assert sum(len(line.replace("\u2014", " ").split()) for line in SCRIPT) == sum(len(line.split()) for line in lines) == 169
     assert 55 <= tl.total_seconds() <= 65
     assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"] == []
     assert hook_gate.length_rule(tl.total_seconds(), extended=tl.total_seconds() > 60) == []

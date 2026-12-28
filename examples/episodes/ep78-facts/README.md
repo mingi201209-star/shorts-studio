@@ -49,7 +49,7 @@ ElevenLabs' Christopher; ElevenLabs could not be reached in this round, so the s
 | 4b · That's a clutch pack. | A §2.5, D: the clutches. |
 | 4c · But friction wears, | A §2.5: "the friction clutches tend to wear". |
 | 4d · and its preload fights the ABS. | A §2.5: the pre-load "may interfere with the operation of anti-lock braking systems". The line says "fights", not "breaks". |
-| 5a · So swap friction for gears. | A §2.3 and §3: gears, with "no intrinsic forces or pre-loads". The gears still make friction; what goes is the plates and their preload. |
+| 5a · So swap the plates for gears. | A §2.3 and §3: gears, with "no intrinsic forces or pre-loads"; what goes is the friction plates and their preload (A §2.5: "preloading friction clutches"). The gears still make friction (5c, 5d), so the line names the plates, not friction. |
 | 5b · That's a worm gear. | G: Type A, "Differential with worm gear". B: the worm gear principle. H, C (excerpts) say the same. |
 | 5c · They wedge against the housing as torque tries to cross, | A §3.2: friction at "Element gear faces to differential housing" and the side gears' faces. G: thrust from the teeth, friction at the end faces. |
 | 5d · resisting in proportion to the torque. | A §3: the resisting torques "are proportional to the torque being conveyed by the differential". |
