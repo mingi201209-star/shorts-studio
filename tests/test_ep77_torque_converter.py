@@ -45,11 +45,11 @@ def gate(name):
 SCRIPT = [
     "Put it in Drive. Hold the brakes. This donut multiplies torque up to 2.5 times \u2014 through oil alone.",
     "A clutch can't. Connect the engine straight to the wheels \u2014 it stalls when you stop.",
-    "In 1905, Hermann F\u00f6ttinger linked a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
+    "In 1905, Hermann F\u00f6ttinger patented a way to link a ship's turbine to its propeller with water. Drop the guide vanes: a fluid coupling \u2014 two bladed wheels facing each other in oil. Engine turns the pump. That's the pump. Oil drives the turbine. That's the turbine. Idle in gear, no stall.",
     "But a fluid coupling is 1 to 1. It can't multiply torque.",
     "So add a third wheel \u2014 held by a one-way clutch. It throws the returning oil back into the pump. That's the stator. Torque out equals torque in, plus the stator's share. Up to 2.5 times at stall.",
-    "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
-    "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy. Packard's 1949 Ultramatic had the first. Most 1978 Chryslers got one.",
+    "At speed, oil hits the back of the stator. Around 85 percent speed ratio, it spins free \u2014 multiplication ends. But slip stays: say, 2,500 rpm in, 2,375 out. Five percent, lost as heat.",
+    "So a plate clamps the pump to the turbine. No slip. That's the lock-up clutch. About 4 percent better fuel economy at cruising speeds. Packard's 1949 Ultramatic was the first production car transmission with one.",
     "But locked at a stop, it stalls the engine. Packard's let go below 13 mph.",
     "Oil spins it. A stator multiplies it. A clutch locks it. That's the torque converter.",
 ]
@@ -61,8 +61,8 @@ def planned():
 
 def test_script():
     lines = say.LINES
-    assert planned() == SCRIPT, "the package's nine lines, word for word"
-    assert sum(len(line.replace("\u2014", " ").split()) for line in SCRIPT) == sum(len(line.split()) for line in lines) == 223
+    assert planned() == SCRIPT, "the corrected nine lines, word for word"
+    assert sum(len(line.replace("\u2014", " ").split()) for line in SCRIPT) == sum(len(line.split()) for line in lines) == 231
     assert 60 <= tl.total_seconds() <= 85
     assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"] == []
     assert hook_gate.length_rule(tl.total_seconds(), extended=True) == []
@@ -83,12 +83,14 @@ def test_the_name_gate_would_catch_an_early_name():
 def test_the_numbers_are_the_sources():
     text, facts = " ".join(say.LINES), FACTS.read_text()
     said = set(re.findall(r"\d(?:[\d,.]*\d)?", text))
-    assert said == {"2.5", "1905", "1", "85", "2,500", "2,375", "4", "1949", "1978", "13"}, "a new number needs a source"
+    assert said == {"2.5", "1905", "1", "85", "2,500", "2,375", "4", "1949", "13"}, "a new number needs a source"
     assert G.STALL_RATIO == 2.5 and tl.COUPLED == 0.85 and (sim.RPM_IN, sim.RPM_OUT) == (2500, 2375) and abs(1 - sim.RPM_OUT / sim.RPM_IN - 0.05) < 1e-9
     assert abs(tl.LETS_GO * G.MPH_FULL - 13) < 1e-9
-    for quote in ("up to 2.5:1", "SR = 0.85", "2,375 rpm", "around 4 %", "first regular-production automotive application", "majority of its passenger cars in the 1978 model year", "below 13 mph", "1905-06-23", "without change in torque"):
+    for quote in ("up to 2.5:1", "SR = 0.85", "2,375 rpm", "around 4 % at cruising speeds", "first regular-production automotive application", "might only turn 2,375 rpm", "below 13 mph", "1905-06-23", "without change in torque"):
         assert quote in facts, quote
     assert "up to 2.5" in text and "Around 85" in text and "About 4" in text, "the sources say 'up to', 'typically' and 'around'"
+    assert "percent better fuel economy at cruising speeds" in text and "stays: say, 2,500 rpm" in text and "patented a way to link" in text, "the sources' own conditions"
+    assert "first production car transmission" in text and "had the first" not in text and "1978" not in text
 
 
 def test_every_sentence_has_a_source():
@@ -121,12 +123,17 @@ def test_the_cut_runs_on_the_recording():
 
 def test_cards():
     cards = tl.cards()
-    assert [c["text"] for c in cards] == ["2.5\u00d7 TORQUE", "1905", "STATOR", "2.5\u00d7 TORQUE", "85%", "5% SLIP", "LOCK-UP CLUTCH", "13 MPH", "TORQUE CONVERTER"]
+    assert [c["text"] for c in cards] == ["2.5\u00d7 TORQUE", "1905", "STATOR", "2.5\u00d7 TORQUE", "85%", "5% SLIP", "LOCK-UP CLUTCH", "1949", "13 MPH", "TORQUE CONVERTER"]
     assert cards[0]["t0"] == 0.0 and cards[0]["t1"] >= 1.0 and tl.frame_state(0)["card"] == "2.5\u00d7 TORQUE"
     assert cards[-1]["t0"] >= 0.70 * tl.total_seconds()
     assert tl.frame_state(tl.frame_count() - 1)["card"] is None and tl.film_seconds() - cards[-1]["t1"] > 0.3, "the name is gone before the last frame"
-    for at in ("PUMP", "TURBINE", "1949", "1978"):
+    for at in ("PUMP", "TURBINE"):
         assert at not in {c["text"] for c in cards}, "in the captions only"
+    thirteen = next(c for c in cards if c["text"] == "13 MPH")
+    lets_go = next(f for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "H2-13" and not tl.frame_state(f)["events"]["locked"])
+    assert thirteen["t0"] > lets_go / tl.FPS + 0.2, "the plate has let go before the card comes up"
+    shut = next(f for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "G4-1949" and tl.frame_state(f)["events"]["locked"])
+    assert tl.frame_state(shut)["card"] == "1949", "the year stands over the plate as it closes"
 
 
 def test_stills_cover_the_film():
@@ -181,7 +188,7 @@ def test_the_loop_meets_itself():
 
 
 def test_events_happen_on_their_words():
-    for line, word, label, key in ((7, "clamps", "G1-lockup", "plate"), (6, "lost", "F5-heat", "hot"), (3, "drop", "C2-vanes", "vanes"), (2, "clutch", "B1-clutch", "clamp")):
+    for line, word, label, key in ((7, "clamps", "G1-lockup", "plate"), (6, "lost", "F5-heat", "hot"), (3, "drop", "C2-vanes", "vanes"), (2, "clutch", "B1-clutch", "clamp"), (7, "ultramatic", "G4-1949", "plate")):
         t = tl.word_at(line, word)
         end = next(s["t1"] for s in tl.segments() if s["label"] == label)
         before, after = tl.frame_state(int((t - 0.3) * tl.FPS)), tl.frame_state(math.ceil(end * tl.FPS - 1e-9) - 1)
@@ -196,6 +203,11 @@ def shot_rows(label):
     return [st for st in (tl.frame_state(f) for f in range(tl.frame_count())) if st["segment"] == label]
 
 
+@functools.lru_cache(maxsize=None)
+def every_frame():
+    return tuple(tl.frame_state(f) for f in range(tl.frame_count()))
+
+
 FAKES = {
     "a turbine that turns at stall": ("A1-hook", lambda r, u: dict(spin_t=30 * u)),
     "an output bar that stays short": ("A2-donut", lambda r, u: dict(share=0.0)),
@@ -208,7 +220,19 @@ FAKES = {
     "a stator that never lets go": ("F2-85", lambda r, u: dict(spin_s=0.0, loose=0.0)),
     "80 percent": ("F2-85", lambda r, u: dict(left=min(r["left"], 0.80))),
     "2,300 rpm out": ("F4-slip", lambda r, u: dict(right=2300 / 3000 if u > 0.5 else r["right"])),
+    "vanes that stop halfway, still in the picture": ("C2-vanes", lambda r, u: dict(vanes=min(r["vanes"], 0.4))),
+    "a held turbine that turns at idle": ("C6-idle", lambda r, u: dict(spin_t=40 * u)),
+    "a turbine that stands at speed": ("F1a-speed", lambda r, u: dict(spin_t=0.0)),
+    "a turbine at speed in another view": ("F1a-speed", lambda r, u: dict(cam=tl.look("unit", (0, 0, 2), 28, 8, 140, 0.09))),
+    "a coupling whose output grows beside its input": ("D2-nomult", lambda r, u: dict(share=0.5 * u)),
+    "a coupling that is said not to multiply and shows no bars": ("D2-nomult", lambda r, u: dict(cam=tl.look("unit", (3, 0, 27), -20, 6, 60, 0.08))),
+    "a needle that stands at 2,500 from the start": ("F4b-in", lambda r, u: dict(left=2500 / 3000)),
+    "a needle that never gets there": ("F4b-in", lambda r, u: dict(left=min(r["left"], 2300 / 3000))),
+    "a needle that falls back": ("F4b-in", lambda r, u: dict(left=2400 / 3000 if 0.6 < u < 0.7 else r["left"])),
+    "a plate shut before the year is said": ("G4-1949", lambda r, u: dict(plate=1.0)),
+    "a plate that never shuts": ("G4-1949", lambda r, u: dict(plate=0.0)),
     "a lock that slips": ("G4-1949", lambda r, u: dict(spin_t=0.95 * r["spin_t"])),
+    "a locked pair that slips at cruising speed": ("G3b-cruise", lambda r, u: dict(spin_t=0.95 * r["spin_t"])),
     "eight percent": ("G3-4pct", lambda r, u: dict(fuel=r["fuel"] - (0.04 * sim.FUEL_FULL if u > 0.6 else 0))),
     "a plate that lets go at 18 mph": ("H2-13", lambda r, u: dict(right=max(r["right"], 18 / 40))),
 }
@@ -217,7 +241,7 @@ FAKES = {
 @pytest.mark.parametrize("name", FAKES)
 def test_a_wrong_picture_fails_its_gate(name):
     label, fake = FAKES[name]
-    rows = [tl.frame_state(f) for f in range(tl.frame_count())]
+    rows = [dict(r) for r in every_frame()]
     mine = [r for r in rows if r["segment"] == label]
     for r in mine:
         r.update(fake(r, r["u"]))
@@ -244,6 +268,29 @@ def test_the_needles_stand_where_the_source_says():
     assert "Gap band" not in sim.pose(state("G2-noslip", 0.95)), "locked, the band is gone"
 
 
+def test_the_same_wheel_stands_on_the_same_side_everywhere():
+    """Pump toward the gearbox (+x, the picture's right), turbine toward the engine: in the section and pulled apart, seen from in front of the cut."""
+    for label in ("A1-hook", "C1a-1905", "C2-vanes", "C3a-coupling", "C3b-facing", "C6-idle", "E1-thirdwheel", "F1a-speed", "F1-backside", "I2-stator"):
+        st = state(label)
+        pump, turbine = (say.project(st["cam"], sim.group_points(st, n))[0][:, 0].mean() for n in ("pump", "turbine"))
+        assert pump > turbine, label
+    for label, name, side in (("C4-pump", "Pump wheel", 1), ("C5-turbine", "Turbine wheel", -1)):
+        assert side * (sim.pose(state(label))[name][0, 3] / sim.K - G.STATIONS["pair"][0]) > 0, label
+
+
+def test_the_ships_parts_are_in_1905_only():
+    shown = {s["label"] for s in tl.segments() if "Propeller" in sim.pose(state(s["label"])) or "Steam turbine" in sim.pose(state(s["label"]))}
+    assert shown == {"C1a-1905", "C1a2-ship", "C1b-propeller"}
+    P = sim.pose(state("C1b-propeller"))
+    assert np.allclose(P["Propeller"], P["Turbine wheel"]) and np.allclose(P["Steam turbine"], P["Pump wheel"]), "each turns with the shaft it sits on"
+    assert "Pump crank" not in P, "a ship's turbine turns the pump, not a crank"
+
+
+def test_nothing_of_the_vanes_is_left_in_sight():
+    rows = shot_rows("C2-vanes")
+    assert tl.left_in_sight(rows[0]) > 0.9 and tl.left_in_sight(rows[-1]) == 0.0
+
+
 def test_the_oil_turns_the_way_the_words_say():
     """With the pump's turning counted as forward: the oil comes back from a held turbine against it, the stator sends it off with it; at speed it
     comes back with it, onto the blade's other side."""
@@ -253,7 +300,7 @@ def test_the_oil_turns_the_way_the_words_say():
         return float(d @ forward / np.linalg.norm(forward)), d[0]
     for k in sim.CASCADE:
         (a, xa), (b, xb) = swirl(f"guided {k}", 0.10), swirl(f"guided {k}", 0.90)
-        assert a < -0.3 and b > 0.5 and xa < 0 and xb < 0, "in against the pump, out with it, from the turbine to the pump"
+        assert a < -0.3 and b > 0.5 and xa > 0 and xb > 0, "in against the pump, out with it, from the turbine to the pump"
         assert swirl(f"strike {k}", 0.5)[0] > 0.5
         x, q = sim.back_of_blade(k)
         end = sim.along(f"strike {k}", 1.0)[0]
@@ -416,10 +463,19 @@ def test_sound_cues_sit_on_the_picture():
     assert set(sfx.CUES) <= labels and all(f"| {k} | {v} |" in plan for k, v in sfx.CUES.items())
     segs, rows = sfx._states()
     shut, let_go = sfx._onsets(rows, "locked"), sfx._onsets(rows, "locked", False)
-    assert [label for _, label in shut] == ["G1-lockup", "I3-clutch"] and [label for _, label in let_go] == ["H2-13"]
-    assert abs(shut[0][0] - tl.word_at(7, "clamps")) < 0.25 and abs(let_go[0][0] - tl.word_at(8, "go")) < 0.25
+    assert [label for _, label in shut] == ["G1-lockup", "G4-1949", "I3-clutch"] and [label for _, label in let_go] == ["H2-13"]
+    assert abs(shut[0][0] - tl.word_at(7, "clamps")) < 0.25 and abs(shut[1][0] - tl.word_at(7, "ultramatic")) < 0.25 and abs(let_go[0][0] - tl.word_at(8, "go")) < 0.25
     assert [label for _, label in sfx._onsets(rows, "clamped")] == ["B1-clutch"] and [label for _, label in sfx._onsets(rows, "wedged", False)] == ["F2-85"]
     assert sfx.SCENE_DUCK_DB <= -8 and sfx.HIT_DUCK_DB <= -16
+
+
+def test_every_word_stands_over_the_sound(tmp_path):
+    """Word by word on this recording: at least 6 dB over the effects and the music."""
+    from benchmarks.torque_converter import torque_sfx as sfx
+
+    r = sfx.build(tl.AUDIO_DIR / "narration.wav", tmp_path, tl.film_seconds())
+    assert r["word_margins"]["under_6db_mean"] == [], r["word_margins"]
+    assert r["speech_over_effects_db_min"] >= 8 and -16.5 <= r["mix_lufs"] <= -13.5 and r["mix_true_peak_dbfs"] <= -1.0
 
 
 # ---------------------------------------------------------------- the renderer
@@ -442,6 +498,21 @@ def test_look_is_the_quality_tier():
     assert 'world="keep"' in src and "R=DAYLIGHT" in src
     assert not re.search(r"mantaflow|fluid_type|FLUID|bpy\.ops\.fluid", "".join(p.read_text() for p in PACKAGE.glob("*.py"))), "no fluid simulation"
     assert not re.search(r"shine\(|ShaderNodeEmission|Emission (Color|Strength)\"\]", (PACKAGE / "torque_set.py").read_text()), "nothing shines by itself"
+
+
+def test_no_bar_or_dial_is_bright_paint():
+    """The bars, the fuel column, the needles, the red marks and the oil's arrows: worn metal and dull oxide, no toy colours."""
+    import colorsys
+
+    src = (PACKAGE / "torque_set.py").read_text()
+    tone = {k: tuple(float(v) for v in t.split(",")) for k, t in re.findall(r'"((?:bar|dial|needle|gauge)[ \w]*)": (?:brushed|R\.pbr|cast)\("[^"]+", \(([^)]+)\)', src)}
+    assert {"bar in", "bar stator", "bar out", "bar fuel", "dial red", "needle blue", "gauge back"} <= set(tone)
+    for name in ("bar in", "bar stator", "bar out", "bar fuel"):
+        assert f'"{name}": brushed(' in src, name
+    for name, limit in (("bar in", 0.2), ("bar out", 0.2), ("bar fuel", 0.2), ("needle blue", 0.45), ("bar stator", 0.7)):
+        assert colorsys.rgb_to_hsv(*tone[name])[1] <= limit, name
+    assert max(tone["dial red"]) <= 0.25 and max(sim.GOLD) <= 0.7 and max(sim.HEATED) <= 0.5 and max(sim.WATER) <= 0.5
+    assert not (G.fuel_gauge()[0][:, 2] > 26.0 + G.FUEL_H + 7.01).any(), "no icon stands on the fuel gauge"
 
 
 class Cards(list):

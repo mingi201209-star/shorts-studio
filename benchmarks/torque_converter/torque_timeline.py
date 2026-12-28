@@ -99,6 +99,7 @@ def _norm(t: str) -> str:
     return t.split()[0].lower().replace("’", "'").replace("‘", "'").strip(".,!?:;'\"“”…")
 
 
+@functools.lru_cache(maxsize=None)
 def _hit(line, word, k, key):
     """The k-th time a line says a word: the whole word, or a piece of one as say_show counts them ("lock" in "lock-up", "5" in "2.5")."""
     hits = [w[key] for w in words(line) if _norm(w["text"]) == word] or [w[key] for w in words(line) if word in re.findall(r"[\w']+", _norm(w["text"]))]
@@ -202,7 +203,7 @@ def shot(label, cue, cam, card="", part=None, push=0.05, close=None, card_at=Non
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=None, push=push, close=bool(part) if close is None else close)
 
 
-OPEN_AIM, OPEN_AZ, OPEN_W, OPEN_LIFT = (-13, 0, 0), -26, 118, 0.085
+OPEN_AIM, OPEN_AZ, OPEN_W, OPEN_LIFT = (12, 0, 0), -26, 150, 0.085  # (wide enough for the brake that holds the output, at the picture's right)
 OPEN_MOVE = dict(push=0.09, turn=5.0, back=0.13, turn_back=-9.0)  # the opening pushes in slowly; the last shot dives to it from a little wider
 
 
@@ -218,48 +219,51 @@ def opening(tau, before, after):
 
 OPEN = look("unit", OPEN_AIM, OPEN_AZ, 8, OPEN_W, OPEN_LIFT)
 BY_BARS = dict(lift=0.09, away=4.0)
+HELD = look("unit", (41, 0, 2), -33, 8, 134, 0.09)  # one view for the turbine that stands and the one that turns: the section and, on the turbine's shaft, the brake's slotted disc
 
 SHOTS = [
     shot("A1-hook", 0.0, OPEN, "2.5\u00d7 TORQUE", push=0.0, subject="torque converter"),
-    shot("A2-donut", (1, "this", 1, 0.09), look("unit", (0, 0, -4), -22, 8, 150, **BY_BARS), "2.5\u00d7 TORQUE", push=0.06, subject="donut"),
+    shot("A2-donut", (1, "this", 1, 0.12), look("unit", (0, 0, -4), -22, 8, 150, **BY_BARS), "2.5\u00d7 TORQUE", push=0.06, subject="donut"),
     shot("A3-oil", (1, "through"), look("unit", (0, 0, 52), -16, 6, 62, 0.08), subject="oil arrows", close=True),
     shot("B1-clutch", (2,), look("drive", (-16, 0, 0), 28, 8, 118, 0.09), part="plate clutch"),
     shot("B2-direct", (2, "connect"), look("drive", (31, 0, -10), -27, 9, 232, 0.09), subject="wheels"),
-    shot("B3-stall", (2, "it"), look("drive", (20, 0, -4), 12, 7, 212, 0.09, away=4.0), subject="engine dial", out="whip"),
-    shot("C1a-1905", (3,), look("pair", (0, 0, 0), -13, 9, 150, 0.08), "1905", part="guide vanes", card_at=(3, "1905"), push=0.08),
-    shot("C1b-propeller", (3, "to"), look("pair", (0, 0, 0), 26, 10, 164, 0.09), subject="both wheels", push=-0.06),
-    shot("C2-vanes", (3, "drop"), look("pair", (0, 0, 6), 3, 10, 96, 0.09, away=6.0), part="guide vanes"),
-    shot("C3a-coupling", (3, "a", 2), look("pair", (0, 0, 0), -26, 9, 158, 0.09), subject="both wheels"),
+    shot("B3-stall", (2, "it"), look("drive", (20, 0, -4), -12, 7, 212, 0.09, away=4.0), subject="engine dial", out="whip"),
+    shot("C1a-1905", (3,), look("pair", (-24, 0, 0), 21, 9, 190, 0.08), "1905", subject="guide vanes", card_at=(3, "1905"), push=0.08),
+    shot("C1a2-ship", (3, "link"), look("pair", (66, 0, 0), 38, 9, 164, 0.09), subject="ship's turbine", push=0.05),
+    shot("C1b-propeller", (3, "to", 2), look("pair", (-58, 0, 0), -40, 9, 150, 0.09), subject="propeller", push=-0.06),
+    shot("C2-vanes", (3, "drop"), look("pair", (0, 0, 6), -8, 5, 96, 0.09, away=6.0), subject="guide vanes", close=True),
+    shot("C3a-coupling", (3, "a", 3), look("pair", (0, 0, 0), -26, 9, 158, 0.09), subject="both wheels"),
     shot("C3b-facing", (3, "facing"), look("unit", (0, 0, 4), 24, 7, 130, 0.09), subject="oil", push=0.08),
-    shot("C4-pump", (3, "engine"), look("pair", (-20, 0, 0), 44, 9, 146, 0.08), part="pump"),
-    shot("C5-turbine", (3, "oil", 2), look("pair", (20, 0, 0), -44, 9, 146, 0.08), part="turbine"),
-    shot("C6-idle", (3, "idle"), look("unit", (22, 0, 0), 30, 8, 178, 0.10), subject="both wheels", out="whip"),
+    shot("C4-pump", (3, "engine"), look("pair", (20, 0, 0), -44, 9, 146, 0.08), part="pump"),
+    shot("C5-turbine", (3, "oil", 2), look("pair", (-20, 0, 0), 44, 9, 146, 0.08), part="turbine"),
+    shot("C6-idle", (3, "idle"), HELD, subject="both wheels", out="whip"),
     shot("D1-oneone", (4,), look("unit", (4, -40, -20), 8, 7, 124, **BY_BARS), subject="torque bars", close=True),
-    shot("D2-nomult", (4, "it"), look("unit", (3, 0, 27), -20, 6, 60, 0.08), subject="oil arrows", close=True),
-    shot("E1-thirdwheel", (5,), look("pair", (0, 0, 0), 9, 10, 158, 0.09), subject="stator"),
+    shot("D2-nomult", (4, "it"), look("unit", (-44, -80, -30), -20, 5, 92, **BY_BARS), subject="torque bars", close=True),
+    shot("E1-thirdwheel", (5,), look("pair", (0, 0, 0), -9, 10, 158, 0.09), subject="stator"),
     shot("E2-oneway", (5, "held"), look("pair", (0, 0, 0), -58, 8, 58, 0.09), part="one-way clutch"),
-    shot("E3-redirect", (5, "it"), look("pair", (0, 0, 0), 8, 5, 74, 0.09), part="stator blades", push=0.08),
+    shot("E3-redirect", (5, "it"), look("pair", (0, 0, 0), -8, 5, 74, 0.09), part="stator blades", push=0.08),
     shot("E4-stator", (5, "that's"), look("pair", (0, 0, 0), -42, 10, 92, 0.08), "STATOR", part="stator"),
     shot("E5-add", (5, "torque"), look("unit", (4, -40, -20), -10, 7, 122, **BY_BARS), subject="torque bars", close=True),
     shot("E6-stall", (5, "up"), look("unit", (4, 0, -6), 26, 8, 152, **BY_BARS), "2.5\u00d7 TORQUE", subject="turbine"),
-    shot("F1a-speed", (6,), look("unit", (0, 0, 2), 28, 8, 140, 0.09), subject="turbine"),
-    shot("F1-backside", (6, "hits"), look("pair", (0, 0, 0), -7, 5, 70, 0.09), part="stator blades"),
+    shot("F1a-speed", (6,), HELD, subject="turbine"),
+    shot("F1-backside", (6, "hits"), look("pair", (0, 0, 0), 7, 5, 70, 0.09), part="stator blades"),
     shot("F2-85", (6, "around"), look("pair", (-3, -23, 0), -58, 7, 112, 0.09, away=4.0), "85%", part="stator", card_at=(6, "85")),
     shot("F3-multend", (6, "multiplication"), look("unit", (4, -40, -20), 12, 7, 116, **BY_BARS), subject="torque bars", close=True),
     shot("F4-slip", (6, "but"), look("unit", (0, -80, -4), -6, 5, 124, 0.09, away=5.0), subject="dials", close=True),
-    shot("F4b-in", (6, "2,500"), look("unit", (-27, -80, -4), -24, 6, 74, 0.09, away=5.0), subject="engine dial", close=True),
+    shot("F4b-in", (6, "say"), look("unit", (-27, -80, -4), -24, 6, 74, 0.09, away=5.0), subject="engine dial", close=True),
     shot("F4c-out", (6, "2,375"), look("unit", (27, -80, -4), 18, 6, 74, 0.09, away=5.0), subject="turbine dial", close=True),
     shot("F5-heat", (6, "five"), look("unit", (0, 0, 40), 22, 7, 70, 0.08), "5% SLIP", subject="oil arrows", close=True),
     shot("G1-lockup", (7,), look("unit", (-24, 0, 40), 15, 6, 48, 0.08), part="lock-up clutch", push=0.08),
-    shot("G2-noslip", (7, "no", 1, -0.13), look("unit", (0, -80, -4), 7, 5, 118, 0.09, away=5.0), subject="dials", close=True),
+    shot("G2-noslip", (7, "no", 1, -0.17), look("unit", (0, -80, -4), 7, 5, 118, 0.09, away=5.0), subject="dials", close=True),
     shot("G2b-clutch", (7, "that's"), look("unit", (-20, 0, 38), -21, 7, 66, 0.08), "LOCK-UP CLUTCH", part="lock-up clutch"),
     shot("G3-4pct", (7, "about"), look("unit", (14, -80, -14), 10, 6, 116, 0.08, away=5.0), subject="fuel bar", close=True),
-    shot("G4-1949", (7, "packard's"), look("unit", (-16, 0, 34), 27, 10, 71, 0.08), part="lock-up clutch"),
-    shot("G5-1978", (7, "most"), look("unit", (-25, 0, 41), -7, 4, 42, 0.08), part="lock-up clutch", out="whip"),
+    shot("G3b-cruise", (7, "at"), look("unit", (10, 0, 0), 30, 8, 134, 0.09), subject="turbine", close=True),
+    shot("G4-1949", (7, "packard's"), look("unit", (-22, 0, 36), 17, 7, 58, 0.03), "1949", part="lock-up clutch", card_at=(7, "1949")),
+    shot("G4b-first", (7, "first"), look("unit", (14, 0, 0), -30, 7, 168, 0.09), subject="turbine", out="whip"),
     shot("H1-stop", (8,), look("unit", (0, -30, 2), 23, 6, 136, 0.09, away=5.0), subject="dials", close=True),
-    shot("H2-13", (8, "packard's"), look("unit", (-3, 0, 9), 10, 5, 84, 0.085, away=5.0), "13 MPH", subject="lock-up clutch", close=True, card_at=(8, "go")),
+    shot("H2-13", (8, "packard's"), look("unit", (5, 0, 9), 19, 5, 95, 0.085, away=5.0), "13 MPH", subject="lock-up clutch", close=True, card_at=(8, "13")),
     shot("I1-oil", (9,), look("unit", (2, 0, 8), -27, 7, 128, 0.08), subject="oil arrows", close=True),
-    shot("I2-stator", (9, "a", 1, 0.0), look("pair", (0, 0, 0), 9, 8, 66, 0.08), part="stator blades"),
+    shot("I2-stator", (9, "a", 1, 0.03), look("pair", (0, 0, 0), -9, 8, 66, 0.08), part="stator blades"),
     shot("I3-clutch", (9, "a", 2), look("unit", (-23, 0, 40), 12, 6, 50, 0.08), part="lock-up clutch", push=0.08),
     shot(REVEAL, (9, "that's"), OPEN, "TORQUE CONVERTER", push=0.0, subject="torque converter", card_to=(9, "end", "converter")),
     shot(LOOP, (9, "end", "converter"), OPEN, push=0.0, subject="torque converter"),
@@ -288,6 +292,8 @@ CITY = 20.0 / G.MPH_FULL
 LETS_GO = 13.0 / G.MPH_FULL
 COUPLED = 0.85
 STALL_SHARE = G.STALL_RATIO - 1.0
+RPM_FROM = 1800.0  # where the input's needle starts its run up to the example's 2,500
+SHUTS = {"G1-lockup": (7, "clamps", 1), "G4-1949": (7, "ultramatic", 1), "I3-clutch": (9, "locks", 1)}  # the shots in which the lock-up plate closes, and the word it closes on
 
 
 @functools.lru_cache(maxsize=None)
@@ -309,16 +315,16 @@ def gained(n: float, over: float, more: float) -> float:
     return more * (over * (v ** 3 - v ** 4 / 2) + max(0.0, n - over))
 
 
-def _flow(path, gap=9.6, size=0.46, speed=1.0, c0=GOLD, c1=None, reach=1.0):
+def _flow(path, gap=9.6, size=0.36, speed=1.0, c0=GOLD, c1=None, reach=1.0):
     return (path, gap, size, speed, c0, c1 or c0, round(reach, 4))
 
 
 def _loops(speed=1.0, c0=GOLD, c1=None):
-    return tuple(_flow(p, 9.6, 0.46, speed, c0, c1) for p in ("loop top", "loop low"))
+    return tuple(_flow(p, 9.6, 0.36, speed, c0, c1) for p in ("loop top", "loop low"))
 
 
 def _across(c, degs, back=True):
-    return tuple(_flow(f"over {d}", 15.0, 0.74, 1.3, c) for d in degs) + (tuple(_flow(f"back {d}", 15.0, 0.74, 1.1, c) for d in (240, 270, 300)) if back else ())
+    return tuple(_flow(f"over {d}", 15.0, 0.60, 1.3, c) for d in degs) + (tuple(_flow(f"back {d}", 15.0, 0.60, 1.1, c) for d in (240, 270, 300)) if back else ())
 
 
 def _mix(a, b, k):
@@ -344,7 +350,7 @@ def _set_state(label, t, t0, t1) -> dict:
     def since(line, word, k=1, lead=0.0):
         return (t - word_at(line, word, k) - lead) * FPS
 
-    set_ = "drive" if label[0] == "B" else "pair" if label in ("C1a-1905", "C1b-propeller", "C2-vanes", "C3a-coupling", "C4-pump", "C5-turbine", "E1-thirdwheel", "E2-oneway", "E3-redirect", "E4-stator", "F1-backside", "F2-85", "I2-stator") else "unit"
+    set_ = "drive" if label[0] == "B" else "pair" if label in ("C1a-1905", "C1a2-ship", "C1b-propeller", "C2-vanes", "C3a-coupling", "C4-pump", "C5-turbine", "E1-thirdwheel", "E2-oneway", "E3-redirect", "E4-stator", "F1-backside", "F2-85", "I2-stator") else "unit"
     s["set"] = set_
     if set_ == "unit":
         s["flows"] = _loops()
@@ -361,10 +367,12 @@ def _set_state(label, t, t0, t1) -> dict:
         first = since(2, "stalls", 1, -0.22)
         turn = step * (min(n, n - first) + run_down(first, 11.0)) if first > 0 else step * n
         shake = 1.6 * math.sin(2.4 * n) * ease(first / 3) * (1 - ease((first - 7) / 7))
-        s.update(spin_d=turn + shake, spin_c=turn + shake, clamp=1.0, brake=ease(n / 7.0), left=IDLE * (1 - ease(first / 11.0)), props=(("rev", 4.0, -80.0, 0.0),))
-    elif label in ("C1a-1905", "C1b-propeller", "C2-vanes"):
-        w = go(3, "drop", 1, -0.10, 1.00) if label == "C2-vanes" else 0.0
-        s.update(hide=THIRD, spin_t=0.8 * step * n, vanes=w, flows=_across(WATER, NEAR if label == "C2-vanes" else (0, 180), back=False) + (tuple(_flow(f"vane {k}", 13.0, 0.74, 1.1, WATER) for k in sim.VANE_WAYS) if label != "C2-vanes" else ()))
+        s.update(spin_d=turn + shake, spin_c=turn + shake, clamp=1.0, brake=ease(n / 7.0), left=IDLE * (1 - ease(first / 11.0)), props=(("rev", -10.0, -80.0, 0.0),))
+    elif label in ("C1a-1905", "C1a2-ship", "C1b-propeller", "C2-vanes"):
+        w = go(3, "drop", 1, -0.10, 1.10) if label == "C2-vanes" else 0.0
+        if label != "C2-vanes":
+            s.update(props=(("propeller", 0.0, 0.0, 0.0), ("ship", 0.0, 0.0, 0.0)))  # (a ship's: a steam turbine turns the pump, not a crank)
+        s.update(hide=THIRD if label == "C2-vanes" else (*THIRD, "crank"), spin_t=0.8 * step * n, vanes=w, flows=_across(WATER, NEAR if label == "C2-vanes" else (0, 180), back=False) + (tuple(_flow(f"vane {k}", 13.0, 0.60, 1.1, WATER) for k in sim.VANE_WAYS) if label != "C2-vanes" else ()))
     elif label == "C3a-coupling":
         s.update(hide=(*THIRD, "guide_vanes"), spin_t=0.8 * step * n, flows=_across(GOLD, NEAR))
     elif label == "C3b-facing":
@@ -378,7 +386,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "D1-oneone":
         s.update(hide=NO_STATOR, props=_bars(8))
     elif label == "D2-nomult":
-        s.update(hide=NO_STATOR)
+        s.update(hide=NO_STATOR, props=_bars(-20))
     elif label == "E1-thirdwheel":
         s.update(hide=("guide_vanes",), third=ease((t - t0 - 0.05) / (word_at(5, "third") + 0.42 - t0)), flows=_across(GOLD, (0, 180), back=False))
     elif label == "E2-oneway":  # the oil tries to push it backward: it gives a little, the rollers run into their wedge, and it stands
@@ -386,7 +394,7 @@ def _set_state(label, t, t0, t1) -> dict:
         s.update(hide=("guide_vanes", *PUMP_SIDE, *TURBINE_SIDE), loose=1.0 - w, jerk=G.FREE_DEG * (1.0 - w))
     elif label in ("E3-redirect", "I2-stator"):
         r = 1.0 if label == "I2-stator" else 0.30 + 0.70 * go(5, "throws", 1, -0.10, 0.45)
-        s.update(hide=("guide_vanes",), cascade=True, reach=r, flows=tuple(_flow(f"guided {k}", 13.0, 0.60, 1.0, GOLD, None, r) for k in sim.CASCADE))
+        s.update(hide=("guide_vanes",), cascade=True, reach=r, flows=tuple(_flow(f"guided {k}", 13.0, 0.52, 1.0, GOLD, None, r) for k in sim.CASCADE))
     elif label == "E4-stator":
         s.update(hide=("guide_vanes", *PUMP_SIDE, *TURBINE_SIDE))
     elif label == "E5-add":
@@ -395,7 +403,7 @@ def _set_state(label, t, t0, t1) -> dict:
         s.update(props=_bars(26), share=STALL_SHARE, flows=_loops(1.25))
     elif label == "F1-backside":  # the turbine nearly keeps up now: the oil comes back whirling forward, onto the blades' other side
         r = 0.25 + 0.75 * go(6, "hits", 1, 0.0, 0.32)
-        s.update(hide=("guide_vanes",), cascade=True, spin_t=COUPLED * step * n, reach=r, flows=tuple(_flow(f"strike {k}", 11.0, 0.60, 0.9, GOLD, None, r) for k in sim.CASCADE))
+        s.update(hide=("guide_vanes",), cascade=True, spin_t=COUPLED * step * n, reach=r, flows=tuple(_flow(f"strike {k}", 11.0, 0.52, 0.9, GOLD, None, r) for k in sim.CASCADE))
     elif label == "F1a-speed":
         s.update(spin_t=COUPLED * step * n)
     elif label == "F2-85":
@@ -407,15 +415,18 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label in ("F4-slip", "F4b-in", "F4c-out", "G2-noslip"):
         a, b = sim.RPM_IN / G.REV_FULL, sim.RPM_OUT / G.REV_FULL
         w = go(6, "slip", 1, -0.06, 0.24) if label[0] == "F" else 1.0 - go(7, "slip", 1, -0.14, 0.24)
+        if label == "F4b-in":  # (the dial runs up to the example's speed as it is said, and stays there)
+            a = (RPM_FROM + (sim.RPM_IN - RPM_FROM) * ease((n - 1.0) / (0.50 * FPS))) / G.REV_FULL
+            b = a * sim.RPM_OUT / sim.RPM_IN
         s.update(props=(("revs", 0.0, -80.0, 0.0),), left=a, right=a + (b - a) * w, plate=float(label == "G2-noslip"), spin_t=(1.0 if label == "G2-noslip" else 0.95) * step * n, spin_s=0.7 * step * n)
     elif label == "F5-heat":
         w = go(6, "lost", 1, -0.06, 0.40)
         s.update(hot=w, spin_t=0.95 * step * n, spin_s=0.7 * step * n, flows=_loops(0.8, _mix(GOLD, HEATED, w)))
-    elif label in ("G1-lockup", "I3-clutch"):
-        cue = (7, "clamps", 1) if label == "G1-lockup" else (9, "locks", 1)
+    elif label in SHUTS:
+        cue = SHUTS[label]
         shut = since(*cue, 0.0)
         s.update(plate=go(*cue, -0.12, 0.26), spin_t=0.95 * step * n + gained(shut, 6.0, 0.05 * step), spin_s=0.7 * step * n)
-    elif label in ("G2b-clutch", "G3-4pct", "G4-1949", "G5-1978"):
+    elif label in ("G2b-clutch", "G3-4pct", "G3b-cruise", "G4b-first"):
         s.update(plate=1.0, spin_t=n * step, spin_s=0.7 * step * n)
         if label == "G3-4pct":
             s.update(props=(("fuel", 14.0, -84.0, 0.0),), fuel=sim.FUEL_FULL * (1 - 0.04 * go(7, "4", 1, 0.0, 0.50)))
@@ -427,10 +438,10 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "H2-13":
         go_at = word_at(8, "go")
         mph = CITY + (LETS_GO - CITY) * (t - t0) / (go_at - t0)  # (a steady slowing: the needle crosses the mark as the plate lets go)
-        s.update(plate=1.0 - go(8, "go", 1, -0.02, 0.18), right=max(mph, 0.06), left=max(mph, 0.06), spin_t=step * n * 0.8, spin_s=0.0, props=(("speed", 13.0, -80.0, 0.0),))
-    drift = clock_of(label, t) if label not in ("G1-lockup", "G2-noslip", "G2b-clutch", "G3-4pct", "G4-1949", "G5-1978", "H1-stop", "I3-clutch") else 0.12 * n
-    if label in ("G1-lockup", "I3-clutch"):  # (locked, both wheels turn as one: the oil hardly goes round any more)
-        first = since(7, "clamps") if label == "G1-lockup" else since(9, "locks")
+        s.update(plate=1.0 - go(8, "go", 1, -0.02, 0.18), right=max(mph, 0.06), left=max(mph, 0.06), spin_t=step * n * 0.8, spin_s=0.0, props=(("speed", 36.0, -80.0, 0.0),))
+    drift = clock_of(label, t) if label not in (*SHUTS, "G2-noslip", "G2b-clutch", "G3-4pct", "G3b-cruise", "G4b-first", "H1-stop") else 0.12 * n
+    if label in SHUTS:  # (locked, both wheels turn as one: the oil hardly goes round any more)
+        first = since(*SHUTS[label])
         drift = n if first <= 0 else n - first + run_down(first, 10.0) + 0.12 * max(0.0, first - 10.0)
     s["drift"] = round(drift, 5)
     return s
@@ -480,7 +491,7 @@ def frame_state(f, segs=None, shot_index=None):
 
 def events(st) -> dict:
     """Plain facts that flip when the thing said happens, read off the pose's own numbers."""
-    return dict(clamped=st["clamp"] > 0.5, stalled=bool(st["left"] < 0.09 and (st["set"] == "drive" or st["segment"] == "H1-stop")), removed=st["vanes"] > 0.12, third_in=st["third"] > 0.5,
+    return dict(clamped=st["clamp"] > 0.5, stalled=bool(st["left"] < 0.09 and (st["set"] == "drive" or st["segment"] == "H1-stop")), removed=st["vanes"] > 0.05, third_in=st["third"] > 0.5,
                 wedged=st["loose"] < 0.5, redirected=st["reach"] > 0.6, growing=st["share"] > 0.1, full=st["share"] > 0.95 * STALL_SHARE, flat=st["share"] < 0.05,
                 coupled=st["segment"] == "F2-85" and st["left"] > 0.80, slipping=st["left"] - st["right"] > 0.02, equal=abs(st["left"] - st["right"]) < 0.02, hot=st["hot"] > 0.5, locked=st["plate"] > 0.5, saved=st["fuel"] < 0.98 * sim.FUEL_FULL)
 
@@ -532,10 +543,54 @@ def drawn(r) -> dict:
     return {**frame_state(r["frame"]), **{k: r[k] for k in ("cam", "spin", *ACTS)}, "flows": r["flows"]}
 
 
+def _round_from(st) -> float:
+    """How far round from straight in front a frame's lens stands, in degrees (positive: toward the gearbox)."""
+    d = np.subtract(st["cam"]["loc"], st["cam"]["target"])
+    return math.degrees(math.atan2(d[0], -d[1]))
+
+
 def bar_lengths(st) -> dict:
     """The torque bars as they are drawn, in lengths of the input's, off the pose's own matrices."""
     P, k = sim.pose(st), G.UNIT_LEN * G.MM * G.SCALE
     return {b: round((np.linalg.norm(P[f"Bar {b}"][:3, 0]) + 10.0 * np.linalg.norm(P[f"Head {b}"][:3, 0])) * G.MM * G.SCALE / k, 4) if f"Bar {b}" in P else 0.0 for b in ("in", "stator", "out")}
+
+
+def _hull(P):
+    """The convex outline of points on the picture, round one way."""
+    P = sorted(map(tuple, np.unique(np.round(P, 3), axis=0)))
+    out = []
+    for run in (P, P[::-1]):
+        side = []
+        for p in run:
+            while len(side) > 1 and (side[-1][0] - side[-2][0]) * (p[1] - side[-2][1]) - (side[-1][1] - side[-2][1]) * (p[0] - side[-2][0]) <= 0:
+                side.pop()
+            side.append(p)
+        out += side[:-1]
+    return np.array(out)
+
+
+def left_in_sight(st, name="guide vanes") -> float:
+    """The share of a part's points that can still be seen: in the picture, and not behind one of the pulled-apart wheels' bowls or stands (their
+    outlines from this lens are convex)."""
+    from .torque_say_show import project
+
+    V = sim.group_points(st, name)
+    if not len(V):
+        return 0.0
+    P = sim.pose(st)
+    px, far = project(st["cam"], V)
+    seen = np.all((px >= 0) & (px <= (1080, 1920)), axis=1)
+    for thing, keep in (("Turbine wheel", lambda v: np.abs(v[:, 0]) < 20.0), ("Pump wheel", lambda v: np.abs(v[:, 0]) < 20.0), ("Turbine stand", lambda v: v[:, 2] < 17.0), ("Pump stand", lambda v: v[:, 2] < 17.0)):
+        if thing not in P:
+            continue
+        W = G.verts(thing)
+        W = W[keep(W / sim.K)]
+        qx, near = project(st["cam"], W @ P[thing][:3, :3].T + P[thing][:3, 3])
+        H = _hull(qx)
+        a, b = H, np.roll(H, -1, axis=0)
+        inside = np.all((b[:, 0] - a[:, 0]) * (px[:, None, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (px[:, None, 0] - a[:, 0]) >= 0, axis=1)
+        seen &= ~(inside & (far > near.max()))
+    return float(seen.mean())
 
 
 def visible_action(rows=None):
@@ -576,6 +631,39 @@ def visible_action(rows=None):
     def equal_bars(a):
         return all(b["stator"] == 0 and abs(b["in"] - b["out"]) < 1e-6 for b in (bar_lengths(drawn(r)) for r in a))
 
+    def side_by_side(a):
+        """Both bars whole in the picture on every frame, one over the other, and seen from another side than the shot before."""
+        from .torque_say_show import box01
+
+        for r in (a[0], a[-1]):
+            b = [box01(r, n) for n in ("input bar", "output bar")]
+            if any(q[0] < 0 or q[1] > 1 or q[1] - q[0] < 0.25 for q in b) or b[0][2] < b[1][3]:
+                return False
+        return equal_bars(a) and abs(_round_from(a[0]) - _round_from(by["D1-oneone"][0])) >= 25
+
+    def runs_up(a):
+        """The needle climbs to the example's 2,500, never falls back, and stands there for the rest of the shot (a second at least)."""
+        v = [rpm(r, "left") for r in a]
+        top = next((i for i, x in enumerate(v) if abs(x - 2500) < 1), None)
+        return top is not None and v[0] < 2000 and all(y >= x - 1e-9 for x, y in zip(v, v[1:])) and max(v) < 2501 and abs(v[-1] - 2500) < 1 and len(v) - top >= FPS
+
+    def held_view(a):
+        """The shared view of the turbine that stands and the one that turns: the same lens in both shots, the brake's disc whole and large in it."""
+        from .torque_say_show import box01
+
+        b = box01(a[len(a) // 2], "brake disc")
+        lens = [by[k][0]["cam"] for k in ("C6-idle", "F1a-speed") if by.get(k)]
+        return len(lens) == 2 and all(lens[0][k] == lens[1][k] for k in ("loc", "target")) and min(b[0], 1 - b[1]) > 0 and b[3] - b[2] > 0.15 and b[1] - b[0] > 0.10
+
+    def out_of_sight(a):
+        """The vanes leave, and on the last frame nothing of them is left in the picture."""
+        return ev("removed")(a) and left_in_sight(drawn(a[0])) > 0.5 and left_in_sight(drawn(a[-1])) == 0.0
+
+    def shuts_and_holds(a):
+        """The plate goes from open to shut inside the shot, and then pump and turbine turn as one piece."""
+        shut = [r for r in a if r["plate"] == 1][6:]
+        return a[0]["plate"] == 0 and ev("locked")(a) and len(shut) >= 6 and one_piece(shut)
+
     def rpm(r, side):
         return r[side] * G.REV_FULL
 
@@ -612,17 +700,17 @@ def visible_action(rows=None):
         ("A2-donut", "the output bar growing to 2.5 times the input's", grows), ("A3-oil", "oil crossing between the wheels", flows("loop top")),
         ("B1-clutch", "the plate clutch closing", ev("clamped")), ("B2-direct", "engine and wheels turning as one", lambda a: all(r["spin_d"] == r["spin_c"] for r in a) and turns("spin_c", 5.0)(a)),
         ("B3-stall", "the engine stopping with the wheels", stalls), ("C1a-1905", "guide vanes between the wheels", lambda a: all(r["vanes"] == 0 and "guide_vanes" not in r["hide"] for r in a) and flows("vane")(a)),
-        ("C1b-propeller", "both wheels turning", lambda a: turns("spin", 5.0)(a) and turns("spin_t", 4.0)(a)), ("C2-vanes", "the vanes leaving", ev("removed")),
+        ("C1a2-ship", "the ship's turbine turning the pump", lambda a: turns("spin", 5.0)(a) and all("Steam turbine" in sim.pose(drawn(r)) for r in (a[0], a[-1]))), ("C1b-propeller", "the propeller on the turbine wheel's shaft, turning with it", lambda a: turns("spin", 5.0)(a) and turns("spin_t", 4.0)(a) and all("Propeller" in sim.pose(drawn(r)) for r in (a[0], a[-1]))), ("C2-vanes", "the vanes leaving, until none is in sight", out_of_sight),
         ("C3a-coupling", "two wheels and nothing between them", lambda a: all("guide_vanes" in r["hide"] and "stator" in r["hide"] for r in a)), ("C3b-facing", "two wheels in oil without a stator", lambda a: all("stator" in r["hide"] for r in a) and flows("loop")(a)),
         ("C4-pump", "the pump turning", turns("spin", 5.0)), ("C5-turbine", "the turbine starting to turn", lambda a: a[0]["spin_t"] == 0 and a[-1]["spin_t"] > 20 and turns("spin_t")(a)),
-        ("C6-idle", "the pump turning and the turbine held", lambda a: turns("spin", 5.0)(a) and still("spin_t")(a)), ("D1-oneone", "two bars of one length", equal_bars), ("D2-nomult", "oil returning with no stator", lambda a: all("stator" in r["hide"] for r in a) and flows("loop")(a)),
+        ("C6-idle", "the pump turning and the turbine held", lambda a: turns("spin", 5.0)(a) and still("spin_t")(a) and held_view(a)), ("D1-oneone", "two bars of one length", equal_bars), ("D2-nomult", "what goes in and what comes out side by side, the same", lambda a: all("stator" in r["hide"] for r in a) and side_by_side(a)),
         ("E1-thirdwheel", "the third wheel coming in", ev("third_in")), ("E2-oneway", "the rollers wedging, and the stator standing", lambda a: ev("wedged")(a) and a[-1]["jerk"] == 0 and a[-1]["spin_s"] == 0),
         ("E3-redirect", "the oil bent by the stator's blades", lambda a: ev("redirected")(a) and flows("guided")(a) and still("spin_s")(a)), ("E5-add", "in and the stator's share making out", lambda a: grows(a)),
         ("E6-stall", "2.5 times at stall: the bar long, the turbine held", lambda a: all(ends_at(G.STALL_RATIO)([r]) for r in a) and still("spin_t")(a) and turns("spin", 5.0)(a)),
-        ("F1a-speed", "the turbine turning too", turns("spin_t", 4.0)), ("F1-backside", "the oil striking the blades' backs with the turbine turning", lambda a: ev("redirected")(a) and flows("strike")(a) and turns("spin_t", 4.0)(a)), ("F2-85", "the needle at 85 percent, the rollers letting go, the stator turning", lambda a: freed(a) and abs(a[-1]["left"] - 0.85) < 1e-6),
-        ("F3-multend", "the output bar falling back to the input's", lambda a: ev("flat")(a) and ends_at(1.0)(a)), ("F4-slip", "2,500 on one dial and 2,375 on the other", five_percent), ("F4b-in", "2,500", lambda a: all(abs(rpm(r, "left") - 2500) < 1 for r in a)), ("F4c-out", "2,375", lambda a: all(abs(rpm(r, "right") - 2375) < 1 for r in a)), ("F5-heat", "the oil's arrows warming", ev("hot")),
+        ("F1a-speed", "the turbine turning too, in the view it stood still in", lambda a: turns("spin_t", 4.0)(a) and held_view(a)), ("F1-backside", "the oil striking the blades' backs with the turbine turning", lambda a: ev("redirected")(a) and flows("strike")(a) and turns("spin_t", 4.0)(a)), ("F2-85", "the needle at 85 percent, the rollers letting go, the stator turning", lambda a: freed(a) and abs(a[-1]["left"] - 0.85) < 1e-6),
+        ("F3-multend", "the output bar falling back to the input's", lambda a: ev("flat")(a) and ends_at(1.0)(a)), ("F4-slip", "2,500 on one dial and 2,375 on the other", five_percent), ("F4b-in", "the needle running up to 2,500 and staying", runs_up), ("F4c-out", "2,375", lambda a: all(abs(rpm(r, "right") - 2375) < 1 for r in a)), ("F5-heat", "the oil's arrows warming", ev("hot")),
         ("G1-lockup", "the plate closing on the cover", ev("locked")), ("G2-noslip", "the needles meeting, both wheels as one", lambda a: ev("equal")(a) and one_piece(a)), ("G2b-clutch", "the plate shut, both wheels as one", one_piece),
-        ("G3-4pct", "the fuel bar 4 percent lower", four_percent), ("G4-1949", "both wheels as one", one_piece), ("G5-1978", "both wheels as one", one_piece),
+        ("G3-4pct", "the fuel bar 4 percent lower", four_percent), ("G3b-cruise", "both wheels as one", one_piece), ("G4-1949", "the plate closing, then both wheels as one", shuts_and_holds), ("G4b-first", "both wheels as one", one_piece),
         ("H1-stop", "engine and wheels stopping as one, still locked", lambda a: stalls(a) and all(r["plate"] == 1 for r in a)), ("H2-13", "the plate letting go as the needle crosses 13", thirteen),
         ("I1-oil", "oil going round", flows("loop")), ("I2-stator", "the oil bent by a standing stator", lambda a: flows("guided")(a) and still("spin_s")(a)), ("I3-clutch", "the plate closing", ev("locked")),
         (REVEAL, "the opening's own state", lambda a: all(r["flows"] == by["A1-hook"][0]["flows"] and r["plate"] == 0 for r in a) and still("spin_t")(a)), (LOOP, "the opening's own state, no card", lambda a: all(r["flows"] == by["A1-hook"][0]["flows"] and not r["card"] for r in a)),
@@ -731,7 +819,7 @@ def first_second():
 # the moment a shot is looked at: a word and seconds after its start (every other shot: 62 % of the way through)
 MOMENTS = {"A2-donut": ("times", 1, 0.10), "B1-clutch": ("clutch", 1, 0.20), "B3-stall": ("stop", 1, 0.15), "C2-vanes": ("drop", 1, 0.30), "E1-thirdwheel": ("third", 1, 0.05), "E2-oneway": ("held", 1, 0.35), "E3-redirect": ("throws", 1, 0.60),
            "E5-add": ("share", 1, 0.25), "F1-backside": ("back", 1, 0.20), "F2-85": ("free", 1, 0.10), "F3-multend": ("ends", 1, 0.25), "F4-slip": ("stays", 1, 0.10), "F5-heat": ("heat", 1, 0.10), "G1-lockup": ("clamps", 1, 0.35),
-           "G2-noslip": ("slip", 1, 0.25), "G3-4pct": ("better", 1, 0.20), "H1-stop": ("stalls", 1, 0.30), "H2-13": ("go", 1, 0.30), "I3-clutch": ("locks", 1, 0.20)}
+           "G2-noslip": ("slip", 1, 0.25), "G3-4pct": ("better", 1, 0.20), "G4-1949": ("ultramatic", 1, 0.45), "H1-stop": ("stalls", 1, 0.30), "H2-13": ("go", 1, 0.30), "I3-clutch": ("locks", 1, 0.20)}
 
 
 def still_frames():

@@ -138,7 +138,7 @@ CUES = {  # shot: what is heard in it (docs/episodes/ep77-plan.md prints this ta
     "A1-hook": "the pump's low whirr and the oil's rush, already up on frame 0", "A2-donut": "a low swell that climbs with the output bar", "A3-oil": "the oil's rush, close", "B1-clutch": "the plates' thump",
     "B3-stall": "an engine chugging down to nothing", "C1a-1905": "a steady rush of water", "C2-vanes": "a sledge scraping out", "C5-turbine": "a second whirr joining the first", "E1-thirdwheel": "a sledge sliding in",
     "E2-oneway": "the ratchet's three clicks", "E3-redirect": "a stronger swirl", "E5-add": "the swell again, with the bar", "F1-backside": "a duller swirl", "F2-85": "the rollers' click as they let go", "F3-multend": "the swell falling",
-    "F4-slip": "two tones a twentieth apart, beating", "F5-heat": "a soft sizzle", "G1-lockup": "the plate's thump", "G2-noslip": "the two tones meeting in one", "G3-4pct": "a small tick", "H1-stop": "the engine chugging down",
+    "F4-slip": "two tones a twentieth apart, beating", "F5-heat": "a soft sizzle", "G1-lockup": "the plate's thump", "G2-noslip": "the two tones meeting in one", "G3-4pct": "a small tick", "G4-1949": "the plate's thump again", "H1-stop": "the engine chugging down",
     "H2-13": "the plate letting go: a clack", "I2-stator": "the swirl", "I3-clutch": "the thump", "I4-reveal": "the name's sting", "I5-loop": "the opening's whirr, running on over frame 0",
 }
 
@@ -235,7 +235,7 @@ def render(n_samples: int) -> tuple[dict, list]:
     ph = 2 * np.pi * np.cumsum(np.array(BASS)[bars]) / SR
     pulse = np.exp(-((t_film % beat) / beat) * 3.0)
     music += 0.35 * (np.sin(ph) + 0.25 * np.sin(2 * ph)) * (0.55 + 0.45 * pulse)
-    music *= db(-27)
+    music *= db(-29)
     ev(0.0, f"the beat: {BEATS} beats over the film ({60 / beat:.1f} bpm)")
     events.sort(key=lambda e: e["film_s"])
     under = 1.0 - (1.0 - db(SCENE_DUCK_DB)) * speaking
