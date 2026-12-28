@@ -135,6 +135,8 @@ def test_cards():
     assert thirteen["t0"] > lets_go / tl.FPS + 0.2, "the plate has let go before the card comes up"
     shut = next(f for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "G4-1949" and tl.frame_state(f)["events"]["locked"])
     assert tl.frame_state(shut)["card"] == "1949", "the year stands over the plate as it closes"
+    first = shot_rows("G4b-first")
+    assert all(r["card"] == "1949" for r in first) and tl.frame_state(first[-1]["frame"] + 1)["card"] is None, "the year stays through 'the first ... with one', and goes with it"
 
 
 def test_stills_cover_the_film():
@@ -234,6 +236,9 @@ FAKES = {
     "a plate that never shuts": ("G4-1949", lambda r, u: dict(plate=0.0)),
     "a lock that slips": ("G4-1949", lambda r, u: dict(spin_t=0.95 * r["spin_t"])),
     "a locked pair that slips at cruising speed": ("G3b-cruise", lambda r, u: dict(spin_t=0.95 * r["spin_t"])),
+    "a cruise at 12 mph": ("G3b-cruise", lambda r, u: dict(right=12 / 40)),
+    "a cruise that slows down": ("G3b-cruise", lambda r, u: dict(right=0.75 - 0.2 * u)),
+    "a cruise without its dial": ("G3b-cruise", lambda r, u: dict(props=())),
     "eight percent": ("G3-4pct", lambda r, u: dict(fuel=r["fuel"] - (0.04 * sim.FUEL_FULL if u > 0.6 else 0))),
     "a plate that lets go at 18 mph": ("H2-13", lambda r, u: dict(right=max(r["right"], 18 / 40))),
 }
@@ -267,6 +272,21 @@ def test_the_needles_stand_where_the_source_says():
     a, b = turn("Needle left"), turn("Needle right")
     assert abs(((a - b) % 360) - 270 * 125 / 3000) < 1e-6 and "Gap band" in P, "125 rpm of 3,000 on three quarters of a turn"
     assert "Gap band" not in sim.pose(state("G2-noslip", 0.95)), "locked, the band is gone"
+
+
+def test_the_cruise_is_told_from_the_letting_go():
+    """N5: "at cruising speeds" has its own dial, whole in the picture over the captions, its needle far past the red 13 and beside no wheel."""
+    st = state("G3b-cruise")
+    P = sim.pose(st)
+    assert tl.CRUISE * G.MPH_FULL == 30 and tl.CRUISE > 2 * tl.LETS_GO and "Needle right" in P and "Needle left" not in P
+    dial, turbine, pump = (say.box01(st, n) for n in ("speed dial", "turbine", "pump"))
+    assert dial[0] > max(turbine[1], pump[1]) and dial[1] < 1 and dial[2] > 1 - 1160 / 1920, "clear of the wheels, the picture's edge and the captions"
+
+
+def test_the_garage_has_no_car():
+    """N1: what stands behind the set is built here; the car file the workflows pass is not opened."""
+    src = (PACKAGE / "torque_set.py").read_text()
+    assert "parked_car" not in src and "libraries.load" not in src and "SystemExit" not in (PACKAGE / "render_torque_film.py").read_text().split("def film_light(")[0]
 
 
 def test_the_same_wheel_stands_on_the_same_side_everywhere():
@@ -384,6 +404,71 @@ def test_meshes_are_usable(name):
     (V, F, fm), station, part, mats = G.parts()[name]
     assert np.isfinite(V).all() and 0 <= min(map(min, F)) and max(map(max, F)) < len(V) and len(fm) == len(F)
     assert max(fm) < len(mats) and station in (*G.STATIONS, "prop", "world")
+
+
+def shared_faces(mesh) -> list:
+    """Pairs of flat faces of two separate bodies in one mesh that lie in one plane, look the same way and overlap: where they do, the picture
+    draws either one by chance (black bands). [(plane's normal, its offset, the overlap's depth)]"""
+    V, F = np.asarray(mesh[0], float), mesh[1]
+    root = list(range(len(V)))
+
+    def find(i):
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+
+    for f in F:
+        for i in f[1:]:
+            root[find(i)] = find(f[0])
+    planes = {}
+    for f in F:
+        P = V[list(f)]
+        n = np.cross(P, np.roll(P, -1, 0)).sum(0)
+        if np.linalg.norm(n) < 1e-9:
+            continue
+        n = n / np.linalg.norm(n)
+        d = P @ n
+        turn = np.cross(np.roll(P, -1, 0) - P, np.roll(P, -2, 0) - np.roll(P, -1, 0)) @ n
+        if np.ptp(d) < 1e-6 and turn.min() > -1e-9:  # (flat and convex)
+            planes.setdefault((*np.round(n, 4) + 0.0, round(float(d.mean()), 3)), []).append((find(f[0]), P, n))
+    out = []
+    for key, faces in planes.items():
+        for i, (a, P, n) in enumerate(faces):
+            for b, Q, _ in faces[i + 1:]:
+                if a == b:
+                    continue
+                depth = math.inf
+                for R in (P, Q):
+                    for e in np.roll(R, -1, 0) - R:
+                        if np.linalg.norm(e) > 1e-9:
+                            w = np.cross(n, e) / np.linalg.norm(e)
+                            p, q = P @ w, Q @ w
+                            depth = min(depth, p.max() - q.min(), q.max() - p.min())
+                if depth > 0.05:  # (units: an eighth of a millimetre)
+                    out.append((key[:3], key[3], round(float(depth), 3)))
+    return out
+
+
+def test_no_two_bodies_of_a_part_share_a_face():
+    """Level C review 2, N2: the calliper's bridge had its sides in its legs' own planes, and black bands ran along them."""
+    legs, bridge = G.box((74.0, -9.5, 20.6), (80.42, 9.5, 36.0), 2.0), G.box((74.0, -9.5, 32.0), (93.0, 9.5, 38.5), 2.0)
+    assert shared_faces(G.join(legs, bridge)), "the old calliper is caught"
+    assert shared_faces(G.calliper()) == []
+
+
+def test_the_flexplate_is_closed_at_the_cut():
+    """N3: the round plate and its rim stand still, a half with a sawn face in another steel; only the bolts turn, and only they are left out in front."""
+    V, F, fm = G.flexplate()
+    caps = [f for f, m in zip(F, fm) if m == G.CUT]
+    assert len(caps) == 2 and all(np.abs(np.asarray(V)[list(f), 1]).max() < 1e-9 for f in caps) and np.asarray(V)[:, 1].min() > -1e-9
+    assert G.parts()["Flexplate"][3] == ("flexplate", "sawn steel") and G.parts()["Flexplate bolts"][3] == ("flexplate bolts",)
+    assert "Flexplate bolts" in sim.CLIPPED and "Flexplate" not in sim.CLIPPED
+    a, b = (sim.pose(tl.frame_state(f)) for f in (0, 5))
+    assert np.allclose(a["Flexplate"], b["Flexplate"]) and not np.allclose(a["Flexplate bolts"], b["Flexplate bolts"])
+    assert np.allclose(b["Flexplate bolts"], b["Pump blades"]), "the bolts turn with the pump"
+    src = (PACKAGE / "torque_set.py").read_text()
+    assert '"flexplate": machined(' in src and '"flexplate bolts": section(machined(' in src
 
 
 def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
