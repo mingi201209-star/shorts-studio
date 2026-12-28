@@ -23,7 +23,7 @@
     857,
     920,
     973,
-    1038,
+    1029,
     1095,
     1149,
     1177,
@@ -42,5 +42,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.79 | Synchronizer | take 7 | R2 fixes of review 1, with the sleeve's sill plate and the clutch's coil springs: a key frame a shot and frame 1, clipping and contact every 12 frames."
+  "note": "EP.79 | Synchronizer | take 8 | R3 fixes: F2 clutch release and camera, F3 gap lamp, E1 1ST mark and needle, --require-gpu"
 }
