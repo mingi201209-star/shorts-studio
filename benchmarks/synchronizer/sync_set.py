@@ -2,7 +2,7 @@
 
 The light, the sky and the metals are EP.76's own (turbo_set: one real sky with its sun, muted worn metal, Poly Haven scans box-mapped
 in the part's own coordinates); the garage round the set is EP.77's, its door open to the sky behind the lens (build_yard). Nothing here
-shines by itself: no material has any emission, and heat is steel's own temper colour, straw to bronze.
+shines by itself: no material has any emission, and heat is steel's own temper colour, straw to bronze to violet.
 
 The section: every wheel is a whole mesh and turns; its material leaves the near upper quarter out of the picture (sawn). Where a ray
 then looks into a body from its open side (a tooth the saw goes through), it is shaded as the flat sawn face it left through."""
@@ -13,6 +13,7 @@ import math
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 from benchmarks.doorhandle import door_real as R
 from benchmarks.turbocharger import turbo_set as TS
@@ -64,23 +65,24 @@ def sawn(mt, tone, rough=0.30, metal=1.0, window=False):
     return mt
 
 
-STRAW, BRONZE = (0.50, 0.29, 0.075), (0.150, 0.060, 0.032)  # steel's temper colours
+STRAW, BRONZE, VIOLET = (0.58, 0.47, 0.28), (0.30, 0.145, 0.095), (0.135, 0.075, 0.175)  # steel's temper colours, in the order it takes them on
 
 
 def temper(mt, deep=None):
-    """The object's red channel is how warm the cone is, 0..1: grey steel turns straw, then bronze. deep: only so many units into the
-    metal from the cone's face (a sawn face)."""
+    """The object's red channel is how warm the cone is, 0..1: grey steel turns straw, then bronze, then violet. deep: only so many units
+    into the metal from the cone's face (a sawn face): a skin, not the whole wheel."""
     b = _steel_light(mt)
     warm = WW._sep(mt, TS.info_colour(mt))[0]
     if deep:
         x, y, z = (TS.M(mt, "DIVIDE", v, K) for v in WW._sep(mt, WW._co(mt))[:3])
         r = TS.M(mt, "SQRT", TS.M(mt, "ADD", TS.mul(mt, y, y), TS.mul(mt, z, z)))
         cone = TS.M(mt, "ADD", G.CONE_R0 - G.CONE * G.CONE_X0, TS.mul(mt, x, G.CONE))
-        inward = WW._ramp(mt, TS.M(mt, "SUBTRACT", cone, r), 0.0, deep, 1.0, 0.0)
-        warm = TS.mul(mt, TS.mul(mt, warm, inward), WW._ramp(mt, x, 4.0, 9.0, 1.0, 0.0))
+        inward = WW._ramp(mt, TS.M(mt, "SUBTRACT", cone, r), 0.6 * deep, deep, 1.0, 0.0)
+        warm = TS.mul(mt, TS.mul(mt, warm, inward), WW._ramp(mt, x, 4.0, 4.8, 1.0, 0.0))
     plain = b.inputs["Base Color"].links[0].from_socket
-    col = WW._mix(mt, WW._ramp(mt, warm, 0.05, 0.50), plain, STRAW)
-    TS._l(mt, WW._mix(mt, WW._ramp(mt, warm, 0.50, 1.0), col, BRONZE), b.inputs["Base Color"])
+    col = WW._mix(mt, WW._ramp(mt, warm, 0.05, 0.35), plain, STRAW)
+    col = WW._mix(mt, WW._ramp(mt, warm, 0.35, 0.65), col, BRONZE)
+    TS._l(mt, WW._mix(mt, WW._ramp(mt, warm, 0.65, 1.0), col, VIOLET), b.inputs["Base Color"])
     return mt
 
 
@@ -109,7 +111,8 @@ def brass(name, tone, rough=0.30, lines=(420.0, 30.0, 30.0)):
 
 
 def oiled(mt, share=0.75, amber=(1.0, 0.93, 0.80)):
-    """A still film of gear oil on it, smooth, hardly tinted (amber on the cone, where it lies thick). No motion of its own."""
+    """A still film of gear oil on it, smooth, hardly tinted (not at all on the cone: amber made it look like the brass ring). No motion of
+    its own."""
     b = _steel_light(mt)
     b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value = share, 0.05
     b.inputs["Coat Tint"].default_value = (*amber, 1)
@@ -183,7 +186,7 @@ def cardboard():
     return TS.finish(mt, WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 6.0, 5.0), 0.35, 0.75), (0.25, 0.172, 0.104), (0.135, 0.092, 0.056)), 0.88)
 
 
-SAW = dict(hub=(0.40, 0.40, 0.405), sleeve=(0.20, 0.30, 0.46), brass=(0.80, 0.545, 0.215), strip=(0.80, 0.80, 0.79), gear=(0.54, 0.54, 0.535), iron=(0.36, 0.35, 0.335), cover=(0.42, 0.42, 0.42), plate=(0.55, 0.55, 0.55), lining=(0.20, 0.140, 0.095))
+SAW = dict(hub=(0.40, 0.40, 0.405), sleeve=(0.20, 0.215, 0.235), brass=(0.80, 0.545, 0.215), strip=(0.80, 0.80, 0.79), gear=(0.54, 0.54, 0.535), iron=(0.36, 0.35, 0.335), cover=(0.42, 0.42, 0.42), plate=(0.55, 0.55, 0.55), lining=(0.20, 0.140, 0.095))
 
 
 def materials() -> dict:
@@ -192,19 +195,19 @@ def materials() -> dict:
     return {
         "hub": sawn(machined("Hub steel", (0.36, 0.36, 0.365), 0.34, (60.0, 160.0, 160.0)), SAW["hub"]), "sawn hub": machined("Sawn hub", SAW["hub"], 0.36),
         "strut": sawn(machined("Strut steel", (0.17, 0.165, 0.155), 0.38), SAW["hub"]),
-        "sleeve": sawn(oiled(machined("Sleeve steel", (0.150, 0.215, 0.325), 0.33, fine), 0.35), SAW["sleeve"], window=True), "bright sleeve": sawn(machined("Sawn sleeve teeth", (0.30, 0.43, 0.62), 0.30), SAW["sleeve"]), "sawn sleeve": machined("Sawn sleeve", SAW["sleeve"], 0.28),
+        "sleeve": sawn(oiled(machined("Sleeve steel", (0.23, 0.25, 0.28), 0.33, fine), 0.35), SAW["sleeve"], window=True), "bright sleeve": sawn(machined("Sawn sleeve teeth", (0.36, 0.38, 0.40), 0.30), SAW["sleeve"]), "sawn sleeve": machined("Sawn sleeve", SAW["sleeve"], 0.28),
         "brass": sawn(oiled(brass("Ring brass", (0.72, 0.47, 0.165), 0.30), 0.4), SAW["brass"]), "sawn brass": brass("Sawn brass", SAW["brass"], 0.27, (60.0, 160.0, 160.0)),
-        "strip steel": sawn(oiled(machined("Honed strip steel", (0.66, 0.68, 0.70), 0.30, (160.0, 160.0, 160.0)), 0.3), SAW["strip"]), "sawn strip": machined("Sawn strip steel", SAW["strip"], 0.24),
-        "gear": sawn(oiled(machined("Gear steel", (0.36, 0.357, 0.35), 0.40, (60.0, 160.0, 160.0)), 0.35), SAW["gear"]), "sawn gear": temper(machined("Sawn gear", SAW["gear"], 0.36), 9.0),
-        "cone": sawn(oiled(temper(machined("Ground cone", (0.62, 0.62, 0.615), 0.18, fine)), 0.8, (1.0, 0.78, 0.40)), SAW["gear"]), "roller": sawn(machined("Needle roller", (0.66, 0.66, 0.66), 0.16), SAW["gear"]),
+        "strip steel": sawn(oiled(machined("Honed strip steel", (0.82, 0.83, 0.84), 0.24, (160.0, 160.0, 160.0)), 0.3), SAW["strip"]), "sawn strip": machined("Sawn strip steel", SAW["strip"], 0.24),
+        "gear": sawn(oiled(machined("Gear steel", (0.36, 0.357, 0.35), 0.40, (60.0, 160.0, 160.0)), 0.35), SAW["gear"]), "sawn gear": temper(machined("Sawn gear", SAW["gear"], 0.36), 1.5),
+        "cone": sawn(oiled(temper(machined("Ground cone", (0.46, 0.46, 0.46), 0.20, fine)), 0.3, (0.85, 0.84, 0.80)), SAW["gear"]), "roller": sawn(machined("Needle roller", (0.66, 0.66, 0.66), 0.16), SAW["gear"]),
         "shaft": machined("Shaft steel", (0.44, 0.44, 0.44), 0.36, (240.0, 60.0, 60.0)), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.52, 0.6, bump=0.30),
-        "cast iron": cast("Cast iron", (0.150, 0.142, 0.135), 0.60, 0.7, rust=0.20), "chip": sawn(machined("Brass chip", (0.90, 0.66, 0.29), 0.22), SAW["brass"]),
+        "cast iron": cast("Cast iron", (0.150, 0.142, 0.135), 0.60, 0.7, rust=0.20), "rail steel": machined("Fork rail steel", (0.62, 0.62, 0.62), 0.22, (240.0, 60.0, 60.0)), "chip": machined("Brass chip", (0.90, 0.66, 0.29), 0.22),
         "disc steel": machined("Inertia disc steel", (0.46, 0.455, 0.445), 0.27, (240.0, 60.0, 60.0)), "motor": painted("Motor paint", (0.060, 0.105, 0.110)),
         "flywheel": sawn(machined("Flywheel iron", (0.30, 0.29, 0.28), 0.36, fine), SAW["iron"]), "sawn iron": machined("Sawn iron", SAW["iron"], 0.32),
         "disc plate": sawn(machined("Disc plate steel", (0.40, 0.39, 0.37), 0.36), SAW["plate"]), "lining": sawn(lining(), SAW["lining"], 0.8, 0.0), "lining groove": sawn(R.pbr("Lining groove", (0.020, 0.016, 0.013), 0.9), SAW["lining"], 0.8, 0.0),
         "sawn lining": TS.finish(lining(), SAW["lining"], 0.75), "plate": sawn(machined("Pressure plate iron", (0.24, 0.25, 0.27), 0.34, fine), SAW["plate"]), "sawn plate": machined("Sawn plate", SAW["plate"], 0.28),
-        "cover": sawn(machined("Stamped cover", (0.075, 0.105, 0.160), 0.36, (60.0, 60.0, 60.0)), SAW["cover"]), "spring": sawn(machined("Black oxide spring", (0.052, 0.054, 0.060), 0.38), SAW["cover"]),
-        "bearing steel": machined("Bearing steel", (0.60, 0.60, 0.605), 0.22, fine), "feeler": machined("Feeler blade", (0.74, 0.74, 0.75), 0.16, (60.0, 60.0, 260.0)),
+        "cover": sawn(machined("Stamped cover", (0.075, 0.105, 0.160), 0.36, (60.0, 60.0, 60.0)), SAW["cover"]), "spring": sawn(machined("Black oxide spring", (0.125, 0.128, 0.136), 0.36), SAW["cover"]),
+        "bearing steel": machined("Bearing steel", (0.60, 0.60, 0.605), 0.22, fine), "feeler": machined("Feeler blade", (0.80, 0.80, 0.81), 0.34, (60.0, 60.0, 260.0)),
         "dial case": cast("Dial case", (0.050, 0.051, 0.053), 0.46, 0.5, bump=0.12), "dial white": R.pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": R.pbr("Dial black", (0.012, 0.012, 0.012), 0.45),
         "dial red": R.pbr("Dial red", (0.420, 0.050, 0.026), 0.60), "needle blue": R.pbr("Needle blue", (0.030, 0.120, 0.330), 0.45), "needle brass": R.pbr("Dial ochre", (0.50, 0.29, 0.060), 0.55), "floor": floor(),
     }
@@ -221,15 +224,45 @@ def build_parts(Mt) -> dict:
     return out
 
 
-def reshape(objs, st):
-    """The three meshes that change their shape: the arc between the two needles, the timer's, and the clutch's diaphragm spring."""
-    new = {"Gap band": lambda: G.wedge(st["right"], st["left"])[0], "Sweep": lambda: G.wedge(0.0, st["sweep"])[0],
-           "Spring": lambda: G.spring_mesh(G.SPRING_SLOPE[0] + (G.SPRING_SLOPE[1] - G.SPRING_SLOPE[0]) * st["open"])[0]}
-    for name, shape in new.items():
-        if not objs[name].hide_render:
-            objs[name].data.vertices.foreach_set("co", (np.asarray(shape()) * K).astype(np.float32).reshape(-1))
-            objs[name].data.update()
-    return tuple(new)
+GAP_LAMP = 1.3  # how bright (W / m2 / sr) the slot between the clutch's disc and plate is lit from behind
+
+
+def gap_lamp(sc):
+    """A lamp in the slot that opens between the friction disc and the pressure plate, facing out of it, as daylight through the cover's
+    windows would: the gap is read as a bright line, not black on black (review 1). The lens never sees it, only the iron it falls on."""
+    d = bpy.data.lights.new("Gap light", "AREA")
+    d.shape, d.color = "RECTANGLE", (1.0, 0.97, 0.92)
+    o = bpy.data.objects.new("Gap light", d)
+    o.visible_camera = False
+    sc.collection.objects.link(o)
+    return o
+
+
+def aim_gap_lamp(o, st):
+    """As wide as the gap is open, and just behind what the lens can see into it (from 17 degrees beside it); none while it is shut."""
+    wide = G.GAP_IN * st["open"] if st["set"] == "clutch" else 0.0
+    o.hide_render = wide < 0.02
+    if not o.hide_render:
+        size = (0.9 * wide * K, 20.0 * K)
+        o.data.size, o.data.size_y, o.data.energy = *size, math.pi * size[0] * size[1] * GAP_LAMP
+        o.matrix_world = Matrix.Translation(G.world("clutch", (G.DISC_T + G.LIFT + wide / 2, 3.5 * wide, 46.5)).tolist()) @ Matrix.Rotation(-math.pi / 2, 4, "X")
+
+
+def reshape(objs, st) -> tuple:
+    """The meshes that change their shape: the arc between the two needles, the timer's, the clutch's diaphragm spring, the fork's arm that
+    bends under the ram, and the ring whose teeth are ground blunt. Each is made again only when its own number has changed; returns those."""
+    slope = G.SPRING_SLOPE[0] + (G.SPRING_SLOPE[1] - G.SPRING_SLOPE[0]) * st["open"]
+    new = {"Gap band": ((st["right"], st["left"]), G.wedge), "Sweep": ((0.0, st["sweep"]), G.wedge), "Spring": ((slope,), G.spring_mesh), "Fork": ((G.PUSH * st["press"],), G.fork), "Ring": ((st["wear"],), lambda worn: G.blocker_ring(False, worn))}
+    out = []
+    for name, (by, shape) in new.items():
+        o, said = objs[name], " ".join(f"{v:.5f}" for v in by)
+        if o.hide_render or o.get("shape") == said:
+            continue
+        o.data.vertices.foreach_set("co", (np.asarray(shape(*by)[0]) * K).astype(np.float32).reshape(-1))
+        o.data.update()
+        o["shape"] = said
+        out.append(name)
+    return tuple(out)
 
 
 # ---------------------------------------------------------------- the garage (metres; the floor at z = 0, its open door behind the lens)

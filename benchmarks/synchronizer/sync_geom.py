@@ -159,16 +159,21 @@ def ring_loop(over, flange, front):
     return [*bore, (a, RING_OUT), (front, RING_OUT), (front, flange), (b, flange)]
 
 
-def blocker_ring(double=False):
+BLUNT = 1.1  # units the roofs of the ring's teeth are ground back when it is worn out: a flat where each had its ridge
+
+
+def blocker_ring(double=False, worn=0.0):
     """Brass, forged and turned: the friction cone in its bore, 29 roof-cut teeth that face the sleeve, three notches for the struts.
-    double: bored out for the intermediate ring to go inside."""
+    double: bored out for the intermediate ring to go inside. worn: how far (0..1) the roofs' ridges are ground off."""
     win = [(c, NOTCH_HALF) for c in STRUT_AT]
-    a = angles(PITCH / 2, HALF_RING, windows=win)
+    flat = math.degrees(BLUNT / ROOF / TIP)  # half the flat a ridge is ground to, degrees: its two edges are drawn in the mesh
+    a = np.unique(np.concatenate([angles(PITCH / 2, HALF_RING, windows=win), *[(PITCH / 2 + i * PITCH + s * flat) % 360.0 * np.ones(1) for i in range(TEETH) for s in (1, -1)]]).round(4))
+    a = a[np.concatenate([[True], np.diff(a) > 0.01])]
     d = np.abs(tooth(a, PITCH / 2))
     on = d < HALF_RING
     notch = np.any([np.abs(off(a, c)) < h for c, h in win], 0)
     flange = np.where(notch, RING_OUT + 0.02, np.where(on, TIP, ROOT))
-    front = np.where(notch, -2.0, np.where(on, RING_TIP + ROOF * np.radians(d) * TIP, RING_TIP + ROOF * math.radians(HALF_RING) * TIP + 0.2))
+    front = np.where(notch, -2.0, np.where(on, RING_TIP + np.maximum(ROOF * np.radians(d) * TIP, BLUNT * worn), RING_TIP + ROOF * math.radians(HALF_RING) * TIP + 0.2))
     over = LIFT + (MID + LIFT if double else 0.0)
     loop = ring_loop(over, -1.0, None)
     n = len(loop)
@@ -337,12 +342,22 @@ def unit_stand():
 # ---------------------------------------------------------------- the fork: a rail, an arm, a shoe in the sleeve's groove; no hand
 
 
-RAIL_Y, RAIL_Z, RAIL_R = 62.0, 40.0, 5.5
+RAIL_Y, RAIL_Z, RAIL_R = 75.0, 40.0, 5.5
 FORK_FROM, FORK_TO = 6.0, 112.0  # the shoe's reach round the back of the sleeve, degrees from straight up
+PUSH = 5.0  # units the ram drives the rail on while the ring holds the sleeve: the fork's arm bends by as much
+ARM = (S_OUT + 2.6, math.hypot(RAIL_Y, RAIL_Z) - 11.0)  # the arm's length: from inside the shoe to the rail's clamp, by their distance from the shaft
 
 
-def fork():
-    """In the sleeve's own frame along x (its middle at SLEEVE_MID): the shoe, the arm and the rail it is pinned to."""
+def _outward(mesh, x=0.0):
+    """A mesh built with z along the way out from the shaft to the rail and y across it, turned to stand there."""
+    V, away = np.asarray(mesh[0], float), math.hypot(RAIL_Y, RAIL_Z)
+    b, c = RAIL_Y / away, RAIL_Z / away
+    return np.stack([V[:, 0] + x, V[:, 1] * c + V[:, 2] * b, V[:, 2] * c - V[:, 1] * b], 1), mesh[1]
+
+
+def fork(bend=0.0):
+    """In the sleeve's own frame along x (its middle at SLEEVE_MID): the shoe that lies in the groove and the arm up to the rail's clamp.
+    bend: how far (units) the rail stands ahead of the shoe; the arm is held at both its ends and takes the bow between them."""
     m = SLEEVE_MID
     w = GROOVE - LIFT
     q = np.radians(np.linspace(FORK_FROM, FORK_TO, 60))
@@ -351,10 +366,26 @@ def fork():
     V, F = grid(np.array(P), close_v=True)
     n = 4 * (len(q) - 1)
     shoe = V, F + [(3, 2, 1, 0), (n, n + 1, n + 2, n + 3)]
-    boss = moved(ring([(RAIL_R - 0.4, m - 9.0), (RAIL_R + 4.5, m - 9.0), (RAIL_R + 4.5, m + 9.0), (RAIL_R - 0.4, m + 9.0)], 48, "x"), (0, RAIL_Y, RAIL_Z))
-    rail = moved(lathe([(0.0, m - 58.0), (RAIL_R - 0.6, m - 58.0), (RAIL_R, m - 57.4), (RAIL_R, m + 26.0), (0.0, m + 26.0)], 48, "x"), (0, RAIL_Y, RAIL_Z))
-    pin = moved(hexagon(3.0, 3.0, "z"), (m, RAIL_Y, RAIL_Z + RAIL_R + 4.0))
-    return join(shoe, boss, rail, pin)
+    r0, r1 = ARM[0], ARM[1] - LIFT
+    rows = []
+    for u in np.linspace(0.0, 1.0, 22):
+        x, half, wide, r = m + bend * u * u * (3 - 2 * u), 2.3, 13.0 - 5.0 * math.sin(math.pi * min(u, 0.5)), r0 + (r1 - r0) * u
+        rows.append([(x - half, -wide, r), (x + half, -wide, r), (x + half, wide, r), (x - half, wide, r)])
+    V, F = grid(np.array(rows), close_v=True)
+    k = 4 * (len(rows) - 1)
+    return join(shoe, _outward((V, F + [(3, 2, 1, 0), (k, k + 1, k + 2, k + 3)])))
+
+
+def fork_rail():
+    """What the ram drives: the rail, the clamp on it that the arm is bolted to, and the clamp's screws."""
+    m = SLEEVE_MID
+    at = (0, RAIL_Y, RAIL_Z)
+    boss = moved(ring([(RAIL_R - 0.4, m - 8.0), (RAIL_R + 3.6, m - 8.0), (RAIL_R + 4.4, m - 7.2), (RAIL_R + 4.4, m + 7.2), (RAIL_R + 3.6, m + 8.0), (RAIL_R - 0.4, m + 8.0)], 60, "x"), at)
+    pad = _outward(box((-5.0, -8.4, ARM[1]), (5.0, 8.4, math.hypot(RAIL_Y, RAIL_Z) - RAIL_R - 1.0), 0.0), m)
+    rail = moved(lathe([(0.0, m - 58.0), (RAIL_R - 0.6, m - 58.0), (RAIL_R, m - 57.4), (RAIL_R, m + 21.4), (RAIL_R - 0.6, m + 22.0), (0.0, m + 22.0)], 60, "x"), at)
+    rings = [moved(ring([(RAIL_R - 0.3, x), (RAIL_R + 0.55, x), (RAIL_R + 0.55, x + 1.0), (RAIL_R - 0.3, x + 1.0)], 60, "x"), at) for x in (m - 14.0, m - 11.6)]
+    screws = [moved(hexagon(2.4, 2.4, "z"), (m + x, RAIL_Y, RAIL_Z + RAIL_R + 4.2)) for x in (-4.0, 4.0)]
+    return merge(boss, pad, plain(rail, 1), *[plain(k, 1) for k in (*rings, *screws)])
 
 
 def actuator():
@@ -364,35 +395,43 @@ def actuator():
     case = moved(ring([(RAIL_R + LIFT, x0), (13.0, x0), (14.0, x0 + 1.0), (14.0, x1 - 1.0), (13.0, x1), (RAIL_R + LIFT, x1)], 96, "x"), (0, RAIL_Y, RAIL_Z))
     ribs = [moved(ring([(13.6, x), (15.6, x), (15.6, x + 2.0), (13.6, x + 2.0)], 64, "x"), (0, RAIL_Y, RAIL_Z)) for x in (x0 + 5.0, x0 + 11.0, x0 + 17.0)]
     post = box((x0 + 4.0, RAIL_Y - 8.0, -AXIS + 5.0), (x1 - 4.0, RAIL_Y + 8.0, RAIL_Z - 8.0))
-    foot = box((x0 - 4.0, RAIL_Y - 18.0, -AXIS + LIFT), (x1 + 4.0, RAIL_Y + 18.0, -AXIS + 5.4), 4.0)
+    foot = box((x0 - 4.0, RAIL_Y - 13.0, -AXIS + LIFT), (x1 + 4.0, RAIL_Y + 13.0, -AXIS + 5.4), 4.0)
     return join(case, *ribs, post, foot)
 
 
 # ---------------------------------------------------------------- the test rig: the same unit between a motor and a heavy disc
 
 
-DISC_R, DISC_X = 60.0, (92.0, 114.0)
-SMALL_R = DISC_R * (0.17 / 0.90) ** 0.25  # a disc as thick, of the smaller test's inertia
+DISC_R, DISC_X = 60.0, (80.0, 118.0)
+PLATES, PLATE_T5 = 5, 4.6  # the heavier test's inertia: five plates on the rig's shaft, each so thick
+PLATE_STEP = (DISC_X[1] - DISC_X[0] - PLATE_T5) / (PLATES - 1)
+SMALL_R, SMALL_T = DISC_R, PLATES * PLATE_T5 * 0.17 / 0.90  # the smaller test's: one plate of the same radius (inertia goes as radius^4 x thickness: 0.9 to 0.17)
 
 
 def rig_output():
-    """The stub shaft bolted to the gear's back, and the big inertia disc on it: they turn with the gear."""
+    """The stub shaft bolted to the gear's back, and the inertia plates on it, spaced and bolted through: they turn with the gear."""
     x = GEAR[1] + LIFT
-    flange = lathe([(0.0, x + 3.0), (0.0, x + 3.0), (SHAFT_R + 1.5, x + 3.0), (SHAFT_R + 1.5, x), (24.0, x), (24.0, x + 6.0), (14.0, x + 8.0), (14.0, DISC_X[1] + 16.0), (0.0, DISC_X[1] + 16.0)][1:], 180, "x")
+    flange = lathe([(0.0, x + 3.0), (0.0, x + 3.0), (SHAFT_R + 1.5, x + 3.0), (SHAFT_R + 1.5, x), (24.0, x), (24.0, x + 6.0), (14.0, x + 8.0), (14.0, DISC_X[1] + 21.0), (0.0, DISC_X[1] + 21.0)][1:], 180, "x")
     a, b = DISC_X
     r = DISC_R
-    disc = ring([(13.8, a - 3.0), (20.0, a - 3.0), (20.0, a), (r - 1.2, a), (r, a + 1.2), (r, b - 1.2), (r - 1.2, b), (20.0, b), (20.0, b + 3.0), (13.8, b + 3.0)], 180, "x")
-    heads = [moved(hexagon(3.4, 3.0), (b + LIFT if s > 0 else a - 3.0 - LIFT, 46.0 * math.sin(q), 46.0 * math.cos(q))) for q in np.radians(np.arange(8) * 45.0) for s in (1, -1)]
-    return join(flange, disc, *heads)
+    loop = [(13.8, a - 3.0), (20.0, a - 3.0)]
+    for i in range(PLATES):  # (one body: each plate up to its rim, the spacer down between two)
+        c, d = a + i * PLATE_STEP, a + i * PLATE_STEP + PLATE_T5
+        loop += [(20.0, c), (r - 0.9, c), (r, c + 0.9), (r, d - 0.9), (r - 0.9, d), (20.0, d)]
+    stack = ring([*loop, (20.0, b + 3.0), (13.8, b + 3.0)], 180, "x")
+    at = [(44.0 * math.sin(q), 44.0 * math.cos(q)) for q in np.radians(np.arange(6) * 60.0 + 30.0)]
+    heads = [moved(hexagon(3.4, 3.0), (b + LIFT if s > 0 else a - 3.0 - LIFT, *q)) for q in at for s in (1, -1)]
+    rods = [moved(lathe([(0.0, a + PLATE_T5 + i * PLATE_STEP - 0.3), (2.0, a + PLATE_T5 + i * PLATE_STEP - 0.3), (2.0, a + (i + 1) * PLATE_STEP + 0.3), (0.0, a + (i + 1) * PLATE_STEP + 0.3)], 24, "x"), (0, *q)) for q in at for i in range(PLATES - 1)]
+    return join(flange, stack, *heads, *rods)
 
 
 def disc_marks():
-    """A dark painted stripe on both faces and across the rim: how fast the disc turns."""
+    """A dark painted stripe on the stack's two outer faces and across every plate's rim: how fast it turns."""
     a, b = DISC_X
     out = []
     for q in (0.0, 180.0):
-        out += [moved(box((b + 0.012, -3.0, 22.0), (b + 0.10, 3.0, DISC_R - 2.0)), R=rot("x", math.radians(q))), moved(box((a - 0.10, -3.0, 22.0), (a - 0.012, 3.0, DISC_R - 2.0)), R=rot("x", math.radians(q))),
-                moved(box((a + 2.0, -3.0, DISC_R - 0.09), (b - 2.0, 3.0, DISC_R + 0.10)), R=rot("x", math.radians(q)))]
+        out += [moved(box((b + 0.012, -3.0, 22.0), (b + 0.10, 3.0, DISC_R - 2.0)), R=rot("x", math.radians(q))), moved(box((a - 0.10, -3.0, 22.0), (a - 0.012, 3.0, DISC_R - 2.0)), R=rot("x", math.radians(q)))]
+        out += [moved(box((c + 1.1, -3.0, DISC_R - 0.09), (c + PLATE_T5 - 1.1, 3.0, DISC_R + 0.10)), R=rot("x", math.radians(q))) for c in (a + i * PLATE_STEP for i in range(PLATES))]
     return join(*out)
 
 
@@ -409,28 +448,28 @@ def motor(x0, x1):
 def rig_frame():
     """The output shaft's two bearing blocks."""
     b = 14.0 + LIFT
-    return join(pedestal(62.0, 76.0, b, 23.0, 30.0), pedestal(119.0, 128.0, b, 23.0, 30.0))
+    return join(pedestal(56.0, 70.0, b, 23.0, 30.0), pedestal(125.0, 136.0, b, 23.0, 30.0))
 
 
 def small_disc():
-    """The smaller test's disc on a peg of its own stand, the same thickness: 0.17 against 0.9."""
-    r, t = SMALL_R, 11.0
-    disc = lathe([(0.0, -t), (r - 1.2, -t), (r, -t + 1.2), (r, t - 1.2), (r - 1.2, t), (0.0, t)], 120, "x")
-    hub = lathe([(0.0, t - 0.2), (9.0, t - 0.2), (9.0, t + 5.0), (0.0, t + 5.0)], 60, "x")
-    return join(disc, hub)
+    """The smaller test's disc by itself: one plate beside the five, as large round, on a peg of its own stand."""
+    r, t = SMALL_R, SMALL_T / 2
+    plate = lathe([(0.0, -t), (r - 0.9, -t), (r, -t + 0.9), (r, t - 0.9), (r - 0.9, t), (0.0, t)], 180, "x")
+    hub = lathe([(0.0, t - 0.2), (13.0, t - 0.2), (13.0, t + 4.0), (0.0, t + 4.0)], 60, "x")
+    return join(plate, hub)
 
 
 def small_stand():
     """A cradle under the small disc's rim: it does not turn."""
     r = SMALL_R + LIFT
-    q = np.radians(np.linspace(150.0, 210.0, 30))
-    out = [((r + 0.0) * math.sin(p), r * math.cos(p)) for p in q] + [((r + 6.0) * math.sin(p), (r + 6.0) * math.cos(p)) for p in q[::-1]]
-    V, F = prism(out, -9.0, 9.0)
+    q = np.radians(np.linspace(160.0, 200.0, 30))
+    out = [(r * math.sin(p), r * math.cos(p)) for p in q] + [((r + 5.0) * math.sin(p), (r + 5.0) * math.cos(p)) for p in q[::-1]]
+    V, F = prism(out, -7.0, 7.0)
     saddle = V[:, [2, 0, 1]], F
-    return join(saddle, box((-7.0, -9.0, SMALL_FOOT + 5.0), (7.0, 9.0, -r - 3.0)), box((-14.0, -22.0, SMALL_FOOT + LIFT), (14.0, 22.0, SMALL_FOOT + 5.4), 4.0))
+    return join(saddle, box((-6.0, -11.0, SMALL_FOOT + 5.0), (6.0, 11.0, -r - 2.5)), box((-16.0, -28.0, SMALL_FOOT + LIFT), (16.0, 28.0, SMALL_FOOT + 5.4), 4.0))
 
 
-SMALL_AT = (64.0, -92.0, -36.0)  # where the small disc stands in the rig (beside the big one, toward the lens)
+SMALL_AT = (72.0, -128.0, -23.0)  # where the small disc stands in the rig (beside the five, toward the lens)
 SMALL_FOOT = -AXIS - SMALL_AT[2]
 
 
@@ -565,7 +604,11 @@ def clutch_shaft():
     x0, x1 = -2.9, 116.0
     body = lathe([(0.0, x0), (SHAFT_R - 0.5, x0), (SHAFT_R, x0 + 0.5), (SHAFT_R, x1 - 0.8), (SHAFT_R - 0.8, x1), (0.0, x1)], 180, "x")
     key = [moved(box((x1 - 18.0, -1.7, SHAFT_R - 0.5), (x1 - 4.0, 1.7, SHAFT_R + 1.6)), R=rot("x", 2 * math.pi * k / 6)) for k in range(6)]
-    return join(body, *key)
+    spline = [moved(box((SPLINE[0], -1.5, SHAFT_R - 0.5), (SPLINE[1], 1.5, SHAFT_R + 1.5)), R=rot("x", 2 * math.pi * k / 10)) for k in range(10)]
+    return join(body, *key, *spline)
+
+
+SPLINE = (DISC_T + 5.0 + 3 * LIFT, 31.0)  # the splines the disc's hub rides on, where they come out of it (up to the bearing's tube)
 
 
 def clutch_stand():
@@ -574,26 +617,34 @@ def clutch_stand():
     return join(pedestal(-48.0, -34.0, 15.0 + LIFT, 25.0, 30.0), pedestal(80.0, 92.0, SHAFT_R + 1.5, 23.0), tube)
 
 
+FEEL_Z, FEEL_LEAN = 48.0, math.radians(45.0)  # how high over the shaft the feeler blade crosses the cut; how steeply it comes down
+
+
 def feeler():
-    """A feeler blade as thick as the gap, pushed in from the lens's side; its holder, and an arm to a carriage on a rail beside the
-    clutch. Its frame: the plate's working face at x = GAP_IN, the blade's tip at y = 0, its middle at z = 0."""
+    """A feeler blade as thick as the gap, let down into it from above and in front, so that it stands before neither the friction disc nor
+    the gap; its holder, and an arm to a carriage on a slide beside the clutch. Its frame: the plate's working face at x = GAP_IN, the
+    blade's tip at y = z = 0."""
     a, b = 2 * LIFT, GAP_IN - 2 * LIFT
-    V, F = prism([(0.0, -2.6), (0.0, 2.6), (-2.0, 4.2), (-44.0, 4.2), (-44.0, -4.2), (-2.0, -4.2)], a, b)
+    way = (-2.0, -5.0, -8.0, -11.0, -14.0, -17.0, -20.0, -50.0)
+    V, F = prism([(0.0, -1.6), (0.0, 1.6), *[(y, 2.8) for y in way], *[(y, -2.8) for y in way[::-1]]], a, b)
     blade = V[:, [2, 0, 1]], F
-    holder = [box((b + LIFT, -46.0, -5.4), (b + 2.6, -34.0, 5.4)), box((a - 2.6, -46.0, -5.4), (a - LIFT, -34.0, 5.4))]
-    screws = [moved(hexagon(1.5, 1.2), (b + 2.6, y, 0.0)) for y in (-43.0, -37.0)]
-    arm = box((-88.0, -45.0, -3.0), (a - 2.0, -39.0, 3.0))
-    carriage = box((-96.0, -52.0, -9.0), (-80.0, -32.0, 5.0), 1.5)
-    return merge(blade, *holder, *screws, plain(arm, 1), plain(carriage, 1))
+    holder = [box((b + LIFT, -52.0, -4.4), (b + 2.6, -40.0, 4.4)), box((a - 2.6, -52.0, -4.4), (a - LIFT, -40.0, 4.4))]
+    screws = [moved(hexagon(1.5, 1.2), (b + 2.6, y, 0.0)) for y in (-49.0, -43.0)]
+    arm = box((-88.0, -51.0, -3.0), (a - 2.0, -45.0, 3.0))
+    carriage = box((-96.0, -58.0, -9.0), (-80.0, -38.0, 5.0), 1.5)
+    V, F, fm = merge(blade, *holder, *screws, plain(arm, 1), plain(carriage, 1))
+    return (*moved((V, F), R=rot("x", -FEEL_LEAN)), fm)
 
 
-FEEL_Z = 47.0  # how high over the shaft the blade goes in
+def feeler_at(tip):
+    """Where the feeler stands (the clutch's frame) with its tip `tip` units behind the cut."""
+    return DISC_T + LIFT, tip, FEEL_Z - tip * math.tan(FEEL_LEAN)
 
 
 def feeler_post():
-    """The rail the feeler's carriage runs on, on its post."""
-    top = FEEL_Z - 9.0 - LIFT
-    return join(box((-93.0, -80.0, top - 7.0), (-83.0, -8.0, top)), box((-92.0, -50.0, -AXIS + 5.0), (-84.0, -38.0, top - 6.5)), box((-102.0, -64.0, -AXIS + LIFT), (-74.0, -24.0, -AXIS + 5.4), 4.0))
+    """The slide the feeler's carriage runs down, on its post."""
+    slide = moved(box((-93.0, -90.0, -16.0), (-83.0, -20.0, -9.0 - LIFT)), (0, 0, FEEL_Z), rot("x", -FEEL_LEAN))
+    return join(slide, box((-92.0, -48.0, -AXIS + 5.0), (-84.0, -40.0, 74.0)), box((-102.0, -64.0, -AXIS + LIFT), (-74.0, -24.0, -AXIS + 5.4), 4.0))
 
 
 def roller_stand(x0, x1, r):
@@ -659,23 +710,30 @@ def needle(level=0.0):
     return join(hand, lathe([(0.0, y - 0.7), (1.8, y - 0.7), (1.8, 0.42), (0.0, 0.42)], 32, "y"))
 
 
-# ---------------------------------------------------------------- flakes, bench
+# ---------------------------------------------------------------- chips, bench
 
 
-FLAKES = 8
+CHIPS = 8
+CHIP_X = (-1.7, 16.8)  # between the sleeve's end at its furthest and the gear's web: the open way a chip falls through
 
 
-def flakes():
-    """Eight small curled brass chips that lie in the oil on the ring's teeth, down the lens's side (rigid; they go round with the ring)."""
-    rng = np.random.default_rng(79)
-    out = []
-    for k in range(FLAKES):
-        w, h, bend = rng.uniform(1.0, 1.7), rng.uniform(0.6, 0.9), rng.uniform(0.25, 0.7)
-        P = [[(w * a, h * b * (1 - 0.35 * a * a), bend * a * a + c) for b, c in ((-1, 0), (1, 0), (1, 0.12), (-1, 0.12))] for a in np.linspace(-1, 1, 7)]
-        V, F = grid(np.array(P), close_v=True)
-        chip = moved((V, F + [(3, 2, 1, 0), (24, 25, 26, 27)]), R=rot("z", rng.uniform(0, 3.1)))
-        out.append(moved(moved(chip, (rng.uniform(-0.6, 1.2), 0, TIP + LIFT)), R=rot("x", -math.radians(PITCH / 2 + (14 + k) * PITCH))))
-    return join(*out)
+def chip(k):
+    """A curl of brass shaved off a tooth: a thin strip rolled into an open spiral about its own middle (rigid)."""
+    rng = np.random.default_rng(790 + k)
+    r, wide, turn, thick = rng.uniform(1.05, 1.45), rng.uniform(0.85, 1.25), math.radians(rng.uniform(210, 320)), 0.18
+    rows = []
+    for u in np.linspace(0.0, 1.0, 26):
+        a, q = turn * u, r * (0.62 + 0.55 * u)
+        half, lean = wide * (0.55 + 0.45 * math.sin(math.pi * min(1.0, 0.15 + 0.9 * u))), 0.5 * (u - 0.5)
+        rows.append([(e * math.cos(a), b * half + lean, e * math.sin(a)) for e, b in ((q, -1), (q, 1), (q + thick, 1), (q + thick, -1))])
+    V, F = grid(np.array(rows), close_v=True)
+    n = 4 * (len(rows) - 1)
+    V = V - (V.min(0) + V.max(0)) / 2
+    return moved((V, F + [(3, 2, 1, 0), (n, n + 1, n + 2, n + 3)]), R=rot("z", rng.uniform(0, 3.1)) @ rot("x", rng.uniform(0, 3.1)))
+
+
+def chip_radius(k):
+    return float(np.linalg.norm(np.asarray(chip(k)[0]), axis=1).max())
 
 
 def bench():
@@ -701,8 +759,8 @@ def parts() -> dict:
         "Gear": (speed_gear(), "unit", "gear", ("gear",)), "Gear cut": (gear_cap(), "unit", "gear", ("sawn gear",)), "Cone": (cone_skin(), "unit", "gear", ("cone",)),
         "Needles": (needles(), "unit", "needles", ("roller",)),
         "Shaft": (shaft(), "unit", "shaft", ("shaft",)), "Unit stand": (unit_stand(), "unit", "stand", ("black steel",)),
-        "Fork": (fork(), "unit", "fork", ("cast iron",)), "Actuator": (actuator(), "unit", "actuator", ("black steel",)),
-        "Flakes": (flakes(), "unit", "flakes", ("chip",)),
+        "Fork": (fork(), "unit", "fork", ("cast iron",)), "Fork rail": (fork_rail(), "unit", "fork_rail", ("cast iron", "rail steel")), "Actuator": (actuator(), "unit", "actuator", ("black steel",)),
+        **{f"Chip {k + 1}": (chip(k), "unit", "flakes", ("chip",)) for k in range(CHIPS)},
         "Rig shaft": (shaft(-120.0, GEAR[1] - 1.0, False), "rig", "shaft", ("shaft",)), "Rig stand": (pedestal(-82.0, -70.0, SHAFT_R + LIFT, 21.0), "rig", "stand", ("black steel",)),
         "Rig output": (rig_output(), "rig", "inertia_disc", ("disc steel",)), "Disc marks": (disc_marks(), "rig", "inertia_disc", ("dial black",)),
         "Rig frame": (rig_frame(), "rig", "stand", ("black steel",)), "Motor": (motor(-152.0, -96.0), "rig", "motor", ("motor",)),

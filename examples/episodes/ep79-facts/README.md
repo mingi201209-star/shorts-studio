@@ -1,6 +1,6 @@
 # EP.79 · Why manual gears don't grind: the synchronizer
 
-A single-cone blocking synchronizer sawn open on a garage floor, the same unit with an intermediate ring, a test rig with a heavy disc, a plate clutch, and two small dials. The shape is a typical one, not one maker's part. Everything turns in slow
+A single-cone blocking synchronizer sawn open on a garage floor, the same unit with an intermediate ring, a test rig with five heavy plates on its shaft and one like them beside it, a plate clutch, and two small dials. The shape is a typical one, not one maker's part. Everything turns in slow
 motion. The rig is drawn from the paper's description, not from a picture of it. Nothing here was measured, and nothing is a test of any one car.
 
 "Read" below means the page's or document's own text was fetched (2026-12-28, for the episode's source package) and the parts named were read. Anything less is said so. The pages were not fetched again while the film was built.
@@ -61,6 +61,9 @@ on a payment at the time of writing. The picture is then copied (`-c:v copy`) on
 | 7e · Now you know what stops the grind. | [C] and [D], see 1a |
 
 "Five times the spinning mass" is the rotating inertia on the rig's output shaft, in everyday words. The two tests ran at different speeds, forces and frictions, so the film does not compare their times.
+
+The two inertias (0.9 and 0.17 kg·m², 5.29 times) are drawn as five plates and one of the same radius; the paper does not say what its inertia looked like. How far the clutch's plate lifts in "a clutch that doesn't fully release" (a third of the gap) is the film's own choice, and so are the bending
+fork, the chips' number and size, and the colours: a cone in a gearbox is not claimed to get hot enough to turn violet. The colours are steel's temper colours and stand for heat.
 
 ## Left out
 

@@ -86,7 +86,9 @@ def test_the_numbers_are_the_sources():
         assert quote in facts, quote
     assert abs(0.9 / 0.17 - 5.29) < 0.005 and "five times the spinning mass" in text and "On a test rig" in text, "the rig's own conditions"
     assert tl.SNAP_S == 0.27 and abs(G.GAP_IN / 25.4 - 0.050) < 1e-9, "the needles meet in the measured time; the clutch opens by the source's gap"
-    assert abs((G.DISC_R / G.SMALL_R) ** 4 - 0.9 / 0.17) < 1e-9, "two discs of one thickness, of the two tests' inertias"
+    assert G.PLATES == 5 and G.SMALL_R == G.DISC_R and abs(G.PLATES * G.PLATE_T5 / G.SMALL_T - 0.9 / 0.17) < 1e-9, "one plate beside five of its own radius, of the two tests' inertias"
+    wide = [np.ptp(np.asarray(G.parts()[n][0][0], float)[:, 1]) for n in ("Rig output", "Small disc")]
+    assert abs(wide[0] - wide[1]) < 1e-6 and abs(wide[0] - 2 * G.DISC_R) < 0.02, "as large round as each other, in the meshes too"
     assert not re.search(r"2\.5|faster|0\.2 |0\.69|always", text), "the two tests are not compared"
 
 
@@ -184,8 +186,8 @@ def test_the_loop_meets_itself():
 
 
 def test_events_happen_on_their_words():
-    for line, word, label, name in ((3, "presses", "C1-press", "on_cone"), (4, "push", "D3-push", "pressed"), (4, "speeds", "D5-letsgo", "synced"), (4, "go", "D5-letsgo", "unblocked"), (5, "grip", "E1-notenough", "hot"), (5, "add", "E2-addring", "steel_in"),
-                                    (5, "0.27", "E4-027", "stopped"), (6, "release", "F2-release", "released"), (6, "0.050-inch", "F3-gap", "feeler_in"), (6, "grinds", "F5-grind", "grinding")):
+    for line, word, label, name in ((3, "presses", "C1-press", "on_cone"), (4, "push", "D3-push", "pressed"), (4, "speeds", "D5-letsgo", "synced"), (4, "go", "D5-letsgo", "unblocked"), (5, "grip", "E1-notenough", "hot"), (5, "steel", "E2-addring", "steel_in"),
+                                    (5, "0.27", "E4-027", "stopped"), (6, "release", "F2-release", "lifting"), (6, "needs", "F3-gap", "released"), (6, "0.050-inch", "F3-gap", "feeler_in"), (6, "grinds", "F5-grind", "grinding"), (7, "0.27", tl.REVEAL, "synced")):
         flips = [b["t"] for a, b in zip(every_frame(), every_frame()[1:]) if a["segment"] == b["segment"] == label and b["events"][name] and not a["events"][name]]
         assert len(flips) == 1 and tl.word_at(line, word) - 0.10 <= flips[0] <= tl.word_end(line, word) + 0.25, (label, flips)
 
@@ -205,6 +207,8 @@ def every_frame():
 FAKES = {
     "a gear as slow as its shaft from the start": ("A1-hook", lambda r, u: dict(spin=r["spin_s"])),
     "a sleeve that is already through": ("A1-hook", lambda r, u: dict(travel=sim.FULL)),
+    "the rig's 0.27 s on a single cone": ("A1-hook", lambda r, u: dict(ring="single")),
+    "the same on a single cone, a shot later": ("A2-snap", lambda r, u: dict(ring="single")),
     "needles that never meet": ("A2-snap", lambda r, u: dict(left=tl.FAST)),
     "a gear that is never dragged down": ("C2-friction", lambda r, u: dict(spin=2 * r["spin_s"])),
     "a clash with a ring in the way": ("B1-gearbox", lambda r, u: dict(ring="single")),
@@ -212,19 +216,31 @@ FAKES = {
     "a ring that never gets there": ("C1-press", lambda r, u: dict(apart=max(r["apart"], 5.0))),
     "a sleeve that goes through the ring's teeth": ("D2-roof", lambda r, u: dict(travel=r["travel"] + 4.0 * u)),
     "a push that gets the sleeve further": ("D3-push", lambda r, u: dict(travel=r["travel"] + 2.0 * u)),
+    "a push that only warms the cone": ("D3-push", lambda r, u: dict(press=0.0)),
+    "a ram that stops half way": ("D3-push", lambda r, u: dict(press=0.6 * r["press"])),
     "a block with the needles together": ("D4-nopass", lambda r, u: dict(left=r["right"])),
     "a sleeve that goes before the ring has turned back": ("D5-letsgo", lambda r, u: dict(index=G.INDEX)),
     "a ring that lets go before the speeds match": ("D5-letsgo", lambda r, u: dict(left=tl.FAST if u < 0.95 else r["left"])),
     "a sleeve that stops short": ("D6-sleeve", lambda r, u: dict(travel=min(r["travel"], 15.0))),
     "one cone that is enough": ("E1-notenough", lambda r, u: dict(left=r["right"] if u > 0.8 else r["left"])),
     "a brass ring that closes first": ("E2-addring", lambda r, u: dict(apart=0.0 if u > 0.05 else r["apart"])),
+    "five plates with nothing beside them": ("E4-mass", lambda r, u: dict(hide=("small_disc", "small_stand"))),
     "0.6 seconds": ("E4-027", lambda r, u: dict(sweep=G.TIMER_STOP * min(1.0, u * 2.21 / 0.6))),
     "a clutch that slips": ("F1-clutch", lambda r, u: dict(spin_s=0.9 * r["spin"])),
-    "a disc that spins on": ("F2-release", lambda r, u: dict(spin_s=r["spin"])),
-    "a blade that stays outside": ("F3-gap", lambda r, u: dict(blade=-16.0)),
+    "a clutch that is open before it is spoken of": ("F1-clutch", lambda r, u: dict(open=0.3 * u)),
+    "a clutch that does release": ("F2-release", lambda r, u: dict(open=r["open"] / tl.PART_WAY)),
+    "a disc that stops while the plate still drags it": ("F2-release", lambda r, u: dict(spin_s=r["spin_s"] * (1 - 0.5 * u))),
+    "a disc that spins on": ("F3-gap", lambda r, u: dict(spin_s=r["spin"])),
+    "a blade that stays outside": ("F3-gap", lambda r, u: dict(blade=tl.BLADE[0])),
+    "a blade pushed into a turning clutch": ("F3-gap", lambda r, u: dict(blade=tl.BLADE[1])),
     "a disc that stands": ("F4-drag", lambda r, u: dict(spin_s=0.0)),
     "a ring that does not wear": ("F5-grind", lambda r, u: dict(wear=0.0)),
+    "a ring that sheds nothing": ("F5-grind", lambda r, u: dict(thrown=())),
+    "a ring that hardly moves": ("F5-grind", lambda r, u: dict(index=G.INDEX - 0.3 * (G.INDEX - r["index"]))),
+    "a number over needles that stay apart": (tl.REVEAL, lambda r, u: dict(left=tl.FAST)),
+    "an answer on a single cone": (tl.REVEAL, lambda r, u: dict(ring="single")),
     "a last picture that is not the first": (tl.LOOP, lambda r, u: dict(heat=0.2)),
+    "needles that never part again": (tl.LOOP, lambda r, u: dict(left=r["right"])),
 }
 
 
@@ -260,8 +276,12 @@ def test_no_hand_no_liquid_no_spark():
 
 def test_heat_is_a_temper_colour():
     src = (PACKAGE / "sync_set.py").read_text()
-    straw, bronze = (tuple(float(v) for v in t.split(",")) for t in re.search(r"STRAW, BRONZE = \(([^)]+)\), \(([^)]+)\)", src).groups())
-    assert sum(straw) > sum(bronze) and all(a > b > c for a, b, c in (straw, bronze)), "straw first, then darker bronze"
+    straw, bronze, violet = (tuple(float(v) for v in t.split(",")) for t in re.search(r"STRAW, BRONZE, VIOLET = \(([^)]+)\), \(([^)]+)\), \(([^)]+)\)", src).groups())
+    assert sum(straw) > sum(bronze) > sum(violet) and all(a > b > c for a, b, c in (straw, bronze)), "straw first, then darker bronze"
+    assert violet[2] > violet[0] > violet[1], "and violet where it is hottest: nothing hot has the ring's own colour"
+    assert float(re.search(r'"sawn gear": temper\(.*?, 0\.36\), ([\d.]+)\)', src).group(1)) <= 1.5, "a skin on the sawn cone, not a stain through the wheel"
+    grey = [tuple(float(v) for v in t.split(",")) for t in re.findall(r'(?:machined\("S(?:leeve steel|awn sleeve teeth)", |sleeve=)\(([^)]+)\)', src)]
+    assert len(grey) == 3 and all(max(t) / min(t) < 1.25 for t in grey), "the sleeve is grey steel, not blue"
     assert '"Emission' not in src.split("def emitters")[0]
 
 
@@ -315,6 +335,13 @@ def test_cuts_on_one_part_change_the_angle():
         d = [np.subtract(c["loc"], c["target"]) for c in ends]
         turn = math.degrees(math.acos(np.clip(d[0] @ d[1] / np.linalg.norm(d[0]) / np.linalg.norm(d[1]), -1, 1)))
         assert turn >= 15, f"{a['label']} to {b['label']}: {turn:.1f} degrees"
+
+
+def test_the_two_discs_are_seen_from_another_side_than_the_rig():
+    """E3 to E4 kept its angle to within 7 degrees and read as a jump (review 1)."""
+    a, b = (next(s for s in tl.SHOTS if s["label"] == k)["cam"] for k in ("E3-rig", "E4-mass"))
+    d = [np.subtract(c["loc"], c["target"]) for c in (a, b)]
+    assert math.degrees(math.acos(d[0] @ d[1] / np.linalg.norm(d[0]) / np.linalg.norm(d[1]))) >= 25
 
 
 def test_the_silent_gaps_have_the_low_caption_band():
@@ -381,7 +408,7 @@ def shared_faces(mesh) -> list:
 def test_no_two_bodies_of_a_part_share_a_face():
     a, b = G.box((0, -5, 0), (10, 5, 10)), G.box((5, -5, 5), (15, 5, 15))
     assert shared_faces(G.join(a, b)), "two boxes flush side by side are caught"
-    for name in ("Fork", "Actuator", "Unit stand", "Clutch stand", "Clutch cover", "Bearing", "Feeler", "Rig frame", "Small stand", "Ring stand"):
+    for name in ("Fork", "Fork rail", "Small disc", "Actuator", "Unit stand", "Clutch stand", "Clutch cover", "Bearing", "Feeler", "Rig frame", "Small stand", "Ring stand"):
         assert shared_faces(G.parts()[name][0]) == [], name
 
 
@@ -410,11 +437,64 @@ def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
     assert {q for j in every for q in (j["a"], j["b"])} <= real and {q for p in sim.SEATS for q in p} <= real
     assert real - {q for j in every for q in (j["a"], j["b"])} == set(), "every part has its seat"
     joints = [part_contact.joint(**j) for j in every]
-    assert all(j["clearance"] == 0.0 for j in joints), "nothing on the bench is declared free"
+    assert all(j["clearance"] == 0.0 for j in joints), "nothing on the bench is declared free by itself"
     near = {("bench", "stand"): 0.0, ("shaft", "stand"): 0.0}
     ask = [part_contact.joint(**j) for j in sim.joints(state("A1-hook"))]
     assert part_contact.judge(["bench", "stand", "shaft"], near, ask, sim.ANCHORS) == []
     assert part_contact.judge(["bench", "stand", "shaft"], {**near, ("shaft", "stand"): 0.00075}, ask, sim.ANCHORS), "three quarters of a millimetre off its block"
+
+
+def test_only_a_ring_on_its_way_and_a_chip_in_the_air_leave_their_seats():
+    """A steel ring that is still sliding on stands off the cone by what is left of its way; a chip that has broken off falls. Nothing else, ever."""
+    for st in every_frame()[::3]:
+        off = {(j["a"], j["b"]): j["clearance"] for j in sim.joints(st) if j.get("clearance")}
+        if st["steel"] > 0:
+            assert list(off) == [("intermediate_ring", "gear")] and off["intermediate_ring", "gear"] <= (st["steel"] * G.CONE + G.LIFT) * sim.K, st["segment"]
+        else:
+            assert off == {}, st["segment"]
+        flying = any(age > 0 for _, age, _ in st["thrown"])
+        assert sim.free(st) == (("flakes",) if flying else ()) and (not flying or st["segment"] == "F5-grind")
+        seats = {frozenset((j["a"], j["b"])) for j in sim.joints(st)}
+        assert st["set"] == "show" or (frozenset(("flakes", "blocker_ring")) in seats) == (not flying)
+
+
+def test_the_chips_come_off_the_ring_and_fall_clear_of_it():
+    """Each curls out of a tooth and goes round with the ring; once off it flies outward and down, between the sleeve's end and the gear's web."""
+    rows, base = shot_rows("F5-grind"), np.asarray(G.STATIONS["unit"], float)
+    low, high = G.CHIP_X
+    for k, name in enumerate(sim.CHIPS):
+        path = [(st["thrown"][k][1], sim.pose(st)[name][:3, 3] / sim.K - base) for st in rows if name in sim.shown(st)]
+        assert path and all(low < at[0] - G.chip_radius(k) and at[0] + G.chip_radius(k) < high for _, at in path), name
+        held = [math.hypot(at[1], at[2]) for age, at in path if age <= 0]
+        assert all(G.TIP < r < G.TIP + 2.2 for r in held), f"{name} grows on the ring's rim"
+        flown = [(age, at) for age, at in path if age > 0]
+        assert all(math.hypot(*b[1][1:]) >= math.hypot(*a[1][1:]) - 0.6 for a, b in zip(flown, flown[1:])), f"{name} never comes back to the ring"
+        assert all(at[1] < -38 for _, at in path), f"{name} stays on the lens's side"
+    last = [sum(age > 0 for _, age, _ in st["thrown"]) for st in rows]
+    fallen = sum(sim.pose(rows[-1])[n][2, 3] / sim.K - base[2] < -30 for n in sim.CHIPS)
+    assert last == sorted(last) and last[0] == 0 and last[-1] == G.CHIPS and fallen >= 3
+    assert min(np.ptp(say.project(rows[-8]["cam"], G.verts(n) @ sim.pose(rows[-8])[n][:3, :3].T + sim.pose(rows[-8])[n][:3, 3])[0], axis=0).max() for n in sim.CHIPS) > 60, "big enough to be seen"
+
+
+def test_a_worn_ring_is_blunt():
+    """The ridge of each roof is ground to a flat; its flanks, where the sleeve's roofs lie, stay where they were."""
+    new, old = (np.asarray(G.blocker_ring(False, w)[0], float) for w in (0.0, 1.0))
+    assert new.shape == old.shape and 0.99 * G.BLUNT < (old - new)[:, 0].max() <= G.BLUNT + 1e-9 and np.abs((old - new)[:, 1:]).max() < 1e-9
+    a = np.degrees(np.arctan2(new[:, 1], new[:, 2]))
+    moved = (old - new)[:, 0] > 1e-6
+    flat = math.degrees(G.BLUNT / G.ROOF / G.TIP)
+    assert np.abs(G.tooth(a[moved], G.PITCH / 2)).max() <= flat + 0.01 < 1.5, "only the ridge"
+
+
+def test_the_fork_bends_and_stays_bolted():
+    """Its shoe stays in the sleeve's groove and its foot goes with the rail's clamp."""
+    straight, bent = (np.asarray(G.fork(b)[0], float) for b in (0.0, G.PUSH))
+    away = math.hypot(G.RAIL_Y, G.RAIL_Z)
+    out = (bent[:, 1] * G.RAIL_Y + bent[:, 2] * G.RAIL_Z) / away
+    shift = (bent - straight)[:, 0]
+    foot = out > G.ARM[1] - 1.0
+    assert foot.any() and np.allclose(shift[foot], G.PUSH, atol=0.05) and shift.min() >= -1e-9
+    assert np.allclose(shift[np.hypot(bent[:, 1], bent[:, 2]) < G.S_OUT + 1.0], 0.0), "nothing in the groove moves"
 
 
 def test_nothing_is_written_on_the_dials():
@@ -480,7 +560,8 @@ def test_sound_cues_sit_on_the_picture():
     plan = PLAN.read_text()
     assert set(sfx.CUES) <= labels and all(f"| {k} | {v} |" in plan for k, v in sfx.CUES.items())
     segs, rows = sfx._states()
-    assert [label for _, label in sfx._onsets(rows, "synced")] == ["A2-snap", "C2-friction", "D5-letsgo", "E4-027"]
+    assert [label for _, label in sfx._onsets(rows, "synced")] == ["A2-snap", "C2-friction", "D5-letsgo", "E4-027", tl.REVEAL]
+    assert [label for _, label in sfx._onsets(rows, "lifting")] == ["F2-release"] and [label for _, label in sfx._onsets(rows, "released")] == ["F3-gap"]
     assert [label for _, label in sfx._onsets(rows, "clash")] == ["B3-clash"] and [label for _, label in sfx._onsets(rows, "engaged")] == ["D6-sleeve"]
     events = sfx.render(int(tl.film_seconds() * sfx.SR))[1]
     for name, what in (("synced", "the needles meet"), ("engaged", "the sleeve is home"), ("released", "the spring lets the plate go")):
@@ -510,8 +591,29 @@ def test_renderer_reads_without_blender():
     from benchmarks.synchronizer import render_sync_film as R
 
     assert len(R.sources_sha()) == 64 and len(R.JOINTS) == len(sim.JOINTS) and R.tl is tl
+    src = (PACKAGE / "render_sync_film.py").read_text()
+    hashed = {Path(f).name for f in re.findall(r'"([./\w]+)"', src[src.index("files = ["):src.index("return hashlib")])}
+    drawn = "".join((PACKAGE / f"{n}.py").read_text() for n in ("render_sync_film", "sync_set", "sync_geom", "sync_sim"))
+    used = set(re.findall(r"^\s*from benchmarks(?:\.\w+)? import (\w+)", drawn, re.M)) | set(re.findall(r"^\s*from benchmarks\.\w+\.(\w+) import", drawn, re.M))
+    assert {"door_real", "wheel_world", "wheel_set", "common", "look"} <= used <= hashed, used - hashed
+    assert not hashed & {"sync_overlay", "assemble_sync_film", "sync_sfx"}, "what is laid over a frame later is not in it"
     for name in ("build", "place", "clip_check", "contact_check", "still_setup", "hero", "no_blur", "render_one", "still_camera_picture", "main"):
         assert callable(getattr(R, name))
+
+
+def test_the_lamp_behind_leaves_real_parts_alone_in_real_shots():
+    from benchmarks.synchronizer import render_sync_film as R
+
+    assert set(R.RIM_OFF) | {n for names in R.RIM_OFF_IN.values() for n in names} <= set(G.parts())
+    assert set(R.RIM_OFF_IN) <= {s["label"] for s in tl.SHOTS}
+    assert R.DAYLIGHT.rim_w > 60, "the tier's own floor, in every shot"
+
+
+def test_a_frame_is_measured_once():
+    """After the render only the pose is put back: measuring it all again cost seconds a frame and changed nothing (review 1)."""
+    src = (PACKAGE / "render_sync_film.py").read_text()
+    after = src[src.index("def main("):].split("info, real = render_one(")[1]
+    assert "pose_only(ctx, st)" in after and not re.search(r"(?<!\w)place\(", after) and after.index("pose_only(ctx, st)") < after.index("clip_check(ctx, st)") < after.index("contact_check(ctx, st)")
 
 
 def test_look_is_the_quality_tier():
@@ -670,7 +772,7 @@ def test_only_a_subjects_own_parts_are_let_through_its_view():
     """The ray casts skip a subject's own needles, faces and rings and nobody else's part, and a wheel in the section is measured where the saw left it."""
     names = {n: p for n, (_, _, p, _) in G.parts().items()}
     allowed = {"gap dial": {"dials"}, "timer": {"timer"}, "blocker ring": {"blocker_ring"}, "roof teeth": {"blocker_ring"}, "gear": {"gear"}, "gear cone": {"gear"}, "dog teeth": {"gear"}, "intermediate ring": {"intermediate_ring"}, "hub": {"hub"},
-               "pressure plate": {"pressure_plate"}, "friction disc": {"friction_disc"}, "air gap": {"pressure_plate", "friction_disc", "feeler"}, "clutch": {"friction_disc", "pressure_plate"}, "synchronizer": {"hub", "struts", "gear", "blocker_ring"}}
+               "pressure plate": {"pressure_plate"}, "friction disc": {"friction_disc"}, "air gap": {"pressure_plate", "friction_disc", "feeler"}, "clutch": {"flywheel", "clutch_cover", "friction_disc", "pressure_plate"}, "synchronizer": {"hub", "struts", "gear", "blocker_ring"}}
     assert set(sim.OWN) == set(allowed)
     for name, parts in sim.OWN.items():
         assert name in sim.GROUPS and {names[p] for p in parts} <= allowed[name], name
@@ -714,14 +816,20 @@ def test_the_cards_stand_clear_of_the_sawn_sleeve():
     from benchmarks.elk_test import elk_overlay
     from benchmarks.synchronizer import sync_overlay
 
-    def rows(y):
-        im = np.asarray(sync_overlay.card(Image.new("RGB", (1080, 1920)), "0.27 SEC", 1.0, y)).min(2)
+    def rows(text):
+        im = np.asarray(sync_overlay.card(Image.new("RGB", (1080, 1920)), text, 1.0)).min(2)
         return np.flatnonzero((im > 235).any(1))
 
-    st = tl.frame_state(0)
-    sleeve = [V for n in ("Sleeve cut",) for V in [G.verts(n) @ sim.pose(st)[n][:3, :3].T + sim.pose(st)[n][:3, 3]]][0]
-    px, _ = say.project(st["cam"], sleeve[sleeve[:, 2] > sim.G.AXIS * sim.K + 0.05])
+    def top(st, *names):
+        """How high in the picture these parts reach, as the saw left them."""
+        P = sim.pose(st)
+        return min(say.project(st["cam"], sim.cut_away(st, n, G.verts(n) @ P[n][:3, :3].T + P[n][:3, 3]))[0][:, 1].min() for n in names)
+
     _, _, py, r, *_ = tl.DIALS["A1-hook"][0]
-    at = rows(sync_overlay.CARD_Y)
-    assert py + r < at.min() and at.max() < px[:, 1].min(), (py + r, at.min(), at.max(), px[:, 1].min())
+    at, name, gap = (rows(text) for text in ("0.27 SEC", "SHIFT SLEEVE", "0.050 IN"))
+    assert py + r < at.min() and at.max() < top(tl.frame_state(0), "Sleeve cut")
+    named = [st for st in shot_rows("D6-sleeve") if st["card"] == "SHIFT SLEEVE"]
+    assert named and all(name.max() + 10 < top(st, "Sleeve", "Sleeve cut", "Ring", "Ring cut") for st in named), "the card that names the sleeve covers neither it nor the ring (review 1: 37.5 % of the ring)"
+    for st in shot_rows("F3-gap")[::6]:
+        assert not st["card"] or gap.max() < top(st, "Friction cut"), "nor the gap"
     assert elk_overlay.CARD_Y == 470, "the shared layer is left as it was"

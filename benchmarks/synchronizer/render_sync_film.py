@@ -54,10 +54,11 @@ ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 RIM_OFF = ("Gear", "Cone", "Clutch cover", "Flywheel")  # what the lamp behind the subject does not light (see unlit_by_rim)
+RIM_OFF_IN = {"D3-push": ("Hub cut", "Sleeve cut", "Sleeve teeth", "Sleeve")}  # nor, seen from as high as there, these: it lay on their level faces like a mirror's flash
 FILL = {}  # W at a metre, over the key's own (by shot)
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the film's own exposure (by shot)
-NO_BEVEL = ("Hub", "Sleeve", "Ring", "Wide ring", "Mid ring", "Gear", "Cone", "Needles", "Spring", "Pivot", "Bearing nose", "Flakes", "Friction disc", "Disc marks", "Bench", "Gap band", "Sweep", "Dial face", "Timer face", "Dial post", "Timer post", "Dial arm", "Timer arm", "Sleeve teeth",
+NO_BEVEL = ("Hub", "Sleeve", "Ring", "Wide ring", "Mid ring", "Gear", "Cone", "Needles", "Spring", "Pivot", "Bearing nose", *sim.CHIPS, "Friction disc", "Disc marks", "Bench", "Gap band", "Sweep", "Dial face", "Timer face", "Dial post", "Timer post", "Dial arm", "Timer arm", "Sleeve teeth",
             "Needle gear", "Needle shaft", "Timer hand", *(n for n in G.parts() if n.endswith(" cut")))
 # (toothed rings whose edges are drawn in the mesh, sawn faces a fifth of a millimetre thick, thin or stretched things: a bevel would eat them)
 
@@ -80,7 +81,8 @@ def arguments():
 
 
 def sources_sha():
-    files = ["render_sync_film", "sync_set", "sync_geom", "sync_sim", "sync_timeline", "sync_say_show", "sync_assets", "../turbocharger/turbo_set", "../turbocharger/turbo_geom", "../part_contact", "../muffler_drain/muffler_geom", "../realism/look", "../realism/params"]
+    files = ["render_sync_film", "sync_set", "sync_geom", "sync_sim", "sync_timeline", "sync_say_show", "sync_assets", "../turbocharger/turbo_set", "../turbocharger/turbo_geom", "../part_contact", "../muffler_drain/muffler_geom", "../realism/look", "../realism/params",
+             "../doorhandle/door_real", "../wheel_off/wheel_world", "../wheel_off/wheel_set", "../lf02_moon/common"]  # (what draws a frame; the edit's own layers are not in it)
     return hashlib.sha256(b"".join((HERE / (f + ".py")).read_bytes() for f in files)).hexdigest()
 
 
@@ -125,23 +127,24 @@ def build(source=None, samples=16, fx=True, trees=False):
     Mt = TS.materials()
     objs = TS.build_parts(Mt)
     yard = TS.build_yard(Mt, source)
+    gap_lamp = TS.gap_lamp(sc)
     bpy.context.view_layer.update()
-    ctx = dict(sc=sc, cam=cam, objs=objs, yard=yard, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
+    ctx = dict(sc=sc, cam=cam, objs=objs, yard=yard, light=light, gap_lamp=gap_lamp, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in NO_BEVEL], R=DAYLIGHT, world="keep")
-    unlit_by_rim(ctx["realism"].rim.obj, [objs[n] for n in RIM_OFF])
+    ctx["unlit"] = {shot: unlit_by_rim([objs[n] for n in (*RIM_OFF, *more)]) for shot, more in {None: (), **RIM_OFF_IN}.items()}
     ctx["emitters"] = TS.emitters()
     ctx["cards"] = force_gpu(sc)
     return ctx
 
 
-def unlit_by_rim(lamp, targets):
-    """The lamp behind the subject leaves these alone: it stands a hand's width from them and burnt their teeth to white paper."""
+def unlit_by_rim(targets):
+    """What the lamp behind the subject leaves alone (its receivers): it stands a hand's width from them and burnt their teeth to white paper."""
     rest = bpy.data.collections.new("Rim leaves alone")
     for o in targets:
         rest.objects.link(o)
-    lamp.light_linking.receiver_collection = rest
     for link in rest.collection_objects:
         link.light_linking.link_state = "EXCLUDE"
+    return rest
 
 
 def film_light(ctx):
@@ -163,7 +166,7 @@ def px(ctx, p) -> list[float] | None:
 
 
 def _local(ctx, name) -> np.ndarray:
-    """An object's own mesh points (metres, in its own frame), read once: nothing on the bench changes its mesh."""
+    """An object's own mesh points (metres, in its own frame), read once until it changes its shape (pose_only)."""
     known = ctx.setdefault("local", {})
     if name not in known:
         o = ctx["objs"][name]
@@ -289,11 +292,13 @@ def pose_only(ctx, st):
     for o in shown:
         if o.name in STATED:  # (what a material reads: the cone's warmth, the ring's wear, whether the sleeve's window is shut)
             o.color = (st["heat"], st["wear"], 0.0, 0.0 if st["window"] else 1.0)
+    TS.aim_gap_lamp(ctx["gap_lamp"], st)
+    ctx["realism"].rim.obj.light_linking.receiver_collection = ctx["unlit"].get(st["segment"], ctx["unlit"][None])
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 400.0))
     ctx["cam"].rotation_quaternion = _aim(st["cam"])
-    ctx["shown"], ctx["whole"], ctx["slope"] = shown, st["set"] == "show", round(st["open"], 4)
+    ctx["shown"], ctx["whole"] = shown, st["set"] == "show"
     bpy.context.view_layer.update()
 
 
@@ -309,7 +314,7 @@ def place(ctx, st):
     measured = {n: _group_verts(ctx, st, n) for n in names}
     ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}  # (what the still check's set views look at)
     ctx["points"] = {n: V for n, (V, _) in measured.items()}
-    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "spin", "events", "hide", "props", "ring", "window", *tl.ACTS)}
+    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "spin", "events", "hide", "props", "ring", "window", "thrown", *tl.ACTS)}
     info["points"] = {}
     boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
     info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))
@@ -420,7 +425,7 @@ def gaps(ctx) -> tuple[list, dict]:
         if not any(np.all(la <= hb) and np.all(lb <= ha) for la, ha in box[a] for lb, hb in box[b]):
             continue
         first = by[a][0].matrix_world.inverted()
-        key = (a, b, tuple((o.name, tuple(round(v, 6) for row in first @ o.matrix_world for v in row)) for o in by[a] + by[b]), ctx["slope"] if "spring" in (a, b) else 0.0)
+        key = (a, b, tuple((o.name, o.get("shape", ""), tuple(round(v, 6) for row in first @ o.matrix_world for v in row)) for o in by[a] + by[b]))
         if key not in ctx["pairs"]:
             ctx["pairs"][key] = least(ctx, by[a], by[b])
         if ctx["pairs"][key] is not None:
@@ -429,9 +434,9 @@ def gaps(ctx) -> tuple[list, dict]:
 
 
 def contact_check(ctx, st=None):
-    """Every part on its seat (benchmarks/part_contact.py); nothing on the bench is free."""
+    """Every part on its seat (benchmarks/part_contact.py); only a chip that has broken off the ring may be in the air."""
     parts, near = gaps(ctx)
-    return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS)
+    return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS, free=() if st is None else sim.free(st))
 
 
 def clip_check(ctx, st=None):
@@ -519,7 +524,7 @@ def main():
         if a.probe:
             print("SYNC_PROBE " + json.dumps({"frame": f, "segment": st["segment"], "s": round(time.time() - t0, 1), "part_visible": info.get("part_visible"), "box": info["subject_box"], "dof": real["dof"]}), flush=True)
             continue
-        place(ctx, st)
+        pose_only(ctx, st)  # (back from the blur's last neighbour; what was measured before the render still stands)
         info["clips"] = clip_check(ctx, st)  # (every rendered frame carries its clip and contact checks)
         info["gaps"] = contact_check(ctx, st)
         print("SYNC_CLIP " + json.dumps({"frame": f, "segment": st["segment"], "clips": info["clips"], "gaps": info["gaps"]}), flush=True)

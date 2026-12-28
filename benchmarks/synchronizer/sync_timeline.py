@@ -230,20 +230,20 @@ SHOTS = [
     shot("C3-blocker", (3, "that's"), look("show", (-4, 0, 4), -52, 14, 128, 0.0), "BLOCKER RING", part="blocker ring", push=0.08),
     shot("D1-holdback", (4,), look("unit", (-10, 0, 8), -30, 13, 134, 0.05), subject="shift sleeve", push=0.07),
     shot("D2-roof", (4, "its"), look("unit", (-3, -44, -10), -7, 19, 40, 0.07), part="roof teeth"),
-    shot("D3-push", (4, "push"), look("unit", (-8, 0, 22), 29, 10, 78, 0.06), part="blocker ring", push=0.10),
+    shot("D3-push", (4, "push"), look("unit", (-12, 10, 22), 22, 32, 104, 0.13), part="blocker ring", push=0.08),
     shot("D4-nopass", (4, "and"), look("unit", (-4, -44, -10), -20, 15, 41, 0.05), part="roof teeth"),
     shot("D5-letsgo", (4, "speeds"), look("unit", (0, -44, -10), 9, 17, 39, 0.05), part="roof teeth", push=0.04),
-    shot("D6-sleeve", (4, "that's"), look("unit", (-6, 0, -4), -33, 14, 118, 0.05), "SHIFT SLEEVE", part="shift sleeve", push=0.08),
+    shot("D6-sleeve", (4, "that's"), look("unit", (-6, 0, -4), -33, 14, 126, -0.06), "SHIFT SLEEVE", part="shift sleeve", push=0.06),
     shot("E1-notenough", (5,), look("unit", (4, 0, 22), 20, 8, 72, 0.05), part="gear cone"),
     shot("E2-addring", (5, "add"), look("unit", (-8, 0, 18), -22, 10, 88, 0.06), part="intermediate ring", push=0.08),
-    shot("E3-rig", (5, "on"), look("rig", (4, 0, -8), 33, 13, 262, 0.05), subject="test rig"),
-    shot("E4-mass", (5, "five"), look("rig", (92, -55, -14), 40, 12, 222, 0.05), subject="inertia disc", close=True),
+    shot("E3-rig", (5, "on"), look("rig", (-4, 0, -8), 8, 11, 286, 0.05), subject="test rig"),
+    shot("E4-mass", (5, "five"), look("rig", (67, -61, -12), 40, 14, 212, 0.05), subject="inertia disc", close=True),
     shot("E4-027", (5, "in"), look("rig", (30, 0, -4), 14, 8, 170, 0.05), subject="gap dial", close=True, push=0.06),
     shot("E5-intermediate", (5, "that's"), look("show", (-4, 0, 4), 47, 14, 112, 0.02), "INTERMEDIATE RING", part="intermediate ring", push=0.08),
-    shot("F1-clutch", (6,), look("clutch", (8, 0, 0), 30, 11, 158, 0.04), subject="clutch", push=0.07),
+    shot("F1-clutch", (6,), look("clutch", (-3, 0, 12), -17, 9, 74, 0.03), subject="clutch", push=0.05),
     shot("F2-release", (6, "a"), look("clutch", (9, 0, 46), -17, 8, 37, 0.05), part="pressure plate"),
-    shot("F3-gap", (6, "it"), look("clutch", (5, 0, 47), 24, 10, 40, 0.05), part="air gap", push=0.10),
-    shot("F4-drag", (6, "or"), look("clutch", (44, 0, 8), 41, 11, 152, 0.05), subject="friction disc", push=0.07),
+    shot("F3-gap", (6, "it"), look("clutch", (5, 0, 47), -17, 10, 24, 0.0), part="air gap", push=0.08),
+    shot("F4-drag", (6, "or"), look("clutch", (12, 0, 24), -22, 11, 50, 0.05), subject="friction disc", push=0.07),
     shot("F5-grind", (6, "and"), look("unit", (-2, -44, -10), 12, 18, 38, 0.07), part="roof teeth", push=0.08),
     shot("G1-flash1", (7,), look("unit", (-4, 0, 22), 17, 8, 62, 0.05), part="blocker ring", push=0.10),
     shot("G2-flash2", (7, "an"), look("unit", (-4, 0, 20), -18, 9, 66, 0.05), part="intermediate ring", push=0.08),
@@ -283,7 +283,7 @@ def corner(cam, station, px, py, radius, y=100.0, side=0):
 DIALS = {  # shot: ((which, px, py, radius px, plane, the side its arm comes from),)
     "A1-hook": (("dial", 800, 190, 138, 100.0),), "A2-snap": (("dial", 800, 190, 138, 100.0),), "B1-gearbox": (("dial", 250, 300, 170, 100.0),), "B2-gap": (("dial", 845, 300, 185, -71.0, 1),),
     "C2-friction": (("dial", 250, 185, 148, 100.0),), "D4-nopass": (("dial", 845, 300, 185, -65.0, 1),), "D5-letsgo": (("dial", 235, 300, 185, -59.0, -1),), "E1-notenough": (("dial", 235, 168, 140, 100.0),),
-    "E3-rig": (("dial", 760, 330, 175, 100.0),), "E4-027": (("dial", 290, 830, 210, -165.0, -1), ("timer", 790, 830, 210, -165.0, 1)),
+    "E3-rig": (("dial", 760, 330, 175, 100.0),), "E4-027": (("dial", 290, 1010, 165, -165.0, -1), ("timer", 790, 1010, 165, -165.0, 1)),
 }
 DIALS[REVEAL] = DIALS[LOOP] = DIALS["A1-hook"]
 
@@ -297,18 +297,21 @@ def props(label) -> tuple:
 
 # ---------------------------------------------------------------- one frame
 
-REST = dict(spin_s=0.0, index=0.0, travel=0.0, apart=0.0, steel=0.0, press=0.0, heat=0.0, wear=0.0, left=0.0, right=0.0, sweep=0.0, open=0.0, blade=-16.0, ring="single", window=False, props=(), hide=())
+REST = dict(spin_s=0.0, index=0.0, travel=0.0, apart=0.0, steel=0.0, press=0.0, heat=0.0, wear=0.0, left=0.0, right=0.0, sweep=0.0, open=0.0, blade=-15.0, ring="single", window=False, thrown=(), props=(), hide=())
 ACTS = ("spin_s", "index", "travel", "apart", "steel", "press", "heat", "wear", "left", "right", "sweep", "open", "blade")
 # (numbers in every frame's record, checked against the timeline by the assembly.) spin, spin_s: degrees the gear and the shaft's side have turned (in the clutch: the engine
 # and the friction disc); index: how far the ring has been dragged round against the hub; travel: the sleeve's, from neutral; apart: how far the hub's side stands off along the
-# shaft; steel: how far the intermediate ring is from its seat; press: how hard the fork pushes, 0..1; heat: the cone's temper colour; wear: the ring's; left, right: the gear's
+# shaft; steel: how far the intermediate ring is from its seat; press: how far the ram drives the fork's rail on, 0..1 of G.PUSH; heat: the cone's temper colour; wear: the ring's; left, right: the gear's
 # and the shaft's needles; sweep: the timer's hand; open: how far the clutch's plate has lifted; blade: the feeler's tip behind the cut
 
 FAST, SLOW = 0.80, 0.40  # where the needles stand: the gear spins twice as fast as the shaft it has to join
 SNAP_S = 0.27  # the needles meet in the rig's own time
+PART_S = 0.90  # and part again over this, after the last word, for the first frame
+PART_WAY = 0.30  # of the clutch's gap: a clutch that doesn't fully release
+BLADE = (-15.0, 6.0)  # the feeler's tip before and after: out of the picture, home in the gap
 SET_OF = {"C3-blocker": "show", "E5-intermediate": "show", "E3-rig": "rig", "E4-mass": "rig", "E4-027": "rig", "F1-clutch": "clutch", "F2-release": "clutch", "F3-gap": "clutch", "F4-drag": "clutch"}
 SLOWED = {"B3-clash": 0.62, "D2-roof": 0.30, "D4-nopass": 0.30, "D5-letsgo": 0.36, "D6-sleeve": 0.70, "F5-grind": 0.45, "G1-flash1": 0.7, "G2-flash2": 0.7}  # slower still where teeth are read close
-NO_FORK = ("fork", "actuator")
+NO_FORK = ("fork", "fork_rail", "actuator")
 NO_FEELER = ("feeler", "feeler_stand")
 CLASH_AT = sim.clash_at(G.PITCH / 2)  # the first touch: roof on roof
 
@@ -350,12 +353,16 @@ def _set_state(label, t, t0, t1) -> dict:
     held = dict(index=G.INDEX, travel=sim.BLOCKED)
     turns()
     if label in OPENS:
-        s.update(held, heat=0.6)
+        s.update(held, ring="double", heat=0.6)
+        if label != "A1-hook":  # (the gear is dragged down on the number, and let go again once the last word is over)
+            meet, part = word_at(7, "0.27") + 0.10, word_end(7, "grind") + 0.05
+            lost = lambda x: gained((x - meet) * FPS, SNAP_S * FPS, 0.5) - gained((x - part) * FPS, PART_S * FPS, 0.5)  # noqa: E731
+            s.update(left=FAST + (SLOW - FAST) * (ease((t - meet) / SNAP_S) - ease((t - part) / PART_S)), turned=step * (n - lost(t) + lost(film_seconds())))
     elif label == "A2-snap":
         turns(word_at(1, "seconds") + 0.22)
-        s.update(held, heat=0.6)
+        s.update(held, ring="double", heat=0.6)
     elif label in ("B1-gearbox", "B2-gap"):
-        s.update(ring="none")
+        s.update(ring="none", window=label == "B2-gap")
     elif label == "B3-clash":  # shoved in with no ring: each of the gear's teeth that comes by throws it back
         reach = ease((t - word_at(2, "shove") + 0.06) / ((word_at(2, "clash") - word_at(2, "shove") + 0.08) / 0.634)) * CLASH_AT / 0.698
         s.update(ring="none", window=True, wanted=reach, travel=min(reach, sim.clash_at(s["turned"] - s["spin_s"])))
@@ -369,14 +376,14 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label in ("C3-blocker", "E5-intermediate"):
         s.update(ring="single" if label[0] == "C" else "double", spin_s=0.42 * step * n)
     elif label == "D1-holdback":
-        s.update(index=G.INDEX, heat=0.3, travel=sim.BLOCKED * ease((t - t0 - 0.05) / (word_at(4, "holds") + 0.18 - t0 - 0.05)))
+        s.update(index=G.INDEX, window=True, heat=0.3, travel=sim.BLOCKED * ease((t - t0 - 0.05) / (word_at(4, "holds") + 0.18 - t0 - 0.05)))
     elif label == "D2-roof":
         b = word_at(4, "block")
         indexed(b - 0.30)
         s.update(window=True, heat=0.5)
     elif label == "D3-push":
         w = go(4, "push", 1, -0.02, 0.30)
-        s.update(held, press=w, heat=0.5 + 0.5 * go(4, "grips", 1, -0.12, 0.40))
+        s.update(held, window=True, press=w, heat=0.5 + 0.5 * go(4, "grips", 1, -0.12, 0.40))
     elif label == "D4-nopass":
         rock = 0.5 * math.sin(2 * math.pi * 3.1 * (t - t0))
         s.update(held, window=True, press=1.0, heat=1.0, spin_s=s["spin_s"] + rock)
@@ -384,31 +391,40 @@ def _set_state(label, t, t0, t1) -> dict:
         turns(word_at(4, "speeds") + 0.02)
         i = G.INDEX * (1 - go(4, "lets", 1, -0.04, 0.24))
         reach = sim.BLOCKED + (14.0 - sim.BLOCKED) * go(4, "go", 1, -0.10, 0.42)
-        s.update(window=True, index=i, travel=min(reach, sim.blocked_at(i) or reach), heat=1.0 - 0.7 * ease((t - t0) / (t1 - t0)))
+        x = min(reach, sim.blocked_at(i) or reach)
+        s.update(window=True, index=i, travel=x, press=pushed(x), heat=1.0 - 0.7 * ease((t - t0) / (t1 - t0)))
     elif label == "D6-sleeve":  # (their teeth stand between each other's now: gear and shaft turn as one)
         s.update(left=SLOW, turned=s["spin_s"], travel=14.0 + (sim.FULL - 14.0) * ease((t - t0 - 0.06) / 0.34), heat=0.2)
     elif label == "E1-notenough":
         s.update(held, press=1.0, heat=0.60 * ease((t - t0) / (word_at(5, "grip") - t0)) + 0.40 * go(5, "grip", 1, -0.10, 0.36), left=FAST - 0.03 * ease((t - t0) / (t1 - t0)))
     elif label == "E2-addring":
-        s.update(ring="double", hide=NO_FORK, steel=6.0 * (1 - go(5, "add", 1, 0.02, 0.24)), apart=sim.APART * (1 - ease((t - word_at(5, "ring") + 0.05) / 0.62)))
-    elif label in ("E3-rig", "E4-mass"):
-        s.update(held, ring="double", heat=0.3)
+        s.update(ring="double", hide=NO_FORK, steel=14.0 * (1 - go(5, "add", 1, 0.02, 0.50)), apart=sim.APART * (1 - ease((t - word_at(5, "ring") + 0.05) / 0.62)))
+    elif label in ("E3-rig", "E4-mass"):  # (the smaller test's plate comes in where the two are compared)
+        s.update(held, ring="double", heat=0.3, hide=("small_disc", "small_stand") if label == "E3-rig" else ())
     elif label == "E4-027":
         a = word_at(5, "0.27") + 0.06
         turns(a)
         s.update(held, hide=("small_disc", "small_stand"), ring="double", heat=0.5, sweep=G.TIMER_STOP * max(0.0, min(1.0, (t - a) / SNAP_S)))
     elif label == "F1-clutch":
-        s.update(hide=NO_FEELER, spin_s=s["turned"], open=0.30 * ease((t - word_at(6, "gearbox") + 0.05) / 0.5))
-    elif label == "F2-release":  # the plate lifts, and the disc it let go of runs down
-        a = word_at(6, "release") - 0.08
-        s.update(hide=NO_FEELER, open=0.30 + 0.70 * ease((t - a) / 0.26), spin_s=s["turned"] - step * gained((t - a - 0.05) * FPS, 14.0, 1.0))
-    elif label == "F3-gap":
-        s.update(open=1.0, turned=0.0, spin_s=0.0, blade=-16.0 + 25.0 * ease((t - word_at(6, "0.050-inch") - 0.10) / 0.55))
+        s.update(hide=NO_FEELER, spin_s=s["turned"])
+    elif label == "F2-release":  # the plate lifts a third of the way: too little, and the disc turns on with the engine
+        s.update(hide=NO_FEELER, open=PART_WAY * go(6, "release", 1, -0.05, 0.30), spin_s=s["turned"])
+    elif label == "F3-gap":  # now the whole way: the disc runs down, the engine after it, and only then the blade goes in
+        a = word_at(6, "it") + 0.11
+        s.update(open=PART_WAY + (1 - PART_WAY) * ease((t - a) / 0.26), turned=step * (n - gained((t - a - 0.28) * FPS, 0.44 * FPS, 1.0)), spin_s=step * (n - gained((t - a - 0.10) * FPS, 0.30 * FPS, 1.0)),
+                 blade=BLADE[0] + (BLADE[1] - BLADE[0]) * ease((t - word_at(6, "0.050-inch") - 0.46) / 0.90))
     elif label == "F4-drag":  # the plate comes back until it touches: the disc is dragged along again
         s.update(hide=NO_FEELER, open=1.0 - ease((t - t0) / 0.36), spin_s=step * gained(n - 0.22 * FPS, 6.0, 1.0))
-    elif label == "F5-grind":
-        i = G.INDEX - 0.45 * abs(math.sin(2 * math.pi * 5.3 * (t - t0)))
-        s.update(window=True, press=1.0, index=i, travel=sim.blocked_at(i), heat=1.0, wear=go(6, "grinds", 1, -0.06, 0.24))
+    elif label == "F5-grind":  # the ring is hammered back and forth under the sleeve's roofs, and sheds chips
+        index = lambda x: G.INDEX - 1.5 * abs(math.sin(2 * math.pi * 3.1 * (x - t0)))  # noqa: E731
+        i, first = index(t), word_at(6, "grinds") - 0.06
+        chips = []
+        for k in range(G.CHIPS):
+            born = first + 0.085 * k
+            off = born + 0.14
+            chips.append((ease((t - born) / 0.14), max(0.0, t - off), 0.5 * step * (off - t0) * FPS + index(off)))
+        x = sim.blocked_at(i)
+        s.update(window=True, index=i, travel=x, press=pushed(x), heat=1.0, wear=go(6, "grinds", 1, -0.06, 0.24), thrown=tuple(chips))
     elif label == "G1-flash1":
         s.update(held, heat=0.3 + 0.7 * ease((t - t0) / 0.5), press=1.0)
     elif label == "G2-flash2":
@@ -417,6 +433,11 @@ def _set_state(label, t, t0, t1) -> dict:
 
 
 OPENS = ("A1-hook", REVEAL, LOOP)
+
+
+def pushed(travel) -> float:
+    """How far the ram still stands ahead of a sleeve that gives way under it (press): it holds its own place, G.PUSH past the block."""
+    return max(0.0, min(1.0, 1.0 - (travel - sim.BLOCKED) / G.PUSH))
 
 
 def clock_of(label, t) -> float:
@@ -465,7 +486,7 @@ def events(st, wanted=0.0) -> dict:
     """Plain facts that flip when the thing said happens, read off the pose's own numbers."""
     return dict(synced=abs(st["left"] - st["right"]) < 0.02, pushed=st["travel"] > 1.5, clash=wanted >= CLASH_AT and st["ring"] == "none", on_cone=st["apart"] < 0.5 and st["ring"] != "none", dragged=st["index"] > 3.0,
                 blocked=st["index"] > 3.0 and st["travel"] > sim.BLOCKED - 0.1, pressed=st["press"] > 0.5, hot=st["heat"] > 0.75, unblocked=st["ring"] != "none" and st["index"] < 1.0 and st["travel"] > sim.BLOCKED + 1.0,
-                engaged=st["travel"] > sim.FULL - 1.0 and st["ring"] != "none", steel_in=st["steel"] < 0.5, released=st["open"] > 0.9, feeler_in=st["blade"] > 7.0, grinding=st["wear"] > 0.5, stopped=st["sweep"] >= G.TIMER_STOP - 1e-6)
+                engaged=st["travel"] > sim.FULL - 1.0 and st["ring"] != "none", steel_in=st["steel"] < 0.5, lifting=st["open"] > 0.15, released=st["open"] > 0.9, feeler_in=st["blade"] > 4.0, grinding=st["wear"] > 0.5, stopped=st["sweep"] >= G.TIMER_STOP - 1e-6)
 
 
 # ---------------------------------------------------------------- gates
@@ -584,34 +605,56 @@ def visible_action(rows=None):
         meet = [r["t"] for r in a if 0.02 < r["left"] - r["right"] < FAST - SLOW - 0.02]
         return ev("stopped")(a) and ev("synced")(a) and all(v and v[-1] - v[0] < SNAP_S for v in (run, meet))
 
+    def part_way(a):
+        """The plate lifts, by a third of the gap and no more; the friction disc never leaves the engine's pace."""
+        return ev("lifting")(a) and a[0]["open"] == 0 and max(r["open"] for r in a) <= PART_WAY + 1e-9 and as_one(a)
+
     def runs_down(a):
-        """The plate lifts by the whole gap, and the friction disc stops while the engine turns on."""
+        """The plate lifts by the whole gap, the friction disc stops while the engine still turns, and the blade goes in where nothing turns."""
         e, d = (np.diff([r[k] for r in a]) for k in ("spin", "spin_s"))
-        return ev("released")(a) and abs(d[0] - e[0]) < 1e-6 and abs(d[-1]) < 1e-6 and e.min() > 1.0
+        rest = next((k for k, v in enumerate(d) if abs(v) < 1e-6), None)
+        still = next((k for k, v in enumerate(e) if abs(v) < 1e-6), None)
+        return a[0]["open"] < 0.5 and ev("released")(a) and abs(d[0] - e[0]) < 1e-6 and None not in (rest, still) and still - rest >= 6 and np.abs(d[rest:]).max() < 1e-6 and np.abs(e[still:]).max() < 1e-6 and all(r["blade"] < 0 for r in a[:still])
+
+    def driven(a):
+        """The ram drives the fork's rail on by its whole push; the sleeve does not move at all, so the arm between them bends."""
+        rail, sleeve = ([sim.pose(r)[n][0, 3] / sim.K for r in (a[0], a[-1])] for n in ("Fork rail", "Sleeve"))
+        return a[0]["press"] < 0.05 and abs(rail[1] - rail[0] - G.PUSH * (a[-1]["press"] - a[0]["press"])) < 1e-6 and rail[1] - rail[0] > 0.95 * G.PUSH and abs(sleeve[1] - sleeve[0]) < 1e-6
 
     def dragged_along(a):
         e, d = (np.diff([r[k] for r in a]) for k in ("spin", "spin_s"))
         return a[0]["open"] > 0.9 and a[-1]["open"] == 0 and d[0] < 0.1 * e[0] and abs(d[-1] - e[-1]) < 1e-6
 
-    def as_opening(a):
+    def opens_like(a):
+        """The opening's own picture but for the gear's pace: the double cone, the sleeve stopped on its roofs, the same dial."""
         o = by["A1-hook"][0]
-        return all(r[k] == o[k] for r in a for k in ACTS if k != "spin_s") and all(r["props"] == o["props"] for r in a) and two_speeds(a)
+        return all(r[k] == o[k] for r in a for k in ACTS if k not in ("spin_s", "left")) and all(r["ring"] == o["ring"] == "double" and r["props"] == o["props"] for r in a)
+
+    def in_time(a):
+        run = [r["t"] for r in a if 0.02 < r["left"] - r["right"] < FAST - SLOW - 0.02]
+        return bool(run) and run[-1] - run[0] < SNAP_S
+
+    def back_to_the_start(a):
+        """Together while it is said, then apart again; the last frame is frame 0's own state."""
+        o, v = by["A1-hook"][0], [r["left"] - r["right"] for r in a]
+        g, d = (np.diff([r[k] for r in a]) for k in ("spin", "spin_s"))
+        return abs(v[0]) < 1e-6 and all(y >= x - 1e-9 for x, y in zip(v, v[1:])) and a[-1]["left"] == o["left"] and abs(g[0] - d[0]) < 1e-6 and abs(g[-1] - 2 * d[-1]) < 1e-6
 
     for label, what, ok in [
-        ("A1-hook", "the gear turning twice as fast as the shaft, the sleeve stopped on the ring's roofs, from frame 0", all_of(two_speeds, stopped_on_roofs, lambda a: a[0]["card"] == SHOTS[0]["card"])),
-        ("A2-snap", "the needles meeting", all_of(ev("synced"), dragged_down, stopped_on_roofs)), ("B1-gearbox", "gear and shaft at two speeds, no ring", all_of(two_speeds, lambda a: a[0]["ring"] == "none")),
+        ("A1-hook", "the gear turning twice as fast as the shaft, the sleeve stopped on the ring's roofs, from frame 0", all_of(two_speeds, stopped_on_roofs, opens_like, lambda a: a[0]["card"] == SHOTS[0]["card"])),
+        ("A2-snap", "the needles meeting on the double cone", all_of(ev("synced"), dragged_down, stopped_on_roofs, lambda a: a[0]["ring"] == "double")), ("B1-gearbox", "gear and shaft at two speeds, no ring", all_of(two_speeds, lambda a: a[0]["ring"] == "none")),
         ("B2-gap", "two rows of teeth at two speeds", all_of(two_speeds, holds("synced", False))), ("B3-clash", "the sleeve thrown back by the gear's teeth", thrown_back),
         ("C1-press", "the ring going onto the cone", all_of(closes, ev("on_cone"))), ("C2-friction", "the gear dragged to the shaft's speed", all_of(dragged_down, ev("synced"), ev("dragged"), lambda a: a[-1]["heat"] > 0.45)),
         ("C3-blocker", "the ring by itself", lambda a: a[0]["set"] == "show" and a[0]["ring"] == "single"), ("D1-holdback", "the sleeve coming up and stopping", ev("blocked")),
         ("D2-roof", "the ring dragged round, and the sleeve stopped on its roofs", all_of(ev("blocked"), lambda a: min(tooth_gap(r) for r in a) > -1e-6)),
-        ("D3-push", "pushed harder, and the sleeve no further", all_of(ev("pressed"), ev("hot"), stopped_on_roofs)), ("D4-nopass", "the sleeve still stopped, the needles still apart", all_of(stopped_on_roofs, holds("synced", False))),
+        ("D3-push", "the ram driven on, the fork bent, and the sleeve no further", all_of(ev("pressed"), ev("hot"), stopped_on_roofs, driven)), ("D4-nopass", "the sleeve still stopped, the needles still apart", all_of(stopped_on_roofs, holds("synced", False))),
         ("D5-letsgo", "speeds matching, then the ring turning back, then the sleeve going through", all_of(ev("synced"), ev("unblocked"), lets_go)), ("D6-sleeve", "the sleeve home over the gear's teeth, all as one", all_of(ev("engaged"), as_one)),
         ("E1-notenough", "one cone getting hot and the needles staying apart", all_of(ev("hot"), holds("synced", False), stopped_on_roofs)), ("E2-addring", "the steel ring going between the cones", steel_first),
         ("E3-rig", "the rig's disc turning, the needles apart", all_of(two_speeds, holds("synced", False))), ("E4-mass", "the big disc turning beside the small one", all_of(two_speeds, lambda a: "Small disc" in sim.pose(a[0]))),
         ("E4-027", "the needles meeting in 0.27 s by the timer", timed), ("E5-intermediate", "the steel ring by itself", lambda a: a[0]["set"] == "show" and a[0]["ring"] == "double"),
-        ("F1-clutch", "the clutch turning as one", as_one), ("F2-release", "the plate off the disc, and the disc stopping", runs_down), ("F3-gap", "the blade going into the open gap", all_of(ev("feeler_in"), holds("released"))),
-        ("F4-drag", "the plate touching again and the disc dragged along", dragged_along), ("F5-grind", "the sleeve hammering on the ring's roofs, chips coming off", all_of(ev("grinding"), lambda a: all(-1e-6 < tooth_gap(r) < 0.1 for r in a))),
-        ("G1-flash1", "the ring pressed on the cone", stopped_on_roofs), ("G2-flash2", "the steel ring going in", steel_first), (REVEAL, "the opening's own state", as_opening), (LOOP, "the opening's own state, no card", all_of(as_opening, lambda a: not any(r["card"] for r in a))),
+        ("F1-clutch", "the shut clutch turning as one", all_of(as_one, lambda a: all(r["open"] == 0 for r in a))), ("F2-release", "the plate lifting part way only, and the disc turning on", part_way), ("F3-gap", "the plate lifting the whole way, the disc stopping, and the blade going into the gap", all_of(runs_down, ev("feeler_in"))),
+        ("F4-drag", "the plate touching again and the disc dragged along", dragged_along), ("F5-grind", "the sleeve hammering on the ring's roofs, chips coming off", all_of(ev("grinding"), lambda a: all(-1e-6 < tooth_gap(r) < 0.1 for r in a), lambda a: np.ptp([r["index"] for r in a]) > 1.2, lambda a: sum(age > 0 for _, age, _ in a[-1]["thrown"]) >= 4)),
+        ("G1-flash1", "the ring pressed on the cone", stopped_on_roofs), ("G2-flash2", "the steel ring going in", steel_first), (REVEAL, "the opening's own unit, its needles meeting in 0.27 s", all_of(opens_like, stopped_on_roofs, ev("synced"), dragged_down, in_time)), (LOOP, "the needles together, then the first frame's own state, no card", all_of(opens_like, stopped_on_roofs, back_to_the_start, lambda a: not any(r["card"] for r in a))),
     ]:
         if not by.get(label) or not ok(by[label]):
             problems.append(f"{label} does not show {what}")
@@ -713,7 +756,7 @@ def first_second():
 # the moment a shot is looked at: a word and seconds after its start (every other shot: 62 % of the way through)
 MOMENTS = {"A2-snap": ("seconds", 1, 0.40), "B3-clash": ("clash", 1, 0.25), "C1-press": ("presses", 1, 0.30), "C2-friction": ("speed", 1, 0.25), "D1-holdback": ("holds", 1, 0.30), "D2-roof": ("block", 1, 0.25), "D3-push": ("grips", 1, 0.40),
            "D5-letsgo": ("go", 1, 0.25), "D6-sleeve": ("sleeve", 1, 0.10), "E1-notenough": ("grip", 1, 0.25), "E2-addring": ("ring", 1, 0.15), "E4-027": ("0.27", 1, 0.45), "F2-release": ("release", 1, 0.30),
-           "F3-gap": ("0.050-inch", 1, 0.90), "F4-drag": ("dragging", 1, 0.25), "F5-grind": ("grinds", 1, 0.30), "G2-flash2": ("ring", 1, 0.10), REVEAL: ("synchronizer", 1, 0.15)}
+           "F3-gap": ("0.050-inch", 1, 1.55), "F4-drag": ("dragging", 1, 0.25), "F5-grind": ("grinds", 1, 0.30), "G2-flash2": ("ring", 1, 0.10), REVEAL: ("synchronizer", 1, 0.15)}
 
 
 def still_frames():

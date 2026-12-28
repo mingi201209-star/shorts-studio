@@ -5,23 +5,23 @@
 Branch `ep79-synchronizer` from `ep77-torque-converter` at `740d25ec`. Stage 1: script, cut, set, sound, gates, stills. No film render, no silent review, no verdict, no upload.
 Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and scanned maps.
 
-**First frame:** a synchronizer sawn open, large in the picture: the gear turning twice as fast as the shaft, a brass ring pressed on its cone, the sleeve stopped on the ring's teeth. Card `0.27 SEC`.
-"A brass ring can match a spinning gear in 0.27 seconds, before the teeth can grind." The last shot is the same picture, ending one frame before it: "what stops the grind" runs into "A brass ring".
+**First frame:** a synchronizer with a double cone sawn open, large in the picture: the gear turning twice as fast as the shaft, the brass ring pressed over the steel one on its cone, the sleeve stopped on the ring's teeth. Card `0.27 SEC`.
+"A brass ring can match a spinning gear in 0.27 seconds, before the teeth can grind." The last two shots are the same picture: the needles meet on "0.27 seconds", part again after the last word, and end one frame before frame 0: "what stops the grind" runs into "A brass ring".
 
 [Script](../../examples/episodes/ep79-audio/plan.json) · [Sources](../../examples/episodes/ep79-facts/README.md)
 
 | Cut | Problem and response | Visible evidence |
 |---|---|---|
-| A1–A2 | The hook: two speeds, matched before the teeth touch. | Two needles apart from frame 0, the sleeve stopped on the brass ring; on "seconds" the needles run together in 0.27 s. |
-| B1–B3 | **Fails:** the gear spins at another speed than its shaft, so teeth shoved together clash. | Gear and shaft at two speeds with no ring between; two rows of teeth going by each other; the sleeve thrown back by one tooth after another. |
-| C1–C3 | **Fix 1:** a brass ring on the gear's cone. | The ring going home on the cone; the gear's needle dragged down to the shaft's while the cone turns straw; the ring by itself. |
-| D1–D4 | The ring also holds the teeth back. | The sleeve coming up and stopping; the ring dragged round and its roofs under the sleeve's; pushed harder, the cone browner and the sleeve no further; the needles still apart. |
+| A1–A2 | The hook: two speeds, matched before the teeth touch. | The double cone, the unit the 0.27 s was measured on. Two needles apart from frame 0, the sleeve stopped on the brass ring; on "seconds" the needles run together in 0.27 s. |
+| B1–B3 | **Fails:** the gear spins at another speed than its shaft, so teeth shoved together clash. | Gear and shaft at two speeds with no ring between; two rows of teeth going by each other, the sleeve's wall open; the sleeve thrown back by one tooth after another. |
+| C1–C3 | **Fix 1:** a brass ring on the gear's cone. | The ring going home on the cone; the gear's needle dragged down to the shaft's while the cone's skin turns straw; the ring by itself. |
+| D1–D4 | The ring also holds the teeth back. | The sleeve coming up and stopping, its wall open; the ring dragged round and its roofs under the sleeve's; the ram driving the fork's rail on, the fork's arm bending and the sleeve no further, the cone's skin violet; the needles still apart. |
 | D5–D6 | Speeds match, and it lets go. | The needles meet, then the ring turns back, then the sleeve goes through its teeth and home over the gear's. |
-| E1–E2 | **New problem 1:** low gears need more grip. **Fix 2:** a steel ring between the cones. | The cone hot and the needles apart; the steel ring home first, the brass one closing over it. |
-| E3–E5 | Measured on a rig: five times the spinning mass, 0.27 s. | The unit between a motor and a heavy disc, a small disc beside it; the needles meet while the timer's hand runs to its mark; the steel ring by itself. |
-| F1–F2 | **New problem 2:** what kills the ring is a clutch that does not let go. | A plate clutch cut open, turning; the plate lifts, and the disc runs down while the engine turns on. |
-| F3–F5 | It needs its gap, or the shaft drags and the ring grinds away. | A feeler blade in the gap; the plate back against the disc and the shaft dragged along; the sleeve hammering on the ring, chips on its teeth. |
-| G1–G4 | The parts, the number, the name, and back to the first picture. | The brass ring, the steel ring, then the opening's own view and state with the card `SYNCHRONIZER`, turning on into frame 0. |
+| E1–E2 | **New problem 1:** low gears need more grip. **Fix 2:** a steel ring between the cones. | The cone hot and the needles apart; the bright steel ring sliding all its way onto the darker cone, then the brass one closing over it. |
+| E3–E5 | Measured on a rig: five times the spinning mass, 0.27 s. | The unit between a motor and five plates on one shaft, seen from the side; the five beside one plate as large round as they are; the needles meet while the timer's hand runs to its mark; the steel ring by itself. |
+| F1–F2 | **New problem 2:** what kills the ring is a clutch that does not let go. | A plate clutch cut open, shut, turning as one; the plate lifts by a third of its gap only, and the disc turns on with the engine. |
+| F3–F5 | It needs its gap, or the shaft drags and the ring grinds away. | The plate lifts the whole way, the disc stops, then the engine, and a feeler blade comes down into the bright gap; the plate back against the disc and the shaft dragged along; the sleeve hammering on the ring, its teeth going blunt, curls of brass breaking off and falling. |
+| G1–G4 | The parts, the number, the name, and back to the first picture. | The brass ring, the steel ring, then the opening's own view: the needles meet on the number, the card `SYNCHRONIZER`, and the needles part again into frame 0. |
 
 ## Decisions
 
@@ -30,21 +30,27 @@ Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and sc
   (`-c:v copy`); if they do not, the cut is timed again.
 - **The cutaway: a quarter, not a half.** The package asked for a half cut and for turning parts that stay whole. With the near half gone no tooth would be left in front to be seen turning, so only the near upper quarter is out of the picture (`sync_set.sawn`). The section above the shaft is the same as in a half cut; below it whole teeth turn. The shaft is not cut,
   as in a section drawing. The sawn faces are thin plates that slide with their part and do not turn.
-- **The window.** In B3, D2, D4, D5 and F5 the sleeve's wall is left out in front too, or nobody would see teeth meet inside it.
+- **The window.** In B2, B3, D1 to D5 and F5 the sleeve's wall is left out in front too, or nobody would see teeth meet inside it.
+- **Which unit.** The 0.27 s belongs to a double cone, so the opening (A1, A2) and the answer (G3, G4) are on the double cone. B to E1 use the single one: that is the part they explain.
+- **The answer.** G3 opens with the needles apart; they meet on "0.27" in 0.27 s. In G4 they stay together while it is said, and part over 0.9 s after the last word, so that the last frame is one step before frame 0 in every number. That parting is the loop's, not a claim.
+- **The push (D3).** The sleeve must not move, so what gives is the fork: the ram drives the rail 5 units on, and the arm between rail and sleeve bends by as much. Seen from 32 degrees up, over the sleeve, where rail, arm and ring are in one picture. A real fork gives far less. D4, E1, F5 and G1 hold the same load; in D5 the arm springs back as the sleeve goes through.
 - **The angle.** The opening stands 20 degrees round from straight in front, not face-on: from straight in front a wheel on this shaft shows no turning face.
-- **29 shots, not 28.** "Five times the spinning mass, in 0.27 seconds" takes 4 s to say, over the 3.6 s a shot may last: E4 is the two discs, then the dial and the timer. A2 starts on "seconds", so that the needles meet while the number is said.
-- **C3 and E5** show the ring by itself, on two rollers. In C1 and E2 the hub, the sleeve and the ring stand off along the shaft first; in a gearbox the ring moves about a millimetre.
+- **29 shots, not 28.** "Five times the spinning mass, in 0.27 seconds" takes 4 s to say, over the 3.6 s a shot may last: E4 is the plates, then the dial and the timer. A2 starts on "seconds", so that the needles meet while the number is said.
+- **C3 and E5** show the ring by itself, on two rollers. In C1 and E2 the hub, the sleeve and the ring stand off along the shaft first, and in E2 the steel ring comes 14 units along the cone in half a second before the brass one follows; in a gearbox the rings move about a millimetre.
 - **Spin.** Slow motion. The gear turns 4.202° a frame and the shaft half of it, whole teeth over the film, never more than 0.4 of the way to the next tooth (12.41°), or it would seem to turn backward. Shots that look at teeth closely are slower still.
-- **Teeth meet by their own shape.** How far the sleeve gets is worked out from the roofs (`sync_sim.blocked_at`, `clash_at`): B3's throwing back and F5's hammering are that number, frame by frame.
+- **Teeth meet by their own shape.** How far the sleeve gets is worked out from the roofs (`sync_sim.blocked_at`, `clash_at`): B3's throwing back and F5's hammering are that number, frame by frame. F5's ring is thrown back 1.5 degrees six times a second: any faster and 24 frames a second would only show it shaking.
 - **Dials.** Two needles, strokes and a red band between; the timer has one red stroke. No numbers. Black is the gear, blue the shaft. The needles meet in 0.27 s of film time because the rig's did; the dial does not measure the cutaway.
-- **The two discs** have one thickness, and radii whose inertias stand as 0.9 to 0.17.
-- **Heat** is steel's temper colour, straw to bronze, on the cone and a little way into its sawn face. Nothing shines by itself, and there are no sparks.
+- **The two inertias** (0.9 and 0.17 kg·m², 5.29 times) are drawn as plates of one radius: five of them on the rig's shaft, 23 units of steel in all, and one of 4.34 beside it. Two discs of one thickness had the same ratio in their radii (60 to 39.6) and looked like less than one and a half times (review 1). The single plate is only there for E4's comparison. E3 looks from the side (8 degrees round), E4 from 40.
+- **The clutch.** F1 to F4 look from the engine's side (17 to 22 degrees), where the plate's working face can be seen through the gap; from the other side the gap was black between two black walls (review 1). A lamp the lens cannot see stands in the slot, as daylight through the cover's windows would, only as wide as the gap is open. The feeler comes down from above at 45 degrees, so that it covers neither the disc nor the gap, and only once nothing turns.
+- **The worn ring (F5).** The ridges of its roofs are ground to flats 1.1 units deep, and eight curls of brass break off, go round with the ring until they do, then fly outward and fall as rigid bodies, in the film's slow motion. They are the only things in the film that may be in the air (`sync_sim.free`).
+- **Heat** is steel's temper colour, straw to bronze to violet, on the cone and 1.5 units into its sawn face. Nothing shines by itself, and there are no sparks.
+- **Steel is grey, brass is yellow.** The sleeve is plain dark steel (it was blue), the cone darker than the steel ring that slides over it, and the oil on it has no colour of its own (amber made it look like the brass ring).
 - **The lamp behind the subject** (`rim_w` 61, the tier's floor is over 60) does not light the gear, its cone, the clutch cover and the flywheel (`RIM_OFF`): it burnt their teeth white.
-- **Oil** is a still film in the cone's material. No fluid simulation.
-- **Nobody is in the picture.** The sleeve is moved by a fork on a rail and a ram, the clutch by its release bearing, the feeler blade by a carriage on a rail.
+- **Oil** is a still film in the materials. No fluid simulation.
+- **Nobody is in the picture.** The sleeve is moved by a fork on a rail and a ram, the clutch by its release bearing, the feeler blade by a carriage on a slide.
 - **Captions.** One to four words, a number kept with its unit, the parts' names never parted, at most two rows. `sync_overlay.caption_check` fails a dash, a row over 900 px as drawn, or a missing word.
 - **The graphics card.** `force_gpu` runs at the end of `build()` and again in `main()`, whatever the profile, and takes OPTIX, then CUDA; without a card the CPU keeps the work. Every frame's record has `device` and `cards`.
-- **Not claimed.** That 0.27 s is any car's shift; that a double cone is always faster, or by how much; that every ring is brass; that a dragging clutch is the only thing that kills a ring; that 29 teeth, 4° of play or this sleeve's travel are any gearbox's numbers; that the rig looked like the one drawn.
+- **Not claimed.** That 0.27 s is any car's shift; that a double cone is always faster, or by how much; that every ring is brass; that a dragging clutch is the only thing that kills a ring; that 29 teeth, 4° of play or this sleeve's travel are any gearbox's numbers; that the rig looked like the one drawn, or had five plates; that a cone in a gearbox gets hot enough to change its colour (the colours stand for heat).
 
 ## Assets
 
@@ -86,20 +92,20 @@ Made in `sync_sfx.py`, nothing downloaded. A hit sits on the frame its event fli
 | D5-letsgo | a click as the speeds match, then a slide |
 | D6-sleeve | the sleeve home: a heavy clunk |
 | E1-notenough | friction that climbs and gets nowhere |
-| E2-addring | a thin steel slide and a click |
+| E2-addring | a thin steel slide and a click, then the brass sliding over it |
 | E3-rig | the motor and the disc's rumble |
 | E4-mass | the disc's rumble, close |
 | E4-027 | the whirrs meeting, and the timer's stop |
 | E5-intermediate | the steel ring, tapped |
-| F1-clutch | the spring's groan |
-| F2-release | a twang as the plate lets go, the hum running down |
-| F3-gap | a blade's slide, a tin ping |
+| F1-clutch | the engine's hum, the disc's with it |
+| F2-release | the spring's groan as the plate lifts part way, the hum still up |
+| F3-gap | a twang as the plate lets go, the hum running down, a blade's slide, a tin ping |
 | F4-drag | plate and disc rubbing, the hum coming back |
 | F5-grind | the harsh grind again |
 | G1-flash1 | a stab of friction |
 | G2-flash2 | the steel slide |
-| G3-reveal | the name's sting |
-| G4-loop | the opening's whirr, running on over frame 0 |
+| G3-reveal | the whirrs running into one on the number, then the name's sting |
+| G4-loop | the higher whirr climbing away again, into frame 0's own |
 
 Nobody has listened to it yet.
 

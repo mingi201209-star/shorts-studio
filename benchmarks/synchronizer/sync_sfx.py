@@ -128,9 +128,9 @@ CUES = {  # shot: what is heard in it (docs/episodes/ep79-plan.md prints this ta
     "A1-hook": "two whirrs an octave apart and the ring's friction, already up on frame 0", "A2-snap": "the higher whirr falling into the lower, a dry clack as the needles meet", "B1-gearbox": "the two whirrs, no friction",
     "B2-gap": "teeth ticking past each other, out of step", "B3-clash": "a harsh grind, and a knock each time the sleeve is thrown back", "C1-press": "a brass slide and a soft seat", "C2-friction": "friction that rises, the whirrs running into one, a click",
     "C3-blocker": "the brass ring, tapped", "D1-holdback": "the fork's slide, a clack as the sleeve stops", "D2-roof": "a tap of steel on brass", "D3-push": "a creak of strain, the friction up", "D4-nopass": "the friction, held",
-    "D5-letsgo": "a click as the speeds match, then a slide", "D6-sleeve": "the sleeve home: a heavy clunk", "E1-notenough": "friction that climbs and gets nowhere", "E2-addring": "a thin steel slide and a click", "E3-rig": "the motor and the disc's rumble",
-    "E4-mass": "the disc's rumble, close", "E4-027": "the whirrs meeting, and the timer's stop", "E5-intermediate": "the steel ring, tapped", "F1-clutch": "the spring's groan", "F2-release": "a twang as the plate lets go, the hum running down",
-    "F3-gap": "a blade's slide, a tin ping", "F4-drag": "plate and disc rubbing, the hum coming back", "F5-grind": "the harsh grind again", "G1-flash1": "a stab of friction", "G2-flash2": "the steel slide", "G3-reveal": "the name's sting", "G4-loop": "the opening's whirr, running on over frame 0",
+    "D5-letsgo": "a click as the speeds match, then a slide", "D6-sleeve": "the sleeve home: a heavy clunk", "E1-notenough": "friction that climbs and gets nowhere", "E2-addring": "a thin steel slide and a click, then the brass sliding over it", "E3-rig": "the motor and the disc's rumble",
+    "E4-mass": "the disc's rumble, close", "E4-027": "the whirrs meeting, and the timer's stop", "E5-intermediate": "the steel ring, tapped", "F1-clutch": "the engine's hum, the disc's with it", "F2-release": "the spring's groan as the plate lifts part way, the hum still up",
+    "F3-gap": "a twang as the plate lets go, the hum running down, a blade's slide, a tin ping", "F4-drag": "plate and disc rubbing, the hum coming back", "F5-grind": "the harsh grind again", "G1-flash1": "a stab of friction", "G2-flash2": "the steel slide", "G3-reveal": "the whirrs running into one on the number, then the name's sting", "G4-loop": "the higher whirr climbing away again, into frame 0's own",
 }
 
 
@@ -188,11 +188,11 @@ def render(n_samples: int) -> tuple[dict, list]:
 
     scene += level(lambda r: 1.0 if meshed(r) else 0.0) * whirr(lambda r: r["left"] if meshed(r) else tl.SLOW, 112.0, db(-32.5))
     scene += level(lambda r: 1.0 if meshed(r) else 0.0) * whirr(lambda r: r["right"] if meshed(r) else tl.SLOW, 112.0, db(-33))
-    rub = level(lambda r: (0.35 + 0.65 * r["heat"]) * min(1.0, (r["left"] - r["right"]) / 0.4) if meshed(r) and r["ring"] != "none" and r["apart"] < 0.5 else 0.0)
+    rub = level(lambda r: (0.35 + 0.65 * r["heat"]) * (0.45 if r["set"] == "rig" else 1.0) * min(1.0, (r["left"] - r["right"]) / 0.4) if meshed(r) and r["ring"] != "none" and r["apart"] < 0.5 else 0.0)
     scene += rub * db(-28.5) * (_band_noise(n_samples, 1400, 5200, rng) + 0.5 * _band_noise(n_samples, 300, 900, rng))
     rig = level(lambda r: gear[id(r)] if r["set"] == "rig" else 0.0)
     engine = level(lambda r: gear[id(r)] if r["set"] == "clutch" else 0.0)
-    scene += (rig + 0.8 * engine) * db(-29) * (np.sin(2 * np.pi * whole(47) * t_film) + 0.4 * np.sin(2 * np.pi * whole(94) * t_film + 0.5) + 0.7 * _band_noise(n_samples, 40, 240, rng))
+    scene += (rig + engine) * db(-31) * (np.sin(2 * np.pi * whole(47) * t_film) + 0.4 * np.sin(2 * np.pi * whole(94) * t_film + 0.5) + 0.7 * _band_noise(n_samples, 40, 240, rng))
     hum = level(lambda r: shaft[id(r)] if r["set"] == "clutch" else 0.0)
     scene += hum * db(-31) * np.sin(2 * np.pi * np.cumsum(60 + 80 * hum) / SR)
     scene += level(lambda r: shaft[id(r)] if r["segment"] == "F4-drag" else 0.0) * db(-28) * _band_noise(n_samples, 500, 2600, rng)
@@ -201,7 +201,7 @@ def render(n_samples: int) -> tuple[dict, list]:
         ("synced", _click(rng, 1350.0), -15.0, "the needles meet"), ("clash", _grind(rng, 0.62), -13.0, "teeth on teeth: the clash"), ("on_cone", _thump(rng), -15.0, "the brass ring seats on its cone"),
         ("blocked", _click(rng, 900.0), -14.0, "the sleeve stops on the ring's roofs"), ("pressed", _creak(rng, 0.9), -18.0, "the fork pushes harder"), ("unblocked", _slide(rng, 0.45), -17.0, "the sleeve slides through"),
         ("engaged", _thump(rng), -11.5, "the sleeve is home"), ("steel_in", _click(rng, 2300.0), -16.0, "the steel ring is home"), ("stopped", _click(rng, 2700.0), -17.0, "the timer stops"),
-        ("released", _ring(196.0, 0.8), -17.0, "the spring lets the plate go"), ("feeler_in", _ring(1870.0, 0.4), -23.0, "the feeler blade in the gap"), ("grinding", _grind(rng, 0.8, 21.0), -15.0, "the ring grinds"),
+        ("lifting", _creak(rng, 0.6), -20.0, "the spring's groan: the plate lifts part way"), ("released", _ring(196.0, 0.8), -17.0, "the spring lets the plate go"), ("feeler_in", _ring(1870.0, 0.4), -23.0, "the feeler blade in the gap"), ("grinding", _grind(rng, 0.8, 21.0), -15.0, "the ring grinds"),
     ]:
         for t, label in _onsets(rows, name):
             if name == "blocked" and label not in ("D1-holdback", "D2-roof"):
@@ -209,8 +209,8 @@ def render(n_samples: int) -> tuple[dict, list]:
             one_shot(t - 0.02, sig, gain, what, by[label])
     for label, after, sig, gain, what in [
         ("C1-press", 0.30, _slide(rng, 0.8, 900, 6000), -21.0, "the brass ring slides along"), ("C3-blocker", 0.05, _ring(740.0), -20.0, "the brass ring, tapped"), ("D1-holdback", 0.05, _slide(rng, 0.7, 300, 2400), -21.0, "the fork's slide"),
-        ("E2-addring", 0.45, _slide(rng, 0.7, 1500, 8000), -21.0, "the brass ring closes over it"), ("E5-intermediate", 0.05, _ring(1180.0), -21.0, "the steel ring, tapped"), ("F1-clutch", 0.70, _creak(rng, 0.8), -20.0, "the spring's groan"),
-        ("F3-gap", 1.0, _slide(rng, 0.5, 2500, 9000), -24.0, "the blade's slide"), ("G1-flash1", 0.02, _slide(rng, 0.6, 1400, 5200), -18.0, "a stab of friction"), ("G2-flash2", 0.05, _slide(rng, 0.5, 1500, 8000), -19.0, "the steel ring's slide"),
+        ("E2-addring", 0.06, _slide(rng, 0.5, 2200, 9000), -22.0, "the steel ring slides on"), ("E2-addring", 0.72, _slide(rng, 0.7, 1500, 8000), -21.0, "the brass ring closes over it"), ("E5-intermediate", 0.05, _ring(1180.0), -21.0, "the steel ring, tapped"),
+        ("F3-gap", 1.05, _slide(rng, 0.5, 2500, 9000), -24.0, "the blade's slide"), ("G1-flash1", 0.02, _slide(rng, 0.6, 1400, 5200), -18.0, "a stab of friction"), ("G2-flash2", 0.05, _slide(rng, 0.5, 1500, 8000), -19.0, "the steel ring's slide"),
     ]:
         one_shot(by[label]["t0"] + after, sig, gain, what, by[label])
     last = None

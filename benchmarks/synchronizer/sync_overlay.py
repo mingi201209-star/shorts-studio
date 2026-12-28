@@ -17,7 +17,6 @@ from benchmarks.tanker_baffles.tanker_overlay import adjacent_picture, whip
 DASHES = "\u2014\u2013\u2012\u2015"
 MAX_ROWS = 2
 CARD_Y = 398  # a card's middle, px down the picture: between the dial and the sawn sleeve, where the shared layer's 470 lay on the sleeve
-CARD_LOW = {"D6-sleeve": 470}  # the sleeve itself stands where the others' cards go
 
 __all__ = ["adjacent_picture", "caption_check", "caption_lines", "frame", "whip"]
 
@@ -40,7 +39,7 @@ def frame(im: Image.Image, prev: list[Image.Image], st: dict, pts: dict, adjacen
     if st.get("card"):
         # the opening's card is already up on frame 0 (a title on the first frame, not one popping in after it)
         age = st["card_age"] if st["film_t"] - st["card_age"] > 1e-6 else max(st["card_age"], 0.18)
-        im = card(im, st["card"], age, CARD_LOW.get(st["segment"], CARD_Y))
+        im = card(im, st["card"], age)
     return finish(flash(im, fx), st["frame"])
 
 
