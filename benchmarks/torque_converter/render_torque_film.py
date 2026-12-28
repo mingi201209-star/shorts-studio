@@ -53,7 +53,8 @@ NOT_PARTS = (None, "graphic", "scenery", "fx")
 ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
-FILL = {**{k: 70.0 for k in ("G1-lockup", "G4-1949", "H2-13", "I3-clutch")}, "G2b-clutch": 25.0, "G5-1978": 25.0}  # W at a metre, over the key's own (by shot): into the cover, where the lock-up plate stands
+FILL = {**{k: 70.0 for k in ("G1-lockup", "H2-13", "I3-clutch")}, "G2b-clutch": 15.0, "G4-1949": 15.0}  # W at a metre, over the key's own (by shot): into the cover, where the lock-up plate stands
+FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the film's own exposure (by shot)
 NO_BEVEL = ("Oil", "Gap band", "Face rev left", "Face rev right", "Face speed", "Face ratio", "Needle left", "Needle right", "Bench", "Roller springs", *(f"{a} {b}" for a in ("Bar", "Head") for b in ("in", "stator", "out")), "Fuel column", "Fuel saved")
 # (thin or stretched things: a bevel would eat them or be stretched with them)
@@ -105,7 +106,9 @@ def force_gpu(sc, preferences=None) -> list[str]:
 
 
 def build(source=None, samples=16, fx=True, trees=False):
-    """The whole scene once, from nothing (source: the CC0 car the workflows pass; this film has no car)."""
+    """The whole scene once, from nothing (source: the pinned CC0 car the workflows pass; it stands parked at the back of the garage)."""
+    if source is None or not Path(source).exists():
+        raise SystemExit("The garage needs the pinned CC0 car: --source car.blend")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     WS.render_setup(sc, samples)
@@ -122,7 +125,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     Mt = TS.materials()
     objs = TS.build_parts(Mt)
     marks = TS.build_marks(Mt)
-    yard = TS.build_yard(Mt)
+    yard = TS.build_yard(Mt, source)
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, marks=marks, yard=yard, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in NO_BEVEL], R=DAYLIGHT, world="keep")
@@ -323,6 +326,9 @@ def hero(ctx, st):
     """What the lens focuses on: the box of the shot's own subject (not of the whole object it is a part of)."""
     V = ctx["points"][st["subject"][0]]
     lo, hi = V.min(0), V.max(0)
+    mid, half = (lo + hi) / 2, (hi - lo) / 2
+    half = half * min(1.0, max(FOCUS, 0.032 * float(np.linalg.norm(mid - np.asarray(st["cam"]["loc"]))) / half.max()))  # (a flat dial keeps its depth: what turns beside it must read too)
+    lo, hi = mid - half, mid + half
     bounds = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
     return [SimpleNamespace(type="MESH", name="focus box", matrix_world=Matrix.Identity(4), bound_box=bounds, hide_render=False)]
 

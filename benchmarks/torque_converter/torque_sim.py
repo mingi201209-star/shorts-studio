@@ -32,11 +32,11 @@ def mat(t=(0, 0, 0), R=None):
 # ---------------------------------------------------------------- the pose
 
 STATOR_PARTS = ("stator", "one_way_clutch", "washers")
-VANES_OFF, SLED_OFF = 300.0, -150.0  # how far the guide vanes slide away behind, and how far in front the third wheel waits
+VANES_OFF, SLED_OFF = 270.0, -150.0  # how far the guide vanes slide away behind, and how far in front the third wheel waits
 
 
 def props(st) -> dict:
-    """{prop: (x, y, degrees it is turned about the upright)} of what stands on the bench in this shot, in the station's units."""
+    """{prop: (x, y, degrees it is turned about the upright)} of what is added to the set in this shot, in the station's units."""
     return {p[0]: tuple(p[1:]) for p in st["props"]}
 
 
@@ -70,8 +70,8 @@ def pose(st) -> dict:
     moves = {
         "Pump blades": ((0, 0, 0), rx(e)), "Flexplate": ((0, 0, 0), rx(e)), "Crank": ((0, 0, 0), rx(e)), "Turbine blades": ((0, 0, 0), rx(t)),
         "Output shaft": ((0, 0, 0), rx(t)), "Unit stator blades": ((0, 0, 0), rx(s)), "Lock-up plate": ((-(G.STROKE - 2 * G.LIFT) * st["plate"], 0, 0), None),
-        "Pump wheel": ((-G.APART, 0, 0), rx(e)), "Pump crank": ((-G.APART, 0, 0), rx(e)), "Pump stand": ((-G.APART, 0, 0), None),
-        "Turbine wheel": ((G.APART, 0, 0), rx(t)), "Turbine stand": ((G.APART, 0, 0), None), "Guide vanes": ((0, VANES_OFF * st["vanes"], 0), None),
+        "Pump wheel": ((G.APART, 0, 0), rx(e)), "Pump crank": ((G.APART, 0, 0), rx(e)), "Pump stand": ((G.APART, 0, 0), None),
+        "Turbine wheel": ((-G.APART, 0, 0), rx(t)), "Turbine stand": ((-G.APART, 0, 0), None), "Guide vanes": ((0, VANES_OFF * st["vanes"], 0), None),
         "Flywheel": ((0, 0, 0), rx(st["spin_d"])), "Pressure plate": ((-22.0 + 3.4 + 2 * G.LIFT + G.CLAMP * (1 - st["clamp"]), 0, 0), rx(st["spin_d"])),
         "Clutch disc": ((-22.0 + G.LIFT + 0.5 * G.CLAMP * (1 - st["clamp"]), 0, 0), rx(st["spin_c"])), "Drive shaft": ((0, 0, 0), rx(st["spin_c"])),
         "Axle wheels": ((G.WHEEL_AT, 0, 0), G.rot("y", math.radians(st["spin_c"]))),
@@ -91,7 +91,11 @@ def pose(st) -> dict:
         def stand(name, p=(0, 0, 0), R=np.eye(3)):
             put(name, foot + Z @ np.asarray(p, float), Z @ R)
 
-        if kind == "bars":
+        if kind == "propeller":  # (on the turbine wheel's shaft: it turns with it)
+            put("Propeller", (-G.APART + x, y, 0), rx(t))
+        elif kind == "ship":  # (on the pump wheel's)
+            put("Steam turbine", (G.APART + x, y, 0), rx(e))
+        elif kind == "bars":
             stand("Bar rack", (0, 0, G.RACK_Z))
             for bar, (row, x0, length) in bar_spans(st).items():
                 if length < 0.3:
@@ -124,7 +128,7 @@ FUEL_FULL = 0.90
 
 # ---------------------------------------------------------------- the oil's arrows
 
-GOLD, HEATED, WATER = (0.95, 0.47, 0.045), (0.80, 0.085, 0.015), (0.62, 0.70, 0.66)
+GOLD, HEATED, WATER = (0.66, 0.36, 0.085), (0.46, 0.060, 0.022), (0.42, 0.49, 0.48)
 
 
 def _loop(up):
@@ -153,10 +157,10 @@ def _guided(k, count, half_width, tip, entry, exit_, reach):
     q_out = c[-1] + (-half_width - x_out) * math.tan(math.radians(exit_))
     mid = (G.RACE_OUT + G.STATOR_TIP) / 2 if count == G.STATOR_BLADES else sum(G.VANE_R) / 2
     q = 2 * math.pi * (k + 0.5) / count + np.concatenate([q_in, c, q_out]) / mid
-    return "pair", _round(np.concatenate([x_in, half_width - x, x_out]), q, r), False
+    return "pair", _round(-np.concatenate([x_in, half_width - x, x_out]), q, r), False
 
 
-STRIKE, STRIKE_X = -46.0, 1.5
+STRIKE, STRIKE_X = -46.0, 1.5  # (worked out with the oil coming in at +x, as torque_geom's blades; the set is laid out the other way round)
 
 
 def back_of_blade(k):
@@ -164,24 +168,24 @@ def back_of_blade(k):
     mid = (G.RACE_OUT + G.STATOR_TIP) / 2
     x, c = G.camber(G.ENTRY, G.EXIT, 2 * G.STATOR_HALF)
     c = c - c.mean()
-    return STRIKE_X, 2 * math.pi * k / G.STATOR_BLADES + (np.interp(G.STATOR_HALF - STRIKE_X, x, c) + 2.3) / mid
+    return -STRIKE_X, 2 * math.pi * k / G.STATOR_BLADES + (np.interp(G.STATOR_HALF - STRIKE_X, x, c) + 2.3) / mid
 
 
 def _strikes(k):
-    x1, q1 = back_of_blade(k)
+    x1, q1 = STRIKE_X, back_of_blade(k)[1]
     r = G.STATOR_TIP + 1.1
     x = np.linspace(G.APART - 0.5, x1, 14)
-    return "pair", _round(x, q1 - (x - x1) * math.tan(math.radians(STRIKE)) / r, r), False
+    return "pair", _round(-x, q1 - (x - x1) * math.tan(math.radians(STRIKE)) / r, r), False
 
 
 def _over(deg):
     """From the pump's rim across to the turbine's, whirling on the pump's way."""
-    x = np.linspace(-G.APART - 0.5, G.APART + 0.5, 16)
+    x = np.linspace(G.APART + 0.5, -G.APART - 0.5, 16)
     return "pair", _round(x, math.radians(deg) - np.linspace(-0.16, 0.16, 16), np.full(16, 55.5)[0]), False
 
 
 def _back(deg):
-    x = np.linspace(G.APART, -G.APART, 16)
+    x = np.linspace(-G.APART, G.APART, 16)
     return "pair", _round(x, np.full(16, math.radians(deg)), 29.0), False
 
 
@@ -267,7 +271,7 @@ def arrows(st) -> list:
     return out[:ARROWS]
 
 
-CORNERS = np.array([(8.0, 0, 0), (-8.0, 0, 1.9), (-8.0, 0, -1.9), (0.5, 0, 5.0), (0.5, 0, -5.0)])
+CORNERS = np.array([(x, 0, z) for x, z in G.ARROW if abs(x) > 1.0])
 
 
 def arrow_points(st) -> np.ndarray:
@@ -289,15 +293,15 @@ _near = lambda V: V[:, 1] < 0.0  # noqa: E731
 GROUPS = {
     "torque converter": [("Cover", _front), ("Pump shell", lambda V: _front(V) & (V[:, 0] < 24.0))],
     "donut": [("Turbine shell", _front), ("Pump shell", lambda V: _front(V) & (V[:, 0] < 24.0))],
-    "pump": [("Pump blades", ALL), ("Pump wheel", lambda V: V[:, 0] > -20.0)],
-    "turbine": [("Turbine blades", ALL), ("Turbine wheel", lambda V: V[:, 0] < 20.0)],
-    "both wheels": [("Pump blades", ALL), ("Turbine blades", ALL), ("Pump wheel", lambda V: V[:, 0] > -20.0), ("Turbine wheel", lambda V: V[:, 0] < 20.0)],
+    "pump": [("Pump blades", ALL), ("Pump wheel", lambda V: V[:, 0] < 20.0)],
+    "turbine": [("Turbine blades", ALL), ("Turbine wheel", lambda V: V[:, 0] > -20.0)], "propeller": [("Propeller", ALL)], "ship's turbine": [("Steam turbine", ALL)], "brake disc": [("Output shaft", lambda V: V[:, 0] > 81.0)],
+    "both wheels": [("Pump blades", ALL), ("Turbine blades", ALL), ("Pump wheel", lambda V: V[:, 0] < 20.0), ("Turbine wheel", lambda V: V[:, 0] > -20.0)],
     "stator": [("Unit stator blades", ALL), ("Stator", ALL)], "stator blades": [("Stator", lambda V: (V[:, 1] < -14.0) & (np.hypot(V[:, 1], V[:, 2]) > 21.5))],
     "one-way clutch": [("Rollers", lambda V: V[:, 0] < -6.2), ("Roller springs", lambda V: V[:, 0] < -4.2)], "stator support": [("Unit support", _front), ("Stator post", lambda V: V[:, 2] > -14)],
     "lock-up clutch": [("Lock-up plate", lambda V: (V[:, 1] < 6.0) & (V[:, 2] > 10.0))], "guide vanes": [("Guide vanes", lambda V: V[:, 2] > -56.0)], "oil": [("Oil", ALL)],
     "output shaft": [("Output shaft", lambda V: V[:, 0] > 60.0)], "engine crank": [("Crank", ALL), ("Pump crank", ALL), ("Flywheel", ALL)],
     "plate clutch": [("Flywheel", lambda V: (V[:, 0] > -35.0) & (np.hypot(V[:, 1], V[:, 2]) > 43.0) & (V[:, 1] < 20.0)), ("Clutch cover", _front), ("Pressure plate", lambda V: (V[:, 0] > 8.0) & (V[:, 1] < 0.0))], "clutch disc": [("Clutch disc", ALL)], "pressure plate": [("Pressure plate", ALL)],
-    "wheels": [("Axle wheels", _near)], "torque bars": _bars, "output bar": [("Bar out", ALL), ("Head out", ALL)], "stator share": [("Bar stator", ALL), ("Head stator", ALL)],
+    "wheels": [("Axle wheels", _near)], "torque bars": _bars, "input bar": [("Bar in", ALL), ("Head in", ALL)], "output bar": [("Bar out", ALL), ("Head out", ALL)], "stator share": [("Bar stator", ALL), ("Head stator", ALL)],
     "dials": [("Dial pair", _dial), ("Dial one", _dial)], "speed dial": [("Face speed", ALL)], "engine dial": [("Face rev left", ALL)], "turbine dial": [("Face rev right", ALL)], "ratio dial": [("Face ratio", ALL)],
     "fuel bar": [("Fuel gauge", lambda V: V[:, 2] > 19.0)], "oil arrows": [],
 }
@@ -341,10 +345,10 @@ def group_points(st, name, P=None) -> np.ndarray:
 # subject: {station: (object, its axis in its own frame, the middle of its face and a point on its rim to follow, in units)}
 _x = (1, 0, 0)
 TURNS = {
-    "pump": {"unit": ("Pump blades", _x, (8.0, 0, 0), (8.0, 0.0, 53.0)), "pair": ("Pump wheel", _x, (-1.0, 0, 0), (-1.0, 0.0, 56.0))},
-    "turbine": {"unit": ("Turbine blades", _x, (-8.0, 0, 0), (-8.0, 0.0, 53.0)), "pair": ("Turbine wheel", _x, (1.0, 0, 0), (1.0, 0.0, 56.0))},
+    "pump": {"unit": ("Pump blades", _x, (8.0, 0, 0), (8.0, 0.0, 53.0)), "pair": ("Pump wheel", _x, (1.0, 0, 0), (1.0, 0.0, 56.0))},
+    "turbine": {"unit": ("Turbine blades", _x, (-8.0, 0, 0), (-8.0, 0.0, 53.0)), "pair": ("Turbine wheel", _x, (-1.0, 0, 0), (-1.0, 0.0, 56.0))},
     "stator": {"unit": ("Unit stator blades", _x, (0, 0, 0), (0, 0.0, 28.0)), "pair": ("Stator", _x, (-7.0, 0, 0), (-6.0, 0.0, 28.0))},
-    "engine crank": {"unit": ("Crank", _x, (-60.0, 0, 0), (-90.0, 0, 26.0)), "pair": ("Pump crank", _x, (-90.0, 0, 0), (-110.0, 0, 26.0)), "drive": ("Flywheel", _x, (-22.0, 0, 0), (-30.0, 0, 45.0))},
+    "engine crank": {"unit": ("Crank", _x, (-60.0, 0, 0), (-90.0, 0, 26.0)), "pair": ("Pump crank", _x, (90.0, 0, 0), (110.0, 0, 26.0)), "drive": ("Flywheel", _x, (-22.0, 0, 0), (-30.0, 0, 45.0))},
     "wheels": {"drive": ("Axle wheels", (0, 1, 0), (0, -54.0, 0), (0, -54.0, 40.0))},
 }
 SPIN_KEY = {"pump": "spin", "turbine": "spin_t", "stator": "spin_s", "wheels": "spin_c"}
@@ -362,7 +366,7 @@ ANCHORS = ("bench",)
 JOINTS = [dict(a=a, b=b) for a, b in [
     ("crank_stand", "bench"), ("crank", "crank_stand"), ("flexplate", "crank"), ("cover", "flexplate"), ("pump_shell", "cover"), ("pump", "pump_shell"), ("unit_stand", "bench"),
     ("support", "unit_stand"), ("output_shaft", "unit_stand"), ("lockup", "turbine"), ("one_way_clutch", "support"), ("stator", "one_way_clutch"), ("washers", "stator"),
-    ("oil", "pump_shell"), ("pump_stand", "bench"), ("pump", "pump_stand"), ("crank", "pump"), ("turbine_stand", "bench"), ("turbine", "turbine_stand"), ("guide_vanes", "bench"), ("support", "bench"),
+    ("oil", "pump_shell"), ("pump_stand", "bench"), ("pump", "pump_stand"), ("crank", "pump"), ("turbine_stand", "bench"), ("turbine", "turbine_stand"), ("propeller", "turbine"), ("steam_turbine", "pump"), ("guide_vanes", "bench"), ("support", "bench"),
     ("flywheel_stand", "bench"), ("flywheel", "flywheel_stand"), ("clutch_cover", "flywheel"), ("pressure_plate", "clutch_cover"), ("clutch_disc", "drive_shaft"), ("drive_shaft", "bevel_box"), ("bevel_box", "bench"),
     ("wheels", "bevel_box"), ("brake_shoe", "brake_frame"), ("brake_frame", "bench"), ("bar_rack", "bench"), ("bars", "bar_rack"), ("dials", "bench"), ("fuel", "bench")]]
 UNIT_JOINTS = [dict(a="turbine", b="output_shaft")]
@@ -374,7 +378,7 @@ SEATS = {frozenset(p) for p in [
 
 def joints(st) -> list:
     """The unit's and the pulled-apart pair's supports differ: only the seats of the set in the picture are asked for."""
-    own = {"unit": ("pump_stand", "turbine_stand"), "pair": ("unit_stand", "pump_shell"), "drive": ()}[st["set"]]
+    own = {"unit": ("pump_stand", "turbine_stand", "propeller", "steam_turbine"), "pair": ("unit_stand", "pump_shell"), "drive": ("propeller", "steam_turbine")}[st["set"]]
     drop = {("support", "bench"), ("crank", "pump")} if st["set"] == "unit" else {("crank", "crank_stand"), ("one_way_clutch", "support")} if st["set"] == "drive" else set()
     out = [j for j in JOINTS if j["a"] not in own and j["b"] not in own and (j["a"], j["b"]) not in drop]
     return out + (UNIT_JOINTS if st["set"] == "unit" else [])

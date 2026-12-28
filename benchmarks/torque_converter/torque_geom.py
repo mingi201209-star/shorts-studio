@@ -1,11 +1,14 @@
-"""EP.77. The sectioned torque converter, its wheels pulled apart, a plate clutch with an axle, and the bench's dials and bars as plain
-numpy meshes (no Blender).
+"""EP.77. The sectioned torque converter, its wheels pulled apart, a plate clutch with an axle, a ship's propeller, and the dials and bars as
+plain numpy meshes (no Blender).
 
 Written in units of 2.5 mm and built SCALE times as large, so the converter comes out life-size, 300 mm across. The converter's
 frame: x along the shaft (the engine at -x, the gearbox at +x), z up. It is drawn as a section: whatever is round about the shaft (cover,
 shells, plate, races) is a half with a sawn face at y = 0, which looks the same standing or turning; what is not round (the blades, the
 flexplate's bolts) is whole, so that it can turn, and the picture leaves out what has turned in front of the cut (torque_set.section).
-The proportions are a typical three-element converter's, drawn for this film, not one maker's part."""
+The proportions are a typical three-element converter's, drawn for this film, not one maker's part.
+
+In every set the pump is on the gearbox's side (+x, the picture's right) and the turbine on the engine's (-x), as in the unit: the pulled-apart
+wheels are laid out the same way round."""
 
 from __future__ import annotations
 
@@ -237,11 +240,18 @@ def washers():
 
 
 def output_shaft():
-    """Whole, so that it can turn: into the turbine's hub on one side, out through the fixed tube to a brake disc on the other."""
+    """Whole, so that it can turn: into the turbine's hub on one side, out through the fixed tube to a brake disc on the other. The disc has
+    slots milled in both faces: its turning, and its standing still, can be seen."""
     body = lathe([(0.0, -26.0), (SHAFT_R - 0.6, -26.0), (SHAFT_R, -25.4), (SHAFT_R, 96.0), (SHAFT_R - 0.8, 96.8), (0.0, 96.8)], 48, "x")
     disc = ring([(SHAFT_R - 0.4, 78.0), (12.0, 78.0), (12.0, 82.0), (30.0, 82.0), (30.0, 85.0), (11.0, 85.0), (11.0, 88.0), (SHAFT_R - 0.4, 88.0)], 96, "x")
     studs = [moved(hexagon(2.0, 2.0), (85.0, 17.0 * math.sin(a), 17.0 * math.cos(a))) for a in np.linspace(0, 2 * math.pi, 5, endpoint=False)]
-    return join(body, disc, *studs)
+    slots = []
+    for x0, x1 in ((81.982, 82.06), (84.94, 85.018)):  # (under the pads' faces, which stand 0.04 off the disc)
+        for k in range(10):
+            slot = [(-1.1, 20.4), (1.1, 20.4), (4.6, 28.2), (2.4, 28.2)]
+            V, F = prism([(z, y) for y, z in slot], x0, x1)
+            slots.append(moved((V[:, [2, 1, 0]], [tuple(f)[::-1] for f in F]), R=rot("x", 2 * math.pi * k / 10)))
+    return merge(join(body, disc, *studs), *[plain(q, 1) for q in slots])
 
 
 def flexplate():
@@ -326,17 +336,70 @@ def whole_wheel(side, blades, thick, reach):
     return join(full(loop), full(core_loop(side), 72), blades, shaft)
 
 
+PUMP_REACH, TURBINE_REACH = 56.0, 58.0  # how far each wheel's shaft comes out behind it
+
+
 def pump_wheel():
-    return whole_wheel(-1, wheel_blades(-1, PUMP_BLADES, lambda t: PUMP_BEND(t), 1.25), 2.4, 56.0)
+    return whole_wheel(1, wheel_blades(1, PUMP_BLADES, lambda t: PUMP_BEND(t), 1.25), 2.4, PUMP_REACH)
 
 
 def turbine_wheel():
-    return whole_wheel(1, wheel_blades(1, TURBINE_BLADES, lambda t: TURBINE_BEND(t), 1.05), 1.5, 58.0)
+    return whole_wheel(-1, wheel_blades(-1, TURBINE_BLADES, lambda t: TURBINE_BEND(t), 1.05), 1.5, TURBINE_REACH)
 
 
 def pump_crank():
     """The engine's crank on the end of the pump's shaft."""
-    return shift(crank_end(0.0), (-51.12, 0, 0))  # (the shaft's end in the flange, on the journal's face)
+    return mirrored(shift(crank_end(0.0), (-51.12, 0, 0)))  # (the shaft's end in the flange, on the journal's face)
+
+
+def steam_turbine():
+    """The rotor of a ship's steam turbine on the end of the pump wheel's shaft: a stepped drum, seven rows of short blades, longer toward
+    the exhaust. In the pump wheel's own frame."""
+    a, end, lean = PUMP_REACH - 4.4, PUMP_REACH, 0.55
+    rows = [(a + 10.0 + 7.6 * i, 13.0 + 0.9 * i, 19.0 + 2.6 * i) for i in range(7)]  # (a row's middle, its drum, its tips)
+    drum = [(0.0, end + LIFT), (12.6, end + LIFT)]
+    for x, r, _ in rows:
+        drum += [(r, x - 3.6), (r, x + 3.6)]
+    last = rows[-1][0] + 4.4
+    drum += [(12.0, last), (9.0, last + 1.6), (9.0, last + 9.0), (0.0, last + 9.0)]
+    out = [ring([(8.0 + LIFT, a), (12.6, a), (12.6, end + 0.6), (8.0 + LIFT, end + 0.6)], 72, "x"), lathe(drum, 72, "x")]
+    c, s = math.cos(lean), math.sin(lean)
+    leaf = [(2.9 * p * c - 0.33 * q * s, 2.9 * p * s + 0.33 * q * c) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for i, (x, r, tip) in enumerate(rows):
+        one = moved(prism(leaf, r - 0.5, tip), (x, 0, 0))
+        out += [moved(one, R=rot("x", 2 * math.pi * (k + 0.5 * (i % 2)) / 34)) for k in range(34)]
+    return join(*out)
+
+
+PROPELLER_R, PROPELLER_BLADES = 43.0, 4
+
+
+def propeller():
+    """A ship's propeller on the end of the turbine wheel's shaft: a hub with its cone, four broad blades, each a twisted leaf let into the
+    hub. In the turbine wheel's own frame."""
+    end = -TURBINE_REACH
+    hub = ring([(8.0 + LIFT, end + 5.6), (11.6, end + 5.6), (12.6, end + 2.0), (12.0, end - 13.0), (8.0 + LIFT, end - 13.0)], 64, "x")
+    cone = lathe([(0.0, end - LIFT), (8.4, end - LIFT), (8.4, end - 12.4), (12.0, end - 12.9), (10.6, end - 17.0), (6.6, end - 21.5), (0.0, end - 23.6)], 64, "x")
+    u = np.linspace(0, 1, 26)
+    rows = []
+    for a in u:
+        r = 9.8 + (PROPELLER_R - 9.8) * a
+        half_chord = 15.5 * (math.sin(math.pi * min(1.0, 0.20 + 0.80 * a) ** 0.80) ** 0.55 if a < 0.995 else 0.12)  # (broad, round-tipped)
+        half_chord = max(half_chord, 1.0) * (0.62 + 0.38 * min(1.0, a / 0.35))
+        pitch = math.atan2(24.0, r)  # one screw: the nearer the hub, the steeper
+        thick = 1.9 * (1 - a) + 0.45
+        skew = 5.0 * a * a
+        loop = []
+        for side in (1, -1):
+            for c in (np.linspace(-1, 1, 11) if side > 0 else np.linspace(1, -1, 11)[1:-1]):
+                s, h = half_chord * c + skew, side * thick * math.sqrt(max(0.0, 1 - c * c)) / 2
+                x, q = s * math.sin(pitch) * 0.72 + h * math.cos(pitch), s * math.cos(pitch) - h * math.sin(pitch)
+                loop.append((end - 4.6 + x - 0.10 * (r - 9.8), r * math.sin(q / r), r * math.cos(q / r)))
+        rows.append(loop)
+    V, F = grid(rows, close_v=True)
+    m = len(rows[0])
+    leaf = V, F + [tuple(range(m))[::-1], tuple((len(rows) - 1) * m + i for i in range(m))]
+    return join(hub, cone, *[moved(leaf, R=rot("x", 2 * math.pi * k / PROPELLER_BLADES)) for k in range(PROPELLER_BLADES)])
 
 
 def stator():
@@ -560,17 +623,17 @@ def bar_head():
 
 
 def fuel_gauge():
-    """A tall slot on a foot, strokes up its side and a drop on top: how much fuel."""
+    """A tall slot on a foot with a pale back and strokes up its side: how much fuel."""
     h = FUEL_H
-    back = box((-9.0, 2.0, 20.0), (9.0, 6.0, 26.0 + h + 4.0))
+    back = box((-9.0, 2.6, 20.0), (9.0, 6.0, 26.0 + h + 4.0))
+    face = box((-8.0, 2.0, 26.0), (8.0, 2.62, 26.0 + h + 2.0))
+    lid = box((-10.4, -4.0, 26.0 + h + 4.0 - LIFT), (10.4, 6.0, 26.0 + h + 7.0))
     walls = [box((s * 9.0 - 1.4, -4.0, 20.0), (s * 9.0 + 1.4, 6.0, 26.0 + h + 4.0)) for s in (1, -1)]
     floor = box((-9.0, -4.0, 20.0), (9.0, 6.0, 26.0 - LIFT))
     ticks = [box((9.0, -4.8, 26.0 + h * k / 10 - 0.5), (14.0 if k % 5 else 18.0, -3.4, 26.0 + h * k / 10 + 0.5)) for k in range(11)]
     post = box((-5.0, 0.0, 4.0), (5.0, 6.0, 20.4))
     foot = box((-16.0, -10.0, LIFT), (16.0, 14.0, 4.4), 4.0)
-    drop = [(6.4 * math.sin(a), 8.0 - 6.4 * math.cos(a)) for a in np.linspace(math.radians(-112), math.radians(112), 26)] + [(0.0, 21.0)]
-    drop = moved(xprism(drop, -2.4, 3.4), (0, 0, 26.0 + h + 3.6))
-    return merge(back, *walls, floor, *[plain(t, 1) for t in ticks], post, foot, plain(drop, 2))
+    return merge(back, *walls, lid, floor, *[plain(t, 1) for t in ticks], post, foot, plain(face, 2))
 
 
 def fuel_column():
@@ -581,13 +644,17 @@ def fuel_column():
 # ---------------------------------------------------------------- the marks in the air, the bench
 
 
+ARROW = [(-8.0, -1.25), (0.2, -1.25), (-1.4, -4.7), (9.0, 0.0), (-1.4, 4.7), (0.2, 1.25), (-8.0, 1.25)]
+
+
 def arrow_mark():
-    """A solid little arrow: it flies along +x, its flat face toward -y."""
-    return xprism([(-8.0, -1.9), (0.5, -1.9), (0.5, -5.0), (8.0, 0.0), (0.5, 5.0), (0.5, 1.9), (-8.0, 1.9)], -0.55, 0.55)
+    """A solid little arrow: it flies along +x, its flat face toward -y. A slim shaft and a long swept head."""
+    return xprism(ARROW, -0.40, 0.40)
 
 
 def bench():
-    return box((-420.0, -480.0, -36.0), (1400.0, 420.0, 0.0))
+    """The garage's floor slab: everything stands on it (its top at z = 0)."""
+    return box((-4800.0, -5600.0, -60.0), (4800.0, 1900.0, 0.0))
 
 
 # ---------------------------------------------------------------- the parts
@@ -601,7 +668,7 @@ def parts() -> dict:
         "Cover": (cover(), "unit", "cover", (alu, sawn)),
         "Pump shell": (pump_shell(), "unit", "pump_shell", (alu, sawn)),
         "Pump blades": (pump_blades(), "unit", "pump", ("pump blades",)),
-        "Turbine shell": (turbine_shell(), "unit", "turbine", ("blued steel", "sawn steel")),
+        "Turbine shell": (turbine_shell(), "unit", "turbine", ("blued steel", "sawn blued steel")),
         "Turbine blades": (turbine_blades(), "unit", "turbine", ("turbine blades",)),
         "Lock-up plate": (lockup_plate(), "unit", "lockup", (steel, "sawn steel", "friction paper")),
         "Unit race": (unit_race(), "unit", "stator", ("stator aluminium", sawn)),
@@ -609,7 +676,7 @@ def parts() -> dict:
         "Unit rollers": (unit_rollers(), "unit", "one_way_clutch", (steel,)),
         "Unit support": (unit_support(), "unit", "support", ("cast iron", "sawn steel")),
         "Washers": (washers(), "unit", "washers", ("bronze", "bronze")),
-        "Output shaft": (output_shaft(), "unit", "output_shaft", (steel,)),
+        "Output shaft": (output_shaft(), "unit", "output_shaft", (steel, "black steel")),
         "Flexplate": (flexplate(), "unit", "flexplate", ("flexplate",)),
         "Crank": (crank_end(COVER_X - 6.44), "unit", "crank", (steel,)),
         "Crank stand": (pedestal(COVER_X - 34.0, COVER_X - 22.0, 11.0 + LIFT, 20.0, 24.0), "unit", "crank_stand", ("black steel",)),
@@ -618,16 +685,18 @@ def parts() -> dict:
         "Oil": (oil_ring(), "unit", "oil", ("oil",)),
         "Pump wheel": (pump_wheel(), "pair", "pump", (alu,)),
         "Pump crank": (pump_crank(), "pair", "crank", (steel,)),
-        "Pump stand": (pedestal(-50.0, -38.0, 8.0 + LIFT, 17.0, 22.0), "pair", "pump_stand", ("black steel",)),
+        "Pump stand": (pedestal(38.0, 50.0, 8.0 + LIFT, 17.0, 22.0), "pair", "pump_stand", ("black steel",)),
         "Turbine wheel": (turbine_wheel(), "pair", "turbine", ("blued steel",)),
-        "Turbine stand": (pedestal(38.0, 50.0, 8.0 + LIFT, 17.0, 22.0), "pair", "turbine_stand", ("black steel",)),
-        "Stator": (stator(), "pair", "stator", ("stator aluminium",)),
+        "Turbine stand": (pedestal(-50.0, -38.0, 8.0 + LIFT, 17.0, 22.0), "pair", "turbine_stand", ("black steel",)),
+        "Propeller": (propeller(), "prop", "propeller", ("propeller bronze",)),
+        "Steam turbine": (steam_turbine(), "prop", "steam_turbine", ("steam turbine",)),
+        "Stator": (mirrored(stator()), "pair", "stator", ("stator aluminium",)),
         "Stator shroud": (stator_shroud(), "pair", "stator", ("stator aluminium", sawn)),
         "Stator shroud whole": (stator_shroud(True), "pair", "stator", ("stator aluminium",)),
         "Rollers": (rollers(), "pair", "one_way_clutch", (steel,)),
         "Roller springs": (springs(), "pair", "one_way_clutch", ("brass",)),
         "Stator post": (stator_post(), "pair", "support", ("cast iron",)),
-        "Guide vanes": (guide_ring(), "pair", "guide_vanes", ("cast iron", "sawn iron")),
+        "Guide vanes": (mirrored(guide_ring()), "pair", "guide_vanes", ("cast iron", "sawn iron")),
         "Flywheel": (flywheel(), "drive", "flywheel", (steel,)),
         "Flywheel stand": (pedestal(-62.0, -50.0, 11.0 + LIFT, 20.0, 24.0), "drive", "flywheel_stand", ("black steel",)),
         "Clutch disc": (clutch_disc(), "drive", "clutch_disc", (steel, "friction paper")),
@@ -654,10 +723,10 @@ def parts() -> dict:
         "Head in": (bar_head(), "prop", "bars", ("bar in",)),
         "Head stator": (bar_head(), "prop", "bars", ("bar stator",)),
         "Head out": (bar_head(), "prop", "bars", ("bar out",)),
-        "Fuel gauge": (fuel_gauge(), "prop", "fuel", ("dial case", "dial white", "bar fuel")),
+        "Fuel gauge": (fuel_gauge(), "prop", "fuel", ("dial case", "dial white", "gauge back")),
         "Fuel column": (fuel_column(), "prop", "fuel", ("bar fuel",)),
         "Fuel saved": (fuel_column(), "prop", "fuel", ("dial red",)),
-        "Bench": (bench(), "world", "bench", ("bench steel",)),
+        "Bench": (bench(), "world", "bench", ("floor",)),
     }
     return {k: ((m if len(m) == 3 else plain(m)), st, part, mats) for k, (m, st, part, mats) in P.items()}
 
