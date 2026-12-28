@@ -86,7 +86,8 @@ def chip_pose(k, st, ring):
 
 # ---------------------------------------------------------------- the pose
 
-UNIT = ("Hub", "Hub cut", "Struts", "Strut spring", "Sleeve", "Sleeve teeth", "Sleeve cut", "Gear", "Gear cut", "Cone", "Needles")
+UNIT = ("Hub", "Hub cut", "Struts", "Strut spring", "Sleeve", "Sleeve teeth", "Sleeve cut", "Sill cut", "Gear", "Gear cut", "Cone", "Needles")
+IN_WINDOW = ("Sleeve teeth", "Sill cut")  # only there while the sleeve's window is open
 OF_RING = {"single": ("Ring", "Ring cut"), "double": ("Wide ring", "Wide ring cut", "Mid ring", "Mid ring cut"), "none": ()}
 SETS = {
     "unit": (*UNIT, "Shaft", "Unit stand", "Fork", "Fork rail", "Actuator", *CHIPS),
@@ -100,7 +101,7 @@ ON_SHOW = {"single": ("Ring", "Ring stand"), "double": ("Mid ring", "Mid stand")
 def shown(st) -> list:
     names = [*SETS[st["set"]], *(ON_SHOW[st["ring"]] if st["set"] == "show" else OF_RING[st["ring"]] if st["set"] != "clutch" else ())]
     chips = {n for n, (grown, _, _) in zip(CHIPS, st["thrown"]) if grown > 0.02}
-    return [n for n in names if G.parts()[n][2] not in st["hide"] and (n not in CHIPS or n in chips) and (n != "Sleeve teeth" or st["window"])]
+    return [n for n in names if G.parts()[n][2] not in st["hide"] and (n not in CHIPS or n in chips) and (n not in IN_WINDOW or st["window"])]
 
 
 def pose(st) -> dict:
@@ -127,7 +128,7 @@ def pose(st) -> dict:
     else:
         t = a + st["travel"]
         ram = t + G.PUSH * st["press"]  # (the ram drives the rail on; the sleeve cannot follow, so the fork's arm bends: sync_set.reshape)
-        moves = {"Hub": ((a, 0, 0), shaft), "Hub cut": ((a, 0, 0), None), "Struts": ((a, 0, 0), shaft), "Strut spring": ((a, 0, 0), shaft), "Sleeve": ((t, 0, 0), shaft), "Sleeve teeth": ((t, 0, 0), shaft), "Sleeve cut": ((t, 0, 0), None),
+        moves = {"Hub": ((a, 0, 0), shaft), "Hub cut": ((a, 0, 0), None), "Struts": ((a, 0, 0), shaft), "Strut spring": ((a, 0, 0), shaft), "Sleeve": ((t, 0, 0), shaft), "Sleeve teeth": ((t, 0, 0), shaft), "Sleeve cut": ((t, 0, 0), None), "Sill cut": ((t, 0, 0), None),
                  "Ring": ((a, 0, 0), ring), "Wide ring": ((a, 0, 0), ring), "Ring cut": ((a, 0, 0), None), "Wide ring cut": ((a, 0, 0), None),
                  "Mid ring": ((-st["steel"], 0, 0), gear), "Mid ring cut": ((-st["steel"], 0, 0), None), "Gear": ((0, 0, 0), gear), "Cone": ((0, 0, 0), gear),
                  "Needles": ((0, 0, 0), rx((st["spin"] + st["spin_s"]) / 2)), "Shaft": ((0, 0, 0), shaft), "Rig shaft": ((0, 0, 0), shaft), "Fork": ((t, 0, 0), None), "Fork rail": ((ram, 0, 0), None),
@@ -217,7 +218,7 @@ def is_open(x, y, z, name, window) -> bool:
     return bool(left_out(np.array([[x, y, z]]), name, window)[0])
 
 
-WINDOW_LOW = 34.0  # how far below the shaft's middle the window reaches
+WINDOW_LOW = G.WINDOW_LOW
 
 
 def cut_away(st, name, W):

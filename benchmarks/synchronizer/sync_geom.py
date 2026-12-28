@@ -239,6 +239,14 @@ def sleeve_cap():
     return caps(sleeve_loop([]))
 
 
+WINDOW_LOW = 34.0  # how far below the shaft's middle the window in the sleeve's wall reaches
+
+
+def window_sill():
+    """Where that window ends below: the wall sawn level, a thin fixed plate as the other sections have."""
+    return prism([(x, -math.sqrt(r * r - WINDOW_LOW**2)) for x, r in sleeve_loop([])], -WINDOW_LOW - 0.30, -WINDOW_LOW - 0.02)
+
+
 def gear_loop(dog, front, tip, pocket=0.03):
     x0, x1 = GEAR
     cone = [(CONE_X0, BORE), (CONE_X0, CONE_R0 - 0.5), (CONE_X0 + 0.5, float(cone_r(CONE_X0 + 0.5))), (CONE_X1, float(cone_r(CONE_X1)))]
@@ -498,14 +506,47 @@ def flywheel_cap():
     return caps([(-15.96, 0.6), (-15.96, FLY_R - 0.6), (-0.04, FLY_R - 1.2), (-0.04, 30.2), (-3.04, 28.2), (-3.04, 0.6)])
 
 
+def windowed(r0, ra, rb, r1, x0, x1, count, half, at):
+    """A flat ring with windows through it, each half degrees to either side of its middle, from ra out to rb."""
+    q, hole = [], []
+    for m in at + 360.0 / count * np.arange(count):
+        q += [*np.linspace(m - half, m + half, 8, endpoint=False), *np.linspace(m + half, m + 360.0 / count - half, 24, endpoint=False)]
+        hole += [True] * 8 + [False] * 24
+    n = len(q)
+    V = [(x, r * math.sin(a), r * math.cos(a)) for x in (x0, x1) for a in np.radians(q) for r in (r0, ra, rb, r1)]
+    v = lambda back, i, j: (back * n + i % n) * 4 + j  # noqa: E731
+    F = []
+    for i in range(n):
+        for j in (0, 1, 2):
+            if j != 1 or not hole[i]:
+                F += [(v(0, i, j), v(0, i, j + 1), v(0, i + 1, j + 1), v(0, i + 1, j)), (v(1, i, j), v(1, i + 1, j), v(1, i + 1, j + 1), v(1, i, j + 1))]
+        F += [(v(0, i, j), v(1, i, j), v(1, i + 1, j), v(0, i + 1, j)) for j in ((1, 3) if hole[i] else (3,))]
+        F += [(v(0, i, j), v(0, i + 1, j), v(1, i + 1, j), v(1, i, j)) for j in ((0, 2) if hole[i] else (0,))]
+        if hole[i] and not hole[i - 1]:
+            F.append((v(0, i, 1), v(0, i, 2), v(1, i, 2), v(1, i, 1)))
+        if hole[i - 1] and not hole[i]:
+            F.append((v(0, i, 1), v(1, i, 1), v(1, i, 2), v(0, i, 2)))
+    return np.array(V, float), F
+
+
+DAMPERS = (24.2, 29.8, 10.5)  # the damper springs' windows in the disc's plate: inner and outer radius, half their width in degrees
+DAMPER_AT = 10.3  # degrees round: where the disc comes to rest in F3, the saw goes between two of them
+
+
+def damper_spring():
+    """One coil of wire along y at the top of the disc, filling its window."""
+    t = np.linspace(0.0, 1.0, 5 * 16 + 9)
+    q = 2 * math.pi * 5.5 * t
+    return sweep(np.stack([DISC_T / 2 + 1.95 * np.cos(q), 3.8 * (2 * t - 1), 27.0 + 1.95 * np.sin(q)], 1), 0.6, 10)
+
+
 def friction_disc():
-    """Two rings of friction on a steel plate, six damper springs, a splined hub. Its face at x = 0 toward the flywheel."""
+    """Two rings of friction on a steel plate, six damper springs in its windows, a splined hub. Its face at x = 0 toward the flywheel."""
     t = DISC_T
     lin = [ring([(LINING[0], a), (LINING[1], a), (LINING[1], b), (LINING[0], b)], 180, "x") for a, b in ((0.0, 2.0), (t - 2.0, t))]
-    plate = ring([(17.0, 2.0 + LIFT), (LINING[1] - 0.8, 2.0 + LIFT), (LINING[1] - 0.8, t - 2.0 - LIFT), (17.0, t - 2.0 - LIFT)], 180, "x")
+    plate = windowed(17.0, *DAMPERS[:2], LINING[1] - 0.8, 2.0 + LIFT, t - 2.0 - LIFT, 6, DAMPERS[2], DAMPER_AT)
     hub = ring([(SHAFT_R + LIFT, -2.4), (19.0, -2.4), (19.0, t + 5.0), (SHAFT_R + LIFT, t + 5.0)], 180, "x")
-    spring = lathe([(0.0, -4.6), (2.6, -4.6), (2.6, 4.6), (0.0, 4.6)], 20, "y")
-    damp = [moved(moved(spring, (t / 2, 0, 27.0)), R=rot("x", 2 * math.pi * k / 6)) for k in range(6)]
+    damp = [moved(damper_spring(), R=rot("x", -math.radians(DAMPER_AT + 60.0 * k))) for k in range(6)]
     slots = [moved(box((t - 0.02, -0.55, LINING[0] + 0.6), (t + 0.012, 0.55, LINING[1] - 0.6)), R=rot("x", 2 * math.pi * k / 24)) for k in range(24)]
     rivets = [moved(lathe([(0.0, t - 0.3), (1.3, t - 0.3), (1.3, t + 0.010), (0.0, t + 0.010)], 14, "x"), (0, 46.0 * math.sin(q), 46.0 * math.cos(q))) for q in np.radians(np.arange(24) * 15.0 + 7.5)]
     return merge(*[plain(m, 1) for m in lin], plate, hub, *damp, *[plain(m, 2) for m in slots], *rivets)
@@ -514,7 +555,8 @@ def friction_disc():
 def friction_cap():
     t = DISC_T
     lin = [caps([(a + 0.02, LINING[0]), (a + 0.02, LINING[1]), (b - 0.02, LINING[1]), (b - 0.02, LINING[0])]) for a, b in ((0.0, 2.0), (t - 2.0, t))]
-    return merge(*[plain(m, 1) for m in lin], caps([(2.0 + LIFT, 17.0), (2.0 + LIFT, 55.0), (t - 2.0 - LIFT, 55.0), (t - 2.0 - LIFT, 17.0)]), caps([(-2.36, SHAFT_R + 0.3), (-2.36, 18.8), (t + 4.96, 18.8), (t + 4.96, SHAFT_R + 0.3)]))
+    plate = [caps([(2.0 + LIFT, a), (2.0 + LIFT, b), (t - 2.0 - LIFT, b), (t - 2.0 - LIFT, a)]) for a, b in ((17.0, DAMPERS[0]), (DAMPERS[1], 55.0))]  # (between them the windows go by: the turning plate's own sawn face shows)
+    return merge(*[plain(m, 1) for m in lin], *plate, caps([(-2.36, SHAFT_R + 0.3), (-2.36, 18.8), (t + 4.96, 18.8), (t + 4.96, SHAFT_R + 0.3)]))
 
 
 PLATE_LOOP = [(0.0, LINING[0] - 1.0), (0.0, LINING[1] + 1.0), (PLATE_T - 3.0, LINING[1] + 1.0), (PLATE_T - 2.0, 58.4), (PLATE_T, 58.4), (PLATE_T, 56.2), (PLATE_T - 2.0, 55.0), (PLATE_T - 2.0, LINING[0] - 1.0)]
@@ -752,7 +794,7 @@ def parts() -> dict:
     P = {
         "Hub": (hub(), "unit", "hub", ("hub",)), "Hub cut": (hub_cap(), "unit", "hub", ("sawn hub",)),
         "Struts": (struts(), "unit", "struts", ("strut",)), "Strut spring": (strut_spring(), "unit", "hub", ("strut",)),
-        "Sleeve": (shift_sleeve(), "unit", "sleeve", ("sleeve",)), "Sleeve teeth": (window_teeth(), "unit", "sleeve", ("bright sleeve",)), "Sleeve cut": (sleeve_cap(), "unit", "sleeve", ("sawn sleeve",)),
+        "Sleeve": (shift_sleeve(), "unit", "sleeve", ("sleeve",)), "Sleeve teeth": (window_teeth(), "unit", "sleeve", ("bright sleeve",)), "Sleeve cut": (sleeve_cap(), "unit", "sleeve", ("sawn sleeve",)), "Sill cut": (window_sill(), "unit", "sleeve", ("sawn sill",)),
         "Ring": (blocker_ring(), "unit", "blocker_ring", ("brass",)), "Ring cut": (blocker_cap(), "unit", "blocker_ring", ("sawn brass",)),
         "Wide ring": (blocker_ring(True), "unit", "blocker_ring", ("brass",)), "Wide ring cut": (blocker_cap(True), "unit", "blocker_ring", ("sawn brass",)),
         "Mid ring": (intermediate_ring(), "unit", "intermediate_ring", ("strip steel",)), "Mid ring cut": (intermediate_cap(), "unit", "intermediate_ring", ("sawn strip",)),

@@ -413,8 +413,9 @@ def test_no_two_bodies_of_a_part_share_a_face():
 
 
 def test_sawn_faces_close_round_bodies():
-    """A sawn body's faces are plates a fraction of a millimetre deep just behind the two cuts; they slide with it and never turn."""
-    for name in (n for n in G.parts() if n.endswith(" cut")):
+    """A sawn body's faces are plates a fraction of a millimetre deep just behind the two cuts; they slide with it and never turn. (The sill of
+    the sleeve's window lies lower: test_the_open_window_ends_in_solid_steel.)"""
+    for name in (n for n in G.parts() if n.endswith(" cut") and n != "Sill cut"):
         V = np.asarray(G.parts()[name][0][0])
         up, flat = V[:, 2] > 0.5, V[:, 2] < 0
         assert up.any() and flat.any() and 0 < V[up, 1].min() and V[up, 1].max() < 0.31 and -0.31 < V[flat, 2].min(), name
@@ -495,6 +496,48 @@ def test_the_fork_bends_and_stays_bolted():
     foot = out > G.ARM[1] - 1.0
     assert foot.any() and np.allclose(shift[foot], G.PUSH, atol=0.05) and shift.min() >= -1e-9
     assert np.allclose(shift[np.hypot(bent[:, 1], bent[:, 2]) < G.S_OUT + 1.0], 0.0), "nothing in the groove moves"
+
+
+def test_the_sleeves_sawn_steel_is_not_blue():
+    """Under a blue sky a tone that leans to blue comes out slate (review 1: "fluorescent blue"; the first stills after it: still a quarter bluer than the gear)."""
+    source = (ROOT / "benchmarks/synchronizer/sync_set.py").read_text()
+    tones = [re.search(r"SAW = dict\(.*?sleeve=\(([^)]*)\)", source), *(re.search(rf'machined\("{n}", \(([^)]*)\)', source) for n in ("Sawn sleeve teeth", "Sawn sill"))]
+    for m in tones:
+        red, green, blue = (float(v) for v in m[1].split(","))
+        assert red >= green >= blue > 0.9 * red
+
+
+def test_the_open_window_ends_in_solid_steel():
+    """Where the sleeve's wall is left out in front, a thin plate closes the wall below: without it one looked into a hollow shell, half black, half sky."""
+    V = G.verts("Sill cut") / sim.K
+    r = np.hypot(V[:, 1], V[:, 2])
+    assert -G.WINDOW_LOW - 0.31 < V[:, 2].min() and V[:, 2].max() < -G.WINDOW_LOW and V[:, 1].max() < 0
+    assert G.S_ROOT - 0.01 < r.min() and r.max() < G.S_OUT + 0.3, "inside the wall it closes"
+    for label in (s["label"] for s in tl.segments()):
+        shown = sim.shown(shot_rows(label)[-1])
+        assert ("Sill cut" in shown) == ("Sleeve teeth" in shown), label
+
+
+def test_the_discs_springs_are_coils_in_windows():
+    """They were solid barrels, and one's end stood under F3's gap like a white ball."""
+    def closed(mesh):
+        edges = {}
+        for f in mesh[1]:
+            for a, b in zip(f, (*f[1:], f[0])):
+                edges[frozenset((a, b))] = edges.get(frozenset((a, b)), 0) + 1
+        return set(edges.values()) == {2}
+
+    coil = np.asarray(G.damper_spring()[0])
+    x, z = coil[:, 0] - G.DISC_T / 2, coil[:, 2] - 27.0
+    lo, hi, half = G.DAMPERS
+    assert np.hypot(x, z).min() > 1.0 and np.hypot(x, z).max() < 2.6, "wire round a hollow"
+    assert lo < 27.0 + z.min() and 27.0 + z.max() < hi and np.abs(coil[:, 1]).max() < 27.0 * math.sin(math.radians(half))
+    assert closed(G.damper_spring()) and closed(G.windowed(17.0, lo, hi, 55.2, 2.0, 3.0, 6, half, G.DAMPER_AT))
+    for st in shot_rows("F3-gap")[-20:]:
+        M = sim.pose(st)["Friction disc"]
+        at = math.degrees(math.atan2(M[2, 1], M[1, 1]))
+        behind = min((G.DAMPER_AT + 60.0 * k - at) % 360.0 for k in range(6))
+        assert 20.0 < behind < 40.0, "at rest the saw goes between two springs"
 
 
 def test_no_dial_stands_in_the_forks_drive():

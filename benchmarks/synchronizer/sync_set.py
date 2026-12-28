@@ -186,7 +186,7 @@ def cardboard():
     return TS.finish(mt, WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 6.0, 5.0), 0.35, 0.75), (0.25, 0.172, 0.104), (0.135, 0.092, 0.056)), 0.88)
 
 
-SAW = dict(hub=(0.40, 0.40, 0.405), sleeve=(0.20, 0.215, 0.235), brass=(0.80, 0.545, 0.215), strip=(0.80, 0.80, 0.79), gear=(0.54, 0.54, 0.535), iron=(0.36, 0.35, 0.335), cover=(0.42, 0.42, 0.42), plate=(0.55, 0.55, 0.55), lining=(0.20, 0.140, 0.095))
+SAW = dict(hub=(0.40, 0.40, 0.405), sleeve=(0.215, 0.21, 0.20), brass=(0.80, 0.545, 0.215), strip=(0.80, 0.80, 0.79), gear=(0.54, 0.54, 0.535), iron=(0.36, 0.35, 0.335), cover=(0.42, 0.42, 0.42), plate=(0.55, 0.55, 0.55), lining=(0.20, 0.140, 0.095))
 
 
 def materials() -> dict:
@@ -195,7 +195,7 @@ def materials() -> dict:
     return {
         "hub": sawn(machined("Hub steel", (0.36, 0.36, 0.365), 0.34, (60.0, 160.0, 160.0)), SAW["hub"]), "sawn hub": machined("Sawn hub", SAW["hub"], 0.36),
         "strut": sawn(machined("Strut steel", (0.17, 0.165, 0.155), 0.38), SAW["hub"]),
-        "sleeve": sawn(oiled(machined("Sleeve steel", (0.23, 0.25, 0.28), 0.33, fine), 0.35), SAW["sleeve"], window=True), "bright sleeve": sawn(machined("Sawn sleeve teeth", (0.36, 0.38, 0.40), 0.30), SAW["sleeve"]), "sawn sleeve": machined("Sawn sleeve", SAW["sleeve"], 0.28),
+        "sleeve": sawn(oiled(machined("Sleeve steel", (0.23, 0.25, 0.28), 0.33, fine), 0.35), SAW["sleeve"], window=True), "bright sleeve": sawn(machined("Sawn sleeve teeth", (0.385, 0.38, 0.37), 0.30), SAW["sleeve"]), "sawn sleeve": machined("Sawn sleeve", SAW["sleeve"], 0.28), "sawn sill": machined("Sawn sill", (0.30, 0.29, 0.275), 0.50),
         "brass": sawn(oiled(brass("Ring brass", (0.72, 0.47, 0.165), 0.30), 0.4), SAW["brass"]), "sawn brass": brass("Sawn brass", SAW["brass"], 0.27, (60.0, 160.0, 160.0)),
         "strip steel": sawn(oiled(machined("Honed strip steel", (0.82, 0.83, 0.84), 0.24, (160.0, 160.0, 160.0)), 0.3), SAW["strip"]), "sawn strip": machined("Sawn strip steel", SAW["strip"], 0.24),
         "gear": sawn(oiled(machined("Gear steel", (0.36, 0.357, 0.35), 0.40, (60.0, 160.0, 160.0)), 0.35), SAW["gear"]), "sawn gear": temper(machined("Sawn gear", SAW["gear"], 0.36), 1.5),
@@ -204,7 +204,7 @@ def materials() -> dict:
         "cast iron": cast("Cast iron", (0.150, 0.142, 0.135), 0.60, 0.7, rust=0.20), "rail steel": machined("Fork rail steel", (0.62, 0.62, 0.62), 0.22, (240.0, 60.0, 60.0)), "chip": machined("Brass chip", (0.90, 0.66, 0.29), 0.22),
         "disc steel": machined("Inertia disc steel", (0.46, 0.455, 0.445), 0.27, (240.0, 60.0, 60.0)), "motor": painted("Motor paint", (0.060, 0.105, 0.110)),
         "flywheel": sawn(machined("Flywheel iron", (0.30, 0.29, 0.28), 0.36, fine), SAW["iron"]), "sawn iron": machined("Sawn iron", SAW["iron"], 0.32),
-        "disc plate": sawn(machined("Disc plate steel", (0.40, 0.39, 0.37), 0.36), SAW["plate"]), "lining": sawn(lining(), SAW["lining"], 0.8, 0.0), "lining groove": sawn(R.pbr("Lining groove", (0.020, 0.016, 0.013), 0.9), SAW["lining"], 0.8, 0.0),
+        "disc plate": sawn(machined("Disc plate steel", (0.40, 0.39, 0.37), 0.36), SAW["strip"], 0.24), "lining": sawn(lining(), SAW["lining"], 0.8, 0.0), "lining groove": sawn(R.pbr("Lining groove", (0.020, 0.016, 0.013), 0.9), SAW["lining"], 0.8, 0.0),
         "sawn lining": TS.finish(lining(), SAW["lining"], 0.75), "plate": sawn(machined("Pressure plate iron", (0.24, 0.25, 0.27), 0.34, fine), SAW["plate"]), "sawn plate": machined("Sawn plate", SAW["plate"], 0.28),
         "cover": sawn(machined("Stamped cover", (0.075, 0.105, 0.160), 0.36, (60.0, 60.0, 60.0)), SAW["cover"]), "spring": sawn(machined("Black oxide spring", (0.125, 0.128, 0.136), 0.36), SAW["cover"]),
         "bearing steel": machined("Bearing steel", (0.60, 0.60, 0.605), 0.22, fine), "feeler": machined("Feeler blade", (0.80, 0.80, 0.81), 0.34, (60.0, 60.0, 260.0)),
