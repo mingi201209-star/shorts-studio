@@ -174,8 +174,9 @@ def test_the_review_stills_are_this_cuts():
 
 
 def test_nothing_of_a_later_round_is_here():
-    """Stage 1 only: no silent review, no film request, no reel, no verdict."""
-    for name in ("silent-review", "film-request", "review-reel"):
+    """Before the approval: no film request, no reel, no verdict. (The silent review's own request may be here: the workflow wants it in a commit
+    of its own, and that commit's tests have to pass.)"""
+    for name in ("film-request", "review-reel"):
         assert not (ROOT / f"examples/experiments/torsen-{name}.json").exists()
     assert not (ROOT / "docs/episodes/ep78-level-c.json").exists()
 
@@ -281,7 +282,7 @@ def test_cuts_on_one_part_change_the_angle():
 def test_the_columns_are_the_ratios():
     """What the board shows at each step of the chain, off the pose's own matrices."""
     h = lambda label: tl.bar_heights(shot_rows(label)[-1])  # noqa: E731
-    for label, low, high in (("A3-bars", None, None), ("B3-cap", 1, 1), ("E5-four", 1, 4), ("F1-ratio", 1, 4), ("G2-zero", 0, 0), ("H3-planted", 1, 4), ("I1-opens", 0.55, 2.2), ("I3-infinite", 4, 4)):
+    for label, low, high in (("A3-bars", None, None), ("B3-cap", 1, 1), ("E5-four", 1, 4), ("F1-ratio", 1, 4), ("G2-zero", 0, 0), ("H3-planted", 1, 4), ("I1-opens", 0.55, 2.2), ("I3-infinite", 0, 4)):
         a = h(label)
         assert abs(a["Bar high"] - (4 * a["Bar low"] if low is None else high)) < 0.01 and (low is None or abs(a["Bar low"] - low) < 0.01), (label, a)
     a = h("F2-compare")
@@ -309,6 +310,48 @@ def test_a_pressed_gear_reaches_its_face():
         p = sim.element_place(dict(state("E3-wedge"), wedge=w, seated=1.0), 60, -1)[0]
         along = float(p @ G.across(60)[1])
         assert abs(G.FACE - (along + G.SPUR_OUT) - gap) < 1e-6 or abs(G.FACE - (-along + G.SPUR_OUT) - gap) < 1e-6
+
+
+def test_the_open_pad_has_its_room():
+    """The clip check lets a pad cross its caliper (the piston runs in its bore), so the room is measured here: the open pad's steel plate stands
+    off the housing's face, the pressed one's lining on the disc, and the piston never leaves its bore."""
+    where = lambda name, slot, st: (lambda m, P: np.concatenate([(np.asarray(m[0]) @ P[:3, :3].T + P[:3, 3] / sim.K)[list(f)] for f, k in zip(m[1], m[2]) if slot is None or k == slot])[:, 0])(G.parts()[name][0], sim.pose(st)[name])  # noqa: E731
+    base = G.STATIONS["axle"][0]
+    for side, s in (("left", -1), ("right", 1)):
+        shut, wide = (dict(state("H1-brake"), brake=b) for b in (1.0, 0.0))
+        lining = [s * (where(f"Pad {side}", 0, st) - base) for st in (shut, wide)]
+        steel = [s * (where(f"Pad {side}", 1, st) - base) for st in (shut, wide)]
+        assert 0.05 < G.DISC_X[0] - lining[0].max() < 0.2 and abs((lining[0] - lining[1]).max() - G.PAD_GAP) < 1e-9, "pressed on the disc, then three units off it"
+        plate = G.DISC_X[0] - G.PAD_BACK - G.PAD_GAP
+        assert plate - G.CAL_FACE > 0.25 and steel[0].min() < G.CAL_FACE - 1.0, "the open plate is clear of the housing, the pressed piston still in it"
+
+
+def test_the_sensor_wave_is_one_line():
+    """From end to end without a gap, each step's height on it, and a stretch keeps its object while the strip moves on."""
+    half = G.TRACE_N * G.TRACE_W / 2
+    before = None
+    for r in shot_rows("D4-preload"):
+        lines, bends = sim.trace_way(r)
+        way = sorted(lines.values())
+        assert abs(way[0][0] + half) < 0.03 and abs(way[-1][2] - half) < 0.03 and all(np.allclose(a[2:], b[:2]) for a, b in zip(way, way[1:]))
+        for x, z in bends.values():
+            i = round(x / G.TRACE_W + G.TRACE_N / 2 + r["wave"] - 0.5)
+            assert abs(z - (2 * sim.trace_height(i, r["broken_at"]) - 1) * G.TRACE_H) < 1e-9
+        P = sim.pose(r)
+        assert {n for n in P if n.startswith("Trace ") and n != "Trace board"} == {f"Trace {k:02d}" for k in lines} | {f"Trace bend {k:02d}" for k in bends} <= set(sim.TRACES)
+        if before:
+            assert max(abs(bends[k][0] - before[k][0] + 0.5 * G.TRACE_W) for k in set(bends) & set(before) if bends[k][0] < before[k][0] + 1) < 1e-9
+        before = bends
+
+
+def test_the_ice_is_one_thin_sheet():
+    """Under the opened unit and under the axle: as thick on both, the first on its own concrete."""
+    top = lambda n: np.ptp(np.asarray(G.verts(n))[:, 2]) / sim.K  # noqa: E731
+    assert abs(top("Unit ice") - top("Axle ice")) < 1e-9 and 3.9 < top("Unit ice") < 4.0
+    P = sim.pose(state("A1-hook"))
+    z = {n: (np.asarray(G.verts(n))[:, 2] + P[n][2, 3]) / sim.K for n in ("Unit ice", "Unit base", "Unit dry")}
+    assert abs(z["Unit ice"].max() - (G.AXIS - G.WHEEL_R)) < 0.05 and abs(z["Unit ice"].max() - z["Unit dry"].max()) < 0.05, "the wheels stand as high as before"
+    assert 0 < z["Unit ice"].min() - z["Unit base"].max() < 0.1, "nothing floats"
 
 
 def test_the_lifted_wheel_stands_clear():
@@ -515,6 +558,31 @@ def test_without_a_card_the_cpu_keeps_the_work():
 
     cards, prefs, sc = scene("CPU")
     assert R.force_gpu(sc, prefs) == [] and sc.cycles.device == "CPU" and cards.compute_device_type == "NONE"
+    assert not hasattr(sc.cycles, "denoising_use_gpu"), "the denoiser is left alone too"
+    assert R.need_card(dict(sc=sc, cards=[]))["cards"] == [] == R.need_card(dict(sc=sc, cards=[], require_gpu=False))["cards"]
+
+
+def test_a_run_that_needs_a_card_stops_without_one(capsys, monkeypatch):
+    """--require-gpu: no card, no frame. The run ends at once, says why, and hands back an exit code; with a card it goes on."""
+    from benchmarks.torsen_lsd import render_torsen_film as R
+
+    _, prefs, sc = scene("CPU")
+    with pytest.raises(SystemExit) as stop:
+        R.need_card(dict(sc=sc, cards=R.force_gpu(sc, prefs), require_gpu=True))
+    assert stop.value.code == R.NO_CARD == 3 and "TORSEN_REQUIRE_GPU: no graphics card found" in capsys.readouterr().out
+    _, prefs, sc = scene("CPU", "OPTIX")
+    ctx = dict(sc=sc, cards=R.force_gpu(sc, prefs), require_gpu=True)
+    assert R.need_card(ctx) is ctx and sc.cycles.denoising_use_gpu is True and R.device_record(ctx)["require_gpu"] is True
+    monkeypatch.setattr(sys, "argv", ["blender", "--", "--out", "x", "--require-gpu"])
+    assert R.arguments().require_gpu is True
+    monkeypatch.setattr(sys, "argv", ["blender", "--", "--out", "x"])
+    assert R.arguments().require_gpu is False, "the CPU's own jobs never ask"
+    src = (PACKAGE / "render_torsen_film.py").read_text()
+    for name, after in (("build", "film_light"), ("film_light", "px"), ("main", None)):
+        body = src[src.index(f"def {name}("):src.index(f"def {after}(") if after else None]
+        assert body.index("force_gpu(") < body.index("need_card(ctx)"), f"{name} asks again"
+    main = src[src.index("def main("):]
+    assert main.index("need_card(ctx)") < main.index("for f in frames:"), "before the first frame"
 
 
 def test_the_card_is_forced_again_after_build_whatever_the_profile():
@@ -538,11 +606,17 @@ def test_every_record_names_its_device():
     assert "**device_record(ctx)" in src[src.index("def render_one("):src.index("def still_camera_picture(")]
 
     def frames(*rows):
-        return [dict(frame=i, parts=[dict(realism=dict(device=d, cards=c))]) for i, (d, c) in enumerate(rows)]
+        return [dict(frame=i, parts=[dict(realism=dict(device=d, cards=c, **({"require_gpu": need[0]} if need else {})))]) for i, (d, c, *need) in enumerate(rows)]
 
     assert film.devices(frames(("GPU", ["x"]), ("GPU", ["x"])))["status"] == "PASS" and film.devices(frames(("CPU", [])))["status"] == "PASS"
     for bad in ([("CPU", ["x"])], [("GPU", ["x"]), ("CPU", [])], [(None, [])]):
         assert film.devices(frames(*bad))["status"] == "FAIL", bad
+    assert R.device_record(ctx)["require_gpu"] is False
+    for good in ([("CPU", [], False)] * 2, [("GPU", ["x"], True)] * 2):
+        assert film.devices(frames(*good))["status"] == "PASS", good
+    for bad, says in (([("CPU", [], True)] * 2, "2 frames asked for a graphics card and were rendered without one, from 0"), ([("GPU", [], True)], "without one"), ([("GPU", ["x"], True), ("GPU", ["x"], False)], "only 1 of 2 frames asked"), ([("GPU", ["x"], True), ("GPU", ["x"])], "only 1 of 2 frames asked")):
+        r = film.devices(frames(*bad))
+        assert r["status"] == "FAIL" and any(says in p for p in r["problems"]), (bad, r)
 
 
 # ---------------------------------------------------------------- files, reviews, workflow

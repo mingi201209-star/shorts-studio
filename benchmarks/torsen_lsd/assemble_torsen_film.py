@@ -209,15 +209,24 @@ def quality(frames: list[dict]) -> dict:
 
 
 def devices(frames: list[dict]) -> dict:
-    """Every frame says what it was rendered on, and the whole film was rendered on one kind of device (EP.74: a card the build forgot)."""
-    seen = {}
+    """Every frame says what it was rendered on, and the whole film was rendered on one kind of device (EP.74: a card the build forgot). A film
+    that asked for a graphics card (--require-gpu) asked on every frame, and got one on every frame."""
+    seen, asked, missed = {}, [], []
     for fr in frames:
         r = fr["parts"][0].get("realism") or {}
         seen.setdefault((r.get("device"), bool(r.get("cards"))), []).append(fr["frame"])
+        if r.get("require_gpu"):
+            asked.append(fr["frame"])
+            if r.get("device") != "GPU" or not r.get("cards"):
+                missed.append(fr["frame"])
     problems = [f"{len(v)} frames without a device, from {v[0]}" for (d, _), v in seen.items() if d not in ("CPU", "GPU")]
     problems += [f"frame {v[0]} had a graphics card and was rendered on the CPU" for (d, has), v in seen.items() if d == "CPU" and has]
     if len({d for d, _ in seen}) > 1:
         problems.append(f"mixed devices: { {str(k): len(v) for k, v in seen.items()} }")
+    if missed:
+        problems.append(f"{len(missed)} frames asked for a graphics card and were rendered without one, from {missed[0]}")
+    if 0 < len(asked) < len(frames):
+        problems.append(f"only {len(asked)} of {len(frames)} frames asked for a graphics card")
     return {"status": "FAIL" if problems else "PASS", "problems": problems}
 
 
