@@ -257,8 +257,8 @@ SHOTS = [
     shot("G2-noslip", (7, "no", 1, -0.17), look("unit", (0, -80, -4), 7, 5, 118, 0.09, away=5.0), subject="dials", close=True),
     shot("G2b-clutch", (7, "that's"), look("unit", (-20, 0, 38), -21, 7, 66, 0.08), "LOCK-UP CLUTCH", part="lock-up clutch"),
     shot("G3-4pct", (7, "about"), look("unit", (14, -80, -14), 10, 6, 116, 0.08, away=5.0), subject="fuel bar", close=True),
-    shot("G3b-cruise", (7, "at"), look("unit", (10, 0, 0), 30, 8, 134, 0.09), subject="turbine", close=True),
-    shot("G4-1949", (7, "packard's"), look("unit", (-22, 0, 36), 17, 7, 58, 0.03), "1949", part="lock-up clutch", card_at=(7, "1949")),
+    shot("G3b-cruise", (7, "at"), look("unit", (22, 0, 0), 30, 8, 150, 0.09), subject="turbine", close=True),
+    shot("G4-1949", (7, "packard's"), look("unit", (-22, 0, 36), 17, 7, 58, 0.03), "1949", part="lock-up clutch", card_at=(7, "1949"), card_to=(8,)),
     shot("G4b-first", (7, "first"), look("unit", (14, 0, 0), -30, 7, 168, 0.09), subject="turbine", out="whip"),
     shot("H1-stop", (8,), look("unit", (0, -30, 2), 23, 6, 136, 0.09, away=5.0), subject="dials", close=True),
     shot("H2-13", (8, "packard's"), look("unit", (5, 0, 9), 19, 5, 95, 0.085, away=5.0), "13 MPH", subject="lock-up clutch", close=True, card_at=(8, "13")),
@@ -290,6 +290,7 @@ THIRD = (*sim.STATOR_PARTS, "support")
 IDLE = 0.27  # where the engine's needle idles
 CITY = 20.0 / G.MPH_FULL
 LETS_GO = 13.0 / G.MPH_FULL
+CRUISE = 30.0 / G.MPH_FULL  # a steady cruise, far past the marked 13
 COUPLED = 0.85
 STALL_SHARE = G.STALL_RATIO - 1.0
 RPM_FROM = 1800.0  # where the input's needle starts its run up to the example's 2,500
@@ -430,6 +431,8 @@ def _set_state(label, t, t0, t1) -> dict:
         s.update(plate=1.0, spin_t=n * step, spin_s=0.7 * step * n)
         if label == "G3-4pct":
             s.update(props=(("fuel", 14.0, -84.0, 0.0),), fuel=sim.FUEL_FULL * (1 - 0.04 * go(7, "4", 1, 0.0, 0.50)))
+        if label == "G3b-cruise":  # (the road speed, high and steady)
+            s.update(left=CRUISE, right=CRUISE, props=(("speed", 84.0, -50.0, 30.0),))
     elif label == "H1-stop":  # locked, engine and wheels are one piece: the car stops, and the engine with it
         last = (word_at(8, "stalls") + 0.05 - t0 - 0.15) / 0.68  # (the needle is as good as down on the word)
         w, first, over = ease((t - t0 - 0.15) / last), n - 0.15 * FPS, last * FPS
@@ -687,6 +690,10 @@ def visible_action(rows=None):
         off = next((r["t"] for r in a if not r["events"]["locked"]), None)
         return cross is not None and off is not None and abs(cross - off) <= 0.20 and a[0]["events"]["locked"]
 
+    def cruises(a):
+        """Locked, and the road-speed needle stands still in the dial's upper half, well past the 13 it lets go at."""
+        return one_piece(a) and all(any(p[0] == "speed" for p in r["props"]) and r["right"] >= 0.5 for r in a) and still("right")(a)
+
     def four_percent(a):
         return ev("saved")(a) and abs(a[-1]["fuel"] / a[0]["fuel"] - 0.96) < 1e-6
 
@@ -710,7 +717,7 @@ def visible_action(rows=None):
         ("F1a-speed", "the turbine turning too, in the view it stood still in", lambda a: turns("spin_t", 4.0)(a) and held_view(a)), ("F1-backside", "the oil striking the blades' backs with the turbine turning", lambda a: ev("redirected")(a) and flows("strike")(a) and turns("spin_t", 4.0)(a)), ("F2-85", "the needle at 85 percent, the rollers letting go, the stator turning", lambda a: freed(a) and abs(a[-1]["left"] - 0.85) < 1e-6),
         ("F3-multend", "the output bar falling back to the input's", lambda a: ev("flat")(a) and ends_at(1.0)(a)), ("F4-slip", "2,500 on one dial and 2,375 on the other", five_percent), ("F4b-in", "the needle running up to 2,500 and staying", runs_up), ("F4c-out", "2,375", lambda a: all(abs(rpm(r, "right") - 2375) < 1 for r in a)), ("F5-heat", "the oil's arrows warming", ev("hot")),
         ("G1-lockup", "the plate closing on the cover", ev("locked")), ("G2-noslip", "the needles meeting, both wheels as one", lambda a: ev("equal")(a) and one_piece(a)), ("G2b-clutch", "the plate shut, both wheels as one", one_piece),
-        ("G3-4pct", "the fuel bar 4 percent lower", four_percent), ("G3b-cruise", "both wheels as one", one_piece), ("G4-1949", "the plate closing, then both wheels as one", shuts_and_holds), ("G4b-first", "both wheels as one", one_piece),
+        ("G3-4pct", "the fuel bar 4 percent lower", four_percent), ("G3b-cruise", "both wheels as one at a steady cruising speed", cruises), ("G4-1949", "the plate closing, then both wheels as one", shuts_and_holds), ("G4b-first", "both wheels as one", one_piece),
         ("H1-stop", "engine and wheels stopping as one, still locked", lambda a: stalls(a) and all(r["plate"] == 1 for r in a)), ("H2-13", "the plate letting go as the needle crosses 13", thirteen),
         ("I1-oil", "oil going round", flows("loop")), ("I2-stator", "the oil bent by a standing stator", lambda a: flows("guided")(a) and still("spin_s")(a)), ("I3-clutch", "the plate closing", ev("locked")),
         (REVEAL, "the opening's own state", lambda a: all(r["flows"] == by["A1-hook"][0]["flows"] and r["plate"] == 0 for r in a) and still("spin_t")(a)), (LOOP, "the opening's own state, no card", lambda a: all(r["flows"] == by["A1-hook"][0]["flows"] and not r["card"] for r in a)),

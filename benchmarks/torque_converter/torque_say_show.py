@@ -66,6 +66,7 @@ CLAIMS = [
     claim(7, "slip", "event", ("dials",), key="equal", to=True),
     claim(7, "lock", "together", ("pump", "turbine"), card="LOCK-UP CLUTCH"),
     claim(7, "fuel", "visible", ("fuel bar",)),
+    claim(7, "cruising", "visible", ("speed dial",)),
     claim(7, "speeds", "together", ("pump", "turbine")),
     claim(7, "1949", "visible", ("lock-up clutch",), card="1949"),
     claim(7, "ultramatic", "event", ("lock-up clutch",), key="locked", to=True),
