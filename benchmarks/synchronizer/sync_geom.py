@@ -290,6 +290,32 @@ def gear_cap():
     return caps(gear_loop(ROOT, DOG_TIP + ROOF * math.radians(HALF_RING) * TIP + 0.1, GEAR_ROOT, 7.5))
 
 
+MARK_HIGH, MARK_PEN, MARK_AT = 12.0, 2.1, (22.5, 27.0)  # the letters on the gear's sawn face: how high, how wide a stroke is, and where their middle is (x, z)
+
+
+def gear_mark():
+    """Which gear this is, "1ST", engraved in its sawn face and filled with black: three drawn outlines, no font. The fill stands 0.04 proud of
+    the face, so that the two never lie in one plane. It does not turn (the cut face does not either), and only the shot that speaks of low
+    gears shows it (sync_timeline: engraved)."""
+    h, w = MARK_HIGH, MARK_PEN
+    one = [(w, 0.0), (2 * w, 0.0), (2 * w, h), (1.25 * w, h), (0.0, h - 2.6), (0.0, h - 5.1), (w, h - 3.1)]
+    # an S is two bows that run into each other: its middle line, then half a stroke to either side of it
+    wide, r = 7.2, (h - w) / 4
+    q = (wide - w) / 2
+    upper, lower = np.radians(np.linspace(18.0, 270.0, 22)), np.radians(np.linspace(90.0, -162.0, 22))[1:]
+    line = np.array([(wide / 2 + q * math.cos(a), h - w / 2 - r + r * math.sin(a)) for a in upper] + [(wide / 2 + q * math.cos(a), w / 2 + r + r * math.sin(a)) for a in lower])
+    along = np.gradient(line, axis=0)
+    side = np.stack([-along[:, 1], along[:, 0]], 1) / np.linalg.norm(along, axis=1)[:, None] * w / 2
+    ess = [*(line - side), *(line + side)[::-1]]
+    tee = [(0.0, h - w), (3.7 - w / 2, h - w), (3.7 - w / 2, 0.0), (3.7 + w / 2, 0.0), (3.7 + w / 2, h - w), (7.4, h - w), (7.4, h), (0.0, h)]
+    out, x = [], 0.0
+    for outline, wide in ((one, 2 * w), (ess, 7.2), (tee, 7.4)):
+        out.append([(x + a, b) for a, b in outline])
+        x += wide + 1.8
+    left, low = MARK_AT[0] - (x - 1.8) / 2, MARK_AT[1] - h / 2
+    return join(*[xprism([(left + a, low + b) for a, b in o], -0.02, 0.05) for o in out])
+
+
 def cone_skin():
     """The cone's own ground face: a skin 0.06 thick let into the gear, so that its temper colour is its own."""
     x = np.linspace(CONE_X0 + 0.6, CONE_X1 - 0.1, 14)
@@ -798,7 +824,7 @@ def parts() -> dict:
         "Ring": (blocker_ring(), "unit", "blocker_ring", ("brass",)), "Ring cut": (blocker_cap(), "unit", "blocker_ring", ("sawn brass",)),
         "Wide ring": (blocker_ring(True), "unit", "blocker_ring", ("brass",)), "Wide ring cut": (blocker_cap(True), "unit", "blocker_ring", ("sawn brass",)),
         "Mid ring": (intermediate_ring(), "unit", "intermediate_ring", ("strip steel",)), "Mid ring cut": (intermediate_cap(), "unit", "intermediate_ring", ("sawn strip",)),
-        "Gear": (speed_gear(), "unit", "gear", ("gear",)), "Gear cut": (gear_cap(), "unit", "gear", ("sawn gear",)), "Cone": (cone_skin(), "unit", "gear", ("cone",)),
+        "Gear": (speed_gear(), "unit", "gear", ("gear",)), "Gear cut": (gear_cap(), "unit", "gear", ("sawn gear",)), "Gear mark": (gear_mark(), "unit", "gear", ("engraving",)), "Cone": (cone_skin(), "unit", "gear", ("cone",)),
         "Needles": (needles(), "unit", "needles", ("roller",)),
         "Shaft": (shaft(), "unit", "shaft", ("shaft",)), "Unit stand": (unit_stand(), "unit", "stand", ("black steel",)),
         "Fork": (fork(), "unit", "fork", ("cast iron",)), "Fork rail": (fork_rail(), "unit", "fork_rail", ("cast iron", "rail steel")), "Actuator": (actuator(), "unit", "actuator", ("black steel",)),

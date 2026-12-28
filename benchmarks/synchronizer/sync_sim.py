@@ -86,8 +86,9 @@ def chip_pose(k, st, ring):
 
 # ---------------------------------------------------------------- the pose
 
-UNIT = ("Hub", "Hub cut", "Struts", "Strut spring", "Sleeve", "Sleeve teeth", "Sleeve cut", "Sill cut", "Gear", "Gear cut", "Cone", "Needles")
+UNIT = ("Hub", "Hub cut", "Struts", "Strut spring", "Sleeve", "Sleeve teeth", "Sleeve cut", "Sill cut", "Gear", "Gear cut", "Gear mark", "Cone", "Needles")
 IN_WINDOW = ("Sleeve teeth", "Sill cut")  # only there while the sleeve's window is open
+ENGRAVED = ("Gear mark",)  # only there while the gear says which one it is
 OF_RING = {"single": ("Ring", "Ring cut"), "double": ("Wide ring", "Wide ring cut", "Mid ring", "Mid ring cut"), "none": ()}
 SETS = {
     "unit": (*UNIT, "Shaft", "Unit stand", "Fork", "Fork rail", "Actuator", *CHIPS),
@@ -101,7 +102,7 @@ ON_SHOW = {"single": ("Ring", "Ring stand"), "double": ("Mid ring", "Mid stand")
 def shown(st) -> list:
     names = [*SETS[st["set"]], *(ON_SHOW[st["ring"]] if st["set"] == "show" else OF_RING[st["ring"]] if st["set"] != "clutch" else ())]
     chips = {n for n, (grown, _, _) in zip(CHIPS, st["thrown"]) if grown > 0.02}
-    return [n for n in names if G.parts()[n][2] not in st["hide"] and (n not in CHIPS or n in chips) and (n not in IN_WINDOW or st["window"])]
+    return [n for n in names if G.parts()[n][2] not in st["hide"] and (n not in CHIPS or n in chips) and (n not in IN_WINDOW or st["window"]) and (n not in ENGRAVED or st["engraved"])]
 
 
 def pose(st) -> dict:
@@ -175,7 +176,7 @@ CLIPPED = ("Hub", "Struts", "Strut spring", "Sleeve", "Sleeve teeth", "Ring", "W
 SAWN = 6.0  # how deep behind the cut a wheel still counts as seen from the front
 GROUPS = {
     "synchronizer": [("Hub cut", ALL), ("Sleeve", ALL), ("Sleeve cut", ALL), ("Ring cut", ALL), ("Wide ring cut", ALL), ("Gear", ALL), ("Gear cut", ALL)],
-    "gear": [("Gear", ALL), ("Gear cut", ALL)], "hub": [("Hub cut", ALL)], "shift sleeve": [("Sleeve", ALL), ("Sleeve cut", ALL)],
+    "gear": [("Gear", ALL), ("Gear cut", ALL)], "gear number": [("Gear mark", ALL)], "hub": [("Hub cut", ALL)], "shift sleeve": [("Sleeve", ALL), ("Sleeve cut", ALL)],
     "blocker ring": [("Ring cut", ALL), ("Wide ring cut", ALL), ("Ring", lambda V: (V[:, 0] > -5.8) & (_r(V) > 38.6)), ("Wide ring", lambda V: (V[:, 0] > -5.8) & (_r(V) > 38.6))],
     "gear cone": [("Gear cut", lambda V: (V[:, 0] < 6.0) & (_r(V) < 39.0))], "dog teeth": [("Gear", lambda V: (V[:, 0] > 5.6) & (V[:, 0] < 14.1) & (_r(V) > 41.0)), ("Gear cut", lambda V: (V[:, 0] > 4.0) & (V[:, 0] < 14.1) & (_r(V) > 34.0))],
     "roof teeth": [("Ring", lambda V: (V[:, 0] > -5.8) & (_r(V) > 41.0)), ("Ring cut", lambda V: (V[:, 0] > -5.8) & (_r(V) > 30.0))],

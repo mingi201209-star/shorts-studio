@@ -58,7 +58,7 @@ RIM_OFF_IN = {"D3-push": ("Hub cut", "Sleeve cut", "Sleeve teeth", "Sleeve"), "E
 FILL = {}  # W at a metre, over the key's own (by shot)
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the film's own exposure (by shot)
-NO_BEVEL = ("Hub", "Sleeve", "Ring", "Wide ring", "Mid ring", "Gear", "Cone", "Needles", "Spring", "Pivot", "Bearing nose", *sim.CHIPS, "Friction disc", "Disc marks", "Bench", "Gap band", "Sweep", "Dial face", "Timer face", "Dial post", "Timer post", "Dial arm", "Timer arm", "Sleeve teeth",
+NO_BEVEL = ("Hub", "Sleeve", "Ring", "Wide ring", "Mid ring", "Gear", "Cone", "Needles", "Spring", "Pivot", "Bearing nose", *sim.CHIPS, "Friction disc", "Disc marks", "Gear mark", "Bench", "Gap band", "Sweep", "Dial face", "Timer face", "Dial post", "Timer post", "Dial arm", "Timer arm", "Sleeve teeth",
             "Needle gear", "Needle shaft", "Timer hand", *(n for n in G.parts() if n.endswith(" cut")))
 # (toothed rings whose edges are drawn in the mesh, sawn faces a fifth of a millimetre thick, thin or stretched things: a bevel would eat them)
 
@@ -76,6 +76,7 @@ def arguments():
     p.add_argument("--no-trees", action="store_true")
     p.add_argument("--probe", action="store_true", help="a quick look: exactly the samples asked for, no checks, never for a review")
     p.add_argument("--film-light", action="store_true", help="the light film profile: a higher noise threshold")
+    p.add_argument("--require-gpu", action="store_true", help="for a rented card: stop (exit code 1) before the first frame when no graphics card is found, instead of falling back to the CPU")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
@@ -153,6 +154,14 @@ def film_light(ctx):
     ctx["profile"], ctx["cards"] = "light", force_gpu(ctx["sc"])
     print("SYNC_LIGHT " + json.dumps({"cards": ctx["cards"], "device": ctx["sc"].cycles.device}), flush=True)
     return ctx
+
+
+def require_gpu(cards) -> list[str]:
+    """--require-gpu: the cards force_gpu found, or the end of the run. On a rented machine a silent fall back to the CPU costs ten times the
+    money and gives a film of the wrong device. (Blender ends with exit code 1 on it, with or without --python-exit-code.)"""
+    if not cards:
+        raise SystemExit("--require-gpu: no graphics card found (would fall back to CPU)")
+    return cards
 
 
 # ---------------------------------------------------------------- measuring
@@ -314,7 +323,7 @@ def place(ctx, st):
     measured = {n: _group_verts(ctx, st, n) for n in names}
     ctx["groups"] = {n: objs for n, (_, objs) in measured.items()}  # (what the still check's set views look at)
     ctx["points"] = {n: V for n, (V, _) in measured.items()}
-    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "spin", "events", "hide", "props", "ring", "window", "thrown", *tl.ACTS)}
+    info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "spin", "events", "hide", "props", "ring", "window", "engraved", "thrown", *tl.ACTS)}
     info["points"] = {}
     boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
     info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))
@@ -496,6 +505,8 @@ def main():
         film_light(ctx)
     sc = ctx["sc"]
     print("SYNC_DEVICE " + json.dumps({"device": sc.cycles.device, "cards": ctx["cards"]}), flush=True)
+    if a.require_gpu:
+        require_gpu(ctx["cards"])  # (what the last force_gpu found: main()'s own, or the light profile's)
     sc.render.resolution_x, sc.render.resolution_y = round(FRAME[0] * a.res_scale), round(FRAME[1] * a.res_scale)
     sc.render.resolution_percentage = 100
     # Recompute the QUALITY floor after resizing the source scene to the requested frame size.

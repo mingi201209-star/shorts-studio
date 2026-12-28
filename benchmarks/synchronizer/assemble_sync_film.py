@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 from PIL import Image
@@ -30,6 +31,7 @@ RECORDS = {"sync-film-frames-*.json": "film"}
 CARDS = [c[0] for c in tl.CARDS]
 SCENE_SOURCES = ("render_sync_film.py", "sync_set.py", "sync_geom.py", "sync_sim.py")
 SCENE_TEXT: dict = {}
+ENGRAVED = {"E1-notenough": "1ST"}  # the one thing written on a part, a mesh and no text object (sync_geom.gear_mark)
 VOICE_ONSET_MAX_S = hook_gate.FIRST_WORD_MAX_S
 
 
@@ -58,7 +60,7 @@ def captions_ass(audio: dict, film_ass: str) -> str:
 
 
 def text_on_screen() -> dict:
-    """No text drawn by the edit or in the scene; the only words are the captions and the timeline's cards."""
+    """No text drawn by the edit or in the scene; the only words are the captions and the timeline's cards, and what E1's gear has engraved."""
     problems = []
     here = Path(__file__).resolve().parent
     for src in SCENE_SOURCES:
@@ -79,6 +81,7 @@ def text_on_screen() -> dict:
         "problems": problems,
         "cards": cards,
         "scene_text": SCENE_TEXT,
+        "engraved": ENGRAVED,
     }
 
 
@@ -208,17 +211,37 @@ def quality(frames: list[dict]) -> dict:
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "tier": "QUALITY"}
 
 
-def devices(frames: list[dict]) -> dict:
-    """Every frame says what it was rendered on, and the whole film was rendered on one kind of device (EP.74: a card the build forgot)."""
-    seen = {}
+def planned_device() -> str:
+    """What the film being put together here was meant to be rendered on: CI's runners have no graphics card, and everywhere else the film
+    comes off a rented one. (--device says it outright.)"""
+    return "CPU" if os.environ.get("GITHUB_ACTIONS") == "true" else "GPU"
+
+
+def devices(frames: list[dict], planned: str | None = None) -> dict:
+    """Every frame says what it was rendered on, its record agrees with itself (a GPU has a card's name, a CPU had none to use), the whole film
+    comes off one device and one kind of card, and that is the one that was planned (EP.74: a card the build forgot).
+    planned: "GPU", "CPU", or None when nothing was said (then only the records are held against each other)."""
+    seen, silent = {}, []
     for fr in frames:
         r = fr["parts"][0].get("realism") or {}
-        seen.setdefault((r.get("device"), bool(r.get("cards"))), []).append(fr["frame"])
-    problems = [f"{len(v)} frames without a device, from {v[0]}" for (d, _), v in seen.items() if d not in ("CPU", "GPU")]
-    problems += [f"frame {v[0]} had a graphics card and was rendered on the CPU" for (d, has), v in seen.items() if d == "CPU" and has]
-    if len({d for d, _ in seen}) > 1:
-        problems.append(f"mixed devices: { {str(k): len(v) for k, v in seen.items()} }")
-    return {"status": "FAIL" if problems else "PASS", "problems": problems}
+        if r.get("device") in ("CPU", "GPU"):
+            seen.setdefault((r["device"], tuple(sorted(set(r.get("cards") or ())))), []).append(fr["frame"])
+        else:
+            silent.append(fr["frame"])
+    problems = [f"{len(silent)} frames without a device, from {silent[0]}"] if silent else []
+    for (device, cards), at in seen.items():
+        if device == "GPU" and not cards:
+            problems.append(f"{len(at)} frames say GPU and name no graphics card, from {at[0]}")
+        if device == "CPU" and cards:
+            problems.append(f"{len(at)} frames had a graphics card ({', '.join(cards)}) and were rendered on the CPU, from {at[0]}")
+        if planned and device != planned:
+            problems.append(f"{len(at)} frames were rendered on the {device}, the plan was the {planned}, from {at[0]}")
+    on = {" ".join((device, *cards)): len(at) for (device, cards), at in seen.items()}
+    if len(seen) > 1:
+        problems.append(f"mixed devices: {on}")
+    if not frames:
+        problems.append("no frames")
+    return {"status": "FAIL" if problems else "PASS", "problems": problems, "planned": planned, "rendered_on": on}
 
 
 def no_clipping(frames: list[dict]) -> dict:
@@ -241,6 +264,12 @@ def main():
         help="shards that re-render --patch-frames (the rest from --panels)",
     )
     p.add_argument("--patch-frames", default="", help="a-b: the frames the patch shards replace")
+    p.add_argument(
+        "--device",
+        choices=("GPU", "CPU"),
+        default=planned_device(),
+        help="what the frames were meant to be rendered on (in GitHub Actions the CPU, else the GPU): any frame rendered on the other fails the film",
+    )
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     frames_dir = a.frames_dir or (a.out / "frames")
@@ -340,7 +369,7 @@ def main():
         "no_clipping": no_clipping(frames),
         "no_floating": part_contact.no_floating(frames),
         "captions_text": ov.caption_check(audio, ass_text),
-        "devices": devices(frames),
+        "devices": devices(frames, a.device),
         "scene_alignment": tl.scene_alignment(segs),
         "telemetry_matches_timeline": telemetry_matches_timeline(frames, segs),
         "visible_action": visible_action(frames, segs),

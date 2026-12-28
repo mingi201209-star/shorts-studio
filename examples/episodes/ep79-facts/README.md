@@ -62,7 +62,7 @@ on a payment at the time of writing. The picture is then copied (`-c:v copy`) on
 
 "Five times the spinning mass" is the rotating inertia on the rig's output shaft, in everyday words. The two tests ran at different speeds, forces and frictions, so the film does not compare their times.
 
-The two inertias (0.9 and 0.17 kg·m², 5.29 times) are drawn as five plates and one of the same radius; the paper does not say what its inertia looked like. How far the clutch's plate lifts in "a clutch that doesn't fully release" (a third of the gap) is the film's own choice, and so are the bending
+The two inertias (0.9 and 0.17 kg·m², 5.29 times) are drawn as five plates and one of the same radius; the paper does not say what its inertia looked like. How far the clutch's plate lifts in "a clutch that doesn't fully release" (0.45 of the gap, just under half) is the film's own choice, and so are the bending
 fork, the chips' number and size, and the colours: a cone in a gearbox is not claimed to get hot enough to turn violet. The colours are steel's temper colours and stand for heat.
 
 ## Left out

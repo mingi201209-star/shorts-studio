@@ -6,6 +6,7 @@ import json
 import math
 import re
 import shutil
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -137,15 +138,20 @@ def test_stills_cover_the_film():
     assert all(tl.frame_state(f)["segment"] == label for f, label in frames)
 
 
-def left_from_an_older_cut(frames) -> bool:
-    """A request that ends on another cut's last frame, while the review log says that this cut's are still to be asked for. (Once that line
-    is gone, every request has to be this cut's.)"""
-    return max(frames) != tl.frame_count() - 1 and "of this cut are still to be asked for" in PLAN.read_text()
+def still_to_be_asked_for() -> bool:
+    """The review log says that the requests on disk are the last round's and that this picture's are still to come. (Once that line is gone,
+    every request has to be this picture's.)"""
+    return "of this picture are still to be asked for" in PLAN.read_text()
+
+
+def second_look() -> set:
+    """The shots a review sent back, as the plan's own line names them: only they are asked for again, whole, with the cuts round them."""
+    return set(re.findall(r"`([A-G]\d-\w+)`", next((line for line in PLAN.read_text().splitlines() if line.startswith("- **A second look at")), "")))
 
 
 def test_the_still_check_asks_for_this_cut():
     request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
-    if request["renderer"].endswith("render_sync_film.py") and not left_from_an_older_cut(request["frames"]):
+    if request["renderer"].endswith("render_sync_film.py") and not still_to_be_asked_for():
         assert set(request["frames"]) == {f for f, _ in tl.still_frames()} | {0, 1}
         assert request["prepare"] == ["benchmarks.synchronizer.sync_assets"] and request["fx"] is True
         assert not request.get("stills_only", False)
@@ -155,13 +161,19 @@ def test_the_review_stills_are_this_cuts():
     from benchmarks.synchronizer import review_request as rr
 
     path = ROOT / rr.STILLS_PATH
-    if path.exists() and not left_from_an_older_cut(json.loads(path.read_text())["stills"]):
+    if path.exists() and not still_to_be_asked_for():
         request = json.loads(path.read_text())
-        frames = rr.stills(request)
+        frames, spans = rr.stills(request), rr.shots()
         assert set(frames) <= set(range(tl.frame_count())) and request["samples"] == 32 and request["res_scale"] == 0.5
-        shown = {tl.frame_state(f)["segment"] for f in frames}
-        assert {s["label"] for s in tl.segments()} <= shown
-        assert set(range(24)) <= set(frames) and set(range(tl.frame_count() - 9, tl.frame_count())) <= set(frames), "the opening and the loop can be measured"
+        if {tl.frame_state(f)["segment"] for f in frames} == set(spans):  # (the whole film)
+            assert set(range(24)) <= set(frames) and set(range(tl.frame_count() - 9, tl.frame_count())) <= set(frames), "the opening and the loop can be measured"
+        else:
+            inside = {k for k, (a, b) in spans.items() if any(a + 2 <= f <= b - 2 for f in frames)}
+            assert inside == second_look(), "just the shots the last review sent back"
+            for a, b in (spans[k] for k in inside):
+                assert {a - 2, a - 1, a, a + 1, b - 1, b, b + 1, b + 2} <= set(frames), "both its cuts, two frames to either side"
+                mine = [f for f in frames if a <= f <= b]
+                assert max(y - x for x, y in zip(mine, mine[1:])) <= 3, "and nothing in it can hide between two stills"
 
 
 def test_say_show_prediction():
@@ -187,7 +199,7 @@ def test_the_loop_meets_itself():
 
 def test_events_happen_on_their_words():
     for line, word, label, name in ((3, "presses", "C1-press", "on_cone"), (4, "push", "D3-push", "pressed"), (4, "speeds", "D5-letsgo", "synced"), (4, "go", "D5-letsgo", "unblocked"), (5, "grip", "E1-notenough", "hot"), (5, "steel", "E2-addring", "steel_in"),
-                                    (5, "0.27", "E4-027", "stopped"), (6, "release", "F2-release", "lifting"), (6, "needs", "F3-gap", "released"), (6, "0.050-inch", "F3-gap", "feeler_in"), (6, "grinds", "F5-grind", "grinding"), (7, "0.27", tl.REVEAL, "synced")):
+                                    (5, "0.27", "E4-027", "stopped"), (6, "fully", "F2-release", "lifting"), (6, "needs", "F3-gap", "released"), (6, "0.050-inch", "F3-gap", "feeler_in"), (6, "grinds", "F5-grind", "grinding"), (7, "0.27", tl.REVEAL, "synced")):
         flips = [b["t"] for a, b in zip(every_frame(), every_frame()[1:]) if a["segment"] == b["segment"] == label and b["events"][name] and not a["events"][name]]
         assert len(flips) == 1 and tl.word_at(line, word) - 0.10 <= flips[0] <= tl.word_end(line, word) + 0.25, (label, flips)
 
@@ -223,11 +235,14 @@ FAKES = {
     "a ring that lets go before the speeds match": ("D5-letsgo", lambda r, u: dict(left=tl.FAST if u < 0.95 else r["left"])),
     "a sleeve that stops short": ("D6-sleeve", lambda r, u: dict(travel=min(r["travel"], 15.0))),
     "one cone that is enough": ("E1-notenough", lambda r, u: dict(left=r["right"] if u > 0.8 else r["left"])),
+    "a needle that hardly moves": ("E1-notenough", lambda r, u: dict(left=tl.FAST - 0.03 * u)),
+    "a low gear that does not say so": ("E1-notenough", lambda r, u: dict(engraved=False)),
     "a brass ring that closes first": ("E2-addring", lambda r, u: dict(apart=0.0 if u > 0.05 else r["apart"])),
     "five plates with nothing beside them": ("E4-mass", lambda r, u: dict(hide=("small_disc", "small_stand"))),
     "0.6 seconds": ("E4-027", lambda r, u: dict(sweep=G.TIMER_STOP * min(1.0, u * 2.21 / 0.6))),
     "a clutch that slips": ("F1-clutch", lambda r, u: dict(spin_s=0.9 * r["spin"])),
     "a clutch that is open before it is spoken of": ("F1-clutch", lambda r, u: dict(open=0.3 * u)),
+    "a clutch that hardly moves": ("F2-release", lambda r, u: dict(open=0.3 * r["open"])),
     "a clutch that does release": ("F2-release", lambda r, u: dict(open=r["open"] / tl.PART_WAY)),
     "a disc that stops while the plate still drags it": ("F2-release", lambda r, u: dict(spin_s=r["spin_s"] * (1 - 0.5 * u))),
     "a disc that spins on": ("F3-gap", lambda r, u: dict(spin_s=r["spin"])),
@@ -558,6 +573,62 @@ def test_nothing_is_written_on_the_dials():
     assert not re.search(r"text_add|TextCurve|\"FONT\"|curves\.new", src)
 
 
+def test_the_low_gear_says_which_one_it_is():
+    """E1 speaks of low gears and showed none (review 2): "1ST" is engraved in the sawn face of its gear, three drawn outlines in one plane with
+    it, and nowhere else in the film. It is the one thing written on a part."""
+    (V, F, _), station, part, mats = G.parts()["Gear mark"]
+    V, edges = np.asarray(V), {}
+    for f in F:
+        for a, b in zip(f, (*f[1:], f[0])):
+            edges[frozenset((a, b))] = edges.get(frozenset((a, b)), 0) + 1
+    assert (station, part, mats) == ("unit", "gear", ("engraving",)) and set(edges.values()) == {2}, "closed bodies"
+    assert sum(np.dot(V[f[0]], np.cross(V[f[i]], V[f[i + 1]])) for f in F for i in range(1, len(f) - 1)) > 0, "their faces look outward"
+    letter = list(range(len(V)))
+    for a, b in (sorted(e) for e in sorted(edges, key=sorted)):  # (points that share an edge belong to one letter)
+        a, b = letter[a], letter[b]
+        letter = [a if k == b else k for k in letter] if a != b else letter
+    each = [V[[k == n for k in letter]] for n in sorted(set(letter), key=lambda n: V[letter.index(n), 0])]
+    assert len(each) == 3 and all(1.6 < b[:, 0].min() - a[:, 0].max() < 2.0 for a, b in zip(each, each[1:])), "three letters, side by side"
+    assert all(np.ptp(P[:, 2]) == pytest.approx(12.0) for P in each), "twelve units high"
+    # flush: a few hundredths of a unit proud of the cut plate, its back inside the plate
+    plate = G.verts("Gear cut")[:, 1] / sim.K
+    face = plate[plate > 0].min()
+    assert 0.02 <= face - V[:, 1].min() <= 0.05 and face < V[:, 1].max() < plate.max()
+    # on solid steel, a unit at least from every edge of the sawn section
+    loop = np.asarray(G.gear_loop(G.ROOT, G.DOG_TIP, G.GEAR_ROOT, 7.5), float)
+    a, b = loop, np.roll(loop, -1, 0)
+    for p in np.unique(V[:, [0, 2]], axis=0):
+        t = np.clip(((p - a) * (b - a)).sum(1) / np.maximum(((b - a) ** 2).sum(1), 1e-12), 0, 1)
+        over = (a[:, 1] > p[1]) != (b[:, 1] > p[1])
+        crossed = p[0] < a[over, 0] + (p[1] - a[over, 1]) / (b[over, 1] - a[over, 1]) * (b[over, 0] - a[over, 0])
+        assert crossed.sum() % 2 == 1 and np.linalg.norm(a + t[:, None] * (b - a) - p, axis=1).min() > 1.0, p
+    for st in shot_rows("E1-notenough"):
+        x0, x1, y0, y1 = say.box01(st, "gear number")
+        assert 0 < x0 < x1 < 1 and 0.34 < y0 < y1 < 1 and (x1 - x0) * 1080 > 300 and (y1 - y0) * 1920 > 180, "whole in the picture, over the captions, large enough for a phone"
+        assert np.allclose(sim.pose(st)["Gear mark"], sim.pose(st)["Gear cut"]), "it stands where the cut face stands, and does not turn"
+    from benchmarks.synchronizer import assemble_sync_film as film
+
+    assert {st["segment"] for st in every_frame() if "Gear mark" in sim.shown(st)} == set(film.ENGRAVED) == {"E1-notenough"}
+    assert film.text_on_screen()["status"] == "PASS" and film.text_on_screen()["scene_text"] == {}, "no text object anywhere"
+
+
+def test_a_dragging_clutch_moves_where_one_can_see_it():
+    """At 0.30 of the gap the plate moved 11 to 13 pixels and the shot read as a still (review 2). The release bearing behind it goes further."""
+    a = shot_rows("F2-release")
+    shut, open_ = dict(a[-1], open=0.0), a[-1]
+    moved = {}
+    for name in ("Plate cut", "Bearing"):
+        p, q = (say.project(open_["cam"], G.verts(name) @ sim.pose(st)[name][:3, :3].T + sim.pose(st)[name][:3, 3])[0] for st in (shut, open_))
+        moved[name] = float(np.median(np.linalg.norm(q - p, axis=1)))
+    assert moved["Plate cut"] >= 14 and moved["Bearing"] >= 25 and 0.4 <= tl.PART_WAY < 0.5, moved
+
+
+def test_the_gap_is_a_dark_slot():
+    """Its lamp shows that there are walls, no more: at 1.3 the slot came out as a white plate between two grey ones (review 2)."""
+    lamp = float(re.search(r"^GAP_LAMP = ([\d.]+)", (PACKAGE / "sync_set.py").read_text(), re.M)[1])
+    assert 0.05 <= lamp <= 0.2
+
+
 # ---------------------------------------------------------------- captions and sound
 
 
@@ -726,6 +797,50 @@ def test_the_card_is_forced_again_after_build_whatever_the_profile():
     assert main.index("ctx = build(") < main.index(line) < main.index("if a.film_light:"), "outside the light film's branch"
 
 
+class Reached(Exception):
+    """main() came to the first frame."""
+
+
+@pytest.mark.parametrize("light", [False, True])
+@pytest.mark.parametrize("cards", [[], ["RTX device"]])
+@pytest.mark.parametrize("asked", [False, True])
+def test_a_rented_card_that_is_not_there_ends_the_run(asked, cards, light, monkeypatch, tmp_path):
+    """--require-gpu: no card, no frame, and an exit code that a script sees. Without the option nothing changes: the CPU keeps the work."""
+    from benchmarks.synchronizer import render_sync_film as R
+
+    def force(sc, preferences=None):
+        sc.cycles.device = "GPU" if cards else "CPU"
+        return list(cards)
+
+    def first_frame(*args):
+        raise Reached
+
+    sc = NS(cycles=NS(device="CPU", samples=0), render=NS())
+    monkeypatch.setattr(R, "build", lambda *a, **k: dict(sc=sc, cards=[], realism=NS(R=None)))
+    monkeypatch.setattr(R, "force_gpu", force)
+    monkeypatch.setattr(R, "render_one", first_frame)
+    monkeypatch.setattr("sys.argv", ["blender", "-b", "--", "--out", str(tmp_path / "out"), *["--require-gpu"] * asked, *["--film-light"] * light])
+    with pytest.raises(SystemExit if asked and not cards else Reached) as end:
+        R.main()
+    if end.type is SystemExit:
+        assert end.value.code == "--require-gpu: no graphics card found (would fall back to CPU)", "a text: Python prints it and ends with 1"
+    assert not list((tmp_path / "out").iterdir()), "no frame, no record"
+
+
+def test_the_card_can_be_asked_for():
+    from benchmarks.synchronizer import render_sync_film as R
+
+    assert R.require_gpu(["RTX device"]) == ["RTX device"]
+    for none in ([], None):
+        with pytest.raises(SystemExit, match="no graphics card found"):
+            R.require_gpu(none)
+    flag = subprocess.run([sys.executable, "-c", "from benchmarks.synchronizer import render_sync_film as R; R.require_gpu([])"], cwd=ROOT, capture_output=True, text=True)
+    assert flag.returncode == 1 and "no graphics card found" in flag.stderr
+    source = (PACKAGE / "render_sync_film.py").read_text()
+    main = source[source.index("def main("):]
+    assert main.index("film_light(ctx)") < main.index("require_gpu(ctx[") < main.index("for f in frames:"), "after the last time the cards are looked for, before the first frame"
+
+
 def test_every_record_names_its_device():
     from benchmarks.synchronizer import assemble_sync_film as film
     from benchmarks.synchronizer import render_sync_film as R
@@ -742,6 +857,47 @@ def test_every_record_names_its_device():
     assert film.devices(frames(("GPU", ["x"]), ("GPU", ["x"])))["status"] == "PASS" and film.devices(frames(("CPU", [])))["status"] == "PASS"
     for bad in ([("CPU", ["x"])], [("GPU", ["x"]), ("CPU", [])], [(None, [])]):
         assert film.devices(frames(*bad))["status"] == "FAIL", bad
+    # with what was planned: the same films
+    assert film.devices(frames(("GPU", ["x"]), ("GPU", ["x"])), "GPU")["status"] == "PASS" and film.devices(frames(("CPU", []), ("CPU", [])), "CPU")["status"] == "PASS"
+
+
+@pytest.mark.parametrize("rows,planned,problem", [
+    ([("GPU", ["x"]), (None, None)], None, "1 frames without a device, from 1"),
+    ([("GPU", ["x"]), ("OPTIX", ["x"])], None, "without a device"),
+    ([("GPU", [])], None, "name no graphics card"),
+    ([("GPU", ["x"]), ("GPU", None)], None, "name no graphics card"),
+    ([("CPU", ["x"]), ("CPU", ["x"])], "CPU", "had a graphics card (x)"),
+    ([("GPU", ["x"]), ("CPU", [])], None, "mixed devices"),
+    ([("GPU", ["x"]), ("GPU", ["y"])], "GPU", "mixed devices"),
+    ([("GPU", ["x"]), ("GPU", ["x", "y"])], "GPU", "mixed devices"),
+    ([("CPU", []), ("CPU", [])], "GPU", "2 frames were rendered on the CPU, the plan was the GPU, from 0"),
+    ([("GPU", ["x"])], "CPU", "the plan was the CPU"),
+    ([], "GPU", "no frames"),
+])
+def test_a_film_off_the_wrong_device_fails(rows, planned, problem):
+    from benchmarks.synchronizer import assemble_sync_film as film
+
+    r = film.devices([dict(frame=i, parts=[dict(realism=dict(device=d, cards=c))]) for i, (d, c) in enumerate(rows)], planned)
+    assert r["status"] == "FAIL" and any(problem in p for p in r["problems"]), r["problems"]
+
+
+def test_a_frame_without_the_realism_pass_has_no_device():
+    from benchmarks.synchronizer import assemble_sync_film as film
+
+    good = dict(realism=dict(device="GPU", cards=["x"]))
+    assert film.devices([dict(frame=0, parts=[good]), dict(frame=1, parts=[{}])], "GPU")["status"] == "FAIL"
+
+
+def test_the_plan_is_the_card_but_in_ci(monkeypatch):
+    """GitHub's runners have none: a film rendered there on the CPU still passes, and one that fell back to the CPU anywhere else does not."""
+    from benchmarks.synchronizer import assemble_sync_film as film
+
+    cpu = [dict(frame=i, parts=[dict(realism=dict(device="CPU", cards=[]))]) for i in range(3)]
+    for ci, want, status in (("true", "CPU", "PASS"), ("", "GPU", "FAIL")):
+        monkeypatch.setenv("GITHUB_ACTIONS", ci)
+        assert film.planned_device() == want and film.devices(cpu, film.planned_device())["status"] == status
+    source = (PACKAGE / "assemble_sync_film.py").read_text()
+    assert "default=planned_device()" in source and '"devices": devices(frames, a.device)' in source
 
 
 # ---------------------------------------------------------------- files, reviews, workflow

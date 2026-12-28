@@ -209,7 +209,7 @@ def materials() -> dict:
         "cover": sawn(machined("Stamped cover", (0.075, 0.105, 0.160), 0.36, (60.0, 60.0, 60.0)), SAW["cover"]), "spring": sawn(machined("Black oxide spring", (0.125, 0.128, 0.136), 0.36), SAW["cover"]),
         "bearing steel": machined("Bearing steel", (0.60, 0.60, 0.605), 0.22, fine), "feeler": machined("Feeler blade", (0.80, 0.80, 0.81), 0.34, (60.0, 60.0, 260.0)),
         "dial case": cast("Dial case", (0.050, 0.051, 0.053), 0.46, 0.5, bump=0.12), "dial white": R.pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": R.pbr("Dial black", (0.012, 0.012, 0.012), 0.45),
-        "dial red": R.pbr("Dial red", (0.420, 0.050, 0.026), 0.60), "needle blue": R.pbr("Needle blue", (0.030, 0.120, 0.330), 0.45), "needle brass": R.pbr("Dial ochre", (0.50, 0.29, 0.060), 0.55), "floor": floor(),
+        "dial red": R.pbr("Dial red", (0.420, 0.050, 0.026), 0.60), "needle blue": R.pbr("Needle blue", (0.030, 0.120, 0.330), 0.45), "needle brass": R.pbr("Dial ochre", (0.50, 0.29, 0.060), 0.55), "engraving": R.pbr("Engraver's black", (0.020, 0.020, 0.022), 0.60), "floor": floor(),
     }
 
 
@@ -224,12 +224,12 @@ def build_parts(Mt) -> dict:
     return out
 
 
-GAP_LAMP = 1.3  # how bright (W / m2 / sr) the slot between the clutch's disc and plate is lit from behind
+GAP_LAMP = 0.12  # how bright (W / m2 / sr) the slot between the clutch's disc and plate is lit from behind (at 1.3 it came out as a white plate between two grey ones: review 2)
 
 
 def gap_lamp(sc):
     """A lamp in the slot that opens between the friction disc and the pressure plate, facing out of it, as daylight through the cover's
-    windows would: the gap is read as a bright line, not black on black (review 1). The lens never sees it, only the iron it falls on."""
+    windows would: just enough to see that the gap has walls, not black on black (review 1). The lens never sees it, only the iron it falls on."""
     d = bpy.data.lights.new("Gap light", "AREA")
     d.shape, d.color = "RECTANGLE", (1.0, 0.97, 0.92)
     o = bpy.data.objects.new("Gap light", d)
