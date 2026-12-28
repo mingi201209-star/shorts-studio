@@ -622,3 +622,10 @@ def test_workflow_and_docs():
     assert "| Cut | Problem and response | Visible evidence |" in plan and all(f"## {h}" in plan for h in ("Decisions", "Assets", "Sound", "Review log"))
     for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
         assert (ROOT / "docs/episodes" / link).exists()
+
+
+def test_the_lifted_wheel_is_in_the_air_beside_the_gears_too():
+    """H2 is said of the lifted wheel: the ice is away from under it, and the brake has all but stopped it."""
+    rows = shot_rows("H2-load")
+    assert all("Unit ice" not in sim.pose(r) and not any("ice" in (j["a"], j["b"]) for j in sim.joints(r)) for r in rows)
+    assert rows[-1]["ice"] - rows[-2]["ice"] < 0.2 * tl.step(tl.TURNS_ICE) and "Unit ice" in sim.pose(state("E5-four"))

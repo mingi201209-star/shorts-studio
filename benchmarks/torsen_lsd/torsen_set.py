@@ -79,7 +79,7 @@ def materials() -> dict:
         "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.52, 0.6, bump=0.30), "black plastic": R.pbr("Black plastic", (0.016, 0.016, 0.017), 0.50), "caliper paint": TQ.worn_paint("Caliper paint", (0.210, 0.036, 0.026), 0.46, 0.45),
         "friction paper": TQ.friction(), "tyre": TQ.tyre(), "ice": ice(), "concrete": ground("Dry concrete", (0.27, 0.255, 0.225)), "asphalt": ground("Asphalt", (0.085, 0.085, 0.088), 1.1), "skid rubber": skid(), "line paint": matt("Road paint", (0.60, 0.59, 0.54), 0.75),
         "dial case": cast("Board case", (0.050, 0.051, 0.053), 0.50, 0.4, bump=0.12), "dial white": R.pbr("Board white", (0.60, 0.59, 0.55), 0.55), "needle blue": matt("Wave blue", (0.050, 0.150, 0.30), 0.55),
-        "bar low": column("Blued column", (0.105, 0.190, 0.300)), "bar high": column("Brass column", (0.480, 0.300, 0.105)), "bar resist": column("Rust red column", (0.200, 0.048, 0.030)), "floor": TQ.floor(), "arrow": TQ.arrow(),
+        "bar low": column("Blued column", (0.105, 0.190, 0.300)), "bar high": column("Brass column", (0.480, 0.300, 0.105)), "bar resist": column("Rust red column", (0.115, 0.034, 0.024)), "floor": TQ.floor(), "arrow": TQ.arrow(),
     }
 
 

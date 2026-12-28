@@ -231,7 +231,7 @@ def pose(st) -> dict:
 
 # ---------------------------------------------------------------- the load arrows: matt paint, straight, each at its own place
 
-STEEL_BLUE, AMBER, RED = (0.028, 0.070, 0.130), (0.190, 0.085, 0.015), (0.130, 0.018, 0.010)
+STEEL_BLUE, AMBER, RED = (0.028, 0.070, 0.130), (0.190, 0.085, 0.015), (0.085, 0.015, 0.009)
 ARROWS = 12
 
 
@@ -274,6 +274,7 @@ _near = [n for n in _elements if n[8] != "2"]  # (the pair behind is hidden by t
 _teeth = lambda V: (np.abs(V[:, 0]) < 28.0) & (V[:, 1] < 6.0)  # noqa: E731
 _discs = [*(f"Steel plate {k}" for k in range(G.STEELS)), *(f"Friction core {k}" for k in range(G.FRICTIONS))]
 _open_side = lambda V: V[:, 1] < 2.0  # noqa: E731
+_rim = lambda V: (V[:, 1] < 2.0) & (np.hypot(V[:, 1], V[:, 2]) > G.FRICTION_R - 6.0)  # noqa: E731  (between the plates only their rims are seen, and that is where the lining goes)
 GROUPS = {
     "torsen differential": [("Housing", _front), ("Ring gear", _front)],
     "side gears": [("Side gear left", _teeth), ("Side gear right", _teeth)],
@@ -282,14 +283,14 @@ GROUPS = {
     "both wheels": [("Wheel left", ALL), ("Wheel right", ALL)], "ice": [("Axle ice", ALL)],
     "open differential": [("Open case", _front), ("Open ring", _front)], "spider gears": [("Spider top", ALL), ("Spider low", ALL)],
     "lock collar": [("Collar", ALL)], "lock collar and hub": [("Collar", ALL), ("Open case", lambda V: V[:, 0] < -46.0)],
-    "clutch pack": [("Basket", _front)] + [(n, _open_side) for n in _discs], "friction plates": [(f"Friction core {k}", _open_side) for k in range(G.FRICTIONS)], "steel plates": [(f"Steel plate {G.STEELS - 1}", ALL)],
+    "clutch pack": [("Basket", _front)] + [(n, _open_side) for n in _discs], "friction plates": [(f"Friction core {k}", _rim) for k in range(G.FRICTIONS)], "steel plates": [(f"Steel plate {G.STEELS - 1}", ALL)],
     "abs trace": [("Trace board", lambda V: V[:, 2] > -20.0)], "tone ring": [("Tone ring", ALL)],
     "torque bars": [("Bar low", ALL), ("Bar high", ALL)], "low bar": [("Bar low", ALL)], "high bar": [("Bar high", ALL)], "bar board": [("Bar board", lambda V: V[:, 2] > -5.0), ("Tall board", lambda V: V[:, 2] > -5.0)],
     "two axles' bars": [(f"Tower {t} {n}", ALL) for t in ("open", "torsen") for n in ("low", "high")], "resistance bar": [("Meter board", lambda V: V[:, 2] > -5.0)],
     "brake": [("Hub left", lambda V: V[:, 0] < -G.DISC_X[0] + 0.5), ("Caliper left", lambda V: V[:, 2] > 8.0)], "outer tyre": [("Corner wheel out", ALL)], "inner tyre": [("Corner wheel in", ALL)],
     "corner": [("Corner wheel out", ALL), ("Corner wheel in", ALL)], "load arrows": [],
 }
-OWN = {"lock collar": ("Fork", "Bevel left"), "steel plates": ("Pack nut", "Pack hub"), "clutch pack": (*_discs, *(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "Pack nut", "Spring"), "abs trace": tuple(f"Trace {k:02d}" for k in range(G.TRACE_N)),
+OWN = {"friction plates": tuple(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "lock collar": ("Fork", "Bevel left"), "steel plates": ("Pack nut", "Pack hub"), "clutch pack": (*_discs, *(f"Paper {k}{q}" for k in range(G.FRICTIONS) for q in "lr"), "Pack nut", "Spring"), "abs trace": tuple(f"Trace {k:02d}" for k in range(G.TRACE_N)),
        "worm gears": tuple(_elements), "torsen differential": (), "resistance bar": ("Meter bar",), "bar board": ("Bar low", "Bar high", "Bracket"), "brake": ("Pad left",), "ice wheel": ("Hub left",), "lifted wheel": ("Hub left",), "planted wheel": ("Hub right",), "dry wheel": ("Hub right",)}
 # (a subject's own other parts, which cannot stand in its way: they add no points)
 
@@ -363,7 +364,7 @@ def joints(st) -> list:
         out += _pack
     if st["set"] == "unit" and st["seated"] < 1:
         out.remove(("element_gears", "housing"))
-    return [dict(a=a, b=b) for a, b in out]
+    return [dict(a=a, b=b) for a, b in out if a not in st["hide"] and b not in st["hide"]]
 
 
 def in_flight(st) -> tuple:

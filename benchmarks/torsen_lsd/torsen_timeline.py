@@ -203,7 +203,7 @@ def shot(label, cue, cam, card="", part=None, push=0.05, close=True, card_at=Non
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=None, push=push, close=close)
 
 
-OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT = (-1, 0, 1), -14, 9, 160, 0.12
+OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT = (-1, 0, 1), -14, 9, 160, 0.055
 OPEN_MOVE = dict(push=0.05, turn=4.0, back=0.10, turn_back=-7.0)  # the opening pushes in slowly; the last shot dives to it from a little wider
 
 
@@ -224,7 +224,7 @@ MESH_AIM = (-6, -20, 32)  # the front pair of element gears over the side gears
 
 SHOTS = [
     shot("A1-hook", 0.0, OPEN, "4:1 TORQUE", push=0.0, subject="torsen differential"),
-    shot("A2-wheels", (1, "gripping"), look("axle", (-14, -10, 14), -48, 9, 350, 0.07, away=2.2), "4:1 TORQUE", subject="both wheels", close=False),
+    shot("A2-wheels", (1, "gripping"), look("axle", (-10, -10, 14), -38, 9, 350, 0.07, away=2.2), "4:1 TORQUE", subject="both wheels", close=False),
     shot("A3-bars", (1, "slipping"), look("unit", (-38, -60, 0), -36, 9, 178, 0.10), "4:1", subject="bar board"),
     shot("B1-open", (2,), look("open", (2, 0, 44), -16, 8, 186, 0.10), subject="open differential"),
     shot("B2-ice", (2, "on"), look("axle", (-20, -10, 14), -56, 11, 300, 0.07, away=2.2), subject="ice wheel", close=False),
@@ -236,7 +236,7 @@ SHOTS = [
     shot("D3-wear", (4, "but"), look("pack", (-4, -38, 22), 24, 16, 62, 0.10), subject="friction plates"),
     shot("D4-preload", (4, "and"), look("pack", (14, 0, 42), 20, 8, 182, 0.10), subject="clutch pack"),
     shot("E1-swap", (5,), look("unit", (0, -20, 8), -10, 15, 176, 0.11), subject="worm gears"),
-    shot("E2-stamp", (5, "that's"), look("unit", MESH_AIM, -16, 30, 88, 0.09), "WORM GEAR", part="worm gear pair"),
+    shot("E2-stamp", (5, "that's"), look("unit", MESH_AIM, -16, 30, 96, 0.045), "WORM GEAR", part="worm gear pair"),
     shot("E3-wedge", (5, "they"), look("unit", (-10, -2, 40), -26, 24, 66, 0.10), part="worm gear", push=0.10),
     shot("E4-proportion", (5, "as"), look("unit", (18, -30, 26), 14, 20, 128, 0.10), part="worm gear pair"),
     shot("E5-four", (5, "proportion"), look("unit", (0, 0, 46), 15, 8, 214, 0.10), subject="torsen differential"),
@@ -286,7 +286,7 @@ def gained(n: float, over: float, more: float = 1.0) -> float:
 
 
 BARS_FRONT = lambda x, y, turn=0.0: (("bars", x, y, turn),)  # noqa: E731  (beside the axle the board is turned to the lens)
-OVER_UNIT, OVER_OPEN = (("tall bars", 0.0, 104.0, 0.0),), (("tall bars", 0.0, 80.0, 0.0),)
+OVER_UNIT, OVER_OPEN = (("tall bars", -28.0, 104.0, 0.0),), (("tall bars", 0.0, 80.0, 0.0),)
 _n1, _t1 = G.across(G.PAIRS[0])
 A1 = np.array([-G.EL_X, 0, 0]) + G.CENTRE * _n1  # the middle of the gear the close shots look at
 END_A = A1 + _t1 * G.FACE  # where its end is pressed on the housing
@@ -315,7 +315,7 @@ def _set_state(label, t, t0, t1) -> dict:
     s.update(side=side * clock, ice=ice * clock, dry=dry * clock)
     if label == "A2-wheels":
         g = go(1, "four", 1, -0.12, 0.42)
-        s.update(high=1.0 + 3.0 * g, props=BARS_FRONT(-66.0, -106.0, -40.0), dry=dry * n, creep=math.radians(dry * n) * G.WHEEL_R)
+        s.update(high=1.0 + 3.0 * g, props=BARS_FRONT(-78.0, -100.0, -32.0), dry=dry * n, creep=math.radians(dry * n) * G.WHEEL_R)
     elif label == "A3-bars":  # (the short bar shivers with the slipping wheel; four times it, the long one)
         low = 1.0 + 0.035 * math.sin(2.1 * n)
         s.update(low=low, high=4.0 * low, props=BARS_FRONT(-34.0, -116.0, -20.0))
@@ -363,7 +363,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "E4-proportion":  # a small torque, a small wedge; a big one, a big wedge: the bar and the arrows keep the same proportion
         a, b = go(5, "torque", 1, -0.05, 0.25), go(5, "resisting", 1, 0.0, 0.35)
         q = 0.30 * a + 0.70 * b
-        s.update(wedge=q, resist=0.12 + 2.6 * q, side=side * 0.4 * n, loads=pressing(0.35 * a + 0.65 * b, 1.25), props=(("meter", 53.0, -78.0, 0.0),))
+        s.update(wedge=q, resist=0.12 + 2.6 * q, side=side * 0.4 * n, loads=pressing(0.35 * a + 0.65 * b, 1.25), props=(("meter", 45.5, -78.0, 0.0),))
     elif label == "E5-four":
         g = ease((t - t0) / 0.55)
         s.update(wedge=1.0, low=1.0, high=1.0 + 3.0 * g, props=OVER_UNIT, loads=pressing(1.0))
@@ -383,7 +383,8 @@ def _set_state(label, t, t0, t1) -> dict:
         s.update(lift=1.0, brake=go(8, "brake", 1, -0.05, 0.10), ice=ice * (min(n, n - first) + (run_down(first, 12.0) if first > 0 else 0.0)), dry=0.0)
     elif label == "H2-load":
         d, w = go(8, "drag", 1, 0.05, 0.25), go(8, "load", 1, -0.05, 0.28)
-        s.update(low=d, high=1.6 * w, wedge=w, side=side * 0.35 * n, props=OVER_UNIT, loads=(((-45.0, -14.0, 20.0), (0.0, 0.35, 1.0), 26.0 * d, sim.STEEL_BLUE), *pressing(w)))
+        slow = 0.35 * run_down(n, 36.0)  # the lifted wheel, in the air (its ice is away), dragged to a stop
+        s.update(low=d, high=1.6 * w, wedge=w, side=side * slow, ice=ice * slow, dry=0.0, hide=("ice",), props=OVER_UNIT, loads=(((-80.0, -77.0, -6.0), (0.0, 0.0, -1.0), 40.0 * d, sim.STEEL_BLUE), *pressing(w)))
     elif label == "H3-planted":
         first = gained(since(8, "gets", 1, 0.02), 5.0)
         s.update(lift=1.0, brake=1.0, low=1.0, high=1.6 + 2.4 * go(8, "planted", 1, 0.0, 0.45), ice=0.0, dry=CRAWL * first, creep=math.radians(CRAWL * first) * G.WHEEL_R, props=BARS_FRONT(81.0, -112.0, 42.0))
