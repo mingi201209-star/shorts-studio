@@ -248,7 +248,7 @@ def pose(st) -> dict:
 
 # ---------------------------------------------------------------- the load arrows: matt paint, straight, each at its own place
 
-STEEL_BLUE, AMBER, RED = (0.028, 0.070, 0.130), (0.190, 0.085, 0.015), (0.085, 0.015, 0.009)
+STEEL_BLUE, AMBER, RED = (0.028, 0.070, 0.130), (0.140, 0.070, 0.022), (0.085, 0.015, 0.009)
 ARROWS = 12
 
 
