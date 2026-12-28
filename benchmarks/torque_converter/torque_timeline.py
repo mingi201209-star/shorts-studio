@@ -228,7 +228,7 @@ SHOTS = [
     shot("B1-clutch", (2,), look("drive", (-16, 0, 0), 28, 8, 118, 0.09), part="plate clutch"),
     shot("B2-direct", (2, "connect"), look("drive", (31, 0, -10), -27, 9, 232, 0.09), subject="wheels"),
     shot("B3-stall", (2, "it"), look("drive", (20, 0, -4), -12, 7, 212, 0.09, away=4.0), subject="engine dial", out="whip"),
-    shot("C1a-1905", (3,), look("pair", (-24, 0, 0), 21, 9, 190, 0.08), "1905", subject="guide vanes", card_at=(3, "1905"), push=0.08),
+    shot("C1a-1905", (3,), look("pair", (-24, 0, 0), 10, 9, 190, 0.08), "1905", subject="guide vanes", card_at=(3, "1905"), push=0.08),
     shot("C1a2-ship", (3, "link"), look("pair", (66, 0, 0), 38, 9, 164, 0.09), subject="ship's turbine", push=0.05),
     shot("C1b-propeller", (3, "to", 2), look("pair", (-58, 0, 0), -40, 9, 150, 0.09), subject="propeller", push=-0.06),
     shot("C2-vanes", (3, "drop"), look("pair", (0, 0, 6), -8, 5, 96, 0.09, away=6.0), subject="guide vanes", close=True),
