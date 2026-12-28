@@ -53,7 +53,7 @@ NOT_PARTS = (None, "graphic", "scenery", "fx")
 ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
-FILL = {**{k: 70.0 for k in ("G1-lockup", "H2-13", "I3-clutch")}, "G2b-clutch": 15.0, "G4-1949": 15.0}  # W at a metre, over the key's own (by shot): into the cover, where the lock-up plate stands
+FILL = {**{k: 70.0 for k in ("G1-lockup", "H2-13", "I3-clutch")}, "G2b-clutch": 10.0, "G4-1949": 15.0}  # W at a metre, over the key's own (by shot): into the cover, where the lock-up plate stands
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the film's own exposure (by shot)
 NO_BEVEL = ("Oil", "Gap band", "Face rev left", "Face rev right", "Face speed", "Face ratio", "Needle left", "Needle right", "Bench", "Roller springs", *(f"{a} {b}" for a in ("Bar", "Head") for b in ("in", "stator", "out")), "Fuel column", "Fuel saved")
@@ -106,9 +106,7 @@ def force_gpu(sc, preferences=None) -> list[str]:
 
 
 def build(source=None, samples=16, fx=True, trees=False):
-    """The whole scene once, from nothing (source: the pinned CC0 car the workflows pass; it stands parked at the back of the garage)."""
-    if source is None or not Path(source).exists():
-        raise SystemExit("The garage needs the pinned CC0 car: --source car.blend")
+    """The whole scene once, from nothing (source: a car file the workflows still pass; the garage has no car, and it is not opened)."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     WS.render_setup(sc, samples)

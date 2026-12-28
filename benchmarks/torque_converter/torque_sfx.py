@@ -235,7 +235,7 @@ def render(n_samples: int) -> tuple[dict, list]:
     ph = 2 * np.pi * np.cumsum(np.array(BASS)[bars]) / SR
     pulse = np.exp(-((t_film % beat) / beat) * 3.0)
     music += 0.35 * (np.sin(ph) + 0.25 * np.sin(2 * ph)) * (0.55 + 0.45 * pulse)
-    music *= db(-29)
+    music *= db(-30)
     ev(0.0, f"the beat: {BEATS} beats over the film ({60 / beat:.1f} bpm)")
     events.sort(key=lambda e: e["film_s"])
     under = 1.0 - (1.0 - db(SCENE_DUCK_DB)) * speaking
