@@ -668,3 +668,12 @@ def test_the_renderer_follows_a_subject_where_the_timeline_does():
     W = np.array([[0.0, -0.1, (sim.G.AXIS + z) * sim.K] for z in (low - 1, low + 1, high - 1, high + 1)])
     assert len(sim.followed(st, "roof teeth", W)) == 2
     assert "sim.followed(st, name, sim.cut_away(" in (ROOT / "benchmarks/synchronizer/render_sync_film.py").read_text()
+
+
+def test_a_tab_turns_through_an_open_slot_in_the_sawn_face():
+    """The gear's sawn face was closed where its slots pass: the ring's tabs cut through it (still check take 2, frames 863 and 1248)."""
+    cap, ring = (np.asarray(G.parts()[n][0][0], float) for n in ("Gear cut", "Mid ring"))
+    tabs = ring[ring[:, 0] > 5.0]
+    lo, hi = np.hypot(tabs[:, 1], tabs[:, 2]).min(), np.hypot(tabs[:, 1], tabs[:, 2]).max()
+    floor = cap[np.abs(cap[:, 0] - 12.5) < 1e-6]
+    assert len(floor) and tabs[:, 0].max() < 12.5 and np.hypot(floor[:, 1], floor[:, 2]).min() < lo and floor[:, 2].max() > hi

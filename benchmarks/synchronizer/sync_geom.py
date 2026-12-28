@@ -273,7 +273,8 @@ def speed_gear():
 
 
 def gear_cap():
-    return caps(gear_loop(ROOT, DOG_TIP + ROOF * math.radians(HALF_RING) * TIP + 0.1, GEAR_ROOT))
+    """The slot stands open in it all the way round: a tab of the intermediate ring that turns through the cut would pass through metal else."""
+    return caps(gear_loop(ROOT, DOG_TIP + ROOF * math.radians(HALF_RING) * TIP + 0.1, GEAR_ROOT, 7.5))
 
 
 def cone_skin():
