@@ -5,7 +5,7 @@ motion. The rig is drawn from the paper's description, not from a picture of it.
 
 "Read" below means the page's or document's own text was fetched (2026-12-28, for the episode's source package) and the parts named were read. Anything less is said so. The pages were not fetched again while the film was built.
 
-**The voice of this round** is Andrew (edge-tts, en-US-AndrewNeural, −8 %), recorded by the repository's own capture workflow, run 52290202317 (take 2; take 1, run 52288443216, ran to 62.3 s and is not used). The swap to ElevenLabs' Christopher is a separate round: the account is blocked
+**The voice of this round** is Andrew (edge-tts, en-US-AndrewNeural, −8 %), recorded by the repository's own capture workflow, run 52330390243 (take 3). Take 1 (run 52288443216) ran to 62.3 s; take 2 (run 52290202317) said "matches" in line 1 and "First and second: one cone isn't enough" in line 5, and is not used either. The swap to ElevenLabs' Christopher is a separate round: the account is blocked
 on a payment at the time of writing. The picture is then copied (`-c:v copy`) only if the new words fall where these do; otherwise the cuts are timed again.
 
 * [A] [Farokhi Nejad, Chiandussi, Solimine, Serra, Estimation of the Synchronization Time of a Transmission System through Multi Body Dynamic Analysis, IJMERR 6(3), 2017 (PDF)](https://www.ijmerr.com/uploadfile/2017/0427/20170427074304457.pdf), [DOI](https://doi.org/10.18178/ijmerr.6.3.232-236)
@@ -37,7 +37,7 @@ on a payment at the time of writing. The picture is then copied (`-c:v copy`) on
 
 | Line | Rests on |
 |---|---|
-| 1a · A brass ring matches a spinning gear in 0.27 seconds — before the teeth can grind. | [A] Table II, measured 0.27 s for the double cone on the rig; [B] and [D] the ring is brass; [C] "until these teeth line up the shift is blocked"; [D] "teeth that meet at different speeds grind" |
+| 1a · A brass ring can match a spinning gear in 0.27 seconds — before the teeth can grind. | [A] Table II, 0.27 s measured for a double cone on a test rig: it did it there, so the line says "can", and line 5 names the rig; [B] and [D] the ring is brass, and blocks; [C] "until these teeth line up the shift is blocked"; [D] "teeth that meet at different speeds grind" |
 | 2a · The gear you pick spins at a different speed than its shaft. | [D] "the gear you want turns at a different speed than the output shaft"; [I] the gear on its needle bearings; [B] "differing shaft speeds between the constant mesh gear and the shift element" |
 | 2b · Shove the teeth in — clash. | [D] "teeth that meet at different speeds grind"; [E] the crash box, its teeth "momentarily ground together" |
 | 3a · So a brass ring presses onto the gear's cone. | [B] the ring's friction cone inside, the gear's outside; [C] "the synchro ring then presses on the cone of the speed gear" |
@@ -48,7 +48,7 @@ on a payment at the time of writing. The picture is then copied (`-c:v copy`) on
 | 4c · Push harder — the cone grips harder, and the sleeve can't pass. | [D] "never lets the sleeve through early"; [A] equation 1, the friction torque grows with the fork's force; [B] the locking condition; [I] chamfer to chamfer |
 | 4d · Speeds match — it lets go. | [B] "When equal speeds are reached, the frictional torque is removed"; [C] the ring "relaxes and rotates laterally"; [I] |
 | 4e · That's the shift sleeve. | [B] and [G], the name |
-| 5a · First and second: one cone isn't enough. | [B] multi-cone systems "preferably used for lower gears (1st and 2nd gears)", where "the greatest synchronization performance is required" |
+| 5a · Low gears need more grip. | [B] multi-cone systems are "preferably used for lower gears (1st and 2nd gears)", where "the greatest synchronization performance is required" |
 | 5b · Add a steel ring between the cones. | [B] intermediate rings of strip steel, more friction surfaces; [G] |
 | 5c · On a test rig, a double cone matched five times the spinning mass — in 0.27 seconds. | [A] Table I, 0.9 against 0.17 kg·m² (5.29 times); Table II, measured 0.27 s |
 | 5d · That's the intermediate ring. | [B], the name |

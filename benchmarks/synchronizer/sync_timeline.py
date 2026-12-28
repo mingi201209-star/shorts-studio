@@ -388,7 +388,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "D6-sleeve":  # (their teeth stand between each other's now: gear and shaft turn as one)
         s.update(left=SLOW, turned=s["spin_s"], travel=14.0 + (sim.FULL - 14.0) * ease((t - t0 - 0.06) / 0.34), heat=0.2)
     elif label == "E1-notenough":
-        s.update(held, press=1.0, heat=0.95 * ease((t - t0) / (word_at(5, "cone") + 0.25 - t0)), left=FAST - 0.03 * ease((t - t0) / (t1 - t0)))
+        s.update(held, press=1.0, heat=0.60 * ease((t - t0) / (word_at(5, "grip") - t0)) + 0.40 * go(5, "grip", 1, -0.10, 0.36), left=FAST - 0.03 * ease((t - t0) / (t1 - t0)))
     elif label == "E2-addring":
         s.update(ring="double", hide=NO_FORK, steel=6.0 * (1 - go(5, "add", 1, 0.02, 0.24)), apart=sim.APART * (1 - ease((t - word_at(5, "ring") + 0.05) / 0.62)))
     elif label in ("E3-rig", "E4-mass"):
@@ -712,7 +712,7 @@ def first_second():
 
 # the moment a shot is looked at: a word and seconds after its start (every other shot: 62 % of the way through)
 MOMENTS = {"A2-snap": ("seconds", 1, 0.40), "B3-clash": ("clash", 1, 0.25), "C1-press": ("presses", 1, 0.30), "C2-friction": ("speed", 1, 0.25), "D1-holdback": ("holds", 1, 0.30), "D2-roof": ("block", 1, 0.25), "D3-push": ("grips", 1, 0.40),
-           "D5-letsgo": ("go", 1, 0.25), "D6-sleeve": ("sleeve", 1, 0.10), "E1-notenough": ("enough", 1, 0.10), "E2-addring": ("ring", 1, 0.15), "E4-027": ("0.27", 1, 0.45), "F2-release": ("release", 1, 0.30),
+           "D5-letsgo": ("go", 1, 0.25), "D6-sleeve": ("sleeve", 1, 0.10), "E1-notenough": ("grip", 1, 0.25), "E2-addring": ("ring", 1, 0.15), "E4-027": ("0.27", 1, 0.45), "F2-release": ("release", 1, 0.30),
            "F3-gap": ("0.050-inch", 1, 0.90), "F4-drag": ("dragging", 1, 0.25), "F5-grind": ("grinds", 1, 0.30), "G2-flash2": ("ring", 1, 0.10), REVEAL: ("synchronizer", 1, 0.15)}
 
 

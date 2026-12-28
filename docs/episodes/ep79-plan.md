@@ -6,7 +6,7 @@ Branch `ep79-synchronizer` from `ep77-torque-converter` at `740d25ec`. Stage 1: 
 Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and scanned maps.
 
 **First frame:** a synchronizer sawn open, large in the picture: the gear turning twice as fast as the shaft, a brass ring pressed on its cone, the sleeve stopped on the ring's teeth. Card `0.27 SEC`.
-"A brass ring matches a spinning gear in 0.27 seconds, before the teeth can grind." The last shot is the same picture, ending one frame before it: "what stops the grind" runs into "A brass ring".
+"A brass ring can match a spinning gear in 0.27 seconds, before the teeth can grind." The last shot is the same picture, ending one frame before it: "what stops the grind" runs into "A brass ring".
 
 [Script](../../examples/episodes/ep79-audio/plan.json) · [Sources](../../examples/episodes/ep79-facts/README.md)
 
@@ -17,7 +17,7 @@ Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and sc
 | C1–C3 | **Fix 1:** a brass ring on the gear's cone. | The ring going home on the cone; the gear's needle dragged down to the shaft's while the cone turns straw; the ring by itself. |
 | D1–D4 | The ring also holds the teeth back. | The sleeve coming up and stopping; the ring dragged round and its roofs under the sleeve's; pushed harder, the cone browner and the sleeve no further; the needles still apart. |
 | D5–D6 | Speeds match, and it lets go. | The needles meet, then the ring turns back, then the sleeve goes through its teeth and home over the gear's. |
-| E1–E2 | **New problem 1:** one cone is not enough in first and second. **Fix 2:** a steel ring between the cones. | The cone hot and the needles apart; the steel ring home first, the brass one closing over it. |
+| E1–E2 | **New problem 1:** low gears need more grip. **Fix 2:** a steel ring between the cones. | The cone hot and the needles apart; the steel ring home first, the brass one closing over it. |
 | E3–E5 | Measured on a rig: five times the spinning mass, 0.27 s. | The unit between a motor and a heavy disc, a small disc beside it; the needles meet while the timer's hand runs to its mark; the steel ring by itself. |
 | F1–F2 | **New problem 2:** what kills the ring is a clutch that does not let go. | A plate clutch cut open, turning; the plate lifts, and the disc runs down while the engine turns on. |
 | F3–F5 | It needs its gap, or the shaft drags and the ring grinds away. | A feeler blade in the gap; the plate back against the disc and the shaft dragged along; the sleeve hammering on the ring, chips on its teeth. |
@@ -25,8 +25,8 @@ Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and sc
 
 ## Decisions
 
-- **Script.** 7 lines, 167 words. Take 1 of the package's 171 words ran to 62.3 s with the loop's tail. By the package's own order of cuts line 6 lost "air" and line 2 lost "In a manual,". Its dashes are breaths for the voice; in the captions a comma stands in their place (`build_audio.spoken_text`).
-- **Voice.** Andrew (edge-tts) at −8 %, take 2 (run 52290202317): 59.57 s, 168 words a minute. Pauses inside a line are cut to 0.10 s, 1.2 s run on after the last word. Later the voice is to be swapped for ElevenLabs' Christopher; that account is blocked on a payment now. If his words fall where these do, only the sound is changed
+- **Script.** 7 lines, 166 words. Take 1 of the package's 171 words ran to 62.3 s with the loop's tail. By the package's own order of cuts line 6 lost "air" and line 2 lost "In a manual,". Review 1 found two lines that said more than their sources: line 1 now says the ring *can* match a gear in 0.27 s (a rig measured it, line 5 names the rig), and line 5 says "Low gears need more grip" (Schaeffler: multi-cone systems are "preferably used" there), not that one cone is not enough. Its dashes are breaths for the voice; in the captions a comma stands in their place (`build_audio.spoken_text`).
+- **Voice.** Andrew (edge-tts) at −8 %, take 3 (run 52330390243): 58.67 s, 170 words a minute, 1,408 frames. Pauses inside a line are cut to 0.10 s, 1.2 s run on after the last word. Later the voice is to be swapped for ElevenLabs' Christopher; that account is blocked on a payment now. If his words fall where these do, only the sound is changed
   (`-c:v copy`); if they do not, the cut is timed again.
 - **The cutaway: a quarter, not a half.** The package asked for a half cut and for turning parts that stay whole. With the near half gone no tooth would be left in front to be seen turning, so only the near upper quarter is out of the picture (`sync_set.sawn`). The section above the shaft is the same as in a half cut; below it whole teeth turn. The shaft is not cut,
   as in a section drawing. The sawn faces are thin plates that slide with their part and do not turn.
@@ -112,4 +112,5 @@ Nobody has listened to it yet.
 - **Review stills, take 1** (run 52304825911, `8e9ddfa`, 170 frames at half size, 32 samples). Opened: the key frame of each of the 29 shots, both sides of every cut, the last three frames and frame 0, as contact sheets of 250 to 300 px a frame. The loop: frame 1429 to 0 differs by 4.72 of 255 a pixel, its neighbours by 4.63 to 5.12. With the cards and captions laid on, one fault: 0.27 SEC covered the opening's sawn sleeve and ring, and BLOCKER RING touched its ring. Now this film's cards stand 72 px higher (SHIFT SLEEVE alone keeps the old height), the opening's dial 24 px higher, and A1, A2, C3 and E5 sit a little lower in the picture. Seen again at 0.25 of full size: 0, 81, 398, 942.
 - **Still check, take 4** (run 52311198713, `64f2959`): PASS, all six, on the final picture. **Review stills, take 2** (run 52311211332, `25b1a8a`, 173 frames). Opened with cards and captions on: 0, 60, 71, 81, 145, 377, 398, 628, 878, 916, 942, 1101, 1268, 1335, 1353, 1429. The sleeve and the ring are clear of the card in A1; in A2 the card still touches the sleeve's top edge, the ring is clear; SHIFT SLEEVE lies on the sawn ring in D6. The loop: 1429 to 0 differs by 4.78, its neighbours by 4.65 to 5.15.
 - **Correction.** The captions laid on the stills in the two entries above were the frozen `film.ass` as it stands, smaller and lower than the film's own (`assemble_sync_film.captions_ass`). Laid on again with the film's own captions, one frame of 28 shots: they cover part of the lower ring and sleeve in A1, A2, C2, C3, D3, E1 and G3; the sawn faces, the roofs, the gap and the dials stay clear. Widest row 873 px.
+- **Open:** the still check and the review stills of this cut are still to be asked for.
 - **Not done:** nobody has played the film through or listened to it; there is no moving picture yet, only stills.

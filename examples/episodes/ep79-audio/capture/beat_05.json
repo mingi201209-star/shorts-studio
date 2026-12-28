@@ -1,176 +1,166 @@
 {
-  "text": "First and second: one cone isn't enough. Add a steel ring between the cones. On a test rig, a double cone matched five times the spinning mass \u2014 in 0.27 seconds. That's the intermediate ring.",
+  "text": "Low gears need more grip. Add a steel ring between the cones. On a test rig, a double cone matched five times the spinning mass \u2014 in 0.27 seconds. That's the intermediate ring.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
     {
-      "text": "First",
+      "text": "Low",
       "start": 0.1,
-      "end": 0.616291
+      "end": 0.439666
     },
     {
-      "text": "and",
-      "start": 0.670666,
-      "end": 0.765791
+      "text": "gears",
+      "start": 0.45325,
+      "end": 0.752166
     },
     {
-      "text": "second",
-      "start": 0.779333,
-      "end": 1.254874
+      "text": "need",
+      "start": 0.76575,
+      "end": 1.010333
     },
     {
-      "text": "one",
-      "start": 1.6625,
-      "end": 1.866291
+      "text": "more",
+      "start": 1.023916,
+      "end": 1.214124
     },
     {
-      "text": "cone",
-      "start": 1.879875,
-      "end": 2.151625
-    },
-    {
-      "text": "isn't",
-      "start": 2.178791,
-      "end": 2.409749
-    },
-    {
-      "text": "enough",
-      "start": 2.423375,
-      "end": 2.817416
+      "text": "grip",
+      "start": 1.227708,
+      "end": 1.580958
     },
     {
       "text": "Add",
-      "start": 3.21575,
-      "end": 3.433125
+      "start": 1.979333,
+      "end": 2.196708
     },
     {
       "text": "a",
-      "start": 3.44675,
-      "end": 3.501083
+      "start": 2.210333,
+      "end": 2.264666
     },
     {
       "text": "steel",
-      "start": 3.514666,
-      "end": 3.935874
+      "start": 2.27825,
+      "end": 2.699458
     },
     {
       "text": "ring",
-      "start": 3.949458,
-      "end": 4.139666
+      "start": 2.713041,
+      "end": 2.903249
     },
     {
       "text": "between",
-      "start": 4.15325,
-      "end": 4.492916
+      "start": 2.916833,
+      "end": 3.256499
     },
     {
       "text": "the",
-      "start": 4.506541,
-      "end": 4.588082
+      "start": 3.270125,
+      "end": 3.351666
     },
     {
       "text": "cones",
-      "start": 4.601625,
-      "end": 5.158708
+      "start": 3.365208,
+      "end": 3.922291
     },
     {
       "text": "On",
-      "start": 5.552708,
-      "end": 5.756499
+      "start": 4.316291,
+      "end": 4.520082
     },
     {
       "text": "a",
-      "start": 5.770125,
-      "end": 5.824458
+      "start": 4.533708,
+      "end": 4.588041
     },
     {
       "text": "test",
+      "start": 4.601625,
+      "end": 4.900541
+    },
+    {
+      "text": "rig",
+      "start": 4.914125,
+      "end": 5.185875
+    },
+    {
+      "text": "a",
+      "start": 5.484791,
+      "end": 5.525541
+    },
+    {
+      "text": "double",
+      "start": 5.539125,
+      "end": 5.824458
+    },
+    {
+      "text": "cone",
       "start": 5.838041,
       "end": 6.136957
     },
     {
-      "text": "rig",
-      "start": 6.150541,
-      "end": 6.422291
-    },
-    {
-      "text": "a",
-      "start": 6.721208,
-      "end": 6.761958
-    },
-    {
-      "text": "double",
-      "start": 6.775541,
-      "end": 7.060874
-    },
-    {
-      "text": "cone",
-      "start": 7.074458,
-      "end": 7.373374
-    },
-    {
       "text": "matched",
-      "start": 7.386958,
-      "end": 7.713041
+      "start": 6.150541,
+      "end": 6.476624
     },
     {
       "text": "five",
-      "start": 7.726625,
-      "end": 8.107041
+      "start": 6.490208,
+      "end": 6.870624
     },
     {
       "text": "times",
-      "start": 8.120666,
-      "end": 8.501082
+      "start": 6.88425,
+      "end": 7.264666
     },
     {
       "text": "the",
-      "start": 8.514666,
-      "end": 8.596207
+      "start": 7.27825,
+      "end": 7.359791
     },
     {
       "text": "spinning",
-      "start": 8.609791,
-      "end": 9.017416
+      "start": 7.373375,
+      "end": 7.781
     },
     {
       "text": "mass",
-      "start": 9.030958,
-      "end": 9.465749
+      "start": 7.794583,
+      "end": 8.229374
     },
     {
       "text": "in",
-      "start": 9.764666,
-      "end": 9.900541
+      "start": 8.52825,
+      "end": 8.664125
     },
     {
       "text": "0.27 seconds",
-      "start": 9.914125,
-      "end": 11.870666
+      "start": 8.677708,
+      "end": 10.6342489
     },
     {
       "text": "That's",
-      "start": 12.264666,
-      "end": 12.563582
+      "start": 11.02825,
+      "end": 11.327166
     },
     {
       "text": "the",
-      "start": 12.577166,
-      "end": 12.699457
+      "start": 11.34075,
+      "end": 11.463041
     },
     {
       "text": "intermediate",
-      "start": 12.713041,
-      "end": 13.365207
+      "start": 11.476625,
+      "end": 12.128791
     },
     {
       "text": "ring",
-      "start": 13.378791,
-      "end": 13.636957
+      "start": 12.142375,
+      "end": 12.400541
     }
   ],
-  "duration": 14.04,
-  "audio_sha256": "c0399ea9d275818e7a0da78e0379072c1bbe6456be5b90042034c664b7a939f3",
-  "available_seconds": 10.915999999999997,
+  "duration": 12.816,
+  "audio_sha256": "9d4e9da037bd65868eaa9dc296cb4a1ff4f67cb43545b2973dd3ffe30969ffd4",
+  "available_seconds": 10.115999999999996,
   "fits": false
 }

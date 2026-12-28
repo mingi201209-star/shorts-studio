@@ -2,364 +2,365 @@
  "status": "PASS",
  "voice": "en-US-AndrewNeural",
  "rate": "-8%",
- "seconds": 59.567,
+ "seconds": 58.67,
  "cues": [
   {
    "start": 0.06,
-   "end": 0.718833,
+   "end": 0.7459990000000001,
    "text": "A brass ring"
   },
   {
-   "start": 0.732375,
-   "end": 1.9824160000000002,
-   "text": "matches a spinning gear"
+   "start": 0.7595829999999999,
+   "end": 1.751416,
+   "text": "can match a spinning"
   },
   {
-   "start": 1.995958,
-   "end": 4.292166,
-   "text": "in 0.27 seconds,"
+   "start": 1.7650000000000001,
+   "end": 4.278582,
+   "text": "gear in 0.27 seconds,"
   },
   {
-   "start": 4.3921660000000005,
-   "end": 5.139458,
+   "start": 4.378582,
+   "end": 5.125874,
    "text": "before the teeth"
   },
   {
-   "start": 5.153041,
-   "end": 5.764416,
+   "start": 5.139457,
+   "end": 5.750832,
    "text": "can grind."
   },
   {
-   "start": 6.18435257142857,
-   "end": 6.77518557142857,
+   "start": 6.170822,
+   "end": 6.761655,
    "text": "The gear you pick"
   },
   {
-   "start": 6.78881057142857,
-   "end": 7.6991435714285705,
+   "start": 6.7752799999999995,
+   "end": 7.685613,
    "text": "spins at a different"
   },
   {
-   "start": 7.71272757142857,
-   "end": 8.84043557142857,
+   "start": 7.699197,
+   "end": 8.826905,
    "text": "speed than its shaft."
   },
   {
-   "start": 8.94043557142857,
-   "end": 9.63339357142857,
+   "start": 8.926904999999998,
+   "end": 9.619862999999999,
    "text": "Shove the teeth"
   },
   {
-   "start": 9.64693557142857,
-   "end": 10.426309571428568,
+   "start": 9.633405,
+   "end": 10.412778999999999,
    "text": "in, clash."
   },
   {
-   "start": 10.846246142857142,
-   "end": 11.663079142857141,
+   "start": 10.832769,
+   "end": 11.649602,
    "text": "So a brass ring"
   },
   {
-   "start": 11.676662142857142,
-   "end": 12.36962014285714,
+   "start": 11.663185,
+   "end": 12.356143,
    "text": "presses onto"
   },
   {
-   "start": 12.383204142857142,
-   "end": 13.171245142857142,
+   "start": 12.369727000000001,
+   "end": 13.157768,
    "text": "the gear's cone."
   },
   {
-   "start": 13.271245142857142,
-   "end": 14.548411142857141,
+   "start": 13.257768,
+   "end": 14.534934,
    "text": "Friction drags the gear"
   },
   {
-   "start": 14.561995142857143,
-   "end": 15.635370142857141,
+   "start": 14.548518000000001,
+   "end": 15.621893,
    "text": "to the shaft's speed."
   },
   {
-   "start": 15.735370142857143,
-   "end": 16.86307814285714,
+   "start": 15.721893000000001,
+   "end": 16.849601,
    "text": "That's the blocker ring."
   },
   {
-   "start": 17.28301471428571,
-   "end": 18.06409671428571,
+   "start": 17.269591,
+   "end": 18.050673,
    "text": "But it also holds"
   },
   {
-   "start": 18.07768071428571,
-   "end": 18.82497171428571,
+   "start": 18.064256999999998,
+   "end": 18.811548,
    "text": "the teeth back."
   },
   {
-   "start": 18.92497171428571,
-   "end": 19.99834671428571,
+   "start": 18.911548,
+   "end": 19.984923,
    "text": "Its roof-cut teeth"
   },
   {
-   "start": 20.01192971428571,
-   "end": 20.92222171428571,
+   "start": 19.998506,
+   "end": 20.908797999999997,
    "text": "block the sleeve."
   },
   {
-   "start": 21.02222171428571,
-   "end": 21.68797071428571,
+   "start": 21.008798,
+   "end": 21.674546999999997,
    "text": "Push harder,"
   },
   {
-   "start": 21.78797071428571,
-   "end": 22.94288671428571,
+   "start": 21.774547,
+   "end": 22.929463,
    "text": "the cone grips harder,"
   },
   {
-   "start": 23.04288671428571,
-   "end": 23.57276071428571,
+   "start": 23.029463,
+   "end": 23.559337,
    "text": "and the sleeve"
   },
   {
-   "start": 23.58634471428571,
-   "end": 24.38796971428571,
+   "start": 23.572921,
+   "end": 24.374546,
    "text": "can't pass."
   },
   {
-   "start": 24.48796971428571,
-   "end": 25.37113571428571,
+   "start": 24.474545999999997,
+   "end": 25.357712,
    "text": "Speeds match,"
   },
   {
-   "start": 25.471135714285708,
-   "end": 26.06892671428571,
+   "start": 25.457712,
+   "end": 26.055502999999998,
    "text": "it lets go."
   },
   {
-   "start": 26.16892671428571,
-   "end": 27.432509714285708,
+   "start": 26.155503,
+   "end": 27.419086,
    "text": "That's the shift sleeve."
   },
   {
-   "start": 27.85244628571428,
-   "end": 28.78732028571428,
-   "text": "First and second:"
+   "start": 27.839075999999995,
+   "end": 28.316241999999995,
+   "text": "Low gears"
   },
   {
-   "start": 28.887320285714278,
-   "end": 30.042236285714278,
-   "text": "one cone isn't enough."
+   "start": 28.329825999999997,
+   "end": 29.145033999999995,
+   "text": "need more grip."
   },
   {
-   "start": 30.14223628571428,
-   "end": 31.066152285714278,
+   "start": 29.245033999999997,
+   "end": 30.168949999999995,
    "text": "Add a steel ring"
   },
   {
-   "start": 31.07973628571428,
-   "end": 32.08519428571428,
+   "start": 30.182533999999997,
+   "end": 31.187991999999998,
    "text": "between the cones."
   },
   {
-   "start": 32.18519428571428,
-   "end": 33.05477728571428,
+   "start": 31.287991999999996,
+   "end": 32.15757599999999,
    "text": "On a test rig,"
   },
   {
-   "start": 33.15477728571428,
-   "end": 33.80694328571428,
+   "start": 32.25757599999999,
+   "end": 32.909741999999994,
    "text": "a double cone"
   },
   {
-   "start": 33.820527285714284,
-   "end": 34.93465128571428,
+   "start": 32.923325999999996,
+   "end": 34.03745099999999,
    "text": "matched five times"
   },
   {
-   "start": 34.94823528571428,
-   "end": 35.89931828571428,
+   "start": 34.05103499999999,
+   "end": 35.00215899999999,
    "text": "the spinning mass,"
   },
   {
-   "start": 35.99931828571428,
-   "end": 38.10531828571428,
+   "start": 35.10215899999999,
+   "end": 37.20815799999999,
    "text": "in 0.27 seconds."
   },
   {
-   "start": 38.205318285714284,
-   "end": 38.64010928571428,
+   "start": 37.30815799999999,
+   "end": 37.742948999999996,
    "text": "That's the"
   },
   {
-   "start": 38.65369328571428,
-   "end": 39.57760928571428,
+   "start": 37.75653299999999,
+   "end": 38.680448999999996,
    "text": "intermediate ring."
   },
   {
-   "start": 39.99754585714285,
-   "end": 40.32166985714285,
+   "start": 39.100438999999994,
+   "end": 39.42456299999999,
    "text": "The ring's"
   },
   {
-   "start": 40.34883685714285,
-   "end": 41.46300385714285,
+   "start": 39.45172999999999,
+   "end": 40.56589699999999,
    "text": "biggest killer isn't"
   },
   {
-   "start": 41.476586857142856,
-   "end": 42.37333685714285,
+   "start": 40.57948,
+   "end": 41.476229999999994,
    "text": "in the gearbox:"
   },
   {
-   "start": 42.473336857142854,
-   "end": 43.11191985714285,
+   "start": 41.576229999999995,
+   "end": 42.21481299999999,
    "text": "a clutch that"
   },
   {
-   "start": 43.125502857142855,
-   "end": 44.40271085714285,
+   "start": 42.228396,
+   "end": 43.50560399999999,
    "text": "doesn't fully release."
   },
   {
-   "start": 44.50271085714285,
-   "end": 44.910335857142854,
+   "start": 43.60560399999999,
+   "end": 44.013228999999995,
    "text": "It needs"
   },
   {
-   "start": 44.92391885714285,
-   "end": 47.573376857142854,
+   "start": 44.02681199999999,
+   "end": 46.676269999999995,
    "text": "a 0.050-inch gap,"
   },
   {
-   "start": 47.673376857142856,
-   "end": 48.244043857142856,
+   "start": 46.77627,
+   "end": 47.346937,
    "text": "or the shaft"
   },
   {
-   "start": 48.25758585714286,
-   "end": 49.11358585714285,
+   "start": 47.360479,
+   "end": 48.21647899999999,
    "text": "keeps dragging,"
   },
   {
-   "start": 49.21358585714285,
-   "end": 49.63475285714286,
+   "start": 48.316478999999994,
+   "end": 48.737646,
    "text": "and the ring"
   },
   {
-   "start": 49.648377857142854,
-   "end": 50.34129385714285,
+   "start": 48.751270999999996,
+   "end": 49.44418699999999,
    "text": "grinds away."
   },
   {
-   "start": 50.76123042857142,
-   "end": 51.506563428571425,
+   "start": 49.864177,
+   "end": 50.60951,
    "text": "A blocker ring."
   },
   {
-   "start": 51.60656342857142,
-   "end": 52.74785442857142,
+   "start": 50.709509999999995,
+   "end": 51.850801,
    "text": "An intermediate ring."
   },
   {
-   "start": 52.847854428571424,
-   "end": 54.92664642857142,
+   "start": 51.950801,
+   "end": 54.029593,
    "text": "0.27 seconds."
   },
   {
-   "start": 55.026646428571425,
-   "end": 56.303813428571424,
+   "start": 54.129593,
+   "end": 55.40676,
    "text": "That's the synchronizer."
   },
   {
-   "start": 56.403813428571425,
-   "end": 56.96085542857142,
+   "start": 55.50676,
+   "end": 56.063801999999995,
    "text": "Now you know"
   },
   {
-   "start": 56.974480428571425,
-   "end": 58.00706342857142,
+   "start": 56.077427,
+   "end": 57.110009999999996,
    "text": "what stops the grind."
   }
  ],
  "beats": [
   {
    "start": 0,
-   "end": 6.12435257142857,
-   "narration_en": "A brass ring matches a spinning gear in 0.27 seconds, before the teeth can grind.",
-   "source_audio_sha256": "71cd8b9527cbb7c5b2b5964c740bf6fa1fd21e971871ed239d480aef653b6a9e"
+   "end": 6.110822,
+   "narration_en": "A brass ring can match a spinning gear in 0.27 seconds, before the teeth can grind.",
+   "source_audio_sha256": "f632e04d4cbda7b3be172d595d27ab96754245fb1b4d6a065c1032291adbcb56"
   },
   {
-   "start": 6.12435257142857,
-   "end": 10.786246142857141,
+   "start": 6.110822,
+   "end": 10.772769,
    "narration_en": "The gear you pick spins at a different speed than its shaft. Shove the teeth in, clash.",
-   "source_audio_sha256": "bccead6688ba0e4eadcaa49aa592120d81548fe04dc4fae3a9bf71521ad11e67"
+   "source_audio_sha256": "23b5e1528e4e923200cff13387ec7532c88f191c17b7cf90f9138a6a031f8b6a"
   },
   {
-   "start": 10.786246142857141,
-   "end": 17.22301471428571,
+   "start": 10.772769,
+   "end": 17.209591,
    "narration_en": "So a brass ring presses onto the gear's cone. Friction drags the gear to the shaft's speed. That's the blocker ring.",
-   "source_audio_sha256": "7c495cd1ed00742ad9217192d73c3359f2176a2e848e6bb4ee08070778178671"
+   "source_audio_sha256": "cecce7da15d338ce6a68a1ba6d330b08c303e09aa456514bad36e1e7188fa686"
   },
   {
-   "start": 17.22301471428571,
-   "end": 27.79244628571428,
+   "start": 17.209591,
+   "end": 27.779075999999996,
    "narration_en": "But it also holds the teeth back. Its roof-cut teeth block the sleeve. Push harder, the cone grips harder, and the sleeve can't pass. Speeds match, it lets go. That's the shift sleeve.",
-   "source_audio_sha256": "d3959c32c011c2ea32e33c9a6327b8bc2e43becee795e797b2476976cb43c2e4"
+   "source_audio_sha256": "fe4f6b3a6fde97dfe1039dba74e9af95961f159f20194e0fab37724578767c6b"
   },
   {
-   "start": 27.79244628571428,
-   "end": 39.93754585714285,
-   "narration_en": "First and second: one cone isn't enough. Add a steel ring between the cones. On a test rig, a double cone matched five times the spinning mass, in 0.27 seconds. That's the intermediate ring.",
-   "source_audio_sha256": "0183449ff48196879bbd6de306faa9e8b62082fb91d88c63dc324e8f1c87d910"
+   "start": 27.779075999999996,
+   "end": 39.04043899999999,
+   "narration_en": "Low gears need more grip. Add a steel ring between the cones. On a test rig, a double cone matched five times the spinning mass, in 0.27 seconds. That's the intermediate ring.",
+   "source_audio_sha256": "22c3d707e5be465ff029eb2a8e15245469d23ea2c61ffdadb9eab3202e6be45e"
   },
   {
-   "start": 39.93754585714285,
-   "end": 50.70123042857142,
+   "start": 39.04043899999999,
+   "end": 49.804176999999996,
    "narration_en": "The ring's biggest killer isn't in the gearbox: a clutch that doesn't fully release. It needs a 0.050-inch gap, or the shaft keeps dragging, and the ring grinds away.",
-   "source_audio_sha256": "a7a1a1bb482051032d606b689b69ab5312458f093222d2de1bc20792889c6ed9"
+   "source_audio_sha256": "34f9b0856914cfd71a41f5e69fc707a5ed7b84475947a03b19f8d2900965ca70"
   },
   {
-   "start": 50.70123042857142,
-   "end": 58.367,
+   "start": 49.804176999999996,
+   "end": 57.47,
    "narration_en": "A blocker ring. An intermediate ring. 0.27 seconds. That's the synchronizer. Now you know what stops the grind.",
-   "source_audio_sha256": "8403a3ff7641f499779d046714f50b0eb04027e86378c77707218ecdfabe473e"
+   "source_audio_sha256": "3afcd4fc2a9ba9121e4527e6e7deb79715e41312b35f39d7eb6e2489926a3721"
   }
  ],
  "silence_gaps": [
-  0.382271,
-  0.366875,
-  0.336896,
-  0.3735,
-  0.321
+  0.379792,
+  0.366917,
+  0.336938,
+  0.394167,
+  0.364667,
+  0.300271
  ],
  "loudness": {
   "integrated_lufs": -16.0,
   "loudness_range_lu": 1.5,
-  "true_peak_dbfs": -1.5,
+  "true_peak_dbfs": -1.4,
   "shot_integrated_lufs": [
-   -16.1,
+   -16.2,
    -16.8,
    -15.7,
    -15.9,
-   -16.2,
-   -16.2,
+   -16.1,
+   -15.9,
+   -16.7,
    -15.9,
    -16.1,
    -16.2,
-   -15.8,
-   -15.7
+   -15.4
   ]
  },
  "production_approved": false,
- "narration_sha256": "4e7450338f138abcb85f82f104e8cc28dcc19c2c7a93da763aac914ddbbfe7cc",
+ "narration_sha256": "f7c543d0200dbc477b7d08e0157035626e87159a2b406516e940a61f473e6163",
  "first_word_onsets": [
   0.27,
   0.27,
   0.275,
   0.27,
-  0.32,
+  0.275,
   0.265,
   0.265
  ],
- "voice_onset_s": 0.06,
+ "voice_onset_s": 0.055,
  "tail_hold_s": 1.2
 }
