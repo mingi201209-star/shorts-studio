@@ -156,7 +156,7 @@ def test_the_still_check_asks_for_this_cut():
     request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
     if request["renderer"].endswith("render_torsen_film.py"):
         assert set(request["frames"]) == {f for f, _ in tl.still_frames()} | {0, 1}
-        assert request["prepare"] == ["benchmarks.torsen_lsd.torque_assets"] and request["fx"] is True
+        assert request["prepare"] == ["benchmarks.torsen_lsd.torsen_assets"] and request["fx"] is True
         assert not request.get("stills_only", False)
         assert (request["board_shards"], request["trees"], request["samples"], request["clip_every"], request["scan_shards"], request["scan_budget"]) == (4, False, 8, 24, 3, 360)
 
