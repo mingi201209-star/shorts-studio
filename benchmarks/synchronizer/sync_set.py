@@ -183,7 +183,7 @@ def materials() -> dict:
         "strut": sawn(machined("Strut steel", (0.17, 0.165, 0.155), 0.38), SAW["hub"]),
         "sleeve": sawn(oiled(machined("Sleeve steel", (0.150, 0.215, 0.325), 0.33, fine), 0.35), SAW["sleeve"], window=True), "bright sleeve": sawn(machined("Sawn sleeve teeth", (0.30, 0.43, 0.62), 0.30), SAW["sleeve"]), "sawn sleeve": machined("Sawn sleeve", SAW["sleeve"], 0.28),
         "brass": sawn(oiled(brass("Ring brass", (0.72, 0.47, 0.165), 0.30), 0.4), SAW["brass"]), "sawn brass": brass("Sawn brass", SAW["brass"], 0.27, (60.0, 160.0, 160.0)),
-        "strip steel": sawn(oiled(machined("Honed strip steel", (0.70, 0.70, 0.69), 0.20, (160.0, 160.0, 160.0)), 0.3), SAW["strip"]), "sawn strip": machined("Sawn strip steel", SAW["strip"], 0.24),
+        "strip steel": sawn(oiled(machined("Honed strip steel", (0.66, 0.68, 0.70), 0.30, (160.0, 160.0, 160.0)), 0.3), SAW["strip"]), "sawn strip": machined("Sawn strip steel", SAW["strip"], 0.24),
         "gear": sawn(oiled(machined("Gear steel", (0.36, 0.357, 0.35), 0.40, (60.0, 160.0, 160.0)), 0.35), SAW["gear"]), "sawn gear": temper(machined("Sawn gear", SAW["gear"], 0.36), 9.0),
         "cone": sawn(oiled(temper(machined("Ground cone", (0.62, 0.62, 0.615), 0.18, fine)), 0.8, (1.0, 0.78, 0.40)), SAW["gear"]), "roller": sawn(machined("Needle roller", (0.66, 0.66, 0.66), 0.16), SAW["gear"]),
         "shaft": machined("Shaft steel", (0.44, 0.44, 0.44), 0.36, (240.0, 60.0, 60.0)), "black steel": cast("Black steel", (0.030, 0.030, 0.031), 0.52, 0.6, bump=0.30),

@@ -53,6 +53,7 @@ NOT_PARTS = (None, "graphic", "scenery", "fx")
 ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
+RIM_OFF = ("Gear", "Cone", "Clutch cover", "Flywheel")  # what the lamp behind the subject does not light (see unlit_by_rim)
 FILL = {}  # W at a metre, over the key's own (by shot)
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the film's own exposure (by shot)
@@ -127,9 +128,20 @@ def build(source=None, samples=16, fx=True, trees=False):
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, yard=yard, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in NO_BEVEL], R=DAYLIGHT, world="keep")
+    unlit_by_rim(ctx["realism"].rim.obj, [objs[n] for n in RIM_OFF])
     ctx["emitters"] = TS.emitters()
     ctx["cards"] = force_gpu(sc)
     return ctx
+
+
+def unlit_by_rim(lamp, targets):
+    """The lamp behind the subject leaves these alone: it stands a hand's width from them and burnt their teeth to white paper."""
+    rest = bpy.data.collections.new("Rim leaves alone")
+    for o in targets:
+        rest.objects.link(o)
+    lamp.light_linking.receiver_collection = rest
+    for link in rest.collection_objects:
+        link.light_linking.link_state = "EXCLUDE"
 
 
 def film_light(ctx):

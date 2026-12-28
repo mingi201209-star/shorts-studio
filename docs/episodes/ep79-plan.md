@@ -39,6 +39,7 @@ Look: EP.77's garage and package, EP.75's worn concrete, EP.74's real sky and sc
 - **Dials.** Two needles, strokes and a red band between; the timer has one red stroke. No numbers. Black is the gear, blue the shaft. The needles meet in 0.27 s of film time because the rig's did; the dial does not measure the cutaway.
 - **The two discs** have one thickness, and radii whose inertias stand as 0.9 to 0.17.
 - **Heat** is steel's temper colour, straw to bronze, on the cone and a little way into its sawn face. Nothing shines by itself, and there are no sparks.
+- **The lamp behind the subject** (`rim_w` 61, the tier's floor is over 60) does not light the gear, its cone, the clutch cover and the flywheel (`RIM_OFF`): it burnt their teeth white.
 - **Oil** is a still film in the cone's material. No fluid simulation.
 - **Nobody is in the picture.** The sleeve is moved by a fork on a rail and a ram, the clutch by its release bearing, the feeler blade by a carriage on a rail.
 - **Captions.** One to four words, a number kept with its unit, the parts' names never parted, at most two rows. `sync_overlay.caption_check` fails a dash, a row over 900 px as drawn, or a missing word.
@@ -104,4 +105,4 @@ Nobody has listened to it yet.
 
 ## Review log
 
-- (to come)
+- **Local probes, 2026-12-28** (0.2 of full size, 6 samples; opened one by one). Seen and put right: the dials' posts crossed the teeth (now a side arm), the dials of D4, D5 and E1 were soft or hidden (moved), the sleeve's sawn teeth were black (bright plates), the feeler's arm covered F2 (hidden until F3), the gear's teeth burnt white and the steel ring read as brass (rim lamp, strip steel's tone). Rendered again after that: 0, 198, 242, 574, 624, 714, 745, 995, 1059, 1171, 1238.
