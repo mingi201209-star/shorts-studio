@@ -203,7 +203,7 @@ def shot(label, cue, cam, card="", part=None, push=0.05, close=None, card_at=Non
                 part=dict(name=part, groups=[part]) if part else None, out=out, circle=None, push=push, close=bool(part) if close is None else close)
 
 
-OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT, OPEN_ROLL = (12, 0, 0), -20, 9, 134, -0.022, 8.0
+OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT, OPEN_ROLL = (12, 0, 0), -20, 9, 134, -0.035, 8.0
 OPEN_MOVE = dict(push=0.03, turn=1.5, back=0.03, turn_back=-1.5)  # a slow push of 3 percent, and the same coming into the seam
 
 
@@ -221,13 +221,13 @@ OPEN = look("unit", OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT, OPEN_ROLL)
 NAME_CARD = "SYNCHRONIZER"
 SHOTS = [
     shot("A1-hook", 0.0, OPEN, "0.27 SEC", push=0.0, subject="synchronizer", card_to=(1, "end", "grind"), roll=OPEN_ROLL),
-    shot("A2-snap", (1, "seconds"), look("unit", (-2, 0, 24), 13, 7, 82, 0.05), part="blocker ring", push=0.08),
+    shot("A2-snap", (1, "seconds"), look("unit", (-2, 0, 24), 13, 7, 82, 0.015), part="blocker ring", push=0.08),
     shot("B1-gearbox", (2,), look("unit", (4, 0, 0), 38, 11, 150, 0.03), subject="gear", push=0.06),
     shot("B2-gap", (2, "at"), look("unit", (0, -40, 2), -24, 13, 72, 0.06), subject="dog teeth", close=True),
     shot("B3-clash", (2, "shove"), look("unit", (1, -44, -9), 6, 17, 46, 0.07), subject="dog teeth", close=True, push=0.08),
     shot("C1-press", (3,), look("unit", (-12, 0, 14), 26, 11, 106, 0.06), part="blocker ring", push=0.08),
     shot("C2-friction", (3, "friction"), look("unit", (0, 0, 22), -24, 9, 74, 0.05), part="blocker ring"),
-    shot("C3-blocker", (3, "that's"), look("show", (-4, 0, 4), -52, 14, 128, 0.05), "BLOCKER RING", part="blocker ring", push=0.08),
+    shot("C3-blocker", (3, "that's"), look("show", (-4, 0, 4), -52, 14, 128, 0.0), "BLOCKER RING", part="blocker ring", push=0.08),
     shot("D1-holdback", (4,), look("unit", (-10, 0, 8), -30, 13, 134, 0.05), subject="shift sleeve", push=0.07),
     shot("D2-roof", (4, "its"), look("unit", (-3, -44, -10), -7, 19, 40, 0.07), part="roof teeth"),
     shot("D3-push", (4, "push"), look("unit", (-8, 0, 22), 29, 10, 78, 0.06), part="blocker ring", push=0.10),
@@ -239,7 +239,7 @@ SHOTS = [
     shot("E3-rig", (5, "on"), look("rig", (4, 0, -8), 33, 13, 262, 0.05), subject="test rig"),
     shot("E4-mass", (5, "five"), look("rig", (92, -55, -14), 40, 12, 222, 0.05), subject="inertia disc", close=True),
     shot("E4-027", (5, "in"), look("rig", (30, 0, -4), 14, 8, 170, 0.05), subject="gap dial", close=True, push=0.06),
-    shot("E5-intermediate", (5, "that's"), look("show", (-4, 0, 4), 47, 14, 112, 0.05), "INTERMEDIATE RING", part="intermediate ring", push=0.08),
+    shot("E5-intermediate", (5, "that's"), look("show", (-4, 0, 4), 47, 14, 112, 0.02), "INTERMEDIATE RING", part="intermediate ring", push=0.08),
     shot("F1-clutch", (6,), look("clutch", (8, 0, 0), 30, 11, 158, 0.04), subject="clutch", push=0.07),
     shot("F2-release", (6, "a"), look("clutch", (9, 0, 46), -17, 8, 37, 0.05), part="pressure plate"),
     shot("F3-gap", (6, "it"), look("clutch", (5, 0, 47), 24, 10, 40, 0.05), part="air gap", push=0.10),
@@ -281,7 +281,7 @@ def corner(cam, station, px, py, radius, y=100.0, side=0):
 
 
 DIALS = {  # shot: ((which, px, py, radius px, plane, the side its arm comes from),)
-    "A1-hook": (("dial", 800, 214, 138, 100.0),), "A2-snap": (("dial", 800, 214, 138, 100.0),), "B1-gearbox": (("dial", 250, 300, 170, 100.0),), "B2-gap": (("dial", 845, 300, 185, -71.0, 1),),
+    "A1-hook": (("dial", 800, 190, 138, 100.0),), "A2-snap": (("dial", 800, 190, 138, 100.0),), "B1-gearbox": (("dial", 250, 300, 170, 100.0),), "B2-gap": (("dial", 845, 300, 185, -71.0, 1),),
     "C2-friction": (("dial", 250, 185, 148, 100.0),), "D4-nopass": (("dial", 845, 300, 185, -65.0, 1),), "D5-letsgo": (("dial", 235, 300, 185, -59.0, -1),), "E1-notenough": (("dial", 235, 168, 140, 100.0),),
     "E3-rig": (("dial", 760, 330, 175, 100.0),), "E4-027": (("dial", 290, 830, 210, -165.0, -1), ("timer", 790, 830, 210, -165.0, 1)),
 }

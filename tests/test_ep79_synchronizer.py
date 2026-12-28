@@ -677,3 +677,23 @@ def test_a_tab_turns_through_an_open_slot_in_the_sawn_face():
     lo, hi = np.hypot(tabs[:, 1], tabs[:, 2]).min(), np.hypot(tabs[:, 1], tabs[:, 2]).max()
     floor = cap[np.abs(cap[:, 0] - 12.5) < 1e-6]
     assert len(floor) and tabs[:, 0].max() < 12.5 and np.hypot(floor[:, 1], floor[:, 2]).min() < lo and floor[:, 2].max() > hi
+
+
+def test_the_cards_stand_clear_of_the_sawn_sleeve():
+    """The shared card height lay on the opening's sleeve and ring (review stills take 1)."""
+    from PIL import Image
+
+    from benchmarks.elk_test import elk_overlay
+    from benchmarks.synchronizer import sync_overlay
+
+    def rows(y):
+        im = np.asarray(sync_overlay.card(Image.new("RGB", (1080, 1920)), "0.27 SEC", 1.0, y)).min(2)
+        return np.flatnonzero((im > 235).any(1))
+
+    st = tl.frame_state(0)
+    sleeve = [V for n in ("Sleeve cut",) for V in [G.verts(n) @ sim.pose(st)[n][:3, :3].T + sim.pose(st)[n][:3, 3]]][0]
+    px, _ = say.project(st["cam"], sleeve[sleeve[:, 2] > sim.G.AXIS * sim.K + 0.05])
+    _, _, py, r, *_ = tl.DIALS["A1-hook"][0]
+    at = rows(sync_overlay.CARD_Y)
+    assert py + r < at.min() and at.max() < px[:, 1].min(), (py + r, at.min(), at.max(), px[:, 1].min())
+    assert elk_overlay.CARD_Y == 470, "the shared layer is left as it was"
