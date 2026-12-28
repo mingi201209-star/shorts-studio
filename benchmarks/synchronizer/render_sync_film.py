@@ -265,7 +265,7 @@ def visible_share(ctx, st, P, own) -> float:
 # ---------------------------------------------------------------- one frame
 
 
-STATED = ("Gear cut", "Cone", "Ring", "Ring cut", "Sleeve")
+STATED = ("Gear cut", "Cone", "Ring", "Ring cut", "Wide ring", "Wide ring cut", "Mid ring", "Sleeve")  # every object whose material reads the object's colour (left at Blender's own white, a ring is drawn worn out: review 1)
 
 
 def _show(o, on):

@@ -84,16 +84,27 @@ def temper(mt, deep=None):
     return mt
 
 
+WORN = 0.35  # the most a worn roof's brass goes toward bare metal
+
+
 def brass(name, tone, rough=0.30, lines=(420.0, 30.0, 30.0)):
-    """Special brass, turned: warm, a little browned by the oil; the object's green channel is its wear, bright scores round it."""
+    """Special brass, turned: warm, a little browned by the oil. The object's green channel is its wear: the roofs of its teeth, and nothing
+    else of it, are rubbed toward bare metal, with hair-fine scores along the way the sleeve's roofs slide on them. (Scores as wide as a
+    tooth's fifth went over the whole ring once and read as wood: review 1.)"""
     mt = TS.machined(name, tone, rough, lines)
     b = _steel_light(mt)
     co = WW._co(mt)
     brown = WW._ramp(mt, WW._noise(mt, co, 26.0, 5.0, 0.6), 0.45, 0.80, 0.0, 0.45)
     col = WW._mix(mt, brown, b.inputs["Base Color"].links[0].from_socket, tuple(0.45 * v for v in tone))
-    wear = WW._sep(mt, TS.info_colour(mt))[1]
-    score = TS.mul(mt, wear, WW._ramp(mt, TS.stretched(mt, co, (700.0, 24.0, 24.0), 3.0), 0.44, 0.60))
-    TS._l(mt, WW._mix(mt, score, col, (0.95, 0.74, 0.40)), b.inputs["Base Color"])
+    x, y, z = (TS.M(mt, "DIVIDE", v, K) for v in WW._sep(mt, co)[:3])
+    r = TS.M(mt, "SQRT", TS.M(mt, "ADD", TS.mul(mt, y, y), TS.mul(mt, z, z)))
+    roof = TS.mul(mt, WW._ramp(mt, x, G.RING_TIP + 3.4, G.RING_TIP + 1.6), WW._ramp(mt, r, G.ROOT - 0.2, G.ROOT + 0.8))
+    along = TS._n(mt, "ShaderNodeCombineXYZ")
+    for i, v in enumerate((TS.mul(mt, r, 9.0), TS.mul(mt, x, 0.35), TS.mul(mt, TS.M(mt, "ADD", y, z), 0.25))):
+        TS._l(mt, v, along.inputs[i])
+    hair = WW._ramp(mt, WW._noise(mt, along.outputs[0], 1.0, 2.0), 0.50, 0.60, 0.30, 1.0)
+    wear = TS.mul(mt, WW._sep(mt, TS.info_colour(mt))[1], roof, hair, WORN)
+    TS._l(mt, WW._mix(mt, wear, col, (0.95, 0.74, 0.40)), b.inputs["Base Color"])
     return mt
 
 

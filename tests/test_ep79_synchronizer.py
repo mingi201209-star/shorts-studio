@@ -259,6 +259,28 @@ def test_heat_is_a_temper_colour():
     assert '"Emission' not in src.split("def emitters")[0]
 
 
+def test_every_object_whose_material_reads_its_colour_is_told_its_state():
+    """The two rings of the double cone were left out of the list: at Blender's own white they were drawn worn out, like wood (review 1)."""
+    from benchmarks.synchronizer import render_sync_film as R
+
+    src = (PACKAGE / "sync_set.py").read_text()
+    table = src[src.index("def materials()"):src.index("def painted(")]
+    made = dict(re.findall(r'"([a-z ]+)": ((?:(?!"[a-z ]+": ).)+)', table, re.S))
+    readers = {name for name, how in made.items() if re.search(r"\bbrass\(|\btemper\(|window=True", how)}
+    assert readers == {"brass", "sawn brass", "cone", "sawn gear", "sleeve"} and src.count("info_colour(mt)") == 2 and src.count('"ShaderNodeObjectInfo"') == 1, "nothing else reads it"
+    assert {n for n, (_, _, _, mats) in G.parts().items() if set(mats) & readers} <= set(R.STATED) <= set(G.parts())
+    assert {"Wide ring", "Wide ring cut", "Mid ring"} <= set(R.STATED)
+
+
+def test_wear_stays_on_the_roofs_of_the_rings_teeth():
+    """Not over the whole ring, never more than a third of the way to bare metal, and none at all at wear 0."""
+    src = (PACKAGE / "sync_set.py").read_text()
+    body = src[src.index("def brass("):src.index("def oiled(")]
+    assert float(re.search(r"^WORN = ([\d.]+)", src, re.M).group(1)) <= 0.35
+    assert re.search(r"wear = TS\.mul\(mt, WW\._sep\(mt, TS\.info_colour\(mt\)\)\[1\], roof, hair, WORN\)", body), "a product: at wear 0 there is none"
+    assert "G.RING_TIP" in body and "G.ROOT" in body
+
+
 def test_the_garage_has_no_car():
     """N1: what stands behind the set is built here; the car file the workflows pass is not opened."""
     src = (PACKAGE / "sync_set.py").read_text()
