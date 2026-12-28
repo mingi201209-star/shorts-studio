@@ -1,0 +1,383 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "seconds": 55.825,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.8954580000000001,
+   "text": "One wheel on ice."
+  },
+  {
+   "start": 1.055458,
+   "end": 2.210375,
+   "text": "This differential gives"
+  },
+  {
+   "start": 2.223958,
+   "end": 2.889708,
+   "text": "the gripping wheel"
+  },
+  {
+   "start": 2.903292,
+   "end": 3.881583,
+   "text": "up to four times"
+  },
+  {
+   "start": 3.895125,
+   "end": 4.425041,
+   "text": "the slipping"
+  },
+  {
+   "start": 4.438625,
+   "end": 5.158708,
+   "text": "wheel's torque."
+  },
+  {
+   "start": 5.578699666666667,
+   "end": 6.490657666666666,
+   "text": "An open differential"
+  },
+  {
+   "start": 6.504240666666667,
+   "end": 7.7814076666666665,
+   "text": "splits torque evenly."
+  },
+  {
+   "start": 7.941407666666667,
+   "end": 9.286531666666667,
+   "text": "On ice, that caps"
+  },
+  {
+   "start": 9.300115666666667,
+   "end": 10.142532666666668,
+   "text": "the whole axle"
+  },
+  {
+   "start": 10.156074666666667,
+   "end": 10.618031666666667,
+   "text": "at twice"
+  },
+  {
+   "start": 10.631615666666667,
+   "end": 11.786490666666666,
+   "text": "the ice wheel's torque."
+  },
+  {
+   "start": 12.206482333333334,
+   "end": 13.386565333333333,
+   "text": "Lock the axle solid,"
+  },
+  {
+   "start": 13.546565333333334,
+   "end": 14.388981333333334,
+   "text": "and both wheels"
+  },
+  {
+   "start": 14.402565333333333,
+   "end": 15.122689333333334,
+   "text": "turn together,"
+  },
+  {
+   "start": 15.282689333333332,
+   "end": 16.002772333333333,
+   "text": "so in a corner,"
+  },
+  {
+   "start": 16.162772333333336,
+   "end": 17.399188333333335,
+   "text": "one tire must scrub."
+  },
+  {
+   "start": 17.81918,
+   "end": 18.994262,
+   "text": "So stack friction plates"
+  },
+  {
+   "start": 19.007888,
+   "end": 19.904638,
+   "text": "that let them slip."
+  },
+  {
+   "start": 20.064638,
+   "end": 21.12443,
+   "text": "That's a clutch pack."
+  },
+  {
+   "start": 21.28443,
+   "end": 22.398555,
+   "text": "But friction wears,"
+  },
+  {
+   "start": 22.558555,
+   "end": 23.428137,
+   "text": "and its preload"
+  },
+  {
+   "start": 23.441721,
+   "end": 24.759638,
+   "text": "fights the ABS."
+  },
+  {
+   "start": 25.179629666666667,
+   "end": 26.023670666666668,
+   "text": "So swap friction"
+  },
+  {
+   "start": 26.03725466666667,
+   "end": 26.67583766666667,
+   "text": "for gears."
+  },
+  {
+   "start": 26.83583766666667,
+   "end": 27.882004666666667,
+   "text": "That's a worm gear."
+  },
+  {
+   "start": 28.042004666666667,
+   "end": 28.85721366666667,
+   "text": "They wedge against"
+  },
+  {
+   "start": 28.870796666666667,
+   "end": 29.509421666666668,
+   "text": "the housing"
+  },
+  {
+   "start": 29.52296366666667,
+   "end": 30.378921666666667,
+   "text": "as torque tries"
+  },
+  {
+   "start": 30.392546666666668,
+   "end": 31.13983866666667,
+   "text": "to cross,"
+  },
+  {
+   "start": 31.29983866666667,
+   "end": 32.536296666666665,
+   "text": "resisting in proportion"
+  },
+  {
+   "start": 32.549838666666666,
+   "end": 33.13412966666667,
+   "text": "to the torque."
+  },
+  {
+   "start": 33.55412133333334,
+   "end": 33.99912033333334,
+   "text": "Four to one,"
+  },
+  {
+   "start": 34.15912033333334,
+   "end": 35.21586933333334,
+   "text": "two and a half"
+  },
+  {
+   "start": 35.22945333333334,
+   "end": 36.03107833333334,
+   "text": "times an open"
+  },
+  {
+   "start": 36.04466233333334,
+   "end": 36.76478633333334,
+   "text": "axle's pull."
+  },
+  {
+   "start": 37.184778,
+   "end": 38.382069,
+   "text": "It only multiplies."
+  },
+  {
+   "start": 38.542069000000005,
+   "end": 39.425194000000005,
+   "text": "Lift one wheel,"
+  },
+  {
+   "start": 39.585194,
+   "end": 40.821611000000004,
+   "text": "and four times zero"
+  },
+  {
+   "start": 40.835194,
+   "end": 41.786277000000005,
+   "text": "is still zero."
+  },
+  {
+   "start": 42.20626866666667,
+   "end": 42.84293466666667,
+   "text": "Touch the brake,"
+  },
+  {
+   "start": 43.002934666666675,
+   "end": 43.51922566666667,
+   "text": "drag on"
+  },
+  {
+   "start": 43.53280966666667,
+   "end": 44.17139266666668,
+   "text": "the lifted wheel"
+  },
+  {
+   "start": 44.18497666666667,
+   "end": 44.94585166666667,
+   "text": "gives it load,"
+  },
+  {
+   "start": 45.10585166666667,
+   "end": 45.89389266666667,
+   "text": "and the planted wheel"
+  },
+  {
+   "start": 45.907476666666675,
+   "end": 47.130309666666676,
+   "text": "gets four times that."
+  },
+  {
+   "start": 47.55030133333334,
+   "end": 48.33138433333333,
+   "text": "Pass four to one,"
+  },
+  {
+   "start": 48.491384333333336,
+   "end": 49.415258333333334,
+   "text": "and it opens again."
+  },
+  {
+   "start": 49.57525833333333,
+   "end": 49.95571533333334,
+   "text": "Beat that"
+  },
+  {
+   "start": 49.96929933333333,
+   "end": 50.716591333333334,
+   "text": "with a locker,"
+  },
+  {
+   "start": 50.87659133333334,
+   "end": 51.77330033333333,
+   "text": "infinite bias,"
+  },
+  {
+   "start": 51.933300333333335,
+   "end": 52.49034233333334,
+   "text": "and the scrub"
+  },
+  {
+   "start": 52.51755033333333,
+   "end": 53.04742533333334,
+   "text": "is back."
+  },
+  {
+   "start": 53.20742533333333,
+   "end": 53.60142533333333,
+   "text": "That's the"
+  },
+  {
+   "start": 53.615008333333336,
+   "end": 54.865008333333336,
+   "text": "Torsen differential."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 5.518699666666667,
+   "narration_en": "One wheel on ice. This differential gives the gripping wheel up to four times the slipping wheel's torque.",
+   "source_audio_sha256": "ec14a82943518e0ef859810f0fee5f966f8cd7043305dec1b7ac01299326caea"
+  },
+  {
+   "start": 5.518699666666667,
+   "end": 12.146482333333333,
+   "narration_en": "An open differential splits torque evenly. On ice, that caps the whole axle at twice the ice wheel's torque.",
+   "source_audio_sha256": "d9cbc66c8cc8cf435187f7fd313f015e92d7cf5c4316bf90e2e959957c23662b"
+  },
+  {
+   "start": 12.146482333333333,
+   "end": 17.75918,
+   "narration_en": "Lock the axle solid, and both wheels turn together, so in a corner, one tire must scrub.",
+   "source_audio_sha256": "67351a24ab276a7305d112e5711a6d74837710c9fb481e9698b75a1790c6176c"
+  },
+  {
+   "start": 17.75918,
+   "end": 25.11962966666667,
+   "narration_en": "So stack friction plates that let them slip. That's a clutch pack. But friction wears, and its preload fights the ABS.",
+   "source_audio_sha256": "b0a1ce60be5a3dc1d5cbac947918746b44cf940f99e34c2e58f648f86c270365"
+  },
+  {
+   "start": 25.11962966666667,
+   "end": 33.49412133333334,
+   "narration_en": "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+   "source_audio_sha256": "5aefb253b8e44b299a70b9b7618235e90152b61e80ed2a5190c0eb11b429db8b"
+  },
+  {
+   "start": 33.49412133333334,
+   "end": 37.124778000000006,
+   "narration_en": "Four to one, two and a half times an open axle's pull.",
+   "source_audio_sha256": "6f8de2bb97386dc0f7100f08cc74d2a3c5e2eb8eeef766ee5fcf6f8a64786123"
+  },
+  {
+   "start": 37.124778000000006,
+   "end": 42.14626866666667,
+   "narration_en": "It only multiplies. Lift one wheel, and four times zero is still zero.",
+   "source_audio_sha256": "e4b895a1c217e070f5f9768a2946c95a35808a48d99ed8fdb71c1bab79d44dcf"
+  },
+  {
+   "start": 42.14626866666667,
+   "end": 47.490301333333335,
+   "narration_en": "Touch the brake, drag on the lifted wheel gives it load, and the planted wheel gets four times that.",
+   "source_audio_sha256": "1dc15974cc337ce47645fc774879d5ff9265448f0de38b75adb998d08c90ca9f"
+  },
+  {
+   "start": 47.490301333333335,
+   "end": 55.225,
+   "narration_en": "Pass four to one, and it opens again. Beat that with a locker, infinite bias, and the scrub is back. That's the Torsen differential.",
+   "source_audio_sha256": "89d059125fe3f3ec7d1eb99f78f73a3aa30f6b910c1cb05c31e6ed3125629669"
+  }
+ ],
+ "silence_gaps": [
+  0.376604,
+  0.386625,
+  0.344312,
+  0.314708,
+  0.35025,
+  0.393104,
+  0.344042,
+  0.353354,
+  0.417125
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.1,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.7,
+   -15.5,
+   -16.6,
+   -16.3,
+   -16.5,
+   -16.4,
+   -16.1,
+   -16.0,
+   -16.5,
+   -15.4,
+   -15.9
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "68fb74602b45a143346320bb2e63428e43df097008d6ab5cf049f96af71b462e",
+ "first_word_onsets": [
+  0.27,
+  0.275,
+  0.265,
+  0.27,
+  0.275,
+  0.28,
+  0.275,
+  0.265,
+  0.27
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 0.6
+}

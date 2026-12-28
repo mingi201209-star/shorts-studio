@@ -1,0 +1,106 @@
+{
+  "text": "An open differential splits torque evenly. On ice, that caps the whole axle at twice the ice wheel's torque.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "An",
+      "start": 0.1,
+      "end": 0.344583
+    },
+    {
+      "text": "open",
+      "start": 0.358166,
+      "end": 0.643499
+    },
+    {
+      "text": "differential",
+      "start": 0.657083,
+      "end": 1.186958
+    },
+    {
+      "text": "splits",
+      "start": 1.200541,
+      "end": 1.594582
+    },
+    {
+      "text": "torque",
+      "start": 1.608166,
+      "end": 1.947832
+    },
+    {
+      "text": "evenly",
+      "start": 2.029333,
+      "end": 2.477708
+    },
+    {
+      "text": "On",
+      "start": 2.876083,
+      "end": 3.147833
+    },
+    {
+      "text": "ice",
+      "start": 3.161416,
+      "end": 3.650541
+    },
+    {
+      "text": "that",
+      "start": 3.772833,
+      "end": 3.908708
+    },
+    {
+      "text": "caps",
+      "start": 3.922291,
+      "end": 4.221207
+    },
+    {
+      "text": "the",
+      "start": 4.234791,
+      "end": 4.316332
+    },
+    {
+      "text": "whole",
+      "start": 4.329875,
+      "end": 4.655958
+    },
+    {
+      "text": "axle",
+      "start": 4.669583,
+      "end": 5.077208
+    },
+    {
+      "text": "at",
+      "start": 5.09075,
+      "end": 5.158666
+    },
+    {
+      "text": "twice",
+      "start": 5.172291,
+      "end": 5.552707
+    },
+    {
+      "text": "the",
+      "start": 5.566291,
+      "end": 5.661416
+    },
+    {
+      "text": "ice",
+      "start": 5.675,
+      "end": 5.973916
+    },
+    {
+      "text": "wheel's",
+      "start": 5.9875,
+      "end": 6.327166
+    },
+    {
+      "text": "torque",
+      "start": 6.34075,
+      "end": 6.721166
+    }
+  ],
+  "duration": 7.128,
+  "audio_sha256": "7acae89823230331537e6bff84682800addf4bf1ab426d88954e8f53fa9040a4",
+  "available_seconds": 6.25,
+  "fits": false
+}

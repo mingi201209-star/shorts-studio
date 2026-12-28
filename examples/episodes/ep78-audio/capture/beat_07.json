@@ -1,0 +1,76 @@
+{
+  "text": "It only multiplies. Lift one wheel, and four times zero is still zero.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "It",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "only",
+      "start": 0.358166,
+      "end": 0.589124
+    },
+    {
+      "text": "multiplies",
+      "start": 0.602708,
+      "end": 1.472291
+    },
+    {
+      "text": "Lift",
+      "start": 1.870666,
+      "end": 2.223916
+    },
+    {
+      "text": "one",
+      "start": 2.2375,
+      "end": 2.427708
+    },
+    {
+      "text": "wheel",
+      "start": 2.441291,
+      "end": 2.753791
+    },
+    {
+      "text": "and",
+      "start": 3.011958,
+      "end": 3.093499
+    },
+    {
+      "text": "four",
+      "start": 3.120666,
+      "end": 3.392416
+    },
+    {
+      "text": "times",
+      "start": 3.405958,
+      "end": 3.827166
+    },
+    {
+      "text": "zero",
+      "start": 3.84075,
+      "end": 4.248375
+    },
+    {
+      "text": "is",
+      "start": 4.261958,
+      "end": 4.397833
+    },
+    {
+      "text": "still",
+      "start": 4.411416,
+      "end": 4.723916
+    },
+    {
+      "text": "zero",
+      "start": 4.7375,
+      "end": 5.213041
+    }
+  ],
+  "duration": 5.616,
+  "audio_sha256": "2bc6e3aee3eb97152aed21232b75b3cddb9c7cbc0eb46f7ea953e65087343a28",
+  "available_seconds": 4.109999999999999,
+  "fits": false
+}

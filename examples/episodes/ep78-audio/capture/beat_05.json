@@ -1,0 +1,136 @@
+{
+  "text": "So swap friction for gears. That's a worm gear. They wedge against the housing as torque tries to cross, resisting in proportion to the torque.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.385333
+    },
+    {
+      "text": "swap",
+      "start": 0.398916,
+      "end": 0.684249
+    },
+    {
+      "text": "friction",
+      "start": 0.697833,
+      "end": 1.119041
+    },
+    {
+      "text": "for",
+      "start": 1.132625,
+      "end": 1.295666
+    },
+    {
+      "text": "gears",
+      "start": 1.30925,
+      "end": 1.771208
+    },
+    {
+      "text": "That's",
+      "start": 2.169583,
+      "end": 2.441333
+    },
+    {
+      "text": "a",
+      "start": 2.454875,
+      "end": 2.522791
+    },
+    {
+      "text": "worm",
+      "start": 2.536416,
+      "end": 2.848916
+    },
+    {
+      "text": "gear",
+      "start": 2.8625,
+      "end": 3.21575
+    },
+    {
+      "text": "They",
+      "start": 3.609791,
+      "end": 3.827166
+    },
+    {
+      "text": "wedge",
+      "start": 3.84075,
+      "end": 4.098916
+    },
+    {
+      "text": "against",
+      "start": 4.1125,
+      "end": 4.425
+    },
+    {
+      "text": "the",
+      "start": 4.438583,
+      "end": 4.506499
+    },
+    {
+      "text": "housing",
+      "start": 4.520125,
+      "end": 5.077208
+    },
+    {
+      "text": "as",
+      "start": 5.09075,
+      "end": 5.226625
+    },
+    {
+      "text": "torque",
+      "start": 5.240208,
+      "end": 5.566291
+    },
+    {
+      "text": "tries",
+      "start": 5.579875,
+      "end": 5.946708
+    },
+    {
+      "text": "to",
+      "start": 5.960333,
+      "end": 6.069041
+    },
+    {
+      "text": "cross",
+      "start": 6.082625,
+      "end": 6.707625
+    },
+    {
+      "text": "resisting",
+      "start": 6.979333,
+      "end": 7.522791
+    },
+    {
+      "text": "in",
+      "start": 7.536416,
+      "end": 7.617957
+    },
+    {
+      "text": "proportion",
+      "start": 7.631541,
+      "end": 8.215791
+    },
+    {
+      "text": "to",
+      "start": 8.229333,
+      "end": 8.297249
+    },
+    {
+      "text": "the",
+      "start": 8.310875,
+      "end": 8.406
+    },
+    {
+      "text": "torque",
+      "start": 8.419583,
+      "end": 8.813624
+    }
+  ],
+  "duration": 9.216,
+  "audio_sha256": "c38953371b3218b78032ea8cbc47621db15ae021b713ab786b824d593a201cca",
+  "available_seconds": 8.25,
+  "fits": false
+}

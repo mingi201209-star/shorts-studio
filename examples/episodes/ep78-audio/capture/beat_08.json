@@ -1,0 +1,106 @@
+{
+  "text": "Touch the brake \u2014 drag on the lifted wheel gives it load, and the planted wheel gets four times that.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Touch",
+      "start": 0.1,
+      "end": 0.385333
+    },
+    {
+      "text": "the",
+      "start": 0.398916,
+      "end": 0.494041
+    },
+    {
+      "text": "brake",
+      "start": 0.507625,
+      "end": 0.901666
+    },
+    {
+      "text": "drag",
+      "start": 1.282083,
+      "end": 1.703291
+    },
+    {
+      "text": "on",
+      "start": 1.716833,
+      "end": 1.798374
+    },
+    {
+      "text": "the",
+      "start": 1.811958,
+      "end": 1.907083
+    },
+    {
+      "text": "lifted",
+      "start": 1.920666,
+      "end": 2.287499
+    },
+    {
+      "text": "wheel",
+      "start": 2.301083,
+      "end": 2.450541
+    },
+    {
+      "text": "gives",
+      "start": 2.464125,
+      "end": 2.6815
+    },
+    {
+      "text": "it",
+      "start": 2.695125,
+      "end": 2.803833
+    },
+    {
+      "text": "load",
+      "start": 2.817375,
+      "end": 3.225
+    },
+    {
+      "text": "and",
+      "start": 3.632625,
+      "end": 3.741333
+    },
+    {
+      "text": "the",
+      "start": 3.754875,
+      "end": 3.836416
+    },
+    {
+      "text": "planted",
+      "start": 3.85,
+      "end": 4.271208
+    },
+    {
+      "text": "wheel",
+      "start": 4.284791,
+      "end": 4.420666
+    },
+    {
+      "text": "gets",
+      "start": 4.43425,
+      "end": 4.624458
+    },
+    {
+      "text": "four",
+      "start": 4.638041,
+      "end": 4.923374
+    },
+    {
+      "text": "times",
+      "start": 4.936958,
+      "end": 5.330999
+    },
+    {
+      "text": "that",
+      "start": 5.344583,
+      "end": 5.657083
+    }
+  ],
+  "duration": 6.072,
+  "audio_sha256": "59b8b3a9246b2ff8c09dc599dc015f878c3f7f3fe35b864b99a7e070cab1c984",
+  "available_seconds": 5.759999999999998,
+  "fits": false
+}

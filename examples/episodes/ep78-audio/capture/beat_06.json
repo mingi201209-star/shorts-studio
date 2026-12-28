@@ -1,0 +1,71 @@
+{
+  "text": "Four to one \u2014 two and a half times an open axle's pull.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Four",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "to",
+      "start": 0.344583,
+      "end": 0.426124
+    },
+    {
+      "text": "one",
+      "start": 0.439666,
+      "end": 0.724999
+    },
+    {
+      "text": "two",
+      "start": 0.888041,
+      "end": 1.295666
+    },
+    {
+      "text": "and",
+      "start": 1.499458,
+      "end": 1.635333
+    },
+    {
+      "text": "a",
+      "start": 1.648916,
+      "end": 1.676082
+    },
+    {
+      "text": "half",
+      "start": 1.689666,
+      "end": 1.988582
+    },
+    {
+      "text": "times",
+      "start": 2.002166,
+      "end": 2.382582
+    },
+    {
+      "text": "an",
+      "start": 2.396208,
+      "end": 2.491333
+    },
+    {
+      "text": "open",
+      "start": 2.504875,
+      "end": 2.803791
+    },
+    {
+      "text": "axle's",
+      "start": 2.817375,
+      "end": 3.197791
+    },
+    {
+      "text": "pull",
+      "start": 3.211416,
+      "end": 3.537499
+    }
+  ],
+  "duration": 3.936,
+  "audio_sha256": "097c8c36529aa56ab7ba83421e69eb1f88b014c9d70875c021d086dfe39ea3df",
+  "available_seconds": 3.1400000000000006,
+  "fits": false
+}

@@ -1,0 +1,101 @@
+{
+  "text": "One wheel on ice. This differential gives the gripping wheel up to four times the slipping wheel's torque.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "One",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "wheel",
+      "start": 0.344583,
+      "end": 0.480458
+    },
+    {
+      "text": "on",
+      "start": 0.494041,
+      "end": 0.643499
+    },
+    {
+      "text": "ice",
+      "start": 0.657083,
+      "end": 1.105458
+    },
+    {
+      "text": "This",
+      "start": 1.503791,
+      "end": 1.775541
+    },
+    {
+      "text": "differential",
+      "start": 1.789125,
+      "end": 2.373375
+    },
+    {
+      "text": "gives",
+      "start": 2.386958,
+      "end": 2.658708
+    },
+    {
+      "text": "the",
+      "start": 2.672291,
+      "end": 2.767416
+    },
+    {
+      "text": "gripping",
+      "start": 2.780958,
+      "end": 3.188583
+    },
+    {
+      "text": "wheel",
+      "start": 3.202166,
+      "end": 3.338041
+    },
+    {
+      "text": "up",
+      "start": 3.351625,
+      "end": 3.460333
+    },
+    {
+      "text": "to",
+      "start": 3.473916,
+      "end": 3.569041
+    },
+    {
+      "text": "four",
+      "start": 3.582625,
+      "end": 3.881541
+    },
+    {
+      "text": "times",
+      "start": 3.895125,
+      "end": 4.329916
+    },
+    {
+      "text": "the",
+      "start": 4.343458,
+      "end": 4.438583
+    },
+    {
+      "text": "slipping",
+      "start": 4.452166,
+      "end": 4.873374
+    },
+    {
+      "text": "wheel's",
+      "start": 4.886958,
+      "end": 5.213041
+    },
+    {
+      "text": "torque",
+      "start": 5.226625,
+      "end": 5.607041
+    }
+  ],
+  "duration": 6.0,
+  "audio_sha256": "117b8ca949cf4957073a3afec369506867aec4991a35d6de78b5205d07c5a5f2",
+  "available_seconds": 6.09,
+  "fits": false
+}

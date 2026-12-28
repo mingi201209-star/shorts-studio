@@ -1,0 +1,131 @@
+{
+  "text": "Pass four to one, and it opens again. Beat that with a locker \u2014 infinite bias \u2014 and the scrub is back. That's the Torsen differential.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Pass",
+      "start": 0.1,
+      "end": 0.439666
+    },
+    {
+      "text": "four",
+      "start": 0.45325,
+      "end": 0.629875
+    },
+    {
+      "text": "to",
+      "start": 0.643458,
+      "end": 0.724999
+    },
+    {
+      "text": "one",
+      "start": 0.738583,
+      "end": 1.051083
+    },
+    {
+      "text": "and",
+      "start": 1.445125,
+      "end": 1.513041
+    },
+    {
+      "text": "it",
+      "start": 1.526625,
+      "end": 1.635333
+    },
+    {
+      "text": "opens",
+      "start": 1.648916,
+      "end": 1.988582
+    },
+    {
+      "text": "again",
+      "start": 2.002166,
+      "end": 2.368999
+    },
+    {
+      "text": "Beat",
+      "start": 2.767375,
+      "end": 3.011958
+    },
+    {
+      "text": "that",
+      "start": 3.025541,
+      "end": 3.147832
+    },
+    {
+      "text": "with",
+      "start": 3.161416,
+      "end": 3.270124
+    },
+    {
+      "text": "a",
+      "start": 3.283708,
+      "end": 3.338041
+    },
+    {
+      "text": "locker",
+      "start": 3.351625,
+      "end": 3.908708
+    },
+    {
+      "text": "infinite",
+      "start": 4.194041,
+      "end": 4.588082
+    },
+    {
+      "text": "bias",
+      "start": 4.601625,
+      "end": 5.09075
+    },
+    {
+      "text": "and",
+      "start": 5.348916,
+      "end": 5.457624
+    },
+    {
+      "text": "the",
+      "start": 5.471208,
+      "end": 5.539124
+    },
+    {
+      "text": "scrub",
+      "start": 5.552708,
+      "end": 5.905958
+    },
+    {
+      "text": "is",
+      "start": 5.933166,
+      "end": 6.041874
+    },
+    {
+      "text": "back",
+      "start": 6.055416,
+      "end": 6.463041
+    },
+    {
+      "text": "That's",
+      "start": 6.857083,
+      "end": 7.128833
+    },
+    {
+      "text": "the",
+      "start": 7.142375,
+      "end": 7.251083
+    },
+    {
+      "text": "Torsen",
+      "start": 7.264666,
+      "end": 7.753791
+    },
+    {
+      "text": "differential",
+      "start": 7.767375,
+      "end": 8.514666
+    }
+  ],
+  "duration": 8.928,
+  "audio_sha256": "e8b447a106b7e28b3403e06389e08c60ffac58772ef10f77c038b07fed8c3047",
+  "available_seconds": 7.630000000000003,
+  "fits": false
+}

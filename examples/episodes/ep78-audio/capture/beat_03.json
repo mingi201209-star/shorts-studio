@@ -1,0 +1,96 @@
+{
+  "text": "Lock the axle solid, and both wheels turn together \u2014 so in a corner, one tire must scrub.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Lock",
+      "start": 0.1,
+      "end": 0.426083
+    },
+    {
+      "text": "the",
+      "start": 0.439666,
+      "end": 0.521207
+    },
+    {
+      "text": "axle",
+      "start": 0.534791,
+      "end": 0.928832
+    },
+    {
+      "text": "solid",
+      "start": 0.942375,
+      "end": 1.445083
+    },
+    {
+      "text": "and",
+      "start": 1.716833,
+      "end": 1.866291
+    },
+    {
+      "text": "both",
+      "start": 1.879875,
+      "end": 2.205958
+    },
+    {
+      "text": "wheels",
+      "start": 2.219583,
+      "end": 2.559249
+    },
+    {
+      "text": "turn",
+      "start": 2.572833,
+      "end": 2.844583
+    },
+    {
+      "text": "together",
+      "start": 2.858166,
+      "end": 3.292957
+    },
+    {
+      "text": "so",
+      "start": 3.714125,
+      "end": 3.877166
+    },
+    {
+      "text": "in",
+      "start": 3.89075,
+      "end": 3.972291
+    },
+    {
+      "text": "a",
+      "start": 3.985875,
+      "end": 4.053791
+    },
+    {
+      "text": "corner",
+      "start": 4.067375,
+      "end": 4.434208
+    },
+    {
+      "text": "one",
+      "start": 4.733166,
+      "end": 4.909791
+    },
+    {
+      "text": "tire",
+      "start": 4.923375,
+      "end": 5.317416
+    },
+    {
+      "text": "must",
+      "start": 5.330958,
+      "end": 5.561916
+    },
+    {
+      "text": "scrub",
+      "start": 5.575541,
+      "end": 5.969582
+    }
+  ],
+  "duration": 6.384,
+  "audio_sha256": "310c12b3c32cb0eb59e4c9fac8ded887d0330198e24eff9b0f96c5ae1bfdf9ea",
+  "available_seconds": 5.119999999999999,
+  "fits": false
+}

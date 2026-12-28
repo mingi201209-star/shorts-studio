@@ -1,0 +1,116 @@
+{
+  "text": "So stack friction plates that let them slip. That's a clutch pack. But friction wears, and its preload fights the ABS.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.358166
+    },
+    {
+      "text": "stack",
+      "start": 0.37175,
+      "end": 0.697833
+    },
+    {
+      "text": "friction",
+      "start": 0.711416,
+      "end": 1.091832
+    },
+    {
+      "text": "plates",
+      "start": 1.105416,
+      "end": 1.445082
+    },
+    {
+      "text": "that",
+      "start": 1.458708,
+      "end": 1.608166
+    },
+    {
+      "text": "let",
+      "start": 1.62175,
+      "end": 1.771208
+    },
+    {
+      "text": "them",
+      "start": 1.784791,
+      "end": 1.920666
+    },
+    {
+      "text": "slip",
+      "start": 1.93425,
+      "end": 2.355458
+    },
+    {
+      "text": "That's",
+      "start": 2.753791,
+      "end": 3.011957
+    },
+    {
+      "text": "a",
+      "start": 3.025541,
+      "end": 3.079874
+    },
+    {
+      "text": "clutch",
+      "start": 3.093458,
+      "end": 3.433124
+    },
+    {
+      "text": "pack",
+      "start": 3.44675,
+      "end": 3.813583
+    },
+    {
+      "text": "But",
+      "start": 4.207625,
+      "end": 4.411416
+    },
+    {
+      "text": "friction",
+      "start": 4.425,
+      "end": 4.859791
+    },
+    {
+      "text": "wears",
+      "start": 4.873375,
+      "end": 5.32175
+    },
+    {
+      "text": "and",
+      "start": 5.539125,
+      "end": 5.661416
+    },
+    {
+      "text": "its",
+      "start": 5.675,
+      "end": 5.824458
+    },
+    {
+      "text": "preload",
+      "start": 5.838041,
+      "end": 6.408707
+    },
+    {
+      "text": "fights",
+      "start": 6.422291,
+      "end": 6.802707
+    },
+    {
+      "text": "the",
+      "start": 6.816291,
+      "end": 6.924999
+    },
+    {
+      "text": "ABS",
+      "start": 6.938583,
+      "end": 7.740208
+    }
+  ],
+  "duration": 8.136,
+  "audio_sha256": "bda48e8553a535349c52267a05576cd4b01b0545c6c7a57380ca8eee43c40990",
+  "available_seconds": 6.84,
+  "fits": false
+}
