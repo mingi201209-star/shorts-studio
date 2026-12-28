@@ -1,0 +1,44 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "A brass ring matches a spinning gear in 0.27 seconds — before the teeth can grind.",
+     "start": 0.0,
+     "end": 4.652
+    },
+    {
+     "narration_en": "In a manual, the gear you pick spins at a different speed than its shaft. Shove the teeth in — clash.",
+     "start": 5.042,
+     "end": 10.838
+    },
+    {
+     "narration_en": "So a brass ring presses onto the gear's cone. Friction drags the gear to the shaft's speed. That's the blocker ring.",
+     "start": 11.228,
+     "end": 17.92
+    },
+    {
+     "narration_en": "But it also holds the teeth back. Its roof-cut teeth block the sleeve. Push harder — the cone grips harder, and the sleeve can't pass. Speeds match — it lets go. That's the shift sleeve.",
+     "start": 18.31,
+     "end": 28.93
+    },
+    {
+     "narration_en": "First and second: one cone isn't enough. Add a steel ring between the cones. On a test rig, a double cone matched five times the spinning mass — in 0.27 seconds. That's the intermediate ring.",
+     "start": 29.32,
+     "end": 40.236
+    },
+    {
+     "narration_en": "The ring's biggest killer isn't in the gearbox: a clutch that doesn't fully release. It needs a 0.050-inch air gap — or the shaft keeps dragging, and the ring grinds away.",
+     "start": 40.626,
+     "end": 50.342
+    },
+    {
+     "narration_en": "A blocker ring. An intermediate ring. 0.27 seconds. That's the synchronizer. Now you know what stops the grind.",
+     "start": 50.732,
+     "end": 57.224
+    }
+   ]
+  }
+ ]
+}
