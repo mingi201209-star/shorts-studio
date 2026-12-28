@@ -68,7 +68,7 @@ def pose(st) -> dict:
 
     e, t, s = st["spin"], st["spin_t"], st["spin_s"] + st["jerk"]
     moves = {
-        "Pump blades": ((0, 0, 0), rx(e)), "Flexplate": ((0, 0, 0), rx(e)), "Crank": ((0, 0, 0), rx(e)), "Turbine blades": ((0, 0, 0), rx(t)),
+        "Pump blades": ((0, 0, 0), rx(e)), "Flexplate bolts": ((0, 0, 0), rx(e)), "Crank": ((0, 0, 0), rx(e)), "Turbine blades": ((0, 0, 0), rx(t)),
         "Output shaft": ((0, 0, 0), rx(t)), "Unit stator blades": ((0, 0, 0), rx(s)), "Lock-up plate": ((-(G.STROKE - 2 * G.LIFT) * st["plate"], 0, 0), None),
         "Pump wheel": ((G.APART, 0, 0), rx(e)), "Pump crank": ((G.APART, 0, 0), rx(e)), "Pump stand": ((G.APART, 0, 0), None),
         "Turbine wheel": ((-G.APART, 0, 0), rx(t)), "Turbine stand": ((-G.APART, 0, 0), None), "Guide vanes": ((0, VANES_OFF * st["vanes"], 0), None),
@@ -286,7 +286,7 @@ def arrow_points(st) -> np.ndarray:
 ALL = lambda V: np.ones(len(V), bool)  # noqa: E731
 _front = lambda V: V[:, 1] < 0.5  # noqa: E731  (the sawn faces: they carry the whole outline)
 SAWN = 20.0  # how deep behind the cut a wheel counts as seen (of 66): from there the blades run on behind their own shell
-CLIPPED = ("Pump blades", "Turbine blades", "Unit stator blades", "Flexplate")  # whole wheels in the section: the picture leaves out what is in front of the cut
+CLIPPED = ("Pump blades", "Turbine blades", "Unit stator blades", "Flexplate bolts")  # whole wheels in the section: the picture leaves out what is in front of the cut
 _bars = [(f"{a} {b}", ALL) for a in ("Bar", "Head") for b in ("in", "stator", "out")]
 _dial = lambda V: V[:, 2] > G.DIAL_Z - G.DIAL_R - 1  # noqa: E731
 _near = lambda V: V[:, 1] < 0.0  # noqa: E731
@@ -364,7 +364,7 @@ def true_rate(a, b, name, fps):
 
 ANCHORS = ("bench",)
 JOINTS = [dict(a=a, b=b) for a, b in [
-    ("crank_stand", "bench"), ("crank", "crank_stand"), ("flexplate", "crank"), ("cover", "flexplate"), ("pump_shell", "cover"), ("pump", "pump_shell"), ("unit_stand", "bench"),
+    ("crank_stand", "bench"), ("crank", "crank_stand"), ("flexplate", "crank"), ("flexplate_bolts", "flexplate"), ("cover", "flexplate"), ("pump_shell", "cover"), ("pump", "pump_shell"), ("unit_stand", "bench"),
     ("support", "unit_stand"), ("output_shaft", "unit_stand"), ("lockup", "turbine"), ("one_way_clutch", "support"), ("stator", "one_way_clutch"), ("washers", "stator"),
     ("oil", "pump_shell"), ("pump_stand", "bench"), ("pump", "pump_stand"), ("crank", "pump"), ("turbine_stand", "bench"), ("turbine", "turbine_stand"), ("propeller", "turbine"), ("steam_turbine", "pump"), ("guide_vanes", "bench"), ("support", "bench"),
     ("flywheel_stand", "bench"), ("flywheel", "flywheel_stand"), ("clutch_cover", "flywheel"), ("pressure_plate", "clutch_cover"), ("clutch_disc", "drive_shaft"), ("drive_shaft", "bevel_box"), ("bevel_box", "bench"),

@@ -3,7 +3,7 @@ plain numpy meshes (no Blender).
 
 Written in units of 2.5 mm and built SCALE times as large, so the converter comes out life-size, 300 mm across. The converter's
 frame: x along the shaft (the engine at -x, the gearbox at +x), z up. It is drawn as a section: whatever is round about the shaft (cover,
-shells, plate, races) is a half with a sawn face at y = 0, which looks the same standing or turning; what is not round (the blades, the
+shells, plates, races) is a half with a sawn face at y = 0, which looks the same standing or turning; what is not round (the blades, the
 flexplate's bolts) is whole, so that it can turn, and the picture leaves out what has turned in front of the cut (torque_set.section).
 The proportions are a typical three-element converter's, drawn for this film, not one maker's part.
 
@@ -254,16 +254,23 @@ def output_shaft():
     return merge(join(body, disc, *studs), *[plain(q, 1) for q in slots])
 
 
+FLEX_X = COVER_X - 5.02  # the flexplate's face on the cover's pads
+
+
 def flexplate():
-    """The thin plate that ties the crank to the cover, with its bolts."""
-    x = COVER_X - 5.02
-    disc = ring([(9.4, x - 1.4), (58.0, x - 1.4), (58.0, x), (9.4, x)], 96, "x")
-    rim = ring([(56.0, x - 3.4), (60.0, x - 3.4), (60.0, x + 0.6), (56.0, x + 0.6)], 96, "x")
-    out = [disc, rim]
+    """The thin plate that ties the crank to the cover, and its thick rim: round, so a half with sawn faces, as the cover."""
+    x = FLEX_X
+    return half([(x - 1.4, 9.4), (x, 9.4), (x, 57.0), (x + 0.6, 57.0), (x + 0.6, 60.0), (x - 3.4, 60.0), (x - 3.4, 57.0), (x - 1.4, 57.0)])
+
+
+def flexplate_bolts():
+    """What can be seen turning on the flexplate: its bolts, and the collars round its holes. Seated on its face, whole."""
+    x = FLEX_X - 1.4 - LIFT
+    out = []
     for k in range(6):
         a = 2 * math.pi * k / 6
-        out.append(moved(hexagon(3.4, 3.0), (x - 4.3, 51.0 * math.sin(a), 51.0 * math.cos(a))))
-        out.append(moved(ring([(5.4, x - 2.6), (7.2, x - 2.6), (7.2, x - 1.3), (5.4, x - 1.3)], 28, "x"), (0, 33.0 * math.sin(a + 0.52), 33.0 * math.cos(a + 0.52))))
+        out.append(moved(hexagon(3.4, 2.9), (x - 2.9, 51.0 * math.sin(a), 51.0 * math.cos(a))))
+        out.append(moved(ring([(5.4, x - 1.2), (7.2, x - 1.2), (7.2, x), (5.4, x)], 28, "x"), (0, 33.0 * math.sin(a + 0.52), 33.0 * math.cos(a + 0.52))))
     return join(*out)
 
 
@@ -298,7 +305,7 @@ def calliper():
     out = []
     for x0, x1 in ((80.4, 81.96), (85.04, 86.6)):
         out.append(box((x0, -8.0, 20.6), (x1, 8.0, 29.0)))
-    out += [box((74.0, -9.5, 20.6), (80.42, 9.5, 36.0), 2.0), box((86.58, -9.5, 20.6), (93.0, 9.5, 36.0), 2.0), box((74.0, -9.5, 32.0), (93.0, 9.5, 38.5), 2.0)]
+    out += [box((74.0, -9.5, 20.6), (80.42, 9.5, 36.0), 2.0), box((86.58, -9.5, 20.6), (93.0, 9.5, 36.0), 2.0), box((73.6, -9.9, 32.0), (93.4, 9.9, 38.5), 2.0)]  # (the bridge a little wider than its legs: no face of one lies in a face of the other)
     arm = box((91.0, -5.0, 10.0), (96.0, 5.0, 24.0))
     return join(*out, arm)
 
@@ -677,7 +684,8 @@ def parts() -> dict:
         "Unit support": (unit_support(), "unit", "support", ("cast iron", "sawn steel")),
         "Washers": (washers(), "unit", "washers", ("bronze", "bronze")),
         "Output shaft": (output_shaft(), "unit", "output_shaft", (steel, "black steel")),
-        "Flexplate": (flexplate(), "unit", "flexplate", ("flexplate",)),
+        "Flexplate": (flexplate(), "unit", "flexplate", ("flexplate", "sawn steel")),
+        "Flexplate bolts": (flexplate_bolts(), "unit", "flexplate_bolts", ("flexplate bolts",)),
         "Crank": (crank_end(COVER_X - 6.44), "unit", "crank", (steel,)),
         "Crank stand": (pedestal(COVER_X - 34.0, COVER_X - 22.0, 11.0 + LIFT, 20.0, 24.0), "unit", "crank_stand", ("black steel",)),
         "Unit stand": (unit_stand(), "unit", "unit_stand", ("black steel",)),
