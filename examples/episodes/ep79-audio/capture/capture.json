@@ -1,0 +1,905 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "A brass ring matches a spinning gear in 0.27 seconds \u2014 before the teeth can grind.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.276625
+        },
+        {
+          "text": "brass",
+          "start": 0.290208,
+          "end": 0.670624
+        },
+        {
+          "text": "ring",
+          "start": 0.68425,
+          "end": 0.928833
+        },
+        {
+          "text": "matches",
+          "start": 0.942375,
+          "end": 1.39075
+        },
+        {
+          "text": "a",
+          "start": 1.404333,
+          "end": 1.472249
+        },
+        {
+          "text": "spinning",
+          "start": 1.485875,
+          "end": 1.93425
+        },
+        {
+          "text": "gear",
+          "start": 1.947833,
+          "end": 2.192416
+        },
+        {
+          "text": "in",
+          "start": 2.205958,
+          "end": 2.368999
+        },
+        {
+          "text": "0.27 seconds",
+          "start": 2.382625,
+          "end": 4.502166
+        },
+        {
+          "text": "before",
+          "start": 4.760333,
+          "end": 5.127166
+        },
+        {
+          "text": "the",
+          "start": 5.14075,
+          "end": 5.222291
+        },
+        {
+          "text": "teeth",
+          "start": 5.235875,
+          "end": 5.507625
+        },
+        {
+          "text": "can",
+          "start": 5.521208,
+          "end": 5.629916
+        },
+        {
+          "text": "grind",
+          "start": 5.643458,
+          "end": 6.132583
+        }
+      ],
+      "duration": 6.552,
+      "audio_sha256": "429c84c65184babfcd7e72d6a6d275888d48afe77a4348626b2527f07cf495d8",
+      "available_seconds": 4.652,
+      "fits": false
+    },
+    {
+      "text": "The gear you pick spins at a different speed than its shaft. Shove the teeth in \u2014 clash.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "gear",
+          "start": 0.303791,
+          "end": 0.521166
+        },
+        {
+          "text": "you",
+          "start": 0.534791,
+          "end": 0.629916
+        },
+        {
+          "text": "pick",
+          "start": 0.643458,
+          "end": 0.860833
+        },
+        {
+          "text": "spins",
+          "start": 0.874458,
+          "end": 1.254874
+        },
+        {
+          "text": "at",
+          "start": 1.268458,
+          "end": 1.349999
+        },
+        {
+          "text": "a",
+          "start": 1.363583,
+          "end": 1.431499
+        },
+        {
+          "text": "different",
+          "start": 1.445125,
+          "end": 1.784791
+        },
+        {
+          "text": "speed",
+          "start": 1.798375,
+          "end": 2.219583
+        },
+        {
+          "text": "than",
+          "start": 2.233166,
+          "end": 2.328291
+        },
+        {
+          "text": "its",
+          "start": 2.341833,
+          "end": 2.450541
+        },
+        {
+          "text": "shaft",
+          "start": 2.464125,
+          "end": 2.926083
+        },
+        {
+          "text": "Shove",
+          "start": 3.324458,
+          "end": 3.650541
+        },
+        {
+          "text": "the",
+          "start": 3.664125,
+          "end": 3.745666
+        },
+        {
+          "text": "teeth",
+          "start": 3.75925,
+          "end": 4.017416
+        },
+        {
+          "text": "in",
+          "start": 4.030958,
+          "end": 4.112499
+        },
+        {
+          "text": "clash",
+          "start": 4.234791,
+          "end": 4.832624
+        }
+      ],
+      "duration": 5.232,
+      "audio_sha256": "39d837a66e1002c8069820d67bc5772ddcddbae27fd37246ddbb22b493693fd2",
+      "available_seconds": 5.795999999999999,
+      "fits": true
+    },
+    {
+      "text": "So a brass ring presses onto the gear's cone. Friction drags the gear to the shaft's speed. That's the blocker ring.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.385333
+        },
+        {
+          "text": "a",
+          "start": 0.398916,
+          "end": 0.453249
+        },
+        {
+          "text": "brass",
+          "start": 0.466833,
+          "end": 0.860874
+        },
+        {
+          "text": "ring",
+          "start": 0.874458,
+          "end": 1.091833
+        },
+        {
+          "text": "presses",
+          "start": 1.105416,
+          "end": 1.526624
+        },
+        {
+          "text": "onto",
+          "start": 1.540208,
+          "end": 1.798374
+        },
+        {
+          "text": "the",
+          "start": 1.811958,
+          "end": 1.893499
+        },
+        {
+          "text": "gear's",
+          "start": 1.907083,
+          "end": 2.205999
+        },
+        {
+          "text": "cone",
+          "start": 2.219583,
+          "end": 2.599999
+        },
+        {
+          "text": "Friction",
+          "start": 2.998375,
+          "end": 3.473916
+        },
+        {
+          "text": "drags",
+          "start": 3.4875,
+          "end": 3.895125
+        },
+        {
+          "text": "the",
+          "start": 3.908708,
+          "end": 4.017416
+        },
+        {
+          "text": "gear",
+          "start": 4.030958,
+          "end": 4.275541
+        },
+        {
+          "text": "to",
+          "start": 4.289125,
+          "end": 4.370666
+        },
+        {
+          "text": "the",
+          "start": 4.38425,
+          "end": 4.452166
+        },
+        {
+          "text": "shaft's",
+          "start": 4.46575,
+          "end": 4.900541
+        },
+        {
+          "text": "speed",
+          "start": 4.914125,
+          "end": 5.3625
+        },
+        {
+          "text": "That's",
+          "start": 5.756541,
+          "end": 6.041874
+        },
+        {
+          "text": "the",
+          "start": 6.055416,
+          "end": 6.164124
+        },
+        {
+          "text": "blocker",
+          "start": 6.177708,
+          "end": 6.626083
+        },
+        {
+          "text": "ring",
+          "start": 6.639666,
+          "end": 6.884249
+        }
+      ],
+      "duration": 7.296,
+      "audio_sha256": "a3aa5932888e8f3da9610c71d425cc50c11ecbf59ef9d6cc55712bc7088b4a21",
+      "available_seconds": 6.692000000000002,
+      "fits": false
+    },
+    {
+      "text": "But it also holds the teeth back. Its roof-cut teeth block the sleeve. Push harder \u2014 the cone grips harder, and the sleeve can't pass. Speeds match \u2014 it lets go. That's the shift sleeve.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "it",
+          "start": 0.303791,
+          "end": 0.385332
+        },
+        {
+          "text": "also",
+          "start": 0.398916,
+          "end": 0.697832
+        },
+        {
+          "text": "holds",
+          "start": 0.711416,
+          "end": 1.051082
+        },
+        {
+          "text": "the",
+          "start": 1.064666,
+          "end": 1.159791
+        },
+        {
+          "text": "teeth",
+          "start": 1.173375,
+          "end": 1.417958
+        },
+        {
+          "text": "back",
+          "start": 1.431541,
+          "end": 1.811957
+        },
+        {
+          "text": "Its",
+          "start": 2.210333,
+          "end": 2.454916
+        },
+        {
+          "text": "roof-cut",
+          "start": 2.468458,
+          "end": 2.998333
+        },
+        {
+          "text": "teeth",
+          "start": 3.011958,
+          "end": 3.283708
+        },
+        {
+          "text": "block",
+          "start": 3.297291,
+          "end": 3.596207
+        },
+        {
+          "text": "the",
+          "start": 3.609791,
+          "end": 3.691332
+        },
+        {
+          "text": "sleeve",
+          "start": 3.704875,
+          "end": 4.207583
+        },
+        {
+          "text": "Push",
+          "start": 4.601625,
+          "end": 4.873375
+        },
+        {
+          "text": "harder",
+          "start": 4.886958,
+          "end": 5.267374
+        },
+        {
+          "text": "the",
+          "start": 5.430416,
+          "end": 5.525541
+        },
+        {
+          "text": "cone",
+          "start": 5.539125,
+          "end": 5.851625
+        },
+        {
+          "text": "grips",
+          "start": 5.865208,
+          "end": 6.136958
+        },
+        {
+          "text": "harder",
+          "start": 6.150541,
+          "end": 6.585332
+        },
+        {
+          "text": "and",
+          "start": 6.925,
+          "end": 6.979333
+        },
+        {
+          "text": "the",
+          "start": 6.992916,
+          "end": 7.060832
+        },
+        {
+          "text": "sleeve",
+          "start": 7.074458,
+          "end": 7.454874
+        },
+        {
+          "text": "can't",
+          "start": 7.468458,
+          "end": 7.753791
+        },
+        {
+          "text": "pass",
+          "start": 7.767375,
+          "end": 8.270083
+        },
+        {
+          "text": "Speeds",
+          "start": 8.664125,
+          "end": 9.139666
+        },
+        {
+          "text": "match",
+          "start": 9.15325,
+          "end": 9.547291
+        },
+        {
+          "text": "it",
+          "start": 9.819041,
+          "end": 9.900582
+        },
+        {
+          "text": "lets",
+          "start": 9.914125,
+          "end": 10.104333
+        },
+        {
+          "text": "go",
+          "start": 10.117916,
+          "end": 10.416832
+        },
+        {
+          "text": "That's",
+          "start": 10.810875,
+          "end": 11.096208
+        },
+        {
+          "text": "the",
+          "start": 11.109791,
+          "end": 11.204916
+        },
+        {
+          "text": "shift",
+          "start": 11.218458,
+          "end": 11.571708
+        },
+        {
+          "text": "sleeve",
+          "start": 11.585333,
+          "end": 12.074458
+        }
+      ],
+      "duration": 12.48,
+      "audio_sha256": "2544480dcd0555d8d5aa3a9a69531e2768c064df3dd649939ee13e147e36c327",
+      "available_seconds": 10.620000000000001,
+      "fits": false
+    },
+    {
+      "text": "First and second: one cone isn't enough. Add a steel ring between the cones. On a test rig, a double cone matched five times the spinning mass \u2014 in 0.27 seconds. That's the intermediate ring.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "First",
+          "start": 0.1,
+          "end": 0.616291
+        },
+        {
+          "text": "and",
+          "start": 0.670666,
+          "end": 0.765791
+        },
+        {
+          "text": "second",
+          "start": 0.779333,
+          "end": 1.254874
+        },
+        {
+          "text": "one",
+          "start": 1.6625,
+          "end": 1.866291
+        },
+        {
+          "text": "cone",
+          "start": 1.879875,
+          "end": 2.151625
+        },
+        {
+          "text": "isn't",
+          "start": 2.178791,
+          "end": 2.409749
+        },
+        {
+          "text": "enough",
+          "start": 2.423375,
+          "end": 2.817416
+        },
+        {
+          "text": "Add",
+          "start": 3.21575,
+          "end": 3.433125
+        },
+        {
+          "text": "a",
+          "start": 3.44675,
+          "end": 3.501083
+        },
+        {
+          "text": "steel",
+          "start": 3.514666,
+          "end": 3.935874
+        },
+        {
+          "text": "ring",
+          "start": 3.949458,
+          "end": 4.139666
+        },
+        {
+          "text": "between",
+          "start": 4.15325,
+          "end": 4.492916
+        },
+        {
+          "text": "the",
+          "start": 4.506541,
+          "end": 4.588082
+        },
+        {
+          "text": "cones",
+          "start": 4.601625,
+          "end": 5.158708
+        },
+        {
+          "text": "On",
+          "start": 5.552708,
+          "end": 5.756499
+        },
+        {
+          "text": "a",
+          "start": 5.770125,
+          "end": 5.824458
+        },
+        {
+          "text": "test",
+          "start": 5.838041,
+          "end": 6.136957
+        },
+        {
+          "text": "rig",
+          "start": 6.150541,
+          "end": 6.422291
+        },
+        {
+          "text": "a",
+          "start": 6.721208,
+          "end": 6.761958
+        },
+        {
+          "text": "double",
+          "start": 6.775541,
+          "end": 7.060874
+        },
+        {
+          "text": "cone",
+          "start": 7.074458,
+          "end": 7.373374
+        },
+        {
+          "text": "matched",
+          "start": 7.386958,
+          "end": 7.713041
+        },
+        {
+          "text": "five",
+          "start": 7.726625,
+          "end": 8.107041
+        },
+        {
+          "text": "times",
+          "start": 8.120666,
+          "end": 8.501082
+        },
+        {
+          "text": "the",
+          "start": 8.514666,
+          "end": 8.596207
+        },
+        {
+          "text": "spinning",
+          "start": 8.609791,
+          "end": 9.017416
+        },
+        {
+          "text": "mass",
+          "start": 9.030958,
+          "end": 9.465749
+        },
+        {
+          "text": "in",
+          "start": 9.764666,
+          "end": 9.900541
+        },
+        {
+          "text": "0.27 seconds",
+          "start": 9.914125,
+          "end": 11.870666
+        },
+        {
+          "text": "That's",
+          "start": 12.264666,
+          "end": 12.563582
+        },
+        {
+          "text": "the",
+          "start": 12.577166,
+          "end": 12.699457
+        },
+        {
+          "text": "intermediate",
+          "start": 12.713041,
+          "end": 13.365207
+        },
+        {
+          "text": "ring",
+          "start": 13.378791,
+          "end": 13.636957
+        }
+      ],
+      "duration": 14.04,
+      "audio_sha256": "c0399ea9d275818e7a0da78e0379072c1bbe6456be5b90042034c664b7a939f3",
+      "available_seconds": 10.915999999999997,
+      "fits": false
+    },
+    {
+      "text": "The ring's biggest killer isn't in the gearbox: a clutch that doesn't fully release. It needs a 0.050-inch gap \u2014 or the shaft keeps dragging, and the ring grinds away.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "ring's",
+          "start": 0.303791,
+          "end": 0.589124
+        },
+        {
+          "text": "biggest",
+          "start": 0.616291,
+          "end": 0.983124
+        },
+        {
+          "text": "killer",
+          "start": 0.99675,
+          "end": 1.390791
+        },
+        {
+          "text": "isn't",
+          "start": 1.445125,
+          "end": 1.730458
+        },
+        {
+          "text": "in",
+          "start": 1.744041,
+          "end": 1.811957
+        },
+        {
+          "text": "the",
+          "start": 1.825541,
+          "end": 1.920666
+        },
+        {
+          "text": "gearbox",
+          "start": 1.93425,
+          "end": 2.640791
+        },
+        {
+          "text": "a",
+          "start": 2.95325,
+          "end": 3.021166
+        },
+        {
+          "text": "clutch",
+          "start": 3.034791,
+          "end": 3.428832
+        },
+        {
+          "text": "that",
+          "start": 3.442375,
+          "end": 3.591833
+        },
+        {
+          "text": "doesn't",
+          "start": 3.605416,
+          "end": 3.917916
+        },
+        {
+          "text": "fully",
+          "start": 3.931541,
+          "end": 4.298374
+        },
+        {
+          "text": "release",
+          "start": 4.311958,
+          "end": 4.882624
+        },
+        {
+          "text": "It",
+          "start": 5.280958,
+          "end": 5.484749
+        },
+        {
+          "text": "needs",
+          "start": 5.498375,
+          "end": 5.688583
+        },
+        {
+          "text": "a",
+          "start": 5.702166,
+          "end": 5.756499
+        },
+        {
+          "text": "0.050-inch",
+          "start": 5.770125,
+          "end": 7.9575829
+        },
+        {
+          "text": "gap",
+          "start": 7.971208,
+          "end": 8.351624
+        },
+        {
+          "text": "or",
+          "start": 8.745666,
+          "end": 8.799999
+        },
+        {
+          "text": "the",
+          "start": 8.813583,
+          "end": 8.895124
+        },
+        {
+          "text": "shaft",
+          "start": 8.908708,
+          "end": 9.316333
+        },
+        {
+          "text": "keeps",
+          "start": 9.329875,
+          "end": 9.588041
+        },
+        {
+          "text": "dragging",
+          "start": 9.601625,
+          "end": 10.185875
+        },
+        {
+          "text": "and",
+          "start": 10.511958,
+          "end": 10.579874
+        },
+        {
+          "text": "the",
+          "start": 10.593458,
+          "end": 10.702166
+        },
+        {
+          "text": "ring",
+          "start": 10.71575,
+          "end": 10.933125
+        },
+        {
+          "text": "grinds",
+          "start": 10.94675,
+          "end": 11.272833
+        },
+        {
+          "text": "away",
+          "start": 11.286416,
+          "end": 11.639666
+        }
+      ],
+      "duration": 12.048,
+      "audio_sha256": "fd8ee2ec20d70a4978961780daa52cf4e70119c1e50f6ce6792e8c4e7405659c",
+      "available_seconds": 9.716000000000001,
+      "fits": false
+    },
+    {
+      "text": "A blocker ring. An intermediate ring. 0.27 seconds. That's the synchronizer. Now you know what stops the grind.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.276625
+        },
+        {
+          "text": "blocker",
+          "start": 0.290208,
+          "end": 0.752166
+        },
+        {
+          "text": "ring",
+          "start": 0.76575,
+          "end": 1.010333
+        },
+        {
+          "text": "An",
+          "start": 1.408708,
+          "end": 1.612499
+        },
+        {
+          "text": "intermediate",
+          "start": 1.626083,
+          "end": 2.291833
+        },
+        {
+          "text": "ring",
+          "start": 2.305416,
+          "end": 2.549999
+        },
+        {
+          "text": "0.27 seconds",
+          "start": 2.944041,
+          "end": 5.022833
+        },
+        {
+          "text": "That's",
+          "start": 5.416833,
+          "end": 5.715749
+        },
+        {
+          "text": "the",
+          "start": 5.729333,
+          "end": 5.838041
+        },
+        {
+          "text": "synchronizer",
+          "start": 5.851625,
+          "end": 6.694
+        },
+        {
+          "text": "Now",
+          "start": 7.088041,
+          "end": 7.318999
+        },
+        {
+          "text": "you",
+          "start": 7.332625,
+          "end": 7.441333
+        },
+        {
+          "text": "know",
+          "start": 7.454875,
+          "end": 7.645083
+        },
+        {
+          "text": "what",
+          "start": 7.658708,
+          "end": 7.780999
+        },
+        {
+          "text": "stops",
+          "start": 7.794583,
+          "end": 8.134249
+        },
+        {
+          "text": "the",
+          "start": 8.147833,
+          "end": 8.229374
+        },
+        {
+          "text": "grind",
+          "start": 8.242916,
+          "end": 8.691291
+        }
+      ],
+      "duration": 9.096,
+      "audio_sha256": "8fbbff1bdd0d63946170e754e6c39ff7944624cf816d5f69ac5cc56eef89350f",
+      "available_seconds": 6.491999999999997,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 66.744,
+  "target_seconds": 30,
+  "production_approved": false
+}

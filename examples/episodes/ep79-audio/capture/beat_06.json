@@ -1,0 +1,156 @@
+{
+  "text": "The ring's biggest killer isn't in the gearbox: a clutch that doesn't fully release. It needs a 0.050-inch gap \u2014 or the shaft keeps dragging, and the ring grinds away.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "ring's",
+      "start": 0.303791,
+      "end": 0.589124
+    },
+    {
+      "text": "biggest",
+      "start": 0.616291,
+      "end": 0.983124
+    },
+    {
+      "text": "killer",
+      "start": 0.99675,
+      "end": 1.390791
+    },
+    {
+      "text": "isn't",
+      "start": 1.445125,
+      "end": 1.730458
+    },
+    {
+      "text": "in",
+      "start": 1.744041,
+      "end": 1.811957
+    },
+    {
+      "text": "the",
+      "start": 1.825541,
+      "end": 1.920666
+    },
+    {
+      "text": "gearbox",
+      "start": 1.93425,
+      "end": 2.640791
+    },
+    {
+      "text": "a",
+      "start": 2.95325,
+      "end": 3.021166
+    },
+    {
+      "text": "clutch",
+      "start": 3.034791,
+      "end": 3.428832
+    },
+    {
+      "text": "that",
+      "start": 3.442375,
+      "end": 3.591833
+    },
+    {
+      "text": "doesn't",
+      "start": 3.605416,
+      "end": 3.917916
+    },
+    {
+      "text": "fully",
+      "start": 3.931541,
+      "end": 4.298374
+    },
+    {
+      "text": "release",
+      "start": 4.311958,
+      "end": 4.882624
+    },
+    {
+      "text": "It",
+      "start": 5.280958,
+      "end": 5.484749
+    },
+    {
+      "text": "needs",
+      "start": 5.498375,
+      "end": 5.688583
+    },
+    {
+      "text": "a",
+      "start": 5.702166,
+      "end": 5.756499
+    },
+    {
+      "text": "0.050-inch",
+      "start": 5.770125,
+      "end": 7.9575829
+    },
+    {
+      "text": "gap",
+      "start": 7.971208,
+      "end": 8.351624
+    },
+    {
+      "text": "or",
+      "start": 8.745666,
+      "end": 8.799999
+    },
+    {
+      "text": "the",
+      "start": 8.813583,
+      "end": 8.895124
+    },
+    {
+      "text": "shaft",
+      "start": 8.908708,
+      "end": 9.316333
+    },
+    {
+      "text": "keeps",
+      "start": 9.329875,
+      "end": 9.588041
+    },
+    {
+      "text": "dragging",
+      "start": 9.601625,
+      "end": 10.185875
+    },
+    {
+      "text": "and",
+      "start": 10.511958,
+      "end": 10.579874
+    },
+    {
+      "text": "the",
+      "start": 10.593458,
+      "end": 10.702166
+    },
+    {
+      "text": "ring",
+      "start": 10.71575,
+      "end": 10.933125
+    },
+    {
+      "text": "grinds",
+      "start": 10.94675,
+      "end": 11.272833
+    },
+    {
+      "text": "away",
+      "start": 11.286416,
+      "end": 11.639666
+    }
+  ],
+  "duration": 12.048,
+  "audio_sha256": "fd8ee2ec20d70a4978961780daa52cf4e70119c1e50f6ce6792e8c4e7405659c",
+  "available_seconds": 9.716000000000001,
+  "fits": false
+}

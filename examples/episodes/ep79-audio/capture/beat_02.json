@@ -1,0 +1,96 @@
+{
+  "text": "The gear you pick spins at a different speed than its shaft. Shove the teeth in \u2014 clash.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "gear",
+      "start": 0.303791,
+      "end": 0.521166
+    },
+    {
+      "text": "you",
+      "start": 0.534791,
+      "end": 0.629916
+    },
+    {
+      "text": "pick",
+      "start": 0.643458,
+      "end": 0.860833
+    },
+    {
+      "text": "spins",
+      "start": 0.874458,
+      "end": 1.254874
+    },
+    {
+      "text": "at",
+      "start": 1.268458,
+      "end": 1.349999
+    },
+    {
+      "text": "a",
+      "start": 1.363583,
+      "end": 1.431499
+    },
+    {
+      "text": "different",
+      "start": 1.445125,
+      "end": 1.784791
+    },
+    {
+      "text": "speed",
+      "start": 1.798375,
+      "end": 2.219583
+    },
+    {
+      "text": "than",
+      "start": 2.233166,
+      "end": 2.328291
+    },
+    {
+      "text": "its",
+      "start": 2.341833,
+      "end": 2.450541
+    },
+    {
+      "text": "shaft",
+      "start": 2.464125,
+      "end": 2.926083
+    },
+    {
+      "text": "Shove",
+      "start": 3.324458,
+      "end": 3.650541
+    },
+    {
+      "text": "the",
+      "start": 3.664125,
+      "end": 3.745666
+    },
+    {
+      "text": "teeth",
+      "start": 3.75925,
+      "end": 4.017416
+    },
+    {
+      "text": "in",
+      "start": 4.030958,
+      "end": 4.112499
+    },
+    {
+      "text": "clash",
+      "start": 4.234791,
+      "end": 4.832624
+    }
+  ],
+  "duration": 5.232,
+  "audio_sha256": "39d837a66e1002c8069820d67bc5772ddcddbae27fd37246ddbb22b493693fd2",
+  "available_seconds": 5.795999999999999,
+  "fits": true
+}

@@ -1,0 +1,116 @@
+{
+  "text": "So a brass ring presses onto the gear's cone. Friction drags the gear to the shaft's speed. That's the blocker ring.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.385333
+    },
+    {
+      "text": "a",
+      "start": 0.398916,
+      "end": 0.453249
+    },
+    {
+      "text": "brass",
+      "start": 0.466833,
+      "end": 0.860874
+    },
+    {
+      "text": "ring",
+      "start": 0.874458,
+      "end": 1.091833
+    },
+    {
+      "text": "presses",
+      "start": 1.105416,
+      "end": 1.526624
+    },
+    {
+      "text": "onto",
+      "start": 1.540208,
+      "end": 1.798374
+    },
+    {
+      "text": "the",
+      "start": 1.811958,
+      "end": 1.893499
+    },
+    {
+      "text": "gear's",
+      "start": 1.907083,
+      "end": 2.205999
+    },
+    {
+      "text": "cone",
+      "start": 2.219583,
+      "end": 2.599999
+    },
+    {
+      "text": "Friction",
+      "start": 2.998375,
+      "end": 3.473916
+    },
+    {
+      "text": "drags",
+      "start": 3.4875,
+      "end": 3.895125
+    },
+    {
+      "text": "the",
+      "start": 3.908708,
+      "end": 4.017416
+    },
+    {
+      "text": "gear",
+      "start": 4.030958,
+      "end": 4.275541
+    },
+    {
+      "text": "to",
+      "start": 4.289125,
+      "end": 4.370666
+    },
+    {
+      "text": "the",
+      "start": 4.38425,
+      "end": 4.452166
+    },
+    {
+      "text": "shaft's",
+      "start": 4.46575,
+      "end": 4.900541
+    },
+    {
+      "text": "speed",
+      "start": 4.914125,
+      "end": 5.3625
+    },
+    {
+      "text": "That's",
+      "start": 5.756541,
+      "end": 6.041874
+    },
+    {
+      "text": "the",
+      "start": 6.055416,
+      "end": 6.164124
+    },
+    {
+      "text": "blocker",
+      "start": 6.177708,
+      "end": 6.626083
+    },
+    {
+      "text": "ring",
+      "start": 6.639666,
+      "end": 6.884249
+    }
+  ],
+  "duration": 7.296,
+  "audio_sha256": "a3aa5932888e8f3da9610c71d425cc50c11ecbf59ef9d6cc55712bc7088b4a21",
+  "available_seconds": 6.692000000000002,
+  "fits": false
+}

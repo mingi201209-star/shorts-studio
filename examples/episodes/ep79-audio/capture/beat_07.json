@@ -1,0 +1,96 @@
+{
+  "text": "A blocker ring. An intermediate ring. 0.27 seconds. That's the synchronizer. Now you know what stops the grind.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.276625
+    },
+    {
+      "text": "blocker",
+      "start": 0.290208,
+      "end": 0.752166
+    },
+    {
+      "text": "ring",
+      "start": 0.76575,
+      "end": 1.010333
+    },
+    {
+      "text": "An",
+      "start": 1.408708,
+      "end": 1.612499
+    },
+    {
+      "text": "intermediate",
+      "start": 1.626083,
+      "end": 2.291833
+    },
+    {
+      "text": "ring",
+      "start": 2.305416,
+      "end": 2.549999
+    },
+    {
+      "text": "0.27 seconds",
+      "start": 2.944041,
+      "end": 5.022833
+    },
+    {
+      "text": "That's",
+      "start": 5.416833,
+      "end": 5.715749
+    },
+    {
+      "text": "the",
+      "start": 5.729333,
+      "end": 5.838041
+    },
+    {
+      "text": "synchronizer",
+      "start": 5.851625,
+      "end": 6.694
+    },
+    {
+      "text": "Now",
+      "start": 7.088041,
+      "end": 7.318999
+    },
+    {
+      "text": "you",
+      "start": 7.332625,
+      "end": 7.441333
+    },
+    {
+      "text": "know",
+      "start": 7.454875,
+      "end": 7.645083
+    },
+    {
+      "text": "what",
+      "start": 7.658708,
+      "end": 7.780999
+    },
+    {
+      "text": "stops",
+      "start": 7.794583,
+      "end": 8.134249
+    },
+    {
+      "text": "the",
+      "start": 8.147833,
+      "end": 8.229374
+    },
+    {
+      "text": "grind",
+      "start": 8.242916,
+      "end": 8.691291
+    }
+  ],
+  "duration": 9.096,
+  "audio_sha256": "8fbbff1bdd0d63946170e754e6c39ff7944624cf816d5f69ac5cc56eef89350f",
+  "available_seconds": 6.491999999999997,
+  "fits": false
+}

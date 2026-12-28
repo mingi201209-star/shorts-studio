@@ -1,0 +1,176 @@
+{
+  "text": "But it also holds the teeth back. Its roof-cut teeth block the sleeve. Push harder \u2014 the cone grips harder, and the sleeve can't pass. Speeds match \u2014 it lets go. That's the shift sleeve.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "it",
+      "start": 0.303791,
+      "end": 0.385332
+    },
+    {
+      "text": "also",
+      "start": 0.398916,
+      "end": 0.697832
+    },
+    {
+      "text": "holds",
+      "start": 0.711416,
+      "end": 1.051082
+    },
+    {
+      "text": "the",
+      "start": 1.064666,
+      "end": 1.159791
+    },
+    {
+      "text": "teeth",
+      "start": 1.173375,
+      "end": 1.417958
+    },
+    {
+      "text": "back",
+      "start": 1.431541,
+      "end": 1.811957
+    },
+    {
+      "text": "Its",
+      "start": 2.210333,
+      "end": 2.454916
+    },
+    {
+      "text": "roof-cut",
+      "start": 2.468458,
+      "end": 2.998333
+    },
+    {
+      "text": "teeth",
+      "start": 3.011958,
+      "end": 3.283708
+    },
+    {
+      "text": "block",
+      "start": 3.297291,
+      "end": 3.596207
+    },
+    {
+      "text": "the",
+      "start": 3.609791,
+      "end": 3.691332
+    },
+    {
+      "text": "sleeve",
+      "start": 3.704875,
+      "end": 4.207583
+    },
+    {
+      "text": "Push",
+      "start": 4.601625,
+      "end": 4.873375
+    },
+    {
+      "text": "harder",
+      "start": 4.886958,
+      "end": 5.267374
+    },
+    {
+      "text": "the",
+      "start": 5.430416,
+      "end": 5.525541
+    },
+    {
+      "text": "cone",
+      "start": 5.539125,
+      "end": 5.851625
+    },
+    {
+      "text": "grips",
+      "start": 5.865208,
+      "end": 6.136958
+    },
+    {
+      "text": "harder",
+      "start": 6.150541,
+      "end": 6.585332
+    },
+    {
+      "text": "and",
+      "start": 6.925,
+      "end": 6.979333
+    },
+    {
+      "text": "the",
+      "start": 6.992916,
+      "end": 7.060832
+    },
+    {
+      "text": "sleeve",
+      "start": 7.074458,
+      "end": 7.454874
+    },
+    {
+      "text": "can't",
+      "start": 7.468458,
+      "end": 7.753791
+    },
+    {
+      "text": "pass",
+      "start": 7.767375,
+      "end": 8.270083
+    },
+    {
+      "text": "Speeds",
+      "start": 8.664125,
+      "end": 9.139666
+    },
+    {
+      "text": "match",
+      "start": 9.15325,
+      "end": 9.547291
+    },
+    {
+      "text": "it",
+      "start": 9.819041,
+      "end": 9.900582
+    },
+    {
+      "text": "lets",
+      "start": 9.914125,
+      "end": 10.104333
+    },
+    {
+      "text": "go",
+      "start": 10.117916,
+      "end": 10.416832
+    },
+    {
+      "text": "That's",
+      "start": 10.810875,
+      "end": 11.096208
+    },
+    {
+      "text": "the",
+      "start": 11.109791,
+      "end": 11.204916
+    },
+    {
+      "text": "shift",
+      "start": 11.218458,
+      "end": 11.571708
+    },
+    {
+      "text": "sleeve",
+      "start": 11.585333,
+      "end": 12.074458
+    }
+  ],
+  "duration": 12.48,
+  "audio_sha256": "2544480dcd0555d8d5aa3a9a69531e2768c064df3dd649939ee13e147e36c327",
+  "available_seconds": 10.620000000000001,
+  "fits": false
+}
