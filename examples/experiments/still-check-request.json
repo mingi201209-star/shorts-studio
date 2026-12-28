@@ -56,5 +56,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.77 | the frozen Andrew capture (83.643 s, 2007 frames, 43 shots): one key frame a shot, and frame 1. Take 3: on the corrected arrows (no specks; C1a and C1b with the two streams apart); take 2 (run 52189329222) passed 6 of 6 before that."
+  "note": "EP.77 | the frozen Andrew capture (83.643 s, 2007 frames, 43 shots): one key frame a shot, and frame 1. Take 4: re-asked on the final head (the review log commit) so the last commit carries the still check; take 3 (run 52191343791) passed 6 of 6 and the picture is unchanged since."
 }
