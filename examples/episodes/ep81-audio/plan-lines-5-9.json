@@ -1,0 +1,34 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Perfect? Not quite. Compressed air is a spring. On the way back, it pushes the piston and returns almost all that work.",
+     "start": 19.024,
+     "end": 25.964
+    },
+    {
+     "narration_en": "Unless the exhaust valve opens at the top of compression. That's the exhaust valve. The air escapes — almost none of that work comes back.",
+     "start": 26.354,
+     "end": 34.222
+    },
+    {
+     "narration_en": "But it normally opens after the power stroke — not at the top. The camshaft gets an extra lobe. That's the dedicated cam lobe.",
+     "start": 34.612,
+     "end": 41.808
+    },
+    {
+     "narration_en": "That lobe opens the valve twice: pre-charge on intake, release at the top — only when the brake is on.",
+     "start": 42.198,
+     "end": 48.01
+    },
+    {
+     "narration_en": "Exhaust valve. Extra lobe. Air out. That's a compression-release engine brake. It's a Jake Brake. And it starts as the piston reaches...",
+     "start": 48.4,
+     "end": 56.332
+    }
+   ]
+  }
+ ]
+}

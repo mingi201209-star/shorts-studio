@@ -1,0 +1,29 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "A 40-ton truck rolls down a mountain, barely touching its brakes.",
+     "start": 0.0,
+     "end": 3.796
+    },
+    {
+     "narration_en": "Brakes? Lean on them and they overheat and fade.",
+     "start": 4.186,
+     "end": 7.03
+    },
+    {
+     "narration_en": "They turn speed into heat. So the engine is slowing it — up to 600 horsepower.",
+     "start": 7.42,
+     "end": 11.888
+    },
+    {
+     "narration_en": "Downhill, the wheels drive the engine. Each piston squeezes the air in its cylinder — squeezing air takes work.",
+     "start": 12.278,
+     "end": 18.634
+    }
+   ]
+  }
+ ]
+}
