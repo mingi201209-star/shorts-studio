@@ -701,7 +701,7 @@ def garage_detail_materials() -> dict:
         "crate": L.crate(), "crate paint": L.oil_can_tin("Detail drum paint", tone=(0.045, 0.070, 0.062)),
         "tin": L.oil_can_tin("Detail red tin", tone=(0.118, 0.043, 0.030)), "tin grey": L.oil_can_tin("Detail grey tin", tone=(0.165, 0.165, 0.157)),
         "chest": L.tool_chest_paint(), "vice": L.tool_chest_paint("Detail vice paint", tone=(0.042, 0.060, 0.070), chip=0.70, chip_mm=9.0, edge_mm=9.0),
-        "bright steel": L.turned_steel("Detail hand tool steel", unit=P.MM, tone=(0.440, 0.440, 0.435), rough=0.34, aniso=0.0, feed_mm=0.9, edge_mm=2.0, dirt_mm=12.0),
+        "bright steel": L.plated_steel("Detail hand tool steel", unit=P.MM, tone=(0.440, 0.440, 0.435), cloud_mm=11.0, dimple_mm=4.0, film_mm=38.0, edge_mm=2.0, dirt_mm=12.0),
         "bench wood": L.bench_wood(), "board": L.bench_wood("Detail tool board", tone=(0.185, 0.145, 0.098), dark=(0.120, 0.090, 0.058), oil=0.25, board_mm=700.0, knots=0.0, rough=0.82),
         "rubber": L.old_rubber(), "shutter": L.tyre_rack("Detail shutter paint", tone=(0.150, 0.158, 0.154), chip=0.42, chip_mm=22.0, edge_mm=3.6, streak=0.55, rust=0.6),
         "sticker a": L.tool_chest_paint("Detail sticker ochre", tone=(0.300, 0.175, 0.040), chip=0.35, chip_mm=6.0, under=(0.300, 0.290, 0.260), edge_mm=0.35, streak=0.25),

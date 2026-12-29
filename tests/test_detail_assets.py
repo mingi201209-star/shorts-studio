@@ -6,6 +6,7 @@ import ast
 import dataclasses
 import functools
 import importlib
+import itertools
 import math
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ from unittest.mock import MagicMock
 import numpy as np
 import pytest
 
+from benchmarks.detail import demo_still as DS
 from benchmarks.detail import geom as G
 from benchmarks.detail import gpu_guard as GG
 from benchmarks.detail import params as P
@@ -597,7 +599,7 @@ class Sockets(dict):
 
 class Node:
     operation = use_clamp = data_type = blend_type = interpolation_type = noise_dimensions = vector_type = convert_from = convert_to = None
-    samples = inside = only_local = uv_map = attribute_name = space = None
+    samples = inside = only_local = uv_map = attribute_name = space = direction_type = None
 
     def __init__(self, kind):
         self.bl_idname = self.name = kind
@@ -790,6 +792,32 @@ def test_a_saw_can_cut_a_material_that_is_there(look):
     plain = Material("Plain")
     plain["realism_wear"] = None
     assert look.as_sawn(plain, facing="x")["realism_wear"] == P.WEAR_MARK
+    # a second shader: only that one gets the marks, on the normal it has
+    two = look.turned_steel("Wheel")
+    skin, flat = principled(two).inputs["Base Color"].links[0].from_socket, Node("ShaderNodeCombineXYZ").outputs[0]
+    face = two.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
+    face.inputs["Base Color"].default_value = (0.5, 0.5, 0.5, 1.0)
+    two.node_tree.links.new(flat, face.inputs["Normal"])
+    look.as_sawn(two, node=face)
+    assert principled(two).inputs["Base Color"].links[0].from_socket is skin and face.inputs["Base Color"].links
+    assert face.inputs["Normal"].links[0].from_socket.node.inputs["Normal"].links[0].from_socket is flat
+
+
+def test_no_scratch_and_no_crack_follows_a_noises_contour(look):
+    """The line where a noise crosses its middle closes on itself: EP.79's curly scratches, and this package's first cracks in the wall (they
+    read as scribbling). ABSOLUTE(noise - a number) is how one is made. (A dried stain's rim on brass is a closed line by nature.)"""
+    for kind in P.PRESETS:
+        for n in look.BUILDERS[kind]().node_tree.nodes:
+            if n.operation == "ABSOLUTE" and n.inputs[0].links:
+                inner = n.inputs[0].links[0].from_socket.node
+                if inner.operation == "SUBTRACT" and inner.inputs[0].links:
+                    assert inner.inputs[0].links[0].from_socket.node.bl_idname != "ShaderNodeTexNoise", kind
+
+
+def test_a_flat_sheet_of_boards_can_have_its_gaps(look):
+    plain, gaps = look.bench_wood(), look.bench_wood(joints=True)
+    assert len(gaps.node_tree.nodes) > len(plain.node_tree.nodes)
+    assert principled(gaps).inputs["Normal"].links and gaps["realism_wear"] == P.WEAR_MARK
 
 
 # ---------------------------------------------------------------- gpu_guard: the graphics card's rule
@@ -935,6 +963,97 @@ def main():
     assert GG.check_renderer_gpu_order(good) == []
     late = good.replace("    for f in frames:\n        draw(ctx, f)\n", "").replace("    ctx = build(a)\n", "    ctx = build(a)\n    draw(ctx, 0)\n")
     assert any("first frame" in q for q in GG.check_renderer_gpu_order(late))
+
+
+# ---------------------------------------------------------------- the demo's bench
+
+
+@functools.lru_cache(maxsize=None)
+def bench(after) -> dict:
+    return {q.name: q for q in DS.pieces(after)}
+
+
+def test_every_new_part_on_the_demos_bench_is_a_solid():
+    for q in bench(True).values():
+        assert P.solid_problems(*q.placed()) == [], q.name
+        assert q.slots is None or (len(q.slots) == len(q.mesh[1]) and max(q.slots) < len(q.mats)), q.name
+        assert q.uv is None or len(q.uv) == sum(map(len, q.mesh[1])), q.name
+
+
+def test_nothing_on_the_demos_bench_hangs_in_the_air_or_goes_through_its_neighbour():
+    placed = {n: q.placed() for n, q in bench(True).items()}
+    assert P.floating(*G.join(*placed.values()), reach=0.6) == []
+    apart = lambda A, B: np.any(A[0].min(0) > B[0].max(0)) or np.any(B[0].min(0) > A[0].max(0))  # noqa: E731
+    pairs = [(a, b) for a, b in itertools.combinations(placed, 2) if not apart(placed[a], placed[b])]
+    assert len(pairs) > 20, "a bearing on its shaft, washers under their bolts"
+    assert [(a, b) for a, b in pairs if P.crossings_between(placed[a], placed[b])] == []
+
+
+def test_before_and_after_are_the_same_things_in_the_same_places():
+    old, new = bench(False), bench(True)
+    assert set(new) - set(old) == {"Bearing cage", "Roller cage", "Clamp screw"} and set(old) <= set(new)
+    for n, q in old.items():
+        A, B = q.placed()[0], new[n].placed()[0]
+        assert np.abs(A.min(0) - B.min(0)).max() < 2.5 and np.abs(A.max(0) - B.max(0)).max() < 2.5, n
+    for n in ("Pedestal", "Shaft", "Hot ring", "Bush", "Bar"):  # (there only the material may differ)
+        assert np.array_equal(old[n].mesh[0], new[n].mesh[0]) and old[n].mesh[1] == new[n].mesh[1] and old[n].slots == new[n].slots, n
+
+
+def test_every_view_looks_at_something_that_is_there_and_stays_small():
+    for name, v in DS.VIEWS.items():
+        assert set(v["hero"]) <= set(bench(False)), name
+        w, h = v.get("size", DS.CLOSE_UP)
+        assert w <= 540 and h <= 960, name
+        assert DS.eye(v)[2] > 10.0, f"{name}: the lens is in the bench"
+    assert not list(PACKAGE.glob("render_*.py")), "a file of that name counts as an episode's renderer (tests/test_realism_upgrades.py)"
+
+
+def test_the_sheets_stay_under_their_limit(tmp_path):
+    Image = pytest.importorskip("PIL.Image")
+    rng = np.random.default_rng(3)
+    for wide, close in DS.SHEETS.values():
+        assert {v for v, _ in close} <= set(DS.VIEWS)
+        for name in (wide, *(v for v, _ in close)):
+            w, h = DS.VIEWS.get(name, {"size": DS.GARAGE}).get("size", DS.CLOSE_UP)
+            for which in ("before", "after"):
+                Image.fromarray(rng.integers(90, 130, (h, w, 3), np.uint8)).save(tmp_path / f"{which}-{name}.png")
+    sizes = DS.sheets(tmp_path, tmp_path / "out")
+    assert set(sizes) == {"detail-assets-before-after.jpg", "detail-assets-parts-garage.jpg"}
+    for name, size in sizes.items():
+        assert size == (tmp_path / "out" / name).stat().st_size <= 400_000
+        with Image.open(tmp_path / "out" / name) as im:
+            assert im.width == 1080
+
+
+# ---------------------------------------------------------------- the guide
+
+GUIDE = ROOT / "docs" / "detail-assets.md"
+
+
+def test_the_guide_names_every_module_part_material_and_prop():
+    text = GUIDE.read_text()
+    for path in PACKAGE.glob("*.py"):
+        assert f"`{path.name}`" in text, path.name
+    for name in (*G.PARTS, *P.PRESETS, "garage_detail", "guard_after_reset", "check_renderer_gpu_order", "as_sawn", "temper_colour"):
+        assert name in text, name
+    for name, most in P.POLY_BUDGET.items():
+        assert f"{most:,}" in text, f"{name}'s budget"
+
+
+def test_the_guides_own_renderer_keeps_the_cards_rule():
+    blocks = GUIDE.read_text().split("```python\n")[1:]
+    code = [b.split("```")[0] for b in blocks]
+    assert code
+    for c in code:
+        compile(c, str(GUIDE), "exec")
+    whole = [c for c in code if "def main" in c]
+    assert len(whole) == 1 and GG.check_renderer_gpu_order(whole[0]) == []
+
+
+def test_the_evidence_is_there_and_small():
+    found = sorted((ROOT / "docs" / "evidence").glob("detail-assets-*"))
+    assert found and all(f.suffix == ".jpg" and f.stat().st_size <= 400_000 for f in found)
+    assert all(f.name in GUIDE.read_text() for f in found)
 
 
 def test_no_model_and_no_letters_in_the_package():

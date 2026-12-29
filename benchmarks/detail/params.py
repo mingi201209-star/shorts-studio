@@ -112,8 +112,8 @@ class Cast:
     metallic: float = 0.85
     wave_mm: float = 13.0
     wave_deep_mm: float = 0.24
-    grain_mm: float = 0.80
-    grain_deep_mm: float = 0.075
+    grain_mm: float = 2.8  # the sand's lumps; finer sizes ride on them, down to a third of a millimetre
+    grain_deep_mm: float = 0.19
     pit_mm: float = 3.6  # how far apart the pits' cells are
     pit_share: float = 0.32  # the share of cells that have one
     pit_deep_mm: float = 0.20
@@ -154,6 +154,29 @@ class Turned:
 
 
 @dataclass(frozen=True)
+class Plated:
+    """A pressed, rolled or forged part under zinc or black oxide: a bolt, a washer, a clamp, a spring. No tool has gone round it, so no rings:
+    dull and bright in small clouds, faintly dimpled, rubbed through on its edges, oil in its corners."""
+
+    tone: tuple = (0.300, 0.300, 0.295)
+    rough: float = 0.20
+    metallic: float = 1.0
+    cloud_mm: float = 3.2
+    cloud: float = 0.24  # how far the clouds' sheen and tone go apart
+    dimple_mm: float = 1.3
+    dimple_deep_mm: float = 0.014
+    film_mm: float = 7.5
+    film: float = 0.42  # old oil dried on it, in patches
+    film_tone: tuple = (0.150, 0.132, 0.106)
+    edge_mm: float = 0.6
+    edge: float = 0.60
+    dirt_mm: float = 2.6
+    dirt: float = 0.92
+    dirt_tone: tuple = (0.045, 0.037, 0.030)
+    scuff: float = 0.35
+
+
+@dataclass(frozen=True)
 class Tempered(Turned):
     """Turned steel that has been hot: temper colours whose edges wander."""
 
@@ -171,14 +194,15 @@ class Tempered(Turned):
 class Yellow:
     """Brass or bronze after years in oil: a brown film, darker spots, tanned corners, edges rubbed bare."""
 
-    tone: tuple = (0.700, 0.470, 0.175)
+    tone: tuple = (0.610, 0.425, 0.180)
     rough: float = 0.30
     metallic: float = 1.0
-    film_tone: tuple = (0.255, 0.135, 0.048)
-    film: float = 0.62
-    film_mm: float = 16.0
-    spot_tone: tuple = (0.095, 0.050, 0.024)
-    spot: float = 0.60
+    film_tone: tuple = (0.185, 0.104, 0.044)
+    film: float = 0.78
+    film_mm: float = 15.0
+    tide: float = 0.45  # how much darker a stain's own edge is, where the oil dried last
+    spot_tone: tuple = (0.080, 0.043, 0.021)
+    spot: float = 0.75
     spot_mm: float = 2.8
     green_tone: tuple = (0.085, 0.130, 0.090)
     green: float = 0.10  # verdigris, only in the corners
@@ -201,10 +225,11 @@ class Sawn:
     rough: float = 0.43
     metallic: float = 1.0
     pitch_mm: float = 0.55  # from one stroke of the blade to the next
-    deep_mm: float = 0.0032
-    mark: float = 0.045  # how much darker a stroke's shaded side is
+    deep_mm: float = 0.0034
+    mark: float = 0.070  # how much darker a stroke's shaded side is
     band_mm: float = 6.0
-    band: float = 0.040
+    band: float = 0.065
+    aniso: float = 0.55  # the sheen drawn out across the strokes: seen from where no single one can be
     bow_mm: float = 260.0  # the marks' radius: a blade's strokes are nearly straight, never ruled
     oil_mm: float = 30.0
     oil: float = 0.16
@@ -222,6 +247,7 @@ class Braid:
     wires: int = 5
     lay_deg: float = 52.0  # how steeply they run, from the hose's own line
     deep_mm: float = 0.22
+    aniso: float = 0.70  # each wire shines across itself, so the two ways round the hose take turns
     dirt: float = 0.45
     tracer: tuple | None = None  # one strand in a colour of its own
 
@@ -328,12 +354,13 @@ class Plaster:
 
 CAST_IRON = Cast()
 TURNED_STEEL = Turned()
+PLATED_STEEL = Plated()
 TEMPERED_STEEL = Tempered()
 AGED_BRASS = Yellow()
-AGED_BRONZE = Yellow(tone=(0.470, 0.305, 0.160), film_tone=(0.155, 0.084, 0.044), film=0.74, spot_tone=(0.060, 0.033, 0.020), green=0.05, rough=0.34)
+AGED_BRONZE = Yellow(tone=(0.430, 0.275, 0.145), film_tone=(0.125, 0.068, 0.038), film=0.84, spot_tone=(0.055, 0.031, 0.020), green=0.05, rough=0.34)
 SAWN_STEEL = Sawn()
 BRAIDED_HOSE = Braid()
-BRAIDED_NYLON = Braid(tone=(0.034, 0.034, 0.037), gap_tone=(0.010, 0.010, 0.010), rough=0.62, metallic=0.0, strands=18, wires=4, deep_mm=0.16, dirt=0.25, tracer=(0.165, 0.034, 0.024))
+BRAIDED_NYLON = Braid(tone=(0.034, 0.034, 0.037), gap_tone=(0.010, 0.010, 0.010), rough=0.62, metallic=0.0, strands=18, wires=4, deep_mm=0.16, aniso=0.20, dirt=0.25, tracer=(0.165, 0.034, 0.024))
 TOOL_CHEST_PAINT = Paint()
 OIL_CAN_TIN = Paint(tone=(0.050, 0.085, 0.110), rough=0.36, chip_mm=8.0, chip=0.50, under=(0.300, 0.295, 0.280), edge_mm=8.0, dirt_mm=22.0, rust=0.65, streak=0.70)
 RACK_PAINT = Paint(tone=(0.040, 0.052, 0.058), rough=0.50, chip_mm=14.0, chip=0.72, under=(0.110, 0.070, 0.048), rust=0.85, edge_mm=20.0, dust=0.45, streak=0.30)
@@ -344,7 +371,7 @@ OLD_RUBBER = Rubber()
 GARAGE_WALL = Plaster()
 
 PRESETS = {
-    "cast_iron": CAST_IRON, "turned_steel": TURNED_STEEL, "tempered_steel": TEMPERED_STEEL, "aged_brass": AGED_BRASS, "aged_bronze": AGED_BRONZE,
+    "cast_iron": CAST_IRON, "turned_steel": TURNED_STEEL, "plated_steel": PLATED_STEEL, "tempered_steel": TEMPERED_STEEL, "aged_brass": AGED_BRASS, "aged_bronze": AGED_BRONZE,
     "sawn_steel": SAWN_STEEL, "braided_hose": BRAIDED_HOSE, "braided_nylon": BRAIDED_NYLON, "tool_chest_paint": TOOL_CHEST_PAINT, "oil_can_tin": OIL_CAN_TIN,
     "tyre_rack": RACK_PAINT, "bench_wood": BENCH_WOOD, "crate": CRATE_WOOD, "cardboard": CARDBOARD,
     "old_rubber": OLD_RUBBER, "garage_wall": GARAGE_WALL,

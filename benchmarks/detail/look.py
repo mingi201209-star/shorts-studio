@@ -197,9 +197,9 @@ class _Mat:
         s = self.less(self.mul(x, outward), self.mul(r, along))
         return s, r, x, self.vector("NORMALIZE", self.vector("CROSS_PRODUCT", A, out))
 
-    def stretch(self, round_, amount):
+    def stretch(self, round_, amount, node=None):
         """The highlight drawn out across the marks (they run along round_, in object space)."""
-        b = R.bsdf(self.mt)
+        b = node or R.bsdf(self.mt)
         b.inputs["Anisotropic"].default_value = amount
         _l(self.mt, self.vector("CROSS_PRODUCT", self.facing("WORLD"), self.turned_to(round_, "VECTOR", "OBJECT", "WORLD")), b.inputs["Tangent"])
 
@@ -233,13 +233,13 @@ def cast_iron(name="Detail cast iron", *, unit: float = P.UNIT, neighbours: bool
     rust, a few straight scratches. (EP.79's review: "표면이 조금 매끈함".) Aluminium: tone=(0.40, 0.40, 0.40), rust=0."""
     p = replace(P.CAST_IRON, **kw)
     m = _Mat(name, p, unit)
-    big, sand = m.noise(p.wave_mm, 2.0), m.noise(p.grain_mm, 2.0, 0.65)
+    big, sand = m.noise(p.wave_mm, 2.0), m.noise(p.grain_mm, 4.0, 0.64)  # (lumps, and three finer sizes on them down to the sand's own)
     d, a, b = m.scatter(m.mm, (p.pit_mm,) * 3, jitter=0.5)
     pit = m.mul(m.ramp(m.math("DIVIDE", d, m.ramp(b, 0.0, 1.0, 0.09, 0.25)), 1.0, 0.30), m.math("LESS_THAN", a, p.pit_share))
     edge, dirt = m.mul(m.edge(p.edge_mm, 0.55), p.edge), m.mul(m.corner(p.dirt_mm, neighbours), p.dirt)
     patch = m.noise(1.6 * p.wave_mm, 4.0, 0.62)
     col = m.mix(m.ramp(patch, 0.32, 0.70), _times(p.tone, 1.18), _times(p.tone, 0.70))
-    col = m.mix(m.ramp(sand, 0.36, 0.60, 0.20, 0.0), col, _times(p.tone, 0.35))  # (soot in the grain's low spots)
+    col = m.mix(m.ramp(sand, 0.34, 0.56, 0.42, 0.0), col, _times(p.tone, 0.35))  # (soot in the grain's low spots)
     rust = m.mul(m.ramp(m.noise(1.2 * p.wave_mm, 5.0, 0.70), 0.52, 0.70), p.rust, 2.6)
     col = m.mix(rust, col, p.rust_tone)
     scuff = m.scuffs(p.scuff)
@@ -285,9 +285,26 @@ def _steel(m, p, axis, neighbours, colour=None):
 
 def turned_steel(name="Detail turned steel", *, axis: str = "x", unit: float = P.UNIT, neighbours: bool = False, **kw):
     """A face from the lathe: rings round `axis` (through the object's own origin), hairs along them, the highlight drawn out across them.
-    For smears down a round part, see section 1, item 1."""
+    Something that was pressed or forged and has no axis is plated_steel()."""
     p = replace(P.TURNED_STEEL, **kw)
     return _steel(_Mat(name, p, unit), p, axis, neighbours)
+
+
+def plated_steel(name="Detail plated steel", *, unit: float = P.UNIT, neighbours: bool = False, **kw):
+    """What was pressed, rolled or forged and then plated: bolts, washers, clamps, springs, fittings. It has no axis, so a whole bolt circle can
+    be one mesh. Black oxide: tone=(0.050, 0.050, 0.052), film_tone=(0.030, 0.028, 0.026)."""
+    p = replace(P.PLATED_STEEL, **kw)
+    m = _Mat(name, p, unit)
+    cloud = m.wide(m.add(m.mul(m.noise(p.cloud_mm, 4.0, 0.66), 0.62), m.mul(m.noise(3.3 * p.cloud_mm, 2.0), 0.38)), 3.2)
+    film = m.mul(m.ramp(m.noise(p.film_mm, 5.0, 0.68), 0.46, 0.62), p.film)
+    edge, dirt, scuff = m.mul(m.edge(p.edge_mm, 0.50), p.edge), m.mul(m.corner(p.dirt_mm, neighbours), p.dirt), m.scuffs(p.scuff, 6.0, 0.14)
+    col = m.mix(cloud, _times(p.tone, 1.0 + p.cloud), _times(p.tone, 1.0 - p.cloud))
+    col = m.mix(film, col, p.film_tone)
+    col = m.mix(m.math("MAXIMUM", edge, scuff), col, _times(p.tone, 1.45))
+    col = m.mix(dirt, col, p.dirt_tone)
+    rough = m.add(p.rough, m.mul(m.less(cloud, 0.5), 0.9 * p.cloud), m.mul(film, 0.20), m.mul(dirt, 0.24), m.mul(edge, -0.08), m.mul(scuff, 0.10))
+    metal = m.math("MULTIPLY", p.metallic, m.less(1.0, m.math("MAXIMUM", m.mul(dirt, 0.65), m.mul(film, 0.55))))
+    return m.done(col, m.math("MAXIMUM", rough, 0.12), metal, m.relief(m.mul(m.wide(m.noise(p.dimple_mm, 3.0, 0.6)), p.dimple_deep_mm)))
 
 
 HEAT = ("radial", "along", "attribute", "object")
@@ -342,10 +359,12 @@ def _yellow(name, p, axis, unit, neighbours):
     s, r, x, round_ = m.turning(axis)
     feed = m.line(s, p.feed_mm, 2.0, 0.6)
     m.stretch(round_, p.aniso)
-    film = m.mul(m.ramp(m.add(m.mul(m.noise(p.film_mm, 5.0, 0.62), 0.75), m.mul(m.noise(0.16 * p.film_mm, 4.0, 0.6), 0.25)), 0.34, 0.66), p.film)
+    cloud = m.add(m.mul(m.noise(p.film_mm, 5.0, 0.62), 0.75), m.mul(m.noise(0.16 * p.film_mm, 4.0, 0.6), 0.25))
+    tide = m.mul(m.ramp(m.math("ABSOLUTE", m.less(cloud, 0.545)), 0.022, 0.0), p.tide)  # (a dried stain is darkest along its own edge)
+    film = m.math("MAXIMUM", m.mul(m.ramp(cloud, 0.38, 0.60), p.film), tide)
     d, a, b = m.scatter(m.mm, (p.spot_mm,) * 3, jitter=0.5)
     ragged = m.add(d, m.mul(m.less(m.noise(0.4 * p.spot_mm, 2.0), 0.5), 0.35))
-    spot = m.mul(m.ramp(m.math("DIVIDE", ragged, m.ramp(b, 0.0, 1.0, 0.10, 0.34)), 1.0, 0.25), m.math("LESS_THAN", a, 0.40), p.spot)
+    spot = m.mul(m.ramp(m.math("DIVIDE", ragged, m.ramp(b, 0.0, 1.0, 0.10, 0.34)), 1.0, 0.25), m.math("LESS_THAN", a, 0.55), p.spot)
     edge, dirt, scuff = m.mul(m.edge(p.edge_mm), p.edge), m.mul(m.corner(p.dirt_mm, neighbours), p.dirt), m.scuffs(p.scuff, 7.0, 0.15)
     rub = m.math("MAXIMUM", edge, m.mul(scuff, 0.9))
     shade = m.add(1.0, m.mul(m.less(feed, 0.5), 0.16))
@@ -376,7 +395,8 @@ def aged_bronze(name="Detail aged bronze", *, axis: str = "x", unit: float = P.U
 
 
 def _saw(m, p, across, colour):
-    """A sawn face's (colour, roughness, relief): strokes side by side along `across`, hardly bowed, a wide soft stain of oil. Nothing else."""
+    """A sawn face's (colour, roughness, relief, the strokes' own direction): strokes side by side along `across`, hardly bowed, a wide soft
+    stain of oil. Nothing else."""
     A = AXES[across]
     z = m.vector("DOT_PRODUCT", m.mm, A)
     rest = m.vector("LENGTH", m.vector("SUBTRACT", m.vector("SUBTRACT", m.mm, m.vector("MULTIPLY", m.mm, A)), tuple(0.0 if a else 31.0 for a in A)))
@@ -386,15 +406,17 @@ def _saw(m, p, across, colour):
     shade = m.add(1.0, m.mul(m.less(m.wide(stroke), 0.5), 2.0 * p.mark), m.mul(m.less(m.wide(band), 0.5), 2.0 * p.band), m.mul(oil, -1.0))
     col = m.mix(1.0, colour, m.join(shade, shade, shade), "MULTIPLY")
     rough = m.add(p.rough, m.mul(m.less(stroke, 0.5), 0.10), m.mul(oil, -0.35))
-    return col, rough, m.relief(m.mul(m.wide(stroke), p.deep_mm))
+    return col, rough, m.relief(m.mul(m.wide(stroke), p.deep_mm)), m.vector("NORMALIZE", m.vector("CROSS_PRODUCT", m.facing(), A))
 
 
 def sawn_steel(name="Detail sawn steel", *, across: str = "z", unit: float = P.UNIT, **kw):
     """A clean cut face: one way of faint saw marks (the blade went along `across`; the strokes lie side by side along it), matt, a wide soft
-    stain of oil. No scratches, no speckle, no curls."""
+    stain of oil. No scratches, no speckle, no curls. `across` lies in the face. Too far off for a single stroke to be seen, the sheen they
+    draw out across themselves still says that a saw went over it."""
     p = replace(P.SAWN_STEEL, **kw)
     m = _Mat(name, p, unit)
-    col, rough, normal = _saw(m, p, across, p.tone)
+    col, rough, normal, stroke = _saw(m, p, across, p.tone)
+    m.stretch(stroke, p.aniso)
     return m.done(col, rough, None, normal)
 
 
@@ -403,7 +425,8 @@ def as_sawn(mt, *, tone=None, across: str = "z", facing: str | None = None, leve
 
     facing "x", "y" or "z": only faces square to that axis that lie at level_mm along it (the section's plane); None: all of it. tone: the cut
     metal's colour (None: bright steel; a saw bares the metal whatever its skin is). node: which Principled shader, when the material has more
-    than one (sync_set.sawn shades a cut that is not in the mesh with a second one)."""
+    than one; the marks then lie on the normal it has already. It wants a cut that is in the mesh (a cap, as EP.79's "Gear cut"): marks on a
+    quarter that a material only leaves out of the picture (sync_set.sawn) would slide as the lens moves."""
     b = node or R.bsdf(mt)
     was = {k: (b.inputs[k].links[0].from_socket if b.inputs[k].links else None) for k in ("Base Color", "Roughness", "Metallic", "Normal")}
     own = {k: b.inputs[k].default_value for k in ("Base Color", "Roughness", "Metallic")}
@@ -412,7 +435,11 @@ def as_sawn(mt, *, tone=None, across: str = "z", facing: str | None = None, leve
     m.mt, m.p, m.unit = mt, p, unit
     m.mm = m.vector("SCALE", WW._co(mt), Scale=1.0 / unit)
     mt["realism_wear"] = P.WEAR_MARK
-    col, rough, normal = _saw(m, p, across, p.tone)
+    col, rough, normal, stroke = _saw(m, p, across, p.tone)
+    drawn = b.inputs["Anisotropic"].default_value
+    skin_tangent = b.inputs["Tangent"].links[0].from_socket if b.inputs["Tangent"].links else None
+    if node is not None and was["Normal"] is not None:
+        _l(mt, was["Normal"], normal.node.inputs["Normal"])
     if facing is not None:
         A = AXES[facing]
         flat = m.ramp(m.math("ABSOLUTE", m.vector("DOT_PRODUCT", m.facing(), A)), 0.990, 0.999)
@@ -426,9 +453,15 @@ def as_sawn(mt, *, tone=None, across: str = "z", facing: str | None = None, leve
             _l(mt, v, sock)
         normal = m.vector("NORMALIZE", n.outputs[1])
         _l(mt, metal, b.inputs["Metallic"])
-        if b.inputs["Anisotropic"].default_value:  # (a turned skin's highlight does not belong on the cut)
-            _l(mt, m.mixf(here, b.inputs["Anisotropic"].default_value, 0.0), b.inputs["Anisotropic"])
+        m.stretch(stroke, 0.0, b)  # the cut's own sheen on the cut, the skin's on the skin
+        _l(mt, m.mixf(here, drawn, p.aniso), b.inputs["Anisotropic"])
+        if skin_tangent is not None:
+            both = _n(mt, "ShaderNodeMix", data_type="VECTOR")
+            for sock, v in ((both.inputs[0], here), (both.inputs[4], skin_tangent), (both.inputs[5], b.inputs["Tangent"].links[0].from_socket)):
+                _l(mt, v, sock)
+            _l(mt, both.outputs[1], b.inputs["Tangent"])
     else:
+        m.stretch(stroke, p.aniso, b)
         for l in list(b.inputs["Metallic"].links):
             mt.node_tree.links.remove(l)
         b.inputs["Metallic"].default_value = p.metallic
@@ -471,7 +504,15 @@ def braided_hose_material(name="Detail braided hose", braid: str = "steel", *, u
     colour = p.tone
     if p.tracer is not None:
         colour = m.mix(m.mul(m.math("LESS_THAN", ka, 0.5), m.less(1.0, top)), p.tone, p.tracer)
-    shade = m.add(0.86, m.mul(m.mixf(top, ta, tb), 0.22), m.mul(m.mixf(top, wa, wb), 0.12))
+    shade = m.mul(m.add(0.86, m.mul(m.mixf(top, ta, tb), 0.22), m.mul(m.mixf(top, wa, wb), 0.12)), m.ramp(height, 0.50, 0.98, 0.42, 1.0))
+    # each wire's highlight lies across it: of two strands side by side one shines and one does not, and the weave is seen from far off
+    lay, out_ = math.radians(p.lay_deg), _n(m.mt, "ShaderNodeNewGeometry").outputs["Normal"]
+    along = _n(m.mt, "ShaderNodeTangent", direction_type="UV_MAP", uv_map=UV).outputs["Tangent"]
+    turn = m.mixf(top, math.sin(lay), -math.sin(lay))  # (round the hose the way the UV's second number grows)
+    wire = m.vector("ADD", m.vector("SCALE", along, Scale=math.cos(lay)), m.vector("MULTIPLY", m.vector("CROSS_PRODUCT", along, out_), m.join(turn, turn, turn)))
+    b = R.bsdf(m.mt)
+    b.inputs["Anisotropic"].default_value = p.aniso
+    _l(m.mt, m.vector("CROSS_PRODUCT", out_, wire), b.inputs["Tangent"])
     col = m.mix(1.0, colour, m.join(shade, shade, shade), "MULTIPLY")
     gap = m.ramp(height, 0.62, 0.34)
     dirt = m.math("MAXIMUM", m.mul(m.corner(0.5 * n * p.deep_mm, neighbours), p.dirt), m.mul(m.ramp(m.noise(11.0, 5.0, 0.62), 0.45, 0.72), 0.55 * p.dirt))
@@ -545,7 +586,7 @@ def tyre_rack(name="Detail rack paint", *, unit: float = P.MM, neighbours: bool 
     return _painted(name, replace(P.RACK_PAINT, **kw), unit, neighbours, ghosts)
 
 
-def _wooden(name, p, along, unit, neighbours):
+def _wooden(name, p, along, unit, neighbours, joints=False):
     m = _Mat(name, p, unit)
     A = AXES[along]
     x = m.vector("DOT_PRODUCT", m.mm, A)
@@ -557,12 +598,14 @@ def _wooden(name, p, along, unit, neighbours):
     _l(m.mt, m.math("FLOOR", m.math("DIVIDE", wide, p.board_mm)), board.inputs["W"])
     shift = m.vector("SCALE", board.outputs["Color"], Scale=900.0)
     drawn = lambda k: m.vector("ADD", m.vector("ADD", off, m.vector("MULTIPLY", m.mm, _times(A, 1.0 / k))), shift)  # noqa: E731  (k times as long as wide)
-    slow = m.noise(0.42 * p.board_mm, 2.0, 0.5, at=drawn(16.0))
-    ring = m.math("ABSOLUTE", m.less(m.math("FRACT", m.mul(slow, p.rings)), 0.5))  # 0..0.5: the year's lines, long ovals along the board
-    fibre = m.noise(p.fibre_mm, 4.0, 0.65, at=drawn(30.0))
+    slow = m.noise(0.42 * p.board_mm, 2.5, 0.5, at=drawn(9.0))
+    ring = m.math("FRACT", m.mul(slow, p.rings))  # the year's lines, long ovals along the board: each darkens slowly and ends at once
+    fibre = m.noise(p.fibre_mm, 4.0, 0.65, at=drawn(26.0))
+    pore = m.mul(m.ramp(m.noise(0.42 * p.fibre_mm, 2.0, 0.5, at=drawn(11.0)), 0.58, 0.68), m.ramp(ring, 0.0, 0.9, 0.25, 1.0))  # short ticks, most in the late wood
     end = m.ramp(m.math("ABSOLUTE", m.vector("DOT_PRODUCT", m.facing(), A)), 0.70, 0.90)  # a board's end: rough, dark, no lines along it
-    col = m.mix(m.ramp(ring, 0.05, 0.44), p.dark, p.tone)
-    col = m.mix(m.ramp(fibre, 0.38, 0.66, 0.0, 0.55), col, p.dark)
+    col = m.mix(m.ramp(ring, 0.30, 0.97, 0.0, 0.85), p.tone, p.dark)
+    col = m.mix(m.ramp(fibre, 0.38, 0.66, 0.0, 0.50), col, p.dark)
+    col = m.mix(m.mul(pore, 0.70), col, _times(p.dark, 0.45))
     col = m.mix(end, col, tuple(0.45 * a + 0.55 * b for a, b in zip(p.tone, p.dark)))
     tint = m.add(0.80, m.mul(board.outputs["Value"], 0.38))
     col = m.mix(1.0, col, m.join(tint, tint, tint), "MULTIPLY")
@@ -577,12 +620,18 @@ def _wooden(name, p, along, unit, neighbours):
     dirt = m.mul(m.corner(p.dirt_mm, neighbours), p.dirt)
     col = m.mix(dirt, col, (0.026, 0.020, 0.014))
     rough = m.add(p.rough, m.mul(m.less(fibre, 0.5), 0.20), m.mul(oil, -0.28))
-    return m.done(col, rough, None, m.relief(m.mul(m.wide(fibre), p.deep_mm)))
+    heights = [m.mul(m.wide(fibre), p.deep_mm), m.mul(pore, -0.6 * p.deep_mm)]
+    if joints:  # one flat sheet stands for several boards: a dark gap from each to the next
+        gap = m.ramp(m.math("ABSOLUTE", m.less(m.math("FRACT", m.math("ADD", m.math("DIVIDE", wide, p.board_mm), 0.5)), 0.5)), 1.1 / p.board_mm, 0.45 / p.board_mm)
+        col = m.mix(m.mul(gap, 0.92), col, (0.010, 0.008, 0.006))
+        heights.append(m.mul(gap, -1.4))
+    return m.done(col, rough, None, m.relief(*heights))
 
 
-def bench_wood(name="Detail bench wood", *, along: str = "x", unit: float = P.MM, neighbours: bool = False, **kw):
-    """A workbench's top: old boards, the year's lines along `along`, soaked with oil, cut and dented, pale on its worn edges."""
-    return _wooden(name, replace(P.BENCH_WOOD, **kw), along, unit, neighbours)
+def bench_wood(name="Detail bench wood", *, along: str = "x", unit: float = P.MM, neighbours: bool = False, joints: bool = False, **kw):
+    """A workbench's top: old boards, the year's lines along `along`, soaked with oil, cut and dented, pale on its worn edges. joints: draw the
+    gaps between the boards too, for a top that is one flat sheet."""
+    return _wooden(name, replace(P.BENCH_WOOD, **kw), along, unit, neighbours, joints)
 
 
 def crate(name="Detail crate wood", *, along: str = "x", unit: float = P.MM, neighbours: bool = False, **kw):
@@ -639,15 +688,17 @@ def garage_wall(name="Detail garage wall", *, unit: float = P.MM, **kw):
     """Plaster in two paints: dark to chest height, pale above, dirt climbing from the floor, runs coming down from the roof, a crack or two."""
     p = replace(P.GARAGE_WALL, **kw)
     m = _Mat(name, p, unit)
-    z = m.split(m.mm)[2]
+    x, y, z = m.split(m.mm)
     wave, grain, cloud = m.noise(p.wave_mm, 3.0), m.noise(p.grain_mm, 2.0, 0.6), m.noise(3.0 * p.wave_mm, 5.0, 0.62)
     paint = [m.mix(m.ramp(cloud, 0.32, 0.70), _times(c, 1.12), _times(c, 0.76)) for c in (p.low_tone, p.tone)]
     line = m.add(z, m.mul(m.less(m.noise(60.0, 3.0), 0.5), 14.0))
     col = m.mix(m.ramp(line, p.band_mm - 4.0, p.band_mm + 4.0), *paint)
     chip = m.ramp(m.add(m.noise(0.5 * p.wave_mm, 6.0, 0.70), m.ramp(z, 700.0, 0.0, 0.0, 0.10)), 0.665, 0.680)
     col = m.mix(m.mul(chip, 0.85), col, (0.230, 0.215, 0.185))  # (the plaster under it, where something has knocked)
-    vein = m.math("ABSOLUTE", m.less(m.noise(3.4 * p.wave_mm, 6.0, 0.55), 0.5))  # (a crack wanders: here a noise's contour is the right thing)
-    crack = m.mul(m.ramp(vein, 0.0030, 0.0010), m.ramp(m.noise(4.0 * p.wave_mm, 1.0), 0.52, 0.60), p.crack)
+    # a crack runs up the wall at a slant and wanders a little; a noise's own contour closed on itself and read as scribbling
+    slant = m.add(x, y, m.mul(z, 0.45), m.mul(m.less(m.noise(1.8 * p.wave_mm, 3.0, 0.5), 0.5), 0.36 * p.wave_mm))
+    off = m.mul(m.math("ABSOLUTE", m.less(m.math("FRACT", m.math("DIVIDE", slant, 7.6 * p.wave_mm)), 0.5)), 7.6 * p.wave_mm)
+    crack = m.mul(m.ramp(off, 2.8, 0.8), m.ramp(m.noise(3.0 * p.wave_mm, 1.0), 0.50, 0.60), p.crack)
     runs = m.mul(m.ramp(m.noise(150.0, 5.0, 0.6, at=m.vector("MULTIPLY", m.mm, (1.0, 1.0, 0.07))), 0.50, 0.76), p.runs)
     foot = m.mul(m.ramp(m.add(z, m.mul(cloud, 420.0)), 620.0, 150.0), p.dirt)
     dark = m.math("MAXIMUM", m.math("MAXIMUM", runs, foot), crack)
@@ -658,7 +709,7 @@ def garage_wall(name="Detail garage wall", *, unit: float = P.MM, **kw):
 # ---------------------------------------------------------------- all of them by name, and putting a part in the scene
 
 BUILDERS = {
-    "cast_iron": cast_iron, "turned_steel": turned_steel, "tempered_steel": tempered_steel, "aged_brass": aged_brass, "aged_bronze": aged_bronze,
+    "cast_iron": cast_iron, "turned_steel": turned_steel, "plated_steel": plated_steel, "tempered_steel": tempered_steel, "aged_brass": aged_brass, "aged_bronze": aged_bronze,
     "sawn_steel": sawn_steel, "braided_hose": braided_hose_material, "braided_nylon": lambda name="Detail braided nylon", **kw: braided_hose_material(name, "nylon", **kw),
     "tool_chest_paint": tool_chest_paint, "oil_can_tin": oil_can_tin, "tyre_rack": tyre_rack, "bench_wood": bench_wood, "crate": crate, "cardboard": cardboard,
     "old_rubber": old_rubber, "garage_wall": garage_wall,
@@ -700,8 +751,8 @@ def obj(name, mesh, mats, *, unit: float = P.UNIT, slots=None, uv=None, sharp: f
 
 
 def hose(name, path, d: float, *, braid: str = "steel", unit: float = P.UNIT, fittings=None, detail: float = 1.0, **kw) -> list:
-    """A braided hose along a path, woven and with its fittings on: [hose, fittings]. fittings: their material (None: turned steel)."""
+    """A braided hose along a path, woven and with its fittings on: [hose, fittings]. fittings: their material (None: plated steel)."""
     parts = G.braided_hose_parts(path, d, detail=detail)
     sleeve = obj(name, parts["hose"], braided_hose_material(f"{name} braid", braid, unit=unit, **kw), unit=unit, uv=G.braided_hose_uv(path, d, detail=detail))
-    ends = fittings or turned_steel(f"{name} fittings", unit=unit, aniso=0.0, tone=(0.42, 0.42, 0.42))
+    ends = fittings or plated_steel(f"{name} fittings", unit=unit)
     return [sleeve, obj(f"{name} fittings", parts["fittings"], ends, unit=unit)]
