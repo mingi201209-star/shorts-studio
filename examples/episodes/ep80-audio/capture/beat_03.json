@@ -1,0 +1,126 @@
+{
+  "text": "It measures the current. Two 21-watt bulbs at twelve volts draw 3.5 amps. One dies \u2014 1.75. Perfect? Not quite. The other still shines.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "It",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "measures",
+      "start": 0.303791,
+      "end": 0.738582
+    },
+    {
+      "text": "the",
+      "start": 0.752166,
+      "end": 0.847291
+    },
+    {
+      "text": "current",
+      "start": 0.860875,
+      "end": 1.30925
+    },
+    {
+      "text": "Two",
+      "start": 1.707625,
+      "end": 1.979375
+    },
+    {
+      "text": "21-watt",
+      "start": 1.992916,
+      "end": 2.808124
+    },
+    {
+      "text": "bulbs",
+      "start": 2.82175,
+      "end": 3.147833
+    },
+    {
+      "text": "at",
+      "start": 3.161416,
+      "end": 3.242957
+    },
+    {
+      "text": "twelve",
+      "start": 3.256541,
+      "end": 3.636957
+    },
+    {
+      "text": "volts",
+      "start": 3.650541,
+      "end": 3.963041
+    },
+    {
+      "text": "draw",
+      "start": 3.976625,
+      "end": 4.302708
+    },
+    {
+      "text": "3.5",
+      "start": 4.329875,
+      "end": 5.416832
+    },
+    {
+      "text": "amps",
+      "start": 5.430416,
+      "end": 5.838041
+    },
+    {
+      "text": "One",
+      "start": 6.232083,
+      "end": 6.571749
+    },
+    {
+      "text": "dies",
+      "start": 6.585333,
+      "end": 7.020124
+    },
+    {
+      "text": "1.75",
+      "start": 7.155958,
+      "end": 8.569041
+    },
+    {
+      "text": "Perfect",
+      "start": 8.963041,
+      "end": 9.520124
+    },
+    {
+      "text": "Not",
+      "start": 9.914125,
+      "end": 10.199458
+    },
+    {
+      "text": "quite",
+      "start": 10.213041,
+      "end": 10.634249
+    },
+    {
+      "text": "The",
+      "start": 11.02825,
+      "end": 11.259208
+    },
+    {
+      "text": "other",
+      "start": 11.272833,
+      "end": 11.503791
+    },
+    {
+      "text": "still",
+      "start": 11.517375,
+      "end": 11.775541
+    },
+    {
+      "text": "shines",
+      "start": 11.789125,
+      "end": 12.414125
+    }
+  ],
+  "duration": 12.816,
+  "audio_sha256": "0b1146170ab2e09b2b517d1b6430f4cd8c5620a4f7981b60a8b06fa3b3442d8a",
+  "available_seconds": 7.763999999999999,
+  "fits": false
+}

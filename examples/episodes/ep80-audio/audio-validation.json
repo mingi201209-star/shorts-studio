@@ -1,0 +1,387 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "seconds": 58.843,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.8324989999999999,
+   "text": "Your turn signal"
+  },
+  {
+   "start": 0.8460829999999999,
+   "end": 1.715624,
+   "text": "suddenly blinks"
+  },
+  {
+   "start": 1.72925,
+   "end": 2.530874,
+   "text": "more than twice"
+  },
+  {
+   "start": 2.544458,
+   "end": 3.264583,
+   "text": "as fast."
+  },
+  {
+   "start": 3.364583,
+   "end": 4.220541,
+   "text": "Not a glitch,"
+  },
+  {
+   "start": 4.3205409999999995,
+   "end": 5.339582,
+   "text": "one bulb is out,"
+  },
+  {
+   "start": 5.439582,
+   "end": 5.928707,
+   "text": "and the car"
+  },
+  {
+   "start": 5.94229,
+   "end": 6.6488309999999995,
+   "text": "is telling you."
+  },
+  {
+   "start": 7.068839428571429,
+   "end": 8.221755428571429,
+   "text": "The bulbs are outside,"
+  },
+  {
+   "start": 8.321755428571429,
+   "end": 8.98750542857143,
+   "text": "out of sight."
+  },
+  {
+   "start": 9.08750542857143,
+   "end": 9.75329642857143,
+   "text": "All you see"
+  },
+  {
+   "start": 9.766838428571429,
+   "end": 10.459796428571428,
+   "text": "is the arrow."
+  },
+  {
+   "start": 10.55979642857143,
+   "end": 11.116879428571428,
+   "text": "So how does"
+  },
+  {
+   "start": 11.130462428571429,
+   "end": 11.74183742857143,
+   "text": "the car know?"
+  },
+  {
+   "start": 12.16184585714286,
+   "end": 13.20609585714286,
+   "text": "It measures the current."
+  },
+  {
+   "start": 13.306095857142859,
+   "end": 14.746303857142859,
+   "text": "Two 21-watt bulbs"
+  },
+  {
+   "start": 14.759886857142858,
+   "end": 15.56151185714286,
+   "text": "at twelve volts"
+  },
+  {
+   "start": 15.575095857142859,
+   "end": 17.43651185714286,
+   "text": "draw 3.5 amps."
+  },
+  {
+   "start": 17.536511857142862,
+   "end": 19.83763585714286,
+   "text": "One dies, 1.75."
+  },
+  {
+   "start": 19.93763585714286,
+   "end": 20.49471885714286,
+   "text": "Perfect?"
+  },
+  {
+   "start": 20.59471885714286,
+   "end": 21.31484285714286,
+   "text": "Not quite."
+  },
+  {
+   "start": 21.414842857142858,
+   "end": 22.80071785714286,
+   "text": "The other still shines."
+  },
+  {
+   "start": 23.220726285714292,
+   "end": 23.76080928571429,
+   "text": "So the current"
+  },
+  {
+   "start": 23.774434285714293,
+   "end": 24.23639228571429,
+   "text": "runs through"
+  },
+  {
+   "start": 24.24997628571429,
+   "end": 25.62226728571429,
+   "text": "a 30-milliohm shunt."
+  },
+  {
+   "start": 25.72226728571429,
+   "end": 26.55110028571429,
+   "text": "That's the shunt."
+  },
+  {
+   "start": 26.651100285714293,
+   "end": 27.46630828571429,
+   "text": "Two bulbs put"
+  },
+  {
+   "start": 27.479933285714292,
+   "end": 28.09135028571429,
+   "text": "about a tenth"
+  },
+  {
+   "start": 28.104933285714292,
+   "end": 28.53972528571429,
+   "text": "of a volt"
+  },
+  {
+   "start": 28.55326728571429,
+   "end": 29.11035028571429,
+   "text": "across it,"
+  },
+  {
+   "start": 29.21035028571429,
+   "end": 29.753850285714293,
+   "text": "one bulb,"
+  },
+  {
+   "start": 29.85385028571429,
+   "end": 30.383767285714292,
+   "text": "half that."
+  },
+  {
+   "start": 30.803775714285717,
+   "end": 31.85660871428572,
+   "text": "The comparator trips"
+  },
+  {
+   "start": 31.870191714285717,
+   "end": 33.22889971428572,
+   "text": "at 81 millivolts,"
+  },
+  {
+   "start": 33.32398371428572,
+   "end": 34.696274714285714,
+   "text": "2.7 amps,"
+  },
+  {
+   "start": 34.796274714285715,
+   "end": 35.475607714285715,
+   "text": "right in the middle."
+  },
+  {
+   "start": 35.57560771428572,
+   "end": 36.757648714285715,
+   "text": "That's the comparator."
+  },
+  {
+   "start": 36.857648714285716,
+   "end": 37.94460671428572,
+   "text": "The oscillator runs"
+  },
+  {
+   "start": 37.95819071428571,
+   "end": 39.81960671428572,
+   "text": "2.2 times faster,"
+  },
+  {
+   "start": 39.91960671428571,
+   "end": 40.44948071428572,
+   "text": "and the arrow"
+  },
+  {
+   "start": 40.463064714285714,
+   "end": 41.21035571428572,
+   "text": "races with it."
+  },
+  {
+   "start": 41.63036414285714,
+   "end": 42.54232114285714,
+   "text": "So the fast blink"
+  },
+  {
+   "start": 42.569489142857144,
+   "end": 43.43907114285714,
+   "text": "isn't a failure."
+  },
+  {
+   "start": 43.53907114285714,
+   "end": 44.39502914285714,
+   "text": "It's the alarm."
+  },
+  {
+   "start": 44.49502914285714,
+   "end": 44.92977914285714,
+   "text": "It never"
+  },
+  {
+   "start": 44.94336214285714,
+   "end": 45.73140314285714,
+   "text": "checks the bulb,"
+  },
+  {
+   "start": 45.83140314285714,
+   "end": 46.60590214285714,
+   "text": "only the current."
+  },
+  {
+   "start": 46.70590214285714,
+   "end": 47.643401142857144,
+   "text": "Put in an LED"
+  },
+  {
+   "start": 47.65698514285714,
+   "end": 48.839068142857144,
+   "text": "that draws too little,"
+  },
+  {
+   "start": 48.93906814285714,
+   "end": 49.63198514285714,
+   "text": "and a good bulb"
+  },
+  {
+   "start": 49.645568142857144,
+   "end": 50.56948514285714,
+   "text": "reads as dead."
+  },
+  {
+   "start": 50.98949357142857,
+   "end": 51.45307657142857,
+   "text": "A shunt."
+  },
+  {
+   "start": 51.55307657142857,
+   "end": 52.504159571428566,
+   "text": "A comparator."
+  },
+  {
+   "start": 52.60415957142857,
+   "end": 53.55524257142857,
+   "text": "An oscillator."
+  },
+  {
+   "start": 53.655242571428566,
+   "end": 54.72861757142857,
+   "text": "That's the electronic"
+  },
+  {
+   "start": 54.742201571428566,
+   "end": 55.61178357142857,
+   "text": "flasher relay."
+  },
+  {
+   "start": 55.71178357142857,
+   "end": 56.33682457142857,
+   "text": "All it takes"
+  },
+  {
+   "start": 56.350366571428566,
+   "end": 56.64928357142857,
+   "text": "to set"
+  },
+  {
+   "start": 56.662866571428566,
+   "end": 57.38299157142857,
+   "text": "it off is..."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 7.008839428571429,
+   "narration_en": "Your turn signal suddenly blinks more than twice as fast. Not a glitch, one bulb is out, and the car is telling you.",
+   "source_audio_sha256": "8cd62b5174e1fbc3cc59c113b5f7dbfa7c0f061c7a6a1ff0756b077f408ab5d2"
+  },
+  {
+   "start": 7.008839428571429,
+   "end": 12.101845857142859,
+   "narration_en": "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+   "source_audio_sha256": "f1568f1ecda561fd91b89d0b1b796ef5e07b09b1f0b8b8051c8ce390c84b2d10"
+  },
+  {
+   "start": 12.101845857142859,
+   "end": 23.16072628571429,
+   "narration_en": "It measures the current. Two 21-watt bulbs at twelve volts draw 3.5 amps. One dies, 1.75. Perfect? Not quite. The other still shines.",
+   "source_audio_sha256": "68c89113475662365edad7d89236f8c273249e6f1846d9bf3ea8cfe24486e0f2"
+  },
+  {
+   "start": 23.16072628571429,
+   "end": 30.743775714285718,
+   "narration_en": "So the current runs through a 30-milliohm shunt. That's the shunt. Two bulbs put about a tenth of a volt across it, one bulb, half that.",
+   "source_audio_sha256": "05cd3248475cbe9a24991fe8b3a5b986c4404769b8b76d95a9d6c08e3a1b650f"
+  },
+  {
+   "start": 30.743775714285718,
+   "end": 41.570364142857144,
+   "narration_en": "The comparator trips at 81 millivolts, 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times faster, and the arrow races with it.",
+   "source_audio_sha256": "3b39798f29522e19a043c1fd35d725e7848d07804c089bacec3e2d79db09419f"
+  },
+  {
+   "start": 41.570364142857144,
+   "end": 50.92949357142857,
+   "narration_en": "So the fast blink isn't a failure. It's the alarm. It never checks the bulb, only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+   "source_audio_sha256": "955c0680a0356c4a82cc30e751b89c7ef459283c463bce8943dfe0a1fd387c5f"
+  },
+  {
+   "start": 50.92949357142857,
+   "end": 57.743,
+   "narration_en": "A shunt. A comparator. An oscillator. That's the electronic flasher relay. All it takes to set it off is...",
+   "source_audio_sha256": "7cb62316efb86873edd225d024285627df19737d88c1726018710553958b0226"
+  }
+ ],
+ "silence_gaps": [
+  0.405938,
+  0.342375,
+  0.390333,
+  0.421729,
+  0.363542,
+  0.359187,
+  0.321729
+ ],
+ "loudness": {
+  "integrated_lufs": -16.3,
+  "loudness_range_lu": 2.3,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.0,
+   -15.9,
+   -15.8,
+   -17.4,
+   -16.7,
+   -17.0,
+   -16.8,
+   -16.8,
+   -16.0,
+   -15.8,
+   -15.8
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "60d2d9ea6c41e74ae788ac172f9c32ff88dda3874b2b0bb81a706b319603045a",
+ "first_word_onsets": [
+  0.265,
+  0.265,
+  0.265,
+  0.28,
+  0.27,
+  0.275,
+  0.275
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 1.1
+}

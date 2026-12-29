@@ -1,0 +1,126 @@
+{
+  "text": "Your turn signal suddenly blinks more than twice as fast. Not a glitch \u2014 one bulb is out, and the car is telling you.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Your",
+      "start": 0.1,
+      "end": 0.317375
+    },
+    {
+      "text": "turn",
+      "start": 0.330958,
+      "end": 0.643458
+    },
+    {
+      "text": "signal",
+      "start": 0.657083,
+      "end": 1.037499
+    },
+    {
+      "text": "suddenly",
+      "start": 1.051083,
+      "end": 1.540208
+    },
+    {
+      "text": "blinks",
+      "start": 1.553791,
+      "end": 1.920624
+    },
+    {
+      "text": "more",
+      "start": 1.93425,
+      "end": 2.178833
+    },
+    {
+      "text": "than",
+      "start": 2.192375,
+      "end": 2.32825
+    },
+    {
+      "text": "twice",
+      "start": 2.341833,
+      "end": 2.735874
+    },
+    {
+      "text": "as",
+      "start": 2.749458,
+      "end": 2.871749
+    },
+    {
+      "text": "fast",
+      "start": 2.885333,
+      "end": 3.469583
+    },
+    {
+      "text": "Not",
+      "start": 3.867916,
+      "end": 4.112499
+    },
+    {
+      "text": "a",
+      "start": 4.126083,
+      "end": 4.166833
+    },
+    {
+      "text": "glitch",
+      "start": 4.180416,
+      "end": 4.723874
+    },
+    {
+      "text": "one",
+      "start": 4.927708,
+      "end": 5.158666
+    },
+    {
+      "text": "bulb",
+      "start": 5.172291,
+      "end": 5.484791
+    },
+    {
+      "text": "is",
+      "start": 5.511958,
+      "end": 5.674999
+    },
+    {
+      "text": "out",
+      "start": 5.688583,
+      "end": 5.946749
+    },
+    {
+      "text": "and",
+      "start": 6.34075,
+      "end": 6.395083
+    },
+    {
+      "text": "the",
+      "start": 6.408708,
+      "end": 6.503833
+    },
+    {
+      "text": "car",
+      "start": 6.517375,
+      "end": 6.829875
+    },
+    {
+      "text": "is",
+      "start": 6.843458,
+      "end": 6.965749
+    },
+    {
+      "text": "telling",
+      "start": 6.979333,
+      "end": 7.305416
+    },
+    {
+      "text": "you",
+      "start": 7.319041,
+      "end": 7.549999
+    }
+  ],
+  "duration": 7.944,
+  "audio_sha256": "35675c2472eb027d075403ae1a16bd05347b050cfccbb07975e72f53bc41e3cd",
+  "available_seconds": 6.692,
+  "fits": false
+}

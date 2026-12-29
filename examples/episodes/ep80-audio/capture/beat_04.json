@@ -1,0 +1,141 @@
+{
+  "text": "So the current runs through a 30-milliohm shunt. That's the shunt. Two bulbs put about a tenth of a volt across it \u2014 one bulb, half that.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.344583
+    },
+    {
+      "text": "the",
+      "start": 0.358166,
+      "end": 0.439707
+    },
+    {
+      "text": "current",
+      "start": 0.45325,
+      "end": 0.820083
+    },
+    {
+      "text": "runs",
+      "start": 0.833708,
+      "end": 1.132624
+    },
+    {
+      "text": "through",
+      "start": 1.146208,
+      "end": 1.295666
+    },
+    {
+      "text": "a",
+      "start": 1.30925,
+      "end": 1.404375
+    },
+    {
+      "text": "30-milliohm",
+      "start": 1.417916,
+      "end": 2.24675
+    },
+    {
+      "text": "shunt",
+      "start": 2.260333,
+      "end": 2.681541
+    },
+    {
+      "text": "That's",
+      "start": 3.079875,
+      "end": 3.365208
+    },
+    {
+      "text": "the",
+      "start": 3.378791,
+      "end": 3.473916
+    },
+    {
+      "text": "shunt",
+      "start": 3.4875,
+      "end": 3.908708
+    },
+    {
+      "text": "Two",
+      "start": 4.302708,
+      "end": 4.588041
+    },
+    {
+      "text": "bulbs",
+      "start": 4.601625,
+      "end": 4.941291
+    },
+    {
+      "text": "put",
+      "start": 4.954875,
+      "end": 5.117916
+    },
+    {
+      "text": "about",
+      "start": 5.131541,
+      "end": 5.376124
+    },
+    {
+      "text": "a",
+      "start": 5.389666,
+      "end": 5.443999
+    },
+    {
+      "text": "tenth",
+      "start": 5.457625,
+      "end": 5.742958
+    },
+    {
+      "text": "of",
+      "start": 5.756541,
+      "end": 5.824457
+    },
+    {
+      "text": "a",
+      "start": 5.838041,
+      "end": 5.905957
+    },
+    {
+      "text": "volt",
+      "start": 5.919583,
+      "end": 6.191333
+    },
+    {
+      "text": "across",
+      "start": 6.204875,
+      "end": 6.6125
+    },
+    {
+      "text": "it",
+      "start": 6.626083,
+      "end": 6.761958
+    },
+    {
+      "text": "one",
+      "start": 7.115208,
+      "end": 7.318999
+    },
+    {
+      "text": "bulb",
+      "start": 7.332625,
+      "end": 7.658708
+    },
+    {
+      "text": "half",
+      "start": 8.052708,
+      "end": 8.256499
+    },
+    {
+      "text": "that",
+      "start": 8.270125,
+      "end": 8.582625
+    }
+  ],
+  "duration": 8.976,
+  "audio_sha256": "eab36351287679de0ecfd7954e7e751d3b106d91247247fd6d9b3467f1b522c8",
+  "available_seconds": 7.852,
+  "fits": false
+}

@@ -5,7 +5,7 @@ not a test of any one car. Nothing here was measured. Current is a bright line w
 
 "Read" below means the document's own text was fetched and the parts named were read on 2026-12-29, for the episode's source package. While the film was built, [A] was read again from the copy that came with the package (pages 1, 2, 4 and 6): every number in the script stands there as quoted. [B] and [C] were not fetched again.
 
-**The voice of this round** is Andrew (edge-tts, en-US-AndrewNeural, −8 %), recorded by the repository's own capture workflow. ElevenLabs' Christopher, the channel's usual voice, is not used: that account is blocked on a payment. The swap is a separate round. The picture is then copied (`-c:v copy`) only if the new words fall
+**The voice of this round** is Andrew (edge-tts, en-US-AndrewNeural, −8 %), recorded by the repository's own capture workflow (take 1, run 52485775826, 58.84 s with the tail). ElevenLabs' Christopher, the channel's usual voice, is not used: that account is blocked on a payment. The swap is a separate round. The picture is then copied (`-c:v copy`) only if the new words fall
 where these do; otherwise the cuts are timed again.
 
 * [A] [Atmel U643B, Flasher IC with 30-mΩ Shunt, datasheet 4727A–AUTO–06/03 (PDF)](https://media.digikey.com/pdf/Data%20Sheets/Atmel%20PDFs/U643B.pdf)
@@ -95,6 +95,6 @@ where these do; otherwise the cuts are timed again.
 * **The threshold line.** The package put the 81 mV line above both bars. 105 mV is more than 81, so to scale the line lies between the two: with two bulbs the bar stands over it, with one it falls below. The film draws it to scale; the words are the package's.
 * **"Right in the middle"** is the datasheet's own wording. 2.7 A lies 54 % of the way from 1.75 to 3.5 A (the exact middle is 2.625 A). The scale is drawn true, so the line stands a little to the 3.5 A side.
 * **The blocks.** In the U643B the comparator and the oscillator are inside the chip. The film sets them beside it as two enlarged blocks, so that each can be shown by itself. Their shapes (a triangle, a strip of pulses) are the usual drawing signs.
-* **The clocks.** The film's blink rates (about 1.5 and 3.4 a second) are its own choice; only their ratio, 2.2, is the datasheet's. So are the bright shares, 50 % and 40 %.
+* **The clocks.** The film's blink rates (about 1.5 and 3.2 a second) are its own choice; only their ratio, 2.2, is the datasheet's. So are the bright shares, 50 % and 40 %.
 * **The LED's current** is drawn as a hair-thin line and no number is given.
 * **A broken filament** stands for "one bulb is out". Wiring and bad contacts can do the same.

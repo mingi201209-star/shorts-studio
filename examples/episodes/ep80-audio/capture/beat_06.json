@@ -1,0 +1,176 @@
+{
+  "text": "So the fast blink isn't a failure. It's the alarm. It never checks the bulb \u2014 only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "the",
+      "start": 0.344583,
+      "end": 0.439708
+    },
+    {
+      "text": "fast",
+      "start": 0.45325,
+      "end": 0.833666
+    },
+    {
+      "text": "blink",
+      "start": 0.847291,
+      "end": 1.186957
+    },
+    {
+      "text": "isn't",
+      "start": 1.214125,
+      "end": 1.458708
+    },
+    {
+      "text": "a",
+      "start": 1.472291,
+      "end": 1.499457
+    },
+    {
+      "text": "failure",
+      "start": 1.513041,
+      "end": 2.083707
+    },
+    {
+      "text": "It's",
+      "start": 2.482083,
+      "end": 2.740249
+    },
+    {
+      "text": "the",
+      "start": 2.753791,
+      "end": 2.848916
+    },
+    {
+      "text": "alarm",
+      "start": 2.8625,
+      "end": 3.338041
+    },
+    {
+      "text": "It",
+      "start": 3.732083,
+      "end": 3.922291
+    },
+    {
+      "text": "never",
+      "start": 3.935875,
+      "end": 4.166833
+    },
+    {
+      "text": "checks",
+      "start": 4.180416,
+      "end": 4.492916
+    },
+    {
+      "text": "the",
+      "start": 4.506541,
+      "end": 4.615249
+    },
+    {
+      "text": "bulb",
+      "start": 4.628791,
+      "end": 4.968457
+    },
+    {
+      "text": "only",
+      "start": 5.280958,
+      "end": 5.498333
+    },
+    {
+      "text": "the",
+      "start": 5.511958,
+      "end": 5.607083
+    },
+    {
+      "text": "current",
+      "start": 5.620666,
+      "end": 6.055457
+    },
+    {
+      "text": "Put",
+      "start": 6.449458,
+      "end": 6.653249
+    },
+    {
+      "text": "in",
+      "start": 6.666833,
+      "end": 6.734749
+    },
+    {
+      "text": "an",
+      "start": 6.748375,
+      "end": 6.857083
+    },
+    {
+      "text": "LED",
+      "start": 6.870666,
+      "end": 7.386957
+    },
+    {
+      "text": "that",
+      "start": 7.400541,
+      "end": 7.549999
+    },
+    {
+      "text": "draws",
+      "start": 7.563583,
+      "end": 8.039124
+    },
+    {
+      "text": "too",
+      "start": 8.052708,
+      "end": 8.310874
+    },
+    {
+      "text": "little",
+      "start": 8.324458,
+      "end": 8.582624
+    },
+    {
+      "text": "and",
+      "start": 8.881541,
+      "end": 8.949457
+    },
+    {
+      "text": "a",
+      "start": 8.963041,
+      "end": 9.017374
+    },
+    {
+      "text": "good",
+      "start": 9.030958,
+      "end": 9.248333
+    },
+    {
+      "text": "bulb",
+      "start": 9.261958,
+      "end": 9.574458
+    },
+    {
+      "text": "reads",
+      "start": 9.588041,
+      "end": 9.927707
+    },
+    {
+      "text": "as",
+      "start": 9.941291,
+      "end": 10.090749
+    },
+    {
+      "text": "dead",
+      "start": 10.104333,
+      "end": 10.511958
+    }
+  ],
+  "duration": 10.92,
+  "audio_sha256": "6524b8517005276d8bbd2f6537bcbc1172e115dcf7bfee4eb851360bb4a5a220",
+  "available_seconds": 9.348000000000006,
+  "fits": false
+}

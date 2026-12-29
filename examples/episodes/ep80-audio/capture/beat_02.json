@@ -1,0 +1,106 @@
+{
+  "text": "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "bulbs",
+      "start": 0.303791,
+      "end": 0.629874
+    },
+    {
+      "text": "are",
+      "start": 0.643458,
+      "end": 0.765749
+    },
+    {
+      "text": "outside",
+      "start": 0.779333,
+      "end": 1.417916
+    },
+    {
+      "text": "out",
+      "start": 1.811958,
+      "end": 1.907083
+    },
+    {
+      "text": "of",
+      "start": 1.920666,
+      "end": 2.002207
+    },
+    {
+      "text": "sight",
+      "start": 2.01575,
+      "end": 2.477708
+    },
+    {
+      "text": "All",
+      "start": 2.876083,
+      "end": 3.134249
+    },
+    {
+      "text": "you",
+      "start": 3.147833,
+      "end": 3.242958
+    },
+    {
+      "text": "see",
+      "start": 3.256541,
+      "end": 3.541874
+    },
+    {
+      "text": "is",
+      "start": 3.555416,
+      "end": 3.664124
+    },
+    {
+      "text": "the",
+      "start": 3.677708,
+      "end": 3.772833
+    },
+    {
+      "text": "arrow",
+      "start": 3.786416,
+      "end": 4.248374
+    },
+    {
+      "text": "So",
+      "start": 4.642375,
+      "end": 4.886958
+    },
+    {
+      "text": "how",
+      "start": 4.900541,
+      "end": 5.049999
+    },
+    {
+      "text": "does",
+      "start": 5.063583,
+      "end": 5.199458
+    },
+    {
+      "text": "the",
+      "start": 5.213041,
+      "end": 5.308166
+    },
+    {
+      "text": "car",
+      "start": 5.32175,
+      "end": 5.579916
+    },
+    {
+      "text": "know",
+      "start": 5.593458,
+      "end": 5.824416
+    }
+  ],
+  "duration": 6.24,
+  "audio_sha256": "a5323814374cd58880378aa04ad2e7cb1ad45388d124f90d98dc61c84f494985",
+  "available_seconds": 5.164000000000001,
+  "fits": false
+}

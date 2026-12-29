@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.83,Caption,,0,0,0,,Your turn signal
+Dialogue: 0,0:00:00.85,0:00:01.72,Caption,,0,0,0,,suddenly blinks
+Dialogue: 0,0:00:01.73,0:00:02.53,Caption,,0,0,0,,more than twice
+Dialogue: 0,0:00:02.54,0:00:03.26,Caption,,0,0,0,,as fast.
+Dialogue: 0,0:00:03.36,0:00:04.22,Caption,,0,0,0,,Not a glitch,
+Dialogue: 0,0:00:04.32,0:00:05.34,Caption,,0,0,0,,one bulb is out,
+Dialogue: 0,0:00:05.44,0:00:05.93,Caption,,0,0,0,,and the car
+Dialogue: 0,0:00:05.94,0:00:06.65,Caption,,0,0,0,,is telling you.
+Dialogue: 0,0:00:07.07,0:00:08.22,Caption,,0,0,0,,The bulbs are outside,
+Dialogue: 0,0:00:08.32,0:00:08.99,Caption,,0,0,0,,out of sight.
+Dialogue: 0,0:00:09.09,0:00:09.75,Caption,,0,0,0,,All you see
+Dialogue: 0,0:00:09.77,0:00:10.46,Caption,,0,0,0,,is the arrow.
+Dialogue: 0,0:00:10.56,0:00:11.12,Caption,,0,0,0,,So how does
+Dialogue: 0,0:00:11.13,0:00:11.74,Caption,,0,0,0,,the car know?
+Dialogue: 0,0:00:12.16,0:00:13.21,Caption,,0,0,0,,It measures the current.
+Dialogue: 0,0:00:13.31,0:00:14.75,Caption,,0,0,0,,Two 21-watt bulbs
+Dialogue: 0,0:00:14.76,0:00:15.56,Caption,,0,0,0,,at twelve volts
+Dialogue: 0,0:00:15.58,0:00:17.44,Caption,,0,0,0,,draw 3.5 amps.
+Dialogue: 0,0:00:17.54,0:00:19.84,Caption,,0,0,0,,One dies, 1.75.
+Dialogue: 0,0:00:19.94,0:00:20.49,Caption,,0,0,0,,Perfect?
+Dialogue: 0,0:00:20.59,0:00:21.31,Caption,,0,0,0,,Not quite.
+Dialogue: 0,0:00:21.41,0:00:22.80,Caption,,0,0,0,,The other still shines.
+Dialogue: 0,0:00:23.22,0:00:23.76,Caption,,0,0,0,,So the current
+Dialogue: 0,0:00:23.77,0:00:24.24,Caption,,0,0,0,,runs through
+Dialogue: 0,0:00:24.25,0:00:25.62,Caption,,0,0,0,,a 30-milliohm shunt.
+Dialogue: 0,0:00:25.72,0:00:26.55,Caption,,0,0,0,,That's the shunt.
+Dialogue: 0,0:00:26.65,0:00:27.47,Caption,,0,0,0,,Two bulbs put
+Dialogue: 0,0:00:27.48,0:00:28.09,Caption,,0,0,0,,about a tenth
+Dialogue: 0,0:00:28.10,0:00:28.54,Caption,,0,0,0,,of a volt
+Dialogue: 0,0:00:28.55,0:00:29.11,Caption,,0,0,0,,across it,
+Dialogue: 0,0:00:29.21,0:00:29.75,Caption,,0,0,0,,one bulb,
+Dialogue: 0,0:00:29.85,0:00:30.38,Caption,,0,0,0,,half that.
+Dialogue: 0,0:00:30.80,0:00:31.86,Caption,,0,0,0,,The comparator trips
+Dialogue: 0,0:00:31.87,0:00:33.23,Caption,,0,0,0,,at 81 millivolts,
+Dialogue: 0,0:00:33.32,0:00:34.70,Caption,,0,0,0,,2.7 amps,
+Dialogue: 0,0:00:34.80,0:00:35.48,Caption,,0,0,0,,right in the middle.
+Dialogue: 0,0:00:35.58,0:00:36.76,Caption,,0,0,0,,That's the comparator.
+Dialogue: 0,0:00:36.86,0:00:37.94,Caption,,0,0,0,,The oscillator runs
+Dialogue: 0,0:00:37.96,0:00:39.82,Caption,,0,0,0,,2.2 times faster,
+Dialogue: 0,0:00:39.92,0:00:40.45,Caption,,0,0,0,,and the arrow
+Dialogue: 0,0:00:40.46,0:00:41.21,Caption,,0,0,0,,races with it.
+Dialogue: 0,0:00:41.63,0:00:42.54,Caption,,0,0,0,,So the fast blink
+Dialogue: 0,0:00:42.57,0:00:43.44,Caption,,0,0,0,,isn't a failure.
+Dialogue: 0,0:00:43.54,0:00:44.40,Caption,,0,0,0,,It's the alarm.
+Dialogue: 0,0:00:44.50,0:00:44.93,Caption,,0,0,0,,It never
+Dialogue: 0,0:00:44.94,0:00:45.73,Caption,,0,0,0,,checks the bulb,
+Dialogue: 0,0:00:45.83,0:00:46.61,Caption,,0,0,0,,only the current.
+Dialogue: 0,0:00:46.71,0:00:47.64,Caption,,0,0,0,,Put in an LED
+Dialogue: 0,0:00:47.66,0:00:48.84,Caption,,0,0,0,,that draws too little,
+Dialogue: 0,0:00:48.94,0:00:49.63,Caption,,0,0,0,,and a good bulb
+Dialogue: 0,0:00:49.65,0:00:50.57,Caption,,0,0,0,,reads as dead.
+Dialogue: 0,0:00:50.99,0:00:51.45,Caption,,0,0,0,,A shunt.
+Dialogue: 0,0:00:51.55,0:00:52.50,Caption,,0,0,0,,A comparator.
+Dialogue: 0,0:00:52.60,0:00:53.56,Caption,,0,0,0,,An oscillator.
+Dialogue: 0,0:00:53.66,0:00:54.73,Caption,,0,0,0,,That's the electronic
+Dialogue: 0,0:00:54.74,0:00:55.61,Caption,,0,0,0,,flasher relay.
+Dialogue: 0,0:00:55.71,0:00:56.34,Caption,,0,0,0,,All it takes
+Dialogue: 0,0:00:56.35,0:00:56.65,Caption,,0,0,0,,to set
+Dialogue: 0,0:00:56.66,0:00:57.38,Caption,,0,0,0,,it off is...

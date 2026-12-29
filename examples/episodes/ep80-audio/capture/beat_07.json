@@ -1,0 +1,106 @@
+{
+  "text": "A shunt. A comparator. An oscillator. That's the electronic flasher relay. All it takes to set it off is...",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.276625
+    },
+    {
+      "text": "shunt",
+      "start": 0.290208,
+      "end": 0.738583
+    },
+    {
+      "text": "A",
+      "start": 1.136958,
+      "end": 1.313583
+    },
+    {
+      "text": "comparator",
+      "start": 1.327166,
+      "end": 2.088041
+    },
+    {
+      "text": "An",
+      "start": 2.482083,
+      "end": 2.713041
+    },
+    {
+      "text": "oscillator",
+      "start": 2.726625,
+      "end": 3.433166
+    },
+    {
+      "text": "That's",
+      "start": 3.827166,
+      "end": 4.112499
+    },
+    {
+      "text": "the",
+      "start": 4.126083,
+      "end": 4.221208
+    },
+    {
+      "text": "electronic",
+      "start": 4.234791,
+      "end": 4.900541
+    },
+    {
+      "text": "flasher",
+      "start": 4.914125,
+      "end": 5.376083
+    },
+    {
+      "text": "relay",
+      "start": 5.389666,
+      "end": 5.783707
+    },
+    {
+      "text": "All",
+      "start": 6.177708,
+      "end": 6.449458
+    },
+    {
+      "text": "it",
+      "start": 6.463041,
+      "end": 6.544582
+    },
+    {
+      "text": "takes",
+      "start": 6.558166,
+      "end": 6.802749
+    },
+    {
+      "text": "to",
+      "start": 6.816291,
+      "end": 6.884207
+    },
+    {
+      "text": "set",
+      "start": 6.897833,
+      "end": 7.115208
+    },
+    {
+      "text": "it",
+      "start": 7.128791,
+      "end": 7.210332
+    },
+    {
+      "text": "off",
+      "start": 7.223916,
+      "end": 7.549999
+    },
+    {
+      "text": "is",
+      "start": 7.563583,
+      "end": 7.848916
+    }
+  ],
+  "duration": 8.64,
+  "audio_sha256": "068226cc4f4f8fbe431d18c3f490f7b4f54af4faf87133b72d7acb9bb0e435e2",
+  "available_seconds": 6.267999999999994,
+  "fits": false
+}

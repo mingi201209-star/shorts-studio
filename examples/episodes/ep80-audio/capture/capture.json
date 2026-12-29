@@ -1,0 +1,935 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "Your turn signal suddenly blinks more than twice as fast. Not a glitch \u2014 one bulb is out, and the car is telling you.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Your",
+          "start": 0.1,
+          "end": 0.317375
+        },
+        {
+          "text": "turn",
+          "start": 0.330958,
+          "end": 0.643458
+        },
+        {
+          "text": "signal",
+          "start": 0.657083,
+          "end": 1.037499
+        },
+        {
+          "text": "suddenly",
+          "start": 1.051083,
+          "end": 1.540208
+        },
+        {
+          "text": "blinks",
+          "start": 1.553791,
+          "end": 1.920624
+        },
+        {
+          "text": "more",
+          "start": 1.93425,
+          "end": 2.178833
+        },
+        {
+          "text": "than",
+          "start": 2.192375,
+          "end": 2.32825
+        },
+        {
+          "text": "twice",
+          "start": 2.341833,
+          "end": 2.735874
+        },
+        {
+          "text": "as",
+          "start": 2.749458,
+          "end": 2.871749
+        },
+        {
+          "text": "fast",
+          "start": 2.885333,
+          "end": 3.469583
+        },
+        {
+          "text": "Not",
+          "start": 3.867916,
+          "end": 4.112499
+        },
+        {
+          "text": "a",
+          "start": 4.126083,
+          "end": 4.166833
+        },
+        {
+          "text": "glitch",
+          "start": 4.180416,
+          "end": 4.723874
+        },
+        {
+          "text": "one",
+          "start": 4.927708,
+          "end": 5.158666
+        },
+        {
+          "text": "bulb",
+          "start": 5.172291,
+          "end": 5.484791
+        },
+        {
+          "text": "is",
+          "start": 5.511958,
+          "end": 5.674999
+        },
+        {
+          "text": "out",
+          "start": 5.688583,
+          "end": 5.946749
+        },
+        {
+          "text": "and",
+          "start": 6.34075,
+          "end": 6.395083
+        },
+        {
+          "text": "the",
+          "start": 6.408708,
+          "end": 6.503833
+        },
+        {
+          "text": "car",
+          "start": 6.517375,
+          "end": 6.829875
+        },
+        {
+          "text": "is",
+          "start": 6.843458,
+          "end": 6.965749
+        },
+        {
+          "text": "telling",
+          "start": 6.979333,
+          "end": 7.305416
+        },
+        {
+          "text": "you",
+          "start": 7.319041,
+          "end": 7.549999
+        }
+      ],
+      "duration": 7.944,
+      "audio_sha256": "35675c2472eb027d075403ae1a16bd05347b050cfccbb07975e72f53bc41e3cd",
+      "available_seconds": 6.692,
+      "fits": false
+    },
+    {
+      "text": "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "bulbs",
+          "start": 0.303791,
+          "end": 0.629874
+        },
+        {
+          "text": "are",
+          "start": 0.643458,
+          "end": 0.765749
+        },
+        {
+          "text": "outside",
+          "start": 0.779333,
+          "end": 1.417916
+        },
+        {
+          "text": "out",
+          "start": 1.811958,
+          "end": 1.907083
+        },
+        {
+          "text": "of",
+          "start": 1.920666,
+          "end": 2.002207
+        },
+        {
+          "text": "sight",
+          "start": 2.01575,
+          "end": 2.477708
+        },
+        {
+          "text": "All",
+          "start": 2.876083,
+          "end": 3.134249
+        },
+        {
+          "text": "you",
+          "start": 3.147833,
+          "end": 3.242958
+        },
+        {
+          "text": "see",
+          "start": 3.256541,
+          "end": 3.541874
+        },
+        {
+          "text": "is",
+          "start": 3.555416,
+          "end": 3.664124
+        },
+        {
+          "text": "the",
+          "start": 3.677708,
+          "end": 3.772833
+        },
+        {
+          "text": "arrow",
+          "start": 3.786416,
+          "end": 4.248374
+        },
+        {
+          "text": "So",
+          "start": 4.642375,
+          "end": 4.886958
+        },
+        {
+          "text": "how",
+          "start": 4.900541,
+          "end": 5.049999
+        },
+        {
+          "text": "does",
+          "start": 5.063583,
+          "end": 5.199458
+        },
+        {
+          "text": "the",
+          "start": 5.213041,
+          "end": 5.308166
+        },
+        {
+          "text": "car",
+          "start": 5.32175,
+          "end": 5.579916
+        },
+        {
+          "text": "know",
+          "start": 5.593458,
+          "end": 5.824416
+        }
+      ],
+      "duration": 6.24,
+      "audio_sha256": "a5323814374cd58880378aa04ad2e7cb1ad45388d124f90d98dc61c84f494985",
+      "available_seconds": 5.164000000000001,
+      "fits": false
+    },
+    {
+      "text": "It measures the current. Two 21-watt bulbs at twelve volts draw 3.5 amps. One dies \u2014 1.75. Perfect? Not quite. The other still shines.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "measures",
+          "start": 0.303791,
+          "end": 0.738582
+        },
+        {
+          "text": "the",
+          "start": 0.752166,
+          "end": 0.847291
+        },
+        {
+          "text": "current",
+          "start": 0.860875,
+          "end": 1.30925
+        },
+        {
+          "text": "Two",
+          "start": 1.707625,
+          "end": 1.979375
+        },
+        {
+          "text": "21-watt",
+          "start": 1.992916,
+          "end": 2.808124
+        },
+        {
+          "text": "bulbs",
+          "start": 2.82175,
+          "end": 3.147833
+        },
+        {
+          "text": "at",
+          "start": 3.161416,
+          "end": 3.242957
+        },
+        {
+          "text": "twelve",
+          "start": 3.256541,
+          "end": 3.636957
+        },
+        {
+          "text": "volts",
+          "start": 3.650541,
+          "end": 3.963041
+        },
+        {
+          "text": "draw",
+          "start": 3.976625,
+          "end": 4.302708
+        },
+        {
+          "text": "3.5",
+          "start": 4.329875,
+          "end": 5.416832
+        },
+        {
+          "text": "amps",
+          "start": 5.430416,
+          "end": 5.838041
+        },
+        {
+          "text": "One",
+          "start": 6.232083,
+          "end": 6.571749
+        },
+        {
+          "text": "dies",
+          "start": 6.585333,
+          "end": 7.020124
+        },
+        {
+          "text": "1.75",
+          "start": 7.155958,
+          "end": 8.569041
+        },
+        {
+          "text": "Perfect",
+          "start": 8.963041,
+          "end": 9.520124
+        },
+        {
+          "text": "Not",
+          "start": 9.914125,
+          "end": 10.199458
+        },
+        {
+          "text": "quite",
+          "start": 10.213041,
+          "end": 10.634249
+        },
+        {
+          "text": "The",
+          "start": 11.02825,
+          "end": 11.259208
+        },
+        {
+          "text": "other",
+          "start": 11.272833,
+          "end": 11.503791
+        },
+        {
+          "text": "still",
+          "start": 11.517375,
+          "end": 11.775541
+        },
+        {
+          "text": "shines",
+          "start": 11.789125,
+          "end": 12.414125
+        }
+      ],
+      "duration": 12.816,
+      "audio_sha256": "0b1146170ab2e09b2b517d1b6430f4cd8c5620a4f7981b60a8b06fa3b3442d8a",
+      "available_seconds": 7.763999999999999,
+      "fits": false
+    },
+    {
+      "text": "So the current runs through a 30-milliohm shunt. That's the shunt. Two bulbs put about a tenth of a volt across it \u2014 one bulb, half that.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.344583
+        },
+        {
+          "text": "the",
+          "start": 0.358166,
+          "end": 0.439707
+        },
+        {
+          "text": "current",
+          "start": 0.45325,
+          "end": 0.820083
+        },
+        {
+          "text": "runs",
+          "start": 0.833708,
+          "end": 1.132624
+        },
+        {
+          "text": "through",
+          "start": 1.146208,
+          "end": 1.295666
+        },
+        {
+          "text": "a",
+          "start": 1.30925,
+          "end": 1.404375
+        },
+        {
+          "text": "30-milliohm",
+          "start": 1.417916,
+          "end": 2.24675
+        },
+        {
+          "text": "shunt",
+          "start": 2.260333,
+          "end": 2.681541
+        },
+        {
+          "text": "That's",
+          "start": 3.079875,
+          "end": 3.365208
+        },
+        {
+          "text": "the",
+          "start": 3.378791,
+          "end": 3.473916
+        },
+        {
+          "text": "shunt",
+          "start": 3.4875,
+          "end": 3.908708
+        },
+        {
+          "text": "Two",
+          "start": 4.302708,
+          "end": 4.588041
+        },
+        {
+          "text": "bulbs",
+          "start": 4.601625,
+          "end": 4.941291
+        },
+        {
+          "text": "put",
+          "start": 4.954875,
+          "end": 5.117916
+        },
+        {
+          "text": "about",
+          "start": 5.131541,
+          "end": 5.376124
+        },
+        {
+          "text": "a",
+          "start": 5.389666,
+          "end": 5.443999
+        },
+        {
+          "text": "tenth",
+          "start": 5.457625,
+          "end": 5.742958
+        },
+        {
+          "text": "of",
+          "start": 5.756541,
+          "end": 5.824457
+        },
+        {
+          "text": "a",
+          "start": 5.838041,
+          "end": 5.905957
+        },
+        {
+          "text": "volt",
+          "start": 5.919583,
+          "end": 6.191333
+        },
+        {
+          "text": "across",
+          "start": 6.204875,
+          "end": 6.6125
+        },
+        {
+          "text": "it",
+          "start": 6.626083,
+          "end": 6.761958
+        },
+        {
+          "text": "one",
+          "start": 7.115208,
+          "end": 7.318999
+        },
+        {
+          "text": "bulb",
+          "start": 7.332625,
+          "end": 7.658708
+        },
+        {
+          "text": "half",
+          "start": 8.052708,
+          "end": 8.256499
+        },
+        {
+          "text": "that",
+          "start": 8.270125,
+          "end": 8.582625
+        }
+      ],
+      "duration": 8.976,
+      "audio_sha256": "eab36351287679de0ecfd7954e7e751d3b106d91247247fd6d9b3467f1b522c8",
+      "available_seconds": 7.852,
+      "fits": false
+    },
+    {
+      "text": "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times faster, and the arrow races with it.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.303791
+        },
+        {
+          "text": "comparator",
+          "start": 0.317375,
+          "end": 0.983125
+        },
+        {
+          "text": "trips",
+          "start": 0.99675,
+          "end": 1.322833
+        },
+        {
+          "text": "at",
+          "start": 1.336416,
+          "end": 1.472291
+        },
+        {
+          "text": "81",
+          "start": 1.526625,
+          "end": 1.975
+        },
+        {
+          "text": "millivolts",
+          "start": 1.988583,
+          "end": 2.695124
+        },
+        {
+          "text": "2.7",
+          "start": 2.790208,
+          "end": 3.768458
+        },
+        {
+          "text": "amps",
+          "start": 3.782083,
+          "end": 4.162499
+        },
+        {
+          "text": "right",
+          "start": 4.43425,
+          "end": 4.624458
+        },
+        {
+          "text": "in",
+          "start": 4.638041,
+          "end": 4.705957
+        },
+        {
+          "text": "the",
+          "start": 4.719583,
+          "end": 4.773916
+        },
+        {
+          "text": "middle",
+          "start": 4.7875,
+          "end": 5.113583
+        },
+        {
+          "text": "That's",
+          "start": 5.511958,
+          "end": 5.783708
+        },
+        {
+          "text": "the",
+          "start": 5.797291,
+          "end": 5.892416
+        },
+        {
+          "text": "comparator",
+          "start": 5.905958,
+          "end": 6.693999
+        },
+        {
+          "text": "The",
+          "start": 7.088041,
+          "end": 7.305416
+        },
+        {
+          "text": "oscillator",
+          "start": 7.319041,
+          "end": 7.916874
+        },
+        {
+          "text": "runs",
+          "start": 7.930416,
+          "end": 8.174999
+        },
+        {
+          "text": "2.2",
+          "start": 8.188583,
+          "end": 9.0581239
+        },
+        {
+          "text": "times",
+          "start": 9.07175,
+          "end": 9.438583
+        },
+        {
+          "text": "faster",
+          "start": 9.452166,
+          "end": 10.049999
+        },
+        {
+          "text": "and",
+          "start": 10.3625,
+          "end": 10.416833
+        },
+        {
+          "text": "the",
+          "start": 10.430416,
+          "end": 10.539124
+        },
+        {
+          "text": "arrow",
+          "start": 10.552708,
+          "end": 10.892374
+        },
+        {
+          "text": "races",
+          "start": 10.905958,
+          "end": 11.286374
+        },
+        {
+          "text": "with",
+          "start": 11.3,
+          "end": 11.490208
+        },
+        {
+          "text": "it",
+          "start": 11.503791,
+          "end": 11.653249
+        }
+      ],
+      "duration": 12.048,
+      "audio_sha256": "12707febb9ed6f60eab3f971aa9cbcc8f8a1ef87bb8634697e84085be0195e0b",
+      "available_seconds": 9.180000000000003,
+      "fits": false
+    },
+    {
+      "text": "So the fast blink isn't a failure. It's the alarm. It never checks the bulb \u2014 only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.330958
+        },
+        {
+          "text": "the",
+          "start": 0.344583,
+          "end": 0.439708
+        },
+        {
+          "text": "fast",
+          "start": 0.45325,
+          "end": 0.833666
+        },
+        {
+          "text": "blink",
+          "start": 0.847291,
+          "end": 1.186957
+        },
+        {
+          "text": "isn't",
+          "start": 1.214125,
+          "end": 1.458708
+        },
+        {
+          "text": "a",
+          "start": 1.472291,
+          "end": 1.499457
+        },
+        {
+          "text": "failure",
+          "start": 1.513041,
+          "end": 2.083707
+        },
+        {
+          "text": "It's",
+          "start": 2.482083,
+          "end": 2.740249
+        },
+        {
+          "text": "the",
+          "start": 2.753791,
+          "end": 2.848916
+        },
+        {
+          "text": "alarm",
+          "start": 2.8625,
+          "end": 3.338041
+        },
+        {
+          "text": "It",
+          "start": 3.732083,
+          "end": 3.922291
+        },
+        {
+          "text": "never",
+          "start": 3.935875,
+          "end": 4.166833
+        },
+        {
+          "text": "checks",
+          "start": 4.180416,
+          "end": 4.492916
+        },
+        {
+          "text": "the",
+          "start": 4.506541,
+          "end": 4.615249
+        },
+        {
+          "text": "bulb",
+          "start": 4.628791,
+          "end": 4.968457
+        },
+        {
+          "text": "only",
+          "start": 5.280958,
+          "end": 5.498333
+        },
+        {
+          "text": "the",
+          "start": 5.511958,
+          "end": 5.607083
+        },
+        {
+          "text": "current",
+          "start": 5.620666,
+          "end": 6.055457
+        },
+        {
+          "text": "Put",
+          "start": 6.449458,
+          "end": 6.653249
+        },
+        {
+          "text": "in",
+          "start": 6.666833,
+          "end": 6.734749
+        },
+        {
+          "text": "an",
+          "start": 6.748375,
+          "end": 6.857083
+        },
+        {
+          "text": "LED",
+          "start": 6.870666,
+          "end": 7.386957
+        },
+        {
+          "text": "that",
+          "start": 7.400541,
+          "end": 7.549999
+        },
+        {
+          "text": "draws",
+          "start": 7.563583,
+          "end": 8.039124
+        },
+        {
+          "text": "too",
+          "start": 8.052708,
+          "end": 8.310874
+        },
+        {
+          "text": "little",
+          "start": 8.324458,
+          "end": 8.582624
+        },
+        {
+          "text": "and",
+          "start": 8.881541,
+          "end": 8.949457
+        },
+        {
+          "text": "a",
+          "start": 8.963041,
+          "end": 9.017374
+        },
+        {
+          "text": "good",
+          "start": 9.030958,
+          "end": 9.248333
+        },
+        {
+          "text": "bulb",
+          "start": 9.261958,
+          "end": 9.574458
+        },
+        {
+          "text": "reads",
+          "start": 9.588041,
+          "end": 9.927707
+        },
+        {
+          "text": "as",
+          "start": 9.941291,
+          "end": 10.090749
+        },
+        {
+          "text": "dead",
+          "start": 10.104333,
+          "end": 10.511958
+        }
+      ],
+      "duration": 10.92,
+      "audio_sha256": "6524b8517005276d8bbd2f6537bcbc1172e115dcf7bfee4eb851360bb4a5a220",
+      "available_seconds": 9.348000000000006,
+      "fits": false
+    },
+    {
+      "text": "A shunt. A comparator. An oscillator. That's the electronic flasher relay. All it takes to set it off is...",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.276625
+        },
+        {
+          "text": "shunt",
+          "start": 0.290208,
+          "end": 0.738583
+        },
+        {
+          "text": "A",
+          "start": 1.136958,
+          "end": 1.313583
+        },
+        {
+          "text": "comparator",
+          "start": 1.327166,
+          "end": 2.088041
+        },
+        {
+          "text": "An",
+          "start": 2.482083,
+          "end": 2.713041
+        },
+        {
+          "text": "oscillator",
+          "start": 2.726625,
+          "end": 3.433166
+        },
+        {
+          "text": "That's",
+          "start": 3.827166,
+          "end": 4.112499
+        },
+        {
+          "text": "the",
+          "start": 4.126083,
+          "end": 4.221208
+        },
+        {
+          "text": "electronic",
+          "start": 4.234791,
+          "end": 4.900541
+        },
+        {
+          "text": "flasher",
+          "start": 4.914125,
+          "end": 5.376083
+        },
+        {
+          "text": "relay",
+          "start": 5.389666,
+          "end": 5.783707
+        },
+        {
+          "text": "All",
+          "start": 6.177708,
+          "end": 6.449458
+        },
+        {
+          "text": "it",
+          "start": 6.463041,
+          "end": 6.544582
+        },
+        {
+          "text": "takes",
+          "start": 6.558166,
+          "end": 6.802749
+        },
+        {
+          "text": "to",
+          "start": 6.816291,
+          "end": 6.884207
+        },
+        {
+          "text": "set",
+          "start": 6.897833,
+          "end": 7.115208
+        },
+        {
+          "text": "it",
+          "start": 7.128791,
+          "end": 7.210332
+        },
+        {
+          "text": "off",
+          "start": 7.223916,
+          "end": 7.549999
+        },
+        {
+          "text": "is",
+          "start": 7.563583,
+          "end": 7.848916
+        }
+      ],
+      "duration": 8.64,
+      "audio_sha256": "068226cc4f4f8fbe431d18c3f490f7b4f54af4faf87133b72d7acb9bb0e435e2",
+      "available_seconds": 6.267999999999994,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 67.584,
+  "target_seconds": 30,
+  "production_approved": false
+}
