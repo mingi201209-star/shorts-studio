@@ -1,0 +1,126 @@
+{
+  "text": "But it normally opens after the power stroke \u2014 not at the top. The camshaft gets an extra lobe. That's the dedicated cam lobe.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "But",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "it",
+      "start": 0.303791,
+      "end": 0.398916
+    },
+    {
+      "text": "normally",
+      "start": 0.4125,
+      "end": 0.901625
+    },
+    {
+      "text": "opens",
+      "start": 0.915208,
+      "end": 1.268458
+    },
+    {
+      "text": "after",
+      "start": 1.282083,
+      "end": 1.567416
+    },
+    {
+      "text": "the",
+      "start": 1.580958,
+      "end": 1.662499
+    },
+    {
+      "text": "power",
+      "start": 1.676083,
+      "end": 2.097291
+    },
+    {
+      "text": "stroke",
+      "start": 2.110875,
+      "end": 2.504916
+    },
+    {
+      "text": "not",
+      "start": 2.844583,
+      "end": 3.034791
+    },
+    {
+      "text": "at",
+      "start": 3.048375,
+      "end": 3.102708
+    },
+    {
+      "text": "the",
+      "start": 3.116291,
+      "end": 3.184207
+    },
+    {
+      "text": "top",
+      "start": 3.197833,
+      "end": 3.591874
+    },
+    {
+      "text": "The",
+      "start": 3.990208,
+      "end": 4.180416
+    },
+    {
+      "text": "camshaft",
+      "start": 4.194041,
+      "end": 4.805457
+    },
+    {
+      "text": "gets",
+      "start": 4.819041,
+      "end": 5.009249
+    },
+    {
+      "text": "an",
+      "start": 5.022833,
+      "end": 5.104374
+    },
+    {
+      "text": "extra",
+      "start": 5.117916,
+      "end": 5.430416
+    },
+    {
+      "text": "lobe",
+      "start": 5.444041,
+      "end": 5.783707
+    },
+    {
+      "text": "That's",
+      "start": 6.177708,
+      "end": 6.463041
+    },
+    {
+      "text": "the",
+      "start": 6.476625,
+      "end": 6.598916
+    },
+    {
+      "text": "dedicated",
+      "start": 6.6125,
+      "end": 7.155958
+    },
+    {
+      "text": "cam",
+      "start": 7.169583,
+      "end": 7.482083
+    },
+    {
+      "text": "lobe",
+      "start": 7.495666,
+      "end": 7.848916
+    }
+  ],
+  "duration": 8.256,
+  "audio_sha256": "f3ad46bf75e16eb2c5b4d50501b1273e822d7a7b1df9405ea01ab4a80e786577",
+  "available_seconds": 7.195999999999998,
+  "fits": false
+}

@@ -1,0 +1,101 @@
+{
+  "text": "Downhill, the wheels drive the engine. Each piston squeezes the air in its cylinder \u2014 squeezing air takes work.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Downhill",
+      "start": 0.1,
+      "end": 0.725
+    },
+    {
+      "text": "the",
+      "start": 1.010333,
+      "end": 1.091874
+    },
+    {
+      "text": "wheels",
+      "start": 1.105416,
+      "end": 1.431499
+    },
+    {
+      "text": "drive",
+      "start": 1.445125,
+      "end": 1.784791
+    },
+    {
+      "text": "the",
+      "start": 1.798375,
+      "end": 1.879916
+    },
+    {
+      "text": "engine",
+      "start": 1.893458,
+      "end": 2.287499
+    },
+    {
+      "text": "Each",
+      "start": 2.685875,
+      "end": 2.998375
+    },
+    {
+      "text": "piston",
+      "start": 3.011958,
+      "end": 3.378791
+    },
+    {
+      "text": "squeezes",
+      "start": 3.392375,
+      "end": 3.963041
+    },
+    {
+      "text": "the",
+      "start": 3.976625,
+      "end": 4.085333
+    },
+    {
+      "text": "air",
+      "start": 4.098916,
+      "end": 4.329874
+    },
+    {
+      "text": "in",
+      "start": 4.343458,
+      "end": 4.452166
+    },
+    {
+      "text": "its",
+      "start": 4.46575,
+      "end": 4.588041
+    },
+    {
+      "text": "cylinder",
+      "start": 4.601625,
+      "end": 5.1315
+    },
+    {
+      "text": "squeezing",
+      "start": 5.40325,
+      "end": 5.973916
+    },
+    {
+      "text": "air",
+      "start": 5.9875,
+      "end": 6.204875
+    },
+    {
+      "text": "takes",
+      "start": 6.218458,
+      "end": 6.530958
+    },
+    {
+      "text": "work",
+      "start": 6.544583,
+      "end": 6.979374
+    }
+  ],
+  "duration": 7.392,
+  "audio_sha256": "8e6d316842a16eeb1ea1f093c8802b9eef66e923fd99797589b8fe172baf8c5b",
+  "available_seconds": 6.356,
+  "fits": false
+}

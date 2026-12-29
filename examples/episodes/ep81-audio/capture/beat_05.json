@@ -1,0 +1,121 @@
+{
+  "text": "Perfect? Not quite. Compressed air is a spring. On the way back, it pushes the piston and returns almost all that work.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Perfect",
+      "start": 0.1,
+      "end": 0.657083
+    },
+    {
+      "text": "Not",
+      "start": 1.055416,
+      "end": 1.340749
+    },
+    {
+      "text": "quite",
+      "start": 1.354333,
+      "end": 1.775541
+    },
+    {
+      "text": "Compressed",
+      "start": 2.169583,
+      "end": 2.753833
+    },
+    {
+      "text": "air",
+      "start": 2.767375,
+      "end": 2.916833
+    },
+    {
+      "text": "is",
+      "start": 2.930416,
+      "end": 3.052707
+    },
+    {
+      "text": "a",
+      "start": 3.066291,
+      "end": 3.120624
+    },
+    {
+      "text": "spring",
+      "start": 3.13425,
+      "end": 3.582625
+    },
+    {
+      "text": "On",
+      "start": 3.976625,
+      "end": 4.194
+    },
+    {
+      "text": "the",
+      "start": 4.207625,
+      "end": 4.289166
+    },
+    {
+      "text": "way",
+      "start": 4.302708,
+      "end": 4.452166
+    },
+    {
+      "text": "back",
+      "start": 4.46575,
+      "end": 4.941291
+    },
+    {
+      "text": "it",
+      "start": 5.022833,
+      "end": 5.131541
+    },
+    {
+      "text": "pushes",
+      "start": 5.145125,
+      "end": 5.525541
+    },
+    {
+      "text": "the",
+      "start": 5.539125,
+      "end": 5.63425
+    },
+    {
+      "text": "piston",
+      "start": 5.647833,
+      "end": 6.164124
+    },
+    {
+      "text": "and",
+      "start": 6.177708,
+      "end": 6.259249
+    },
+    {
+      "text": "returns",
+      "start": 6.272833,
+      "end": 6.789124
+    },
+    {
+      "text": "almost",
+      "start": 6.802708,
+      "end": 7.264666
+    },
+    {
+      "text": "all",
+      "start": 7.27825,
+      "end": 7.495625
+    },
+    {
+      "text": "that",
+      "start": 7.50925,
+      "end": 7.672291
+    },
+    {
+      "text": "work",
+      "start": 7.685875,
+      "end": 8.052708
+    }
+  ],
+  "duration": 8.448,
+  "audio_sha256": "60423c2bb76e7cdaf5b572502c7a94cf865daa00b1981e9ace10bb721b865d17",
+  "available_seconds": 6.939999999999998,
+  "fits": false
+}

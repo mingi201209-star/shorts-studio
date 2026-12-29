@@ -1,0 +1,56 @@
+{
+  "text": "Brakes? Lean on them and they overheat and fade.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Brakes",
+      "start": 0.1,
+      "end": 0.697833
+    },
+    {
+      "text": "Lean",
+      "start": 1.096208,
+      "end": 1.408708
+    },
+    {
+      "text": "on",
+      "start": 1.422291,
+      "end": 1.530999
+    },
+    {
+      "text": "them",
+      "start": 1.544583,
+      "end": 1.761958
+    },
+    {
+      "text": "and",
+      "start": 1.992916,
+      "end": 2.074457
+    },
+    {
+      "text": "they",
+      "start": 2.088041,
+      "end": 2.251082
+    },
+    {
+      "text": "overheat",
+      "start": 2.264666,
+      "end": 2.835332
+    },
+    {
+      "text": "and",
+      "start": 2.8625,
+      "end": 2.944041
+    },
+    {
+      "text": "fade",
+      "start": 2.957625,
+      "end": 3.44675
+    }
+  ],
+  "duration": 3.84,
+  "audio_sha256": "037e96ad124e1451780362bc758b26a31051dae6880cebae448adc11ebc6127e",
+  "available_seconds": 2.8440000000000003,
+  "fits": false
+}

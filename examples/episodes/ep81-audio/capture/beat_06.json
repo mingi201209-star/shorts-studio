@@ -1,0 +1,131 @@
+{
+  "text": "Unless the exhaust valve opens at the top of compression. That's the exhaust valve. The air escapes \u2014 almost none of that work comes back.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Unless",
+      "start": 0.1,
+      "end": 0.521208
+    },
+    {
+      "text": "the",
+      "start": 0.534791,
+      "end": 0.629916
+    },
+    {
+      "text": "exhaust",
+      "start": 0.643458,
+      "end": 1.173333
+    },
+    {
+      "text": "valve",
+      "start": 1.186958,
+      "end": 1.499458
+    },
+    {
+      "text": "opens",
+      "start": 1.526625,
+      "end": 1.907041
+    },
+    {
+      "text": "at",
+      "start": 1.920666,
+      "end": 2.015791
+    },
+    {
+      "text": "the",
+      "start": 2.029333,
+      "end": 2.110874
+    },
+    {
+      "text": "top",
+      "start": 2.124458,
+      "end": 2.409791
+    },
+    {
+      "text": "of",
+      "start": 2.423375,
+      "end": 2.504916
+    },
+    {
+      "text": "compression",
+      "start": 2.518458,
+      "end": 3.089124
+    },
+    {
+      "text": "That's",
+      "start": 3.4875,
+      "end": 3.772833
+    },
+    {
+      "text": "the",
+      "start": 3.786416,
+      "end": 3.881541
+    },
+    {
+      "text": "exhaust",
+      "start": 3.895125,
+      "end": 4.425
+    },
+    {
+      "text": "valve",
+      "start": 4.438583,
+      "end": 4.764666
+    },
+    {
+      "text": "The",
+      "start": 5.158708,
+      "end": 5.348916
+    },
+    {
+      "text": "air",
+      "start": 5.3625,
+      "end": 5.511958
+    },
+    {
+      "text": "escapes",
+      "start": 5.525541,
+      "end": 6.055416
+    },
+    {
+      "text": "almost",
+      "start": 6.136958,
+      "end": 6.544583
+    },
+    {
+      "text": "none",
+      "start": 6.558166,
+      "end": 6.721207
+    },
+    {
+      "text": "of",
+      "start": 6.734791,
+      "end": 6.802707
+    },
+    {
+      "text": "that",
+      "start": 6.816291,
+      "end": 6.979332
+    },
+    {
+      "text": "work",
+      "start": 6.992916,
+      "end": 7.223874
+    },
+    {
+      "text": "comes",
+      "start": 7.2375,
+      "end": 7.536416
+    },
+    {
+      "text": "back",
+      "start": 7.55,
+      "end": 7.957625
+    }
+  ],
+  "duration": 8.352,
+  "audio_sha256": "85222fcc76518093d471c3e0f54a2a28dd3f2e13ee964dfee750fb75483813fe",
+  "available_seconds": 7.868000000000002,
+  "fits": false
+}

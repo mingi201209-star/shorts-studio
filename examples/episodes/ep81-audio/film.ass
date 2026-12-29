@@ -1,0 +1,60 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,90,90,210,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.06,0:00:00.98,Caption,,0,0,0,,A 40-ton truck
+Dialogue: 0,0:00:00.99,0:00:02.00,Caption,,0,0,0,,rolls down\Na mountain,
+Dialogue: 0,0:00:02.10,0:00:03.58,Caption,,0,0,0,,barely touching\Nits brakes.
+Dialogue: 0,0:00:04.13,0:00:04.56,Caption,,0,0,0,,Brakes?
+Dialogue: 0,0:00:04.66,0:00:05.33,Caption,,0,0,0,,Lean on them
+Dialogue: 0,0:00:05.43,0:00:06.88,Caption,,0,0,0,,and they overheat\Nand fade.
+Dialogue: 0,0:00:07.30,0:00:08.06,Caption,,0,0,0,,They turn speed
+Dialogue: 0,0:00:08.07,0:00:08.59,Caption,,0,0,0,,into heat.
+Dialogue: 0,0:00:08.69,0:00:10.14,Caption,,0,0,0,,So the engine\Nis slowing it,
+Dialogue: 0,0:00:10.24,0:00:11.71,Caption,,0,0,0,,up to 600\Nhorsepower.
+Dialogue: 0,0:00:12.13,0:00:12.58,Caption,,0,0,0,,Downhill,
+Dialogue: 0,0:00:12.68,0:00:13.96,Caption,,0,0,0,,the wheels drive\Nthe engine.
+Dialogue: 0,0:00:14.06,0:00:15.33,Caption,,0,0,0,,Each piston\Nsqueezes
+Dialogue: 0,0:00:15.35,0:00:16.50,Caption,,0,0,0,,the air in\Nits cylinder,
+Dialogue: 0,0:00:16.60,0:00:18.18,Caption,,0,0,0,,squeezing air\Ntakes work.
+Dialogue: 0,0:00:18.60,0:00:19.81,Caption,,0,0,0,,Perfect?\NNot quite.
+Dialogue: 0,0:00:19.91,0:00:20.66,Caption,,0,0,0,,Compressed air
+Dialogue: 0,0:00:20.67,0:00:21.32,Caption,,0,0,0,,is a spring.
+Dialogue: 0,0:00:21.42,0:00:22.39,Caption,,0,0,0,,On the way back,
+Dialogue: 0,0:00:22.47,0:00:23.61,Caption,,0,0,0,,it pushes\Nthe piston
+Dialogue: 0,0:00:23.62,0:00:24.94,Caption,,0,0,0,,and returns\Nalmost all
+Dialogue: 0,0:00:24.95,0:00:25.50,Caption,,0,0,0,,that work.
+Dialogue: 0,0:00:25.92,0:00:27.15,Caption,,0,0,0,,Unless\Nthe exhaust valve
+Dialogue: 0,0:00:27.18,0:00:28.06,Caption,,0,0,0,,opens at the top
+Dialogue: 0,0:00:28.07,0:00:28.74,Caption,,0,0,0,,of compression.
+Dialogue: 0,0:00:28.84,0:00:30.11,Caption,,0,0,0,,That's the\Nexhaust valve.
+Dialogue: 0,0:00:30.21,0:00:31.11,Caption,,0,0,0,,The air escapes,
+Dialogue: 0,0:00:31.19,0:00:32.28,Caption,,0,0,0,,almost none of\Nthat work
+Dialogue: 0,0:00:32.29,0:00:33.01,Caption,,0,0,0,,comes back.
+Dialogue: 0,0:00:33.43,0:00:34.43,Caption,,0,0,0,,But it normally\Nopens
+Dialogue: 0,0:00:34.45,0:00:35.67,Caption,,0,0,0,,after the power\Nstroke,
+Dialogue: 0,0:00:35.77,0:00:36.52,Caption,,0,0,0,,not at the top.
+Dialogue: 0,0:00:36.62,0:00:37.63,Caption,,0,0,0,,The camshaft\Ngets
+Dialogue: 0,0:00:37.65,0:00:38.41,Caption,,0,0,0,,an extra lobe.
+Dialogue: 0,0:00:38.51,0:00:39.49,Caption,,0,0,0,,That's the\Ndedicated
+Dialogue: 0,0:00:39.50,0:00:40.18,Caption,,0,0,0,,cam lobe.
+Dialogue: 0,0:00:40.60,0:00:41.37,Caption,,0,0,0,,That lobe opens
+Dialogue: 0,0:00:41.39,0:00:42.46,Caption,,0,0,0,,the valve twice:
+Dialogue: 0,0:00:42.56,0:00:43.78,Caption,,0,0,0,,pre-charge\Non intake,
+Dialogue: 0,0:00:43.88,0:00:44.81,Caption,,0,0,0,,release at the top,
+Dialogue: 0,0:00:44.91,0:00:46.24,Caption,,0,0,0,,only when\Nthe brake is on.
+Dialogue: 0,0:00:46.66,0:00:47.45,Caption,,0,0,0,,Exhaust valve.
+Dialogue: 0,0:00:47.55,0:00:48.34,Caption,,0,0,0,,Extra lobe.
+Dialogue: 0,0:00:48.44,0:00:48.96,Caption,,0,0,0,,Air out.
+Dialogue: 0,0:00:49.21,0:00:50.44,Caption,,0,0,0,,That's a\Ncompression-release
+Dialogue: 0,0:00:50.46,0:00:51.16,Caption,,0,0,0,,engine brake.
+Dialogue: 0,0:00:51.26,0:00:52.28,Caption,,0,0,0,,It's a Jake Brake.
+Dialogue: 0,0:00:52.38,0:00:53.13,Caption,,0,0,0,,And it starts
+Dialogue: 0,0:00:53.14,0:00:54.41,Caption,,0,0,0,,as the piston\Nreaches...

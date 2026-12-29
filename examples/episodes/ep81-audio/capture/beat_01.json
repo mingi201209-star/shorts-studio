@@ -1,0 +1,66 @@
+{
+  "text": "A 40-ton truck rolls down a mountain, barely touching its brakes.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.276625
+    },
+    {
+      "text": "40-ton",
+      "start": 0.290208,
+      "end": 0.8064989
+    },
+    {
+      "text": "truck",
+      "start": 0.820125,
+      "end": 1.186958
+    },
+    {
+      "text": "rolls",
+      "start": 1.200541,
+      "end": 1.485874
+    },
+    {
+      "text": "down",
+      "start": 1.499458,
+      "end": 1.716833
+    },
+    {
+      "text": "a",
+      "start": 1.730416,
+      "end": 1.757582
+    },
+    {
+      "text": "mountain",
+      "start": 1.771208,
+      "end": 2.205999
+    },
+    {
+      "text": "barely",
+      "start": 2.586416,
+      "end": 2.953249
+    },
+    {
+      "text": "touching",
+      "start": 2.966833,
+      "end": 3.360874
+    },
+    {
+      "text": "its",
+      "start": 3.374458,
+      "end": 3.510333
+    },
+    {
+      "text": "brakes",
+      "start": 3.523916,
+      "end": 4.067374
+    }
+  ],
+  "duration": 4.464,
+  "audio_sha256": "adfd1557a8aaa86ad3ef4f41464075db5f15374b1b7111097f75061fd57f982c",
+  "available_seconds": 3.796,
+  "fits": false
+}

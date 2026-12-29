@@ -1,0 +1,106 @@
+{
+  "text": "That lobe opens the valve twice: pre-charge on intake, release at the top \u2014 only when the brake is on.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "That",
+      "start": 0.1,
+      "end": 0.344583
+    },
+    {
+      "text": "lobe",
+      "start": 0.358166,
+      "end": 0.684249
+    },
+    {
+      "text": "opens",
+      "start": 0.725,
+      "end": 1.051083
+    },
+    {
+      "text": "the",
+      "start": 1.064666,
+      "end": 1.159791
+    },
+    {
+      "text": "valve",
+      "start": 1.173375,
+      "end": 1.513041
+    },
+    {
+      "text": "twice",
+      "start": 1.526625,
+      "end": 2.138041
+    },
+    {
+      "text": "pre-charge",
+      "start": 2.423375,
+      "end": 2.994041
+    },
+    {
+      "text": "on",
+      "start": 3.007625,
+      "end": 3.1435
+    },
+    {
+      "text": "intake",
+      "start": 3.157083,
+      "end": 3.646208
+    },
+    {
+      "text": "release",
+      "start": 4.067375,
+      "end": 4.420625
+    },
+    {
+      "text": "at",
+      "start": 4.43425,
+      "end": 4.515791
+    },
+    {
+      "text": "the",
+      "start": 4.529333,
+      "end": 4.610874
+    },
+    {
+      "text": "top",
+      "start": 4.624458,
+      "end": 4.991291
+    },
+    {
+      "text": "only",
+      "start": 5.358166,
+      "end": 5.602749
+    },
+    {
+      "text": "when",
+      "start": 5.616291,
+      "end": 5.738582
+    },
+    {
+      "text": "the",
+      "start": 5.752166,
+      "end": 5.833707
+    },
+    {
+      "text": "brake",
+      "start": 5.847291,
+      "end": 6.173374
+    },
+    {
+      "text": "is",
+      "start": 6.186958,
+      "end": 6.322833
+    },
+    {
+      "text": "on",
+      "start": 6.336416,
+      "end": 6.689666
+    }
+  ],
+  "duration": 7.104,
+  "audio_sha256": "2521520b404015d025ee80fe476b4e6b103c9152644e66428a6ba14ef64d62c9",
+  "available_seconds": 5.811999999999998,
+  "fits": false
+}

@@ -1,0 +1,922 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "A 40-ton truck rolls down a mountain, barely touching its brakes.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.276625
+        },
+        {
+          "text": "40-ton",
+          "start": 0.290208,
+          "end": 0.8064989
+        },
+        {
+          "text": "truck",
+          "start": 0.820125,
+          "end": 1.186958
+        },
+        {
+          "text": "rolls",
+          "start": 1.200541,
+          "end": 1.485874
+        },
+        {
+          "text": "down",
+          "start": 1.499458,
+          "end": 1.716833
+        },
+        {
+          "text": "a",
+          "start": 1.730416,
+          "end": 1.757582
+        },
+        {
+          "text": "mountain",
+          "start": 1.771208,
+          "end": 2.205999
+        },
+        {
+          "text": "barely",
+          "start": 2.586416,
+          "end": 2.953249
+        },
+        {
+          "text": "touching",
+          "start": 2.966833,
+          "end": 3.360874
+        },
+        {
+          "text": "its",
+          "start": 3.374458,
+          "end": 3.510333
+        },
+        {
+          "text": "brakes",
+          "start": 3.523916,
+          "end": 4.067374
+        }
+      ],
+      "duration": 4.464,
+      "audio_sha256": "adfd1557a8aaa86ad3ef4f41464075db5f15374b1b7111097f75061fd57f982c",
+      "available_seconds": 3.796,
+      "fits": false
+    },
+    {
+      "text": "Brakes? Lean on them and they overheat and fade.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Brakes",
+          "start": 0.1,
+          "end": 0.697833
+        },
+        {
+          "text": "Lean",
+          "start": 1.096208,
+          "end": 1.408708
+        },
+        {
+          "text": "on",
+          "start": 1.422291,
+          "end": 1.530999
+        },
+        {
+          "text": "them",
+          "start": 1.544583,
+          "end": 1.761958
+        },
+        {
+          "text": "and",
+          "start": 1.992916,
+          "end": 2.074457
+        },
+        {
+          "text": "they",
+          "start": 2.088041,
+          "end": 2.251082
+        },
+        {
+          "text": "overheat",
+          "start": 2.264666,
+          "end": 2.835332
+        },
+        {
+          "text": "and",
+          "start": 2.8625,
+          "end": 2.944041
+        },
+        {
+          "text": "fade",
+          "start": 2.957625,
+          "end": 3.44675
+        }
+      ],
+      "duration": 3.84,
+      "audio_sha256": "037e96ad124e1451780362bc758b26a31051dae6880cebae448adc11ebc6127e",
+      "available_seconds": 2.8440000000000003,
+      "fits": false
+    },
+    {
+      "text": "They turn speed into heat. So the engine is slowing it \u2014 up to 600 horsepower.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "They",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "turn",
+          "start": 0.303791,
+          "end": 0.670624
+        },
+        {
+          "text": "speed",
+          "start": 0.68425,
+          "end": 1.0375
+        },
+        {
+          "text": "into",
+          "start": 1.051083,
+          "end": 1.186958
+        },
+        {
+          "text": "heat",
+          "start": 1.200541,
+          "end": 1.567374
+        },
+        {
+          "text": "So",
+          "start": 1.96575,
+          "end": 2.210333
+        },
+        {
+          "text": "the",
+          "start": 2.223916,
+          "end": 2.332624
+        },
+        {
+          "text": "engine",
+          "start": 2.346208,
+          "end": 2.672291
+        },
+        {
+          "text": "is",
+          "start": 2.699458,
+          "end": 2.821749
+        },
+        {
+          "text": "slowing",
+          "start": 2.835333,
+          "end": 3.310874
+        },
+        {
+          "text": "it",
+          "start": 3.324458,
+          "end": 3.419583
+        },
+        {
+          "text": "up",
+          "start": 3.854333,
+          "end": 3.922249
+        },
+        {
+          "text": "to",
+          "start": 3.935875,
+          "end": 4.003791
+        },
+        {
+          "text": "600",
+          "start": 4.017375,
+          "end": 4.6016239
+        },
+        {
+          "text": "horsepower",
+          "start": 4.615208,
+          "end": 5.321749
+        }
+      ],
+      "duration": 5.736,
+      "audio_sha256": "5fd964c6533bc94156f97916982294799f4f8e9d45393ccbaa385f49820a8d50",
+      "available_seconds": 4.468,
+      "fits": false
+    },
+    {
+      "text": "Downhill, the wheels drive the engine. Each piston squeezes the air in its cylinder \u2014 squeezing air takes work.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Downhill",
+          "start": 0.1,
+          "end": 0.725
+        },
+        {
+          "text": "the",
+          "start": 1.010333,
+          "end": 1.091874
+        },
+        {
+          "text": "wheels",
+          "start": 1.105416,
+          "end": 1.431499
+        },
+        {
+          "text": "drive",
+          "start": 1.445125,
+          "end": 1.784791
+        },
+        {
+          "text": "the",
+          "start": 1.798375,
+          "end": 1.879916
+        },
+        {
+          "text": "engine",
+          "start": 1.893458,
+          "end": 2.287499
+        },
+        {
+          "text": "Each",
+          "start": 2.685875,
+          "end": 2.998375
+        },
+        {
+          "text": "piston",
+          "start": 3.011958,
+          "end": 3.378791
+        },
+        {
+          "text": "squeezes",
+          "start": 3.392375,
+          "end": 3.963041
+        },
+        {
+          "text": "the",
+          "start": 3.976625,
+          "end": 4.085333
+        },
+        {
+          "text": "air",
+          "start": 4.098916,
+          "end": 4.329874
+        },
+        {
+          "text": "in",
+          "start": 4.343458,
+          "end": 4.452166
+        },
+        {
+          "text": "its",
+          "start": 4.46575,
+          "end": 4.588041
+        },
+        {
+          "text": "cylinder",
+          "start": 4.601625,
+          "end": 5.1315
+        },
+        {
+          "text": "squeezing",
+          "start": 5.40325,
+          "end": 5.973916
+        },
+        {
+          "text": "air",
+          "start": 5.9875,
+          "end": 6.204875
+        },
+        {
+          "text": "takes",
+          "start": 6.218458,
+          "end": 6.530958
+        },
+        {
+          "text": "work",
+          "start": 6.544583,
+          "end": 6.979374
+        }
+      ],
+      "duration": 7.392,
+      "audio_sha256": "8e6d316842a16eeb1ea1f093c8802b9eef66e923fd99797589b8fe172baf8c5b",
+      "available_seconds": 6.356,
+      "fits": false
+    },
+    {
+      "text": "Perfect? Not quite. Compressed air is a spring. On the way back, it pushes the piston and returns almost all that work.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Perfect",
+          "start": 0.1,
+          "end": 0.657083
+        },
+        {
+          "text": "Not",
+          "start": 1.055416,
+          "end": 1.340749
+        },
+        {
+          "text": "quite",
+          "start": 1.354333,
+          "end": 1.775541
+        },
+        {
+          "text": "Compressed",
+          "start": 2.169583,
+          "end": 2.753833
+        },
+        {
+          "text": "air",
+          "start": 2.767375,
+          "end": 2.916833
+        },
+        {
+          "text": "is",
+          "start": 2.930416,
+          "end": 3.052707
+        },
+        {
+          "text": "a",
+          "start": 3.066291,
+          "end": 3.120624
+        },
+        {
+          "text": "spring",
+          "start": 3.13425,
+          "end": 3.582625
+        },
+        {
+          "text": "On",
+          "start": 3.976625,
+          "end": 4.194
+        },
+        {
+          "text": "the",
+          "start": 4.207625,
+          "end": 4.289166
+        },
+        {
+          "text": "way",
+          "start": 4.302708,
+          "end": 4.452166
+        },
+        {
+          "text": "back",
+          "start": 4.46575,
+          "end": 4.941291
+        },
+        {
+          "text": "it",
+          "start": 5.022833,
+          "end": 5.131541
+        },
+        {
+          "text": "pushes",
+          "start": 5.145125,
+          "end": 5.525541
+        },
+        {
+          "text": "the",
+          "start": 5.539125,
+          "end": 5.63425
+        },
+        {
+          "text": "piston",
+          "start": 5.647833,
+          "end": 6.164124
+        },
+        {
+          "text": "and",
+          "start": 6.177708,
+          "end": 6.259249
+        },
+        {
+          "text": "returns",
+          "start": 6.272833,
+          "end": 6.789124
+        },
+        {
+          "text": "almost",
+          "start": 6.802708,
+          "end": 7.264666
+        },
+        {
+          "text": "all",
+          "start": 7.27825,
+          "end": 7.495625
+        },
+        {
+          "text": "that",
+          "start": 7.50925,
+          "end": 7.672291
+        },
+        {
+          "text": "work",
+          "start": 7.685875,
+          "end": 8.052708
+        }
+      ],
+      "duration": 8.448,
+      "audio_sha256": "60423c2bb76e7cdaf5b572502c7a94cf865daa00b1981e9ace10bb721b865d17",
+      "available_seconds": 6.939999999999998,
+      "fits": false
+    },
+    {
+      "text": "Unless the exhaust valve opens at the top of compression. That's the exhaust valve. The air escapes \u2014 almost none of that work comes back.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Unless",
+          "start": 0.1,
+          "end": 0.521208
+        },
+        {
+          "text": "the",
+          "start": 0.534791,
+          "end": 0.629916
+        },
+        {
+          "text": "exhaust",
+          "start": 0.643458,
+          "end": 1.173333
+        },
+        {
+          "text": "valve",
+          "start": 1.186958,
+          "end": 1.499458
+        },
+        {
+          "text": "opens",
+          "start": 1.526625,
+          "end": 1.907041
+        },
+        {
+          "text": "at",
+          "start": 1.920666,
+          "end": 2.015791
+        },
+        {
+          "text": "the",
+          "start": 2.029333,
+          "end": 2.110874
+        },
+        {
+          "text": "top",
+          "start": 2.124458,
+          "end": 2.409791
+        },
+        {
+          "text": "of",
+          "start": 2.423375,
+          "end": 2.504916
+        },
+        {
+          "text": "compression",
+          "start": 2.518458,
+          "end": 3.089124
+        },
+        {
+          "text": "That's",
+          "start": 3.4875,
+          "end": 3.772833
+        },
+        {
+          "text": "the",
+          "start": 3.786416,
+          "end": 3.881541
+        },
+        {
+          "text": "exhaust",
+          "start": 3.895125,
+          "end": 4.425
+        },
+        {
+          "text": "valve",
+          "start": 4.438583,
+          "end": 4.764666
+        },
+        {
+          "text": "The",
+          "start": 5.158708,
+          "end": 5.348916
+        },
+        {
+          "text": "air",
+          "start": 5.3625,
+          "end": 5.511958
+        },
+        {
+          "text": "escapes",
+          "start": 5.525541,
+          "end": 6.055416
+        },
+        {
+          "text": "almost",
+          "start": 6.136958,
+          "end": 6.544583
+        },
+        {
+          "text": "none",
+          "start": 6.558166,
+          "end": 6.721207
+        },
+        {
+          "text": "of",
+          "start": 6.734791,
+          "end": 6.802707
+        },
+        {
+          "text": "that",
+          "start": 6.816291,
+          "end": 6.979332
+        },
+        {
+          "text": "work",
+          "start": 6.992916,
+          "end": 7.223874
+        },
+        {
+          "text": "comes",
+          "start": 7.2375,
+          "end": 7.536416
+        },
+        {
+          "text": "back",
+          "start": 7.55,
+          "end": 7.957625
+        }
+      ],
+      "duration": 8.352,
+      "audio_sha256": "85222fcc76518093d471c3e0f54a2a28dd3f2e13ee964dfee750fb75483813fe",
+      "available_seconds": 7.868000000000002,
+      "fits": false
+    },
+    {
+      "text": "But it normally opens after the power stroke \u2014 not at the top. The camshaft gets an extra lobe. That's the dedicated cam lobe.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "But",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "it",
+          "start": 0.303791,
+          "end": 0.398916
+        },
+        {
+          "text": "normally",
+          "start": 0.4125,
+          "end": 0.901625
+        },
+        {
+          "text": "opens",
+          "start": 0.915208,
+          "end": 1.268458
+        },
+        {
+          "text": "after",
+          "start": 1.282083,
+          "end": 1.567416
+        },
+        {
+          "text": "the",
+          "start": 1.580958,
+          "end": 1.662499
+        },
+        {
+          "text": "power",
+          "start": 1.676083,
+          "end": 2.097291
+        },
+        {
+          "text": "stroke",
+          "start": 2.110875,
+          "end": 2.504916
+        },
+        {
+          "text": "not",
+          "start": 2.844583,
+          "end": 3.034791
+        },
+        {
+          "text": "at",
+          "start": 3.048375,
+          "end": 3.102708
+        },
+        {
+          "text": "the",
+          "start": 3.116291,
+          "end": 3.184207
+        },
+        {
+          "text": "top",
+          "start": 3.197833,
+          "end": 3.591874
+        },
+        {
+          "text": "The",
+          "start": 3.990208,
+          "end": 4.180416
+        },
+        {
+          "text": "camshaft",
+          "start": 4.194041,
+          "end": 4.805457
+        },
+        {
+          "text": "gets",
+          "start": 4.819041,
+          "end": 5.009249
+        },
+        {
+          "text": "an",
+          "start": 5.022833,
+          "end": 5.104374
+        },
+        {
+          "text": "extra",
+          "start": 5.117916,
+          "end": 5.430416
+        },
+        {
+          "text": "lobe",
+          "start": 5.444041,
+          "end": 5.783707
+        },
+        {
+          "text": "That's",
+          "start": 6.177708,
+          "end": 6.463041
+        },
+        {
+          "text": "the",
+          "start": 6.476625,
+          "end": 6.598916
+        },
+        {
+          "text": "dedicated",
+          "start": 6.6125,
+          "end": 7.155958
+        },
+        {
+          "text": "cam",
+          "start": 7.169583,
+          "end": 7.482083
+        },
+        {
+          "text": "lobe",
+          "start": 7.495666,
+          "end": 7.848916
+        }
+      ],
+      "duration": 8.256,
+      "audio_sha256": "f3ad46bf75e16eb2c5b4d50501b1273e822d7a7b1df9405ea01ab4a80e786577",
+      "available_seconds": 7.195999999999998,
+      "fits": false
+    },
+    {
+      "text": "That lobe opens the valve twice: pre-charge on intake, release at the top \u2014 only when the brake is on.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "That",
+          "start": 0.1,
+          "end": 0.344583
+        },
+        {
+          "text": "lobe",
+          "start": 0.358166,
+          "end": 0.684249
+        },
+        {
+          "text": "opens",
+          "start": 0.725,
+          "end": 1.051083
+        },
+        {
+          "text": "the",
+          "start": 1.064666,
+          "end": 1.159791
+        },
+        {
+          "text": "valve",
+          "start": 1.173375,
+          "end": 1.513041
+        },
+        {
+          "text": "twice",
+          "start": 1.526625,
+          "end": 2.138041
+        },
+        {
+          "text": "pre-charge",
+          "start": 2.423375,
+          "end": 2.994041
+        },
+        {
+          "text": "on",
+          "start": 3.007625,
+          "end": 3.1435
+        },
+        {
+          "text": "intake",
+          "start": 3.157083,
+          "end": 3.646208
+        },
+        {
+          "text": "release",
+          "start": 4.067375,
+          "end": 4.420625
+        },
+        {
+          "text": "at",
+          "start": 4.43425,
+          "end": 4.515791
+        },
+        {
+          "text": "the",
+          "start": 4.529333,
+          "end": 4.610874
+        },
+        {
+          "text": "top",
+          "start": 4.624458,
+          "end": 4.991291
+        },
+        {
+          "text": "only",
+          "start": 5.358166,
+          "end": 5.602749
+        },
+        {
+          "text": "when",
+          "start": 5.616291,
+          "end": 5.738582
+        },
+        {
+          "text": "the",
+          "start": 5.752166,
+          "end": 5.833707
+        },
+        {
+          "text": "brake",
+          "start": 5.847291,
+          "end": 6.173374
+        },
+        {
+          "text": "is",
+          "start": 6.186958,
+          "end": 6.322833
+        },
+        {
+          "text": "on",
+          "start": 6.336416,
+          "end": 6.689666
+        }
+      ],
+      "duration": 7.104,
+      "audio_sha256": "2521520b404015d025ee80fe476b4e6b103c9152644e66428a6ba14ef64d62c9",
+      "available_seconds": 5.811999999999998,
+      "fits": false
+    },
+    {
+      "text": "Exhaust valve. Extra lobe. Air out. That's a compression-release engine brake. It's a Jake Brake. And it starts as the piston reaches...",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Exhaust",
+          "start": 0.1,
+          "end": 0.711416
+        },
+        {
+          "text": "valve",
+          "start": 0.725,
+          "end": 1.064666
+        },
+        {
+          "text": "Extra",
+          "start": 1.463041,
+          "end": 1.897832
+        },
+        {
+          "text": "lobe",
+          "start": 1.911416,
+          "end": 2.251082
+        },
+        {
+          "text": "Air",
+          "start": 2.645125,
+          "end": 2.916875
+        },
+        {
+          "text": "out",
+          "start": 2.930416,
+          "end": 3.161374
+        },
+        {
+          "text": "That's",
+          "start": 3.555416,
+          "end": 3.827166
+        },
+        {
+          "text": "a",
+          "start": 3.84075,
+          "end": 3.895083
+        },
+        {
+          "text": "compression-release",
+          "start": 3.908708,
+          "end": 4.791874
+        },
+        {
+          "text": "engine",
+          "start": 4.805416,
+          "end": 5.077166
+        },
+        {
+          "text": "brake",
+          "start": 5.09075,
+          "end": 5.511958
+        },
+        {
+          "text": "It's",
+          "start": 5.905958,
+          "end": 6.150541
+        },
+        {
+          "text": "a",
+          "start": 6.164125,
+          "end": 6.218458
+        },
+        {
+          "text": "Jake",
+          "start": 6.232083,
+          "end": 6.517416
+        },
+        {
+          "text": "Brake",
+          "start": 6.530958,
+          "end": 6.924999
+        },
+        {
+          "text": "And",
+          "start": 7.319041,
+          "end": 7.522832
+        },
+        {
+          "text": "it",
+          "start": 7.536416,
+          "end": 7.617957
+        },
+        {
+          "text": "starts",
+          "start": 7.631541,
+          "end": 8.066332
+        },
+        {
+          "text": "as",
+          "start": 8.079875,
+          "end": 8.202166
+        },
+        {
+          "text": "the",
+          "start": 8.21575,
+          "end": 8.310875
+        },
+        {
+          "text": "piston",
+          "start": 8.324458,
+          "end": 8.745666
+        },
+        {
+          "text": "reaches",
+          "start": 8.75925,
+          "end": 9.3435
+        }
+      ],
+      "duration": 10.152,
+      "audio_sha256": "ce8b45f8fba7cca52b4a71353a037ce5b05c44ca42a4eaf08678258a63de4bbc",
+      "available_seconds": 7.932000000000002,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 63.744,
+  "target_seconds": 30,
+  "production_approved": false
+}

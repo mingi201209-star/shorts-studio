@@ -1,0 +1,86 @@
+{
+  "text": "They turn speed into heat. So the engine is slowing it \u2014 up to 600 horsepower.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "They",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "turn",
+      "start": 0.303791,
+      "end": 0.670624
+    },
+    {
+      "text": "speed",
+      "start": 0.68425,
+      "end": 1.0375
+    },
+    {
+      "text": "into",
+      "start": 1.051083,
+      "end": 1.186958
+    },
+    {
+      "text": "heat",
+      "start": 1.200541,
+      "end": 1.567374
+    },
+    {
+      "text": "So",
+      "start": 1.96575,
+      "end": 2.210333
+    },
+    {
+      "text": "the",
+      "start": 2.223916,
+      "end": 2.332624
+    },
+    {
+      "text": "engine",
+      "start": 2.346208,
+      "end": 2.672291
+    },
+    {
+      "text": "is",
+      "start": 2.699458,
+      "end": 2.821749
+    },
+    {
+      "text": "slowing",
+      "start": 2.835333,
+      "end": 3.310874
+    },
+    {
+      "text": "it",
+      "start": 3.324458,
+      "end": 3.419583
+    },
+    {
+      "text": "up",
+      "start": 3.854333,
+      "end": 3.922249
+    },
+    {
+      "text": "to",
+      "start": 3.935875,
+      "end": 4.003791
+    },
+    {
+      "text": "600",
+      "start": 4.017375,
+      "end": 4.6016239
+    },
+    {
+      "text": "horsepower",
+      "start": 4.615208,
+      "end": 5.321749
+    }
+  ],
+  "duration": 5.736,
+  "audio_sha256": "5fd964c6533bc94156f97916982294799f4f8e9d45393ccbaa385f49820a8d50",
+  "available_seconds": 4.468,
+  "fits": false
+}

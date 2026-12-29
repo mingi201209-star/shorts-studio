@@ -1,0 +1,121 @@
+{
+  "text": "Exhaust valve. Extra lobe. Air out. That's a compression-release engine brake. It's a Jake Brake. And it starts as the piston reaches...",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Exhaust",
+      "start": 0.1,
+      "end": 0.711416
+    },
+    {
+      "text": "valve",
+      "start": 0.725,
+      "end": 1.064666
+    },
+    {
+      "text": "Extra",
+      "start": 1.463041,
+      "end": 1.897832
+    },
+    {
+      "text": "lobe",
+      "start": 1.911416,
+      "end": 2.251082
+    },
+    {
+      "text": "Air",
+      "start": 2.645125,
+      "end": 2.916875
+    },
+    {
+      "text": "out",
+      "start": 2.930416,
+      "end": 3.161374
+    },
+    {
+      "text": "That's",
+      "start": 3.555416,
+      "end": 3.827166
+    },
+    {
+      "text": "a",
+      "start": 3.84075,
+      "end": 3.895083
+    },
+    {
+      "text": "compression-release",
+      "start": 3.908708,
+      "end": 4.791874
+    },
+    {
+      "text": "engine",
+      "start": 4.805416,
+      "end": 5.077166
+    },
+    {
+      "text": "brake",
+      "start": 5.09075,
+      "end": 5.511958
+    },
+    {
+      "text": "It's",
+      "start": 5.905958,
+      "end": 6.150541
+    },
+    {
+      "text": "a",
+      "start": 6.164125,
+      "end": 6.218458
+    },
+    {
+      "text": "Jake",
+      "start": 6.232083,
+      "end": 6.517416
+    },
+    {
+      "text": "Brake",
+      "start": 6.530958,
+      "end": 6.924999
+    },
+    {
+      "text": "And",
+      "start": 7.319041,
+      "end": 7.522832
+    },
+    {
+      "text": "it",
+      "start": 7.536416,
+      "end": 7.617957
+    },
+    {
+      "text": "starts",
+      "start": 7.631541,
+      "end": 8.066332
+    },
+    {
+      "text": "as",
+      "start": 8.079875,
+      "end": 8.202166
+    },
+    {
+      "text": "the",
+      "start": 8.21575,
+      "end": 8.310875
+    },
+    {
+      "text": "piston",
+      "start": 8.324458,
+      "end": 8.745666
+    },
+    {
+      "text": "reaches",
+      "start": 8.75925,
+      "end": 9.3435
+    }
+  ],
+  "duration": 10.152,
+  "audio_sha256": "ce8b45f8fba7cca52b4a71353a037ce5b05c44ca42a4eaf08678258a63de4bbc",
+  "available_seconds": 7.932000000000002,
+  "fits": false
+}

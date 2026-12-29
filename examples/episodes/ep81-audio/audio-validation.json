@@ -1,0 +1,364 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "seconds": 55.916,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.976958,
+   "text": "A 40-ton truck"
+  },
+  {
+   "start": 0.990541,
+   "end": 1.995999,
+   "text": "rolls down\\Na mountain,"
+  },
+  {
+   "start": 2.095999,
+   "end": 3.576957,
+   "text": "barely touching\\Nits brakes."
+  },
+  {
+   "start": 4.126995,
+   "end": 4.559828,
+   "text": "Brakes?"
+  },
+  {
+   "start": 4.659828,
+   "end": 5.325578,
+   "text": "Lean on them"
+  },
+  {
+   "start": 5.425578,
+   "end": 6.879412,
+   "text": "and they overheat\\Nand fade."
+  },
+  {
+   "start": 7.299451,
+   "end": 8.056951,
+   "text": "They turn speed"
+  },
+  {
+   "start": 8.070534,
+   "end": 8.586825,
+   "text": "into heat."
+  },
+  {
+   "start": 8.686825,
+   "end": 10.140658,
+   "text": "So the engine\\Nis slowing it,"
+  },
+  {
+   "start": 10.240658,
+   "end": 11.708074,
+   "text": "up to 600\\Nhorsepower."
+  },
+  {
+   "start": 12.128112,
+   "end": 12.578112,
+   "text": "Downhill,"
+  },
+  {
+   "start": 12.678112,
+   "end": 13.955278,
+   "text": "the wheels drive\\Nthe engine."
+  },
+  {
+   "start": 14.055278,
+   "end": 15.332444,
+   "text": "Each piston\\Nsqueezes"
+  },
+  {
+   "start": 15.346028,
+   "end": 16.500903,
+   "text": "the air in\\Nits cylinder,"
+  },
+  {
+   "start": 16.600903,
+   "end": 18.177027,
+   "text": "squeezing air\\Ntakes work."
+  },
+  {
+   "start": 18.597066,
+   "end": 19.809274,
+   "text": "Perfect?\\NNot quite."
+  },
+  {
+   "start": 19.909274,
+   "end": 20.656524,
+   "text": "Compressed air"
+  },
+  {
+   "start": 20.670107,
+   "end": 21.322316,
+   "text": "is a spring."
+  },
+  {
+   "start": 21.422316,
+   "end": 22.386982,
+   "text": "On the way back,"
+  },
+  {
+   "start": 22.468524,
+   "end": 23.609815,
+   "text": "it pushes\\Nthe piston"
+  },
+  {
+   "start": 23.623399,
+   "end": 24.941316,
+   "text": "and returns\\Nalmost all"
+  },
+  {
+   "start": 24.954941,
+   "end": 25.498399,
+   "text": "that work."
+  },
+  {
+   "start": 25.918437,
+   "end": 27.147895,
+   "text": "Unless\\Nthe exhaust valve"
+  },
+  {
+   "start": 27.175062,
+   "end": 28.058228,
+   "text": "opens at the top"
+  },
+  {
+   "start": 28.071812,
+   "end": 28.737561,
+   "text": "of compression."
+  },
+  {
+   "start": 28.837561,
+   "end": 30.114727,
+   "text": "That's the\\Nexhaust valve."
+  },
+  {
+   "start": 30.214727,
+   "end": 31.111435,
+   "text": "The air escapes,"
+  },
+  {
+   "start": 31.192977,
+   "end": 32.279893,
+   "text": "almost none of\\Nthat work"
+  },
+  {
+   "start": 32.293519,
+   "end": 33.013644,
+   "text": "comes back."
+  },
+  {
+   "start": 33.433683,
+   "end": 34.432141,
+   "text": "But it normally\\Nopens"
+  },
+  {
+   "start": 34.445766,
+   "end": 35.668599,
+   "text": "after the power\\Nstroke,"
+  },
+  {
+   "start": 35.768599,
+   "end": 36.51589,
+   "text": "not at the top."
+  },
+  {
+   "start": 36.61589,
+   "end": 37.634931,
+   "text": "The camshaft\\Ngets"
+  },
+  {
+   "start": 37.648515,
+   "end": 38.409389,
+   "text": "an extra lobe."
+  },
+  {
+   "start": 38.509389,
+   "end": 39.487639,
+   "text": "That's the\\Ndedicated"
+  },
+  {
+   "start": 39.501264,
+   "end": 40.180597,
+   "text": "cam lobe."
+  },
+  {
+   "start": 40.600635,
+   "end": 41.371718,
+   "text": "That lobe opens"
+  },
+  {
+   "start": 41.385301,
+   "end": 42.458676,
+   "text": "the valve twice:"
+  },
+  {
+   "start": 42.558676,
+   "end": 43.781509,
+   "text": "pre-charge\\Non intake,"
+  },
+  {
+   "start": 43.881509,
+   "end": 44.805425,
+   "text": "release at the top,"
+  },
+  {
+   "start": 44.905425,
+   "end": 46.236925,
+   "text": "only when\\Nthe brake is on."
+  },
+  {
+   "start": 46.656964,
+   "end": 47.45163,
+   "text": "Exhaust valve."
+  },
+  {
+   "start": 47.55163,
+   "end": 48.339671,
+   "text": "Extra lobe."
+  },
+  {
+   "start": 48.439671,
+   "end": 48.95592,
+   "text": "Air out."
+  },
+  {
+   "start": 49.20592,
+   "end": 50.442378,
+   "text": "That's a\\Ncompression-release"
+  },
+  {
+   "start": 50.45592,
+   "end": 51.162462,
+   "text": "engine brake."
+  },
+  {
+   "start": 51.262462,
+   "end": 52.281503,
+   "text": "It's a Jake Brake."
+  },
+  {
+   "start": 52.381503,
+   "end": 53.128794,
+   "text": "And it starts"
+  },
+  {
+   "start": 53.142337,
+   "end": 54.405962,
+   "text": "as the piston\\Nreaches..."
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.066995,
+   "narration_en": "A 40-ton truck rolls down a mountain, barely touching its brakes.",
+   "source_audio_sha256": "515bed8221c6c14841bfc00becb0cd6bc65f185091f552fbcf87791135c0eb53"
+  },
+  {
+   "start": 4.066995,
+   "end": 7.239451,
+   "narration_en": "Brakes? Lean on them and they overheat and fade.",
+   "source_audio_sha256": "86148503e6ae647847be6ba50172636167b4718906b8b585fac6d4cee6e00971"
+  },
+  {
+   "start": 7.239451,
+   "end": 12.068112,
+   "narration_en": "They turn speed into heat. So the engine is slowing it, up to 600 horsepower.",
+   "source_audio_sha256": "9a2d869511f73eb4e23444a8bc29f5373b379595b698c7019876341fc067f90c"
+  },
+  {
+   "start": 12.068112,
+   "end": 18.537066,
+   "narration_en": "Downhill, the wheels drive the engine. Each piston squeezes the air in its cylinder, squeezing air takes work.",
+   "source_audio_sha256": "2863c0c8052bae602c5f2441d67786d2b67d8211fe699f564434ccb36ce52af1"
+  },
+  {
+   "start": 18.537066,
+   "end": 25.858437,
+   "narration_en": "Perfect? Not quite. Compressed air is a spring. On the way back, it pushes the piston and returns almost all that work.",
+   "source_audio_sha256": "66fa9fe7903d0462ac3f436ebc2b2d21441a8f14d44a2f1c93a42ca95aa681ee"
+  },
+  {
+   "start": 25.858437,
+   "end": 33.373683,
+   "narration_en": "Unless the exhaust valve opens at the top of compression. That's the exhaust valve. The air escapes, almost none of that work comes back.",
+   "source_audio_sha256": "3bd0a9bc494dce91b971b12e0402b6a7055772b2effb6783fa2e6bfb592944cc"
+  },
+  {
+   "start": 33.373683,
+   "end": 40.540635,
+   "narration_en": "But it normally opens after the power stroke, not at the top. The camshaft gets an extra lobe. That's the dedicated cam lobe.",
+   "source_audio_sha256": "ad0226b883221b7bc8818ed164dc1866b3b2fe8066926409bd4047f40da47f48"
+  },
+  {
+   "start": 40.540635,
+   "end": 46.596964,
+   "narration_en": "That lobe opens the valve twice: pre-charge on intake, release at the top, only when the brake is on.",
+   "source_audio_sha256": "aacb28f7054ed8c023156e60aa773d56a8bfd695ed36f9d258ef3f13c4dea137"
+  },
+  {
+   "start": 46.596964,
+   "end": 54.766,
+   "narration_en": "Exhaust valve. Extra lobe. Air out. That's a compression-release engine brake. It's a Jake Brake. And it starts as the piston reaches...",
+   "source_audio_sha256": "d734056b511e41e8afb57225b741314cdd661c75ecbd8c5edfa3dbe6863d76e0"
+  }
+ ],
+ "silence_gaps": [
+  0.365021,
+  0.358917,
+  0.379896,
+  0.38625,
+  0.353979,
+  0.387875,
+  0.347542,
+  0.326937,
+  0.381,
+  0.334583
+ ],
+ "loudness": {
+  "integrated_lufs": -16.1,
+  "loudness_range_lu": 2.1,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.5,
+   -15.5,
+   -15.9,
+   -17.5,
+   -15.6,
+   -16.2,
+   -15.1,
+   -17.4,
+   -16.1,
+   -16.0
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "4fbbebbe3c34ea183713577bf67e1de86cf00baa99bc74f2f6d5a87faf79103f",
+ "rest_s": {
+  "1": 0.13
+ },
+ "first_word_onsets": [
+  0.27,
+  0.265,
+  0.28,
+  0.275,
+  0.265,
+  0.27,
+  0.27,
+  0.28,
+  0.27
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 1.15,
+ "first_twist": {
+  "line2_start": 4.067,
+  "window": [
+   4.0,
+   6.0
+  ],
+  "status": "PASS"
+ }
+}
