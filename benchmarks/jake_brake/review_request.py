@@ -16,7 +16,7 @@ from . import jake_brake_timeline as tl
 REEL_PATH = "examples/experiments/jake-brake-review-reel.json"
 STILLS_PATH = "examples/experiments/jake-brake-review-stills.json"
 COSTS = Path(__file__).with_name("shard_costs.json")  # absent until a render's shards have been measured
-STILLS_SHARD = 31  # the full silent review's own shard
+STILLS_SHARD = 12  # a stills request's longest run is the opening's 24 frames: two jobs instead of one that all the others wait for
 
 
 def shots() -> dict[str, tuple[int, int]]:
