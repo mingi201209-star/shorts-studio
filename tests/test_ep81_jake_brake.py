@@ -24,6 +24,7 @@ from benchmarks.detail import params as DP  # noqa: E402
 from benchmarks.jake_brake import build_audio  # noqa: E402
 from benchmarks.jake_brake import jake_brake_assets as assets  # noqa: E402
 from benchmarks.jake_brake import jake_brake_geom as G  # noqa: E402
+from benchmarks.jake_brake import jake_brake_mesh as M  # noqa: E402
 from benchmarks.jake_brake import jake_brake_motion as W  # noqa: E402
 from benchmarks.jake_brake import jake_brake_say_show as say  # noqa: E402
 from benchmarks.jake_brake import jake_brake_sim as sim  # noqa: E402
@@ -321,6 +322,41 @@ def test_meshes_are_usable(name):
         V = np.asarray(V, float)
         if len(F):
             assert np.isfinite(V).all() and min(map(min, F)) >= 0 and max(map(max, F)) < len(V), (name, key)
+
+
+def test_flat_faces_are_whole(monkeypatch):
+    """The sawn faces once lost their corners and thin webs (black notches round the water rooms), and four water rooms their floor."""
+    drawn, ears, floors, face, fill, pocket = [], [], [], M.face, M.fill, M.pocket
+    size = lambda P, F: sum(abs(float(M.area(np.asarray(P)[list(f)]))) for f in F)  # noqa: E731
+
+    def spy_fill(outer, holes=()):
+        F = fill(outer, holes)
+        ears.append((size(np.concatenate([np.asarray(outer, float), *(np.asarray(h, float) for h in holes)]), F), abs(M.area(np.asarray(outer, float))) - sum(abs(M.area(np.asarray(h, float))) for h in holes)))
+        return F
+
+    def spy_pocket(outline, a, depth, r=0.0, axis="y"):
+        V, F = pocket(outline, a, depth, r, axis)
+        last = [f for f in F if len(V) - 1 in f]
+        floors.append(len({i for f in last for i in f}) >= 7 and all(sum((k in f) for f in last) == 2 for f in last for k in f if k != len(V) - 1))
+        return V, F
+
+    monkeypatch.setattr(M, "face", lambda *a, **k: drawn.append((a[0], a[1])) or face(*a, **k))
+    monkeypatch.setattr(M, "fill", spy_fill)
+    monkeypatch.setattr(M, "pocket", spy_pocket)
+    for made in (G.head, G.block, G.engine_head, G.piston, G.rod, G.spider, G.dash_panel, G.oil_block):
+        made()
+    assert len(drawn) == 11 and len(floors) > 15 and all(floors), "each floor closed all round"
+    assert ears and all(abs(got - want) < 1e-3 * want for got, want in ears)
+    rng = np.random.default_rng(81)
+    for outline, holes in drawn:
+        P = np.asarray(outline, float)
+        Q = rng.uniform(P.min(0), P.max(0), (1500, 2))
+        open_ = np.minimum.reduce([M.within(h)(Q[:, 0], Q[:, 1]) for h in holes] + [np.full(len(Q), 9.0)]) < 0
+        want, got = (M.within(P)(Q[:, 0], Q[:, 1]) < 0) & ~open_, np.zeros(len(Q), int)
+        for x0, x1, a, b, c, d in M.pieces(outline, holes):
+            u = (Q[:, 0] - x0) / (x1 - x0)
+            got += (u >= 0) & (u < 1) & (Q[:, 1] > a + u * (b - a)) & (Q[:, 1] < c + u * (d - c))
+        assert got.max() == 1 and (want != (got == 1)).mean() < 0.002
 
 
 def test_every_part_is_placed_named_and_seated():

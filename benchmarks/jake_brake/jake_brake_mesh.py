@@ -208,8 +208,9 @@ def pocket(outline, a, depth, r=0.0, axis="y"):
         for i in range(m):
             j = (i + 1) % m
             F.append((k * m + i, k * m + j, (k + 1) * m + j, (k + 1) * m + i))
-    base = (len(levels) - 1) * m
-    F += [tuple(base + i for i in t) for t in fill(inset(L, levels[-1][1]) if r else L)]
+    base, floor = (len(levels) - 1) * m, V[-1]
+    V.append(floor.mean(0, keepdims=True))  # (a fan from the middle: where r is the outline's own, its corners' points have met, and no ear can be cut there)
+    F += [(base + m, base + i, base + (i + 1) % m) for i in range(m) if not np.allclose(floor[i], floor[(i + 1) % m], atol=1e-6)]
     return np.concatenate(V), F
 
 
@@ -408,20 +409,52 @@ def cut(mesh, g):
     return tuple((v, [tuple(t) for t in f]) for v, f in part(np.asarray(V, float), T, g))
 
 
-def face(outline, holes=(), y=0.0, axis="y", step=6.0, through=None):
-    """The flat sawn face: an outline less its openings (outlines too, which may run over its edge). The grid it is cut from rounds sharp corners
-    off by up to a step; `through` is a point one of its nodes is laid on, so that the corner there stays sharp."""
-    from benchmarks.tanker_baffles.tanker_tank import sheet
+def pieces(outline, holes=(), near=0.02):
+    """An outline less its openings (outlines too, which may run over its edge and over each other), in upright strips from corner to corner:
+    [(x0, x1, low at x0, low at x1, top at x0, top at x1)]. Its lines are the outlines' own; corners closer than `near` in x share one."""
+    rings = [np.asarray(P, float) for P in (outline, *holes)]
+    A = np.concatenate(rings)
+    B = np.concatenate([np.roll(P, -1, 0) for P in rings])
+    of = np.concatenate([np.full(len(P), k) for k, P in enumerate(rings)])
+    d = B - A
+    wx, wz = A[:, 0] - A[:, 0, None], A[:, 1] - A[:, 1, None]  # [i, j]: from the start of line i to the start of line j
+    det = d[:, 0, None] * d[None, :, 1] - d[:, 1, None] * d[None, :, 0]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t, u = (wx * d[None, :, 1] - wz * d[None, :, 0]) / det, (wx * d[:, 1, None] - wz * d[:, 0, None]) / det
+        met = (A[:, 0, None] + t * d[:, 0, None])[(np.abs(det) > 1e-9) & (t > 0) & (t < 1) & (u > 0) & (u < 1)]
+    corners = np.unique(A[:, 0])
+    line = [corners[0]]
+    for x in np.unique(np.concatenate([corners, met])):
+        if x - line[-1] > near:
+            line.append(x)
+    line = np.array(line)
+    snap = lambda x: line[np.abs(x[:, None] - line).argmin(1)]  # noqa: E731
+    ax, bx = snap(A[:, 0]), snap(B[:, 0])
+    out = []
+    for x0, x1 in zip(line, line[1:]):
+        on = np.flatnonzero((np.minimum(ax, bx) <= x0) & (np.maximum(ax, bx) >= x1))
+        z = [A[on, 1] + (x - ax[on]) / (bx[on] - ax[on]) * d[on, 1] for x in (x0, x1)]
+        inside, low = np.zeros(len(rings), bool), None
+        for k in np.argsort(z[0] + z[1], kind="stable"):
+            was = inside[0] and not inside[1:].any()
+            inside[of[on[k]]] ^= True
+            now = inside[0] and not inside[1:].any()
+            if now and not was:
+                low = k
+            elif was and not now and max(z[0][k] - z[0][low], z[1][k] - z[1][low]) > 1e-6:
+                out.append((x0, x1, z[0][low], z[1][low], max(z[0][k], z[0][low]), max(z[1][k], z[1][low])))
+    return out
 
-    out, ins = within(outline), [within(h) for h in holes]
-    P = np.asarray(outline, float)
-    g = lambda x, z: np.maximum.reduce([out(x, z)] + [-h(x, z) for h in ins])  # noqa: E731
-    lo, hi = P.min(0) - step, P.max(0) + step
-    if through is not None:
-        node = np.asarray(through, float) + 0.02
-        lo, hi = node - step * np.ceil((node - lo) / step), node + step * np.ceil((hi - node) / step)
-    U, F = sheet(g, step, lo, hi)
-    return _plane(U, y, axis), [tuple(t) for t in F]
+
+def face(outline, holes=(), y=0.0, axis="y"):
+    """The flat sawn face: an outline less its openings, every corner of both as sharp as it was drawn."""
+    P = np.array(pieces(outline, holes))
+    U = np.stack([P[:, [0, 2]], P[:, [1, 3]], P[:, [1, 5]], P[:, [0, 4]]], 1)
+    F = []
+    for i, q in enumerate(U):
+        ring = [4 * i + k for k in range(4) if not np.allclose(q[k], q[k - 1], atol=1e-6)]  # (a strip that ends in a corner is a triangle)
+        F.append(tuple(ring))
+    return _plane(U.reshape(-1, 2), y, axis), F
 
 
 def walls(line, a, b, axis="y", closed=False):

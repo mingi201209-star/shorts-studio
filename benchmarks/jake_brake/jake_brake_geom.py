@@ -159,7 +159,7 @@ def block():
     wide = _half(LINER_R + FIT) + 0.2
     bore = [(-wide, 2.0), (-wide, low), (-_half(72.0), low), (-_half(72.0), LINER_LOW - 8), (_half(72.0), LINER_LOW - 8), (_half(72.0), low), (wide, low), (wide, 2.0)]
     front = (0, -1, 0)
-    sawn = M.facing(M.face(BLOCK_OUT, [bore, CASE, *JACKET], CUT, step=(2 * wide + 0.04) / 24, through=(wide, low)), front)  # (the liner's foot sits in that corner)
+    sawn = M.facing(M.face(BLOCK_OUT, [bore, CASE, *JACKET], CUT), front)
     skin = M.merge(M.facing(M.walls(BLOCK_OUT[:3], CUT, BACK), (-1, 0, 0)), M.facing(M.walls(BLOCK_OUT[2:5], CUT, BACK), (-1, 0, 1)), M.facing(M.walls(BLOCK_OUT[5:11], CUT, BACK), (1, 0, 0)),
                    M.facing(M.face([(-HX, CUT), (HX, CUT), (HX, BACK), (-HX, BACK)], [M.circle((0, 0), LINER_R + FIT, 90)], 0.0, "z"), (0, 0, 1)), M.facing(M.prism(BLOCK_OUT, BACK - 0.5, BACK, ends=(False, True)), (0, 1, 0)))
     a = math.asin(-CUT / (LINER_R + FIT))
@@ -532,7 +532,7 @@ def engine_head():
     for xs in [c + s * 31.0 for c in E_X for s in (-1, 1)]:  # (one opening for a valve: seat, throat and guide touch, so their outline is drawn as one)
         merged.append([(xs - 25.0 - LIFT, -2.0), (xs + 25.0 + LIFT, -2.0), (xs + 25.0 + LIFT, 6.4 + LIFT), (xs + 17.6, 6.4 + LIFT), (xs + 18.5, 20.0), (xs + 18.5, 38.0), (xs + 16.0, 50.0), (xs + 11.0, 57.0), (xs + 8.0 + LIFT, 58.0), (xs + 8.0 + LIFT, DECK + 9.0),
                        (xs - 8.0 - LIFT, DECK + 9.0), (xs - 8.0 - LIFT, 58.0), (xs - 11.0, 57.0), (xs - 16.0, 50.0), (xs - 18.5, 38.0), (xs - 18.5, 20.0), (xs - 17.6, 6.4 + LIFT), (xs - 25.0 - LIFT, 6.4 + LIFT)])
-    sawn = M.facing(M.face(out, merged + water, E_HEAD_Y, step=12.0), front)
+    sawn = M.facing(M.face(out, merged + water, E_HEAD_Y), front)
     def open_top(mesh):  # (a throat's roof has the hole its valve's stem goes up through)
         V, F = mesh
         z, x = np.asarray(V)[:, 2], np.asarray(V)[:, 0]
@@ -540,9 +540,9 @@ def engine_head():
 
     inner = [open_top(M.facing(M.pocket(t, E_HEAD_Y, 34.0, 10.0), front)) for t in throats] + [M.facing(M.pocket(w, E_HEAD_Y, 14.0, 5.0), front) for w in water]
     y1 = E_DEPTH + 12.0
-    skin = M.merge(M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 8.0 + LIFT, 24) for c in E_X for s in (-1, 1)], DECK, "z", step=14.0), (0, 0, 1)),
+    skin = M.merge(M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 8.0 + LIFT, 24) for c in E_X for s in (-1, 1)], DECK, "z"), (0, 0, 1)),
                    M.facing(M.walls([(E_HALF, 0.0), (E_HALF, DECK)], E_HEAD_Y, y1), (1, 0, 0)), M.facing(M.walls([(-E_HALF, 0.0), (-E_HALF, DECK)], E_HEAD_Y, y1), (-1, 0, 0)),
-                   M.facing(M.prism(out, y1 - 0.5, y1, ends=(False, True)), (0, 1, 0)), M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 25.0 + LIFT, 36) for c in E_X for s in (-1, 1)], 0.0, "z", step=12.0), (0, 0, -1)))
+                   M.facing(M.prism(out, y1 - 0.5, y1, ends=(False, True)), (0, 1, 0)), M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 25.0 + LIFT, 36) for c in E_X for s in (-1, 1)], 0.0, "z"), (0, 0, -1)))
     at = [(c + s * 31.0, E_HEAD_Y, 0.0) for c in E_X for s in (-1, 1)]
     return {"sawn": sawn, "cast": skin, "inner": M.merge(*inner), "steel": M.merge(*(M.moved(seat(True), p) for p in at)), "bronze": M.merge(*(M.moved(guide(True), p) for p in at)), "plated": M.merge(*(M.moved(DG.washer(16.6, 35.0, SEAT_H, detail=0.5), (x, y, DECK)) for x, y, _ in at))}
 
