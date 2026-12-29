@@ -202,7 +202,7 @@ AIR = tuple(f"Air {i + 1}" for i in range(ARROWS))
 BURSTS = tuple(f"Burst {i + 1}" for i in range(G.SIX))
 PUFFS = tuple(f"Puff {i + 1}" for i in range(6))
 CHEVRONS = tuple(f"Chevron {i + 1}" for i in range(9))
-WORK_AT = (-158.0, -58.0, -196.0)  # where the work bar stands: left of the bore, along the piston's way, its post before the saw's plane
+WORK_AT = (-158.0, -78.0, -196.0)  # where the work bar stands: left of the bore, along the piston's way, its post before the saw's plane
 LINERS_LOW = -LIFT  # (the block hangs a hair under the head: faces that touch never share a plane)
 
 SHAPES = {  # shape: its maker, a dict {material: mesh} in part millimetres
@@ -343,9 +343,9 @@ def engine_pose(st, panel=False) -> dict:
     out = {n: mat() for n in ("E head",)}
     out["E panel block" if panel else "E block"] = out["E liners"] = mat((0, 0, LINERS_LOW))
     out["E rails"] = mat()
-    out["E camshaft"] = mat((0, W.CAM[0], W.CAM[1]), M.rot("x", float(W.cam_turn(th0))))
+    out["E camshaft"] = mat((0, W.CAM[0], W.CAM[1]), M.rot("x", -float(W.cam_turn(th0))))  # (the single cylinder's turn about +y is one about -x here)
     if not panel:
-        crank_turn = M.rot("x", math.radians(th0))
+        crank_turn = M.rot("x", -math.radians(th0))
         out.update({"E crank": mat((0, 0, W.CRANK_Z), crank_turn), "E flywheel": mat((0, 0, W.CRANK_Z), crank_turn), "E damper": mat((0, 0, W.CRANK_Z), crank_turn), "E manifold": mat()})
     T = np.eye(4)
     T[:3, :3] = G.E_TURN
@@ -394,8 +394,8 @@ def puffs(theta) -> list:
 # ---------------------------------------------------------------- dials, drum, chart, driveline, switch
 
 DIALS = {  # set: ((dial, its middle (mm of its set), its size),)
-    "drum": (("Heat dial", (-241.0, 0.0, 190.0), 0.70), ("Force dial", (241.0, 0.0, 190.0), 0.70)),
-    "engine": (("Power dial", (246.0, 214.0, 402.0), 1.52),),
+    "drum": (("Heat dial", (-243.0, 0.0, 192.0), 0.66), ("Force dial", (243.0, 0.0, 192.0), 0.66)),
+    "engine": (("Power dial", (246.0, 264.0, 402.0), 1.52),),
 }
 DIAL_VALUE = {"Heat dial": "heat", "Force dial": "force", "Power dial": "power"}
 
@@ -412,35 +412,32 @@ def _dials(st, floor) -> dict:
     return out
 
 
-CAM_REST = 0.0
+TOUCH = 0.10  # mm: how near the S-cam's many-sided flank comes to a shoe's roller where the two touch
 
 
-@functools.lru_cache(maxsize=512)
+@functools.lru_cache(maxsize=None)
 def cam_for(press: float) -> float:
-    """The S-cam's turn (radians) at which it just holds the shoes' rollers where `press` (0 off .. 1 on the drum) has them."""
+    """The S-cam's turn (radians) at which its two flanks just hold the shoes' rollers where `press` (0 off .. 1 on the drum) has them: it turns
+    back from about 75 degrees as the brake comes on, and its radius toward the rollers grows."""
     outline = np.array(G.s_cam_outline(360))
     outline = np.concatenate([outline * (1 - w) + np.roll(outline, -1, 0) * w for w in (0.0, 0.25, 0.5, 0.75)])
     a = -G.shoe_off(G.SHOE_GAP * (1 - press))
     q = G.SHOE_TOP - G.ANCHOR
     c, s = math.cos(a), math.sin(a)
     top = G.ANCHOR + np.array([c * q[0] + s * q[1], -s * q[0] + c * q[1]]) - (0.0, G.CAM_TOP)
-    lo, hi = 0.0, math.radians(150.0)
 
     def gap(t):
         c, s = math.cos(t), math.sin(t)
         P = np.stack([c * outline[:, 0] + s * outline[:, 1], -s * outline[:, 0] + c * outline[:, 1]], 1)
-        return float(np.linalg.norm(P - top, axis=1).min()) - G.FOLLOW_R
+        return min(float(np.linalg.norm(P - np.array([x, top[1]]), axis=1).min()) for x in (top[0], -top[0])) - G.FOLLOW_R - TOUCH
 
-    ts = np.linspace(lo, hi, 76)
-    g = [gap(t) - LIFT * 2 for t in ts]
-    for i in range(len(ts) - 1):
-        if g[i] >= 0 > g[i + 1]:
-            a0, b0 = ts[i], ts[i + 1]
-            for _ in range(30):
-                m = (a0 + b0) / 2
-                a0, b0 = (m, b0) if gap(m) - LIFT * 2 >= 0 else (a0, m)
-            return a0
-    return float(ts[int(np.argmin(np.abs(g)))])
+    lo, hi = math.radians(-60.0), math.radians(75.0)
+    if not gap(lo) < 0 <= gap(hi):
+        raise ValueError(f"the S-cam does not reach the rollers at press {press}: {gap(lo):.2f} .. {gap(hi):.2f} mm")
+    for _ in range(30):
+        m = (lo + hi) / 2
+        lo, hi = (lo, m) if gap(m) >= 0 else (m, hi)
+    return hi
 
 
 def drum_pose(st) -> dict:
@@ -451,7 +448,7 @@ def drum_pose(st) -> dict:
     out["Left shoe"] = mat((-a[0], 0, a[2]), np.diag([-1.0, 1.0, 1.0]) @ M.rot("y", -off))  # (the right one in a mirror)
     out["S-cam"] = mat((0, 0, G.CAM_TOP), M.rot("y", cam_for(round(st["press"], 4))))
     c, s = math.cos(off), math.sin(off)
-    hook = np.array([104.0, 96.0]) - G.ANCHOR
+    hook = np.array([113.0, 96.0]) - G.ANCHOR
     x = G.ANCHOR[0] + c * hook[0] - s * hook[1]
     out["Shoe spring"] = mat((0, -8.0, 96.0), None, (2 * x / 150.0, 1, 1))
     out.update(_dials(st, G.DRUM_FLOOR))
@@ -488,7 +485,7 @@ def line_pose(st) -> dict:
     for n in (*BURSTS, *PUFFS):
         out.pop(n, None)
     th = float(st["theta"])
-    turn = M.rot("x", math.radians(th))
+    turn = M.rot("x", -math.radians(th))
     out.update({"Gearbox": mat(), "Drive axle": mat(), "Line stands": mat(), "Propshaft": mat((0, 0, W.CRANK_Z), turn)})
     R = M.rot("z", math.pi / 2) @ M.rot("x", math.radians(-st["wheel"]))  # (a wheel's own axis is x, outward: laid away from the lens; it rolls toward the engine, the truck's front)
     for n in LINE_WHEELS:
@@ -524,7 +521,7 @@ DASH_AT = (-16.0, -190.0, 16.0)  # the dashboard's piece in front of the block (
 def dash_pose(st) -> dict:
     out = cylinder_pose(st)
     out.update({"Dash": mat(DASH_AT), "Dash post": mat((DASH_AT[0], DASH_AT[1] + 32.0, DASH_AT[2] - 50.0), None, (1, 1, (DASH_AT[2] - 50.0 - G.FLOOR) / 300.0)), "Solenoid": mat(G.SOL), "Oil block": mat(), "Oil feed": mat(), "Dash cable": mat()})
-    out["Switch lever"] = mat((DASH_AT[0], DASH_AT[1] - 9.0, DASH_AT[2]), M.rot("x", -G.SW_STEP * (st["switch"] - 1.5)))
+    out["Switch lever"] = mat((DASH_AT[0], DASH_AT[1] - 3.6, DASH_AT[2]), M.rot("x", -G.SW_STEP * (st["switch"] - 1.5)))
     out["Oil way"] = out["Brake rocker"]
     return out
 
@@ -731,7 +728,7 @@ ANCHORS = ("stand", "work bar", "drum stand", "heat dial", "force dial", "power 
 JOINTS = ()  # nothing needs a declared gap: whatever moves keeps touching what guides it
 _pairs = [
     ("brake rocker", "brake piston"), ("engine brake rocker", "engine brake piston"), ("brake rocker", "oil way"), ("oil block", "oil feed"), ("shoe spring", "right shoe"), ("shoe spring", "left shoe"), ("x-ray panel", "engine block"), ("x-ray panel", "truck"), ("dash panel", "dash cable"), ("solenoid", "dash cable"), ("dash panel", "dash switch"),
-    ("rocker shaft", "oil block"), ("drive axle", "wheels"), ("chart board", "chart traces"),
+    ("rocker shaft", "oil block"), ("drive axle", "wheels"), ("chart board", "chart traces"), ("head", "valve seats"),
 ]
 SEATS = {frozenset(p) for p in _pairs}  # pressed, bolted, hooked or painted on: these may share a face
 

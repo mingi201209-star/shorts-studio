@@ -19,6 +19,8 @@ from . import jake_brake_mesh as M
 from . import jake_brake_motion as W
 
 LIFT = DP.LIFT
+FIT = 0.12  # mm: the running fit of two turned parts drawn as many-sided bodies (their corners must not cut into each other as they turn)
+BORE = 0.30  # and of a turned part in a hole whose outline was traced
 CUT = -W.VALVE_Y  # the saw goes through the front pair of valves (y)
 BACK = 86.0  # the slice's far side
 TAU = 2 * math.pi
@@ -144,26 +146,29 @@ def head_fittings():
 LINER_R, LINER_LOW = 76.5, -232.0
 BLOCK_LOW = -482.0
 _half = lambda r: math.sqrt(r * r - CUT * CUT)  # noqa: E731  (where a round of radius r meets the saw's plane)
-BLOCK_OUT = [(-HX, -250.0), (-150.0, -322.0), (-150.0, BLOCK_LOW), (-172.0, BLOCK_LOW), (-172.0, BLOCK_LOW - 14), (172.0, BLOCK_LOW - 14), (172.0, BLOCK_LOW), (150.0, BLOCK_LOW), (150.0, -322.0), (HX, -250.0), (HX, 0.0), (-HX, 0.0)]
-CASE = [(-_half(72.0), LINER_LOW - 6), (-104.0, -276.0), (-138.0, -330.0), (-138.0, BLOCK_LOW - 20), (138.0, BLOCK_LOW - 20), (138.0, -330.0), (104.0, -276.0), (_half(72.0), LINER_LOW - 6)]  # the crank's room
-JACKET = [M.rounded([(s * 73.5, -14.0), (s * 94.0, -14.0), (s * 94.0, -176.0), (s * 73.5, -176.0)][::s], 7.0) for s in (1, -1)]
+CASE_X = 155.0  # half the crank's room: the rod's foot swings out to 152
+BLOCK_OUT = [(-HX, -250.0), (-CASE_X - 12, -330.0), (-CASE_X - 12, BLOCK_LOW), (-CASE_X - 34, BLOCK_LOW), (-CASE_X - 34, BLOCK_LOW - 14), (CASE_X + 34, BLOCK_LOW - 14), (CASE_X + 34, BLOCK_LOW), (CASE_X + 12, BLOCK_LOW), (CASE_X + 12, -330.0), (HX, -250.0), (HX, 0.0), (-HX, 0.0)]
+CASE = [(-72.0, LINER_LOW - 6), (-104.0, -272.0), (-CASE_X, -338.0), (-CASE_X, BLOCK_LOW - 20), (CASE_X, BLOCK_LOW - 20), (CASE_X, -338.0), (104.0, -272.0), (72.0, LINER_LOW - 6)]  # the crank's room
+JACKET = [M.rounded([(s * 77.0, -14.0), (s * 95.0, -14.0), (s * 95.0, -176.0), (s * 77.0, -176.0)][::s], 7.0) for s in (1, -1)]
 MAIN_R, PIN_R = 45.0, 38.0
-SEAL = 60.0  # the plane of the crank room's back wall
+SEAL = 74.0  # the plane of the crank room's back wall: behind the piston at its lowest
 
 
 def block():
-    bore = [(-_half(LINER_R + LIFT), 2.0), (-_half(LINER_R + LIFT), LINER_LOW - 0.0), (-_half(72.0), LINER_LOW), (-_half(72.0), LINER_LOW - 8), (_half(72.0), LINER_LOW - 8), (_half(72.0), LINER_LOW), (_half(LINER_R + LIFT), LINER_LOW), (_half(LINER_R + LIFT), 2.0)]
+    low = LINER_LOW - 0.4
+    wide = _half(LINER_R + FIT) + 0.2
+    bore = [(-wide, 2.0), (-wide, low), (-_half(72.0), low), (-_half(72.0), LINER_LOW - 8), (_half(72.0), LINER_LOW - 8), (_half(72.0), low), (wide, low), (wide, 2.0)]
     front = (0, -1, 0)
-    sawn = M.facing(M.face(BLOCK_OUT, [bore, CASE, *JACKET], CUT), front)
+    sawn = M.facing(M.face(BLOCK_OUT, [bore, CASE, *JACKET], CUT, step=(2 * wide + 0.04) / 24, through=(wide, low)), front)  # (the liner's foot sits in that corner)
     skin = M.merge(M.facing(M.walls(BLOCK_OUT[:3], CUT, BACK), (-1, 0, 0)), M.facing(M.walls(BLOCK_OUT[2:5], CUT, BACK), (-1, 0, 1)), M.facing(M.walls(BLOCK_OUT[5:11], CUT, BACK), (1, 0, 0)),
-                   M.facing(M.face([(-HX, CUT), (HX, CUT), (HX, BACK), (-HX, BACK)], [M.circle((0, 0), LINER_R + LIFT, 90)], 0.0, "z"), (0, 0, 1)), M.facing(M.prism(BLOCK_OUT, BACK - 0.5, BACK, ends=(False, True)), (0, 1, 0)))
-    a = math.asin(-CUT / (LINER_R + LIFT))
-    room = M.turned([(LINER_R + LIFT, LINER_LOW), (LINER_R + LIFT, 0.0)], 60, a0=-a, a1=math.pi + a, caps=False)
-    step = M.turned([(68.0, LINER_LOW - 8), (68.0, LINER_LOW), (LINER_R + LIFT, LINER_LOW)], 60, a0=-0.43, a1=math.pi + 0.43, caps=False)
+                   M.facing(M.face([(-HX, CUT), (HX, CUT), (HX, BACK), (-HX, BACK)], [M.circle((0, 0), LINER_R + FIT, 90)], 0.0, "z"), (0, 0, 1)), M.facing(M.prism(BLOCK_OUT, BACK - 0.5, BACK, ends=(False, True)), (0, 1, 0)))
+    a = math.asin(-CUT / (LINER_R + FIT))
+    room = M.turned([(LINER_R + FIT, LINER_LOW), (LINER_R + FIT, 0.0)], 60, a0=-a, a1=math.pi + a, caps=False)
+    step = M.turned([(72.0, LINER_LOW - 8), (72.0, LINER_LOW - LIFT), (LINER_R + FIT, LINER_LOW - LIFT)], 60, a0=-0.43, a1=math.pi + 0.43, caps=False)
     case = M.facing(M.walls(CASE[:4], CUT, SEAL), (1, 0, 0)), M.facing(M.walls(CASE[4:], CUT, SEAL), (-1, 0, 0))
-    wall = M.facing(M.face(CASE, [M.circle((0, W.CRANK_Z), MAIN_R + LIFT, 64)], SEAL), front)
+    wall = M.facing(M.face(CASE, [M.circle((0, W.CRANK_Z), MAIN_R + 5.0, 64)], SEAL), front)  # (the bearing's ring covers the hole's edge)
     room, step = M.facing(room, front), M.facing(step, (0, 0, 1))
-    hub = M.moved(M.turned([(MAIN_R + LIFT, 0.0), (MAIN_R + 17, 0.0), (MAIN_R + 17, 9.0), (MAIN_R + 15.5, 10.5), (MAIN_R + LIFT, 10.5)], 64, axis="y", loop=True), (0, SEAL - 10.5, W.CRANK_Z))
+    hub = M.moved(M.turned([(MAIN_R + FIT, 0.0), (MAIN_R + 17, 0.0), (MAIN_R + 17, 9.0), (MAIN_R + 15.5, 10.5), (MAIN_R + FIT, 10.5)], 64, axis="y", loop=True), (0, SEAL - 10.5, W.CRANK_Z))
     return {"sawn": sawn, "cast": skin, "inner": M.merge(room, step, *case, wall, *(M.facing(M.pocket(p, CUT, 15.0, 5.0), front) for p in JACKET)), "machined": hub}
 
 
@@ -196,7 +201,7 @@ def piston():
     skin = bowl + side
     under = [(58.0, SKIRT), (58.0, -52.0), (52.0, -46.0), (0, -44.0)]
     body = M.turned((skin + under)[::-1], 96)
-    rings = M.merge(*(M.turned([(r - 3.4, top - h), (W.BORE_R - LIFT, top - h), (W.BORE_R - LIFT, top), (r - 3.4, top)], 96, loop=True) for top, h in RING_AT))
+    rings = M.merge(*(M.turned([(r - 3.4, top - h), (W.BORE_R - FIT, top - h), (W.BORE_R - FIT, top), (r - 3.4, top)], 96, loop=True) for top, h in RING_AT))
     pin = M.moved(M.turned([(9.0, -57.9), (18.4, -57.9), (19.0, -57.2), (19.0, 57.2), (18.4, 57.9), (9.0, 57.9)], 48, axis="y", loop=True), (0, 0, -W.PIN_DOWN))
     return {"piston": body, "rings": rings, "steel": pin}
 
@@ -207,12 +212,12 @@ BIG_R, SMALL_R = 52.0, 29.0
 def rod():
     """The connecting rod about its small end (the pin); its foot ROD below."""
     foot = (0.0, -W.ROD)
-    f = M.less(M.blend(26, M.disc((0, 0), SMALL_R), M.bar((0, -20), 16.0, (0, -W.ROD + 40), 21.0), M.disc(foot, BIG_R), M.bar((-52, -W.ROD), 13, (52, -W.ROD), 13)), M.disc((0, 0), 19.0 + LIFT), M.disc(foot, PIN_R + LIFT))
+    f = M.less(M.blend(26, M.disc((0, 0), SMALL_R), M.bar((0, -20), 16.0, (0, -W.ROD + 40), 21.0), M.disc(foot, BIG_R), M.bar((-52, -W.ROD), 13, (52, -W.ROD), 13)), M.disc((0, 0), 19.0 + BORE), M.disc(foot, PIN_R + BORE))
     L = M.contour(f, (-80, -W.ROD - 70), (80, 45), 2.0, 4.0)
     body = M.prism(L[0], -17, 17, holes=L[1:], c=1.6)
     web = [M.prism(M.rounded([(-7, -44), (7, -44), (10, -W.ROD + 78), (-10, -W.ROD + 78)], 5), y0, y1, c=0.8) for y0, y1 in ((-20.5, -17), (17, 20.5))]
-    bush = M.turned([(19.0 + LIFT, -17.6), (22.6, -17.6), (22.6, 17.6), (19.0 + LIFT, 17.6)], 48, axis="y", loop=True)
-    shells = M.moved(M.turned([(PIN_R + LIFT, -17.8), (PIN_R + 3.4, -17.8), (PIN_R + 3.4, 17.8), (PIN_R + LIFT, 17.8)], 56, axis="y", loop=True), (0, 0, -W.ROD))
+    bush = M.turned([(19.0 + FIT, -17.6), (22.6, -17.6), (22.6, 17.6), (19.0 + FIT, 17.6)], 48, axis="y", loop=True)
+    shells = M.moved(M.turned([(PIN_R + FIT, -17.8), (PIN_R + 3.4, -17.8), (PIN_R + 3.4, 17.8), (PIN_R + FIT, 17.8)], 56, axis="y", loop=True), (0, 0, -W.ROD))
     bolts = M.merge(*(M.moved(DG.hex_bolt(12.0, 0.0, flange=True, detail=0.6, turn=0.3), (x, 0, -W.ROD - 13.0), M.rot("x", math.pi)) for x in (-53.0, 53.0)))
     return {"forged": M.merge(body, *web), "bronze": M.merge(bush, shells), "plated": bolts}
 
@@ -226,7 +231,7 @@ def crank():
         webs.append(M.prism(L[0], y0, y1, c=2.4))
     pin = M.moved(M.turned([(0, -21.0), (PIN_R + 5, -21.0), (PIN_R + 5, -19.4), (PIN_R, -18.2), (PIN_R, 18.2), (PIN_R + 5, 19.4), (PIN_R + 5, 21.0), (0, 21.0)], 64, axis="y"), (0, 0, W.CRANK_R))
     front = M.turned([(0, -44.0), (MAIN_R - 1.5, -44.0), (MAIN_R, -42.5), (MAIN_R, -38.0), (0, -38.0)], 64, axis="y")
-    rear = M.turned([(0, 38.0), (MAIN_R, 38.0), (MAIN_R, BACK), (0, BACK)], 64, axis="y")
+    rear = M.turned([(0, 38.0), (MAIN_R, 38.0), (MAIN_R, BACK - 2.0), (0, BACK - 2.0)], 64, axis="y")  # (short of the block's back cover)
     return {"forged": M.merge(*webs), "journal": M.merge(pin, front, rear)}
 
 
@@ -242,11 +247,15 @@ BRIDGE_LOW = 178.0
 def bridge(kind):
     """The bar that lets one rocker press two valves. The exhaust's has a hole at its front end, for the brake's pin. Heights as with the valves shut."""
     bar = M.rounded([(-8.2, -40.0), (8.2, -40.0), (8.2, 40.0), (-8.2, 40.0)], 7.6, 7)
-    holes = [M.circle((0, -W.VALVE_Y), 4.6 + LIFT, 32)] if kind == "exhaust" else []
-    out = [M.prism(bar, BRIDGE_LOW, W.BRIDGE_TOP - 2.4, holes, c=1.0, axis="z"), M.moved(M.turned([(0, W.BRIDGE_TOP - 2.6), (8.0, W.BRIDGE_TOP - 2.6), (8.0, W.BRIDGE_TOP - 0.5), (7.5, W.BRIDGE_TOP), (0, W.BRIDGE_TOP)], 40), (0, 0, 0))]
+    if kind == "exhaust":  # its front end is lower: the brake's small piston comes down over it by the brake's whole lift
+        upper = M.rounded([(-8.2, -21.4), (8.2, -21.4), (8.2, 40.0), (-8.2, 40.0)], [1.5, 1.5, 7.6, 7.6], 7)
+        bars = [M.prism(bar, BRIDGE_LOW, W.BRIDGE_TOP - 5.6, [M.circle((0, -W.VALVE_Y), 4.6 + FIT, 32)], c=1.0, axis="z"), M.prism(upper, W.BRIDGE_TOP - 7.0, W.BRIDGE_TOP - 2.4, c=1.0, axis="z")]
+    else:
+        bars = [M.prism(bar, BRIDGE_LOW, W.BRIDGE_TOP - 2.4, c=1.0, axis="z")]
+    out = [*bars, M.moved(M.turned([(0, W.BRIDGE_TOP - 2.6), (8.0, W.BRIDGE_TOP - 2.6), (8.0, W.BRIDGE_TOP - 0.5), (7.5, W.BRIDGE_TOP), (0, W.BRIDGE_TOP)], 40), (0, 0, 0))]
     for y in (-W.VALVE_Y, W.VALVE_Y):
         if kind == "exhaust" and y < 0:
-            out.append(M.moved(M.turned([(4.6 + LIFT, TIP), (7.0, TIP), (7.6, TIP + 0.6), (7.6, BRIDGE_LOW + 0.2), (4.6 + LIFT, BRIDGE_LOW + 0.2)], 36, loop=True), (0, y, 0)))
+            out.append(M.moved(M.turned([(4.6 + FIT, TIP), (7.0, TIP), (7.6, TIP + 0.6), (7.6, BRIDGE_LOW + 0.2), (4.6 + FIT, BRIDGE_LOW + 0.2)], 36, loop=True), (0, y, 0)))
         else:
             out.append(M.moved(M.turned([(0, TIP), (7.0, TIP), (7.6, TIP + 0.6), (7.6, BRIDGE_LOW + 0.2), (0, BRIDGE_LOW + 0.2)], 36), (0, y, 0)))
     return {"forged": M.merge(*out)}
@@ -258,6 +267,32 @@ def pin():
     return {"steel": M.turned([(0, z0 + LIFT), (6.4, z0 + LIFT), (7.0, z0 + 0.6), (7.0, TIP - 0.6), (6.4, TIP - LIFT), (4.6, TIP - LIFT), (4.6, W.PIN_TOP - 0.6), (4.0, W.PIN_TOP), (0, W.PIN_TOP)], 36)}
 
 
+def lobe_room(which, clear=0.9, step=4):
+    """(x, z from the shaft's middle, in the rocker's own frame) -> under 0 where its lobe comes by at some turn of the camshaft, `clear` mm of air
+    included: the body is hollowed out there, or the lobe's nose would run through it as the valve stands open."""
+    L = W.lobe(which)
+    phi = np.arctan2(L[:, 1], L[:, 0])
+    k = np.argsort(phi)
+    phi, r = phi[k], np.linalg.norm(L, axis=1)[k]
+    thetas = np.arange(0.0, W.CYCLE, step)
+    rock = [float(W.rocked(which, W.LIFTS[which](t))) for t in thetas]
+    c0 = W.CAM - W.SHAFT
+
+    def room(x, z):
+        x, z = np.asarray(x, float), np.asarray(z, float)
+        out = np.full(np.broadcast(x, z).shape, np.inf)
+        for t, q in zip(thetas, rock):
+            c, s = math.cos(q), math.sin(q)
+            u, w = c * x - s * z - c0[0], s * x + c * z - c0[1]  # (where the body's point stands, from the cam's middle)
+            a = float(W.cam_turn(t))
+            ang = np.arctan2(w, u) + a  # (in the lobe's own frame: the shaft turns clockwise)
+            ang = np.mod(ang + math.pi, TAU) - math.pi
+            out = np.minimum(out, np.hypot(u, w) - np.interp(ang, phi, r, period=TAU) - clear)
+        return out
+
+    return room
+
+
 @functools.lru_cache(maxsize=None)
 def _rocker_lines(which):
     """A rocker's outline (x, z from the shaft's middle), at rest."""
@@ -265,7 +300,7 @@ def _rocker_lines(which):
     roller = np.array(W.roller_rest()) - W.SHAFT
     tip = nose + (0, 6.0 if which != "brake" else 9.0)
     f = M.blend(10, M.bar((0, 0), 23.0, tuple(tip * 0.55 + (0, 5.0)), 11.0), M.bar(tuple(tip * 0.55 + (0, 5.0)), 11.0, tuple(tip), 9.5 if which != "brake" else 12.0), M.bar((0, 0), 23.0, tuple(roller * 0.62 + (0, 4.0)), 13.0))
-    f = M.less(f, M.disc((0, 0), SHAFT_R + LIFT), M.disc(tuple(roller), W.ROLLER_R + 1.6))
+    f = M.less(f, M.disc((0, 0), SHAFT_R + BORE), M.disc(tuple(roller), W.ROLLER_R + 1.6), lobe_room(which))
     return M.contour(f, (min(nose[0], 0) - 40, -50), (roller[0] + 30, 60), 1.5, 3.0)
 
 
@@ -313,13 +348,13 @@ def camshaft():
     """The shaft with the two lobes every engine has, about its own axis, at theta = 0's turn."""
     a, b = SHAFT_ENDS
     shaft = M.turned([(0, a), (6.0, a), (6.0, a + 5.0), (CAM_R - 1.2, a + 5.0), (CAM_R - 1.2, a), (CAM_R - 0.0, a + 1.2), (CAM_R, b), (0, b)], 72, axis="y")
-    lobes = [M.prism(W.lobe(w)[::3], LANE[w] - 9.5, LANE[w] + 9.5, holes=[M.circle((0, 0), CAM_R - 0.5, 48)], c=0.7) for w in ("exhaust", "intake")]
+    lobes = [M.prism(W.lobe(w)[::3], LANE[w] - BODY[w] + 0.8, LANE[w] + BODY[w] - 0.8, holes=[M.circle((0, 0), CAM_R - 0.5, 48)], c=0.7) for w in ("exhaust", "intake")]
     return {"journal": shaft, "lobe": M.merge(*lobes)}
 
 
 def brake_lobe():
     y = LANE["brake"]
-    return {"brake lobe": M.prism(W.lobe("brake")[::3], y - 10.0, y + 10.0, holes=[M.circle((0, 0), CAM_R + LIFT, 72)], c=0.7)}
+    return {"brake lobe": M.prism(W.lobe("brake")[::3], y - BODY["brake"] + 0.8, y + BODY["brake"] - 0.8, holes=[M.circle((0, 0), CAM_R + LIFT, 72)], c=0.7)}
 
 
 LOBE_OFF = 62.0  # how far out along the shaft (toward the lens) the brake's lobe waits before it slides home
@@ -339,7 +374,7 @@ def bracket():
     c, s = W.CAM, W.SHAFT
     f = M.blend(9, M.disc(tuple(s), 27.0), M.disc(tuple(c), 33.0), M.bar((s[0] - 4, DECK + 8), 14, tuple(s), 16), M.bar((c[0] + 4, DECK + 8), 16, tuple(c), 22))
     g = M.blend(5, lambda x, z: np.maximum(f(x, z), DECK - z), lambda x, z: np.maximum.reduce([62.0 - x, x - SHELF + 3, DECK - z, z - DECK - 13.0]))
-    L = M.contour(M.less(lambda x, z: np.maximum(g(x, z), DECK + LIFT - z), M.disc(tuple(s), SHAFT_R + LIFT), M.disc(tuple(c), CAM_R + LIFT)), (40, DECK - 6), (SHELF + 14, 260), 2.0, 4.0)
+    L = M.contour(M.less(lambda x, z: np.maximum(g(x, z), DECK + LIFT - z), M.disc(tuple(s), SHAFT_R + BORE), M.disc(tuple(c), CAM_R + BORE)), (40, DECK - 6), (SHELF + 14, 260), 2.0, 4.0)
     out = M.prism(L[0], *WALL, holes=L[1:], c=1.2)
     foot = M.box((62.0, WALL[0] - 14, DECK + LIFT), (SHELF - 3, WALL[0] + 1, DECK + 11.0), c=1.2)
     bolts = M.merge(*(M.moved(DG.hex_bolt(8.0, 0.0, flange=True, detail=0.8, turn=t), (x, WALL[0] - 7.4, DECK + 11.0)) for x, t in ((72.0, 0.2), (156.0, 0.7))))
@@ -356,7 +391,7 @@ def manifold():
     pipe = [(17.0 + LIFT, FLANGE), (22.0, FLANGE), (22.0, PIPE_END - x0 - 9), (27.0, PIPE_END - x0 - 7), (27.0, PIPE_END - x0), (17.0 + LIFT, PIPE_END - x0)]
     ring = [(17.0 + LIFT, 0.0), (28.0, 0.0), (28.0, FLANGE), (17.0 + LIFT, FLANGE)]
     half = M.merge(*(M.moved((M.turned(p, 30, loop=True, a0=0.0, a1=math.pi)[0][:, [2, 1, 0]], [f[::-1] for f in M.turned(p, 30, loop=True, a0=0.0, a1=math.pi)[1]]), (x0, CUT, PORT_Z)) for p in (pipe, ring)))
-    bore = M.port([(HX, PORT_Z, 17.0), (150.0, PORT_Z, 17.0), (PIPE_END, PORT_Z, 17.0)], CUT, m=6, n=18)[0]
+    bore = M.port([(HX + 0.1, PORT_Z, 17.0), (150.0, PORT_Z, 17.0), (PIPE_END, PORT_Z, 17.0)], CUT, m=6, n=18)[0]
     return {"hot iron": half, "inner": M.facing(M.moved(bore, (0, 0.05, 0)), (0, -1, 0))}
 
 
@@ -389,16 +424,16 @@ def work_fill():
     return {"work": M.box((-w, -2.4, 0.0), (w, 5.6, 1.0))}
 
 
-STAND = 84.0  # from the block's flange down to the floor
+STAND = 104.0  # from the block's flange down to the floor: the rod's foot swings by over it
 
 
 def stand():
     """Two steel beams with cross pieces: what the sawn engine stands on."""
     z1 = BLOCK_LOW - 14.0 - LIFT
-    beams = [M.box((s * 140.0, CUT - 26, z1 - 26), (s * 186.0, BACK + 26, z1), c=1.5) for s in (-1, 1)]
-    legs = [M.box((s * 150.0, y - 13, z1 - STAND + 4), (s * 176.0, y + 13, z1 - 25), c=1.5) for s in (-1, 1) for y in (CUT, BACK)]
-    feet = [M.box((s * 140.0, y - 22, z1 - STAND), (s * 186.0, y + 22, z1 - STAND + 6), c=1.2) for s in (-1, 1) for y in (CUT, BACK)]
-    ties = [M.box((-152.0, BACK + 4, z1 - 60), (152.0, BACK + 14, z1 - 40), c=1.0)]
+    beams = [M.box((s * (CASE_X + 2), CUT - 4, z1 - 26), (s * (CASE_X + 44), BACK + 26, z1), c=1.5) for s in (-1, 1)]
+    legs = [M.box((s * (CASE_X + 10), y - 13, z1 - STAND + 4), (s * (CASE_X + 36), y + 13, z1 - 25), c=1.5) for s in (-1, 1) for y in (CUT + 10, BACK)]
+    feet = [M.box((s * CASE_X, y - 18, z1 - STAND), (s * (CASE_X + 46), y + 22, z1 - STAND + 6), c=1.2) for s in (-1, 1) for y in (CUT + 10, BACK)]
+    ties = [M.box((-CASE_X - 12, BACK + 4, z1 - 60), (CASE_X + 12, BACK + 14, z1 - 40), c=1.0)]
     return {"frame": M.merge(*beams, *legs, *feet, *ties)}
 
 
@@ -407,7 +442,7 @@ FLOOR = BLOCK_LOW - 14.0 - LIFT - STAND  # the floor under the cylinder's own or
 
 def post(length, r=6.0):
     """A plain post from z = 0 down to -length, with a foot."""
-    return {"frame": M.merge(M.turned([(0, -length + 2), (r, -length + 2), (r, 0), (0, 0)], 24), M.turned([(0, -length), (r * 5, -length), (r * 5, -length + 5), (r * 4.4, -length + 7), (0, -length + 7)], 40))}
+    return {"frame": M.merge(M.turned([(0, -length + 2), (r, -length + 2), (r, 0), (0, 0)], 24), M.turned([(0, -length), (r * 4, -length), (r * 4, -length + 5), (r * 3.4, -length + 7), (0, -length + 7)], 40))}
 
 
 # ---------------------------------------------------------------- the whole engine: six cylinders sawn lengthwise
@@ -428,17 +463,17 @@ E_FLOOR = -560.0
 
 def _engine_pillars(low):
     """Outlines (x, z) of what the saw leaves of the block between and beside the bores, from the deck down to `low` (or to the main bearings)."""
-    r, w = LINER_R + LIFT, 21.0
-    end = -(W.CRANK_Z + MAIN_R + LIFT) * -1  # (the bearings' upper edge)
+    r, w = LINER_R + FIT, 21.0
+    end = W.CRANK_Z + MAIN_R + FIT  # (the bearings' upper edge)
     out = []
     edges = [-E_HALF, *(x for c in E_X for x in (c - r, c + r)), E_HALF]
     for a, b in zip(edges[::2], edges[1::2]):
-        mid = (a + b) / 2 if b - a < 60 else (b - 52.0 if a == -E_HALF else a + 52.0)
         if low is not None:
             out.append([(a, low), (b, low), (b, 0.0), (a, 0.0)])
             continue
-        lo_a, lo_b = (min(a, mid - w), max(b, mid + w)) if b - a < 60 else ((a, mid + w + 14) if a == -E_HALF else (mid - w - 14, b))
-        out.append([(lo_a, end), (lo_b, end), (lo_b, -304.0), (b, -256.0), (b, 0.0), (a, 0.0), (a, -256.0), (lo_a, -304.0)])
+        mid = min(_mains(), key=lambda m: abs(m - (a + b) / 2))
+        lo_a, lo_b = max(-E_HALF, min(a, mid - w)), min(E_HALF, max(b, mid + w))  # (it widens to its bearing under the pistons' lowest place, -299)
+        out.append([(lo_a, end), (lo_b, end), (lo_b, -334.0), (b, -302.0), (b, 0.0), (a, 0.0), (a, -302.0), (lo_a, -334.0)])
     return out
 
 
@@ -452,21 +487,25 @@ def _dedupe(P):
     return Q
 
 
+CASE_Y = 156.0  # the crank room's back wall in the six: the throws and the rods' feet reach 152 behind the saw's plane
+
+
 def engine_block(low=None):
-    """The block's sawn pillars (each a solid), the wall behind them, the bearing caps. low: cut off level there (the panel's)."""
+    """The block's sawn pillars (each a solid), the wall behind them, the bearing caps, the crank room's wall stepped back. low: cut off level
+    there (the panel's)."""
     pillars = M.merge(*(M.prism(_dedupe(p), 0.0, E_DEPTH - 8, c=0.0) for p in _engine_pillars(low)))
-    z0 = low if low is not None else W.CRANK_Z + MAIN_R + 30.0
+    z0 = low if low is not None else E_LOW
     back = M.box((-E_HALF, E_DEPTH - 8 + LIFT, z0), (E_HALF, E_DEPTH + 10, 0.0), c=1.0)
     out = {"sawn": pillars, "inner": back}
     if low is None:
-        out["sawn"] = M.merge(pillars, *(M.prism(M.rounded([(c - 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - MAIN_R - LIFT), (c - 21, W.CRANK_Z - MAIN_R - LIFT)], 3), 0.0, 60.0, c=0.0) for c in _mains()))
-        rail = [M.box((-E_HALF, E_DEPTH - 30, -540.0), (E_HALF, E_DEPTH + 10, z0 - LIFT), c=2.0)]
-        out["inner"] = M.merge(back, *rail)
+        out["sawn"] = M.merge(pillars, *(M.prism(M.rounded([(c - 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - MAIN_R - FIT), (c - 21, W.CRANK_Z - MAIN_R - FIT)], 3), 0.0, 60.0, c=0.0) for c in _mains()))
+        step = M.box((-E_HALF, E_DEPTH - 8 + LIFT, z0 - 14.0), (E_HALF, CASE_Y + 18, z0 - LIFT), c=1.0)
+        out["inner"] = M.merge(back, step, M.box((-E_HALF, CASE_Y, -540.0), (E_HALF, CASE_Y + 18, z0 - 14.0 - LIFT), c=2.0))
     return out
 
 
 def _mains():
-    return [-E_HALF + 52.0] + [(a + b) / 2 for a, b in zip(E_X, E_X[1:])] + [E_HALF - 52.0]
+    return [-E_HALF + 31.0] + [(a + b) / 2 for a, b in zip(E_X, E_X[1:])] + [E_HALF - 31.0]  # (each clear of the throws beside it)
 
 
 def engine_liners():
@@ -485,7 +524,7 @@ def engine_head():
     for c in E_X:
         for s in (-1, 1):
             x = c + s * 31.0
-            throats.append(M.rounded([(x - 17.4, 6.4 + LIFT), (x + 17.4, 6.4 + LIFT), (x + 18.5, 34.0), (x + 15.0, 58.0), (x - 15.0, 58.0), (x - 18.5, 34.0)], 7.0))
+            throats.append(M.rounded([(x - 17.4, 6.4 + LIFT), (x + 17.4, 6.4 + LIFT), (x + 18.5, 34.0), (x + 15.0, 58.0), (x + 8.2, 58.0), (x - 8.2, 58.0), (x - 15.0, 58.0), (x - 18.5, 34.0)], (0.0, 0.0, 7.0, 5.0, 0.0, 0.0, 5.0, 7.0)))
     water = [M.rounded([(c - 9, 30), (c + 9, 30), (c + 11, 60), (c + 7, 92), (c - 7, 92), (c - 11, 60)], 6.0) for c in E_X] + [M.rounded([(c - 15, 26), (c + 15, 26), (c + 15, 96), (c - 15, 96)], 7.0) for c in _mains()[1:-1]]
     out = [(-E_HALF, 0.0), (E_HALF, 0.0), (E_HALF, DECK), (-E_HALF, DECK)]
     front = (0, -1, 0)
@@ -494,11 +533,16 @@ def engine_head():
         merged.append([(xs - 25.0 - LIFT, -2.0), (xs + 25.0 + LIFT, -2.0), (xs + 25.0 + LIFT, 6.4 + LIFT), (xs + 17.6, 6.4 + LIFT), (xs + 18.5, 20.0), (xs + 18.5, 38.0), (xs + 16.0, 50.0), (xs + 11.0, 57.0), (xs + 8.0 + LIFT, 58.0), (xs + 8.0 + LIFT, DECK + 9.0),
                        (xs - 8.0 - LIFT, DECK + 9.0), (xs - 8.0 - LIFT, 58.0), (xs - 11.0, 57.0), (xs - 16.0, 50.0), (xs - 18.5, 38.0), (xs - 18.5, 20.0), (xs - 17.6, 6.4 + LIFT), (xs - 25.0 - LIFT, 6.4 + LIFT)])
     sawn = M.facing(M.face(out, merged + water, E_HEAD_Y, step=12.0), front)
-    inner = [M.facing(M.pocket(t, E_HEAD_Y, 34.0, 10.0), front) for t in throats] + [M.facing(M.pocket(w, E_HEAD_Y, 14.0, 5.0), front) for w in water]
+    def open_top(mesh):  # (a throat's roof has the hole its valve's stem goes up through)
+        V, F = mesh
+        z, x = np.asarray(V)[:, 2], np.asarray(V)[:, 0]
+        return V, [f for f in F if not (z[list(f)].min() > 57.0 and np.ptp(x[list(f)]) < 17.0) and z[list(f)].max() > 6.5]  # (nor has it a floor: the seat is there)
+
+    inner = [open_top(M.facing(M.pocket(t, E_HEAD_Y, 34.0, 10.0), front)) for t in throats] + [M.facing(M.pocket(w, E_HEAD_Y, 14.0, 5.0), front) for w in water]
     y1 = E_DEPTH + 12.0
     skin = M.merge(M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 8.0 + LIFT, 24) for c in E_X for s in (-1, 1)], DECK, "z", step=14.0), (0, 0, 1)),
                    M.facing(M.walls([(E_HALF, 0.0), (E_HALF, DECK)], E_HEAD_Y, y1), (1, 0, 0)), M.facing(M.walls([(-E_HALF, 0.0), (-E_HALF, DECK)], E_HEAD_Y, y1), (-1, 0, 0)),
-                   M.facing(M.prism(out, y1 - 0.5, y1, ends=(False, True)), (0, 1, 0)), M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [], 0.0, "z", step=40.0), (0, 0, -1)))
+                   M.facing(M.prism(out, y1 - 0.5, y1, ends=(False, True)), (0, 1, 0)), M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 25.0 + LIFT, 36) for c in E_X for s in (-1, 1)], 0.0, "z", step=12.0), (0, 0, -1)))
     at = [(c + s * 31.0, E_HEAD_Y, 0.0) for c in E_X for s in (-1, 1)]
     return {"sawn": sawn, "cast": skin, "inner": M.merge(*inner), "steel": M.merge(*(M.moved(seat(True), p) for p in at)), "bronze": M.merge(*(M.moved(guide(True), p) for p in at)), "plated": M.merge(*(M.moved(DG.washer(16.6, 35.0, SEAT_H, detail=0.5), (x, y, DECK)) for x, y, _ in at))}
 
@@ -509,9 +553,9 @@ def engine_camshaft():
     shaft = M.turned([(0, -E_HALF + 6), (CAM_R - 1.0, -E_HALF + 6), (CAM_R, -E_HALF + 7), (CAM_R, E_HALF - 7), (CAM_R - 1.0, E_HALF - 6), (0, E_HALF - 6)], 40, axis="x")
     plain, brake = [], []
     for c, late in zip(E_X, FIRE):
-        for which, w in (("exhaust", 9.5), ("intake", 9.5), ("brake", 10.0)):
+        for which, w in ((k, BODY[k] - 0.8) for k in ("exhaust", "intake", "brake")):
             y = LANE[which]
-            solid = M.prism(W.lobe(which)[::15], y - w, y + w, holes=[M.circle((0, 0), CAM_R - 0.5, 24)], c=0.8)
+            solid = M.prism(W.lobe(which)[::5], y - w, y + w, holes=[M.circle((0, 0), CAM_R - 0.5, 24)], c=0.8)
             solid = M.moved(solid, (0, 0, 0), M.rot("y", -math.radians(late) / 2))
             (brake if which == "brake" else plain).append(M.moved(M.moved(solid, R=E_TURN), (c, 0, 0)))
     return {"journal": shaft, "lobe": M.merge(*plain), "brake lobe": M.merge(*brake)}
@@ -522,7 +566,7 @@ def engine_rails():
     shaft = M.moved(M.turned([(0, -E_HALF + 10), (SHAFT_R, -E_HALF + 10), (SHAFT_R, E_HALF - 10), (0, E_HALF - 10)], 32, axis="x"), (0, W.SHAFT[0], W.SHAFT[1]))
     f = M.blend(9, M.disc(tuple(W.SHAFT), 24.0), M.disc(tuple(W.CAM), 31.0), M.bar((W.SHAFT[0] + 6, DECK + 8), 14, tuple(W.SHAFT), 16), M.bar((W.CAM[0] - 14, DECK + 8), 14, tuple(W.CAM), 22))
     g = lambda x, z: np.maximum(f(x, z), DECK + LIFT - z)  # noqa: E731
-    L = M.contour(M.less(g, M.disc(tuple(W.SHAFT), SHAFT_R + LIFT), M.disc(tuple(W.CAM), CAM_R + LIFT)), (50, DECK - 6), (190, 250), 2.5, 5.0)
+    L = M.contour(M.less(g, M.disc(tuple(W.SHAFT), SHAFT_R + BORE + 0.1), M.disc(tuple(W.CAM), CAM_R + BORE + 0.1)), (50, DECK - 6), (190, 250), 2.5, 5.0)
     plate = M.prism(L[0], -8.0, 8.0, holes=L[1:], c=1.0)
     brackets = M.merge(*(M.moved(M.moved(plate, R=E_TURN), (x, 0, 0)) for x in _mains()))
     return {"journal": shaft, "cast": brackets}
@@ -557,7 +601,7 @@ def damper():
     return {"forged": M.turned([(0, x - 44), (30, x - 44), (34, x - 40), (34, x - 30), (112, x - 30), (118, x - 26), (118, x - 4), (112, x - LIFT), (0, x - LIFT)], 72, axis="x")}
 
 
-STACK = (E_HALF - 60.0, 176.0)  # where the pipe stands behind the engine (x, y); how high its mouth is
+STACK = (E_HALF - 60.0, 218.0)  # where the pipe stands behind the engine (x, y); how high its mouth is
 STACK_TOP = 430.0
 
 
@@ -585,12 +629,14 @@ def puff(n=48):
     return M.tube([(5.0 * math.cos(a), 5.0 * math.sin(a), 0.0) for a in q], 0.85, 12, caps=False)
 
 
+def _trestle(x, low):
+    """What carries one end of the block: under the crank room's back wall, clear of the throws."""
+    return [M.box((x - 32, CASE_Y - 4, -566.0), (x + 32, CASE_Y + 22, -540.0 - 2 * LIFT), c=1.5), M.box((x - 14, CASE_Y - 2, low + 8), (x + 14, CASE_Y + 20, -565.0), c=1.5), M.box((x - 40, E_DEPTH - 150, low), (x + 40, E_DEPTH + 150, low + 9), c=1.5)]
+
+
 def engine_stand():
     """Two trestles under the block's ends."""
-    legs = []
-    for x in (-E_HALF + 40, E_HALF - 40):
-        legs += [M.box((x - 32, E_DEPTH - 28, -566.0), (x + 32, E_DEPTH + 8, -540.0 - LIFT), c=1.5), M.box((x - 14, E_DEPTH - 24, E_STAND + 8), (x + 14, E_DEPTH + 4, -565.0), c=1.5), M.box((x - 40, E_DEPTH - 150, E_STAND), (x + 40, E_DEPTH + 110, E_STAND + 9), c=1.5)]
-    return {"frame": M.merge(*legs)}
+    return {"frame": M.merge(*(b for x in (-E_HALF + 40, E_HALF - 40) for b in _trestle(x, E_STAND)))}
 
 
 E_STAND = -900.0  # the floor under the engine's own origin (its crank stands at a man's waist)
@@ -700,26 +746,26 @@ def _arc_band(r0, r1, a0, a1, y0, y1, c=0.0, n=30):
 def shoe():
     """The right-hand shoe about its anchor pin, in the place it has when it just touches the drum: table, two webs, two lining blocks, its roller's fork."""
     at = lambda m: M.moved(m, (-ANCHOR[0], 0, -ANCHOR[1]))  # noqa: E731
-    table = _arc_band(181.0, 186.0, 30.0, 151.0, -56.0, 56.0, c=0.8)
+    table = _arc_band(181.0, 186.0, 30.0, 151.0, -56.0, 54.0, c=0.8)
     webs = []
-    top, low = np.array([FOLLOW_R + 17.0, CAM_TOP + 3.0]), ANCHOR
-    f = M.blend(10, M.disc(tuple(low), 21.0), M.disc(tuple(top), 15.0))
-    sickle = lambda x, z: np.maximum.reduce([np.hypot(x, z) - 181.2, 146.0 - np.hypot(x, z), 14.0 - x, z - 156.0])  # noqa: E731  (under the table, from pin to roller)
-    body = M.less(M.blend(12, f, sickle), M.disc(tuple(low), 13.0 + LIFT), M.disc(tuple(top), 7.0 + LIFT))
+    top, low = SHOE_TOP, ANCHOR
+    f = M.blend(10, M.disc(tuple(low), 21.0), M.disc(tuple(top), 11.5))
+    sickle = lambda x, z: np.maximum.reduce([np.hypot(x, z) - 181.2, 146.0 - np.hypot(x, z), 27.0 - x, z - 156.0])  # noqa: E731  (under the table, from pin to roller)
+    body = M.less(M.blend(12, f, sickle), M.disc(tuple(low), 13.0 + BORE), M.disc(tuple(top), 7.0 + BORE))
     L = M.contour(body, (0, -190), (200, 190), 2.5, 5.0)
     for y0, y1 in ((-26.0, -16.0), (16.0, 26.0)):
         webs.append(M.prism(L[0], y0, y1, holes=[h for h in L[1:]], c=0.9))
-    blocks = [_arc_band(186.0 + LIFT, DRUM_R - LIFT, a, b, -74.0, 74.0, c=1.2) for a, b in ((33.0, 88.0), (92.0, 148.0))]
+    blocks = [_arc_band(186.0 + LIFT, DRUM_R - 0.24, a, b, -74.0, 56.0, c=1.2) for a, b in ((33.0, 88.0), (92.0, 148.0))]
     rivets = []
     for a in (42.0, 56.0, 70.0, 82.0, 98.0, 112.0, 126.0, 140.0):
         for y in (-56.5,):
             q = math.radians(a)
             rivets.append(M.moved(M.turned([(0, -3.0), (4.5, -3.0), (4.5, 0.0), (0, 0.0)], 14, axis="y"), (178.0 * math.sin(q), y, 178.0 * math.cos(q))))
-    roller_ = M.moved(M.turned([(0, -30.0), (6.0, -30.0), (7.0, -29.0), (7.0, -14.0), (FOLLOW_R - 1, -14.0), (FOLLOW_R, -13.0), (FOLLOW_R, 13.0), (FOLLOW_R - 1, 14.0), (7.0, 14.0), (7.0, 29.0), (6.0, 30.0), (0, 30.0)], 40, axis="y"), (top[0], 0, top[1]))
+    roller_ = M.moved(M.turned([(0, -27.4), (6.2, -27.4), (7.0, -26.6), (7.0, -12.6), (FOLLOW_R - 1, -12.6), (FOLLOW_R, -11.6), (FOLLOW_R, 11.6), (FOLLOW_R - 1, 12.6), (7.0, 12.6), (7.0, 26.6), (6.2, 27.4), (0, 27.4)], 40, axis="y"), (top[0], 0, top[1]))
     return {"shoe": at(M.merge(table, *webs)), "lining": at(M.merge(*blocks)), "steel": at(M.merge(roller_))}
 
 
-SHOE_TOP = np.array([FOLLOW_R + 17.0, CAM_TOP + 3.0])
+SHOE_TOP = np.array([FOLLOW_R + 17.0, CAM_TOP])  # the roller's middle: level with the cam's, so that both flanks press alike
 
 
 def shoe_off(gap):
@@ -729,8 +775,8 @@ def shoe_off(gap):
 
 @functools.lru_cache(maxsize=None)
 def s_cam_outline(n=120):
-    """The S-cam's outline about its middle: two spiral flanks. Its radius toward a roller grows by RISE as it turns by CAM_SWING."""
-    base, grow = 16.6, 9.5
+    """The S-cam's outline about its middle: two spiral flanks. Its radius toward a roller grows as it turns (jake_brake_sim.cam_for)."""
+    base, grow = 10.2, 10.4
     out = []
     for i in range(n):
         a = TAU * i / n
@@ -743,7 +789,7 @@ def s_cam_outline(n=120):
 def s_cam():
     """The S-cam on its shaft, about its own axis."""
     head_ = M.prism(s_cam_outline(), -13.0, 13.0, c=1.0)
-    shaft = M.turned([(0, 13.0 - LIFT), (14.0, 13.0 - LIFT), (14.0, 74.0), (0, 74.0)], 32, axis="y")
+    shaft = M.turned([(0, 13.0 - LIFT), (14.0, 13.0 - LIFT), (14.0, 46.0), (0, 46.0)], 32, axis="y")
     boss = M.turned([(0, -17.0), (9.0, -17.0), (10.0, -16.0), (10.0, -13.0 + LIFT), (0, -13.0 + LIFT)], 28, axis="y")
     return {"steel": M.merge(head_, shaft, boss)}
 
@@ -752,7 +798,7 @@ def spider():
     """The casting on the axle that carries the anchor pins and the cam's bush: it stands still behind the shoes."""
     y0, y1 = 28.0, 42.0
     f = M.blend(16, M.disc((0, 0), 60.0), M.disc((0, CAM_TOP), 25.0), M.bar((0, 0), 34.0, (0, CAM_TOP), 20.0), M.bar((0, 0), 34.0, tuple(ANCHOR), 24.0), M.bar((0, 0), 34.0, (-ANCHOR[0], ANCHOR[1]), 24.0))
-    f = M.less(f, M.disc((0, CAM_TOP), 14.0 + LIFT))
+    f = M.less(f, M.disc((0, CAM_TOP), 14.0 + BORE + 0.1))
     L = M.contour(f, (-100, -200), (100, 200), 3.0, 6.0)
     plate = M.prism(L[0], y0, y1 - 9, holes=L[1:], c=1.4)
     pins = [M.moved(M.turned([(0, -34.0), (11.5, -34.0), (13.0, -32.5), (13.0, 30.0), (0, 30.0)], 32, axis="y"), (s * ANCHOR[0], 0, ANCHOR[1])) for s in (-1, 1)]
@@ -840,13 +886,14 @@ CHART_FLOOR = -560.0
 
 def chart_stand():
     legs = [M.box((s * 150 - 9, 14.0 + LIFT, CHART_FLOOR), (s * 150 + 9, 30.0, CHART[1] + 10), c=1.5) for s in (-1, 1)]
+    pads = [M.box((s * 150 - 14, 12.0 + LIFT, z), (s * 150 + 14, 15.0, z + 28)) for s in (-1, 1) for z in (-90.0, 90.0)]
     feet = [M.box((s * 150 - 16, -70.0, CHART_FLOOR), (s * 150 + 16, 130.0, CHART_FLOOR + 9), c=1.5) for s in (-1, 1)]
-    return {"frame": M.merge(*legs, *feet)}
+    return {"frame": M.merge(*legs, *pads, *feet)}
 
 
 # ---------------------------------------------------------------- the driveline behind the engine (the engine's own frame and millimetres)
 
-GEARBOX = (611.0 + LIFT, 1200.0)  # from the flywheel's face to its rear bearing (x)
+GEARBOX = (611.0 + FIT, 1200.0)  # from the flywheel's face to its rear bearing (x)
 AXLE_X = 1950.0
 HUB_Y = 760.0  # the wheels' hub: the pair on the far side is shown whole, the near half of the axle is sawn off, so that nothing stands before the shaft
 SAWN_ARM = -196.0
@@ -856,7 +903,7 @@ def gearbox():
     x0, x1 = GEARBOX
     z = W.CRANK_Z
     at = lambda m: M.moved(m, (0, 0, z))  # noqa: E731
-    bell = M.turned([(0, x0), (FLY_R + 8, x0), (FLY_R + 14, x0 + 4), (FLY_R + 14, x0 + 20), (FLY_R + 4, x0 + 26), (168, x0 + 120), (150, x0 + 134), (0, x0 + 134)], 72, axis="x")
+    bell = M.turned([(0, x0 + 34), (84, x0 + 34), (84, x0), (FLY_R + 8, x0), (FLY_R + 14, x0 + 4), (FLY_R + 14, x0 + 20), (FLY_R + 4, x0 + 26), (168, x0 + 120), (150, x0 + 134), (0, x0 + 134)], 72, axis="x")
     case = M.moved(M.prism(M.rounded([(-128, -170), (128, -170), (140, -20), (118, 122), (-118, 122), (-140, -20)], 34, 6), x0 + 134 + LIFT, x1 - 70, c=5.0, axis="x"), (0, 0, 0))
     ribs = [M.prism(M.rounded([(-140, -180), (140, -180), (152, -20), (128, 132), (-128, 132), (-152, -20)], 34, 6), x, x + 11, c=2.5, axis="x") for x in np.linspace(x0 + 190, x1 - 130, 4)]
     tail = M.turned([(0, x1 - 70 + LIFT), (108, x1 - 70 + LIFT), (108, x1 - 54), (74, x1 - 14), (62, x1), (0, x1)], 56, axis="x")
@@ -906,7 +953,7 @@ def line_stands():
     low = LINE_FLOOR
     legs = []
     for x in (-E_HALF + 40, E_HALF - 40):
-        legs += [M.box((x - 32, E_DEPTH - 28, -566.0), (x + 32, E_DEPTH + 8, -540.0 - 2 * LIFT), c=1.5), M.box((x - 14, E_DEPTH - 24, low + 8), (x + 14, E_DEPTH + 4, -565.0), c=1.5), M.box((x - 40, E_DEPTH - 150, low), (x + 40, E_DEPTH + 110, low + 9), c=1.5)]
+        legs += _trestle(x, low)
     for x, top, half in ((900.0, W.CRANK_Z - 180.0 - LIFT, 90.0), (AXLE_X, W.CRANK_Z - 212.0 - LIFT, 70.0)):
         legs += [M.box((x - 40, -half, top - 22), (x + 40, half, top), c=1.5), M.box((x - 16, -16, low + 8), (x + 16, 16, top - 21), c=1.5), M.box((x - 110, -110, low), (x + 110, 110, low + 9), c=1.5)]
     return {"frame": M.merge(*legs)}
@@ -946,8 +993,8 @@ def lever():
     """The switch's lever about its pivot, pointing at the lens: tilted up or down by the stage it stands on."""
     body = M.prism(M.rounded([(-9.5, -7.0), (9.5, -7.0), (8.4, 7.0), (-8.4, 7.0)], 3, 4), -58.0, -14.0, c=2.4)
     neck = M.turned([(0, -15.0), (5.0, -15.0), (5.0, 0.0), (0, 0.0)], 24, axis="y")
-    ball = M.turned([(0, -7.0), (5.0, -5.0), (7.0, 0.0), (5.0, 5.0), (0, 7.0)], 24, axis="y")
-    return {"lever": body, "steel": M.merge(neck, ball)}
+    pivot = M.turned([(0, -12.9), (2.4, -12.9), (2.4, 12.9), (0, 12.9)], 20, axis="x")
+    return {"lever": body, "steel": M.merge(neck, pivot)}
 
 
 OIL_BLOCK = ((74.0, -92.0, 184.0), (114.0, -62.5, 224.0))  # the block on the rocker shaft's front end that the solenoid stands on (the cylinder's own frame)
@@ -971,12 +1018,12 @@ def oil_way():
     """And on the brake rocker's side, about the rocker shaft's middle: from the shaft to the small piston in its nose."""
     nose = W.NOSE["brake"] - W.SHAFT
     y = OIL_Y - LIFT
-    a, b = np.array([-SHAFT_R - 2.0, 3.0]), nose + (6.0, 5.0)
+    a, b = np.array([-SHAFT_R - 2.0, 5.0]), nose + (6.0, 13.0)
     d = (b - a) / np.linalg.norm(b - a)
     n = np.array([-d[1], d[0]]) * 2.6
     q = np.linspace(math.radians(100), math.radians(260), 16)
     collar = [((SHAFT_R + 1.2) * math.cos(t), (SHAFT_R + 1.2) * math.sin(t)) for t in q] + [((SHAFT_R + 5.6) * math.cos(t), (SHAFT_R + 5.6) * math.sin(t)) for t in q[::-1]]
-    return {"oil": M.merge(M.prism([tuple(a - n), tuple(b - n), tuple(b + n), tuple(a + n)], y - 1.8, y), M.prism(collar, y - 1.8, y), M.prism(M.circle(tuple(nose + (0, 4.0)), 6.2, 28), y - 1.8, y))}
+    return {"oil": M.merge(M.prism([tuple(a - n), tuple(b - n), tuple(b + n), tuple(a + n)], y - 1.8, y), M.prism(collar, y - 1.8, y), M.prism(M.circle(tuple(nose + (0, 13.0)), 6.2, 28), y - 1.8, y))}
 
 
 def solenoid():

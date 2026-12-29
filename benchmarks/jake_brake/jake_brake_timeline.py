@@ -19,6 +19,7 @@ from .build_audio import REST, TWIST, onset_words, spoken_text, tighten_words, t
 FPS = 24
 AUDIO_DIR = Path(__file__).resolve().parents[2] / "examples/episodes/ep81-audio"
 LOOP = "I4-loop"
+REVEAL = "I2-name"  # the shot in which the name is said, and the sting lands
 TRANS_FRAMES = 3
 GAP_S, LEAD_S, TAIL_S = 0.22, 0.06, 1.15  # build_audio's own
 CHAR_S, STOP_S, REST_S = 0.0560, 0.04, 0.39  # Andrew, fitted to EP.73's nine recorded lines: seconds a letter, a tightened pause, the rest between lines
@@ -159,7 +160,7 @@ def cards() -> list[dict]:
 def segments() -> tuple:
     tt = [at(s["cue"]) for s in SHOTS] + [total_seconds()]
     return tuple({"label": s["label"], "t0": tt[i], "t1": tt[i + 1], "lines": s["lines"], "part": s.get("part"), "shot": s, "index": i,
-                  "reveal": s["label"] == "I2-name"} for i, s in enumerate(SHOTS))
+                  "reveal": s["label"] == REVEAL} for i, s in enumerate(SHOTS))
 
 
 ease = sim.ease
@@ -254,9 +255,9 @@ SHOTS = [
     shot("B2-fade", (2, "overheat"), "drum", look("drum", (0, 0, 0), -14, 10, 670, 0.030), "BRAKE FADE", part="brake drum", card_to=(3, "so")),
     shot("B3-heat", (3,), "drum", look("drum", (0, 0, 0), 15, 11, 650, 0.030), part="brake drum", push=0.04),
     shot("C1-eng", (3, "so"), "engine", look("engine", (10, 30, 10), -9, 9, 1290, 0.10), subject=("engine",), push=0.08),
-    shot("C2-hp", (3, "up"), "engine", look("engine", (236, 214, 402), 10, 8, 860, 0.172), subject=("gauges",), push=0.05),
+    shot("C2-hp", (3, "up"), "engine", look("engine", (236, 264, 402), 10, 8, 860, 0.172), subject=("gauges",), push=0.05),
     shot("D1-drive", (4,), "line", look("line", (836, 0, -330), -30, 13, 2560, 0.10), subject=("wheels", "engine"), push=0.04),
-    shot("D2-piston", (4, "each"), "cyl", look("cyl", (0, -31, -90), -12, 8, 370, 0.13), part="piston", push=0.06),
+    shot("D2-piston", (4, "each"), "cyl", look("cyl", (0, -31, -90), -12, 8, 338, 0.13), part="piston", push=0.06),
     shot("D3-work", (4, "squeezing"), "cyl", look("cyl", (-28, -31, -84), 7, 7, 360, 0.13), subject=("work bar",), push=0.05),
     shot("E1-perfect", (5,), "cyl", look("cyl", (-22, -31, -50), -9, 8, 330, 0.12), subject=("work bar",), push=0.05),
     shot("E2-spring", (5, "compressed"), "cyl", look("cyl", (0, -31, -14), 9, 5, 158, 0.06), "SPRING BACK", part="air", card_to=(5, "returns"), push=0.07),
@@ -270,10 +271,10 @@ SHOTS = [
     shot("G2-cam", (7, "not"), "cyl", look("cyl", (128, -12, 176), 40, 20, 212, 0.11), part="camshaft", push=0.06),
     shot("G3-stamp", (7, "that's"), "cyl", look("cyl", (136, -32, 172), 17, 9, 134, 0.06), "DEDICATED CAM LOBE", part="dedicated cam lobe", push=0.07),
     shot("H1-twice", (8,), "chart", look("chart", (-6, 0, 14), 8, 6, 580, 0.12), part="valve-lift chart", push=0.05),
-    shot("H2-precharge", (8, "pre-charge"), "cyl", look("cyl", (12, -31, -24), -11, 7, 296, 0.08), "PRE-CHARGE", part="exhaust valve", card_to=(8, "release"), push=0.06),
+    shot("H2-precharge", (8, "pre-charge"), "cyl", look("cyl", (12, -31, -20), -11, 7, 262, 0.08), "PRE-CHARGE", part="exhaust valve", card_to=(8, "release"), push=0.06),
     shot("H3-release", (8, "release"), "cyl", look("cyl", (40, -31, 40), 9, 7, 220, 0.12), part="exhaust valve", push=0.09),
     shot("H4-switch", (8, "only"), "dash", look("dash", (28, -110, 116), -7, 9, 470, 0.08), "3 BRAKING STAGES", subject=("dash switch",), push=0.05),
-    shot("I1-recap", (9,), "cyl", look("cyl", (82, -31, 92), -9, 9, 300, 0.12), part="exhaust valve", push=0.08),
+    shot("I1-recap", (9,), "cyl", look("cyl", (82, -31, 92), -9, 9, 266, 0.12), part="exhaust valve", push=0.08),
     shot("I2-name", (9, "that's"), "cyl", look("cyl", (56, -31, 74), 11, 10, 330, 0.07), "COMPRESSION-RELEASE ENGINE BRAKE", part="cylinder", push=0.07),
     shot("I3-jake", (9, "it's"), "engine", look("engine", (10, 30, 10), -6, 10, 1330, 0.075), "JAKE BRAKE", subject=("engine",), card_to=(9, "the"), push=0.05),
     shot(LOOP, (9, "and"), "road", OPEN, subject=("truck",), push=0.0, close=False, roll=OPEN_ROLL),
@@ -669,9 +670,9 @@ def part_closeup():
     shots = []
     for s in segments():
         if s["shot"]["part"]:
-            fs = _frames(s)
-            fs = sorted({fs[0], fs[len(fs) // 2], fs[-1]} | set(fs[len(fs) // 2:][::6]))
-            shots.append({"label": s["label"], "part": s["shot"]["part"]["name"], "boxes": [box01(frame_state(f), s["shot"]["part"]["name"]) for f in fs]})
+            fs = _frames(s)  # (every frame of the last half, as the rendered film's own gate reads them: EP.79's every sixth had missed two)
+            last = [box01(frame_state(f), s["shot"]["part"]["name"]) for f in fs[len(fs) // 2:]]
+            shots.append({"label": s["label"], "part": s["shot"]["part"]["name"], "boxes": last[:1] * (len(fs) // 2) + last})
     return hook_gate.part_closeup(shots)
 
 

@@ -249,6 +249,7 @@ def struts():
 # ---------------------------------------------------------------- the scenery (Blender)
 
 RAIL_X = 4.62
+PAVED_LEFT = -11.58  # the paving's far edge on the lens's side (EP.74's highway)
 SLOPE_X = 6.6  # where the ground falls away beside the road
 YS = (-95.0, 60.0)
 
@@ -258,6 +259,12 @@ def ground_z(x, y):
     x = np.asarray(x, float)
     d = np.clip(x - SLOPE_X, 0, None)
     return -0.03 * np.clip(x - 4.35, 0, 2.2) - 0.52 * d + 0.0018 * d ** 2 + 0.5 * np.sin(np.asarray(y, float) * 0.11 + x * 0.05) * np.clip(d / 12, 0, 1)
+
+
+def near_side_z(x, y):
+    """The lens's own side: a level verge with a shallow ditch, and the mountain going up only behind the lens."""
+    d = np.clip(PAVED_LEFT - np.asarray(x, float), 0, None)
+    return -0.03 * np.clip(d, 0, 1.5) - 0.22 * np.exp(-(((d - 4.2) / 1.9) ** 2)) + 0.05 * np.sin(np.asarray(y, float) * 0.9 + d) * np.clip(d / 3, 0, 1) + 0.35 * np.clip(d - 24.0, 0, None) ** 1.15
 
 
 def fir(seed, n=9000):
@@ -300,9 +307,9 @@ def build_scenery(Mt) -> list:
     tilted.append(WW.rects_obj("Highway", [(TR.PAVED[0], TR.PAVED[1], -240.0, 130.0)], 0.0, [TR.pavement()], "scenery"))
     mt = TR.verge_mat()
     ys = np.concatenate([np.linspace(-240, YS[0] - 4, 12), np.linspace(YS[0], YS[1], 90), np.linspace(YS[1] + 5, 130, 8)])
-    for i, x in enumerate((np.concatenate([np.linspace(TR.PAVED[1], 12, 20), np.linspace(13, 60, 24), np.linspace(66, 150, 10)]), np.concatenate([np.linspace(-150, -40, 8), np.linspace(-38, TR.PAVED[0], 14)]))):
+    for i, x in enumerate((np.concatenate([np.linspace(TR.PAVED[1], 12, 20), np.linspace(13, 60, 24), np.linspace(66, 150, 10)]), np.concatenate([np.linspace(-150, -40, 8), np.linspace(-38, TR.PAVED[0], 44)]))):
         X, Y = np.meshgrid(x, ys)
-        Z = ground_z(X, Y) if i == 0 else 0.35 * np.clip(TR.PAVED[0] - X, 0, None) ** 1.15
+        Z = ground_z(X, Y) if i == 0 else near_side_z(X, Y)
         tilted.append(WW.grid_obj(f"Verge {i}", X, Y, Z - 0.004, [mt], "scenery"))
     TR.guardrail({"galv": Mt["galv"]}, tilted, RAIL_X, -120.0, 70.0)
     grass = []

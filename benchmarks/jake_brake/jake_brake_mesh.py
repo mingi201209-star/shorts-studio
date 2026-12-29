@@ -408,14 +408,19 @@ def cut(mesh, g):
     return tuple((v, [tuple(t) for t in f]) for v, f in part(np.asarray(V, float), T, g))
 
 
-def face(outline, holes=(), y=0.0, axis="y", step=6.0):
-    """The flat sawn face: an outline less its openings (outlines too, which may run over its edge)."""
+def face(outline, holes=(), y=0.0, axis="y", step=6.0, through=None):
+    """The flat sawn face: an outline less its openings (outlines too, which may run over its edge). The grid it is cut from rounds sharp corners
+    off by up to a step; `through` is a point one of its nodes is laid on, so that the corner there stays sharp."""
     from benchmarks.tanker_baffles.tanker_tank import sheet
 
     out, ins = within(outline), [within(h) for h in holes]
     P = np.asarray(outline, float)
     g = lambda x, z: np.maximum.reduce([out(x, z)] + [-h(x, z) for h in ins])  # noqa: E731
-    U, F = sheet(g, step, P.min(0) - step, P.max(0) + step)
+    lo, hi = P.min(0) - step, P.max(0) + step
+    if through is not None:
+        node = np.asarray(through, float) + 0.02
+        lo, hi = node - step * np.ceil((node - lo) / step), node + step * np.ceil((hi - node) / step)
+    U, F = sheet(g, step, lo, hi)
     return _plane(U, y, axis), [tuple(t) for t in F]
 
 
