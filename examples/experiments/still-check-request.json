@@ -39,5 +39,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.80 | Turn-signal hyperflash | take 4 | R2: 8 required fixes"
+  "note": "EP.80 | Turn-signal hyperflash | take 5 | R2: 8 required fixes; B2 opens with the signal off (take 4: 6/6 PASS before that change)"
 }
