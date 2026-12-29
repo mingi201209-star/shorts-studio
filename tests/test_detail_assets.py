@@ -16,6 +16,7 @@ import numpy as np
 import pytest
 
 from benchmarks.detail import geom as G
+from benchmarks.detail import gpu_guard as GG
 from benchmarks.detail import params as P
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -725,6 +726,151 @@ def test_a_saw_can_cut_a_material_that_is_there(look):
     plain = Material("Plain")
     plain["realism_wear"] = None
     assert look.as_sawn(plain, facing="x")["realism_wear"] == P.WEAR_MARK
+
+
+# ---------------------------------------------------------------- gpu_guard: the graphics card's rule
+
+
+class Cards(list):
+    """Cycles' preferences on a machine with these devices."""
+
+    compute_device_type = "NONE"
+    devices = property(lambda self: self)
+
+    def __init__(self, *kinds, missing=()):
+        super().__init__(NS(name=f"{k} device", type=k, use=False) for k in kinds)
+        self.missing = missing
+
+    def get_devices_for_type(self, kind):
+        if kind in self.missing:
+            raise TypeError(f'enum "{kind}" not found')
+        return [d for d in self if d.type in (kind, "CPU")]
+
+    def forget(self):
+        """What bpy.ops.wm.read_factory_settings() does to them."""
+        self.compute_device_type = "NONE"
+        for d in self:
+            d.use = False
+
+
+def machine(*kinds, **kw):
+    cards = Cards(*kinds, **kw)
+    return cards, NS(addons={"cycles": NS(preferences=cards)}), NS(cycles=NS(device="CPU", denoiser="OPENIMAGEDENOISE", adaptive_threshold=0.0051234, adaptive_min_samples=0))
+
+
+@pytest.mark.parametrize("kinds,want", [(("CPU", "CUDA", "OPTIX"), "OPTIX"), (("CPU", "OPTIX", "OPTIX"), "OPTIX"), (("CPU", "CUDA"), "CUDA")])
+def test_the_card_is_taken_optix_first(kinds, want):
+    cards, prefs, sc = machine(*kinds)
+    assert GG.force_gpu(sc, prefs) == [f"{want} device"] * kinds.count(want)
+    assert sc.cycles.device == "GPU" and cards.compute_device_type == want and {d.type for d in cards if d.use} == {want}
+    assert GG.card_problems(sc, prefs) == []
+
+
+def test_a_blender_without_optix_takes_cuda():
+    cards, prefs, sc = machine("CPU", "CUDA", missing=("OPTIX",))
+    assert GG.force_gpu(sc, prefs) == ["CUDA device"]
+
+
+def test_without_a_card_nothing_is_touched_and_the_run_can_end():
+    cards, prefs, sc = machine("CPU")
+    assert GG.force_gpu(sc, prefs) == [] and sc.cycles.device == "CPU" and cards.compute_device_type == "NONE"
+    assert GG.guard_after_reset(sc, prefs) == []
+    for end in (lambda: GG.require_gpu([]), lambda: P.require_cards([]), lambda: GG.guard_after_reset(sc, prefs, require=True)):
+        with pytest.raises(SystemExit) as stop:
+            end()
+        assert "--require-gpu" in str(stop.value.code), "a text: Python prints it and ends with 1"
+    assert GG.require_gpu(["RTX"]) == ["RTX"]
+
+
+def test_which_card():
+    assert P.pick_device([("a", "CPU"), ("b", "CUDA"), ("c", "OPTIX")]) == "OPTIX" and P.pick_device(["CPU", "CUDA"]) == "CUDA"
+    assert P.pick_device([]) is None and P.pick_device(None) is None and P.pick_device(["OPTIX", "CUDA"], prefer=("CUDA",)) == "CUDA"
+
+
+def test_a_reset_forgets_the_card_and_the_guard_takes_it_again():
+    """EP.74: the film was traced on the CPU of a rented machine."""
+    cards, prefs, sc = machine("CPU", "OPTIX")
+    GG.force_gpu(sc, prefs)
+    cards.forget()
+    sc.cycles.device = "CPU"
+    assert len(GG.card_problems(sc, prefs)) == 3
+    assert GG.guard_after_reset(sc, prefs) == ["OPTIX device"] and GG.card_problems(sc, prefs) == []
+
+
+def test_a_card_that_does_not_stay_is_an_error():
+    cards, prefs, _ = machine("CPU", "OPTIX")
+    stubborn = NS(cycles=type("Cycles", (), {"device": property(lambda self: "CPU", lambda self, v: None)})())
+    with pytest.raises(RuntimeError, match="not kept"):
+        GG.guard_after_reset(stubborn, prefs)
+
+
+def test_the_report_says_what_it_was_traced_on():
+    cards, prefs, sc = machine("CPU", "CUDA")
+    r = GG.device_record({"sc": sc, "cards": GG.force_gpu(sc, prefs)})
+    assert (r["device"], r["cards"], r["profile"], r["noise_threshold"]) == ("GPU", ["CUDA device"], "quality", 0.00512)
+    from benchmarks.synchronizer import render_sync_film as EP79
+
+    assert EP79.device_record({"sc": sc, "cards": ["CUDA device"]}) == r and EP79.require_gpu(["x"]) == GG.require_gpu(["x"]), "the same as EP.79's"
+
+
+EP79 = (ROOT / "benchmarks" / "synchronizer" / "render_sync_film.py").read_text()
+TAKE, LAST = '    ctx["cards"] = force_gpu(ctx["sc"])', '    ctx["cards"] = force_gpu(sc)\n'
+ASK = '    if a.require_gpu:\n        require_gpu(ctx["cards"])'
+
+
+def broken(*swaps):
+    out = EP79
+    for a, b in swaps:
+        assert a in out, a
+        out = out.replace(a, b, 1)
+    return out
+
+
+def test_ep79s_renderer_keeps_the_rule():
+    assert GG.check_renderer_gpu_order(EP79) == []
+
+
+@pytest.mark.parametrize("why,source", [
+    ("after render_setup nothing takes the card again", broken((LAST, ""))),
+    ("only taken again under a condition", broken((LAST, "    if fx:\n        ctx['cards'] = force_gpu(sc)\n"))),
+    ("after the CPU is set nothing", broken((LAST, LAST + '    sc.cycles.device = "CPU"\n'))),
+    ("main() does not take the card again", broken((TAKE, "    pass"))),
+    ("main(), line", broken((TAKE, "    if a.film_light:\n    " + TAKE))),
+    ("is thrown away", broken((TAKE, '    force_gpu(ctx["sc"])'))),
+    ("there is no --require-gpu", broken(('"--require-gpu"', '"--card"'))),
+    ("--require-gpu does nothing", broken((ASK, "    if a.require_gpu:\n        print(ctx['cards'])"))),
+    ("require_gpu comes after the first frame", broken((ASK, "    if False:\n        pass"), ("\n    (a.out / f\"sync-film-frames-", "\n" + ASK + "\n    (a.out / f\"sync-film-frames-"))),
+    ("asked before the card is taken for the last time", broken((TAKE, ASK + "\n" + TAKE), (ASK + "  #", "    if False:\n        pass  #"))),
+    ("there is no main()", EP79.replace("def main():", "def run():")),
+])
+def test_a_renderer_that_would_lose_the_card_is_found(why, source):
+    found = GG.check_renderer_gpu_order(source)
+    assert any(why in q for q in found), found
+
+
+def test_the_shared_guard_keeps_the_rule_too():
+    """What an EP.81 renderer looks like with this module (docs/detail-assets.md)."""
+    good = """
+from benchmarks.detail import gpu_guard as GG
+def build(a):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    WS.render_setup(sc, 16)
+    RL.upgrade(sc, cam, parts)
+    return {"sc": sc, "cards": GG.guard_after_reset(sc)}
+def draw(ctx, f):
+    RL.render_frame(ctx, f)
+def main():
+    p.add_argument("--require-gpu", action="store_true")
+    ctx = build(a)
+    ctx["cards"] = GG.force_gpu(ctx["sc"])
+    if a.require_gpu:
+        GG.require_gpu(ctx["cards"])
+    for f in frames:
+        draw(ctx, f)
+"""
+    assert GG.check_renderer_gpu_order(good) == []
+    late = good.replace("    for f in frames:\n        draw(ctx, f)\n", "").replace("    ctx = build(a)\n", "    ctx = build(a)\n    draw(ctx, 0)\n")
+    assert any("first frame" in q for q in GG.check_renderer_gpu_order(late))
 
 
 def test_no_model_and_no_letters_in_the_package():
