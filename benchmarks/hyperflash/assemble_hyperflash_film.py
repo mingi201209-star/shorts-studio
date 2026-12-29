@@ -472,7 +472,7 @@ def main():
         narration_sha256=narration_sha,
         sound=levels,
         loop_mode="the last frame runs into the first",
-        format="An opened electronic flasher, its shunt, comparator, oscillator and relay, two 21 W bulbs, the dash arrow, an LED bulb in a clamp, a car at dusk, a loop into the first frame",
+        format="An opened electronic flasher, its shunt, comparator, oscillator and relay, two 21 W bulbs, the dash arrow, an LED bulb in a clamp, a loop into the first frame",
         segments=[{k: s[k] for k in ("label", "t0", "t1")} for s in segs],
         note="nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED",
     )

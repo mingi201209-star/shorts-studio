@@ -1,5 +1,5 @@
 {
-  "text": "So the fast blink isn't a failure. It's the alarm. It never checks the bulb \u2014 only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+  "text": "So the fast blink isn't a failure. It's the alarm. Put in an LED that draws too little, and a good bulb reads as dead.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
@@ -54,123 +54,83 @@
       "end": 3.338041
     },
     {
-      "text": "It",
-      "start": 3.732083,
-      "end": 3.922291
-    },
-    {
-      "text": "never",
-      "start": 3.935875,
-      "end": 4.166833
-    },
-    {
-      "text": "checks",
-      "start": 4.180416,
-      "end": 4.492916
-    },
-    {
-      "text": "the",
-      "start": 4.506541,
-      "end": 4.615249
-    },
-    {
-      "text": "bulb",
-      "start": 4.628791,
-      "end": 4.968457
-    },
-    {
-      "text": "only",
-      "start": 5.280958,
-      "end": 5.498333
-    },
-    {
-      "text": "the",
-      "start": 5.511958,
-      "end": 5.607083
-    },
-    {
-      "text": "current",
-      "start": 5.620666,
-      "end": 6.055457
-    },
-    {
       "text": "Put",
-      "start": 6.449458,
-      "end": 6.653249
+      "start": 3.732083,
+      "end": 3.935874
     },
     {
       "text": "in",
-      "start": 6.666833,
-      "end": 6.734749
+      "start": 3.949458,
+      "end": 4.017374
     },
     {
       "text": "an",
-      "start": 6.748375,
-      "end": 6.857083
+      "start": 4.030958,
+      "end": 4.139666
     },
     {
       "text": "LED",
-      "start": 6.870666,
-      "end": 7.386957
+      "start": 4.15325,
+      "end": 4.669541
     },
     {
       "text": "that",
-      "start": 7.400541,
-      "end": 7.549999
+      "start": 4.683166,
+      "end": 4.832624
     },
     {
       "text": "draws",
-      "start": 7.563583,
-      "end": 8.039124
+      "start": 4.846208,
+      "end": 5.321749
     },
     {
       "text": "too",
-      "start": 8.052708,
-      "end": 8.310874
+      "start": 5.335333,
+      "end": 5.593499
     },
     {
       "text": "little",
-      "start": 8.324458,
-      "end": 8.582624
+      "start": 5.607083,
+      "end": 5.865249
     },
     {
       "text": "and",
-      "start": 8.881541,
-      "end": 8.949457
+      "start": 6.164125,
+      "end": 6.232041
     },
     {
       "text": "a",
-      "start": 8.963041,
-      "end": 9.017374
+      "start": 6.245666,
+      "end": 6.299999
     },
     {
       "text": "good",
-      "start": 9.030958,
-      "end": 9.248333
+      "start": 6.313583,
+      "end": 6.530958
     },
     {
       "text": "bulb",
-      "start": 9.261958,
-      "end": 9.574458
+      "start": 6.544583,
+      "end": 6.857083
     },
     {
       "text": "reads",
-      "start": 9.588041,
-      "end": 9.927707
+      "start": 6.870666,
+      "end": 7.210332
     },
     {
       "text": "as",
-      "start": 9.941291,
-      "end": 10.090749
+      "start": 7.223916,
+      "end": 7.373374
     },
     {
       "text": "dead",
-      "start": 10.104333,
-      "end": 10.511958
+      "start": 7.386958,
+      "end": 7.794583
     }
   ],
-  "duration": 10.92,
-  "audio_sha256": "6524b8517005276d8bbd2f6537bcbc1172e115dcf7bfee4eb851360bb4a5a220",
-  "available_seconds": 9.348000000000006,
+  "duration": 8.208,
+  "audio_sha256": "4961b8054f561526356f7244ba7f5903b4d58327f23243c18aa7c003291fba3c",
+  "available_seconds": 6.844000000000001,
   "fits": false
 }

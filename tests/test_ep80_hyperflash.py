@@ -28,7 +28,7 @@ PACKAGE = ROOT / "benchmarks/hyperflash"
 FACTS = ROOT / "examples/episodes/ep80-facts/README.md"
 PLAN = ROOT / "docs/episodes/ep80-plan.md"
 REQUESTS = ("hyperflash-silent-review", "hyperflash-film-request", "hyperflash-review-reel", "hyperflash-review-stills")
-GATES = ["pace", "opening_hook", "first_second", "part_closeup", "caption_clear", "scene_alignment", "visible_action", "pulse", "no_strobe", "loop_seam"]
+GATES = ["pace", "opening_hook", "first_second", "first_turn", "part_closeup", "caption_clear", "card_clear", "scene_alignment", "visible_action", "voltage_display", "loose_ends", "pulse", "no_strobe", "loop_seam"]
 NAMES = ("render_hyperflash_film", "hyperflash_set", "hyperflash_geom", "hyperflash_sim", "hyperflash_timeline", "hyperflash_overlay")
 
 
@@ -59,11 +59,11 @@ def shot_rows(label):
 
 SCRIPT = [
     "Your turn signal suddenly blinks more than twice as fast. Not a glitch \u2014 one bulb is out, and the car is telling you.",
-    "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+    "But it never checks the bulb. Put in a brand new LED, and it can race just the same.",
     "It measures the current. Two 21-watt bulbs at twelve volts draw 3.5 amps. One dies \u2014 1.75. Perfect? Not quite. The other still shines.",
     "So the current runs through a 30-milliohm shunt. That's the shunt. Two bulbs put about a tenth of a volt across it \u2014 one bulb, half that.",
-    "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times faster, and the arrow races with it.",
-    "So the fast blink isn't a failure. It's the alarm. It never checks the bulb \u2014 only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+    "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times as fast, and the arrow races with it.",
+    "So the fast blink isn't a failure. It's the alarm. Put in an LED that draws too little, and a good bulb reads as dead.",
     "A shunt. A comparator. An oscillator. That's the electronic flasher relay. All it takes to set it off is...",
 ]
 
@@ -75,7 +75,7 @@ def planned():
 def test_script():
     lines = say.LINES
     assert planned() == SCRIPT, "the seven lines, word for word"
-    assert sum(len(line.replace("\u2014", " ").split()) for line in SCRIPT) == sum(len(line.split()) for line in lines) == 170
+    assert sum(len(line.replace("\u2014", " ").split()) for line in SCRIPT) == sum(len(line.split()) for line in lines) == 163
     assert 55.0 <= tl.total_seconds() <= 60.0
     assert hook_gate.script_rule(lines, tl.PAYOFF, tl.PARTS, tl.line_starts(), tl.total_seconds())["problems"] == []
     assert (tl.PAYOFF, tl.PARTS) == (["electronic flasher relay"], ["shunt", "comparator", "electronic flasher relay"])
@@ -121,7 +121,7 @@ def test_every_sentence_has_a_source():
     tags = set(re.findall(r"^\* \[(\w)\]", facts, re.M))
     table = re.findall(r"^\| (\d+) \| L(\d) (.+?) \| (.+?) \|", facts, re.M)
     plain = lambda s: re.sub(r"[\"*\u201c\u201d]", "", s).strip()  # noqa: E731
-    assert [int(n) for n, *_ in table] == list(range(1, 27))
+    assert [int(n) for n, *_ in table] == list(range(1, 25))
     spoken = " ".join(SCRIPT)
     at = 0
     for n, line, text, basis in table:
@@ -163,8 +163,11 @@ def test_the_first_second_and_the_length():
 
 def test_cards():
     cards = tl.cards()
-    assert [c["text"] for c in cards] == ["2.2\u00d7 FLASH RATE", "3.5 A \u2192 1.75 A", "30 m\u03a9 SHUNT", "81 mV = 2.7 A", "COMPARATOR", "FALSE ALARM", "ELECTRONIC FLASHER RELAY"]
-    assert cards[0]["t0"] == 0.0 and cards[0]["t1"] >= tl.word_end(1, "you") and tl.frame_state(0)["card"] == cards[0]["text"]
+    assert [c["text"] for c in cards] == ["2.2\u00d7 FLASH RATE", "1 BULB OUT", "3.5 A \u2192 1.75 A", "30 m\u03a9 SHUNT", "81 mV = 2.7 A", "COMPARATOR", "FALSE ALARM", "ELECTRONIC FLASHER RELAY"]
+    at = {s["label"]: s["t0"] for s in tl.segments()}
+    assert cards[0]["t0"] == 0.0 and cards[0]["t1"] == pytest.approx(at["A2-snap"]) and tl.frame_state(0)["card"] == cards[0]["text"], "the first card goes with its shot"
+    assert abs(cards[1]["t0"] - tl.word_at(1, "one")) < 0.05 and cards[1]["t1"] <= at["A3-tell"] + 1e-9 and cards[1]["t1"] - cards[1]["t0"] >= 1.0, "the turn has a card of its own, on its word"
+    assert cards[2]["t1"] == pytest.approx(at["C4-stillshines"]), "the ammeter of C4 is read without a card over it"
     assert all(b["t0"] >= a["t1"] - 1e-9 for a, b in zip(cards, cards[1:])), "never two at once"
     assert cards[-1]["t0"] >= max(0.70 * tl.total_seconds(), tl.line_starts()[-1])
     assert tl.frame_state(tl.frame_count() - 1)["card"] is None and tl.film_seconds() - cards[-1]["t1"] > 0.3, "the name is gone before the last frame"
@@ -172,7 +175,7 @@ def test_cards():
 
 def test_the_first_card_lights_up_once_more_on_its_number():
     rows = [r for r in every_frame() if r["again"]]
-    assert {r["segment"] for r in rows} == {"E4-oscillator"} and {r["again"]["text"] for r in rows} == {"2.2\u00d7 FLASH RATE"} and not any(r["card"] for r in rows), "a second look at the same card, no eighth one"
+    assert {r["segment"] for r in rows} == {"E4-oscillator"} and {r["again"]["text"] for r in rows} == {"2.2\u00d7 FLASH RATE"} and not any(r["card"] for r in rows), "a second look at the same card, no ninth one"
     assert 0.5 <= len(rows) / tl.FPS <= 0.75 and abs(rows[0]["t"] - tl.word_at(5, "2.2")) < 0.1
 
 
@@ -184,9 +187,14 @@ def test_stills_cover_the_film():
     assert all(tl.frame_state(f)["lit"] for f, label in frames if label != tl.LOOP), "looked at while the lamps are on"
 
 
+def of_this_cut(frames):
+    """A request changes in a commit of its own, after the code it asks about: one that ends on another last frame was made for an earlier recording."""
+    return max(frames) == tl.frame_count() - 1
+
+
 def test_the_still_check_asks_for_this_cut():
     request = json.loads((ROOT / "examples/experiments/still-check-request.json").read_text())
-    if request["renderer"].endswith("render_hyperflash_film.py"):
+    if request["renderer"].endswith("render_hyperflash_film.py") and of_this_cut(request["frames"]):
         assert set(request["frames"]) == {f for f, _ in tl.still_frames()} | {0, 1}
         assert request["prepare"] == ["benchmarks.hyperflash.hyperflash_assets"] and request["fx"] is True and request["trees"] is False
         assert (request["board_shards"], request["samples"], request["clip_every"], request["scan_shards"], request["scan_budget"]) == (4, 8, 24, 3, 360)
@@ -197,8 +205,8 @@ def test_the_review_stills_are_this_cuts():
     from benchmarks.hyperflash import review_request as rr
 
     path = ROOT / rr.STILLS_PATH
-    if path.exists():
-        request = json.loads(path.read_text())
+    request = json.loads(path.read_text()) if path.exists() else None
+    if request and of_this_cut(request["stills"]):
         frames, spans = rr.stills(request), rr.shots()
         assert set(frames) <= set(range(tl.frame_count())) and request["samples"] == 32 and request["res_scale"] == 0.5
         assert {tl.frame_state(f)["segment"] for f in frames} == set(spans), "the whole film"
@@ -224,11 +232,21 @@ def test_say_show_prediction():
 
 
 def test_events_happen_on_their_words():
-    for line, word, label, name in ((1, "out", "A2-snap", "bulb_out"), (3, "current", "C1-measure", "through"), (3, "draw", "C2b-draw", "two_amps"), (3, "dies", "C3-onedies", "snap"), (3, "1.75", "C3-onedies", "halved"), (4, "runs", "D1-shunt", "through"), (4, "put", "D3-tenthvolt", "bar_full"),
-                                    (4, "half", "D4-half", "bar_half"), (5, "trips", "E1-trip", "trips"), (5, "amps", "E2-middle", "crossed"), (5, "runs", "E4-oscillator", "osc_22"), (6, "put", "F3-led", "led_in"), (6, "reads", "F4-dead", "false_trip"), (7, "is", tl.LOOP, "snap_loop")):
+    for line, word, label, name in ((1, "one", "A2-snap", "bulb_out"), (2, "checks", "B1-nocheck", "sensed"), (2, "put", "B2-newled", "led_in"), (2, "race", "B3-races", "false_trip"), (3, "current", "C1-measure", "through"), (3, "draw", "C2b-draw", "two_amps"), (3, "dies", "C3-onedies", "snap"), (3, "1.75", "C3-onedies", "halved"), (4, "runs", "D1-shunt", "through"), (4, "put", "D3-tenthvolt", "bar_full"),
+                                    (4, "half", "D4-half", "bar_half"), (5, "trips", "E1-trip", "trips"), (5, "amps", "E2-middle", "crossed"), (5, "runs", "E4-oscillator", "osc_22"), (6, "put", "F2-toolittle", "false_trip"), (7, "off", tl.LOOP, "snap_loop")):
         rows = shot_rows(label)
         flips = [b["t"] for a, b in zip(rows, rows[1:]) if b["events"][name] and not a["events"][name]]
         assert len(flips) == 1 and tl.word_at(line, word) - 0.10 <= flips[0] <= tl.word_end(line, word) + 0.25, (label, name, flips)
+
+
+def test_the_first_turn_is_early_lit_and_followed_by_news():
+    """The owner, 2026-12-29: the first turn lands between the 4th and the 6th second, and the seconds after it say something new."""
+    r = gate("first_turn")
+    st = tl.frame_state(r["turn_frame"])
+    assert 4.0 <= r["turn_s"] <= 6.0 and st["lit"] == 1.0 and st["card"] == "1 BULB OUT" and st["segment"] == "A2-snap"
+    assert r["news"]["B1-nocheck"] == ["sensed"] and r["news"]["B2-newled"] == ["led_in"], "the leads that look at the shunt alone, then the LED: neither only sets the scene"
+    x0, x1, *_ = say.box01(st, "filaments")
+    assert x1 - x0 >= 0.40 and 0 < x0 and x1 < 1, "the dead filament and the live one, side by side"
 
 
 # ---------------------------------------------------------------- the two clocks and the loop
@@ -237,7 +255,7 @@ def test_events_happen_on_their_words():
 def test_the_clocks_close_over_the_film():
     n = tl.frame_count()
     fast, norm = tl.period("fast"), tl.period("norm")
-    assert tl.CYCLES == 189 and abs(tl.film_seconds() / fast - 189) < 1e-9 and tl.phase(n / tl.FPS, "fast") == 0.0 == tl.phase(0.0, "fast"), "frame N would be frame 0"
+    assert tl.CYCLES == 183 and abs(tl.film_seconds() / fast - 183) < 1e-9 and tl.phase(n / tl.FPS, "fast") == 0.0 == tl.phase(0.0, "fast"), "frame N would be frame 0"
     assert norm / fast == pytest.approx(2.2) and (tl.FAST_ON, tl.NORM_ON) == (0.40, 0.50), "the datasheet's ratio and its two duty cycles"
     for clock, on in (("fast", 0.40), ("norm", 0.50)):
         lit = [tl.bright(t, clock) for t in np.linspace(0, 20 * tl.period(clock), 20001)[:-1]]
@@ -259,13 +277,20 @@ def test_the_loop_meets_itself():
 
 def test_never_more_than_three_flashes_in_a_second():
     """A film that blinks from end to end keeps the rule for viewers whom flashes can make ill (WCAG 2.3.1): no more than three in any one second, a flash
-    being a light coming on and going off again. Four of them are eight switches; here they take 25 frames. The clock goes round 189 times however long
-    the voice makes the film, so a shorter reading flashes faster: this is where that shows."""
+    being a light coming on and going off again. Four of them are eight switches; here they take 25 frames. The clock goes round 183 times however long
+    the voice makes the film, so a shorter reading flashes faster: this is where that shows. 183 is the most this reading's length can carry."""
     n = tl.frame_count()
-    lit = [tl.frame_state(f)["lit"] for f in range(n)]
+    lit = [r["lit"] for r in every_frame()]
     switches = [f for f in range(2 * n) if lit[f % n] != lit[(f - 1) % n]]  # (twice round: the seam is in it)
     assert len(switches) > 300
     assert min(b - a for a, b in zip(switches, switches[7:])) > tl.FPS
+
+    def closest(cycles):
+        on = [(f / n * cycles) % 1.0 < tl.FAST_ON - 1e-9 for f in range(n)]
+        turns = [f for f in range(2 * n) if on[f % n] != on[(f - 1) % n]]
+        return min(b - a for a, b in zip(turns, turns[7:]))
+
+    assert closest(tl.CYCLES) > tl.FPS >= closest(tl.CYCLES + 1), "one turn more and four flashes fit into a second"
 
 
 def test_the_loop_gate_holds_a_flash_against_a_flash(tmp_path):
@@ -297,8 +322,8 @@ def test_the_loop_gate_holds_a_flash_against_a_flash(tmp_path):
 def test_the_loop_runs_calm_then_one_filament_parts():
     rows = shot_rows(tl.LOOP)
     k = next(i for i, r in enumerate(rows) if not r["whole"])
-    assert all(r["lit"] == float(tl.bright(r["t"], "norm")) and r["glow_a"] == r["glow_b"] and r["trip"] == 0.0 for r in rows[:k]) and k / tl.FPS > 1.0, "both bulbs on the calm clock first"
-    assert rows[k - 1]["lit"] == 1.0 and abs(rows[k]["t"] - tl.word_at(7, "is")) < 0.2, "it breaks while it is lit, on the last word"
+    assert all(r["lit"] == float(tl.bright(r["t"], "norm")) and r["glow_a"] == r["glow_b"] and r["trip"] == 0.0 for r in rows[:k]) and k / tl.FPS > tl.period("norm"), "both bulbs on the calm clock first, a whole turn of it and more"
+    assert rows[k - 1]["lit"] == 1.0 and tl.word_at(7, "off") - 0.06 <= rows[k]["t"] <= tl.word_end(7, "off") + 0.05, "it breaks while it is lit, on its word"
     assert all(r["lit"] == float(tl.bright(r["t"], "fast")) and r["trip"] == 1.0 and r["osc"] == 2.2 and r["cur"] == sim.ONE_A for r in rows[k:])
 
 
@@ -313,7 +338,7 @@ def test_every_number_is_a_function_of_the_film_time():
     """No dice, no memory: a frame asked for alone is the frame of the whole run."""
     src = source("hyperflash_timeline", "hyperflash_sim", "render_hyperflash_film")
     assert not re.search(r"\bimport random|np\.random\.(?!default_rng\(7\))|time\.time\(\) *%", src)
-    for f in (0, 433, 700, 1190, tl.frame_count() - 1):
+    for f in (0, 105, 251, 433, 700, 1190, tl.frame_count() - 1):
         a, b = tl.frame_state(f), every_frame()[f]
         assert all(a[k] == b[k] for k in tl.ACTS) and a["cam"] == b["cam"] and sim.pose(a).keys() == sim.pose(b).keys()
 
@@ -332,9 +357,15 @@ FAKES = {
     "a hook without its card": ("A1-hook", lambda r, u: dict(card=None)),
     "a loose end that never falls": ("A2-snap", lambda r, u: dict(droop=0.0)),
     "a calm arrow while the car is telling": ("A3-tell", lambda r, u: calm(r)),
-    "a car whose lamps only shine": ("B1-outside", lambda r, u: dict(lit=1.0, arm=0.0)),
-    "an arrow that stands still": ("B2-arrow", lambda r, u: dict(lit=1.0, arm=0.0)),
-    "a box that is open too soon": ("B3-question", lambda r, u: dict(sets=("module", "panel"))),
+    "a break in the dark": ("A2-snap", lambda r, u: dict(lit=0.0)),
+    "a turn without the live bulb beside it": ("A2-snap", lambda r, u: dict(sets=("bulb a", "wires", "module"))),
+    "leads that pick up nothing at the shunt": ("B1-nocheck", lambda r, u: dict(sense=0.0)),
+    "no dead bulb beside the leads": ("B1-nocheck", lambda r, u: dict(sets=("module", "bulb b", "wires"))),
+    "an LED bulb that stays outside": ("B2-newled", lambda r, u: dict(led=max(r["led"], 5.0))),
+    "an LED bulb that never lights": ("B2-newled", lambda r, u: dict(led_on=0.0)),
+    "a wire cut off where the right lamp should be": ("B2-newled", lambda r, u: dict(sets=("module", "led", "clamp", "wires"))),
+    "a comparator that takes the LED for a bulb": ("B3-races", lambda r, u: dict(trip=0.0)),
+    "a race before the comparator has gone over": ("B3-races", lambda r, u: dict(lit=float(tl.bright(r["t"], "fast")))),
     "a current that never gets through": ("C1-measure", lambda r, u: dict(front=min(r["front"], 0.4))),
     "a bulb that is out before it is said": ("C2-twobulbs", lambda r, u: dict(whole=False)),
     "a needle that stops short": ("C2b-draw", lambda r, u: dict(amps=min(r["amps"], 3.0))),
@@ -355,11 +386,10 @@ FAKES = {
     "an arrow that does not race": ("E5-arrowraces", lambda r, u: calm(r)),
     "a lever that hangs still": ("E5-arrowraces", lambda r, u: dict(arm=0.0)),
     "a bench that falls quiet": ("F1-alarm", lambda r, u: dict(lit=1.0, arm=0.0)),
-    "leads that go dark": ("F2-nocheck", lambda r, u: dict(sense=0.0)),
-    "an LED bulb that stays outside": ("F3-led", lambda r, u: dict(led=max(r["led"], 5.0))),
-    "an LED bulb that never lights": ("F3-led", lambda r, u: dict(led_on=0.0)),
-    "a comparator that takes the LED for a bulb": ("F4-dead", lambda r, u: dict(trip=0.0)),
-    "a good bulb that really is dark": ("F4-dead", lambda r, u: dict(led_on=0.0)),
+    "a current as wide as two bulbs'": ("F2-toolittle", lambda r, u: dict(cur=sim.TWO_A)),
+    "a column that stops over its line": ("F2-toolittle", lambda r, u: dict(mv=max(r["mv"], 85.0))),
+    "a comparator that lets the LED pass": ("F3-dead", lambda r, u: dict(trip=0.0)),
+    "a good bulb that really is dark": ("F3-dead", lambda r, u: dict(led_on=0.0)),
     "blocks that are never pointed at": ("G1-recap", lambda r, u: dict(spot=1.0)),
     "a name over a still contact": (tl.REVEAL, lambda r, u: dict(lit=1.0, arm=0.0)),
     "a loop whose filament holds": (tl.LOOP, lambda r, u: dict(whole=True)),
@@ -391,8 +421,46 @@ def test_the_voltage_is_drawn_to_scale():
     line = (line.min() + line.max()) / 2 / sim.K - foot
     assert tops[105.0] / tops[52.5] == pytest.approx(2.0, abs=0.01) and line / tops[105.0] == pytest.approx(81 / 105, abs=0.02) and tops[52.5] < line < tops[105.0]
     for r in every_frame():
-        if "module" in r["sets"] and r["segment"] in ("E1-trip", "E2-middle", "F4-dead"):
+        if "module" in r["sets"] and r["segment"] in ("E1-trip", "E2-middle", "F2-toolittle"):
             assert (r["trip"] > 0.5) == (r["mv"] < 81.0) == (r["marker"] < 2.7), r["frame"]
+
+
+def test_the_column_is_the_current_times_the_shunt():
+    """On every frame the board is seen: 30 milliohms times that frame's own current, and nothing at all on the bar before line 4 brings it in with D3."""
+    rows = [r for r in every_frame() if "module" in r["sets"]]
+    assert {r["segment"] for r in rows} >= {"C1-measure", "D1-shunt", "D2-thatshunt", "D3-tenthvolt", "E1-trip", "E4-oscillator", "F1-alarm", "F3-dead", "G1-recap", "G2-relay", tl.LOOP}
+    start = next(s["t0"] for s in tl.segments() if s["label"] == "D3-tenthvolt")
+    for r in rows:
+        on = r["t"] >= start - 1e-9 or r["segment"][0] == "A"  # (the opening is the loop's own state: everything on)
+        assert (set(sim.DISPLAY) <= set(sim.shown(r))) == on and (on or not set(sim.DISPLAY) & set(sim.shown(r))), (r["frame"], r["segment"])
+        assert abs(r["mv"] - 1000 * 0.030 * r["cur"]) <= 0.5, (r["frame"], r["segment"], r["mv"], r["cur"])
+    led = {round(r["mv"], 1) for r in every_frame() if r["segment"] == "F3-dead"}
+    assert led == {round(sim.millivolts(sim.ONE_A + tl.LED_A), 1)} == {57.3}, "one bulb and the LED's hair"
+
+
+@pytest.mark.parametrize("name,spoil,problem", [
+    ("a column ahead of its current", lambda r: dict(mv=105.0, cur=1.75), "drawn over"),
+    ("a column that never moves", lambda r: dict(mv=52.5, cur=3.5), "drawn over"),
+    ("a bar that is on in line 3", lambda r: dict(volt=1.0) if r["segment"] == "C1-measure" else {}, "too soon"),
+    ("a lamp against its line", lambda r: dict(trip=0.0) if r["segment"] == "F3-dead" else {}, "disagree"),
+])
+def test_a_wrong_voltage_fails_its_gate(name, spoil, problem):
+    r = tl.voltage_display([dict(q, **spoil(q)) for q in every_frame()])
+    assert r["status"] == "FAIL" and any(problem in p for p in r["problems"]), (name, r["problems"])
+
+
+def test_no_wire_ends_in_the_air():
+    """What a wire is plugged into is in the picture's own set on every frame. part_contact skips a joint whose other part is hidden, and that let the
+    first still round's LED shots through with a cut wire carrying the whole current."""
+    ends = {name: {n for end in e for n in end} for name, e in tl.WIRE_ENDS.items()}
+    assert set(ends) == {n for n in G.parts() if n.endswith(("wire", "wires", "leads")) or n == "Loom"}, "every wire of the film is in the table"
+    assert set().union(*ends.values()) <= set(G.parts())
+    rows = [r for r in every_frame() if "wires" in r["sets"]]
+    assert {r["segment"] for r in rows} >= {"B1-nocheck", "B2-newled", "B3-races", "F2-toolittle", "F3-dead"} and all("module" in r["sets"] and "bulb b" in r["sets"] and {"bulb a", "led"} & set(r["sets"]) for r in rows)
+    for gone, wire in (("bulb b", "Lamp wires"), ("led", "Lamp wires"), ("module", "Lamp wires")):
+        cut = [dict(r, sets=tuple(x for x in r["sets"] if x != gone)) if r["segment"] == "B2-newled" else r for r in every_frame()]
+        r = tl.loose_ends(cut)
+        assert r["status"] == "FAIL" and all(p.startswith("B2-newled") for p in r["problems"]) and any(wire in p for p in r["problems"]), (gone, r["problems"])
 
 
 def test_the_scale_has_its_line_near_the_middle():
@@ -403,8 +471,8 @@ def test_the_scale_has_its_line_near_the_middle():
 def test_the_current_is_drawn_as_wide_as_it_is():
     src = source("hyperflash_set")
     assert '"cur"] / sim.TWO_A' in src and "sim.ONE_A" in src
-    by = {k: shot_rows(k)[-1]["cur"] for k in ("C2b-draw", "C4-stillshines", "F3-led")}
-    assert by["C2b-draw"] == sim.TWO_A and by["C4-stillshines"] == sim.ONE_A and sim.ONE_A < by["F3-led"] < 1.15 * sim.ONE_A < sim.TRIP_A, "the LED's own share is a hair, and no number is said of it"
+    by = {k: shot_rows(k)[-1]["cur"] for k in ("C2b-draw", "C4-stillshines", "B2-newled", "F2-toolittle")}
+    assert by["C2b-draw"] == sim.TWO_A and by["C4-stillshines"] == sim.ONE_A and sim.ONE_A < by["B2-newled"] == by["F2-toolittle"] < 1.15 * sim.ONE_A < sim.TRIP_A, "the LED's own share is a hair, and no number is said of it"
 
 
 def test_the_filaments_gap_opens():
@@ -441,13 +509,63 @@ def test_nothing_is_written_in_the_scene():
     from benchmarks.hyperflash import assemble_hyperflash_film as film
 
     r = film.text_on_screen()
-    assert r["status"] == "PASS" and r["scene_text"] == {} and len(r["cards"]) == 7
+    assert r["status"] == "PASS" and r["scene_text"] == {} and len(r["cards"]) == 8
 
 
-def test_the_dash_shot_shows_the_arrow_alone():
-    """"All you see is the arrow": no bulb stands in that picture."""
-    st = shot_rows("B2-arrow")[0]
-    assert not {"bulb a", "bulb b", "led", "car"} & set(st["sets"]) and "Arrow glyph" in sim.shown(st)
+def test_no_card_lies_over_what_is_read():
+    """The first still round: one card over half of C4's ammeter, another over two fifths of the block above the one it named."""
+    r = gate("card_clear")
+    assert set(r["covered"]) >= {"C3-onedies: ammeter", "D1-shunt: shunt", "E1-trip: comparator", "E3-thatscomp: comparator", "E3-thatscomp: oscillator", "F3-dead: comparator"} and set(r["covered"].values()) == {0.0}
+    assert all(not st["card"] for st in shot_rows("C4-stillshines"))
+    assert tl.under_card(dict(shot_rows("C4-stillshines")[5], card="3.5 A \u2192 1.75 A"), "ammeter") > 0.3, "what C4 looked like"
+    old = tl.look(G.on_board(40.75, 46.0, 4.0), 18, 9, 58.0, 0.05)
+    assert tl.under_card(dict(shot_rows("E3-thatscomp")[5], cam=old), "oscillator") > 0.15, "and E3, from further off"
+
+
+def test_the_arrow_is_a_lamp_behind_a_lens():
+    """Not a plate on the panel: it stands 1 to 1.5 units behind the cluster's face, at the foot of a well that opens toward the lens, under a clear cover;
+    its light is strongest in its middle."""
+    face = G.CLUSTER["y"]
+    glyph, well, cover = (np.asarray(G.parts()[n][0][0]) for n in ("Arrow glyph", "Arrow well", "Arrow lens"))
+    front = glyph[:, 1].min()
+    assert 1.0 <= front - face <= 1.5 and well[:, 1].min() == pytest.approx(face, abs=0.02) and face < cover[:, 1].min() < cover[:, 1].max() < front, "face, cover, arrow, in this order from the lens"
+    assert np.ptp(well[:, 0]) > np.ptp(glyph[:, 0]) + 1.5 and np.ptp(well[:, 2]) > np.ptp(glyph[:, 2]) + 1.5, "the well opens round it: its slopes catch the light"
+    away = np.asarray(G._glyph()[2])
+    assert away.min() < 0.05 and away.max() == pytest.approx(1.0) and {"Arrow well", "Arrow lens"} <= set(sim.SETS["cluster"])
+
+
+def test_the_led_bulb_is_many_small_packages_on_white_boards():
+    """The first round's was nine tiles of 12 mm on a black core. A retrofit bulb carries packages of 2.8 x 3.5 mm: 1.12 x 1.40 units."""
+    c, places = G.LED_CHIP, G.led_places()
+    assert (c["wide"] * 2.5, c["high"] * 2.5) == (pytest.approx(2.8), pytest.approx(3.5))
+    seen = [a for a in G.LED_SIDES if abs(a) < 90]
+    assert len(places) * len(seen) >= 18 and len(places) * len(G.LED_SIDES) == 84, "42 of them on the three boards the lens sees"
+    V, F = G.led_dies()
+    assert len(V) % (len(places) * len(G.LED_SIDES)) == 0, "one window each"
+    one = np.asarray(V)[:len(V) // 84]
+    assert np.ptp(one, axis=0).max() <= c["high"] and np.ptp(one[:, 2]) >= 0.7 * c["high"]
+    parts = G.parts()
+    assert parts["LED board"][1] == parts["LED pads"][1] == parts["LED dies"][1] == "led_bulb" and "led board" in parts["LED board"][2] and "solder" in parts["LED pads"][2]
+    src = source("hyperflash_set")
+    white, tin = (float(re.search(rf'"{name}": pbr\("[^"]+", \(([\d.]+)', src).group(1)) for name in ("led board", "solder"))
+    assert white >= 0.45 and tin >= 0.6 and {"LED board", "LED pads", "LED dies"} <= set(sim.OWN["led bulb"]) | {m for m, _ in sim.GROUPS["led bulb"]}
+
+
+def test_the_current_is_one_soft_light_not_a_striped_tape():
+    """The first round's band was orange with cream arrowheads. Now one amber: never more than twice as bright in one place as in another, soft over at
+    least the last fifth of its width, and nothing pale in it."""
+    src = source("hyperflash_set")
+    body = src[src.index("def trace():"):src.index("def line():")]
+    low, high = (float(v) for v in re.search(r"^SWELL = \(([\d.]+), ([\d.]+)\)", src, re.M).groups())
+    assert high / low <= 2.0 and body.count("TS.shine(") == 1
+    r, g, b = (float(v) for v in re.search(r"TS\.shine\(mt, \(([\d.]+), ([\d.]+), ([\d.]+)\)", body).groups())
+    assert r == 1.0 and g <= 0.35 and b <= 0.06, "deep amber, no cream"
+    outer, inner = (float(v) for v in re.search(r"WW\._ramp\(mt, out, ([\d.]+), ([\d.]+)\), come", body).groups())
+    assert outer == 1.0 and inner <= 0.80, "gone at the edge, whole at four fifths of the way to it"
+    for name, (V, F, marks) in G.traces().items():
+        across = np.asarray(marks["across"])
+        assert set(marks) == {"along", "across", "fade", "round"} and all(len(m) == len(V) for m in marks.values()), name
+        assert np.abs(across).max() <= 1.0 + 1e-9 and np.ptp(np.asarray(marks["along"])) > 3.0, name
 
 
 def test_cuts_on_one_part_change_the_angle():
@@ -495,7 +613,7 @@ def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
 
 
 def test_the_led_bulb_is_asked_to_sit_only_once_it_is_home():
-    rows = shot_rows("F3-led")
+    rows = shot_rows("B2-newled")
     asked = [sim.HOME in sim.joints(r) for r in rows]
     assert not asked[0] and asked[-1] and all(a == (r["led"] < 1e-6) for a, r in zip(asked, rows)) and "clamp" in rows[0]["sets"], "a clamp carries it, no hand"
 
@@ -508,7 +626,7 @@ def test_only_a_subjects_own_parts_are_let_through_its_view():
         assert {m for m, _ in group} <= known, name
     used = {n for names in say.SUBJECTS.values() for n in names}
     assert used <= set(sim.GROUPS)
-    assert not set(sim.OWN["comparator"]) & {"Chip", "Volt bar", "Relay iron"} and not set(sim.OWN["arrow"]) - {"Cluster"}
+    assert not set(sim.OWN["comparator"]) & {"Chip", "Volt bar", "Relay iron"} and not set(sim.OWN["arrow"]) - {"Cluster", "Arrow well"}
 
 
 # ---------------------------------------------------------------- captions and sound
@@ -582,7 +700,7 @@ def test_sound_cues_sit_on_the_picture():
         r = rows[min(len(rows) - 1, math.ceil(at * tl.FPS - 1e-6))]
         assert abs(r["t"] - at) <= 1 / tl.FPS + 1e-6 and (r["lit"] == float(on) or r["segment"] != label), (at, label)
     events = sfx.render(int(tl.film_seconds() * sfx.SR))[1]
-    for name, what, where in (("snap", "the coil parts", ("C3-onedies", tl.LOOP)), ("trips", "the comparator trips", ("E1-trip", "F4-dead")), ("led_in", "the LED bulb is home", ("F3-led",)), ("two_amps", "the needle lands on 3.5", ("C2b-draw",))):
+    for name, what, where in (("snap", "the coil parts", ("C3-onedies", tl.LOOP)), ("trips", "the comparator trips", ("B3-races", "E1-trip", "F2-toolittle")), ("led_in", "the LED bulb is home", ("B2-newled",)), ("two_amps", "the needle lands on 3.5", ("C2b-draw",))):
         heard = [e["film_s"] for e in events if e["sound"].startswith(what)]
         assert np.allclose(heard, [t - 0.01 for t, label in sfx._onsets(rows, name) if label in where], atol=0.002) and len(heard) == len(where), what
     sting = [e for e in events if e["sound"] == "signature reveal sting"]
@@ -854,6 +972,16 @@ def test_workflow_and_docs():
     assert "| Cut | Problem and response | Visible evidence |" in plan and all(f"## {h}" in plan for h in ("Decisions", "Assets", "Sound", "Review log"))
     for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
         assert (ROOT / "docs/episodes" / link).exists()
+
+
+def test_an_approved_film_does_not_flood_the_runners():
+    """A film request would start 118 render jobs on CI's processors. It does not, unless the repository's own variable says so; stills and reviews go on."""
+    text = (ROOT / ".github/workflows/ep80-hyperflash-film.yml").read_text()
+    jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n)+)", text[text.index("\njobs:\n") + 7:], re.M))
+    assert set(jobs) >= {"plan", "frames", "review-reel", "review-stills", "silent-review", "final"}
+    assert jobs["frames"].startswith("    needs: plan\n    if: needs.plan.outputs.film != 'true' || vars.EP80_CI_CPU_FILM == 'allow'\n")
+    assert "film: ${{ steps.p.outputs.film }}" in jobs["plan"] and "needs.frames.result == 'success'" in jobs["final"], "without frames there is no final job either"
+    assert text.count("EP80_CI_CPU_FILM") == 1
 
 
 def test_the_cards_stand_clear_of_the_opening():

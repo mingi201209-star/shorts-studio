@@ -54,12 +54,11 @@ ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in (*sim.JOINTS, sim.HOME)]
 SEATS = sim.SEATS
 FOCUS = 0.30  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
-KEY = {"B1-outside": 0.0}  # W at a metre of the lamp on the lens's side (by shot; else DAYLIGHT's own): none out of doors
-RIM = {"B1-outside": 0.0}  # and of the one behind the subject
-EXPOSE = {"B1-outside": 0.5}  # stops over the film's own exposure (by shot)
+NO_DISC = ("A2-snap", "C3-onedies")  # shots close on a bulb that is out: the broad lamp on the lens's side lights them but is not mirrored in the glass, where it stood as a grey disc over the coil
+CAR = any("car" in sets for sets in tl.SETS_OF.values())  # whether any shot asks for the parked car (none does since round 2): a scene is built without it
 # printed, drawn or stretched things, wire, glass and coils: a bevel would eat them
 NO_BEVEL = ("Bench", "Bench frame", "Apron", "Board copper", "Board silk", "Volt ticks", "Volt fill", "Reference line", "Pulse face", "Rate needle", "Sense leads", "Glass A", "Glass B", "Mount A", "Mount B", "Filament A", "Filament B", "Filament left", "Filament right",
-            "Reflector A", "Reflector B", "LED dies", "Lamp wires", "Loom", "Arrow wire", "Arrow glyph", "Cluster needle", "Relay coil", "Chip", "Dial face", "Dial post", "Dial arm", "Needle", "Scale marker", "Scale line", "Scale arm", "Scale post", *(n for n in G.parts() if n.startswith("Trace ")))
+            "Reflector A", "Reflector B", "LED dies", "LED board", "LED pads", "Lamp wires", "Loom", "Arrow wire", "Arrow glyph", "Arrow well", "Arrow lens", "Cluster needle", "Relay coil", "Chip", "Dial face", "Dial post", "Dial arm", "Needle", "Scale marker", "Scale line", "Scale arm", "Scale post", *(n for n in G.parts() if n.startswith("Trace ")))
 SHARP = ("Needle", "Cluster needle", "Rate needle", "Scale marker", "Arrow glyph", "Filament A", "Filament B", "Filament left", "Filament right", "Volt fill")  # what is read: never blurred
 
 
@@ -128,9 +127,12 @@ def build(source=None, samples=16, fx=True, trees=False):
     Mt = HS.materials()
     objs = HS.build_parts(Mt)
     yard = HS.build_yard(Mt)
-    coachwork, car_lamps, lamp_at = HS.build_car(sc)
-    objs["Car body"] = next(o for o in coachwork if o.name.startswith("Body panels"))  # (the car's place in the pose; the rest of it goes with it)
+    coachwork, car_lamps, lamp_at = HS.build_car(sc) if CAR else ([], [], Vector())
+    if CAR:
+        objs["Car body"] = next(o for o in coachwork if o.name.startswith("Body panels"))  # (the car's place in the pose; the rest of it goes with it)
     lamps = HS.lamps(sc)
+    for name, only in (("LED light", False), ("LED spill", True)):  # (what the dies throw on the things round them, and what they scatter over their own boards)
+        HS.linked(lamps[name], [objs[n] for n in ("LED board", "LED pads", "LED dies")], only)
     lamps["Car lamp light"].location = lamp_at + Vector(HS.CAR_LAMP_OFF)
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, yard=yard, coachwork=coachwork, car_lamps=car_lamps, lamps=lamps, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
@@ -219,7 +221,7 @@ def visibility_points(points):
     return points[np.random.default_rng(7).choice(len(points), 600, replace=False)]
 
 
-CLEAR = ("Glass A", "Glass B")  # what the lens looks through
+CLEAR = ("Glass A", "Glass B", "Arrow lens")  # what the lens looks through
 
 
 def visible_share(ctx, st, P, own) -> float:
@@ -284,10 +286,7 @@ def pose_only(ctx, st):
         frame = ctx["objs"]["Bench frame"]  # (under the plate: scenery, like the garage)
         _show(frame, True)
     HS.light(ctx, st)
-    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
-    look = ctx["realism"]
-    look.key.R = replace(look.key.R, rim_w=KEY.get(st["segment"], DAYLIGHT.key_w))
-    look.rim.R = replace(look.rim.R, rim_w=RIM.get(st["segment"], DAYLIGHT.rim_w))
+    ctx["realism"].key.obj.visible_glossy = st["segment"] not in NO_DISC
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 400.0))
     ctx["cam"].rotation_quaternion = _aim(st["cam"])
     ctx["shown"] = shown

@@ -1,5 +1,5 @@
 {
-  "text": "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times faster, and the arrow races with it.",
+  "text": "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times as fast, and the arrow races with it.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
@@ -96,17 +96,22 @@
     {
       "text": "2.2",
       "start": 8.188583,
-      "end": 9.0581239
+      "end": 9.017375
     },
     {
       "text": "times",
-      "start": 9.07175,
-      "end": 9.438583
+      "start": 9.030958,
+      "end": 9.424999
     },
     {
-      "text": "faster",
-      "start": 9.452166,
-      "end": 10.049999
+      "text": "as",
+      "start": 9.438583,
+      "end": 9.574458
+    },
+    {
+      "text": "fast",
+      "start": 9.588041,
+      "end": 10.063582
     },
     {
       "text": "and",
@@ -116,31 +121,31 @@
     {
       "text": "the",
       "start": 10.430416,
-      "end": 10.539124
+      "end": 10.525541
     },
     {
       "text": "arrow",
-      "start": 10.552708,
-      "end": 10.892374
+      "start": 10.539125,
+      "end": 10.878791
     },
     {
       "text": "races",
-      "start": 10.905958,
-      "end": 11.286374
+      "start": 10.892375,
+      "end": 11.272791
     },
     {
       "text": "with",
-      "start": 11.3,
-      "end": 11.490208
+      "start": 11.286416,
+      "end": 11.476624
     },
     {
       "text": "it",
-      "start": 11.503791,
-      "end": 11.653249
+      "start": 11.490208,
+      "end": 11.639666
     }
   ],
   "duration": 12.048,
-  "audio_sha256": "12707febb9ed6f60eab3f971aa9cbcc8f8a1ef87bb8634697e84085be0195e0b",
-  "available_seconds": 9.180000000000003,
+  "audio_sha256": "23debcb08ae72459ed45272560ac112abd2c2a735719aa45161aee19e472f680",
+  "available_seconds": 9.276,
   "fits": false
 }

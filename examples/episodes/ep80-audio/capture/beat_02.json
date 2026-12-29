@@ -1,106 +1,106 @@
 {
-  "text": "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+  "text": "But it never checks the bulb. Put in a brand new LED, and it can race just the same.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
     {
-      "text": "The",
+      "text": "But",
       "start": 0.1,
       "end": 0.290208
     },
     {
-      "text": "bulbs",
+      "text": "it",
       "start": 0.303791,
-      "end": 0.629874
+      "end": 0.398916
     },
     {
-      "text": "are",
-      "start": 0.643458,
-      "end": 0.765749
+      "text": "never",
+      "start": 0.4125,
+      "end": 0.68425
     },
     {
-      "text": "outside",
-      "start": 0.779333,
-      "end": 1.417916
-    },
-    {
-      "text": "out",
-      "start": 1.811958,
-      "end": 1.907083
-    },
-    {
-      "text": "of",
-      "start": 1.920666,
-      "end": 2.002207
-    },
-    {
-      "text": "sight",
-      "start": 2.01575,
-      "end": 2.477708
-    },
-    {
-      "text": "All",
-      "start": 2.876083,
-      "end": 3.134249
-    },
-    {
-      "text": "you",
-      "start": 3.147833,
-      "end": 3.242958
-    },
-    {
-      "text": "see",
-      "start": 3.256541,
-      "end": 3.541874
-    },
-    {
-      "text": "is",
-      "start": 3.555416,
-      "end": 3.664124
+      "text": "checks",
+      "start": 0.697833,
+      "end": 0.996749
     },
     {
       "text": "the",
-      "start": 3.677708,
-      "end": 3.772833
+      "start": 1.010333,
+      "end": 1.105458
     },
     {
-      "text": "arrow",
-      "start": 3.786416,
-      "end": 4.248374
+      "text": "bulb",
+      "start": 1.119041,
+      "end": 1.472291
     },
     {
-      "text": "So",
-      "start": 4.642375,
-      "end": 4.886958
+      "text": "Put",
+      "start": 1.870666,
+      "end": 2.088041
     },
     {
-      "text": "how",
-      "start": 4.900541,
-      "end": 5.049999
+      "text": "in",
+      "start": 2.101625,
+      "end": 2.183166
     },
     {
-      "text": "does",
-      "start": 5.063583,
-      "end": 5.199458
+      "text": "a",
+      "start": 2.19675,
+      "end": 2.251083
+    },
+    {
+      "text": "brand",
+      "start": 2.264666,
+      "end": 2.604332
+    },
+    {
+      "text": "new",
+      "start": 2.617916,
+      "end": 2.753791
+    },
+    {
+      "text": "LED",
+      "start": 2.767375,
+      "end": 3.324458
+    },
+    {
+      "text": "and",
+      "start": 3.569041,
+      "end": 3.691332
+    },
+    {
+      "text": "it",
+      "start": 3.704875,
+      "end": 3.786416
+    },
+    {
+      "text": "can",
+      "start": 3.8,
+      "end": 3.976625
+    },
+    {
+      "text": "race",
+      "start": 3.990208,
+      "end": 4.261958
+    },
+    {
+      "text": "just",
+      "start": 4.275541,
+      "end": 4.479332
     },
     {
       "text": "the",
-      "start": 5.213041,
-      "end": 5.308166
+      "start": 4.492916,
+      "end": 4.560832
     },
     {
-      "text": "car",
-      "start": 5.32175,
-      "end": 5.579916
-    },
-    {
-      "text": "know",
-      "start": 5.593458,
-      "end": 5.824416
+      "text": "same",
+      "start": 4.574458,
+      "end": 4.968499
     }
   ],
-  "duration": 6.24,
-  "audio_sha256": "a5323814374cd58880378aa04ad2e7cb1ad45388d124f90d98dc61c84f494985",
-  "available_seconds": 5.164000000000001,
+  "duration": 5.376,
+  "audio_sha256": "99181396b72fa5baf5d9d6f78e9587005bf45e14b05b49ba670096c956c73caa",
+  "available_seconds": 4.9,
   "fits": false
 }

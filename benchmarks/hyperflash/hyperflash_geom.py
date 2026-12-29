@@ -110,8 +110,8 @@ def board():
 # where things stand on the board: (u, w)
 SHUNT = dict(u0=6.0, u1=48.0, w=14.0, block=9.5, high=15.0, deep=6.4, strip_w=8.4, strip_d=(2.0, 4.6))
 BAR = dict(u=14.0, w0=29.5, high=30.0, wide=14.0, top_mv=125.0)  # the voltage bar's own well: its foot, its height for top_mv millivolts
-COMP = dict(u0=29.5, u1=52.0, w=46.0, half=13.5, deep=5.0)
-LAMP = dict(u=55.2, w=46.0, r=3.7)
+COMP = dict(u0=29.5, u1=52.0, w=43.0, half=13.5, deep=5.0)  # (eight units under the oscillator: a card between the two lies on neither)
+LAMP = dict(u=55.2, w=43.0, r=3.3)  # (clear of the armature's tip when it stands open)
 OSC = dict(u0=27.0, u1=69.0, w0=64.5, w1=79.0)
 CHIP = dict(u=13.5, w=72.6, long=18.0, high=9.0, deep=5.2)
 CAPACITOR = dict(u=25.2, w=60.2, r=3.3, high=10.2)
@@ -210,6 +210,9 @@ def shunt_bolts():
 # ---------------------------------------------------------------- the sense leads, the voltage bar
 
 
+SENSE_R = 0.85
+
+
 def _wire(points, r, n=14, fine=10):
     return sweep(curve(points, fine), r, n)
 
@@ -230,7 +233,7 @@ def sense_leads():
     for (u, w), path in zip(SMALL, sense_paths()):
         lug = shift(lathe([(0.62, -0.50), (1.9, -0.50), (1.9, -LIFT), (0.62, -LIFT)], 28, "y"), on_board(u, w, SHUNT["deep"]))
         tongue = slab(u - 0.7, w + 1.5, u + 0.7, w + 3.4, SHUNT["deep"] + LIFT, SHUNT["deep"] + 0.50)
-        out += [plain(lug, 1), plain(tongue, 1), plain(_wire(path, 0.85), 0)]
+        out += [plain(lug, 1), plain(tongue, 1), plain(_wire(path, SENSE_R), 0)]
     return merge(*out)
 
 
@@ -587,21 +590,125 @@ def reflector():
 # ---------------------------------------------------------------- the dash cluster with its green arrow
 
 CLUSTER = dict(x0=14.6, x1=72.6, z0=68.0, z1=110.0, y=20.0, deep=6.0)
-ARROW = dict(x=30.4, z=89.0, wide=26.0, high=21.0)
+ARROW = dict(x=30.4, z=89.0, wide=26.0, high=21.0, sunk=1.25, thick=0.5, step=0.36, flare=1.15)
+# (the arrow stands `sunk` units behind the cluster's face, at the foot of a well of its own shape that opens by `flare` all round toward the
+# lens; a clear lens closes the well's mouth, `step` deep in it)
 GAUGE = dict(x=57.0, z=89.0, r=12.4)
 
 
+def _round_corners(corners, grow=0.0, n=7, fine=1.5):
+    """An outline (counter-clockwise or not) of corners (x, z, radius), each turned on its radius, moved out by `grow` all round, with a point at least
+    every `fine` units on its straights: the outlines of every `grow` have as many points, each beside its neighbour."""
+    P = [np.array(c[:2], float) for c in corners]
+    turn = sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(P, P[1:] + P[:1]))  # (its sense: over 0 is counter-clockwise)
+    out = []
+    for i, (x, z, r) in enumerate(corners):
+        a, b, c = P[i - 1], P[i], P[(i + 1) % len(P)]
+        d0, d1 = (a - b) / np.linalg.norm(a - b), (c - b) / np.linalg.norm(c - b)
+        half = math.acos(np.clip(d0 @ d1, -1, 1)) / 2
+        mid = b + (d0 + d1) / np.linalg.norm(d0 + d1) * r / math.sin(half)
+        v0, v1 = (b + d0 * r / math.tan(half) - mid) / r, (b + d1 * r / math.tan(half) - mid) / r
+        out_ = 1.0 if ((b - a)[0] * (c - b)[1] - (b - a)[1] * (c - b)[0]) * turn > 0 else -1.0  # (a hollow corner's radius shrinks as the outline grows)
+        th = math.acos(np.clip(v0 @ v1, -1, 1))
+        out.append([mid + (math.sin((1 - q) * th) * v0 + math.sin(q * th) * v1) / math.sin(th) * (r + out_ * grow) for q in np.linspace(0, 1, n)])
+    ring_ = []
+    for arc, nxt, (i, _) in zip(out, out[1:] + out[:1], enumerate(corners)):
+        ring_ += arc
+        k = max(1, int(np.linalg.norm(P[(i + 1) % len(P)] - P[i]) / fine))
+        ring_ += [arc[-1] + (nxt[0] - arc[-1]) * j / k for j in range(1, k)]
+    return np.array(ring_)
+
+
+def arrow_outline(grow=0.0):
+    """The pilot arrow's outline (x, z), its corners moulded round, or the one that stands `grow` units outside it: it points left, as the dead
+    lamp's side."""
+    a = ARROW
+    x0, x1, h = a["x"] - a["wide"] / 2, a["x"] + a["wide"] / 2, a["high"] / 2
+    neck, half, z = x0 + 0.50 * a["wide"], 0.44 * h, a["z"]
+    return _round_corners([(x0, z, 0.8), (neck, z - h, 0.8), (neck, z - half, 1.7), (x1, z - half, 0.9), (x1, z + half, 0.9), (neck, z + half, 1.7), (neck, z + h, 0.8)], grow)
+
+
+ARROW_HEART = (ARROW["x"] - 1.6, ARROW["z"])  # (x, z) every point of its outline is seen from: where its light is strongest
+
+
+def _seen_from(outline, c, angles):
+    """The points of an outline that is seen whole from c, at these angles round c."""
+    P = np.asarray(outline, float) - c
+    a = np.unwrap(np.arctan2(P[:, 1], P[:, 0]))
+    if a[-1] < a[0]:
+        P, a = P[::-1], a[::-1]
+    assert (np.diff(a) > 0).all() and a[-1] - a[0] < 2 * math.pi, "not seen whole from its heart"
+    P, a = np.concatenate([P, P[:1]]), np.append(a, a[0] + 2 * math.pi)
+    out = []
+    for q in angles:
+        q = a[0] + (q - a[0]) % (2 * math.pi)
+        i = min(int(np.searchsorted(a, q, side="right")) - 1, len(P) - 2)
+        d, e = np.array([math.cos(q), math.sin(q)]), P[i + 1] - P[i]
+        k = (P[i][0] * e[1] - P[i][1] * e[0]) / (d[0] * e[1] - d[1] * e[0])
+        out.append(np.add(c, k * d))
+    return np.array(out)
+
+
+def _with_window(outer, hole, c, y):
+    """A flat face (x, z) at y with a hole in it: the ring between two outlines that are both seen whole from c."""
+    q = np.sort(np.unique(np.round(np.concatenate([np.arctan2(*(np.asarray(P, float) - c).T[::-1]) for P in (outer, hole)]), 9)))
+    rows = [np.insert(_seen_from(P, c, q), 1, y, axis=1) for P in (outer, hole)]
+    return grid(np.stack(rows, 1), close_u=True)
+
+
 def cluster():
-    """Its face and hood: a matt black panel, a rim round it, a recess for the gauge. Faces: 0 face, 1 rim, 2 gauge face, 3 strokes."""
+    """Its face and hood: a matt black panel with the arrow's window in it, a rim round it, a recess for the gauge. Faces: 0 face, 1 rim, 2 gauge face,
+    3 strokes."""
     c = CLUSTER
-    face = xprism(rrect(c["x0"], c["z0"], c["x1"], c["z1"], 7.0, 8), c["y"], c["y"] + c["deep"])
+    edge = rrect(c["x0"], c["z0"], c["x1"], c["z1"], 7.0, 8)
+    y0, y1 = c["y"], c["y"] + c["deep"]
+    front = _with_window(edge, arrow_outline(ARROW["flare"]), ARROW_HEART, y0)
+    side = grid(np.array([[(x, y, z) for x, z in edge] for y in (y0, y1)]), close_v=True)
+    back = [(x, y1, z) for x, z in edge], [tuple(range(len(edge)))]
     V, F, _ = shell(rrect(c["x0"] - 1.6, c["z0"] - 1.6, c["x1"] + 1.6, c["z1"] + 1.6, 8.4, 8), rrect(c["x0"] + 0.6, c["z0"] + 0.6, c["x1"] - 0.6, c["z1"] - 0.6, 6.4, 8), c["y"] - 3.4, c["y"] - LIFT)
     skirt = shell(rrect(c["x0"] - 1.6, c["z0"] - 1.6, c["x1"] + 1.6, c["z1"] + 1.6, 8.4, 8), rrect(c["x0"] - LIFT, c["z0"] - LIFT, c["x1"] + LIFT, c["z1"] + LIFT, 7.0, 8), c["y"] - LIFT, c["y"] + c["deep"])
     g = GAUGE
     disc = lathe([(0.0, -0.5), (g["r"], -0.5), (g["r"], -LIFT), (0.0, -LIFT)], 56, "y")
     strokes = [moved(box((-(0.55 if i % 4 == 0 else 0.3), -0.72, g["r"] - (4.0 if i % 4 == 0 else 2.6)), ((0.55 if i % 4 == 0 else 0.3), -0.5 - LIFT / 2, g["r"] - 0.9)), R=rot("y", dial_angle(i / 16))) for i in range(17)]
     at = (g["x"], c["y"], g["z"])
-    return merge(plain(face, 0), plain((V, F), 1), plain(skirt[:2], 1), plain(shift(disc, at), 2), *[plain(shift(s, at), 3) for s in strokes])
+    return merge(plain(front, 0), plain(side, 0), plain(back, 0), plain((V, F), 1), plain(skirt[:2], 1), plain(shift(disc, at), 2), *[plain(shift(s, at), 3) for s in strokes])
+
+
+def arrow_well():
+    """The arrow's own recess: straight for the lens's seat, then narrowing to the arrow at its foot. Its slopes catch the arrow's light."""
+    a, y = ARROW, CLUSTER["y"]
+    foot = y + a["sunk"] + a["thick"] + LIFT
+    rows = [np.insert(arrow_outline(g), 1, q, axis=1) for g, q in ((a["flare"], y), (a["flare"], y + a["step"]), (LIFT, y + a["sunk"]), (LIFT, foot))]
+    V, F = grid(np.stack(rows), close_v=True)
+    n = len(rows[0])
+    return np.concatenate([V, [(ARROW_HEART[0], foot, ARROW_HEART[1])]]), F + [(3 * n + i, 3 * n + (i + 1) % n, 4 * n) for i in range(n)]
+
+
+def arrow_lens():
+    """The clear lens that closes the well's mouth, a hair behind the cluster's face."""
+    y = CLUSTER["y"]
+    return xprism([tuple(p) for p in arrow_outline(ARROW["flare"] - LIFT)], y + 0.05, y + ARROW["step"] - LIFT)
+
+
+@functools.lru_cache(maxsize=None)
+def _glyph():
+    """(V, F, away): the arrow's lit face in rings round its heart, its rim behind them; away: 0 at the heart to 1 at its far ends."""
+    a, y = ARROW, CLUSTER["y"] + ARROW["sunk"]
+    P, c = arrow_outline(), np.array(ARROW_HEART)
+    share = (0.12, 0.28, 0.44, 0.60, 0.76, 0.90, 1.0)
+    rows = [np.insert(c + (P - c) * s, 1, y, axis=1) for s in share] + [np.insert(P, 1, y + a["thick"], axis=1)]
+    V, F = grid(np.stack(rows), close_v=True)
+    n, m = len(P), len(rows)
+    V = np.concatenate([V, [(c[0], y, c[1]), (c[0], y + a["thick"], c[1])]])
+    F += [(i, (i + 1) % n, m * n) for i in range(n)] + [((m - 1) * n + i, (m - 1) * n + (i + 1) % n, m * n + 1) for i in range(n)]
+    far = np.linalg.norm(V[:, [0, 2]] - c, axis=1) / (0.56 * a["wide"])
+    rim = np.concatenate([np.repeat([0.0, 0.0, 0.0, 0.0, 0.0, 0.06, 0.22, 0.22], n), [0.0, 0.0]])  # (a moulding's edge is a little darker than its middle)
+    return V, F, np.clip(far + rim, 0.0, 1.0)
+
+
+def arrow_glyph():
+    """The pilot arrow, a green moulding at the foot of its well."""
+    return _glyph()[:2]
 
 
 def cluster_needle():
@@ -610,15 +717,6 @@ def cluster_needle():
     hand = moved(xprism([(-0.8, -3.0), (0.8, -3.0), (0.25, g["r"] - 2.0), (-0.25, g["r"] - 2.0)], -1.5, -1.1), R=a)
     hub = lathe([(0.0, -1.9), (1.7, -1.9), (1.7, -0.5 - LIFT), (0.0, -0.5 - LIFT)], 28, "y")
     return shift(join(hand, hub), (g["x"], CLUSTER["y"], g["z"]))
-
-
-def arrow_glyph():
-    """The pilot arrow: it points left, as the dead lamp's side."""
-    a = ARROW
-    x0, x1, h = a["x"] - a["wide"] / 2, a["x"] + a["wide"] / 2, a["high"] / 2
-    neck, half = x0 + 0.50 * a["wide"], 0.44 * h
-    out = [(x0, a["z"]), (neck, a["z"] - h), (neck, a["z"] - half), (x1, a["z"] - half), (x1, a["z"] + half), (neck, a["z"] + half), (neck, a["z"] + h)]
-    return xprism(out, CLUSTER["y"] - 0.55, CLUSTER["y"] - LIFT)
 
 
 def cluster_post():
@@ -633,29 +731,85 @@ def cluster_post():
 
 
 LED_R, LED_TOP = 6.6, 53.0
+LED_APOTHEM = LED_R * math.cos(math.radians(30))  # from the bulb's axis to a side of its stem
+LED_SIDES = tuple(range(-120, 240, 60))  # degrees round the axis: a white board on every side of the stem (0 faces the lens)
+LED_CHIP = dict(wide=1.12, high=1.40, rise=0.30)  # a package of 2.8 x 3.5 mm, in the drawing's units of 2.5 mm
+LED_COLUMNS, LED_ROWS = (-1.45, 1.45), tuple(35.3 + 2.62 * i for i in range(7))  # fourteen of them on a board
+LED_BOARD = dict(wide=6.1, z0=32.5, z1=52.7, thick=0.34)
+
+
+def _round_the_stem(make):
+    """What `make` builds on the side that faces the lens (y toward -apothem), once on each side of the stem."""
+    return [moved(m, R=rot("z", math.radians(q))) for q in LED_SIDES for m in make()]
 
 
 def led_base():
-    """The same cap; over it a black collar and a six-sided black stem. Faces: 0 nickel, 1 black."""
+    """The same cap; over it a black collar and a six-sided black core. Faces: 0 nickel, 1 black."""
     z0 = HOLDER_H - 2.0 + LIFT
     cap = lathe([(0.0, z0), (BASE_R, z0), (BASE_R, 27.0), (0.0, 27.0)], 48)
     pins = [shift(lathe([(0.0, BASE_R - 0.4), (0.9, BASE_R - 0.4), (0.9, BASE_R + 1.1), (0.0, BASE_R + 1.1)], 16, "x"), (0, 0, 21.5)), moved(shift(lathe([(0.0, BASE_R - 0.4), (0.9, BASE_R - 0.4), (0.9, BASE_R + 1.1), (0.0, BASE_R + 1.1)], 16, "x"), (0, 0, 23.0)), R=rot("z", math.pi))]
     collar = lathe([(0.0, 27.0), (BASE_R + 0.6, 27.0), (BASE_R + 0.6, 31.0), (LED_R, 32.0), (0.0, 32.0)], 48)
     hexa = [(LED_R * math.cos(math.radians(60 * k)), LED_R * math.sin(math.radians(60 * k))) for k in range(6)]
     stem = prism(hexa, 31.5, LED_TOP)
-    cap2 = prism([(0.72 * x, 0.72 * y) for x, y in hexa], LED_TOP, LED_TOP + 1.4)
+    cap2 = prism([(0.90 * x, 0.90 * y) for x, y in hexa], LED_TOP, LED_TOP + 0.9)
     return merge(plain(cap, 0), *[plain(p, 0) for p in pins], plain(collar, 1), plain(stem, 1), plain(cap2, 1))
 
 
+def led_places():
+    """(x, z) of every package on a board."""
+    return [(x, z) for x in LED_COLUMNS for z in LED_ROWS]
+
+
+def led_board():
+    """White circuit boards on the six sides of the core, and on them the packages' white bodies: fourteen a board."""
+    b, c = LED_BOARD, LED_CHIP
+    y0, y1 = -LED_APOTHEM - LIFT, -LED_APOTHEM - b["thick"]
+
+    def side():
+        yield xprism(rrect(-b["wide"] / 2, b["z0"], b["wide"] / 2, b["z1"], 0.35, 4), y1, y0)
+        for x, z in led_places():
+            yield box((x - c["wide"] / 2, y1 - c["rise"], z - c["high"] / 2), (x + c["wide"] / 2, y1, z + c["high"] / 2))
+    return join(*_round_the_stem(side))
+
+
+def led_pads():
+    """What the packages are soldered to: a silver pad under each end of every one, the tracks from one to the next down a column, and at the board's
+    foot a resistor with its two silver ends. Faces: 0 silver, 1 black."""
+    b, c = LED_BOARD, LED_CHIP
+    y1 = -LED_APOTHEM - b["thick"]
+    silver, black = [], []
+
+    def bar(x, z, wide, high, rise):
+        return box((x - wide / 2, y1 - rise, z - high / 2), (x + wide / 2, y1 - LIFT / 4, z + high / 2))
+
+    for x, z in led_places():
+        silver += [bar(x, z + s * (c["high"] / 2 + 0.11), 0.96, 0.24, 0.13) for s in (-1, 1)]
+    for x in LED_COLUMNS:
+        gap_ = LED_ROWS[1] - LED_ROWS[0]
+        silver += [bar(x, z + gap_ / 2, 0.26, gap_ - c["high"] - 0.40, 0.05) for z in LED_ROWS[:-1]]
+        silver += [bar(x + s * 0.52, b["z0"] + 0.82, 0.24, 0.62, 0.30) for s in (-1, 1)]
+        black.append(bar(x, b["z0"] + 0.82, 0.78, 0.58, 0.28))
+    a, d = join(*silver), join(*black)
+    return merge(*[plain(m, 0) for m in _round_the_stem(lambda: [a])], *[plain(m, 1) for m in _round_the_stem(lambda: [d])])
+
+
+@functools.lru_cache(maxsize=None)
+def _dies():
+    """(V, F, away): the amber window in each package's face, its resin a little domed (so that it lights its own rim and the board beside it), bright in
+    its middle; away: 0 there to 1 at its edge."""
+    c = LED_CHIP
+    y = -LED_APOTHEM - LED_BOARD["thick"] - c["rise"] - LIFT / 2
+    q = (-1.0, -0.62, 0.0, 0.62, 1.0)
+    half = 0.40 * c["wide"], 0.41 * c["high"]
+    one = grid(np.array([[(half[0] * u, y - 0.16 * (1 - u * u) * (1 - w * w) - 0.02, half[1] * w) for w in q] for u in q]))
+    away = np.array([max(abs(u), abs(w)) for u in q for w in q])
+    V, F = join(*_round_the_stem(lambda: [shift(one, (x, 0.0, z)) for x, z in led_places()]))
+    return V, F, np.tile(away, len(V) // len(away))
+
+
 def led_dies():
-    """Nine amber dies: three up each of the stem's three near sides."""
-    out = []
-    apothem = LED_R * math.cos(math.radians(30))
-    for face in (-60.0, 0.0, 60.0):
-        for z in (36.4, 42.6, 48.8):
-            die = box((-2.35, -apothem - 0.75, z - 2.35), (2.35, -apothem - LIFT, z + 2.35))
-            out.append(moved(die, R=rot("z", math.radians(face))))
-    return join(*out)
+    """What shines on it: a window of 2.2 x 2.9 mm in each package."""
+    return _dies()[:2]
 
 
 CLAMP_POST = (BULB_A[0] + 16.5, -9.0)  # (x, y) of the rail the clamp slides on
@@ -799,32 +953,67 @@ def apron():
     return box((-9000.0, -9000.0, -60.0), (9000.0, 9000.0, -LIFT))
 
 
-# ---------------------------------------------------------------- the light that is the current: ribbons
+# ---------------------------------------------------------------- the light that is the current: ribbons on the board, cores in the wires
 
 
 RIBBON = 1.75  # half of the ribbon a track is given: the two bulbs' current fills it, one bulb's half of it
-PITCH = 6.4  # units from one arrowhead to the next
+PITCH = 12.8  # units from one swell of the light to the next
+CORNER = 2.1  # the radius the light turns a track's corner on (its middle line)
 
 
-def ribbon(points, start=0.0, half=RIBBON, fine=0):
-    """A flat ribbon facing the lens along a way (x, y, z): (V, F, along, across). along counts on from `start`, so that arrowheads pass from one
-    piece to the next without a step."""
-    P = np.asarray(curve(points, fine) if fine else points, float)
+def rounded(points, r=CORNER, n=9):
+    """A way over the board (its corners in one plane) with each corner turned on radius r."""
+    P = [np.asarray(p, float) for p in points]
+    out = [P[0]]
+    for a, b, c in zip(P, P[1:], P[2:]):
+        d0, d1 = (a - b) / np.linalg.norm(a - b), (c - b) / np.linalg.norm(c - b)
+        half = math.acos(np.clip(d0 @ d1, -1, 1)) / 2
+        if half > math.radians(89.0):
+            out.append(b)
+            continue
+        q = min(r, 0.98 * math.tan(half) * min(np.linalg.norm(a - b), np.linalg.norm(c - b)))
+        mid = b + (d0 + d1) / np.linalg.norm(d0 + d1) * q / math.sin(half)
+        v0, v1 = b + d0 * q / math.tan(half) - mid, b + d1 * q / math.tan(half) - mid
+        th = math.acos(np.clip(v0 @ v1 / q / q, -1, 1))
+        out += [mid + (math.sin((1 - k) * th) * v0 + math.sin(k * th) * v1) / math.sin(th) for k in np.linspace(0, 1, n)]
+    return np.array([*out, P[-1]])
+
+
+def ribbon(points, start=0.0, half=RIBBON, tips=(0.0, 0.0)):
+    """A flat ribbon facing the lens along a way (x, y, z): (V, F, marks). The marks its points carry: along, which counts on from `start`, so that the
+    light passes from one piece to the next without a step; across, -1 to 1; fade, 0 at an end that lies open on its pad and 1 `tips` units in from it."""
+    P = np.asarray(points, float)
+    for end, tip in ((0, tips[0]), (-1, tips[1])):
+        if tip:  # (a point where the end's fade is over)
+            a, b = (P[0], P[1]) if end == 0 else (P[-1], P[-2])
+            at = a + (b - a) * min(0.98, tip / np.linalg.norm(b - a))
+            P = np.insert(P, 1 if end == 0 else len(P) - 1, at, axis=0)
     d = np.diff(P[:, [0, 2]], axis=0)
     n = np.linalg.norm(d, axis=1)
-    s = start + np.concatenate([[0.0], np.cumsum(n)])
+    s = np.concatenate([[0.0], np.cumsum(n)])
     t = d / n[:, None]
     m = np.concatenate([[t[0]], (t[:-1] + t[1:]) / 2, [t[-1]]])
     k = np.linalg.norm(m, axis=1)
     m = m / k[:, None] / np.maximum(k, 0.6)[:, None]  # (a mitre, so that a corner keeps its width)
-    V, across, along = [], [], []
-    for p, (tx, tz), a in zip(P, m, s):
+    V, across = [], []
+    for p, (tx, tz) in zip(P, m):
         for side in (-1.0, 0.0, 1.0):
             V.append((p[0] - tz * half * side, p[1], p[2] + tx * half * side))
-            along.append(a)
             across.append(side)
     F = [(3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3) for i in range(len(P) - 1) for j in range(2)]
-    return np.array(V), F, np.array(along), np.array(across)
+    fade = np.ones(len(P))
+    fade[0], fade[-1] = float(not tips[0]), float(not tips[1])
+    each = lambda v: np.repeat(np.asarray(v, float), 3)  # noqa: E731
+    return np.array(V), F, dict(along=each(start + s), across=np.array(across), fade=each(fade), round=np.zeros(3 * len(P)))
+
+
+def core(points, start=0.0, r=1.0, fine=10, n=22):
+    """The light in a wire: a skin a hair outside it, along its whole way; the picture lights only the middle of it as the lens sees it (hyperflash_set.trace),
+    a thin core in the cable from wherever one looks. The same marks as a ribbon's; round: 1."""
+    P = curve(points, fine)
+    V, F = sweep(P, r, n)
+    s = start + np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    return V, F, dict(along=np.repeat(s, n), across=np.zeros(len(V)), fade=np.ones(len(V)), round=np.ones(len(V)))
 
 
 def way(name):
@@ -839,39 +1028,36 @@ def way(name):
     if name == "Trace exit":
         return [on_board(67.6, 9.2, d), on_board(67.6, 3.9, d), on_board(WIDE - 0.6, 3.9, d)]
     a, b, _ = wire_paths()
-    lens = lambda P: [(x, y - WIRE_R - 0.18, z) for x, y, z in P]  # noqa: E731
-    if name == "Trace a":  # (as far as the lens sees them run)
-        return lens(a[:7])
-    if name == "Trace b":
-        return lens(b[:10])
+    if name in ("Trace a", "Trace b"):  # (from the can to the lamp's holder)
+        return a if name == "Trace a" else b
     if name in ("Trace loom a", "Trace loom b"):
-        return lens(loom_paths()[name[-1] == "b"])
-    left, right = sense_paths()
-    return [np.asarray(p) - (0, 1.05, 0) for p in (left if name == "Trace sense a" else right)]
+        return loom_paths()[name[-1] == "b"]
+    return sense_paths()[name[-1] == "b"]
 
 
 TRACES = ("Trace in", "Trace strip", "Trace out", "Trace exit", "Trace a", "Trace b", "Trace loom a", "Trace loom b", "Trace sense a", "Trace sense b")
-SMOOTH = {"Trace a": 10, "Trace b": 10, "Trace loom a": 10, "Trace loom b": 10, "Trace sense a": 10, "Trace sense b": 10}
-HALF = {"Trace a": 1.25, "Trace b": 1.25, "Trace loom a": 1.25, "Trace loom b": 1.25, "Trace sense a": 0.62, "Trace sense b": 0.62, "Trace strip": 2.6}
+HALF = {"Trace strip": 2.6}  # half a ribbon's width where it is not RIBBON
+TIPS = {"Trace in": (1.7, 0.0), "Trace out": (0.0, 1.7), "Trace exit": (1.7, 0.6)}  # how far the light fades at an end that lies open on a pad
+SKIN = 0.05  # units from a wire to the skin its light is drawn on
 
 
 @functools.lru_cache(maxsize=None)
 def traces() -> dict:
-    """{name: (V, F, along, across)}; the pieces follow one another: along runs on through the blocks and the relay."""
+    """{name: (V, F, marks)}; the pieces follow one another: along runs on through the blocks and the relay."""
     out, s = {}, 0.0
     for name in ("Trace in", "Trace strip", "Trace out", "Trace exit"):
-        out[name] = ribbon(way(name), s, HALF.get(name, RIBBON), SMOOTH.get(name, 0))
-        s = float(out[name][2][-1]) + (0.0 if name == "Trace in" else 9.5 if name == "Trace strip" else 12.0)
+        out[name] = ribbon(rounded(way(name)), s, HALF.get(name, RIBBON), TIPS.get(name, (0.0, 0.0)))
+        s = float(out[name][2]["along"][-1]) + (0.0 if name == "Trace in" else 9.5 if name == "Trace strip" else 12.0)
         s += 9.5 if name == "Trace in" else 0.0
     for name in ("Trace a", "Trace b", "Trace loom a", "Trace loom b"):
-        out[name] = ribbon(way(name), s - 6.0, HALF[name], SMOOTH[name])
+        out[name] = core(way(name), s - 6.0, WIRE_R + SKIN)
     for name in ("Trace sense a", "Trace sense b"):
-        out[name] = ribbon(way(name), 0.0, HALF[name], SMOOTH[name])
+        out[name] = core(way(name), 0.0, SENSE_R + SKIN, n=16)
     return out
 
 
 def way_end(name) -> float:
-    return float(traces()[name][2][-1])
+    return float(traces()[name][2]["along"][-1])
 
 
 # ---------------------------------------------------------------- the bench and what stands on the floor
@@ -908,8 +1094,8 @@ def parts() -> dict:
         "Chip": (chip(), "chip", ("epoxy", "tinned")), "Capacitor": (capacitor(), "capacitor", ("sleeve", "bright alloy")),
         "Relay iron": (relay_iron(), "relay", ("relay iron",)), "Relay coil": (relay_coil(), "relay", ("copper", "epoxy")), "Contact post": (contact_post(), "relay", ("brass", "silver")), "Armature": (armature(), "armature", ("relay iron", "silver", "brass")),
         "Terminals": (terminals(), "terminals", ("brass",)), "Socket": (socket(), "socket", ("bakelite",)), "Lamp wires": (wires(), "wires", ("cable",)), "Loom": (loom(), "wires", ("cable",)), "Arrow wire": (arrow_wire(), "wires", ("cable",)),
-        "Cluster": (cluster(), "cluster", ("cluster", "cluster rim", "gauge", "dial white")), "Cluster needle": (cluster_needle(), "cluster", ("dial red",)), "Arrow glyph": (arrow_glyph(), "cluster", ("arrow",)), "Cluster post": (cluster_post(), "cluster_post", ("black steel",)),
-        "LED base": (led_base(), "led_bulb", ("nickel", "epoxy")), "LED dies": (led_dies(), "led_bulb", ("led",)), "Clamp": (clamp(), "clamp", ("rail steel", "brass")), "Clamp rail": (clamp_rail(), "clamp_rail", ("rail steel",)),
+        "Cluster": (cluster(), "cluster", ("cluster", "cluster rim", "gauge", "dial white")), "Cluster needle": (cluster_needle(), "cluster", ("dial red",)), "Arrow glyph": (arrow_glyph(), "cluster", ("arrow",)), "Arrow well": (arrow_well(), "cluster", ("arrow well",)), "Arrow lens": (arrow_lens(), "cluster", ("clear lens",)), "Cluster post": (cluster_post(), "cluster_post", ("black steel",)),
+        "LED base": (led_base(), "led_bulb", ("nickel", "epoxy")), "LED board": (led_board(), "led_bulb", ("led board",)), "LED pads": (led_pads(), "led_bulb", ("solder", "epoxy")), "LED dies": (led_dies(), "led_bulb", ("led",)), "Clamp": (clamp(), "clamp", ("rail steel", "brass")), "Clamp rail": (clamp_rail(), "clamp_rail", ("rail steel",)),
         "Battery": (battery(), "battery", ("case", "case lid", "lead metal", "dial red")), "Fuse panel": (fuse_panel(), "panel", ("panel", "fuse a", "fuse b", "fuse c", "panel rib")),
         "Dial": (dial_case(), "dials", ("instrument",)), "Dial post": (dial_post(), "dials", ("black steel",)), "Dial arm": (dial_post(), "dials", ("black steel",)), "Dial foot": (dial_foot(), "dials", ("black steel",)),
         "Dial face": (amp_face(), "dials", DIAL), "Needle": (needle(), "dials", ("dial black",)),
@@ -924,7 +1110,7 @@ def parts() -> dict:
                   f"Filament {n}": (filament(), f"bulb_{side}", ("filament",)), f"Reflector {n}": (reflector(), f"reflector_{side}", ("reflector", "black steel"))})
     for side in ("left", "right"):
         P[f"Filament {side}"] = (filament_half(side), "bulb_a", ("filament",))
-    for name, (V, F, _, _) in traces().items():
+    for name, (V, F, _) in traces().items():
         P[name] = ((V, F), "graphic", ("trace",))
     return {k: ((m if len(m) == 3 else plain(m)), part, mats) for k, (m, part, mats) in P.items()}
 

@@ -5,38 +5,38 @@
    "beats": [
     {
      "narration_en": "Your turn signal suddenly blinks more than twice as fast. Not a glitch — one bulb is out, and the car is telling you.",
-     "start": 0.0,
-     "end": 6.732
+     "start": 0,
+     "end": 7.009
     },
     {
      "narration_en": "But it never checks the bulb. Put in a brand new LED, and it can race just the same.",
-     "start": 7.122,
-     "end": 12.022
+     "start": 7.009,
+     "end": 11.679
     },
     {
      "narration_en": "It measures the current. Two 21-watt bulbs at twelve volts draw 3.5 amps. One dies — 1.75. Perfect? Not quite. The other still shines.",
-     "start": 12.412,
-     "end": 20.216
+     "start": 11.679,
+     "end": 22.738
     },
     {
      "narration_en": "So the current runs through a 30-milliohm shunt. That's the shunt. Two bulbs put about a tenth of a volt across it — one bulb, half that.",
-     "start": 20.606,
-     "end": 28.498
+     "start": 22.738,
+     "end": 30.321
     },
     {
      "narration_en": "The comparator trips at 81 millivolts — 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times as fast, and the arrow races with it.",
-     "start": 28.888,
-     "end": 38.164
+     "start": 30.321,
+     "end": 41.148
     },
     {
      "narration_en": "So the fast blink isn't a failure. It's the alarm. Put in an LED that draws too little, and a good bulb reads as dead.",
-     "start": 38.554,
-     "end": 45.398
+     "start": 41.148,
+     "end": 48.296
     },
     {
      "narration_en": "A shunt. A comparator. An oscillator. That's the electronic flasher relay. All it takes to set it off is...",
-     "start": 45.788,
-     "end": 52.056
+     "start": 48.296,
+     "end": 55.11
     }
    ]
   }

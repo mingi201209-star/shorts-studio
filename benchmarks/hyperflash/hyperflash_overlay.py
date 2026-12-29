@@ -1,5 +1,5 @@
-"""EP.80. The edit's layer: the seven cards (the first of them lit up once more as its number is said) and the check of the burned
-captions. Nothing is drawn over the parts: the current's arrowheads and the reference lines live in the scene."""
+"""EP.80. The edit's layer: the eight cards (the first of them lit up once more as its number is said) and the check of the burned
+captions. Nothing is drawn over the parts: the current's light and the reference line live in the scene."""
 
 from __future__ import annotations
 

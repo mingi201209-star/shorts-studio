@@ -24,7 +24,8 @@ REVEAL, LOOP = "G2-relay", "G3-loop"
 TRANS_FRAMES = 3
 LEAD_S = 0.06
 CHAR_S, STOP_S, REST_S = 0.0560, 0.04, 0.39  # Andrew, fitted to EP.73's nine recorded lines: seconds a letter, a tightened pause, the rest between lines
-CYCLES = 189  # whole turns of the fast clock over the film: frame N would be frame 0 again
+CYCLES = 183  # whole turns of the fast clock over the film: frame N would be frame 0 again. The most that keep any four flashes, cuts included, over a second long (WCAG 2.3.1) at this reading's length
+NORM_AT = 12.0 / FPS  # seconds: where the normal clock's turns are counted from. Nothing is said of it; from here no calm flash starts a frame or two after a quick one has gone out
 FAST_ON, NORM_ON = 0.40, 0.50  # the shares of a turn that are bright (the datasheet's duty cycles, a lamp out and none)
 
 
@@ -157,7 +158,7 @@ def period(clock: str) -> float:
 
 
 def phase(t: float, clock: str) -> float:
-    return round(t / period(clock), 9) % 1.0
+    return round((t - NORM_AT * (clock == "norm")) / period(clock), 9) % 1.0
 
 
 def bright(t: float, clock: str) -> bool:
@@ -174,7 +175,15 @@ def since(t: float, clock: str) -> float:
 
 def blink_start(t: float, clock: str) -> float:
     """The start of the bright phase nearest to t."""
-    return t if clock == "hold" else max(0, round(t / period(clock))) * period(clock)
+    a = NORM_AT * (clock == "norm")
+    return t if clock == "hold" else a + max(0, round((t - a) / period(clock))) * period(clock)
+
+
+def steady_start(t: float) -> float:
+    """Where a shot of steady light begins after one that blinks: where it is asked to, or, if the lamps went out less than two frames before, as they go
+    out. (A dark frame alone between two lights is one flash more, and four of them stood within a second at two cuts.)"""
+    gone = 0.0 if bright(t, "fast") else since(t, "fast")
+    return t - gone if gone * FPS < 2.0 else t
 
 
 def snap_time(line: int, word: str, k: int = 1) -> float:
@@ -184,6 +193,19 @@ def snap_time(line: int, word: str, k: int = 1) -> float:
     fs = [f / FPS for f in range(math.ceil((a - 0.02) * FPS), math.floor((b + 0.18) * FPS) + 1)]
     lit = [t for t in fs if 0.03 < phase(t, "norm") < 0.44]
     return next((t for t in lit if phase(t, "fast") < 0.20), (lit or fs)[0])
+
+
+def takeover(line: int, word: str, k: int = 1) -> float:
+    """The frame on which the fast clock takes the lamps over from the calm one, by the word it is said on: both are bright, and the fast one has just come
+    on, so that the calm flash runs on into the first quick one and is not cut short."""
+    a, b = word_at(line, word, k), word_end(line, word, k)
+    fs = [f / FPS for f in range(math.ceil((a - 0.05) * FPS), math.floor((b + 0.03) * FPS) + 1)]
+    return min([t for t in fs if bright(t, "norm") and bright(t, "fast")] or fs, key=lambda t: phase(t, "fast"))
+
+
+def lit_frame(line: int, word: str, clock: str = "fast") -> float:
+    """The first frame of the bright phase that starts nearest to a word."""
+    return math.ceil(blink_start(word_at(line, word), clock) * FPS - 1e-9) / FPS
 
 
 # ---------------------------------------------------------------- cameras
@@ -208,8 +230,7 @@ def shot(label, cue, cam, beat="hold", card="", part=None, push=0.05, close=None
 
 U = lambda u, w, d=4.0: tuple(G.on_board(u, w, d))  # noqa: E731  (a point of the board, in the unit's frame)
 SHUNT_AT, BAR_AT, COMP_AT, OSC_AT = U(27.0, G.SHUNT["w"]), U(G.BAR["u"], G.BAR["w0"] + 14.0), U(44.0, G.COMP["w"]), U(48.0, (G.OSC["w0"] + G.OSC["w1"]) / 2)
-FIL_AT, LEFT_AT, RIGHT_AT = (G.BULB_A[0] + 0.4, G.BULB_A[1], G.FIL_Z), (*G.BULB_A, 40.0), (*G.BULB_B, 40.0)
-ARROW_AT, CLUSTER_AT = (G.ARROW["x"], G.CLUSTER["y"], G.ARROW["z"]), (43.6, G.CLUSTER["y"], 89.0)
+FIL_AT, FILS_AT = (G.BULB_A[0] + 0.4, G.BULB_A[1], G.FIL_Z), ((G.BULB_A[0] + G.BULB_B[0]) / 2, G.BULB_A[1], G.FIL_Z)
 
 OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT, OPEN_ROLL = (3.8, 8.0, 56.0), -3.0, 8.0, 169.0, 0.085, 6.0
 OPEN_MOVE = dict(push=0.03, turn=1.2, back=0.03, turn_back=-1.2)  # a slow push of 3 percent, and the same coming into the seam
@@ -226,18 +247,18 @@ def opening(tau, before, after):
 
 
 OPEN = look(OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT, OPEN_ROLL)
-RATE_CARD, NAME_CARD = "2.2\u00d7 FLASH RATE", "ELECTRONIC FLASHER RELAY"
+RATE_CARD, OUT_CARD, NAME_CARD = "2.2\u00d7 FLASH RATE", "1 BULB OUT", "ELECTRONIC FLASHER RELAY"
 SHOTS = [
-    shot("A1-hook", 0.0, OPEN, "fast", RATE_CARD, push=0.0, subject="whole unit", card_to="B1-outside"),
-    shot("A2-snap", (1, "not"), look(FIL_AT, -9, 5, 26.0, 0.03), "fast", part="filament", push=0.10),
+    shot("A1-hook", 0.0, OPEN, "fast", RATE_CARD, push=0.0, subject="whole unit", card_to="A2-snap"),
+    shot("A2-snap", (1, "not"), look(FILS_AT, -9, 5, 52.0, 0.03), "fast", OUT_CARD, part="filaments", push=0.10, card_from=(1, "one", 1, -0.02), card_to="A3-tell"),
     shot("A3-tell", (1, "the"), look((42.0, 18.0, 76.0), 9, 5, 70.0, 0.06), "fast", part="arrow", push=0.06),
-    shot("B1-outside", (2,), look((-40.0, 60.0, 260.0), 132, 6, 1850.0, 0.07, station="car", away=1.7), "fast", subject="car", push=0.10),
-    shot("B2-arrow", (2, "all"), look((38.0, 20.0, 89.0), -7, 3, 56.0, 0.10), "fast", part="arrow", push=0.07),
-    shot("B3-question", (2, "so"), look((-16.0, -20.0, 58.0), 22, 9, 122.0, 0.06), "fast", part="flasher housing", push=0.08),
+    shot("B1-nocheck", (2,), look((-12.0, 8.0, 40.0), 8, 10, 106.0, 0.08), part="shunt", push=0.05),
+    shot("B2-newled", (2, "put"), look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04), part="led bulb", push=0.06),
+    shot("B3-races", (2, "and"), look((1.5, 12.0, 70.0), 4, 7, 95.0, 0.03), "norm", part="comparator", push=0.05),
     shot("C1-measure", (3,), look(U(31.0, 17.0), -12, 10, 84.0, 0.13), part="shunt", push=0.08),
     shot("C2-twobulbs", (3, "21-watt"), look((18.0, -6.0, 44.0), 7, 9, 116.0, 0.07), "norm", part="bulbs", push=0.05),
     shot("C2b-draw", (3, "volts"), look((43.5, 14.0, 62.0), -6, 6, 92.0, 0.10), "norm", part="ammeter", push=0.05),
-    shot("C3-onedies", (3, "one"), look(FIL_AT, 10, 6, 28.0, 0.045), "snap", "3.5 A \u2192 1.75 A", part="filament", push=0.08, card_to="D1-shunt"),
+    shot("C3-onedies", (3, "amps"), look(FIL_AT, 10, 6, 28.0, 0.045), "snap", "3.5 A \u2192 1.75 A", part="filament", push=0.08, card_to="C4-stillshines"),
     shot("C4-stillshines", (3, "not"), look((44.0, 6.0, 40.0), -8, 8, 69.0, 0.06), "fast", part="right bulb", push=0.06),
     shot("D1-shunt", (4,), look(SHUNT_AT, -20, 13, 72.0, 0.08), card="30 m\u03a9 SHUNT", part="shunt", push=0.10, card_to="D3-tenthvolt"),
     shot("D2-thatshunt", (4, "that's"), look(SHUNT_AT, 16, 11, 60.0, 0.08), part="shunt", push=0.08),
@@ -245,13 +266,12 @@ SHOTS = [
     shot("D4-half", (4, "one"), look(U(20.0, 33.0), 9, 8, 55.0, 0.08), part="volt bar", push=0.05),
     shot("E1-trip", (5,), look(U(33.5, 44.0), -10, 8, 66.0, 0.05), card="81 mV = 2.7 A", part="comparator", push=0.07, card_to="E3-thatscomp"),
     shot("E2-middle", (5, "2.7"), look((-20.0, 0.0, 60.0), 6, 6, 88.0, 0.05), part="scale bar", push=0.05),
-    shot("E3-thatscomp", (5, "that's"), look(COMP_AT, 18, 9, 58.0, 0.05), card="COMPARATOR", part="comparator", push=0.08, card_to="E4-oscillator"),
+    shot("E3-thatscomp", (5, "that's"), look((COMP_AT[0], COMP_AT[1], COMP_AT[2] - 5.0), 18, 9, 44.0, 0.0425), card="COMPARATOR", part="comparator", push=0.05, card_to="E4-oscillator"),
     shot("E4-oscillator", (5, "the", 4), look(OSC_AT, -8, 7, 58.0, 0.05), part="oscillator", push=0.07),
     shot("E5-arrowraces", (5, "and"), look((45.0, 18.0, 74.0), -12, 6, 68.0, 0.05), "fast", part="arrow", push=0.07),
     shot("F1-alarm", (6,), OPEN, "fast", subject="whole unit", push=0.05),
-    shot("F2-nocheck", (6, "it"), look((-12.0, 8.0, 40.0), 8, 10, 106.0, 0.08), part="shunt", push=0.05),
-    shot("F3-led", (6, "current", 1, 0.25), look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04), part="led bulb", push=0.06),
-    shot("F4-dead", (6, "and"), look((1.5, 12.0, 70.0), 4, 7, 95.0, 0.03), "norm", "FALSE ALARM", part="comparator", push=0.05, card_from=(6, "and"), card_to="G1-recap"),
+    shot("F2-toolittle", (6, "put"), look(U(36.0, 33.0), -15, 9, 80.0, 0.05), part="board", push=0.06),
+    shot("F3-dead", (6, "and"), look((4.0, 10.0, 64.0), 21, 8, 84.0, 0.03), "fast", "FALSE ALARM", part="comparator", push=0.05, card_to="G1-recap"),
     shot("G1-recap", (7,), look(U(33.5, 42.0), -10, 9, 91.0, 0.12), subject="board", push=0.07, close=True),
     shot(REVEAL, (7, "that's"), look((-26.0, 10.0, 56.0), 14, 9, 112.0, 0.06), "fast", NAME_CARD, part="flasher housing", push=0.06, card_to=(7, "set")),
     shot(LOOP, (7, "all"), OPEN, "snap", push=0.0, subject="whole unit"),
@@ -264,6 +284,7 @@ RUN_ON = ()  # (every cut is a cut)
 def segments() -> tuple:
     clock = {"snap": "norm"}
     tt = [0.0] + [blink_start(at(s["cue"]), clock.get(s["beat"], s["beat"])) for s in SHOTS[1:]] + [film_seconds()]
+    tt = [steady_start(t) if 0 < i < len(SHOTS) and SHOTS[i]["beat"] == "hold" != SHOTS[i - 1]["beat"] else t for i, t in enumerate(tt)]
     return tuple({"label": s["label"], "t0": tt[i], "t1": tt[i + 1], "lines": s["lines"], "part": s.get("part"), "shot": s, "index": i,
                   "reveal": s["label"] == REVEAL} for i, s in enumerate(SHOTS))
 
@@ -344,30 +365,31 @@ def gained(s: float, over: float) -> float:
     return over * (v ** 3 - v ** 4 / 2) + max(0.0, s - over)
 
 
-WITH_LED = ("module", "led", "bulb b", "wires", "cluster")
+WITH_LED = ("module", "led", "bulb b", "wires", "cluster")  # (the wires always with what they end in: their two lamps' holders, the can)
 STILL = ("module", "bulb a", "bulb b", "wires")  # shots that hold the lamps lit have no arrow in them: where one stands, it blinks
-SETS_OF = {"A2-snap": ("bulb a", "bulb b", "wires", "module"), "B1-outside": ("car",), "B2-arrow": ("module", "cluster"), "B3-question": ("module", "shut", "panel"), "C2-twobulbs": ("module", "bulb a", "bulb b", "wires", "battery"), "C2b-draw": ("module", "bulb a", "bulb b", "wires"), "C3-onedies": ("module", "bulb a", "bulb b", "wires"),
-           "C4-stillshines": ("module", "bulb a", "bulb b", "wires"), "E2-middle": STILL, "F2-nocheck": STILL, "F3-led": ("module", "led", "clamp", "wires"), "F4-dead": WITH_LED}
-REST = dict(whole=False, droop=sim.DROP, led=0.0, led_on=0.0, amps=sim.ONE_A, cur=sim.ONE_A, cur_a=0.0, mv=sim.millivolts(sim.ONE_A), marker=sim.ONE_A, trip=1.0, osc=sim.FASTER, front=1.0, sense=0.0, spot=0.0, blinks=0)
-ACTS = ("amps", "cur", "cur_a", "mv", "marker", "trip", "osc", "front", "sense", "spot", "droop", "led", "led_on", "lit", "glow_a", "glow_b", "arm", "flow", "scroll")
+SETS_OF = {"A2-snap": ("bulb a", "bulb b", "wires", "module"), "B1-nocheck": STILL, "B2-newled": ("module", "led", "clamp", "wires", "bulb b"), "B3-races": WITH_LED, "C2-twobulbs": ("module", "bulb a", "bulb b", "wires", "battery"), "C2b-draw": STILL, "C3-onedies": STILL,
+           "C4-stillshines": STILL, "E2-middle": STILL, "F2-toolittle": ("module", "led", "bulb b", "wires"), "F3-dead": WITH_LED}
+DARK_BAR = ("B1-nocheck", "B2-newled", "B3-races", "C1-measure", "C2-twobulbs", "C2b-draw", "C3-onedies", "C4-stillshines", "D1-shunt", "D2-thatshunt")  # the voltage bar shows nothing yet: line 4 brings it in, with D3
+REST = dict(whole=False, droop=sim.DROP, led=0.0, led_on=0.0, amps=sim.ONE_A, cur=sim.ONE_A, cur_a=0.0, mv=sim.millivolts(sim.ONE_A), marker=sim.ONE_A, trip=1.0, osc=sim.FASTER, front=1.0, sense=1.0, spot=0.0, blinks=0)
+ACTS = ("amps", "cur", "cur_a", "mv", "marker", "volt", "trip", "osc", "front", "sense", "spot", "droop", "led", "led_on", "lit", "glow_a", "glow_b", "arm", "flow", "scroll")
 # (numbers in every frame's record, checked against the timeline by the assembly.) amps: the ammeter's needle; cur, cur_a: the current the board's track and the left
-# lamp's wire are drawn with; mv: the voltage bar; marker: the scale's pointer, amperes; trip: the comparator's lamp; osc: the oscillator's pace, 1..2.2; front: how far the
+# lamp's wire are drawn with; mv: the voltage bar (always 30 milliohms times cur); volt: whether the bar, its ticks and its line are on; marker: the scale's pointer, amperes; trip: the comparator's lamp; osc: the oscillator's pace, 1..2.2; front: how far the
 # current's light has run along the board, 0..1; sense: the sense leads' light; spot: which block the recap points at; droop: the loose filament end; led: how far the LED bulb
-# is from home; lit: arrow, wires and tracks on or off; glow_a, glow_b: the filaments, which cool behind the switch; arm: the relay's lever, degrees open; flow: the arrowheads'
-# place, a share of their spacing; scroll: the pulses that have left the oscillator
+# is from home; lit: arrow, wires and tracks on or off; glow_a, glow_b: the filaments, which cool behind the switch; arm: the relay's lever, degrees open; flow: the light's
+# swells, a share of their spacing; scroll: the pulses that have left the oscillator
 PULSES = 1.8  # pulses across the oscillator's window at its own pace
 COOLS = 0.055  # seconds a filament takes to fall to a third
-FLOWS = 1.12  # units a film frame the arrowheads move
+FLOWS = 1.12  # units a film frame the light's swells move
 
 
 @functools.lru_cache(maxsize=None)
-def heads() -> int:
-    """Arrowheads that pass a point over the film: a whole number, so that frame N is frame 0."""
+def swells() -> int:
+    """Swells of the light that pass a point over the film: a whole number, so that frame N is frame 0."""
     return round(frame_count() * FLOWS / G.PITCH)
 
 
 def snap_of(label) -> float | None:
-    return {"C3-onedies": lambda: snap_time(3, "dies"), LOOP: lambda: snap_time(7, "is")}.get(label, lambda: None)()
+    return {"C3-onedies": lambda: snap_time(3, "dies"), LOOP: lambda: takeover(7, "off")}.get(label, lambda: None)()
 
 
 def fallen(d: float) -> float:
@@ -377,15 +399,16 @@ def fallen(d: float) -> float:
 
 def _set_state(label, t, t0, t1) -> dict:
     """What has happened by film second t in this shot."""
-    s = dict(REST, sets=SETS_OF.get(label, sim.UNIT), props=props(label))
+    s = dict(REST, sets=SETS_OF.get(label, sim.UNIT), props=props(label), volt=float(label not in DARK_BAR))
     beat = next(q["beat"] for q in SHOTS if q["label"] == label)
 
     def go(line, word, k=1, lead=-0.05, over=0.30):
         return ease((t - word_at(line, word, k) - lead) / over)
 
     clock = beat
-    part = snap_of(label)
-    two = dict(whole=True, cur=sim.TWO_A, cur_a=sim.ONE_A, mv=sim.millivolts(sim.TWO_A), trip=0.0, osc=1.0, amps=sim.TWO_A)
+    part = change = snap_of(label)
+    two = dict(whole=True, cur=sim.TWO_A, cur_a=sim.ONE_A, trip=0.0, osc=1.0, amps=sim.TWO_A)
+    with_led = dict(cur=sim.ONE_A + LED_A, marker=sim.ONE_A + LED_A, cur_a=LED_A, led_on=1.0)
     if part is not None:  # both bulbs live on the normal clock, until the left filament parts
         clock = "norm" if t < part - 1e-9 else "fast"
         if clock == "norm":
@@ -393,11 +416,24 @@ def _set_state(label, t, t0, t1) -> dict:
         s["droop"] = 0.0
     if label == "A1-hook":
         s["droop"] = 0.0  # a hair's gap: the last shot's own state
-    elif label == "A2-snap":  # the loose end lets go
-        s["droop"] = fallen(t - word_at(1, "out") + 0.02)
+    elif label == "A2-snap":  # the loose end lets go, on the first frame of the flash its word is said on
+        s["droop"] = fallen(t - lit_frame(1, "one") + 0.5 / FPS)
+    elif label == "B1-nocheck":  # what it does read: the leads' light comes on at the shunt, the dead bulb beside it has none
+        s["sense"] = go(2, "checks")
+    elif label == "B2-newled":  # (the cut falls into the push: the bulb is on its way in, and home with the word)
+        home = word_at(2, "put") + 0.20
+        s.update(led=round(9.0 * (1 - ease((t - t0 + 0.10) / (home - t0 + 0.10))), 6), led_on=ease((t - home - 0.05) / 0.06))
+        if t > home:
+            s.update(with_led, led_on=s["led_on"], cur_a=LED_A * (t > home + 0.05))
+    elif label == "B3-races":  # one calm flash, and in it the comparator trips on the LED's small current
+        change = takeover(2, "race")
+        s.update(with_led)
+        if t < change - 1e-9:
+            s.update(trip=0.0, osc=1.0)
+        clock = "fast" if s["trip"] else "norm"
     elif label == "C1-measure":
-        s.update(two, front=0.04 + 0.96 * ease((t - t0 - 0.10) / (word_end(3, "current") + 0.08 - t0)))
-    elif label == "C2-twobulbs":
+        s.update(two, front=0.04 + 0.96 * ease((t - t0 - 0.22) / (word_end(3, "current") - 0.22 - t0)))
+    elif label in ("C2-twobulbs", "D2-thatshunt"):
         s.update(two)
     elif label == "C2b-draw":  # the needle sets off with the cut and lands on the word
         s.update(two, amps=sim.TWO_A * ease((t - t0 + 0.04) / (word_end(3, "draw") - 0.02 - t0)))
@@ -406,57 +442,63 @@ def _set_state(label, t, t0, t1) -> dict:
             s["droop"] = fallen(t - part - 1.5 / FPS)
             s["amps"] = sim.TWO_A - (sim.TWO_A - sim.ONE_A) * ease((t - part) / (word_at(3, "1.75") + 0.30 - part))
     elif label == "D1-shunt":  # the current comes up to the strip, and through it
-        s.update(two, front=0.16 + 0.84 * go(4, "runs", 1, -0.02, 0.50), mv=0.0)
-    elif label == "D2-thatshunt":
-        s.update(two, mv=0.0, sense=ease((t - t0 - 0.10) / 0.30))
-    elif label == "D3-tenthvolt":
-        s.update(two, sense=1.0, mv=sim.millivolts(sim.TWO_A) * go(4, "put", 1, -0.24, 0.42))
+        s.update(two, front=0.16 + 0.84 * go(4, "runs", 1, -0.02, 0.50))
+    elif label == "D3-tenthvolt":  # the two bulbs come on: the current swells to its full width, and the column stands as high as it makes it
+        k = go(4, "put", 1, -0.24, 0.42)
+        s.update(two, cur=sim.TWO_A * k, cur_a=sim.ONE_A * k)
     elif label == "D4-half":
         k = go(4, "half", 1, -0.18, 0.34)
-        s.update(two, sense=1.0, cur=sim.TWO_A - sim.ONE_A * k, cur_a=sim.ONE_A * (1 - k), whole=k < 0.5, mv=sim.millivolts(sim.TWO_A - sim.ONE_A * k))
-    elif label in ("E1-trip", "E2-middle", "F4-dead"):
-        a, b = {"E1-trip": (word_at(5, "trips"), 0.34), "E2-middle": (word_at(5, "amps"), 0.80), "F4-dead": (word_at(6, "reads") - 0.02, 0.26)}[label]
-        low = sim.ONE_A if label != "F4-dead" else sim.ONE_A + LED_A
+        s.update(two, cur=sim.TWO_A - sim.ONE_A * k, cur_a=sim.ONE_A * (1 - k), whole=k < 0.5)
+        s["trip"] = float(s["cur"] < sim.TRIP_A)
+    elif label in ("E1-trip", "E2-middle", "F2-toolittle"):
+        a, b = {"E1-trip": (word_at(5, "trips"), 0.34), "E2-middle": (word_at(5, "amps"), 0.80), "F2-toolittle": (word_at(6, "put") - 0.02, 0.34)}[label]
+        low = sim.ONE_A if label != "F2-toolittle" else sim.ONE_A + LED_A
         amps = sim.TWO_A - (sim.TWO_A - low) * ease((t - a) / b)
-        s.update(cur=amps, marker=amps, mv=sim.millivolts(amps), trip=float(amps < sim.TRIP_A), osc=1.0, sense=1.0)
-        if label == "F4-dead":
-            s.update(cur_a=LED_A, led_on=1.0)
-            clock = "fast" if s["trip"] else "norm"
-            s["osc"] = sim.FASTER if s["trip"] else 1.0
+        s.update(cur=amps, marker=amps, trip=float(amps < sim.TRIP_A), osc=1.0)
+        if label == "F2-toolittle":  # an LED where a bulb was: the current thins, the column sinks under the line and stays there
+            s.update(cur_a=min(sim.ONE_A, amps - sim.ONE_A), led_on=1.0, osc=sim.FASTER if s["trip"] else 1.0)
     elif label == "E3-thatscomp":
-        s.update(osc=1.0, sense=1.0)
+        s.update(osc=1.0)
     elif label == "E4-oscillator":
         s.update(osc=1.0 + (sim.FASTER - 1.0) * go(5, "runs", 1, -0.12, 0.34))
-    elif label == "F2-nocheck":
-        s.update(sense=1.0)
-    elif label == "F3-led":
-        home = word_at(6, "put") + 0.20
-        s.update(led=16.0 * (1 - ease((t - t0 - 0.02) / (home - t0 - 0.02))), cur=sim.ONE_A + LED_A * (t > home), cur_a=LED_A * (t > home + 0.05), led_on=ease((t - home - 0.05) / 0.06), mv=sim.millivolts(sim.ONE_A))
-        s["led"] = round(s["led"], 6)
+    elif label == "F3-dead":
+        s.update(with_led)
     elif label == "G1-recap":
-        s.update(sense=1.0, spot=1.0 + ease((t - word_at(7, "comparator") + 0.14) / 0.20) + ease((t - word_at(7, "oscillator") + 0.14) / 0.20), front=0.10 + 0.90 * ease((t - t0 - 0.04) / 0.45))
+        s.update(spot=1.0 + ease((t - word_at(7, "comparator") + 0.14) / 0.20) + ease((t - word_at(7, "oscillator") + 0.14) / 0.20))
+    s["mv"] = sim.millivolts(s["cur"])  # Ohm's law, on every frame: the column is nothing but the current on the board
     on = bright(t, clock)
     gone = since(t, clock)
     lag = 1.0 if on else math.exp(-gone / COOLS)
-    s.update(lit=float(on), glow_b=lag, glow_a=lag if s["whole"] else 0.0, arm=0.0 if on else G.ARM_OPEN * ease(gone / 0.045), flow=round(heads() * t / film_seconds() % 1.0, 9))
+    s.update(lit=float(on), glow_b=lag, glow_a=lag if s["whole"] else 0.0, arm=0.0 if on else G.ARM_OPEN * ease(gone / 0.045), flow=round(swells() * t / film_seconds() % 1.0, 9))
     if part is not None and clock == "fast":  # (the break itself: white hot for a frame or two, then nothing)
         s["glow_a"] = 1.6 * math.exp(-(t - part) / 0.040) if t - part < 0.25 else 0.0
+    if label == "D3-tenthvolt":  # (no current, no light)
+        s["glow_a"] = s["glow_b"] = s["cur"] / sim.TWO_A
     if label == "E4-oscillator":
         a = word_at(5, "runs") - 0.12
         s["scroll"] = (t + (sim.FASTER - 1.0) * gained(t - a, 0.34)) / period("norm")
     else:
         s["scroll"] = t / period("fast" if s["osc"] > 1.5 else "norm")
     s["scroll"] = round(s["scroll"] % 1.0, 9)
-    s["blinks"] = _relit(t0, t, clock)
+    s["blinks"] = _relit(t0, t, clock, change)
     return s
 
 
 LED_A = 0.16  # amperes the LED bulb's own hair of light is drawn with (no number is said of it: "too little")
 
 
-def _relit(t0, t, clock) -> int:
-    """How often the lamps have come on again since the cut."""
-    return 0 if clock == "hold" else math.floor(t / period(clock) + 1e-6) - math.floor(t0 / period(clock) + 1e-6)
+def _relit(t0, t, clock, change=None) -> int:
+    """How often the lamps have come on again since the cut, as the picture shows it: by the calm clock up to the change-over, by the quick one from it on."""
+    def turns(a, b, c):
+        n = [math.floor((x - NORM_AT * (c == "norm")) / period(c) + 1e-6) for x in (a, b)]
+        return n[1] - n[0]
+
+    if clock == "hold":
+        return 0
+    if change is None or t < change - 1e-9:
+        return turns(t0, t, clock)
+    before = change - 1.0 / FPS
+    return turns(t0, before, "norm") + (not bright(before, "norm")) + turns(change, t, "fast")
 
 
 def beside(f, g, segs=None) -> tuple:
@@ -497,7 +539,7 @@ def events(st) -> dict:
     parted = ("bulb a" in st["sets"]) and not st["whole"]
     return dict(bulb_out=parted and sim.gap(st["droop"]) > 1.5, relit=st["blinks"] >= 1, relit_2=st["blinks"] >= 2, relit_3=st["blinks"] >= 3, through=st["front"] > THROUGH, two_amps=st["amps"] > sim.TWO_A - 0.05,
                 snap=parted, halved=st["amps"] < sim.ONE_A + 0.05, bar_full=st["mv"] > 0.97 * sim.millivolts(sim.TWO_A), bar_half=st["mv"] < sim.millivolts(sim.ONE_A) + 0.8,
-                trips=st["trip"] > 0.5, crossed=st["marker"] < sim.TRIP_A, osc_22=st["osc"] > sim.FASTER - 0.05, led_in="led" in st["sets"] and st["led"] < 0.05, led_lit=st["led_on"] > 0.5,
+                trips=st["trip"] > 0.5, crossed=st["marker"] < sim.TRIP_A, osc_22=st["osc"] > sim.FASTER - 0.05, sensed=st["sense"] > 0.5, led_in="led" in st["sets"] and st["led"] < 0.05, led_lit=st["led_on"] > 0.5,
                 false_trip="led" in st["sets"] and st["trip"] > 0.5, second=st["spot"] > 1.5, third=st["spot"] > 2.5, snap_loop=parted)
 
 
@@ -615,8 +657,23 @@ def visible_action(rows=None):
         return all((r["trip"] > 0.5) == (r["mv"] < G.REF_MV) for r in a)
 
     def tripped_on_led(a):
-        """The LED bulb is lit all through; the lamps go by the normal clock until the comparator trips, and race from then on."""
-        return lit_first(a) and all(r["led_on"] == 1.0 and r["lit"] == float(bright(r["t"], "fast" if r["trip"] > 0.5 else "norm")) for r in a)
+        """The LED bulb is lit all through; the lamps go by the normal clock until the comparator trips, and race from then on; the quick clock takes over on
+        a lit frame, so that no light is cut short."""
+        k = next((i for i, r in enumerate(a) if r["trip"] > 0.5), 0)
+        return lit_first(a) and all(r["led_on"] == 1.0 and r["lit"] == float(bright(r["t"], "fast" if r["trip"] > 0.5 else "norm")) for r in a) and a[k]["lit"] == 1.0
+
+    def on_a_small_current(a):
+        """One bulb's current and the LED's hair of it, and the comparator's lamp on nothing larger than its line."""
+        return all(abs(r["cur"] - (sim.ONE_A + LED_A)) < 1e-9 and r["mv"] < G.REF_MV for r in a)
+
+    def fed_when_home(a):
+        """The board carries one bulb's current until the LED bulb is home, and the LED's hair more from then on."""
+        return all(abs(r["cur"] - sim.ONE_A - LED_A * r["events"]["led_in"]) < 1e-9 for r in a)
+
+    def lets_go_lit(a):
+        """The loose end falls while the lamps are on: the frame it goes on and the ones beside it."""
+        k = next((i for i, r in enumerate(a) if r["events"]["bulb_out"]), 0)
+        return 0 < k < len(a) - 1 and all(r["lit"] == 1.0 for r in a[k - 1:k + 2])
 
     def droops(a):
         return a[0]["droop"] == 0.0 and abs(a[-1]["droop"] - sim.DROP) < 3.0
@@ -630,14 +687,15 @@ def visible_action(rows=None):
 
     two, one = sim.TWO_A, sim.ONE_A
     for label, what, ok in [
-        ("A1-hook", "arrow and right bulb racing from frame 0, the left bulb dead, the card up", all_of(racing, dead_left, lambda a: a[0]["card"] == RATE_CARD and a[0]["glow_b"] == 1.0 and a[0]["droop"] == 0.0)), ("A2-snap", "the parted coil's loose end letting go", all_of(droops, ev("bulb_out"), dead_left)),
-        ("A3-tell", "the arrow and the live bulb in one fast rhythm", all_of(racing, has("cluster", "bulb b"))), ("B1-outside", "the car's lamps outside, one of them racing", all_of(racing, has("car"))), ("B2-arrow", "the arrow alone, racing", racing), ("B3-question", "the module shut, light running from it", all_of(racing, has("shut", "panel"))),
+        ("A1-hook", "arrow and right bulb racing from frame 0, the left bulb dead, the card up", all_of(racing, dead_left, lambda a: a[0]["card"] == RATE_CARD and a[0]["glow_b"] == 1.0 and a[0]["droop"] == 0.0)), ("A2-snap", "the parted coil's loose end letting go", all_of(droops, ev("bulb_out"), dead_left, lets_go_lit, has("bulb a", "bulb b"))),
+        ("A3-tell", "the arrow and the live bulb in one fast rhythm", all_of(racing, has("cluster", "bulb b"))), ("B1-nocheck", "the leads' light coming on at the shunt, the dead bulb beside it with none", all_of(steady, rises("sense", 1.0), ev("sensed"), dead_left, has("bulb a", "bulb b", "wires"))),
+        ("B2-newled", "the LED bulb going home and lighting", all_of(ev("led_in"), ev("led_lit"), fed_when_home, has("led", "clamp", "wires", "bulb b"))), ("B3-races", "the comparator tripping on the LED's small current, and the arrow racing", all_of(ev("false_trip"), tripped_on_led, on_a_small_current, has("cluster", "led", "bulb b"))),
         ("C1-measure", "the current's light running through the shunt", all_of(steady, rises("front", 1.0), ev("through"))), ("C2-twobulbs", "both bulbs on the normal clock beside the battery", all_of(calm, holds("snap", False), has("battery"), lambda a: a[0]["glow_a"] == a[0]["glow_b"] == 1.0)), ("C2b-draw", "the needle climbing to 3.5 A over both bulbs", all_of(calm, rises("amps", two), holds("snap", False), ev("two_amps"))),
         ("C3-onedies", "the left filament parting while it is lit, and the needle falling to half", all_of(parts_hot, falls("amps", two, one), ev("snap"))), ("C4-stillshines", "the right bulb lit beside the dead one, the needle at half", all_of(racing, dead_left, holds("halved"))),
-        ("D1-shunt", "the current coming through the strip", all_of(steady, ev("through"))), ("D2-thatshunt", "the sense leads picking up", rises("sense", 1.0)), ("D3-tenthvolt", "the bar filling to 105 millivolts", all_of(rises("mv", sim.millivolts(two)), ev("bar_full"))), ("D4-half", "the bar falling to half, below the line", all_of(falls("mv", sim.millivolts(two), sim.millivolts(one)), ev("bar_half"))),
+        ("D1-shunt", "the current coming through the strip", all_of(steady, ev("through"))), ("D2-thatshunt", "the sense leads lit from the shunt's two ends", all_of(steady, holds("through"), lambda a: all(r["sense"] == 1.0 for r in a))), ("D3-tenthvolt", "the current swelling and the bar filling to 105 millivolts with it", all_of(rises("mv", sim.millivolts(two)), rises("cur", two), ev("bar_full"))), ("D4-half", "the bar falling to half, below the line", all_of(falls("mv", sim.millivolts(two), sim.millivolts(one)), ev("bar_half"))),
         ("E1-trip", "the voltage sinking under the line and the lamp coming on with it", all_of(ev("trips"), by_its_threshold)), ("E2-middle", "the marker sliding past 2.7 A", all_of(ev("crossed"), falls("marker", two, one))), ("E3-thatscomp", "the comparator, its lamp lit", holds("trips")), ("E4-oscillator", "the pulses drawing together 2.2 times", all_of(denser, ev("osc_22"))),
-        ("E5-arrowraces", "the arrow and the live bulb racing", all_of(racing, has("cluster", "bulb b"))), ("F1-alarm", "the whole bench racing on", all_of(racing, dead_left)), ("F2-nocheck", "the leads' light on the shunt, the bulb dark beside it", all_of(steady, lambda a: all(r["sense"] == 1.0 for r in a), holds("snap"))),
-        ("F3-led", "the LED bulb going home and lighting", all_of(ev("led_in"), ev("led_lit"), has("led", "clamp"))), ("F4-dead", "the comparator tripping on a good bulb, and the arrow racing", all_of(ev("false_trip"), by_its_threshold, tripped_on_led)),
+        ("E5-arrowraces", "the arrow and the live bulb racing", all_of(racing, has("cluster", "bulb b"))), ("F1-alarm", "the whole bench racing on", all_of(racing, dead_left)), ("F2-toolittle", "the LED's thin current and the column sinking under the line", all_of(steady, has("led"), ev("false_trip"), by_its_threshold, falls("cur", two, one + LED_A), falls("mv", sim.millivolts(two), sim.millivolts(one + LED_A)))),
+        ("F3-dead", "the LED bulb lit, the comparator tripped all the same, the arrow racing", all_of(racing, holds("false_trip"), on_a_small_current, lambda a: all(r["led_on"] == 1.0 for r in a), has("cluster", "led", "bulb b"))),
         ("G1-recap", "each block in its turn", all_of(ev("second"), ev("third"))), (REVEAL, "the open module, its contact clacking", all_of(racing, has("module"))), (LOOP, "both bulbs calm, the left one parting, then frame 0's own state", all_of(parts_hot, ev("snap_loop"), same_as_opening, lambda a: not a[-1]["card"])),
     ]:
         if not by.get(label) or not ok(by[label]):
@@ -669,8 +727,8 @@ STEP_SHARE = 0.4  # of a repeating thing's spacing: the most it is drawn moving 
 
 
 def no_strobe():
-    """No row of arrowheads and no row of pulses moves by more than STEP_SHARE of its own spacing between two frames."""
-    share = {"arrowheads": heads() / frame_count(), "pulses, normal": 1.0 / (period("norm") * FPS), "pulses, fast": 1.0 / (period("fast") * FPS)}
+    """No row of swells and no row of pulses moves by more than STEP_SHARE of its own spacing between two frames."""
+    share = {"swells": swells() / frame_count(), "pulses, normal": 1.0 / (period("norm") * FPS), "pulses, fast": 1.0 / (period("fast") * FPS)}
     problems = [f"{k} move {v:.2f} of their spacing in a frame" for k, v in share.items() if v > STEP_SHARE]
     return dict(status="FAIL" if problems else "PASS", problems=problems, share={k: round(v, 3) for k, v in share.items()})
 
@@ -680,7 +738,7 @@ def drift_time(frame, segment):
 
 
 def loop_seam():
-    """The last frame is one frame before frame 0: the same camera and state; the fast clock, the arrowheads and the pulses one step back."""
+    """The last frame is one frame before frame 0: the same camera and state; the fast clock, the swells and the pulses one step back."""
     from .hyperflash_say_show import project
 
     a, b, c = frame_state(frame_count() - 1), frame_state(0), frame_state(1)
@@ -752,6 +810,114 @@ def caption_clear():
     return dict(status="FAIL" if problems else "PASS", problems=problems, above=out)
 
 
+def voltage_display(rows=None):
+    """The column says what the board carries: 30 milliohms times the frame's own current on every frame it is on, the comparator's lamp by its line; and it
+    is off, all of it, until line 4 brings it in."""
+    rows = rows or [frame_state(f) for f in range(frame_count())]
+    problems, on = [], 0
+    for p, r in zip([None, *rows], rows):
+        if "module" not in r["sets"]:
+            continue
+        drawn_ = [n for n in sim.DISPLAY if n in sim.shown(r)]
+        if not r["volt"]:
+            if drawn_:
+                problems.append(f"frame {r['frame']}, {r['segment']}: {', '.join(drawn_)} on a bar that is off")
+            continue
+        on += 1
+        if r["segment"] in DARK_BAR or len(drawn_) != len(sim.DISPLAY):
+            problems.append(f"frame {r['frame']}, {r['segment']}: a bar that is on in part, or too soon")
+        if abs(r["mv"] - 1000 * sim.SHUNT_OHM * r["cur"]) > 0.5:
+            problems.append(f"frame {r['frame']}, {r['segment']}: {r['mv']:.1f} mV drawn over {r['cur']:.2f} A")
+        settled = p is not None and p["segment"] == r["segment"] and p["cur"] == r["cur"] > 0
+        if settled and (r["trip"] > 0.5) != (r["mv"] < G.REF_MV):
+            problems.append(f"frame {r['frame']}, {r['segment']}: the comparator's lamp and its line disagree")
+    if not on:
+        problems.append("the bar is never on")
+    return dict(status="FAIL" if problems else "PASS", problems=problems[:12], frames_on=on)
+
+
+# what each card must leave clear besides its shot's own part: what is read in the shot, and a block of the board that is not the one it names
+READ_IN = {"C2b-draw": ("ammeter",), "C3-onedies": ("ammeter",), "C4-stillshines": ("ammeter",), "E2-middle": ("scale bar",), "E1-trip": ("comparator", "volt bar"), "E3-thatscomp": ("comparator", "oscillator"), "F3-dead": ("led bulb", "arrow", "comparator")}
+
+
+@functools.lru_cache(maxsize=None)
+def card_plate(text) -> tuple:
+    """(x0, y0, x1, y1) of a card's plate on the 1080 x 1920 picture, off the layer that draws it."""
+    from PIL import Image
+
+    from . import hyperflash_overlay as ov
+
+    im = ov.card(Image.new("RGB", (1080, 1920), (128, 128, 128)), text, 0.6)
+    a = np.abs(np.asarray(im.convert("RGB"), float) - 128).max(2) > 10
+    return int(np.flatnonzero(a.any(0))[0]), int(np.flatnonzero(a.any(1))[0]), int(np.flatnonzero(a.any(0))[-1]) + 1, int(np.flatnonzero(a.any(1))[-1]) + 1
+
+
+def under_card(st, name) -> float:
+    """The share of a part's own box (what of it is in the picture) that this frame's card covers."""
+    from .hyperflash_say_show import box01
+
+    (x0, y0, x1, y1), b = card_plate(st["card"]), box01(st, name)
+    a = (max(0.0, b[0] * 1080), max(0.0, (1 - b[3]) * 1920), min(1080.0, b[1] * 1080), min(1920.0, (1 - b[2]) * 1920))
+    return max(0.0, min(a[2], x1) - max(a[0], x0)) * max(0.0, min(a[3], y1) - max(a[1], y0)) / max((a[2] - a[0]) * (a[3] - a[1]), 1e-6)
+
+
+def card_clear():
+    """No card lies over what its picture is read by: 0 of the part's own box, of an instrument, of a block the card does not name."""
+    out = {}
+    for s in segments():
+        names = dict.fromkeys(((s["shot"]["part"]["name"],) if s["shot"]["part"] else ()) + READ_IN.get(s["label"], ()))
+        for f in _frames(s)[::3]:
+            st = frame_state(f)
+            if not st["card"]:
+                continue
+            for n in names:
+                out[f"{s['label']}: {n}"] = max(out.get(f"{s['label']}: {n}", 0.0), round(under_card(st, n), 3))
+    problems = [f"{k} under the card by {v:.0%}" for k, v in out.items() if v > 0]
+    return dict(status="FAIL" if problems else "PASS", problems=problems, covered=out)
+
+
+# where the wires of the film end: (the wire, what it ends in at each end: any one of these is enough for that end)
+WIRE_ENDS = {"Lamp wires": (("Can bosses",), ("Holder A",), ("Holder B",)), "Arrow wire": (("Can bosses",), ("Cluster",)), "Loom": (("Can bosses",),), "Sense leads": (("Shunt blocks",), ("Volt bar",))}
+
+
+def loose_ends(rows=None):
+    """No wire ends in the air: what it is plugged into is in the picture's own set, on every frame. (part_contact skips a joint whose other part is
+    hidden, and so let a cut wire through.)"""
+    problems = {}
+    for r in rows or [frame_state(f) for f in range(frame_count())]:
+        names = set(sim.shown(r))
+        for wire, ends in WIRE_ENDS.items():
+            for end in ends if wire in names else ():
+                if not names & set(end):
+                    problems.setdefault(f"{r['segment']}: {wire} end where {' or '.join(end)} is hidden", r["frame"])
+    return dict(status="FAIL" if problems else "PASS", problems=[f"{k} (from frame {f})" for k, f in problems.items()])
+
+
+TURN = (4.0, 6.0)  # seconds: the first turn of the story lands in here, on a lit frame (the owner, 2026-12-29)
+FRESH = (4.0, 10.0)  # and nothing in here only sets the scene: every shot carries something that happens on a word
+
+
+def first_turn():
+    """The first turn falls between the 4th and the 6th second, seen while the lamps are on, and every shot from the 4th to the 10th second shows a
+    change on one of its words."""
+    from .hyperflash_say_show import CLAIMS
+
+    rows = [frame_state(f) for f in range(int(FRESH[1] * FPS) + 24)]
+    turn = next((b for a, b in zip(rows, rows[1:]) if a["segment"] == b["segment"] == "A2-snap" and b["events"]["bulb_out"] and not a["events"]["bulb_out"]), None)
+    problems = []
+    if turn is None or not TURN[0] <= turn["t"] <= TURN[1] or not turn["lit"]:
+        problems.append("the first turn is not seen on a lit frame between the 4th and the 6th second")
+    news = {}
+    for c in CLAIMS:
+        if c["kind"] == "event":
+            t = word_at(c["line"], c["word"], c["k"])
+            news.setdefault(next(s["label"] for s in reversed(segments()) if s["t0"] <= t + 1e-9), []).append(c["key"])
+    for s in segments():
+        if s["t1"] > FRESH[0] and s["t0"] < FRESH[1] and not news.get(s["label"]):
+            problems.append(f"{s['label']} shows nothing new")
+    return dict(status="FAIL" if problems else "PASS", problems=problems, turn_s=turn and round(turn["t"], 3), turn_frame=turn and turn["frame"], news={k: v for k, v in news.items() if any(s["label"] == k and s["t0"] < FRESH[1] for s in segments())})
+
+
 def first_second():
     from benchmarks import hook_gate
 
@@ -759,8 +925,8 @@ def first_second():
 
 
 # the moment a shot is looked at: a word and seconds after its start (every other shot: 62 % of the way through, moved to the nearest lit frame)
-MOMENTS = {"A2-snap": ("out", 1, 0.30), "C1-measure": ("current", 1, 0.20), "C2-twobulbs": ("bulbs", 1, 0.05), "C2b-draw": ("3.5", 1, 0.55), "C3-onedies": ("1.75", 1, 0.30), "D1-shunt": ("30-milliohm", 1, 0.40), "D3-tenthvolt": ("tenth", 1, 0.20), "D4-half": ("half", 1, 0.20),
-           "E1-trip": ("81", 1, 0.20), "E2-middle": ("right", 1, 0.10), "E4-oscillator": ("faster", 1, 0.15), "F3-led": ("led", 1, 0.40), "F4-dead": ("dead", 1, 0.20), "G1-recap": ("comparator", 1, 0.30)}
+MOMENTS = {"A2-snap": ("one", 1, 0.30), "B1-nocheck": ("bulb", 1, 0.10), "B2-newled": ("led", 1, 0.20), "B3-races": ("same", 1, 0.10), "C1-measure": ("current", 1, 0.20), "C2-twobulbs": ("bulbs", 1, 0.05), "C2b-draw": ("3.5", 1, 0.55), "C3-onedies": ("1.75", 1, 0.30), "D1-shunt": ("30-milliohm", 1, 0.40),
+           "D3-tenthvolt": ("tenth", 1, 0.20), "D4-half": ("half", 1, 0.20), "E1-trip": ("81", 1, 0.20), "E2-middle": ("right", 1, 0.10), "E4-oscillator": ("fast", 1, 0.15), "F2-toolittle": ("little", 1, 0.10), "F3-dead": ("dead", 1, 0.20), "G1-recap": ("comparator", 1, 0.30)}
 
 
 def still_frames():
@@ -778,7 +944,7 @@ def still_frames():
 
 
 def validate():
-    return {fn.__name__: fn() for fn in (pace, opening_hook, first_second, part_closeup, caption_clear, scene_alignment, visible_action, pulse, no_strobe, loop_seam)}
+    return {fn.__name__: fn() for fn in (pace, opening_hook, first_second, first_turn, part_closeup, caption_clear, card_clear, scene_alignment, visible_action, voltage_display, loose_ends, pulse, no_strobe, loop_seam)}
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ def compose(
     im.save(p_photo)
     words = im.convert("RGBA")
     k = W / 1080
-    _text(words, (W / 2, 0.11 * H), "2.2\u00d7 FASTER", int(118 * k), (255, 255, 255))
+    _text(words, (W / 2, 0.11 * H), "2.2\u00d7 AS FAST", int(118 * k), (255, 255, 255))
     _text(words, (W / 2, 0.20 * H), "WHY?", int(132 * k), YELLOW)
     words.convert("RGB").save(p_words)
     return p_photo, p_words

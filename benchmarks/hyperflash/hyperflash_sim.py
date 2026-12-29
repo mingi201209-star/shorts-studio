@@ -55,10 +55,12 @@ def gap(droop: float) -> float:
 
 MODULE = ("Can", "Can bosses", "Standoffs", "Board", "Board copper", "Board silk", "Shunt strip", "Shunt blocks", "Shunt bolts", "Sense leads", "Volt bar", "Volt ticks", "Volt fill", "Reference line", "Comparator", "Comparator lamp", "Oscillator", "Pulse face", "Rate dial",
           "Rate needle", "Chip", "Capacitor", "Relay iron", "Relay coil", "Contact post", "Armature", "Terminals", "Socket", "Trace in", "Trace strip", "Trace out", "Trace exit", "Trace sense a", "Trace sense b")
+DISPLAY = ("Volt ticks", "Volt fill", "Reference line")  # what the voltage bar shows: put out until the story comes to it (its case stays: the sense leads end in it)
+LED = ("LED base", "LED board", "LED pads", "LED dies")
 BULB = {s: tuple(f"{n} {s}" for n in ("Holder", "Base", "Glass", "Mount", "Reflector")) for s in "AB"}
 SETS = {
     "module": MODULE, "shut": ("Can front",), "bulb a": BULB["A"], "bulb b": (*BULB["B"], "Filament B"), "wires": ("Lamp wires", "Trace a", "Trace b"),
-    "cluster": ("Cluster", "Cluster needle", "Arrow glyph", "Cluster post", "Arrow wire"), "led": ("Holder A", "LED base", "LED dies"), "clamp": ("Clamp", "Clamp rail"),
+    "cluster": ("Cluster", "Cluster needle", "Arrow glyph", "Arrow well", "Arrow lens", "Cluster post", "Arrow wire"), "led": ("Holder A", *LED), "clamp": ("Clamp", "Clamp rail"),
     "battery": ("Battery",), "panel": ("Fuse panel", "Loom", "Trace loom a", "Trace loom b"), "car": ("Car body", "Apron"),
 }
 UNIT = ("module", "bulb a", "bulb b", "wires", "cluster")
@@ -66,7 +68,7 @@ A_AT, B_AT = (*G.BULB_A, 0.0), (*G.BULB_B, 0.0)
 
 
 def shown(st) -> list:
-    out = [n for s in st["sets"] for n in SETS[s]]
+    out = [n for s in st["sets"] for n in SETS[s] if st["volt"] or n not in DISPLAY]
     if "bulb a" in st["sets"]:
         out += ["Filament A"] if st["whole"] else ["Filament left", "Filament right"]
     return out
@@ -94,7 +96,7 @@ def pose(st) -> dict:
         "Rate needle": (G.on_board(G.RATE["u"], G.RATE["w"]), turn(G.dial_angle(rate_share(st["osc"])))),
         "Armature": (G.ARM_AT, turn(math.radians(st["arm"]))),
         "Filament A": (A_AT, None), "Filament left": (eye(-1), None), "Filament right": (eye(1), fall),
-        "LED base": (np.add(A_AT, up), None), "LED dies": (np.add(A_AT, up), None), "Clamp": (np.add(A_AT, up), None),
+        **{n: (np.add(A_AT, up), None) for n in (*LED, "Clamp")},
     }
     for side, at in (("A", A_AT), ("B", B_AT)):
         moves.update({f"{n} {side}": (at, None) for n in ("Holder", "Base", "Glass", "Mount", "Reflector")})
@@ -134,21 +136,23 @@ def pose(st) -> dict:
 
 ALL = lambda V: np.ones(len(V), bool)  # noqa: E731
 _whole = lambda *names: [(n, ALL) for n in names]  # noqa: E731
+_coil_end = lambda V: V[:, 2] > 39.0  # noqa: E731  (the posts' upper ends, which carry the coil)
 GROUPS = {
     "whole unit": _whole("Can", "Glass A", "Glass B", "LED base", "Cluster", "Terminals"), "flasher housing": _whole("Can", "Can front", "Terminals"), "board": _whole("Board"),
     "shunt": _whole("Shunt strip", "Shunt blocks", "Shunt bolts"), "volt bar": _whole("Volt bar"), "comparator": _whole("Comparator", "Comparator lamp"), "oscillator": _whole("Oscillator"),
     "relay": _whole("Relay iron", "Relay coil", "Contact post", "Armature"), "chip": _whole("Chip"),
     "current trace": _whole("Trace in", "Trace strip", "Trace out", "Trace exit"), "wire trace": _whole("Trace loom a", "Trace loom b"),
     "bulbs": _whole("Glass A", "Base A", "Glass B", "Base B"), "left bulb": _whole("Glass A", "Base A"), "right bulb": _whole("Glass B", "Base B"),
-    "filament": [*_whole("Filament A", "Filament left", "Filament right"), ("Mount A", lambda V: V[:, 2] > 39.0)],
-    "led bulb": [("LED base", lambda V: V[:, 2] > 26.5), ("LED dies", ALL)], "arrow": _whole("Arrow glyph"), "car": _whole("Car body"), "ammeter": _whole("Dial"), "scale bar": _whole("Scale plate"), "battery": _whole("Battery"),
+    "filament": [*_whole("Filament A", "Filament left", "Filament right"), ("Mount A", _coil_end)],
+    "filaments": [*_whole("Filament A", "Filament left", "Filament right", "Filament B"), *[(n, _coil_end) for n in ("Mount A", "Mount B")]],
+    "led bulb": [("LED base", lambda V: V[:, 2] > 26.5), *_whole("LED board", "LED dies")], "arrow": _whole("Arrow glyph"), "car": _whole("Car body"), "ammeter": _whole("Dial"), "scale bar": _whole("Scale plate"), "battery": _whole("Battery"),
 }
 _BULB_A = ("Glass A", "Base A", "Mount A", "Filament A", "Filament left", "Filament right")
 _BULB_B = ("Glass B", "Base B", "Mount B", "Filament B")
 # a subject's own other parts, which cannot stand in its way (they add no points): what is in the can is the flasher; a bulb's glass is its own
 OWN = {
-    "whole unit": (*MODULE, *_BULB_A, *_BULB_B, "Arrow glyph", "Cluster needle"), "flasher housing": MODULE, "board": MODULE, "shunt": ("Sense leads", "Trace strip"), "volt bar": ("Volt ticks", "Volt fill", "Reference line"), "comparator": ("Reference line",), "oscillator": ("Pulse face", "Rate dial", "Rate needle"),
-    "current trace": ("Shunt strip", "Shunt blocks", "Shunt bolts", "Board copper", "Contact post", "Relay iron"), "bulbs": (*_BULB_A, *_BULB_B), "left bulb": _BULB_A, "right bulb": _BULB_B, "filament": _BULB_A, "led bulb": ("Clamp",), "arrow": ("Cluster",),
+    "whole unit": (*MODULE, *_BULB_A, *_BULB_B, "Arrow glyph", "Arrow well", "Cluster needle"), "flasher housing": MODULE, "board": MODULE, "shunt": ("Sense leads", "Trace strip"), "volt bar": ("Volt ticks", "Volt fill", "Reference line"), "comparator": ("Reference line",), "oscillator": ("Pulse face", "Rate dial", "Rate needle"),
+    "current trace": ("Shunt strip", "Shunt blocks", "Shunt bolts", "Board copper", "Contact post", "Relay iron"), "bulbs": (*_BULB_A, *_BULB_B), "left bulb": _BULB_A, "right bulb": _BULB_B, "filament": _BULB_A, "filaments": (*_BULB_A, *_BULB_B), "led bulb": ("Clamp", "LED pads"), "arrow": ("Cluster", "Arrow well"),
     "ammeter": ("Dial face", "Needle"), "scale bar": ("Scale marker", "Scale line"),
 }
 

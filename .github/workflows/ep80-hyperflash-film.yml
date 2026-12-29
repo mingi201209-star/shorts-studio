@@ -154,6 +154,7 @@ jobs:
           PY
   frames:
     needs: plan
+    if: needs.plan.outputs.film != 'true' || vars.EP80_CI_CPU_FILM == 'allow'
     runs-on: ubuntu-24.04
     timeout-minutes: 170
     strategy:

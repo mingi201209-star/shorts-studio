@@ -121,13 +121,15 @@ def _onsets(rows, name: str, to: bool = True) -> list[tuple[float, str]]:
 
 
 CUES = {  # shot: what is heard in it (docs/episodes/ep80-plan.md prints this table)
-    "A1-hook": "the relay's click, already racing on frame 0", "A2-snap": "the click runs on; a dry ping as the coil's end lets go", "A3-tell": "the fast click with the arrow", "B1-outside": "soft air outside, the click far off", "B2-arrow": "the click, close and alone", "B3-question": "the click from inside the shut box",
+    "A1-hook": "the relay's click, already racing on frame 0", "A2-snap": "the click runs on; a dry ping as the coil's end lets go", "A3-tell": "the fast click with the arrow", "B1-nocheck": "the low hum alone, no click", "B2-newled": "the base home in its socket, a thin whine", "B3-races": "the calm click, the comparator, then the fast click",
     "C1-measure": "a low hum that swells as the current comes through", "C2-twobulbs": "the calm click and the filaments' hum", "C2b-draw": "the needle's climb, a tick as it lands", "C3-onedies": "a coil's tink, then the fast click; the needle's tick on 1.75", "C4-stillshines": "the fast click, the hum of one filament",
     "D1-shunt": "the hum, and a contact tick as the current is through the strip", "D2-thatshunt": "a ping for the name", "D3-tenthvolt": "a tone that climbs with the column", "D4-half": "the same tone falling to half", "E1-trip": "the comparator's click and a chirp", "E2-middle": "a tone as the marker crosses the line", "E3-thatscomp": "a ping for the name",
-    "E4-oscillator": "the pulses, one blip each, drawing together 2.2 times", "E5-arrowraces": "the fast click and the contact's chatter", "F1-alarm": "the fast click, calm", "F2-nocheck": "the low hum alone, no click", "F3-led": "the base home in its socket, a thin whine", "F4-dead": "the calm click, the comparator, then the fast click",
+    "E4-oscillator": "the pulses, one blip each, drawing together 2.2 times", "E5-arrowraces": "the fast click and the contact's chatter", "F1-alarm": "the fast click, calm", "F2-toolittle": "the hum thins out, then the comparator's click", "F3-dead": "the fast click, back at once",
     "G1-recap": "three short pings, one a block", "G2-relay": "the name's sting over the contact's clack", "G3-loop": "the calm click, the coil's tink, and the fast click running on into frame 0",
 }
-TICK = {"A1-hook": -9.0, "A2-snap": -13.0, "A3-tell": -10.0, "B1-outside": -26.0, "B2-arrow": -8.0, "B3-question": -10.0, "C2-twobulbs": -11.0, "C2b-draw": -12.0, "C3-onedies": -12.0, "C4-stillshines": -13.0, "E5-arrowraces": -8.0, "F1-alarm": -11.0, "F4-dead": -10.0, "G2-relay": -9.0, "G3-loop": -9.0}  # dB
+TICK = {"A1-hook": -9.0, "A2-snap": -13.0, "A3-tell": -10.0, "B3-races": -10.0, "C2-twobulbs": -11.0, "C2b-draw": -12.0, "C3-onedies": -12.0, "C4-stillshines": -13.0, "E5-arrowraces": -8.0, "F1-alarm": -11.0, "F3-dead": -10.0, "G2-relay": -9.0, "G3-loop": -9.0}  # dB
+
+TRIPS = ("B3-races", "E1-trip", "F2-toolittle")  # the comparator goes over in the picture
 
 
 def switches(rows) -> list[tuple[float, bool, str]]:
@@ -179,12 +181,11 @@ def render(n_samples: int) -> tuple[dict, list]:
     by = {s["label"]: s for s in segs}
     whole = lambda f: round(f * film_s) / film_s  # noqa: E731  (a whole number of waves over the film: its phase meets itself at the loop)
     amb += 0.45 * _band_noise(n_samples, 60, 420, rng) + 0.18 * _band_noise(n_samples, 900, 3800, rng)  # the garage
-    amb += level(lambda r: r["segment"] == "B1-outside", 0.25) * 0.7 * _band_noise(n_samples, 220, 1500, rng)  # and the air outside
     hum = level(lambda r: 0.0 if TICK.get(r["segment"]) else (r["cur"] / sim.TWO_A) * min(1.0, 0.25 + r["front"]))
     scene += hum * db(-27) * (np.sin(2 * np.pi * whole(100) * t_film) + 0.5 * np.sin(2 * np.pi * whole(200) * t_film + 0.4) + 0.22 * np.sin(2 * np.pi * whole(300) * t_film + 1.1))
     coil = level(lambda r: 0.5 * (r["glow_a"] + r["glow_b"]) if r["segment"] in ("C2-twobulbs", "C2b-draw", "C3-onedies", "C4-stillshines", "G3-loop") else 0.0, 0.03)
     scene += coil * db(-30) * (np.sin(2 * np.pi * whole(180) * t_film) + 0.4 * np.sin(2 * np.pi * whole(540) * t_film + 0.8))
-    whine = level(lambda r: r["led_on"] if r["segment"] == "F3-led" else 0.0)
+    whine = level(lambda r: r["led_on"] if r["segment"] == "B2-newled" else 0.0)
     scene += whine * db(-36) * np.sin(2 * np.pi * whole(2350) * t_film)
     relay = {on: _relay(rng, on) for on in (True, False)}
     for at, on, label in switches(rows):
@@ -192,8 +193,8 @@ def render(n_samples: int) -> tuple[dict, list]:
     # what the picture shows on a frame is heard on that frame
     for name, sig, gain, what, where in [
         ("bulb_out", _ring(2650.0, 0.5), -21.0, "the coil's loose end lets go", ("A2-snap",)), ("snap", _ring(3900.0, 0.45), -14.0, "the coil parts", ("C3-onedies", tl.LOOP)), ("two_amps", _click(rng, 2700.0), -19.0, "the needle lands on 3.5", ("C2b-draw",)), ("halved", _click(rng, 2400.0), -19.0, "the needle lands on 1.75", ("C3-onedies",)),
-        ("through", _click(rng, 1200.0), -20.0, "the current is through the strip", ("C1-measure", "D1-shunt")), ("trips", _click(rng, 1500.0), -13.0, "the comparator trips", ("E1-trip", "F4-dead")), ("trips", _tone(1100.0, 1650.0, 0.10), -20.0, "its output chirps", ("E1-trip", "F4-dead")),
-        ("crossed", _tone(880.0, 880.0, 0.26), -21.0, "the marker crosses the line", ("E2-middle",)), ("led_in", _thump(rng), -13.0, "the LED bulb is home", ("F3-led",)), ("second", _ring(932.0, 0.6), -18.0, "the second block", ("G1-recap",)), ("third", _ring(1108.0, 0.7), -18.0, "the third block", ("G1-recap",)),
+        ("through", _click(rng, 1200.0), -20.0, "the current is through the strip", ("C1-measure", "D1-shunt")), ("trips", _click(rng, 1500.0), -13.0, "the comparator trips", TRIPS), ("trips", _tone(1100.0, 1650.0, 0.10), -20.0, "its output chirps", TRIPS),
+        ("crossed", _tone(880.0, 880.0, 0.26), -21.0, "the marker crosses the line", ("E2-middle",)), ("led_in", _thump(rng), -13.0, "the LED bulb is home", ("B2-newled",)), ("second", _ring(932.0, 0.6), -18.0, "the second block", ("G1-recap",)), ("third", _ring(1108.0, 0.7), -18.0, "the third block", ("G1-recap",)),
     ]:
         for t, label in _onsets(rows, name):
             if label in where:

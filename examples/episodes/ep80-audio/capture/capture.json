@@ -123,114 +123,114 @@
         }
       ],
       "duration": 7.944,
-      "audio_sha256": "35675c2472eb027d075403ae1a16bd05347b050cfccbb07975e72f53bc41e3cd",
-      "available_seconds": 6.692,
+      "audio_sha256": "e818901b246448cab419168375a9054037a7bc646d56caa7f4112735092f056b",
+      "available_seconds": 6.732,
       "fits": false
     },
     {
-      "text": "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+      "text": "But it never checks the bulb. Put in a brand new LED, and it can race just the same.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
         {
-          "text": "The",
+          "text": "But",
           "start": 0.1,
           "end": 0.290208
         },
         {
-          "text": "bulbs",
+          "text": "it",
           "start": 0.303791,
-          "end": 0.629874
+          "end": 0.398916
         },
         {
-          "text": "are",
-          "start": 0.643458,
-          "end": 0.765749
+          "text": "never",
+          "start": 0.4125,
+          "end": 0.68425
         },
         {
-          "text": "outside",
-          "start": 0.779333,
-          "end": 1.417916
-        },
-        {
-          "text": "out",
-          "start": 1.811958,
-          "end": 1.907083
-        },
-        {
-          "text": "of",
-          "start": 1.920666,
-          "end": 2.002207
-        },
-        {
-          "text": "sight",
-          "start": 2.01575,
-          "end": 2.477708
-        },
-        {
-          "text": "All",
-          "start": 2.876083,
-          "end": 3.134249
-        },
-        {
-          "text": "you",
-          "start": 3.147833,
-          "end": 3.242958
-        },
-        {
-          "text": "see",
-          "start": 3.256541,
-          "end": 3.541874
-        },
-        {
-          "text": "is",
-          "start": 3.555416,
-          "end": 3.664124
+          "text": "checks",
+          "start": 0.697833,
+          "end": 0.996749
         },
         {
           "text": "the",
-          "start": 3.677708,
-          "end": 3.772833
+          "start": 1.010333,
+          "end": 1.105458
         },
         {
-          "text": "arrow",
-          "start": 3.786416,
-          "end": 4.248374
+          "text": "bulb",
+          "start": 1.119041,
+          "end": 1.472291
         },
         {
-          "text": "So",
-          "start": 4.642375,
-          "end": 4.886958
+          "text": "Put",
+          "start": 1.870666,
+          "end": 2.088041
         },
         {
-          "text": "how",
-          "start": 4.900541,
-          "end": 5.049999
+          "text": "in",
+          "start": 2.101625,
+          "end": 2.183166
         },
         {
-          "text": "does",
-          "start": 5.063583,
-          "end": 5.199458
+          "text": "a",
+          "start": 2.19675,
+          "end": 2.251083
+        },
+        {
+          "text": "brand",
+          "start": 2.264666,
+          "end": 2.604332
+        },
+        {
+          "text": "new",
+          "start": 2.617916,
+          "end": 2.753791
+        },
+        {
+          "text": "LED",
+          "start": 2.767375,
+          "end": 3.324458
+        },
+        {
+          "text": "and",
+          "start": 3.569041,
+          "end": 3.691332
+        },
+        {
+          "text": "it",
+          "start": 3.704875,
+          "end": 3.786416
+        },
+        {
+          "text": "can",
+          "start": 3.8,
+          "end": 3.976625
+        },
+        {
+          "text": "race",
+          "start": 3.990208,
+          "end": 4.261958
+        },
+        {
+          "text": "just",
+          "start": 4.275541,
+          "end": 4.479332
         },
         {
           "text": "the",
-          "start": 5.213041,
-          "end": 5.308166
+          "start": 4.492916,
+          "end": 4.560832
         },
         {
-          "text": "car",
-          "start": 5.32175,
-          "end": 5.579916
-        },
-        {
-          "text": "know",
-          "start": 5.593458,
-          "end": 5.824416
+          "text": "same",
+          "start": 4.574458,
+          "end": 4.968499
         }
       ],
-      "duration": 6.24,
-      "audio_sha256": "a5323814374cd58880378aa04ad2e7cb1ad45388d124f90d98dc61c84f494985",
-      "available_seconds": 5.164000000000001,
+      "duration": 5.376,
+      "audio_sha256": "99181396b72fa5baf5d9d6f78e9587005bf45e14b05b49ba670096c956c73caa",
+      "available_seconds": 4.9,
       "fits": false
     },
     {
@@ -355,8 +355,8 @@
         }
       ],
       "duration": 12.816,
-      "audio_sha256": "0b1146170ab2e09b2b517d1b6430f4cd8c5620a4f7981b60a8b06fa3b3442d8a",
-      "available_seconds": 7.763999999999999,
+      "audio_sha256": "d384680dbc83e51313b90b46aebc8a9802fa3068d47a7b788bfc50ce5cd951e2",
+      "available_seconds": 7.804,
       "fits": false
     },
     {
@@ -496,12 +496,12 @@
         }
       ],
       "duration": 8.976,
-      "audio_sha256": "eab36351287679de0ecfd7954e7e751d3b106d91247247fd6d9b3467f1b522c8",
-      "available_seconds": 7.852,
+      "audio_sha256": "a5d7c2908cb5911e7f512ec7cdcb5aae3991ce5473a1308d5ee885c15a157c7e",
+      "available_seconds": 7.8919999999999995,
       "fits": false
     },
     {
-      "text": "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times faster, and the arrow races with it.",
+      "text": "The comparator trips at 81 millivolts \u2014 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times as fast, and the arrow races with it.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
@@ -598,17 +598,22 @@
         {
           "text": "2.2",
           "start": 8.188583,
-          "end": 9.0581239
+          "end": 9.017375
         },
         {
           "text": "times",
-          "start": 9.07175,
-          "end": 9.438583
+          "start": 9.030958,
+          "end": 9.424999
         },
         {
-          "text": "faster",
-          "start": 9.452166,
-          "end": 10.049999
+          "text": "as",
+          "start": 9.438583,
+          "end": 9.574458
+        },
+        {
+          "text": "fast",
+          "start": 9.588041,
+          "end": 10.063582
         },
         {
           "text": "and",
@@ -618,36 +623,36 @@
         {
           "text": "the",
           "start": 10.430416,
-          "end": 10.539124
+          "end": 10.525541
         },
         {
           "text": "arrow",
-          "start": 10.552708,
-          "end": 10.892374
+          "start": 10.539125,
+          "end": 10.878791
         },
         {
           "text": "races",
-          "start": 10.905958,
-          "end": 11.286374
+          "start": 10.892375,
+          "end": 11.272791
         },
         {
           "text": "with",
-          "start": 11.3,
-          "end": 11.490208
+          "start": 11.286416,
+          "end": 11.476624
         },
         {
           "text": "it",
-          "start": 11.503791,
-          "end": 11.653249
+          "start": 11.490208,
+          "end": 11.639666
         }
       ],
       "duration": 12.048,
-      "audio_sha256": "12707febb9ed6f60eab3f971aa9cbcc8f8a1ef87bb8634697e84085be0195e0b",
-      "available_seconds": 9.180000000000003,
+      "audio_sha256": "23debcb08ae72459ed45272560ac112abd2c2a735719aa45161aee19e472f680",
+      "available_seconds": 9.276,
       "fits": false
     },
     {
-      "text": "So the fast blink isn't a failure. It's the alarm. It never checks the bulb \u2014 only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+      "text": "So the fast blink isn't a failure. It's the alarm. Put in an LED that draws too little, and a good bulb reads as dead.",
       "voice": "en-US-AndrewNeural",
       "rate": "-8%",
       "words": [
@@ -702,124 +707,84 @@
           "end": 3.338041
         },
         {
-          "text": "It",
-          "start": 3.732083,
-          "end": 3.922291
-        },
-        {
-          "text": "never",
-          "start": 3.935875,
-          "end": 4.166833
-        },
-        {
-          "text": "checks",
-          "start": 4.180416,
-          "end": 4.492916
-        },
-        {
-          "text": "the",
-          "start": 4.506541,
-          "end": 4.615249
-        },
-        {
-          "text": "bulb",
-          "start": 4.628791,
-          "end": 4.968457
-        },
-        {
-          "text": "only",
-          "start": 5.280958,
-          "end": 5.498333
-        },
-        {
-          "text": "the",
-          "start": 5.511958,
-          "end": 5.607083
-        },
-        {
-          "text": "current",
-          "start": 5.620666,
-          "end": 6.055457
-        },
-        {
           "text": "Put",
-          "start": 6.449458,
-          "end": 6.653249
+          "start": 3.732083,
+          "end": 3.935874
         },
         {
           "text": "in",
-          "start": 6.666833,
-          "end": 6.734749
+          "start": 3.949458,
+          "end": 4.017374
         },
         {
           "text": "an",
-          "start": 6.748375,
-          "end": 6.857083
+          "start": 4.030958,
+          "end": 4.139666
         },
         {
           "text": "LED",
-          "start": 6.870666,
-          "end": 7.386957
+          "start": 4.15325,
+          "end": 4.669541
         },
         {
           "text": "that",
-          "start": 7.400541,
-          "end": 7.549999
+          "start": 4.683166,
+          "end": 4.832624
         },
         {
           "text": "draws",
-          "start": 7.563583,
-          "end": 8.039124
+          "start": 4.846208,
+          "end": 5.321749
         },
         {
           "text": "too",
-          "start": 8.052708,
-          "end": 8.310874
+          "start": 5.335333,
+          "end": 5.593499
         },
         {
           "text": "little",
-          "start": 8.324458,
-          "end": 8.582624
+          "start": 5.607083,
+          "end": 5.865249
         },
         {
           "text": "and",
-          "start": 8.881541,
-          "end": 8.949457
+          "start": 6.164125,
+          "end": 6.232041
         },
         {
           "text": "a",
-          "start": 8.963041,
-          "end": 9.017374
+          "start": 6.245666,
+          "end": 6.299999
         },
         {
           "text": "good",
-          "start": 9.030958,
-          "end": 9.248333
+          "start": 6.313583,
+          "end": 6.530958
         },
         {
           "text": "bulb",
-          "start": 9.261958,
-          "end": 9.574458
+          "start": 6.544583,
+          "end": 6.857083
         },
         {
           "text": "reads",
-          "start": 9.588041,
-          "end": 9.927707
+          "start": 6.870666,
+          "end": 7.210332
         },
         {
           "text": "as",
-          "start": 9.941291,
-          "end": 10.090749
+          "start": 7.223916,
+          "end": 7.373374
         },
         {
           "text": "dead",
-          "start": 10.104333,
-          "end": 10.511958
+          "start": 7.386958,
+          "end": 7.794583
         }
       ],
-      "duration": 10.92,
-      "audio_sha256": "6524b8517005276d8bbd2f6537bcbc1172e115dcf7bfee4eb851360bb4a5a220",
-      "available_seconds": 9.348000000000006,
+      "duration": 8.208,
+      "audio_sha256": "4961b8054f561526356f7244ba7f5903b4d58327f23243c18aa7c003291fba3c",
+      "available_seconds": 6.844000000000001,
       "fits": false
     },
     {
@@ -924,12 +889,12 @@
         }
       ],
       "duration": 8.64,
-      "audio_sha256": "068226cc4f4f8fbe431d18c3f490f7b4f54af4faf87133b72d7acb9bb0e435e2",
-      "available_seconds": 6.267999999999994,
+      "audio_sha256": "0ff1c557b8ac02f25333536330ced8795c2b226891621b6fa654db0db5d565a5",
+      "available_seconds": 6.268000000000001,
       "fits": false
     }
   ],
-  "total_speech_seconds": 67.584,
+  "total_speech_seconds": 64.00800000000001,
   "target_seconds": 30,
   "production_approved": false
 }

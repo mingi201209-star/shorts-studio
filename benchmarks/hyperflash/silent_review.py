@@ -52,7 +52,7 @@ def _looks(frame: dict) -> dict:
     """A frame's record for appearance_guard."""
     part = frame["parts"][0]
     return {"frame": frame["frame"], "segment": frame["segment"], "path": frame["_path"], "box": part.get("part_box"),
-            "night": frame["segment"] == "B1-outside"}  # (the one shot after sunset)
+            "night": False}  # (every shot of this film stands on the bench, by day)
 
 
 def _one_a_shot(frames: list[dict]):
