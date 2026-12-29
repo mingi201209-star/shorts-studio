@@ -21,7 +21,7 @@ GRADE = math.radians(3.6)  # the slope drawn: about 6 in 100 (a drawn slope, no 
 ROAD_STEP = 0.112  # metres a frame the truck rolls: a wheel's holes stay well under half their spacing
 TYRE_R = T.TYRE_R
 HOLE_PITCH = 36.0  # degrees from one hole of a wheel's disc to the next
-FOLLOW = 0.55  # the share of the truck's way the lens goes along with it
+FOLLOW = 0.90  # the share of the truck's way the lens goes along with it (at 0.55 the truck's nose had left the picture by the middle of the first shot)
 TILT = M.rot("x", -GRADE)
 
 # ---------------------------------------------------------------- the trailer

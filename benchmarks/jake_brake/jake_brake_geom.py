@@ -357,7 +357,8 @@ def brake_lobe():
     return {"brake lobe": M.prism(W.lobe("brake")[::3], y - BODY["brake"] + 0.8, y + BODY["brake"] - 0.8, holes=[M.circle((0, 0), CAM_R + LIFT, 72)], c=0.7)}
 
 
-LOBE_OFF = 62.0  # how far out along the shaft (toward the lens) the brake's lobe waits before it slides home
+LOBE_OFF = 24.0  # how far out along the shaft (toward the lens) the brake's lobe starts: on the shaft's own end, never in front of it
+LOBE_BACK = LANE["brake"] + BODY["brake"] - 0.8  # its back face when it is home: it grows from there
 
 
 def rocker_shaft():

@@ -385,7 +385,24 @@ def test_every_part_is_placed_named_and_seated():
     for label in ("A1-hook", "A2-brake", "C1-eng", "D1-drive", "D2-piston", "G1-timing", "G2-cam", "H4-switch"):
         st = state(label)
         assert set(sim.pose(st)) <= set(sim.NAMES[st["set"]]), label
-    assert sim.free(state("G2-cam", 0.2)) in ((), ("brake lobe",)) and sim.free(state("D2-piston")) == ()
+    assert "free=" not in (PACKAGE / "render_jake_brake_film.py").read_text() and not hasattr(sim, "free")  # (no part is excused from the contact check)
+
+
+def test_the_extra_lobe_is_never_in_the_air():
+    """It grows out of the shaft's own end and slides home along it: from its first frame its back stands on the shaft, and it moves one way only."""
+    V = G.brake_lobe()["brake lobe"][0]
+    seen = []
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f)
+        if st["segment"] != "G2-cam" or "Brake lobe" not in (P := sim.pose(st)):
+            continue
+        y = (sim.K * V @ P["Brake lobe"][:3, :3].T + P["Brake lobe"][:3, 3])[:, 1] / sim.K  # (the part's own millimetres)
+        on_shaft = min(y.max(), G.SHAFT_ENDS[1]) - max(y.min(), G.SHAFT_ENDS[0])
+        assert y.max() > G.SHAFT_ENDS[0] + 5.0 and on_shaft > 0.6, (f, y.min(), y.max())
+        seen.append((f, float(y.min()), float(y.max())))
+    assert len(seen) > 12 and all(b[2] >= a[2] - 1e-6 for a, b in zip(seen, seen[1:])), seen[:3]
+    home = G.LANE["brake"]
+    assert abs(seen[-1][1] + seen[-1][2] - 2 * home) < 1e-6 and seen[0][2] < home - 10.0  # it starts well out and ends in its lane
 
 
 def test_only_the_panels_running_fits_are_declared():

@@ -419,9 +419,9 @@ def gaps(ctx) -> tuple[list, dict]:
 
 
 def contact_check(ctx, st=None):
-    """Every part on its seat (benchmarks/part_contact.py); only the lobe on its way along the shaft may be in the air."""
+    """Every part on its seat (benchmarks/part_contact.py): none is excused, not even the lobe on its way along the shaft."""
     parts, near = gaps(ctx)
-    return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS, free=() if st is None else sim.free(st))
+    return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS)
 
 
 def clip_check(ctx, st=None):

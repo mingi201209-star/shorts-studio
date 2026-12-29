@@ -327,7 +327,8 @@ def cylinder_pose(st) -> dict:
     out["Brake piston"] = mat((shaft[0] + q[0], 0, shaft[2] + q[2] + (0.0 if on else 2.2)))  # (the brake off: the small piston is drawn back, and its lobe moves nothing)
     cam_at = (W.CAM[0], 0, W.CAM[1])
     out["Camshaft"] = mat(cam_at, yaw(cam))
-    out["Brake lobe"] = mat((cam_at[0], -G.LOBE_OFF * (1 - st["fitted"]), cam_at[2]), yaw(cam))
+    wide = max(0.05, ease(st["fitted"] / 0.25))  # (it grows out of the shaft's end, its back on the shaft from the first frame, and slides home)
+    out["Brake lobe"] = mat((cam_at[0], G.LOBE_BACK * (1 - wide) - G.LOBE_OFF * (1 - st["fitted"]), cam_at[2]), yaw(cam), (1, wide, 1))
     if st["fitted"] <= 0:
         for n in FITTED:
             del out[n]
@@ -763,8 +764,3 @@ def joints(st) -> tuple:
         return JOINTS
     size = float(np.linalg.norm(RD.panel()[:3, 0]))
     return (*JOINTS, *(dict(a=a, b=b, clearance=round(play * size, 6), why=why) for a, b, play, why in RUNNING))
-
-
-def free(st) -> tuple:
-    """Parts that may stand in the air in this state: the extra lobe while it slides along its shaft (it is on the shaft's line, 0.02 mm off)."""
-    return ("brake lobe",) if st["set"] == "cyl" and 0 < st["fitted"] < 1 else ()
