@@ -51,5 +51,5 @@
   "clip_every": 24,
   "scan_shards": 3,
   "scan_budget": 360,
-  "note": "EP.78 | Andrew's take 2 (55.825 s, 1340 frames, 29 shots): the key frame of each shot, nine on their way, frames 0 and 1 and the last. Take 6: the same 39 frames as take 5, on the final head of round 2 (076675c) after review 2 read all 236 stills; asked before the 0.5x silent review."
+  "note": "EP.78 | Andrew's take 2 (55.825 s, 1340 frames, 29 shots): the key frame of each shot, nine on their way, frames 0 and 1 and the last. Take 7: the same 39 frames, after the visible-action check read the renderer's load count (076675c + 6d06e0a); asked ahead of the 0.5x silent review."
 }
