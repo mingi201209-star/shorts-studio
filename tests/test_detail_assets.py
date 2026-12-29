@@ -1,0 +1,487 @@
+"""benchmarks/detail (shared detail parts and materials, EP.81+): the numbers, the meshes and the graphics card's rule, without Blender.
+look.py's and props.py's pictures are benchmarks/detail/demo_still.py's (docs/detail-assets.md)."""
+from __future__ import annotations
+
+import dataclasses
+import functools
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from benchmarks.detail import geom as G
+from benchmarks.detail import params as P
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "benchmarks" / "detail"
+
+
+def box(lo=(0.0, 0.0, 0.0), hi=(1.0, 2.0, 3.0)):
+    (a, b, c), (d, e, f) = lo, hi
+    V = np.array([(a, b, c), (d, b, c), (d, e, c), (a, e, c), (a, b, f), (d, b, f), (d, e, f), (a, e, f)], float)
+    return V, [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+
+
+def both(a, b):
+    return np.concatenate([a[0], b[0]]), a[1] + [tuple(i + len(a[0]) for i in f) for f in b[1]]
+
+
+# ---------------------------------------------------------------- params: colours
+
+
+def test_temper_colours_come_in_the_order_steel_takes_them_on():
+    heat = [t for t, _ in P.TEMPER]
+    assert heat == sorted(heat) and heat[0] == 0.0 and heat[-1] == 1.0 and len(P.TEMPER) == len(P.TEMPER_NAMES)
+    at = {n: np.array(P.temper_colour(t)) for n, (t, _) in zip(P.TEMPER_NAMES, P.TEMPER)}
+    spread = lambda c: float(c.max() - c.min())  # noqa: E731
+    r, g, b = at["straw"]
+    assert r > g > b and spread(at["straw"]) > 0.2, "straw is yellow"
+    r, g, b = at["bronze"]
+    assert r > 1.5 * g > 1.5 * b and r < at["straw"][0], "bronze is browner and darker than straw"
+    r, g, b = at["violet"]
+    assert b > r > g, "violet has more red than green, and blue most"
+    r, g, b = at["blue"]
+    assert b > 1.8 * g > 1.8 * r, "blue"
+    assert spread(at["bare"]) < 0.02 and spread(at["pale grey"]) < 0.02, "grey at both ends"
+    # straw before violet before blue: the hue goes one way only
+    warm = [at[n][0] - at[n][2] for n in ("straw", "bronze", "red violet", "violet", "blue")]
+    assert warm == sorted(warm, reverse=True)
+
+
+def test_temper_colour_takes_a_number_or_an_array():
+    one = P.temper_colour(0.35)
+    assert isinstance(one, tuple) and len(one) == 3
+    many = P.temper_colour(np.array([[0.35, 2.0], [-1.0, 0.0]]))
+    assert many.shape == (2, 2, 3) and np.allclose(many[0, 0], one) and np.allclose(many[0, 1], P.TEMPER[-1][1]) and np.allclose(many[1, 0], P.TEMPER[0][1])
+
+
+def test_temperatures_give_the_shop_charts_colours():
+    assert [round(P.temper_at(c), 2) for c in (20, 243, 295, 900)] == [0.0, 0.29, 0.77, 1.0]
+    assert [t for _, t in P.TEMPER_C] == [t for t, _ in P.TEMPER], "one temperature for every colour"
+
+
+def _edge_of(level, wander, grain):
+    """Where a heat that rises evenly along x passes `level`, on 60 lines beside each other, with smooth and fine noise."""
+    rng = np.random.default_rng(3)
+    x = np.linspace(0.0, 1.0, 400)
+    fine = rng.random((60, 400))
+    coarse = np.interp(x, np.linspace(0, 1, 9), rng.random(9)) * 0.3 + rng.random((60, 1)) * 0.7
+    t = P.broken_heat(np.broadcast_to(x, (60, 400)), coarse, fine, wander, grain)
+    return np.array([x[np.argmax(row >= level)] for row in t])
+
+
+def test_the_colours_edges_wander_instead_of_a_tape():
+    """EP.79 2nd and 4th review: the violet band looks like tape. An even field with even ramps gives a ruled edge."""
+    assert np.ptp(_edge_of(0.6, 0.0, 0.0)) < 1e-9
+    now = _edge_of(0.6, P.TEMPERED_STEEL.wander, P.TEMPERED_STEEL.grain)
+    violet = 0.77 - 0.55
+    assert np.ptp(now) > 0.6 * violet, "its edge goes back and forth by more than half the band's own width"
+    assert np.ptp(_edge_of(0.6, 0.05, 0.0)) < np.ptp(_edge_of(0.6, 0.17, 0.0))
+
+
+def test_cold_steel_stays_bare():
+    rng = np.random.default_rng(1)
+    assert np.all(P.broken_heat(np.zeros(50), rng.random(50), rng.random(50)) == 0.0)
+    hot = P.broken_heat(rng.random(500), rng.random(500), rng.random(500), 0.4, 0.4)
+    assert hot.min() >= 0.0 and hot.max() <= 1.0
+
+
+# ---------------------------------------------------------------- params: materials
+
+
+@pytest.mark.parametrize("name", sorted(P.PRESETS))
+def test_every_material_row_is_sane(name):
+    assert P.preset_problems(name, P.PRESETS[name]) == []
+
+
+def test_a_bad_material_row_is_found():
+    bad = dataclasses.replace(P.CAST_IRON, tone=(1.4, 0.2, 0.2), rough=0.02, grain_mm=0.01, edge=3.0, pit_deep_mm=2.0)
+    assert {q.split(":")[0] for q in P.preset_problems("x", bad)} == {"x.tone", "x.rough", "x.grain_mm", "x.edge", "x.pit_deep_mm"}
+
+
+def test_a_sawn_face_is_matt_with_one_faint_set_of_marks():
+    """EP.79 1st review: a sawn face had smears down it and no saw's mark; and its scratches looked like curly hair."""
+    s = P.SAWN_STEEL
+    assert 0.36 <= s.rough <= 0.50 and 0.3 <= s.pitch_mm <= 0.8 and 0 < s.mark <= 0.12 and s.deep_mm < P.TURNED_STEEL.feed_deep_mm
+    assert not {"scuff", "hair", "grain_mm"} & {f.name for f in dataclasses.fields(s)}, "no scratches, no speckle"
+    assert s.oil_mm > 20 * s.pitch_mm, "its oil is a wide stain, not a pattern"
+
+
+def test_the_marks_are_wide_enough_for_a_close_up():
+    for name, p in P.PRESETS.items():
+        for f in dataclasses.fields(p):
+            if f.name in ("feed_mm", "pitch_mm", "grain_mm"):
+                assert P.resolved(getattr(p, f.name), P.CLOSE_UP_MM), f"{name}.{f.name}"
+    assert not P.resolved(0.02, P.CLOSE_UP_MM)
+    assert P.px_per_mm(90.0) == pytest.approx(12.0)
+
+
+def test_brass_and_bronze_and_steel_are_told_apart():
+    r, g, b = P.AGED_BRASS.tone
+    assert r > g > 2 * b
+    r2, g2, b2 = P.AGED_BRONZE.tone
+    assert r2 / g2 > r / g, "bronze is the redder one"
+    assert max(P.CAST_IRON.tone) < 0.4 * min(P.TURNED_STEEL.tone), "a casting is much darker than a turned face"
+    assert P.CAST_IRON.rough > P.SAWN_STEEL.rough > P.TURNED_STEEL.rough
+
+
+# ---------------------------------------------------------------- params: sizes
+
+
+def test_the_usual_sizes():
+    assert {d: (s.flats, s.cap, s.key) for d, s in P.SIZES.items() if d in (6, 8, 10)} == {6: (10.0, 10.0, 5.0), 8: (13.0, 13.0, 6.0), 10: (16.0, 16.0, 8.0)}
+    for d, s in P.SIZES.items():
+        assert s.d == d and 0.6 < s.head / d < 0.75 and 0.8 < s.nut / d < 1.0
+        assert s.key * 2 / math.sqrt(3) < s.cap - 1.0 and s.sunk < 0.7 * d, "the socket leaves a wall and a floor"
+        assert d < s.washer[0] < s.flats < s.washer[1] + 1.5 and d < s.spring[0] < s.spring[1] < s.washer[1]
+        assert s.flange > s.flats * 1.3
+
+
+def test_a_size_between_the_rows_is_its_nearest_row_scaled():
+    assert P.size(8) is P.SIZES[8]
+    s = P.size(2.5)
+    assert s.d == pytest.approx(2.5) and s.flats == pytest.approx(4.0) and s.washer[1] == pytest.approx(5.0)
+    with pytest.raises(ValueError):
+        P.size(0)
+
+
+def test_snap_rings_fit_their_shafts():
+    for shaft in (8, 10, 17, 25, 33.0, 50, 60):
+        t, groove, lug, wide, hole = P.snap_ring_size(shaft)
+        assert 0.9 * shaft < groove < shaft < groove + 2 * wide and hole < 0.6 * lug and t < wide
+    assert P.snap_ring_size(25) == P.SNAP_RINGS[25]
+
+
+# ---------------------------------------------------------------- params: is it a solid?
+
+
+def test_the_checker_passes_a_box():
+    r = P.mesh_report(*box())
+    assert P.solid_problems(*box()) == [] and r["volumes"] == [pytest.approx(6.0)] and r["area"] == pytest.approx(22.0)
+
+
+def test_the_checker_finds_what_is_wrong():
+    V, F = box()
+    assert P.solid_problems(V, F[1:]) == ["4 open edges"]
+    assert any("disagree" in q for q in P.solid_problems(V, [F[0][::-1], *F[1:]]))
+    assert P.solid_problems(V, [f[::-1] for f in F]) == ["1 of 1 bodies are inside out"]
+    assert any("more than two" in q for q in P.solid_problems(V, F + [(0, 1, 6)]))
+    assert P.solid_problems(np.vstack([V, [(9, 9, 9)]]), F) == ["1 points no face uses"]
+    W = V.copy()
+    W[0, 0] = np.nan
+    assert "a point is not a number" in P.solid_problems(W, F)
+    assert "1 faces with a wrong or repeated point" in P.solid_problems(V, F + [(0, 1, 99)])
+    assert "1 faces with a wrong or repeated point" in P.solid_problems(V, F + [(0, 1, 1)])
+    assert P.solid_problems(V, []) != []
+    flat = V.copy()
+    flat[[4, 5, 6, 7], 2] = 0.0
+    assert any("without an area" in q for q in P.solid_problems(flat, F))
+    assert P.solid_problems(V, F, budget=5) == ["6 faces, the budget is 5"]
+
+
+def test_the_checker_counts_bodies():
+    two = both(box(), box((5, 5, 5), (6, 6, 6)))
+    assert P.solid_problems(*two, bodies=2) == [] and P.solid_problems(*two, bodies=1) == ["2 bodies, not 1"]
+    one_wrong = (two[0], two[1][:6] + [f[::-1] for f in two[1][6:]])
+    assert P.solid_problems(*one_wrong) == ["1 of 2 bodies are inside out"]
+
+
+def test_crossings_are_found():
+    a = box((0, 0, 0), (1, 1, 1))
+    assert P.self_crossings(*a) == []
+    assert P.self_crossings(*both(a, box((0.5, 0.5, 0.5), (1.5, 1.5, 1.5)))) != []
+    assert P.self_crossings(*both(a, box((0.3, 0.3, -1), (0.6, 0.6, 2)))) != [], "right through it"
+    assert P.self_crossings(*both(a, box((0, 0, 1 + P.LIFT), (1, 1, 2)))) == [], "seated on it"
+    assert P.self_crossings(*both(a, box((3, 3, 3), (4, 4, 4)))) == []
+
+
+# ---------------------------------------------------------------- geom: every part is a solid
+
+
+@functools.lru_cache(maxsize=None)
+def part(name, detail=1.0, **kw):
+    return G.PARTS[name](detail=detail, **kw)
+
+
+OPTIONS = {
+    "hex_bolt": [dict(thread="rings"), dict(thread="none"), dict(flange=True), dict(length=0), dict(d=6, length=60), dict(d=2.4, length=4), dict(d=10, length=12, grip=5.0)],
+    "socket_cap_screw": [dict(thread="none"), dict(knurl=0), dict(length=0), dict(d=6, length=30)],
+    "hex_nut": [dict(thread="none"), dict(d=12)],
+    "washer": [dict(kind="spring"), dict(kind="spring", rise=0.1), dict(d_in=20.0, d_out=34.0, t=2.5)],
+    "snap_ring": [dict(d_shaft=12), dict(d_shaft=40), dict(d_shaft=25, t=2.0)],
+    "coil_spring": [dict(ends="closed"), dict(ends="open"), dict(hand=-1), dict(d_wire=4.0, d_outer=40.0, turns=6, free_length=90.0)],
+    "ball_bearing": [dict(balls=9, shield=True), dict(d_bore=30.0, d_outer=72.0, width=19.0)],
+    "roller_bearing": [dict(kind="tapered"), dict(d_bore=30.0, d_outer=62.0, width=17.0, rollers=16, kind="tapered"), dict(rollers=14)],
+    "braided_hose": [dict(fittings=False), dict(path=((0, 0, 0), (60, 0, 0)), d=8.0)],
+    "hose_clamp": [dict(d_hose=40.0, w=12.0), dict(tail_deg=40.0)],
+}
+CASES = [(name, tuple(sorted(kw.items()))) for name in G.PARTS for kw in [{}, *OPTIONS[name]]]
+
+
+@pytest.mark.parametrize("name,kw", CASES, ids=[f"{n}-{'-'.join(f'{a}={b}' for a, b in k)[:40] or 'default'}" for n, k in CASES])
+def test_every_part_is_a_clean_solid_within_its_budget(name, kw):
+    for detail in (1.0, 0.25):
+        V, F = part(name, detail, **dict(kw))
+        assert P.solid_problems(V, F, budget=P.POLY_BUDGET[name]) == [], f"detail {detail}"
+    # nothing passes through anything else (at half the faces: the same shapes, a quarter of the time)
+    assert P.self_crossings(*part(name, 0.5, **dict(kw))) == []
+
+
+@pytest.mark.parametrize("name", sorted(G.PARTS))
+def test_detail_changes_the_number_of_faces_not_the_size(name):
+    fine, coarse = part(name), part(name, 0.25)
+    assert len(coarse[1]) < 0.75 * len(fine[1])
+    size = lambda m: m[0].max(0) - m[0].min(0)  # noqa: E731
+    assert np.allclose(size(fine), size(coarse), rtol=0.06), (size(fine), size(coarse))
+
+
+@pytest.mark.parametrize("name", sorted(set(G.PARTS) - {"braided_hose"}))
+def test_the_axis_turns_the_same_part(name):
+    z = part(name)[0]
+    for axis, back in (("x", lambda V: V[:, 0]), ("y", lambda V: V[:, 1])):
+        V, F = part(name, axis=axis)
+        assert np.allclose([back(V).min(), back(V).max()], [z[:, 2].min(), z[:, 2].max()]), "its own axis points along the one asked for"
+        assert P.mesh_report(V, F)["volumes"] == pytest.approx(P.mesh_report(*part(name))["volumes"])
+
+
+# ---------------------------------------------------------------- geom: bolts, screws, nuts, washers
+
+
+@pytest.mark.parametrize("d", [6, 8, 10])
+def test_a_bolt_stands_on_its_heads_underside(d):
+    V, _ = G.hex_bolt(d, 30.0)
+    S = P.size(d)
+    assert V[:, 2].max() == pytest.approx(S.head) and V[:, 2].min() == pytest.approx(-30.0)
+    head = V[V[:, 2] > 0.5 * S.head]
+    across = max(np.ptp(head @ (math.cos(a), math.sin(a), 0.0)) for a in np.arange(6) * math.pi / 6 + math.pi / 6)
+    corners = np.hypot(head[:, 0], head[:, 1]).max() * 2
+    assert corners == pytest.approx(S.flats * 2 / math.sqrt(3), rel=0.02) and across <= corners + 1e-6
+    shank = V[(V[:, 2] < -20.0) & (V[:, 2] > -28.0)]
+    assert np.hypot(shank[:, 0], shank[:, 1]).max() == pytest.approx(d / 2)
+    assert np.hypot(shank[:, 0], shank[:, 1]).min() == pytest.approx(d / 2 - G.THREAD_DEPTH * S.pitch, abs=0.02)
+
+
+def test_a_bolts_head_has_the_chamfer_a_hexagon_prism_lacks():
+    """The curved line on every flat: the head's top edge is a circle, not a hexagon (turbo_geom.hexagon is a bare prism)."""
+    from benchmarks.turbocharger.turbo_geom import hexagon
+
+    ours, plain = G.hex_bolt(8, 0), hexagon(6.5, 5.3)
+    top = ours[0][np.isclose(ours[0][:, 2], 5.3)]
+    r = np.hypot(top[:, 0], top[:, 1])
+    rim = top[r > r.max() - 0.3]
+    assert len(rim) >= 30 and np.ptp(np.hypot(rim[:, 0], rim[:, 1])) < 1e-9 and r.max() < 6.5
+    assert len(plain[0]) <= 14 and len(ours[1]) > 20 * len(plain[1]), "(a prism has its corners and nothing else)"
+    side = ours[0][(ours[0][:, 2] > 3.0) & (ours[0][:, 2] < 5.29) & (np.hypot(ours[0][:, 0], ours[0][:, 1]) > 6.4)]
+    assert np.ptp(side[:, 2]) > 0.15, "the cone cuts the corners lower than the middles of the flats"
+
+
+def test_the_threads_differ():
+    helix, rings, none = (part("hex_bolt", thread=t) for t in ("helix", "rings", "none"))
+    r = lambda V: np.hypot(V[:, 0], V[:, 1])  # noqa: E731
+    in_thread = lambda m: m[0][(m[0][:, 2] < -14.0) & (m[0][:, 2] > -23.0)]  # noqa: E731
+    assert len(none[1]) < 0.3 * len(rings[1])
+    assert len(in_thread(none)) == 0 or np.ptp(r(in_thread(none))) < 1e-6
+    flat = lambda V: len(np.unique(np.round(V[:, 2], 4)))  # noqa: E731
+    assert np.ptp(r(in_thread(helix))) > 0.5 and np.ptp(r(in_thread(rings))) > 0.5
+    assert flat(in_thread(helix)) > 4 * flat(in_thread(rings)), "a helix climbs, a ring does not"
+    for wrong in (lambda: G.hex_bolt(thread="square"), lambda: G.socket_cap_screw(thread="square"), lambda: G.hex_nut(thread="helix")):
+        with pytest.raises(ValueError):
+            wrong()
+
+
+def test_a_bolts_sizes_can_be_given():
+    a, b = G.hex_bolt(8, 25)[0], G.hex_bolt(8, 40)[0]
+    assert b[:, 2].min() - a[:, 2].min() == pytest.approx(-15.0)
+    wide = G.hex_bolt(8, 0, flats=17.0, head=9.0)[0]
+    assert wide[:, 2].max() == pytest.approx(9.0) and np.ptp(wide[:, 0]) == pytest.approx(17.0 * 2 / math.sqrt(3), rel=0.02)
+    flat = G.hex_bolt(8, 0, dish=0.0)[0]
+    assert len(flat) < len(G.hex_bolt(8, 0)[0])
+    flange = G.hex_bolt(8, 0, flange=True)[0]
+    assert 2 * np.hypot(flange[:, 0], flange[:, 1]).max() == pytest.approx(P.size(8).flange)
+
+
+def test_a_cap_screws_socket_is_a_hole():
+    S = P.size(8)
+    V, F = part("socket_cap_screw")
+    assert V[:, 2].max() == pytest.approx(S.d) and np.hypot(*V[V[:, 2] > 0][:, :2].T).max() == pytest.approx(S.cap / 2)
+    floor = V[(np.hypot(V[:, 0], V[:, 1]) < 0.6 * S.key) & (V[:, 2] > 0) & (V[:, 2] < S.d - 1.0)]
+    assert len(floor) and floor[:, 2].max() == pytest.approx(S.d - S.sunk) and floor[:, 2].min() > 1.0, "its floor lies deep, and above the head's underside"
+    smooth, ridged = part("socket_cap_screw", knurl=0), part("socket_cap_screw")
+    at = lambda m: m[0][(m[0][:, 2] > 0.5) & (m[0][:, 2] < 7.5) & (np.hypot(m[0][:, 0], m[0][:, 1]) > 0.45 * S.cap)]  # noqa: E731
+    assert np.ptp(np.hypot(*at(ridged)[:, :2].T)) > 0.1 and np.ptp(np.hypot(*at(smooth)[:, :2].T)) < 1e-6
+
+
+def test_a_nut_goes_on_its_bolt_and_a_washer_under_it():
+    nut = part("hex_nut")[0]
+    S = P.size(8)
+    assert (nut[:, 2].min(), nut[:, 2].max()) == (pytest.approx(0.0), pytest.approx(S.nut))
+    assert np.hypot(nut[:, 0], nut[:, 1]).min() == pytest.approx(S.d / 2 - G.THREAD_DEPTH * S.pitch)
+    flat = part("washer")[0]
+    r = np.hypot(flat[:, 0], flat[:, 1])
+    assert (2 * r.min(), 2 * r.max(), np.ptp(flat[:, 2])) == tuple(map(pytest.approx, S.washer)) and flat[:, 2].min() == pytest.approx(0.0)
+    with pytest.raises(ValueError):
+        G.washer(10.0, 8.0)
+    with pytest.raises(ValueError):
+        G.washer(kind="star")
+
+
+def test_a_spring_washer_is_split_and_its_ends_stand_apart():
+    t = P.size(8).spring[2]
+    loose, tight = G.washer(kind="spring")[0], G.washer(kind="spring", rise=0.05 * t)[0]
+    assert np.ptp(loose[:, 2]) == pytest.approx(1.5 * t) and np.ptp(tight[:, 2]) == pytest.approx(1.05 * t)
+    assert _holes(*G.washer(kind="spring", rise=0.0)) == 0, "nothing goes across the split"
+
+
+def _holes(V, F):
+    """Through holes of one closed body, from Euler's number."""
+    edges = len({tuple(sorted(e)) for f in F for e in zip(f, f[1:] + f[:1])})
+    return (2 - (len(V) - edges + len(F))) // 2
+
+
+def test_a_snap_ring_is_open_and_has_two_plier_holes():
+    V, F = part("snap_ring")
+    assert _holes(V, F) == 2 and _holes(*part("washer")) == 1 and _holes(*part("hex_bolt")) == 0
+    thick, groove, lug, wide, hole = P.snap_ring_size(25)
+    r, a = np.hypot(V[:, 0], V[:, 1]), np.degrees(np.arctan2(V[:, 1], V[:, 0]))
+    assert np.abs(a).min() == pytest.approx(8.0, abs=0.5), "its opening, at angle 0"
+    assert 2 * r.min() == pytest.approx(groove, rel=0.01) and r.max() == pytest.approx(groove / 2 + lug, rel=0.02) and np.ptp(V[:, 2]) == pytest.approx(thick)
+    back, side = r[np.abs(a) > 175].max(), r[(np.abs(a) > 55) & (np.abs(a) < 65)].max()
+    assert back > side + 0.2, "widest opposite its opening"
+
+
+# ---------------------------------------------------------------- geom: springs
+
+
+def test_a_spring_stands_flat_and_as_long_as_asked():
+    V, _ = part("coil_spring")
+    assert (V[:, 2].min(), V[:, 2].max()) == (pytest.approx(0.0), pytest.approx(38.0))
+    assert np.isclose(V[:, 2], 0.0).sum() > 30 and np.isclose(V[:, 2], 38.0).sum() > 30, "both ends are ground"
+    r = np.hypot(V[:, 0], V[:, 1])
+    assert 2 * r.max() == pytest.approx(18.0, rel=0.01) and 2 * r.min() == pytest.approx(14.0, rel=0.02)
+    assert np.isclose(part("coil_spring", ends="closed")[0][:, 2], 0.0).sum() < 10
+
+
+def test_a_pressed_spring_keeps_its_points():
+    long, short = G.coil_spring(2.0, 18.0, 7.0, 38.0), G.coil_spring(2.0, 18.0, 7.0, 24.0)
+    assert long[1] == short[1] and len(long[0]) == len(short[0]), "a film can move from one to the other"
+    assert P.self_crossings(*G.coil_spring(2.0, 18.0, 7.0, 24.0, detail=0.5)) == []
+    left = G.coil_spring(hand=-1)[0]
+    assert np.allclose(np.sort(left[:, 2]), np.sort(long[0][:, 2]))
+
+
+def test_a_spring_that_cannot_be_is_refused():
+    for kw in (dict(d_wire=9.0), dict(d_wire=0.5, d_outer=30.0), dict(free_length=10.0), dict(ends="hooked")):
+        with pytest.raises(ValueError):
+            G.coil_spring(**kw)
+
+
+# ---------------------------------------------------------------- geom: bearings
+
+
+def test_a_ball_bearings_pieces():
+    p = G.ball_bearing_parts(25.0, 52.0, 15.0, 8)
+    count = lambda m: len(P.mesh_report(*m)["volumes"])  # noqa: E731
+    assert list(p) == ["inner", "outer", "balls", "cage"] and [count(p[k]) for k in ("inner", "outer", "balls")] == [1, 1, 8]
+    assert count(p["cage"]) == 2 + 2 * 8, "two ribbons and a rivet head on both sides between the balls"
+    r = lambda m: np.hypot(m[0][:, 0], m[0][:, 1])  # noqa: E731
+    assert 2 * r(p["inner"]).min() == pytest.approx(25.0) and 2 * r(p["outer"]).max() == pytest.approx(52.0)
+    assert all(abs(m[0][:, 2]).max() <= 7.5 + 1e-9 for m in p.values()), "nothing stands out of its sides"
+    assert list(G.ball_bearing_parts(shield=True)) == ["inner", "outer", "balls", "cage", "shield"]
+
+
+def test_a_ball_lies_in_its_race():
+    p = G.ball_bearing_parts(25.0, 52.0, 15.0, 8)
+    pitch = (25.0 + 52.0) / 4
+    ball = max(np.linalg.norm(p["balls"][0][: len(p["balls"][0]) // 8] - (pitch, 0, 0), axis=1))
+    assert 2 * ball == pytest.approx(P.BALL_SHARE * (52.0 - 25.0) / 2)
+    race = np.hypot(*p["inner"][0][:, :2].T)[np.abs(p["inner"][0][:, 2]) < 1e-6]
+    assert pitch - ball - race.max() == pytest.approx(P.LIFT, abs=0.03), "on it, not in it"
+
+
+@pytest.mark.parametrize("kind", ["cylindrical", "tapered"])
+def test_a_roller_bearings_pieces(kind):
+    p = G.roller_bearing_parts(25.0, 52.0, 15.0, 12, kind)
+    count = lambda m: len(P.mesh_report(*m)["volumes"])  # noqa: E731
+    assert list(p) == ["inner", "outer", "rollers", "cage"] and [count(m) for m in p.values()] == [1, 1, 12, 1]
+    assert _holes(*p["cage"]) == 13, "a window for every roller, and the shaft's"
+
+
+def test_tapered_rollers_lean_and_straight_ones_do_not():
+    lean = {}
+    for kind in ("cylindrical", "tapered"):
+        V = G.roller_bearing_parts(kind=kind)["rollers"][0]
+        one = V[: len(V) // 12]
+        d = np.linalg.eigh(np.cov(one.T))[1][:, -1]  # its longest way
+        lean[kind] = math.degrees(math.atan2(abs(d[0]), abs(d[2])))
+    assert lean["cylindrical"] < 0.5 and lean["tapered"] == pytest.approx(G.TAPER, abs=2.5)
+
+
+def test_a_bearing_that_cannot_be_is_refused():
+    for f, kw in ((G.ball_bearing, dict(d_bore=60.0)), (G.ball_bearing, dict(balls=2)), (G.roller_bearing, dict(rollers=3)), (G.roller_bearing, dict(kind="needle"))):
+        with pytest.raises(ValueError):
+            f(**kw)
+
+
+# ---------------------------------------------------------------- geom: hoses and clamps
+
+
+def test_a_hose_follows_its_points():
+    path = [(0, 0, 0), (0, 0, 40), (30, 0, 70), (90, 0, 70)]
+    V, F = G.braided_hose_parts(path, 10.0)["hose"]
+    assert np.linalg.norm(V[:28].mean(0) - path[0]) < 0.1 and np.linalg.norm(V[-28:].mean(0) - path[-1]) < 0.1
+    line = G.hose_path(path, 1.0)
+    for p in path:
+        assert np.linalg.norm(line - p, axis=1).min() < 0.6, "through every point"
+    step = np.linalg.norm(np.diff(line, axis=0), axis=1)
+    assert np.ptp(step) < 0.05, "in even steps"
+    with pytest.raises(ValueError):
+        G.hose_path([(0, 0, 0)], 1.0)
+
+
+def test_a_hoses_weave_closes_round_it():
+    """The weave's picture needs a place for every corner of every face; the last column runs to 1, not back to 0."""
+    for detail in (1.0, 0.5):
+        F = G.braided_hose_parts(detail=detail)["hose"][1]
+        uv = np.array(G.braided_hose_uv(detail=detail))
+        assert len(uv) == sum(len(f) for f in F)
+        sides = uv[: 4 * (len(F) - 2)].reshape(-1, 4, 2)
+        assert np.ptp(sides[..., 1], axis=1).max() < 0.2 and sides[..., 1].max() == pytest.approx(1.0) and np.all(np.diff(sides[:, 0, 0]) >= -1e-12)
+    line = G.hose_path(G.HOSE, 0.6)
+    assert uv[:, 0].max() * math.pi * 12.0 == pytest.approx(np.linalg.norm(np.diff(line, axis=0), axis=1).sum(), rel=0.03), "in lengths of its own girth"
+
+
+def test_the_fittings_hold_the_hose():
+    p = G.braided_hose_parts()
+    assert len(P.mesh_report(*p["fittings"])["volumes"]) == 2 and "fittings" not in G.braided_hose_parts(fittings=False)
+    assert P.self_crossings(*both(*G.braided_hose_parts(detail=0.5).values())) == []
+
+
+@pytest.mark.parametrize("d,w", [(20.0, 9.0), (40.0, 12.0)])
+def test_a_clamp_sits_on_its_hose(d, w):
+    p = G.hose_clamp_parts(d, w)
+    V = p["band"][0]
+    r = np.hypot(V[:, 0], V[:, 1])
+    assert r.min() == pytest.approx(d / 2 + P.LIFT, abs=0.03) and np.ptp(V[:, 2]) == pytest.approx(w)
+    assert _holes(V[len(V) - len(G.hose_clamp_parts(d, w)["band"][0]):], p["band"][1]) >= 3, "slots in its tail"
+    hose = G._solid([(d / 2, -20.0), (d / 2, 20.0)], 72)
+    assert P.self_crossings(*both(hose, G.hose_clamp(d, w, detail=0.5))) == []
+
+
+# ---------------------------------------------------------------- geom: setting them out
+
+
+def test_a_circle_of_bolts():
+    head = G.hex_bolt(8, 0, axis="x")
+    V, F = G.circle(head, 40.0, 6)
+    assert P.solid_problems(V, F, bodies=6) == []
+    middles = V.reshape(6, -1, 3).mean(1)
+    assert np.allclose(np.hypot(middles[:, 1], middles[:, 2]), 40.0, atol=0.02) and middles[0][2] == pytest.approx(40.0, abs=0.02)
+    again, other, alike = G.circle(head, 40.0, 6)[0], G.circle(head, 40.0, 6, clock=5)[0], G.circle(head, 40.0, 6, clock=None)[0]
+    assert np.allclose(V, again) and not np.allclose(V, other), "the same throw of the dice every time"
+    own = alike.reshape(6, -1, 3) - alike.reshape(6, -1, 3).mean(1, keepdims=True)
+    assert np.allclose(own, own[0]) and not np.allclose(V.reshape(6, -1, 3)[1] - middles[1], V.reshape(6, -1, 3)[0] - middles[0]), "real heads never stand all the same way"
+
+
+def test_every_budget_has_its_part():
+    assert set(G.PARTS) | {"garage"} == set(P.POLY_BUDGET)
