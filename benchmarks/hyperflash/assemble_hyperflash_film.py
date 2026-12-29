@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 from benchmarks import hook_gate, part_contact
@@ -248,8 +249,53 @@ def no_clipping(frames: list[dict]) -> dict:
     return base.no_clipping(frames)
 
 
+SEAM = 1.3  # the seam may differ this many times as much as the film does right beside it, like held against like
+
+
 def loop(frames: list[dict], n: int) -> dict:
-    return _with_timeline(base.loop, frames, n)
+    """The film starts over without a jump. Frame 0 is the first of a flash (hyperflash_timeline.loop_seam fails anything else), and the shared rule, which
+    holds the seam against the steady steps beside it, would call each of the film's flashes a jump. So the step over the seam is held against the other
+    flashes that start among the eighteen frames round it. And the pictures on either side of it are held against their twins, the ones across the seam
+    at the nearest moment of a flash: with the light the same, only the camera's drift over one blink may be left, as between two such pictures on one
+    side of the seam."""
+    seam = tl.loop_seam()
+    recs = {fr["frame"]: fr for fr in frames}
+    known: dict[int, np.ndarray] = {}
+
+    def gray(f):
+        if f not in known:
+            with Image.open(Path(recs[f]["_path"])) as im:
+                known[f] = np.asarray(im.convert("L").resize((135, 240)), dtype=float)
+        return known[f]
+
+    def step(f, g):
+        return float(np.abs(gray(g) - gray(f)).mean())
+
+    lit = {f: tl.frame_state(f)["lit"] for f in (*range(n - 9, n), *range(9))}
+    blink = tl.period("fast") * tl.FPS  # frames
+
+    def twin(f, among):
+        apart = lambda g: abs((tl.phase(g / tl.FPS, "fast") - tl.phase(f / tl.FPS, "fast") + 0.5) % 1.0 - 0.5)  # noqa: E731
+        return min((g for g in among if lit[g] == lit[f]), key=apart)
+
+    ending, start = range(n - 9, n), range(0, 9)
+    beside = [(f, f + 1) for f in (*ending[:-1], *start[:-1])]
+    steps = [step(*pair) for pair in beside]
+    flashes = [d for (f, g), d in zip(beside, steps) if lit[g] and not lit[f]]
+    jump, median = step(n - 1, 0), float(np.median(steps))
+    problems = list(seam["problems"])
+    if not flashes:
+        problems.append("no other flash starts beside the seam to hold it against")
+    elif jump > SEAM * max(flashes):
+        problems.append(f"the last frame jumps to the first by {jump:.1f} grey levels (the flashes beside it start with {max(flashes):.1f} at most)")
+    drift, twins = max(step(f, g) for side in (ending, start) for f in side for g in side if abs(g - f - blink) < 1 and lit[f] == lit[g]), {}
+    for f, among in ((n - 1, start), (0, ending)):
+        g = twin(f, among)
+        twins[f"{f} and {g}"] = round(step(f, g), 2)
+        if step(f, g) > SEAM * max(drift, 1.0):
+            problems.append(f"frames {f} and {g}, at the same moment of a flash on either side of the seam, are {step(f, g):.1f} grey levels apart (a blink apart on one side: {drift:.1f})")
+    return {"status": "FAIL" if problems else "PASS", "problems": problems, "seam_step": round(jump, 2), "flash_steps": [round(d, 2) for d in flashes], "steps_median": round(median, 2),
+            "twins": twins, "a_blink_apart": round(drift, 2), "timeline": {k: v for k, v in seam.items() if k != "problems"}}
 
 
 def main():

@@ -257,6 +257,32 @@ def test_the_loop_meets_itself():
     assert a["cam"] == b["cam"] and tl.beside(0, -1)[0] == n - 1 and tl.beside(n - 1, n)[0] == 0
 
 
+def test_the_loop_gate_holds_a_flash_against_a_flash(tmp_path):
+    """In the pictures the seam is the first frame of a flash: as large a step as the flashes beside it, which the shared rule calls a jump."""
+    from PIL import Image
+
+    from benchmarks.hyperflash import assemble_hyperflash_film as film
+
+    n = tl.frame_count()
+    around = [*range(n - 9, n), *range(9)]
+    scene, other = np.random.default_rng(80).uniform(40, 120, (2, 240, 135))
+
+    def judge(name, last=lambda im: im):
+        rows = []
+        for k, f in enumerate(around):  # (a camera that drifts a little, a light that adds eight grey levels)
+            im = scene + 0.4 * k + 8.0 * tl.frame_state(f)["lit"]
+            path = tmp_path / f"{name}_{f}.png"
+            Image.fromarray(np.uint8(np.clip(last(im) if f == n - 1 else im, 0, 255))).save(path)
+            rows.append({"frame": f, "_path": str(path)})
+        return film.loop(rows, n)
+
+    good = judge("good")
+    assert good["status"] == "PASS" and good["seam_step"] > 2.5 * good["steps_median"], "the shared rule's limit: it would fail every flash"
+    assert len(good["flash_steps"]) == 2, "one flash starts on either side of the seam"
+    assert judge("darker", lambda im: im - 8.0)["status"] == "FAIL", "a flash twice as strong as its neighbours is a jump"
+    assert judge("elsewhere", lambda im: other)["status"] == "FAIL", "another scene is a jump"
+
+
 def test_the_loop_runs_calm_then_one_filament_parts():
     rows = shot_rows(tl.LOOP)
     k = next(i for i, r in enumerate(rows) if not r["whole"])
