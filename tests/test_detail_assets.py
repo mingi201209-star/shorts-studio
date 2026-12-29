@@ -18,6 +18,7 @@ import pytest
 from benchmarks.detail import geom as G
 from benchmarks.detail import gpu_guard as GG
 from benchmarks.detail import params as P
+from benchmarks.detail import props as D
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "benchmarks" / "detail"
@@ -102,7 +103,7 @@ def test_every_material_row_is_sane(name):
 
 
 def test_a_bad_material_row_is_found():
-    bad = dataclasses.replace(P.CAST_IRON, tone=(1.4, 0.2, 0.2), rough=0.02, grain_mm=0.01, edge=3.0, pit_deep_mm=2.0)
+    bad = dataclasses.replace(P.CAST_IRON, tone=(1.4, 0.2, 0.2), rough=0.02, grain_mm=0.01, edge=3.0, pit_deep_mm=5.0)
     assert {q.split(":")[0] for q in P.preset_problems("x", bad)} == {"x.tone", "x.rough", "x.grain_mm", "x.edge", "x.pit_deep_mm"}
 
 
@@ -503,6 +504,69 @@ def test_a_circle_of_bolts():
 
 def test_every_budget_has_its_part():
     assert set(G.PARTS) | {"garage"} == set(P.POLY_BUDGET)
+
+
+# ---------------------------------------------------------------- props: the garage
+
+ON_THE_WALL = dict(floor=None, wall=0.0)
+PROPS = {
+    "castor": (lambda: D.Kit().put(D.castor(), 0, 0, 130), {}), "tool_chest": (D.tool_chest, {}), "toolbox": (D.toolbox, {}), "workbench": (D.workbench, {}), "vice": (D.vice, {}),
+    "tyre_stack": (lambda: D.tyre_stack(2, detail=0.38), {}), "tyre_rack": (lambda: D.tyre_rack(tyres=1, detail=0.38), {}), "drum": (D.drum, {}), "paint_can": (D.paint_can, {}), "oil_tin": (D.oil_tin, {}),
+    "oiler": (D.oiler, {}), "carton": (D.carton, {}), "slat_crate": (D.slat_crate, {}), "pallet": (D.pallet, {}), "shelves": (D.shelves, {}), "tool_board": (D.tool_board, ON_THE_WALL),
+    "trolley_jack": (D.trolley_jack, {}), "shutter": (D.shutter, {}), "room": (D.room, dict(wall=4300.0)),
+}
+
+
+@pytest.mark.parametrize("name", sorted(PROPS))
+def test_a_prop_is_solid_and_whole_and_stands_on_something(name):
+    """No part through another, none in the air (the owner's rule), every one a closed body."""
+    make, held = PROPS[name]
+    kit = make()
+    for key, mesh in kit.meshes().items():
+        assert P.solid_problems(*mesh) == [], key
+    V, F = kit.whole()
+    assert P.self_crossings(V, F) == []
+    assert P.floating(V, F, reach=1.5, step=30.0, **held) == [], "a millimetre and a half: a round side's flats lie that far inside its circle"
+    if not held:
+        assert V[:, 2].min() == pytest.approx(0.0, abs=0.05), "it stands on the floor"
+
+
+def test_the_checks_see_a_thing_in_the_air():
+    table = D.Kit().add("a", D._box(0, 0, 0, 100, 100, 50)).add("b", D._box(20, 20, 50 + P.LIFT, 60, 60, 70))
+    assert P.floating(*table.whole()) == [] and list(P.body_gaps(*table.whole())) == [(0, 1)]
+    table.add("c", D._box(70, 70, 53, 80, 80, 60))
+    assert P.floating(*table.whole()) == [(75.0, 75.0, 56.5)]
+    assert P.floating(*table.whole(), reach=3.5) == []
+    assert P.floating(*D._box(0, 0, 90, 10, 10, 100), floor=None, wall=10.0) == []
+    a, b = D._box(0, 0, 0, 10, 10, 10), D._box(5, 5, 5, 20, 20, 20)
+    assert P.crossings_between(a, b) > 0 and P.crossings_between(a, D._box(0, 0, 10.1, 10, 10, 20)) == 0 and P.crossings_between(a, D._box(50, 0, 0, 60, 10, 10)) == 0
+
+
+def test_no_prop_of_the_garage_stands_in_another():
+    props = D.garage_props()
+    names = [n for n, _ in props]
+    assert len(set(names)) == len(names)
+    whole = {n: k.whole() for n, k in props}
+    assert [(a, b) for i, a in enumerate(names) for b in names[i + 1:] if P.crossings_between(whole[a], whole[b])] == []
+
+
+def test_the_garage_takes_the_old_ones_place(without_blender):
+    """The same form, metres, the same room, a material for every key, no more faces than its budget (EP.79's has 73,274)."""
+    old = without_blender("benchmarks.synchronizer.sync_set")
+    was, now = old.garage(), D.garage_detail()
+    assert sum(len(F) for _, F in now.values()) <= P.POLY_BUDGET["garage"]
+    assert set(was) <= set(now) | {"cardboard"}, "every material of the old one has its place"
+    size = lambda g: (np.min([V.min(0) for V, _ in g.values()], 0), np.max([V.max(0) for V, _ in g.values()], 0))  # noqa: E731
+    assert np.allclose(size(was), size(now), atol=0.02), "the same walls and roof"
+    assert (D.BACK, D.LEFT, D.RIGHT, D.HIGH, D.ROOF) == (old.BACK, old.LEFT, old.RIGHT, old.HIGH, old.ROOF)
+    front = min(V[:, 1].min() for k, (V, _) in now.items() if k not in ("wall", "roof"))
+    assert front > 4.3 - 1.75, "nothing comes nearer to the set than the old props did"
+
+
+def test_every_key_of_the_garage_has_a_material(look):
+    mats = D.garage_detail_materials()
+    assert set(D.garage_kit()) <= set(mats) and all(m["realism_wear"] == P.WEAR_MARK for m in mats.values())
+    assert len({m.name for m in mats.values()}) == len(mats), "no two of one name"
 
 
 # ---------------------------------------------------------------- look: the materials, put together without Blender

@@ -238,7 +238,7 @@ class Paint:
     under: tuple = (0.150, 0.145, 0.138)
     rust_tone: tuple = (0.135, 0.052, 0.022)
     rust: float = 0.55
-    edge_mm: float = 18.0
+    edge_mm: float = 7.5  # (less than the thinnest plate it is on: a thinner one is edge all over, and chips everywhere)
     dust_tone: tuple = (0.200, 0.190, 0.165)
     dust: float = 0.35
     dirt_mm: float = 45.0
@@ -289,6 +289,43 @@ class Board:
     tape_tone: tuple = (0.360, 0.245, 0.120)
 
 
+@dataclass(frozen=True)
+class Rubber:
+    """A tyre that has lain about: grey rather than black, dust on it and in its grooves, its tread scuffed."""
+
+    tone: tuple = (0.021, 0.021, 0.022)
+    rough: float = 0.74
+    metallic: float = 0.0
+    bloom: tuple = (0.046, 0.041, 0.035)  # the brown that old rubber turns
+    bloom_mm: float = 90.0
+    dust_tone: tuple = (0.150, 0.140, 0.120)
+    dust: float = 0.60
+    dirt_mm: float = 14.0  # how far out of a groove the dust reaches
+    dirt: float = 0.55
+    grain_mm: float = 2.4
+    grain_deep_mm: float = 0.10
+    scuff: float = 0.30
+
+
+@dataclass(frozen=True)
+class Plaster:
+    """A garage's wall: a dark paint to chest height, a pale one over it, dirt from the floor up and runs from the roof down."""
+
+    tone: tuple = (0.300, 0.292, 0.262)  # above
+    low_tone: tuple = (0.052, 0.066, 0.062)  # below
+    rough: float = 0.84
+    metallic: float = 0.0
+    band_mm: float = 990.0  # where they meet
+    wave_mm: float = 230.0  # the trowel's
+    wave_deep_mm: float = 1.6
+    grain_mm: float = 5.0
+    grain_deep_mm: float = 0.35
+    runs: float = 0.50
+    dirt: float = 0.85
+    dirt_tone: tuple = (0.040, 0.035, 0.029)
+    crack: float = 0.55
+
+
 CAST_IRON = Cast()
 TURNED_STEEL = Turned()
 TEMPERED_STEEL = Tempered()
@@ -303,11 +340,14 @@ RACK_PAINT = Paint(tone=(0.040, 0.052, 0.058), rough=0.50, chip_mm=14.0, chip=0.
 BENCH_WOOD = Wood()
 CRATE_WOOD = Wood(tone=(0.300, 0.205, 0.112), dark=(0.165, 0.099, 0.049), rough=0.80, deep_mm=0.34, knots=0.60, knot_mm=150.0, oil=0.22, dirt=0.60, scuff=0.30)
 CARDBOARD = Board()
+OLD_RUBBER = Rubber()
+GARAGE_WALL = Plaster()
 
 PRESETS = {
     "cast_iron": CAST_IRON, "turned_steel": TURNED_STEEL, "tempered_steel": TEMPERED_STEEL, "aged_brass": AGED_BRASS, "aged_bronze": AGED_BRONZE,
     "sawn_steel": SAWN_STEEL, "braided_hose": BRAIDED_HOSE, "braided_nylon": BRAIDED_NYLON, "tool_chest_paint": TOOL_CHEST_PAINT, "oil_can_tin": OIL_CAN_TIN,
     "tyre_rack": RACK_PAINT, "bench_wood": BENCH_WOOD, "crate": CRATE_WOOD, "cardboard": CARDBOARD,
+    "old_rubber": OLD_RUBBER, "garage_wall": GARAGE_WALL,
 }
 SMALLEST_MM = 0.20  # a mark on a metal is never drawn finer than this (it would be under two pixels in a close-up)
 WEAR_MARK = "detail"  # what look.py writes in mt["realism_wear"]: realism/look.wear_material leaves such a material alone
@@ -327,7 +367,7 @@ def preset_problems(name: str, p) -> list[str]:
             if v < SMALLEST_MM:
                 out.append(f"{name}.{f.name}: {v} mm is finer than a close-up can show")
         elif f.name.endswith("deep_mm"):
-            if not 0.0 < v <= 0.5:
+            if not 0.0 < v <= 2.0:
                 out.append(f"{name}.{f.name}: {v} mm deep")
         elif isinstance(v, float) and f.name not in ("lay_deg", "rings") and not 0.0 <= v <= 1.0:
             out.append(f"{name}.{f.name}: {v} is not a share")
@@ -567,6 +607,121 @@ def self_crossings(V, F, tol: float = 1e-6) -> list[tuple[int, int]]:
             hit |= ok & (u > -tol) & (v > -tol) & (u + v < 1 + tol) & (t > tol) & (t < 1 - tol)  # (its rim counts, or an edge through a square's own diagonal is missed)
     faces = {tuple(sorted((int(own[a]), int(own[b])))) for a, b in pairs[hit]}
     return sorted((a, b) for a, b in faces if not set(F[a]) & set(F[b]))  # (a point on another face's side is a corner of that face too)
+
+
+def crossings_between(A, B) -> int:
+    """How many pairs of faces of two meshes (V, F) pass through each other. Only the faces near the other mesh are looked at, so two large
+    parts that hardly meet are quickly done."""
+    (V, F), (W, H) = ((np.asarray(m[0], float), m[1]) for m in (A, B))
+    lo, hi = np.maximum(V.min(0), W.min(0)), np.minimum(V.max(0), W.max(0))
+    if (lo > hi).any():
+        return 0
+    part = []
+    for P_, G in ((V, F), (W, H)):
+        at, _, face, first = _flat(G)
+        low, high = np.minimum.reduceat(P_[at], first), np.maximum.reduceat(P_[at], first)
+        part.append([G[k] for k in np.flatnonzero(np.all(low <= hi, 1) & np.all(high >= lo, 1))])
+    if not all(part):
+        return 0
+    n = len(part[0])
+    return sum((a < n) != (b < n) for a, b in self_crossings(np.concatenate([V, W]), part[0] + [tuple(i + len(V) for i in f) for f in part[1]]))
+
+
+def _dots(V, T, step: float) -> np.ndarray:
+    """Points all over a body's triangles: corners, middles, and every `step` along each side."""
+    P_ = V[T]
+    out = [V[np.unique(T)], P_.mean(1)]
+    for i in range(3):
+        a, d = P_[:, i], P_[:, (i + 1) % 3] - P_[:, i]
+        n = np.minimum(np.ceil(np.linalg.norm(d, axis=1) / step).astype(int), 200)
+        k = np.repeat(np.arange(len(T)), n)
+        t = (np.arange(len(k)) - np.repeat(np.cumsum(n) - n, n) + 0.5) / np.repeat(n, n)
+        out.append(a[k] + d[k] * t[:, None])
+    return np.concatenate(out)
+
+
+def _nearest(X, tri, reach: float) -> float:
+    """The least distance from any of the points X to any of the triangles, as far as it is within reach (else infinite)."""
+    best, lo, hi = np.inf, tri.min(1) - reach, tri.max(1) + reach
+    for x in np.array_split(X, max(1, len(X) * len(tri) // 2_000_000)):
+        i, j = np.nonzero(np.logical_and.reduce([(x[:, None, k] >= lo[None, :, k]) & (x[:, None, k] <= hi[None, :, k]) for k in range(3)]))
+        if not len(i):
+            continue
+        p, a, b, c = x[i], tri[j, 0], tri[j, 1], tri[j, 2]
+        dot = lambda u, v: np.einsum("ij,ij->i", u, v)  # noqa: E731
+        ab, ac, w = b - a, c - a, p - a
+        d00, d01, d11, d20, d21 = dot(ab, ab), dot(ab, ac), dot(ac, ac), dot(w, ab), dot(w, ac)
+        det = np.maximum(d00 * d11 - d01 * d01, 1e-30)
+        v, u = (d11 * d20 - d01 * d21) / det, (d00 * d21 - d01 * d20) / det
+        flat = np.where((v >= 0) & (u >= 0) & (v + u <= 1), np.linalg.norm(w - v[:, None] * ab - u[:, None] * ac, axis=1), np.inf)
+        best = min(best, float(flat.min()))
+        for q, e in ((a, ab), (a, ac), (b, c - b)):
+            r = p - q
+            t = np.clip(dot(r, e) / np.maximum(dot(e, e), 1e-30), 0, 1)
+            best = min(best, float(np.linalg.norm(r - t[:, None] * e, axis=1).min()))
+    return best
+
+
+class _Bodies:
+    """The closed bodies of a mesh, and how far apart two of them are."""
+
+    def __init__(self, V, F, reach: float, step: float):
+        V = np.asarray(V, float)
+        T, own = triangles(F)
+        of = shells(V, F)[own]
+        order = np.argsort(of, kind="stable")
+        self.T = np.split(T[order], np.flatnonzero(np.diff(of[order])) + 1)
+        self.V, self.reach, self.step, self.seen = V, reach, step, {}
+        self.lo, self.hi = (np.array([f(V[t], (0, 1)) for t in self.T]) for f in (np.min, np.max))
+
+    def beside(self, i: int) -> np.ndarray:
+        """The bodies whose boxes come within reach of body i's."""
+        near = np.all(self.lo <= self.hi[i] + self.reach, 1) & np.all(self.hi >= self.lo[i] - self.reach, 1)
+        near[i] = False
+        return np.flatnonzero(near)
+
+    def dots(self, i: int) -> np.ndarray:
+        if i not in self.seen:
+            self.seen[i] = _dots(self.V, self.T[i], self.step)
+        return self.seen[i]
+
+    def gap(self, i: int, j: int) -> float:
+        best, r = np.inf, self.reach
+        for a, b in ((i, j), (j, i)):
+            x = self.dots(a)
+            x = x[np.all((x >= self.lo[b] - r) & (x <= self.hi[b] + r), 1)]
+            if len(x):
+                tri = self.V[self.T[b]]
+                near = tri[np.all((tri.max(1) >= x.min(0) - r) & (tri.min(1) <= x.max(0) + r), 1)]
+                if len(near):
+                    best = min(best, _nearest(x, near, r))
+        return best
+
+
+def body_gaps(V, F, reach: float = 0.6, step: float = 12.0) -> dict:
+    """{(body, body): how far apart} for the closed bodies of a mesh that come within reach of each other."""
+    B = _Bodies(V, F, reach, step)
+    gaps = {(i, int(j)): B.gap(i, int(j)) for i in range(len(B.T)) for j in B.beside(i) if j > i}
+    return {k: d for k, d in gaps.items() if d <= reach}
+
+
+def floating(V, F, reach: float = 0.6, floor: float | None = 0.0, wall: float | None = None, step: float = 12.0) -> list[tuple]:
+    """The middles of the bodies that nothing holds: every body has to touch (within reach) the floor (z = floor), the wall (y = wall), or
+    a body that is held. The owner's rule (2026-12-19): no floating parts."""
+    B = _Bodies(V, F, reach, step)
+    held = np.zeros(len(B.T), bool)
+    if floor is not None:
+        held |= B.lo[:, 2] <= floor + reach
+    if wall is not None:
+        held |= B.hi[:, 1] >= wall - reach
+    todo = list(np.flatnonzero(held))
+    while todo:
+        i = todo.pop()
+        for j in B.beside(i):
+            if not held[j] and B.gap(i, j) <= reach:
+                held[j] = True
+                todo.append(j)
+    return [tuple(np.round((B.lo[k] + B.hi[k]) / 2, 1).tolist()) for k in np.flatnonzero(~held)]
 
 
 # ---------------------------------------------------------------- the graphics card

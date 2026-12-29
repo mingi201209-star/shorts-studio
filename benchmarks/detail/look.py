@@ -621,12 +621,47 @@ def cardboard(name="Detail cardboard", *, unit: float = P.MM, neighbours: bool =
     return m.done(col, rough if not isinstance(rough, float) else None, None, m.relief(m.mul(flute, p.flute_deep_mm), m.mul(m.wide(m.noise(34.0, 3.0)), 0.8)))
 
 
+def old_rubber(name="Detail old rubber", *, unit: float = P.MM, neighbours: bool = False, **kw):
+    """A tyre's rubber after years in a corner: greyed, brownish in patches, dust on top and in the grooves."""
+    p = replace(P.OLD_RUBBER, **kw)
+    m = _Mat(name, p, unit)
+    up = m.split(m.facing("WORLD"))[2]
+    cloud = m.noise(p.bloom_mm, 4.0, 0.6)
+    col = m.mix(m.ramp(cloud, 0.40, 0.70, 0.0, 0.8), p.tone, p.bloom)
+    col = m.mix(m.scuffs(p.scuff, 70.0, 1.6), col, _times(p.dust_tone, 0.7))
+    dust = m.math("MAXIMUM", m.mul(m.ramp(up, 0.35, 0.95), m.ramp(m.noise(0.35 * p.bloom_mm, 4.0, 0.62), 0.32, 0.68, 0.30, 1.0), p.dust), m.mul(m.corner(p.dirt_mm, neighbours), p.dirt))
+    col = m.mix(dust, col, p.dust_tone)
+    rough = m.add(p.rough, m.mul(dust, 0.16), m.mul(m.less(cloud, 0.5), 0.12))
+    return m.done(col, rough, None, m.relief(m.mul(m.wide(m.noise(p.grain_mm, 3.0)), p.grain_deep_mm)))
+
+
+def garage_wall(name="Detail garage wall", *, unit: float = P.MM, **kw):
+    """Plaster in two paints: dark to chest height, pale above, dirt climbing from the floor, runs coming down from the roof, a crack or two."""
+    p = replace(P.GARAGE_WALL, **kw)
+    m = _Mat(name, p, unit)
+    z = m.split(m.mm)[2]
+    wave, grain, cloud = m.noise(p.wave_mm, 3.0), m.noise(p.grain_mm, 2.0, 0.6), m.noise(3.0 * p.wave_mm, 5.0, 0.62)
+    paint = [m.mix(m.ramp(cloud, 0.32, 0.70), _times(c, 1.12), _times(c, 0.76)) for c in (p.low_tone, p.tone)]
+    line = m.add(z, m.mul(m.less(m.noise(60.0, 3.0), 0.5), 14.0))
+    col = m.mix(m.ramp(line, p.band_mm - 4.0, p.band_mm + 4.0), *paint)
+    chip = m.ramp(m.add(m.noise(0.5 * p.wave_mm, 6.0, 0.70), m.ramp(z, 700.0, 0.0, 0.0, 0.10)), 0.665, 0.680)
+    col = m.mix(m.mul(chip, 0.85), col, (0.230, 0.215, 0.185))  # (the plaster under it, where something has knocked)
+    vein = m.math("ABSOLUTE", m.less(m.noise(3.4 * p.wave_mm, 6.0, 0.55), 0.5))  # (a crack wanders: here a noise's contour is the right thing)
+    crack = m.mul(m.ramp(vein, 0.0030, 0.0010), m.ramp(m.noise(4.0 * p.wave_mm, 1.0), 0.52, 0.60), p.crack)
+    runs = m.mul(m.ramp(m.noise(150.0, 5.0, 0.6, at=m.vector("MULTIPLY", m.mm, (1.0, 1.0, 0.07))), 0.50, 0.76), p.runs)
+    foot = m.mul(m.ramp(m.add(z, m.mul(cloud, 420.0)), 620.0, 150.0), p.dirt)
+    dark = m.math("MAXIMUM", m.math("MAXIMUM", runs, foot), crack)
+    col = m.mix(dark, col, p.dirt_tone)
+    return m.done(col, m.add(p.rough, m.mul(m.less(wave, 0.5), 0.14)), None, m.relief(m.mul(wave, p.wave_deep_mm), m.mul(grain, p.grain_deep_mm), m.mul(chip, -1.2)))
+
+
 # ---------------------------------------------------------------- all of them by name, and putting a part in the scene
 
 BUILDERS = {
     "cast_iron": cast_iron, "turned_steel": turned_steel, "tempered_steel": tempered_steel, "aged_brass": aged_brass, "aged_bronze": aged_bronze,
     "sawn_steel": sawn_steel, "braided_hose": braided_hose_material, "braided_nylon": lambda name="Detail braided nylon", **kw: braided_hose_material(name, "nylon", **kw),
     "tool_chest_paint": tool_chest_paint, "oil_can_tin": oil_can_tin, "tyre_rack": tyre_rack, "bench_wood": bench_wood, "crate": crate, "cardboard": cardboard,
+    "old_rubber": old_rubber, "garage_wall": garage_wall,
 }
 
 
