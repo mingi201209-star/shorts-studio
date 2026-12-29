@@ -130,7 +130,7 @@ def materials() -> dict:
         "panel": black("Dash moulding", 0.017, 0.66), "panel rib": black("Dash rib", 0.011, 0.50), "fuse a": pbr("Fuse red", (0.070, 0.020, 0.016), 0.42), "fuse b": pbr("Fuse ochre", (0.075, 0.052, 0.018), 0.42), "fuse c": pbr("Fuse blue", (0.016, 0.028, 0.046), 0.42),
         "dial white": pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": black("Dial black", 0.012, 0.45), "dial red": pbr("Dial red", (0.420, 0.050, 0.026), 0.55), "bench": TS.bench_steel(), "floor": SS.floor(),
         "amber glass": amber_glass(), "press": pbr("Press glass", (0.42, 0.44, 0.44), 0.10, Coat_Weight=0.8), "filament": filament(), "trace": trace(), "line": line(), "pulse": pulses(),
-        "arrow": lens("Arrow glow", (0.006, 0.060, 0.018), (0.010, 1.0, 0.12), 2.3), "lamp": lens("Lamp glow", (0.075, 0.007, 0.005), (1.0, 0.040, 0.010), 3.4), "led": lens("LED glow", (0.42, 0.24, 0.035), (1.0, 0.33, 0.015), 4.6),
+        "arrow": lens("Arrow glow", (0.006, 0.060, 0.018), (0.004, 1.0, 0.09), 1.1), "lamp": lens("Lamp glow", (0.075, 0.007, 0.005), (1.0, 0.022, 0.004), 1.3), "led": lens("LED glow", (0.16, 0.075, 0.010), (1.0, 0.30, 0.008), 1.5),
     }
 
 
@@ -166,11 +166,12 @@ def lamps(sc) -> dict:
         out[name] = o
     for name, at in (("Bulb A light", G.BULB_A), ("Bulb B light", G.BULB_B)):
         out[name].location = (at[0] * K, (at[1] - 1.0) * K, (G.FIL_Z + 0.4) * K)
-    out["LED light"].location = (G.BULB_A[0] * K, (G.BULB_A[1] - 11.0) * K, 44.0 * K)
+    out["LED light"].location = (G.BULB_A[0] * K, (G.BULB_A[1] - 18.0) * K, 36.0 * K)  # (well before the dies: it is their light on what stands round them)
     return out
 
 
-BULB_W, LED_W, CAR_W, POINT_W = 0.55, 0.16, 26.0, 0.10
+BULB_W, LED_W, CAR_W, POINT_W = 0.55, 0.10, 22.0, 0.10
+CAR_LAMP_OFF = (0.10, 0.24, -0.04)  # metres from the car's lit turn lamp to the light it throws on its bumper and the ground
 POINT_AT = {1: G.on_board(27.0, G.SHUNT["w"], 26.0), 2: G.on_board(42.0, G.COMP["w"], 26.0), 3: G.on_board(48.0, 72.0, 26.0)}
 
 
@@ -241,8 +242,9 @@ def build_yard(Mt) -> list:
     return out
 
 
-def build_car(sc) -> tuple[list, list]:
-    """The parked car, a hatchback of no make (cv_boot_car's coachwork on hubs where its own car had them; no car file is opened): (its objects, its lit lamps).
+def build_car(sc) -> tuple[list, list, Vector]:
+    """The parked car, a hatchback of no make (cv_boot_car's coachwork on hubs where its own car had them; no car file is opened): (its objects, its lit lamps,
+    where the lit one is in the world).
     The turn lamps of its right side are cut out as objects of their own: the front one works, the rear one is the dead one."""
     at = Vector(G.world("car"))
 
@@ -265,7 +267,9 @@ def build_car(sc) -> tuple[list, list]:
     right = np.array([p.center.x > 0 for p in amber.data.polygons])
     amber.data.polygons.foreach_set("material_index", right.astype(np.int32))
     lit.append(amber)
-    return made, lit
+    centre = np.array([tuple(p.center) for p in amber.data.polygons])[right].mean(0)
+    bpy.context.view_layer.update()  # (until then a new object's world matrix is not its own yet)
+    return made, lit, amber.matrix_world @ Vector(centre)
 
 
 def emitters() -> list[str]:

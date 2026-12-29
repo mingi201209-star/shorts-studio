@@ -252,7 +252,7 @@ SHOTS = [
     shot("F2-nocheck", (6, "it"), look((-12.0, 8.0, 40.0), 8, 10, 106.0, 0.08), part="shunt", push=0.05),
     shot("F3-led", (6, "current", 1, 0.25), look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04), part="led bulb", push=0.06),
     shot("F4-dead", (6, "and"), look((1.5, 12.0, 70.0), 4, 7, 95.0, 0.03), "norm", "FALSE ALARM", part="comparator", push=0.05, card_from=(6, "and"), card_to="G1-recap"),
-    shot("G1-recap", (7,), look(U(33.0, 42.0), -10, 9, 86.0, 0.13), subject="board", push=0.07, close=True),
+    shot("G1-recap", (7,), look(U(33.5, 42.0), -10, 9, 91.0, 0.12), subject="board", push=0.07, close=True),
     shot(REVEAL, (7, "that's"), look((-26.0, 10.0, 56.0), 14, 9, 112.0, 0.06), "fast", NAME_CARD, part="flasher housing", push=0.06, card_to=(7, "set")),
     shot(LOOP, (7, "all"), OPEN, "snap", push=0.0, subject="whole unit"),
 ]

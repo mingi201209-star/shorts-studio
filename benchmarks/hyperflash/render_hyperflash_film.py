@@ -56,7 +56,7 @@ SEATS = sim.SEATS
 FOCUS = 0.30  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 KEY = {"B1-outside": 0.0}  # W at a metre of the lamp on the lens's side (by shot; else DAYLIGHT's own): none out of doors
 RIM = {"B1-outside": 0.0}  # and of the one behind the subject
-EXPOSE = {}  # stops over the film's own exposure (by shot)
+EXPOSE = {"B1-outside": 0.5}  # stops over the film's own exposure (by shot)
 # printed, drawn or stretched things, wire, glass and coils: a bevel would eat them
 NO_BEVEL = ("Bench", "Bench frame", "Apron", "Board copper", "Board silk", "Volt ticks", "Volt fill", "Reference line", "Pulse face", "Rate needle", "Sense leads", "Glass A", "Glass B", "Mount A", "Mount B", "Filament A", "Filament B", "Filament left", "Filament right",
             "Reflector A", "Reflector B", "LED dies", "Lamp wires", "Loom", "Arrow wire", "Arrow glyph", "Cluster needle", "Relay coil", "Chip", "Dial face", "Dial post", "Dial arm", "Needle", "Scale marker", "Scale line", "Scale arm", "Scale post", *(n for n in G.parts() if n.startswith("Trace ")))
@@ -128,9 +128,10 @@ def build(source=None, samples=16, fx=True, trees=False):
     Mt = HS.materials()
     objs = HS.build_parts(Mt)
     yard = HS.build_yard(Mt)
-    coachwork, car_lamps = HS.build_car(sc)
+    coachwork, car_lamps, lamp_at = HS.build_car(sc)
     objs["Car body"] = next(o for o in coachwork if o.name.startswith("Body panels"))  # (the car's place in the pose; the rest of it goes with it)
     lamps = HS.lamps(sc)
+    lamps["Car lamp light"].location = lamp_at + Vector(HS.CAR_LAMP_OFF)
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, yard=yard, coachwork=coachwork, car_lamps=car_lamps, lamps=lamps, light=light, fx=fx, shown=[], groups={}, points={}, pairs={}, arrays={}, cards=[])
     ctx["realism"] = RL.upgrade(sc, cam, parts=[o for n, o in objs.items() if n not in NO_BEVEL and n != "Car body"], R=DAYLIGHT, world="keep")
