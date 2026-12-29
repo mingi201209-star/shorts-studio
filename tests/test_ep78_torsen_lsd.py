@@ -268,6 +268,21 @@ def test_a_wrong_picture_fails_its_gate(name):
     assert any(p.startswith(label) for p in tl.visible_action(mine)["problems"]), name
 
 
+def test_visible_action_reads_the_renderers_records():
+    """The renderer records how many load arrows it drew, not the loads themselves: the review's and the film's gate judge that number."""
+    from benchmarks.torsen_lsd import assemble_torsen_film as film
+
+    keys = ("t", "cam", "set", "segment", "u", "card", "events", "hide", "props", *tl.ACTS)
+    frames = json.loads(json.dumps([dict(frame=r["frame"], segment=r["segment"], parts=[dict({k: r[k] for k in keys}, loads=len(sim.arrows(r)))]) for r in every_frame()]))
+    assert film.visible_action(frames, tl.segments()) == {"status": "PASS", "problems": []}
+    mine = [fr["parts"][0] for fr in frames if fr["segment"] == "G1-multiplies"]
+    for at, wrong in ((-1, 4), (-1, 0), (0, 2)):
+        right, mine[at]["loads"] = mine[at]["loads"], wrong
+        got = film.visible_action(frames, tl.segments())
+        assert got["status"] == "FAIL" and [p.split()[0] for p in got["problems"]] == ["G1-multiplies"], (at, wrong, got)
+        mine[at]["loads"] = right
+
+
 def test_cuts_on_one_part_change_the_angle():
     segs = tl.segments()
     for a, b in zip(segs, segs[1:]):

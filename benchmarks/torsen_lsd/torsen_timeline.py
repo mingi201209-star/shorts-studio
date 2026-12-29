@@ -536,6 +536,10 @@ def visible_action(rows=None):
             return len(d) > 0 and d.min() > -1e-6 and d.mean() >= least
         return ok
 
+    def arrows(r):
+        """How many load arrows are drawn: the renderer records their number, the timeline's own state carries the loads."""
+        return r["loads"] if isinstance(r["loads"], int) else len(sim.arrows(r))
+
     def ratio(a, k):
         """High over low as drawn, on every frame."""
         return all(abs(h["Bar high"] / max(h["Bar low"], 1e-6) - k) < 0.01 for h in (bar_heights(drawn(r)) for r in a))
@@ -578,7 +582,7 @@ def visible_action(rows=None):
         ("B3-cap", "one on one in a bracket", lambda a: ev("capped")(a) and a[-1]["stacked"] == 1 and ends(a, 1.0, 1.0)), ("C1-lock", "the collar locking the axle", slams), ("C2-scrub", "the outer tyre scrubbing", lambda a: ev("turning")(a) and scrubs(a)),
         ("D1-stack", "the plates closing up, then slipping", lambda a: ev("stacked")(a) and a[0]["slip"] == 0 and a[-1]["slip"] > 15), ("D2-stamp", "the pack working", turns("slip", 1.0)), ("D3-wear", "the paper wearing thin", ev("worn")), ("D4-preload", "the plates pressed together, then the sensor's wave spoiled", lambda a: ev("pressed")(a) and ev("spoiled")(a)),
         ("E1-swap", "the plates leaving and the gears seating", lambda a: ev("swapped")(a) and ev("seated")(a)), ("E2-stamp", "the worm gears turning", turns("side", 1.0)), ("E3-wedge", "the gear pressed on the housing", ev("wedged")), ("E4-proportion", "the resistance in proportion to the torque", in_proportion),
-        ("E5-four", "one against four", lambda a: ends(a, 1.0, 4.0)), ("F1-ratio", "the bar locking at four", lambda a: ev("full")(a) and ends(a, 1.0, 4.0)), ("F2-compare", "five units against two", compare), ("G1-multiplies", "one arrow in and four out", lambda a: len(sim.arrows(a[-1])) == 5 and len(sim.arrows(a[0])) <= 1 if "loads" in a[0] else True),
+        ("E5-four", "one against four", lambda a: ends(a, 1.0, 4.0)), ("F1-ratio", "the bar locking at four", lambda a: ev("full")(a) and ends(a, 1.0, 4.0)), ("F2-compare", "five units against two", compare), ("G1-multiplies", "one arrow in and four out", lambda a: arrows(a[-1]) == 5 and arrows(a[0]) <= 1 if "loads" in a[0] else True),
         ("G2-zero", "the wheel off the ground, both bars gone", lambda a: ev("lifted")(a) and ev("zero")(a) and ends(a, 0.0, 0.0) and turns("ice", 3.0)(a) and still("dry")(a)), ("H1-brake", "the pads biting and the wheel stopping", lambda a: ev("biting")(a) and a[-1]["ice"] - a[-2]["ice"] < 0.6),
         ("H2-load", "one unit of drag, and the gears pressed", lambda a: ev("dragged")(a) and ev("wedged")(a)), ("H3-planted", "four times that, and the axle creeping", lambda a: ends(a, 1.0, 4.0) and ev("creeping")(a) and rolls(a)),
         ("I1-opens", "less than a quarter of the dry side's, then the ice wheel running away", lambda a: ev("opened")(a) and any(r["low"] < 0.9 and r["high"] > 3.99 for r in a) and ratio(a[-2:], 4.0) and a[0]["ice"] == 0 and a[-1]["ice"] > 20),
