@@ -58,7 +58,7 @@ MODULE = ("Can", "Can bosses", "Standoffs", "Board", "Board copper", "Board silk
 BULB = {s: tuple(f"{n} {s}" for n in ("Holder", "Base", "Glass", "Mount", "Reflector")) for s in "AB"}
 SETS = {
     "module": MODULE, "shut": ("Can front",), "bulb a": BULB["A"], "bulb b": (*BULB["B"], "Filament B"), "wires": ("Lamp wires", "Trace a", "Trace b"),
-    "cluster": ("Cluster", "Cluster needle", "Arrow glyph", "Cluster post", "Arrow wire"), "led": ("Holder A", "Reflector A", "LED base", "LED dies"), "clamp": ("Clamp", "Clamp rail"),
+    "cluster": ("Cluster", "Cluster needle", "Arrow glyph", "Cluster post", "Arrow wire"), "led": ("Holder A", "LED base", "LED dies"), "clamp": ("Clamp", "Clamp rail"),
     "battery": ("Battery",), "panel": ("Fuse panel", "Loom", "Trace loom a", "Trace loom b"), "car": ("Car body", "Apron"),
 }
 UNIT = ("module", "bulb a", "bulb b", "wires", "cluster")

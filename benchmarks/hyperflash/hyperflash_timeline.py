@@ -323,8 +323,8 @@ def corner(cam, px, py, half_px, y, half, side=0):
     return tuple(round(float(v), 5) for v in (*p, math.degrees(math.atan2(to[0], -to[1])), half_px * far / lens / (half * k), side and side * ((1080 - px if side > 0 else px) + 170) * far / lens / k))
 
 
-PLACES = {  # shot: ((which, px, py, half its width in px, plane, the side its arm comes from),)
-    "C2b-draw": (("ammeter", 540, 520, 235, 58.0, 0),), "C3-onedies": (("ammeter", 806, 640, 168, 40.0, 1),), "C4-stillshines": (("ammeter", 800, 330, 160, 58.0, 0),),
+PLACES = {  # shot: ((which, px, py, half its width in px, plane, the side its arm comes from: over 1 for a longer arm, past what stands beside it),)
+    "C2b-draw": (("ammeter", 540, 520, 235, 58.0, 0),), "C3-onedies": (("ammeter", 880, 1400, 150, 3.2, 4.8),), "C4-stillshines": (("ammeter", 800, 330, 160, 58.0, 0),),
     "E2-middle": (("scale", 540, 640, 430, -44.0, 1),),
 }
 
@@ -483,7 +483,7 @@ def frame_state(f, segs=None, shot_index=None):
     else:
         cam = dict(sh["cam"])
         cam["lens"] = round(cam["lens"] * (1 + sh["push"] * u), 5)
-    st.update(frame=f, segment=label, t=t, film_t=t, u=u, cam=cam, part=sh["part"], subject=(sh["subject"] or sh["part"]["name"],),
+    st.update(set="yard" if "car" in st["sets"] else "bench", frame=f, segment=label, t=t, film_t=t, u=u, cam=cam, part=sh["part"], subject=(sh["subject"] or sh["part"]["name"],),
               card=None, card_age=0.0, again=None if shot_index is not None else again(t), fx=_fx(segs, seg["index"], f))
     for c in cards():
         if c["t0"] - 1e-9 <= t < c["t1"] - 1e-9 and shot_index is None:
