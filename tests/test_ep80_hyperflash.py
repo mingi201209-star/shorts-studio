@@ -599,6 +599,18 @@ def test_every_shown_object_has_a_mesh_and_a_place():
             assert set(sim.shown(st)) <= set(P)
 
 
+def test_the_open_armature_clears_the_comparators_lamp():
+    """The still check measures every crossing; this one, found by its scan when the comparator moved down the board, shows without Blender too."""
+    st = max(every_frame(), key=lambda r: r["arm"])
+    assert st["arm"] == pytest.approx(G.ARM_OPEN)
+    P = sim.pose(st)
+    arm, *near = ((G.verts(n) @ P[n][:3, :3].T + P[n][:3, 3]) / sim.K for n in ("Armature", "Comparator", "Comparator lamp"))
+    (x0, _, _), (x1, y1, top) = arm.min(0), arm.max(0)
+    for V in near:
+        beside = V[(V[:, 0] > x0 - 0.5) & (V[:, 0] < x1 + 0.5) & (V[:, 1] < y1 + 0.2)]
+        assert not len(beside) or beside[:, 2].min() > top + 0.02, (beside.min(0), arm.max(0))
+
+
 def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
     real = {p for _, p, _ in G.parts().values()}
     assert {q for j in (*sim.JOINTS, sim.HOME) for q in (j["a"], j["b"])} <= real | {"car"} and set(sim.ANCHORS) <= real

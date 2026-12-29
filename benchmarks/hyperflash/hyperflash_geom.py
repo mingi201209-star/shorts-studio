@@ -292,7 +292,7 @@ def comparator():
     V, F, fm = V, F + [(0, 1, 2), (8, 7, 6)], fm + [0, 0]
     ref, sense = bar_w(REF_MV), c["w"] - 6.0
     leads = [slab(BAR["u"] + BAR["wide"] / 2 + LIFT, sense - 0.7, c["u0"] - LIFT, sense + 0.7, 1.6, 2.6), slab(c["u0"] - 1.9, ref - 1.3, c["u0"] - LIFT, ref + 1.3, ON_PRINT, 3.4), slab(c["u0"] - 1.9, sense - 1.3, c["u0"] - LIFT, sense + 1.3, ON_PRINT, 3.4)]
-    bezel = shift(ring([(LAMP["r"] + 0.05, -3.4), (LAMP["r"] + 1.0, -3.0), (LAMP["r"] + 1.0, -ON_PRINT), (LAMP["r"] + 0.05, -ON_PRINT)], 40, "y"), on_board(LAMP["u"], LAMP["w"]))
+    bezel = shift(ring([(LAMP["r"] + 0.05, -2.3), (LAMP["r"] + 1.0, -1.9), (LAMP["r"] + 1.0, -ON_PRINT), (LAMP["r"] + 0.05, -ON_PRINT)], 40, "y"), on_board(LAMP["u"], LAMP["w"]))  # (low: the open armature's tip passes before it)
     return merge((V, F, fm), *[plain(m, 2) for m in leads], plain(bezel, 3))
 
 
