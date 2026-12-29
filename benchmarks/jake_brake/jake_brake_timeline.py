@@ -256,7 +256,7 @@ SHOTS = [
     shot("B3-heat", (3,), "drum", look("drum", (0, 0, 0), 15, 11, 650, 0.030), part="brake drum", push=0.04),
     shot("C1-eng", (3, "so"), "engine", look("engine", (10, 30, 10), -9, 9, 1290, 0.10), subject=("engine",), push=0.08),
     shot("C2-hp", (3, "up"), "engine", look("engine", (236, 264, 402), 10, 8, 860, 0.172), subject=("gauges",), push=0.05),
-    shot("D1-drive", (4,), "line", look("line", (836, 0, -330), -30, 13, 2560, 0.10), subject=("wheels", "engine"), push=0.04),
+    shot("D1-drive", (4,), "line", look("line", (836, 0, -330), -30, 13, 2480, 0.055), subject=("wheels", "engine"), push=0.04),
     shot("D2-piston", (4, "each"), "cyl", look("cyl", (0, -31, -90), -12, 8, 338, 0.13), part="piston", push=0.06),
     shot("D3-work", (4, "squeezing"), "cyl", look("cyl", (-28, -31, -84), 7, 7, 360, 0.13), subject=("work bar",), push=0.05),
     shot("E1-perfect", (5,), "cyl", look("cyl", (-22, -31, -50), -9, 8, 330, 0.12), subject=("work bar",), push=0.05),

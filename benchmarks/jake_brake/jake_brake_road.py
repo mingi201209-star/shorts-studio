@@ -338,7 +338,7 @@ def build_scenery(Mt) -> list:
         o.matrix_basis = Matrix.Translation(at.tolist()) @ Matrix.Rotation(rng.uniform(0, 6.28), 4, "Z") @ Matrix.Diagonal((w, w, h, 1.0))
         o["part"] = "scenery"
         level.append(o)
-    hill = TR.haze(TR._hill_mat(), 3600.0)
+    hill = TR.haze(TR._hill_mat(), 9000.0)  # (clear mountain air: at 3600 the far ridge was a pale, smooth dome)
     for far, high, seed in ((420.0, 62.0, 2), (1150.0, 235.0, 9), (2900.0, 640.0, 5)):
         g = np.random.default_rng(seed)
         ys, ts = np.linspace(-5200, 1600, 260), np.linspace(0, 1, 16)
