@@ -257,6 +257,17 @@ def test_the_loop_meets_itself():
     assert a["cam"] == b["cam"] and tl.beside(0, -1)[0] == n - 1 and tl.beside(n - 1, n)[0] == 0
 
 
+def test_never_more_than_three_flashes_in_a_second():
+    """A film that blinks from end to end keeps the rule for viewers whom flashes can make ill (WCAG 2.3.1): no more than three in any one second, a flash
+    being a light coming on and going off again. Four of them are eight switches; here they take 25 frames. The clock goes round 189 times however long
+    the voice makes the film, so a shorter reading flashes faster: this is where that shows."""
+    n = tl.frame_count()
+    lit = [tl.frame_state(f)["lit"] for f in range(n)]
+    switches = [f for f in range(2 * n) if lit[f % n] != lit[(f - 1) % n]]  # (twice round: the seam is in it)
+    assert len(switches) > 300
+    assert min(b - a for a, b in zip(switches, switches[7:])) > tl.FPS
+
+
 def test_the_loop_gate_holds_a_flash_against_a_flash(tmp_path):
     """In the pictures the seam is the first frame of a flash: as large a step as the flashes beside it, which the shared rule calls a jump."""
     from PIL import Image
