@@ -58,8 +58,7 @@ NOT_PARTS = (None, "graphic", "scenery", "fx")
 ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
-FILL = {}  # W at a metre, over the key's own (by shot)
-EXPOSE = {}  # stops over the film's own exposure (by shot)
+LAMPS = {"cyl": (9.0, 8.0), "dash": (9.0, 8.0), "road": (0.0, DAYLIGHT.key_w)}  # W at a metre of the rim and the key by set, where they are not DAYLIGHT's: behind the sawn cylinder the rim burnt the head's side white, and the key made its sawn face as bright as the cards over it
 ROAD_EXPOSURE = 0.27  # and on the road
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 WORN = ("Truck trailer frame", "Truck frame", "Truck fifth wheel", "Truck steps", "Truck cab guard")  # the truck's plain steel: bevels and wear from the realism layer (as EP.74); every bench part has the package's own edges and wear
@@ -275,9 +274,10 @@ def pose_only(ctx, st):
             for o in objs:
                 _show(o, k == scene)
         ctx["sc"].world, ctx["scene"] = ctx["worlds"][scene], scene
-    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + (ROAD_EXPOSURE if road else 0.0) + EXPOSE.get(st["segment"], 0.0)
-    ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=0.0 if road else DAYLIGHT.rim_w)
-    ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
+    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + (ROAD_EXPOSURE if road else 0.0)
+    rim, key = LAMPS.get(st["set"], (DAYLIGHT.rim_w, DAYLIGHT.key_w))
+    ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=rim)
+    ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=key)
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.05, 9000.0) if road else (0.02, 400.0))
     ctx["cam"].rotation_quaternion = _aim(st["cam"])
     ctx.update(shown=shown, st=st, pose=P)
@@ -469,6 +469,7 @@ def still_camera_picture(ctx, f, segs, path):
 def main():
     a = arguments()
     a.out.mkdir(parents=True, exist_ok=True)
+    sources = sources_sha()  # (before the first frame: a file changed while it renders is not what drew them)
     ctx = build(a.source, a.samples, trees=not a.no_trees, sets=tuple(a.sets.split(",")) if a.sets else sim.SETS)
     ctx["cards"] = GG.force_gpu(ctx["sc"])  # (again, whatever the profile: Blender's factory settings forget a card, and the shared setup asks for the CPU)
     if a.film_light:
@@ -514,7 +515,7 @@ def main():
         rec = {"frame": f, "segment": st["segment"], "split": False, "parts": [info], "render_seconds": round(time.time() - t0, 1)}
         out.append(rec)
         print("JAKE_FILM_FRAME " + json.dumps(rec), flush=True)
-    (a.out / f"jake-film-frames-{frames[0]:05d}.json").write_text(json.dumps({"renderer_source_sha256": sources_sha(), "frames": out}, indent=1))
+    (a.out / f"jake-film-frames-{frames[0]:05d}.json").write_text(json.dumps({"renderer_source_sha256": sources, "frames": out}, indent=1))
 
 
 if __name__ == "__main__":

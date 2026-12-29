@@ -359,6 +359,25 @@ def test_flat_faces_are_whole(monkeypatch):
         assert got.max() == 1 and (want != (got == 1)).mean() < 0.002
 
 
+@pytest.mark.parametrize("lift", [0.0, 0.8, 3.0, 8.0, 14.0])
+def test_the_valves_stand_clear_in_the_sawn_head(monkeypatch, lift):
+    """A port's rim once stood 0.2 mm askew on its seat: a wedge of the sawn face lay across the valve."""
+    for side in (1, -1):
+        rim = G.ports()[side][1]
+        assert abs(rim[0][1] - rim[-1][1]) < 1e-9, "the rim is level"
+    drawn, face = [], M.face
+    monkeypatch.setattr(M, "face", lambda *a, **k: drawn.append((a[0], a[1])) or face(*a, **k))
+    G.head()
+    x0, x1, a, b, c, d = np.array(M.pieces(*drawn[0])).T
+    V = np.asarray(G.valve(G.TIP)["valve"][0])
+    P = np.unique(np.round(np.stack([np.hypot(V[:, 0], V[:, 1]), V[:, 2]], 1), 6), axis=0)
+    P = P[np.argsort(P[:, 1], kind="stable")]
+    line = np.concatenate([p + (q - p) * np.linspace(0, 1, 30)[:, None] for p, q in zip(P, P[1:])])
+    for x, z in np.concatenate([line * (s, 1) + (side * W.VALVE_X, -lift) for side in (1, -1) for s in (1, -1)]):
+        u = (x - x0) / (x1 - x0)
+        assert not ((u >= 0) & (u <= 1) & (z > a + u * (b - a) + 1e-6) & (z < c + u * (d - c) - 1e-6)).any(), (x, z)
+
+
 def test_every_part_is_placed_named_and_seated():
     named = {part for _, part in sim.OBJECTS.values()}
     for pair in sim.SEATS:
@@ -402,6 +421,24 @@ def test_every_metal_is_held_on_one_side_of_the_mirrors_threshold():
     held = 'ctx["steady"] = {mt.name: n for mt in bpy.data.materials for n in [DL.steady(mt)] if n}'
     assert build.index("TS.build(sets)") < build.index("RL.upgrade(") < build.index(held) < build.index("GG.guard_after_reset(sc)")
     assert 'world="keep"' in build and '"steadied": sorted(ctx["steady"])' in src, "and the run says which ones it was"
+
+
+def test_the_air_in_the_port_is_arrows_not_a_stream():
+    """Thirty-six arrows once went out through the port in 0.6 s, one on top of the other, and read as poured water. They go in two files, a
+    whole arrow clear of one another, and move less than half of their distance a frame (or the stream would seem to run backward)."""
+    segs, seen = tl.segments(), 0
+    for f in range(0, tl.frame_count()):
+        st = tl.frame_state(f, segs)
+        if st["set"] != "cyl" or (st["gone"] in (None, 0.0) and st["stage"] != "fill"):
+            continue
+        P = np.array([p for _, p, _, s, _ in sim.arrows(st) if p[2] > 14.0])
+        if len(P) > 1:
+            gap = np.linalg.norm(P[:, None] - P[None], axis=-1) + 99.0 * np.eye(len(P))
+            assert gap.min() > 14.0, (f, st["segment"], round(float(gap.min()), 1))
+            seen += 1
+    assert seen > 100
+    assert 1 / (tl.FPS * sim.APART_S) < 0.36, "a third of their distance a frame"
+    assert sorted(k for _, k, _ in sim._files()) == sorted(2 * list(range(sim.ARROWS // 2)))
 
 
 def test_what_shines_is_declared():

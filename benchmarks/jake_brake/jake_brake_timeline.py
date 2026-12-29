@@ -275,7 +275,7 @@ SHOTS = [
     shot("H3-release", (8, "release"), "cyl", look("cyl", (40, -31, 40), 9, 7, 220, 0.12), part="exhaust valve", push=0.09),
     shot("H4-switch", (8, "only"), "dash", look("dash", (28, -110, 116), -7, 9, 470, 0.08), "3 BRAKING STAGES", subject=("dash switch",), push=0.05),
     shot("I1-recap", (9,), "cyl", look("cyl", (82, -31, 92), -9, 9, 266, 0.12), part="exhaust valve", push=0.08),
-    shot("I2-name", (9, "that's"), "cyl", look("cyl", (56, -31, 74), 11, 10, 330, 0.07), "COMPRESSION-RELEASE ENGINE BRAKE", part="cylinder", push=0.07),
+    shot("I2-name", (9, "that's"), "cyl", look("cyl", (56, -31, 98), 11, 10, 346, 0.07), "COMPRESSION-RELEASE ENGINE BRAKE", part="cylinder", push=0.07),
     shot("I3-jake", (9, "it's"), "engine", look("engine", (10, 30, 10), -6, 10, 1330, 0.075), "JAKE BRAKE", subject=("engine",), card_to=(9, "the"), push=0.05),
     shot(LOOP, (9, "and"), "road", OPEN, subject=("truck",), push=0.0, close=False, roll=OPEN_ROLL),
 ]

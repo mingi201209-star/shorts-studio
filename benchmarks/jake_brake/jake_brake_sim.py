@@ -95,10 +95,39 @@ def air_box(theta) -> tuple:
     return float(W.crown_z(theta)) + 2.0, -3.0
 
 
-COIL_R, COIL_TURNS = 54.0, 3.0
-WAY_OUT = np.array([(W.VALVE_X + 25.0, -10.0, -4.5), (W.VALVE_X + 19.0, -14.0, 7.0), (40.0, -20.0, 27.0), (66.0, -20.0, 54.0), (92.0, -20.0, 60.0), (150.0, -20.0, 60.0), (212.0, -20.0, 60.0), (330.0, -20.0, 60.0)])
+COIL_R, COIL_TURNS = 54.0, 2.0
+LANE = 8.5  # how far each of the two files of escaping arrows keeps from the port's middle (mm)
 OUT_S = 1.15  # seconds an arrow takes from the valve past the pipe's end
+IN_S = 0.62  # and from the pipe back in to the valve
 TO_VALVE_S = 0.16
+APART_S = 0.12  # the least time between two arrows of a file: they move a third of their distance a frame; at more than half the stream would seem to run backward
+
+
+@functools.lru_cache(maxsize=None)
+def _way_out(side):
+    """One file's way: round the open valve's head (side 1: on its right, -1: on its left and then behind its stem), along that side of the
+    port, out through the pipe."""
+    P = M.smooth_line([(x, z) for x, z, _ in G._PORT[:-1]] + [(330.0, G.PORT_Z)], 60)
+    T = np.gradient(P, axis=0)
+    T /= np.linalg.norm(T, axis=1, keepdims=True)
+    P = P + side * LANE * np.stack([T[:, 1], -T[:, 0]], 1)
+    P = P[np.maximum.accumulate(P[:, 1]) >= 22.0]
+    x = W.VALVE_X
+    return np.concatenate([[(x + side * 25.5, G.CUT + 5, -5.5), (x + side * 19.0, G.CUT + 5, 2.0), (x + side * 11.0, G.CUT + 8, 12.0)], np.stack([P[:, 0], np.full(len(P), G.CUT + 10.0), P[:, 1]], 1)])
+
+
+@functools.lru_cache(maxsize=None)
+def _files() -> list:
+    """(side, place in its file, how far it stands from the valve) of each arrow: half of them go round either side, the nearest first."""
+    S = _seeds()
+    far = {side: np.hypot(S[:, 0] - _way_out(side)[0, 0], S[:, 1] - _way_out(side)[0, 1]) for side in (1, -1)}
+    right = set(np.argsort(far[1] - far[-1], kind="stable")[:ARROWS // 2].tolist())
+    out = [None] * ARROWS
+    for side in (1, -1):
+        mine = [i for i in range(ARROWS) if (i in right) == (side == 1)]
+        for k, i in enumerate(sorted(mine, key=lambda i: far[side][i])):
+            out[i] = (side, k, float(far[side][i]))
+    return out
 
 
 def _along(path, u):
@@ -125,14 +154,9 @@ def _blend_turn(A, B, w):
     return _toward(z)
 
 
-def _way_out(i, w, r):
-    path = WAY_OUT.copy()
-    if i % 2:  # round the valve's other side
-        path[0, 0] -= 50.0
-        path[1, 0] -= 38.0
-    path[:, 1] += (r - 0.5) * 9.0
-    path[2:, 2] += (w - 0.5) * 13.0
-    return path
+def _grown(path, u) -> float:
+    """An arrow's size along the way out: small between the valve and its seat, full in the port."""
+    return 0.70 + 0.55 * ease(u * np.linalg.norm(np.diff(path, axis=0), axis=1).sum() / 34.0)
 
 
 def arrows(st) -> list:
@@ -144,63 +168,62 @@ def arrows(st) -> list:
     size = 1.42 - 0.52 * tight
     room = max(hi - lo - 9.0 * size, 0.0)
     out = []
-    for i, (x, y, w, r) in enumerate(_seeds()):
+    for i, (x, y, w, _) in enumerate(_seeds()):
+        side, k, far = _files()[i]
         if st["stage"] == "fill":
-            a = _filling(st, i, x, y, w, r)
+            a = _filling(st, side, k, (x, y, lo + 8.0 + w * max(hi - lo - 16.0, 0.0)))
             if a is not None:
                 out.append((i, *a))
             continue
-        z = lo + 4.5 * size + w * room
-        turn = math.acos(max(-1.0, min(1.0, st["up"])))
-        p, R, s, g = np.array([x, y, z]), M.rot("y", turn * (1 if i % 2 else -1)), size, st["glow"]
-        if st["coil"] > 0:  # the same arrows, standing along a coil between crown and head
+        p, s, g = np.array([x, y, lo + 4.5 * size + w * room]), size, st["glow"]
+        R = M.rot("x", math.acos(max(-1.0, min(1.0, st["up"]))))  # (turned over toward the lens, clear of its neighbours)
+        if st["coil"] > 0:  # the same arrows, standing along a coil between crown and head: its far half dimmer
             q = 2 * math.pi * COIL_TURNS * (i + 0.5) / ARROWS
-            c, t = np.array([COIL_R * math.cos(q), COIL_R * 0.62 * math.sin(q) + 8.0, lo + 4.0 + (max(hi - lo - 9.0, 1.0)) * (i + 0.5) / ARROWS]), np.array([-math.sin(q), 0.62 * math.cos(q), 0.12])
+            c, t = np.array([COIL_R * math.cos(q), COIL_R * 0.62 * math.sin(q) + 8.0, lo + 3.2 + max(hi - lo - 6.4, 1.0) * (i + 0.5) / ARROWS]), np.array([-math.sin(q), 0.62 * math.cos(q), 0.12])
             p, R = p + (c - p) * st["coil"], _blend_turn(R, _toward(t), st["coil"])
-            s = size * (1 + 0.15 * st["coil"])
+            s = size * (1 - 0.08 * st["coil"])
+            g *= 1 - 0.55 * st["coil"] * float(ease(0.5 + 2.0 * math.sin(q)))
         if st["gone"] is not None and st["gone"] > 0:
-            start = st["span"] * ((i * 0.618034) % 1.0)  # one after another, all of them gone after `span` seconds
-            t = st["gone"] - start
-            if t > 0:
-                path = _way_out(i, w, r)
-                if t < TO_VALVE_S:
-                    e = ease(t / TO_VALVE_S)
-                    p = p + (path[0] - p) * e
-                    R = _blend_turn(R, _toward((0.35 if i % 2 == 0 else -0.35, 0, 0.94)), e)
-                else:
-                    u = (t - TO_VALVE_S) / OUT_S
-                    if u >= 1:
-                        continue
-                    p, d = _along(path, u)
-                    R, s = _toward(d), 1.35
-                g = max(g, 1.0) * 1.2
+            due = TO_VALVE_S + (k + (0.5 if side < 0 else 0.0)) * max(st["span"] / (ARROWS / 2), APART_S)  # (one after another in two files)
+            t, path = st["gone"] - due, _way_out(side)
+            if due > st["span"] + TO_VALVE_S:  # those that will not get out in this shot go where they stand, one here and one there: the pressure falls
+                s *= 1 - ease((st["gone"] - st["span"] * (0.10 + 0.80 * ((i * 0.618034) % 1.0))) / 0.14)
+                if s < 0.05:
+                    continue
+            elif t < 0:
+                e = ease(1 + t / max(TO_VALVE_S, far / 330.0))
+                p = p + (path[0] - p) * e
+                R, s = _blend_turn(R, _toward((-0.35 * side, 0, 0.94)), e), s + (_grown(path, 0.0) - s) * e
+                g = g + (1.2 * max(g, 1.0) - g) * e
+            elif t >= OUT_S:
+                continue
+            else:
+                p, d = _along(path, t / OUT_S)
+                R, s, g = _toward(d), _grown(path, t / OUT_S), 1.2 * max(g, 1.0)
         out.append((i, p, R, s * st["air"], g))
     return out
 
 
-def _filling(st, i, x, y, w, r):
-    """The brake's first opening, on the intake stroke: gas from the exhaust pipe comes back in past the open valve and spreads in the cylinder."""
-    start = 0.95 * ((i * 0.618034) % 1.0)
-    t = st["drawn"] - start
-    if t <= 0:
+def _filling(st, side, k, goal):
+    """The brake's first opening, on the intake stroke: the gas that stands in the exhaust pipe comes back in past the open valve and spreads
+    in the cylinder. goal: the arrow's place there."""
+    path = _way_out(side)
+    path = path[path[:, 0] < 215.0][::-1]
+    u = (st["drawn"] + 0.5 - (k + (0.5 if side < 0 else 0.0)) * APART_S) / IN_S
+    if u <= 0:
         return None
-    path = _way_out(i, w, r)[::-1]
-    u = t / 0.50
     if u < 1:
         p, d = _along(path, u)
-        return p, _toward(d), 1.3, st["glow"] * 1.2
-    lo, hi = air_box(st["theta"])
+        return p, _toward(d), _grown(path, 1 - u), st["glow"] * 1.2 * float(ease(u / 0.12))
     e = ease((u - 1) / 0.7)
-    goal = np.array([x, y, lo + 8.0 + w * max(hi - lo - 16.0, 0.0)])
-    p = path[-1] + (goal - path[-1]) * e
-    return p, _toward((0, 0, -1.0)), 1.3, st["glow"]
+    return path[-1] + (np.asarray(goal) - path[-1]) * e, _toward((0, 0, -1.0)), 0.70 + 0.6 * e, st["glow"]
 
 
 # ---------------------------------------------------------------- the parts
 
 AIR = tuple(f"Air {i + 1}" for i in range(ARROWS))
 BURSTS = tuple(f"Burst {i + 1}" for i in range(G.SIX))
-PUFFS = tuple(f"Puff {i + 1}" for i in range(6))
+PUFFS = tuple(f"Puff {i + 1}" for i in range(3))
 CHEVRONS = tuple(f"Chevron {i + 1}" for i in range(9))
 WORK_AT = (-158.0, -78.0, -196.0)  # where the work bar stands: left of the bore, along the piston's way, its post before the saw's plane
 LINERS_LOW = -LIFT  # (the block hangs a hair under the head: faces that touch never share a plane)
@@ -259,7 +282,7 @@ _six = tuple(n for n in _engine_objects() if n[-1].isdigit())
 NAMES["dash"] = (*(n for n in NAMES["cyl"] if n not in ("Work bar", "Work fill")), "Dash", "Dash post", "Switch lever", "Solenoid", "Oil block", "Oil feed", "Oil way", "Dash cable")
 NAMES["engine"] = ("E block", "E liners", "E head", "E camshaft", "E rails", "E crank", "E flywheel", "E damper", "E manifold", "E stand", *_six, *BURSTS, *PUFFS, *AIR, *(f"Power dial {p}" for p in ("face", "band", "needle", "post")))
 NAMES["line"] = ("E block", "E liners", "E head", "E camshaft", "E rails", "E crank", "E flywheel", "E damper", "E manifold", *_six, *AIR, "Gearbox", "Propshaft", "Drive axle", "Line stands", *LINE_WHEELS, *CHEVRONS)
-NAMES["road"] = ("E panel block", "E liners", "E head", "E camshaft", "E rails", *_six, *BURSTS, *PUFFS, *AIR, "Panel", *TRUCK)
+NAMES["road"] = ("E panel block", "E liners", "E head", "E camshaft", "E rails", *_six, *BURSTS, *AIR, "Panel", *TRUCK)  # (no gust over the truck's own pipes: the panel stands right over their mouths)
 
 
 # ---------------------------------------------------------------- one cylinder
@@ -574,10 +597,6 @@ def road_pose(st) -> dict:
     for n, m in engine_pose(st, panel=True).items():
         out[n] = X @ m @ back
     out["Panel"] = X @ back
-    for k, at in enumerate(RD.STACKS):
-        for i, (u, g) in enumerate(puffs(float(st["theta"]))):
-            if g > 0.02:
-                out[PUFFS[3 * k + i]] = B @ mat((at[0], at[1], at[2] + 0.06 + 0.95 * u), None, (0.034 + 0.018 * u) / K)
     return out
 
 
@@ -612,10 +631,9 @@ def tints(st) -> dict:
             out[n] = (burst_at(th, i)[1] * 0.8, 0.0, 0.0, 1.0)
         for n in AIR:
             out[n] = (0.40, 0.0, 0.0, 1.0)
-        P = puffs(th)
-        for i, n in enumerate(PUFFS):
-            out[n] = (0.62 * P[i % 3][1], 0.0, 0.0, 1.0)
         if set_ == "engine":
+            for n, (_, g) in zip(PUFFS, puffs(th)):
+                out[n] = (0.62 * g, 0.0, 0.0, 1.0)
             out["Power dial band"] = (max(0.0, min(1.0, st["power"])), 1.0, 0.0, 1.0)
         out["E camshaft"] = (0.0, 0.0, 0.0, 1.0)
     return out

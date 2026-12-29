@@ -122,8 +122,6 @@ def twin_stacks():
     return T.merged((V, F), (V * (-1, 1, 1), [tuple(f)[::-1] for f in F]))
 
 
-STACKS = ((-0.86, 0.29, 3.62), (0.86, 0.29, 3.62))  # the two pipes' mouths
-
 # name: (geometry, material, sharp angle). The tractor's pieces are EP.74's own functions
 BODY = {
     "Truck trailer walls": (trailer_shell, "trailer paint", 30), "Truck trailer rails": (trailer_rails, "trailer rail", 30), "Truck trailer skirts": (trailer_skirts, "trailer skirt", 30), "Truck trailer frame": (trailer_frame, "truck frame", 30),

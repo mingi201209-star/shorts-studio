@@ -371,6 +371,7 @@ def port(points, y, m=48, n=20, deep=1.0):
     P = smooth_line(points, m)
     T = np.gradient(P[:, :2], axis=0)
     T /= np.linalg.norm(T, axis=1, keepdims=True)
+    T[[0, -1]] = np.round(T[[0, -1]])  # (its two rims are square to the axes: they stand on a seat and on a flange)
     N = np.stack([-T[:, 1], T[:, 0]], 1)
     q = np.linspace(0, math.pi, n + 1)
     V = np.concatenate([np.stack([P[:, 0] + P[:, 2] * math.cos(a) * N[:, 0], y + deep * P[:, 2] * math.sin(a), P[:, 1] + P[:, 2] * math.cos(a) * N[:, 1]], 1) for a in q])

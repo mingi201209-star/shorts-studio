@@ -116,7 +116,7 @@ def head():
         tubes.append(M.facing(M.cut(tube, lambda P, s=s: s * P[:, 0] - HX)[0], front))
         bore = M.turned([(8 + LIFT, 40.0), (8 + LIFT, DECK)], 20, a0=0.0, a1=math.pi, caps=False)
         tubes.append(M.facing(M.cut(M.moved(bore, (s * W.VALVE_X, CUT, 0)), _in_port(s))[1], front))
-    inner = M.merge(*tubes, *(M.facing(M.pocket(p, CUT, 17.0, 6.0), front) for p in WATER))
+    inner = M.merge(*tubes, *(M.facing(M.pocket(p, CUT, 17.0, 4.0), front) for p in WATER))  # (less than any corner's own radius: the floor's corners stay corners)
     y0, y1 = CUT, BACK
     top = M.face([(-HX, y0), (SHELF, y0), (SHELF, y1), (-HX, y1)], [M.circle((s * W.VALVE_X, y), 8 + LIFT, 40) for s in (1, -1) for y in (-W.VALVE_Y, W.VALVE_Y)], DECK, "z")
     low = M.face([(-HX, y0), (HX, y0), (HX, y1), (-HX, y1)], [M.circle((s * W.VALVE_X, y), 25 + LIFT, 56) for s in (1, -1) for y in (-W.VALVE_Y, W.VALVE_Y)], 0.0, "z")
@@ -538,7 +538,7 @@ def engine_head():
         z, x = np.asarray(V)[:, 2], np.asarray(V)[:, 0]
         return V, [f for f in F if not (z[list(f)].min() > 57.0 and np.ptp(x[list(f)]) < 17.0) and z[list(f)].max() > 6.5]  # (nor has it a floor: the seat is there)
 
-    inner = [open_top(M.facing(M.pocket(t, E_HEAD_Y, 34.0, 10.0), front)) for t in throats] + [M.facing(M.pocket(w, E_HEAD_Y, 14.0, 5.0), front) for w in water]
+    inner = [open_top(M.facing(M.pocket(t, E_HEAD_Y, 34.0, 4.0), front)) for t in throats] + [M.facing(M.pocket(w, E_HEAD_Y, 14.0, 5.0), front) for w in water]
     y1 = E_DEPTH + 12.0
     skin = M.merge(M.facing(M.face([(-E_HALF, E_HEAD_Y), (E_HALF, E_HEAD_Y), (E_HALF, y1), (-E_HALF, y1)], [M.circle((c + s * 31.0, E_HEAD_Y), 8.0 + LIFT, 24) for c in E_X for s in (-1, 1)], DECK, "z"), (0, 0, 1)),
                    M.facing(M.walls([(E_HALF, 0.0), (E_HALF, DECK)], E_HEAD_Y, y1), (1, 0, 0)), M.facing(M.walls([(-E_HALF, 0.0), (-E_HALF, DECK)], E_HEAD_Y, y1), (-1, 0, 0)),
