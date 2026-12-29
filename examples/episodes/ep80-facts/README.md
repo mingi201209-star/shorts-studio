@@ -59,7 +59,7 @@ where these do; otherwise the cuts are timed again.
 | L5 | "81 millivolts — 2.7 amps" | 0.081 V / 0.030 Ω = 2.7 A (= [A]'s own R3 = 81 mV/2.7 A = 30 mΩ) |
 | L5 | "right in the middle" | (3.5 + 1.75) / 2 = 2.625 A ≈ 2.7 A; [A] wording "in the middle of the current range" |
 | L1/L5 | "more than twice as fast" / "2.2 times faster" | f2 = 2.15–2.3 × f1; typ. 2.2 × f1 |
-| animation only | normal 1.5 Hz → fast 3.3 Hz (2.2×) | design choice for the pulse clocks — **not spoken**; the datasheet fixes the ratio, not the rate |
+| animation only | normal about 1.5 Hz → fast about 3.2 Hz (2.2×) | design choice for the pulse clocks — **not spoken**; the datasheet fixes the ratio, not the rate |
 
 ## Said, and not claimed
 
@@ -75,7 +75,7 @@ where these do; otherwise the cuts are timed again.
 - **`It never checks the bulb — only the current`** — datasheet p.4 pin 7: "The lamp current is monitored via an external shunt resistor R3 and an internal comparator K1…"; "Comparator K1's reference voltage is matched to the characteristics of filament lamps". No filament-sensing path exists in the application circuit.
 - **`Put in an LED that draws too little, and a good bulb reads as dead`** — SYLVANIA Load Equalizer FAQ: "Replacing an incandescent turn signal lamp with an LED replacement lamp reduces operating wattage and could be misinterpreted by the vehicle as a lamp failure, triggering 'Hyper-Flash' mode." The film says "draws too little" (the datasheet's threshold is current-based; minimum lamp load for flasher operation 1 W). **Not claimed:** that every LED retrofit does this, or any LED wattage.
 - **`That's the electronic flasher relay`** — the U643B is "used in relay-controlled automotive flashers" (datasheet description); the film's cutaway is a classic relay-controlled electronic flasher (chip + shunt + relay) as in the datasheet's Figure 1 application circuit. **Not claimed:** that every car has a separate replaceable flasher relay (many modern cars put this function in a body control module).
-- **Not claimed:** "hyperflash" as a technical term (never spoken); any specific car model; any flash rate in Hz (the animation's 1.5 Hz / 3.3 Hz clocks are design choices, not spoken); that the failure is always a broken filament (wiring/ground faults can do it too — the film shows a filament break as the example); the 5 W lamp; duty cycle; the chip part number (no "U643B" on screen); that the dashboard arrow is the turn-signal lamp itself.
+- **Not claimed:** "hyperflash" as a technical term (never spoken); any specific car model; any flash rate in Hz (the animation's 1.5 Hz / 3.2 Hz clocks are design choices, not spoken); that the failure is always a broken filament (wiring/ground faults can do it too — the film shows a filament break as the example); the 5 W lamp; duty cycle; the chip part number (no "U643B" on screen); that the dashboard arrow is the turn-signal lamp itself.
 
 ## Left out
 
