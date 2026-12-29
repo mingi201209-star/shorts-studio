@@ -92,6 +92,14 @@ def broken_heat(t, big, fine, wander: float = 0.17, grain: float = 0.05):
 HEAT_HOLD = 0.12  # below this heat the noises fade out
 
 
+def profile_place(x, r, along, outward):
+    """How far along a turned part's outline a point lies (mm, up to a constant for each straight piece): the way the tool went. x along the
+    axis and r from it; along and outward: the face's normal in the same two directions. Along the axis on a cylinder, across on a face,
+    down the slant on a cone, always a millimetre for a millimetre: the rings are as far apart on all three. look._Mat.turning is this in
+    nodes. (EP.76's machined() stretched one noise along the object's x: rings on nothing, smears on every face.)"""
+    return np.asarray(x) * outward - np.asarray(r) * along
+
+
 # ---------------------------------------------------------------- materials: one row of numbers each
 
 
@@ -100,19 +108,19 @@ class Cast:
     """A sand casting. Relief from three sizes (the pour's waves, the sand's grain, gas pits), rubbed bright on its outer edges, dirt inside."""
 
     tone: tuple = (0.150, 0.142, 0.135)
-    rough: float = 0.64
-    metallic: float = 0.70
+    rough: float = 0.55
+    metallic: float = 0.85
     wave_mm: float = 13.0
-    wave_deep_mm: float = 0.20
-    grain_mm: float = 0.85
-    grain_deep_mm: float = 0.085
-    pit_mm: float = 2.6  # how far apart the pits' cells are
-    pit_share: float = 0.42  # the share of cells that have one
-    pit_deep_mm: float = 0.24
-    edge_mm: float = 1.3  # how far in from an edge hands and tools have rubbed it
-    edge: float = 0.85
-    edge_tone: tuple = (0.42, 0.405, 0.385)
-    edge_rough: float = 0.36
+    wave_deep_mm: float = 0.24
+    grain_mm: float = 0.80
+    grain_deep_mm: float = 0.075
+    pit_mm: float = 3.6  # how far apart the pits' cells are
+    pit_share: float = 0.32  # the share of cells that have one
+    pit_deep_mm: float = 0.20
+    edge_mm: float = 1.2  # how far in from an edge hands and tools have rubbed it
+    edge: float = 0.70
+    edge_tone: tuple = (0.330, 0.320, 0.305)
+    edge_rough: float = 0.34
     dirt_mm: float = 5.0  # how far out of a corner the dirt reaches
     dirt: float = 0.80
     dirt_tone: tuple = (0.026, 0.021, 0.017)
@@ -133,7 +141,7 @@ class Turned:
     band_mm: float = 5.5  # the slow change from ring to ring, as the tool wears
     band: float = 0.14
     hair_mm: float = 0.24
-    hair: float = 0.10
+    hair: float = 0.07
     aniso: float = 0.60
     smear_mm: float = 20.0  # a hand's oil
     smear: float = 0.09
@@ -193,10 +201,10 @@ class Sawn:
     rough: float = 0.43
     metallic: float = 1.0
     pitch_mm: float = 0.55  # from one stroke of the blade to the next
-    deep_mm: float = 0.0045
-    mark: float = 0.07  # how much darker a stroke's shaded side is
+    deep_mm: float = 0.0032
+    mark: float = 0.045  # how much darker a stroke's shaded side is
     band_mm: float = 6.0
-    band: float = 0.055
+    band: float = 0.040
     bow_mm: float = 260.0  # the marks' radius: a blade's strokes are nearly straight, never ruled
     oil_mm: float = 30.0
     oil: float = 0.16
@@ -222,15 +230,15 @@ class Braid:
 class Paint:
     """Paint on something that lives in a garage: chipped on its edges to primer and steel, scratched, dusty on top, rust in the chips."""
 
-    tone: tuple = (0.155, 0.034, 0.026)
+    tone: tuple = (0.118, 0.032, 0.026)
     rough: float = 0.42
     metallic: float = 0.0
-    chip_mm: float = 9.0
+    chip_mm: float = 13.0
     chip: float = 0.55
     under: tuple = (0.150, 0.145, 0.138)
     rust_tone: tuple = (0.135, 0.052, 0.022)
     rust: float = 0.55
-    edge_mm: float = 7.0
+    edge_mm: float = 18.0
     dust_tone: tuple = (0.200, 0.190, 0.165)
     dust: float = 0.35
     dirt_mm: float = 45.0
@@ -239,20 +247,67 @@ class Paint:
     streak: float = 0.35  # oil and rust that has run down
 
 
+@dataclass(frozen=True)
+class Wood:
+    """Boards: the year's lines and the fibres along them, knots, oil soaked in, saw cuts, edges worn pale."""
+
+    tone: tuple = (0.150, 0.094, 0.052)
+    dark: tuple = (0.072, 0.042, 0.023)
+    rough: float = 0.66
+    metallic: float = 0.0
+    board_mm: float = 96.0
+    rings: float = 9.0  # how many of the year's lines a slow noise is cut into
+    fibre_mm: float = 1.7
+    deep_mm: float = 0.22
+    knot_mm: float = 210.0
+    knots: float = 0.35
+    edge_mm: float = 4.0
+    dirt_mm: float = 40.0
+    dirt: float = 0.75
+    oil_mm: float = 130.0
+    oil: float = 0.72
+    scuff: float = 0.55
+
+
+@dataclass(frozen=True)
+class Board:
+    """Corrugated cardboard."""
+
+    tone: tuple = (0.262, 0.178, 0.104)
+    rough: float = 0.86
+    metallic: float = 0.0
+    pale: tuple = (0.400, 0.305, 0.205)
+    flute_mm: float = 6.6
+    flute: float = 0.035
+    flute_deep_mm: float = 0.07
+    stain_mm: float = 150.0
+    stain: float = 0.55
+    edge_mm: float = 4.5
+    dirt_mm: float = 45.0
+    dirt: float = 0.65
+    scuff: float = 0.35
+    tape_tone: tuple = (0.360, 0.245, 0.120)
+
+
 CAST_IRON = Cast()
 TURNED_STEEL = Turned()
 TEMPERED_STEEL = Tempered()
 AGED_BRASS = Yellow()
-AGED_BRONZE = Yellow(tone=(0.560, 0.330, 0.185), film_tone=(0.170, 0.078, 0.038), film=0.70, spot_tone=(0.060, 0.030, 0.018), green=0.05, rough=0.34)
+AGED_BRONZE = Yellow(tone=(0.470, 0.305, 0.160), film_tone=(0.155, 0.084, 0.044), film=0.74, spot_tone=(0.060, 0.033, 0.020), green=0.05, rough=0.34)
 SAWN_STEEL = Sawn()
 BRAIDED_HOSE = Braid()
-BRAIDED_NYLON = Braid(tone=(0.034, 0.034, 0.037), gap_tone=(0.010, 0.010, 0.010), rough=0.62, metallic=0.0, strands=18, wires=4, deep_mm=0.16, dirt=0.25, tracer=(0.320, 0.045, 0.030))
+BRAIDED_NYLON = Braid(tone=(0.034, 0.034, 0.037), gap_tone=(0.010, 0.010, 0.010), rough=0.62, metallic=0.0, strands=18, wires=4, deep_mm=0.16, dirt=0.25, tracer=(0.165, 0.034, 0.024))
 TOOL_CHEST_PAINT = Paint()
-OIL_CAN_TIN = Paint(tone=(0.050, 0.085, 0.110), rough=0.36, chip_mm=6.0, chip=0.50, under=(0.330, 0.325, 0.310), edge_mm=3.5, dirt_mm=22.0, rust=0.65, streak=0.70)
+OIL_CAN_TIN = Paint(tone=(0.050, 0.085, 0.110), rough=0.36, chip_mm=8.0, chip=0.50, under=(0.300, 0.295, 0.280), edge_mm=8.0, dirt_mm=22.0, rust=0.65, streak=0.70)
+RACK_PAINT = Paint(tone=(0.040, 0.052, 0.058), rough=0.50, chip_mm=14.0, chip=0.72, under=(0.110, 0.070, 0.048), rust=0.85, edge_mm=20.0, dust=0.45, streak=0.30)
+BENCH_WOOD = Wood()
+CRATE_WOOD = Wood(tone=(0.300, 0.205, 0.112), dark=(0.165, 0.099, 0.049), rough=0.80, deep_mm=0.34, knots=0.60, knot_mm=150.0, oil=0.22, dirt=0.60, scuff=0.30)
+CARDBOARD = Board()
 
 PRESETS = {
     "cast_iron": CAST_IRON, "turned_steel": TURNED_STEEL, "tempered_steel": TEMPERED_STEEL, "aged_brass": AGED_BRASS, "aged_bronze": AGED_BRONZE,
     "sawn_steel": SAWN_STEEL, "braided_hose": BRAIDED_HOSE, "braided_nylon": BRAIDED_NYLON, "tool_chest_paint": TOOL_CHEST_PAINT, "oil_can_tin": OIL_CAN_TIN,
+    "tyre_rack": RACK_PAINT, "bench_wood": BENCH_WOOD, "crate": CRATE_WOOD, "cardboard": CARDBOARD,
 }
 SMALLEST_MM = 0.20  # a mark on a metal is never drawn finer than this (it would be under two pixels in a close-up)
 WEAR_MARK = "detail"  # what look.py writes in mt["realism_wear"]: realism/look.wear_material leaves such a material alone
@@ -274,7 +329,7 @@ def preset_problems(name: str, p) -> list[str]:
         elif f.name.endswith("deep_mm"):
             if not 0.0 < v <= 0.5:
                 out.append(f"{name}.{f.name}: {v} mm deep")
-        elif isinstance(v, float) and f.name != "lay_deg" and not 0.0 <= v <= 1.0:
+        elif isinstance(v, float) and f.name not in ("lay_deg", "rings") and not 0.0 <= v <= 1.0:
             out.append(f"{name}.{f.name}: {v} is not a share")
     if not 0.12 <= p.rough <= 0.92:
         out.append(f"{name}.rough: {p.rough}: a mirror or a chalk")

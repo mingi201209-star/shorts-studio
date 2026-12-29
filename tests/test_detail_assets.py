@@ -2,10 +2,15 @@
 look.py's and props.py's pictures are benchmarks/detail/demo_still.py's (docs/detail-assets.md)."""
 from __future__ import annotations
 
+import ast
 import dataclasses
 import functools
+import importlib
 import math
+import sys
 from pathlib import Path
+from types import SimpleNamespace as NS
+from unittest.mock import MagicMock
 
 import numpy as np
 import pytest
@@ -124,6 +129,18 @@ def test_brass_and_bronze_and_steel_are_told_apart():
     assert r2 / g2 > r / g, "bronze is the redder one"
     assert max(P.CAST_IRON.tone) < 0.4 * min(P.TURNED_STEEL.tone), "a casting is much darker than a turned face"
     assert P.CAST_IRON.rough > P.SAWN_STEEL.rough > P.TURNED_STEEL.rough
+
+
+def test_the_rings_are_as_far_apart_on_a_face_a_bore_and_a_cone():
+    """EP.79's 1st review: smears that run straight down a face, no tool marks. A place along the profile gives rings on all of them."""
+    for a, b in (((0, 10), (0, 40)), ((5, 20), (35, 20)), ((0, 10), (20, 30)), ((0, 30), (20, 10)), ((3, 12), (9, 40))):
+        (x0, r0), (x1, r1) = a, b
+        long = math.hypot(x1 - x0, r1 - r0)
+        for side in (1, -1):  # (looking out of the metal on either side of the line: a shaft and its bore)
+            along, outward = side * (r0 - r1) / long, side * (x1 - x0) / long
+            t = np.linspace(0, 1, 9)
+            s = P.profile_place(x0 + t * (x1 - x0), r0 + t * (r1 - r0), along, outward)
+            assert np.allclose(np.abs(np.diff(s)), long / 8), "a millimetre along the outline is a millimetre between rings"
 
 
 # ---------------------------------------------------------------- params: sizes
@@ -485,3 +502,233 @@ def test_a_circle_of_bolts():
 
 def test_every_budget_has_its_part():
     assert set(G.PARTS) | {"garage"} == set(P.POLY_BUDGET)
+
+
+# ---------------------------------------------------------------- look: the materials, put together without Blender
+
+
+class Socket:
+    def __init__(self, node, key):
+        self.node, self.key, self.default_value, self.links = node, key, 0.0, []
+
+
+class Sockets(dict):
+    """Every name and every number is a socket, as long as it is no property of the node."""
+
+    def __init__(self, node):
+        super().__init__()
+        self.node = node
+
+    def __getitem__(self, key):
+        return [self[i] for i in range(key.stop)] if isinstance(key, slice) else super().__getitem__(key)
+
+    def __missing__(self, key):
+        self[key] = Socket(self.node, key)
+        return self[key]
+
+    def __contains__(self, key):
+        return not hasattr(Node, key)
+
+
+class Node:
+    operation = use_clamp = data_type = blend_type = interpolation_type = noise_dimensions = vector_type = convert_from = convert_to = None
+    samples = inside = only_local = uv_map = attribute_name = space = None
+
+    def __init__(self, kind):
+        self.bl_idname = self.name = kind
+        self.type = {"ShaderNodeBsdfPrincipled": "BSDF_PRINCIPLED", "ShaderNodeOutputMaterial": "OUTPUT_MATERIAL"}.get(kind, kind)
+        self.inputs, self.outputs = Sockets(self), Sockets(self)
+        elements = [NS(position=0.0, color=(0, 0, 0, 1)), NS(position=1.0, color=(1, 1, 1, 1))]
+        self.color_ramp = NS(interpolation="", elements=type("Elements", (list,), {"new": lambda own, at: own.append(NS(position=at, color=None))})(elements))
+
+
+class Nodes(list):
+    def new(self, kind):
+        self.append(Node(kind))
+        return self[-1]
+
+    def __getitem__(self, key):
+        return next(n for n in self if n.name == key) if isinstance(key, str) else super().__getitem__(key)
+
+
+class Links:
+    def new(self, a, b):
+        assert isinstance(a, Socket) and isinstance(b, Socket), (a, b)
+        b.links = [NS(from_socket=a, to_socket=b)]
+
+    def remove(self, link):
+        link.to_socket.links = []
+
+
+class Material(dict):
+    """A material as bpy.data.materials.new gives it."""
+
+    use_nodes = False
+
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
+        self.node_tree = NS(nodes=Nodes(), links=Links())
+        b = self.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
+        b.name, b.inputs["Base Color"].default_value = "Principled BSDF", (0.8, 0.8, 0.8, 1.0)
+        self.node_tree.nodes.new("ShaderNodeOutputMaterial")
+
+    __hash__ = object.__hash__
+
+
+@pytest.fixture
+def without_blender(monkeypatch):
+    """The bpy modules on a machine without Blender; afterwards none of what they were imported into is left for another test."""
+    bpy = MagicMock()
+    bpy.data.materials.new = Material
+    for name, fake in (("bpy", bpy), ("bmesh", MagicMock()), ("mathutils", MagicMock())):
+        monkeypatch.setitem(sys.modules, name, fake)
+    before = set(sys.modules)
+    yield lambda name: importlib.import_module(name)
+    for name in set(sys.modules) - before:
+        if name.startswith("benchmarks"):
+            module, (parent, _, child) = sys.modules.pop(name), name.rpartition(".")
+            if getattr(sys.modules.get(parent), child, None) is module:
+                delattr(sys.modules[parent], child)
+
+
+@pytest.fixture
+def look(without_blender):
+    return without_blender("benchmarks.detail.look")
+
+
+def upstream(socket):
+    """Every node a socket's value comes from."""
+    seen, todo = [], [k.from_socket.node for k in socket.links]
+    while todo:
+        n = todo.pop()
+        if n not in seen:
+            seen.append(n)
+            todo += [k.from_socket.node for s in n.inputs.values() for k in s.links]
+    return seen
+
+
+def principled(mt):
+    return mt.node_tree.nodes["Principled BSDF"]
+
+
+def test_every_row_has_its_material(look):
+    assert set(look.BUILDERS) == set(P.PRESETS)
+    for name in ("cast_iron", "turned_steel", "tempered_steel", "aged_brass", "aged_bronze", "sawn_steel", "as_sawn", "braided_hose_material",
+                 "tool_chest_paint", "oil_can_tin", "bench_wood", "crate", "cardboard", "tyre_rack", "apply", "obj"):
+        assert callable(getattr(look, name)) and getattr(look, name).__doc__, name
+
+
+@pytest.mark.parametrize("kind", sorted(P.PRESETS))
+def test_a_material_is_put_together(kind, look):
+    mt = look.BUILDERS[kind]()
+    b = principled(mt)
+    assert mt.name.startswith("Detail ") and all(b.inputs[k].links for k in ("Base Color", "Normal"))
+    assert b.inputs["Roughness"].links or b.inputs["Roughness"].default_value == P.PRESETS[kind].rough
+    kinds = [n.bl_idname for n in mt.node_tree.nodes]
+    assert "ShaderNodeTexImage" not in kinds, "no scan: a render box needs no file for it"
+    assert kinds.count("ShaderNodeAmbientOcclusion") <= 2 and "ShaderNodeBevel" not in kinds
+
+
+@pytest.mark.parametrize("kind", sorted(P.PRESETS))
+def test_every_number_of_a_row_is_used(kind, look, monkeypatch):
+    """A number that no material reads is a promise nobody keeps."""
+    read = set()
+
+    class Spy:
+        def __init__(self, p):
+            self.p = p
+
+        def __getattr__(self, name):
+            read.add(name)
+            return getattr(self.p, name)
+
+    monkeypatch.setattr(look, "replace", lambda p, **kw: Spy(dataclasses.replace(p, **kw)))
+    look.BUILDERS[kind](**({"tape": ("y", 0.0, 50.0)} if kind == "cardboard" else {}))
+    assert {f.name for f in dataclasses.fields(P.PRESETS[kind])} <= read
+
+
+@pytest.mark.parametrize("kind", sorted(P.PRESETS))
+def test_no_rays_in_the_relief(kind, look):
+    """Blender works a bump's height out three times for every look at a point: an edge's rays in there cost three times as much."""
+    for n in look.BUILDERS[kind]().node_tree.nodes:
+        if n.bl_idname == "ShaderNodeBump":
+            assert "ShaderNodeAmbientOcclusion" not in [m.bl_idname for m in upstream(n.inputs["Height"])]
+            assert n.inputs["Distance"].default_value in (P.UNIT, P.MM), "as deep as the row says, in the part's own millimetres"
+
+
+def test_the_marks_keep_their_size_when_a_part_is_drawn_larger(look):
+    scale = lambda mt: next(n.inputs["Scale"].default_value for n in mt.node_tree.nodes if n.operation == "SCALE")  # noqa: E731
+    assert scale(look.cast_iron()) == pytest.approx(1 / 0.0025) and scale(look.cast_iron(unit=P.MM)) == pytest.approx(1000.0)
+    assert scale(look.tool_chest_paint()) == pytest.approx(1000.0), "a prop is drawn at its real size"
+
+
+def test_a_row_can_be_changed_by_name(look):
+    assert principled(look.cast_iron("Housing", rough=0.7, tone=(0.4, 0.4, 0.4))).inputs["Roughness"].default_value == 0.7
+    with pytest.raises(TypeError):
+        look.cast_iron(shine=3.0)
+    with pytest.raises(ValueError):
+        look.tempered_steel(field="sideways")
+    with pytest.raises(ValueError):
+        look.braided_hose_material(strands=13)
+
+
+def test_the_wear_layer_keeps_its_hands_off(look, without_blender):
+    """classify() would call them metal and paint whatever their names, and scratch them over (EP.79: "Sawn hub" got the curly scratches)."""
+    from benchmarks.realism import params as RP
+
+    RL = without_blender("benchmarks.realism.look")
+    for kind in P.PRESETS:
+        mt = look.BUILDERS[kind]()
+        assert mt["realism_wear"] == P.WEAR_MARK
+        assert RP.classify(P.PRESETS[kind].metallic, P.PRESETS[kind].rough, P.PRESETS[kind].tone, name=mt.name) in ("metal", "paint", "rubber")
+        before = len(mt.node_tree.nodes)
+        assert RL.wear_material(mt, "metal", 1.0, True, 4.0) is False and len(mt.node_tree.nodes) == before
+
+
+def test_apply_makes_a_material_over_in_place(look):
+    mt = Material("Housing iron")
+    assert look.apply(mt, "cast_iron", rust=0.0) is mt and mt.name == "Housing iron" and mt["realism_wear"] == P.WEAR_MARK
+    n = len(mt.node_tree.nodes)
+    look.apply(mt, "cast_iron")
+    assert len(mt.node_tree.nodes) == n, "nothing of the old one is left"
+    assert principled(mt).inputs["Base Color"].links
+
+
+def test_the_temper_ramp_is_the_tables(look):
+    ramp = next(n for n in look.tempered_steel().node_tree.nodes if n.bl_idname == "ShaderNodeValToRGB").color_ramp
+    assert [(e.position, tuple(e.color[:3])) for e in ramp.elements] == [(t, c) for t, c in P.TEMPER]
+    for field in look.HEAT:
+        mt = look.tempered_steel(field=field)
+        kinds = {n.bl_idname for n in mt.node_tree.nodes}
+        assert ("ShaderNodeAttribute" in kinds) == (field == "attribute") and ("ShaderNodeObjectInfo" in kinds) == (field == "object")
+
+
+def test_a_sawn_face_has_no_rays_no_scratches_and_one_direction(look):
+    kinds = [n.bl_idname for n in look.sawn_steel().node_tree.nodes]
+    assert "ShaderNodeAmbientOcclusion" not in kinds and "ShaderNodeTexWhiteNoise" not in kinds, "nothing scattered on it"
+    lines = [n for n in look.sawn_steel().node_tree.nodes if n.noise_dimensions == "1D"]
+    assert len(lines) == 2 and lines[0].inputs["Scale"].default_value == pytest.approx(1 / P.SAWN_STEEL.pitch_mm)
+
+
+def test_a_saw_can_cut_a_material_that_is_there(look):
+    mt = look.cast_iron("Housing")
+    skin = principled(mt).inputs["Base Color"].links[0].from_socket.node
+    assert look.as_sawn(mt, facing="y", tone=(0.4, 0.4, 0.4)) is mt
+    b = principled(mt)
+    for k in ("Base Color", "Roughness", "Metallic", "Normal"):
+        assert b.inputs[k].links, k
+    assert skin in upstream(b.inputs["Base Color"]), "its skin is still there beside the cut"
+    whole = look.as_sawn(look.cast_iron("Slab"))
+    assert skin.bl_idname and "ShaderNodeAmbientOcclusion" not in [n.bl_idname for n in upstream(principled(whole).inputs["Base Color"])], "all of it cut: nothing of the skin"
+    assert not principled(whole).inputs["Metallic"].links and principled(whole).inputs["Metallic"].default_value == P.SAWN_STEEL.metallic
+    plain = Material("Plain")
+    plain["realism_wear"] = None
+    assert look.as_sawn(plain, facing="x")["realism_wear"] == P.WEAR_MARK
+
+
+def test_no_model_and_no_letters_in_the_package():
+    for path in PACKAGE.glob("*.py"):
+        tree = ast.parse(path.read_text())
+        assert ast.get_docstring(tree), path.name
+        assert not any(isinstance(n, ast.Attribute) and n.attr in ("text_add", "FONT") for n in ast.walk(tree)), "no text object"
