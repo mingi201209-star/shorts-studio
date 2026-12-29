@@ -147,6 +147,25 @@ class _Mat:
         a, b, _ = self.split(cell.outputs["Color"])
         return self.vector("LENGTH", self.vector("SUBTRACT", self.vector("FRACTION", p), middle)), cell.outputs["Value"], self.math("FRACT", self.mul(self.add(a, b), 7.3))
 
+    # what the lens can still draw
+
+    _pixel = None
+
+    def pixel(self):
+        """How many of the part's millimetres one pixel of the picture covers here. Read while rendering from the scene's own camera and
+        picture size, so every shot has its own. (For a lens fitted to the picture's width, as the films' are.)"""
+        if self._pixel is None:
+            own = [_n(self.mt, "ShaderNodeAttribute", attribute_type="VIEW_LAYER", attribute_name=k).outputs["Fac"] for k in P.LENS]
+            far = _n(self.mt, "ShaderNodeCameraData").outputs["View Distance"]
+            self._pixel = self.math("DIVIDE", self.mul(far, own[0], 100.0 / self.unit), self.math("MAXIMUM", self.mul(*own[1:]), 1e-6))
+        return self._pixel
+
+    def drawn(self, mm, span=None):
+        """0..1: how much of a mark this wide is drawn: all of it from span[1] pixels up, none below span[0] (params.drawn, the same curve).
+        What is finer than a pixel is no detail: it is one more noise for the denoiser to guess at, and would shimmer on a part that turns."""
+        none, whole = span or P.DRAWN
+        return self.ramp(self.mul(self.pixel(), 1.0 / mm), 1.0 / whole, 1.0 / none, 1.0, 0.0)
+
     # where a thing has been touched, and where not
 
     def _open(self, mm, inside, alone):
@@ -177,7 +196,7 @@ class _Mat:
             d, a, _ = self.scatter(self.mm, size, turn, 0.8, 7.0 * k)
             one = self.mul(self.ramp(d, rho, 0.35 * rho), self.ramp(a, 0.30, 0.95))
             out = one if out is None else self.math("MAXIMUM", out, one)
-        return self.mul(out, self.ramp(self.noise(3.2 * long_mm, 1.0), 0.40, 0.62), share)
+        return self.mul(out, self.ramp(self.noise(3.2 * long_mm, 1.0), 0.40, 0.62), self.drawn(wide_mm, P.DRAWN_HAIR), share)
 
     # what a lathe leaves
 
@@ -215,10 +234,36 @@ class _Mat:
 
     def done(self, colour=None, rough=None, metallic=None, normal=None):
         b = R.bsdf(self.mt)
+        if rough is not None:
+            rough = _one_side(self.mt, rough, self.p.rough)
         for v, name in ((colour, "Base Color"), (rough, "Roughness"), (metallic, "Metallic"), (normal, "Normal")):
             if v is not None:
                 _l(self.mt, v, b.inputs[name])
         return self.mt
+
+
+STEADY = "Steady roughness"
+
+
+def _one_side(mt, rough, made_with):
+    """A roughness held on one side of a mirror's edge, wherever its marks would take it (params.MIRROR says why)."""
+    out = M(mt, "MAXIMUM", rough, P.MATT) if made_with >= P.MIRROR else M(mt, "MINIMUM", M(mt, "MAXIMUM", rough, 0.06), P.POLISHED)
+    out.node.name = STEADY
+    return out
+
+
+def steady(mt) -> int:
+    """The same for a metal that is there already, of an older film too: its roughness stays on the side it was made with, whatever its
+    textures and the wear layer do to it. In a renderer, after realism.upgrade(): `for mt in bpy.data.materials: steady(mt)`. EP.79's sawn
+    faces lose the stains the reviews kept naming, and nothing else changes. Returns how many shaders needed it (a second call: none)."""
+    count = 0
+    for b in [n for n in mt.node_tree.nodes if n.type == "BSDF_PRINCIPLED"] if mt.node_tree else ():
+        rough, metal = b.inputs["Roughness"], b.inputs["Metallic"]
+        if not rough.links or not (metal.links or metal.default_value >= 0.5) or rough.links[0].from_socket.node.name.startswith(STEADY):
+            continue  # (one number all over, or no metal: Cycles always hands on its own colour)
+        _l(mt, _one_side(mt, rough.links[0].from_socket, rough.default_value), rough)
+        count += 1
+    return count
 
 
 def _times(c, k):
@@ -250,7 +295,7 @@ def cast_iron(name="Detail cast iron", *, unit: float = P.UNIT, neighbours: bool
     rough = m.mixf(m.math("MAXIMUM", edge, m.mul(scuff, 0.7)), rough, p.edge_rough)
     rough = m.mixf(dirt, rough, 0.58)
     metal = m.mul(m.mixf(edge, m.mul(p.metallic, m.less(1.0, m.mul(dark, 0.8))), 1.0), m.less(1.0, m.mul(rust, 0.7)))
-    heights = m.mul(m.wide(big), p.wave_deep_mm), m.mul(m.wide(sand), p.grain_deep_mm), m.mul(pit, -p.pit_deep_mm)
+    heights = m.mul(m.wide(big), p.wave_deep_mm), m.mul(m.wide(sand), m.drawn(p.grain_mm), p.grain_deep_mm), m.mul(pit, -p.pit_deep_mm)
     return m.done(col, rough, metal, m.relief(*heights, worn=m.mul(edge, 0.75)))
 
 
@@ -260,13 +305,17 @@ def cast_iron(name="Detail cast iron", *, unit: float = P.UNIT, neighbours: bool
 def _lathe_marks(m, p, axis):
     """(place along the profile, colour's factor, roughness, height): rings from the feed, slow bands, hairs along the rings."""
     s, r, x, round_ = m.turning(axis)
-    feed = m.line(s, p.feed_mm, 2.0, 0.6)
+    seen = m.drawn(p.feed_mm)
+    feed = m.mul(m.less(m.line(s, p.feed_mm, 1.0, 0.5), 0.5), seen)
     band = m.line(s, p.band_mm, 3.0)
     hair = m.noise(1.0, 2.0, 0.6, at=m.vector("ADD", m.vector("SCALE", round_, Scale=3.2), m.vector("SCALE", m.join(s, m.mul(s, 0.31), 0.0), Scale=1.0 / p.hair_mm)))
+    hair = m.mul(m.less(hair, 0.5), m.drawn(p.hair_mm))
     smear = m.ramp(m.noise(p.smear_mm, 5.0, 0.6), 0.38, 0.72)
-    shade = m.add(1.0, m.mul(m.less(band, 0.5), 2.0 * p.band), m.mul(m.less(feed, 0.5), 0.8 * p.band), m.mul(m.less(hair, 0.5), 2.0 * p.hair), m.mul(smear, -p.smear))
-    rough = m.add(p.rough, m.mul(m.less(feed, 0.5), 0.10), m.mul(m.less(hair, 0.5), 0.22), m.mul(m.less(band, 0.5), 0.10), m.mul(smear, p.smear))
-    height = m.mul(m.wide(feed), p.feed_deep_mm)
+    shade = m.add(1.0, m.mul(m.less(band, 0.5), 2.0 * p.band), m.mul(feed, 2.0 * p.ring), m.mul(hair, 2.0 * p.hair), m.mul(smear, -p.smear))
+    # The rings are drawn in the colour and the relief, which the denoiser is shown, more than in the roughness, which it has to guess at.
+    # (Rings too fine for the picture still spread the light: they turn into roughness.)
+    rough = m.add(p.rough, m.mul(feed, 0.08), m.mul(hair, 0.16), m.mul(m.less(band, 0.5), 0.10), m.mul(smear, p.smear), m.mul(m.less(1.0, seen), 4.0 * p.feed_deep_mm))
+    height = m.mul(feed, 2.4 * p.feed_deep_mm)
     m.stretch(round_, p.aniso)
     return (s, r, x), shade, rough, height
 
@@ -280,7 +329,7 @@ def _steel(m, p, axis, neighbours, colour=None):
     col = m.mix(m.math("MAXIMUM", edge, scuff), col, _times(p.tone, 1.35))
     col = m.mix(dirt, col, p.dirt_tone)
     rough = m.add(rough, m.mul(scuff, 0.16), m.mul(dirt, 0.24), m.mul(edge, -0.05))
-    return m.done(col, m.math("MAXIMUM", rough, 0.10), m.less(p.metallic, m.mul(dirt, 0.6)), m.relief(height))
+    return m.done(col, rough, m.less(p.metallic, m.mul(dirt, 0.6)), m.relief(height))
 
 
 def turned_steel(name="Detail turned steel", *, axis: str = "x", unit: float = P.UNIT, neighbours: bool = False, **kw):
@@ -304,7 +353,7 @@ def plated_steel(name="Detail plated steel", *, unit: float = P.UNIT, neighbours
     col = m.mix(dirt, col, p.dirt_tone)
     rough = m.add(p.rough, m.mul(m.less(cloud, 0.5), 0.9 * p.cloud), m.mul(film, 0.20), m.mul(dirt, 0.24), m.mul(edge, -0.08), m.mul(scuff, 0.10))
     metal = m.math("MULTIPLY", p.metallic, m.less(1.0, m.math("MAXIMUM", m.mul(dirt, 0.65), m.mul(film, 0.55))))
-    return m.done(col, m.math("MAXIMUM", rough, 0.12), metal, m.relief(m.mul(m.wide(m.noise(p.dimple_mm, 3.0, 0.6)), p.dimple_deep_mm)))
+    return m.done(col, rough, metal, m.relief(m.mul(m.wide(m.noise(p.dimple_mm, 3.0, 0.6)), m.drawn(p.dimple_mm), p.dimple_deep_mm)))
 
 
 HEAT = ("radial", "along", "attribute", "object")
@@ -357,7 +406,7 @@ def tempered_steel(name="Detail tempered steel", *, axis: str = "x", field: str 
 def _yellow(name, p, axis, unit, neighbours):
     m = _Mat(name, p, unit)
     s, r, x, round_ = m.turning(axis)
-    feed = m.line(s, p.feed_mm, 2.0, 0.6)
+    feed = m.mul(m.less(m.line(s, p.feed_mm, 1.0, 0.5), 0.5), m.drawn(p.feed_mm))
     m.stretch(round_, p.aniso)
     cloud = m.add(m.mul(m.noise(p.film_mm, 5.0, 0.62), 0.75), m.mul(m.noise(0.16 * p.film_mm, 4.0, 0.6), 0.25))
     tide = m.mul(m.ramp(m.math("ABSOLUTE", m.less(cloud, 0.545)), 0.022, 0.0), p.tide)  # (a dried stain is darkest along its own edge)
@@ -367,7 +416,7 @@ def _yellow(name, p, axis, unit, neighbours):
     spot = m.mul(m.ramp(m.math("DIVIDE", ragged, m.ramp(b, 0.0, 1.0, 0.10, 0.34)), 1.0, 0.25), m.math("LESS_THAN", a, 0.55), p.spot)
     edge, dirt, scuff = m.mul(m.edge(p.edge_mm), p.edge), m.mul(m.corner(p.dirt_mm, neighbours), p.dirt), m.scuffs(p.scuff, 7.0, 0.15)
     rub = m.math("MAXIMUM", edge, m.mul(scuff, 0.9))
-    shade = m.add(1.0, m.mul(m.less(feed, 0.5), 0.16))
+    shade = m.add(1.0, m.mul(feed, 0.16))
     col = m.mix(film, p.tone, p.film_tone)
     col = m.mix(spot, col, p.spot_tone)
     col = m.mix(1.0, col, m.join(shade, shade, shade), "MULTIPLY")
@@ -375,9 +424,9 @@ def _yellow(name, p, axis, unit, neighbours):
     col = m.mix(rub, col, _times(p.tone, 1.12))
     col = m.mix(dirt, col, p.dirt_tone)
     col = m.mix(m.math("MINIMUM", green, 0.8), col, p.green_tone)
-    rough = m.add(p.rough, m.mul(film, 0.20), m.mul(spot, 0.22), m.mul(dirt, 0.18), m.mul(rub, -0.06), m.mul(m.less(feed, 0.5), 0.12))
+    rough = m.add(p.rough, m.mul(film, 0.20), m.mul(spot, 0.22), m.mul(dirt, 0.18), m.mul(rub, -0.06), m.mul(feed, 0.12))
     metal = m.math("MULTIPLY", p.metallic, m.less(1.0, m.math("MAXIMUM", m.mul(dirt, 0.70), m.mul(spot, 0.35))))
-    return m.done(col, m.math("MAXIMUM", rough, 0.12), metal, m.relief(m.mul(m.wide(feed), p.feed_deep_mm)))
+    return m.done(col, rough, metal, m.relief(m.mul(feed, 2.4 * p.feed_deep_mm)))
 
 
 def aged_brass(name="Detail aged brass", *, axis: str = "x", unit: float = P.UNIT, neighbours: bool = False, **kw):
@@ -401,12 +450,12 @@ def _saw(m, p, across, colour):
     z = m.vector("DOT_PRODUCT", m.mm, A)
     rest = m.vector("LENGTH", m.vector("SUBTRACT", m.vector("SUBTRACT", m.mm, m.vector("MULTIPLY", m.mm, A)), tuple(0.0 if a else 31.0 for a in A)))
     s = m.add(z, m.math("DIVIDE", m.mul(rest, rest), 2.0 * p.bow_mm))  # (a stroke is an arc of a large circle)
-    stroke, band = m.line(s, p.pitch_mm, 2.0, 0.5), m.line(s, p.band_mm, 2.0)
+    stroke, band = m.mul(m.less(m.wide(m.line(s, p.pitch_mm, 2.0, 0.5)), 0.5), m.drawn(p.pitch_mm)), m.line(s, p.band_mm, 2.0)
     oil = m.mul(m.ramp(m.noise(p.oil_mm, 2.0, 0.45), 0.36, 0.70), p.oil)
-    shade = m.add(1.0, m.mul(m.less(m.wide(stroke), 0.5), 2.0 * p.mark), m.mul(m.less(m.wide(band), 0.5), 2.0 * p.band), m.mul(oil, -1.0))
+    shade = m.add(1.0, m.mul(stroke, 2.0 * p.mark), m.mul(m.less(m.wide(band), 0.5), 2.0 * p.band), m.mul(oil, -1.0))
     col = m.mix(1.0, colour, m.join(shade, shade, shade), "MULTIPLY")
-    rough = m.add(p.rough, m.mul(m.less(stroke, 0.5), 0.10), m.mul(oil, -0.35))
-    return col, rough, m.relief(m.mul(m.wide(stroke), p.deep_mm)), m.vector("NORMALIZE", m.vector("CROSS_PRODUCT", m.facing(), A))
+    rough = m.add(p.rough, m.mul(stroke, 0.04), m.mul(oil, -0.35))
+    return col, rough, m.relief(m.mul(stroke, p.deep_mm)), m.vector("NORMALIZE", m.vector("CROSS_PRODUCT", m.facing(), A))
 
 
 def sawn_steel(name="Detail sawn steel", *, across: str = "z", unit: float = P.UNIT, **kw):
@@ -436,6 +485,7 @@ def as_sawn(mt, *, tone=None, across: str = "z", facing: str | None = None, leve
     m.mm = m.vector("SCALE", WW._co(mt), Scale=1.0 / unit)
     mt["realism_wear"] = P.WEAR_MARK
     col, rough, normal, stroke = _saw(m, p, across, p.tone)
+    rough = _one_side(mt, rough, p.rough)
     drawn = b.inputs["Anisotropic"].default_value
     skin_tangent = b.inputs["Tangent"].links[0].from_socket if b.inputs["Tangent"].links else None
     if node is not None and was["Normal"] is not None:
@@ -445,7 +495,11 @@ def as_sawn(mt, *, tone=None, across: str = "z", facing: str | None = None, leve
         flat = m.ramp(m.math("ABSOLUTE", m.vector("DOT_PRODUCT", m.facing(), A)), 0.990, 0.999)
         here = m.mul(flat, m.math("LESS_THAN", m.math("ABSOLUTE", m.less(m.vector("DOT_PRODUCT", m.mm, A), level_mm)), 0.10))
         col = m.mix(here, was["Base Color"] or tuple(own["Base Color"])[:3], col)
-        rough = m.mixf(here, was["Roughness"] or float(own["Roughness"]), rough)
+        skin = was["Roughness"]
+        if skin is not None and not skin.node.name.startswith(STEADY):
+            skin = _one_side(mt, skin, own["Roughness"])
+        rough = m.mixf(here, skin or float(own["Roughness"]), rough)
+        rough.node.name = STEADY  # (each of the two on its own side already: steady() must not hold a cut to its skin's)
         metal = m.mixf(here, was["Metallic"] or float(own["Metallic"]), p.metallic)
         skin = was["Normal"] or _n(mt, "ShaderNodeNewGeometry").outputs["Normal"]
         n = _n(mt, "ShaderNodeMix", data_type="VECTOR")
@@ -566,7 +620,7 @@ def _painted(name, p, unit, neighbours, ghosts):
     rough = m.add(p.rough, m.mul(primer, 0.22), m.mul(dirt, 0.20), m.mul(m.less(fade, 0.5), 0.20), m.mul(wet, -0.12))
     rough = m.mixf(dust, m.mixf(m.mul(bare, m.less(1.0, rusty)), rough, 0.40), 0.88)
     metal = m.mul(bare, m.less(1.0, rusty), m.less(1.0, dust), m.less(1.0, dirt), 0.9)
-    peel = m.mul(m.wide(m.noise(0.22 * p.chip_mm, 2.0)), 0.004 * p.chip_mm)
+    peel = m.mul(m.wide(m.noise(0.22 * p.chip_mm, 2.0)), m.drawn(0.22 * p.chip_mm), 0.004 * p.chip_mm)
     return m.done(col, rough, m.add(metal, p.metallic) if p.metallic else metal, m.relief(peel))
 
 
@@ -620,7 +674,8 @@ def _wooden(name, p, along, unit, neighbours, joints=False):
     dirt = m.mul(m.corner(p.dirt_mm, neighbours), p.dirt)
     col = m.mix(dirt, col, (0.026, 0.020, 0.014))
     rough = m.add(p.rough, m.mul(m.less(fibre, 0.5), 0.20), m.mul(oil, -0.28))
-    heights = [m.mul(m.wide(fibre), p.deep_mm), m.mul(pore, -0.6 * p.deep_mm)]
+    seen = m.drawn(p.fibre_mm)
+    heights = [m.mul(m.wide(fibre), seen, p.deep_mm), m.mul(pore, seen, -0.6 * p.deep_mm)]
     if joints:  # one flat sheet stands for several boards: a dark gap from each to the next
         gap = m.ramp(m.math("ABSOLUTE", m.less(m.math("FRACT", m.math("ADD", m.math("DIVIDE", wide, p.board_mm), 0.5)), 0.5)), 1.1 / p.board_mm, 0.45 / p.board_mm)
         col = m.mix(m.mul(gap, 0.92), col, (0.010, 0.008, 0.006))
@@ -647,7 +702,7 @@ def cardboard(name="Detail cardboard", *, unit: float = P.MM, neighbours: bool =
     x, y, z = m.split(m.mm)
     nx, ny, nz = (m.math("ABSOLUTE", v) for v in m.split(m.facing()))
     side = m.mixf(m.math("GREATER_THAN", nx, 0.7), x, y)  # the way across the flutes on the face that is seen
-    flute = m.math("SINE", m.mul(side, 2 * math.pi / p.flute_mm))
+    flute = m.mul(m.math("SINE", m.mul(side, 2 * math.pi / p.flute_mm)), m.drawn(p.flute_mm))  # (even lines close together make waves of their own)
     fibre = m.noise(1.1, 5.0, 0.7)
     cloud = m.noise(p.stain_mm, 5.0, 0.6)
     col = m.mix(m.ramp(cloud, 0.34, 0.72), _times(p.tone, 1.10), _times(p.tone, 0.74))
@@ -681,7 +736,7 @@ def old_rubber(name="Detail old rubber", *, unit: float = P.MM, neighbours: bool
     dust = m.math("MAXIMUM", m.mul(m.ramp(up, 0.35, 0.95), m.ramp(m.noise(0.35 * p.bloom_mm, 4.0, 0.62), 0.32, 0.68, 0.30, 1.0), p.dust), m.mul(m.corner(p.dirt_mm, neighbours), p.dirt))
     col = m.mix(dust, col, p.dust_tone)
     rough = m.add(p.rough, m.mul(dust, 0.16), m.mul(m.less(cloud, 0.5), 0.12))
-    return m.done(col, rough, None, m.relief(m.mul(m.wide(m.noise(p.grain_mm, 3.0)), p.grain_deep_mm)))
+    return m.done(col, rough, None, m.relief(m.mul(m.wide(m.noise(p.grain_mm, 3.0)), m.drawn(p.grain_mm), p.grain_deep_mm)))
 
 
 def garage_wall(name="Detail garage wall", *, unit: float = P.MM, **kw):
@@ -703,7 +758,7 @@ def garage_wall(name="Detail garage wall", *, unit: float = P.MM, **kw):
     foot = m.mul(m.ramp(m.add(z, m.mul(cloud, 420.0)), 620.0, 150.0), p.dirt)
     dark = m.math("MAXIMUM", m.math("MAXIMUM", runs, foot), crack)
     col = m.mix(dark, col, p.dirt_tone)
-    return m.done(col, m.add(p.rough, m.mul(m.less(wave, 0.5), 0.14)), None, m.relief(m.mul(wave, p.wave_deep_mm), m.mul(grain, p.grain_deep_mm), m.mul(chip, -1.2)))
+    return m.done(col, m.add(p.rough, m.mul(m.less(wave, 0.5), 0.14)), None, m.relief(m.mul(wave, p.wave_deep_mm), m.mul(grain, m.drawn(p.grain_mm), p.grain_deep_mm), m.mul(chip, -1.2)))
 
 
 # ---------------------------------------------------------------- all of them by name, and putting a part in the scene

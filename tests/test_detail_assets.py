@@ -126,6 +126,24 @@ def test_the_marks_are_wide_enough_for_a_close_up():
     assert P.px_per_mm(90.0) == pytest.approx(12.0)
 
 
+def test_a_mark_fades_before_it_is_too_fine_for_the_picture():
+    """What is finer than a pixel is no detail, only more noise for the denoiser to guess at."""
+    assert P.pixel_mm(90.0 / 36.0 * 100.0, 100.0) == pytest.approx(1.0 / P.px_per_mm(90.0)), "a picture 90 mm wide"
+    none, whole = P.DRAWN
+    assert P.drawn(0.46, 0.46 / whole) == 1.0 and P.drawn(0.46, 0.46 / none) == 0.0 and 1.0 <= none < whole <= 4.0
+    steps = np.array([P.drawn(0.46, px) for px in np.linspace(0.02, 0.6, 120)])
+    assert steps[0] == 1.0 and steps[-1] == 0.0 and (np.diff(steps) <= 0).all() and -np.diff(steps).min() < 0.06, "it goes little by little, never at once"
+    assert P.drawn(0.14, 0.14, P.DRAWN_HAIR) > P.drawn(0.14, 0.14), "a scratch stands alone: it may be finer than a ring"
+
+
+def test_no_metal_row_stands_on_a_mirrors_edge():
+    """Under a roughness of 0.274 Cycles hands the denoiser what is seen in a metal, not the metal."""
+    assert P.MIRROR**4 == pytest.approx(0.075**2, rel=0.01) and P.POLISHED < P.MIRROR < P.MATT
+    for name, p in P.PRESETS.items():
+        assert not p.metallic >= 0.5 or p.rough >= P.MATT or p.rough <= P.POLISHED - 0.05, f"{name}: well to one side"
+        assert not hasattr(p, "feed_mm") and not hasattr(p, "pitch_mm") or p.rough >= P.MATT, f"{name}: what has lines on it shows itself, not its mirror image"
+
+
 def test_brass_and_bronze_and_steel_are_told_apart():
     r, g, b = P.AGED_BRASS.tone
     assert r > g > 2 * b
@@ -578,6 +596,9 @@ class Socket:
     def __init__(self, node, key):
         self.node, self.key, self.default_value, self.links = node, key, 0.0, []
 
+    is_linked = property(lambda self: bool(self.links))
+    type = property(lambda self: "RGBA" if self.key == "Base Color" else "VALUE")
+
 
 class Sockets(dict):
     """Every name and every number is a socket, as long as it is no property of the node."""
@@ -599,7 +620,7 @@ class Sockets(dict):
 
 class Node:
     operation = use_clamp = data_type = blend_type = interpolation_type = noise_dimensions = vector_type = convert_from = convert_to = None
-    samples = inside = only_local = uv_map = attribute_name = space = direction_type = None
+    samples = inside = only_local = uv_map = attribute_name = attribute_type = space = direction_type = None
 
     def __init__(self, kind):
         self.bl_idname = self.name = kind
@@ -631,6 +652,7 @@ class Material(dict):
     """A material as bpy.data.materials.new gives it."""
 
     use_nodes = False
+    __bool__ = lambda self: True  # noqa: E731  (an empty dictionary is not)
 
     def __init__(self, name):
         super().__init__()
@@ -740,6 +762,93 @@ def test_a_row_can_be_changed_by_name(look):
         look.braided_hose_material(strands=13)
 
 
+def value(socket, scene):
+    """What a chain of plain numbers comes to, worked out as Blender does; scene: what the camera and the picture's size are."""
+    n = socket.node
+    v = lambda k: value(n.inputs[k].links[0].from_socket, scene) if n.inputs[k].links else n.inputs[k].default_value  # noqa: E731
+    if n.bl_idname == "ShaderNodeAttribute":
+        assert n.attribute_type == "VIEW_LAYER"
+        return scene[n.attribute_name]
+    if n.bl_idname == "ShaderNodeCameraData":
+        assert socket.key == "View Distance"
+        return scene["far"]
+    if n.bl_idname == "ShaderNodeMapRange":
+        assert n.interpolation_type == "SMOOTHSTEP"
+        return v("To Min") + (v("To Max") - v("To Min")) * float(P.smoothstep(v("From Min"), v("From Max"), v("Value")))
+    assert n.bl_idname == "ShaderNodeMath"
+    return {"MULTIPLY": lambda a, b: a * b, "DIVIDE": lambda a, b: a / b, "MAXIMUM": max, "MINIMUM": min}[n.operation](v(0), v(1))
+
+
+@pytest.mark.parametrize("unit", (P.UNIT, P.MM))
+def test_a_material_knows_how_large_a_pixel_is(unit, look):
+    """The nodes and params.pixel_mm / params.drawn are the same sum."""
+    m = look._Mat("x", P.TURNED_STEEL, unit)
+    for far, lens, wide, share in ((0.5, 96.0, 1080, 100), (0.5, 96.0, 1080, 25), (4.0, 50.0, 1080, 50)):
+        scene = {"far": far, **dict(zip(P.LENS, (36.0, lens, wide, share)))}
+        px = P.pixel_mm(far / unit, lens, wide * share / 100)
+        assert value(m.pixel(), scene) == pytest.approx(px)
+        for mm in (0.1, 0.46, 2.8, 30.0):
+            assert value(m.drawn(mm), scene) == pytest.approx(P.drawn(mm, px))
+            assert value(m.drawn(mm, P.DRAWN_HAIR), scene) == pytest.approx(P.drawn(mm, px, P.DRAWN_HAIR))
+    assert value(m.drawn(0.46), {"far": 0.0, **dict.fromkeys(P.LENS, 0.0)}) == 1.0, "no camera: all of it"
+
+
+@pytest.mark.parametrize("kind", sorted(set(P.PRESETS) - {"braided_hose", "braided_nylon"}))
+def test_fine_relief_goes_with_the_distance(kind, look):
+    mt = look.BUILDERS[kind]()
+    bumps = [n for n in mt.node_tree.nodes if n.bl_idname == "ShaderNodeBump"]
+    assert bumps and all("ShaderNodeCameraData" in [m.bl_idname for m in upstream(n.inputs["Height"])] for n in bumps)
+    assert [n.bl_idname for n in mt.node_tree.nodes].count("ShaderNodeCameraData") == 1, "asked once"
+
+
+@pytest.mark.parametrize("kind", sorted(P.PRESETS))
+def test_no_material_wanders_over_a_mirrors_edge(kind, look):
+    """EP.79's sawn faces did (0.26 to 0.42, times the wear layer), and the denoiser made stains and dashes of it."""
+    rough = principled(look.BUILDERS[kind]()).inputs["Roughness"]
+    if rough.links:
+        n = rough.links[0].from_socket.node
+        own = P.PRESETS[kind].rough >= P.MIRROR
+        assert n.name == look.STEADY and (n.operation, n.inputs[1].default_value) == (("MAXIMUM", P.MATT) if own else ("MINIMUM", P.POLISHED))
+
+
+def test_a_polished_part_stays_on_the_mirrors_side(look):
+    n = principled(look.plated_steel("Ball", rough=0.13)).inputs["Roughness"].links[0].from_socket.node
+    assert n.name == look.STEADY and n.operation == "MINIMUM" and n.inputs[1].default_value == P.POLISHED
+
+
+def test_an_old_metal_can_be_steadied(look, without_blender):
+    """One node for each shader of a film's own materials, after its wear layer."""
+    RL = without_blender("benchmarks.realism.look")
+
+    def old(rough, metal, linked=True):
+        mt = Material("Sawn iron")
+        mt.use_nodes = True
+        b = principled(mt)
+        b.inputs["Roughness"].default_value, b.inputs["Metallic"].default_value = rough, metal
+        if linked:
+            mt.node_tree.links.new(mt.node_tree.nodes.new("ShaderNodeTexNoise").outputs[0], b.inputs["Roughness"])
+        return mt
+
+    iron = old(0.32, 1.0)
+    assert RL.wear_material(iron, "metal", 1.0, True, 4.0) is True
+    worn = principled(iron).inputs["Roughness"].links[0].from_socket
+    assert look.steady(iron) == 1 and look.steady(iron) == 0, "once is enough"
+    n = principled(iron).inputs["Roughness"].links[0].from_socket.node
+    assert n.operation == "MAXIMUM" and n.inputs[0].links[0].from_socket is worn and n.inputs[1].default_value == P.MATT
+    cone = old(0.20, 1.0)
+    assert look.steady(cone) == 1 and principled(cone).inputs["Roughness"].links[0].from_socket.node.operation == "MINIMUM"
+    assert look.steady(old(0.32, 0.0)) == 0, "paint is no mirror"
+    assert look.steady(old(0.32, 1.0, linked=False)) == 0, "one number all over goes nowhere"
+    assert all(look.steady(look.BUILDERS[k]()) == 0 for k in P.PRESETS), "the package's own are steady as they come"
+    # a cut in a bright skin: each keeps its own side, and steady() does not polish the cut
+    for skin in (look.plated_steel("Bright skin"), old(0.20, 1.0)):
+        mt = look.as_sawn(skin, facing="x")
+        mix = principled(mt).inputs["Roughness"].links[0].from_socket.node
+        assert look.steady(mt) == 0 and principled(mt).inputs["Roughness"].links[0].from_socket.node is mix
+        assert {k.from_socket.node.operation for s in mix.inputs.values() for k in s.links if k.from_socket.node.name == look.STEADY} == {"MINIMUM", "MAXIMUM"}
+    assert look.steady(look.as_sawn(old(0.32, 1.0))) == 0
+
+
 def test_the_wear_layer_keeps_its_hands_off(look, without_blender):
     """classify() would call them metal and paint whatever their names, and scratch them over (EP.79: "Sawn hub" got the curly scratches)."""
     from benchmarks.realism import params as RP
@@ -767,8 +876,8 @@ def test_the_temper_ramp_is_the_tables(look):
     assert [(e.position, tuple(e.color[:3])) for e in ramp.elements] == [(t, c) for t, c in P.TEMPER]
     for field in look.HEAT:
         mt = look.tempered_steel(field=field)
-        kinds = {n.bl_idname for n in mt.node_tree.nodes}
-        assert ("ShaderNodeAttribute" in kinds) == (field == "attribute") and ("ShaderNodeObjectInfo" in kinds) == (field == "object")
+        kinds, read = {n.bl_idname for n in mt.node_tree.nodes}, {n.attribute_name for n in mt.node_tree.nodes if n.bl_idname == "ShaderNodeAttribute"}
+        assert ("heat" in read) == (field == "attribute") and ("ShaderNodeObjectInfo" in kinds) == (field == "object")
 
 
 def test_a_sawn_face_has_no_rays_no_scratches_and_one_direction(look):
@@ -1023,6 +1132,51 @@ def test_the_sheets_stay_under_their_limit(tmp_path):
         assert size == (tmp_path / "out" / name).stat().st_size <= 400_000
         with Image.open(tmp_path / "out" / name) as im:
             assert im.width == 1080
+
+
+# ---------------------------------------------------------------- in_film: EP.79's own frames
+
+
+@pytest.fixture
+def in_film(without_blender):
+    return without_blender("benchmarks.detail.in_film")
+
+
+def test_a_films_metals_can_be_answered_from_here(in_film, look):
+    from benchmarks.synchronizer import sync_geom
+
+    asked = {m for (_, _, _, mats) in sync_geom.parts().values() for m in mats}
+    ours = in_film.metals({"floor": "the film's own"})
+    assert ours.pop("floor") == "the film's own" and set(ours) <= asked and len(ours) >= 25, "keys the film's parts really ask for"
+    for key, mt in ours.items():
+        assert mt["realism_wear"] == P.WEAR_MARK and mt.name.startswith("Detail "), key
+        assert look.steady(mt) == 0, f"{key}: on one side of a mirror's edge as it comes"
+    assert len({mt.name for mt in ours.values()}) == len(ours)
+
+
+def test_the_film_gets_its_own_answers_back(in_film, without_blender, monkeypatch):
+    S, F = without_blender("benchmarks.synchronizer.sync_set"), without_blender("benchmarks.synchronizer.render_sync_film")
+    own, seen = (S.materials, S.build_yard), []
+
+    def stop(source, samples):
+        seen.append((S.materials, S.build_yard))
+        raise RuntimeError("no Blender here")
+
+    monkeypatch.setattr(F, "build", stop)
+    for how in in_film.HOW:
+        with pytest.raises(RuntimeError):
+            in_film.build(how, 4)
+        assert (S.materials, S.build_yard) == own, "whatever happens"
+    assert seen[0] == seen[1] == own and seen[2][0] is not own[0] and seen[2][1] is not own[1], "only 'after' is answered from here"
+
+
+def test_the_films_sheet_stays_under_its_limit(in_film, tmp_path):
+    Image = pytest.importorskip("PIL.Image")
+    rng = np.random.default_rng(5)
+    for f, (top, foot) in in_film.FRAMES.items():
+        for how in in_film.HOW:
+            Image.fromarray(rng.integers(90, 125, (round(640 * (foot - top)), 360, 3), np.uint8)).save(tmp_path / f"{how}-ep79-{f:04d}.png")
+    assert in_film.sheet(tmp_path, tmp_path / "out") == (tmp_path / "out" / in_film.SHEET).stat().st_size <= 400_000
 
 
 # ---------------------------------------------------------------- the guide

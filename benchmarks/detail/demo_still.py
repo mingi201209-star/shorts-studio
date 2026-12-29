@@ -346,14 +346,14 @@ def new_materials() -> dict:
 
     t, z = K.turned_steel, K.plated_steel
     iron = K.as_sawn(K.cast_iron("Detail pedestal iron", neighbours=True), tone=(0.40, 0.392, 0.378), across="z", facing="x", level_mm=CUT)
-    race = dict(tone=(0.60, 0.60, 0.605), rough=0.20, feed_deep_mm=0.004, neighbours=True)
+    race = dict(tone=(0.60, 0.60, 0.605), rough=0.29, feed_deep_mm=0.004, ring=0.18, neighbours=True)
     return {
         "casting": iron, "casting cut": iron, "race": t("Detail race steel", axis="z", **race), "race y": t("Detail race steel y", axis="y", **race),
         "ball": z("Detail ball steel", tone=(0.66, 0.66, 0.665), rough=0.13, cloud=0.03, film=0.10, edge=0.0, scuff=0.05), "roller": z("Detail roller steel", tone=(0.64, 0.64, 0.645), rough=0.17, cloud=0.05, film=0.12, scuff=0.10),
         "cage": K.aged_brass("Detail cage brass", axis="z", film=0.45, spot=0.35, edge_mm=0.35, aniso=0.0), "shaft": t("Detail shaft steel", axis="y", tone=(0.50, 0.50, 0.505), neighbours=True),
         "snap ring": z("Detail spring steel", tone=(0.115, 0.116, 0.122), film_tone=(0.050, 0.046, 0.040), rough=0.30), "spring": z("Detail spring wire", tone=(0.135, 0.136, 0.142), film_tone=(0.050, 0.046, 0.040), rough=0.28, edge=0.0),
-        "washer": z("Detail zinc plate", tone=(0.500, 0.488, 0.448), neighbours=True), "bolt": z("Detail bolt steel", neighbours=True), "cap screw": z("Detail black oxide", tone=(0.050, 0.050, 0.052), film_tone=(0.030, 0.028, 0.026), neighbours=True),
-        "fitting": z("Detail fitting steel", tone=(0.44, 0.436, 0.425), rough=0.30), "band": z("Detail stainless band", tone=(0.53, 0.515, 0.49), rough=0.26, cloud=0.12, film=0.35, edge_mm=0.30),
+        "washer": z("Detail zinc plate", tone=(0.460, 0.450, 0.415), film=0.22, neighbours=True), "bolt": z("Detail bolt steel", neighbours=True), "cap screw": z("Detail black oxide", tone=(0.050, 0.050, 0.052), film_tone=(0.030, 0.028, 0.026), neighbours=True),
+        "fitting": z("Detail fitting steel", tone=(0.44, 0.436, 0.425), film=0.30), "band": z("Detail stainless band", tone=(0.53, 0.515, 0.49), cloud=0.12, film=0.30, edge_mm=0.30),
         "hot ring": K.tempered_steel("Detail hot ring", axis="z", span=(24.5, 13.2), peak=0.86), "bush": K.aged_brass("Detail bush brass", axis="z"),
         "bar": K.cast_iron("Detail bar skin", tone=(0.105, 0.100, 0.098), wave_deep_mm=0.05, grain_deep_mm=0.05, pit_share=0.06, rust=0.22, edge=0.45), "bar cut": K.sawn_steel("Detail bar cut", across="x"),
         "steel braid": K.braided_hose_material("Detail steel braid"), "nylon braid": K.braided_hose_material("Detail nylon braid", "nylon"), "bench": K.bench_wood("Detail bench top", unit=P.UNIT, joints=True),

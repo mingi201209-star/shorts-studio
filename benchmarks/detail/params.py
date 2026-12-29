@@ -33,11 +33,35 @@ def px_per_mm(frame_mm: float, width_px: int = 1080) -> float:
 
 
 def resolved(mm: float, frame_mm: float, width_px: int = 1080, least: float = 2.0) -> bool:
-    """Whether a mark this wide is drawn at all. Below about two pixels a groove is not detail: the denoiser wipes it, or it crawls."""
+    """Whether a mark this wide is seen at all. Below about two pixels a groove is not detail: the denoiser wipes it (drawn() fades it out)."""
     return mm * px_per_mm(frame_mm, width_px) >= least
 
 
 CLOSE_UP_MM = 90.0  # the part's width in a usual close-up (EP.79: a ring 90 mm across fills the picture)
+
+# what a material reads from the scene while it renders (Blender's own names): the film gate's width, then what divides it
+LENS = ("camera.data.sensor_width", "camera.data.lens", "render.resolution_x", "render.resolution_percentage")
+DRAWN = (1.0, 2.6)  # pixels: a mark (a ring, a stroke, a dimple) narrower than the first is not drawn, one wider than the second is all there
+DRAWN_HAIR = (0.7, 2.0)  # the same for a scratch, which stands alone
+
+
+def pixel_mm(far_mm: float, lens_mm: float, width_px: int = 1080, gate_mm: float = 36.0) -> float:
+    """How many millimetres one pixel covers at a distance (both in the part's own millimetres). look._Mat.pixel is this in nodes."""
+    return far_mm * gate_mm / (lens_mm * width_px)
+
+
+def drawn(mm: float, pixel: float, span=DRAWN) -> float:
+    """0..1: how much of a mark this wide is still drawn when a pixel covers so many millimetres. look._Mat.drawn is this in nodes."""
+    return 1.0 - smoothstep(1.0 / span[1], 1.0 / span[0], pixel / mm)
+
+
+# ---------------------------------------------------------------- what the denoiser is told
+
+# The denoiser is guided by each surface's own colour and normal. Under this roughness Cycles takes a metal for a mirror and hands on what is
+# seen in it instead (measured in 5.0.1: 0.273 the mirrored, 0.274 its own; the square root of 0.075). A turned face whose marks carry its
+# roughness back and forth over that edge comes out as broken dashes, like hair, at 14 samples and still at 64. So a material keeps to one side.
+MIRROR = 0.274
+MATT, POLISHED = 0.285, 0.262  # the least of a face with marks on it; the most of a mirror (a ball, a roller)
 
 
 # ---------------------------------------------------------------- temper colours
@@ -111,12 +135,12 @@ class Cast:
     rough: float = 0.55
     metallic: float = 0.85
     wave_mm: float = 13.0
-    wave_deep_mm: float = 0.24
+    wave_deep_mm: float = 0.18
     grain_mm: float = 2.8  # the sand's lumps; finer sizes ride on them, down to a third of a millimetre
-    grain_deep_mm: float = 0.19
+    grain_deep_mm: float = 0.13  # (0.19 looked like crumpled foil in EP.79's sun)
     pit_mm: float = 3.6  # how far apart the pits' cells are
     pit_share: float = 0.32  # the share of cells that have one
-    pit_deep_mm: float = 0.20
+    pit_deep_mm: float = 0.16
     edge_mm: float = 1.2  # how far in from an edge hands and tools have rubbed it
     edge: float = 0.70
     edge_tone: tuple = (0.330, 0.320, 0.305)
@@ -134,15 +158,16 @@ class Turned:
     """A face from the lathe: rings round the part's own axis (feed marks), hair-fine grinding along them, a highlight drawn out across them."""
 
     tone: tuple = (0.560, 0.560, 0.565)
-    rough: float = 0.25
+    rough: float = 0.30
     metallic: float = 1.0
-    feed_mm: float = 0.46  # from one tool mark to the next
+    feed_mm: float = 0.55  # from one tool mark to the next
     feed_deep_mm: float = 0.010
+    ring: float = 0.28  # how much lighter and darker the two sides of a tool mark are
     band_mm: float = 5.5  # the slow change from ring to ring, as the tool wears
-    band: float = 0.14
+    band: float = 0.19
     hair_mm: float = 0.24
     hair: float = 0.07
-    aniso: float = 0.60
+    aniso: float = 0.72
     smear_mm: float = 20.0  # a hand's oil
     smear: float = 0.09
     edge_mm: float = 0.5
@@ -159,7 +184,7 @@ class Plated:
     dull and bright in small clouds, faintly dimpled, rubbed through on its edges, oil in its corners."""
 
     tone: tuple = (0.300, 0.300, 0.295)
-    rough: float = 0.20
+    rough: float = 0.20  # on a mirror's side of params.MIRROR, all of it: at 0.31 a bolt looks like white plastic
     metallic: float = 1.0
     cloud_mm: float = 3.2
     cloud: float = 0.24  # how far the clouds' sheen and tone go apart
@@ -181,8 +206,9 @@ class Tempered(Turned):
     """Turned steel that has been hot: temper colours whose edges wander."""
 
     tone: tuple = (0.460, 0.460, 0.455)
-    rough: float = 0.24
+    rough: float = 0.30
     feed_deep_mm: float = 0.006
+    ring: float = 0.18
     wander: float = 0.17
     grain: float = 0.05
     big_mm: float = 15.0
@@ -197,17 +223,17 @@ class Yellow:
     tone: tuple = (0.610, 0.425, 0.180)
     rough: float = 0.30
     metallic: float = 1.0
-    film_tone: tuple = (0.185, 0.104, 0.044)
-    film: float = 0.78
+    film_tone: tuple = (0.150, 0.082, 0.034)
+    film: float = 0.90
     film_mm: float = 15.0
-    tide: float = 0.45  # how much darker a stain's own edge is, where the oil dried last
+    tide: float = 0.55  # how much darker a stain's own edge is, where the oil dried last
     spot_tone: tuple = (0.080, 0.043, 0.021)
     spot: float = 0.75
     spot_mm: float = 2.8
     green_tone: tuple = (0.085, 0.130, 0.090)
     green: float = 0.10  # verdigris, only in the corners
-    dirt_mm: float = 3.6
-    dirt: float = 0.85
+    dirt_mm: float = 5.5
+    dirt: float = 1.0
     dirt_tone: tuple = (0.040, 0.024, 0.013)
     edge_mm: float = 0.7
     edge: float = 0.70
