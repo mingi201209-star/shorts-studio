@@ -126,6 +126,8 @@ def build(source=None, samples=16, fx=True, trees=False, sets=sim.SETS):
     ctx["realism"] = RL.upgrade(sc, cam, parts=worn, R=DAYLIGHT, world="keep")
     ctx["steady"] = {mt.name: n for mt in bpy.data.materials for n in [DL.steady(mt)] if n}  # (every metal, whoever made it: the realism layer's wear has just touched their roughness)
     ctx["emitters"] = TS.emitters()
+    if TS.stray_emitters() or TS.lit_text():
+        raise SystemExit(f"This film's picture may not have: lights {TS.stray_emitters()}, words {TS.lit_text()}")
     ctx["cards"] = GG.guard_after_reset(sc)
     return ctx
 

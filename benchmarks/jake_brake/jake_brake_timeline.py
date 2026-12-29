@@ -706,17 +706,17 @@ MOMENTS = {  # shot: the film second its still is taken at (the thing said, happ
 }
 
 
-def still_frames() -> dict:
-    """{name: frame}: one still for each shot, at the moment its words are about; frame 0 and the last frame beside them."""
-    out = {"frame0": 0}
+def still_frames() -> list:
+    """[(frame, shot)], as benchmarks/still_check.py reads it: one still for each shot, at the moment its words are about; frame 0 and the last frame beside them."""
+    out = [(0, segments()[0]["label"])]
     for s in segments():
         fs = _frames(s)
         m = MOMENTS.get(s["label"])
         t = m if isinstance(m, float) else word_at(*m[1:4]) + m[4] if m else None
         f = fs[int(0.62 * len(fs))] if t is None else int(round(t * FPS))
-        out[s["label"]] = max(fs[0], min(fs[-1], f))
-    out["last"] = frame_count() - 1
-    return out
+        out.append((max(fs[0], min(fs[-1], f)), s["label"]))
+    out.append((frame_count() - 1, LOOP))
+    return sorted(set(out))
 
 
 def validate() -> dict:

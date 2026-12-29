@@ -107,7 +107,7 @@ jobs:
               assert read("git", "diff", "--name-only", before, "HEAD") == review_path
               still = json.loads(read("git", "show", before + ":examples/experiments/still-check-request.json"))
               assert still["renderer"] == "benchmarks/jake_brake/render_jake_brake_film.py"
-              assert set(v2.still_frames().values()) <= set(still["frames"])
+              assert {f for f, _ in v2.still_frames()} <= set(still["frames"])
               assert not still.get("stills_only", False)      # (such a run judges nothing, but leaves a still-check artifact too)
               board = json.loads(read("gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/artifacts?name=still-check"))
               assert any(a["name"] == "still-check" and not a["expired"] for a in board["artifacts"])

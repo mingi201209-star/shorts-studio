@@ -55,7 +55,7 @@ def _looks(frame: dict) -> dict:
 
 def _one_a_shot(frames: list[dict]):
     """(a generator: what goes wrong in it is appearance_guard's to record, not the review's to fail on)"""
-    looked_at = set(tl.still_frames().values())
+    looked_at = {f for f, _ in tl.still_frames()}
     yield from (_looks(fr) for fr in frames if fr["frame"] in looked_at)
 
 

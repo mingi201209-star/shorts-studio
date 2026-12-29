@@ -1,6 +1,7 @@
 """EP.81: the script's gates and the first twist's window on the recording, the crank's loop, the parts and their clearances, the shared detail
 package and the graphics card's guard, captions, sound, and a film workflow that no push can start. No Blender."""
 
+import ast
 import functools
 import hashlib
 import json
@@ -185,8 +186,13 @@ def test_cards():
 
 def test_stills_cover_the_film():
     frames = tl.still_frames()
-    assert {tl.frame_state(f)["segment"] for f in frames.values()} == {s["label"] for s in tl.segments()}
-    assert {0, 1, tl.frame_count() - 1} <= set(frames.values())
+    assert {label for _, label in frames} == {s["label"] for s in tl.segments()} and all(tl.frame_state(f)["segment"] == label for f, label in frames)
+    assert {0, 1, tl.frame_count() - 1} <= {f for f, _ in frames}
+    source_ = (ROOT / "benchmarks/still_check.py").read_text()  # (the module itself needs Blender: its own function is read from its source)
+    room = {}
+    exec(compile(ast.Module([n for n in ast.parse(source_).body if isinstance(n, ast.FunctionDef) and n.name == "key_frames"], []), "still_check", "exec"), room)  # noqa: S102
+    keys, asked = room["key_frames"](tl, [1])
+    assert asked and set(keys) == {f for f, _ in frames}, "the shared check reads the same ones"
 
 
 def test_the_loop_is_whole_cycles():
@@ -366,7 +372,7 @@ def test_what_shines_is_declared():
     made = source("jake_brake_set")
     lists = {k: re.findall(r'"([^"]+)"', re.search(rf"^{k} = \((.*?)\)  #", made, re.M).group(1)) for k in ("GLOWS", "HAZED")}
     assert lists["GLOWS"] == ["Air arrows", "Hot drum iron", "Hot brake lining", "Brake lobe steel", "Oil way", "Dial band", "Work column"]
-    assert "if n not in GLOWS + HAZED" in made
+    assert "if n not in GLOWS + HAZED" in made and "if TS.stray_emitters() or TS.lit_text():\n        raise SystemExit(" in source("render_jake_brake_film"), "and the renderer stops at any other"
     for name in lists["GLOWS"]:
         assert f'"{name}"' in made.replace(re.search(r"^GLOWS.*$", made, re.M).group(0), ""), f"{name} is a material of the set"
     assert not re.search(r"mantaflow|fluid_type|FLUID|bpy\.ops\.fluid|particle_system", "".join(p.read_text() for p in PACKAGE.glob("*.py"))), "no fluid, no particles"
@@ -615,7 +621,7 @@ def test_assets_are_pinned_listed_and_used():
 def test_the_still_check_asks_for_this_cut():
     request = json.loads((EXPERIMENTS / "still-check-request.json").read_text())
     if request["renderer"].endswith("render_jake_brake_film.py"):
-        assert set(tl.still_frames().values()) <= set(request["frames"]) <= set(range(tl.frame_count()))
+        assert {f for f, _ in tl.still_frames()} <= set(request["frames"]) <= set(range(tl.frame_count()))
         assert request["prepare"] == ["benchmarks.jake_brake.jake_brake_assets"] and request["fx"] is True and request["trees"] is False
         assert request["samples"] == 8 and request["board_shards"] == 4 and not request.get("stills_only", False)
 
@@ -624,7 +630,7 @@ def test_the_review_stills_are_this_cuts():
     from benchmarks.jake_brake import review_request as rr
 
     assert set(rr.shots()) == {s["label"] for s in tl.segments()} and set(rr.boundary()) <= set(range(tl.frame_count()))
-    jobs = rr.plan(rr.STILLS_PATH, dict(stills=sorted(set(tl.still_frames().values())), res_scale=0.5, samples=32))
+    jobs = rr.plan(rr.STILLS_PATH, dict(stills=sorted({f for f, _ in tl.still_frames()}), res_scale=0.5, samples=32))
     assert jobs["film"] is False and jobs["samples"] == 32 and jobs["res_scale"] == 0.5
     with pytest.raises(ValueError):
         rr.plan("examples/experiments/jake-brake-film-request.json", {})
