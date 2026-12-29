@@ -1,0 +1,138 @@
+# EP.81 · Why This Truck Engine Can Brake With 600 Horsepower (Jake Brake)
+
+한국어 가제: 「왜 트럭 엔진은 600마력으로 브레이크를 걸 수 있을까 — 압축 해제식 엔진 브레이크」
+
+Branch `ep81-jake-brake` from `rnd-detail-assets` at `b3800b4`. Stage 1: script, voice, cut, set, sound, gates, stills. No film render, no silent review, no verdict, no upload.
+Look: the shared detail package (`benchmarks/detail`) from the first still on, EP.77/79's garage, EP.74's highway, sky and scanned maps.
+
+**First frame:** a 40-ton tractor-trailer rolling down a mountain grade, almost as wide as the picture. Over its hood stands an x-ray panel with the engine in it: the first piston is at its top, its exhaust valve has just cracked, air bursts out. Card `600 BRAKING HP`, below it `CUMMINS X15 · 2,100 RPM`.
+"A 40-ton truck rolls down a mountain, barely touching its brakes." The last shot is the same picture one crank turn earlier. Its piston climbs through the compression stroke and stops being drawn one frame before frame 0: "And it starts as the piston reaches..." runs into the burst.
+
+[Script](../../examples/episodes/ep81-audio/plan.json) · [Sources](../../examples/episodes/ep81-facts/README.md)
+
+| Cut | Problem and response | Visible evidence |
+|---|---|---|
+| A1–A2 | The hook: 40 tons going downhill, hardly any brake. | The whole truck on the grade, its engine in the panel, a burst at each cylinder's top. Then the drum brake: shoes off the drum, no heat, the drum turning. |
+| B1–B3 | **First twist, 4.07 s:** the brakes overheat and fade. | On "lean" the shoes go out onto the drum; it reddens to orange by "overheat"; on "fade" the force needle falls and the rim turns blue, while the heat needle stays at its stop. |
+| C1–C2 | **Fix:** the engine slows the truck, with up to 600 hp. | The six sawn open, six pistons and six exhaust valves at work, a burst at each cylinder's top; the power needle climbs and reaches its mark on "600". |
+| D1–D3 | Downhill the wheels drive the engine, and its pistons press air together. | Arrows on the propeller shaft run from the wheels to the engine and reach it on "drive"; one cylinder: the piston rises, the arrows crowd; the work bar fills up on "work". |
+| E1–E4 | **New problem 1:** pressed air is a spring and gives the work back. | The piston over the top, the bar still full; the piston bouncing on the arrows on "spring"; the arrows turn round and push it down; the bar runs down with it. |
+| F1–F4 | **Fix:** open the exhaust valve at the top. | The front exhaust valve opens on "opens"; the valve close up; the arrows go out through the port; the piston goes down alone, the bar already empty. |
+| G1–G3 | **New problem 2:** the valve opens too late by itself. **Fix:** a lobe of its own. | A chart of the two valves' lift: the dot passes the top with nothing there and climbs the exhaust hump after the power stroke. Then the camshaft: a third lobe slides home on "lobe" and lights up, its rocker on it. |
+| H1–H4 | The lobe opens the valve twice, and only when the switch is on. | The chart again: two more humps come up on "twice"; the valve opens on the intake stroke, then at the top; the lever goes through three stages by itself, the solenoid and one line of oil light up. |
+| I1–I4 | Recap, the name, and back to the first picture. | Valve, lobe and air in one picture; the whole cylinder with the card `COMPRESSION-RELEASE ENGINE BRAKE`; the six with `JAKE BRAKE`; the road again, the piston climbing. |
+
+## Decisions
+
+- **Script.** The package's nine lines, 163 words, unchanged. No trim was needed. Its dashes are breaths for the voice; in the captions a comma stands in their place (`build_audio.spoken_text`).
+- **Voice.** Andrew (edge-tts) at −8 %, lines 1–4 in run 52543226048 (`58d726f`), lines 5–9 in run 52543814592 (`d9f48f3`); one request for all nine lines had failed twice with no audio. 55.92 s, 174.9 words a minute, 1,342 frames. ElevenLabs' Christopher is a separate round: that account is blocked on a payment. If his words fall where these do, only the sound is changed (`-c:v copy`); if they do not, the cut is timed again.
+- **First twist, measured on the recording.** Line 2 would have started at 3.937 s, before the 4.0–6.0 s window. 0.13 s of rest was put after line 1 (`build_audio.REST`), no word was added: line 2 starts at **4.067 s**, "overheat" at 5.70 s, "fade" at 6.39 s. `jake_brake_timeline.first_twist` fails outside the window, and fails on estimated words.
+- **Cut.** 29 shots, 31 cuts a minute, none under 0.9 s or over 3.6 s; close-ups fill 89 % of the film. Every cut falls on a word of the recording.
+- **The name is held back.** `jake`, `compression-release` and `engine brake` are not said, captioned, carded or drawn before line 9 (`kept_secret`, and the captions' own check). The first name comes at 88.6 % of the film, the second at 92.3 %.
+- **The shared detail package, from the start** (`docs/detail-assets.md`), and nothing of it was changed:
+  - *Units:* `DP.UNIT` (2.5 mm of the scene for a part's millimetre) for the cylinder, the drum brake and the chart; `DP.LIFT` between faces that touch.
+  - *Materials:* `cast_iron` (block, head, exhaust pipe, rods and crank webs, rockers, drum, stands, dial cases), `turned_steel` (pistons, honed bore, valves, crank and rocker shafts, lobes, hub, flywheel, propeller shaft), `tempered_steel` (the exhaust valves' heads: straw to bronze from the gas), `plated_steel` (bolts, washers, rings, springs, milled faces), `sawn_steel` (every sawn face: one bright, clean plane with fine saw marks one way), `aged_bronze` (valve guides, bushes), `aged_brass` (the solenoid), `tool_chest_paint` (the brake shoes), `hose` (the switch's cable in its braided sleeve).
+  - *Parts:* `hex_bolt`, `socket_cap_screw`, `washer`, `snap_ring`, `coil_spring` (valve springs, the shoes' return spring), `circle`; seen small, they are built with fewer faces (`detail=` 0.5 to 0.8).
+  - *Garage:* `props.build()`, with EP.79's worn concrete floor under it.
+  - *`look.steady()`* runs on every material in the file, after `RL.upgrade(..., world="keep")`. It holds a metal on one side of the threshold where a mirror's light is counted as a blurred one, so that a shaft does not break up into streaks. The bench's metals are the package's own and stood on one side already, so it changed none of them; on the road it held five of the truck's: `Polished wheel`, `Trailer rail`, `Tread plate`, `Galvanised steel`, `Cast fitting` (the renderer prints the list as `JAKE_DEVICE`).
+  - *`gpu_guard`:* `guard_after_reset` is the last line of `build()`, `main()` calls `force_gpu` again whatever the profile, `--require-gpu` ends the run before the first frame when there is no card, and every frame's record holds `device_record`. A test reads the order from the source. No graphics card has been used in this round.
+- **The cylinder is sawn, not see-through.** The saw goes through the front pair of valves, the port and the camshaft's side, so that valve, seat, port and pipe are open to the lens. The sawn faces are bright and plain; piston, rod, crank, valves and rockers are whole. The far pair of valves stands behind.
+- **One valve of two.** The brake opens the front exhaust valve only, through a pin in the bridge between the two; the normal lobe opens both. That is the sources' own arrangement ([F], facts README).
+- **The crank's clock.** Theta 0 is the top of compression at frame 0. Over the film the crank goes through 24 whole four-stroke cycles (17,280 degrees). In the first and the last shot it turns 2.093 degrees a frame; the last frame stands at 717.9. In the shots that explain a stroke it follows the words. Nothing turns more than 0.35 of its own pitch a frame, or it would seem to turn backward.
+- **The chart's order** is intake, compression, the top, power, exhaust, from left to right: one cycle around the top, as the crank goes. The package's shot plan had the exhaust hump on the left of the top; then "after the power stroke" would have been before it.
+- **The x-ray panel** over the hood stands on two struts bolted to it, so that nothing floats. In it are the six cylinders of the bench's engine, a size smaller.
+- **The driveline.** Only the far pair of wheels is there and the near half of the axle is sawn off, so that the propeller shaft with its arrows is open to the lens.
+- **Air** is arrows: 36 in the cylinder, six over each piston of the six, a burst of the same arrows at a valve that opens. They are placed by formulas; no particles, no fluid, no smoke, no sparks. **Oil** is one line of a fixed colour that lights up with the switch.
+- **What shines** (`jake_brake_set.GLOWS`): the hot drum and its linings, the air's arrows, the brake's own lobe, the oil's line, the dials' bands and the work bar. The renderer lists every material that gives off light and fails on any other. EP.74's far landscape mixes in the sky's light with distance (`HAZED`): that is air, not a lamp.
+- **Nothing is written in the picture.** Dials, chart, bar and switch have strokes and needles only. Words are captions and cards.
+- **Nobody is in the picture.** The lever moves by itself, no pedal is shown.
+- **Cards** stand 270 px from the top, clear of the subject; the opening's has the scope of its number under it. `COMPRESSION-RELEASE ENGINE BRAKE` is set in two rows. **Captions** have one to six words and at most two rows; `jake_brake_overlay.caption_check` fails a dash, a row over 900 px as drawn, a missing word, and the name before line 9. The widest row is 894 px.
+- **Clearances.** Two parts that turn in one another are drawn with 0.12 mm of air, 0.30 mm where the hole was traced; less would let the corners of many-sided bodies cut into each other, more would read as a gap (the contact check allows 0.5 mm of the scene).
+- **The film workflow cannot be started by a push.** `.github/workflows/ep81-jake-brake-film.yml` runs on a push for the three review requests only. The film request and the verdict are not among its paths; the film opens only by hand (`workflow_dispatch` with `film_request`), and then only if HEAD is the request alone, HEAD^ the verdict alone, and the silent review of HEAD^^ was approved. In EP.78 and EP.79 the push of an approval had started a full-size render on Actions' CPUs.
+- **Not claimed.** That every truck engine brakes with 600 hp; that the engine brake replaces the brakes; how far, how long or at what angle the brake's lobe opens the valve; a compression ratio, a pressure, a temperature, a noise level; that a drum glows whenever a truck goes downhill; that the picture shows Cummins' own parts. The facts README lists what is drawn larger, slower or simpler than it is.
+
+## Assets
+
+All from [Poly Haven](https://polyhaven.com/license), CC0. Fetched and checked by `jake_brake_assets.fetch()`, never committed. URLs: `jake_brake_assets.url(name)`. The files EP.74 and EP.79 pinned; nothing new.
+
+| File | Used for | SHA-256 |
+|---|---|---|
+| `kloofendal_48d_partly_cloudy_puresky_4k.exr` | the sky: light, reflections and what the lens sees | `c63773fc7392f0fcac48edc48e1fd72afd79b1e1033c9618c7b0dc3f19313a16` |
+| `concrete_floor_worn_001_diff_2k.jpg` | the garage's floor | `e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4` |
+| `concrete_floor_worn_001_nor_gl_2k.jpg` | the garage's floor | `3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef` |
+| `concrete_floor_worn_001_rough_2k.jpg` | the garage's floor | `b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e` |
+| `painted_plaster_wall_diff_2k.jpg` | the garage's wall | `6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be` |
+| `blue_metal_plate_nor_gl_2k.jpg` | smears and gloss of machined and cast metal | `4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550` |
+| `blue_metal_plate_rough_2k.jpg` | smears and gloss of machined and cast metal | `dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69` |
+| `rusty_metal_04_diff_2k.jpg` | worn paint: chest, drums, door, dials | `dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22` |
+| `rusty_metal_04_rough_2k.jpg` | worn paint: chest, drums, door, dials | `b59cb33b478c70404b14294e39979c7a12db25e8f7fac3688cf665fcb0fdd19d` |
+| `rust_coarse_01_diff_2k.jpg` | cast iron: grain, stains | `5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392` |
+| `rust_coarse_01_nor_gl_2k.jpg` | cast iron: grain, stains | `495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b` |
+| `rust_coarse_01_rough_2k.jpg` | cast iron: grain, stains | `652eaa2e668c4d24b038716e01c460e6614429634f67ddbcd7f9593296a24885` |
+| `asphalt_02_diff_2k.jpg` | the highway | `28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c` |
+| `asphalt_02_nor_gl_2k.jpg` | the highway | `ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21` |
+| `asphalt_02_rough_2k.jpg` | the highway | `b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c` |
+| `worn_asphalt_diff_2k.jpg` | the highway's patches | `8313d3f8d25515d6ef0be59d461cdeb0feb484694eae385711ecf688c0afa4de` |
+| `gravel_floor_02_diff_2k.jpg` | the verge | `27c8953655dd2f289106106bb2c2c4845f77152bf1621b3d7091bd43b5083ffc` |
+| `withered_grass_diff_2k.jpg` | the slope | `0cf0fca68cbf4277199a2b9b7b3a8013357e4087247b1367f86d4a53b4fafa7e` |
+| `withered_grass_nor_gl_2k.jpg` | the slope | `5fd42baf06224086cb9afcb2f7a3b9f26feddd719bf1f9aed65ec49c586e7ff9` |
+| `sparse_grass_diff_2k.jpg` | the slope | `3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac` |
+| `sparse_grass_nor_gl_2k.jpg` | the slope | `5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b` |
+| `metal_plate_diff_2k.jpg` | tread plate, trailer metal | `864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910` |
+| `metal_plate_nor_gl_2k.jpg` | tread plate, trailer metal | `146f8c00874a584bcc4a184643e72f160da2a7568d469198e02b26c9ff93cf43` |
+| `metal_plate_rough_2k.jpg` | tread plate, trailer metal | `3cdc139df4ec5b304dd986278c1fb026c67c42e6623f0ee5caa7f373d51c7bef` |
+| `rusty_metal_02_diff_2k.jpg` | truck castings, rust | `4c887dd400ed8a5964377c65e20654262307d6888443eae85feb80cc6e72287a` |
+| `rusty_metal_02_nor_gl_2k.jpg` | truck castings, rust | `a7aa9c3e4b6859c723c8e9dc5b96d7ed6eed863271358a91641c727555da75ce` |
+| `rusty_metal_02_rough_2k.jpg` | truck castings, rust | `1d0748dfe7754d8b18c1dea5a2dff2da30848787d35abeb916c34b804decca3a` |
+| `rubber_tiles_diff_2k.jpg` | tyres, mud flaps | `a14ed9c9b8235a71ce2d7d0d5d0d949a07b8e895d2b78cb3589a6c755bd95215` |
+| `rubber_tiles_nor_gl_2k.jpg` | tyres, mud flaps | `27b1e34b797cf4f8ccbfa8fba1736b0ec6d9e0e14522c095b68fe16d483f2aa5` |
+| `rubber_tiles_rough_2k.jpg` | tyres, mud flaps | `5679ff2440d15093bd60df56460199f3b31cdee14bb7bf1983be3af8b8fa60c2` |
+
+## Sound
+
+Made in `jake_brake_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops 8 dB and a hit 16 dB, and a hit in the middle of a word 5 dB more. The engine brake's sound is a run of low pops, a pop for each cylinder's opening, with a flutter and a tick of the valve on it; it sounds on frame 0 already and runs on over the seam. Measured on the whole mix (2026-12-30): −15.2 LUFS, true peak −2.2 dBFS; the voice stands 22.6 dB over the effects in the worst line, 19.3 dB at the worst of the words that matter.
+
+| Shot | Heard |
+|---|---|
+| A1-hook | BRAAPPP, already up on frame 0, over the road's rumble and the tyres' hum |
+| A2-brake | the tyres' hum, a faint shoosh as the shoes come on |
+| B1-heat | a metal tick, a hot hiss |
+| B2-fade | a whine that sinks with the needle |
+| B3-heat | the hot hiss, a tick as the heat needle settles |
+| C1-eng | BRAAPPP growing thicker, the needle ticking up |
+| C2-hp | the last ticks up to the mark, a ping on it, BRAAPPP under it |
+| D1-drive | the driveline's whirr, pulsing as the arrows go by |
+| D2-piston | air hissing higher as it is squeezed |
+| D3-work | ticks that climb with the bar |
+| E1-perfect | the beat alone, a small creak |
+| E2-spring | a spring's creak, a hum under pressure |
+| E3-return | a tone that falls back |
+| E4-allback | the bar ticking down |
+| F1-valve | the valve's crack, a burst of BRAAPPP |
+| F2-stamp | a ping with the name card |
+| F3-escape | a burst of air down the exhaust |
+| F4-noreturn | a hollow stroke, a low tone |
+| G1-timing | ticks as the dot goes by the marks, a ping at the late hump |
+| G2-cam | the lobe, tapped, a soft tone as it lights |
+| G3-stamp | a ping with the name card |
+| H1-twice | two notes, one a bump |
+| H2-precharge | a short puff, backwards |
+| H3-release | the valve's crack, a short BRAAPPP |
+| H4-switch | the switch: three clicks; the solenoid's clack |
+| I1-recap | three short pings, one a phrase |
+| I2-name | the channel's sting on the name |
+| I3-jake | BRAAPPP in six bursts |
+| I4-loop | the opening's BRAAPPP, coming up and running on over frame 0 |
+
+Nobody has listened to it yet.
+
+## Review log
+
+- **Local probes, 2026-12-30** (0.25 of full size, 6 samples, CPU; each opened). Seen and put right: the opening was dark and half under the road's bank (the lens stood inside it; the bank now keeps clear of the lens), the air's arrows burnt to white (3.2 to 1.9), the drum's glow burnt to a pinkish white (4.2 to 1.7, a deeper orange), the bursts over the stack were three bars (rings seen from the side; now gusts of three arrows, and they fade before they reach the card). Opened again after that: 0, 130, 190, 269, 682, 739, 918, 1107, and 0, 130, 190, 269 with the film's own card and captions laid on: nothing covers the drum, the dial or the pistons' tops.
+- **Crossings and seats, measured locally** on frames of all seven sets (every pair of parts, triangle against triangle). The first pass found about ninety crossings and five floating parts. Real faults among them: the six's crank and camshaft turned against its rods; the rods' feet went through the crank room's back wall and the floor; the exhaust stack stood in the camshaft; the head was solid round the valves; the normal exhaust lobe cut 2.3 mm into its rocker at full lift; the brake's small piston went into the bridge; the S-cam's flanks cut the shoes' rollers. All were put right in the shapes, none by declaring it a seat. Last pass, 21 frames: no crossing, no gap.
+
+## Not done
+
+- Nobody has played the film from start to end: there is no film yet, only stills.
+- Nobody has listened to the voice or the mix.
+- No silent review, no full-size render, no graphics card, no upload. Christopher's voice is a later round.
