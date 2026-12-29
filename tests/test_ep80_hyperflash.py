@@ -329,7 +329,7 @@ def test_the_loop_runs_calm_then_one_filament_parts():
 
 def test_blinking_shots_open_on_a_flash():
     for s in tl.segments():
-        if s["shot"]["beat"] != "hold":
+        if s["shot"]["beat"] not in ("hold", "start"):
             st = tl.frame_state(math.ceil(s["t0"] * tl.FPS - 1e-9))
             assert st["lit"] == 1.0 and tl.since(st["t"], "fast" if s["shot"]["beat"] == "fast" else "norm") <= 1 / tl.FPS + 1e-6, s["label"]
 
@@ -363,6 +363,8 @@ FAKES = {
     "no dead bulb beside the leads": ("B1-nocheck", lambda r, u: dict(sets=("module", "bulb b", "wires"))),
     "an LED bulb that stays outside": ("B2-newled", lambda r, u: dict(led=max(r["led"], 5.0))),
     "an LED bulb that never lights": ("B2-newled", lambda r, u: dict(led_on=0.0)),
+    "a right bulb that burns while the LED goes in": ("B2-newled", lambda r, u: dict(lit=1.0, glow_b=1.0)),
+    "a race before the LED is judged": ("B2-newled", lambda r, u: dict(trip=1.0)),
     "a wire cut off where the right lamp should be": ("B2-newled", lambda r, u: dict(sets=("module", "led", "clamp", "wires"))),
     "a comparator that takes the LED for a bulb": ("B3-races", lambda r, u: dict(trip=0.0)),
     "a race before the comparator has gone over": ("B3-races", lambda r, u: dict(lit=float(tl.bright(r["t"], "fast")))),

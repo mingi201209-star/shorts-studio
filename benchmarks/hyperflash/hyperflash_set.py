@@ -169,7 +169,7 @@ def materials() -> dict:
         "panel": black("Dash moulding", 0.017, 0.66), "panel rib": black("Dash rib", 0.011, 0.50), "fuse a": pbr("Fuse red", (0.070, 0.020, 0.016), 0.42), "fuse b": pbr("Fuse ochre", (0.075, 0.052, 0.018), 0.42), "fuse c": pbr("Fuse blue", (0.016, 0.028, 0.046), 0.42),
         "dial white": pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": black("Dial black", 0.012, 0.45), "dial red": pbr("Dial red", (0.420, 0.050, 0.026), 0.55), "bench": TS.bench_steel(), "floor": SS.floor(),
         "amber glass": amber_glass(), "press": pbr("Press glass", (0.42, 0.44, 0.44), 0.10, Coat_Weight=0.8), "filament": filament(), "trace": trace(), "line": line(), "pulse": pulses(),
-        "arrow": lens("Arrow glow", (0.006, 0.060, 0.018), (0.004, 1.0, 0.09), 1.5, rim=0.22, heart=(0.035, 1.0, 0.16)), "lamp": lens("Lamp glow", (0.075, 0.007, 0.005), (1.0, 0.022, 0.004), 1.3), "led": lens("LED glow", (0.42, 0.19, 0.022), (1.0, 0.22, 0.004), 7.0, coat=0.2, rim=0.20, heart=(1.0, 0.50, 0.13)),
+        "arrow": lens("Arrow glow", (0.006, 0.060, 0.018), (0.004, 1.0, 0.09), 1.5, rim=0.22, heart=(0.035, 1.0, 0.16)), "lamp": lens("Lamp glow", (0.075, 0.007, 0.005), (1.0, 0.022, 0.004), 1.3), "led": lens("LED glow", (0.42, 0.19, 0.022), (1.0, 0.20, 0.002), 3.6, coat=0.2, rim=0.22, heart=(1.0, 0.40, 0.045)),
         "arrow well": pbr("Arrow well", (0.014, 0.16, 0.036), 0.55), "clear lens": clear_lens(), "led board": pbr("LED substrate", (0.50, 0.49, 0.47), 0.48), "solder": pbr("Solder tin", (0.70, 0.70, 0.69), 0.42, 0.45),
     }
 
@@ -235,7 +235,7 @@ def light(ctx, st):
     L["Bulb A light"].data.energy = BULB_W * min(st["glow_a"], 1.2) if unit and "bulb a" in st["sets"] else 0.0
     L["Bulb B light"].data.energy = BULB_W * st["glow_b"] if unit and "bulb b" in st["sets"] else 0.0
     for name, watts in (("LED light", LED_W), ("LED spill", SPILL_W)):
-        L[name].data.energy = watts * st["led_on"] * (st["lit"] if "cluster" in st["sets"] else 1.0) if "led" in st["sets"] else 0.0
+        L[name].data.energy = watts * st["led_on"] * st["lit"] if "led" in st["sets"] else 0.0
     L["Car lamp light"].data.energy = 0.0 if unit else CAR_W * st["glow_b"]
     k = st["spot"]
     L["Pointer"].data.energy = POINT_W if k > 0 else 0.0
@@ -248,7 +248,7 @@ def light(ctx, st):
     flow, lit = st["flow"], st["lit"]
     colours = {
         "Filament A": (st["glow_a"], 0, 0, 1), "Filament left": (st["glow_a"], 0, 0, 1), "Filament right": (st["glow_a"], 0, 0, 1), "Filament B": (st["glow_b"], 0, 0, 1), "Arrow glyph": (lit, 0, 0, 1), "Comparator lamp": (st["trip"], 0, 0, 1),
-        "LED dies": (st["led_on"] * (lit if "cluster" in st["sets"] else 1.0), 0, 0, 1), "Reference line": (1.0, 0, 0, 1), "Scale line": (1.0, 0, 0, 1), "Pulse face": (st["scroll"], tl.PULSES * st["osc"] / 8.0, 1.0, 1),
+        "LED dies": (st["led_on"] * lit, 0, 0, 1), "Reference line": (1.0, 0, 0, 1), "Scale line": (1.0, 0, 0, 1), "Pulse face": (st["scroll"], tl.PULSES * st["osc"] / 8.0, 1.0, 1),
     }
     for name in ("Trace in", "Trace strip", "Trace out", "Trace exit"):
         colours[name] = (flow, lit, st["cur"] / sim.TWO_A, st["front"])

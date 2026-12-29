@@ -179,6 +179,11 @@ def blink_start(t: float, clock: str) -> float:
     return t if clock == "hold" else a + max(0, round((t - a) / period(clock))) * period(clock)
 
 
+def next_flash(t: float) -> float:
+    """The first start of a calm flash from t on."""
+    return NORM_AT + math.ceil((t - NORM_AT) / period("norm") - 1e-9) * period("norm")
+
+
 def steady_start(t: float) -> float:
     """Where a shot of steady light begins after one that blinks: where it is asked to, or, if the lamps went out less than two frames before, as they go
     out. (A dark frame alone between two lights is one flash more, and four of them stood within a second at two cuts.)"""
@@ -253,7 +258,7 @@ SHOTS = [
     shot("A2-snap", (1, "not"), look(FILS_AT, -9, 5, 52.0, 0.03), "fast", OUT_CARD, part="filaments", push=0.10, card_from=(1, "one", 1, -0.02), card_to="A3-tell"),
     shot("A3-tell", (1, "the"), look((42.0, 18.0, 76.0), 9, 5, 70.0, 0.06), "fast", part="arrow", push=0.06),
     shot("B1-nocheck", (2,), look((-12.0, 8.0, 40.0), 8, 10, 106.0, 0.08), part="shunt", push=0.05),
-    shot("B2-newled", (2, "put"), look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04), part="led bulb", push=0.06),
+    shot("B2-newled", (2, "put"), look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04), "start", part="led bulb", push=0.06),
     shot("B3-races", (2, "and"), look((1.5, 12.0, 70.0), 4, 7, 95.0, 0.03), "norm", part="comparator", push=0.05),
     shot("C1-measure", (3,), look(U(31.0, 17.0), -12, 10, 84.0, 0.13), part="shunt", push=0.08),
     shot("C2-twobulbs", (3, "21-watt"), look((18.0, -6.0, 44.0), 7, 9, 116.0, 0.07), "norm", part="bulbs", push=0.05),
@@ -282,7 +287,7 @@ RUN_ON = ()  # (every cut is a cut)
 
 @functools.lru_cache(maxsize=None)
 def segments() -> tuple:
-    clock = {"snap": "norm"}
+    clock = {"snap": "norm", "start": "hold"}
     tt = [0.0] + [blink_start(at(s["cue"]), clock.get(s["beat"], s["beat"])) for s in SHOTS[1:]] + [film_seconds()]
     tt = [steady_start(t) if 0 < i < len(SHOTS) and SHOTS[i]["beat"] == "hold" != SHOTS[i - 1]["beat"] else t for i, t in enumerate(tt)]
     return tuple({"label": s["label"], "t0": tt[i], "t1": tt[i + 1], "lines": s["lines"], "part": s.get("part"), "shot": s, "index": i,
@@ -420,11 +425,13 @@ def _set_state(label, t, t0, t1) -> dict:
         s["droop"] = fallen(t - lit_frame(1, "one") + 0.5 / FPS)
     elif label == "B1-nocheck":  # what it does read: the leads' light comes on at the shunt, the dead bulb beside it has none
         s["sense"] = go(2, "checks")
-    elif label == "B2-newled":  # (the cut falls into the push: the bulb is on its way in, and home with the word)
+    elif label == "B2-newled":  # (the cut falls into the push: the bulb is on its way in, and home with the word. The signal is off meanwhile, as when a bulb is changed; then both lamps come on with the calm clock)
         home = word_at(2, "put") + 0.20
-        s.update(led=round(9.0 * (1 - ease((t - t0 + 0.10) / (home - t0 + 0.10))), 6), led_on=ease((t - home - 0.05) / 0.06))
-        if t > home:
-            s.update(with_led, led_on=s["led_on"], cur_a=LED_A * (t > home + 0.05))
+        s.update(led=round(9.0 * (1 - ease((t - t0 + 0.10) / (home - t0 + 0.10))), 6), trip=0.0, osc=1.0, cur=0.0, sense=0.0)
+        clock = "off"
+        if t >= next_flash(home) - 1e-9:
+            clock = "norm"
+            s.update(with_led, sense=1.0)
     elif label == "B3-races":  # one calm flash, and in it the comparator trips on the LED's small current
         change = takeover(2, "race")
         s.update(with_led)
@@ -466,9 +473,9 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "G1-recap":
         s.update(spot=1.0 + ease((t - word_at(7, "comparator") + 0.14) / 0.20) + ease((t - word_at(7, "oscillator") + 0.14) / 0.20))
     s["mv"] = sim.millivolts(s["cur"])  # Ohm's law, on every frame: the column is nothing but the current on the board
-    on = bright(t, clock)
-    gone = since(t, clock)
-    lag = 1.0 if on else math.exp(-gone / COOLS)
+    on = clock != "off" and bright(t, clock)
+    gone = 9.0 if clock == "off" else since(t, clock)
+    lag = 1.0 if on else 0.0 if clock == "off" else math.exp(-gone / COOLS)
     s.update(lit=float(on), glow_b=lag, glow_a=lag if s["whole"] else 0.0, arm=0.0 if on else G.ARM_OPEN * ease(gone / 0.045), flow=round(swells() * t / film_seconds() % 1.0, 9))
     if part is not None and clock == "fast":  # (the break itself: white hot for a frame or two, then nothing)
         s["glow_a"] = 1.6 * math.exp(-(t - part) / 0.040) if t - part < 0.25 else 0.0
@@ -493,7 +500,7 @@ def _relit(t0, t, clock, change=None) -> int:
         n = [math.floor((x - NORM_AT * (c == "norm")) / period(c) + 1e-6) for x in (a, b)]
         return n[1] - n[0]
 
-    if clock == "hold":
+    if clock in ("hold", "off"):
         return 0
     if change is None or t < change - 1e-9:
         return turns(t0, t, clock)
@@ -666,9 +673,11 @@ def visible_action(rows=None):
         """One bulb's current and the LED's hair of it, and the comparator's lamp on nothing larger than its line."""
         return all(abs(r["cur"] - (sim.ONE_A + LED_A)) < 1e-9 and r["mv"] < G.REF_MV for r in a)
 
-    def fed_when_home(a):
-        """The board carries one bulb's current until the LED bulb is home, and the LED's hair more from then on."""
-        return all(abs(r["cur"] - sim.ONE_A - LED_A * r["events"]["led_in"]) < 1e-9 for r in a)
+    def on_when_home(a):
+        """No light and no current while the LED bulb is on its way; it is home, and with the next calm flash both lamps come on and go on blinking by that clock."""
+        k = next((i for i, r in enumerate(a) if r["led_on"] > 0.5), 0)
+        return (k > 0 and a[k - 1]["events"]["led_in"] and all(r["lit"] == r["cur"] == r["glow_b"] == r["trip"] == 0.0 for r in a[:k])
+                and all(r["lit"] == float(bright(r["t"], "norm")) and abs(r["cur"] - sim.ONE_A - LED_A) < 1e-9 and r["trip"] == 0.0 for r in a[k:]) and len(switches(a)) >= 2)
 
     def lets_go_lit(a):
         """The loose end falls while the lamps are on: the frame it goes on and the ones beside it."""
@@ -689,7 +698,7 @@ def visible_action(rows=None):
     for label, what, ok in [
         ("A1-hook", "arrow and right bulb racing from frame 0, the left bulb dead, the card up", all_of(racing, dead_left, lambda a: a[0]["card"] == RATE_CARD and a[0]["glow_b"] == 1.0 and a[0]["droop"] == 0.0)), ("A2-snap", "the parted coil's loose end letting go", all_of(droops, ev("bulb_out"), dead_left, lets_go_lit, has("bulb a", "bulb b"))),
         ("A3-tell", "the arrow and the live bulb in one fast rhythm", all_of(racing, has("cluster", "bulb b"))), ("B1-nocheck", "the leads' light coming on at the shunt, the dead bulb beside it with none", all_of(steady, rises("sense", 1.0), ev("sensed"), dead_left, has("bulb a", "bulb b", "wires"))),
-        ("B2-newled", "the LED bulb going home and lighting", all_of(ev("led_in"), ev("led_lit"), fed_when_home, has("led", "clamp", "wires", "bulb b"))), ("B3-races", "the comparator tripping on the LED's small current, and the arrow racing", all_of(ev("false_trip"), tripped_on_led, on_a_small_current, has("cluster", "led", "bulb b"))),
+        ("B2-newled", "the LED bulb going home, and both lamps coming on by the calm clock", all_of(ev("led_in"), ev("led_lit"), on_when_home, has("led", "clamp", "wires", "bulb b"))), ("B3-races", "the comparator tripping on the LED's small current, and the arrow racing", all_of(ev("false_trip"), tripped_on_led, on_a_small_current, has("cluster", "led", "bulb b"))),
         ("C1-measure", "the current's light running through the shunt", all_of(steady, rises("front", 1.0), ev("through"))), ("C2-twobulbs", "both bulbs on the normal clock beside the battery", all_of(calm, holds("snap", False), has("battery"), lambda a: a[0]["glow_a"] == a[0]["glow_b"] == 1.0)), ("C2b-draw", "the needle climbing to 3.5 A over both bulbs", all_of(calm, rises("amps", two), holds("snap", False), ev("two_amps"))),
         ("C3-onedies", "the left filament parting while it is lit, and the needle falling to half", all_of(parts_hot, falls("amps", two, one), ev("snap"))), ("C4-stillshines", "the right bulb lit beside the dead one, the needle at half", all_of(racing, dead_left, holds("halved"))),
         ("D1-shunt", "the current coming through the strip", all_of(steady, ev("through"))), ("D2-thatshunt", "the sense leads lit from the shunt's two ends", all_of(steady, holds("through"), lambda a: all(r["sense"] == 1.0 for r in a))), ("D3-tenthvolt", "the current swelling and the bar filling to 105 millivolts with it", all_of(rises("mv", sim.millivolts(two)), rises("cur", two), ev("bar_full"))), ("D4-half", "the bar falling to half, below the line", all_of(falls("mv", sim.millivolts(two), sim.millivolts(one)), ev("bar_half"))),
@@ -712,7 +721,7 @@ def pulse(segs=None):
     if abs(period("norm") / period("fast") - sim.FASTER) > 1e-9:
         problems.append("the two clocks do not stand 2.2 to 1")
     for s in segs:
-        if s["shot"]["beat"] != "hold":
+        if s["shot"]["beat"] not in ("hold", "start"):  # (start: the signal is off as the shot opens)
             f = _frames(s)[0]
             clock = "fast" if s["shot"]["beat"] == "fast" else "norm"
             if phase(f / FPS, clock) > 1.0 / (period(clock) * FPS) + 1e-6 or not bright(f / FPS, clock):

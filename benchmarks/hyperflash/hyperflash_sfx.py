@@ -121,13 +121,13 @@ def _onsets(rows, name: str, to: bool = True) -> list[tuple[float, str]]:
 
 
 CUES = {  # shot: what is heard in it (docs/episodes/ep80-plan.md prints this table)
-    "A1-hook": "the relay's click, already racing on frame 0", "A2-snap": "the click runs on; a dry ping as the coil's end lets go", "A3-tell": "the fast click with the arrow", "B1-nocheck": "the low hum alone, no click", "B2-newled": "the base home in its socket, a thin whine", "B3-races": "the calm click, the comparator, then the fast click",
+    "A1-hook": "the relay's click, already racing on frame 0", "A2-snap": "the click runs on; a dry ping as the coil's end lets go", "A3-tell": "the fast click with the arrow", "B1-nocheck": "the low hum alone, no click", "B2-newled": "nothing but the room while the signal is off, the base home in its socket, then the calm click", "B3-races": "the calm click, the comparator, then the fast click",
     "C1-measure": "a low hum that swells as the current comes through", "C2-twobulbs": "the calm click and the filaments' hum", "C2b-draw": "the needle's climb, a tick as it lands", "C3-onedies": "a coil's tink, then the fast click; the needle's tick on 1.75", "C4-stillshines": "the fast click, the hum of one filament",
     "D1-shunt": "the hum, and a contact tick as the current is through the strip", "D2-thatshunt": "a ping for the name", "D3-tenthvolt": "a tone that climbs with the column", "D4-half": "the same tone falling to half", "E1-trip": "the comparator's click and a chirp", "E2-middle": "a tone as the marker crosses the line", "E3-thatscomp": "a ping for the name",
     "E4-oscillator": "the pulses, one blip each, drawing together 2.2 times", "E5-arrowraces": "the fast click and the contact's chatter", "F1-alarm": "the fast click, calm", "F2-toolittle": "the hum thins out, then the comparator's click", "F3-dead": "the fast click, back at once",
     "G1-recap": "three short pings, one a block", "G2-relay": "the name's sting over the contact's clack", "G3-loop": "the calm click, the coil's tink, and the fast click running on into frame 0",
 }
-TICK = {"A1-hook": -9.0, "A2-snap": -13.0, "A3-tell": -10.0, "B3-races": -10.0, "C2-twobulbs": -11.0, "C2b-draw": -12.0, "C3-onedies": -12.0, "C4-stillshines": -13.0, "E5-arrowraces": -8.0, "F1-alarm": -11.0, "F3-dead": -10.0, "G2-relay": -9.0, "G3-loop": -9.0}  # dB
+TICK = {"A1-hook": -9.0, "A2-snap": -13.0, "A3-tell": -10.0, "B2-newled": -11.0, "B3-races": -10.0, "C2-twobulbs": -11.0, "C2b-draw": -12.0, "C3-onedies": -12.0, "C4-stillshines": -13.0, "E5-arrowraces": -8.0, "F1-alarm": -11.0, "F3-dead": -10.0, "G2-relay": -9.0, "G3-loop": -9.0}  # dB
 
 TRIPS = ("B3-races", "E1-trip", "F2-toolittle")  # the comparator goes over in the picture
 
@@ -185,7 +185,7 @@ def render(n_samples: int) -> tuple[dict, list]:
     scene += hum * db(-27) * (np.sin(2 * np.pi * whole(100) * t_film) + 0.5 * np.sin(2 * np.pi * whole(200) * t_film + 0.4) + 0.22 * np.sin(2 * np.pi * whole(300) * t_film + 1.1))
     coil = level(lambda r: 0.5 * (r["glow_a"] + r["glow_b"]) if r["segment"] in ("C2-twobulbs", "C2b-draw", "C3-onedies", "C4-stillshines", "G3-loop") else 0.0, 0.03)
     scene += coil * db(-30) * (np.sin(2 * np.pi * whole(180) * t_film) + 0.4 * np.sin(2 * np.pi * whole(540) * t_film + 0.8))
-    whine = level(lambda r: r["led_on"] if r["segment"] == "B2-newled" else 0.0)
+    whine = level(lambda r: r["led_on"] * r["lit"] if r["segment"] == "B2-newled" else 0.0)
     scene += whine * db(-36) * np.sin(2 * np.pi * whole(2350) * t_film)
     relay = {on: _relay(rng, on) for on in (True, False)}
     for at, on, label in switches(rows):
