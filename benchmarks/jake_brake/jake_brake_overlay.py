@@ -167,6 +167,17 @@ def caption_lines(ass_text: str) -> list[list[str]]:
     return [[_plain(row) for row in txt.split(r"\N")] for txt in _texts(ass_text)]
 
 
+def _burned(ass_text: str) -> list[tuple[float, str]]:
+    """[(second, words)] of every event of the burned file, in the order it is shown."""
+    out = []
+    for ln in ass_text.splitlines():
+        if ln.startswith("Dialogue:"):
+            head = ln.split(",", 9)
+            h, m, s = head[1].strip().split(":")
+            out.append((3600 * int(h) + 60 * int(m) + float(s), " ".join(_plain(row) for row in head[9].split(r"\N"))))
+    return sorted(out, key=lambda e: e[0])
+
+
 def caption_check(audio: dict, ass_text: str) -> dict:
     """The burned captions, measured as they are drawn: no dash, no row wider than 900 px with its word popped (the font's own pixels),
     at most two rows, no empty row or broken word, nothing of the secret before the last line, and every narrated word there in its order."""
@@ -182,11 +193,12 @@ def caption_check(audio: dict, ass_text: str) -> dict:
     if widest > captions.MAX_LINE_PX:
         problems.append(f"a caption row is {widest:.0f} px wide (at most {captions.MAX_LINE_PX})")
     said = " ".join(b["narration_en"] for b in audio["beats"]).split()
-    shown = " ".join(c["text"].replace(r"\N", " ") for c in audio["cues"]).split()
-    if said != shown:
+    events = _burned(ass_text)
+    captions_ = [text for i, (_, text) in enumerate(events) if i == 0 or text != events[i - 1][1]]  # (a caption is one event for each of its words)
+    if said != " ".join(captions_).split():
         problems.append("the captions do not carry the narration word for word")
     last = tl.line_starts()[-1]
-    early = [c["text"] for c in audio["cues"] if c["start"] < last - 1e-6 and any(w in c["text"].lower().replace(r"\n", " ") for w in tl.SECRET)]
+    early = sorted({text for at, text in events if at < last - 0.02 and any(w in text.lower() for w in tl.SECRET)})
     if early:
         problems.append(f"the name is captioned before the last line: {early}")
     return dict(status="FAIL" if problems else "PASS", problems=problems, widest_px=round(widest), captions=len(rows))

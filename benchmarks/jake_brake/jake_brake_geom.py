@@ -623,10 +623,12 @@ def burst():
     return M.merge(*out)
 
 
-def puff(n=48):
-    """A ring of air at the pipe's mouth, 10 across, flat."""
-    q = TAU * np.arange(n + 1) / n
-    return M.tube([(5.0 * math.cos(a), 5.0 * math.sin(a), 0.0) for a in q], 0.85, 12, caps=False)
+def puff():
+    """What comes out of a pipe's mouth: three arrows side by side, 10 high (a ring seen from the side was three bars)."""
+    out = []
+    for a, long in ((-0.30, 6.4), (0.0, 8.6), (0.30, 6.4)):
+        out.append(M.moved(M.arrow(long, r=0.24, stem=0.10, head=0.46, n=12), (math.sin(a) * (4.4 + long / 2), 0, 1.2 + math.cos(a) * long / 2), M.rot("y", a)))
+    return M.merge(*out)
 
 
 def _trestle(x, low):

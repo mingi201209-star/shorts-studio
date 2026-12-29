@@ -62,7 +62,7 @@ def air():
     return _glow(mt, col, mul(mt, _red(mt), 1.9))
 
 
-HEAT = ((0.0, (0.30, 0.010, 0.002)), (0.45, (0.80, 0.060, 0.008)), (0.80, (1.0, 0.20, 0.030)), (1.0, (1.0, 0.34, 0.075)))  # iron's own glow, dull red to orange
+HEAT = ((0.0, (0.30, 0.008, 0.001)), (0.45, (0.80, 0.045, 0.003)), (0.80, (1.0, 0.150, 0.006)), (1.0, (1.0, 0.240, 0.010)))  # iron's own glow, dull red to orange
 
 
 def _iron_glow(mt, warm):
@@ -87,7 +87,7 @@ def drum_iron():
     was = b.inputs["Base Color"].links[0].from_socket
     tint = _tone(mt, was, (0.060, 0.070, 0.140), mul(mt, _red(mt, 1), 0.55, WW._ramp(mt, r, G.DRUM_R - 2.0, G.DRUM_OUT)))
     _l(mt, tint, b.inputs["Base Color"])
-    return _glow(mt, _iron_glow(mt, warm), mul(mt, M_(mt, "POWER", warm, 2.2), 3.0))  # (4.2 burnt to a pinkish white in a probe still)
+    return _glow(mt, _iron_glow(mt, warm), mul(mt, M_(mt, "POWER", warm, 2.2), 1.7))  # (4.2 and 3.0 burnt to a pinkish white in probe stills)
 
 
 def lining():

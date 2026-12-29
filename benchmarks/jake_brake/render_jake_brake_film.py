@@ -472,7 +472,7 @@ def main():
     if a.film_light:
         film_light(ctx)
     sc = ctx["sc"]
-    print("JAKE_DEVICE " + json.dumps({"device": sc.cycles.device, "cards": ctx["cards"], "steadied": len(ctx["steady"]), "emitters": ctx["emitters"]}), flush=True)
+    print("JAKE_DEVICE " + json.dumps({"device": sc.cycles.device, "cards": ctx["cards"], "steadied": sorted(ctx["steady"]), "emitters": ctx["emitters"]}), flush=True)
     if a.require_gpu:
         GG.require_gpu(ctx["cards"])
     sc.render.resolution_x, sc.render.resolution_y = round(FRAME[0] * a.res_scale), round(FRAME[1] * a.res_scale)

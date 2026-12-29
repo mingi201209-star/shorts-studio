@@ -382,11 +382,11 @@ def _one_of_six(i):
 
 
 def puffs(theta) -> list:
-    """[(rise 0..1, brightness)] of the rings over a pipe's mouth: one for each cylinder that has let go in the last 360 degrees."""
+    """[(rise 0..1, brightness)] of the gusts over a pipe's mouth: one for each cylinder that has let go in the last 240 degrees."""
     out = []
     for j in range(3):
         age = (theta - 40.0) % 120.0 + 120.0 * j
-        u = age / 360.0
+        u = min(1.0, age / 240.0)
         out.append((u, (1 - ease((u - 0.35) / 0.65)) * ease(u / 0.05)))
     return out
 
@@ -556,7 +556,7 @@ def _engine_set(st) -> dict:
     x, y = G.STACK
     for i, (u, g) in enumerate(puffs(float(st["theta"]))):
         if g > 0.02:
-            out[PUFFS[i]] = mat((x, y, G.STACK_TOP + 14.0 + 120.0 * u), None, 6.4 + 8.0 * u)
+            out[PUFFS[i]] = mat((x, y, G.STACK_TOP + 10.0 + 95.0 * u), None, 4.4 + 1.2 * u)  # (they fade before they reach the card)
     return out
 
 
@@ -577,7 +577,7 @@ def road_pose(st) -> dict:
     for k, at in enumerate(RD.STACKS):
         for i, (u, g) in enumerate(puffs(float(st["theta"]))):
             if g > 0.02:
-                out[PUFFS[3 * k + i]] = B @ mat((at[0], at[1], at[2] + 0.06 + 0.62 * u), None, (0.030 + 0.050 * u) / K)
+                out[PUFFS[3 * k + i]] = B @ mat((at[0], at[1], at[2] + 0.06 + 0.95 * u), None, (0.034 + 0.018 * u) / K)
     return out
 
 
@@ -733,8 +733,18 @@ _pairs = [
 SEATS = {frozenset(p) for p in _pairs}  # pressed, bolted, hooked or painted on: these may share a face
 
 
+# the running fits of the six, in its own millimetres: part, what carries it, the play drawn between them (corners of many-sided bodies included), why
+RUNNING = (("engine camshaft", "engine rocker shaft", 0.46, "the camshaft turns in its brackets"), ("engine piston", "engine liners", 0.16, "the rings slide in the bore"), ("engine rod", "engine piston", 0.18, "the rod swings on the piston's pin"),
+           ("engine roller", "engine rocker", 0.12, "the roller turns on its pin"), ("engine roller", "engine brake rocker", 0.12, "the roller turns on its pin"))
+
+
 def joints(st) -> tuple:
-    return JOINTS
+    """The seats with a clearance of their own. The bench's running fits lie inside what the check takes for touching; the x-ray panel over the truck shows
+    the same six about nine times larger, and their play with it: there each is declared, at the panel's size."""
+    if st["set"] != "road":
+        return JOINTS
+    size = float(np.linalg.norm(RD.panel()[:3, 0]))
+    return (*JOINTS, *(dict(a=a, b=b, clearance=round(play * size, 6), why=why) for a, b, play, why in RUNNING))
 
 
 def free(st) -> tuple:
