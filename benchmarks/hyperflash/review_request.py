@@ -16,7 +16,7 @@ from . import hyperflash_timeline as tl
 REEL_PATH = "examples/experiments/hyperflash-review-reel.json"
 STILLS_PATH = "examples/experiments/hyperflash-review-stills.json"
 COSTS = Path(__file__).with_name("shard_costs.json")  # absent until a render's shards have been measured
-STILLS_SHARD = 31  # the full silent review's own shard
+STILLS_SHARD = 6  # frames a job of a stills request: the opening's first second in four jobs, not one of 24 frames
 
 
 def shots() -> dict[str, tuple[int, int]]:
