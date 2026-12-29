@@ -1,0 +1,44 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "Your turn signal suddenly blinks more than twice as fast. Not a glitch — one bulb is out, and the car is telling you.",
+     "start": 0.0,
+     "end": 6.692
+    },
+    {
+     "narration_en": "The bulbs are outside, out of sight. All you see is the arrow. So how does the car know?",
+     "start": 7.082,
+     "end": 12.246
+    },
+    {
+     "narration_en": "It measures the current. Two 21-watt bulbs at twelve volts draw 3.5 amps. One dies — 1.75. Perfect? Not quite. The other still shines.",
+     "start": 12.636,
+     "end": 20.4
+    },
+    {
+     "narration_en": "So the current runs through a 30-milliohm shunt. That's the shunt. Two bulbs put about a tenth of a volt across it — one bulb, half that.",
+     "start": 20.79,
+     "end": 28.642
+    },
+    {
+     "narration_en": "The comparator trips at 81 millivolts — 2.7 amps, right in the middle. That's the comparator. The oscillator runs 2.2 times faster, and the arrow races with it.",
+     "start": 29.032,
+     "end": 38.212
+    },
+    {
+     "narration_en": "So the fast blink isn't a failure. It's the alarm. It never checks the bulb — only the current. Put in an LED that draws too little, and a good bulb reads as dead.",
+     "start": 38.602,
+     "end": 47.95
+    },
+    {
+     "narration_en": "A shunt. A comparator. An oscillator. That's the electronic flasher relay. All it takes to set it off is...",
+     "start": 48.34,
+     "end": 54.608
+    }
+   ]
+  }
+ ]
+}
