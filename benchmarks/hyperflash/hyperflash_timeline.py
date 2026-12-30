@@ -234,7 +234,7 @@ def shot(label, cue, cam, beat="hold", card="", part=None, push=0.05, close=None
 
 
 U = lambda u, w, d=4.0: tuple(G.on_board(u, w, d))  # noqa: E731  (a point of the board, in the unit's frame)
-SHUNT_AT, BAR_AT, COMP_AT, OSC_AT = U(27.0, G.SHUNT["w"]), U(G.BAR["u"], G.BAR["w0"] + 14.0), U(44.0, G.COMP["w"]), U(48.0, (G.OSC["w0"] + G.OSC["w1"]) / 2)
+SHUNT_AT, BAR_AT, COMP_AT, OSC_AT = U(27.0, G.SHUNT["w"] + 22.0), U(G.BAR["u"], G.BAR["w0"] + 14.0), U(44.0, G.COMP["w"]), U(48.0, (G.OSC["w0"] + G.OSC["w1"]) / 2)
 FIL_AT, FILS_AT = (G.BULB_A[0] + 0.4, G.BULB_A[1], G.FIL_Z), ((G.BULB_A[0] + G.BULB_B[0]) / 2, G.BULB_A[1], G.FIL_Z)
 
 OPEN_AIM, OPEN_AZ, OPEN_EL, OPEN_W, OPEN_LIFT, OPEN_ROLL = (3.8, 8.0, 56.0), -3.0, 8.0, 169.0, 0.085, 6.0
@@ -265,8 +265,8 @@ SHOTS = [
     shot("C2b-draw", (3, "volts"), look((43.5, 14.0, 62.0), -6, 6, 92.0, 0.10), "norm", part="ammeter", push=0.05),
     shot("C3-onedies", (3, "amps"), look(FIL_AT, 10, 6, 28.0, 0.045), "snap", "3.5 A \u2192 1.75 A", part="filament", push=0.08, card_to="C4-stillshines"),
     shot("C4-stillshines", (3, "not"), look((44.0, 6.0, 40.0), -8, 8, 69.0, 0.06), "fast", part="right bulb", push=0.06),
-    shot("D1-shunt", (4,), look(SHUNT_AT, -20, 13, 72.0, 0.08), card="30 m\u03a9 SHUNT", part="shunt", push=0.10, card_to="D3-tenthvolt"),
-    shot("D2-thatshunt", (4, "that's"), look(SHUNT_AT, 16, 11, 60.0, 0.08), part="shunt", push=0.08),
+    shot("D1-shunt", (4,), look(SHUNT_AT, -20, 13, 78.0, 0.08), card="30 m\u03a9 SHUNT", part="shunt", push=0.10, card_to="D3-tenthvolt"),
+    shot("D2-thatshunt", (4, "that's"), look(SHUNT_AT, 16, 11, 78.0, 0.08), part="shunt", push=0.08),
     shot("D3-tenthvolt", (4, "two"), look(U(24.0, 27.0), -12, 9, 62.0, 0.09), part="shunt", push=0.05),
     shot("D4-half", (4, "one"), look(U(20.0, 33.0), 9, 8, 55.0, 0.08), part="volt bar", push=0.05),
     shot("E1-trip", (5,), look(U(33.5, 44.0), -10, 8, 66.0, 0.05), card="81 mV = 2.7 A", part="comparator", push=0.07, card_to="E3-thatscomp"),
@@ -275,7 +275,7 @@ SHOTS = [
     shot("E4-oscillator", (5, "the", 4), look(OSC_AT, -8, 7, 58.0, 0.05), part="oscillator", push=0.07),
     shot("E5-arrowraces", (5, "and"), look((45.0, 18.0, 74.0), -12, 6, 68.0, 0.05), "fast", part="arrow", push=0.07),
     shot("F1-alarm", (6,), OPEN, "fast", subject="whole unit", push=0.05),
-    shot("F2-toolittle", (6, "put"), look(U(36.0, 33.0), -15, 9, 80.0, 0.05), part="board", push=0.06),
+    shot("F2-toolittle", (6, "put"), look(U(48.0, 33.0), -15, 9, 100.0, 0.05), part="board", push=0.06),
     shot("F3-dead", (6, "and"), look((4.0, 10.0, 64.0), 21, 8, 84.0, 0.03), "fast", "FALSE ALARM", part="comparator", push=0.05, card_to="G1-recap"),
     shot("G1-recap", (7,), look(U(33.5, 42.0), -10, 9, 91.0, 0.12), subject="board", push=0.07, close=True),
     shot(REVEAL, (7, "that's"), look((-26.0, 10.0, 56.0), 14, 9, 112.0, 0.06), "fast", NAME_CARD, part="flasher housing", push=0.06, card_to=(7, "set")),

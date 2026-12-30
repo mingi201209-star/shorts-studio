@@ -169,8 +169,8 @@ def materials() -> dict:
         "panel": black("Dash moulding", 0.017, 0.66), "panel rib": black("Dash rib", 0.011, 0.50), "fuse a": pbr("Fuse red", (0.070, 0.020, 0.016), 0.42), "fuse b": pbr("Fuse ochre", (0.075, 0.052, 0.018), 0.42), "fuse c": pbr("Fuse blue", (0.016, 0.028, 0.046), 0.42),
         "dial white": pbr("Dial white", (0.62, 0.61, 0.57), 0.45), "dial black": black("Dial black", 0.012, 0.45), "dial red": pbr("Dial red", (0.420, 0.050, 0.026), 0.55), "bench": TS.bench_steel(), "floor": SS.floor(),
         "amber glass": amber_glass(), "press": pbr("Press glass", (0.42, 0.44, 0.44), 0.10, Coat_Weight=0.8), "filament": filament(), "trace": trace(), "line": line(), "pulse": pulses(),
-        "arrow": lens("Arrow glow", (0.006, 0.060, 0.018), (0.004, 1.0, 0.09), 1.5, rim=0.22, heart=(0.035, 1.0, 0.16)), "lamp": lens("Lamp glow", (0.075, 0.007, 0.005), (1.0, 0.022, 0.004), 1.3), "led": lens("LED glow", (0.42, 0.19, 0.022), (1.0, 0.20, 0.002), 3.6, coat=0.2, rim=0.22, heart=(1.0, 0.40, 0.045)),
-        "arrow well": pbr("Arrow well", (0.014, 0.16, 0.036), 0.55), "clear lens": clear_lens(), "led board": pbr("LED substrate", (0.50, 0.49, 0.47), 0.48), "solder": pbr("Solder tin", (0.70, 0.70, 0.69), 0.42, 0.45),
+        "arrow": lens("Arrow glow", (0.006, 0.060, 0.018), (0.004, 1.0, 0.09), 1.5, rim=0.22, heart=(0.035, 1.0, 0.16)), "lamp": lens("Lamp glow", (0.075, 0.007, 0.005), (1.0, 0.022, 0.004), 1.3), "led": lens("LED glow", (0.08, 0.036, 0.005), (1.0, 0.20, 0.002), 3.6, coat=0.2, rim=0.35, heart=(1.0, 0.40, 0.045)),
+        "arrow well": pbr("Arrow well", (0.014, 0.16, 0.036), 0.55), "clear lens": clear_lens(), "led board": pbr("LED substrate", (0.012, 0.012, 0.012), 0.48, Specular_IOR_Level=0.1), "solder": pbr("Solder tin", (0.70, 0.70, 0.69), 0.42, 0.45),
     }
 
 
@@ -209,7 +209,7 @@ def lamps(sc) -> dict:
     for name, at in (("Bulb A light", G.BULB_A), ("Bulb B light", G.BULB_B)):
         out[name].location = (at[0] * K, (at[1] - 1.0) * K, (G.FIL_Z + 0.4) * K)
     out["LED light"].location = (G.BULB_A[0] * K, (G.BULB_A[1] - 18.0) * K, 36.0 * K)  # (well before the dies: it is their light on what stands round them)
-    out["LED spill"].location = (G.BULB_A[0] * K, (G.BULB_A[1] - 15.0) * K, 43.0 * K)  # (and this, much weaker, what they scatter over their own white boards)
+    out["LED spill"].location = (G.BULB_A[0] * K, (G.BULB_A[1] - 15.0) * K, 43.0 * K)  # (and this, much weaker, what they scatter over their own boards)
     return out
 
 

@@ -524,6 +524,26 @@ def test_no_card_lies_over_what_is_read():
     assert tl.under_card(dict(shot_rows("E3-thatscomp")[5], cam=old), "oscillator") > 0.15, "and E3, from further off"
 
 
+@pytest.mark.parametrize("label,az,el,width,comparator,bar", [("D1-shunt", -20, 13, 72.0, 0.35, 0.26), ("D2-thatshunt", 16, 11, 60.0, 0.28, 0.27)])
+def test_the_shunts_own_card_hides_no_block_of_its_line(label, az, el, width, comparator, bar):
+    """The second still review: the card that names the shunt lay over the comparator and the voltage bar. On no frame of the two shots now; and the framing it
+    measured still gives its numbers here."""
+    rows = shot_rows(label)
+    assert all(r["card"] == "30 m\u03a9 SHUNT" for r in rows)
+    assert {tl.under_card(r, n) for r in rows for n in ("shunt", "comparator", "volt bar")} == {0.0}
+    old = [dict(r, cam=dict(tl.look(tl.U(27.0, G.SHUNT["w"]), az, el, width, 0.08), lens=36 * 2.6 * (1 + (0.10 if label == "D1-shunt" else 0.08) * r["u"]))) for r in rows]
+    assert [max(tl.under_card(r, n) for r in old) for n in ("comparator", "volt bar")] == pytest.approx([comparator, bar], abs=0.01)
+
+
+def test_the_led_is_in_the_picture_as_it_is_spoken_of():
+    """"Put in an LED that draws too little": the LED bulb, the shunt it draws through and the voltage bar that sinks, all of each on every frame (the bulb was
+    out of the picture, 0 to 3 % of it, up to the second still review)."""
+    for r in shot_rows("F2-toolittle"):
+        for name in ("led bulb", "shunt", "volt bar"):
+            x0, x1, y0, y1 = say.box01(r, name)
+            assert 0 < x0 < x1 < 1 and 0 < y0 < y1 < 1, (r["frame"], name)
+
+
 def test_the_arrow_is_a_lamp_behind_a_lens():
     """Not a plate on the panel: it stands 1 to 1.5 units behind the cluster's face, at the foot of a well that opens toward the lens, under a clear cover;
     its light is strongest in its middle."""
@@ -536,8 +556,9 @@ def test_the_arrow_is_a_lamp_behind_a_lens():
     assert away.min() < 0.05 and away.max() == pytest.approx(1.0) and {"Arrow well", "Arrow lens"} <= set(sim.SETS["cluster"])
 
 
-def test_the_led_bulb_is_many_small_packages_on_white_boards():
-    """The first round's was nine tiles of 12 mm on a black core. A retrofit bulb carries packages of 2.8 x 3.5 mm: 1.12 x 1.40 units."""
+def test_the_led_bulb_is_many_small_packages_on_dark_boards():
+    """The first round's was nine tiles of 12 mm on a black core. A retrofit bulb carries packages of 2.8 x 3.5 mm: 1.12 x 1.40 units. Its boards are dark: on
+    round R2's white ones the lit bulb could not be told from the dead one."""
     c, places = G.LED_CHIP, G.led_places()
     assert (c["wide"] * 2.5, c["high"] * 2.5) == (pytest.approx(2.8), pytest.approx(3.5))
     seen = [a for a in G.LED_SIDES if abs(a) < 90]
@@ -548,9 +569,83 @@ def test_the_led_bulb_is_many_small_packages_on_white_boards():
     assert np.ptp(one, axis=0).max() <= c["high"] and np.ptp(one[:, 2]) >= 0.7 * c["high"]
     parts = G.parts()
     assert parts["LED board"][1] == parts["LED pads"][1] == parts["LED dies"][1] == "led_bulb" and "led board" in parts["LED board"][2] and "solder" in parts["LED pads"][2]
-    src = source("hyperflash_set")
-    white, tin = (float(re.search(rf'"{name}": pbr\("[^"]+", \(([\d.]+)', src).group(1)) for name in ("led board", "solder"))
-    assert white >= 0.45 and tin >= 0.6 and {"LED board", "LED pads", "LED dies"} <= set(sim.OWN["led bulb"]) | {m for m, _ in sim.GROUPS["led bulb"]}
+    board, tin = (numbers(re.search(rf'"{name}": pbr\("[^"]+", (\([^)]+\))', source("hyperflash_set")).group(1)) for name in ("led board", "solder"))
+    assert max(board) <= 0.10 and min(tin) >= 0.6 and {"LED board", "LED pads", "LED dies"} <= set(sim.OWN["led bulb"]) | {m for m, _ in sim.GROUPS["led bulb"]}
+
+
+# The film's view (AgX, medium high contrast, exposure 0.05) as a formula: a matrix, grey's own curve from 2**-9 to 2**3, a matrix. Fitted to 971 greys and warm colours
+# sent through Blender 5.0.1's own without a render: on every one of them its luminance is within 0.021 of the real one, on average within 0.004.
+VIEW_IN = ((0.564, 0.387, 0.0843), (0.1454, 0.7807, 0.1092), (0.0919, 0.1852, 0.7581))
+VIEW_CURVE = (0.002, 0.009, 0.028, 0.070, 0.134, 0.229, 0.369, 0.546, 0.699, 0.814, 0.897, 0.957, 1.0)
+VIEW_OUT = ((1.676, -0.368, -0.309), (-0.378, 1.268, 0.109), (-0.089, -0.391, 1.494))
+LED_LINES = dict(head=1.8, beside=5.0, colour=0.40)  # the second still review's: the bulb's head lit over dark, a lit window over the board beside it, how saturated a lit window is
+
+
+def numbers(text):
+    return tuple(float(v) for v in re.findall(r"\d+\.?\d*", text))
+
+
+def on_screen(light):
+    """The screen's sRGB value (0 to 1) of light in the scene (red, green, blue)."""
+    y = np.interp(np.log2(np.maximum(np.asarray(light, float) @ np.transpose(VIEW_IN), 1e-9)), np.arange(-9, 4), VIEW_CURVE)
+    return np.clip(y ** 1.8 @ np.transpose(VIEW_OUT), 0, 1) ** (1 / 1.8)
+
+
+def measured(code):
+    """A screen value turned back into linear light, its luminance: how the review measured its stills."""
+    return np.where(code <= 0.04045, code / 12.92, ((code + 0.055) / 1.055) ** 2.4) @ (0.2126, 0.7152, 0.0722)
+
+
+def led_materials():
+    """The LED bulb's own numbers, off the scene's code."""
+    src, triple = source("hyperflash_set"), r"(\([^)]+\))"
+    dead, edge, strength, rim, heart = re.search(rf'"led": lens\("LED glow", {triple}, {triple}, ([\d.]+), coat=[\d.]+, rim=([\d.]+), heart={triple}\)', src).groups()
+    board, gloss = re.search(rf'"led board": pbr\("LED substrate", {triple}, [\d.]+(?:, Specular_IOR_Level=([\d.]+))?\)', src).groups()
+    return dict(dead=numbers(dead), edge=numbers(edge), strength=float(strength), rim=float(rim), heart=numbers(heart), board=numbers(board), gloss=float(gloss or 0.5))
+
+
+def led_on_screen(dead, edge, strength, rim, heart, board, gloss):
+    """What the review measured on frames 231 (dark) and 227 (lit), the hardest of its three pairs, from the materials alone: head, beside, colour, as in LED_LINES.
+
+    A surface in that shot gives back 0.86 of its own colour, and 0.033 more as a sheen (at the shader's own gloss, 0.5); the boards 0.13 of theirs on top while
+    the bulb is lit: read off the white boards and the dark ones on the two frames. The head is windows (their share of a board, off the mesh), board (0.78 of
+    it, the packages' bodies with it), and what is the same on both frames (0.0375: the silver pads, and the right bulb's light, which has only begun to fade
+    on frame 231). Of seventeen sets of materials drawn and measured in round R3, and of R2's on its own stills, this gives the head within
+    3 %."""
+    c, b = G.LED_CHIP, G.LED_BOARD
+    window = len(G.led_places()) * 0.80 * c["wide"] * 0.82 * c["high"] / (b["wide"] * (b["z1"] - b["z0"]))
+    gives = lambda colour, shine=0.5, back=0.86: back * np.asarray(colour) + 0.033 * shine / 0.5  # noqa: E731
+    away = (np.arange(40) + 0.5) / 40  # (the mesh's own: 0 in a window's middle, 1 at its edge; there is more window further out)
+    near, share = (1 - away) ** 2 * (1 + 2 * away), away / away.sum()
+    lit = on_screen(strength * (rim + (1 - rim) * near)[:, None] * (np.asarray(edge) + np.outer(near, np.subtract(heart, edge))) + gives(dead))
+    chip, off = share @ measured(lit), measured(on_screen(gives(dead)))
+    board_lit, board_dark = (measured(on_screen(gives(board, gloss, back))) for back in (0.86 + 0.13, 0.86))
+    head = [window * v + 0.78 * u + 0.0375 for v, u in ((chip, board_lit), (off, board_dark))]
+    return dict(head=head[0] / head[1], beside=chip / board_lit, colour=1 - (share @ lit).min() / (share @ lit).max())
+
+
+def test_the_lit_led_can_be_told_from_the_dead_one():
+    """The second still review's one required fix: "a good bulb reads as dead" was said over a lit LED that looked like a dead one, and every gate had passed it,
+    because they ask only whether it is switched on. The three lines are the review's own (LED_LINES), and they are asked of the same thing: screen values
+    turned back into linear light. Here they come from the materials; on renders: the plan's Review log, round R3."""
+    got = led_on_screen(**led_materials())
+    assert all(got[k] >= line for k, line in LED_LINES.items()), got
+
+
+@pytest.mark.parametrize("name,was,head,beside", [
+    ("round R2: white boards, bright dead windows", dict(board=(0.50, 0.49, 0.47), gloss=0.5, dead=(0.42, 0.19, 0.022), rim=0.22), 1.13, 1.22),
+    ("the review's first proposal: its boards keep their sheen", dict(board=(0.05, 0.05, 0.05), gloss=0.5, dead=(0.20, 0.09, 0.012), rim=0.22), 1.53, 7.55),
+    ("dark windows on black boards that shine", dict(board=(0.012, 0.012, 0.012), gloss=0.5, dead=(0.10, 0.045, 0.006), rim=0.22), 1.77, 16.2),
+    ("nothing but more light", dict(board=(0.50, 0.49, 0.47), gloss=0.5, dead=(0.42, 0.19, 0.022), rim=0.22, strength=8.0), None, None),
+])
+def test_an_led_that_reads_as_dead_is_caught(name, was, head, beside):
+    """What was tried and fell short, with the two numbers its render gave (the last one was never drawn): the test above would have failed each of them."""
+    got = led_on_screen(**{**led_materials(), **was})
+    assert got["head"] < LED_LINES["head"], (name, got)
+    if head:
+        assert got["head"] == pytest.approx(head, rel=0.05) and got["beside"] == pytest.approx(beside, rel=0.07), (name, got)
+    else:
+        assert got["beside"] < LED_LINES["beside"] and got["colour"] < LED_LINES["colour"], (name, got)
 
 
 def test_the_current_is_one_soft_light_not_a_striped_tape():
