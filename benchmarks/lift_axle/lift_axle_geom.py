@@ -309,8 +309,8 @@ def lift_bracket():
     """The box that brings the lift spring's upper plate down from the rail."""
     x0, x1, y0, y1, z0 = BEAM_X - 0.060, BEAM_X + 0.036, NOSE_Y - 0.075, NOSE_Y + 0.075, LIFT_TOP + TOP_T + TINY
     out = [box((x0, y0, z0), (x1, y1, z0 + 0.012)), box((x0, y0, RAIL[0] - 0.0122), (x1, y1, RAIL[0] - TINY))]
-    out += [box((x0, a, z0 + 0.010), (x1, a + 0.008, RAIL[0] - 0.010)) for a in (y0 + 0.012, y1 - 0.020)]
-    out.append(box((x0 + 0.040, y0 + 0.016, z0 + 0.010), (x0 + 0.048, y1 - 0.016, RAIL[0] - 0.010)))
+    out += [box((x0, a, z0 + 0.012), (x1, a + 0.008, RAIL[0] - 0.0122)) for a in (y0 + 0.012, y1 - 0.020)]
+    out.append(box((x0 + 0.040, y0 + 0.020, z0 + 0.012), (x0 + 0.048, y1 - 0.020, RAIL[0] - 0.0122)))
     return merged(*out)
 
 
@@ -513,8 +513,8 @@ def whole_wheel():
 
 
 def hub_loop():
-    """The hub in section (radius, along the axle from the outer wheel's middle plane)."""
-    return [(0.0860, -0.1015), (0.0860, -0.1221), (0.1600, -0.1223), (0.1600, -0.2197), (0.0860, -0.2199), (0.0860, -0.2402), (0.1620, -0.2404), (0.1620, -0.2622), (0.0860, -0.2700), (0.0780, -0.3280), (0.0780, -0.3420),
+    """The hub in section (radius, along the axle from the outer wheel's middle plane). The drum sits flat on the back of its flange, round its neck."""
+    return [(0.0860, -0.1015), (0.0860, -0.1221), (0.1600, -0.1223), (0.1600, -0.2197), (0.0860, -0.2199), (0.0860, -0.2402), (0.1620, -0.2404), (0.1620, -0.2623), (0.0795, -0.2623), (0.0780, -0.3280), (0.0780, -0.3420),
             (0.0627, -0.3420), (0.0627, -0.3080), (0.0560, -0.3075), (0.0560, -0.1375), (0.0552, -0.1370), (0.0552, -0.1015)]
 
 
@@ -670,7 +670,7 @@ def container():
     out.append(box((-WALL_X, y1 - 0.005, FLOOR_Z - 0.05), (WALL_X, y1, WALL_Z + 0.02)))
     out += [box((x - 0.03, y1 - 0.001, FLOOR_Z), (x + 0.03, y1 + 0.035, WALL_Z)) for x in (-0.80, 0.80)]
     # the rear: a post at each corner and in the middle, two door leaves with their frames
-    out += [box((x - 0.045, y0 - 0.010, FLOOR_Z - 0.055), (x + 0.045, y0 + 0.075, WALL_Z + 0.050)) for x in (-WALL_X + 0.005, WALL_X - 0.005)]
+    out += [box((x - 0.045, y0 - 0.010, FLOOR_Z - 0.0565), (x + 0.045, y0 + 0.075, WALL_Z + 0.0515)) for x in (-WALL_X + 0.005, WALL_X - 0.005)]
     out.append(box((-WALL_X, y0 + 0.01, FLOOR_Z - 0.055), (WALL_X, y0 + 0.06, FLOOR_Z + 0.02)))
     for a, b in ((-1.145, -0.012), (0.012, 1.145)):
         out.append(box((a, y0 + 0.012, FLOOR_Z + 0.030), (b, y0 + 0.018, WALL_Z + 0.02)))
@@ -879,7 +879,7 @@ BAR_Z, BAR_H, BAR_CAP = 0.150, 1.50, 0.80  # the weight bar's scale: 0 to 25,000
 def bar_frame():
     """A tall open box with a dark back: the bar rises in it."""
     z0, z1 = BAR_Z - 0.030, BAR_Z + BAR_H + 0.030
-    out = [box((s * 0.105 - 0.017, -0.045, z0), (s * 0.105 + 0.017, 0.045, z1)) for s in (-1, 1)]
+    out = [box((s * 0.105 - 0.017, -0.045, z0 + 0.001), (s * 0.105 + 0.017, 0.045, z1 - 0.001)) for s in (-1, 1)]
     out += [box((-0.122, -0.045, z0 - 0.030), (0.122, 0.045, z0 + 0.001)), box((-0.122, -0.045, z1 - 0.001), (0.122, 0.045, z1 + 0.030))]
     out += [box((-0.30, -0.20, TINY), (0.30, 0.20, 0.030)), box((-0.07, -0.04, 0.029), (0.07, 0.04, z0 - 0.029))]
     return merged(*out)
@@ -993,7 +993,7 @@ W_SCALE = 80000.0
 def wide_case():
     """The bar that shows the allowed weight, lying down: an open case and its dark back."""
     out = [box((-W_HALF - 0.03, -0.030, s * 0.058 - 0.010), (W_HALF + 0.03, 0.030, s * 0.058 + 0.010)) for s in (-1, 1)]
-    out += [box(*np.sort([(s * W_HALF, -0.030, -0.049), (s * (W_HALF + 0.03), 0.030, 0.049)], axis=0)) for s in (-1, 1)]
+    out += [box(*np.sort([(s * W_HALF, -0.030, -0.048), (s * (W_HALF + 0.03), 0.030, 0.048)], axis=0)) for s in (-1, 1)]
     return merged(*out)
 
 
@@ -1099,7 +1099,7 @@ def suv():
 
 def fuel_frame():
     """A tall sight gauge half a metre high: two rails, a head and a foot, and a drawn pump on the head."""
-    return merged(*[box((s * 0.047 - 0.009, -0.022, 0.016), (s * 0.047 + 0.009, 0.022, 0.470)) for s in (-1, 1)], box((-0.056, -0.022, 0.450), (0.056, 0.022, 0.572)), box((-0.085, -0.065, TINY), (0.085, 0.065, 0.017)))
+    return merged(*[box((s * 0.047 - 0.009, -0.022, 0.016), (s * 0.047 + 0.009, 0.022, 0.450)) for s in (-1, 1)], box((-0.056, -0.022, 0.450), (0.056, 0.022, 0.572)), box((-0.085, -0.065, TINY), (0.085, 0.065, 0.017)))
 
 
 def fuel_back():
@@ -1116,7 +1116,7 @@ FUEL_Z, FUEL_H = 0.024, 0.418
 def fuel_pump():
     """The pump everybody knows from a dashboard: a body, its window, the hose at its side (thin plates on the head)."""
     y0, y1, z = -0.0245, -0.0218, 0.468
-    body = [box((-0.030, y0, z), (0.010, y1, z + 0.008)), box((-0.026, y0, z + 0.006), (-0.020, y1, z + 0.080)), box((0.000, y0, z + 0.006), (0.006, y1, z + 0.080)), box((-0.026, y0, z + 0.074), (0.006, y1, z + 0.082)), box((-0.026, y0, z + 0.006), (0.006, y1, z + 0.044))]
+    body = [box((-0.030, y0, z), (0.010, y1, z + 0.008)), box((-0.026, y0, z + 0.008), (0.006, y1, z + 0.044)), *[box((x, y0, z + 0.044), (x + 0.006, y1, z + 0.074)) for x in (-0.026, 0.000)], box((-0.026, y0, z + 0.074), (0.006, y1, z + 0.082))]
     hose = bend([(0.006, -0.0232, z + 0.034), (0.018, -0.0232, z + 0.034), (0.018, -0.0232, z + 0.012), (0.030, -0.0232, z + 0.012), (0.030, -0.0232, z + 0.056), (0.016, -0.0232, z + 0.074)], 0.006, 5)
     return merged(*body, tube(hose, 0.0026, 10))
 

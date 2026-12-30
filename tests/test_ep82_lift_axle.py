@@ -394,6 +394,37 @@ def test_meshes_are_usable(name):
     assert slots is None or len(slots) == len(F)
 
 
+def twice(V, F, least=0.001) -> list:
+    """Pairs of a mesh's flat, square-on faces that look the same way and lie in one place (over more than `least` metres both ways)."""
+    V, planes, out = np.asarray(V, float), {}, []
+    for f in F:
+        P = V[list(f)]
+        k = int(np.argmin(np.ptp(P, axis=0)))
+        if len(f) == 4 and np.ptp(P[:, k]) < 1e-7:
+            a, b = (i for i in range(3) if i != k)
+            planes.setdefault((k, np.cross(P[1] - P[0], P[2] - P[0])[k] > 0, round(float(P[0, k]), 6)), []).append((P[:, (a, b)].min(0), P[:, (a, b)].max(0)))
+    for plane, R in planes.items():
+        out += [(plane, i, j) for i in range(len(R)) for j in range(i) if (np.minimum(R[i][1], R[j][1]) - np.maximum(R[i][0], R[j][0]) > least).all()]
+    return out
+
+
+@pytest.mark.parametrize("name", ["Bar frame", "W case", "Fuel frame", "Fuel pump", "Lift bracket"])
+def test_no_two_faces_of_a_part_lie_in_one_place(name):
+    """Which of two such faces is seen is the rounding's choice, and each stands in the other's light: the fuel gauge had brown squares at its corners."""
+    V, F, _ = sim.mesh(name)
+    assert not twice(V, F)
+    assert twice(*G.merged(G.box((0, 0, 0), (1, 1, 1)), G.box((0.5, 0, 0.5), (2, 1, 2)))), "(two boxes that run into each other are caught)"
+
+
+def test_the_drum_sits_on_the_hub_and_not_in_it():
+    """On the sawn face the two overlapped by a wedge. It was black in most frames and iron in others, as the machine that drew them rounded."""
+    drum = np.asarray(G.drums()[0])
+    face, bore = drum[:, 0].max(), np.hypot(drum[:, 1], drum[:, 2]).min()
+    hub = np.array(G.hub_loop())  # (radius, along the axle)
+    assert 0 < hub[hub[:, 0] > bore, 1].min() - face < 5e-4, "the flange's back is flat against the drum"
+    assert hub[hub[:, 1] < face, 0].max() < bore - 2e-4, "and its neck goes through the drum's bore"
+
+
 def test_the_load_is_broken_pieces_in_a_heap():
     """Closed pieces with their faces outward, each partly in the heap, all inside the walls and under the arrows that press on them."""
     rng = np.random.default_rng(3)
