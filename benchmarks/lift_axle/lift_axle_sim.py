@@ -122,6 +122,9 @@ def _model(name):
     return lambda: G.model_axle()[name]
 
 
+CAB = ("paint", "glass", "gasket", "grille", "lamp", "lampbox", "bezel", "lines", "trim")
+
+
 def _cab(k):
     return lambda: G.TG.cab()[k][:2]
 
@@ -156,7 +159,8 @@ PARTS = {
     "Cut frame": (G.frame_cut, "frame", "frame"), "Rail bolts": (G.rail_bolts, "frame", "frame"), "Slab": (G.slab, "frame", "slab"), "Stand": (G.stand, "frame", "stand"),
     # the truck
     "Truck frame": (G.truck_frame, "truck", "frame"), "Steer axle": (G.steer_axle, "truck", "steer_axle"), "Steer wheel L": (steer, "roll", "steer_wheels"), "Steer wheel R": (steer, "roll", "steer_wheels"),
-    **{f"Cab {k}": (_cab(k), "truck", "cab") for k in ("paint", "glass", "gasket", "grille", "lamp", "lampbox", "bezel", "lines", "trim")},
+    **{f"Cab {k}": (_cab(k), "truck", "cab") for k in CAB},
+    "Cab inside": (lambda: G.TG.cab_inside()[:2], "truck", "cab"), "Cab seats": (lambda: G.TG.seats()[:2], "truck", "cab"), "Cab handles": (lambda: G.TG.door_handles()[:2], "truck", "cab"), "Mirror glass": (lambda: G.TG.mirror_glass()[:2], "truck", "mirrors"),
     "Bumper": (lambda: G.TG.bumper()[:2], "truck", "bumper"), "Side tanks": (lambda: G.TG.side_tanks()[:2], "truck", "side_tanks"), "Steps": (lambda: G.TG.steps()[:2], "truck", "steps"), "Exhaust": (lambda: G.TG.exhaust()[:2], "truck", "exhaust"), "Cab guard": (lambda: G.TG.cab_guard()[:2], "truck", "cab_guard"),
     "Drive fenders": (lambda: G.TG.drive_fenders()[:2], "truck", "drive_fenders"), "Mirrors": (lambda: G.TG.mirrors()[:2], "truck", "mirrors"),
     "Hoist": (G.hoist, "truck", "hoist"), "Container": (G.container, "truck", "container"), "Container irons": (G.container_irons, "truck", "container"), "Cargo": (G.cargo, "truck", "cargo"), "Tail": (G.tail, "truck", "tail"), "Tail lamps": (G.tail_lamps, "truck", "tail"),
@@ -185,7 +189,7 @@ AIR_PARTS = ("Valve", "Spool", "Spool rings", "Fittings", "Valve bolts", "Hose r
 SAWN_WHEEL = (*(f"Sawn {k}" for k in SAWN), "Tyre steel")
 FRONT_WHEEL = tuple(f"Front {k}" for k in FRONT)
 BENCH = ("Garage", "Slab", "Stand", "Cut frame", "Rail bolts", "Drive axles", "Drive springs", *ASSEMBLY, *AIR_PARTS)
-TRUCK = ("Road scenery", "Truck frame", "Steer axle", "Steer wheel L", "Steer wheel R", "Drive axles", "Drive springs", *WHEELS, *(n for n in PARTS if n.startswith("Cab ")), "Bumper", "Side tanks", "Steps", "Exhaust", "Drive fenders", "Mirrors",
+TRUCK = ("Road scenery", "Truck frame", "Steer axle", "Steer wheel L", "Steer wheel R", "Drive axles", "Drive springs", *WHEELS, *(n for n in PARTS if n.startswith("Cab ")), "Bumper", "Side tanks", "Steps", "Exhaust", "Drive fenders", "Mirrors", "Mirror glass",
          "Hoist", "Container", "Container irons", "Tail", "Tail lamps", "Mud flaps", "Flap irons", *ASSEMBLY, "Lift wheel L", "Lift wheel R")
 DIAL = ("Dial", "Dial ticks", "Dial needle", "Dial band", "Dial post")
 BAR = ("Bar frame", "Bar back", "Bar ticks", "Bar cap", "Bar needle", "Bar fill")
@@ -195,6 +199,16 @@ LOAD = tuple(f"Load {i + 1}" for i in range(LOADS))
 PATCHES = tuple(f"Patch {i + 1}" for i in range(len(PATCH_AT)))
 FILL, VENT = (tuple(f"{k} {i + 1}" for i in range(AIR)) for k in ("Fill", "Vent"))
 GAP_LINE = ("Gap line", "Gap head 1", "Gap head 2", "Gap tick 1", "Gap tick 2")
+# what fades: the near wheel's front half in the dive, and in "take that axle off" everything the beam carries (st["front"], st["ghost"])
+GHOSTS = ("Beam", "Bushing", "Axle", "Axle nuts", "Ride seat", "Ride bellows", "Ride hoops", "Lift seat", "Lift bellows", "Lift hoops", "Lift wheel R", *SAWN_WHEEL)
+LEFT_OF_IT = 0.10  # how much of the axle still shows when it is off: a ghost where it was
+
+
+def share_shown(st, name) -> float:
+    """How much of a part is in the picture, 0..1 (its material lets the rest of the light through)."""
+    if name in FRONT_WHEEL:
+        return st["front"]
+    return 1.0 - (1.0 - LEFT_OF_IT) * st["ghost"] if name in GHOSTS else 1.0
 
 
 # ---------------------------------------------------------------- the parts that change their shape (the same points, moved)
@@ -360,6 +374,8 @@ def pose(st) -> dict:
     for name in show:
         if name in SCENERY:
             out[name] = mat()
+            continue
+        if name in FRONT_WHEEL and st["front"] <= 0.01:
             continue
         how, part = PARTS[name][1], PARTS[name][2]
         i = int(name.split()[-1]) - 1 if name.split()[-1].isdigit() else 0

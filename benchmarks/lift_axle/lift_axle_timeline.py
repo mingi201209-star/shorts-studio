@@ -18,7 +18,7 @@ from .build_audio import spoken_text
 
 FPS = 24
 AUDIO_DIR = Path(__file__).resolve().parents[2] / "examples/episodes/ep82-audio"
-HOOK, LOOP = "A1-hook", "J4-loop"
+HOOK, REVEAL, LOOP = "A1-hook", "J1-name", "J4-loop"  # (the reveal: the part's name, in the tenth line)
 TRANS_FRAMES = 3
 GAP_S, LEAD_S, TAIL_S = 0.22, 0.06, 1.10  # build_audio's own
 CHAR_S, STOP_S, REST_S = 0.0560, 0.04, 0.39  # Andrew, fitted to EP.73's nine recorded lines: seconds a letter, a tightened pause, the rest between lines
