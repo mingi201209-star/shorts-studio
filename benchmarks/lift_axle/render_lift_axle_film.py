@@ -314,17 +314,30 @@ def place(ctx, st):
     return info
 
 
-def hero(ctx, st):
-    """What the lens focuses on: the box of the shot's own subject (not of the whole object it is a part of)."""
-    V = ctx["points"][st["subject"][0]]
-    if st["set"] == "road":  # (the lens holds the raised wheel and what is round it; the truck's far end may go a little soft)
-        V = _group_verts(ctx, st, "wheel")[0]
+def focused(ctx, st):
+    """The points the lens focuses on: the shot's own subject, not the whole object it is a part of; on the road the raised wheel (the truck's
+    far end may go a little soft). A subject that comes in piece by piece is looked for where all of it will stand: before its first piece
+    there is nothing there (C2, 262 to 267: a full render would have stopped), and every new one would pull the focus."""
+    name = "wheel" if st["set"] == "road" else st["subject"][0]
+    if st["segment"] in tl.ARRIVES:
+        return sim.group_points(tl.settled(st["segment"]), name)
+    return ctx["points"][name] if name in ctx["points"] else _group_verts(ctx, st, name)[0]
+
+
+def focus_box(ctx, st):
+    """Its box, no larger than the lens is asked to hold sharp: (lowest corner, highest corner)."""
+    V = focused(ctx, st)
     lo, hi = V.min(0), V.max(0)
     mid, half = (lo + hi) / 2, (hi - lo) / 2
     half = half * min(1.0, max(FOCUS, 0.032 * float(np.linalg.norm(mid - np.asarray(st["cam"]["loc"]))) / half.max()))
     if st["set"] == "road":
         half = np.maximum(half, 0.45)
-    lo, hi = mid - half, mid + half
+    return mid - half, mid + half
+
+
+def hero(ctx, st):
+    """What the lens focuses on, as the realism module takes it."""
+    lo, hi = focus_box(ctx, st)
     bounds = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
     return [SimpleNamespace(type="MESH", name="focus box", matrix_world=Matrix.Identity(4), bound_box=bounds, hide_render=False)]
 

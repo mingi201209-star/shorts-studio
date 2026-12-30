@@ -487,6 +487,14 @@ def beside(f, g, segs=None) -> tuple:
     return g, next(s["index"] for s in reversed(segs) if s["t0"] <= f / FPS + 1e-9)
 
 
+ARRIVES = ("C2-rav4",)  # its subject comes in piece by piece
+
+
+def settled(label) -> dict:
+    """A shot's last frame: where what arrives in it stands in the end."""
+    return frame_state(math.ceil(next(s["t1"] for s in segments() if s["label"] == label) * FPS - 1e-9) - 1)
+
+
 def _moving_cam(sh, u):
     """The dive's camera: from its first view to its last (both looks), eased."""
     a, b, k = DIVE_FROM, sh["to"], ease(u / 0.80)

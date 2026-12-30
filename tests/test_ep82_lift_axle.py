@@ -494,6 +494,23 @@ def test_the_name_is_said_over_the_whole_assembly():
     assert lo > 0 and hi < 1080 and hi - lo > 0.70 * 1080
 
 
+def test_the_lens_has_something_to_focus_on_in_every_frame():
+    """C2 begins with an empty rack: the renderer found no car to focus on in frames 262 to 267 and stopped. No still had asked for one of them. The
+    lens is set to where all four will stand, from the shot's first frame on, so that a new car does not pull it either."""
+    from benchmarks.lift_axle import render_lift_axle_film as R
+
+    boxes = {}
+    for st in {st["frame"]: st for st in (*every_frame()[::3], *rows_of("C2-rav4"))}.values():
+        name = "wheel" if st["set"] == "road" else st["subject"][0]
+        lo, hi = R.focus_box({"points": {name: sim.group_points(st, name)}}, st)
+        assert np.isfinite([lo, hi]).all() and (hi > lo).all(), (st["frame"], st["segment"])
+        boxes.setdefault(st["segment"], []).append(np.concatenate([lo, hi]))
+    first, last = rows_of("C2-rav4")[0], rows_of("C2-rav4")[-1]
+    assert not len(sim.group_points(first, "rav4")) and tl.settled("C2-rav4")["frame"] == last["frame"]
+    assert np.ptp(np.array(boxes["C2-rav4"]), axis=0).max() < 1e-9
+    assert "lo, hi = focus_box(ctx, st)" in RENDERER.split("def hero(")[1].split("\ndef ")[0]
+
+
 def test_only_a_car_on_its_way_down_is_in_the_air():
     for st in every_frame()[::2]:
         assert sim.free(st) in ((), ("cars",)) and (not sim.free(st) or st["segment"] == "C2-rav4")

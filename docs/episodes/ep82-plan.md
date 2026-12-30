@@ -45,6 +45,7 @@ Look: EP.74's highway, truck cab and real sky; the shared detail package's metal
   from swatches rendered through the film's own tone curve, which washes a bright amber out to peach.
 - **32 shots, not 31.** "The Bridge Formula then ties legal weight to axle count and spacing" takes 4.2 s, over the 3.6 s a shot may last, so D3 is the formula and D4 the count and the spacing. 33.6 cuts a minute; close shots are 88 % of the film.
 - **One speed.** Every road shot runs at 14.9 mph (227 pitches of the dotted lane line over the film), because the last shot raises the axle as it rolls and the operator's manual allows it to be moved only up to 15 mph. The dotted line beside an extra lane is scenery. In every other shot in which the axle moves, the road under it stands still.
+- **One lift, seen twice.** I1 shows it at the pivot and I2 at the tyre, as the package's table of states has it: at I2's first frame the wheel is on the road again. H2 and H4, before them, show the two springs one after the other.
 - **Turning wheels** are blurred over one hand hole's pitch, or at 24 frames a second the holes would seem to run backward; the true rate stays in every frame's record.
 - **The loop.** J4 is A1's own shot running into it: the same camera, road clock and sway, all meeting at the seam (0.005 pixels off). The raised wheel stops turning well before the last frame.
 - **One list of parts a shot.** `lift_axle_timeline.MANIFEST` names what is in each picture. The renderer has one place that shows or hides anything (`show_only`) and shows that list and nothing else; every frame's record carries what was shown, and the assembly, the silent review and the stills compare it with the list (`parts_declared`). The tests put a part of another shot into a
@@ -144,7 +145,7 @@ Nobody has listened to it yet, nor to the narration.
 
 ## Review log
 
-- **Local probes, 2026-12-30** (fourteen batches at 0.2 to 0.8 of full size, 4 to 16 samples, on the CPU; every picture opened, one or more of each shot). Seen and put right, each looked at again after the change:
+- **Local probes, 2026-12-30** (at 0.2 to 0.8 of full size, 4 to 16 samples, on the CPU; every picture opened, one or more of each shot). Seen and put right, each looked at again after the change:
   1. The gauges' amber and the cap line were washed out to peach and pink by the tone curve. Four colours and strengths were picked from swatches rendered through it.
   2. The container looked like camouflage: its paint's edges were set wider than its walls are thick (see The detail package).
   3. The polished rim looked like crumpled foil. It is the package's turned steel now, with rings round its own axis.
@@ -173,3 +174,6 @@ Nobody has listened to it yet, nor to the narration.
   1. In J1, where the name is said, the lift spring named ten seconds before was out of the picture on the left and the wheel ran out on the right. The whole assembly is in it now, 39 to 1,039 pixels across. The drive axles and their far wheels are off this shot's parts list: a rusty drum without its wheel had come into the picture's corner (1209).
   2. The slow push took the sawn wheel's edge out of the picture by up to 26 pixels in B1, B2, B3, E1, F1 and G3, and G3's weight bar on the other side. They stand a little further back.
   3. In I1 a sliver of the wheel's rim showed at the edge like a white hook; it is out, and the lift spring is whole.
+- **Strips of small frames, 2026-12-31** (every fourth to twentieth frame of A2 to B2, C1 to G3, H1 to I2 and J4 at a fifth of the size, side by side), to see what moves. They stopped the renderer at 266: C2 begins with an empty rack, and with no car there yet the lens had nothing to focus on, so frames 262 to 267 could not be rendered at all. No still had asked for one of them; a full render would have
+  lost that whole shard. The lens is now set from C2's first frame to where all four cars will stand, which also keeps the focus from jumping as each one comes (`focus_box`, tested on every third frame and all of C2). Then **all 1,371 frames went through the renderer's own path here**, posed, measured, focused and keyed for their blur, everything but the picture: none fails, each shows exactly its list
+  of parts, and neither the focus nor the lens opening jumps inside a shot.
