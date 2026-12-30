@@ -1,0 +1,59 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "A heavy truck rolls past with a wheel hanging in the air. Why haul it?",
+     "start": 0.0,
+     "end": 4.25
+    },
+    {
+     "narration_en": "It's not being hauled. Loaded, that wheel drops down and carries its share.",
+     "start": 4.47,
+     "end": 9.03
+    },
+    {
+     "narration_en": "Up to 13,500 pounds — about four Toyota RAV4s.",
+     "start": 9.25,
+     "end": 12.06
+    },
+    {
+     "narration_en": "On U.S. interstates, one axle may carry only 20,000 pounds. The Bridge Formula then ties legal weight to axle count and spacing.",
+     "start": 12.28,
+     "end": 19.85
+    },
+    {
+     "narration_en": "So a loaded truck drops an extra axle — the weight spreads over more wheels and a longer span.",
+     "start": 20.07,
+     "end": 25.57
+    },
+    {
+     "narration_en": "Empty, why leave it down? Extra wheels drag — burning fuel and wearing out tires.",
+     "start": 25.79,
+     "end": 30.63
+    },
+    {
+     "narration_en": "Bigger tires? The limit is per axle, not the tire. Take it off? You need it loaded.",
+     "start": 30.85,
+     "end": 35.95
+    },
+    {
+     "narration_en": "So air does the lift: ride springs vent. That's the ride spring. Lift springs fill. That's the lift spring.",
+     "start": 36.17,
+     "end": 42.56
+    },
+    {
+     "narration_en": "The beam pivots up on its hanger, and the wheels rise eight and a half inches clear of the road.",
+     "start": 42.78,
+     "end": 48.49
+    },
+    {
+     "narration_en": "That's a lift axle. So why haul a wheel in the air? Because a loaded truck needs it down — and an empty truck doesn't…",
+     "start": 48.71,
+     "end": 56.63
+    }
+   ]
+  }
+ ]
+}
