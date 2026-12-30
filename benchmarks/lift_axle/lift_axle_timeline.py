@@ -254,33 +254,33 @@ SUBLINES = {CAPACITY: "HENDRICKSON EXS13", FOUR: "3,370 LB EACH", FORMULA: "W = 
 SHOTS = [
     shot(HOOK, 0.0, open_cam(), CAPACITY, push=0.0, subject="truck", close=False, card_to=(2,)),
     shot("A2-dive", (1, "in"), look("cut", (0.0, -0.94, 0.62), 24, 6, 1.95, 0.08), subject="wheel", push=0.0, to=dict(aim=(-0.08, -0.80, 0.66), az=-50, el=6, width=1.32, lift=0.09)),
-    shot("B1-drop", (2,), look("cut", (-0.42, -0.62, 0.58), -50, 5, 1.72, 0.09), part="beam", push=0.05),
-    shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.12, -0.80, 0.56), -46, 7, 1.42, 0.10), subject="wheel", push=0.05),
-    shot("B3-share", (2, "carries"), look("cut", (-0.34, -0.98, 0.54), -40, 9, 1.52, 0.10), subject="wheel", push=0.05),
+    shot("B1-drop", (2,), look("cut", (-0.36, -0.67, 0.58), -50, 5, 1.96, 0.09), part="beam", push=0.05),
+    shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.105, -0.80, 0.56), -46, 7, 1.50, 0.10), subject="wheel", push=0.05),
+    shot("B3-share", (2, "carries"), look("cut", (-0.34, -0.98, 0.54), -40, 9, 1.58, 0.10), subject="wheel", push=0.05),
     shot("C1-13500", (3,), look("cut", (-0.55, -1.10, 0.62), -30, 6, 1.20, 0.10), CAPACITY, subject="gauge", push=0.06),
     shot("C2-rav4", (3, "about"), look("stage", (0.0, 0.0, 1.02), -12, 7, 1.42, 0.045), FOUR, subject="rav4", push=0.04),
     shot("D1-limit", (4,), look("stage", (0.03, 0.0, 0.84), -14, 6, 1.76, 0.07), subject="weight bar", push=0.05),
     shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 12, 5, 1.14, 0.010), LIMIT, subject="weight bar", push=0.06),
     shot("D3-bridge", (4, "the"), look("stage", (0.0, 0.0, 1.10), -10, 7, 2.62, 0.035), FORMULA, subject="bridge diagram", push=0.05, card_to=(5,)),
     shot("D4-spacing", (4, "legal"), look("stage", (0.06, 0.0, 1.16), 12, 6, 2.44, 0.030), subject="bridge diagram", push=0.05),
-    shot("E1-drops", (5,), look("cut", (-0.40, -0.70, 0.66), -42, 9, 2.00, 0.09), part="beam", push=0.05),
+    shot("E1-drops", (5,), look("cut", (-0.40, -0.70, 0.66), -42, 9, 2.10, 0.09), part="beam", push=0.05),
     shot("E2-spread", (5, "the"), look("cut", (-0.95, -0.40, 0.42), 40, 22, 3.00, 0.08), subject="wheel", push=0.05),
     shot("E3-span", (5, "and"), look("stage", (0.02, 0.0, 1.10), -16, 8, 2.50, 0.07), subject="bridge diagram", push=0.06),
-    shot("F1-empty", (6,), look("cut", (-0.10, -0.82, 0.58), -38, 7, 1.50, 0.10), subject="wheel", push=0.05),
+    shot("F1-empty", (6,), look("cut", (-0.09, -0.82, 0.58), -38, 7, 1.54, 0.10), subject="wheel", push=0.05),
     shot("F2-drag", (6, "extra"), look("road", (0.40, -1.24, 0.44), 20, 5, 1.86, 0.08), DRAG, subject="wheel", push=0.05, card_to=(7,)),
     shot("F3-wear", (6, "burning"), look("stage", (0.0, -0.10, 0.52), -8, 9, 1.44, 0.08), subject="tread", push=0.05),
     shot("G1-bigtire", (7,), look("stage", (0.05, 0.0, 0.87), -10, 5, 2.34, 0.07), LIMIT, subject="tire", push=0.04),
     shot("G2-notire", (7, "not", 1, -0.10), look("stage", (-0.62, -0.42, 0.86), 14, 4, 1.16, 0.045), subject="weight bar", push=0.05),
-    shot("G3-takeoff", (7, "take"), look("cut", (-0.42, -0.80, 0.64), -40, 7, 1.86, 0.08), subject="wheel", push=0.05),
+    shot("G3-takeoff", (7, "take"), look("cut", (-0.42, -0.80, 0.64), -40, 7, 2.02, 0.08), subject="wheel", push=0.05),
     shot("H1-airlift", (8,), look("cut", (-0.585, -0.47, 0.915), -14, 6, 0.60, 0.05), subject="valve", push=0.06),
     shot("H2-vent", (8, "ride"), look("cut", (0.02, -0.4025, 0.660), -60, 3, 0.54, 0.05), part="ride spring", push=0.05),
     shot("H3-ridestamp", (8, "that's"), look("cut", (0.0, -0.4025, 0.645), -52, 8, 0.50, 0.06), RIDE, part="ride spring", push=0.06),
     shot("H4-fill", (8, "lift", 2), look("cut", (-1.40, -0.4025, 0.625), -30, 3, 0.46, 0.05), part="lift spring", push=0.05),
     shot("H5-liftstamp", (8, "that's", 2), look("cut", (-1.40, -0.4025, 0.620), 16, 6, 0.40, 0.05), LIFT, part="lift spring", push=0.06),
-    shot("I1-pivot", (9,), look("cut", (-0.80, -0.45, 0.60), -22, 5, 1.66, 0.08), part="beam", push=0.05),
+    shot("I1-pivot", (9,), look("cut", (-0.94, -0.45, 0.60), -22, 5, 1.78, 0.08), part="beam", push=0.05),
     shot("I2-rise", (9, "and"), look("cut", (0.0, -0.96, 0.34), -48, 4, 1.24, 0.08), subject="wheel", push=0.05),
     shot("I3-clear", (9, "clear"), look("cut", (0.0, -0.98, 0.32), -40, 6, 1.20, 0.07), HEIGHT, subject="wheel", push=0.05),
-    shot("J1-name", (10,), look("cut", (-0.42, -0.66, 0.64), -46, 9, 1.98, 0.08), NAME_CARD, part="lift axle", push=0.05, card_to=(10, "because")),
+    shot("J1-name", (10,), look("cut", (-0.87, -0.62, 0.62), -52, 9, 2.72, 0.05), NAME_CARD, part="lift axle", push=0.05, card_to=(10, "because")),
     shot("J2-why", (10, "so"), open_cam(), subject="truck", push=0.03, close=False),
     shot("J3-loaded", (10, "because"), look("road", (-1.10, -0.60, 1.05), 42, 8, 4.40, 0.04, 0.0, 1.5), subject="wheel", push=0.05),
     shot(LOOP, (10, "and"), open_cam(), push=0.0, subject="truck", close=False),
@@ -294,6 +294,7 @@ SET_OF = {s: "stage" for s in ("C2-rav4", "D1-limit", "D2-20000", "D3-bridge", "
 
 _FAR = ("Lift wheel R", "Drive wheel 1R", "Drive wheel 2R")
 _CUT = (*sim.BENCH, *sim.SAWN_WHEEL, *_FAR)
+_DRIVES = ("Drive axles", "Drive springs", "Drive wheel 1R", "Drive wheel 2R")
 _AIR = (*sim.FILL, *sim.VENT)
 _NEAR_PATCHES = tuple(f"Patch {i}" for i in (1, 2, 3, 4, 7, 8, 11, 12))  # (under the wheels that are there: the near drive wheels are left off the cutaway)
 _WEIGH = ("Garage", *sim.BAR)
@@ -301,22 +302,23 @@ MANIFEST = {
     HOOK: sim.TRUCK,
     "A2-dive": (*_CUT, *sim.FRONT_WHEEL, "Lift wheel L"),
     "B1-drop": _CUT,
-    "B2-loaded": (*_CUT, *sim.LOAD),
-    "B3-share": (*_CUT, *sim.LOAD, *_NEAR_PATCHES, *sim.DIAL),
+    "B2-loaded": (*_CUT, *sim.LOAD[:3]),
+    "B3-share": (*_CUT, *sim.LOAD[:4], *_NEAR_PATCHES, *sim.DIAL),
     "C1-13500": (*_CUT, *_NEAR_PATCHES, *sim.DIAL),
     "C2-rav4": ("Garage", *sim.DIAL, "Rack", *(f"Car {i + 1}" for i in range(4))),
     "D1-limit": (*_WEIGH, *sim.MODEL), "D2-20000": (*_WEIGH, *sim.MODEL),
     "D3-bridge": tuple(n for n in sim.BRIDGE if n != "Count 4"), "D4-spacing": sim.BRIDGE,
-    "E1-drops": (*_CUT, *sim.LOAD),
+    "E1-drops": (*_CUT, *sim.LOAD[:4]),
     "E2-spread": (*sim.BENCH, *_FAR, "Lift wheel L", "Drive wheel 1L", "Drive wheel 2L", *sim.LOAD, *sim.PATCHES),
     "E3-span": sim.BRIDGE,
-    "F1-empty": (*_CUT, *sim.LOAD),
+    "F1-empty": (*_CUT, *sim.LOAD[:3]),
     "F2-drag": (*sim.TRUCK, "Drag"),
     "F3-wear": ("Garage", "Fuel frame", "Fuel back", "Fuel ticks", "Fuel pump", "Fuel fill", "Wear tyre", "Wear line", "Tyre stand"),
     "G1-bigtire": (*_WEIGH, "Big tyre"), "G2-notire": (*_WEIGH, "Big tyre"),
-    "G3-takeoff": (*_CUT, *sim.LOAD, *sim.BAR, "Bar over"),
+    "G3-takeoff": (*_CUT, *sim.LOAD[:3], *sim.BAR, "Bar over"),
     "H1-airlift": (*_CUT, *_AIR), "H2-vent": (*_CUT, *sim.VENT), "H3-ridestamp": _CUT, "H4-fill": (*_CUT, *sim.FILL), "H5-liftstamp": _CUT,
-    "I1-pivot": (*_CUT, "Arc arrow"), "I2-rise": (*_CUT, *sim.GAP_LINE), "I3-clear": (*_CUT, *sim.GAP_LINE), "J1-name": _CUT,
+    "I1-pivot": (*_CUT, "Arc arrow"), "I2-rise": (*_CUT, *sim.GAP_LINE), "I3-clear": (*_CUT, *sim.GAP_LINE),
+    "J1-name": tuple(n for n in _CUT if n not in _DRIVES),  # (the one axle by itself as its name is said)
     "J2-why": sim.TRUCK,
     "J3-loaded": (*sim.TRUCK, "Cargo", *(f"Load {i + 1}" for i in range(len(sim.CARGO_AT)))),
     LOOP: sim.TRUCK,
@@ -354,7 +356,7 @@ def _keys(t, *pairs):
 
 def _set_state(label, t, t0, t1) -> dict:
     """What has happened by film second t in this shot."""
-    s = dict(REST, set=SET_OF.get(label, "cut"), show=MANIFEST[label], dial=DIALS.get(label), bar_at=BARS.get(label))
+    s = dict(REST, set=SET_OF.get(label, "cut"), show=MANIFEST[label], dial=DIALS.get(label), bar_at=BARS.get(label), load_at="both" if label == "E2-spread" else "near")
     s["dial_foot"] = -G.SLAB[4] if s["set"] == "cut" else 0.0
     n = t - t0
 

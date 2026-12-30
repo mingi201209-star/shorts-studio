@@ -3,7 +3,7 @@
 한국어 가제: 「왜 어떤 세미 트럭은 바퀴를 공중에 띄우고 달릴까 — 리프트 액슬」. Recommended title: `Why Some Semi Trucks Have Floating Wheels 🤔`.
 
 Branch `ep82-lift-axle` from `rnd-detail-assets` at `b3800b4`. Stage 1: script, narration, cut, set, sound, gates, stills. No film render, no silent review, no verdict, no upload.
-Look: EP.74's highway, truck cab and real sky; the shared detail package's metals, paints, hoses and garage (`benchmarks/detail`), its first film; EP.79's worn concrete.
+Look: EP.74's highway, truck cab and real sky; the shared detail package's metals, paints, hoses and garage (`benchmarks/detail`); EP.79's worn concrete.
 
 **First frame:** a real Class 8 roll-off truck on its road, seen from low beside its near side: the cab, the box, the two turning drive axles, and behind them a dual wheel that hangs 8.5 inches off the asphalt, daylight and its own shadow under it, and does not turn. Card `13,500 LB CAPACITY`, small line `HENDRICKSON EXS13`.
 "A heavy truck rolls past with a wheel hanging in the air. Why haul it?" The last shot is the same picture: the loaded axle has gone, the beam swings up again, and the last frame is one step before frame 0: "an empty truck doesn't…" runs into "A heavy truck rolls past".
@@ -21,7 +21,7 @@ Look: EP.74's highway, truck cab and real sky; the shared detail package's metal
 | G1–G3 | **The two easy answers fail:** bigger tyres, or no axle. | A tyre swells and the bar beside it does not move; the axle fades to a ghost and the bar goes over the cap in red, and falls back when the axle returns on "need". |
 | H1–H5 | **Fix 2:** air lifts it. | The valve sawn open, its spool sliding over by itself, air's arrows out of one hose and into the other; the ride spring goes slack (`RIDE SPRING`), the lift spring fills (`LIFT SPRING`). |
 | I1–I3 | How far. | The beam turns up on its hanger's bolt; a dimension line opens under the tyre and stops at 8.5 in (`8.5 IN LIFT`, `HENDRICKSON EXS13 · ±1 IN`). |
-| J1–J4 | The name, the question again, the answer, and back to the first picture. | The whole sawn axle with `LIFT AXLE`; the empty truck with its wheel up on "why haul"; the same truck loaded, wheel down, on "loaded"; the beam swinging up on "empty", into frame 0. |
+| J1–J4 | The name, the question again, the answer, and back to the first picture. | The whole assembly by itself, hanger, beam, both springs, axle and wheels, with `LIFT AXLE`; the empty truck with its wheel up on "why haul"; the same truck loaded, wheel down, on "loaded"; the beam swinging up on "empty", into frame 0. |
 
 ## Decisions
 
@@ -29,8 +29,8 @@ Look: EP.74's highway, truck cab and real sky; the shared detail package's metal
 - **Voice.** Andrew (edge-tts) at −8 %, take 1 (run 52711990120): 57.13 s with the loop's tail, 178.5 words a minute, 1,371 frames, −16.3 LUFS, true peak −1.5 dB. No line was cut or said again; pauses inside a line are held to the builder's limits, 0.22 s between lines and 0.25 s more after line 1, 1.10 s after the last word. The swap to ElevenLabs' Christopher is
   a separate round (that account is past due, $6.60). If his words fall where these do, only the sound is changed (`-c:v copy`); if they do not, the cut is timed again.
 - **The first turn, measured.** Line 2 starts at **4.255 s** (the rule: 4.0 to 6.0). "Loaded" is said at 5.29 s and "drops" at 6.11. Of the seconds from 4 to 10, **87.8 %** are words that tell something new (lines 2 and 3; the rule: at least 60 %). The gates `first_twist` and `new_info` read these from the recording, not from the plan's estimate.
-- **Frame 0 is the truck** (owner, 2026-12-30: "차에 적용된걸 첨에 보여줬으면 좋을텐데"). The road, the whole truck and the raised wheel first; the cutaway only from 2.4 s on. The gate `real_truck_first` fails a first shot that is not on the road, a wheel that touches it, a wheel that turns, or a gap too small to see.
-- **The gap is 4 % of the picture's height**, 76 to 78 pixels, not the package's 6 %: 8.5 inches at a distance from which the whole truck is in a picture 1,080 wide are no larger. Closer, the truck would be cut off and the picture would be a wheel. A 24 mm lens stands 45 cm over the road beside the wheel, tilted by 4 degrees.
+- **Frame 0 is the truck** (owner, 2026-12-30: "차에 적용된걸 첨에 보여줬으면 좋을텐데"). The road, the truck and the raised wheel first; the cutaway only from 2.4 s on. The gate `real_truck_first` fails a first shot that is not on the road, a wheel that touches it, a wheel that turns, or a gap too small to see.
+- **The gap is 4 % of the picture's height**, 76 to 78 pixels, not the package's 6 %: 8.5 inches at a distance from which nearly the whole truck is in a picture 1,080 wide (its tail runs out on the right) are no larger. Closer, the picture would be a wheel. A 24 mm lens stands 45 cm over the road beside the wheel, tilted by 4 degrees.
 - **Two places.** The road (A1, F2, J2 to J4) and the garage. The cutaway (A2 to C1, E1, E2, F1, G3 to J1) is the same suspension, part for part and at real size, on a sawn piece of road (EP.74's asphalt, with its layers in the cut); the diagrams (C2 to D4, E3, F3 to G2) stand on the garage's own floor. One sky lights both, turned for each; each place has its own exposure
   and rim lamp, set by the frame.
 - **The wheel's cut.** In the dive the near wheel is whole until its front half begins to go. It is sawn through its middle, across the truck: two tyres with their belts and beads, the rim, hub, bearings and drum. It does not turn, whole or sawn: it hangs on its bearings, so its cut stays upright while the beam swings and its lowest edge is the tyre's own foot, 8.5 inches up. The two near drive wheels are left off the sawn
@@ -144,7 +144,7 @@ Nobody has listened to it yet, nor to the narration.
 
 ## Review log
 
-- **Local probes, 2026-12-30** (nine batches at 0.2 to 0.7 of full size, 4 to 14 samples, on the CPU; every picture opened, one or more of each shot). Seen and put right, each looked at again after the change:
+- **Local probes, 2026-12-30** (fourteen batches at 0.2 to 0.8 of full size, 4 to 16 samples, on the CPU; every picture opened, one or more of each shot). Seen and put right, each looked at again after the change:
   1. The gauges' amber and the cap line were washed out to peach and pink by the tone curve. Four colours and strengths were picked from swatches rendered through it.
   2. The container looked like camouflage: its paint's edges were set wider than its walls are thick (see The detail package).
   3. The polished rim looked like crumpled foil. It is the package's turned steel now, with rings round its own axis.
@@ -164,3 +164,12 @@ Nobody has listened to it yet, nor to the narration.
   2. The load in J3 was one sheet of spikes, like a row of snowy peaks. It is a heap with 490 broken pieces of concrete in it now, and the arrows end on them instead of hanging over them.
   3. The air's arrows shrank to nothing well before they reached a spring, so that "Lift springs fill" showed one. They keep their size to within 5 cm of it.
   4. In E1 the picture's edge cut the sawn wheel as it came down; the lens stands a little further back.
+- **Still check, take 3** (run 52750094904, commit `c926b7e`): six of six; the repository's tests pass on it too (run 52750094697).
+- **One more moment of every shot, away from its key frame** (31 frames, small). Three things put right:
+  1. One of the load's arrows stood behind the sawn wheel in B2, E1 and F1, so that a stump of it stuck out over the tyre. In the views from the front they are a row on the near rail now, clear of the wheel; E2 has them along both rails.
+  2. In B1, the first turn, the picture's edge cut the sawn wheel: the lens stands a little further back, as in E1.
+  3. A white spot burned on the truck's underside, in frame 0 too, and larger in J4 (1323): the realism module's lamp behind the hero stands right under the box when that hero is a wheel. It does not light the box any more (`lift_axle_set.spare`), and the box's underside is dull dirt.
+- **2026-12-31, before the fourth still check.** The three changes above looked at in renders (0, 116, 152, 184, 886, 1323): the spot is gone, the arrows stand clear. Then every shot's parts measured against the picture's edge, first, middle and last frame, and the views changed where something was cut that is what the shot is about:
+  1. In J1, where the name is said, the lift spring named ten seconds before was out of the picture on the left and the wheel ran out on the right. The whole assembly is in it now, 39 to 1,039 pixels across. The drive axles and their far wheels are off this shot's parts list: a rusty drum without its wheel had come into the picture's corner (1209).
+  2. The slow push took the sawn wheel's edge out of the picture by up to 26 pixels in B1, B2, B3, E1, F1 and G3, and G3's weight bar on the other side. They stand a little further back.
+  3. In I1 a sliver of the wheel's rim showed at the edge like a white hook; it is out, and the lift spring is whole.

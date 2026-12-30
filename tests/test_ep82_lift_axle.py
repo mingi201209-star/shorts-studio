@@ -454,6 +454,46 @@ def test_the_boards_stand_behind_what_they_measure():
     assert y("Dial post").min() > y("Rack").max()
 
 
+@pytest.mark.parametrize("label", ["B2-loaded", "B3-share", "E1-drops", "F1-empty", "G3-takeoff"])
+def test_the_loads_arrows_stand_clear_of_the_wheel(label):
+    """Seen from in front, the sawn wheel hid one of them but for a stump over the tyre: they stand in a row on the near rail now, in the picture."""
+    rows = [st for st in rows_of(label) if st["load"] > 0.5]
+    for st in rows[:: max(1, len(rows) // 4)]:
+        P, eye = sim.pose(st), np.asarray(st["cam"]["loc"])
+        place = lambda n: sim.verts(n, st) @ P[n][:3, :3].T + P[n][:3, 3]  # noqa: E731
+        tyre = place("Sawn tyre")
+        flat, far = say.project(st["cam"], tyre)[0], np.linalg.norm(tyre - eye, axis=1)
+        arrows = [n for n in sim.LOAD if n in P]
+        assert len(arrows) >= 3
+        for n in arrows:
+            V = place(n)
+            lo, hi = (px := say.project(st["cam"], V)[0]).min(0), px.max(0)
+            over = np.all((flat > lo) & (flat < hi), axis=1) & (far < np.linalg.norm(V - eye, axis=1).mean())
+            assert not over.any() and lo[0] > -20 and hi[0] < 1100 and lo[1] > 0, (st["frame"], n)
+
+
+def across(label, names):
+    """How far left and right these parts reach in a shot, in pixels of 1080."""
+    out = []
+    rows = rows_of(label)
+    for st in {id(st): st for st in (*rows[:: max(1, len(rows) // 5)], rows[-1])}.values():
+        P = sim.pose(st)
+        out += [say.project(st["cam"], sim.verts(n, st) @ P[n][:3, :3].T + P[n][:3, 3])[0][:, 0] for n in names]
+    return min(x.min() for x in out), max(x.max() for x in out)
+
+
+@pytest.mark.parametrize("label", ["B1-drop", "B2-loaded", "B3-share", "E1-drops", "F1-empty", "G3-takeoff"])
+def test_the_sawn_wheel_is_whole_in_the_picture(label):
+    lo, hi = across(label, ["Sawn tyre"])
+    assert lo > 0 and hi < 1080
+
+
+def test_the_name_is_said_over_the_whole_assembly():
+    """Hanger, beam, both springs, axle and wheels: the lift spring, named ten seconds before, had been out of this picture."""
+    lo, hi = across("J1-name", [*sim.ASSEMBLY, "Sawn tyre"])
+    assert lo > 0 and hi < 1080 and hi - lo > 0.70 * 1080
+
+
 def test_only_a_car_on_its_way_down_is_in_the_air():
     for st in every_frame()[::2]:
         assert sim.free(st) in ((), ("cars",)) and (not sim.free(st) or st["segment"] == "C2-rav4")
@@ -478,6 +518,12 @@ def test_only_the_marks_shine():
     assert all(sim.PARTS[n][2] == "graphic" for n in shining), "a mark of the diagram, never a part"
     tones = {m: tuple(float(v) for v in t.split(",")) for m, t in re.findall(r'(\w+), AIR, LINE, CAP = \(([\d., ]+)\)', SET)}
     assert tones["AMBER"][1] > 0.15, "amber, not red"
+
+
+def test_the_lamp_behind_a_wheel_does_not_light_the_box_over_it():
+    names = set(re.findall(r'"([\w ]+)"', re.search(r"OVER_THE_WHEELS = \((.*)\)", SET).group(1)))
+    assert names == {"Container", "Container irons", "Hoist", "Truck frame", "Cargo"} <= {*sim.TRUCK, "Cargo"}
+    assert 'link_state = "EXCLUDE"' in SET and 'LS.spare(ctx["realism"].rim.obj, objs)' in RENDERER
 
 
 def test_nothing_is_written_but_the_cards():

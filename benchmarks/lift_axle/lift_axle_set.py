@@ -143,7 +143,7 @@ def truck() -> dict:
         "lines": matte("Shut line black", (0.006, 0.006, 0.006), 0.8), "trim": TT.lining("Cab lining", (0.200, 0.190, 0.176)), "seat": TT.lining("Seat cloth", (0.120, 0.115, 0.110), 0.9), "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0),
         "container paint": paint("Container green paint", unit=U, tone=(0.040, 0.082, 0.056), chip=0.62, chip_mm=60.0, edge_mm=4.0, streak=0.70, rust=0.90, dirt_mm=200.0, dust=0.45, under=(0.080, 0.074, 0.064), rust_tone=(0.092, 0.040, 0.020)),  # (its walls are 5 mm plate: a wider edge would be all of it)
         "container iron": paint("Container iron paint", unit=U, tone=(0.030, 0.056, 0.040), chip=0.70, chip_mm=30.0, edge_mm=4.0, streak=0.60, rust=0.90, rust_tone=(0.092, 0.040, 0.020)), "hoist paint": paint("Hoist dark paint", unit=U, tone=(0.034, 0.036, 0.040), chip=0.55, chip_mm=30.0, edge_mm=4.0, rust=0.75, rust_tone=(0.092, 0.040, 0.020)),
-        "rubble": rubble(), "chunks": chunks(), "flap": TT.rubber("Mud flap rubber", 0.8), "lamp": TT.lamp_lens("Tail lamp smoked amber", (0.150, 0.058, 0.012)),
+        "rubble": rubble(), "chunks": chunks(), "underside": R.pbr("Container underside dirt", (0.036, 0.034, 0.030), 1.0, specular_ior_level=0.0), "flap": TT.rubber("Mud flap rubber", 0.8), "lamp": TT.lamp_lens("Tail lamp smoked amber", (0.150, 0.058, 0.012)),
     }
 
 
@@ -205,7 +205,7 @@ def stage() -> dict:
     }
 
 
-OWN_FINISH = ("cab paint", "tread", "tank alloy", "rubble", "chunks", "road top", "road layers", "pier", "ink", "tick", "pointer", "wear mark", "arrow", "car paint")
+OWN_FINISH = ("cab paint", "tread", "tank alloy", "rubble", "chunks", "underside", "road top", "road layers", "pier", "ink", "tick", "pointer", "wear mark", "arrow", "car paint")
 
 
 def materials() -> dict:
@@ -228,7 +228,7 @@ MADE_OF = {
     "Sawn drum": ["drum iron", "sawn iron"], "Sawn nuts": ["bolt steel", "sawn bolt"], "Front tyre": ["tyre", "sawn rubber"], "Front rim": ["alloy", "sawn alloy"], "Front nuts": ["bolt steel", "sawn bolt"], "Tyre steel": ["belt steel"],
     "Cut frame": ["frame"], "Rail bolts": ["bolt steel"], "Slab": ["road top", "road layers"], "Stand": ["prop"], "Truck frame": ["frame"],
     "Cab paint": ["cab paint"], "Cab glass": ["cab glass"], "Cab gasket": ["gasket"], "Cab grille": ["grille"], "Cab lamp": ["lamp glass"], "Cab lampbox": ["grille"], "Cab bezel": ["bezel"], "Cab lines": ["lines"], "Cab trim": ["trim"], "Cab inside": ["trim"], "Cab seats": ["seat"], "Cab handles": ["chrome"],
-    "Bumper": ["chrome"], "Side tanks": ["tank alloy"], "Steps": ["tread"], "Exhaust": ["chrome"], "Cab guard": ["hoist paint"], "Drive fenders": ["tread"], "Mirrors": ["gasket"], "Mirror glass": ["mirror"], "Hoist": ["hoist paint"], "Container": ["container paint"], "Container irons": ["container iron"],
+    "Bumper": ["chrome"], "Side tanks": ["tank alloy"], "Steps": ["tread"], "Exhaust": ["chrome"], "Cab guard": ["hoist paint"], "Drive fenders": ["tread"], "Mirrors": ["gasket"], "Mirror glass": ["mirror"], "Hoist": ["hoist paint"], "Container": ["container paint", "underside"], "Container irons": ["container iron"],
     "Cargo": ["rubble", "chunks"], "Tail": ["hoist paint"], "Tail lamps": ["lamp"], "Mud flaps": ["flap"], "Flap irons": ["frame"],
     "Dial": ["prop", "face"], "Dial ticks": ["ink"], "Dial needle": ["ink"], "Dial band": ["glow amber"], "Dial post": ["prop"], "Bar frame": ["prop"], "Bar back": ["slot"], "Bar ticks": ["tick"], "Bar cap": ["glow cap line"], "Bar needle": ["pointer"], "Bar fill": ["glow amber"], "Bar over": ["glow cap line"],
     "Model tyres": ["tyre"], "Model rims": ["small alloy"], "Model tube": ["hanger iron"], "Bridge": ["deck"], "Piers": ["pier"], "Model truck": ["model paint"], **{f"Bridge axle {i}": ["tyre", "small alloy"] for i in range(1, 5)}, "Lift arm": ["hoop steel"],
@@ -280,6 +280,21 @@ def build_parts(Mt) -> dict:
     for i, tone in enumerate(CARS):
         out[f"Car {i + 1}"].color = (*tone, 1.0)
     return out
+
+
+OVER_THE_WHEELS = ("Container", "Container irons", "Hoist", "Truck frame", "Cargo")
+
+
+def spare(lamp, objs):
+    """The realism module's lamp behind the hero stands right under the truck's box when that hero is a wheel on the road, and burned a white
+    spot on it (0, 1323): it lights everything but what hangs over the wheels."""
+    dark = bpy.data.collections.new("Not lit from behind")
+    for n in OVER_THE_WHEELS:
+        dark.objects.link(objs[n])
+    for link in dark.collection_objects:
+        link.light_linking.link_state = "EXCLUDE"
+    lamp.light_linking.receiver_collection = dark
+    return [o.name for o in dark.objects]
 
 
 # ---------------------------------------------------------------- the two places

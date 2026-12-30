@@ -342,7 +342,8 @@ def air(st, kind, i):
     return mat(p, np.stack([x, n, np.cross(x, n)], 1) * max(size, 1e-4))
 
 
-LOAD_AT = [(s * 0.4025, y) for y in (-0.42, 0.62, 1.74, 2.83) for s in (-1, 1)]
+# where the load's arrows stand on the frame's rails: in a row on the near one, clear of the sawn wheel, or along both when the lens looks over them
+LOAD_AT = {"near": [(-0.4025, y) for y in (0.08, 0.30, 0.52, 0.74)], "both": [(s * 0.4025, y) for y in (-0.42, 0.62, 1.74, 2.83) for s in (-1, 1)]}
 CARGO_AT = [(-0.62, -4.25), (-0.62, -3.05), (-0.62, -1.85), (-0.62, -0.65)]
 
 
@@ -365,7 +366,10 @@ def load_arrow(st, i):
             return None
         x, y = CARGO_AT[i]
         return mat((x, y + st["travel"], cargo_top(i) + 0.02 + 0.35 * (1 - k)), rot("z", w) @ np.diag([0.36, 0.36, 0.62 * k]))
-    x, y = LOAD_AT[i]
+    places = LOAD_AT[st["load_at"]]
+    if i >= len(places):
+        return None
+    x, y = places[i]
     p = (CUT @ np.array([x, y, G.RAIL[1] + 0.012 + 0.22 * (1 - k), 1.0]))[:3]
     return mat(p, rot("z", w) @ np.diag([0.150, 0.150, 0.34 * k]))
 

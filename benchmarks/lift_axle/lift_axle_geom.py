@@ -653,7 +653,7 @@ def hoist():
 
 
 def container():
-    """An open roll-off box: long sills, floor on cross ribs, ribbed walls with a square rail, two rear doors."""
+    """An open roll-off box: long sills, floor on cross ribs, ribbed walls with a square rail, two rear doors. (V, F, slots), slot 1 what the road sees of it."""
     y0, y1 = BODY
     out = [box(*np.sort([(s * 0.300, y0 + 0.03, RAIL[1] + 0.150 + TINY), (s * 0.440, y1 - 0.05, FLOOR_Z - 0.050)], axis=0)) for s in (-1, 1)]
     ys = np.linspace(y0 + 0.12, y1 - 0.12, 9)
@@ -676,7 +676,10 @@ def container():
         out.append(box((a, y0 + 0.012, FLOOR_Z + 0.030), (b, y0 + 0.018, WALL_Z + 0.02)))
         out += [box((a, y0 - 0.018, z - 0.032), (b, y0 + 0.014, z + 0.032)) for z in (FLOOR_Z + 0.075, (FLOOR_Z + WALL_Z) / 2, WALL_Z - 0.018)]
         out += [box((x - 0.030, y0 - 0.016, FLOOR_Z + 0.05), (x + 0.030, y0 + 0.014, WALL_Z)) for x in (a + 0.031, b - 0.031)]
-    return merged(*out)
+    V, F = merged(*out)
+    V = np.asarray(V, float)
+    under = lambda f: V[list(f), 2].max() < FLOOR_Z + 0.005 and np.ptp(V[list(f), 2]) < 1e-6  # noqa: E731  (flat, and at the floor or lower)
+    return V, F, [1 if under(f) else 0 for f in F]
 
 
 def container_irons():

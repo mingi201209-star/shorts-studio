@@ -120,6 +120,7 @@ def build(source=None, samples=16, fx=True, trees=True):
     marks = {n for n, o in objs.items() if o["part"] == "graphic"}
     ctx["realism"] = RL.upgrade(sc, cam, parts=[objs[n] for n in (*BODY, *FINE)], R=DAYLIGHT, world="keep")
     worn = {**ctx["realism"].report["wear"], **RL.wear_all([o for n, o in objs.items() if n not in marks], DAYLIGHT.wear, DAYLIGHT.wear_bump, DAYLIGHT.fine_detail)}  # (a material that has its wear is left as it is)
+    LS.spare(ctx["realism"].rim.obj, objs)
     ctx["fades"] = LS.fades(objs)
     ctx["steady"] = {mt.name: n for mt in bpy.data.materials if (n := DL.steady(mt))}  # (every metal's roughness held on its own side of a mirror's edge: benchmarks/detail)
     ctx["emitters"] = LS.emitters([*objs.values(), *yards["Garage"]])
