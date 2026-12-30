@@ -758,14 +758,13 @@ def chevron(w=1.0, h=0.62, stroke=0.36, t=0.22):
     return prism(P, 1, -t / 2, t / 2)
 
 
-def arc_arrow(r=0.205, sweep=62.0, w=0.020, t=0.006, start=151.0):
-    """The way the beam turns: a bent arrow round the pivot in the (y, z) plane (about the pivot; drawn from the front end up over the back)."""
-    a = np.radians(np.linspace(start, start + sweep - 10.0, 26))
-    outer, inner = [(r + w / 2) * np.array([math.cos(q), math.sin(q)]) for q in a], [(r - w / 2) * np.array([math.cos(q), math.sin(q)]) for q in a[::-1]]
-    e = a[-1]
-    tip = math.radians(start + sweep)
-    P = [*outer, (r + 1.35 * w) * np.array([math.cos(e), math.sin(e)]), r * np.array([math.cos(tip), math.sin(tip)]), (r - 1.35 * w) * np.array([math.cos(e), math.sin(e)]), *inner]
-    return prism([tuple(p) for p in P], 0, -t / 2, t / 2)
+def arc_arrow(r=0.360, sweep=62.0, w=0.042, t=0.006, start=193.0):
+    """The way the beam turns: a bent arrow round the pivot in the (y, z) plane (about the pivot), from the beam's own line at the back up."""
+    a = np.radians(np.linspace(start, start - sweep + 13.0, 26))
+    ring = lambda q, k: k * np.array([math.cos(q), math.sin(q)])  # noqa: E731
+    e, tip = a[-1], math.radians(start - sweep)
+    P = [*(ring(q, r - w / 2) for q in a), ring(e, r - 1.25 * w), ring(tip, r), ring(e, r + 1.25 * w), *(ring(q, r + w / 2) for q in a[::-1])]
+    return prism([tuple(p) for p in P[::-1]], 0, -t / 2, t / 2)
 
 
 def rod(r=0.5, n=20):
@@ -1087,11 +1086,21 @@ def fuel_pump():
 TREAD = 0.0135  # how deep the tread's grooves are
 
 
+PIECE = 26.0  # degrees either side of its top: how much of a tyre the tread's sample is
+
+
 @functools.lru_cache(maxsize=None)
-def wear_tyre():
-    """One tyre sawn upright through its middle, standing on the stage with its cut face to the lens: (V, F, slots), its axle along x."""
-    V, F, slots = saw(flipped(tyre_shell(), 1))
-    return flipped((V, F), 1) + (slots,)
+def tread_piece():
+    """A piece sawn out of a tyre, tread up (about the wheel's middle, its axle along x): (V, F, slots), slot 1 the two sawn ends."""
+    V, _ = tyre_shell()
+    n = 216
+    k = len(V) // n
+    cols = [j for j in range(n) if abs(j * 360.0 / n - 90.0) <= PIECE + 1e-6]
+    m = len(cols)
+    P = np.asarray(V).reshape(k, n, 3)[:, cols].reshape(-1, 3)
+    F = [(i * m + j, i * m + j + 1, ((i + 1) % k) * m + j + 1, ((i + 1) % k) * m + j) for i in range(k) for j in range(m - 1)]
+    ends = [tuple(i * m for i in range(k)), tuple(i * m + m - 1 for i in range(k))[::-1]]
+    return P, F + ends, [0] * len(F) + [1, 1]
 
 
 def worn(V, share):
@@ -1103,6 +1112,10 @@ def worn(V, share):
     return out
 
 
+PIECE_K, PIECE_Z = 1.70, 0.40  # its size on the stage, and how high the block is that it lies on
+PIECE_LOW = 0.2925 * math.cos(math.radians(PIECE))  # its lowest corners, from the wheel's middle
+
+
 def tyre_stand():
-    """Two blocks the sawn tyre stands between."""
-    return merged(*[box((-0.16, s * 0.16 - 0.03, TINY), (0.16, s * 0.16 + 0.03, 0.075)) for s in (1,)], box((-0.20, -0.01, TINY), (0.20, 0.30, 0.012)))
+    """The block under the sawn piece."""
+    return merged(box((-0.30, -0.27, 0.030), (0.30, 0.27, PIECE_Z)), box((-0.34, -0.31, TINY), (0.34, 0.31, 0.0305)))
