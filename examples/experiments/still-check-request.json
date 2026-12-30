@@ -8,6 +8,10 @@
     152,
     184,
     236,
+    270,
+    278,
+    284,
+    292,
     300,
     392,
     413,
@@ -45,5 +49,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.82 | Lift axle | still check take 5 | the key frame of each of the 32 shots, and frame 1; C2's empty rack can be rendered, the name over the whole assembly, the sawn wheel whole in its shots."
+  "note": "EP.82 | Lift axle | still check take 6 | the key frame of each of the 32 shots, frame 1, and one frame of each RAV4 on its way (270, 278, 284, 292); the cars stand on their shelf from their first frame."
 }
