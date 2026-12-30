@@ -338,13 +338,13 @@ def cylinder_pose(st) -> dict:
     out["Brake piston"] = mat((shaft[0] + q[0], 0, shaft[2] + q[2] + 2.2 * (1.0 - min(1.0, st["fitted"]))))  # (the brake off: the small piston is drawn back, and its lobe moves nothing)
     cam_at = (W.CAM[0], 0, W.CAM[1])
     out["Camshaft"] = mat(cam_at, yaw(cam))
-    wide = max(0.05, ease(st["fitted"] / 0.25))  # (it grows out of the shaft's end, its back on the shaft from the first frame, and slides home)
-    slide = G.LOBE_BACK * (1 - wide) - G.LOBE_OFF * (1 - st["fitted"])  # (the way home along the shaft: the lobe and everything it drives take it together)
+    wide = max(0.05, ease(st["fitted"] / 0.25))  # (whole thickness from fitted 0.25: in G2-cam it rests at the shaft's end at `tl.G2_WAIT` = 0.28, on the shaft from the shot's first frame)
+    slide = G.LOBE_BACK * (1 - wide) - G.LOBE_OFF * (1 - st["fitted"])  # (the way home along the shaft: the lobe and everything it drives take it together, resting at the end until "gets an extra lobe")
     out["Brake lobe"] = mat((cam_at[0], slide, cam_at[2]), yaw(cam), (1, wide, 1))
-    if st["fitted"] <= 0:
+    if st["fitted"] <= 0:  # (the brake's own parts are not in the story yet: before G2-cam they are not shown at all)
         for n in FITTED:
             del out[n]
-    elif st["fitted"] < 1:  # (on its way along the shaft: the rocker, its roller and the small piston slide in from the same end, thin at first, and seat with it)
+    elif st["fitted"] < 1:  # (out at the shaft's end and on its way home: the rocker, its roller and the small piston ride with the lobe and seat with it; nothing appears mid-shot)
         rx, rz = W.roller_at("brake", th)
         out["Brake rocker"] = mat((shaft[0], slide, shaft[2]), yaw(-float(W.rocked("brake", lobe))), (1, wide, 1))
         out["Brake roller"] = mat((rx, slide + G.LANE["brake"] * wide, rz), yaw(-cam * W.BASE_R / W.ROLLER_R), (1, wide, 1))

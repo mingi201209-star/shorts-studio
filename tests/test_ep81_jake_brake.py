@@ -389,7 +389,7 @@ def test_every_part_is_placed_named_and_seated():
 
 
 def test_the_extra_lobe_is_never_in_the_air():
-    """It grows out of the shaft's own end and slides home along it: from its first frame its back stands on the shaft, and it moves one way only."""
+    """It rests, whole, on the shaft's own end from G2's first frame and slides home along it: from its first frame its back stands on the shaft, and it moves one way only."""
     V = G.brake_lobe()["brake lobe"][0]
     seen = []
     for f in range(tl.frame_count()):
@@ -402,12 +402,13 @@ def test_the_extra_lobe_is_never_in_the_air():
         seen.append((f, float(y.min()), float(y.max())))
     assert len(seen) > 12 and all(b[2] >= a[2] - 1e-6 for a, b in zip(seen, seen[1:])), seen[:3]
     home = G.LANE["brake"]
-    assert abs(seen[-1][1] + seen[-1][2] - 2 * home) < 1e-6 and seen[0][2] < home - 10.0  # it starts well out and ends in its lane
+    assert abs(seen[-1][1] + seen[-1][2] - 2 * home) < 1e-6 and seen[-1][2] - seen[0][2] > 15.0  # it starts well out (resting on the end) and ends in its lane
 
 
 def test_the_brake_parts_slide_in_with_the_lobe():
-    """G2-cam: the lobe and what it drives (its rocker, its roller, the small piston) come in from the shaft's end together and seat with it.
-    Once they stood absent until f915 and appeared whole in one frame; every part is shown from the frame the lobe is, and takes its way
+    """G2-cam: the lobe and what it drives (its rocker, its roller, the small piston) rest at the shaft's end from the shot's first frame
+    (f858, whole thickness, fitted = G2_WAIT) and slide home together on "gets an extra lobe", seating at f915. They once stood absent
+    until f915 and appeared whole in one frame (5.40 % of the picture); every part is shown from the shot's first frame, and takes its way
     home a frame's step at a time."""
     frames = [f for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "G2-cam"]
     shown = {}
@@ -415,12 +416,33 @@ def test_the_brake_parts_slide_in_with_the_lobe():
         P = sim.pose(tl.frame_state(f))
         shown[f] = {n: (np.asarray(sim.points(n), float) @ P[n][:3, :3].T + P[n][:3, 3]).mean(0) / sim.K for n in sim.FITTED if n in P}
     first = min(f for f in frames if shown[f])
-    assert tl.frame_state(first)["fitted"] > 0 and set(shown[first]) == set(sim.FITTED), "all four from the first frame the lobe is on the shaft"
+    assert first == frames[0] and abs(tl.frame_state(first)["fitted"] - tl.G2_WAIT) < 1e-9, "all four rest at the shaft's end from the shot's first frame"
+    assert set(shown[first]) == set(sim.FITTED)
     assert all(set(shown[f]) == set(sim.FITTED) for f in frames if f >= first), "none arrives late or drops out"
     steps = {n: [float(np.linalg.norm(shown[b][n] - shown[a][n])) for a, b in zip(frames, frames[1:]) if a >= first] for n in sim.FITTED}
     assert max(max(v) for v in steps.values()) < 5.0, {n: round(max(v), 2) for n, v in steps.items()}
     last = shown[frames[-1]]
     assert abs(last["Brake lobe"][1] - G.LANE["brake"]) < 1.0 and abs(last["Brake rocker"][1] - G.LANE["brake"]) < 1.5
+    assert tl.frame_state(frames[-1])["fitted"] == 1.0
+
+
+def test_a_shot_shows_the_same_parts_from_its_first_frame_to_its_last():
+    """Nothing appears or leaves in the middle of a shot: the parts on screen are the same at its first frame and its last.
+    G2-cam once went without the brake's lobe, rocker, roller and small piston until f900 and showed all four in one frame (5.40 %
+    of the picture in one step). Air, bursts, puffs, chevrons and the chart's bead are marks (graphics), not parts."""
+    segs = tl.segments()
+    marks = ("graphic", "scenery", "fx")
+    shots = {}
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f, segs)
+        P = sim.pose(st)
+        parts = frozenset(n for n in P if n in sim.OBJECTS and sim.OBJECTS[n][1] not in marks)
+        shots.setdefault(st["segment"], []).append((f, parts))
+    for label, rows in shots.items():
+        first = rows[0][1]
+        for f, parts in rows[1:]:
+            assert parts == first, (label, f, sorted(parts - first), sorted(first - parts))
+    assert shots["G2-cam"][0][0] == 858 and set(sim.FITTED) <= shots["G2-cam"][0][1], "all four at the shaft's end on G2's first frame"
 
 
 def test_every_air_arrow_keeps_to_its_own_cylinder():

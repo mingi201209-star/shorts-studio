@@ -30,7 +30,11 @@
     739,
     780,
     850,
+    858,
+    880,
+    899,
     900,
+    903,
     906,
     910,
     913,
@@ -58,5 +62,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "take 7 \u2014 R2 motion 3 fixes: E2 spring coil, G2 brake parts slide in, six's air arrows keep their cylinder"
+  "note": "take 8 \u2014 R3 G2 fix: the brake lobe, rocker, roller and small piston rest at the shaft's end from G2's first frame (f858) and slide home at f915; no part appears mid-shot"
 }

@@ -308,6 +308,8 @@ def work_in(theta) -> float:
 
 
 LEFT_OVER = 0.07  # the thin rest that does not come back (drawn; the script says "almost all", and no number)
+G2_WAIT = 0.28  # G2-cam: how far the brake's own lobe (and the rocker, roller and small piston with it) rests onto the shaft's end from the shot's first
+# frame: whole thickness (wide is 1 from 0.25) and 17.3 mm off its lane, on the shaft, before "gets an extra lobe" slides it home
 
 
 def _set_state(label, t, t0, t1) -> dict:
@@ -372,7 +374,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label in ("G2-cam", "G3-stamp"):
         home = word_at(7, "lobe") + 0.04
         s.update(theta=(2.6 * (f - at((7, "not")) * FPS) + 300.0) % 720.0 if label == "G2-cam" else through(t, (t0, 664.0), (word_at(7, "dedicated"), 730.0), (word_at(7, "lobe", 2), 770.0), (t1, 800.0)),
-                 fitted=ease((t - word_at(7, "gets") - 0.05) / (home - word_at(7, "gets") - 0.05)) if label == "G2-cam" else 1.0, stage="cam")
+                 fitted=G2_WAIT + (1.0 - G2_WAIT) * ease((t - word_at(7, "gets") - 0.05) / (home - word_at(7, "gets") - 0.05)) if label == "G2-cam" else 1.0, stage="cam")
         s["mark"] = (0.0, ease((t - word_at(7, "extra") + 0.05) / 0.3) if label == "G2-cam" else 1.0, 0.0)
     elif label == "H1-twice":
         cur = through(t, (t0, 420.0), (word_at(8, "opens"), 470.0), (word_at(8, "valve"), 560.0), (word_at(8, "twice"), 706.0), (word_at(8, "twice") + 0.32, 764.0), (t1, 850.0))
@@ -586,7 +588,7 @@ def visible_action(rows=None):
         ("E3-return", "the arrows turned round and pushing the piston down", all_of(falls, shut, ev("pushing"), falling("work", 0.3))), ("E4-allback", "the bar drained to a thin rest", all_of(falls, holds("pushing"), falling("work", 0.2), ev("drained"), lambda a: a[-1]["work"] > 0.03)),
         ("F1-valve", "the valve cracking as the piston comes to the top", all_of(climbs_to_top, ev("crack"), ev("blowdown"))), ("F2-stamp", "the valve standing open", all_of(holds("crack"), lambda a: near_lift(a[-1]) > 5.0)),
         ("F3-escape", "the air leaving through the port", all_of(holds("blowdown"), lambda a: a[0]["gone"] < a[0]["span"] < a[-1]["gone"] + 0.2)), ("F4-noreturn", "the piston going down with nothing pushing it, the bar empty", all_of(falls, holds("no_push"), lambda a: near_lift(a[-1]) == 0)),
-        ("G1-timing", "the bead reaching the valve's bump long after the marker", all_of(ev("late"), rising("cursor", 300), lambda a: a[0]["cursor"] < 720)), ("G2-cam", "the extra lobe sliding onto the turning shaft", all_of(ev("fitted"), rising("fitted", 0.9), turned("theta", 90))),
+        ("G1-timing", "the bead reaching the valve's bump long after the marker", all_of(ev("late"), rising("cursor", 300), lambda a: a[0]["cursor"] < 720)), ("G2-cam", "the extra lobe sliding onto the turning shaft", all_of(ev("fitted"), rising("fitted", 0.9 * (1.0 - G2_WAIT)), turned("theta", 90))),
         ("G3-stamp", "the lobe lifting its roller", all_of(holds("fitted"), lambda a: float(W.lift_brake(a[0]["theta"])) < 0.1 and max(float(W.lift_brake(r["theta"])) for r in a) > 7)), ("H1-twice", "two bumps lighting one after the other", all_of(ev("two_bumps"), lambda a: a[0]["bumps"][0] < 0.5)),
         ("H2-precharge", "the exhaust valve opening while the inlet is open", all_of(ev("precharge"), lambda a: all(float(W.lift_intake(r["theta"])) > 4 for r in a), falls)), ("H3-release", "the valve opening again at the top", all_of(ev("release"), ev("blowdown"))),
         ("H4-switch", "the lever going up three stages and the oil's way lighting", all_of(ev("switch_on"), ev("oil_on"), rising("switch", 2.9))), ("I1-recap", "valve, lobe and air marked one after the other", lambda a: all(max(r["mark"][k] for r in a) > 0.9 for k in range(3)) and [next(i for i, r in enumerate(a) if r["mark"][k] > 0.5) for k in range(3)] == sorted(next(i for i, r in enumerate(a) if r["mark"][k] > 0.5) for k in range(3))),
