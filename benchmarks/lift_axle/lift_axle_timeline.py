@@ -257,7 +257,7 @@ SHOTS = [
     shot("B1-drop", (2,), look("cut", (-0.23, -0.62, 0.60), -16, 4, 1.96, 0.095), part="beam", push=0.04),
     shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.105, -0.80, 0.56), -46, 7, 1.50, 0.10), subject="wheel", push=0.05),
     shot("B3-share", (2, "carries"), look("cut", (-0.31, -0.98, 0.56), -13, 7, 1.86, 0.10), subject="wheel", push=0.05),
-    shot("C1-13500", (3,), look("cut", (-0.60, -1.10, 0.62), -43, 6, 1.24, 0.10), CAPACITY, subject="gauge", push=0.06),
+    shot("C1-13500", (3,), look("cut", (-0.655, -1.045, 0.62), -43, 6, 1.24, 0.10), CAPACITY, subject="gauge", push=0.06),
     shot("C2-rav4", (3, "about"), look("stage", (0.20, -1.90, 1.20), -8, 17, 11.0, 0.062), FOUR, subject="rav4", push=0.04),
     shot("D1-limit", (4,), look("stage", (0.03, 0.0, 0.84), -14, 6, 1.76, 0.07), subject="weight bar", push=0.05),
     shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 17, 5, 1.14, 0.010), LIMIT, subject="weight bar", push=0.06),
@@ -270,7 +270,7 @@ SHOTS = [
     shot("F2-drag", (6, "extra"), look("road", (0.40, -1.24, 0.44), 20, 5, 1.86, 0.08), DRAG, subject="wheel", push=0.05, card_to=(7,)),
     shot("F3-wear", (6, "burning"), look("stage", (0.0, -0.10, 0.52), -8, 9, 1.44, 0.08), subject="tread", push=0.05),
     shot("G1-bigtire", (7,), look("stage", (0.05, 0.0, 0.87), -10, 5, 2.34, 0.052), LIMIT, subject="tire", push=0.04),
-    shot("G2-notire", (7, "not", 1, -0.10), look("stage", (-0.62, -0.42, 0.86), 14, 4, 1.16, 0.045), subject="weight bar", push=0.05),
+    shot("G2-notire", (7, "not", 1, -0.10), look("stage", (0.06, -0.10, 0.92), 34, 5, 2.62, 0.045), subject="weight bar", push=0.03),
     shot("G3-takeoff", (7, "take"), look("cut", (-0.42, -0.80, 0.64), -40, 7, 2.02, 0.08), subject="wheel", push=0.05),
     shot("H1-airlift", (8,), look("cut", (-0.585, -0.47, 0.915), -14, 6, 0.60, 0.05), subject="valve", push=0.06),
     shot("H2-vent", (8, "ride"), look("cut", (0.0, -0.4025, 0.655), -72, 4, 0.54, 0.05), part="ride spring", push=0.05),
@@ -417,7 +417,7 @@ def _set_state(label, t, t0, t1) -> dict:
         a, b = word_at(6, "burning"), word_end(6, "fuel")
         s.update(fuel=1 - 0.62 * ease((t - a) / (b + 0.20 - a)), wear=ease((t - word_at(6, "wearing")) / (word_end(6, "tires") - 0.12 - word_at(6, "wearing"))))
     elif label in ("G1-bigtire", "G2-notire"):
-        s.update(bar=1.0, big=1.0 + 0.62 * ease((t - word_at(7, "bigger")) / 0.62) + (0.12 * ease((t - t0) / (t1 - t0 - 0.10)) if label == "G2-notire" else 0.0))  # (bigger still, and the bar stays where it was)
+        s.update(bar=1.0, big=1.0 + 0.62 * ease((t - word_at(7, "bigger")) / 0.62) + (0.25 * ease((t - t0) / (t1 - t0 - 0.10)) if label == "G2-notire" else 0.0))  # (bigger still, and the bar stays where it was)
     elif label == "G3-takeoff":
         off, on = word_at(7, "off") - 0.02, word_at(7, "need") - 0.02
         s.update(low, load=1.0, ghost=ease((t - off) / 0.24) - ease((t - on) / 0.14), bar=_keys(t, (off + 0.10, WITH_AXLE), (off + 0.36, WITHOUT), (on, WITHOUT), (on + 0.26, WITH_AXLE)))
@@ -829,7 +829,7 @@ def caption_clear():
 
 
 # the marks a shot's sentence points at: its card must not stand on them
-CARD_OFF = {"C1-13500": ("Dial",), "C2-rav4": ("Dial",), "D2-20000": ("Bar cap",), "D3-bridge": sim.COUNTS, "D4-spacing": sim.COUNTS, "F2-drag": ("Drag",), "F3-wear": ("Fuel fill", "Wear line"), "G1-bigtire": ("Bar cap", "Bar frame"),
+CARD_OFF = {"C1-13500": ("Dial", "Sawn tyre"), "C2-rav4": ("Dial",), "D2-20000": ("Bar cap",), "D3-bridge": sim.COUNTS, "D4-spacing": sim.COUNTS, "F2-drag": ("Drag",), "F3-wear": ("Fuel fill", "Wear line"), "G1-bigtire": ("Bar cap", "Bar frame"),
             "H3-ridestamp": ("Ride bellows",), "H5-liftstamp": ("Lift bellows",), "I3-clear": (*sim.GAP_LINE, "Sawn tyre")}
 
 

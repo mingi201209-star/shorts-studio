@@ -57,8 +57,10 @@ ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 FILL = {}  # W at a metre, over the key's own (by shot)
+RIM = {"A2-dive": 0.35, "E2-spread": 0.3, "G2-notire": 0.2, "H2-vent": 0.3, "H3-ridestamp": 0.3}
+# (share of the lamp behind the hero, by shot: in full it glares on the garage's floor and far tyre, makes G2's tyre chalk and burns the frame white behind H3's card)
 FOCUS = 0.30  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
-EXPOSE = {}  # stops over the place's own exposure (by shot)
+EXPOSE = {"C2-rav4": 0.35}  # stops over the place's own exposure (by shot): the yard lies in the garage's own shadow
 BLUR_TURN = 36.0 / (30.58 * 0.375)  # a rolling wheel's ten hand holes are blurred over one whole pitch (36 degrees; the shutter alone gives 11.5): they pass at 0.85 of a pitch a frame and would seem to turn backward
 BODY = ("Truck frame", "Container", "Container irons", "Hoist", "Tail", "Bumper", "Cab guard", "Steps", "Drive fenders", "Side tanks", "Mud flaps", "Flap irons", "Cut frame", "Spring cups", "Stand", "Scale deck", "Bridge", "Piers", "Slab")
 FINE = ("Hanger", "Beam", "Lift bracket", "Ride top", "Ride seat", "Lift top", "Lift seat", "Valve", "Steer axle", "Drive axles", "Bar frame", "Bar back", "Dial", "Dial post", "Counter", "Counter post", "W case", "Fuel frame", "Tyre stand")
@@ -272,7 +274,7 @@ def pose_only(ctx, st):
     road = st["set"] == "road"
     ctx["sc"].world = ctx["worlds"]["road" if road else "garage"]
     ctx["sc"].view_settings.exposure = (ROAD_EXPOSURE if road else DAYLIGHT.exposure) + EXPOSE.get(st["segment"], 0.0)
-    ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=ROAD_RIM if road else DAYLIGHT.rim_w)
+    ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=ROAD_RIM if road else DAYLIGHT.rim_w * RIM.get(st["segment"], 1.0))
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 6000.0 if road else 60.0))
     ctx["cam"].rotation_quaternion = _aim(st["cam"])

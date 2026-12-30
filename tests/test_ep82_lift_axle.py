@@ -623,6 +623,14 @@ def test_the_lamp_behind_a_wheel_does_not_light_the_box_over_it():
     assert 'link_state = "EXCLUDE"' in SET and 'LS.spare(ctx["realism"].rim.obj, objs)' in RENDERER
 
 
+def test_a_shots_own_light_is_for_a_shot_that_is_there():
+    """The lamp behind the hero is turned down in five shots (its glare on the garage's floor, a tyre like chalk, a frame burned white behind H3's card)."""
+    from benchmarks.lift_axle import render_lift_axle_film as R
+
+    assert {*R.RIM, *R.EXPOSE, *R.FILL} <= set(LABELS) - ROAD and all(0 < k < 1 for k in R.RIM.values()) and all(abs(k) <= 0.5 for k in R.EXPOSE.values())
+    assert {"G2-notire", "H2-vent", "H3-ridestamp"} <= set(R.RIM) and 'RIM.get(st["segment"], 1.0)' in RENDERER
+
+
 def test_nothing_is_written_but_the_cards():
     from benchmarks.lift_axle import assemble_lift_axle_film as film
 
@@ -906,6 +914,17 @@ def test_the_first_twist_is_not_a_still_picture():
     assert abs(b2["load"] - b1["load"]) < 0.02 and not b2["events"]["loaded"], "it goes on over the cut"
     assert gate("first_twist")["still_frames"] <= tl.STILL_MAX and tl.longest_still(29.0, 29.2) >= 0
     assert {"Load 1", "Load 2", "Load 3"} <= set(sim.pose(b1))
+
+
+def test_the_tyre_is_in_the_picture_when_it_is_said_not_to_matter():
+    """ "Not the tire" stood over a picture with four fifths of the tyre outside it. It swells beside the bar, whole, and the bar stays at its cap."""
+    rows = rows_of("G2-notire")
+    for st in rows:
+        P = sim.pose(st)
+        px, _ = say.project(st["cam"], np.concatenate([np.asarray(sim.verts(n, st)) @ P[n][:3, :3].T + P[n][:3, 3] for n in ("Big tyre", "Bar frame")]))
+        assert px.min() >= 0 and px[:, 0].max() <= 1080, st["frame"]
+    assert rows[-1]["big"] > 1.12 * rows[0]["big"] and {st["bar"] for st in rows} == {1.0}
+    assert any(c["word"] == "tire" and "tire" in c["subjects"] for c in say.CLAIMS), "and the sentence's check looks for it"
 
 
 def test_the_bridge_carries_the_films_own_truck():

@@ -59,7 +59,7 @@ CLAIMS = [
     claim(6, "tires", "visible", ("tread",), card=tl.DRAG),
     claim(7, "tires", "event", ("tire",), key="swollen", to=True, card=tl.LIMIT),
     claim(7, "limit", "visible", ("weight bar",), card=tl.LIMIT),
-    claim(7, "tire", "visible", ("weight bar",)),
+    claim(7, "tire", "visible", ("tire", "weight bar")),
     claim(7, "take", "visible", ("wheel",)),
     claim(7, "off", "event", ("weight bar",), key="over", to=True),
     claim(7, "need", "event", ("wheel",), key="off", to=False),
