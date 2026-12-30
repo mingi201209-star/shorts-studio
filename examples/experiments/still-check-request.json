@@ -3,6 +3,7 @@
   "frames": [
     0,
     1,
+    12,
     82,
     132,
     159,
@@ -13,7 +14,15 @@
     374,
     431,
     464,
+    480,
+    488,
+    496,
+    500,
+    501,
     505,
+    508,
+    512,
+    513,
     548,
     600,
     682,
@@ -21,6 +30,12 @@
     739,
     780,
     850,
+    900,
+    906,
+    910,
+    913,
+    914,
+    915,
     918,
     953,
     1014,
@@ -43,5 +58,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "take 6 — pre-silent-review head align"
+  "note": "take 7 \u2014 R2 motion 3 fixes: E2 spring coil, G2 brake parts slide in, six's air arrows keep their cylinder"
 }

@@ -405,6 +405,62 @@ def test_the_extra_lobe_is_never_in_the_air():
     assert abs(seen[-1][1] + seen[-1][2] - 2 * home) < 1e-6 and seen[0][2] < home - 10.0  # it starts well out and ends in its lane
 
 
+def test_the_brake_parts_slide_in_with_the_lobe():
+    """G2-cam: the lobe and what it drives (its rocker, its roller, the small piston) come in from the shaft's end together and seat with it.
+    Once they stood absent until f915 and appeared whole in one frame; every part is shown from the frame the lobe is, and takes its way
+    home a frame's step at a time."""
+    frames = [f for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "G2-cam"]
+    shown = {}
+    for f in frames:
+        P = sim.pose(tl.frame_state(f))
+        shown[f] = {n: (np.asarray(sim.points(n), float) @ P[n][:3, :3].T + P[n][:3, 3]).mean(0) / sim.K for n in sim.FITTED if n in P}
+    first = min(f for f in frames if shown[f])
+    assert tl.frame_state(first)["fitted"] > 0 and set(shown[first]) == set(sim.FITTED), "all four from the first frame the lobe is on the shaft"
+    assert all(set(shown[f]) == set(sim.FITTED) for f in frames if f >= first), "none arrives late or drops out"
+    steps = {n: [float(np.linalg.norm(shown[b][n] - shown[a][n])) for a, b in zip(frames, frames[1:]) if a >= first] for n in sim.FITTED}
+    assert max(max(v) for v in steps.values()) < 5.0, {n: round(max(v), 2) for n, v in steps.items()}
+    last = shown[frames[-1]]
+    assert abs(last["Brake lobe"][1] - G.LANE["brake"]) < 1.0 and abs(last["Brake rocker"][1] - G.LANE["brake"]) < 1.5
+
+
+def test_every_air_arrow_keeps_to_its_own_cylinder():
+    """In the six each cylinder's six arrows keep their own names from one frame to the next. A running count moved them on when a
+    neighbour's arrows went, and the blur drew a bar across to another cylinder (34 frames, the hook's f12 among them)."""
+    seen, frames = 0, 0
+    for f in range(tl.frame_count()):
+        st = tl.frame_state(f)
+        if st["set"] not in ("engine", "line", "road"):
+            continue
+        P = sim.engine_pose(st, panel=st["set"] == "road")
+        used = [k for k in range(sim.ARROWS) if sim.AIR[k] in P]
+        if not used:
+            continue
+        frames += 1
+        for k in used:
+            x = float(P[sim.AIR[k]][0, 3])
+            assert min(range(G.SIX), key=lambda i: abs(x - G.E_X[i])) == k // 6, (f, st["segment"], sim.AIR[k], round(x, 1))
+        seen += len(used)
+    assert seen > 1000 and frames > 100, (seen, frames)
+
+
+def test_the_air_is_a_spring_before_the_word():
+    """E2-spring: the arrows are wound into the coil before "spring" is said (f501), the piston bounces on them by a fifth of the picture,
+    and E3 picks up from the same picture (one frame out of step once read as a jump)."""
+    rows = [tl.frame_state(f) for f in range(tl.frame_count())]
+    e2 = [r for r in rows if r["segment"] == "E2-spring"]
+    e3 = [r for r in rows if r["segment"] == "E3-return"]
+    word, end = tl.word_at(5, "spring"), tl.word_end(5, "spring")
+    before = [r for r in e2 if r["t"] < word - 1e-9]
+    assert before and before[-1]["coil"] > 0.99, "the coil is wound before the word"
+    assert all(r["coil"] == 1.0 for r in e2 if word <= r["t"] < end), "and stands whole on the word"
+    crown = np.array([float(W.crown_z(r["theta"])) for r in e2])
+    assert (crown.max() - crown.min()) * 540.0 / 158.0 > 120.0, "the bounce, at the shot's own scale (540 wide)"
+    during = np.array([float(W.crown_z(r["theta"])) for r in e2 if word <= r["t"] < end])
+    assert during.max() - during.min() > 15.0, "and the piston still moves while the word is said"
+    a, b = e2[-1], e3[0]
+    assert abs(a["theta"] - b["theta"]) < 1.0 and abs(a["coil"] - b["coil"]) < 0.01 and a["up"] == b["up"], "E3 picks up where E2 left"
+
+
 def test_only_the_panels_running_fits_are_declared():
     """On the bench nothing needs a gap declared. The panel over the truck shows the six about nine times as large, and its play with it."""
     assert sim.joints(state("C1-eng")) == ()

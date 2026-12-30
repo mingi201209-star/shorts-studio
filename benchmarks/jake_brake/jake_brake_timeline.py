@@ -261,7 +261,7 @@ SHOTS = [
     shot("D3-work", (4, "squeezing"), "cyl", look("cyl", (-28, -31, -84), 7, 7, 360, 0.13), subject=("work bar",), push=0.05),
     shot("E1-perfect", (5,), "cyl", look("cyl", (-22, -31, -50), -9, 8, 330, 0.12), subject=("work bar",), push=0.05),
     shot("E2-spring", (5, "compressed"), "cyl", look("cyl", (0, -31, -14), 9, 5, 158, 0.06), "SPRING BACK", part="air", card_to=(5, "returns"), push=0.07),
-    shot("E3-return", (5, "on"), "cyl", look("cyl", (0, -31, -44), -13, 8, 236, 0.09), part="piston", push=0.05),
+    shot("E3-return", (5, "on"), "cyl", look("cyl", (0, -31, -44), -13, 8, 236, 0.11), part="piston", push=0.05),
     shot("E4-allback", (5, "returns"), "cyl", look("cyl", (-60, -31, -100), 12, 7, 316, 0.11), subject=("work bar",), push=0.05),
     shot("F1-valve", (6,), "cyl", look("cyl", (32, -31, 48), -11, 7, 258, 0.12), part="exhaust valve", push=0.09),
     shot("F2-stamp", (6, "that's"), "cyl", look("cyl", (33, -31, 40), 13, 6, 150, 0.05), "EXHAUST VALVE", part="exhaust valve", card_to=(6, "almost"), push=0.08),
@@ -347,15 +347,17 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "E1-perfect":
         th = through(t, (word_at(5, "not"), 720.0), (word_end(5, "quite"), 728.0))
         pressed(th, work=work_in(th))
-    elif label == "E2-spring":  # the pressed air holds the piston like a spring: down a little, and up again, less each time
+    elif label == "E2-spring":  # the pressed air holds the piston like a spring: down, and up again, less each time
         x = t - t0
-        th = 720.0 + 26.0 * (1 - math.exp(-7.0 * x)) + 8.0 * math.exp(-1.1 * x) * math.sin(2 * math.pi * 1.9 * x)
-        pressed(th, coil=ease((t - word_at(5, "spring") + 0.30) / 0.42))
+        th = 720.0 + 42.4 * (1 - math.exp(-7.0 * x)) + 20.0 * math.exp(-0.4 * x) * math.sin(2 * math.pi * 1.9 * x)
+        pressed(th, coil=ease((t - (word_at(5, "compressed") + 0.09)) / (word_at(5, "spring") - 0.05 - (word_at(5, "compressed") + 0.09))))
         s["glow"] = 1.25
     elif label in ("E3-return", "E4-allback"):
-        th = through(t, (t0 if label == "E3-return" else word_at(5, "on") - 0.04, 744.0), (word_at(5, "back"), 749.0), (word_at(5, "pushes"), 756.0), (word_at(5, "piston"), 764.0), (word_at(5, "returns"), 777.0), (word_at(5, "almost"), 793.0), (word_at(5, "that"), 819.0), (word_at(5, "work") + 0.10, 836.0), (word_end(5, "work") + 0.10, 874.0))
+        th = through(t, (t0 if label == "E3-return" else word_at(5, "on") - 0.04, 754.0), (word_at(5, "back"), 762.0), (word_at(5, "pushes"), 771.0), (word_at(5, "piston"), 779.5), (word_at(5, "returns"), 791.0), (word_at(5, "almost"), 803.0), (word_at(5, "that"), 815.0), (word_at(5, "work") + 0.10, 826.0), (word_end(5, "work") + 0.10, 874.0))
         pressed(th, work=LEFT_OVER + (1 - LEFT_OVER) * work_in(th))
         s.update(up=-1.0 if label == "E4-allback" else 1.0 - 2.0 * ease((t - word_at(5, "pushes") + 0.13) / 0.26))
+        if label == "E3-return":  # (the coil the pressed air wound itself into unwinds on the way back: the arrows stand up again before they push)
+            s["coil"] = 1.0 - ease((t - t0) / (word_at(5, "pushes") - 0.08 - t0))
     elif label in ("F1-valve", "F2-stamp", "F3-escape", "F4-noreturn"):
         crack = word_at(6, "opens")
         way = [(word_at(6, "unless"), 618.0), (word_at(6, "exhaust"), 652.0), (crack, 709.0), (word_at(6, "top"), 725.0), (word_end(6, "compression"), 739.0), (word_at(6, "exhaust", 2), 752.0), (word_end(6, "valve", 2), 764.0), (word_at(6, "escapes"), 778.0),
@@ -445,7 +447,7 @@ def events(st) -> dict:
     lift = near_lift(st) if cyl else 0.0
     cur = st["cursor"]
     return dict(pressed=st["press"] > 0.5, hot=st["temp"] > 0.90, fade=st["force"] < 0.45 and st["blue"] > 0.5, pinned=st["heat"] > 0.95, braking=st["power"] > 0.02, at_600=st["power"] > 0.97, overrun=st["front"] >= 1.0, rolled=st["set"] == "road" and st["wheel"] >= 360.0,
-                squeezed=cyl and float(W.squeezed(th)) > 0.9 and st["gone"] in (None, 0.0), sprung=st["coil"] > 0.8, pushing=st["up"] < -0.5 and st["air"] > 0 and st["stage"] is None, full=st["work"] is not None and st["work"] > 0.95, drained=st["work"] is not None and st["work"] < 0.15, escaped=st["gone"] is not None and st["gone"] > 0.875 * st["span"],
+                squeezed=cyl and float(W.squeezed(th)) > 0.9 and st["gone"] in (None, 0.0), sprung=st["coil"] >= 1.0, pushing=st["up"] < -0.5 and st["air"] > 0 and st["stage"] is None, full=st["work"] is not None and st["work"] > 0.95, drained=st["work"] is not None and st["work"] < 0.15, escaped=st["gone"] is not None and st["gone"] > 0.875 * st["span"],
                 crack=cyl and lift > 1.0 and (th > 700 or th < 120), blowdown=st["gone"] is not None and st["gone"] > 0.05 and lift > 0.5, no_push=st["work"] is not None and st["work"] < 0.01,
                 late=cur is not None and cur > 720.0 + W.EXHAUST[0] + 30.0, two_bumps=min(st["bumps"]) > 0.9, fitted=st["fitted"] >= 1.0, precharge=cyl and float(W.lift_precharge(th)) > 1.0 and st["brake"],
                 release=cyl and float(W.lift_release(th)) > 1.0 and st["brake"], switch_on=st["switch"] > 2.9, oil_on=st["oil"] > 0.5, loop_reset=st["segment"] == LOOP and th > 630.0)

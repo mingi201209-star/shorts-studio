@@ -95,7 +95,8 @@ def air_box(theta) -> tuple:
     return float(W.crown_z(theta)) + 2.0, -3.0
 
 
-COIL_R, COIL_TURNS = 54.0, 2.0
+COIL_TURNS, COIL_HALF = 2.5, 47.0  # the spring the arrows wind into: turns along the bore, and half its length (mm)
+COIL_BACK = -12.0  # (the coil's middle, behind the saw's plane)
 LANE = 8.5  # how far each of the two files of escaping arrows keeps from the port's middle (mm)
 OUT_S = 1.15  # seconds an arrow takes from the valve past the pipe's end
 IN_S = 0.62  # and from the pipe back in to the valve
@@ -114,6 +115,13 @@ def _way_out(side):
     P = P[np.maximum.accumulate(P[:, 1]) >= 22.0]
     x = W.VALVE_X
     return np.concatenate([[(x + side * 25.5, G.CUT + 5, -5.5), (x + side * 19.0, G.CUT + 5, 2.0), (x + side * 11.0, G.CUT + 8, 12.0)], np.stack([P[:, 0], np.full(len(P), G.CUT + 10.0), P[:, 1]], 1)])
+
+
+@functools.lru_cache(maxsize=None)
+def _coil_order() -> np.ndarray:
+    """Each arrow's place (rank 0 .. ARROWS-1) along the coil: taken in the order the arrows stand across the bore, so a short way apart
+    they stay neighbours as they wind in."""
+    return np.argsort(_seeds()[:, 0], kind="stable")
 
 
 @functools.lru_cache(maxsize=None)
@@ -177,12 +185,15 @@ def arrows(st) -> list:
             continue
         p, s, g = np.array([x, y, lo + 4.5 * size + w * room]), size, st["glow"]
         R = M.rot("x", math.acos(max(-1.0, min(1.0, st["up"]))))  # (turned over toward the lens, clear of its neighbours)
-        if st["coil"] > 0:  # the same arrows, standing along a coil between crown and head: its far half dimmer
-            q = 2 * math.pi * COIL_TURNS * (i + 0.5) / ARROWS
-            c, t = np.array([COIL_R * math.cos(q), COIL_R * 0.62 * math.sin(q) + 8.0, lo + 3.2 + max(hi - lo - 6.4, 1.0) * (i + 0.5) / ARROWS]), np.array([-math.sin(q), 0.62 * math.cos(q), 0.12])
+        if st["coil"] > 0:  # the same arrows wound into a coil spring across the bore, between crown and head: its far side dimmer
+            u = (int(_coil_order()[i]) + 0.5) / ARROWS  # (its place along the coil, 0 .. 1 across the bore)
+            q = 2 * math.pi * COIL_TURNS * u
+            r = max(1.5, min(27.0, 0.38 * (hi - lo)))
+            c = np.array([COIL_HALF * (2 * u - 1), COIL_BACK + 0.55 * r * math.cos(q), 0.5 * (lo + hi) + r * math.sin(q)])
+            t = np.array([2 * COIL_HALF, -0.55 * r * 2 * math.pi * COIL_TURNS * math.sin(q), r * 2 * math.pi * COIL_TURNS * math.cos(q)])
             p, R = p + (c - p) * st["coil"], _blend_turn(R, _toward(t), st["coil"])
             s = size * (1 - 0.08 * st["coil"])
-            g *= 1 - 0.55 * st["coil"] * float(ease(0.5 + 2.0 * math.sin(q)))
+            g *= 1 - 0.45 * st["coil"] * float(ease(0.5 + 0.8 * math.cos(q)))
         if st["gone"] is not None and st["gone"] > 0:
             due = TO_VALVE_S + (k + (0.5 if side < 0 else 0.0)) * max(st["span"] / (ARROWS / 2), APART_S)  # (one after another in two files)
             t, path = st["gone"] - due, _way_out(side)
@@ -298,7 +309,7 @@ def cylinder_pose(st) -> dict:
     out["Block"] = out["Liner"] = mat((0, 0, LINERS_LOW))
     out["Stand"] = mat((0, 0, 2 * LINERS_LOW))
     ex, inn = float(W.lift_exhaust(th)), float(W.lift_intake(th))
-    on = st["brake"] and st["fitted"] >= 1
+    on = st["brake"] and st["fitted"] > 0
     lobe = float(W.lift_brake(th))
     near = max(ex, lobe if on else 0.0)
 
@@ -324,17 +335,20 @@ def cylinder_pose(st) -> dict:
         out[f"{name} roller"] = mat((x, G.LANE[which], z), yaw(-cam * W.BASE_R / W.ROLLER_R))
     nose = W.NOSE["brake"] - W.SHAFT
     q = yaw(-float(W.rocked("brake", lobe))) @ np.array([nose[0], 0, nose[1]])
-    out["Brake piston"] = mat((shaft[0] + q[0], 0, shaft[2] + q[2] + (0.0 if on else 2.2)))  # (the brake off: the small piston is drawn back, and its lobe moves nothing)
+    out["Brake piston"] = mat((shaft[0] + q[0], 0, shaft[2] + q[2] + 2.2 * (1.0 - min(1.0, st["fitted"]))))  # (the brake off: the small piston is drawn back, and its lobe moves nothing)
     cam_at = (W.CAM[0], 0, W.CAM[1])
     out["Camshaft"] = mat(cam_at, yaw(cam))
     wide = max(0.05, ease(st["fitted"] / 0.25))  # (it grows out of the shaft's end, its back on the shaft from the first frame, and slides home)
-    out["Brake lobe"] = mat((cam_at[0], G.LOBE_BACK * (1 - wide) - G.LOBE_OFF * (1 - st["fitted"]), cam_at[2]), yaw(cam), (1, wide, 1))
+    slide = G.LOBE_BACK * (1 - wide) - G.LOBE_OFF * (1 - st["fitted"])  # (the way home along the shaft: the lobe and everything it drives take it together)
+    out["Brake lobe"] = mat((cam_at[0], slide, cam_at[2]), yaw(cam), (1, wide, 1))
     if st["fitted"] <= 0:
         for n in FITTED:
             del out[n]
-    elif st["fitted"] < 1:  # (the lobe on its way along the shaft: its rocker comes when it is home)
-        for n in FITTED[:3]:
-            del out[n]
+    elif st["fitted"] < 1:  # (on its way along the shaft: the rocker, its roller and the small piston slide in from the same end, thin at first, and seat with it)
+        rx, rz = W.roller_at("brake", th)
+        out["Brake rocker"] = mat((shaft[0], slide, shaft[2]), yaw(-float(W.rocked("brake", lobe))), (1, wide, 1))
+        out["Brake roller"] = mat((rx, slide + G.LANE["brake"] * wide, rz), yaw(-cam * W.BASE_R / W.ROLLER_R), (1, wide, 1))
+        out["Brake piston"] = mat((shaft[0] + q[0], slide, shaft[2] + q[2] + 2.2 * (1.0 - st["fitted"])), None, (1, wide, 1))
     if st["work"] is not None:
         out["Work bar"] = mat(WORK_AT)
         out["Work fill"] = mat((WORK_AT[0], WORK_AT[1], WORK_AT[2] + LIFT), None, (1, 1, max(0.6, st["work"] * (G.BAR[1] - 1.0))))
@@ -373,7 +387,6 @@ def engine_pose(st, panel=False) -> dict:
         out.update({"E crank": mat((0, 0, W.CRANK_Z), crank_turn), "E flywheel": mat((0, 0, W.CRANK_Z), crank_turn), "E damper": mat((0, 0, W.CRANK_Z), crank_turn), "E manifold": mat()})
     T = np.eye(4)
     T[:3, :3] = G.E_TURN
-    n = 0
     for i, x in enumerate(G.E_X):
         own = dict(st, theta=(th0 - G.FIRE[i]) % 720.0, brake=True, fitted=1.0, work=None, air=0.0, gone=None, coil=0.0, set="cyl")
         P = _one_of_six(i)
@@ -394,8 +407,7 @@ def engine_pose(st, panel=False) -> dict:
             for j in range(6):
                 u, w = (j % 3 - 1) * 38.0 + (8.0 if j > 2 else -8.0), (0.25 if j < 3 else 0.75)
                 z = lo + 4.0 * s + w * max(hi - lo - 8.0 * s, 0.0)
-                out[AIR[n % ARROWS]] = mat((x + u, -16.0, z), None, s * (1 - ease((late - 2.0) / 20.0)) + 1e-3)
-                n += 1
+                out[AIR[i * 6 + j]] = mat((x + u, -16.0, z), None, s * (1 - ease((late - 2.0) / 20.0)) + 1e-3)
     return out
 
 
