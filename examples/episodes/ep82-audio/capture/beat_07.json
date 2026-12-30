@@ -1,0 +1,96 @@
+{
+  "text": "Bigger tires? The limit is per axle, not the tire. Take it off? You need it loaded.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Bigger",
+      "start": 0.1,
+      "end": 0.4125
+    },
+    {
+      "text": "tires",
+      "start": 0.426083,
+      "end": 0.969541
+    },
+    {
+      "text": "The",
+      "start": 1.367916,
+      "end": 1.571707
+    },
+    {
+      "text": "limit",
+      "start": 1.585333,
+      "end": 1.870666
+    },
+    {
+      "text": "is",
+      "start": 1.88425,
+      "end": 1.979375
+    },
+    {
+      "text": "per",
+      "start": 1.992916,
+      "end": 2.196707
+    },
+    {
+      "text": "axle",
+      "start": 2.210333,
+      "end": 2.631541
+    },
+    {
+      "text": "not",
+      "start": 2.971208,
+      "end": 3.147833
+    },
+    {
+      "text": "the",
+      "start": 3.161416,
+      "end": 3.256541
+    },
+    {
+      "text": "tire",
+      "start": 3.270125,
+      "end": 3.7185
+    },
+    {
+      "text": "Take",
+      "start": 4.1125,
+      "end": 4.397833
+    },
+    {
+      "text": "it",
+      "start": 4.411416,
+      "end": 4.479332
+    },
+    {
+      "text": "off",
+      "start": 4.492916,
+      "end": 4.859749
+    },
+    {
+      "text": "You",
+      "start": 5.253791,
+      "end": 5.457582
+    },
+    {
+      "text": "need",
+      "start": 5.471208,
+      "end": 5.620666
+    },
+    {
+      "text": "it",
+      "start": 5.63425,
+      "end": 5.729375
+    },
+    {
+      "text": "loaded",
+      "start": 5.742916,
+      "end": 6.136957
+    }
+  ],
+  "duration": 6.552,
+  "audio_sha256": "f23eb91d412528e4340657c1ce755bcfd469735a47b9948cf344cd985718bd9c",
+  "available_seconds": 5.100000000000001,
+  "fits": false
+}

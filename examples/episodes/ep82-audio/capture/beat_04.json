@@ -1,0 +1,116 @@
+{
+  "text": "On U.S. interstates, one axle may carry only 20,000 pounds. The Bridge Formula then ties legal weight to axle count and spacing.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "U.S.",
+      "start": 0.344583,
+      "end": 0.684249
+    },
+    {
+      "text": "interstates",
+      "start": 0.697833,
+      "end": 1.349999
+    },
+    {
+      "text": "one",
+      "start": 1.499458,
+      "end": 1.676083
+    },
+    {
+      "text": "axle",
+      "start": 1.689666,
+      "end": 2.097291
+    },
+    {
+      "text": "may",
+      "start": 2.110875,
+      "end": 2.301083
+    },
+    {
+      "text": "carry",
+      "start": 2.314666,
+      "end": 2.763041
+    },
+    {
+      "text": "only",
+      "start": 2.776625,
+      "end": 3.075541
+    },
+    {
+      "text": "20,000 pounds",
+      "start": 3.089125,
+      "end": 4.420666
+    },
+    {
+      "text": "The",
+      "start": 4.819041,
+      "end": 5.009249
+    },
+    {
+      "text": "Bridge",
+      "start": 5.022833,
+      "end": 5.280999
+    },
+    {
+      "text": "Formula",
+      "start": 5.294583,
+      "end": 5.851666
+    },
+    {
+      "text": "then",
+      "start": 5.878791,
+      "end": 6.082582
+    },
+    {
+      "text": "ties",
+      "start": 6.096208,
+      "end": 6.490249
+    },
+    {
+      "text": "legal",
+      "start": 6.503791,
+      "end": 6.843457
+    },
+    {
+      "text": "weight",
+      "start": 6.857083,
+      "end": 7.128833
+    },
+    {
+      "text": "to",
+      "start": 7.142375,
+      "end": 7.2375
+    },
+    {
+      "text": "axle",
+      "start": 7.264666,
+      "end": 7.685874
+    },
+    {
+      "text": "count",
+      "start": 7.699458,
+      "end": 7.998374
+    },
+    {
+      "text": "and",
+      "start": 8.025541,
+      "end": 8.107082
+    },
+    {
+      "text": "spacing",
+      "start": 8.120666,
+      "end": 8.677749
+    }
+  ],
+  "duration": 9.072,
+  "audio_sha256": "1b4c512de8d04db6bc948c95ffc34b97b3ff93ce923a6997ce9dd14616a0c871",
+  "available_seconds": 7.570000000000002,
+  "fits": false
+}

@@ -1,0 +1,46 @@
+{
+  "text": "Up to 13,500 pounds \u2014 about four Toyota RAV4s.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Up",
+      "start": 0.1,
+      "end": 0.303791
+    },
+    {
+      "text": "to",
+      "start": 0.317375,
+      "end": 0.398916
+    },
+    {
+      "text": "13,500 pounds",
+      "start": 0.4125,
+      "end": 2.613583
+    },
+    {
+      "text": "about",
+      "start": 2.776625,
+      "end": 3.048375
+    },
+    {
+      "text": "four",
+      "start": 3.061958,
+      "end": 3.360874
+    },
+    {
+      "text": "Toyota",
+      "start": 3.374458,
+      "end": 3.931541
+    },
+    {
+      "text": "RAV4s",
+      "start": 3.958708,
+      "end": 5.222291
+    }
+  ],
+  "duration": 5.64,
+  "audio_sha256": "2aff8060506450abbadda1cb5685fbf3018d7ff8fe44d06ea0dcd271c4206573",
+  "available_seconds": 2.8100000000000005,
+  "fits": false
+}

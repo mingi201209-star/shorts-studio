@@ -1,0 +1,370 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "seconds": 57.127,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.7323740000000001,
+   "text": "A heavy truck"
+  },
+  {
+   "start": 0.7459579999999999,
+   "end": 1.479708,
+   "text": "rolls past"
+  },
+  {
+   "start": 1.49325,
+   "end": 2.023124,
+   "text": "with a wheel"
+  },
+  {
+   "start": 2.03675,
+   "end": 2.892707,
+   "text": "hanging in the air."
+  },
+  {
+   "start": 2.9927070000000002,
+   "end": 3.644874,
+   "text": "Why haul it?"
+  },
+  {
+   "start": 4.314896,
+   "end": 5.191103,
+   "text": "It's not being hauled."
+  },
+  {
+   "start": 5.291103,
+   "end": 5.753061,
+   "text": "Loaded,"
+  },
+  {
+   "start": 5.853061,
+   "end": 6.858519,
+   "text": "that wheel drops down"
+  },
+  {
+   "start": 6.885686,
+   "end": 8.054144,
+   "text": "and carries its share."
+  },
+  {
+   "start": 8.474166,
+   "end": 10.817749,
+   "text": "Up to 13,500 pounds,"
+  },
+  {
+   "start": 10.917749,
+   "end": 13.363415,
+   "text": "about four Toyota RAV4s."
+  },
+  {
+   "start": 13.783438,
+   "end": 14.858437,
+   "text": "On U.S. interstates,"
+  },
+  {
+   "start": 14.958437,
+   "end": 16.22202,
+   "text": "one axle may carry"
+  },
+  {
+   "start": 16.235604,
+   "end": 17.879645,
+   "text": "only 20,000 pounds."
+  },
+  {
+   "start": 17.979645,
+   "end": 19.01227,
+   "text": "The Bridge Formula"
+  },
+  {
+   "start": 19.039395,
+   "end": 19.650853,
+   "text": "then ties"
+  },
+  {
+   "start": 19.664395,
+   "end": 20.398104,
+   "text": "legal weight to"
+  },
+  {
+   "start": 20.42527,
+   "end": 21.838353,
+   "text": "axle count and spacing."
+  },
+  {
+   "start": 22.258375,
+   "end": 23.093832,
+   "text": "So a loaded truck"
+  },
+  {
+   "start": 23.107416,
+   "end": 24.466082,
+   "text": "drops an extra axle,"
+  },
+  {
+   "start": 24.566082,
+   "end": 25.354124,
+   "text": "the weight spreads"
+  },
+  {
+   "start": 25.367707,
+   "end": 26.373124,
+   "text": "over more wheels"
+  },
+  {
+   "start": 26.413874,
+   "end": 27.541624,
+   "text": "and a longer span."
+  },
+  {
+   "start": 27.961646,
+   "end": 28.194271,
+   "text": "Empty,"
+  },
+  {
+   "start": 28.294271,
+   "end": 29.095896,
+   "text": "why leave it down?"
+  },
+  {
+   "start": 29.195896,
+   "end": 30.527438,
+   "text": "Extra wheels drag,"
+  },
+  {
+   "start": 30.627438,
+   "end": 31.469813,
+   "text": "burning fuel"
+  },
+  {
+   "start": 31.483438,
+   "end": 32.692646,
+   "text": "and wearing out tires."
+  },
+  {
+   "start": 33.112668,
+   "end": 33.807209,
+   "text": "Bigger tires?"
+  },
+  {
+   "start": 33.907209,
+   "end": 35.170834,
+   "text": "The limit is per axle,"
+  },
+  {
+   "start": 35.270834,
+   "end": 36.018126,
+   "text": "not the tire."
+  },
+  {
+   "start": 36.118126,
+   "end": 36.865375,
+   "text": "Take it off?"
+  },
+  {
+   "start": 36.965375,
+   "end": 37.848541,
+   "text": "You need it loaded."
+  },
+  {
+   "start": 38.268563,
+   "end": 39.289187,
+   "text": "So air does the lift:"
+  },
+  {
+   "start": 39.389187,
+   "end": 40.408187,
+   "text": "ride springs vent."
+  },
+  {
+   "start": 40.508187,
+   "end": 41.663103,
+   "text": "That's the ride spring."
+  },
+  {
+   "start": 41.763103,
+   "end": 42.877228,
+   "text": "Lift springs fill."
+  },
+  {
+   "start": 42.977228,
+   "end": 44.00981,
+   "text": "That's the lift spring."
+  },
+  {
+   "start": 44.429833,
+   "end": 45.311041,
+   "text": "The beam pivots up"
+  },
+  {
+   "start": 45.324624,
+   "end": 46.112624,
+   "text": "on its hanger,"
+  },
+  {
+   "start": 46.212624,
+   "end": 47.177291,
+   "text": "and the wheels rise"
+  },
+  {
+   "start": 47.218041,
+   "end": 48.377832,
+   "text": "eight and a half inches"
+  },
+  {
+   "start": 48.391416,
+   "end": 49.342499,
+   "text": "clear of the road."
+  },
+  {
+   "start": 49.762521,
+   "end": 50.747395,
+   "text": "That's a lift axle."
+  },
+  {
+   "start": 50.847395,
+   "end": 51.540311,
+   "text": "So why haul"
+  },
+  {
+   "start": 51.553936,
+   "end": 52.260436,
+   "text": "a wheel in the air?"
+  },
+  {
+   "start": 52.360436,
+   "end": 53.474561,
+   "text": "Because a loaded truck"
+  },
+  {
+   "start": 53.488144,
+   "end": 54.276186,
+   "text": "needs it down,"
+  },
+  {
+   "start": 54.376186,
+   "end": 54.878936,
+   "text": "and an empty"
+  },
+  {
+   "start": 54.892478,
+   "end": 55.666978,
+   "text": "truck doesn't\u2026"
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.254896,
+   "narration_en": "A heavy truck rolls past with a wheel hanging in the air. Why haul it?",
+   "source_audio_sha256": "a6a26ab4ed3b036b7720dcf8cd82023a4dac2bcd240114c347b43a3b82dbb14d"
+  },
+  {
+   "start": 4.254896,
+   "end": 8.414166,
+   "narration_en": "It's not being hauled. Loaded, that wheel drops down and carries its share.",
+   "source_audio_sha256": "05fe6fc48a0460faf447a10a87ddc77f18019cbd74fda5e502217f28705d145f"
+  },
+  {
+   "start": 8.414166,
+   "end": 13.723438,
+   "narration_en": "Up to 13,500 pounds, about four Toyota RAV4s.",
+   "source_audio_sha256": "02bd7c5ee2a97bc4691964e4adc8733a6ec7f42f73d9f5df84aac5b4fb18849b"
+  },
+  {
+   "start": 13.723438,
+   "end": 22.198375,
+   "narration_en": "On U.S. interstates, one axle may carry only 20,000 pounds. The Bridge Formula then ties legal weight to axle count and spacing.",
+   "source_audio_sha256": "4526b43165bb802820322a48adbb7c06f667cab83aec47a27536c576846ac451"
+  },
+  {
+   "start": 22.198375,
+   "end": 27.901646,
+   "narration_en": "So a loaded truck drops an extra axle, the weight spreads over more wheels and a longer span.",
+   "source_audio_sha256": "37295827c9b624c00f43dfd0234694e7ecd773f2ae577fd6f499323876542f4b"
+  },
+  {
+   "start": 27.901646,
+   "end": 33.052668,
+   "narration_en": "Empty, why leave it down? Extra wheels drag, burning fuel and wearing out tires.",
+   "source_audio_sha256": "e521d33ccc079e6faa99c49e514c44f4f62bfab5726d7e9a05c5eb252f313592"
+  },
+  {
+   "start": 33.052668,
+   "end": 38.208563,
+   "narration_en": "Bigger tires? The limit is per axle, not the tire. Take it off? You need it loaded.",
+   "source_audio_sha256": "71980ef45d2b6c5e809b88891804a1deef9259fd3771a0d2c3afec3b3772daee"
+  },
+  {
+   "start": 38.208563,
+   "end": 44.369833,
+   "narration_en": "So air does the lift: ride springs vent. That's the ride spring. Lift springs fill. That's the lift spring.",
+   "source_audio_sha256": "bf11e61739e6b1370fe278f0a5e7139ecac956f0cefcdfb002e71820cd9d8c5a"
+  },
+  {
+   "start": 44.369833,
+   "end": 49.702521,
+   "narration_en": "The beam pivots up on its hanger, and the wheels rise eight and a half inches clear of the road.",
+   "source_audio_sha256": "e23112e635d5e62eada81da8bac9a0163b83f7a454456aa5f3bda20d6a12d772"
+  },
+  {
+   "start": 49.702521,
+   "end": 56.027,
+   "narration_en": "That's a lift axle. So why haul a wheel in the air? Because a loaded truck needs it down, and an empty truck doesn't\u2026",
+   "source_audio_sha256": "0b128a5fff63f7dc3ca01d340d7ec260790bdc5f84acc6e70eb649ef71532dd7"
+  }
+ ],
+ "silence_gaps": [
+  0.375083,
+  0.411042,
+  0.389979,
+  0.346375,
+  0.350667,
+  0.335417,
+  0.350083,
+  0.363833,
+  0.367854,
+  0.331896
+ ],
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "loudness_range_lu": 2.1,
+  "true_peak_dbfs": -1.5,
+  "shot_integrated_lufs": [
+   -16.1,
+   -15.8,
+   -15.9,
+   -15.4,
+   -16.6,
+   -16.1,
+   -16.5,
+   -16.5,
+   -16.6,
+   -16.9,
+   -16.2
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "be40f4c503a1ed4f37af61a499922774c2a5ee038bbc1cc28c55abe6d8fa55de",
+ "first_word_onsets": [
+  0.27,
+  0.27,
+  0.27,
+  0.275,
+  0.27,
+  0.275,
+  0.275,
+  0.275,
+  0.265,
+  0.27
+ ],
+ "voice_onset_s": 0.055,
+ "tail_hold_s": 1.1,
+ "gap_s": 0.22,
+ "more_gap_s": {
+  "1": 0.25
+ }
+}

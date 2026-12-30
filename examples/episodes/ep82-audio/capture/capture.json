@@ -1,0 +1,958 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "A heavy truck rolls past with a wheel hanging in the air. Why haul it?",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.263041
+        },
+        {
+          "text": "heavy",
+          "start": 0.276625,
+          "end": 0.561958
+        },
+        {
+          "text": "truck",
+          "start": 0.575541,
+          "end": 0.942374
+        },
+        {
+          "text": "rolls",
+          "start": 0.955958,
+          "end": 1.268458
+        },
+        {
+          "text": "past",
+          "start": 1.282083,
+          "end": 1.689708
+        },
+        {
+          "text": "with",
+          "start": 1.70325,
+          "end": 1.811958
+        },
+        {
+          "text": "a",
+          "start": 1.825541,
+          "end": 1.879874
+        },
+        {
+          "text": "wheel",
+          "start": 1.893458,
+          "end": 2.233124
+        },
+        {
+          "text": "hanging",
+          "start": 2.24675,
+          "end": 2.6
+        },
+        {
+          "text": "in",
+          "start": 2.613583,
+          "end": 2.695124
+        },
+        {
+          "text": "the",
+          "start": 2.708708,
+          "end": 2.790249
+        },
+        {
+          "text": "air",
+          "start": 2.803791,
+          "end": 3.102707
+        },
+        {
+          "text": "Why",
+          "start": 3.501083,
+          "end": 3.732041
+        },
+        {
+          "text": "haul",
+          "start": 3.745666,
+          "end": 4.003832
+        },
+        {
+          "text": "it",
+          "start": 4.017375,
+          "end": 4.15325
+        }
+      ],
+      "duration": 4.56,
+      "audio_sha256": "665195f498a0faa0900ab7d6df1989fbbe7beea2cb4e46a2a32339a2f403e30e",
+      "available_seconds": 4.25,
+      "fits": false
+    },
+    {
+      "text": "It's not being hauled. Loaded, that wheel drops down and carries its share.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "It's",
+          "start": 0.1,
+          "end": 0.330958
+        },
+        {
+          "text": "not",
+          "start": 0.344583,
+          "end": 0.534791
+        },
+        {
+          "text": "being",
+          "start": 0.548375,
+          "end": 0.738583
+        },
+        {
+          "text": "hauled",
+          "start": 0.752166,
+          "end": 1.146207
+        },
+        {
+          "text": "Loaded",
+          "start": 1.544583,
+          "end": 2.006541
+        },
+        {
+          "text": "that",
+          "start": 2.291833,
+          "end": 2.400541
+        },
+        {
+          "text": "wheel",
+          "start": 2.414125,
+          "end": 2.536416
+        },
+        {
+          "text": "drops",
+          "start": 2.55,
+          "end": 2.944041
+        },
+        {
+          "text": "down",
+          "start": 2.957625,
+          "end": 3.297291
+        },
+        {
+          "text": "and",
+          "start": 3.324458,
+          "end": 3.460333
+        },
+        {
+          "text": "carries",
+          "start": 3.473916,
+          "end": 3.881541
+        },
+        {
+          "text": "its",
+          "start": 3.895125,
+          "end": 4.003833
+        },
+        {
+          "text": "share",
+          "start": 4.017375,
+          "end": 4.492916
+        }
+      ],
+      "duration": 4.896,
+      "audio_sha256": "ed65b584472a38250334693143c315845990fd3b85c3a8b4c0e6024d5f95df3e",
+      "available_seconds": 4.56,
+      "fits": false
+    },
+    {
+      "text": "Up to 13,500 pounds \u2014 about four Toyota RAV4s.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Up",
+          "start": 0.1,
+          "end": 0.303791
+        },
+        {
+          "text": "to",
+          "start": 0.317375,
+          "end": 0.398916
+        },
+        {
+          "text": "13,500 pounds",
+          "start": 0.4125,
+          "end": 2.613583
+        },
+        {
+          "text": "about",
+          "start": 2.776625,
+          "end": 3.048375
+        },
+        {
+          "text": "four",
+          "start": 3.061958,
+          "end": 3.360874
+        },
+        {
+          "text": "Toyota",
+          "start": 3.374458,
+          "end": 3.931541
+        },
+        {
+          "text": "RAV4s",
+          "start": 3.958708,
+          "end": 5.222291
+        }
+      ],
+      "duration": 5.64,
+      "audio_sha256": "2aff8060506450abbadda1cb5685fbf3018d7ff8fe44d06ea0dcd271c4206573",
+      "available_seconds": 2.8100000000000005,
+      "fits": false
+    },
+    {
+      "text": "On U.S. interstates, one axle may carry only 20,000 pounds. The Bridge Formula then ties legal weight to axle count and spacing.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "On",
+          "start": 0.1,
+          "end": 0.330958
+        },
+        {
+          "text": "U.S.",
+          "start": 0.344583,
+          "end": 0.684249
+        },
+        {
+          "text": "interstates",
+          "start": 0.697833,
+          "end": 1.349999
+        },
+        {
+          "text": "one",
+          "start": 1.499458,
+          "end": 1.676083
+        },
+        {
+          "text": "axle",
+          "start": 1.689666,
+          "end": 2.097291
+        },
+        {
+          "text": "may",
+          "start": 2.110875,
+          "end": 2.301083
+        },
+        {
+          "text": "carry",
+          "start": 2.314666,
+          "end": 2.763041
+        },
+        {
+          "text": "only",
+          "start": 2.776625,
+          "end": 3.075541
+        },
+        {
+          "text": "20,000 pounds",
+          "start": 3.089125,
+          "end": 4.420666
+        },
+        {
+          "text": "The",
+          "start": 4.819041,
+          "end": 5.009249
+        },
+        {
+          "text": "Bridge",
+          "start": 5.022833,
+          "end": 5.280999
+        },
+        {
+          "text": "Formula",
+          "start": 5.294583,
+          "end": 5.851666
+        },
+        {
+          "text": "then",
+          "start": 5.878791,
+          "end": 6.082582
+        },
+        {
+          "text": "ties",
+          "start": 6.096208,
+          "end": 6.490249
+        },
+        {
+          "text": "legal",
+          "start": 6.503791,
+          "end": 6.843457
+        },
+        {
+          "text": "weight",
+          "start": 6.857083,
+          "end": 7.128833
+        },
+        {
+          "text": "to",
+          "start": 7.142375,
+          "end": 7.2375
+        },
+        {
+          "text": "axle",
+          "start": 7.264666,
+          "end": 7.685874
+        },
+        {
+          "text": "count",
+          "start": 7.699458,
+          "end": 7.998374
+        },
+        {
+          "text": "and",
+          "start": 8.025541,
+          "end": 8.107082
+        },
+        {
+          "text": "spacing",
+          "start": 8.120666,
+          "end": 8.677749
+        }
+      ],
+      "duration": 9.072,
+      "audio_sha256": "1b4c512de8d04db6bc948c95ffc34b97b3ff93ce923a6997ce9dd14616a0c871",
+      "available_seconds": 7.570000000000002,
+      "fits": false
+    },
+    {
+      "text": "So a loaded truck drops an extra axle \u2014 the weight spreads over more wheels and a longer span.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.37175
+        },
+        {
+          "text": "a",
+          "start": 0.385333,
+          "end": 0.426083
+        },
+        {
+          "text": "loaded",
+          "start": 0.439666,
+          "end": 0.792916
+        },
+        {
+          "text": "truck",
+          "start": 0.806541,
+          "end": 1.105457
+        },
+        {
+          "text": "drops",
+          "start": 1.119041,
+          "end": 1.513082
+        },
+        {
+          "text": "an",
+          "start": 1.526625,
+          "end": 1.62175
+        },
+        {
+          "text": "extra",
+          "start": 1.635333,
+          "end": 1.988583
+        },
+        {
+          "text": "axle",
+          "start": 2.002166,
+          "end": 2.477707
+        },
+        {
+          "text": "the",
+          "start": 2.681541,
+          "end": 2.790249
+        },
+        {
+          "text": "weight",
+          "start": 2.803791,
+          "end": 3.048374
+        },
+        {
+          "text": "spreads",
+          "start": 3.061958,
+          "end": 3.469583
+        },
+        {
+          "text": "over",
+          "start": 3.483166,
+          "end": 3.686957
+        },
+        {
+          "text": "more",
+          "start": 3.700541,
+          "end": 4.013041
+        },
+        {
+          "text": "wheels",
+          "start": 4.026625,
+          "end": 4.488583
+        },
+        {
+          "text": "and",
+          "start": 4.529333,
+          "end": 4.665208
+        },
+        {
+          "text": "a",
+          "start": 4.678791,
+          "end": 4.733124
+        },
+        {
+          "text": "longer",
+          "start": 4.74675,
+          "end": 5.181541
+        },
+        {
+          "text": "span",
+          "start": 5.195125,
+          "end": 5.657083
+        }
+      ],
+      "duration": 6.072,
+      "audio_sha256": "2ceb6a687728a8148d08f0b52762e73d95c19346acdc38feb130d1b9a4510130",
+      "available_seconds": 5.5,
+      "fits": false
+    },
+    {
+      "text": "Empty, why leave it down? Extra wheels drag \u2014 burning fuel and wearing out tires.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Empty",
+          "start": 0.1,
+          "end": 0.507625
+        },
+        {
+          "text": "why",
+          "start": 0.792916,
+          "end": 0.928791
+        },
+        {
+          "text": "leave",
+          "start": 0.942375,
+          "end": 1.119
+        },
+        {
+          "text": "it",
+          "start": 1.132625,
+          "end": 1.214166
+        },
+        {
+          "text": "down",
+          "start": 1.227708,
+          "end": 1.594541
+        },
+        {
+          "text": "Extra",
+          "start": 1.992916,
+          "end": 2.454874
+        },
+        {
+          "text": "wheels",
+          "start": 2.468458,
+          "end": 2.848874
+        },
+        {
+          "text": "drag",
+          "start": 2.8625,
+          "end": 3.324458
+        },
+        {
+          "text": "burning",
+          "start": 3.501083,
+          "end": 3.840749
+        },
+        {
+          "text": "fuel",
+          "start": 3.854333,
+          "end": 4.343458
+        },
+        {
+          "text": "and",
+          "start": 4.357083,
+          "end": 4.424999
+        },
+        {
+          "text": "wearing",
+          "start": 4.438583,
+          "end": 4.751083
+        },
+        {
+          "text": "out",
+          "start": 4.764666,
+          "end": 4.927707
+        },
+        {
+          "text": "tires",
+          "start": 4.941291,
+          "end": 5.566291
+        }
+      ],
+      "duration": 5.976,
+      "audio_sha256": "f56f649ef0a0f865244e9a70c42f5d4d90f647fe88335fae815c5e6b0b610fba",
+      "available_seconds": 4.84,
+      "fits": false
+    },
+    {
+      "text": "Bigger tires? The limit is per axle, not the tire. Take it off? You need it loaded.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Bigger",
+          "start": 0.1,
+          "end": 0.4125
+        },
+        {
+          "text": "tires",
+          "start": 0.426083,
+          "end": 0.969541
+        },
+        {
+          "text": "The",
+          "start": 1.367916,
+          "end": 1.571707
+        },
+        {
+          "text": "limit",
+          "start": 1.585333,
+          "end": 1.870666
+        },
+        {
+          "text": "is",
+          "start": 1.88425,
+          "end": 1.979375
+        },
+        {
+          "text": "per",
+          "start": 1.992916,
+          "end": 2.196707
+        },
+        {
+          "text": "axle",
+          "start": 2.210333,
+          "end": 2.631541
+        },
+        {
+          "text": "not",
+          "start": 2.971208,
+          "end": 3.147833
+        },
+        {
+          "text": "the",
+          "start": 3.161416,
+          "end": 3.256541
+        },
+        {
+          "text": "tire",
+          "start": 3.270125,
+          "end": 3.7185
+        },
+        {
+          "text": "Take",
+          "start": 4.1125,
+          "end": 4.397833
+        },
+        {
+          "text": "it",
+          "start": 4.411416,
+          "end": 4.479332
+        },
+        {
+          "text": "off",
+          "start": 4.492916,
+          "end": 4.859749
+        },
+        {
+          "text": "You",
+          "start": 5.253791,
+          "end": 5.457582
+        },
+        {
+          "text": "need",
+          "start": 5.471208,
+          "end": 5.620666
+        },
+        {
+          "text": "it",
+          "start": 5.63425,
+          "end": 5.729375
+        },
+        {
+          "text": "loaded",
+          "start": 5.742916,
+          "end": 6.136957
+        }
+      ],
+      "duration": 6.552,
+      "audio_sha256": "f23eb91d412528e4340657c1ce755bcfd469735a47b9948cf344cd985718bd9c",
+      "available_seconds": 5.100000000000001,
+      "fits": false
+    },
+    {
+      "text": "So air does the lift: ride springs vent. That's the ride spring. Lift springs fill. That's the lift spring.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.480416
+        },
+        {
+          "text": "air",
+          "start": 0.494041,
+          "end": 0.616332
+        },
+        {
+          "text": "does",
+          "start": 0.629875,
+          "end": 0.792916
+        },
+        {
+          "text": "the",
+          "start": 0.806541,
+          "end": 0.901666
+        },
+        {
+          "text": "lift",
+          "start": 0.915208,
+          "end": 1.295624
+        },
+        {
+          "text": "ride",
+          "start": 1.648916,
+          "end": 1.893499
+        },
+        {
+          "text": "springs",
+          "start": 1.907083,
+          "end": 2.314708
+        },
+        {
+          "text": "vent",
+          "start": 2.32825,
+          "end": 2.667916
+        },
+        {
+          "text": "That's",
+          "start": 3.066291,
+          "end": 3.338041
+        },
+        {
+          "text": "the",
+          "start": 3.351625,
+          "end": 3.473916
+        },
+        {
+          "text": "ride",
+          "start": 3.4875,
+          "end": 3.813583
+        },
+        {
+          "text": "spring",
+          "start": 3.827166,
+          "end": 4.221207
+        },
+        {
+          "text": "Lift",
+          "start": 4.615208,
+          "end": 4.968458
+        },
+        {
+          "text": "springs",
+          "start": 4.982083,
+          "end": 5.348916
+        },
+        {
+          "text": "fill",
+          "start": 5.3625,
+          "end": 5.729333
+        },
+        {
+          "text": "That's",
+          "start": 6.123375,
+          "end": 6.381541
+        },
+        {
+          "text": "the",
+          "start": 6.395125,
+          "end": 6.503833
+        },
+        {
+          "text": "lift",
+          "start": 6.517375,
+          "end": 6.761958
+        },
+        {
+          "text": "spring",
+          "start": 6.775541,
+          "end": 7.155957
+        }
+      ],
+      "duration": 7.56,
+      "audio_sha256": "2934d070c2f43f8fec01a9db9b2593ac31c97622492b4ae4e9c1bb583ac01c60",
+      "available_seconds": 6.390000000000001,
+      "fits": false
+    },
+    {
+      "text": "The beam pivots up on its hanger, and the wheels rise eight and a half inches clear of the road.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "The",
+          "start": 0.1,
+          "end": 0.290208
+        },
+        {
+          "text": "beam",
+          "start": 0.303791,
+          "end": 0.602707
+        },
+        {
+          "text": "pivots",
+          "start": 0.616291,
+          "end": 0.983124
+        },
+        {
+          "text": "up",
+          "start": 0.99675,
+          "end": 1.146208
+        },
+        {
+          "text": "on",
+          "start": 1.159791,
+          "end": 1.254916
+        },
+        {
+          "text": "its",
+          "start": 1.268458,
+          "end": 1.404333
+        },
+        {
+          "text": "hanger",
+          "start": 1.417916,
+          "end": 1.947791
+        },
+        {
+          "text": "and",
+          "start": 2.233166,
+          "end": 2.287499
+        },
+        {
+          "text": "the",
+          "start": 2.301083,
+          "end": 2.396208
+        },
+        {
+          "text": "wheels",
+          "start": 2.409791,
+          "end": 2.763041
+        },
+        {
+          "text": "rise",
+          "start": 2.776625,
+          "end": 3.197833
+        },
+        {
+          "text": "eight",
+          "start": 3.238583,
+          "end": 3.469541
+        },
+        {
+          "text": "and",
+          "start": 3.605416,
+          "end": 3.714124
+        },
+        {
+          "text": "a",
+          "start": 3.727708,
+          "end": 3.754874
+        },
+        {
+          "text": "half",
+          "start": 3.768458,
+          "end": 4.121708
+        },
+        {
+          "text": "inches",
+          "start": 4.135333,
+          "end": 4.434249
+        },
+        {
+          "text": "clear",
+          "start": 4.447833,
+          "end": 4.733166
+        },
+        {
+          "text": "of",
+          "start": 4.74675,
+          "end": 4.814666
+        },
+        {
+          "text": "the",
+          "start": 4.82825,
+          "end": 4.936958
+        },
+        {
+          "text": "road",
+          "start": 4.950541,
+          "end": 5.398916
+        }
+      ],
+      "duration": 5.808,
+      "audio_sha256": "b6dd8fab63f831a071bb42d3187e87fe73241bb64a83121650efb71e8d6aba10",
+      "available_seconds": 5.710000000000001,
+      "fits": false
+    },
+    {
+      "text": "That's a lift axle. So why haul a wheel in the air? Because a loaded truck needs it down \u2014 and an empty truck doesn't\u2026",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.358166
+        },
+        {
+          "text": "a",
+          "start": 0.37175,
+          "end": 0.426083
+        },
+        {
+          "text": "lift",
+          "start": 0.439666,
+          "end": 0.779332
+        },
+        {
+          "text": "axle",
+          "start": 0.792916,
+          "end": 1.254874
+        },
+        {
+          "text": "So",
+          "start": 1.65325,
+          "end": 1.925
+        },
+        {
+          "text": "why",
+          "start": 1.938583,
+          "end": 2.115208
+        },
+        {
+          "text": "haul",
+          "start": 2.128791,
+          "end": 2.346166
+        },
+        {
+          "text": "a",
+          "start": 2.359791,
+          "end": 2.400541
+        },
+        {
+          "text": "wheel",
+          "start": 2.414125,
+          "end": 2.59075
+        },
+        {
+          "text": "in",
+          "start": 2.604333,
+          "end": 2.672249
+        },
+        {
+          "text": "the",
+          "start": 2.685875,
+          "end": 2.767416
+        },
+        {
+          "text": "air",
+          "start": 2.780958,
+          "end": 3.066291
+        },
+        {
+          "text": "Because",
+          "start": 3.460333,
+          "end": 3.813583
+        },
+        {
+          "text": "a",
+          "start": 3.827166,
+          "end": 3.881499
+        },
+        {
+          "text": "loaded",
+          "start": 3.895125,
+          "end": 4.248375
+        },
+        {
+          "text": "truck",
+          "start": 4.261958,
+          "end": 4.574458
+        },
+        {
+          "text": "needs",
+          "start": 4.588041,
+          "end": 4.818999
+        },
+        {
+          "text": "it",
+          "start": 4.832625,
+          "end": 4.941333
+        },
+        {
+          "text": "down",
+          "start": 4.954875,
+          "end": 5.376083
+        },
+        {
+          "text": "and",
+          "start": 5.525541,
+          "end": 5.634249
+        },
+        {
+          "text": "an",
+          "start": 5.647833,
+          "end": 5.756541
+        },
+        {
+          "text": "empty",
+          "start": 5.770125,
+          "end": 6.028291
+        },
+        {
+          "text": "truck",
+          "start": 6.041833,
+          "end": 6.395083
+        },
+        {
+          "text": "doesn't",
+          "start": 6.408708,
+          "end": 6.816333
+        }
+      ],
+      "duration": 7.704,
+      "audio_sha256": "0599f870ff58c4e612435107841042aab61580e048ca370b76963849c1e52345",
+      "available_seconds": 7.920000000000002,
+      "fits": true
+    }
+  ],
+  "total_speech_seconds": 63.839999999999996,
+  "target_seconds": 30,
+  "production_approved": false
+}

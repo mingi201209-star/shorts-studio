@@ -1,0 +1,111 @@
+{
+  "text": "The beam pivots up on its hanger, and the wheels rise eight and a half inches clear of the road.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "The",
+      "start": 0.1,
+      "end": 0.290208
+    },
+    {
+      "text": "beam",
+      "start": 0.303791,
+      "end": 0.602707
+    },
+    {
+      "text": "pivots",
+      "start": 0.616291,
+      "end": 0.983124
+    },
+    {
+      "text": "up",
+      "start": 0.99675,
+      "end": 1.146208
+    },
+    {
+      "text": "on",
+      "start": 1.159791,
+      "end": 1.254916
+    },
+    {
+      "text": "its",
+      "start": 1.268458,
+      "end": 1.404333
+    },
+    {
+      "text": "hanger",
+      "start": 1.417916,
+      "end": 1.947791
+    },
+    {
+      "text": "and",
+      "start": 2.233166,
+      "end": 2.287499
+    },
+    {
+      "text": "the",
+      "start": 2.301083,
+      "end": 2.396208
+    },
+    {
+      "text": "wheels",
+      "start": 2.409791,
+      "end": 2.763041
+    },
+    {
+      "text": "rise",
+      "start": 2.776625,
+      "end": 3.197833
+    },
+    {
+      "text": "eight",
+      "start": 3.238583,
+      "end": 3.469541
+    },
+    {
+      "text": "and",
+      "start": 3.605416,
+      "end": 3.714124
+    },
+    {
+      "text": "a",
+      "start": 3.727708,
+      "end": 3.754874
+    },
+    {
+      "text": "half",
+      "start": 3.768458,
+      "end": 4.121708
+    },
+    {
+      "text": "inches",
+      "start": 4.135333,
+      "end": 4.434249
+    },
+    {
+      "text": "clear",
+      "start": 4.447833,
+      "end": 4.733166
+    },
+    {
+      "text": "of",
+      "start": 4.74675,
+      "end": 4.814666
+    },
+    {
+      "text": "the",
+      "start": 4.82825,
+      "end": 4.936958
+    },
+    {
+      "text": "road",
+      "start": 4.950541,
+      "end": 5.398916
+    }
+  ],
+  "duration": 5.808,
+  "audio_sha256": "b6dd8fab63f831a071bb42d3187e87fe73241bb64a83121650efb71e8d6aba10",
+  "available_seconds": 5.710000000000001,
+  "fits": false
+}

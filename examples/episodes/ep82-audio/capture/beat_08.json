@@ -1,0 +1,106 @@
+{
+  "text": "So air does the lift: ride springs vent. That's the ride spring. Lift springs fill. That's the lift spring.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.480416
+    },
+    {
+      "text": "air",
+      "start": 0.494041,
+      "end": 0.616332
+    },
+    {
+      "text": "does",
+      "start": 0.629875,
+      "end": 0.792916
+    },
+    {
+      "text": "the",
+      "start": 0.806541,
+      "end": 0.901666
+    },
+    {
+      "text": "lift",
+      "start": 0.915208,
+      "end": 1.295624
+    },
+    {
+      "text": "ride",
+      "start": 1.648916,
+      "end": 1.893499
+    },
+    {
+      "text": "springs",
+      "start": 1.907083,
+      "end": 2.314708
+    },
+    {
+      "text": "vent",
+      "start": 2.32825,
+      "end": 2.667916
+    },
+    {
+      "text": "That's",
+      "start": 3.066291,
+      "end": 3.338041
+    },
+    {
+      "text": "the",
+      "start": 3.351625,
+      "end": 3.473916
+    },
+    {
+      "text": "ride",
+      "start": 3.4875,
+      "end": 3.813583
+    },
+    {
+      "text": "spring",
+      "start": 3.827166,
+      "end": 4.221207
+    },
+    {
+      "text": "Lift",
+      "start": 4.615208,
+      "end": 4.968458
+    },
+    {
+      "text": "springs",
+      "start": 4.982083,
+      "end": 5.348916
+    },
+    {
+      "text": "fill",
+      "start": 5.3625,
+      "end": 5.729333
+    },
+    {
+      "text": "That's",
+      "start": 6.123375,
+      "end": 6.381541
+    },
+    {
+      "text": "the",
+      "start": 6.395125,
+      "end": 6.503833
+    },
+    {
+      "text": "lift",
+      "start": 6.517375,
+      "end": 6.761958
+    },
+    {
+      "text": "spring",
+      "start": 6.775541,
+      "end": 7.155957
+    }
+  ],
+  "duration": 7.56,
+  "audio_sha256": "2934d070c2f43f8fec01a9db9b2593ac31c97622492b4ae4e9c1bb583ac01c60",
+  "available_seconds": 6.390000000000001,
+  "fits": false
+}

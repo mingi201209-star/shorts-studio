@@ -1,0 +1,131 @@
+{
+  "text": "That's a lift axle. So why haul a wheel in the air? Because a loaded truck needs it down \u2014 and an empty truck doesn't\u2026",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.358166
+    },
+    {
+      "text": "a",
+      "start": 0.37175,
+      "end": 0.426083
+    },
+    {
+      "text": "lift",
+      "start": 0.439666,
+      "end": 0.779332
+    },
+    {
+      "text": "axle",
+      "start": 0.792916,
+      "end": 1.254874
+    },
+    {
+      "text": "So",
+      "start": 1.65325,
+      "end": 1.925
+    },
+    {
+      "text": "why",
+      "start": 1.938583,
+      "end": 2.115208
+    },
+    {
+      "text": "haul",
+      "start": 2.128791,
+      "end": 2.346166
+    },
+    {
+      "text": "a",
+      "start": 2.359791,
+      "end": 2.400541
+    },
+    {
+      "text": "wheel",
+      "start": 2.414125,
+      "end": 2.59075
+    },
+    {
+      "text": "in",
+      "start": 2.604333,
+      "end": 2.672249
+    },
+    {
+      "text": "the",
+      "start": 2.685875,
+      "end": 2.767416
+    },
+    {
+      "text": "air",
+      "start": 2.780958,
+      "end": 3.066291
+    },
+    {
+      "text": "Because",
+      "start": 3.460333,
+      "end": 3.813583
+    },
+    {
+      "text": "a",
+      "start": 3.827166,
+      "end": 3.881499
+    },
+    {
+      "text": "loaded",
+      "start": 3.895125,
+      "end": 4.248375
+    },
+    {
+      "text": "truck",
+      "start": 4.261958,
+      "end": 4.574458
+    },
+    {
+      "text": "needs",
+      "start": 4.588041,
+      "end": 4.818999
+    },
+    {
+      "text": "it",
+      "start": 4.832625,
+      "end": 4.941333
+    },
+    {
+      "text": "down",
+      "start": 4.954875,
+      "end": 5.376083
+    },
+    {
+      "text": "and",
+      "start": 5.525541,
+      "end": 5.634249
+    },
+    {
+      "text": "an",
+      "start": 5.647833,
+      "end": 5.756541
+    },
+    {
+      "text": "empty",
+      "start": 5.770125,
+      "end": 6.028291
+    },
+    {
+      "text": "truck",
+      "start": 6.041833,
+      "end": 6.395083
+    },
+    {
+      "text": "doesn't",
+      "start": 6.408708,
+      "end": 6.816333
+    }
+  ],
+  "duration": 7.704,
+  "audio_sha256": "0599f870ff58c4e612435107841042aab61580e048ca370b76963849c1e52345",
+  "available_seconds": 7.920000000000002,
+  "fits": true
+}

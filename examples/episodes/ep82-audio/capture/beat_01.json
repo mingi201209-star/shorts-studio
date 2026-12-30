@@ -1,0 +1,86 @@
+{
+  "text": "A heavy truck rolls past with a wheel hanging in the air. Why haul it?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.263041
+    },
+    {
+      "text": "heavy",
+      "start": 0.276625,
+      "end": 0.561958
+    },
+    {
+      "text": "truck",
+      "start": 0.575541,
+      "end": 0.942374
+    },
+    {
+      "text": "rolls",
+      "start": 0.955958,
+      "end": 1.268458
+    },
+    {
+      "text": "past",
+      "start": 1.282083,
+      "end": 1.689708
+    },
+    {
+      "text": "with",
+      "start": 1.70325,
+      "end": 1.811958
+    },
+    {
+      "text": "a",
+      "start": 1.825541,
+      "end": 1.879874
+    },
+    {
+      "text": "wheel",
+      "start": 1.893458,
+      "end": 2.233124
+    },
+    {
+      "text": "hanging",
+      "start": 2.24675,
+      "end": 2.6
+    },
+    {
+      "text": "in",
+      "start": 2.613583,
+      "end": 2.695124
+    },
+    {
+      "text": "the",
+      "start": 2.708708,
+      "end": 2.790249
+    },
+    {
+      "text": "air",
+      "start": 2.803791,
+      "end": 3.102707
+    },
+    {
+      "text": "Why",
+      "start": 3.501083,
+      "end": 3.732041
+    },
+    {
+      "text": "haul",
+      "start": 3.745666,
+      "end": 4.003832
+    },
+    {
+      "text": "it",
+      "start": 4.017375,
+      "end": 4.15325
+    }
+  ],
+  "duration": 4.56,
+  "audio_sha256": "665195f498a0faa0900ab7d6df1989fbbe7beea2cb4e46a2a32339a2f403e30e",
+  "available_seconds": 4.25,
+  "fits": false
+}

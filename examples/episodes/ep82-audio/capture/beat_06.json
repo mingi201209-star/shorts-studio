@@ -1,0 +1,81 @@
+{
+  "text": "Empty, why leave it down? Extra wheels drag \u2014 burning fuel and wearing out tires.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Empty",
+      "start": 0.1,
+      "end": 0.507625
+    },
+    {
+      "text": "why",
+      "start": 0.792916,
+      "end": 0.928791
+    },
+    {
+      "text": "leave",
+      "start": 0.942375,
+      "end": 1.119
+    },
+    {
+      "text": "it",
+      "start": 1.132625,
+      "end": 1.214166
+    },
+    {
+      "text": "down",
+      "start": 1.227708,
+      "end": 1.594541
+    },
+    {
+      "text": "Extra",
+      "start": 1.992916,
+      "end": 2.454874
+    },
+    {
+      "text": "wheels",
+      "start": 2.468458,
+      "end": 2.848874
+    },
+    {
+      "text": "drag",
+      "start": 2.8625,
+      "end": 3.324458
+    },
+    {
+      "text": "burning",
+      "start": 3.501083,
+      "end": 3.840749
+    },
+    {
+      "text": "fuel",
+      "start": 3.854333,
+      "end": 4.343458
+    },
+    {
+      "text": "and",
+      "start": 4.357083,
+      "end": 4.424999
+    },
+    {
+      "text": "wearing",
+      "start": 4.438583,
+      "end": 4.751083
+    },
+    {
+      "text": "out",
+      "start": 4.764666,
+      "end": 4.927707
+    },
+    {
+      "text": "tires",
+      "start": 4.941291,
+      "end": 5.566291
+    }
+  ],
+  "duration": 5.976,
+  "audio_sha256": "f56f649ef0a0f865244e9a70c42f5d4d90f647fe88335fae815c5e6b0b610fba",
+  "available_seconds": 4.84,
+  "fits": false
+}

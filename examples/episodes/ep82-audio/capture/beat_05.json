@@ -1,0 +1,101 @@
+{
+  "text": "So a loaded truck drops an extra axle \u2014 the weight spreads over more wheels and a longer span.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.37175
+    },
+    {
+      "text": "a",
+      "start": 0.385333,
+      "end": 0.426083
+    },
+    {
+      "text": "loaded",
+      "start": 0.439666,
+      "end": 0.792916
+    },
+    {
+      "text": "truck",
+      "start": 0.806541,
+      "end": 1.105457
+    },
+    {
+      "text": "drops",
+      "start": 1.119041,
+      "end": 1.513082
+    },
+    {
+      "text": "an",
+      "start": 1.526625,
+      "end": 1.62175
+    },
+    {
+      "text": "extra",
+      "start": 1.635333,
+      "end": 1.988583
+    },
+    {
+      "text": "axle",
+      "start": 2.002166,
+      "end": 2.477707
+    },
+    {
+      "text": "the",
+      "start": 2.681541,
+      "end": 2.790249
+    },
+    {
+      "text": "weight",
+      "start": 2.803791,
+      "end": 3.048374
+    },
+    {
+      "text": "spreads",
+      "start": 3.061958,
+      "end": 3.469583
+    },
+    {
+      "text": "over",
+      "start": 3.483166,
+      "end": 3.686957
+    },
+    {
+      "text": "more",
+      "start": 3.700541,
+      "end": 4.013041
+    },
+    {
+      "text": "wheels",
+      "start": 4.026625,
+      "end": 4.488583
+    },
+    {
+      "text": "and",
+      "start": 4.529333,
+      "end": 4.665208
+    },
+    {
+      "text": "a",
+      "start": 4.678791,
+      "end": 4.733124
+    },
+    {
+      "text": "longer",
+      "start": 4.74675,
+      "end": 5.181541
+    },
+    {
+      "text": "span",
+      "start": 5.195125,
+      "end": 5.657083
+    }
+  ],
+  "duration": 6.072,
+  "audio_sha256": "2ceb6a687728a8148d08f0b52762e73d95c19346acdc38feb130d1b9a4510130",
+  "available_seconds": 5.5,
+  "fits": false
+}

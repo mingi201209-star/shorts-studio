@@ -1,0 +1,76 @@
+{
+  "text": "It's not being hauled. Loaded, that wheel drops down and carries its share.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "It's",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "not",
+      "start": 0.344583,
+      "end": 0.534791
+    },
+    {
+      "text": "being",
+      "start": 0.548375,
+      "end": 0.738583
+    },
+    {
+      "text": "hauled",
+      "start": 0.752166,
+      "end": 1.146207
+    },
+    {
+      "text": "Loaded",
+      "start": 1.544583,
+      "end": 2.006541
+    },
+    {
+      "text": "that",
+      "start": 2.291833,
+      "end": 2.400541
+    },
+    {
+      "text": "wheel",
+      "start": 2.414125,
+      "end": 2.536416
+    },
+    {
+      "text": "drops",
+      "start": 2.55,
+      "end": 2.944041
+    },
+    {
+      "text": "down",
+      "start": 2.957625,
+      "end": 3.297291
+    },
+    {
+      "text": "and",
+      "start": 3.324458,
+      "end": 3.460333
+    },
+    {
+      "text": "carries",
+      "start": 3.473916,
+      "end": 3.881541
+    },
+    {
+      "text": "its",
+      "start": 3.895125,
+      "end": 4.003833
+    },
+    {
+      "text": "share",
+      "start": 4.017375,
+      "end": 4.492916
+    }
+  ],
+  "duration": 4.896,
+  "audio_sha256": "ed65b584472a38250334693143c315845990fd3b85c3a8b4c0e6024d5f95df3e",
+  "available_seconds": 4.56,
+  "fits": false
+}
