@@ -383,7 +383,7 @@ def _set_state(label, t, t0, t1) -> dict:
         s["spin"] = sim.UP_DEG  # (the whole wheel's holes stand where its two halves have them)
     elif label == "B1-drop":  # (the load comes on from "not when it's", so that the picture is never still, and presses in full at "Loaded", in the next shot)
         a = word_at(2, "not") - 0.05
-        s["load"] = LOAD_COMING * (1 - (1 - max(0.0, (t - a) / (t1 - a))) ** 1.7)  # (there to be seen from the word on, not a dot for a third of a second)
+        s["load"] = LOAD_COMING * (1 - (1 - min(1.0, max(0.0, (t - a) / (t1 - a)))) ** 1.7)  # (there to be seen from the word on, not a dot for a third of a second)
     elif label == "B2-loaded":
         s["load"] = LOAD_COMING + (1 - LOAD_COMING) * go(2, "loaded", 1, 0.0, 0.72)  # (it presses until the beam lets go)
         down(2, "drops")

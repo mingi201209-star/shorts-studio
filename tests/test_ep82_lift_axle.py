@@ -905,6 +905,20 @@ def test_the_lift_axle_has_one_tyre_a_side():
     assert all(np.ptp(model[model[:, 0] * s > 0][:, 0]) < 0.32 for s in (-1, 1)), "and the model of one axle is the same"
 
 
+@pytest.mark.parametrize("i", range(len(LABELS)), ids=LABELS)
+def test_a_shot_can_be_held_past_its_own_cuts(i):
+    """The shutter asks for the frames next to a frame, past the shot's own first and last too: every number there is a real one, and the parts can be
+    posed. (B1's load was a power of a negative number one frame on, and the review stills' run stopped at 125.)"""
+    segs = tl.segments()
+    first, last = rows_of(LABELS[i])[0]["frame"], rows_of(LABELS[i])[-1]["frame"]
+    for f in (first - 1, last + 1, last + 2):
+        st = tl.frame_state(f, segs, i)
+        assert st["segment"] == LABELS[i]
+        numbers = [v for v in st.values() if isinstance(v, (int, float, complex)) and not isinstance(v, bool)]
+        assert len(numbers) > 10 and all(isinstance(v, (int, float)) and math.isfinite(v) for v in numbers), (f, st)
+        assert all(np.isfinite(np.asarray(M, float)).all() for M in sim.pose(st).values())
+
+
 def test_the_first_twist_is_not_a_still_picture():
     """3.83 to 5.29 s did not move at all. The load comes on from "not", and the word "Loaded" finds it half there."""
     rows = [st for st in rows_of("B1-drop") if st["t"] >= tl.word_at(2, "not")]
