@@ -330,14 +330,15 @@ def air(st, kind, i):
         return None
     path = air_paths()[0 if kind == "Fill" else 1]
     total = along(path, 0.0)[2]
-    s = ((i + 0.5) / AIR + st["flow"] / total) % 1.0
-    if s > share:
+    lap = math.floor((i + 0.5) / AIR + st.get("lap_at", st["flow"]) / total)  # (the shutter's neighbours count from the frame's own lap)
+    s = (i + 0.5) / AIR + st["flow"] / total - lap
+    if share < s <= 1:
         return None
     p, t, _ = along(path, s * total)
     n = np.array([1.0, 0.0, 0.0])
     x = t - (t @ n) * n
     x = x / max(np.linalg.norm(x), 1e-6)
-    near_end = min(s, (1 - s) if share >= 1 else share - s) * total  # metres from where the stream begins, or from its front
+    near_end = max(0.0, min(s, (1 - s) if share >= 1 else share - s)) * total  # metres from where the stream begins, or from its front
     size = AIR_W * min(1.0, near_end / 0.05 + (0.3 if share < 1 else 0.0))  # (full size to within a hose's own width of the springs)
     return mat(p, np.stack([x, n, np.cross(x, n)], 1) * max(size, 1e-4))
 
@@ -441,7 +442,7 @@ def pose(st) -> dict:
             if k <= 0.02:
                 continue
             x, z = G.SUV_AT[i]
-            m = STAGE @ mat((x, 0.0, z + G.TINY + 0.055 * (1 - ease(k)) * (k < 1)), rot("z", math.pi) * (0.55 + 0.45 * ease(k)))
+            m = STAGE @ mat((x, 0.0, z + G.TINY), rot("z", math.pi) * (0.08 + 0.92 * ease(k)))  # (it grows where it stands: its tyres never leave the shelf)
         elif how == "big":
             m = mat(st["big_at"][0], rot("z", st["big_at"][1])) @ mat((0, 0, G.R * st["big"] + G.TINY)) @ mat(R=np.eye(3) * st["big"])
         elif how in ("fuel", "fuel fill"):
@@ -572,8 +573,3 @@ def joints(st) -> list:
     if st["bar_at"] and st["bar_at"][0][2] > 0:
         out = [dict(a="bar", b="slab") if j["a"] == "bar" else j for j in out]
     return out
-
-
-def free(st) -> tuple:
-    """What may be in the air in this picture: a car on its way down to its shelf."""
-    return ("cars",) if 0 < st["cars"] % 1 < 1 else ()

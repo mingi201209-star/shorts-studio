@@ -511,9 +511,42 @@ def test_the_lens_has_something_to_focus_on_in_every_frame():
     assert "lo, hi = focus_box(ctx, st)" in RENDERER.split("def hero(")[1].split("\ndef ")[0]
 
 
-def test_only_a_car_on_its_way_down_is_in_the_air():
-    for st in every_frame()[::2]:
-        assert sim.free(st) in ((), ("cars",)) and (not sim.free(st) or st["segment"] == "C2-rav4")
+def test_a_car_stands_on_its_shelf_from_its_first_frame():
+    """The four cars came down through the air, and the review stills' own check failed frame 270 for it (`no_floating`). No still check had asked for
+    such a frame. They grow where they stand now, and the renderer's check lets nothing be in the air in any frame of the film."""
+    seen = {}
+    for st in rows_of("C2-rav4"):
+        P = sim.pose(st)
+        for i, (x, z) in enumerate(G.SUV_AT):
+            if f"Car {i + 1}" in P:
+                low = sim.group_points(st, "rav4", {f"Car {i + 1}": P[f"Car {i + 1}"]})[:, 2].min()
+                assert 0 < low - z < 5e-4, (st["frame"], i, low - z)
+                seen.setdefault(i, []).append(np.linalg.norm(P[f"Car {i + 1}"][:3, 0]))
+    assert sorted(seen) == [0, 1, 2, 3]
+    for size in seen.values():
+        assert size[0] < 0.4 and abs(size[-1] - 1) < 1e-9 and (np.diff(size) >= -1e-9).all(), "it grows, and stays"
+    assert not hasattr(sim, "free") and "free=" not in RENDERER and dict(a="cars", b="rack") in sim.JOINTS
+
+
+def test_an_arrow_of_air_that_starts_over_is_not_smeared_over_the_picture():
+    """At a hose's end an arrow starts over at the other end. The shutter reads the frames beside this one, and drew it half a metre long between them."""
+    from benchmarks.lift_axle import render_lift_axle_film as R
+
+    segs, over = tl.segments(), 0
+    for st in every_frame():
+        if max(st["fill"], st["vent"]) <= 0.01:
+            continue
+        for g in (st["frame"] - 1, st["frame"] + 1):
+            plain = tl.frame_state(*(lambda a: (a[0], segs, a[1]))(tl.beside(st["frame"], g, segs)))
+            for kind in ("Fill", "Vent"):
+                for i in range(sim.AIR):
+                    now, then, bare = (sim.air(s, kind, i) for s in (st, R.blurred(st, plain), plain))
+                    if now is None or then is None:
+                        continue
+                    assert np.linalg.norm(now[:3, 3] - then[:3, 3]) < 0.03, (st["frame"], g, kind, i)
+                    over += bare is not None and np.linalg.norm(now[:3, 3] - bare[:3, 3]) > 0.3
+    assert over > 10, "(there are such frames)"
+    assert "blurred(st, tl.frame_state(g, segs, shot))" in RENDERER
 
 
 def test_no_hand_no_person_no_liquid():

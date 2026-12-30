@@ -219,10 +219,10 @@ def render(n_samples: int) -> tuple[dict, list]:
                 one_shot(r["t"], _tick(rng, f0 + (f1 - f0) * (r["t"] - own[0]["t"]) / max(own[-1]["t"] - own[0]["t"], 1e-6)), -25.0, f"a tick of the {key}", by[label])
             last = k
     seen = 0
-    for r in rows:  # (a car lands on its shelf)
+    for r in rows:  # (a car is on its shelf)
         if r["segment"] == "C2-rav4" and math.floor(r["cars"] + 1e-6) > seen:
             seen = math.floor(r["cars"] + 1e-6)
-            one_shot(r["t"], _pop(rng, 330.0 * 2 ** (seen / 12)), -13.0, f"car {seen} lands on the scale", by["C2-rav4"])
+            one_shot(r["t"], _pop(rng, 330.0 * 2 ** (seen / 12)), -13.0, f"car {seen} is on the scale", by["C2-rav4"])
     for s in segs:
         if s["shot"].get("out") in ("whip", "zoom"):
             at = s["t1"] - 0.12

@@ -348,10 +348,11 @@ def no_blur(ctx, st):
 
 
 def blurred(st, other):
-    """A neighbouring frame's state as the shutter sees it: rolling wheels turn on far enough to blur their ten hand holes into one even ring.
-    The frame's own pose, and every record, keep the true turn."""
+    """A neighbouring frame's state as the shutter sees it: rolling wheels turn on far enough to blur their ten hand holes into one even ring,
+    and an arrow of air that starts over at the hose's other end is not drawn across the picture between the two. The frame's own pose, and
+    every record, keep the true turn."""
     if st["set"] != "road":
-        return other
+        return dict(other, lap_at=st["flow"])
     return dict(other, **{k: st[k] + (other[k] - st[k]) * BLUR_TURN for k in ("roll", "spin")})
 
 
@@ -437,9 +438,9 @@ def gaps(ctx) -> tuple[list, dict]:
 
 
 def contact_check(ctx, st=None):
-    """Every part on its seat (benchmarks/part_contact.py); only a car on its way down to the scale may be in the air."""
+    """Every part on its seat (benchmarks/part_contact.py), in every frame: nothing in this film may be in the air."""
     parts, near = gaps(ctx)
-    return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS, free=() if st is None else sim.free(st))
+    return part_contact.judge(parts, near, JOINTS if st is None else [part_contact.joint(**j) for j in sim.joints(st)], ANCHORS)
 
 
 def clip_check(ctx, st=None):
