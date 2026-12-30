@@ -34,6 +34,7 @@ def mat(t=(0, 0, 0), R=None):
 
 CUT = mat((AT_X, 0, -G.SLAB[4]), rot("z", math.pi / 2))
 STAGE = mat((AT_X, 0, 0))
+DECK = STAGE @ mat((G.TRUCK_X, 0, G.DECK_Z + G.TINY), rot("z", math.pi / 2) * G.TRUCK_K)  # the truck's own frame, small, on the bridge
 _P = np.array([0.0, *G.PIVOT])
 
 
@@ -51,9 +52,14 @@ def bridge_formula(L, N) -> float:
     return 500.0 * (L * N / (N - 1) + 12 * N + 36)
 
 
+def truck(st):
+    """The truck's frame in the world: on its road, or small on the bridge."""
+    return DECK if st["set"] == "stage" else mat((0, st["travel"], 0))
+
+
 def chassis(st):
     """The lift axle's frame in the world."""
-    return mat((0, G.YL + st["travel"], 0)) if st["set"] == "road" else CUT
+    return CUT if st["set"] == "cut" else truck(st) @ mat((0, G.YL, 0))
 
 
 def turned(st):
@@ -66,16 +72,25 @@ def turned(st):
 
 WHEELS = {"Drive wheel 1L": (-1, G.DRIVES[0]), "Drive wheel 1R": (1, G.DRIVES[0]), "Drive wheel 2L": (-1, G.DRIVES[1]), "Drive wheel 2R": (1, G.DRIVES[1])}
 SAWN = ("tyre", "rim", "hub", "bearings", "cap", "drum", "nuts")
-FRONT = ("tyre", "rim", "nuts")
+FRONT = ("tyre", "rim", "nuts", "drum")
 AIR = 12  # arrows in each stream
 LOADS = 8
-PATCH_AT = [(s * x, y) for y in (0.0, *G.DRIVES[::-1]) for s in (-1, 1) for x in (G.OUTER_X, G.INNER_X)]  # (across, along) the axle's frame; the first four are the lift axle's
+PATCH_AT = [(-G.OUTER_X, 0.0), (G.OUTER_X, 0.0), *((s * x, y) for y in G.DRIVES[::-1] for s in (-1, 1) for x in (G.OUTER_X, G.INNER_X))]  # (across, along) the axle's frame: one under each of the lift axle's
+# two tyres, one under each of the drive axles' eight
 
 
 @functools.lru_cache(maxsize=None)
 def dual():
-    """The dual wheel about its hub: (V, F, slots): rubber, polished disc, nuts, drum."""
+    """A drive axle's dual wheel about its hub: (V, F, slots): rubber, polished disc, nuts, drum."""
     W = G.whole_wheel()
+    V, F = G.merged(*W.values())
+    return V, F, [i for i, m in enumerate(W.values()) for _ in m[1]]
+
+
+@functools.lru_cache(maxsize=None)
+def single():
+    """The lift axle's wheel about its hub, one tyre on a disc dished in (the same slots)."""
+    W = G.single_wheel()
     V, F = G.merged(*W.values())
     return V, F, [i for i, m in enumerate(W.values()) for _ in m[1]]
 
@@ -96,20 +111,17 @@ def halves():
     """The near wheel's two halves: "Sawn x": what the saw leaves (behind); "Front x": what it takes away."""
     out = {f"Sawn {k}": _left(m) for k, m in G.sawn_wheel().items()}
     on = lambda VF: G.turn(VF, "x", G.PHASE)  # noqa: E731
-    W = G.whole_wheel()
+    W = G.single_wheel()
     for k in FRONT:
-        V, F, s = G.saw(G.flipped(on(W[k]), 1))
+        V, F, s = G.saw(G.flipped(W[k] if k == "drum" else on(W[k]), 1))
         out[f"Front {k}"] = _left((*G.flipped((V, F), 1), s))
     out["Tyre steel"] = G.flipped(G.tyre_steel())
     return out
 
 
-@functools.lru_cache(maxsize=None)
 def car():
-    """One small crossover (slots: paint, glass, cladding, lamps, tyres, wheels), at the size it stands on the scale."""
-    W = G.suv()
-    V, F = G.merged(W["body"][:2], W["tyres"], W["rims"])
-    return V * G.SUV_K, F, W["body"][2] + [4] * len(W["tyres"][1]) + [5] * len(W["rims"][1])
+    """One crossover, 1:1 (slots: G.CAR_SLOTS)."""
+    return G.suv()[:3]
 
 
 def _dial():
@@ -133,12 +145,6 @@ def _mirrored(make):
     return lambda: G.both(make())
 
 
-def _bridge_axle():
-    a, b = G.bridge_axle(), G.bridge_hub()
-    V, F = G.merged(a, b)
-    return V, F, [0] * len(a[1]) + [1] * len(b[1])
-
-
 def _shape(name):
     return lambda: SHAPES[name][1](REST)
 
@@ -153,10 +159,10 @@ PARTS = {
     "Valve": (G.valve, "frame", "valve"), "Spool": (G.spool, "spool", "valve"), "Spool rings": (G.spool_rings, "spool", "valve"), "Fittings": (G.fittings, "frame", "valve"), "Valve bolts": (G.valve_bolts, "frame", "valve"),
     "Hose ride": (None, "frame", "hoses"), "Hose lift": (None, "frame", "hoses"), "Hose supply": (None, "frame", "hoses"),
     "Drive axles": (G.drive_axles, "frame", "drive_axles"), "Drive springs": (G.drive_springs, "frame", "drive_springs"),
-    "Lift wheel L": (dual, "wheel", "lift_wheels"), "Lift wheel R": (dual, "wheel", "lift_wheels"), **{n: (dual, "roll", "drive_wheels") for n in WHEELS},
+    "Lift wheel L": (single, "wheel", "lift_wheels"), "Lift wheel R": (single, "wheel", "lift_wheels"), **{n: (dual, "roll", "drive_wheels") for n in WHEELS},
     **{f"Sawn {k}": ((lambda k=k: halves()[f"Sawn {k}"]), "hub", "lift_wheels") for k in SAWN}, **{f"Front {k}": ((lambda k=k: halves()[f"Front {k}"]), "hub", "lift_wheels") for k in FRONT}, "Tyre steel": (lambda: halves()["Tyre steel"], "hub", "lift_wheels"),
     # the cutaway's own
-    "Cut frame": (G.frame_cut, "frame", "frame"), "Rail bolts": (G.rail_bolts, "frame", "frame"), "Slab": (G.slab, "frame", "slab"), "Stand": (G.stand, "frame", "stand"),
+    "Cut frame": (G.frame_cut, "frame", "frame"), "Spring cups": (G.spring_cups, "frame", "frame"), "Rail bolts": (G.rail_bolts, "frame", "frame"), "Slab": (G.slab, "frame", "slab"), "Stand": (G.stand, "frame", "stand"),
     # the truck
     "Truck frame": (G.truck_frame, "truck", "frame"), "Steer axle": (G.steer_axle, "truck", "steer_axle"), "Steer wheel L": (steer, "roll", "steer_wheels"), "Steer wheel R": (steer, "roll", "steer_wheels"),
     **{f"Cab {k}": (_cab(k), "truck", "cab") for k in CAB},
@@ -169,11 +175,11 @@ PARTS = {
     "Dial": (_dial, "dial", "dial"), "Dial ticks": (lambda: G.dial_ticks(11, 3), "dial", "dial"), "Dial needle": (G.dial_needle, "needle", "dial"), "Dial band": (_shape("Dial band"), "dial", "graphic"), "Dial post": (lambda: G.post(1.0), "post", "dial"),
     "Bar frame": (G.bar_frame, "bar", "bar"), "Bar back": (G.bar_back, "bar", "bar"), "Bar ticks": (G.bar_ticks, "bar", "bar"), "Bar cap": (G.bar_cap, "bar", "graphic"), "Bar needle": (G.bar_needle, "bar needle", "bar"), "Bar fill": (G.unit_box, "bar fill", "graphic"), "Bar over": (G.unit_box, "bar over", "graphic"),
     "Model tyres": (_model("tyres"), "model", "model"), "Model rims": (_model("rims"), "model", "model"), "Model tube": (_model("tube"), "model", "model"),
-    "Bridge": (G.bridge, "stage", "bridge"), "Piers": (G.piers, "stage", "piers"), "Model truck": (G.bridge_truck, "deck", "model_truck"), **{f"Bridge axle {i + 1}": (_bridge_axle, "deck axle", "model_truck") for i in range(4)}, "Lift arm": (G.lift_arm, "deck arm", "model_truck"),
+    "Bridge": (G.bridge, "stage", "bridge"), "Piers": (G.piers, "stage", "piers"),
     "Counter": (G.counter_case, "counter", "counter"), **{f"Count {i + 1}": (G.counter_lamp, "count", "graphic") for i in range(4)}, "Counter post": (lambda: G.signpost(1.0), "counter post", "counter"),
     "W case": (G.wide_case, "wide", "wide_bar"), "W back": (G.wide_back, "wide", "wide_bar"), "W ticks": (G.wide_ticks, "wide", "wide_bar"), "W fill": (G.unit_box, "wide fill", "graphic"),
-    "L line": (G.rod, "L", "graphic"), "L head 1": (G.cone, "L", "graphic"), "L head 2": (G.cone, "L", "graphic"), "L tick 1": (G.rod, "L", "graphic"), "L tick 2": (G.rod, "L", "graphic"),
-    "Rack": (G.rack, "stage", "rack"), **{f"Car {i + 1}": (car, "car", "cars") for i in range(4)},
+    "L line": (G.rod, "L", "graphic"), "L head 1": (G.cone, "L", "graphic"), "L head 2": (G.cone, "L", "graphic"), "L tick 1": (G.rod, "L", "graphic"), "L tick 2": (G.rod, "L", "graphic"), "L more": (G.rod, "L", "graphic"),
+    "Scale deck": (G.scale_deck, "stage", "scale_deck"), **{f"Car {i + 1}": (car, "car", "cars") for i in range(4)},
     "Big tyre": (lambda: G.TG.tyre(), "big", "big_tyre"),
     "Fuel frame": (G.fuel_frame, "fuel", "fuel_gauge"), "Fuel back": (G.fuel_back, "fuel", "fuel_gauge"), "Fuel ticks": (G.fuel_ticks, "fuel", "fuel_gauge"), "Fuel pump": (G.fuel_pump, "fuel", "fuel_gauge"), "Fuel fill": (G.unit_box, "fuel fill", "graphic"),
     "Wear tyre": (_shape("Wear tyre"), "tread", "wear_tyre"), "Wear line": (_shape("Wear line"), "tread", "graphic"), "Tyre stand": (G.tyre_stand, "tread stand", "tyre_stand"),
@@ -188,13 +194,13 @@ ASSEMBLY = ("Hanger", "Hanger bolts", "Pivot", "Beam", "Bushing", "Axle", "Axle 
 AIR_PARTS = ("Valve", "Spool", "Spool rings", "Fittings", "Valve bolts", "Hose ride", "Hose lift", "Hose supply")
 SAWN_WHEEL = (*(f"Sawn {k}" for k in SAWN), "Tyre steel")
 FRONT_WHEEL = tuple(f"Front {k}" for k in FRONT)
-BENCH = ("Garage", "Slab", "Stand", "Cut frame", "Rail bolts", "Drive axles", "Drive springs", *ASSEMBLY, *AIR_PARTS)
+BENCH = ("Garage", "Slab", "Stand", "Cut frame", "Rail bolts", "Drive axles", "Drive springs", "Spring cups", *ASSEMBLY, *AIR_PARTS)
 TRUCK = ("Road scenery", "Truck frame", "Steer axle", "Steer wheel L", "Steer wheel R", "Drive axles", "Drive springs", *WHEELS, *(n for n in PARTS if n.startswith("Cab ")), "Bumper", "Side tanks", "Steps", "Exhaust", "Drive fenders", "Mirrors", "Mirror glass",
          "Hoist", "Container", "Container irons", "Tail", "Tail lamps", "Mud flaps", "Flap irons", *ASSEMBLY, "Lift wheel L", "Lift wheel R")
 DIAL = ("Dial", "Dial ticks", "Dial needle", "Dial band", "Dial post")
 BAR = ("Bar frame", "Bar back", "Bar ticks", "Bar cap", "Bar needle", "Bar fill")
 MODEL = ("Model tyres", "Model rims", "Model tube")
-BRIDGE = ("Garage", "Bridge", "Piers", "Model truck", *(f"Bridge axle {i + 1}" for i in range(4)), "Lift arm", "Counter", "Counter post", *(f"Count {i + 1}" for i in range(4)), "W case", "W back", "W ticks", "W fill", "L line", "L head 1", "L head 2", "L tick 1", "L tick 2")
+BRIDGE = ("Garage", "Bridge", "Piers", *TRUCK[1:], "Counter", "Counter post", *(f"Count {i + 1}" for i in range(4)), "W case", "W back", "W ticks", "W fill", "L line", "L head 1", "L head 2", "L tick 1", "L tick 2")
 LOAD = tuple(f"Load {i + 1}" for i in range(LOADS))
 PATCHES = tuple(f"Patch {i + 1}" for i in range(len(PATCH_AT)))
 FILL, VENT = (tuple(f"{k} {i + 1}" for i in range(AIR)) for k in ("Fill", "Vent"))
@@ -356,23 +362,31 @@ def cargo_top(i) -> float:
     return float(V[near_, 2].max())
 
 
+ARROW_WHOLE = 0.40  # from this much of the load on, an arrow has its full width
+
+
 def load_arrow(st, i):
-    """Arrow i of the load: down onto the frame's rails in the cutaway, onto the cargo on the road."""
-    k = st["load"]
+    """Arrow i of the load: down onto the frame's rails in the cutaway, onto the cargo on the road, onto the model axle's two spring seats on the stage."""
+    k = st["press"] if st["set"] == "stage" else st["load"]
     if k <= 0.02:
         return None
-    w = facing(st)
+    w, slim = facing(st), min(1.0, k / ARROW_WHOLE)  # (a short arrow is a small one, not a flat line)
     if st["set"] == "road":
         if i >= len(CARGO_AT):
             return None
         x, y = CARGO_AT[i]
-        return mat((x, y + st["travel"], cargo_top(i) + 0.02 + 0.35 * (1 - k)), rot("z", w) @ np.diag([0.36, 0.36, 0.62 * k]))
+        return mat((x, y + st["travel"], cargo_top(i) + 0.02 + 0.35 * (1 - k)), rot("z", w) @ np.diag([0.36 * slim, 0.36 * slim, 0.62 * k]))
+    if st["set"] == "stage":
+        if i > 1:
+            return None
+        p = (mat(st["model_at"][0], rot("z", st["model_at"][1])) @ np.array([(2 * i - 1) * G.MODEL_SEAT[0], 0.0, G.MODEL_SEAT[1] + 0.008 + 0.09 * (1 - k), 1.0]))[:3]
+        return mat(p, rot("z", w) @ np.diag([0.100 * slim, 0.100 * slim, (0.06 + 0.20 * k) * slim]))
     places = LOAD_AT[st["load_at"]]
     if i >= len(places):
         return None
     x, y = places[i]
     p = (CUT @ np.array([x, y, G.RAIL[1] + 0.012 + 0.22 * (1 - k), 1.0]))[:3]
-    return mat(p, rot("z", w) @ np.diag([0.150, 0.150, 0.34 * k]))
+    return mat(p, rot("z", w) @ np.diag([0.150 * slim, 0.150 * slim, 0.34 * k]))
 
 
 def pose(st) -> dict:
@@ -380,23 +394,21 @@ def pose(st) -> dict:
     out, show = {}, st["show"]
     A, B = chassis(st), turned(st)
     whole = in_one_piece(st)
-    T = mat((0, st["travel"], 0))
+    T = truck(st)
     # (the sawn wheel hangs free on its bearings: it does not turn with the beam, so its cut stays upright and its lowest edge is the tyre's own foot)
     place = {"frame": A, "beam": B, "truck": T, "stage": STAGE, "hub": B @ mat((-G.OUTER_X, 0, G.AXLE_Z)) @ mat(R=rot("x", math.radians(st["arc"]))), "spool": A @ mat((G.FACE_X, G.VALVE_Y + G.PORT * st["spool"], G.VALVE_Z))}
     flip = rot("z", math.pi)
     dial, bar = st["dial"], st["bar_at"]
     if dial:
         (x, y, z), r, w = dial
-        D = mat((x, y, z), rot("z", w))
-        place.update(dial=D @ mat(R=np.eye(3) * r), needle=D @ mat(R=rot("y", G.dial_angle(st["gauge"] / FULL_DIAL)) * r), post=mat((x, y, st["dial_foot"]), rot("z", w)) @ mat((0, 0.10 * r, 0)) @ mat(R=np.diag([1, 1, z - 0.94 * r - st["dial_foot"]])))
+        D, thick = mat((x, y, z), rot("z", w)), max(1.0, r / 0.45)  # (a big dial's post is stouter)
+        place.update(dial=D @ mat(R=np.eye(3) * r), needle=D @ mat(R=rot("y", G.dial_angle(st["gauge"] / FULL_DIAL)) * r), post=mat((x, y, st["dial_foot"]), rot("z", w)) @ mat((0, 0.10 * r, 0)) @ mat(R=np.diag([thick, thick, z - 0.94 * r - st["dial_foot"]])))
     if bar:
         K = mat(bar[0], rot("z", bar[1]) * bar[2])
         h, over = G.BAR_H * min(st["bar"], 1.0) * G.BAR_CAP, G.BAR_H * max(st["bar"] - 1.0, 0.0) * G.BAR_CAP
         place.update({"bar": K, "bar needle": K @ mat((0, 0, G.BAR_Z + G.BAR_H * st["bar"] * G.BAR_CAP)), "bar fill": K @ mat((0, -0.012, G.BAR_Z - 0.028), np.diag([0.150, 0.050, max(h + 0.028, 1e-3)])),
                       "bar over": K @ mat((0, -0.012, G.BAR_Z + G.BAR_H * G.BAR_CAP), np.diag([0.150, 0.050, max(over, 1e-3)]))})
-    deck = STAGE @ mat((0, 0, G.DECK_Z + G.TINY + G.WHEEL_R))
     lamps = [1 if i < st["axles"] else 0 for i in range(4)]
-    line = (STAGE[0, 3], G.DECK_Z + 0.62)
     for name in show:
         if name in SCENERY:
             out[name] = mat()
@@ -417,32 +429,30 @@ def pose(st) -> dict:
             continue
         elif how == "model":
             m = mat(st["model_at"][0], rot("z", st["model_at"][1]))
-        elif how == "deck":
-            m = deck
-        elif how == "deck axle":
-            up = 0.0 if i < 3 else 0.060 * (1 - st["fourth"])
-            m = deck @ mat((G.bridge_x(G.AXLES_FT[i]), 0, up), rot("y", math.radians(-24 * i)))
-        elif how == "deck arm":
-            m = deck @ mat((G.bridge_x(G.AXLES_FT[3]) - 0.118, 0, 0.022), rot("y", math.asin((0.022 - 0.060 * (1 - st["fourth"])) / 0.118)))
         elif how in ("counter", "count", "counter post"):
-            c = STAGE @ mat((0, BOARD_Y, COUNT_Z), np.eye(3) * 1.7)
+            c = STAGE @ mat((0, BOARD_Y, COUNT_Z), np.eye(3) * BOARD_K)
             if how == "count" and not lamps[i]:
                 continue
             m = c if how == "counter" else c @ mat((G.COUNT_X[i], 0, 0)) if how == "count" else STAGE @ mat((0, BOARD_Y, 0), np.diag([1, 1, COUNT_Z - 0.09]))
         elif how in ("wide", "wide fill"):
-            c = STAGE @ mat((0, BOARD_Y, WIDE_Z), np.eye(3) * 1.7)
+            c = STAGE @ mat((0, BOARD_Y, WIDE_Z), np.eye(3) * BOARD_K)
             m = c if how == "wide" else c @ mat((-G.W_HALF + 5e-4, -0.004, 0), rot("y", math.pi / 2) @ np.diag([0.094, 0.030, max(2 * G.W_HALF * st["legal"] / G.W_SCALE, 1e-3)]))
         elif how == "L":
-            x0, x1, y, z = line[0] + G.bridge_x(20.0), line[0] + G.bridge_x(20.0 - st["feet"]), -0.215, line[1] - 0.075
-            lie = lambda s: rot("y", s * math.pi / 2)  # noqa: E731
-            m = {"L line": mat((x0 + 0.03, y, z), lie(1) @ np.diag([0.011, 0.011, x1 - x0 - 0.06])), "L head 1": mat((x0 + 0.046, y, z), lie(-1) @ np.diag([0.046, 0.046, 0.046])), "L head 2": mat((x1 - 0.046, y, z), lie(1) @ np.diag([0.046, 0.046, 0.046])),
-                 "L tick 1": mat((x0, y, G.DECK_Z + 0.05), np.diag([0.007, 0.007, z + 0.05 - G.DECK_Z - 0.05])), "L tick 2": mat((x1, y, G.DECK_Z + 0.05), np.diag([0.007, 0.007, z + 0.05 - G.DECK_Z - 0.05]))}[name]
+            (y, z), eye = L_AT, st["cam"]["loc"]
+            way = (y - eye[1]) / (STAGE[1, 3] - G.TRUCK_K * (G.OUTER_X + 0.04) - eye[1])  # (it stands a hand in front of the wheels: moved over so that the lens sees its ends on their middles)
+            x0, x1, x2 = (eye[0] + (STAGE[0, 3] + G.span_x(v) - eye[0]) * way for v in (0.0, st["feet"], 20.0))
+            lie, high = lambda s: rot("y", s * math.pi / 2), G.DECK_Z + G.TRUCK_K * G.AXLE_Z - z + 0.030  # noqa: E731
+            m = {"L tick 1": mat((x0, y, z - 0.030), np.diag([0.006, 0.006, high])), "L tick 2": mat((x1, y, z - 0.030), np.diag([0.006, 0.006, high]))}  # (up to the middles of the wheels it is taken from)
+            if x1 - x0 > 0.12:
+                m.update({"L line": mat((x0 + 0.03, y, z), lie(1) @ np.diag([0.010, 0.010, x1 - x0 - 0.06])), "L head 1": mat((x0 + 0.046, y, z), lie(-1) @ np.diag([0.046, 0.046, 0.046])), "L head 2": mat((x1 - 0.046, y, z), lie(1) @ np.diag([0.046, 0.046, 0.046]))})
+            if st["extra"] > 0.02:
+                m["L more"] = mat((x2, y, z), lie(1) @ np.diag([0.020, 0.020, (x1 - 0.046 - x2) * st["extra"]]))
+            m = m.get(name)
         elif how == "car":
             k = max(0.0, min(1.0, st["cars"] - i))
             if k <= 0.02:
                 continue
-            x, z = G.SUV_AT[i]
-            m = STAGE @ mat((x, 0.0, z + G.TINY), rot("z", math.pi) * (0.08 + 0.92 * ease(k)))  # (it grows where it stands: its tyres never leave the shelf)
+            m = STAGE @ mat((*G.CAR_AT[i], G.SCALE_TOP + G.TINY), rot("z", CAR_TURN) * (0.08 + 0.92 * ease(k)))  # (it grows where it stands: its tyres never leave the deck)
         elif how == "big":
             m = mat(st["big_at"][0], rot("z", st["big_at"][1])) @ mat((0, 0, G.R * st["big"] + G.TINY)) @ mat(R=np.eye(3) * st["big"])
         elif how in ("fuel", "fuel fill"):
@@ -455,7 +465,7 @@ def pose(st) -> dict:
             m = load_arrow(st, i)
         elif how == "patch":
             x, y = PATCH_AT[i]
-            k = st["patches"] * (1.0 if i >= 4 else st.get("spread", 1.0) * (st["gap"] < 0.05))
+            k = st["patches"] * (1.0 if i >= 2 else st.get("spread", 1.0) * (st["gap"] < 0.05))
             m = A @ mat((x, y, 5e-4), np.diag([1.45 * k, 1.75 * k, 1.0])) if k > 0.02 else None
         elif how == "drag":
             k = st["drag"]  # (it stands beside the tyre's foot and grows backward, against the way it rolls)
@@ -468,9 +478,11 @@ def pose(st) -> dict:
             if g < 0.012 or not st["measure"]:
                 continue
             x, y = GAP_AT
-            h = min(0.045, 0.42 * g)
-            m = A @ {"Gap line": mat((x, y, h * 0.8), np.diag([0.011, 0.011, g - 1.6 * h])), "Gap head 1": mat((x, y, h), rot("x", math.pi) @ np.diag([0.75 * h, 0.75 * h, h])), "Gap head 2": mat((x, y, g - h), np.diag([0.75 * h, 0.75 * h, h])),
-                     "Gap tick 1": mat((x, y, 0.0004), np.diag([0.30, 0.012, 0.004])), "Gap tick 2": mat((x, y, g - 0.002), np.diag([0.30, 0.012, 0.004]))}[name]
+            far = max(1.0, math.dist(st["cam"]["loc"], st["cam"]["target"]) / 3.3)  # (as thick in the picture from farther off)
+            h, thick = min(0.045 * far, 0.42 * g), 0.011 * far
+            wide, turn = 0.24 * min(far, 1.25), rot("z", facing(st) - math.pi / 2)  # (its two ends lie across the picture)
+            m = A @ {"Gap line": mat((x, y, h * 0.8), np.diag([thick, thick, g - 1.6 * h])), "Gap head 1": mat((x, y, h), rot("x", math.pi) @ np.diag([0.75 * h, 0.75 * h, h])), "Gap head 2": mat((x, y, g - h), np.diag([0.75 * h, 0.75 * h, h])),
+                     "Gap tick 1": mat((x, y, 0.0004), turn @ np.diag([wide, 0.012, 0.004])), "Gap tick 2": mat((x, y, g - 0.002), turn @ np.diag([wide, 0.012, 0.004]))}[name]
         elif how == "arc":
             m = A @ mat((-G.BEAM_X - 0.100, *G.PIVOT)) if st["sweep"] > 14 else None
         if m is not None:
@@ -478,9 +490,11 @@ def pose(st) -> dict:
     return out
 
 
-WIDE_Z, COUNT_Z = 1.62, 1.96  # the bridge's board over its truck: the allowed weight's bar, the axles counted above it
-BOARD_Y = 0.36  # and it stands on two posts of its own behind the bridge
-GAP_AT = (-G.OUTER_X, 0.055)  # the gap's dimension line: in front of the sawn face, under the outer tyre's middle
+BOARD_K, WIDE_Z, COUNT_Z = 1.55, 1.62, 1.892  # the bridge's board over its truck: the allowed weight's bar, the axles counted above it
+BOARD_Y = 0.46  # and it stands on two posts of its own behind the bridge
+L_AT = (-G.DECK_HALF - 0.030, G.DECK_Z - 0.085)  # the dimension line: in front of the girder, under the axles it is taken from (y, z)
+GAP_AT = (-G.OUTER_X, 0.055)  # the gap's dimension line: in front of the sawn face, under the tyre's middle
+CAR_TURN = math.radians(-143.0)  # the four cars' own turn on the scale: their noses to the lens, to the picture's left
 FUEL_AT = ((-0.46, -0.10, 0.0), math.radians(-6.0), 1.75)  # (its place on the stage, its turn, its size)
 TREAD_AT = ((0.26, 0.02, 0.0), math.radians(-32.0))
 
@@ -494,7 +508,7 @@ GROUPS = {
     "beam": [("Beam", NEAR), ("Hanger", NEAR)], "hanger": [("Hanger", NEAR), ("Pivot", NEAR)],
     "ride spring": [("Ride bellows", NEAR), ("Ride top", NEAR), ("Ride seat", NEAR)], "lift spring": [("Lift bellows", NEAR), ("Lift top", NEAR), ("Lift seat", NEAR)],
     "valve": [("Valve", ALL)], "spool": [("Spool", ALL)], "gauge": [("Dial", ALL)], "rav4": [(f"Car {i + 1}", ALL) for i in range(4)],
-    "weight bar": [("Bar frame", ALL), ("Bar ticks", ALL)], "bridge diagram": [("Bridge", ALL), ("Model truck", ALL), ("L line", ALL), ("W case", ALL)], "axle counter": [("Counter", ALL)], "span line": [("L line", ALL), ("L tick 1", ALL), ("L tick 2", ALL)], "weight line": [("W case", ALL), ("W ticks", ALL), ("Counter", ALL)],
+    "weight bar": [("Bar frame", ALL), ("Bar ticks", ALL)], "bridge diagram": [("Bridge", ALL), ("Container", ALL), ("Cab paint", ALL), ("L line", ALL), ("W case", ALL)], "axle counter": [("Counter", ALL)], "span line": [("L line", ALL), ("L tick 1", ALL), ("L tick 2", ALL)], "weight line": [("W case", ALL), ("W ticks", ALL), ("Counter", ALL)],
     "tire": [("Big tyre", ALL)], "fuel gauge": [("Fuel frame", ALL)], "tread": [("Wear tyre", ALL)], "model axle": [("Model tyres", ALL), ("Model rims", ALL)],
     "lift axle": [("Hanger", NEAR), ("Beam", NEAR), ("Ride bellows", NEAR), ("Lift bellows", NEAR), ("Sawn tyre", ALL), ("Axle", NEAR)],
     "drive wheel": [("Drive wheel 1L", ALL)], "load arrows": [(n, ALL) for n in LOAD], "gap line": [("Gap line", ALL), ("Gap tick 1", ALL), ("Gap tick 2", ALL)], "cargo": [("Cargo", lambda V: V[:, 2] > 2.2)], "drag arrow": [("Drag", ALL)],
@@ -504,7 +518,7 @@ WHEEL = {"whole": [("Lift wheel L", ALL)], "sawn": [("Sawn tyre", ALL), ("Sawn r
 _SPRING = ("Ride hoops", "Lift hoops", "Beam", "Hose ride", "Hose lift")
 # a subject's own other parts, which cannot stand in its way (they add no points)
 OWN = {"gauge": DIAL, "weight bar": BAR + ("Bar over",), "wheel": SAWN_WHEEL + FRONT_WHEEL + ("Axle", "Axle nuts"), "ride spring": _SPRING, "lift spring": _SPRING, "valve": AIR_PARTS, "spool": AIR_PARTS, "beam": ("Hanger", "Hanger bolts", "Pivot", "Bushing", "Beam", "Axle"), "hanger": ("Hanger bolts", "Beam", "Bushing"),
-       "bridge diagram": BRIDGE[1:], "span line": ("Model truck",), "gap line": GAP_LINE, "lit wheels": PATCHES, "weight line": ("W back", "W case", "W ticks", "W fill", "Counter", "Count 1", "Count 2", "Count 3", "Count 4", "Counter post"), "axle counter": ("Counter", *(f"Count {i + 1}" for i in range(4))), "fuel gauge": ("Fuel frame", "Fuel back", "Fuel ticks", "Fuel pump", "Fuel fill"), "tread": ("Wear line",), "rav4": tuple(f"Car {i + 1}" for i in range(4)),
+       "bridge diagram": BRIDGE[1:] + ("L more", "Cargo"), "span line": ("L head 1", "L head 2", "L more"), "gap line": GAP_LINE, "lit wheels": PATCHES, "weight line": ("W back", "W case", "W ticks", "W fill", "Counter", "Count 1", "Count 2", "Count 3", "Count 4", "Counter post"), "axle counter": ("Counter", *(f"Count {i + 1}" for i in range(4))), "fuel gauge": ("Fuel frame", "Fuel back", "Fuel ticks", "Fuel pump", "Fuel fill"), "tread": ("Wear line",), "rav4": tuple(f"Car {i + 1}" for i in range(4)),
        "lift axle": (*ASSEMBLY, *AIR_PARTS, *SAWN_WHEEL), "drive wheel": (), "truck": tuple(n for n in TRUCK if n not in SCENERY) + ("Cargo", "Cab guard"), "tire": (), "model axle": MODEL, "cargo": ("Container",)}
 
 
@@ -552,7 +566,7 @@ JOINTS = [dict(a=a, b=b) for a, b in [
     ("valve", "frame"), ("hoses", "valve"), ("drive_springs", "frame"), ("drive_axles", "drive_springs"), ("drive_wheels", "drive_axles"), ("lift_wheels", "axle"), ("drive_wheels", "slab"), ("drive_wheels", "road"),
     ("steer_axle", "frame"), ("steer_wheels", "steer_axle"), ("steer_wheels", "road"), ("cab", "frame"), ("bumper", "frame"), ("side_tanks", "frame"), ("steps", "side_tanks"), ("exhaust", "frame"), ("cab_guard", "frame"), ("drive_fenders", "frame"), ("mirrors", "cab"),
     ("hoist", "frame"), ("container", "hoist"), ("cargo", "container"), ("tail", "frame"), ("mud_flaps", "frame"),
-    ("dial", "floor"), ("bar", "floor"), ("model", "floor"), ("piers", "floor"), ("bridge", "piers"), ("model_truck", "bridge"), ("counter", "floor"), ("wide_bar", "counter"), ("rack", "floor"), ("cars", "rack"), ("big_tyre", "floor"), ("fuel_gauge", "floor"), ("tyre_stand", "floor"), ("wear_tyre", "tyre_stand"),
+    ("dial", "floor"), ("bar", "floor"), ("model", "floor"), ("piers", "floor"), ("bridge", "piers"), ("drive_wheels", "bridge"), ("steer_wheels", "bridge"), ("counter", "floor"), ("wide_bar", "counter"), ("scale_deck", "floor"), ("cars", "scale_deck"), ("big_tyre", "floor"), ("fuel_gauge", "floor"), ("tyre_stand", "floor"), ("wear_tyre", "tyre_stand"),
 ]]
 # pairs whose surfaces may cross: welded, pressed, bolted or clamped together
 SEATS = {frozenset(p) for p in [("axle", "beam"), ("hanger", "pivot"), ("pivot", "bushing"), ("bushing", "beam"), ("hanger", "frame"), ("bracket", "frame"), ("valve", "frame"), ("hoses", "valve"), ("hoses", "ride_spring"), ("hoses", "lift_spring"), ("lift_wheels", "axle"), ("drive_wheels", "drive_axles"),
@@ -561,15 +575,18 @@ SEATS = {frozenset(p) for p in [("axle", "beam"), ("hanger", "pivot"), ("pivot",
                                  ("mud_flaps", "frame"), ("mud_flaps", "drive_fenders"), ("bumper", "cab"), ("wide_bar", "counter"), ("dial", "slab")]}
 
 
+GROUND = {"road": "road", "cut": "slab", "stage": "bridge"}  # what the wheels stand on
+
+
 def joints(st) -> list:
-    """The seats asked for in this picture: the lift wheels stand on the road (or its sawn piece) when the axle is down, and the gauge on whatever
-    it was set down on."""
-    ground = "road" if st["set"] == "road" else "slab"
-    out = [j for j in JOINTS if not (j["a"] == "drive_wheels" and j["b"] in ("slab", "road") and j["b"] != ground)]
+    """The seats asked for in this picture: the wheels stand on the road, its sawn piece or the bridge (the lift wheels when their axle is down), and
+    the gauge on whatever it was set down on."""
+    ground = GROUND[st["set"]]
+    out = [j for j in JOINTS if not (j["a"] in ("drive_wheels", "steer_wheels") and j["b"] in GROUND.values() and j["b"] != ground)]
     if st["gap"] <= 0:
         out.append(dict(a="lift_wheels", b=ground))
     if st["dial"] and st["dial_foot"] > 0:
-        out = [dict(a="dial", b="slab") if j["a"] == "dial" else j for j in out]
+        out = [dict(a="dial", b="slab" if st["set"] == "cut" else "scale_deck") if j["a"] == "dial" else j for j in out]
     if st["bar_at"] and st["bar_at"][0][2] > 0:
         out = [dict(a="bar", b="slab") if j["a"] == "bar" else j for j in out]
     return out

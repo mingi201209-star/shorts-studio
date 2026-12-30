@@ -36,6 +36,7 @@ WORKFLOW = ROOT / ".github/workflows/ep82-lift-axle-film.yml"
 EXPERIMENTS = "examples/experiments/"
 NOT_YET = ("lift-axle-silent-review", "lift-axle-film-request", "lift-axle-review-reel")  # requests that are for a later stage, and the owner's
 LABELS = [s["label"] for s in tl.SHOTS]
+BRIDGE = ("D3-bridge", "D4-spacing", "E3-span")  # the film's own truck, small, on a bridge
 ROAD, STAGE = {k for k, v in tl.SET_OF.items() if v == "road"}, {k for k, v in tl.SET_OF.items() if v == "stage"}
 GATES = ["first_twist", "new_info", "pace", "real_truck_first", "opening_hook", "first_second", "part_closeup", "caption_clear", "cards_clear", "scene_alignment", "manifest_check", "visible_action", "no_strobe", "loop_seam"]
 
@@ -308,12 +309,13 @@ def test_a_list_fits_its_camera_and_what_happens():
         have, st = set(parts), rows_of(label)[len(rows_of(label)) // 2]
         for name in say.SUBJECTS[label]:
             assert {o for o, _ in sim.group(st, name)} & have, f"{label}: its {name} is not on its list"
-        assert (truck <= have) == (label in ROAD) and (bench <= have) == (label not in ROAD | STAGE), label
-        assert not (label in ROAD | STAGE and have & {"Cut frame", "Slab", *sim.SAWN_WHEEL}) and not (label not in ROAD and have & truck), label
-        assert bool(have & set(sim.GAP_LINE)) == (label in ("I2-rise", "I3-clear")) and ("Cargo" in have) == (label == "J3-loaded") and ("Drag" in have) == (label == "F2-drag"), label
+        assert (truck <= have) == (label in ROAD or label in BRIDGE) and (bench <= have) == (label not in ROAD | STAGE), label
+        assert not (label in ROAD | STAGE and have & {"Cut frame", "Slab", *sim.SAWN_WHEEL}) and not (label not in ROAD and label not in BRIDGE and have & truck), label
+        assert bool(have & set(sim.GAP_LINE)) == (label in ("I2-rise", "I3-clear")) and ("Cargo" in have) == (label in ("J3-loaded", "E3-span")) and ("Drag" in have) == (label == "F2-drag"), label
+        assert ("Spring cups" in have) == ("Drive springs" in have and label not in ROAD | set(BRIDGE)), f"{label}: a cup without its spring, or a spring without its cup"
         assert bool(have & set(sim.FRONT_WHEEL)) == (label == "A2-dive") and ("Arc arrow" in have) == (label == "I1-pivot") and ("Bar over" in have) == (label == "G3-takeoff"), label
         for st in rows_of(label):
-            assert not st["load"] > 0.02 or have & set(sim.LOAD) or label in ("C1-13500", "J3-loaded"), f"{label}: a load that is not drawn"
+            assert not max(st["load"], st["press"]) > 0.02 or have & {*sim.LOAD, "Cargo"} or label in ("C1-13500", "D2-20000"), f"{label}: a load that is not drawn"
 
 
 def test_what_is_shown_is_the_list_and_nothing_else():
@@ -368,7 +370,8 @@ def test_an_empty_or_unknown_list_is_caught(monkeypatch):
 
 FAKES = {
     "B2-loaded": lambda r: r.update(gap=G.LIFT_IN, events=dict(r["events"], drop=False, down=False)), "C1-13500": lambda r: r.update(gauge=12000.0), "C2-rav4": lambda r: r.update(cars=min(r["cars"], 3.0)), "D2-20000": lambda r: r.update(bar=min(r["bar"], 0.8), events=dict(r["events"], at_cap=False)),
-    "D4-spacing": lambda r: r.update(axles=3, events=dict(r["events"], four_axles=False)), "F2-drag": lambda r: r.update(travel=0.0), "G2-notire": lambda r: r.update(bar=0.7), "G3-takeoff": lambda r: r.update(bar=0.9), "H2-vent": lambda r: r.update(ride_p=1.0), "H4-fill": lambda r: r.update(lift_p=0.0),
+    "B1-drop": lambda r: r.update(load=0.0), "D1-limit": lambda r: r.update(press=0.0),
+    "D4-spacing": lambda r: r.update(axles=3, events=dict(r["events"], four_axles=False)), "E3-span": lambda r: r.update(extra=0.0), "F2-drag": lambda r: r.update(travel=0.0), "G2-notire": lambda r: r.update(bar=0.7), "G3-takeoff": lambda r: r.update(bar=0.9), "H2-vent": lambda r: r.update(ride_p=1.0), "H4-fill": lambda r: r.update(lift_p=0.0),
     "I2-rise": lambda r: r.update(gap=0.0), "J3-loaded": lambda r: r.update(load=0.0), "J4-loop": lambda r: r.update(gap=0.0), "A1-hook": lambda r: r.update(spin=r["roll"]),
 }
 
@@ -475,14 +478,21 @@ def test_the_springs_have_room():
 
 
 def test_the_boards_stand_behind_what_they_measure():
-    """The bridge's two boards on their posts, and the gauge behind the four cars: nothing goes through the deck or the shelves."""
+    """The bridge's two boards on their posts, and the gauge behind the four cars: nothing goes through the deck, the truck or a car."""
     st = rows_of("D4-spacing")[-1]
     P = sim.pose(st)
     y = lambda n: (np.asarray(sim.verts(n, st)) @ P[n][:3, :3].T + P[n][:3, 3])[:, 1]  # noqa: E731
-    assert min(y(n).min() for n in ("Counter post", "Counter", "W case", "W back")) > max(y(n).max() for n in ("Bridge", "Piers", "Model truck", "Bridge axle 4"))
+    assert min(y(n).min() for n in ("Counter post", "Counter", "W case", "W back")) > max(y(n).max() for n in ("Bridge", "Piers", "Container", "Mirrors", "Lift wheel R"))
     st = rows_of("C2-rav4")[-1]
     P = sim.pose(st)
-    assert y("Dial post").min() > y("Rack").max()
+    post = np.asarray(sim.verts("Dial post")) @ P["Dial post"][:3, :3].T + P["Dial post"][:3, 3]
+    middle, foot = post[:, :2].mean(0), np.hypot(*(post[:, :2] - post[:, :2].mean(0)).T).max()
+    for i in range(4):
+        V = sim.group_points(st, "rav4", {f"Car {i + 1}": P[f"Car {i + 1}"]})
+        assert np.hypot(*(V[:, :2] - middle).T).min() > foot + 0.05, f"car {i + 1} stands clear of the gauge's post"
+    (a, b), (_, d) = G.SCALE_X, G.SCALE_Y
+    assert a + sim.AT_X < middle[0] - foot and middle[1] + foot < d and dict(a="dial", b="scale_deck") in sim.joints(st), "which stands on the weighbridge itself"
+    assert y("Dial").max() < 2.75, "and the gauge under the open sky, before the garage's roof begins"
 
 
 @pytest.mark.parametrize("label", ["B2-loaded", "B3-share", "E1-drops", "F1-empty", "G3-takeoff"])
@@ -526,7 +536,7 @@ def test_the_name_is_said_over_the_whole_assembly():
 
 
 def test_the_lens_has_something_to_focus_on_in_every_frame():
-    """C2 begins with an empty rack: the renderer found no car to focus on in frames 262 to 267 and stopped. No still had asked for one of them. The
+    """C2 begins with an empty scale: the renderer found no car to focus on in frames 262 to 267 and stopped. No still had asked for one of them. The
     lens is set to where all four will stand, from the shot's first frame on, so that a new car does not pull it either."""
     from benchmarks.lift_axle import render_lift_axle_film as R
 
@@ -542,21 +552,21 @@ def test_the_lens_has_something_to_focus_on_in_every_frame():
     assert "lo, hi = focus_box(ctx, st)" in RENDERER.split("def hero(")[1].split("\ndef ")[0]
 
 
-def test_a_car_stands_on_its_shelf_from_its_first_frame():
+def test_a_car_stands_on_the_scale_from_its_first_frame():
     """The four cars came down through the air, and the review stills' own check failed frame 270 for it (`no_floating`). No still check had asked for
     such a frame. They grow where they stand now, and the renderer's check lets nothing be in the air in any frame of the film."""
     seen = {}
     for st in rows_of("C2-rav4"):
         P = sim.pose(st)
-        for i, (x, z) in enumerate(G.SUV_AT):
+        for i in range(len(G.CAR_AT)):
             if f"Car {i + 1}" in P:
                 low = sim.group_points(st, "rav4", {f"Car {i + 1}": P[f"Car {i + 1}"]})[:, 2].min()
-                assert 0 < low - z < 5e-4, (st["frame"], i, low - z)
+                assert 0 < low - G.SCALE_TOP < 5e-4, (st["frame"], i, low - G.SCALE_TOP)
                 seen.setdefault(i, []).append(np.linalg.norm(P[f"Car {i + 1}"][:3, 0]))
     assert sorted(seen) == [0, 1, 2, 3]
     for size in seen.values():
         assert size[0] < 0.4 and abs(size[-1] - 1) < 1e-9 and (np.diff(size) >= -1e-9).all(), "it grows, and stays"
-    assert not hasattr(sim, "free") and "free=" not in RENDERER and dict(a="cars", b="rack") in sim.JOINTS
+    assert not hasattr(sim, "free") and "free=" not in RENDERER and dict(a="cars", b="scale_deck") in sim.JOINTS
 
 
 def test_an_arrow_of_air_that_starts_over_is_not_smeared_over_the_picture():
@@ -595,10 +605,16 @@ def test_only_the_marks_shine():
     made = made_of()
     shining = {n: m for n, m in made.items() if any(k.startswith("glow") for k in m)}
     assert {n for n, m in shining.items() if "glow cap line" in m} == {"Bar cap", "Bar over"} and {n for n, m in shining.items() if "glow air" in m} == {*sim.FILL, *sim.VENT}
-    assert {n for n, m in shining.items() if "glow amber" in m} == {*sim.LOAD, *sim.PATCHES, "Dial band", "Bar fill", "W fill", "Fuel fill", *(f"Count {i}" for i in range(1, 5))}
+    assert {n for n, m in shining.items() if "glow amber" in m} == {*sim.LOAD, *sim.PATCHES, "Dial band", "Bar fill", "W fill", "L more", "Fuel fill", *(f"Count {i}" for i in range(1, 5))}
     assert all(sim.PARTS[n][2] == "graphic" for n in shining), "a mark of the diagram, never a part"
     tones = {m: tuple(float(v) for v in t.split(",")) for m, t in re.findall(r'(\w+), AIR, LINE, CAP = \(([\d., ]+)\)', SET)}
     assert tones["AMBER"][1] > 0.15, "amber, not red"
+
+
+def test_the_lamp_behind_the_cars_does_not_burn_their_roofs():
+    from benchmarks.lift_axle import render_lift_axle_film  # noqa: F401  (the set needs Blender: its text is read)
+
+    assert re.search(r'ON_THE_SCALE = tuple\(f"Car \{i \+ 1\}" for i in range\(4\)\)', SET) and "for n in (*OVER_THE_WHEELS, *ON_THE_SCALE):" in SET
 
 
 def test_the_lamp_behind_a_wheel_does_not_light_the_box_over_it():
@@ -840,7 +856,8 @@ def test_sound_cues_sit_on_the_picture():
     plan = PLAN.read_text()
     assert set(sfx.CUES) == set(LABELS) and all(f"| {k} | {v} |" in plan for k, v in sfx.CUES.items()), "the plan prints this table"
     segs, rows = sfx._states()
-    assert [label for _, label in sfx._onsets(rows, "down")] == ["B2-loaded", "E1-drops"], "the two landings"
+    assert [label for _, label in sfx._onsets(rows, "down")] == ["B2-loaded", "D4-spacing", "E1-drops"], "the two landings, and the small truck's axle between them"
+    assert 'name in ("drop", "down") and label == "D4-spacing"' in (PACKAGE / "lift_axle_sfx.py").read_text(), "which is heard as the counter's tick alone"
     assert [label for _, label in sfx._onsets(rows, "at_cap")][0] == "D2-20000" and [label for _, label in sfx._onsets(rows, "over")] == ["G3-takeoff"]
     assert sfx.SCENE_DUCK_DB <= -8 and sfx.HIT_DUCK_DB <= -16 and tl.REVEAL == "J1-name"
 
@@ -859,6 +876,144 @@ def test_every_word_stands_over_the_sound(tmp_path, monkeypatch):
         assert -16.5 <= r["mix_lufs"] <= -13.5 and r["mix_true_peak_dbfs"] <= -1.0
     sting = [e for e in json.loads((tmp_path / "sfx-events.json").read_text()) if e["sound"] == "signature reveal sting"]
     assert len(sting) == 1 and sting[0]["segment"] == tl.REVEAL
+
+
+# ---------------------------------------------------------------- what the first review of the stills sent back
+
+
+def test_the_lift_axle_has_one_tyre_a_side():
+    """The bulletin's lift axles are EXS13s: single wheels, dished in, 13,500 lb. The first build gave them the drive axles' dual wheels."""
+    tyre, one, two = (np.asarray(m[0]) for m in (G.TG.tyre(), G.single_wheel()["tyre"], G.whole_wheel()["tyre"]))
+    assert len(one) == len(tyre) and len(two) == 2 * len(tyre)
+    wide = lambda name: float(np.ptp(np.asarray(sim.mesh(name)[0])[:, 0]))  # noqa: E731
+    assert wide("Drive wheel 1L") > 0.60 and np.ptp(one[:, 0]) < 0.32 and sim.PARTS["Lift wheel L"][0] is sim.PARTS["Lift wheel R"][0] is sim.single and sim.PARTS["Drive wheel 1L"][0] is sim.dual
+    disc = np.asarray(G.single_wheel()["rim"][0])
+    face = disc[np.hypot(disc[:, 1], disc[:, 2]) < 0.12][:, 0]
+    assert face.max() < np.asarray(one)[:, 0].max() - 0.09, "dished in: its bolted face stands well inside the tyre"
+    sawn = np.asarray(sim.mesh("Sawn tyre")[0])
+    assert np.ptp(sawn[:, 0]) < 0.32 and np.ptp(np.asarray(sim.mesh("Tyre steel")[0])[:, 0]) < 0.32, "one tyre in the cut, one set of belts and beads"
+    assert len(sim.PATCH_AT) == 10 and [p for p in sim.PATCH_AT if abs(p[1]) < 1e-9] == [(-G.OUTER_X, 0.0), (G.OUTER_X, 0.0)], "two footprints of its own, eight of the drive axles'"
+    model = np.asarray(G.model_axle()["tyres"][0]) / G.MODEL_K
+    assert all(np.ptp(model[model[:, 0] * s > 0][:, 0]) < 0.32 for s in (-1, 1)), "and the model of one axle is the same"
+
+
+def test_the_first_twist_is_not_a_still_picture():
+    """3.83 to 5.29 s did not move at all. The load comes on from "not", and the word "Loaded" finds it half there."""
+    rows = [st for st in rows_of("B1-drop") if st["t"] >= tl.word_at(2, "not")]
+    load = [st["load"] for st in rows]
+    assert min(np.diff(load)) >= 0 and max(load) < 0.5 and load[-1] > 0.4 and sum(np.diff(load) > 0) >= 0.9 * (len(load) - 1)
+    b1, b2 = rows_of("B1-drop")[-1], rows_of("B2-loaded")[0]
+    assert abs(b2["load"] - b1["load"]) < 0.02 and not b2["events"]["loaded"], "it goes on over the cut"
+    assert gate("first_twist")["still_frames"] <= tl.STILL_MAX and tl.longest_still(29.0, 29.2) >= 0
+    assert {"Load 1", "Load 2", "Load 3"} <= set(sim.pose(b1))
+
+
+def test_the_bridge_carries_the_films_own_truck():
+    """A cut-out of blue board on toy wheels stood for it. Every part of the truck is on the bridge now, at one size, its tyres on the deck."""
+    for label in BRIDGE:
+        for st in (rows_of(label)[0], rows_of(label)[-1]):
+            P = sim.pose(st)
+            assert set(sim.TRUCK) - {"Road scenery"} <= set(P), label
+            size = {round(float(np.linalg.norm(P[n][:3, 0])), 6) for n in set(sim.TRUCK) - {"Road scenery"}}
+            assert size == {G.TRUCK_K}, "one size"
+            foot = lambda n: float((np.asarray(sim.verts(n, st)) @ P[n][:3, :3].T + P[n][:3, 3])[:, 2].min())  # noqa: E731
+            assert all(0 <= foot(n) - G.DECK_Z < 5e-4 for n in (*sim.WHEELS, "Steer wheel L", "Steer wheel R")), label
+            lift = (foot("Lift wheel L") - G.DECK_Z) / G.TRUCK_K / G.IN
+            assert abs(lift - st["gap"]) < 0.06 and dict(a="drive_wheels", b="bridge") in sim.joints(st)
+    d3, d4, e3 = (rows_of(k) for k in BRIDGE)
+    assert {r["gap"] for r in d3} == {G.LIFT_IN} and {r["axles"] for r in d3} == {3} and d4[0]["gap"] == G.LIFT_IN and d4[-1]["gap"] == 0 and d4[-1]["axles"] == 4
+    assert all(abs(r[k] - d4[-1][k]) < 1e-9 for r in e3 for k in ("feet", "axles", "legal", "gap")), "and E3 begins where D4 ended: nothing on the board runs back"
+    assert not any("odel truck" in n or n.startswith(("Bridge axle", "Lift arm")) for n in sim.PARTS) and "model paint" not in SET
+
+
+def test_the_trucks_wear_shrinks_with_it():
+    """A paint looks a fixed distance round itself for the edges it is worn at. On the bridge, at the truck's own reach, the container's 5 mm walls were
+    all edge and the green box came out brown."""
+    code = re.search(r"def to_size\(.*?\n\n\n", SET, re.S).group(0)
+    names = {"G": G}
+    exec(code, names)  # (the set itself needs Blender to be read)
+    socket = NS(default_value=0.004)
+    node = NS(inputs={"Distance": socket})
+    for place, far in (("stage", 0.004 * G.TRUCK_K), ("road", 0.004), ("stage", 0.004 * G.TRUCK_K), ("cut", 0.004)):
+        names["to_size"]([(node, 0.004)], {"set": place})
+        assert socket.default_value == pytest.approx(far), place
+    pose = RENDERER[RENDERER.index("def pose_only("):RENDERER.index("def _aim(")]
+    assert 'LS.to_size(ctx["rays"], st)' in pose and RENDERER.index("LS.fades(objs)") < RENDERER.index('LS.rays(objs, ctx["fades"])') < RENDERER.index("def pose_only(")
+
+
+@pytest.mark.parametrize("label", BRIDGE)
+def test_the_span_is_taken_from_the_axles_themselves(label):
+    """The dimension line hangs under the deck: its ends stand under the middles of the wheels it measures, as the lens sees them."""
+    st = rows_of(label)[-1]
+    P = sim.pose(st)
+    near = np.array([-0.04 - G.OUTER_X, 0.0, 0.0])
+    middle = lambda n: say.project(st["cam"], (P[n] @ np.array([0.04 if n.startswith("Steer") else 0.0, 0, 0, 1.0]))[:3])[0][0]  # noqa: E731
+    last = "Drive wheel 2L" if label == "D3-bridge" else "Lift wheel L"
+    for tick, wheel in (("L tick 1", "Steer wheel L"), ("L tick 2", last)):
+        V = np.asarray(sim.verts(tick)) @ P[tick][:3, :3].T + P[tick][:3, 3]
+        px = say.project(st["cam"], V)[0]
+        assert abs(px[:, 0].mean() - middle(wheel)[0]) < 14 and px[:, 1].max() < 1160, (label, tick, near.shape)
+
+
+def test_the_springs_are_black_rubber():
+    """An empty ride spring stood there straight, in a grey skin with bright steel hoops: an oil drum. It keeps its lobes, and its bands are rubber."""
+    assert "hoop steel" not in SET and made_of()["Ride hoops"] == made_of()["Lift hoops"] == ["band rubber"] and made_of()["Ride bellows"] == ["bellows"]
+    tones = {k: [float(v) for v in re.search(rf'"{k}": dull\(DL\.old_rubber\(.*?tone=\(([\d., ]+)\)', SET).group(1).split(",")] for k in ("bellows", "band rubber")}
+    assert max(tones["bellows"]) <= 0.016 and max(tones["band rubber"]) <= 0.010, "black, both"
+    for kind, arc in (("ride", 0.0), ("lift", sim.UP_DEG)):
+        V, _, rings = G.bellows(kind, math.radians(arc), 0.0)
+        r = np.hypot(V[:, 0] - G.BEAM_X, V[:, 1] - (0.0 if kind == "ride" else G.NOSE_Y))
+        neck = (G.RIDE if kind == "ride" else G.LIFT)["neck"]
+        assert len(rings) == (2 if kind == "ride" else 1) and r.max() > 1.15 * neck, f"{kind}: folds, not a tube"
+
+
+def test_the_four_cars_are_cars_at_their_own_size():
+    """Four toys of a hand's length on two shelves, their windows cut in steps. They stand 1:1 on a weighbridge: a RAV4's length, width, height and wheelbase."""
+    V, F, slots, N = G.suv()
+    body = V[np.unique(np.array([f for f, s in zip(F, slots) if G.CAR_SLOTS[s] == "paint"]))]
+    assert abs(np.ptp(V[:, 0]) - G.LONG) < 0.03 and abs(np.ptp(body[(np.abs(body[:, 0]) < 0.6) & (body[:, 2] < 0.94)][:, 1]) - G.BROAD) < 0.03 and 1.68 < V[:, 2].max() < 1.76 and abs(G.CAR_X[1] - G.CAR_X[0] - G.BASE) < 1e-9
+    assert set(slots) == set(range(6)) and N.shape == V.shape and np.abs(np.linalg.norm(N, axis=1) - 1).max() < 1e-6
+    st = rows_of("C2-rav4")[-1]
+    P = sim.pose(st)
+    for i in range(4):
+        assert abs(np.linalg.norm(P[f"Car {i + 1}"][:3, 0]) - 1) < 1e-9, "1:1"
+        lo, hi = (px := say.project(st["cam"], sim.group_points(st, "rav4", {f"Car {i + 1}": P[f"Car {i + 1}"]}))[0]).min(0), px.max(0)
+        assert hi[0] - lo[0] >= 350 and hi[1] < 1160 and lo[0] > -15 and hi[0] < 1095, (i, lo, hi)
+
+
+def test_a_cars_windows_have_smooth_edges():
+    """Their edge runs along a curve: no corner of it turns by more than a step of the curve itself."""
+    V, F, slots, _ = G.suv()
+    glass = np.array([f for f, s in zip(F, slots) if G.CAR_SLOTS[s] == "glass"])
+    side = glass[(np.abs(V[glass][:, :, 1]).min(1) > 0.5) & (np.abs(V[glass][:, :, 0] - 0.2).max(1) < 0.62)]
+    key = np.unique(np.round(V[side].reshape(-1, 3), 6), axis=0, return_inverse=True)[1].reshape(-1, 3)
+    P = np.unique(np.round(V[side].reshape(-1, 3), 6), axis=0)
+    E = np.concatenate([key[:, [0, 1]], key[:, [1, 2]], key[:, [2, 0]]])
+    one = {tuple(sorted(e)): 0 for e in E.tolist()}
+    for e in E.tolist():
+        one[tuple(sorted(e))] += 1
+    edge = np.array([e for e, n in one.items() if n == 1])
+    run = P[edge[:, 1]] - P[edge[:, 0]]
+    flat = np.abs(run[:, 2]) < 0.02 * np.linalg.norm(run, axis=1)
+    level = np.unique(np.round(P[edge[flat]][:, :, 2], 2))
+    assert len(edge) > 40 and np.linalg.norm(run, axis=1).max() < 0.05 and len(level) < 12, "no stairs"
+
+
+def test_no_cut_jumps():
+    """From one shot to the next in one place the view turns by some 30 degrees, or the picture grows or shrinks by half, or it looks at another spot."""
+    def view(st):
+        c = st["cam"]
+        d = np.subtract(c["target"], c["loc"])
+        far = np.linalg.norm(d)
+        return d / far, far * 36 / c["lens"], np.array(c["target"])
+
+    for p, q in zip(LABELS, LABELS[1:]):
+        a, b = rows_of(p)[-1], rows_of(q)[0]
+        if a["set"] != b["set"]:
+            continue
+        (d0, w0, t0), (d1, w1, t1) = view(a), view(b)
+        turn = math.degrees(math.acos(min(1.0, float(d0 @ d1))))
+        assert turn >= 29.5 or max(w0 / w1, w1 / w0) >= 1.45 or np.linalg.norm(t0 - t1) >= 0.8 * min(w0, w1), (p, q, round(turn, 1), round(max(w0 / w1, w1 / w0), 2))
 
 
 # ---------------------------------------------------------------- files, reviews, the workflow

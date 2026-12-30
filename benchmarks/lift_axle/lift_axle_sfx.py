@@ -196,13 +196,13 @@ def render(n_samples: int) -> tuple[dict, list]:
     for name, to, sig, gain, what in [
         ("loaded", True, _knock(rng), -15.0, "the load comes on"), ("drop", True, _pshh(rng), -13.5, "pshh: the lift springs let go"), ("down", True, _thump(rng), -9.5, "clunk: the tyres are on the road"), ("load_on_axle", True, _thump(rng, 0.8), -14.0, "the extra axle takes its share"),
         ("full", True, _tick(rng, 1350.0), -13.5, "the needle stops on 13,500"), ("filling", True, _tick(rng, 900.0), -18.0, "the bar passes half"), ("at_cap", True, _ping(392.0, 0.5), -14.0, "the bar stops at the cap line"), ("four_axles", True, _tick(rng, 1700.0), -15.0, "the fourth axle counts"),
-        ("longer", True, _ping(784.0), -19.0, "the span has grown"), ("spread", True, _tick(rng, 1100.0), -15.0, "the load is on more wheels"), ("loaded", False, _ping(146.8, 0.8), -17.0, "the load is gone: a hollow tone"), ("burning", True, _tick(rng, 1500.0), -17.0, "the fuel going down"),
+        ("longer", True, _ping(784.0), -19.0, "the span has grown"), ("extended", True, _ping(784.0), -19.0, "the span the extra axle adds"), ("spread", True, _tick(rng, 1100.0), -15.0, "the load is on more wheels"), ("loaded", False, _ping(146.8, 0.8), -17.0, "the load is gone: a hollow tone"), ("burning", True, _tick(rng, 1500.0), -17.0, "the fuel going down"),
         ("worn", True, _scuff(rng, 0.7), -19.0, "rubber on stone"), ("swollen", True, _creak(rng, 0.8), -18.0, "the tyre swells"), ("over", True, _blip(), -17.0, "over the line"), ("off", False, _thump(rng, 0.7), -13.0, "the axle is back"),
         ("shifted", True, _knock(rng, 240.0), -12.5, "the valve's spool knocks over"), ("ride_p", True, _pshh(rng, 1.0, 0.03, 0.38), -13.0, "pshh: the ride spring empties"), ("lift_p", True, _inrush(rng, 0.7), -17.0, "the lift spring fills"),
     ]:
         for t, label in _onsets(rows, name, to):
-            if label in ("J4-loop", "G3-takeoff") and name in ("ride_p", "lift_p", "shifted", "drop") or (name in ("ride_p", "lift_p", "shifted") and label in ("B2-loaded", "E1-drops")) or (name == "down" and not to):
-                continue  # (those shots have the sound of the whole move)
+            if label in ("J4-loop", "G3-takeoff") and name in ("ride_p", "lift_p", "shifted", "drop") or (name in ("ride_p", "lift_p", "shifted") and label in ("B2-loaded", "E1-drops")) or (name == "down" and not to) or (name in ("drop", "down") and label == "D4-spacing"):
+                continue  # (those shots have the sound of the whole move; the small truck's axle has the counter's tick)
             one_shot(t - 0.02, sig, gain, what, by[label])
     for label, after, sig, gain, what in [
         ("A2-dive", 0.02, _whoosh(0.60, rng, 300, 5200), -21.0, "a whoosh into the cutaway"), ("B1-drop", 0.10, _tick(rng, 2300.0), -19.0, "a dry tick"), ("D1-limit", 0.05, _ping(98.0, 0.9), -17.0, "a low tone under the bar"), ("D3-bridge", 0.10, _ping(587.0), -19.0, "the span is measured"),
@@ -219,7 +219,7 @@ def render(n_samples: int) -> tuple[dict, list]:
                 one_shot(r["t"], _tick(rng, f0 + (f1 - f0) * (r["t"] - own[0]["t"]) / max(own[-1]["t"] - own[0]["t"], 1e-6)), -25.0, f"a tick of the {key}", by[label])
             last = k
     seen = 0
-    for r in rows:  # (a car is on its shelf)
+    for r in rows:  # (a car is on the scale)
         if r["segment"] == "C2-rav4" and math.floor(r["cars"] + 1e-6) > seen:
             seen = math.floor(r["cars"] + 1e-6)
             one_shot(r["t"], _pop(rng, 330.0 * 2 ** (seen / 12)), -13.0, f"car {seen} is on the scale", by["C2-rav4"])

@@ -48,7 +48,7 @@ CLAIMS = [
     claim(5, "axle", "visible", ("wheel",)),
     claim(5, "spreads", "event", ("wheel",), key="spread", to=True),
     claim(5, "wheels", "visible", ("lit wheels",)),
-    claim(5, "longer", "event", ("span line",), key="longer", to=True),
+    claim(5, "longer", "event", ("span line",), key="extended", to=True),
     claim(5, "span", "visible", ("bridge diagram",)),
     claim(6, "empty", "event", ("wheel",), key="loaded", to=False),
     claim(6, "down", "visible", ("wheel",)),

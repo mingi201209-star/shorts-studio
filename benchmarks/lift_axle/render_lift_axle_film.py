@@ -60,8 +60,8 @@ FILL = {}  # W at a metre, over the key's own (by shot)
 FOCUS = 0.30  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {}  # stops over the place's own exposure (by shot)
 BLUR_TURN = 36.0 / (30.58 * 0.375)  # a rolling wheel's ten hand holes are blurred over one whole pitch (36 degrees; the shutter alone gives 11.5): they pass at 0.85 of a pitch a frame and would seem to turn backward
-BODY = ("Truck frame", "Container", "Container irons", "Hoist", "Tail", "Bumper", "Cab guard", "Steps", "Drive fenders", "Side tanks", "Mud flaps", "Flap irons", "Cut frame", "Stand", "Rack", "Bridge", "Piers", "Slab")
-FINE = ("Hanger", "Beam", "Lift bracket", "Ride top", "Ride seat", "Lift top", "Lift seat", "Valve", "Steer axle", "Drive axles", "Model truck", "Bar frame", "Bar back", "Dial", "Dial post", "Counter", "Counter post", "W case", "Fuel frame", "Tyre stand", "Lift arm")
+BODY = ("Truck frame", "Container", "Container irons", "Hoist", "Tail", "Bumper", "Cab guard", "Steps", "Drive fenders", "Side tanks", "Mud flaps", "Flap irons", "Cut frame", "Spring cups", "Stand", "Scale deck", "Bridge", "Piers", "Slab")
+FINE = ("Hanger", "Beam", "Lift bracket", "Ride top", "Ride seat", "Lift top", "Lift seat", "Valve", "Steer axle", "Drive axles", "Bar frame", "Bar back", "Dial", "Dial post", "Counter", "Counter post", "W case", "Fuel frame", "Tyre stand")
 # (the rest has its own edges drawn, is cut by the saw, changes its shape, or is a mark: a bevel would eat it)
 
 
@@ -122,6 +122,7 @@ def build(source=None, samples=16, fx=True, trees=True):
     worn = {**ctx["realism"].report["wear"], **RL.wear_all([o for n, o in objs.items() if n not in marks], DAYLIGHT.wear, DAYLIGHT.wear_bump, DAYLIGHT.fine_detail)}  # (a material that has its wear is left as it is)
     LS.spare(ctx["realism"].rim.obj, objs)
     ctx["fades"] = LS.fades(objs)
+    ctx["rays"] = LS.rays(objs, ctx["fades"])  # (after the copies that fade are made)
     ctx["steady"] = {mt.name: n for mt in bpy.data.materials if (n := DL.steady(mt))}  # (every metal's roughness held on its own side of a mirror's edge: benchmarks/detail)
     ctx["emitters"] = LS.emitters([*objs.values(), *yards["Garage"]])
     ctx["cards"] = cards = GG.guard_after_reset(sc)  # (the last thing done to the scene: the factory settings above forget the card)
@@ -267,6 +268,7 @@ def pose_only(ctx, st):
         ctx["arrays"].pop(name, None)
         ctx.setdefault("local", {}).pop(name, None)
     LS.fade(ctx["objs"], ctx["fades"], st)
+    LS.to_size(ctx["rays"], st)
     road = st["set"] == "road"
     ctx["sc"].world = ctx["worlds"]["road" if road else "garage"]
     ctx["sc"].view_settings.exposure = (ROAD_EXPOSURE if road else DAYLIGHT.exposure) + EXPOSE.get(st["segment"], 0.0)

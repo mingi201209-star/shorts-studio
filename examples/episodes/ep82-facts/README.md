@@ -1,7 +1,7 @@
 # EP.82 · Why some trucks drive with a wheel in the air: the lift axle
 
-A dump truck on the road with one pair of wheels held off it, the same suspension sawn open on a piece of road in a garage, and a few diagrams: a load gauge, a weight bar with its cap, a model truck on a model bridge, four small cars on a scale's rack, a fuel gauge, a worn tyre. The number, the lift and the
-layout follow one product, Hendrickson's EXS13 Roll-Off Steerable; the truck round it is a typical one, without a make. The beam is a schematic: one beam turning on its hanger, where the EXS13 has a parallelogram of beams. Nothing here was measured, and nothing is a test of any one truck.
+A roll-off truck on the road with one axle's two wheels held off it, the same suspension sawn open on a piece of road in a garage, and a few diagrams: a load gauge, a weight bar with its cap, the same truck small on a model bridge, four crossovers on a weighbridge, a fuel gauge, a worn tyre. The number, the lift and the
+layout follow one product, Hendrickson's EXS13 Roll-Off Steerable, and so do its wheels: one tyre a side on a disc dished in, the only wheels its bulletin allows at 13,500 lb ([C], pages 52 and 53); the drive tandem alone has duals. The truck round it is a typical one, without a make. The beam is a schematic: one beam turning on its hanger, where the EXS13 has a parallelogram of beams. Nothing here was measured, and nothing is a test of any one truck.
 
 "Read" below means the document's own text was read (2026-12-30, for the episode's source package): the PDFs from their extracted text, the web pages as fetched. Anything less is said so. The documents were not fetched again while the film was built.
 
@@ -13,7 +13,7 @@ only if the new words fall where these do; otherwise the cuts are timed again.
 * [B] [Hendrickson, H769 Rev M (04-22), Truck Lift Axles Brochure (PDF)](https://micro.hendrickson-intl.com/Aftermarket/HDAW/pdfs/H769%20EX%20Lift%20Axle%20Family.pdf)
   — read. The EXS 13.5K: "Capacity: Up to 13,500 pounds", "Lift: 10 inches". Used to check [A] against, not for a number in the film.
 * [C] [Hendrickson, H819 Rev G (September 2026), COMPOSILITE EXS Installation and Preventive Maintenance (PDF)](https://www.hendrickson-intl.com/getattachment/d3fea218-9a1f-43ed-82e6-966c4d0fa4b5/H819.pdf)
-  — read. "INSPECTION OF ALL LIFT AND RIDE AIR SPRINGS FOR WEAR"; "The load carried by each axle must not exceed the rated capacity of the components involved"; Table 2-1, EXS roll-off 13.5K; Table 8-2, axle lift 6.0 to 10.0 inches with the ride air spring's extension.
+  — read. "INSPECTION OF ALL LIFT AND RIDE AIR SPRINGS FOR WEAR"; "The load carried by each axle must not exceed the rated capacity of the components involved"; Table 2-1, EXS roll-off 13.5K; Table 8-2, axle lift 6.0 to 10.0 inches with the ride air spring's extension; pages 52 and 53, the wheels: "Single wheels dished IN … at 13,500 LBS. AXLE RATING".
 * [D] [Hendrickson, OM-H754 Rev H (March 2021), Steerable Auxiliary Lift Axle Systems, Operation (PDF)](https://www.hendrickson-intl.com/getattachment/4f8b1a45-201f-4cb0-b96c-4064d48a0877/H754.pdf)
   — read. "DO NOT LOWER LIFT AXLE WHILE THE VEHICLE IS MOVING IN REVERSE OR TRAVELING AT MORE THAN 15 MPH"; "lift axle air springs"; "lift and ride air-springs".
 * [E] [Hendrickson, OM-H719 Rev D (August 2018), HAC Air Kits (PDF)](https://www.hendrickson-intl.com/getattachment/380340cf-0371-4aa7-966c-1b77e5cea43f/OM-H719d.pdf)
@@ -70,7 +70,7 @@ only if the new words fall where these do; otherwise the cuts are timed again.
 
 The cards: `13,500 LB CAPACITY` [A], `≈ 4 RAV4s` with `3,370 LB EACH` [M], `20,000 LB PER AXLE` [I] [J], `BRIDGE FORMULA` with the formula [I] [J], `DRAG + WEAR` [K] [L], `RIDE SPRING` and `LIFT SPRING` [C] [D] [F] [G], `8.5 IN LIFT` with `±1 IN` [A], `LIFT AXLE` [A] [C].
 
-Drawn, not sourced: the truck, its box and its load; the beam's 42-inch arm and so its 11.7 degrees; the gauges' scales, which have ticks and no figures; how high the weight bar stands in G3 (under the cap with the axle, over it without: a sketch, 0.86 and 1.15 of the cap); how fast the air's arrows run; the dotted line on the road; the ground speed, 14.9 mph
+Drawn, not sourced: the truck, its box and its load; the four cars' faces (a RAV4's outer sizes, no badge); the beam's 42-inch arm and so its 11.7 degrees; the gauges' scales, which have ticks and no figures; how high the weight bar stands in G3 (under the cap with the axle, over it without: a sketch, 0.86 and 1.15 of the cap); how fast the air's arrows run; the dotted line on the road; the ground speed, 14.9 mph
 in every road shot, because the last one moves the axle while the truck rolls and [D] allows that up to 15.
 
 ## Where the documents disagree
@@ -83,13 +83,14 @@ Every number and every word for the mechanism was held against the other documen
 | 2 | What 13,500 lb is | [A] "Capacity: 13,500 pounds" | [B] "Up to 13,500 pounds" | The load it may carry, not a weight it lifts: "carries its share", card `13,500 LB CAPACITY`. |
 | 3 | The Bridge Formula's middle term | [I] and [J]: 12N | the text layer of an older scanned pamphlet reads 22N | 12N + 36. It gives [J]'s own example, 500 [30 + 36 + 36] = 51,000 lb for 3 axles over 20 ft; 22N does not. |
 | 4 | Where the 20,000 lb holds | [I] (c): any one axle | [I] (a), (h), (i) and [J]: the Interstate system and reasonable access to it; permits; grandfathered and higher state limits | "On U.S. interstates", and no more than that. |
-| 5 | What L and N are | [I] (e): two or more consecutive axles | [J]: a single axle is all axles within 40 in, a tandem 40 to 96 in | "axle count and spacing"; the diagram shows 3 to 4 axles and 20 to 25 ft. |
+| 5 | What L and N are | [I] (e): two or more consecutive axles | [J]: a single axle is all axles within 40 in, a tandem 40 to 96 in | "axle count and spacing"; the diagram shows 3 to 4 axles and the formula's figures at 20 and 25 ft. The truck in it is the film's own, 19.6 ft over three axles and 26.7 over four; no weight is said to be its. |
 | 6 | What a RAV4 weighs | [M] 3,370 lb, LE with front-wheel drive | [M] the other trims, up to 4,300 lb; [O] the average new vehicle, 4,371 lb of inertia weight, another measure | 3,370 only, as `3,370 LB EACH`, and "about four". |
 | 7 | What the springs are called | [C] [D] "lift and ride air springs" | [F] "air suspension air springs" and "air lift air springs"; [G] "ride air springs" and "lift air springs" | "ride spring" and "lift spring". |
 | 8 | The beam's shape | [A] "Inset parallelogram beams" | [G] and [H]: a beam that turns on a hanger's pivot | One beam on one pivot: a schematic, not the EXS13's service drawing. |
 | 9 | Moving the axle on the road | [D] not above 15 mph, nor in reverse | [F] raised while unloaded or partly loaded; [K] raised when empty | The axle moves only while the truck stands, or at 14.9 mph at most (J4). |
 | 10 | The name | [A] [C] [K] "lift axle" | none differs | `LIFT AXLE`, said in the tenth line only. |
 | 11 | When it is up | [F] unloaded or partly loaded, while the others are not overloaded | [K] when empty or light enough for the fixed axles | "a loaded truck needs it down, and an empty truck doesn't". |
+| 12 | Its wheels | [C] pages 52 and 53: "Single wheels dished IN … at 13,500 LBS. AXLE RATING" | [B] shows dual wheels too, on another product (LKT 25K) | One tyre a side, its disc dished in, on every picture of the lift axle; duals on the drive tandem only. |
 
 ## Worked out here
 

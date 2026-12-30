@@ -1,4 +1,4 @@
-"""EP.82. The liftable axle (beam, hanger, ride and lift springs, dropped axle, dual wheels, valve), the roll-off truck that carries it and the
+"""EP.82. The liftable axle (beam, hanger, ride and lift springs, dropped axle, single wheels, valve), the roll-off truck that carries it and the
 film's diagram props, as plain numpy meshes (no Blender).
 
 Real size, in metres. Three frames: the truck's (EP.74's: x across, + right; y forward; z up from the road), the axle's own (the same axes, its
@@ -33,7 +33,7 @@ RAIL = (0.80, 1.055)  # the frame rails, bottom and top
 SEAT_Z, NOSE_Z, NOSE_Y = 0.470, 0.548, ARM + 0.333  # the ride spring's seat, the lift spring's seat and where it sits
 SEAT_T, TOP_T, RIDE_T = 0.012, 0.022, 0.030  # the springs' lower and upper plates (the ride spring's upper one is thicker: its air comes in through its edge)
 RIDE_PORT = 0.783  # and that high, from the front, just under the rail
-RIDE = dict(lobes=3, neck=0.084, arc=0.106)
+RIDE = dict(lobes=3, neck=0.076, arc=0.122)  # (three deep folds: at 0.084 and 0.106 the spring stood nearly straight at its running height, and read as an oil drum)
 LIFT = dict(lobes=2, neck=0.060, arc=0.100)
 LIFT_TOP = 0.671  # the lift spring's upper plate, its under side (it hangs on a bracket under the rail)
 TAIL_Y, NOSE_CUT = -5.00 - YL, 4.50  # the frame's rear end, and where the cutaway's frame is sawn off in front (axle's frame)
@@ -276,11 +276,11 @@ def axle():
     path = [(-x, 0.0, z) for x, z in half[:0:-1]] + [(x, 0.0, z) for x, z in half]
     out = [tube(bend(path, 0.07, 8), 0.0635, 40)]
     for s in (-1, 1):
-        spindle = [(0.060, 0.640), (0.060, 0.700), (0.046, 0.720), (0.046, 0.830), (0.034, 0.870), (0.034, 1.008), (0.0275, 1.010), (0.0275, 1.046), (0.024, 1.050)]
+        spindle = [(0.060, 0.640), (0.060, 0.786), (0.046, 0.800), (0.046, 0.890), (0.034, 0.925), (0.034, 1.008), (0.0275, 1.010), (0.0275, 1.046), (0.024, 1.050)]
         out.append(turned([(r, s * x) for r, x in spindle][::s], 40, (0, 0, AXLE_Z), 0))
-        plate = lathe([(0.058, s * 0.655), (0.214, s * 0.655), (0.214, s * 0.6605), (0.058, s * 0.6605)][::s], 72, 0, (0, 0, AXLE_Z))
+        plate = lathe([(0.058, s * 0.775), (0.214, s * 0.775), (0.214, s * 0.7805), (0.058, s * 0.7805)][::s], 72, 0, (0, 0, AXLE_Z))
         out.append(plate)
-        out.append(tube([(s * 0.560, -0.115, AXLE_Z - 0.09), (s * 0.654, -0.115, AXLE_Z - 0.09)], 0.036, 20))  # the brake's wheel cylinder flange
+        out.append(tube([(s * 0.590, -0.115, AXLE_Z - 0.09), (s * 0.7745, -0.115, AXLE_Z - 0.09)], 0.030, 20))  # the tube of the brake's cam
     return merged(*out)
 
 
@@ -289,8 +289,8 @@ def axle_nut():
 
 
 def drums():
-    """A cast drum inside each inner wheel, bolted behind its disc (the right-hand one, about the hub)."""
-    return moved(TG.drum(), (-0.2825, 0, 0))
+    """The lift axle's cast drum, bolted to the back of the hub's flange, right behind the wheel's one disc (the right-hand one, about the hub)."""
+    return moved(TG.drum(), (-0.1644, 0, 0))
 
 
 def spring_plates(kind):
@@ -331,8 +331,9 @@ LOBE_ROWS, LOBE_COLS = 17, 96
 
 def bellows(kind, turned_up, fill):
     """One spring's rubber (right-hand side, the axle's frame) between its two plates, with the beam turned up by `turned_up` radians and the
-    spring filled 0..1. The lobes' rubber keeps its length: pressed together they stand out, drawn apart they go slim; without air the
-    skin sinks in and gathers in folds. Returns (V, F, rings): rings, the (y, z, tilt, radius) of the steel hoops between the lobes."""
+    spring filled 0..1. The lobes are moulded: their rubber keeps its length, so pressed together they stand out and drawn apart they go slim, and they
+    stay lobes without air. Then the skin hangs: every lobe sags on the band under it, sinks in and gathers in creases. Returns (V, F, rings):
+    rings, the (y, z, tilt, radius) of the bands between the lobes."""
     K = RIDE if kind == "ride" else LIFT
     y0 = 0.0 if kind == "ride" else NOSE_Y
     low = turned_point(y0, (SEAT_Z if kind == "ride" else NOSE_Z) + TINY + SEAT_T + TINY, turned_up)
@@ -341,8 +342,10 @@ def bellows(kind, turned_up, fill):
     a0 = -turned_up
     chord = math.dist(low, high) / n
     power = 2.0 + 2.6 * max(0.0, min(1.0, (0.085 - chord) / 0.055))
-    limp = 0.42 + 0.50 * max(0.0, min(1.0, (0.095 - chord) / 0.060))
-    out = _bulge(chord, K["arc"], power) * (limp + (1 - limp) * fill)
+    drawn = max(0.0, min(1.0, (chord - 0.040) / 0.050))  # 0 pressed flat, 1 at its running height: only there is there room to sag
+    empty = 1.0 - fill
+    limp = 1.0 - empty * ((0.08 + 0.20 * drawn) if kind == "ride" else (0.58 - 0.50 * max(0.0, min(1.0, (0.095 - chord) / 0.060))))
+    out = _bulge(chord, K["arc"], power) * limp
     # the middle line leaves each plate square to it
     d = math.dist(low, high)
     p0, p3 = np.array(low), np.array(high)
@@ -359,11 +362,13 @@ def bellows(kind, turned_up, fill):
             c = (1 - s) ** 3 * p0 + 3 * s * (1 - s) ** 2 * p1 + 3 * s * s * (1 - s) * p2 + s**3 * p3
             tilt = a0 * (1 - s) ** 1.0
             stands = max(0.0, 1 - abs(u) ** power) ** (1 / power)
-            r = neck + out * stands
-            fold = (1 - fill) * 0.0075 * stands * (0.5 + 0.5 * np.cos(11 * phi + 1.7 * i)) if fill < 1 else 0.0
-            q = r - fold
+            # creases: broad ones that wander from lobe to lobe, deepest where the skin stands out most
+            crease = (0.5 + 0.5 * np.cos(7 * phi + 2.1 * i + 0.9 * np.sin(2 * phi + i))) ** 2 + 0.45 * (0.5 + 0.5 * np.cos(17 * phi - 1.3 * i + 1.7 * np.sin(3 * phi)))
+            fold = empty * (0.0050 + 0.0045 * drawn) * stands * crease
+            sag = empty * drawn * 0.24 * chord * stands * (0.80 + 0.20 * np.cos(3 * phi + 1.1 * i))  # (down along the middle line)
+            q = neck + out * stands - fold
             x, f = q * np.cos(phi), q * np.sin(phi)
-            rows.append(np.stack([BEAM_X + x, c[0] + f * math.cos(tilt), c[1] + f * math.sin(tilt)], 1))
+            rows.append(np.stack([BEAM_X + x, c[0] + f * math.cos(tilt) + sag * math.sin(tilt), c[1] + f * math.sin(tilt) - sag * math.cos(tilt)], 1))
             if j == 0 and i > 0:
                 rings.append((c[0], c[1], tilt, neck))
     m = len(rows)
@@ -373,7 +378,7 @@ def bellows(kind, turned_up, fill):
 
 
 def hoops(rings, r=0.0062):
-    """The steel hoops that hold the rubber in between two lobes."""
+    """The bands that hold the rubber in between two lobes: wound cord under the same black rubber, not bare steel."""
     out, a = [], np.linspace(0, 2 * math.pi, 73)[:-1]
     b = np.linspace(0, 2 * math.pi, 11)[:-1]
     for y, z, tilt, neck in rings:
@@ -507,22 +512,30 @@ def tyre_shell():
 
 @functools.lru_cache(maxsize=None)
 def whole_wheel():
-    """{piece: mesh} of the lift axle's right-hand dual about its hub: EP.74's tyres and polished discs, its nuts, the drum behind them."""
+    """{piece: mesh} of a drive axle's right-hand dual about its hub: EP.74's tyres and polished discs, its nuts, the drum behind them."""
     W = TG.wheel_pieces(True)
-    return {"tyre": W["tyre"], "rim": W["rim"], "nuts": W["nuts"], "drum": drums()}
+    return {"tyre": W["tyre"], "rim": W["rim"], "nuts": W["nuts"], "drum": moved(TG.drum(), (-0.2825, 0, 0))}
+
+
+@functools.lru_cache(maxsize=None)
+def single_wheel():
+    """{piece: mesh} of the lift axle's right-hand wheel about its hub. One tyre a side: at 13,500 lb Hendrickson allows single wheels only, "dished IN" (H819,
+    pages 52 and 53). So one 11R22.5 on a polished disc whose deep side faces out, its nuts, and the drum right behind it."""
+    return {"tyre": TG.tyre(), "rim": TG.rim(True), "nuts": TG.lug_nuts(True), "drum": drums()}
 
 
 def hub_loop():
-    """The hub in section (radius, along the axle from the outer wheel's middle plane). The drum sits flat on the back of its flange, round its neck."""
-    return [(0.0860, -0.1015), (0.0860, -0.1221), (0.1600, -0.1223), (0.1600, -0.2197), (0.0860, -0.2199), (0.0860, -0.2402), (0.1620, -0.2404), (0.1620, -0.2623), (0.0795, -0.2623), (0.0780, -0.3280), (0.0780, -0.3420),
-            (0.0627, -0.3420), (0.0627, -0.3080), (0.0560, -0.3075), (0.0560, -0.1375), (0.0552, -0.1370), (0.0552, -0.1015)]
+    """The hub in section (radius, along the axle from the wheel's middle plane): its pilot through the disc, the flange behind it, the barrel over the two bearings.
+    The drum sits flat on the back of the flange, round its neck."""
+    return [(0.0860, -0.1015), (0.0860, -0.1221), (0.1620, -0.1223), (0.1620, -0.1442), (0.0795, -0.1442), (0.0780, -0.2100), (0.0780, -0.2820),
+            (0.0627, -0.2820), (0.0627, -0.2480), (0.0560, -0.2475), (0.0560, -0.1375), (0.0552, -0.1370), (0.0552, -0.1015)]
 
 
 def bearings():
     """The hub's two tapered roller bearings on the spindle."""
     inner = DG.roller_bearing(92.4, 125.0, 30.0, 22, "tapered", axis="x", detail=0.5)
     outer = flipped(DG.roller_bearing(68.4, 110.0, 30.0, 18, "tapered", axis="x", detail=0.5))
-    return merged(real(inner, (-0.3245, 0, 0)), real(outer, (-0.1185, 0, 0)))
+    return merged(real(inner, (-0.2645, 0, 0)), real(outer, (-0.1185, 0, 0)))
 
 
 def hub_cap():
@@ -534,30 +547,25 @@ PHASE = 18.0  # degrees the sawn wheel is turned, so that the saw passes between
 
 @functools.lru_cache(maxsize=None)
 def sawn_wheel():
-    """The near dual sawn upright through its middle, the front half gone: {piece: (V, F, slots)}, slot 1 a sawn face. Right-hand side."""
+    """The near wheel sawn upright through its middle, the front half gone: {piece: (V, F, slots)}, slot 1 a sawn face. Right-hand side."""
     on = lambda VF: turn(VF, "x", PHASE)  # noqa: E731
-    T, W = tyre_shell(), TG.rim(True)
-    dx = INNER_X - OUTER_X
-    wheel = pieces(W, lambda P: np.hypot(P[:, 1], P[:, 2]).max() > 0.2)  # the barrel and the disc (the hub is drawn in full below)
-    inner = flipped(wheel)
-    out = {"tyre": saw(on(merged(T, moved(T, (dx, 0, 0))))), "rim": saw(on(merged(wheel, moved(inner, (dx, 0, 0))))), "hub": saw(lathe(hub_loop(), 96, 0)), "bearings": saw(bearings()),
-           "cap": saw(hub_cap()), "drum": saw(drums()), "nuts": saw(on(TG.lug_nuts(True)))}
-    return out
+    wheel = pieces(TG.rim(True), lambda P: np.hypot(P[:, 1], P[:, 2]).max() > 0.2)  # the barrel and the disc (the hub is drawn in full below)
+    return {"tyre": saw(on(tyre_shell())), "rim": saw(on(wheel)), "hub": saw(lathe(hub_loop(), 96, 0)), "bearings": saw(bearings()),
+            "cap": saw(hub_cap()), "drum": saw(drums()), "nuts": saw(on(TG.lug_nuts(True)))}
 
 
 def tyre_steel():
     """What a radial tyre has inside, on the sawn face: two belts under the tread, a bundle of wire in each bead (thin plates on the cut)."""
     out = []
-    for x0 in (0.0, INNER_X - OUTER_X):
-        for s in (1, -1):
-            for r, half in ((0.5005, 0.082), (0.4960, 0.092)):
-                xs = np.linspace(-half, half, 15)
-                top = [(x0 + x, s * (r - 0.0042 * (x / 0.1) ** 2)) for x in xs]
-                low = [(x, z - s * 0.0017) for x, z in top[::-1]]
-                P = top + low
-                out.append(prism(P if s > 0 else P[::-1], 1, 0.0008, 0.0013))
-            for b in (-0.1005, 0.1005):
-                out.append(prism([(x0 + b + 0.0072 * math.cos(q), s * 0.3060 + 0.0072 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 13)[:-1]], 1, 0.0008, 0.0014))
+    for s in (1, -1):
+        for r, half in ((0.5005, 0.082), (0.4960, 0.092)):
+            xs = np.linspace(-half, half, 15)
+            top = [(x, s * (r - 0.0042 * (x / 0.1) ** 2)) for x in xs]
+            low = [(x, z - s * 0.0017) for x, z in top[::-1]]
+            P = top + low
+            out.append(prism(P if s > 0 else P[::-1], 1, 0.0008, 0.0013))
+        for b in (-0.1005, 0.1005):
+            out.append(prism([(b + 0.0072 * math.cos(q), s * 0.3060 + 0.0072 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 13)[:-1]], 1, 0.0008, 0.0014))
     return merged(*out)
 
 
@@ -575,9 +583,13 @@ def rails(y0, y1, truck=False):
 
 
 def frame_cut():
-    """The cutaway's piece of the frame: from the truck's tail to where it is sawn off in front of the drive tandem, with the cups over the drive springs."""
-    cups = [turned([(0.135, 0.79), (0.135, 0.93), (0.110, 0.945)], 32, (s * 0.46, y, 0)) for y in DRIVES for s in (-1, 1)]
-    return merged(rails(TAIL_Y, NOSE_CUT), *cups)
+    """The cutaway's piece of the frame: from the truck's tail to where it is sawn off in front of the drive tandem."""
+    return rails(TAIL_Y, NOSE_CUT)
+
+
+def spring_cups():
+    """The cups on that frame that the drive springs push up into: where those springs are left out, so are their cups."""
+    return merged(*(turned([(0.135, 0.79), (0.135, 0.93), (0.110, 0.945)], 32, (s * 0.46, y, 0)) for y in DRIVES for s in (-1, 1)))
 
 
 def rail_bolts():
@@ -909,67 +921,51 @@ def bar_needle():
 
 
 def model_axle():
-    """One axle by itself, seen from behind, at 0.42 of its size: {piece: mesh}, standing on the origin's plane."""
-    k, W = 0.42, whole_wheel()
-    put = lambda VF: moved(both(moved(VF, (OUTER_X, 0, 0))), (0, 0, R * k + TINY), k)  # noqa: E731
-    V = moved(merged(tube([(-0.70, 0, 0), (0.70, 0, 0)], 0.0635, 28), turned([(0.0, -0.18), (0.10, -0.17), (0.185, -0.08), (0.20, 0.0), (0.185, 0.08), (0.10, 0.17), (0.0, 0.18)], 36, axis=1)), (0, 0, R * k + TINY), k)
-    return {"tyres": put(W["tyre"]), "rims": put(merged(W["rim"], W["nuts"])), "tube": V}
+    """One axle by itself, seen from behind, at 0.42 of its size: {piece: mesh}, standing on the origin's plane. It is the film's own: the dropped tube and its single wheels."""
+    k, W = MODEL_K, single_wheel()
+    down = lambda VF: moved(VF, (0, 0, TINY - TINY * MODEL_K), k)  # noqa: E731  (its tyres' foot a fifth of a millimetre over the floor, as everything here stands)
+    put = lambda VF: down(both(moved(VF, (OUTER_X, 0, AXLE_Z))))  # noqa: E731
+    return {"tyres": put(W["tyre"]), "rims": put(merged(W["rim"], W["nuts"], hub_cap())), "tube": down(merged(axle(), both(moved(W["drum"], (OUTER_X, 0, AXLE_Z)))))}
 
 
-# the bridge: a girder span on two piers, one foot of road = FOOT of the model
-FOOT, DECK_Z, WHEEL_R = 0.072, 0.660, 0.118
-AXLES_FT = (20.0, 4.5, 0.0, -5.0)  # the group's axles, feet ahead of the rear drive axle; the last one is the lift axle
-AXLE_X0 = 0.560  # where the rear drive axle stands on the model (x to the right: the truck faces left)
+MODEL_K = 0.42
+MODEL_SEAT = (MODEL_K * BEAM_X, MODEL_K * (DROP_Z + 0.0635))  # where a spring would press on its tube (x to one side, z)
 
 
-def bridge_x(ft):
-    return AXLE_X0 - ft * FOOT
+# the bridge: a girder span on two piers, and the film's own truck standing on it at TRUCK_K of its size, its front to the left
+DECK_Z, DECK_HALF, DECK_END = 0.660, 0.325, 1.250
+TRUCK_K, TRUCK_X = 0.235, -0.015  # (the truck's middle stands over the bridge's)
+
+
+def bridge_x(y):
+    """Where a point y metres along the truck stands on the bridge (x to the right)."""
+    return TRUCK_X - TRUCK_K * y
+
+
+def span_x(feet):
+    """Where the dimension line's rear end stands when the axles counted span `feet`: it runs back from the steer axle, meets the rear drive axle at 20
+    and the lift axle at 25 (the picture's own truck has 19.6 and 26.7 ft there; the bar's figures are the formula's, at 20 and 25)."""
+    front, rear, last = TG.STEER_Y, YL + min(DRIVES), YL
+    return bridge_x(front + (rear - front) * feet / 20.0 if feet <= 20.0 else rear + (last - rear) * (feet - 20.0) / 5.0)
 
 
 def bridge():
     """Deck, kerbs, two girders with stiffeners, two piers."""
-    a, b, z = -1.22, 1.22, DECK_Z
-    out = [box((a, -0.200, z - 0.030), (b, 0.200, z)), *[box((a, s * 0.200 - 0.008, z - 0.040), (b, s * 0.200 + 0.008, z + 0.022)) for s in (-1, 1)]]
+    a, b, z, w = -DECK_END, DECK_END, DECK_Z, DECK_HALF
+    out = [box((a, -w, z - 0.030), (b, w, z)), *[box((a, s * w - 0.008, z - 0.040), (b, s * w + 0.008, z + 0.022)) for s in (-1, 1)]]
     for s in (-1, 1):
-        y = s * 0.130
+        y = s * (w - 0.070)
         out += [box((a + 0.02, y - 0.004, z - 0.170), (b - 0.02, y + 0.004, z - 0.029)), box((a + 0.02, y - 0.030, z - 0.180), (b - 0.02, y + 0.030, z - 0.168)), box((a + 0.02, y - 0.030, z - 0.041), (b - 0.02, y + 0.030, z - 0.029))]
         out += [box((x - 0.004, y - 0.028, z - 0.169), (x + 0.004, y + 0.028, z - 0.040)) for x in np.linspace(a + 0.10, b - 0.10, 13)]
     return merged(*out)
 
 
 def piers():
-    z, out = DECK_Z - 0.1802, []
-    for x in (-1.06, 1.06):
-        out += [prism([(x - 0.105, 0.045), (x + 0.105, 0.045), (x + 0.070, z - 0.008), (x - 0.070, z - 0.008)], 1, -0.190, 0.190), box((x - 0.150, -0.240, TINY), (x + 0.150, 0.240, 0.046))]
-        out += [box((x - 0.045, y - 0.026, z - 0.0085), (x + 0.045, y + 0.026, z)) for y in (-0.130, 0.130)]  # a bearing under each girder
+    z, w, out = DECK_Z - 0.1802, DECK_HALF - 0.010, []
+    for x in (-1.08, 1.08):
+        out += [prism([(x - 0.105, 0.045), (x + 0.105, 0.045), (x + 0.070, z - 0.008), (x - 0.070, z - 0.008)], 1, -w, w), box((x - 0.150, -w - 0.050, TINY), (x + 0.150, w + 0.050, 0.046))]
+        out += [box((x - 0.045, y - 0.026, z - 0.0085), (x + 0.045, y + 0.026, z)) for y in (0.070 - DECK_HALF, DECK_HALF - 0.070)]  # a bearing under each girder
     return merged(*out)
-
-
-def bridge_axle():
-    """One axle of the model group: two wheels and their tube, about its own middle (the axle lies along y)."""
-    r = WHEEL_R
-    tyre = [(0.62 * r, -0.026), (0.93 * r, -0.030), (r, -0.022), (r, 0.022), (0.93 * r, 0.030), (0.62 * r, 0.026)]
-    return merged(*[lathe(tyre, 72, 1, (0, s * 0.135, 0)) for s in (-1, 1)])
-
-
-def bridge_hub():
-    r = WHEEL_R
-    disc = [(0.0, -0.022), (0.20 * r, -0.024), (0.24 * r, -0.012), (0.50 * r, -0.008), (0.62 * r, -0.024), (0.62 * r, 0.024), (0.0, 0.022)]
-    return merged(*[lathe(disc if s < 0 else [(q, -y) for q, y in disc[::-1]], 48, 1, (0, s * 0.135, 0)) for s in (-1, 1)], tube([(0, -0.12, 0), (0, 0.12, 0)], 0.014, 16))
-
-
-def bridge_truck():
-    """The truck over the model's axles, a cut-out of plate: hood, cab, frame and an open box (x to the right; its axles' line at z = 0)."""
-    f = lambda ft, z: (bridge_x(ft), z)  # noqa: E731
-    P = [f(23.2, -0.028), f(23.2, 0.120), f(22.6, 0.178), f(18.6, 0.200), f(17.6, 0.330), f(16.9, 0.348), f(12.2, 0.348), f(12.0, 0.330), f(12.0, 0.070), f(11.2, 0.070), f(11.2, 0.255), f(-7.6, 0.255), f(-7.6, 0.070), f(-7.0, 0.045), f(-7.0, 0.012), f(17.4, 0.012), f(18.0, -0.028)]
-    plate = prism(P, 1, -0.045, 0.045)
-    legs = [box((bridge_x(q) - 0.022, -0.050, -0.0145), (bridge_x(q) + 0.022, 0.050, 0.013)) for q in AXLES_FT[:3]]
-    return merged(plate, *legs)
-
-
-def lift_arm():
-    """The model's own small beam from the frame to the lift axle (about the pivot at its front end, pointing back)."""
-    return merged(box((0.0, -0.030, -0.011), (0.120, 0.030, 0.011)))
 
 
 def counter_case():
@@ -1015,29 +1011,30 @@ def signpost(high, w=0.012):
     return merged(*out, box((-0.24, -0.09, TINY), (0.24, 0.17, 0.012)))
 
 
-RACK = (0.545, 0.850)  # the two shelves' tops
-SUV_K, SUV_AT = 0.100, ((-0.262, RACK[1]), (0.262, RACK[1]), (-0.262, RACK[0]), (0.262, RACK[0]))
+# the scale the four cars drive onto: a low steel deck on the yard, as big as a weighbridge
+SCALE_TOP, SCALE_X, SCALE_Y = 0.110, (-5.05, 5.05), (-7.30, 2.60)
+CAR_AT = ((-2.50, 0.55), (2.50, 0.55), (-2.50, -4.85), (2.50, -4.85))  # the cars' middles on it (x, y): two behind, two before
 
 
-def rack():
-    """The scale's platform: two shelves for four cars, on one base."""
-    out = [box((-0.545, -0.150, z - 0.016), (0.545, 0.150, z)) for z in RACK]
-    out += [box((x - 0.012, y - 0.012, 0.075), (x + 0.012, y + 0.012, RACK[1] - 0.015)) for x in (-0.528, 0.528) for y in (-0.132, 0.132)]
-    out += [box((-0.60, -0.23, 0.030), (0.60, 0.23, 0.077)), *[turned([(0.030, TINY), (0.030, 0.012), (0.016, 0.031)], 20, (x, y, 0)) for x in (-0.52, 0.52) for y in (-0.17, 0.17)]]
+def scale_deck():
+    """Steel plates on a sill, a gap round every plate, a ramp's edge all round."""
+    (a, b), (c, d), z = SCALE_X, SCALE_Y, SCALE_TOP
+    out = [box((a, c, TINY), (b, d, z - 0.020))]
+    xs, ys = np.linspace(a, b, 5), np.linspace(c, d, 3)
+    out += [box((x0 + 0.012, y0 + 0.012, z - 0.021), (x1 - 0.012, y1 - 0.012, z)) for x0, x1 in zip(xs, xs[1:]) for y0, y1 in zip(ys, ys[1:])]
     return merged(*out)
 
 
-# a small crossover (a clean silhouette, no maker's face or badge): x forward, y left, metres
+# a compact crossover, 1:1, of a RAV4's length, width, height and wheelbase and of its build: two boxes, squared arches in black, a raked screen, rails on
+# its roof. Its face is nobody's: no badge, no letters. x forward, y left, z up from the road, metres.
 LONG, BROAD, TALL, BASE = 4.60, 1.855, 1.70, 2.69
-SIDE = [(-2.27, 0.42), (-2.30, 0.62), (-2.28, 0.98), (-2.20, 1.14), (-1.99, 1.52), (-1.83, 1.645), (-1.20, 1.695), (-0.30, 1.690), (0.22, 1.640), (0.98, 1.155), (1.25, 1.085), (1.95, 0.985), (2.20, 0.880), (2.29, 0.700), (2.28, 0.430), (2.14, 0.300), (-2.10, 0.300)]
-SIDE_GLASS = [(-1.86, 1.20), (-1.66, 1.545), (-1.15, 1.590), (-0.30, 1.585), (0.14, 1.545), (0.80, 1.135), (0.62, 1.120), (-1.10, 1.145)]
-WHEELS_X = (-BASE / 2 - 0.02, BASE / 2 - 0.02)
+CAR_R, CAR_X = 0.356, (-1.325, 1.365)  # its tyres, its axles
 
 
 def _poly(x, z, P):
     """Signed distance to a closed polygon, minus inside."""
     P = np.asarray(P, float)
-    d, inside = np.full(x.shape, 1e9), np.zeros(x.shape, bool)
+    d, inside = np.full(np.shape(x), 1e9), np.zeros(np.shape(x), bool)
     for (ax, az), (bx, bz) in zip(P, np.roll(P, -1, 0)):
         ex, ez, wx, wz = bx - ax, bz - az, x - ax, z - az
         t = np.clip((wx * ex + wz * ez) / (ex * ex + ez * ez), 0, 1)
@@ -1046,55 +1043,208 @@ def _poly(x, z, P):
     return np.where(inside, -d, d)
 
 
-def _smax(a, b, k):
-    h = np.clip(0.5 - 0.5 * (b - a) / k, 0, 1)
-    return b * (1 - h) + a * h + k * h * (1 - h)
+def _round(P, r):
+    """Signed distance to a polygon whose corners are rounded with radius r (its edges stay where they are)."""
+    A = np.asarray(P, float)
+    if ((np.roll(A[:, 0], -1) - A[:, 0]) * (np.roll(A[:, 1], -1) + A[:, 1])).sum() > 0:
+        A = A[::-1]
+    e = np.roll(A, -1, 0) - A
+    n = np.stack([-e[:, 1], e[:, 0]], 1) / np.linalg.norm(e, axis=1, keepdims=True)  # inward
+    m = np.roll(n, 1, 0)
+    In = A + r * (n + m) / (1 + (n * m).sum(1, keepdims=True))
+    return lambda u, v: _poly(u, v, In) - r
 
 
-def _suv_f(P):
+_LOW = _round([(-2.10, 0.255), (-2.27, 0.40), (-2.30, 0.60), (-2.29, 0.86), (-2.23, 1.06), (-2.15, 1.215), (0.70, 1.150), (1.30, 1.110), (1.86, 1.035), (2.13, 0.965), (2.245, 0.850), (2.30, 0.66), (2.29, 0.42), (2.17, 0.255)], 0.050)
+_TOP = _round([(-2.17, 1.00), (-2.15, 1.20), (-1.985, 1.50), (-1.90, 1.625), (-1.60, 1.680), (-0.75, 1.700), (-0.05, 1.675), (0.21, 1.620), (1.16, 1.075), (1.10, 1.00)], 0.045)
+_PLAN = _round([(2.30, -0.52), (2.30, 0.52), (2.235, 0.735), (2.09, 0.865), (1.75, 0.918), (0.9, BROAD / 2), (-1.4, BROAD / 2), (-2.00, 0.900), (-2.20, 0.815), (-2.295, 0.640), (-2.295, -0.640), (-2.20, -0.815), (-2.00, -0.900), (-1.4, -BROAD / 2), (0.9, -BROAD / 2), (1.75, -0.918), (2.09, -0.865), (2.235, -0.735)], 0.10)
+_ARCH = _round([(-0.505, -0.30), (-0.505, 0.02), (-0.415, 0.270), (-0.235, 0.440), (0.235, 0.440), (0.415, 0.270), (0.505, 0.02), (0.505, -0.30)], 0.085)
+_soft = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))  # noqa: E731
+
+
+def _arch(x, z):
+    """Signed distance to the nearer wheel's arch, at the edge of its black cladding."""
+    return _ARCH(np.abs(x - sum(CAR_X) / 2) - BASE / 2, z - CAR_R)
+
+
+def _car_f(P):
+    """The crossover's skin as one smooth solid."""
     x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
-    half = BROAD / 2 - 0.030 * np.clip((np.abs(x) - 1.45) / 0.85, 0, 1) ** 2 * 6 - np.clip(z - 1.02, 0, None) * 0.30 - 0.05 * np.clip((0.55 - z) / 0.3, 0, 1) ** 2
-    half = half + 0.018 * np.exp(-(((z - 0.98) / 0.05) ** 2))  # a shoulder line
-    f = _smax(_poly(x, z, SIDE), y - half, 0.10)
-    for w in WHEELS_X:
-        f = _smax(f, 0.405 - np.hypot(x - w, z - 0.350), 0.02)
-    return f
+    bow = y * y * (0.115 * _soft(0.0, 0.9, x) - 0.075 * _soft(-1.2, -1.9, x))  # the screens and the nose are bowed
+    crown = 0.060 * (y / 0.9) ** 2 * _soft(0.6, 1.3, x) - 0.012 * np.exp(-(((y - 0.56) / 0.10) ** 2)) * _soft(0.9, 1.4, x)  # the bonnet falls off to its wings, a crease on each side
+    low = _LOW(x + 0.45 * bow, z + crown)
+    side = 0.020 * np.exp(-(((z - 1.000) / 0.055) ** 2)) - 0.014 * np.exp(-(((z - 0.76) / 0.12) ** 2)) - 0.060 * np.clip((0.50 - z) / 0.25, 0, 1) ** 2 - 0.35 * np.clip(z - 1.06, 0, None)  # shoulder, hollow doors, sill
+    flare = 0.024 * _soft(0.17, 0.02, _arch(x, z))
+    low = TG.smax(low, _PLAN(x, y) - side - flare, 0.045)
+    top = TG.smax(_TOP(x + bow, z), y - (0.835 - 0.40 * (z - 1.12) - 0.05 * _soft(-1.0, -2.0, x) - 0.06 * _soft(0.3, 1.1, x)), 0.075)
+    f = TG.smin(low, top, 0.030)
+    well = TG.smax(_arch(x, z) + 0.062, 0.56 - y, 0.02)
+    return TG.smax(f, -well, 0.012)
+
+
+def _grad(f, V, e=1e-3):
+    return np.stack([(f(V + d) - f(V - d)) / (2 * e) for d in np.eye(3) * e], -1)
+
+
+def _outward(V):
+    g = _grad(_car_f, V)
+    return g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
+
+
+def _shift(piece, d):
+    """A patch of the skin set d metres out of it (in, if minus), with the walls that close the step (none down the car's middle, where its other half begins)."""
+    V, F = piece
+    N = _outward(V)
+    W, E, M = TG._skirt(V, F, N, *((d, 0.0) if d > 0 else (0.0, d)))
+    return TG._joined((V + d * N, F, N), (W, E[np.abs(W[E][:, :, 1]).max(1) > 2e-3], M))
+
+
+def _creased(VF, deg=34.0):
+    """A mesh for custom normals: every triangle has its own corners, smooth where its neighbours stand within `deg` of it."""
+    V, F = np.asarray(VF[0], float), np.array([t for f in VF[1] for t in [(f[0], f[i], f[i + 1]) for i in range(1, len(f) - 1)]])
+    A = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    real_ = np.linalg.norm(A, axis=1) > 1e-10  # (a turned piece's poles have triangles without a surface)
+    F, A = F[real_], A[real_]
+    U = A / np.linalg.norm(A, axis=1, keepdims=True)
+    corner = F.ravel()
+    order = np.argsort(corner, kind="stable")
+    start = np.searchsorted(corner[order], np.arange(len(V) + 1))
+    many = np.diff(start)[corner]
+    i = np.repeat(np.arange(len(corner)), many)
+    j = order[np.repeat(start[corner], many) + (np.arange(len(i)) - np.repeat(np.cumsum(many) - many, many))]
+    near = (U[i // 3] * U[j // 3]).sum(1) > math.cos(math.radians(deg))
+    N = np.zeros((len(corner), 3))
+    np.add.at(N, i[near], A[j[near] // 3])
+    return V[corner], np.arange(len(corner)).reshape(-1, 3), N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+
+
+def _on_car(x, z, s=1):
+    """How far out the car's side stands at (x, z)."""
+    y = np.linspace(0.6, 1.1, 501)
+    return s * float(y[np.argmax(_car_f(np.stack([0 * y + x, y, 0 * y + z], 1)) > 0)])
+
+
+def _car_wheel():
+    """One wheel about its hub, its face to -y: (tyre, rim, what is dark behind the spokes)."""
+    r = CAR_R
+    tyre = lathe([(0.236, -0.100), (0.262, -0.112), (0.318, -0.116), (r - 0.012, -0.104), (r, -0.082), (r, 0.082), (r - 0.012, 0.104), (0.318, 0.116), (0.236, 0.100)], 72, 1)
+    out = [lathe([(0.212, -0.090), (0.222, -0.103), (0.238, -0.104), (0.238, 0.095), (0.224, 0.095), (0.212, 0.080)], 72, 1), lathe([(0.0, -0.078), (0.030, -0.080), (0.044, -0.074), (0.062, -0.068), (0.062, -0.040), (0.0, -0.040)], 32, 1)]
+    for a in np.arange(5) * 72.0:
+        for d in (-1, 1):  # ten spokes in five pairs, opening to the rim
+            foot, tip = (d * 0.020, 0.050), (d * 0.060, 0.222)
+            w0, w1 = 0.0150, 0.0125
+            P = [(foot[0] - w0, foot[1]), (foot[0] + w0, foot[1]), (tip[0] + w1, tip[1]), (tip[0] - w1, tip[1])]
+            V, F = prism(P, 1, -0.074, -0.040)
+            V = V + np.stack([0 * V[:, 2], -0.020 * _soft(0.05, 0.22, V[:, 2]), 0 * V[:, 2]], 1)
+            out.append(turn((V, F), "y", a))
+    nuts = [turn(lathe([(0.0, -0.0790), (0.0085, -0.0790), (0.0095, -0.060)], 10, 1, (0, 0, 0.034)), "y", a) for a in np.arange(5) * 72.0 + 36.0]
+    dark = merged(lathe([(0.0, -0.022), (0.213, -0.022), (0.213, -0.012), (0.0, -0.012)], 48, 1), *nuts)
+    disc = lathe([(0.075, -0.034), (0.150, -0.034), (0.150, -0.023), (0.075, -0.023)], 48, 1)
+    return tyre, merged(*out, disc), dark
+
+
+CAR_SLOTS = ("paint", "glass", "cladding", "lamp", "tyre", "alloy")
 
 
 @functools.lru_cache(maxsize=None)
 def suv():
-    """{"body": (V, F, slots), "tyres", "rims"} at full size; slots: 0 paint, 1 glass, 2 dark cladding, 3 lamps."""
-    h = 0.036
-    lo = np.array([-2.46, -1.06, 0.14])
-    axes = [np.arange(a, b, h) for a, b in zip(lo, (2.46, 1.06, 1.86))]
-    V, Q = TK.nets(_suv_f(np.stack(np.meshgrid(*axes, indexing="ij"), -1)), lo, h)
-    e = 1e-3
-    for _ in range(4):
-        g = np.stack([(_suv_f(V + d) - _suv_f(V - d)) / (2 * e) for d in np.eye(3) * e], -1)
-        V = V - np.clip(_suv_f(V)[:, None] * g / np.maximum((g * g).sum(1, keepdims=True), 1e-6), -h, h)
-    C = V[Q].mean(1)
-    x, y, z = C[:, 0], np.abs(C[:, 1]), C[:, 2]
-    N = np.cross(V[Q[:, 2]] - V[Q[:, 0]], V[Q[:, 3]] - V[Q[:, 1]])
-    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
-    slot = np.zeros(len(Q), int)
-    side = np.abs(N[:, 1]) > 0.62
-    pillar = (np.abs(x + 0.52) < 0.040) | (np.abs(x + 1.30) < 0.050)
-    slot[side & (_poly(x, z, SIDE_GLASS) < 0) & ~pillar] = 1
-    slot[(N[:, 0] > 0.30) & (x > 0.24) & (x < 1.00) & (y < 0.66) & (z > 1.13) & (z < 1.63)] = 1
-    slot[(N[:, 0] < -0.30) & (z > 1.16) & (z < 1.54) & (y < 0.62)] = 1
-    arch = np.min([np.hypot(x - w, z - 0.350) for w in WHEELS_X], 0) < 0.455
-    slot[(z < 0.475) | (arch & (z < 0.86))] = 2
-    slot[(N[:, 0] > 0.35) & (z > 0.52) & (z < 0.80) & (y < 0.62)] = 2
-    slot[(x > 1.98) & (z > 0.80) & (z < 0.925) & (y > 0.50)] = 3
-    slot[(x < -2.10) & (z > 0.98) & (z < 1.16) & (y > 0.46)] = 3
-    tyre = lathe([(0.225, -0.100), (0.330, -0.112), (0.352, -0.090), (0.352, 0.090), (0.330, 0.112), (0.225, 0.100)], 64, 1)
-    rim = [lathe([(0.0, -0.060), (0.05, -0.064), (0.06, -0.050), (0.0, -0.040)], 24, 1), lathe([(0.205, -0.098), (0.226, -0.100), (0.226, 0.09), (0.205, 0.08)], 64, 1), lathe([(0.0, -0.028), (0.21, -0.028), (0.21, -0.020), (0.0, -0.020)], 48, 1)]
-    for a in np.arange(5) * 72.0:
-        spoke = prism([(-0.030, 0.03), (0.030, 0.03), (0.022, 0.212), (-0.022, 0.212)], 1, -0.080, -0.040)
-        rim.append(turn(spoke, "y", a))
-    rim = merged(*rim)
-    at = [(w, s * (BROAD / 2 - 0.135), 0.352) for w in WHEELS_X for s in (-1, 1)]
-    return {"body": (V, [tuple(int(i) for i in q) for q in Q], slot.tolist()), "tyres": merged(*[moved(tyre, p) for p in at]), "rims": merged(*[moved(rim if p[1] < 0 else flipped(rim, 1), p) for p in at])}
+    """(V, F, slots, N) at full size; slots as CAR_SLOTS. Panes, lamps, grille and shut lines are parted out of one smooth skin along curves: its left half,
+    and that half mirrored."""
+    h = 0.040
+    lo = np.array([-2.44, -0.10, 0.12])
+    axes = [np.arange(a, b, h) for a, b in zip(lo, (2.46, 1.08, 1.84))]
+    V, Q = TK.nets(_car_f(np.stack(np.meshgrid(*axes, indexing="ij"), -1)), lo, h)
+
+    def onto(V, turns):
+        for _ in range(turns):
+            g = _grad(_car_f, V)
+            V = V - np.clip(_car_f(V)[:, None] * g / np.maximum((g * g).sum(1, keepdims=True), 1e-6), -0.6 * h, 0.6 * h)
+        return V
+
+    V, F = TG._split4(onto(V, 6), np.concatenate([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]]))
+    rest = TK.cut(onto(V, 1), F, lambda P: -P[:, 1])[0]
+    ax = lambda P: (P[:, 0], np.abs(P[:, 1]), P[:, 2])  # noqa: E731
+    sheets = {k: [] for k in CAR_SLOTS}
+
+    def take(g, slot, d):
+        nonlocal rest
+        got, rest = TK.cut(*rest, g)
+        if len(got[1]):
+            sheets[slot].append(_shift(got, d) if d else (*got, _outward(got[0])))
+
+    def on(where, g):
+        return lambda P: np.where(where(*ax(P)), g(*ax(P)), 1.0)
+
+    nose, tail, side = (lambda x, y, z: x > 1.55), (lambda x, y, z: x < -1.75), (lambda x, y, z: (y > 0.60) & (x > -2.02) & (x < 1.25))
+    # black: the arches and wells, the sills, the bumpers' lower halves
+    sill = lambda x: 0.425 + 0.050 * _soft(1.85, 2.10, x) + 0.120 * _soft(-1.80, -2.10, x)  # noqa: E731
+    take(lambda P: (lambda x, y, z: np.minimum(_arch(x, z), z - sill(x)))(*ax(P)), "cladding", 0.009)
+    # the side windows in one black surround, the screens
+    panes = [_round(p, 0.030) for p in ([(0.845, 1.185), (0.190, 1.560), (-0.385, 1.595), (-0.405, 1.160)], [(-0.495, 1.162), (-0.475, 1.598), (-1.225, 1.580), (-1.285, 1.180)], [(-1.375, 1.190), (-1.310, 1.568), (-1.560, 1.545), (-1.850, 1.330), (-1.790, 1.235)])]
+    band = _round([(0.985, 1.150), (0.215, 1.592), (-0.40, 1.628), (-1.24, 1.612), (-1.585, 1.578), (-1.915, 1.330), (-1.830, 1.190), (-1.30, 1.145), (-0.40, 1.128)], 0.035)
+    got, rest = TK.cut(*rest, on(side, lambda x, y, z: band(x, z)))
+    pane, frame = TK.cut(*got, lambda P: np.min([p(P[:, 0], P[:, 2]) for p in panes], 0))
+    sheets["glass"].append(_shift(pane, -0.007))
+    sheets["cladding"].append((*frame, _outward(frame[0])))
+    screen, back = _round([(-0.725, 1.185), (0.725, 1.185), (0.560, 1.585), (-0.560, 1.585)], 0.055), _round([(-0.640, 1.250), (0.640, 1.250), (0.540, 1.560), (-0.540, 1.560)], 0.055)
+    take(lambda P: np.where((P[:, 0] > 0.15) & (P[:, 0] < 1.10) & (np.abs(P[:, 1]) < 0.76), screen(P[:, 1], P[:, 2]), 1.0), "glass", -0.006)
+    take(lambda P: np.where((P[:, 0] < -1.80) & (np.abs(P[:, 1]) < 0.70), back(P[:, 1], P[:, 2]), 1.0), "glass", -0.006)
+    # the face: lamps that run round the corner (s: metres along the skin from the middle), a wide grille between them, a lower intake, two corner pockets
+    s = lambda x, y: y + 0.95 * np.clip(2.27 - x, 0, 0.8)  # noqa: E731
+    lamp, drl = _round([(0.590, 0.838), (0.600, 0.925), (1.200, 0.985), (1.270, 0.945), (0.900, 0.832)], 0.022), _round([(0.640, 0.872), (0.645, 0.892), (1.150, 0.942), (1.150, 0.922)], 0.008)
+    got, rest = TK.cut(*rest, on(nose, lambda x, y, z: lamp(s(x, y), z)))
+    lit, black = TK.cut(*got, on(nose, lambda x, y, z: drl(s(x, y), z)))
+    eyes, black = TK.cut(*black, on(nose, lambda x, y, z: np.minimum(np.hypot(s(x, y) - 0.720, z - 0.856), np.hypot(s(x, y) - 0.790, z - 0.866)) - 0.0175))
+    sheets["lamp"] += [(*lit, _outward(lit[0])), (*eyes, _outward(eyes[0]))]
+    sheets["glass"].append(_shift(black, -0.003))
+    mouth, low = _round([(-0.560, 0.842), (0.560, 0.842), (0.535, 0.660), (0.420, 0.600), (-0.420, 0.600), (-0.535, 0.660)], 0.030), _round([(-0.600, 0.360), (0.600, 0.360), (0.500, 0.520), (-0.500, 0.520)], 0.030)
+    grille, rest = TK.cut(*rest, on(nose, lambda x, y, z: mouth(y, z)))
+    bars, holes = TK.cut(*grille, lambda P: 0.0085 - np.abs((P[:, 2] - 0.600 + 0.0225) % 0.045 - 0.0225))
+    sheets["cladding"] += [_shift(holes, -0.004), _shift(bars, -0.040)]
+    pocket = _round([(0.800, 0.545), (0.830, 0.735), (1.120, 0.760), (1.090, 0.560)], 0.030)
+    take(on(nose, lambda x, y, z: pocket(s(x, y), z)), "cladding", -0.020)
+    # the tail
+    red = _round([(0.560, 0.985), (0.560, 1.085), (0.980, 1.115), (1.120, 1.060), (0.960, 0.975)], 0.020)
+    t = lambda x, y: y + 0.95 * np.clip(-x - 1.0 - 1.27, -0.8, 0) * -1.0  # noqa: E731
+    take(on(tail, lambda x, y, z: red(t(x, y), z)), "lamp", 0.004)
+    # the gaps round the doors, the bonnet and the tailgate
+    fore = _round([(0.955, 0.455), (0.985, 0.95), (0.965, 1.16), (0.20, 1.63), (-0.445, 1.66), (-0.455, 0.455)], 0.030)
+    aft = _round([(-0.455, 0.455), (-0.445, 1.66), (-1.300, 1.63), (-1.355, 1.16), (-1.190, 0.900), (-0.905, 0.730), (-0.830, 0.455)], 0.045)
+    lid = _round([(1.045, -0.770), (1.045, 0.770), (1.95, 0.690), (2.150, 0.560), (2.150, -0.560), (1.95, -0.690)], 0.060)
+    gate = _round([(-0.780, 0.640), (0.780, 0.640), (0.800, 1.10), (0.640, 1.640), (-0.640, 1.640), (-0.800, 1.10)], 0.050)
+    flap = _round([(-1.800, 0.905), (-1.800, 1.045), (-1.650, 1.045), (-1.650, 0.905)], 0.030)
+    for g in (on(side, lambda x, y, z: fore(x, z)), on(side, lambda x, y, z: aft(x, z)), lambda P: np.where((P[:, 2] > 0.90) & (P[:, 0] > 0.9), lid(P[:, 0], P[:, 1]), 1.0), lambda P: np.where(P[:, 0] < -1.85, gate(P[:, 1], P[:, 2]), 1.0),
+              lambda P: np.where((P[:, 1] > 0.6) & (P[:, 0] < -1.4), flap(P[:, 0], P[:, 2]), 1.0)):  # (the fuel's flap)
+        strip, rest = TG._strip(rest, g, 0.0048)
+        sheets["cladding"].append(_shift(strip, -0.012))
+    sheets["paint"].append((*rest, _outward(rest[0])))
+    other = np.array([1.0, -1.0, 1.0])
+    for k in CAR_SLOTS:
+        sheets[k] += [(V * other, F[:, ::-1], N * other) for V, F, N in sheets[k]]
+    # what is bolted on: mirrors, handles, rails, wipers, wheels
+    for k in (-1, 1):
+        y = _on_car(0.735, 1.150)
+        sheets["cladding"].append(_creased(tube([(0.735, k * (y - 0.030), 1.140), (0.725, k * (y + 0.050), 1.155), (0.720, k * (y + 0.110), 1.165)], 0.024, 12)))
+        V, F = TG.pillow((0.0, 0.0, 0.0), (0.075, 0.118, 0.078), 0.62, 32, 17)
+        V = V + np.stack([-0.10 * np.abs(V[:, 1]) - 0.10 * k * V[:, 1], 0 * V[:, 0], 0.12 * k * V[:, 1]], 1) + (0.715, k * (y + 0.150), 1.205)
+        flat = V[:, 0] < 0.655
+        V[:, 0] = np.maximum(V[:, 0], 0.655)
+        for slot, own in (("glass", True), ("paint", False)):
+            sheets[slot].append(_creased((V, [f for f in F if flat[list(f)].all() == own])))
+        for x in (-0.215, -1.080):
+            yy = _on_car(x, 0.985)
+            sheets["paint"].append(_creased(TG.pillow((x, k * (yy + 0.020), 0.985), (0.098, 0.016, 0.0165), 0.55, 28, 13), 60.0))
+            sheets["cladding"].append(_creased(TG.pillow((x + 0.005, k * (yy - 0.001), 0.975), (0.075, 0.006, 0.030), 0.8, 24, 9)))
+        rail = [(x, k * 0.585, 1.700 + 0.036 * math.sin(math.pi * min(1.0, max(0.0, u)))**0.35 - 0.045 * abs(2 * u - 1) ** 3) for u in np.linspace(0, 1, 25) for x in [-1.62 + 1.66 * u]]
+        sheets["cladding"].append(_creased(tube([(x, y, z - 0.012) for x, y, z in rail], 0.0145, 12)))
+        for w in CAR_X:
+            at = (w, k * (BROAD / 2 - 0.112), CAR_R)
+            for slot, VF in zip(("tyre", "alloy", "cladding"), _car_wheel()):
+                VF = VF if k < 0 else flipped(VF, 1)
+                sheets[slot].append(_creased(moved(VF, at)))
+    parts = [(k, p) for k in CAR_SLOTS for p in sheets[k]]
+    V, F, N = TG._joined(*(p for _, p in parts))
+    return V, F, [CAR_SLOTS.index(k) for k, p in parts for _ in p[1]], N
 
 
 def fuel_frame():

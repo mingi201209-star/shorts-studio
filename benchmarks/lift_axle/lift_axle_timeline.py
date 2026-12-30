@@ -254,35 +254,35 @@ SUBLINES = {CAPACITY: "HENDRICKSON EXS13", FOUR: "3,370 LB EACH", FORMULA: "W = 
 SHOTS = [
     shot(HOOK, 0.0, open_cam(), CAPACITY, push=0.0, subject="truck", close=False, card_to=(2,)),
     shot("A2-dive", (1, "in"), look("cut", (0.0, -0.94, 0.62), 24, 6, 1.95, 0.08), subject="wheel", push=0.0, to=dict(aim=(-0.08, -0.80, 0.66), az=-50, el=6, width=1.32, lift=0.09)),
-    shot("B1-drop", (2,), look("cut", (-0.36, -0.67, 0.58), -50, 5, 1.96, 0.09), part="beam", push=0.05),
+    shot("B1-drop", (2,), look("cut", (-0.23, -0.62, 0.60), -16, 4, 1.96, 0.095), part="beam", push=0.04),
     shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.105, -0.80, 0.56), -46, 7, 1.50, 0.10), subject="wheel", push=0.05),
-    shot("B3-share", (2, "carries"), look("cut", (-0.34, -0.98, 0.54), -40, 9, 1.58, 0.10), subject="wheel", push=0.05),
-    shot("C1-13500", (3,), look("cut", (-0.55, -1.10, 0.62), -30, 6, 1.20, 0.10), CAPACITY, subject="gauge", push=0.06),
-    shot("C2-rav4", (3, "about"), look("stage", (0.0, 0.0, 1.02), -12, 7, 1.42, 0.045), FOUR, subject="rav4", push=0.04),
+    shot("B3-share", (2, "carries"), look("cut", (-0.31, -0.98, 0.56), -13, 7, 1.86, 0.10), subject="wheel", push=0.05),
+    shot("C1-13500", (3,), look("cut", (-0.60, -1.10, 0.62), -43, 6, 1.24, 0.10), CAPACITY, subject="gauge", push=0.06),
+    shot("C2-rav4", (3, "about"), look("stage", (0.20, -1.90, 1.20), -8, 17, 11.0, 0.062), FOUR, subject="rav4", push=0.04),
     shot("D1-limit", (4,), look("stage", (0.03, 0.0, 0.84), -14, 6, 1.76, 0.07), subject="weight bar", push=0.05),
-    shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 12, 5, 1.14, 0.010), LIMIT, subject="weight bar", push=0.06),
-    shot("D3-bridge", (4, "the"), look("stage", (0.0, 0.0, 1.10), -10, 7, 2.62, 0.035), FORMULA, subject="bridge diagram", push=0.05, card_to=(5,)),
-    shot("D4-spacing", (4, "legal"), look("stage", (0.06, 0.0, 1.16), 12, 6, 2.44, 0.030), subject="bridge diagram", push=0.05),
+    shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 17, 5, 1.14, 0.010), LIMIT, subject="weight bar", push=0.06),
+    shot("D3-bridge", (4, "the"), look("stage", (0.0, 0.0, 1.22), -19, 8, 2.70, 0.088), FORMULA, subject="bridge diagram", push=0.05, card_to=(5,)),
+    shot("D4-spacing", (4, "legal"), look("stage", (0.03, 0.0, 1.22), 17, 5, 2.68, 0.092), subject="bridge diagram", push=0.05),
     shot("E1-drops", (5,), look("cut", (-0.40, -0.70, 0.66), -42, 9, 2.10, 0.09), part="beam", push=0.05),
     shot("E2-spread", (5, "the"), look("cut", (-0.95, -0.40, 0.42), 40, 22, 3.00, 0.08), subject="wheel", push=0.05),
-    shot("E3-span", (5, "and"), look("stage", (0.02, 0.0, 1.10), -16, 8, 2.50, 0.07), subject="bridge diagram", push=0.06),
+    shot("E3-span", (5, "and"), look("stage", (0.15, 0.0, 1.15), 34, 10, 2.40, 0.095), subject="bridge diagram", push=0.06),
     shot("F1-empty", (6,), look("cut", (-0.09, -0.82, 0.58), -38, 7, 1.54, 0.10), subject="wheel", push=0.05),
     shot("F2-drag", (6, "extra"), look("road", (0.40, -1.24, 0.44), 20, 5, 1.86, 0.08), DRAG, subject="wheel", push=0.05, card_to=(7,)),
     shot("F3-wear", (6, "burning"), look("stage", (0.0, -0.10, 0.52), -8, 9, 1.44, 0.08), subject="tread", push=0.05),
-    shot("G1-bigtire", (7,), look("stage", (0.05, 0.0, 0.87), -10, 5, 2.34, 0.07), LIMIT, subject="tire", push=0.04),
+    shot("G1-bigtire", (7,), look("stage", (0.05, 0.0, 0.87), -10, 5, 2.34, 0.052), LIMIT, subject="tire", push=0.04),
     shot("G2-notire", (7, "not", 1, -0.10), look("stage", (-0.62, -0.42, 0.86), 14, 4, 1.16, 0.045), subject="weight bar", push=0.05),
     shot("G3-takeoff", (7, "take"), look("cut", (-0.42, -0.80, 0.64), -40, 7, 2.02, 0.08), subject="wheel", push=0.05),
     shot("H1-airlift", (8,), look("cut", (-0.585, -0.47, 0.915), -14, 6, 0.60, 0.05), subject="valve", push=0.06),
-    shot("H2-vent", (8, "ride"), look("cut", (0.02, -0.4025, 0.660), -60, 3, 0.54, 0.05), part="ride spring", push=0.05),
-    shot("H3-ridestamp", (8, "that's"), look("cut", (0.0, -0.4025, 0.645), -52, 8, 0.50, 0.06), RIDE, part="ride spring", push=0.06),
+    shot("H2-vent", (8, "ride"), look("cut", (0.0, -0.4025, 0.655), -72, 4, 0.54, 0.05), part="ride spring", push=0.05),
+    shot("H3-ridestamp", (8, "that's"), look("cut", (0.0, -0.4025, 0.640), -106, 5, 0.50, 0.05), RIDE, part="ride spring", push=0.06),
     shot("H4-fill", (8, "lift", 2), look("cut", (-1.40, -0.4025, 0.625), -30, 3, 0.46, 0.05), part="lift spring", push=0.05),
     shot("H5-liftstamp", (8, "that's", 2), look("cut", (-1.40, -0.4025, 0.620), 16, 6, 0.40, 0.05), LIFT, part="lift spring", push=0.06),
     shot("I1-pivot", (9,), look("cut", (-0.94, -0.45, 0.60), -22, 5, 1.78, 0.08), part="beam", push=0.05),
     shot("I2-rise", (9, "and"), look("cut", (0.0, -0.96, 0.34), -48, 4, 1.24, 0.08), subject="wheel", push=0.05),
-    shot("I3-clear", (9, "clear"), look("cut", (0.0, -0.98, 0.32), -40, 6, 1.20, 0.07), HEIGHT, subject="wheel", push=0.05),
+    shot("I3-clear", (9, "clear"), look("cut", (-0.08, -0.98, 0.50), -18, 5, 2.18, 0.033), HEIGHT, subject="wheel", push=0.03),
     shot("J1-name", (10,), look("cut", (-0.87, -0.62, 0.62), -52, 9, 2.72, 0.05), NAME_CARD, part="lift axle", push=0.05, card_to=(10, "because")),
     shot("J2-why", (10, "so"), open_cam(), subject="truck", push=0.03, close=False),
-    shot("J3-loaded", (10, "because"), look("road", (-1.10, -0.60, 1.05), 42, 8, 4.40, 0.04, 0.0, 1.5), subject="wheel", push=0.05),
+    shot("J3-loaded", (10, "because"), look("road", (-1.10, -0.60, 1.05), 44, 8, 4.05, 0.04, 0.0, 1.5), subject="wheel", push=0.05),
     shot(LOOP, (10, "and"), open_cam(), push=0.0, subject="truck", close=False),
 ]
 CARDS = [(s["card"], s["card_at"], s["card_to"] or nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]
@@ -294,23 +294,23 @@ SET_OF = {s: "stage" for s in ("C2-rav4", "D1-limit", "D2-20000", "D3-bridge", "
 
 _FAR = ("Lift wheel R", "Drive wheel 1R", "Drive wheel 2R")
 _CUT = (*sim.BENCH, *sim.SAWN_WHEEL, *_FAR)
-_DRIVES = ("Drive axles", "Drive springs", "Drive wheel 1R", "Drive wheel 2R")
+_DRIVES = ("Drive axles", "Drive springs", "Spring cups", "Drive wheel 1R", "Drive wheel 2R")
 _AIR = (*sim.FILL, *sim.VENT)
-_NEAR_PATCHES = tuple(f"Patch {i}" for i in (1, 2, 3, 4, 7, 8, 11, 12))  # (under the wheels that are there: the near drive wheels are left off the cutaway)
+_NEAR_PATCHES = tuple(f"Patch {i}" for i in (1, 2, 5, 6, 9, 10))  # (under the wheels that are there: the near drive wheels are left off the cutaway)
 _WEIGH = ("Garage", *sim.BAR)
 MANIFEST = {
     HOOK: sim.TRUCK,
     "A2-dive": (*_CUT, *sim.FRONT_WHEEL, "Lift wheel L"),
-    "B1-drop": _CUT,
+    "B1-drop": (*_CUT, *sim.LOAD[:3]),
     "B2-loaded": (*_CUT, *sim.LOAD[:3]),
     "B3-share": (*_CUT, *sim.LOAD[:4], *_NEAR_PATCHES, *sim.DIAL),
     "C1-13500": (*_CUT, *_NEAR_PATCHES, *sim.DIAL),
-    "C2-rav4": ("Garage", *sim.DIAL, "Rack", *(f"Car {i + 1}" for i in range(4))),
-    "D1-limit": (*_WEIGH, *sim.MODEL), "D2-20000": (*_WEIGH, *sim.MODEL),
-    "D3-bridge": tuple(n for n in sim.BRIDGE if n != "Count 4"), "D4-spacing": sim.BRIDGE,
+    "C2-rav4": ("Garage", *sim.DIAL, "Scale deck", *(f"Car {i + 1}" for i in range(4))),
+    "D1-limit": (*_WEIGH, *sim.MODEL, *sim.LOAD[:2]), "D2-20000": (*_WEIGH, *sim.MODEL),
+    "D3-bridge": tuple(n for n in sim.BRIDGE if n != "Count 4"), "D4-spacing": sim.BRIDGE,  # (the film's own truck, small, on a bridge)
     "E1-drops": (*_CUT, *sim.LOAD[:4]),
     "E2-spread": (*sim.BENCH, *_FAR, "Lift wheel L", "Drive wheel 1L", "Drive wheel 2L", *sim.LOAD, *sim.PATCHES),
-    "E3-span": sim.BRIDGE,
+    "E3-span": (*sim.BRIDGE, "Cargo", "L more"),
     "F1-empty": (*_CUT, *sim.LOAD[:3]),
     "F2-drag": (*sim.TRUCK, "Drag"),
     "F3-wear": ("Garage", "Fuel frame", "Fuel back", "Fuel ticks", "Fuel pump", "Fuel fill", "Wear tyre", "Wear line", "Tyre stand"),
@@ -330,18 +330,19 @@ MANIFEST = {
 _c = lambda x, y, z: tuple(round(float(v), 5) for v in station("cut", (x, y, z)))  # noqa: E731
 _s = lambda x, y, z: tuple(round(float(v), 5) for v in station("stage", (x, y, z)))  # noqa: E731
 _r = math.radians
-DIALS = {"B3-share": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C1-13500": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C2-rav4": (_s(0.0, 0.36, 1.235), 0.252, _r(-10))}
+DIALS = {"B3-share": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C1-13500": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C2-rav4": (_s(0.12, 2.05, 2.72), 1.10, _r(-8))}
 BARS = {"D1-limit": (_s(-0.42, -0.10, 0), _r(-6), 1.0), "D2-20000": (_s(-0.42, -0.10, 0), _r(-6), 1.0), "G1-bigtire": (_s(-0.74, -0.42, 0), _r(-4), 1.0), "G2-notire": (_s(-0.74, -0.42, 0), _r(-4), 1.0), "G3-takeoff": (_c(-1.36, -1.08, 0), _r(-36), 0.78)}
 MODEL_AT = (_s(0.31, 0.12, 0), _r(-34))
 BIG_AT = (_s(0.36, 0.34, 0), _r(64))
-REST = dict(load=0.0, gap=G.LIFT_IN, sway=0.0, ride_p=0.0, lift_p=1.0, spool=1.0, fill=0.0, vent=0.0, flow=0.0, patches=0.0, gauge=0.0, cars=0.0, bar=0.0, axles=3, fourth=0.0, feet=20.0, legal=51000.0, fuel=1.0, wear=0.0, big=1.0, ghost=0.0, front=0.0, drag=0.0,
+REST = dict(load=0.0, gap=G.LIFT_IN, sway=0.0, ride_p=0.0, lift_p=1.0, spool=1.0, fill=0.0, vent=0.0, flow=0.0, patches=0.0, gauge=0.0, cars=0.0, bar=0.0, press=0.0, axles=3, feet=20.0, legal=51000.0, extra=0.0, fuel=1.0, wear=0.0, big=1.0, ghost=0.0, front=0.0, drag=0.0,
             sweep=0.0, measure=False, travel=0.0, roll=0.0, spin=0.0, dial=None, dial_foot=0.0, bar_at=None, model_at=MODEL_AT, big_at=BIG_AT)
-ACTS = ("load", "gap", "sway", "arc", "ride_p", "lift_p", "spool", "fill", "vent", "patches", "gauge", "cars", "bar", "axles", "fourth", "feet", "legal", "fuel", "wear", "big", "ghost", "front", "drag", "sweep", "travel", "roll", "spin")
+ACTS = ("load", "gap", "sway", "arc", "ride_p", "lift_p", "spool", "fill", "vent", "patches", "gauge", "cars", "bar", "press", "axles", "feet", "legal", "extra", "fuel", "wear", "big", "ghost", "front", "drag", "sweep", "travel", "roll", "spin")
 # (numbers in every frame's record, checked against the timeline by the assembly.) load: the arrows on the frame; gap: inches under the tyres; sway: the raised wheels' own, inches; arc: the beam's angle, degrees;
-# ride_p, lift_p: the springs' air, 0..1; spool: the valve's, 0 rides, 1 lifts; fill, vent: how far each stream of air has got; gauge: pounds; bar: of the 20,000 lb cap; feet, axles, legal: the bridge formula's
-# L, N and W; fuel, wear: what is left, what is gone; big: the tyre's size; ghost: how far the axle has faded; front: how much of the near wheel's front half is still there; drag: the arrow; travel: metres of road
+# ride_p, lift_p: the springs' air, 0..1; spool: the valve's, 0 rides, 1 lifts; fill, vent: how far each stream of air has got; gauge: pounds; bar: of the 20,000 lb cap; press: the arrows on the model axle; feet, axles, legal: the bridge formula's
+# L, N and W; extra: how much of the span the lift axle adds is lit; fuel, wear: what is left, what is gone; big: the tyre's size; ghost: how far the axle has faded; front: how much of the near wheel's front half is still there; drag: the arrow; travel: metres of road
 
 WITH_AXLE, WITHOUT = 0.86, 1.15  # of the cap: what the weight bar shows with the extra axle down and without it (a sketch, no figure)
+LOAD_COMING = 0.45  # how much of the load is on the frame before the word "Loaded" (under half: the event is the word's)
 FLOW = 0.40  # metres a second the air's arrows move on: under 0.3 of the way from one to the next in a frame
 
 
@@ -357,7 +358,7 @@ def _keys(t, *pairs):
 def _set_state(label, t, t0, t1) -> dict:
     """What has happened by film second t in this shot."""
     s = dict(REST, set=SET_OF.get(label, "cut"), show=MANIFEST[label], dial=DIALS.get(label), bar_at=BARS.get(label), load_at="both" if label == "E2-spread" else "near")
-    s["dial_foot"] = -G.SLAB[4] if s["set"] == "cut" else 0.0
+    s["dial_foot"] = -G.SLAB[4] if s["set"] == "cut" else G.SCALE_TOP  # (on the sawn road, on the weighbridge)
     n = t - t0
 
     def go(line, word, k=1, lead=-0.05, over=0.35):
@@ -380,8 +381,11 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "A2-dive":
         s["front"] = 1 - ease((t - t0 - 0.62) / 0.42)
         s["spin"] = sim.UP_DEG  # (the whole wheel's holes stand where its two halves have them)
+    elif label == "B1-drop":  # (the load comes on from "not when it's", so that the picture is never still, and presses in full at "Loaded", in the next shot)
+        a = word_at(2, "not") - 0.05
+        s["load"] = LOAD_COMING * (1 - (1 - max(0.0, (t - a) / (t1 - a))) ** 1.7)  # (there to be seen from the word on, not a dot for a third of a second)
     elif label == "B2-loaded":
-        s["load"] = go(2, "loaded", 1, 0.02, 0.34)
+        s["load"] = LOAD_COMING + (1 - LOAD_COMING) * go(2, "loaded", 1, 0.0, 0.72)  # (it presses until the beam lets go)
         down(2, "drops")
     elif label in ("B3-share", "C1-13500"):
         a, b = word_at(2, "carries"), word_at(3, "pounds") + 0.06
@@ -391,11 +395,11 @@ def _set_state(label, t, t0, t1) -> dict:
         k = sum(max(0.0, min(1.0, (t - a - 0.30 * i) / 0.26)) for i in range(4))
         s.update(cars=k, gauge=sim.RAV4 * (math.floor(k) + ease(k % 1.0)))
     elif label in ("D1-limit", "D2-20000"):
-        s["bar"] = _keys(t, (word_at(4, "one"), 0.0), (word_at(4, "carry") + 0.06, 0.52), (word_at(4, "20,000") + 0.20, 1.0))
+        s["bar"] = s["press"] = _keys(t, (word_at(4, "on") - 0.05, 0.0), (word_at(4, "carry") + 0.06, 0.52), (word_at(4, "20,000") + 0.20, 1.0))
     elif label in ("D3-bridge", "D4-spacing"):
         a = word_at(4, "bridge")
-        n4, far = go(4, "count", 1, 0.0, 0.26), go(4, "spacing", 1, 0.0, 0.34)
-        s.update(feet=20.0 * ease((t - a + 0.10) / 0.50) + 5.0 * far, axles=4 if n4 > 0.5 else 3, fourth=n4)
+        n4, far = go(4, "count", 1, 0.0, 0.34), go(4, "spacing", 1, 0.0, 0.34)
+        s.update(feet=20.0 * ease((t - a + 0.10) / 0.50) + 5.0 * far, axles=4 if n4 > 0.5 else 3, gap=G.LIFT_IN * (1 - n4), ride_p=n4, lift_p=1 - n4)
         s["legal"] = 51000.0 * ease((t - a) / 0.60) + n4 * (sim.bridge_formula(20, 4) - 51000.0) + far * (58500.0 - sim.bridge_formula(20, 4))
     elif label == "E1-drops":
         s["load"] = ease((t - t0 - 0.10) / 0.40)
@@ -403,8 +407,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "E2-spread":
         s.update(low, load=1.0, patches=1.0, spread=go(5, "spreads", 1, 0.0, 0.30))
     elif label == "E3-span":
-        far = go(5, "longer", 1, 0.0, 0.32)
-        s.update(axles=4, fourth=1.0, feet=20.0 + 5.0 * far, legal=sim.bridge_formula(20, 4) + far * (58500.0 - sim.bridge_formula(20, 4)))
+        s.update(low, load=1.0, axles=4, feet=25.0, legal=58500.0, extra=go(5, "longer", 1, 0.0, 0.40))  # (as D4 left it: nothing on the board runs back)
     elif label == "F1-empty":
         s.update(low, load=1 - go(6, "empty", 1, 0.0, 0.30))
     elif label == "F2-drag":
@@ -414,7 +417,7 @@ def _set_state(label, t, t0, t1) -> dict:
         a, b = word_at(6, "burning"), word_end(6, "fuel")
         s.update(fuel=1 - 0.62 * ease((t - a) / (b + 0.20 - a)), wear=ease((t - word_at(6, "wearing")) / (word_end(6, "tires") - 0.12 - word_at(6, "wearing"))))
     elif label in ("G1-bigtire", "G2-notire"):
-        s.update(bar=1.0, big=1.0 + 0.62 * ease((t - word_at(7, "bigger")) / 0.62))
+        s.update(bar=1.0, big=1.0 + 0.62 * ease((t - word_at(7, "bigger")) / 0.62) + (0.12 * ease((t - t0) / (t1 - t0 - 0.10)) if label == "G2-notire" else 0.0))  # (bigger still, and the bar stays where it was)
     elif label == "G3-takeoff":
         off, on = word_at(7, "off") - 0.02, word_at(7, "need") - 0.02
         s.update(low, load=1.0, ghost=ease((t - off) / 0.24) - ease((t - on) / 0.14), bar=_keys(t, (off + 0.10, WITH_AXLE), (off + 0.36, WITHOUT), (on, WITHOUT), (on + 0.26, WITH_AXLE)))
@@ -538,7 +541,7 @@ def frame_state(f, segs=None, shot_index=None):
 def events(st) -> dict:
     """Plain facts that flip when the thing said happens, read off the pose's own numbers."""
     return dict(drop=st["gap"] < 0.80 * G.LIFT_IN, down=st["gap"] < 0.02, raised=st["gap"] > G.LIFT_IN - 0.02, arc=st["arc"] > 1.0, gap=st["gap"] > 0.5, loaded=st["load"] > 0.5, load_on_axle=st["load"] > 0.5 and st["patches"] > 0.5, full=st["gauge"] >= sim.CAPACITY - 1,
-                four_cars=st["cars"] >= 3.98, filling=st["bar"] > 0.52, at_cap=abs(st["bar"] - 1.0) < 1e-6, over=st["bar"] > 1.05, four_axles=st["axles"] == 4, longer=st["feet"] > 24.9, spread=st["spread"] > 0.5, drag=st["drag"] > 0.5, burning=st["fuel"] < 0.85, worn=st["wear"] > 0.12,
+                four_cars=st["cars"] >= 3.98, filling=st["bar"] > 0.52, at_cap=abs(st["bar"] - 1.0) < 1e-6, over=st["bar"] > 1.05, four_axles=st["axles"] == 4, longer=st["feet"] > 24.9, extended=st["extra"] > 0.5, spread=st["spread"] > 0.5, drag=st["drag"] > 0.5, burning=st["fuel"] < 0.85, worn=st["wear"] > 0.12,
                 swollen=st["big"] > 1.30, off=st["ghost"] > 0.5, shifted=st["spool"] > 0.5, ride_p=st["ride_p"] < 0.5, lift_p=st["lift_p"] > 0.5)
 
 
@@ -550,13 +553,29 @@ HIDDEN = ("spring", "lift", "axle", "beam", "pivot", "bridge", "bellows")  # not
 SECONDS = (55.0, 60.0)
 
 
+STILL_MAX = 8  # frames: a third of a second
+
+
+def longest_still(lo, hi) -> int:
+    """The longest run of frames in these film seconds on which nothing in the picture moves (a camera's push does not count)."""
+    rows, run, best = [frame_state(f) for f in range(math.ceil(lo * FPS), math.floor(hi * FPS) + 1)], 0, 0
+    for a, b in zip(rows, rows[1:]):
+        run = run + 1 if a["segment"] == b["segment"] and all(a[k] == b[k] for k in ACTS) else 0
+        best = max(best, run)
+    return best
+
+
 def first_twist() -> dict:
-    """The second line, which turns the first one over, starts 4.0 to 6.0 s in: measured on the recording, never on the estimate."""
+    """The second line, which turns the first one over, starts 4.0 to 6.0 s in: measured on the recording, never on the estimate. The picture turns
+    over with it: something in it moves all through those two seconds."""
     t, (lo, hi) = line_starts()[1], FIRST_TWIST_WINDOW
     problems = [] if lo <= t <= hi else [f"the first twist starts at {t:.3f} s, outside {lo:g}-{hi:g} s"]
+    still = longest_still(lo, hi)
+    if still > STILL_MAX:
+        problems.append(f"the picture stands still for {still} frames of the first twist (at most {STILL_MAX})")
     if estimated():
         problems.append("no recording: the twist's time is only an estimate")
-    return dict(status="FAIL" if problems else "PASS", problems=problems, line_2_starts=t, loaded_at=round(word_at(2, "loaded"), 3), drops_at=round(word_at(2, "drops"), 3), measured=measured())
+    return dict(status="FAIL" if problems else "PASS", problems=problems, line_2_starts=t, loaded_at=round(word_at(2, "loaded"), 3), drops_at=round(word_at(2, "drops"), 3), still_frames=still, measured=measured())
 
 
 def new_info() -> dict:
@@ -604,10 +623,24 @@ def scene_alignment(segs=None):
     return dict(status="FAIL" if problems else "PASS", problems=problems)
 
 
+GAP_MIN_PX = 58  # 3 % of the picture's height
+
+
+def light_under_the_wheel(st) -> float:
+    """Pixels between the raised near tyre's foot and the road right under it."""
+    from .lift_axle_say_show import project
+
+    V = sim.group_points(st, "wheel")
+    foot = V[np.argmin(V[:, 2])]
+    px, _ = project(st["cam"], [foot, (foot[0], foot[1], 0.0)])
+    return float(px[1, 1] - px[0, 1])
+
+
 def real_truck_first() -> dict:
-    """Frame 0 is the real truck on its road, wide, its raised wheel standing still over the road; the cutaway comes second."""
+    """Frame 0 is the real truck on its road, wide, its raised wheel standing still over the road with daylight under it; the cutaway comes second."""
     a, b, st = SHOTS[0], SHOTS[1], frame_state(0)
-    problems = []
+    light = light_under_the_wheel(st)
+    problems = [] if light >= GAP_MIN_PX else [f"only {light:.0f} px of daylight under the raised wheel (at least {GAP_MIN_PX})"]
     if a["subject"] != "truck" or a["close"] or st["set"] != "road" or not {"Cab paint", "Container", "Lift wheel L", "Road scenery"} <= set(st["show"]):
         problems.append("the film does not open on the whole truck on its road")
     if st["gap"] != G.LIFT_IN or frame_state(1)["spin"] != st["spin"]:
@@ -616,7 +649,7 @@ def real_truck_first() -> dict:
         problems.append("no card at frame 0")
     if SET_OF.get(b["label"], "cut") != "cut" or not b["close"]:
         problems.append("the second shot is not the cutaway")
-    return dict(status="FAIL" if problems else "PASS", problems=problems)
+    return dict(status="FAIL" if problems else "PASS", problems=problems, light_px=round(light, 1))
 
 
 def manifest_check(frames=None) -> dict:
@@ -690,15 +723,16 @@ def visible_action(rows=None):
     slow = lambda a: float(np.diff([r["travel"] for r in a]).max()) * FPS <= 15 * MPH + 1e-9  # noqa: E731
     for label, what, ok in [
         (HOOK, "the real truck rolling, its wheels hanging still, the card on", all_of(moves, hung, hangs_still, lambda a: a[0]["card"] == CAPACITY)),
-        ("A2-dive", "the wheel's front half going away", all_of(falls("front"), ends("front", 0.0), hung)), ("B1-drop", "the wheel held in the air", all_of(hung, still)),
+        ("A2-dive", "the wheel's front half going away", all_of(falls("front"), ends("front", 0.0), hung)), ("B1-drop", "the load coming on while the wheel still hangs", all_of(hung, still, rises("load"), has("Load 1"), lambda a: a[-1]["load"] < 0.5)),
         ("B2-loaded", "the load coming on, then the beam down and the tyres on the road", all_of(ev("loaded"), ev("drop"), ev("down"), falls("gap"), still)), ("B3-share", "the load going down through the extra axle, the gauge rising", all_of(ev("load_on_axle"), rises("gauge"), has("Patch 1", "Dial needle"))),
         ("C1-13500", "the needle stopping at 13,500", all_of(rises("gauge"), ends("gauge", sim.CAPACITY), ev("full"))), ("C2-rav4", "four cars coming one by one, 13,480 lb on the gauge", all_of(rises("cars"), ends("cars", 4.0), ends("gauge", 4 * sim.RAV4), ev("four_cars"))),
-        ("D1-limit", "the bar rising toward the cap", all_of(rises("bar"), ev("filling"), lambda a: a[-1]["bar"] < 1)), ("D2-20000", "the bar stopping at the cap", all_of(rises("bar"), ev("at_cap"))),
-        ("D3-bridge", "three axles, twenty feet, 51,000 lb", all_of(ends("feet", 20.0), ends("legal", 51000.0), holds("axles", 3))), ("D4-spacing", "a fourth axle, then five feet more, 58,500 lb", all_of(ev("four_axles"), ev("longer"), ends("feet", 25.0), ends("legal", 58500.0), rises("legal"))),
+        ("D1-limit", "the load coming onto one axle, the bar rising toward the cap", all_of(rises("bar"), rises("press"), has("Load 1", "Load 2"), ev("filling"), lambda a: a[-1]["bar"] < 1)), ("D2-20000", "the bar stopping at the cap", all_of(rises("bar"), ev("at_cap"))),
+        ("D3-bridge", "the truck on three axles, its fourth up, twenty feet, 51,000 lb", all_of(ends("feet", 20.0), ends("legal", 51000.0), holds("axles", 3), hung, has("Container", "Lift wheel L"))),
+        ("D4-spacing", "the fourth axle coming down, then five feet more, 58,500 lb", all_of(ev("four_axles"), falls("gap"), ev("down"), ev("longer"), ends("feet", 25.0), ends("legal", 58500.0), rises("legal"), has("Container", "Lift wheel L"))),
         ("E1-drops", "the beam swinging down under load", all_of(ev("drop"), ev("down"), falls("gap"), still, lambda a: a[-1]["load"] == 1)), ("E2-spread", "the load going into more wheels", all_of(ev("spread"), has(*sim.PATCHES), holds("gap", 0.0))),
-        ("E3-span", "the span growing to the extra axle", all_of(ev("longer"), rises("legal"), ends("feet", 25.0))), ("F1-empty", "the load gone, the wheel still down", all_of(falls("load"), ends("load", 0.0), holds("gap", 0.0))),
+        ("E3-span", "the loaded truck on four axles, the span its extra one adds lighting up", all_of(ev("extended"), rises("extra"), holds("feet", 25.0), holds("axles", 4), holds("legal", 58500.0), holds("gap", 0.0), holds("load", 1.0), has("Cargo"))), ("F1-empty", "the load gone, the wheel still down", all_of(falls("load"), ends("load", 0.0), holds("gap", 0.0))),
         ("F2-drag", "the empty wheel rolling along, a drag arrow growing against it", all_of(moves, ev("drag"), holds("gap", 0.0), lambda a: a[0]["spin"] > a[-1]["spin"], slow)), ("F3-wear", "the fuel going down, then the tread", all_of(falls("fuel"), rises("wear"), ends("wear", 1.0))),
-        ("G1-bigtire", "the tyre growing, the bar at its cap", all_of(ev("swollen"), rises("big"), holds("bar", 1.0))), ("G2-notire", "the bar where it was", all_of(holds("bar", 1.0), holds("big", 1.62))), ("G3-takeoff", "the axle gone, the bar over the cap, the axle back", over_then_back),
+        ("G1-bigtire", "the tyre growing, the bar at its cap", all_of(ev("swollen"), rises("big"), holds("bar", 1.0))), ("G2-notire", "the tyre bigger still, the bar where it was", all_of(holds("bar", 1.0), rises("big"))), ("G3-takeoff", "the axle gone, the bar over the cap, the axle back", over_then_back),
         ("H1-airlift", "the spool sliding over, air running both ways", all_of(ev("shifted"), rises("fill"), rises("vent"), still)), ("H2-vent", "the ride spring going limp", all_of(ev("ride_p"), falls("ride_p"), ends("ride_p", 0.0), still)), ("H3-ridestamp", "the ride spring by itself, empty", all_of(holds("ride_p", 0.0), holds("gap", 0.0))),
         ("H4-fill", "the lift spring filling", all_of(ev("lift_p"), rises("lift_p"), ends("lift_p", 1.0), still)), ("H5-liftstamp", "the lift spring, full", all_of(holds("lift_p", 1.0), holds("gap", 0.0))),
         ("I1-pivot", "the beam turning up on its hanger", all_of(ev("arc"), rises("arc"), ends("arc", sim.UP_DEG, 1e-4), rises("sweep"), still)), ("I2-rise", "the wheels leaving the road by 8.5 in", all_of(ev("gap"), rises("gap"), ends("gap", G.LIFT_IN), still, lambda a: "Gap line" in sim.pose(a[-1]))),
@@ -795,8 +829,8 @@ def caption_clear():
 
 
 # the marks a shot's sentence points at: its card must not stand on them
-CARD_OFF = {"C1-13500": ("Dial",), "C2-rav4": ("Dial",), "D2-20000": ("Bar cap",), "D3-bridge": sim.COUNTS, "D4-spacing": sim.COUNTS, "F2-drag": ("Drag",), "F3-wear": ("Fuel fill", "Wear line"), "G1-bigtire": ("Bar cap",),
-            "I3-clear": sim.GAP_LINE}
+CARD_OFF = {"C1-13500": ("Dial",), "C2-rav4": ("Dial",), "D2-20000": ("Bar cap",), "D3-bridge": sim.COUNTS, "D4-spacing": sim.COUNTS, "F2-drag": ("Drag",), "F3-wear": ("Fuel fill", "Wear line"), "G1-bigtire": ("Bar cap", "Bar frame"),
+            "H3-ridestamp": ("Ride bellows",), "H5-liftstamp": ("Lift bellows",), "I3-clear": (*sim.GAP_LINE, "Sawn tyre")}
 
 
 def cards_clear():

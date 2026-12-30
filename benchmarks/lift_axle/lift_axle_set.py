@@ -77,13 +77,21 @@ def sawn_rubber():
     return finish(mt, col, WW._ramp(mt, drag, 0.3, 0.7, 0.52, 0.72), None, WW._bump(mt, drag, 0.25, 0.0004))
 
 
+def dull(mt, specular=0.28):
+    """A rubber that mirrors less of the sky than the package's tyre: a spring's skin is matt, without a tyre's worn shine."""
+    R.bsdf(mt).inputs["Specular IOR Level"].default_value = specular
+    return mt
+
+
 def suspension() -> dict:
     iron, plated, turned, saw = DL.cast_iron, DL.plated_steel, DL.turned_steel, DL.sawn_steel
     return {
         "beam iron": iron("Lift beam iron", unit=U, tone=(0.118, 0.114, 0.108), rust=0.10, wave_mm=26.0, edge_mm=3.0, dirt_mm=14.0), "hanger iron": iron("Hanger iron", unit=U, tone=(0.074, 0.076, 0.080), rust=0.12, wave_mm=30.0, edge_mm=3.0, dirt_mm=14.0),
         "bolt steel": plated("Plated fastener steel", unit=U), "pivot steel": about(turned("Pivot turned steel", axis="x", unit=U, tone=(0.430, 0.430, 0.430)), (0.0, *G.PIVOT)), "bronze": about(DL.aged_bronze("Pivot bush bronze", axis="x", unit=U), (0.0, *G.PIVOT)),
         "axle steel": about(turned("Axle turned steel", axis="x", unit=U, tone=(0.270, 0.268, 0.262), rough=0.36, dirt=0.75), (0.0, 0.0, G.AXLE_Z)), "plate steel": plated("Spring plate black oxide", unit=U, **BLACK_OXIDE),
-        "bellows": DL.old_rubber("Bellows old rubber", unit=U, tone=(0.030, 0.030, 0.031), dust=0.38, bloom_mm=60.0, scuff=0.15), "hoop steel": plated("Girdle hoop steel", unit=U, tone=(0.260, 0.258, 0.250)),
+        # (the springs' rubber is black and dull, and so are the bands round it: bright steel hoops on a grey skin made the empty ride spring an oil drum)
+        "bellows": dull(DL.old_rubber("Bellows old rubber", unit=U, tone=(0.0135, 0.0135, 0.0142), bloom=(0.026, 0.025, 0.024), dust=0.22, bloom_mm=60.0, scuff=0.10, rough=0.66)),
+        "band rubber": dull(DL.old_rubber("Spring band rubber", unit=U, tone=(0.0085, 0.0085, 0.0090), bloom=(0.014, 0.0135, 0.013), dust=0.10, bloom_mm=40.0, scuff=0.0, rough=0.74)),
         "valve": DL.as_sawn(iron("Valve cast aluminium", unit=U, tone=(0.40, 0.40, 0.40), rust=0.0, wave_mm=9.0), tone=SAW["alloy"], across="y", facing="x", level_mm=1000 * G.FACE_X, unit=U),
         "spool": turned("Valve spool steel", axis="y", unit=U, tone=(0.600, 0.600, 0.605), rough=0.24), "seal": matte("Valve seal rubber", (0.012, 0.012, 0.012), 0.55), "brass": DL.aged_brass("Hose union brass", axis="z", unit=U, film=0.6),
         "braid": DL.braided_hose_material("Air hose braid", "steel", unit=U), "hose ends": plated("Hose fitting steel", unit=U),
@@ -199,7 +207,7 @@ def stage() -> dict:
     return {
         "prop": DL.tyre_rack("Prop dark paint", **dark), "deck": DL.tyre_rack("Bridge grey paint", **{**dark, "tone": (0.105, 0.112, 0.112), "chip_mm": 14.0}), "face": DL.tool_chest_paint("Gauge face enamel", unit=U, tone=(0.560, 0.550, 0.515), chip=0.10, chip_mm=7.0, edge_mm=1.5, rust=0.20, streak=0.10, dirt_mm=14.0, dust=0.10, scuff=0.25), "ink": matte("Gauge black enamel", (0.011, 0.011, 0.012), 0.42),
         "slot": matte("Gauge slot black", (0.016, 0.016, 0.018), 0.55), "tick": matte("Gauge tick enamel", (0.620, 0.610, 0.575), 0.45), "pointer": matte("Pointer enamel", (0.640, 0.630, 0.600), 0.4), "pier": concrete(),
-        "model paint": DL.tool_chest_paint("Model truck paint", unit=U, tone=(0.062, 0.105, 0.125), chip=0.20, chip_mm=6.0, edge_mm=1.2, dust=0.15), "arrow": matte("Matte arrow amber", (0.460, 0.092, 0.002), 0.55), "wear mark": matte("Wear mark enamel", (0.700, 0.690, 0.650), 0.5),
+        "arrow": matte("Matte arrow amber", (0.460, 0.092, 0.002), 0.55), "wear mark": matte("Wear mark enamel", (0.700, 0.690, 0.650), 0.5),
         "car paint": car_paint(), "car glass": R.pbr("Car glass", (0.016, 0.019, 0.022), 0.06), "cladding": matte("Car cladding plastic", (0.022, 0.022, 0.023), 0.6), "car lamp": R.pbr("Car lamp glass", (0.42, 0.42, 0.41), 0.12),
         **{k: glow(k, c, s) for k, (c, s) in GLOWS.items()},
     }
@@ -222,18 +230,18 @@ def materials() -> dict:
 
 WHEEL_OF = ["tyre", "alloy", "bolt steel", "drum iron"]
 MADE_OF = {
-    "Hanger": ["hanger iron"], "Hanger bolts": ["bolt steel"], "Pivot": ["pivot steel"], "Beam": ["beam iron"], "Bushing": ["bronze"], "Axle": ["axle steel"], "Axle nuts": ["bolt steel"], "Ride top": ["plate steel"], "Ride seat": ["plate steel"], "Ride bellows": ["bellows"], "Ride hoops": ["hoop steel"],
-    "Lift top": ["plate steel"], "Lift bracket": ["hanger iron"], "Lift seat": ["plate steel"], "Lift bellows": ["bellows"], "Lift hoops": ["hoop steel"], "Valve": ["valve"], "Spool": ["spool"], "Spool rings": ["seal"], "Fittings": ["brass"], "Valve bolts": ["bolt steel"],
+    "Hanger": ["hanger iron"], "Hanger bolts": ["bolt steel"], "Pivot": ["pivot steel"], "Beam": ["beam iron"], "Bushing": ["bronze"], "Axle": ["axle steel"], "Axle nuts": ["bolt steel"], "Ride top": ["plate steel"], "Ride seat": ["plate steel"], "Ride bellows": ["bellows"], "Ride hoops": ["band rubber"],
+    "Lift top": ["plate steel"], "Lift bracket": ["hanger iron"], "Lift seat": ["plate steel"], "Lift bellows": ["bellows"], "Lift hoops": ["band rubber"], "Valve": ["valve"], "Spool": ["spool"], "Spool rings": ["seal"], "Fittings": ["brass"], "Valve bolts": ["bolt steel"],
     "Drive axles": ["axle cast"], "Drive springs": ["bellows"], "Steer axle": ["axle cast"], "Sawn tyre": ["tyre", "sawn rubber"], "Sawn rim": ["alloy", "sawn alloy"], "Sawn hub": ["hub iron", "sawn iron"], "Sawn bearings": ["race steel", "sawn race"], "Sawn cap": ["bolt steel", "sawn bolt"],
-    "Sawn drum": ["drum iron", "sawn iron"], "Sawn nuts": ["bolt steel", "sawn bolt"], "Front tyre": ["tyre", "sawn rubber"], "Front rim": ["alloy", "sawn alloy"], "Front nuts": ["bolt steel", "sawn bolt"], "Tyre steel": ["belt steel"],
-    "Cut frame": ["frame"], "Rail bolts": ["bolt steel"], "Slab": ["road top", "road layers"], "Stand": ["prop"], "Truck frame": ["frame"],
+    "Sawn drum": ["drum iron", "sawn iron"], "Sawn nuts": ["bolt steel", "sawn bolt"], "Front tyre": ["tyre", "sawn rubber"], "Front rim": ["alloy", "sawn alloy"], "Front nuts": ["bolt steel", "sawn bolt"], "Front drum": ["drum iron", "sawn iron"], "Tyre steel": ["belt steel"],
+    "Cut frame": ["frame"], "Spring cups": ["frame"], "Rail bolts": ["bolt steel"], "Slab": ["road top", "road layers"], "Stand": ["prop"], "Truck frame": ["frame"],
     "Cab paint": ["cab paint"], "Cab glass": ["cab glass"], "Cab gasket": ["gasket"], "Cab grille": ["grille"], "Cab lamp": ["lamp glass"], "Cab lampbox": ["grille"], "Cab bezel": ["bezel"], "Cab lines": ["lines"], "Cab trim": ["trim"], "Cab inside": ["trim"], "Cab seats": ["seat"], "Cab handles": ["chrome"],
     "Bumper": ["chrome"], "Side tanks": ["tank alloy"], "Steps": ["tread"], "Exhaust": ["chrome"], "Cab guard": ["hoist paint"], "Drive fenders": ["tread"], "Mirrors": ["gasket"], "Mirror glass": ["mirror"], "Hoist": ["hoist paint"], "Container": ["container paint", "underside"], "Container irons": ["container iron"],
     "Cargo": ["rubble", "chunks"], "Tail": ["hoist paint"], "Tail lamps": ["lamp"], "Mud flaps": ["flap"], "Flap irons": ["frame"],
     "Dial": ["prop", "face"], "Dial ticks": ["ink"], "Dial needle": ["ink"], "Dial band": ["glow amber"], "Dial post": ["prop"], "Bar frame": ["prop"], "Bar back": ["slot"], "Bar ticks": ["tick"], "Bar cap": ["glow cap line"], "Bar needle": ["pointer"], "Bar fill": ["glow amber"], "Bar over": ["glow cap line"],
-    "Model tyres": ["tyre"], "Model rims": ["small alloy"], "Model tube": ["hanger iron"], "Bridge": ["deck"], "Piers": ["pier"], "Model truck": ["model paint"], **{f"Bridge axle {i}": ["tyre", "small alloy"] for i in range(1, 5)}, "Lift arm": ["hoop steel"],
-    "Counter": ["prop"], **{f"Count {i}": ["glow amber"] for i in range(1, 5)}, "Counter post": ["prop"], "W case": ["prop"], "W back": ["slot"], "W ticks": ["tick"], "W fill": ["glow amber"], **{n: ["glow line"] for n in ("L line", "L head 1", "L head 2", "L tick 1", "L tick 2")},
-    "Rack": ["prop"], **{f"Car {i}": ["car paint", "car glass", "cladding", "car lamp", "tyre", "small alloy"] for i in range(1, 5)}, "Big tyre": ["tyre"], "Fuel frame": ["prop"], "Fuel back": ["slot"], "Fuel ticks": ["tick"], "Fuel pump": ["tick"], "Fuel fill": ["glow amber"],
+    "Model tyres": ["tyre"], "Model rims": ["small alloy"], "Model tube": ["hanger iron"], "Bridge": ["deck"], "Piers": ["pier"], 
+    "Counter": ["prop"], **{f"Count {i}": ["glow amber"] for i in range(1, 5)}, "Counter post": ["prop"], "W case": ["prop"], "W back": ["slot"], "W ticks": ["tick"], "W fill": ["glow amber"], **{n: ["glow line"] for n in ("L line", "L head 1", "L head 2", "L tick 1", "L tick 2")}, "L more": ["glow amber"],
+    "Scale deck": ["deck"], **{f"Car {i}": ["car paint", "car glass", "cladding", "car lamp", "tyre", "small alloy"] for i in range(1, 5)}, "Big tyre": ["tyre"], "Fuel frame": ["prop"], "Fuel back": ["slot"], "Fuel ticks": ["tick"], "Fuel pump": ["tick"], "Fuel fill": ["glow amber"],
     "Wear tyre": ["tyre", "sawn rubber"], "Wear line": ["wear mark"], "Tyre stand": ["prop"], "Drag": ["arrow"], "Arc arrow": ["arrow"], **{n: ["glow line"] for n in sim.GAP_LINE}, **{n: ["glow amber"] for n in (*sim.LOAD, *sim.PATCHES)}, **{n: ["glow air"] for n in (*sim.FILL, *sim.VENT)},
     **{n: WHEEL_OF for n in (*sim.WHEELS, "Lift wheel L", "Lift wheel R")}, **{n: WHEEL_OF[:3] for n in ("Steer wheel L", "Steer wheel R")}, **{n: ["braid", "hose ends"] for n in ("Hose ride", "Hose lift", "Hose supply")},
 }
@@ -258,7 +266,7 @@ def build_parts(Mt) -> dict:
         if name.startswith("Hose "):
             out[name] = _hose(name, Mt)
             continue
-        key = (make, tuple(MADE_OF[name])) if make in (sim.dual, sim.steer, sim.car, sim._bridge_axle, G.arrow, G.patch, G.chevron, G.rod, G.cone, G.unit_box, G.counter_lamp) else name
+        key = (make, tuple(MADE_OF[name])) if make in (sim.dual, sim.single, sim.steer, sim.car, G.arrow, G.patch, G.chevron, G.rod, G.cone, G.unit_box, G.counter_lamp) else name
         if key in meshes:
             o = bpy.data.objects.new(name, meshes[key])
             o.rotation_mode = "QUATERNION"
@@ -267,6 +275,10 @@ def build_parts(Mt) -> dict:
         elif name.startswith("Cab ") and name.split()[1] in sim.CAB:
             V, F, N = G.TG.cab()[name.split()[1]]
             o = TT.obj(name, V, F, mats, part, normals=N)
+            o.rotation_mode = "QUATERNION"
+        elif part == "cars":  # (one mesh for the four, its skin's own normals: a painted door shows every ripple)
+            V, F, slots, N = G.suv()
+            o = TT.obj(name, V, F, mats, part, slots, normals=N)
             o.rotation_mode = "QUATERNION"
         else:
             V, F, slots = sim.mesh(name)
@@ -283,13 +295,14 @@ def build_parts(Mt) -> dict:
 
 
 OVER_THE_WHEELS = ("Container", "Container irons", "Hoist", "Truck frame", "Cargo")
+ON_THE_SCALE = tuple(f"Car {i + 1}" for i in range(4))  # (it stands over the four cars' roofs and burned a white patch on the nearest)
 
 
 def spare(lamp, objs):
     """The realism module's lamp behind the hero stands right under the truck's box when that hero is a wheel on the road, and burned a white
     spot on it (0, 1323): it lights everything but what hangs over the wheels."""
     dark = bpy.data.collections.new("Not lit from behind")
-    for n in OVER_THE_WHEELS:
+    for n in (*OVER_THE_WHEELS, *ON_THE_SCALE):
         dark.objects.link(objs[n])
     for link in dark.collection_objects:
         link.light_linking.link_state = "EXCLUDE"
@@ -339,7 +352,7 @@ def build_road(Mt, trees=True) -> list:
 
 def build_garage() -> list:
     """The shared package's garage (its walls, bench, chest, drums, tyres, shelves), and EP.79's concrete under it."""
-    floor = WW.rects_obj("Garage floor", [(DD.LEFT - 3.0, DD.RIGHT + 3.0, -14.0, DD.BACK)], 0.0, [SY.floor()], "floor")
+    floor = WW.rects_obj("Garage floor", [(DD.LEFT - 3.0, DD.RIGHT + 3.0, -30.0, DD.BACK)], 0.0, [SY.floor()], "floor")
     mats = DD.garage_detail_materials()  # (its red tins and its red chest in quieter colours: the cap line is the only red in the picture)
     mats["tin"], mats["chest"] = DL.oil_can_tin("Detail umber tin", tone=(0.088, 0.066, 0.044)), DL.tool_chest_paint("Detail slate chest", tone=(0.034, 0.058, 0.070))
     return [floor, *DD.build(part="scenery", materials=mats)]
@@ -368,6 +381,22 @@ def fading(mt):
     for a, b in ((info.outputs["Alpha"], mix.inputs[0]), (clear.outputs[0], mix.inputs[1]), (skin, mix.inputs[2]), (mix.outputs[0], out.inputs["Surface"])):
         nt.links.new(a, b)
     return new
+
+
+def rays(objs, pairs) -> list:
+    """[(node, metres)]: how far the truck's paints (and the copies of them that fade) look round themselves for the edges they are worn at and
+    the corners that hold dirt."""
+    mine = {m for n in (*sim.TRUCK, "Cargo") if n in objs for m in objs[n].data.materials if m} | {thin for mats in pairs.values() for _, thin in mats}
+    others = {m for n in ("Bridge", "Piers", "Counter", "W case", "Scale deck") for m in objs[n].data.materials if m}  # (these are never made smaller)
+    return [(n, n.inputs["Distance"].default_value) for m in sorted(mine - others, key=lambda m: m.name) for n in m.node_tree.nodes if n.type == "AMBIENT_OCCLUSION"]
+
+
+def to_size(rays, st):
+    """On the bridge the truck is TRUCK_K of its size, and so is its wear: at full reach every wall of its box was all edge, chipped to the brown underneath."""
+    k = G.TRUCK_K if st["set"] == "stage" else 1.0
+    for node, far in rays:
+        if abs(node.inputs["Distance"].default_value - far * k) > 1e-7:
+            node.inputs["Distance"].default_value = far * k
 
 
 def fades(objs) -> dict:
