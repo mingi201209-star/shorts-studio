@@ -159,7 +159,7 @@ ease = sim.ease
 
 
 def _fx(segs, i: int, f: int) -> dict:
-    seg, t = segs[i], f / FPS
+    seg = segs[i]
     sh = seg["shot"]
     fx = {"flash": 0.0, "trans": None, "draw": []}
     if i + 1 < len(segs) and sh.get("out"):
@@ -269,11 +269,11 @@ SHOTS = [
     shot("F1-empty", (6,), look("cut", (-0.10, -0.82, 0.58), -38, 7, 1.50, 0.10), subject="wheel", push=0.05),
     shot("F2-drag", (6, "extra"), look("road", (0.40, -1.24, 0.44), 20, 5, 1.86, 0.08), DRAG, subject="wheel", push=0.05, card_to=(7,)),
     shot("F3-wear", (6, "burning"), look("stage", (0.0, -0.10, 0.52), -8, 9, 1.44, 0.08), subject="tread", push=0.05),
-    shot("G1-bigtire", (7,), look("stage", (0.10, 0.0, 0.86), -10, 5, 2.16, 0.07), LIMIT, subject="tire", push=0.04),
+    shot("G1-bigtire", (7,), look("stage", (0.05, 0.0, 0.87), -10, 5, 2.34, 0.07), LIMIT, subject="tire", push=0.04),
     shot("G2-notire", (7, "not", 1, -0.10), look("stage", (-0.62, -0.42, 0.86), 14, 4, 1.16, 0.045), subject="weight bar", push=0.05),
     shot("G3-takeoff", (7, "take"), look("cut", (-0.42, -0.80, 0.64), -40, 7, 1.86, 0.08), subject="wheel", push=0.05),
     shot("H1-airlift", (8,), look("cut", (-0.585, -0.47, 0.915), -14, 6, 0.60, 0.05), subject="valve", push=0.06),
-    shot("H2-vent", (8, "ride"), look("cut", (0.0, -0.4025, 0.655), -60, 3, 0.62, 0.05), part="ride spring", push=0.05),
+    shot("H2-vent", (8, "ride"), look("cut", (0.02, -0.4025, 0.660), -60, 3, 0.54, 0.05), part="ride spring", push=0.05),
     shot("H3-ridestamp", (8, "that's"), look("cut", (0.0, -0.4025, 0.645), -52, 8, 0.50, 0.06), RIDE, part="ride spring", push=0.06),
     shot("H4-fill", (8, "lift", 2), look("cut", (-1.40, -0.4025, 0.625), -30, 3, 0.46, 0.05), part="lift spring", push=0.05),
     shot("H5-liftstamp", (8, "that's", 2), look("cut", (-1.40, -0.4025, 0.620), 16, 6, 0.40, 0.05), LIFT, part="lift spring", push=0.06),
@@ -299,7 +299,7 @@ _NEAR_PATCHES = tuple(f"Patch {i}" for i in (1, 2, 3, 4, 7, 8, 11, 12))  # (unde
 _WEIGH = ("Garage", *sim.BAR)
 MANIFEST = {
     HOOK: sim.TRUCK,
-    "A2-dive": (*_CUT, *sim.FRONT_WHEEL),
+    "A2-dive": (*_CUT, *sim.FRONT_WHEEL, "Lift wheel L"),
     "B1-drop": _CUT,
     "B2-loaded": (*_CUT, *sim.LOAD),
     "B3-share": (*_CUT, *sim.LOAD, *_NEAR_PATCHES, *sim.DIAL),
@@ -328,7 +328,7 @@ MANIFEST = {
 _c = lambda x, y, z: tuple(round(float(v), 5) for v in station("cut", (x, y, z)))  # noqa: E731
 _s = lambda x, y, z: tuple(round(float(v), 5) for v in station("stage", (x, y, z)))  # noqa: E731
 _r = math.radians
-DIALS = {"B3-share": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C1-13500": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C2-rav4": (_s(0.0, 0.10, 1.335), 0.270, _r(-10))}
+DIALS = {"B3-share": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C1-13500": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C2-rav4": (_s(0.0, 0.36, 1.350), 0.285, _r(-10))}
 BARS = {"D1-limit": (_s(-0.42, -0.10, 0), _r(-6), 1.0), "D2-20000": (_s(-0.42, -0.10, 0), _r(-6), 1.0), "G1-bigtire": (_s(-0.74, -0.42, 0), _r(-4), 1.0), "G2-notire": (_s(-0.74, -0.42, 0), _r(-4), 1.0), "G3-takeoff": (_c(-1.36, -1.08, 0), _r(-36), 0.78)}
 MODEL_AT = (_s(0.31, 0.12, 0), _r(-34))
 BIG_AT = (_s(0.36, 0.34, 0), _r(64))
@@ -340,7 +340,7 @@ ACTS = ("load", "gap", "sway", "arc", "ride_p", "lift_p", "spool", "fill", "vent
 # L, N and W; fuel, wear: what is left, what is gone; big: the tyre's size; ghost: how far the axle has faded; front: how much of the near wheel's front half is still there; drag: the arrow; travel: metres of road
 
 WITH_AXLE, WITHOUT = 0.86, 1.15  # of the cap: what the weight bar shows with the extra axle down and without it (a sketch, no figure)
-FLOW = 0.52  # metres a second the air's arrows move on: under 0.3 of the way from one to the next in a frame
+FLOW = 0.40  # metres a second the air's arrows move on: under 0.3 of the way from one to the next in a frame
 
 
 def _keys(t, *pairs):
@@ -377,6 +377,7 @@ def _set_state(label, t, t0, t1) -> dict:
         s["sway"] = sway(t)
     elif label == "A2-dive":
         s["front"] = 1 - ease((t - t0 - 0.62) / 0.42)
+        s["spin"] = sim.UP_DEG  # (the whole wheel's holes stand where its two halves have them)
     elif label == "B2-loaded":
         s["load"] = go(2, "loaded", 1, 0.02, 0.34)
         down(2, "drops")

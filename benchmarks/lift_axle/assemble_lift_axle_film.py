@@ -19,6 +19,7 @@ from benchmarks.identity import captions
 from benchmarks.lift_axle import build_audio, lift_axle_say_show
 from benchmarks.lift_axle import lift_axle_overlay as ov
 from benchmarks.lift_axle import lift_axle_sfx as sfx
+from benchmarks.lift_axle import lift_axle_sim as sim
 from benchmarks.lift_axle import lift_axle_timeline as tl
 from benchmarks.road_safety.episode2_film import run
 from benchmarks.space_shield.assemble_shield_film import audio_mix, probe_video
@@ -201,6 +202,19 @@ def say_show(frames: list[dict]) -> dict:
     if len(rows) != len(frames):
         return {"status": "FAIL", "problems": [f"{len(frames) - len(rows)} frames carry no show row"]}
     return judge_show(lift_axle_say_show.CLAIMS, rows, tl, lift_axle_say_show.LINES, tl.cards(), tl.FPS, level="B")
+
+
+def parts_declared(frames: list[dict]) -> dict:
+    """What the scene showed on every rendered frame is that shot's own list of parts, and all of it that the pose has there: no part of another
+    shot stands in the picture (EP.81's third round had one)."""
+    problems = []
+    for fr in frames:
+        st = tl.frame_state(fr["frame"])
+        shown, there = set(fr["parts"][0].get("shown") or ()), set(sim.pose(st))
+        extra, lost = sorted(shown - (there & set(tl.MANIFEST[fr["segment"]]))), sorted(there - shown)
+        if extra or lost:
+            problems.append(f"frame {fr['frame']} ({fr['segment']}): not in the shot's list {extra}, missing {lost}")
+    return {"status": "FAIL" if problems else "PASS", "problems": problems[:10]}
 
 
 def quality(frames: list[dict]) -> dict:
@@ -400,6 +414,7 @@ def main():
         ),
         "loop": loop(frames, n),
         "say_show": say_show(frames),
+        "parts_declared": parts_declared(frames),
         "quality": quality(frames),
     }
     report["preview_status"] = (

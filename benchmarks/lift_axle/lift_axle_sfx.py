@@ -17,7 +17,6 @@ from benchmarks.air_brake.brake_sfx import _speaking as _speaking68
 from benchmarks.air_brake.brake_sfx import word_margins as _word_margins68
 from benchmarks.fuel_breakaway.fuel_sfx import _duck, _hold, _whoosh
 from benchmarks.guardrail_end.terminal_sfx import SR, _band_noise, _env, _place, db, limit, lufs, read_wav, write_wav
-from benchmarks.lift_axle import lift_axle_sim as sim
 from benchmarks.lift_axle import lift_axle_timeline as tl
 from benchmarks.pedal.pedal_sfx import _knock
 from benchmarks.signature_sting import RISE_S, reveal_sting

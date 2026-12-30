@@ -204,6 +204,15 @@ GHOSTS = ("Beam", "Bushing", "Axle", "Axle nuts", "Ride seat", "Ride bellows", "
 LEFT_OF_IT = 0.10  # how much of the axle still shows when it is off: a ghost where it was
 
 
+_HALVES = frozenset(SAWN_WHEEL + FRONT_WHEEL)
+
+
+def in_one_piece(st) -> bool:
+    """Whether the near lift wheel is shown whole: on the truck, in E2, and in the dive until its front half begins to go (its two halves would show the
+    saw's line down the middle before anything is cut)."""
+    return "Lift wheel L" in st["show"] and ("Sawn tyre" not in st["show"] or st["front"] > 0.999)
+
+
 def share_shown(st, name) -> float:
     """How much of a part is in the picture, 0..1 (its material lets the rest of the light through)."""
     if name in FRONT_WHEEL:
@@ -355,8 +364,10 @@ def pose(st) -> dict:
     """{object: 4 x 4 world matrix} of what is shown (metres)."""
     out, show = {}, st["show"]
     A, B = chassis(st), turned(st)
+    whole = in_one_piece(st)
     T = mat((0, st["travel"], 0))
-    place = {"frame": A, "beam": B, "truck": T, "stage": STAGE, "hub": B @ mat((-G.OUTER_X, 0, G.AXLE_Z)), "spool": A @ mat((G.FACE_X, G.VALVE_Y + G.PORT * st["spool"], G.VALVE_Z))}
+    # (the sawn wheel hangs free on its bearings: it does not turn with the beam, so its cut stays upright and its lowest edge is the tyre's own foot)
+    place = {"frame": A, "beam": B, "truck": T, "stage": STAGE, "hub": B @ mat((-G.OUTER_X, 0, G.AXLE_Z)) @ mat(R=rot("x", math.radians(st["arc"]))), "spool": A @ mat((G.FACE_X, G.VALVE_Y + G.PORT * st["spool"], G.VALVE_Z))}
     flip = rot("z", math.pi)
     dial, bar = st["dial"], st["bar_at"]
     if dial:
@@ -375,7 +386,7 @@ def pose(st) -> dict:
         if name in SCENERY:
             out[name] = mat()
             continue
-        if name in FRONT_WHEEL and st["front"] <= 0.01:
+        if name in FRONT_WHEEL and st["front"] <= 0.01 or name in _HALVES and whole or name == "Lift wheel L" and not whole:
             continue
         how, part = PARTS[name][1], PARTS[name][2]
         i = int(name.split()[-1]) - 1 if name.split()[-1].isdigit() else 0
@@ -399,12 +410,12 @@ def pose(st) -> dict:
         elif how == "deck arm":
             m = deck @ mat((G.bridge_x(G.AXLES_FT[3]) - 0.118, 0, 0.022), rot("y", math.asin((0.022 - 0.060 * (1 - st["fourth"])) / 0.118)))
         elif how in ("counter", "count", "counter post"):
-            c = STAGE @ mat((0, 0.10, COUNT_Z), np.eye(3) * 1.7)
+            c = STAGE @ mat((0, BOARD_Y, COUNT_Z), np.eye(3) * 1.7)
             if how == "count" and not lamps[i]:
                 continue
-            m = c if how == "counter" else c @ mat((G.COUNT_X[i], 0, 0)) if how == "count" else STAGE @ mat((0, 0.10, 0), np.diag([1, 1, COUNT_Z - 0.09]))
+            m = c if how == "counter" else c @ mat((G.COUNT_X[i], 0, 0)) if how == "count" else STAGE @ mat((0, BOARD_Y, 0), np.diag([1, 1, COUNT_Z - 0.09]))
         elif how in ("wide", "wide fill"):
-            c = STAGE @ mat((0, 0.10, WIDE_Z), np.eye(3) * 1.7)
+            c = STAGE @ mat((0, BOARD_Y, WIDE_Z), np.eye(3) * 1.7)
             m = c if how == "wide" else c @ mat((-G.W_HALF + 5e-4, -0.004, 0), rot("y", math.pi / 2) @ np.diag([0.094, 0.030, max(2 * G.W_HALF * st["legal"] / G.W_SCALE, 1e-3)]))
         elif how == "L":
             x0, x1, y, z = line[0] + G.bridge_x(20.0), line[0] + G.bridge_x(20.0 - st["feet"]), -0.215, line[1] - 0.075
@@ -424,7 +435,7 @@ def pose(st) -> dict:
             m = c if how == "fuel" else c @ mat((0, -0.003, G.FUEL_Z - 0.007), np.diag([0.072, 0.020, max(G.FUEL_H * st["fuel"] + 0.007, 1e-3)]))
         elif how in ("tread", "tread stand"):
             c = STAGE @ mat(TREAD_AT[0], rot("z", TREAD_AT[1]))
-            m = c @ mat((0, 0, G.PIECE_Z + G.TINY - G.PIECE_LOW * G.PIECE_K), np.eye(3) * G.PIECE_K) if how == "tread" else c
+            m = c @ mat((0, 0, G.PIECE_Z + G.TINY - G.piece_low() * G.PIECE_K), np.eye(3) * G.PIECE_K) if how == "tread" else c
         elif how == "load":
             m = load_arrow(st, i)
         elif how == "patch":
@@ -453,6 +464,7 @@ def pose(st) -> dict:
 
 
 WIDE_Z, COUNT_Z = 1.62, 1.96  # the bridge's board over its truck: the allowed weight's bar, the axles counted above it
+BOARD_Y = 0.36  # and it stands on two posts of its own behind the bridge
 GAP_AT = (-G.OUTER_X, 0.055)  # the gap's dimension line: in front of the sawn face, under the outer tyre's middle
 FUEL_AT = ((-0.46, -0.10, 0.0), math.radians(-6.0), 1.75)  # (its place on the stage, its turn, its size)
 TREAD_AT = ((0.26, 0.02, 0.0), math.radians(-32.0))
@@ -483,7 +495,7 @@ OWN = {"gauge": DIAL, "weight bar": BAR + ("Bar over",), "wheel": SAWN_WHEEL + F
 
 def group(st, name):
     if name == "wheel":
-        return WHEEL["whole" if "Lift wheel L" in st["show"] else "sawn"]
+        return WHEEL["whole" if in_one_piece(st) else "sawn"]
     return GROUPS[name]
 
 

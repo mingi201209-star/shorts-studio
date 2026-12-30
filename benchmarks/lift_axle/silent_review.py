@@ -98,6 +98,7 @@ def build(panels: Path, out: Path):
         "part_visible": film.part_visible(frames, segs),
         "visible_action": film.visible_action(frames, segs),
         "say_show": film.say_show(frames),
+        "parts_declared": film.parts_declared(frames),
         "realism": film.quality(frames),
         "loop": film.loop(frames, n),
     }
@@ -165,6 +166,7 @@ def reel_checks(frames: list[dict]) -> dict:
         "part_visible": on_shots(film.part_visible),
         "visible_action": RR.not_evaluated(needs_film),
         "say_show": RR.not_evaluated(needs_film),
+        "parts_declared": on_frames(film.parts_declared(frames)),
         "realism": on_frames(film.quality(frames)),
         "loop": early["loop"],
     }
@@ -228,7 +230,7 @@ def build_stills(panels: Path, out: Path, request: dict):
         draw.text((x + 6, y + 5), f"{fr['frame']}  {fr['segment']}", fill=(240, 240, 240))
         shutil.copyfile(fr["_path"], out / Path(fr["_path"]).name)
     sheet.save(out / "ep82-review-stills-sheet.jpg", quality=88)
-    checks = preflight(frames)
+    checks = dict(preflight(frames), parts_declared=film.parts_declared(frames), no_clipping=film.no_clipping(frames), no_floating=part_contact.no_floating(frames))
     report = dict(level_c="partial", approval_eligible=False, stills=wanted, renderer_source_sha256=sha, preflight=checks)
     (out / "ep82-review-stills-report.json").write_text(json.dumps(report, indent=2))
     appearance_guard.write(map(_looks, frames), out)

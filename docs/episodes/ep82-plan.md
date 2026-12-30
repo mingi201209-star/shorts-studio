@@ -1,0 +1,152 @@
+# EP.82 · Why Some Trucks Drive With a Wheel in the Air (Lift Axle)
+
+한국어 가제: 「왜 어떤 세미 트럭은 바퀴를 공중에 띄우고 달릴까 — 리프트 액슬」. Recommended title: `Why Some Semi Trucks Have Floating Wheels 🤔`.
+
+Branch `ep82-lift-axle` from `rnd-detail-assets` at `b3800b4`. Stage 1: script, narration, cut, set, sound, gates, stills. No film render, no silent review, no verdict, no upload.
+Look: EP.74's highway, truck cab and real sky; the shared detail package's metals, paints, hoses and garage (`benchmarks/detail`), its first film; EP.79's worn concrete.
+
+**First frame:** a real Class 8 roll-off truck on its road, seen from low beside its near side: the cab, the box, the two turning drive axles, and behind them a dual wheel that hangs 8.5 inches off the asphalt, daylight and its own shadow under it, and does not turn. Card `13,500 LB CAPACITY`, small line `HENDRICKSON EXS13`.
+"A heavy truck rolls past with a wheel hanging in the air. Why haul it?" The last shot is the same picture: the loaded axle has gone, the beam swings up again, and the last frame is one step before frame 0: "an empty truck doesn't…" runs into "A heavy truck rolls past".
+
+[Script](../../examples/episodes/ep82-audio/plan.json) · [Sources](../../examples/episodes/ep82-facts/README.md)
+
+| Cut | Problem and response | Visible evidence |
+|---|---|---|
+| A1–A2 | The hook: a truck pays to carry a wheel that touches nothing. | The truck rolling, the gap and the parted shadow under the raised dual wheel, which stands still while the others turn. Then the lens goes in: the wheel's front half dissolves and the suspension stands sawn open over a piece of road. |
+| B1–B3 | **First turn (4.26 s):** it is not cargo. Loaded, it comes down and carries. | Arrows press on the frame on "loaded"; on "drops" the beam swings down and the tyres land; amber patches light under the tyres on "carries" and the gauge starts up. |
+| C1–C2 | How much. | The needle climbs to 13,500 lb as it is said; four small RAV4s come down on a scale's rack one by one, and the same gauge stands at 13,480. |
+| D1–D4 | **Problem 1:** one axle may carry only 20,000 lb, and the Bridge Formula counts axles and their spacing. | A weight bar filling to its red cap over a model axle; a model truck on a bridge with a line along its wheelbase and a bar of legal weight; a fourth lamp lights on "count" and the line grows on "spacing". |
+| E1–E3 | **Fix 1:** one more axle, more wheels, a longer span. | The beam down again under load; every tyre's patch lights on "spreads"; the model's axle comes down at the back, the line and the bar grow. |
+| F1–F3 | **New problem 1 (the viewer's question):** empty, the extra wheels only drag. | The arrows go out on "empty"; the truck rolls with the wheel down and an arrow pulls back at it; the fuel gauge runs down and a sawn tyre's tread wears to a line. |
+| G1–G3 | **The two easy answers fail:** bigger tyres, or no axle. | A tyre swells and the bar beside it does not move; the axle fades to a ghost and the bar goes over the cap in red, and falls back when the axle returns on "need". |
+| H1–H5 | **Fix 2:** air lifts it. | The valve sawn open, its spool sliding over by itself, air's arrows out of one hose and into the other; the ride spring goes slack (`RIDE SPRING`), the lift spring fills (`LIFT SPRING`). |
+| I1–I3 | How far. | The beam turns up on its hanger's bolt; a dimension line opens under the tyre and stops at 8.5 in (`8.5 IN LIFT`, `HENDRICKSON EXS13 · ±1 IN`). |
+| J1–J4 | The name, the question again, the answer, and back to the first picture. | The whole sawn axle with `LIFT AXLE`; the empty truck with its wheel up on "why haul"; the same truck loaded, wheel down, on "loaded"; the beam swinging up on "empty", into frame 0. |
+
+## Decisions
+
+- **Script.** The package's ten lines, word for word: 170 words. The part's name is said for the first time in line 10 (49.9 s); no line, caption or card before it has it, and line 1 has none of `spring`, `lift`, `axle`, `beam`, `pivot`, `bridge`, `bellows` (tested, with a name put in too early as the counter-example).
+- **Voice.** Andrew (edge-tts) at −8 %, take 1 (run 52711990120): 57.13 s with the loop's tail, 178.5 words a minute, 1,371 frames, −16.3 LUFS, true peak −1.5 dB. No line was cut or said again; pauses inside a line are held to the builder's limits, 0.22 s between lines and 0.25 s more after line 1, 1.10 s after the last word. The swap to ElevenLabs' Christopher is
+  a separate round (that account is past due, $6.60). If his words fall where these do, only the sound is changed (`-c:v copy`); if they do not, the cut is timed again.
+- **The first turn, measured.** Line 2 starts at **4.255 s** (the rule: 4.0 to 6.0). "Loaded" is said at 5.29 s and "drops" at 6.11. Of the seconds from 4 to 10, **87.8 %** are words that tell something new (lines 2 and 3; the rule: at least 60 %). The gates `first_twist` and `new_info` read these from the recording, not from the plan's estimate.
+- **Frame 0 is the truck** (owner, 2026-12-30: "차에 적용된걸 첨에 보여줬으면 좋을텐데"). The road, the whole truck and the raised wheel first; the cutaway only from 2.4 s on. The gate `real_truck_first` fails a first shot that is not on the road, a wheel that touches it, a wheel that turns, or a gap too small to see.
+- **The gap is 4 % of the picture's height**, 76 to 78 pixels, not the package's 6 %: 8.5 inches at a distance from which the whole truck is in a picture 1,080 wide are no larger. Closer, the truck would be cut off and the picture would be a wheel. A 24 mm lens stands 45 cm over the road beside the wheel, tilted by 4 degrees.
+- **Two places.** The road (A1, F2, J2 to J4) and the garage. The cutaway (A2 to C1, E1, E2, F1, G3 to J1) is the same suspension, part for part and at real size, on a sawn piece of road (EP.74's asphalt, with its layers in the cut); the diagrams (C2 to D4, E3, F3 to G2) stand on the garage's own floor. One sky lights both, turned for each; each place has its own exposure
+  and rim lamp, set by the frame.
+- **The wheel's cut.** In the dive the near wheel is whole until its front half begins to go. It is sawn through its middle, across the truck: two tyres with their belts and beads, the rim, hub, bearings and drum. It does not turn, whole or sawn: it hangs on its bearings, so its cut stays upright while the beam swings and its lowest edge is the tyre's own foot, 8.5 inches up. The two near drive wheels are left off the sawn
+  views, or they would stand in front of it; E2 looks down from the other side with every wheel on.
+- **A schematic.** One beam turns on one bolt (US 5,505,481 and US 2012/0126504 describe it so); the EXS13 has a parallelogram of two. The beam's arm is 42 inches, so that 8.5 inches of lift are 11.7 degrees: a drawing's number, not a source's.
+- **Room for everything.** With the axle up, the ride spring is pressed to 72 mm and its rubber stands out farthest. The axle's tube is therefore cranked up outside the springs (from x = 0.56 m), the ride spring's air line goes in from the front, under the rail, and the two boards over the model bridge and the gauge behind the four cars
+  stand on posts of their own behind them. Two tests hold these clearances; the still check reads every pair of parts.
+- **No flow, no force is simulated.** Air is a row of blue chevrons moving along the hoses, load is amber arrows, the lit patches under the tyres are where it goes. Their number and speed are drawn. Nothing is liquid, nothing sparks or smokes, and nobody is in the picture: the valve's spool moves by itself and the film does not say who asks it to.
+- **Gauges have ticks and no figures.** The load gauge reads 13,500 lb of a scale of 15,000 and, with four cars on, 13,480; the weight bar's cap is 20,000 lb; the bridge diagram's bar runs from 0 to 80,000 lb and shows the Bridge Formula's own results, 51,000 lb for 3 axles over 20 ft and 58,500 for 4 over 25. In G3 the bar stands at 0.86 of the cap with the axle and at 1.15 without
+  it: a sketch, and nobody says a number there.
+- **What shines.** Air (pale blue), load (amber), the dimension lines (white), the cap line (red) and the gauges' fills; nothing else (`lift_axle_set.GLOWS`, the build stops on any other emitter). The cap line is the only red in the film: the garage's red tins and chest are umber and slate here, and the cab is an old fleet white, not EP.74's oxide red. The four colours were chosen
+  from swatches rendered through the film's own tone curve, which washes a bright amber out to peach.
+- **32 shots, not 31.** "The Bridge Formula then ties legal weight to axle count and spacing" takes 4.2 s, over the 3.6 s a shot may last, so D3 is the formula and D4 the count and the spacing. 33.6 cuts a minute; close shots are 88 % of the film.
+- **One speed.** Every road shot runs at 14.9 mph (227 pitches of the dotted lane line over the film), because the last shot raises the axle as it rolls and the operator's manual allows it to be moved only up to 15 mph. The dotted line beside an extra lane is scenery. In every other shot in which the axle moves, the road under it stands still.
+- **Turning wheels** are blurred over one hand hole's pitch, or at 24 frames a second the holes would seem to run backward; the true rate stays in every frame's record.
+- **The loop.** J4 is A1's own shot running into it: the same camera, road clock and sway, all meeting at the seam (0.005 pixels off). The raised wheel stops turning well before the last frame.
+- **One list of parts a shot.** `lift_axle_timeline.MANIFEST` names what is in each picture. The renderer has one place that shows or hides anything (`show_only`) and shows that list and nothing else; every frame's record carries what was shown, and the assembly, the silent review and the stills compare it with the list (`parts_declared`). The tests put a part of another shot into a
+  picture and expect it to be caught: in EP.81 a part of another shot stood in a picture and nobody's gate saw it.
+- **The detail package** (`benchmarks/detail`) from the first build on, unchanged: its cast iron (beam, hangers, drums, drive axles), plated and turned steel (bolts, axle, pivot, spool, polished wheels), aged bronze and brass (bushings, unions), old rubber (tyres, bellows), braided hoses with crimped ends, sawn faces, its paints (frame, container, hoist, every prop's stand) and its garage.
+  Two things had to be asked of it differently, on this film's side: a paint's `edge_mm` must be thinner than the plate it is on (14 mm on the container's 5 mm walls made it all edge, chipped like camouflage), and the polished rim is its turned steel, not its plated one.
+- **`look.steady()`** runs on every material after the realism pass, or the denoiser would break up a metal's grain from frame to frame. It changed seven: Chrome, Fuel tank aluminium, Galvanised steel, Lamp bezel, Mirror silver, Tail lamp smoked amber, Tread plate; the package's own metals hold to it already.
+- **The graphics card.** `gpu_guard.guard_after_reset()` is the last thing `build()` does and `force_gpu()` runs again in `main()`, whatever the profile. `--require-gpu` ends a run without a card with exit code 1 before its first frame. Every frame's record has `device` and `cards`, and the assembly's `devices` gate fails a film off another device than the planned one, off two kinds of
+  card, or with a CPU beside a card.
+- **No push can start the full render.** In EP.78 and EP.79 an approval's push woke 232 CPU jobs. Here the film's own request file is in no push path; a film starts by hand only (`workflow_dispatch` with its box ticked, which is off by default), and then only if `EP82_CI_CPU_FILM` says `allow`, which it does not. Three locks, each closed by itself: the trigger, the plan step (it stops
+  with an error) and the `if:` on the render and the final job. The tests read the workflow and run its plan step in a small repository, for a push and by hand.
+- **Captions.** One to four words, a number kept with its unit, at most two rows, no lone dash; the widest is 894 pixels of the 900 allowed. The card's small line (`HENDRICKSON EXS13` and so on) is set under it, at about half its size.
+- **Not claimed.** That every truck has such an axle, or that every extra wheel is one; that 13,500 lb is what it lifts (it is what it may carry, for the EXS13); that 20,000 lb holds on every road or in every state; what any one truck may weigh; how much fuel or rubber is saved; that the truck feels its own load; that a larger tyre never matters; that a truck without the axle is always illegal;
+  any air pressure; that the EXS13 looks inside like the one drawn; that it steers.
+
+## Assets
+
+All from [Poly Haven](https://polyhaven.com/license), CC0, the same files as EP.74's and EP.79's: nothing new was downloaded for this film. Fetched and checked by `lift_axle_assets.fetch()`, never committed. URLs: `tanker_assets.url(name)`. The detail package reads no file.
+
+| File | Used for | SHA-256 |
+|---|---|---|
+| `kloofendal_48d_partly_cloudy_puresky_4k.exr` | the sky of both places: light, reflections and what the lens sees | `c63773fc7392f0fcac48edc48e1fd72afd79b1e1033c9618c7b0dc3f19313a16` |
+| `asphalt_02_diff_2k.jpg` | the highway, and the sawn piece of it in the garage | `28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c` |
+| `asphalt_02_nor_gl_2k.jpg` | the highway, and the sawn piece of it in the garage | `ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21` |
+| `asphalt_02_rough_2k.jpg` | the highway, and the sawn piece of it in the garage | `b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c` |
+| `worn_asphalt_diff_2k.jpg` | the highway's worn wheel tracks, on both | `8313d3f8d25515d6ef0be59d461cdeb0feb484694eae385711ecf688c0afa4de` |
+| `gravel_floor_02_diff_2k.jpg` | the shoulder, the verge and the load's stones | `27c8953655dd2f289106106bb2c2c4845f77152bf1621b3d7091bd43b5083ffc` |
+| `gravel_floor_02_nor_gl_2k.jpg` | nothing in this film: it comes with EP.74's set | `90f2f22016142f5ad725f8fc5540d8c9ad347db233b7540e2ab33f25ba9298e4` |
+| `gravel_floor_02_rough_2k.jpg` | nothing in this film: it comes with EP.74's set | `76f84ef27c72cffb1b1906c6a5b06cb06db664d2d6cb6c0ba2ee996c04e2607d` |
+| `withered_grass_diff_2k.jpg` | the verge | `0cf0fca68cbf4277199a2b9b7b3a8013357e4087247b1367f86d4a53b4fafa7e` |
+| `withered_grass_nor_gl_2k.jpg` | the verge | `5fd42baf06224086cb9afcb2f7a3b9f26feddd719bf1f9aed65ec49c586e7ff9` |
+| `sparse_grass_diff_2k.jpg` | the verge | `3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac` |
+| `sparse_grass_nor_gl_2k.jpg` | the verge | `5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b` |
+| `metal_plate_diff_2k.jpg` | tread plate: the cab's steps, the drive wheels' fenders | `864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910` |
+| `metal_plate_nor_gl_2k.jpg` | tread plate: the cab's steps, the drive wheels' fenders | `146f8c00874a584bcc4a184643e72f160da2a7568d469198e02b26c9ff93cf43` |
+| `metal_plate_rough_2k.jpg` | tread plate: the cab's steps, the drive wheels' fenders | `3cdc139df4ec5b304dd986278c1fb026c67c42e6623f0ee5caa7f373d51c7bef` |
+| `blue_metal_plate_nor_gl_2k.jpg` | smears on the fuel tanks | `4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550` |
+| `blue_metal_plate_rough_2k.jpg` | smears on the fuel tanks | `dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69` |
+| `rusty_metal_02_diff_2k.jpg` | the guardrails' zinc | `4c887dd400ed8a5964377c65e20654262307d6888443eae85feb80cc6e72287a` |
+| `rusty_metal_02_nor_gl_2k.jpg` | the guardrails' zinc | `a7aa9c3e4b6859c723c8e9dc5b96d7ed6eed863271358a91641c727555da75ce` |
+| `rusty_metal_02_rough_2k.jpg` | the guardrails' zinc | `1d0748dfe7754d8b18c1dea5a2dff2da30848787d35abeb916c34b804decca3a` |
+| `rusty_metal_04_diff_2k.jpg` | nothing in this film: it comes with EP.74's set | `dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22` |
+| `rusty_metal_04_rough_2k.jpg` | the cab's worn enamel | `b59cb33b478c70404b14294e39979c7a12db25e8f7fac3688cf665fcb0fdd19d` |
+| `rust_coarse_01_diff_2k.jpg` | nothing in this film: it comes with EP.74's set | `5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392` |
+| `rust_coarse_01_nor_gl_2k.jpg` | nothing in this film: it comes with EP.74's set | `495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b` |
+| `rust_coarse_01_rough_2k.jpg` | nothing in this film: it comes with EP.74's set | `652eaa2e668c4d24b038716e01c460e6614429634f67ddbcd7f9593296a24885` |
+| `rubber_tiles_diff_2k.jpg` | the mud flaps | `a14ed9c9b8235a71ce2d7d0d5d0d949a07b8e895d2b78cb3589a6c755bd95215` |
+| `rubber_tiles_nor_gl_2k.jpg` | nothing in this film: it comes with EP.74's set | `27b1e34b797cf4f8ccbfa8fba1736b0ec6d9e0e14522c095b68fe16d483f2aa5` |
+| `rubber_tiles_rough_2k.jpg` | the mud flaps | `5679ff2440d15093bd60df56460199f3b31cdee14bb7bf1983be3af8b8fa60c2` |
+| `concrete_floor_worn_001_diff_2k.jpg` | the garage's floor, the model bridge's piers | `e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4` |
+| `concrete_floor_worn_001_nor_gl_2k.jpg` | the garage's floor, the model bridge's piers | `3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef` |
+| `concrete_floor_worn_001_rough_2k.jpg` | the garage's floor | `b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e` |
+| `painted_plaster_wall_diff_2k.jpg` | nothing in this film: the package's own wall stands there (it comes with EP.79's floor) | `6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be` |
+
+## Sound
+
+Made in `lift_axle_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops and a hit drops further, and further still in the middle of a word. Measured on the whole mix (2026-12-30): −15.2 LUFS, true peak −2.0 dB; the least any word stands over the effects is 11.7 dB on the mean of its own length ("vent"), and none is under 6 dB. Over the loop's seam
+the level steps by 5.4 dB, downward.
+
+| Shot | Heard |
+|---|---|
+| A1-hook | a diesel's cruise, tyres humming on asphalt, the last of an air hiss |
+| A2-dive | the road falling away, a whoosh into the cutaway |
+| B1-drop | air under pressure, a dry metallic tick |
+| B2-loaded | the pshh-clunk: air let go, the tyres land |
+| B3-share | the weight's thud, the gauge ticking up |
+| C1-13500 | ticks that climb and land on 13,500 |
+| C2-rav4 | four light pops, one a car |
+| D1-limit | the bar's ticks, a low tone |
+| D2-20000 | a clack at the cap line |
+| D3-bridge | a ping as the span is measured |
+| D4-spacing | a tick for the fourth axle, a ping as the span grows |
+| E1-drops | the pshh-clunk again |
+| E2-spread | a tick as the load spreads |
+| E3-span | a rising ping as the span grows |
+| F1-empty | a hollow tone as the load goes |
+| F2-drag | the road again, one tyre's whirr on top |
+| F3-wear | the fuel's ticks going down, rubber on stone |
+| G1-bigtire | a rubber groan as the tyre swells |
+| G2-notire | one flat tick: nothing has moved |
+| G3-takeoff | an alarm's blip over the line, a thump as the axle is back |
+| H1-airlift | the valve's knock, air both ways |
+| H2-vent | the long pshh of the ride spring |
+| H3-ridestamp | a ping with the name |
+| H4-fill | the rising hiss of the lift spring |
+| H5-liftstamp | a ping with the name |
+| I1-pivot | the beam's creak on its bolt |
+| I2-rise | the hiss under it, a tick as the gap is complete |
+| I3-clear | a chime |
+| J1-name | the signature sting on the name |
+| J2-why | the cruise again |
+| J3-loaded | the same road, heavier |
+| J4-loop | the rising hiss and the creak, running on over frame 0 |
+
+Nobody has listened to it yet, nor to the narration.
+
+## Review log
+
+- **Local probes, 2026-12-30** (0.15 to 0.7 of full size, 4 to 14 samples, on the CPU; every picture opened). Six batches: 0, 68, 124, 152, 184, 236, 300, 392, 413, 462, 520, 562, 622, 655, 674, 731, 772, 834, 858, 886, 936, 965, 990, 1026, 1051, 1095, 1150, 1180, 1209, 1284, 1370, some of them more than once. Seen and put right, each looked at again after the change:
+  1. The gauges' amber and the cap line were washed out to peach and pink by the tone curve. Four colours and strengths were picked from swatches rendered through it.
+  2. The container looked like camouflage: its paint's edges were set wider than its walls are thick (see The detail package).
+  3. The polished rim looked like crumpled foil. It is the package's turned steel now, with rings round its own axis.
+  4. The sawn wheel turned with the beam, so that its lowest edge was 8.94 inches up and not the 8.5 on the card. A test found it. It hangs upright now and the dimension line ends at the tyre's foot (1150, 1180).
+  5. Fine curls like hair lay on the frame rail close up (936, 1026, 1051): the realism module's scratches on EP.74's frame paint. The rail has the package's paint now, the drive axles its cast iron, and twelve more materials with a finish of their own are kept from those scratches (`lift_axle_set.OWN_FINISH`).
+  6. In G1 the weight bar's ticks were cut by the picture's edge: the lens takes in 2.34 m instead of 2.16.

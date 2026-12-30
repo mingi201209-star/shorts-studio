@@ -9,8 +9,6 @@ arrows (pale blue), the dimension lines (near white) and the cap line with what 
 
 from __future__ import annotations
 
-import math
-
 import bpy
 import numpy as np
 
@@ -127,7 +125,9 @@ def rubble():
 def truck() -> dict:
     paint = DL.tyre_rack
     return {
-        "frame": TT.chassis(), "axle cast": TT.cast_rust(), "tread": TT.tread_plate(), "tank alloy": TT.aluminium("Fuel tank aluminium", (0.70, 0.70, 0.69), 0.20, 0.36, 0.4, 0.0, (3.0, 60.0, 3.0)), "chrome": R.pbr("Chrome", (0.72, 0.72, 0.71), 0.13, 1.0),
+        # (EP.74's own frame paint is for a truck across the road: close up the realism module's scratches lay on it like curly hair)
+        "frame": paint("Frame black paint", unit=U, tone=(0.062, 0.060, 0.056), chip=0.34, chip_mm=38.0, edge_mm=4.0, streak=0.45, rust=0.60, dirt_mm=60.0, dust=0.50, under=(0.080, 0.074, 0.064), rust_tone=(0.092, 0.040, 0.020)),
+        "axle cast": DL.cast_iron("Drive axle iron", unit=U, tone=(0.088, 0.074, 0.062), rust=0.34, wave_mm=30.0, edge_mm=3.0, dirt_mm=20.0), "tread": TT.tread_plate(), "tank alloy": TT.aluminium("Fuel tank aluminium", (0.70, 0.70, 0.69), 0.20, 0.36, 0.4, 0.0, (3.0, 60.0, 3.0)), "chrome": R.pbr("Chrome", (0.72, 0.72, 0.71), 0.13, 1.0),
         "cab paint": cab_paint(), "cab glass": TT.cab_glass(), "gasket": matte("Window rubber", (0.014, 0.014, 0.014), 0.55), "grille": matte("Grille backing", (0.010, 0.010, 0.0105), 0.6), "lamp glass": TT.lamp_glass(), "bezel": R.pbr("Lamp bezel", (0.60, 0.60, 0.59), 0.2, 1.0),
         "lines": matte("Shut line black", (0.006, 0.006, 0.006), 0.8), "trim": TT.lining("Cab lining", (0.200, 0.190, 0.176)), "seat": TT.lining("Seat cloth", (0.120, 0.115, 0.110), 0.9), "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0),
         "container paint": paint("Container green paint", unit=U, tone=(0.040, 0.082, 0.056), chip=0.62, chip_mm=60.0, edge_mm=4.0, streak=0.70, rust=0.90, dirt_mm=200.0, dust=0.45, under=(0.080, 0.074, 0.064), rust_tone=(0.092, 0.040, 0.020)),  # (its walls are 5 mm plate: a wider edge would be all of it)
@@ -186,7 +186,7 @@ def car_paint():
 def stage() -> dict:
     dark = dict(unit=U, tone=(0.044, 0.046, 0.050), chip=0.34, chip_mm=9.0, edge_mm=2.0, rust=0.25, streak=0.10, dirt_mm=18.0, dust=0.25)
     return {
-        "prop": DL.tyre_rack("Prop dark paint", **dark), "deck": DL.tyre_rack("Bridge grey paint", **{**dark, "tone": (0.105, 0.112, 0.112), "chip_mm": 14.0}), "face": matte("Gauge face enamel", (0.560, 0.550, 0.515), 0.42), "ink": matte("Gauge black enamel", (0.011, 0.011, 0.012), 0.42),
+        "prop": DL.tyre_rack("Prop dark paint", **dark), "deck": DL.tyre_rack("Bridge grey paint", **{**dark, "tone": (0.105, 0.112, 0.112), "chip_mm": 14.0}), "face": DL.tool_chest_paint("Gauge face enamel", unit=U, tone=(0.560, 0.550, 0.515), chip=0.10, chip_mm=7.0, edge_mm=1.5, rust=0.20, streak=0.10, dirt_mm=14.0, dust=0.10, scuff=0.25), "ink": matte("Gauge black enamel", (0.011, 0.011, 0.012), 0.42),
         "slot": matte("Gauge slot black", (0.016, 0.016, 0.018), 0.55), "tick": matte("Gauge tick enamel", (0.620, 0.610, 0.575), 0.45), "pointer": matte("Pointer enamel", (0.640, 0.630, 0.600), 0.4), "pier": concrete(),
         "model paint": DL.tool_chest_paint("Model truck paint", unit=U, tone=(0.062, 0.105, 0.125), chip=0.20, chip_mm=6.0, edge_mm=1.2, dust=0.15), "arrow": matte("Matte arrow amber", (0.460, 0.092, 0.002), 0.55), "wear mark": matte("Wear mark enamel", (0.700, 0.690, 0.650), 0.5),
         "car paint": car_paint(), "car glass": R.pbr("Car glass", (0.016, 0.019, 0.022), 0.06), "cladding": matte("Car cladding plastic", (0.022, 0.022, 0.023), 0.6), "car lamp": R.pbr("Car lamp glass", (0.42, 0.42, 0.41), 0.12),
@@ -194,9 +194,17 @@ def stage() -> dict:
     }
 
 
+OWN_FINISH = ("cab paint", "tread", "tank alloy", "rubble", "road top", "road layers", "pier", "ink", "tick", "pointer", "wear mark", "arrow", "car paint")
+
+
 def materials() -> dict:
+    """Every material by its key in MADE_OF. OWN_FINISH have their scan's or their own wear, or are a few centimetres of enamel: the realism
+    module would add its scratches, a noise's contours, which close up look like curly hair (benchmarks/detail/look.py says the same)."""
     road = pavement()
-    return {**suspension(), **truck(), **stage(), "pavement": road, "road top": near(road), "road layers": road_piece()}
+    out = {**suspension(), **truck(), **stage(), "pavement": road, "road top": near(road), "road layers": road_piece()}
+    for k in OWN_FINISH:
+        out[k]["realism_wear"] = DP.WEAR_MARK
+    return out
 
 
 # ---------------------------------------------------------------- which part is made of what (by slot)

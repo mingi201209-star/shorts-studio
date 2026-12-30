@@ -30,8 +30,9 @@ PIVOT = (ARM, AXLE_Z)  # (y, z): level with the wheels' middle when the wheels a
 BEAM_X, BEAM_HALF = 0.4025, 0.042
 RAIL = (0.80, 1.055)  # the frame rails, bottom and top
 SEAT_Z, NOSE_Z, NOSE_Y = 0.470, 0.548, ARM + 0.333  # the ride spring's seat, the lift spring's seat and where it sits
-SEAT_T, TOP_T = 0.012, 0.022  # the springs' lower and upper plates
-RIDE = dict(lobes=3, neck=0.094, arc=0.122)
+SEAT_T, TOP_T, RIDE_T = 0.012, 0.022, 0.030  # the springs' lower and upper plates (the ride spring's upper one is thicker: its air comes in through its edge)
+RIDE_PORT = 0.783  # and that high, from the front, just under the rail
+RIDE = dict(lobes=3, neck=0.084, arc=0.106)
 LIFT = dict(lobes=2, neck=0.060, arc=0.100)
 LIFT_TOP = 0.671  # the lift spring's upper plate, its under side (it hangs on a bracket under the rail)
 TAIL_Y, NOSE_CUT = -5.00 - YL, 4.50  # the frame's rear end, and where the cutaway's frame is sawn off in front (axle's frame)
@@ -208,24 +209,24 @@ def fastener(d, length, at, axis="z", sign=1, washer=True, detail=0.25):
 # ---------------------------------------------------------------- the lift axle (its own frame, wheels down)
 
 
-def beam_outlines():
-    """The beam's two arms in the (y, z) plane: the long one back to the axle, the short nose in front of the pivot."""
+def beam_outlines(least=0.004):
+    """The beam's two arms in the (y, z) plane: the long one back to the axle, the short nose in front of the pivot. Every corner is rounded by its
+    own radius, or by `least` where that is more (an outline that is moved inward needs corners at least as round as it is moved)."""
     y, z = PIVOT
     long = [(y - 0.050, z + 0.070), (0.90, 0.587, 0.10), (0.62, 0.548, 0.2), (0.30, 0.492, 0.1), (0.165, SEAT_Z, 0.03), (-0.150, SEAT_Z, 0.012), (-0.155, 0.335, 0.03), (-0.070, 0.300, 0.05),
             (0.080, 0.300, 0.05), (0.27, 0.338, 0.1), (0.62, 0.402, 0.2), (0.90, 0.444, 0.1), (y - 0.050, z - 0.070)]
     nose = [(y + 0.050, z - 0.070), (1.27, 0.470, 0.05), (NOSE_Y + 0.115, 0.500, 0.02), (NOSE_Y + 0.115, NOSE_Z, 0.008), (NOSE_Y - 0.110, NOSE_Z, 0.03), (1.205, 0.572, 0.05), (y + 0.050, z + 0.070)]
-    return [rounded(p, 0.004, 7)[::-1] for p in (long, nose)]
+    return [rounded([(*q[:2], max(least, q[2] if len(q) > 2 else 0.0)) for q in p], least, 7)[::-1] for p in (long, nose)]
 
 
 def beam():
     """One I-section casting: a rim round a web in both arms, and the bored boss the pivot goes through."""
     out = []
-    for P in beam_outlines():
-        inner = inset(P, 0.015)
-        out += [frame_plate(P, inner, -BEAM_HALF, BEAM_HALF), prism(inset(P, 0.010), 0, -0.012, 0.012)]
+    for P, Q in zip(beam_outlines(), beam_outlines(0.018)):
+        out += [frame_plate(P, inset(Q, 0.015), -BEAM_HALF, BEAM_HALF), prism(inset(Q, 0.010), 0, -0.012, 0.012)]
     y, z = PIVOT
     out.append(lathe([(0.0402, -BEAM_HALF - 0.001), (0.080, -BEAM_HALF - 0.001), (0.086, -BEAM_HALF + 0.006), (0.086, BEAM_HALF - 0.006), (0.080, BEAM_HALF + 0.001), (0.0402, BEAM_HALF + 0.001)], 64, 0, (0, y, z)))
-    out.append(lathe([(0.0637, -0.050), (0.082, -0.050), (0.086, -0.044), (0.086, 0.044), (0.082, 0.050), (0.0637, 0.050)], 64, 0, (0, 0, DROP_Z)))  # the boss the axle is welded into
+    out.append(lathe([(0.0637, -0.050), (0.080, -0.050), (0.084, -0.044), (0.084, 0.044), (0.080, 0.050), (0.0637, 0.050)], 64, 0, (0, 0, DROP_Z)))  # the boss the axle is welded into (its top stays under the spring's seat)
     for a in (0.36, 0.72):  # stiffening ribs across the web
         out.append(box((-BEAM_HALF + 0.004, a - 0.006, 0.36 + 0.10 * a), (BEAM_HALF - 0.004, a + 0.006, 0.478 + 0.095 * a)))
     return moved(merged(*out), (BEAM_X, 0, 0))
@@ -269,8 +270,8 @@ def hanger_bolts():
 
 
 def axle():
-    """A dropped tube between the beams, cranked up to the spindles, with the plates that shut the brake drums."""
-    half = [(0.0, DROP_Z), (0.49, DROP_Z), (0.585, AXLE_Z), (0.68, AXLE_Z)]
+    """A dropped tube between the beams, cranked up to the spindles outside the ride springs, with the plates that shut the brake drums."""
+    half = [(0.0, DROP_Z), (0.560, DROP_Z), (0.632, AXLE_Z), (0.68, AXLE_Z)]
     path = [(-x, 0.0, z) for x, z in half[:0:-1]] + [(x, 0.0, z) for x, z in half]
     out = [tube(bend(path, 0.07, 8), 0.0635, 40)]
     for s in (-1, 1):
@@ -294,10 +295,11 @@ def drums():
 def spring_plates(kind):
     """(top, seat) of one spring on the right-hand side: the upper plate under the frame or its bracket, the lower one on the beam."""
     y, r = (0.0, RIDE["neck"]) if kind == "ride" else (NOSE_Y, LIFT["neck"])
-    z1 = RAIL[0] - TINY if kind == "ride" else LIFT_TOP + TOP_T
+    z1, t = (RAIL[0] - TINY, RIDE_T) if kind == "ride" else (LIFT_TOP + TOP_T, TOP_T)
     z0 = SEAT_Z + TINY if kind == "ride" else NOSE_Z + TINY
-    top = turned([(r + 0.006, z1 - TOP_T), (r + 0.013, z1 - TOP_T + 0.003), (r + 0.013, z1 - 0.006), (r + 0.004, z1)], 72, (BEAM_X, y, 0), 2)
-    port = [turned([(0.013, 0.0), (0.013, 0.034), (0.0105, 0.036), (0.0105, 0.044)], 20, (BEAM_X + r + 0.005, y, z1 - TOP_T / 2), 0)]
+    top = turned([(r + 0.006, z1 - t), (r + 0.013, z1 - t + 0.003), (r + 0.013, z1 - 0.006), (r + 0.004, z1)], 72, (BEAM_X, y, 0), 2)
+    stub = [(0.013, 0.0), (0.013, 0.034), (0.0105, 0.036), (0.0105, 0.044)]  # where its air line is screwed on: the ride spring's points forward under the rail, the lift spring's outward
+    port = [turned(stub, 20, (BEAM_X, y + r + 0.005, RIDE_PORT), 1) if kind == "ride" else turned(stub, 20, (BEAM_X + r + 0.005, y, z1 - t / 2), 0)]
     seat = turned([(r + 0.004, z0), (r + 0.013, z0 + 0.003), (r + 0.013, z0 + SEAT_T - 0.003), (r + 0.006, z0 + SEAT_T)], 72, (BEAM_X, y, 0), 2)
     return merged(top, *port), seat
 
@@ -333,7 +335,7 @@ def bellows(kind, turned_up, fill):
     K = RIDE if kind == "ride" else LIFT
     y0 = 0.0 if kind == "ride" else NOSE_Y
     low = turned_point(y0, (SEAT_Z if kind == "ride" else NOSE_Z) + TINY + SEAT_T + TINY, turned_up)
-    high = (y0, (RAIL[0] - TINY - TOP_T if kind == "ride" else LIFT_TOP) - TINY)
+    high = (y0, (RAIL[0] - TINY - RIDE_T if kind == "ride" else LIFT_TOP) - TINY)
     n, neck = K["lobes"], K["neck"]
     a0 = -turned_up
     chord = math.dist(low, high) / n
@@ -455,11 +457,11 @@ def hose_ways() -> dict:
     """The air lines' middle lines on the near (left) side, millimetres in the axle's frame: valve to ride spring, valve to lift spring, and
     the supply that comes along the rail from the front."""
     x, z0, z1 = (FACE_X + FLOOR_X) / 2 + 0.006, VALVE_Z - 0.0862 - 0.0255, VALVE_Z + 0.0762 + 0.0255
-    ride = (-(BEAM_X + RIDE["neck"] + 0.005 + 0.046), 0.0, RAIL[0] - TINY - TOP_T / 2)
+    ride = (-BEAM_X, RIDE["neck"] + 0.005 + 0.046, RIDE_PORT)
     lift = (-(BEAM_X + LIFT["neck"] + 0.005 + 0.046), NOSE_Y, LIFT_TOP + TOP_T / 2)
     P = VALVE_Y
     ways = {
-        "ride": [(x, P - PORT, z0), (x - 0.004, P - PORT - 0.004, z0 - 0.022), (x - 0.055, P - PORT - 0.12, z0 - 0.045), (ride[0] - 0.045, 0.20, ride[2] + 0.004), (ride[0] - 0.050, 0.055, ride[2]), (ride[0] - 0.022, 0.004, ride[2]), ride],
+        "ride": [(x, P - PORT, z0), (x - 0.001, P - PORT - 0.006, z0 - 0.022), (x - 0.001, P - PORT - 0.050, RIDE_PORT + 0.002), (x + 0.022, P - PORT - 0.130, RIDE_PORT - 0.001), (ride[0] - 0.006, 0.315, RIDE_PORT - 0.001), (ride[0], 0.235, RIDE_PORT), (ride[0], 0.180, RIDE_PORT), ride],
         "lift": [(x, P + PORT, z0), (x - 0.004, P + PORT + 0.004, z0 - 0.022), (x - 0.050, P + PORT + 0.12, z0 - 0.050), (x - 0.062, 1.02, 0.742), (lift[0] - 0.055, 1.25, 0.700), (lift[0] - 0.050, NOSE_Y - 0.050, lift[2]), (lift[0] - 0.022, NOSE_Y - 0.004, lift[2]), lift],
         "supply": [(x, P, z1), (x - 0.002, P + 0.004, z1 + 0.030), (x - 0.006, P + 0.09, RAIL[1] + 0.062), (x + 0.010, P + 0.32, RAIL[1] + 0.050), (x + 0.030, 1.9, RAIL[1] + 0.030), (x + 0.030, 3.2, RAIL[1] + 0.030), (x + 0.030, NOSE_CUT - 0.10, RAIL[1] + 0.030)],
     }
@@ -476,7 +478,9 @@ def air_ways() -> dict:
     up = [np.array([FACE_X - 0.018, P, z + 0.17]), *in_block((0.0, 0.10), (0.0, 0.0)), *in_block((PORT, 0.0), (PORT, -0.10))]
     fill = np.concatenate([np.array(up), h["lift"][3:] + off])
     out = [*in_block((-PORT, -0.10), (-PORT, 0.0)), *in_block((-2 * PORT, 0.0), (-2 * PORT, 0.10)), np.array([FACE_X - 0.018, P - 2 * PORT, z + 0.27])]
-    vent = np.concatenate([h["ride"][:3:-1] + off, np.array(out)])
+    under = h["ride"][:3:-1] + off  # (the hose runs under the rail: its arrows run in front of the rail's side)
+    under[:, 0] = np.minimum(under[:, 0], FACE_X + 0.006)
+    vent = np.concatenate([under, np.array(out)])
     return {"fill": fill, "vent": vent, "x": x}
 
 
@@ -643,7 +647,7 @@ def hoist():
     out = [box(*np.sort([(s * 0.315, BODY[0] + 0.05, RAIL[1] + TINY), (s * 0.425, 0.20, RAIL[1] + 0.150)], axis=0)) for s in (-1, 1)]
     out += [box((-0.32, y - 0.04, RAIL[1] + 0.02), (0.32, y + 0.04, RAIL[1] + 0.12)) for y in (-4.6, -3.2, -1.8, -0.4)]
     out.append(tube([(-0.56, BODY[0] + 0.10, RAIL[1] + 0.075), (0.56, BODY[0] + 0.10, RAIL[1] + 0.075)], 0.052, 24))
-    out += [box((-0.07, 0.10, RAIL[1] + 0.02), (0.07, 0.24, 2.05)), box((-0.05, -0.02, 1.93), (0.05, 0.23, 2.02))]
+    out += [box((-0.07, 0.10, RAIL[1] + 0.02), (0.07, 0.24, 2.05)), box((-0.05, BODY[1] - 0.003, 1.93), (0.05, 0.23, 2.02))]  # (the hook holds the box's front sheet and stops in it)
     return merged(*out)
 
 
@@ -903,7 +907,8 @@ def bridge():
 def piers():
     z, out = DECK_Z - 0.1802, []
     for x in (-1.06, 1.06):
-        out += [prism([(x - 0.105, 0.045), (x + 0.105, 0.045), (x + 0.070, z), (x - 0.070, z)], 1, -0.190, 0.190), box((x - 0.150, -0.240, TINY), (x + 0.150, 0.240, 0.046))]
+        out += [prism([(x - 0.105, 0.045), (x + 0.105, 0.045), (x + 0.070, z - 0.008), (x - 0.070, z - 0.008)], 1, -0.190, 0.190), box((x - 0.150, -0.240, TINY), (x + 0.150, 0.240, 0.046))]
+        out += [box((x - 0.045, y - 0.026, z - 0.0085), (x + 0.045, y + 0.026, z)) for y in (-0.130, 0.130)]  # a bearing under each girder
     return merged(*out)
 
 
@@ -1086,7 +1091,7 @@ def fuel_pump():
 TREAD = 0.0135  # how deep the tread's grooves are
 
 
-PIECE = 26.0  # degrees either side of its top: how much of a tyre the tread's sample is
+PIECE = 25.0  # degrees either side of its top: how much of a tyre the tread's sample is (a whole number of the tyre's own steps)
 
 
 @functools.lru_cache(maxsize=None)
@@ -1103,6 +1108,12 @@ def tread_piece():
     return P, F + ends, [0] * len(F) + [1, 1]
 
 
+@functools.lru_cache(maxsize=None)
+def piece_low() -> float:
+    """Its lowest corners, up from the wheel's middle (the tread's wear does not reach them)."""
+    return float(np.asarray(tread_piece()[0])[:, 2].min())
+
+
 def worn(V, share):
     """The tread worn down: nothing stands farther out than the radius that is left (the grooves' floor stays where it is)."""
     r = np.hypot(V[:, 1], V[:, 2])
@@ -1113,7 +1124,6 @@ def worn(V, share):
 
 
 PIECE_K, PIECE_Z = 1.70, 0.40  # its size on the stage, and how high the block is that it lies on
-PIECE_LOW = 0.2925 * math.cos(math.radians(PIECE))  # its lowest corners, from the wheel's middle
 
 
 def tyre_stand():

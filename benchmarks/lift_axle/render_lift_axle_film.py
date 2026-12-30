@@ -21,7 +21,6 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from benchmarks import part_contact  # noqa: E402
 from benchmarks.detail import gpu_guard as GG  # noqa: E402
-from benchmarks.lift_axle import lift_axle_geom as G  # noqa: E402
 from benchmarks.lift_axle import lift_axle_say_show as say  # noqa: E402
 from benchmarks.lift_axle import lift_axle_sim as sim  # noqa: E402
 from benchmarks.lift_axle import lift_axle_timeline as tl  # noqa: E402
@@ -45,7 +44,7 @@ except ModuleNotFoundError as e:
 
 # Two places, two lights: in the garage the sky and its sun come in over the lens's shoulder (EP.79's light); on the road they rake the truck from the
 # driver's side (EP.74's). The module's two lamps only fill and draw an edge.
-DAYLIGHT = replace(RP.QUALITY, bevel_mm=1.2, world_light=1.0, world_seen=0.92, key_w=14.0, rim_w=50.0, exposure=0.08, organic_deg=0.08, sharp_names=())
+DAYLIGHT = replace(RP.QUALITY, bevel_mm=1.2, world_light=1.0, world_seen=0.92, key_w=14.0, rim_w=61.0, exposure=0.08, organic_deg=0.08, sharp_names=())
 ROAD_SEEN, ROAD_EXPOSURE, ROAD_RIM = 0.62, 0.35, 62.0
 BODY_BEVEL = 3.0  # mm, on the truck's own plates
 # The light film profile (--film-light), as EP.74's: only that flag turns it on, and it never goes below the samples asked for.
@@ -86,7 +85,7 @@ def arguments():
 
 def sources_sha():
     files = ["render_lift_axle_film", "lift_axle_set", "lift_axle_geom", "lift_axle_sim", "lift_axle_timeline", "lift_axle_say_show", "lift_axle_assets", "../detail/params", "../detail/geom", "../detail/look", "../detail/props", "../detail/gpu_guard",
-             "../tanker_baffles/tanker_geom", "../tanker_baffles/tanker_set", "../tanker_baffles/tanker_road", "../tanker_baffles/tanker_assets", "../cv_boot/cv_boot_road", "../synchronizer/sync_set", "../synchronizer/sync_assets", "../turbocharger/turbo_set",
+             "../tanker_baffles/tanker_geom", "../tanker_baffles/tanker_tank", "../tanker_baffles/tanker_set", "../tanker_baffles/tanker_road", "../tanker_baffles/tanker_assets", "../cv_boot/cv_boot_road", "../synchronizer/sync_set", "../synchronizer/sync_assets", "../turbocharger/turbo_set",
              "../part_contact", "../realism/look", "../realism/params", "../doorhandle/door_real", "../wheel_off/wheel_world", "../wheel_off/wheel_set", "../lf02_moon/common"]  # (what draws a frame; the edit's own layers are not in it)
     return hashlib.sha256(b"".join((HERE / (f + ".py")).read_bytes() for f in files)).hexdigest()
 
@@ -239,20 +238,30 @@ def _show(o, on):
         o.hide_render = not on
 
 
-def pose_only(ctx, st):
-    """The scene at a timeline state, a pure function of it: its place and its light, matrices, what is shown (the pose's own names and
-    nothing else), what fades, the camera."""
-    P = sim.pose(st)
-    shown = []
+def show_only(ctx, names) -> list:
+    """Every object of the film is in the picture when its name is in the shot's list, and hidden when it is not: the parts one by one, the road and
+    the garage each as a whole. The one place where anything is shown or hidden; returns the parts shown."""
     for name, o in ctx["objs"].items():
-        on = name in P
-        _show(o, on)
-        if on:
-            o.matrix_world = Matrix(P[name].tolist())
-            shown.append(o)
+        _show(o, name in names)
     for name, things in ctx["yards"].items():
         for o in things:
-            _show(o, name in P)
+            _show(o, name in names)
+    return [o for name, o in ctx["objs"].items() if name in names]
+
+
+def shown_names(ctx) -> list[str]:
+    """What is in the picture, read back off the scene's own switches."""
+    return sorted([name for name, o in ctx["objs"].items() if not o.hide_render] + [name for name, things in ctx["yards"].items() if any(not o.hide_render for o in things)])
+
+
+def pose_only(ctx, st):
+    """The scene at a timeline state, a pure function of it: its place and its light, matrices, what is shown (the pose's own names, which come
+    from the shot's list in lift_axle_timeline.MANIFEST, and nothing else), what fades, the camera."""
+    P = sim.pose(st)
+    shown = show_only(ctx, P)
+    for name in P:
+        if name in ctx["objs"]:
+            ctx["objs"][name].matrix_world = Matrix(P[name].tolist())
     for name in LS.reshape(ctx["objs"], st):
         ctx["arrays"].pop(name, None)
         ctx.setdefault("local", {}).pop(name, None)
@@ -284,7 +293,7 @@ def place(ctx, st):
     ctx["points"] = {n: V for n, (V, _) in measured.items()}
     info = {k: st[k] for k in ("t", "cam", "set", "segment", "u", "card", "events", "measure", "flow", *tl.ACTS)}
     info["points"] = {}
-    info["shown"] = sorted([o.name for o in ctx["objs"].values() if not o.hide_render] + [n for n, things in ctx["yards"].items() if any(not o.hide_render for o in things)])  # (read back off the scene: the shot's list of parts is checked against it)
+    info["shown"] = shown_names(ctx)  # (the shot's list of parts is checked against it: assemble_lift_axle_film.parts_declared)
     boxes = {n: _screen(ctx, V) for n, (V, _) in measured.items() if len(V)}
     info["subject_box"] = _box01(boxes.get(st["subject"][0], np.zeros((0, 2))))
     seen = {n: visible_share(ctx, st, V, measured[n][1]) for n, (V, _) in measured.items() if len(V)}
