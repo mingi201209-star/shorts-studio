@@ -214,10 +214,14 @@ def test_the_review_stills_are_this_cuts():
 
 
 def test_nothing_of_the_later_rounds_is_asked_for():
-    """This round makes no silent review, no film and no verdict."""
-    if not (ROOT / "docs/episodes/ep80-level-c.json").exists() and "Stage 1" in PLAN.read_text().split("\n**First frame")[0]:
-        for name in ("hyperflash-silent-review", "hyperflash-film-request", "hyperflash-review-reel"):
-            assert not (ROOT / f"examples/experiments/{name}.json").exists(), name
+    """The silent review is asked for; the film render, the approval and the upload are not, and the plan's first lines say so. Whoever goes on changes those
+    lines and this test in a commit before the request's own, which may hold nothing else: the silent review was asked for while both stood at Stage 1."""
+    head = PLAN.read_text().split("\n**First frame")[0]
+    assert "silent review" in head and "No film render, no approval, no upload." in head
+    assert (ROOT / "examples/experiments/hyperflash-silent-review.json").exists()
+    assert not (ROOT / "docs/episodes/ep80-level-c.json").exists()
+    for name in ("hyperflash-film-request", "hyperflash-review-reel"):
+        assert not (ROOT / f"examples/experiments/{name}.json").exists(), name
 
 
 def test_say_show_prediction():
@@ -542,6 +546,42 @@ def test_the_led_is_in_the_picture_as_it_is_spoken_of():
         for name in ("led bulb", "shunt", "volt bar"):
             x0, x1, y0, y1 = say.box01(r, name)
             assert 0 < x0 < x1 < 1 and 0 < y0 < y1 < 1, (r["frame"], name)
+
+
+def sizes(rows, name):
+    """How big a part is on each frame: the larger side of its box, what of it is in the picture, as a share of the picture's."""
+    return [max(min(1.0, x1) - max(0.0, x0), min(1.0, y1) - max(0.0, y0)) for x0, x1, y0, y1 in (say.box01(r, name) for r in rows)]
+
+
+def test_the_closeup_gate_is_handed_every_frame(monkeypatch):
+    """hook_gate.part_closeup keeps the last half of what it is handed. The timeline handed it a sample of that half, so it judged the last quarter, where a
+    push-in is at its closest, and read every shot larger than the silent review did. Now it is handed what the assembly hands it: all of the shot."""
+    handed, judge = [], hook_gate.part_closeup
+    monkeypatch.setattr(hook_gate, "part_closeup", lambda shots: handed.extend(shots) or judge(shots))
+    report = tl.part_closeup()
+    segs = [s for s in tl.segments() if s["shot"]["part"]]
+    assert report["status"] == "PASS" and len(segs) == len(handed) == len(report["shots"]) == 22
+    for s, given, row in zip(segs, handed, report["shots"]):
+        rows, name = shot_rows(s["label"]), s["shot"]["part"]["name"]
+        assert (given["label"], given["part"]) == (row["label"], row["part"]) == (s["label"], name)
+        assert [r["frame"] for r in rows] == tl._frames(s) and given["boxes"] == [say.box01(r, name) for r in rows], s["label"]
+        assert row["size_min"] == round(min(sizes(rows[len(rows) // 2:], name)), 3), s["label"]
+    assert next(r["size_min"] for r in report["shots"] if r["label"] == "B2-newled") >= 0.37
+
+
+def test_the_led_bulb_framed_too_wide_fails_before_the_silent_review(monkeypatch):
+    """B2 as the first silent review failed it: 45 units wide, the LED bulb under 35 % of the picture on the first six frames of the shot's last half."""
+    cam = tl.look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04)
+    old = tuple(dict(s, shot=dict(s["shot"], cam=cam)) if s["label"] == "B2-newled" else s for s in tl.segments())
+    rows = [tl.frame_state(r["frame"], old) for r in shot_rows("B2-newled")]
+    last = rows[len(rows) // 2:]
+    half = dict(zip([r["frame"] for r in last], sizes(last, "led bulb")))
+    assert min(half, key=half.get) == 220 and half[220] == pytest.approx(0.34691, abs=2e-5), "the size it had in the rendered frame"
+    assert [f for f, v in half.items() if v < hook_gate.PART_MIN_SIZE] == [220, 221, 222, 223, 224, 225]
+    r = hook_gate.part_closeup([dict(label="B2-newled", part="led bulb", boxes=[say.box01(st, "led bulb") for st in rows])])
+    assert r["status"] == "FAIL" and r["shots"][0]["size_min"] == 0.347
+    monkeypatch.setattr(tl, "segments", lambda: old)
+    assert tl.part_closeup()["problems"] == r["problems"], "and the timeline's own gate says so, of this shot alone"
 
 
 def test_the_arrow_is_a_lamp_behind_a_lens():

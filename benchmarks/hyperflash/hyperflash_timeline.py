@@ -258,7 +258,7 @@ SHOTS = [
     shot("A2-snap", (1, "not"), look(FILS_AT, -9, 5, 52.0, 0.03), "fast", OUT_CARD, part="filaments", push=0.10, card_from=(1, "one", 1, -0.02), card_to="A3-tell"),
     shot("A3-tell", (1, "the"), look((42.0, 18.0, 76.0), 9, 5, 70.0, 0.06), "fast", part="arrow", push=0.06),
     shot("B1-nocheck", (2,), look((-12.0, 8.0, 40.0), 8, 10, 106.0, 0.08), part="shunt", push=0.05),
-    shot("B2-newled", (2, "put"), look((32.0, 6.0, 42.0), -10, 8, 45.0, 0.04), "start", part="led bulb", push=0.06),
+    shot("B2-newled", (2, "put"), look((32.0, 6.0, 42.0), -10, 8, 42.0, 0.04), "start", part="led bulb", push=0.06),
     shot("B3-races", (2, "and"), look((1.5, 12.0, 70.0), 4, 7, 95.0, 0.03), "norm", part="comparator", push=0.05),
     shot("C1-measure", (3,), look(U(31.0, 17.0), -12, 10, 84.0, 0.13), part="shunt", push=0.08),
     shot("C2-twobulbs", (3, "21-watt"), look((18.0, -6.0, 44.0), 7, 9, 116.0, 0.07), "norm", part="bulbs", push=0.05),
@@ -789,6 +789,8 @@ def _frames(s):
 
 
 def part_closeup():
+    """Every frame of every part shot, as the assembly hands them over; the gate itself keeps the last half. A sample of that half was cut in two once more
+    here, and six frames of B2 under the rule went unseen until the silent review measured them."""
     from benchmarks import hook_gate
 
     from .hyperflash_say_show import box01
@@ -796,9 +798,8 @@ def part_closeup():
     shots = []
     for s in segments():
         if s["shot"]["part"]:
-            fs = _frames(s)
-            fs = sorted({fs[0], fs[len(fs) // 2], fs[-1]} | set(fs[len(fs) // 2:][::6]))
-            shots.append({"label": s["label"], "part": s["shot"]["part"]["name"], "boxes": [box01(frame_state(f), s["shot"]["part"]["name"]) for f in fs]})
+            name = s["shot"]["part"]["name"]
+            shots.append({"label": s["label"], "part": name, "boxes": [box01(frame_state(f), name) for f in _frames(s)]})
     return hook_gate.part_closeup(shots)
 
 
