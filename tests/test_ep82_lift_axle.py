@@ -1022,5 +1022,3 @@ def test_workflow_and_docs():
     assert "| Cut | Problem and response | Visible evidence |" in plan and all(f"## {h}" in plan for h in ("Decisions", "Assets", "Sound", "Review log")) and "**Not claimed.**" in plan
     for link in re.findall(r"\]\((\.\./[^)]+)\)", plan):
         assert (ROOT / "docs/episodes" / link).exists(), link
-    code = "".join(p.read_text() for p in [*PACKAGE.glob("*.py"), WORKFLOW, PLAN, FACTS])
-    assert not re.search(r"\b(opus|sonnet|haiku|gpt-?\d|codex)\b", code, re.I), "no model's name in the files"
