@@ -483,13 +483,13 @@ GROUPS = {
     "tire": [("Big tyre", ALL)], "fuel gauge": [("Fuel frame", ALL)], "tread": [("Wear tyre", ALL)], "model axle": [("Model tyres", ALL), ("Model rims", ALL)],
     "lift axle": [("Hanger", NEAR), ("Beam", NEAR), ("Ride bellows", NEAR), ("Lift bellows", NEAR), ("Sawn tyre", ALL), ("Axle", NEAR)],
     "drive wheel": [("Drive wheel 1L", ALL)], "load arrows": [(n, ALL) for n in LOAD], "gap line": [("Gap line", ALL), ("Gap tick 1", ALL), ("Gap tick 2", ALL)], "cargo": [("Cargo", lambda V: V[:, 2] > 2.2)], "drag arrow": [("Drag", ALL)],
-    "lit wheels": [(n, ALL) for n in PATCHES],
+    "lit wheels": [("Lift wheel L", ALL), ("Drive wheel 2L", ALL)],  # (the two near ones over their lit patches)
 }
 WHEEL = {"whole": [("Lift wheel L", ALL)], "sawn": [("Sawn tyre", ALL), ("Sawn rim", ALL)]}
 _SPRING = ("Ride hoops", "Lift hoops", "Beam", "Hose ride", "Hose lift")
 # a subject's own other parts, which cannot stand in its way (they add no points)
 OWN = {"gauge": DIAL, "weight bar": BAR + ("Bar over",), "wheel": SAWN_WHEEL + FRONT_WHEEL + ("Axle", "Axle nuts"), "ride spring": _SPRING, "lift spring": _SPRING, "valve": AIR_PARTS, "spool": AIR_PARTS, "beam": ("Hanger", "Hanger bolts", "Pivot", "Bushing", "Beam", "Axle"), "hanger": ("Hanger bolts", "Beam", "Bushing"),
-       "bridge diagram": BRIDGE[1:], "span line": ("Model truck",), "weight line": ("W back", "W case", "W ticks", "W fill", "Counter", "Count 1", "Count 2", "Count 3", "Count 4", "Counter post"), "axle counter": ("Counter", *(f"Count {i + 1}" for i in range(4))), "fuel gauge": ("Fuel frame", "Fuel back", "Fuel ticks", "Fuel pump", "Fuel fill"), "tread": ("Wear line",), "rav4": tuple(f"Car {i + 1}" for i in range(4)),
+       "bridge diagram": BRIDGE[1:], "span line": ("Model truck",), "gap line": GAP_LINE, "lit wheels": PATCHES, "weight line": ("W back", "W case", "W ticks", "W fill", "Counter", "Count 1", "Count 2", "Count 3", "Count 4", "Counter post"), "axle counter": ("Counter", *(f"Count {i + 1}" for i in range(4))), "fuel gauge": ("Fuel frame", "Fuel back", "Fuel ticks", "Fuel pump", "Fuel fill"), "tread": ("Wear line",), "rav4": tuple(f"Car {i + 1}" for i in range(4)),
        "lift axle": (*ASSEMBLY, *AIR_PARTS, *SAWN_WHEEL), "drive wheel": (), "truck": tuple(n for n in TRUCK if n not in SCENERY) + ("Cargo", "Cab guard"), "tire": (), "model axle": MODEL, "cargo": ("Container",)}
 
 

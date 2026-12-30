@@ -982,7 +982,7 @@ def signpost(high, w=0.012):
     return merged(*out, box((-0.24, -0.09, TINY), (0.24, 0.17, 0.012)))
 
 
-RACK = (0.545, 0.955)  # the two shelves' tops
+RACK = (0.545, 0.850)  # the two shelves' tops
 SUV_K, SUV_AT = 0.100, ((-0.262, RACK[1]), (0.262, RACK[1]), (-0.262, RACK[0]), (0.262, RACK[0]))
 
 

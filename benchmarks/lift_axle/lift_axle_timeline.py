@@ -257,7 +257,7 @@ SHOTS = [
     shot("B1-drop", (2,), look("cut", (-0.42, -0.62, 0.58), -50, 5, 1.72, 0.09), part="beam", push=0.05),
     shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.12, -0.80, 0.56), -46, 7, 1.42, 0.10), subject="wheel", push=0.05),
     shot("B3-share", (2, "carries"), look("cut", (-0.34, -0.98, 0.54), -40, 9, 1.52, 0.10), subject="wheel", push=0.05),
-    shot("C1-13500", (3,), look("cut", (-0.50, -1.10, 0.62), -30, 6, 1.20, 0.10), CAPACITY, subject="gauge", push=0.06),
+    shot("C1-13500", (3,), look("cut", (-0.55, -1.10, 0.62), -30, 6, 1.20, 0.10), CAPACITY, subject="gauge", push=0.06),
     shot("C2-rav4", (3, "about"), look("stage", (0.0, 0.0, 1.02), -12, 7, 1.42, 0.07), FOUR, subject="rav4", push=0.04),
     shot("D1-limit", (4,), look("stage", (0.03, 0.0, 0.84), -14, 6, 1.76, 0.07), subject="weight bar", push=0.05),
     shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 12, 5, 1.14, 0.045), LIMIT, subject="weight bar", push=0.06),
@@ -278,8 +278,8 @@ SHOTS = [
     shot("H4-fill", (8, "lift", 2), look("cut", (-1.40, -0.4025, 0.625), -30, 3, 0.46, 0.05), part="lift spring", push=0.05),
     shot("H5-liftstamp", (8, "that's", 2), look("cut", (-1.40, -0.4025, 0.620), 16, 6, 0.40, 0.05), LIFT, part="lift spring", push=0.06),
     shot("I1-pivot", (9,), look("cut", (-0.80, -0.45, 0.60), -22, 5, 1.66, 0.08), part="beam", push=0.05),
-    shot("I2-rise", (9, "and"), look("cut", (0.0, -0.96, 0.34), -48, 4, 1.24, 0.13), subject="wheel", push=0.05),
-    shot("I3-clear", (9, "clear"), look("cut", (0.0, -0.98, 0.32), -40, 6, 1.20, 0.12), HEIGHT, subject="wheel", push=0.05),
+    shot("I2-rise", (9, "and"), look("cut", (0.0, -0.96, 0.34), -48, 4, 1.24, 0.08), subject="wheel", push=0.05),
+    shot("I3-clear", (9, "clear"), look("cut", (0.0, -0.98, 0.32), -40, 6, 1.20, 0.07), HEIGHT, subject="wheel", push=0.05),
     shot("J1-name", (10,), look("cut", (-0.42, -0.66, 0.64), -46, 9, 1.98, 0.08), NAME_CARD, part="lift axle", push=0.05, card_to=(10, "because")),
     shot("J2-why", (10, "so"), open_cam(), subject="truck", push=0.03, close=False),
     shot("J3-loaded", (10, "because"), look("road", (-1.10, -0.60, 1.05), 42, 6, 4.40, 0.06, 0.0, 1.5), subject="wheel", push=0.05),
@@ -328,7 +328,7 @@ MANIFEST = {
 _c = lambda x, y, z: tuple(round(float(v), 5) for v in station("cut", (x, y, z)))  # noqa: E731
 _s = lambda x, y, z: tuple(round(float(v), 5) for v in station("stage", (x, y, z)))  # noqa: E731
 _r = math.radians
-DIALS = {"B3-share": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C1-13500": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C2-rav4": (_s(0.0, 0.36, 1.350), 0.285, _r(-10))}
+DIALS = {"B3-share": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C1-13500": (_c(-0.88, -1.16, 0.66), 0.250, _r(-32)), "C2-rav4": (_s(0.0, 0.36, 1.235), 0.252, _r(-10))}
 BARS = {"D1-limit": (_s(-0.42, -0.10, 0), _r(-6), 1.0), "D2-20000": (_s(-0.42, -0.10, 0), _r(-6), 1.0), "G1-bigtire": (_s(-0.74, -0.42, 0), _r(-4), 1.0), "G2-notire": (_s(-0.74, -0.42, 0), _r(-4), 1.0), "G3-takeoff": (_c(-1.36, -1.08, 0), _r(-36), 0.78)}
 MODEL_AT = (_s(0.31, 0.12, 0), _r(-34))
 BIG_AT = (_s(0.36, 0.34, 0), _r(64))

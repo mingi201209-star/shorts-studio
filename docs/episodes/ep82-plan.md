@@ -56,7 +56,7 @@ Look: EP.74's highway, truck cab and real sky; the shared detail package's metal
   card, or with a CPU beside a card.
 - **No push can start the full render.** In EP.78 and EP.79 an approval's push woke 232 CPU jobs. Here the film's own request file is in no push path; a film starts by hand only (`workflow_dispatch` with its box ticked, which is off by default), and then only if `EP82_CI_CPU_FILM` says `allow`, which it does not. Three locks, each closed by itself: the trigger, the plan step (it stops
   with an error) and the `if:` on the render and the final job. The tests read the workflow and run its plan step in a small repository, for a push and by hand.
-- **Captions.** One to four words, a number kept with its unit, at most two rows, no lone dash; the widest is 894 pixels of the 900 allowed. The card's small line (`HENDRICKSON EXS13` and so on) is set under it, at about half its size.
+- **Captions.** One to four words, a number kept with its unit, at most two rows, no lone dash; the widest is 894 pixels of the 900 allowed. The card's small line (`HENDRICKSON EXS13` and so on) is set under it in smaller letters.
 - **Not claimed.** That every truck has such an axle, or that every extra wheel is one; that 13,500 lb is what it lifts (it is what it may carry, for the EXS13); that 20,000 lb holds on every road or in every state; what any one truck may weigh; how much fuel or rubber is saved; that the truck feels its own load; that a larger tyre never matters; that a truck without the axle is always illegal;
   any air pressure; that the EXS13 looks inside like the one drawn; that it steers.
 
@@ -102,7 +102,7 @@ All from [Poly Haven](https://polyhaven.com/license), CC0, the same files as EP.
 ## Sound
 
 Made in `lift_axle_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops and a hit drops further, and further still in the middle of a word. Measured on the whole mix (2026-12-30): −15.2 LUFS, true peak −2.0 dB; the least any word stands over the effects is 11.7 dB on the mean of its own length ("vent"), and none is under 6 dB. Over the loop's seam
-the level steps by 5.4 dB, downward.
+the level steps by 5.4 dB.
 
 | Shot | Heard |
 |---|---|
@@ -143,10 +143,17 @@ Nobody has listened to it yet, nor to the narration.
 
 ## Review log
 
-- **Local probes, 2026-12-30** (0.15 to 0.7 of full size, 4 to 14 samples, on the CPU; every picture opened). Six batches: 0, 68, 124, 152, 184, 236, 300, 392, 413, 462, 520, 562, 622, 655, 674, 731, 772, 834, 858, 886, 936, 965, 990, 1026, 1051, 1095, 1150, 1180, 1209, 1284, 1370, some of them more than once. Seen and put right, each looked at again after the change:
+- **Local probes, 2026-12-30** (nine batches at 0.2 to 0.7 of full size, 4 to 14 samples, on the CPU; every picture opened, one or more of each shot). Seen and put right, each looked at again after the change:
   1. The gauges' amber and the cap line were washed out to peach and pink by the tone curve. Four colours and strengths were picked from swatches rendered through it.
   2. The container looked like camouflage: its paint's edges were set wider than its walls are thick (see The detail package).
   3. The polished rim looked like crumpled foil. It is the package's turned steel now, with rings round its own axis.
   4. The sawn wheel turned with the beam, so that its lowest edge was 8.94 inches up and not the 8.5 on the card. A test found it. It hangs upright now and the dimension line ends at the tyre's foot (1150, 1180).
-  5. Fine curls like hair lay on the frame rail close up (936, 1026, 1051): the realism module's scratches on EP.74's frame paint. The rail has the package's paint now, the drive axles its cast iron, and twelve more materials with a finish of their own are kept from those scratches (`lift_axle_set.OWN_FINISH`).
-  6. In G1 the weight bar's ticks were cut by the picture's edge: the lens takes in 2.34 m instead of 2.16.
+  5. Fine curls like hair lay on the frame rail close up (936, 1026, 1051): the realism module's scratches on EP.74's frame paint. The rail has the package's paint now, the drive axles its cast iron, and thirteen more materials with a finish of their own are kept from those scratches (`lift_axle_set.OWN_FINISH`).
+  6. In A2 the wheel's two halves showed a line down its middle before anything was cut (68). The whole wheel stands there until the front half begins to go (60, 76).
+  7. In G1 the weight bar's ticks were cut by the picture's edge (834): the lens takes in 2.34 m instead of 2.16. In C1 the gauge touched it (236): the lens looks 5 cm further left.
+  8. With the cards laid on, `3,370 LB EACH` stood on the gauge's own face in C2 (300) and `8.5 IN LIFT` on the sawn hub in I3 (1180): a lower rack and a smaller gauge, and the wheel lower in the picture.
+- **Clips and gaps, before the first still check** (the renderer's own check, 50 frames). Every cutaway shot failed: the axle's tube and the ride spring's air line ran through the pressed ride spring, the spring's seat stood one millimetre in the axle's boss, and the beam's web was closed by a stray triangle through the lift spring's seat. So did the diagrams: the posts of the two boards went through the
+  bridge's deck, the gauge's through the cars' rack, the girders had no bearings on their piers, the sawn tyre hung 3 mm over its block; and in J3 the hoist's hook reached through the container's front wall into the load. All moved apart or seated (see Room for everything). Checked again on 64 frames, the beam's whole swing among them: no clip, no gap.
+- **Still check, take 1** (run 52744653813, commit `ee91955`): five of six. `no_clipping`, `no_floating`, `opening_hook`, `part_visible` and `realism` passed. `say_show` failed on three claims, and in all three the picture was right and the subject was named wrongly: the dimension line in I2 and I3 was measured on the two ends of its rod, which stand inside its own arrow heads, and the lit wheels in E2 on
+  the patches under the tyres, which no ray from the lens can reach. The line's own parts no longer count as something in its way, and the wheels are measured on the two near tyres over their lit patches. The same measurement, run here on the built scene: all 67 claims pass, and the subject least in view shows 54 % (the turning drive wheel on "rolls").
+- **The repository's tests on `614d67f` and `ee91955`**: 2,739 passed, one failed (runs 52744472480, 52744653821): this film's test of the recording asks ffmpeg where the voice begins, and that machine has no ffmpeg. It asks only where there is one now; everything else in that test runs everywhere.
