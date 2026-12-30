@@ -49,5 +49,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "EP.82 | Lift axle | still check take 7 | the key frame of each of the 32 shots, frame 1, and one frame of each RAV4 on its way; no two faces lie in one place in the hub, the drum and the gauges."
+  "note": "EP.82 | Lift axle | still check take 8 | the same 37 frames on the last commit of stage 1 (only the plan's text has changed since take 7), so that a review can start from this commit."
 }
