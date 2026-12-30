@@ -258,12 +258,12 @@ SHOTS = [
     shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.12, -0.80, 0.56), -46, 7, 1.42, 0.10), subject="wheel", push=0.05),
     shot("B3-share", (2, "carries"), look("cut", (-0.34, -0.98, 0.54), -40, 9, 1.52, 0.10), subject="wheel", push=0.05),
     shot("C1-13500", (3,), look("cut", (-0.55, -1.10, 0.62), -30, 6, 1.20, 0.10), CAPACITY, subject="gauge", push=0.06),
-    shot("C2-rav4", (3, "about"), look("stage", (0.0, 0.0, 1.02), -12, 7, 1.42, 0.07), FOUR, subject="rav4", push=0.04),
+    shot("C2-rav4", (3, "about"), look("stage", (0.0, 0.0, 1.02), -12, 7, 1.42, 0.045), FOUR, subject="rav4", push=0.04),
     shot("D1-limit", (4,), look("stage", (0.03, 0.0, 0.84), -14, 6, 1.76, 0.07), subject="weight bar", push=0.05),
-    shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 12, 5, 1.14, 0.045), LIMIT, subject="weight bar", push=0.06),
-    shot("D3-bridge", (4, "the"), look("stage", (0.0, 0.0, 1.10), -10, 7, 2.62, 0.07), FORMULA, subject="bridge diagram", push=0.05, card_to=(5,)),
-    shot("D4-spacing", (4, "legal"), look("stage", (0.06, 0.0, 1.16), 12, 6, 2.44, 0.06), subject="bridge diagram", push=0.05),
-    shot("E1-drops", (5,), look("cut", (-0.46, -0.60, 0.66), -44, 9, 1.86, 0.09), part="beam", push=0.05),
+    shot("D2-20000", (4, "20,000"), look("stage", (-0.36, -0.10, 0.86), 12, 5, 1.14, 0.010), LIMIT, subject="weight bar", push=0.06),
+    shot("D3-bridge", (4, "the"), look("stage", (0.0, 0.0, 1.10), -10, 7, 2.62, 0.035), FORMULA, subject="bridge diagram", push=0.05, card_to=(5,)),
+    shot("D4-spacing", (4, "legal"), look("stage", (0.06, 0.0, 1.16), 12, 6, 2.44, 0.030), subject="bridge diagram", push=0.05),
+    shot("E1-drops", (5,), look("cut", (-0.40, -0.70, 0.66), -42, 9, 2.00, 0.09), part="beam", push=0.05),
     shot("E2-spread", (5, "the"), look("cut", (-0.95, -0.40, 0.42), 40, 22, 3.00, 0.08), subject="wheel", push=0.05),
     shot("E3-span", (5, "and"), look("stage", (0.02, 0.0, 1.10), -16, 8, 2.50, 0.07), subject="bridge diagram", push=0.06),
     shot("F1-empty", (6,), look("cut", (-0.10, -0.82, 0.58), -38, 7, 1.50, 0.10), subject="wheel", push=0.05),
@@ -282,7 +282,7 @@ SHOTS = [
     shot("I3-clear", (9, "clear"), look("cut", (0.0, -0.98, 0.32), -40, 6, 1.20, 0.07), HEIGHT, subject="wheel", push=0.05),
     shot("J1-name", (10,), look("cut", (-0.42, -0.66, 0.64), -46, 9, 1.98, 0.08), NAME_CARD, part="lift axle", push=0.05, card_to=(10, "because")),
     shot("J2-why", (10, "so"), open_cam(), subject="truck", push=0.03, close=False),
-    shot("J3-loaded", (10, "because"), look("road", (-1.10, -0.60, 1.05), 42, 6, 4.40, 0.06, 0.0, 1.5), subject="wheel", push=0.05),
+    shot("J3-loaded", (10, "because"), look("road", (-1.10, -0.60, 1.05), 42, 8, 4.40, 0.04, 0.0, 1.5), subject="wheel", push=0.05),
     shot(LOOP, (10, "and"), open_cam(), push=0.0, subject="truck", close=False),
 ]
 CARDS = [(s["card"], s["card_at"], s["card_to"] or nxt["cue"]) for s, nxt in zip(SHOTS, SHOTS[1:]) if s["card"]]
@@ -784,6 +784,35 @@ def caption_clear():
     return dict(status="FAIL" if problems else "PASS", problems=problems, above=out)
 
 
+# the marks a shot's sentence points at: its card must not stand on them
+CARD_OFF = {"C1-13500": ("Dial",), "C2-rav4": ("Dial",), "D2-20000": ("Bar cap",), "D3-bridge": sim.COUNTS, "D4-spacing": sim.COUNTS, "F2-drag": ("Drag",), "F3-wear": ("Fuel fill", "Wear line"), "G1-bigtire": ("Bar cap",),
+            "I3-clear": sim.GAP_LINE}
+
+
+def cards_clear():
+    """No card and no small line under one stands on the marks its shot is about (the gauge's face, the cap line, the lamps, the dimension line)."""
+    from .lift_axle_overlay import card_boxes
+    from .lift_axle_say_show import project
+
+    problems, room = [], {}
+    for s in segments():
+        for c in cards():
+            for f in _frames(s)[::3] if s["label"] in CARD_OFF else ():
+                if not c["t0"] <= f / FPS < c["t1"]:
+                    continue
+                st = frame_state(f)
+                P = sim.pose(st)
+                for n in CARD_OFF[s["label"]]:
+                    if n not in P:
+                        continue
+                    px, _ = project(st["cam"], sim.verts(n, st) @ P[n][:3, :3].T + P[n][:3, 3])
+                    for size, y, wide in card_boxes(c["text"]).values():
+                        if px[:, 0].max() > 540 - wide / 2 and px[:, 0].min() < 540 + wide / 2 and px[:, 1].max() > y - 0.40 * size:
+                            room[s["label"]] = min(room.get(s["label"], 1e9), round(float(px[:, 1].min() - y - 0.40 * size)))
+    problems = [f"{k}: the card stands on the shot's marks by {-v} px" for k, v in room.items() if v < 0]
+    return dict(status="FAIL" if problems else "PASS", problems=problems, room_px=room)
+
+
 def first_second():
     from benchmarks import hook_gate
 
@@ -808,7 +837,7 @@ def still_frames():
 
 
 def validate():
-    return {fn.__name__: fn() for fn in (first_twist, new_info, pace, real_truck_first, opening_hook, first_second, part_closeup, caption_clear, scene_alignment, manifest_check, visible_action, no_strobe, loop_seam)}
+    return {fn.__name__: fn() for fn in (first_twist, new_info, pace, real_truck_first, opening_hook, first_second, part_closeup, caption_clear, cards_clear, scene_alignment, manifest_check, visible_action, no_strobe, loop_seam)}
 
 
 if __name__ == "__main__":

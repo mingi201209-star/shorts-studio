@@ -122,6 +122,17 @@ def rubble():
     return finish(mt, col, 0.95, None, WW._bump(mt, WW._noise(mt, co, 16.0, 7.0, 0.70), 0.9, 0.030))
 
 
+def chunks():
+    """The pieces lying in it: every piece a grey or a tan of its own, with the stones in its broken faces."""
+    mt = R.pbr("Broken concrete pieces", (0.28, 0.27, 0.25), 0.95)
+    co, own = WW._co(mt), WW.S._n(mt, "ShaderNodeNewGeometry").outputs["Random Per Island"]
+    tone = WW._mix(mt, WW._ramp(mt, own, 0.0, 0.70), (0.150, 0.144, 0.134), (0.335, 0.322, 0.298))
+    tone = WW._mix(mt, WW._ramp(mt, own, 0.80, 0.84), tone, (0.235, 0.190, 0.140))
+    tone = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 34.0, 3.0, 0.55), 0.52, 0.62, 0.0, 0.55), tone, (0.110, 0.104, 0.096))
+    dust = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 3.2, 5.0, 0.62), 0.44, 0.66, 0.0, 0.45), tone, (0.300, 0.262, 0.212))
+    return finish(mt, dust, 0.95, None, WW._bump(mt, WW._noise(mt, co, 26.0, 7.0, 0.68), 0.7, 0.012))
+
+
 def truck() -> dict:
     paint = DL.tyre_rack
     return {
@@ -132,7 +143,7 @@ def truck() -> dict:
         "lines": matte("Shut line black", (0.006, 0.006, 0.006), 0.8), "trim": TT.lining("Cab lining", (0.200, 0.190, 0.176)), "seat": TT.lining("Seat cloth", (0.120, 0.115, 0.110), 0.9), "mirror": R.pbr("Mirror silver", (0.86, 0.87, 0.87), 0.012, 1.0),
         "container paint": paint("Container green paint", unit=U, tone=(0.040, 0.082, 0.056), chip=0.62, chip_mm=60.0, edge_mm=4.0, streak=0.70, rust=0.90, dirt_mm=200.0, dust=0.45, under=(0.080, 0.074, 0.064), rust_tone=(0.092, 0.040, 0.020)),  # (its walls are 5 mm plate: a wider edge would be all of it)
         "container iron": paint("Container iron paint", unit=U, tone=(0.030, 0.056, 0.040), chip=0.70, chip_mm=30.0, edge_mm=4.0, streak=0.60, rust=0.90, rust_tone=(0.092, 0.040, 0.020)), "hoist paint": paint("Hoist dark paint", unit=U, tone=(0.034, 0.036, 0.040), chip=0.55, chip_mm=30.0, edge_mm=4.0, rust=0.75, rust_tone=(0.092, 0.040, 0.020)),
-        "rubble": rubble(), "flap": TT.rubber("Mud flap rubber", 0.8), "lamp": TT.lamp_lens("Tail lamp smoked amber", (0.150, 0.058, 0.012)),
+        "rubble": rubble(), "chunks": chunks(), "flap": TT.rubber("Mud flap rubber", 0.8), "lamp": TT.lamp_lens("Tail lamp smoked amber", (0.150, 0.058, 0.012)),
     }
 
 
@@ -194,7 +205,7 @@ def stage() -> dict:
     }
 
 
-OWN_FINISH = ("cab paint", "tread", "tank alloy", "rubble", "road top", "road layers", "pier", "ink", "tick", "pointer", "wear mark", "arrow", "car paint")
+OWN_FINISH = ("cab paint", "tread", "tank alloy", "rubble", "chunks", "road top", "road layers", "pier", "ink", "tick", "pointer", "wear mark", "arrow", "car paint")
 
 
 def materials() -> dict:
@@ -218,7 +229,7 @@ MADE_OF = {
     "Cut frame": ["frame"], "Rail bolts": ["bolt steel"], "Slab": ["road top", "road layers"], "Stand": ["prop"], "Truck frame": ["frame"],
     "Cab paint": ["cab paint"], "Cab glass": ["cab glass"], "Cab gasket": ["gasket"], "Cab grille": ["grille"], "Cab lamp": ["lamp glass"], "Cab lampbox": ["grille"], "Cab bezel": ["bezel"], "Cab lines": ["lines"], "Cab trim": ["trim"], "Cab inside": ["trim"], "Cab seats": ["seat"], "Cab handles": ["chrome"],
     "Bumper": ["chrome"], "Side tanks": ["tank alloy"], "Steps": ["tread"], "Exhaust": ["chrome"], "Cab guard": ["hoist paint"], "Drive fenders": ["tread"], "Mirrors": ["gasket"], "Mirror glass": ["mirror"], "Hoist": ["hoist paint"], "Container": ["container paint"], "Container irons": ["container iron"],
-    "Cargo": ["rubble"], "Tail": ["hoist paint"], "Tail lamps": ["lamp"], "Mud flaps": ["flap"], "Flap irons": ["frame"],
+    "Cargo": ["rubble", "chunks"], "Tail": ["hoist paint"], "Tail lamps": ["lamp"], "Mud flaps": ["flap"], "Flap irons": ["frame"],
     "Dial": ["prop", "face"], "Dial ticks": ["ink"], "Dial needle": ["ink"], "Dial band": ["glow amber"], "Dial post": ["prop"], "Bar frame": ["prop"], "Bar back": ["slot"], "Bar ticks": ["tick"], "Bar cap": ["glow cap line"], "Bar needle": ["pointer"], "Bar fill": ["glow amber"], "Bar over": ["glow cap line"],
     "Model tyres": ["tyre"], "Model rims": ["small alloy"], "Model tube": ["hanger iron"], "Bridge": ["deck"], "Piers": ["pier"], "Model truck": ["model paint"], **{f"Bridge axle {i}": ["tyre", "small alloy"] for i in range(1, 5)}, "Lift arm": ["hoop steel"],
     "Counter": ["prop"], **{f"Count {i}": ["glow amber"] for i in range(1, 5)}, "Counter post": ["prop"], "W case": ["prop"], "W back": ["slot"], "W ticks": ["tick"], "W fill": ["glow amber"], **{n: ["glow line"] for n in ("L line", "L head 1", "L head 2", "L tick 1", "L tick 2")},

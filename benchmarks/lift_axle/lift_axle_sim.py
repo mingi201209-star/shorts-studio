@@ -199,6 +199,7 @@ LOAD = tuple(f"Load {i + 1}" for i in range(LOADS))
 PATCHES = tuple(f"Patch {i + 1}" for i in range(len(PATCH_AT)))
 FILL, VENT = (tuple(f"{k} {i + 1}" for i in range(AIR)) for k in ("Fill", "Vent"))
 GAP_LINE = ("Gap line", "Gap head 1", "Gap head 2", "Gap tick 1", "Gap tick 2")
+COUNTS = tuple(f"Count {i + 1}" for i in range(4))
 # what fades: the near wheel's front half in the dive, and in "take that axle off" everything the beam carries (st["front"], st["ghost"])
 GHOSTS = ("Beam", "Bushing", "Axle", "Axle nuts", "Ride seat", "Ride bellows", "Ride hoops", "Lift seat", "Lift bellows", "Lift hoops", "Lift wheel R", *SAWN_WHEEL)
 LEFT_OF_IT = 0.10  # how much of the axle still shows when it is off: a ghost where it was
@@ -336,12 +337,21 @@ def air(st, kind, i):
     n = np.array([1.0, 0.0, 0.0])
     x = t - (t @ n) * n
     x = x / max(np.linalg.norm(x), 1e-6)
-    size = AIR_W * min(1.0, 8 * s, 8 * (1 - s) if share >= 1 else 8 * max(share - s, 0.0) + 0.3)
+    near_end = min(s, (1 - s) if share >= 1 else share - s) * total  # metres from where the stream begins, or from its front
+    size = AIR_W * min(1.0, near_end / 0.05 + (0.3 if share < 1 else 0.0))  # (full size to within a hose's own width of the springs)
     return mat(p, np.stack([x, n, np.cross(x, n)], 1) * max(size, 1e-4))
 
 
 LOAD_AT = [(s * 0.4025, y) for y in (-0.42, 0.62, 1.74, 2.83) for s in (-1, 1)]
 CARGO_AT = [(-0.62, -4.25), (-0.62, -3.05), (-0.62, -1.85), (-0.62, -0.65)]
+
+
+@functools.lru_cache(maxsize=None)
+def cargo_top(i) -> float:
+    """The highest piece of the load under arrow i's head."""
+    V = G.cargo()[0]
+    near_ = np.hypot(V[:, 0] - CARGO_AT[i][0], V[:, 1] - CARGO_AT[i][1]) < 0.24
+    return float(V[near_, 2].max())
 
 
 def load_arrow(st, i):
@@ -354,7 +364,7 @@ def load_arrow(st, i):
         if i >= len(CARGO_AT):
             return None
         x, y = CARGO_AT[i]
-        return mat((x, y + st["travel"], 3.02 + 0.35 * (1 - k)), rot("z", w) @ np.diag([0.36, 0.36, 0.62 * k]))
+        return mat((x, y + st["travel"], cargo_top(i) + 0.02 + 0.35 * (1 - k)), rot("z", w) @ np.diag([0.36, 0.36, 0.62 * k]))
     x, y = LOAD_AT[i]
     p = (CUT @ np.array([x, y, G.RAIL[1] + 0.012 + 0.22 * (1 - k), 1.0]))[:3]
     return mat(p, rot("z", w) @ np.diag([0.150, 0.150, 0.34 * k]))

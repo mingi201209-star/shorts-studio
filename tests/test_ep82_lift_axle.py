@@ -37,7 +37,7 @@ EXPERIMENTS = "examples/experiments/"
 NOT_YET = ("lift-axle-silent-review", "lift-axle-film-request", "lift-axle-review-reel")  # requests that are for a later stage, and the owner's
 LABELS = [s["label"] for s in tl.SHOTS]
 ROAD, STAGE = {k for k, v in tl.SET_OF.items() if v == "road"}, {k for k, v in tl.SET_OF.items() if v == "stage"}
-GATES = ["first_twist", "new_info", "pace", "real_truck_first", "opening_hook", "first_second", "part_closeup", "caption_clear", "scene_alignment", "manifest_check", "visible_action", "no_strobe", "loop_seam"]
+GATES = ["first_twist", "new_info", "pace", "real_truck_first", "opening_hook", "first_second", "part_closeup", "caption_clear", "cards_clear", "scene_alignment", "manifest_check", "visible_action", "no_strobe", "loop_seam"]
 
 
 @functools.lru_cache(maxsize=None)
@@ -198,6 +198,17 @@ def test_the_cards_fit():
         assert at["card"][2] <= 900 and ("sub" in at) == (text in tl.SUBLINES)
         if "sub" in at:
             assert at["sub"][2] <= 900 and at["sub"][1] - at["sub"][0] / 2 >= at["card"][1] + at["card"][0] / 2, "under the card, not on it"
+
+
+def test_a_card_on_the_marks_is_caught(monkeypatch):
+    """Four shots once had their card, or its small line, on the cap line, the lamps or the gauge's face."""
+    from benchmarks.lift_axle import lift_axle_overlay as ov
+
+    assert set(tl.CARD_OFF) <= set(LABELS) and all(n in sim.PARTS for names in tl.CARD_OFF.values() for n in names)
+    assert min(tl.cards_clear()["room_px"].values()) >= 12
+    monkeypatch.setattr(ov, "CARD_Y", ov.CARD_Y + 90)
+    r = tl.cards_clear()
+    assert r["status"] == "FAIL" and {p.split(":")[0] for p in r["problems"]} >= {"C2-rav4", "D2-20000", "D3-bridge", "D4-spacing"}
 
 
 def test_stills_cover_the_film():
@@ -381,6 +392,26 @@ def test_meshes_are_usable(name):
     V = np.asarray(V, float)
     assert len(V) and np.isfinite(V).all() and all(0 <= i < len(V) for f in F for i in f) and all(len(set(f)) == len(f) >= 3 for f in F)
     assert slots is None or len(slots) == len(F)
+
+
+def test_the_load_is_broken_pieces_in_a_heap():
+    """Closed pieces with their faces outward, each partly in the heap, all inside the walls and under the arrows that press on them."""
+    rng = np.random.default_rng(3)
+    for corners in (9, 12, 15):
+        for _ in range(20):
+            P, T = G.lump(rng, corners)
+            edges = [e for t in T for e in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))]
+            assert len(edges) == len(set(edges)) and all((b, a) in set(edges) for a, b in edges), "every edge is used once each way"
+            assert sum(P[a] @ np.cross(P[b], P[c]) for a, b, c in T) > 0
+    V, F, slots = G.cargo()
+    piece = V[sorted({i for f, k in zip(F, slots) if k for i in f})]
+    assert np.abs(piece[:, 0]).max() < G.WALL_X - 0.020 and G.BODY[0] + 0.075 < piece[:, 1].min() and piece[:, 1].max() < G.BODY[1] - 0.005
+    assert G.WALL_Z + 0.4 < V[:, 2].max() < G.WALL_Z + 0.8, "it stands over the walls, so that a low lens sees it"
+    st = tl.frame_state(1284)
+    P = sim.pose(st)
+    for i in range(len(sim.CARGO_AT)):  # (each arrow ends just over the highest piece under it)
+        tip = P[f"Load {i + 1}"][2, 3]
+        assert 0 < tip - sim.cargo_top(i) < 0.05
 
 
 def test_joints_and_seats_name_real_parts():
@@ -738,8 +769,12 @@ def test_review_request_plans_whole_shots():
     from benchmarks.lift_axle import review_request as rr
 
     assert set(rr.shots()) == set(LABELS) and set(rr.boundary()) <= set(range(tl.frame_count()))
-    jobs = rr.plan(rr.STILLS_PATH, dict(stills=[f for f, _ in tl.still_frames()], res_scale=0.5, samples=32))
-    assert jobs["film"] is False and jobs["samples"] == 32 and jobs["res_scale"] == 0.5
+    wanted = sorted({*rr.boundary(), *(f for f, _ in tl.still_frames())})
+    asked = rr.plan(rr.STILLS_PATH, dict(stills=wanted, res_scale=0.5, samples=32))
+    assert asked["film"] is False and asked["samples"] == 32 and asked["res_scale"] == 0.5
+    jobs = asked["jobs"]  # one wave of runners, not a job for every cut; every still once, each job's in film order and named by its first
+    assert len(jobs) == 20 and sorted(f for j in jobs for f in j) == wanted and all(j == sorted(j) for j in jobs) and len({j[0] for j in jobs}) == 20
+    assert max(map(len, jobs)) - min(map(len, jobs)) <= 1 and rr.deal([5, 9]) == [[5], [9]]
     for path in (rr.FILM_PATH, rr.REVIEW_PATH):
         with pytest.raises(ValueError):
             rr.plan(path, {})
@@ -846,6 +881,7 @@ def test_the_plan_step_itself(event, ticked, request_name, opens, tmp_path):
     assert said.get("film") != "true"
     if opens:
         assert (said["film"], said["stills"], said["review"], said["cpu_film"]) == ("false", "true", "false", "deny") and json.loads(said["matrix"])["include"][0]["script"] == "render_lift_axle_film.py"
+        assert [(x["start"], x["end"], x["list"]) for x in json.loads(said["matrix"])["include"]] == [(0, 0, "0"), (68, 68, "68")] and "format('--list {0}', matrix.list)" in w
 
 
 def test_workflow_and_docs():

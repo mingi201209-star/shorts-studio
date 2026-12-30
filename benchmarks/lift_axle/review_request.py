@@ -18,7 +18,7 @@ FILM_PATH = "examples/experiments/lift-axle-film-request.json"
 REEL_PATH = "examples/experiments/lift-axle-review-reel.json"
 STILLS_PATH = "examples/experiments/lift-axle-review-stills.json"
 COSTS = Path(__file__).with_name("shard_costs.json")  # absent until a render's shards have been measured
-STILLS_SHARD = 31  # the full silent review's own shard
+STILLS_JOBS = 20  # stills are dealt into one wave of the runners there are
 
 
 def kind_of(event: str, film_request: bool, changed: list[str]) -> str:
@@ -66,20 +66,27 @@ def stills(request: dict) -> list[int]:
     return RR.stills(request, tl.frame_count())
 
 
+def deal(frames: list[int], jobs: int = STILLS_JOBS) -> list[list[int]]:
+    """Stills dealt round into at most `jobs` lists, so that each has its share of the slow ones. A job for every run of frames would be 63 of
+    them here, each with its own Blender to fetch and its own scene to build for three or four pictures."""
+    k = min(jobs, len(frames))
+    return [frames[i::k] for i in range(k)]
+
+
 def boundary() -> list[int]:
     return RR.boundary_frames(shots(), tl.frame_count())
 
 
 def plan(path: str, request: dict) -> dict:
-    """The plan step's request for a partial review: the jobs' frames, never a film and never the full review."""
+    """The plan step's request for a partial review: each job's list of frames, never a film and never the full review."""
     if tl.estimated():
         raise ValueError("The cut still runs on estimated words")
     if path == REEL_PATH:
         r = reel(request)
         runs = RR.runs(RR.frames_of(r["ranges"]) + r["context_frames"])
-        jobs = shard_plan.pack(runs, shard_plan.reel_size(runs))
+        jobs = [list(range(a, b + 1)) for a, b in shard_plan.pack(runs, shard_plan.reel_size(runs))]
     elif path == STILLS_PATH:
-        jobs = shard_plan.pack(RR.runs(stills(request)), STILLS_SHARD)
+        jobs = deal(stills(request))
     else:
         raise ValueError(f"Not a partial review: {path}")
     return dict(jobs=jobs, samples=RR.SAMPLES, res_scale=RR.RES_SCALE, film=False)

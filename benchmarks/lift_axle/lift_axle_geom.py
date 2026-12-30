@@ -10,6 +10,7 @@ under the tyres is 42 sin(arc). It is not a drawing of the EXS13's parallelogram
 from __future__ import annotations
 
 import functools
+import itertools
 import math
 
 import numpy as np
@@ -691,25 +692,37 @@ def container_irons():
     return merged(*out)
 
 
+def lump(rng, points: int):
+    """One broken piece of concrete about its own middle, across 2: a flattened, angular body (the hull of a few points), its faces outward."""
+    P = rng.normal(size=(points, 3))
+    P *= rng.uniform(0.80, 1.0, (points, 1)) / np.linalg.norm(P, axis=1, keepdims=True)
+    P[:, 2] = np.clip(P[:, 2], -0.62, 0.62) + rng.uniform(-0.02, 0.02, points)  # (two nearly flat sides, as a slab breaks; no four corners in one plane)
+    P *= np.array([1.0, rng.uniform(0.62, 0.95), rng.uniform(0.50, 0.85)])
+    T = np.array(list(itertools.combinations(range(points), 3)))
+    n = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+    side = np.einsum("tpk,tk->tp", P[None] - P[T[:, 0]][:, None], n)
+    out, back = np.all(side <= 1e-9, 1), np.all(side >= -1e-9, 1)
+    return P, [(i, j, k) if o else (i, k, j) for (i, j, k), o, b, a in zip(T.tolist(), out, back, np.linalg.norm(n, axis=1)) if (o or b) and a > 1e-9]
+
+
+LUMPS = ((0.200, 0.150, 46, 15), (0.115, 0.078, 230, 12), (0.058, 0.038, 520, 9))  # broken concrete: greatest and least half size, how many, corners
+
+
 @functools.lru_cache(maxsize=None)
 def cargo():
-    """A load of broken concrete and earth: one lumpy heap that stands over the walls."""
+    """A load of broken concrete and earth heaped over the walls: (V, F, slots), slot 0 the heap, slot 1 the pieces lying in it."""
     y0, y1, x1 = BODY[0] + 0.03, BODY[1] - 0.02, WALL_X - 0.012
-    nx, ny = 70, 150
+    nx, ny = 34, 74
     X, Y = np.meshgrid(np.linspace(-x1, x1, nx), np.linspace(y0, y1, ny), indexing="ij")
-    rng = np.random.default_rng(5)
-    u, v = X / x1, (2 * Y - y0 - y1) / (y1 - y0)
-    Z = 2.16 + 0.66 * np.clip(1 - np.abs(u) ** 2.6, 0, 1) ** 0.8 * np.clip(1 - np.abs(v) ** 3.4, 0, 1) ** 0.8 * (0.82 + 0.16 * np.cos(7 * v + 0.6))
-    for size, high, count in ((0.30, 0.13, 70), (0.17, 0.085, 260), (0.09, 0.045, 700)):
-        cx, cy, cs = rng.uniform(-x1, x1, count), rng.uniform(y0, y1, count), size * rng.uniform(0.6, 1.3, count)
-        ca, ch = rng.uniform(0, math.pi, count), high * rng.uniform(0.5, 1.2, count)
-        for a, b, r, t, h in zip(cx, cy, cs, ca, ch):
-            i = np.abs(X - a) + np.abs(Y - b) < 2.0 * r
-            p, q = (X[i] - a) * math.cos(t) + (Y[i] - b) * math.sin(t), (Y[i] - b) * math.cos(t) - (X[i] - a) * math.sin(t)
-            Z[i] = np.maximum(Z[i], Z[i] + h * np.clip(1.15 - np.maximum(np.abs(p), 1.4 * np.abs(q)) / r, 0, 0.5) * 2 * (1 - np.abs(u[i]) ** 6))
-    edge = np.minimum(1, np.minimum(1 - np.abs(u), 1 - np.abs(v)) * 9)
-    Z = 2.12 + (Z - 2.12) * edge
-    V = np.concatenate([np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([X, Y, np.full_like(X, FLOOR_Z + 0.0062)], -1).reshape(-1, 3)])
+
+    def heap(x, y):
+        u, v = x / x1, (2 * y - y0 - y1) / (y1 - y0)
+        mound = np.clip(1 - np.abs(u) ** 2.6, 0, 1) ** 0.8 * np.clip(1 - np.abs(v) ** 3.4, 0, 1) ** 0.8
+        swell = 0.80 + 0.13 * np.cos(7 * v + 0.6) + 0.05 * np.sin(11 * v + 3.0 * u) + 0.04 * np.cos(5 * u - 9 * v)
+        edge = np.minimum(1, np.minimum(1 - np.abs(u), 1 - np.abs(v)) * 9)
+        return 2.24 + (0.05 + 0.70 * mound * swell) * edge
+
+    V = np.concatenate([np.stack([X, Y, heap(X, Y)], -1).reshape(-1, 3), np.stack([X, Y, np.full_like(X, FLOOR_Z + 0.0062)], -1).reshape(-1, 3)])
     n, at, F = nx * ny, lambda i, j: i * ny + j, []
     for i in range(nx - 1):
         for j in range(ny - 1):
@@ -719,7 +732,24 @@ def cargo():
         F += [(at(i, 0), at(i, 0) + n, at(i + 1, 0) + n, at(i + 1, 0)), (at(i, ny - 1), at(i + 1, ny - 1), at(i + 1, ny - 1) + n, at(i, ny - 1) + n)]
     for j in range(ny - 1):
         F += [(at(0, j), at(0, j + 1), at(0, j + 1) + n, at(0, j) + n), (at(nx - 1, j), at(nx - 1, j) + n, at(nx - 1, j + 1) + n, at(nx - 1, j + 1))]
-    return V, F
+    rng, pieces, laid = np.random.default_rng(5), [(V, F)], []
+    for most, least, count, corners in LUMPS:
+        for _ in range(count):
+            r = rng.uniform(least, most)
+            wall = r + 0.035  # (clear of the rails' inner edge and the rear posts)
+            for _ in range(30):  # (a free place: big pieces first, the small ones between them)
+                x, y = rng.uniform(-x1 + wall, x1 - wall), rng.uniform(y0 + wall + 0.05, y1 - wall)
+                if all((x - a) ** 2 + (y - b) ** 2 > (0.80 * (r + c)) ** 2 for a, b, c in laid):
+                    break
+            else:
+                continue
+            laid.append((x, y, r))
+            P, T = lump(rng, corners)
+            slope = [(heap(x + d, y + e) - heap(x - d, y - e)) / 0.08 for d, e in ((0.04, 0.0), (0.0, 0.04))]
+            lie = rot("y", -math.atan(slope[0]) + rng.normal(0, 0.30)) @ rot("x", math.atan(slope[1]) + rng.normal(0, 0.30)) @ rot("z", rng.uniform(0, 2 * math.pi))
+            pieces.append((P * r @ lie.T + np.array([x, y, heap(x, y) + 0.12 * r]), T))
+    V, F = merged(*pieces)
+    return V, F, [0 if max(f) < 2 * n else 1 for f in F]
 
 
 def tail():
