@@ -15,7 +15,6 @@ own headlamps. The warm side of the running engine (6th line) is a lamp the came
 
 from __future__ import annotations
 
-import math
 
 import bpy
 import numpy as np
@@ -150,8 +149,8 @@ def bench_materials() -> dict:
         "polyamide": _matte("Ivory polyamide", (0.56, 0.515, 0.42), 0.48, 0.0, 0.06, subsurface_weight=0.0), "sawn polyamide": _matte("Sawn polyamide", (0.64, 0.60, 0.505), 0.68, 0.0, 0.04),
         "copper wire": copper("Enamelled copper", (0.66, 0.27, 0.13), (0.24, 0.085, 0.045)), "copper wire dark": copper("Enamelled copper, dark", (0.44, 0.165, 0.085), (0.15, 0.055, 0.032)), "sawn copper": saw("Sawn copper", SAWN["copper"]), "copper": copper("Bare copper", (0.80, 0.39, 0.24), (0.36, 0.15, 0.085), DL.aged_brass),
         "rubber": DL.old_rubber("Boot rubber", unit=K), "braid": DL.braided_hose_material("Cable braid", "nylon", unit=K), "cast plate": cast("Bell housing aluminium", (0.265, 0.265, 0.27), 0.0), "zinc": sheet("Zinc", (0.52, 0.525, 0.53)),
-        "tooth steel": _toothed(DL.tempered_steel("Tooth steel", axis="x", field="radial", span=(5.5, 14.5), peak=0.30, unit=K), G.ROOT1 + 0.12), "tooth haze": _haze("Teeth in a blur", (0.50, 0.485, 0.45)),
-        "ring steel": _toothed(DL.tempered_steel("Ring steel", axis="x", field="radial", span=(G.ROOT2 - 5.0, G.ROOT2 + 3.0), peak=0.34, unit=K), G.ROOT2 + 0.12), "flywheel iron": lathe("Flywheel iron", (0.225, 0.225, 0.228), 0.38), "shaft steel": lathe("Shaft steel", (0.55, 0.55, 0.55), 0.26),
+        "tooth steel": _toothed(DL.tempered_steel("Tooth steel", axis="x", field="radial", span=(5.5, 14.5), peak=0.13, unit=K), G.ROOT1 + 0.12), "tooth haze": _haze("Teeth in a blur", (0.50, 0.485, 0.45)),
+        "ring steel": _toothed(DL.tempered_steel("Ring steel", axis="x", field="radial", span=(G.ROOT2 - 5.0, G.ROOT2 + 3.0), peak=0.15, unit=K), G.ROOT2 + 0.12), "flywheel iron": lathe("Flywheel iron", (0.225, 0.225, 0.228), 0.38), "shaft steel": lathe("Shaft steel", (0.55, 0.55, 0.55), 0.26),
         "clutch steel": lathe("Clutch steel", (0.30, 0.30, 0.315), 0.32), "pocket steel": lathe("Pocket steel", (0.60, 0.60, 0.60), 0.24), "roller steel": DL.tempered_steel("Roller steel", axis="x", field="radial", span=(0.5, 3.0), peak=0.10, unit=K, tone=(0.70, 0.70, 0.705), rough=0.17), "collar steel": lathe("Collar steel", (0.40, 0.40, 0.405), 0.34), "lever steel": sheet("Lever steel", (0.36, 0.345, 0.30)),
         "plunger iron": lathe("Plunger iron", (0.50, 0.505, 0.515), 0.30), "lamination": lathe("Laminations", (0.255, 0.25, 0.245), 0.42), "lamination blur": lathe("Laminations in a blur", (0.33, 0.255, 0.215), 0.40), "planet steel": lathe("Planet steel", (0.47, 0.47, 0.475), 0.28),
         "sawn race": saw("Sawn race", (0.66, 0.61, 0.50)), "mark": _matte("Paint mark", (0.86, 0.35, 0.030), 0.52, 0.0, 0.04), "rotor plastic": _matte("Rotor plastic", (0.47, 0.44, 0.38), 0.50, 0.0, 0.06), "wire red": _matte("Red wire", (0.40, 0.024, 0.018), 0.42, 0.0, 0.08),

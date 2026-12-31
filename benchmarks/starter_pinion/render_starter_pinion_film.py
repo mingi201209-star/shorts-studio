@@ -25,7 +25,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from benchmarks import part_contact  # noqa: E402
 from benchmarks.detail import gpu_guard as GG  # noqa: E402
 from benchmarks.realism import params as RP  # noqa: E402
-from benchmarks.starter_pinion import starter_pinion_car as C  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_geom as G  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_say_show as say  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_sim as sim  # noqa: E402

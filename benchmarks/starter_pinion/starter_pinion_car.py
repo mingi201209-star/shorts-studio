@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 from benchmarks.muffler_drain.muffler_geom import box, grid, join, lathe, moved, prism, ring, rot, sweep
-from benchmarks.turbocharger.turbo_geom import merge, plain, shift, xprism
+from benchmarks.turbocharger.turbo_geom import merge, plain, shift
 
 AT = (40.0, 0.0, 0.0)  # where the driveway stands (metres; the workshop is at the origin)
 ENGINE_AT = np.array([0.10, -1.16, 0.415])  # the crankshaft's flywheel end in the car

@@ -9,7 +9,6 @@ import numpy as np
 
 from benchmarks.say_show import claim, drawn_rate, say_show, window
 
-from . import starter_pinion_geom as G
 from . import starter_pinion_sim as sim
 from . import starter_pinion_timeline as tl
 

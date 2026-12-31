@@ -409,22 +409,32 @@ def inside(P, loop):
     return (cross & (x < at)).sum(1) % 2 == 1
 
 
-def wheel(outline, turn, at=0.0, near=None):
-    """A wheel's outline [(angle, radius)] turned by degrees, as points (y, z) in mm, its middle `at` up; near: only its points close to the mesh."""
-    a, r = np.asarray(outline, float).T
+@functools.lru_cache(maxsize=None)
+def outlines():
+    """The two wheels' own outlines, [(angle, radius)]; of the ring the nine teeth nearest the little gear."""
+    ring = np.asarray(G.ring_loop(), float)
+    return np.asarray(G.pinion_loop(), float), ring[np.abs(ring[:, 0] - math.pi) < 4.5 * math.radians(G.PITCH2)]
+
+
+def points(outline, turn, at=0.0):
+    a, r = outline.T
     a = a + math.radians(turn)
-    P = np.column_stack([r * np.sin(a), at + r * np.cos(a)])
-    if near is None:
-        return P
+    return np.column_stack([r * np.sin(a), at + r * np.cos(a)])
+
+
+def along(P):
+    """An outline's points and five more on each of its edges."""
     Q = np.roll(P, -1, 0)
-    P = np.concatenate([P + (Q - P) * k / 6 for k in range(6)])  # (along its edges too)
-    return P[(np.abs(P[:, 0]) < near) & (P[:, 1] > 6.0) & (P[:, 1] < 18.0)]
+    return np.concatenate([P + (Q - P) * k / 6 for k in range(6)])
 
 
 def crossing(pin, ring):
-    """How many points of one wheel's teeth lie inside the other's."""
-    little, big = (G.pinion_loop(), pin, 0.0), (G.ring_loop(), ring + G.PITCH2 / 2, G.CENTRE)
-    return int(inside(wheel(*little, near=16.0), wheel(*big)).sum() + inside(wheel(*big, near=16.0), wheel(*little)).sum())
+    """How many points of one wheel's teeth lie inside the other's, the little gear at `pin` degrees and the ring at `ring`."""
+    a, b = outlines()
+    little, teeth = points(a, pin), points(b, ring + G.PITCH2 / 2, G.CENTRE)
+    big = np.concatenate([teeth, [(teeth[-1, 0], 40.0), (teeth[0, 0], 40.0)]])  # (closed over the ring's own body)
+    near = lambda P: P[(np.abs(P[:, 0]) < 13.0) & (P[:, 1] > 6.0) & (P[:, 1] < 18.0)]  # noqa: E731
+    return int(inside(near(along(little)), big).sum() + inside(near(along(teeth)[: -1]), little).sum())
 
 
 def test_the_teeth_mesh_without_touching_through_a_whole_tooth():
@@ -436,6 +446,23 @@ def test_the_teeth_mesh_without_touching_through_a_whole_tooth():
     assert crossing(G.FLANK * 1.35, 0.0) > 0 and crossing(-G.FLANK * 1.35, 0.0) > 0, "a third more than the play and they are in each other"
     assert abs(2 * math.radians(G.FLANK) * G.R1 - (0.4 - 2 * G.LIFT)) < 1e-9, "0.4 mm at the pitch circle, less the two hairs that keep the meshes apart"
     assert crossing(G.PITCH1 / 2, 0.0) > 0, "tooth on tooth is a crossing when both are in one plane: the check can see one"
+
+
+def test_no_tooth_is_in_a_tooth_on_any_frame():
+    """The whole film, frame by frame: wherever the little gear stands in the ring's plane its teeth are in the gaps. (Two stills apart, a try
+    in D3 had begun to turn while it was still half in the ring.)"""
+    seen, bad = {}, []
+    for r in every_frame():
+        if r["tp"] <= G.TOUCH + 1e-6 or not {"Pinion", "Ring gear"} <= r["parts"] or r["haze"] >= 0.5 and "Ring blur" in r["parts"]:
+            continue
+        # (a tooth of the ring further round looks the same: only the angles inside one tooth count)
+        turns = round(r["pin"] / G.PITCH1)
+        key = (round(r["pin"] - turns * G.PITCH1, 4), round((r["ring"] + turns * G.PITCH2 + G.PITCH2 / 2) % G.PITCH2 - G.PITCH2 / 2, 5))
+        if key not in seen:
+            seen[key] = crossing(*key)
+        if seen[key]:
+            bad.append((r["frame"], r["segment"], *key))
+    assert len(seen) > 100 and not bad, bad[:8]
 
 
 # ---------------------------------------------------------------- captions, the recording, the sound
@@ -759,7 +786,8 @@ def test_the_still_check_asks_for_this_cut():
     if request["renderer"].endswith("render_starter_pinion_film.py"):
         assert set(request["frames"]) == {f for f, _ in tl.still_frames()} | {0, 1}
         assert {label for _, label in tl.still_frames()} == {s["label"] for s in tl.SHOTS}, "one look at every shot"
-        assert request["prepare"] == ["benchmarks.starter_pinion.starter_pinion_assets"] and request["fx"] is True and not request.get("stills_only", False)
+        assert request["prepare"] == ["benchmarks.starter_pinion.starter_pinion_assets"] and request["fx"] is True and request["trees"] is False and not request.get("stills_only", False)
+        assert (request["samples"], request["board_shards"]) == (8, 4) and request["clip_every"] <= 24 and request["scan_shards"] >= 3 and request["scan_budget"] >= 360
 
 
 def test_review_request_plans_whole_shots():
@@ -978,10 +1006,13 @@ def test_workflow_and_docs():
 
 
 def test_the_thumbnail_says_its_two_words(tmp_path):
-    from PIL import Image
+    from PIL import Image, ImageChops
 
     from benchmarks.starter_pinion import thumb_text
 
-    src = source("thumb_text")
-    assert "30,000 RPM" in src and "HOW?" in src and callable(thumb_text.compose)
-    assert Image is not None
+    assert '"30,000 RPM"' in source("thumb_text") and '"HOW?"' in source("thumb_text")
+    Image.new("RGB", (270, 480), (90, 86, 80)).save(tmp_path / "frame.png")
+    photo, words = (Image.open(p) for p in thumb_text.compose(tmp_path / "frame.png", tmp_path / "out"))
+    assert photo.size == words.size == (1080, 1920)
+    x0, y0, x1, y1 = ImageChops.difference(photo, words).getbbox()
+    assert 40 <= x0 and x1 <= 1040 and 100 <= y0 and y1 < 560, "over the car, inside the picture"

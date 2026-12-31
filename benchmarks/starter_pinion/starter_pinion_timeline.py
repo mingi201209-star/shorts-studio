@@ -358,22 +358,30 @@ def rock(f, hard) -> dict:
     return dict(shake=hard, bob=hard * (0.0040 * math.sin(a) + 0.0035 * math.sin(b)), nod=hard * 0.42 * math.sin(b + 0.6), sway=hard * (0.20 * math.sin(a + 1.0) + 0.34 * math.sin(b + 2.2)))
 
 
+OUT, CLEAR = (0.60, 0.80), 0.78  # shares of a try: it is drawn back in this time, and is out of the ring's teeth from here on
+
+
 def attempt(n) -> dict:
-    """Ten quick tries, n frames into them: up to the ring's face; a tooth stops it and the lever goes on into the spring, or a gap lets it in."""
+    """Ten quick tries, n frames into them: up to the ring's face; a tooth stops it and the lever goes on into the spring, or a gap lets it in.
+    It is turned to the next try's angle only while it is out of the ring."""
     every = (at((5,)) - at((4, "seven"))) * FPS / TRIES
     x = max(0.0, n / every)
     k = min(TRIES - 1, int(x))
     u = x - k
     low, hit = 2.4, G.TRIALS[k] == 1
     there = lambda a, b: ease((u - a) / (b - a))  # noqa: E731
-    out = 1.0 - max(0.0, u - 0.70) / 0.30
-    into = there(0.34, 0.52) * out
+    out = 1.0 - max(0.0, min(1.0, (u - OUT[0]) / (OUT[1] - OUT[0])))
+    into = there(0.34, 0.50) * out
     first = low + (G.TOUCH - low) * min(1.0, u / 0.34) * out
     tp = first + (0.0 if hit else 5.0 * into)
     tc = first + (SQUEEZE if hit else 5.0) * into
     angle = lambda i: TRY_ANGLES[max(0, min(TRIES - 1, i))]  # noqa: E731
-    span = 0.32 + 0.33  # (from one try's angle to the next, while it is out of the ring)
-    pin = angle(k - 1) + (angle(k) - angle(k - 1)) * (u + 0.32) / span if u < 0.33 and k else angle(k) + (angle(k + 1) - angle(k)) * (u - 0.68) / span if u > 0.68 and k + 1 < TRIES else angle(k)
+    before, after = 0.33, 1.0 - CLEAR  # (from one try's angle to the next, out of the ring: the end of a try and the start of the next)
+    pin = angle(k)
+    if u < before and k:
+        pin = angle(k - 1) + (angle(k) - angle(k - 1)) * (u + after) / (before + after)
+    elif u > CLEAR and k + 1 < TRIES:
+        pin = angle(k) + (angle(k + 1) - angle(k)) * (u - CLEAR) / (before + after)
     s = turned(pin, tp, ring=0.0)
     if tp < G.TOUCH:  # (out of the ring the helix turns it as it slides)
         s.update(pin=pin + TWIST_OF(G.TOUCH) - TWIST_OF(tp), shell=pin + TWIST_OF(G.TOUCH) - TWIST_OF(tp), shaft=pin + TWIST_OF(G.TOUCH), arm=G.RATIO * (pin + TWIST_OF(G.TOUCH)))
