@@ -1,4 +1,4 @@
-# EP.83 · Why the engine doesn't tear its starter apart: pinion, ring gear, overrunning clutch
+# EP.83 · Why your starter motor doesn't tear itself apart: pinion, ring gear, overrunning clutch
 
 A pre-engaged starter motor sawn open beside a toothed ring, the same starter hung on a small car's engine, its roller clutch sliced across, an ignition switch cut open. The shapes are typical ones, not one maker's part and not one car's: 130 and 10 teeth are the pair Bosch prints as its example, and a 6 : 1 planetary set (12, 24
 and 60 teeth) is the top of Bosch's range. Everything turns in slow motion, 55 times slower than an engine cranked at 150 rpm. Nothing here was measured, and nothing is a test of any one car.

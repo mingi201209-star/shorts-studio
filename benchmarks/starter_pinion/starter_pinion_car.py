@@ -92,6 +92,24 @@ SIDE_GLASS = (-0.80, 1.30)
 PILLAR_B = (0.24, 0.31)
 
 
+def _nose(end, m, nv, first, columns=20, round_=0.024):
+    """The nose between the two sides of its end section, level by level: (its own points, faces, slots); the outer ones are the section's.
+    `first` is the number its first own point gets. (One face with a hundred and thirty corners, bent as this nose is, came out in waves.)"""
+    X, F, slots, ids = [], [], [], []
+    low, high = end[N_BOTTOM, 2], end[m - 1, 2]
+    for i in range(N_BOTTOM, m - 1):
+        f = np.linspace(-1, 1, columns + 1)[1:-1]
+        x, z = end[i, 0] * f, np.full(len(f), end[i, 2])
+        up = (end[i, 2] - low) / (high - low)
+        X.append(np.column_stack([x, _warp(x, NOSE, z) - round_ * (1 - f ** 2) * math.sin(math.pi * up) ** 0.7, z]))
+        k = first + (i - N_BOTTOM) * (columns - 1)
+        ids.append([nv - i, *range(k, k + columns - 1), i])
+    for r, (a, b) in enumerate(zip(ids, ids[1:])):
+        F += [(a[c], a[c + 1], b[c + 1], b[c]) for c in range(columns)]
+        slots += [2 if r < 3 else 0] * columns
+    return np.concatenate(X), F + [(a, b, m - 1) for a, b in zip(ids[-1], ids[-1][1:])], slots + [0] * columns
+
+
 @functools.lru_cache(maxsize=None)
 def skin():
     """The body's net (V, F, slots): 0 paint, 1 glass, 2 black trim, 3 underside. The wheel arches are cut out of it, their edges laid on the circle."""
@@ -129,9 +147,10 @@ def skin():
             elif GLASS_REAR[0] < ym < GLASS_REAR[1] and t >= 4:
                 k = 1
         slots.append(k)
-    # caps at the very ends
-    F = list(F) + [tuple(range(nv))[::-1], tuple((n - 1) * nv + q for q in range(nv))]
-    slots += [0, 0]
+    # the very ends: the nose a net of its own from one side of the end section to the other, a little rounder still; the tail (never seen) one face
+    X, Fx, sx = _nose(P[0], m, nv, len(V))
+    V, F = np.concatenate([V, X]), list(F) + Fx + [tuple((n - 1) * nv + q for q in range(nv))]
+    slots += sx + [0]
     # the arches
     C = np.array([V[list(f)].mean(0) for f in F])
     keep = np.ones(len(F), bool)
@@ -292,10 +311,10 @@ def lamps():
 def grilles():
     """The slim upper grille, the wide lower intake with its slats, the two side recesses, the blank panel. Slot 0 black, 1 dark slats, 2 panel."""
     up = front_patch([(-0.372, 0.618), (0.0, 0.604), (0.372, 0.618)], [(-0.386, 0.664), (0.0, 0.660), (0.386, 0.664)], 30, 5, 0.002)
-    low = front_patch([(-0.47, 0.288), (0.0, 0.282), (0.47, 0.288)], [(-0.60, 0.425), (0.0, 0.432), (0.60, 0.425)], 34, 8, 0.002)
+    low = front_patch([(-0.47, 0.288), (0.0, 0.282), (0.47, 0.288)], [(-0.575, 0.425), (0.0, 0.432), (0.575, 0.425)], 34, 8, 0.002)
     out = [plain(up), plain(low)]
     for z in (0.322, 0.356, 0.390):
-        half = np.interp(z, [0.288, 0.425], [0.46, 0.585])
+        half = np.interp(z, [0.288, 0.425], [0.46, 0.560])
         out.append((*front_patch([(-half, z - 0.0045), (0, z - 0.0045), (half, z - 0.0045)], [(-half, z + 0.0045), (0, z + 0.0045), (half, z + 0.0045)], 30, 2, 0.010, thick=0.010), None))
     for z in (0.627, 0.646):
         out.append((*front_patch([(-0.37, z - 0.003), (0, z - 0.006), (0.37, z - 0.003)], [(-0.37, z + 0.003), (0, z), (0.37, z + 0.003)], 30, 2, 0.009, thick=0.009), None))
