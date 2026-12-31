@@ -176,7 +176,7 @@ def shot(label, cue, cam, card="", part=None, push=0.05, close=None, card_at=Non
                 part=dict(name=part, groups=[part]) if part else None, out=None, circle=None, push=push, close=bool(part) if close is None else close)
 
 
-CAR_AIM, CAR_AZ, CAR_EL, CAR_W, CAR_LIFT, CAR_ROLL = (0.0, -0.10, 0.62), -33.0, 5.0, 3.72, -0.02, 3.0
+CAR_AIM, CAR_AZ, CAR_EL, CAR_W, CAR_LIFT, CAR_ROLL = (0.0, -0.10, 0.62), -33.0, 5.0, 3.72, -0.02, 0.0  # (the car stands level: three degrees had been declared here, and the lens never leaned)
 CAR_AWAY = 2.3
 PUSH = 0.03  # the opening's slow push
 
@@ -192,10 +192,10 @@ OPEN = wide(0.0)
 SHOTS = [
     shot(HOOK, 0.0, OPEN, "30,000+ RPM", push=0.0, subject="car", card_to=(2,), roll=CAR_ROLL, close=False),
     shot("A2-dive", (1, "spins"), OPEN, push=0.0, subject="starter", close=True),
-    shot("B1-muscle", (2,), look("engine", (-205, 0, 40), 12, 8, 640, 0.02), subject="engine block", push=0.05, close=True),
+    shot("B1-muscle", (2,), look("engine", (-172, 0, 40), 12, 8, 660, 0.02), subject="engine block", push=0.05, close=True),
     shot("B2-gears", (2, "it", 2), look("unit", (12, 0, 10), 60, 9, 84, 0.06), part="pinion", push=0.05),
     shot("B3-teeth", (2, "ten"), look("unit", (12, 2, 2), 66, 8, 80, 0.06), part="pinion", push=0.05),
-    shot("C1-ratio", (3,), look("unit", (12, 2, 4), 68, 8, 84, 0.05), "13 : 1", part="pinion", push=0.05, card_to=(3, "up")),
+    shot("C1-ratio", (3,), look("unit", (12, 2, 4), 68, 8, 84, 0.05), "13 : 1", part="pinion", push=0.05, card_to=(3, "inside")),
     shot("C2-planetary", (3, "inside"), look("unit", (-130, 0, 0), -66, 10, 98, 0.05), part="planetary", push=0.06),
     shot("C3-six", (3, "up"), look("unit", (-130, -4, -8), -62, 9, 116, 0.08), "3.3–6 : 1", part="planetary", push=0.05, card_to=(4,)),
     shot("D1-meet", (4,), look("unit", (-6, 0, 8), 13, 5, 56, 0.05), part="pinion", push=0.06),
@@ -219,7 +219,7 @@ SHOTS = [
     shot("I3-spring", (9, "and"), look("unit", (-72, 0, -26), 18, 9, 158, 0.05), part="spring", push=0.05),
     shot("J1-pinion", (9, "end", "back"), look("unit", (0, 0, 6), 44, 9, 62, 0.05), "PINION", part="pinion", push=0.06, card_to=(10, "that's", 2), lines=[10]),
     shot("J2-ring", (10, "that's", 2), look("unit", (8, 0, 60), 50, 8, 200, 0.05), "RING GEAR", part="ring gear", push=0.05, card_to=(10, "that's", 3)),
-    shot("J3-clutch", (10, "that's", 3), look("unit", (-50, 0, 0), 34, 10, 78, 0.05), "OVERRUNNING CLUTCH", part="clutch", push=0.06, card_to=(10, "it")),
+    shot("J3-clutch", (10, "that's", 3), look("unit", (-50, 0, 0), 34, 10, 78, 0.05), "OVERRUNNING CLUTCH", part="clutch", push=0.06, card_to=(10, "so")),
     shot(WIDE, (10, "so"), OPEN, push=0.0, subject="car", roll=CAR_ROLL, close=False),
     shot("J5-gears", (10, "it"), look("unit", (-90, 0, 10), 14, 9, 290, 0.05), subject="starter", push=0.05, close=True),
     shot("J6-win", (10, "then"), look("clutch", (0, 52, 6), -12, 7, 56, 0.05), part="rollers", push=0.05),
@@ -227,7 +227,7 @@ SHOTS = [
 ]
 CARDS = [(s["card"], s["card_at"], s["card_to"]) for s in SHOTS if s["card"]]
 SUBLINES = {  # a card's second line, only where the brief gives one
-    "30,000+ RPM": "HIGH-SPEED STARTER · US9188097B2", "13 : 1": "130 : 10 TEETH", "3.3–6 : 1": "PLANETARY REDUCTION · BOSCH", "0.4 MM PLAY": "BOSCH YELLOW JACKETS", "70% HEAD-ON": "TOOTH-ON-TOOTH · BOSCH",
+    "30,000+ RPM": "HIGH-SPEED STARTER · US9188097B2", "13 : 1": "ABOUT 130 : 10 · BOSCH", "3.3–6 : 1": "PLANETARY REDUCTION · BOSCH", "0.4 MM PLAY": "BOSCH YELLOW JACKETS", "70% HEAD-ON": "TOOTH-ON-TOOTH · BOSCH",
     "500 TURNS / SECOND": "30,000 ÷ 60", "≈ 30× IDLE": "IDLE 700–1,200 RPM · MAHLE",
 }
 CAPTION_LOW = tuple(s["label"] for s in SHOTS)
@@ -331,6 +331,7 @@ def props(label) -> tuple:
 STEP = 13 * sim.RING_STEP  # degrees a frame the little gear turns in the cutaway's slow motion: 0.246 of a tooth, as the ring does
 BODY_CYCLES, CRANK_CYCLES = 24, 288  # the car's body over the whole film: whole numbers of both, so that the last frame meets the first
 DIP = (6, 12)  # frames: the starter's draw dims the headlamps once, as it bites
+DIMMED = 0.93  # how much of their light goes: in the sun a lamp has to go nearly out for a picture to show it
 TRIES = 10
 TRY_ANGLES = (11.0, 13.0, 0.0, 11.0, 13.5, 11.0, 0.0, 10.5, 12.0, 0.0)  # degrees the little gear stands off a gap at each try: 0 is a gap (geom.TRIALS)
 SQUEEZE = 6.5  # mm the lever goes on after a tooth has met a tooth: the meshing spring's
@@ -352,10 +353,15 @@ def turned(pin, tp, slip=0.0, flank=1.0, ring=None) -> dict:
     return dict(pin=pin, ring=-(pin - flank * G.FLANK) / 13.0 if ring is None else ring, shell=shell, shaft=shaft, arm=G.RATIO * shaft, tp=tp)
 
 
+SWING = 2.1  # how far the body goes when it is cranked hardest: +-6 px of a 540 px wide picture at its headlamps
+
+
 def rock(f, hard) -> dict:
-    """The car's body on its springs at film frame f, cranked `hard` (0..1): a slow heave and the engine's own beat, both in whole cycles of the film."""
-    a, b = (2 * math.pi * k * f / frame_count() for k in (BODY_CYCLES, CRANK_CYCLES))
-    return dict(shake=hard, bob=hard * (0.0040 * math.sin(a) + 0.0035 * math.sin(b)), nod=hard * 0.42 * math.sin(b + 0.6), sway=hard * (0.20 * math.sin(a + 1.0) + 0.34 * math.sin(b + 2.2)))
+    """The car's body on its springs at film frame f, cranked `hard` (0..1): a slow heave, the engine's own beat (it lies across the car: it nods) and
+    half that beat, all in whole cycles of the film. At frame 0 every one of them is at its end: the picture stands still there, at the peak."""
+    a, b, c = (2 * math.pi * k * f / frame_count() for k in (BODY_CYCLES, CRANK_CYCLES, CRANK_CYCLES // 2))
+    far = SWING * hard**1.5
+    return dict(shake=hard, bob=far * (0.0035 * math.cos(a) + 0.0030 * math.cos(b)), nod=far * 0.42 * math.cos(b), sway=far * (0.16 * math.cos(a) + 0.34 * math.cos(c)))
 
 
 def sprung(t) -> float:
@@ -435,7 +441,7 @@ def _set_state(label, t, t0, t1) -> dict:
             hard = 0.28 + 0.72 * ease((t - t0 - 0.30) / 0.45)
         s.update(rock(f, hard))
         dip = 0.5 - 0.5 * math.cos(2 * math.pi * (f - DIP[0]) / (DIP[1] - DIP[0])) if DIP[0] <= f <= DIP[1] else 0.0
-        s.update(lamp=1.0 - 0.75 * dip if label == HOOK else 1.0, sweep=0.0, **turned(STEP * n, G.FULL))
+        s.update(lamp=1.0 - DIMMED * dip if label == HOOK else 1.0, sweep=0.0, **turned(STEP * n, G.FULL))
     elif label == "A2-dive":
         s.update(turned(STEP * n, G.FULL), xray=ease((t - t0 - 0.02) / 0.30), sweep=ease((t - word_at(1, "engine")) / 0.75), **rock(t * FPS, 0.35 - 0.30 * ease((t - t0) / 1.6)))  # (the engine shudders with its car, less as the lens comes near)
     elif label == "B1-muscle":
@@ -486,7 +492,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "G1-500":  # a hundred ticks a lap, five laps a second
         s.update(turned(STEP * n, G.FULL, flank=-1.0), turns=(500.0 * (t - t0)) % 100.0, counted=500.0 * (t - t0))
     elif label == "G2-idle":
-        s.update(turned(STEP * n, G.FULL, flank=-1.0), rpm=0.95 + 0.004 * math.sin(9.0 * (t - t0)), idle=1000.0 / 1200.0 * ease((t - t0 - 0.02) / 0.30))
+        s.update(turned(STEP * n, G.FULL, flank=-1.0), rpm=G.TOP_AT + 0.004 * math.sin(9.0 * (t - t0)), idle=G.rev_share(G.IDLE_RPM) * ease((t - t0 - 0.02) / 0.30))  # (both on one scale)
     elif label == "G3-switchoff":  # the contact opens and the current dies; the ring still drives the teeth it is in
         cut = go(7, "off", 1, -0.02, 0.16)
         x = G.FULL + (CUT_BACK - G.FULL) * cut
@@ -526,7 +532,10 @@ MOTOR_STEP = 6.3  # the most the armature's fourteen slots may turn in a frame
 MEET = 12.0  # degrees off a gap: tooth on tooth
 E1_END, E3_IN, I2_END = 12.6, 7.0, 9.0  # mm: the contact still open; the first bite of the teeth; the lever on its way back
 LOCKED_STEP, SLIP_STEP = 2.2, 6.0
-B1_SMALL, B1_BIG = (18.0, -150.0, -128.0), (-250.0, -175.0, 235.0)
+B1_SMALL, B1_BIG = (18.0, -150.0, -128.0), (66.0, -140.0, 236.0)  # (engine frame: the push at the ring's near rim; the load beside the ring, clear of the engine)
+
+
+TIMES = (25.0, 43.0)  # how many times the engine's idle the starter turns: 30,000 over 1,200 to 700 rpm
 
 
 def beside(f, g, segs=None) -> tuple:
@@ -591,7 +600,7 @@ def events(st) -> dict:
     """Plain facts that flip when the thing said happens, read off the pose's own numbers."""
     return dict(cranked=st["segment"] == HOOK and st["frame"] >= DIP[0] + 1, xrayed=st["xray"] > 0.6, opened=st["sweep"] > 0.9 and st["segment"] != HOOK, counted_ten=st["n_pin"] > 9.5, counted_all=st["n_ring"] > 129.5, six=st["ratio"] > 0.97,
                 met=st["tp"] > G.TOUCH - 0.05, measured=st["dim"] > 0.9, struck=st["trial"] > 5.5, pushed=st["tc"] > 8.0, contact=sim.contact(st["tc"]), current=st["amps"] > 0.5, dropped=st["tp"] > G.TOUCH + 1.0,
-                home=st["tp"] > G.FULL - 0.3, fired=st["haze"] > 0.5, reached=st["back"][1] > 0.9, past=st["rpm"] > 0.86, second=st.get("counted", 0.0) >= 500.0, jammed=st["free"] < 0.1, rolling=st["free"] > 0.5,
+                home=st["tp"] > G.FULL - 0.3, fired=st["haze"] > 0.5, reached=st["back"][1] > 0.9, past=st["rpm"] > 0.86, thirtyfold=TIMES[0] * st["idle"] <= st["rpm"] <= TIMES[1] * st["idle"], second=st.get("counted", 0.0) >= 500.0, jammed=st["free"] < 0.1, rolling=st["free"] > 0.5,
                 let_go=st["key_deg"] > 0.5 * G.SWITCH_ON, returned=st["tp"] < 1.0, sliding=st["tp"] < I2_END - 1.5 and st["segment"] == "I3-spring", running=st["shake"] < 0.6)
 
 
@@ -745,7 +754,7 @@ _shows("F1-fire", "the ring running away, its teeth a blur, and the arrows turni
 _shows("F2-drag", "the red arrows reaching the motor")(_both(_flips("reached"), _holds(fired=True)))
 _shows("F3-30k", "the needle going into the red band past thirty thousand")(_both(_flips("past"), lambda a: _step(a, "rpm").min() >= -1e-9))
 _shows("G1-500", "five hundred ticks counted in a second")(_both(_flips("second"), lambda a: abs((a[-1]["counted"] - a[0]["counted"]) / (a[-1]["t"] - a[0]["t"]) - 500) < 1))
-_shows("G2-idle", "the idle needle at a thousand beside the other past thirty thousand")(lambda a: abs(a[-1]["idle"] * 1200 - 1000) < 1 and all(r["events"]["past"] for r in a))
+_shows("G2-idle", "two needles on one scale: the engine's idle hardly off its stop, the starter's about thirty times as far round")(_both(_flips("thirtyfold"), lambda a: TIMES[0] <= a[-1]["rpm"] / a[-1]["idle"] <= TIMES[1] and all(r["events"]["past"] for r in a)))
 _shows("G3-switchoff", "the contact opening and the current dying while the teeth stay in mesh and are driven on")(lambda a: a[0]["events"]["contact"] and not a[-1]["events"]["contact"] and a[-1]["amps"] == 0 and all(r["tp"] > G.TOUCH + 6 and r["back"] == (0.0, 1.0) for r in a) and _in_mesh(a))
 _shows("H1-clutch", "the clutch sawn across, turning as one")(lambda a: a[0]["set"] == "clutch" and np.abs(_step(a, "pin") - _step(a, "shell")).max() < 1e-6)
 _shows("H2-lock", "a roller rolling into the narrow end and jamming, and the race going with the shell")(_both(_flips("jammed"), lambda a: abs(_step(a, "pin")[-1] - _step(a, "shell")[-1]) < 1e-6 and _step(a, "free").max() <= 1e-9))

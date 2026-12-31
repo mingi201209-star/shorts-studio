@@ -111,7 +111,7 @@ SHAPES = {
     "Return spring": (lambda s: (round(return_long(s), 4),), G.return_spring),
     "Bridge spring": (lambda s: (round(bridge_long(s), 4),), G.bridge_spring),
     "Clutch open": (lambda s: (round(s["shell"] % 60.0, 4),), G.shell_open),
-    "Roller springs": (lambda s: (round(s["free"], 3),), G.roller_springs), "Slice springs": (lambda s: (round(s["free"], 3),), G.roller_springs),
+    "Roller springs": (lambda s: (round(s["free"], 3),), G.roller_springs), "Slice springs": (lambda s: (round(s["free"], 3),), G.slice_springs),
     "Tooth marks": (lambda s: (round(s["n_pin"], 3),), G.tooth_marks), "Teeth count": (lambda s: (round(s["n_ring"], 3), round(s["n_pin"], 3)), lambda n, m: G.tick_marks(G.Z2, n, G.Z1, m)),
     "Turns count": (lambda s: (round(s["turns"], 3),), lambda n: G.tick_marks(100, n)), "Trial marks": (lambda s: (round(s["trial"], 3),), G.trial_marks), "Ratio marks": (lambda s: (round(s["n_ratio"], 3),), G.ratio_marks),
     "Dimension": (lambda s: (round(s["dim"], 3),), G.dimension),
@@ -202,7 +202,7 @@ def pose(st) -> dict:
             raise ValueError(f"{st['segment']} declares {name} and does not place it")
         elif name in ("Small torque", "Big load"):
             at, s = st["push"][name]
-            out[name] = E @ mat(np.asarray(at) * K, (G.rot("y", math.pi) if name == "Big load" else np.eye(3)) @ np.diag([1.0, 1.0, max(s, 0.02)]))
+            out[name] = E @ mat(np.asarray(at) * K, (G.rot("z", math.radians(-14.0)) @ G.rot("y", math.pi) if name == "Big load" else np.eye(3)) @ np.diag([1.0, 1.0, max(s, 0.02)]))  # (the load points down, turned a little so that its side is seen)
         else:
             t, R = moves.get(name, ((0, 0, 0), None))
             out[name] = U @ mat(np.asarray(t, float) * K, R)
@@ -269,7 +269,7 @@ GROUPS = {
 # a subject's own other parts, which cannot stand in its way (they add no points)
 _CLUTCHED = ("Clutch open", "Clutch shell", "Shell slice", "Race slice", "Pinion", "Roller springs", "Slice springs", *(f"{w} {k}" for w in ("Roller", "Slice roller") for k in range(1, G.N_ROLL + 1)))
 OWN = {
-    "car": ("Car trim", "Car lamps", "Car mirrors", "Car arches", "Car frame"), "headlamp": ("Car body", "Car trim"),
+    "car": ("Car trim", "Car lamps", "Car mirrors", "Car arches", "Car frame", "Car glass", "Car cabin"), "headlamp": ("Car body", "Car trim", "Car glass"),
     "starter": ("Magnets", "Armature copper", "Commutator", "Annulus", "Planet 1", "Planet 2", "Planet 3", "Planet blur 1", "Planet blur 2", "Planet blur 3", "Output shaft", "Collar", "Meshing spring", "Lever", "Return spring", "Pull-in winding", "Hold-in winding", "Bobbin", "Bore tube", "Contact rod", "Contact bolts", "Motor strap", "Brushes", "Brush caps",
                 "Brush plate", "Brush springs", "Front bearing", "Rear bearing", "Drive arrows", "Current in", "Current over", "Current up", "Front half", "Cable boot", "Back arrows", "Small torque", "Bridge spring", "Stop ring", "Sleeve clip", "Lever pin", *_CLUTCHED),
     "armature": ("Magnets", "Brushes", "Brush caps", "Brush springs", "Back arrows", "Drive arrows", "Current up"), "commutator": ("Brushes", "Current up", "Brush caps", "Brush springs"),

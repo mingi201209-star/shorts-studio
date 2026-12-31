@@ -21,6 +21,8 @@ from benchmarks.detail import geom as DG
 from benchmarks.muffler_drain.muffler_geom import box, grid, join, lathe, moved, prism, ring, rot, sweep
 from benchmarks.turbocharger.turbo_geom import LIFT, merge, plain, shift, xprism
 
+from . import starter_pinion_cut as cut
+
 SCALE = 2.5
 MM = 0.001
 K = SCALE * MM  # metres of the bench to a part's millimetre
@@ -324,7 +326,8 @@ OPEN = (-118.0, 32.0)  # degrees of the shell left out in its cutaway: from the 
 
 def shell_open(phase=0.0):
     """The same clutch sawn open: a window toward the lens through which its rollers, springs and ramps are seen. The window stands still, the
-    pockets turn past it (so this mesh is made again for every turn). Slot 0 skin, slot 1 sawn, slot 2 the pockets."""
+    pockets turn past it (so this mesh is made again for every turn). Of the wall behind each pair of springs the saw has left a thin rail on the
+    cup's floor, for them to stand on. Slot 0 skin, slot 1 sawn, slot 2 the pockets."""
     x0, x1 = SHELL
     a0, a1 = OPEN[1], 360.0 + OPEN[0]
     a = _fixed(phase, a0, a1)
@@ -337,7 +340,19 @@ def shell_open(phase=0.0):
     slots = [2] * (n - 1) + [1] * (n - 1) + [0] * (n - 1) + [1] * (n - 1) + [1, 1]
     back = whole([(-95.2, 10.02), (x0 + 2.0 - LIFT, 10.02), (x0 + 2.0 - LIFT, SHELL_R - 0.4), (x0 + 1.0, SHELL_R), (x0, SHELL_R - 1.2), (x0, SLEEVE_R), (-94.0, SLEEVE_R), (-94.0, 11.6), (-95.2, 11.6)], 96)
     front = sector([(x1 - 2.2 + LIFT, 9.6), (x1, 9.6), (x1, SHELL_R - 1.4), (x1 - 1.0, SHELL_R), (x1 - 2.2 + LIFT, SHELL_R)], a0, a1, 64)
-    return merge((V, F, slots), plain(back), front)
+    rails = [slot(_rail(-(k * 360.0 / N_ROLL) - phase), 1) for k in range(N_ROLL)]
+    return merge((V, F, slots), plain(back), front, *rails)
+
+
+RAIL_R, RAIL_D, RAIL_END = (13.4, 18.2), (POCKET[1] + 0.06, POCKET[1] + 3.6), SHELL[1] - 3.2  # mm, degrees of a pocket, mm: what is left of a pocket's end wall (where the shell stands it lies inside its metal)
+
+
+def _rail(turn):
+    """The rail behind the pocket that has been turned to `turn` degrees."""
+    r0, r1 = RAIL_R
+    q = [math.radians(turn - d) for d in RAIL_D]
+    yz = [tuple(polar(r0, q[0])), tuple(polar(r0, q[1])), tuple(polar(r1 - 0.5, q[1])), tuple(polar(r1, q[1] + 0.25 * (q[0] - q[1]))), tuple(polar(r1, q[1] + 0.75 * (q[0] - q[1]))), tuple(polar(r1 - 0.5, q[0]))]
+    return outward(extrude(yz, SHELL[0] + 2.0 - LIFT, RAIL_END))
 
 
 FIXED = 220  # angles of the open shell's ring: the same count at every turn
@@ -396,7 +411,7 @@ def roller_at(k, free, phase=0.0):
     return float(R_LOCK * math.sin(a)), float(R_LOCK * math.cos(a))
 
 
-SPRING_SEAT = POCKET[1] - 2.0  # degrees: the spring stands a little askew to its seat
+SPRING_SEAT = POCKET[1] - 1.65  # degrees: the spring stands a little askew to its seat
 R_SPRING = 15.9
 
 
@@ -408,9 +423,12 @@ def roller_spring_len(free):
     return float(np.linalg.norm(p - q)) - R_ROLL - LIFT
 
 
+SPRING_X, SLICE_SPRING_X = (SHELL[0] + 5.2, SHELL[1] - 5.6), (SLICE[0] + 2.6, SLICE[1] - 2.6)  # mm along the shaft: the two springs behind each roller, whole and in the slice (which ends at its own sawn face)
+
+
 @functools.lru_cache(maxsize=256)
-def _roller_springs(free):
-    """The six small springs that nudge the rollers into the narrow end; x middle of the rollers, pockets at phase 0."""
+def _roller_springs(free, places=SPRING_X):
+    """The small springs, two to a pocket, that nudge the rollers into the narrow end; the pockets at phase 0."""
     long = roller_spring_len(free)
     one = DG.coil_spring(0.32, 2.9, 3.0, long, ends="closed", detail=0.5, axis="z")
     out = []
@@ -420,13 +438,17 @@ def _roller_springs(free):
         q = np.array([R_LOCK * math.sin(b), R_LOCK * math.cos(b)])
         u = (q - p) / np.linalg.norm(q - p)
         ang = math.atan2(-u[0], u[1])  # rot("x", ang) carries z to (y, z) = (-sin, cos)
-        for x in (SHELL[0] + 5.2, SHELL[1] - 5.6):
-            out.append(moved(one, (x, p[0], p[1]), rot("x", ang)))
+        out += [moved(one, (x, p[0], p[1]), rot("x", ang)) for x in places]
     return join(*out)
 
 
 def roller_springs(free):
     return _roller_springs(round(float(free), 3))
+
+
+def slice_springs(free):
+    """The same pairs where the clutch is sawn across: both stand inside the slice."""
+    return _roller_springs(round(float(free), 3), SLICE_SPRING_X)
 
 
 def stop_ring():
@@ -467,7 +489,7 @@ def lever():
         side = [(-2.0, L - 5.2), (-6.6, 6.5)] if up > 0 else [(-2.0, L - 4.4), (-6.6, 6.0)]
         out += [(up * x, up * z) for x, z in side]
     V, F = xprism(out, -3.0, 3.0)
-    eye = [moved(ring([(3.6, y0), (7.4, y0), (7.4, y1), (3.6, y1)], 28, "y"), (0, 0, 0)) for y0, y1 in ((-4.6, -3.0 - 0.0), (3.0, 4.6))]
+    eye = [outward(ring([(3.6, y0), (7.4, y0), (7.4, y1), (3.6, y1)], 28, "y")) for y0, y1 in ((-4.6, -3.0 + BACK), (3.0 - BACK, 4.6))]
     return join((V, F), *eye)
 
 
@@ -550,20 +572,25 @@ def armature_blur():
 HAZE1 = 12.6  # mm: two blurs in mesh are drawn up to where they meet, not through each other
 
 
+INSIDE, BACK = 0.05, 0.02  # mm: where a wheel and its blur stand in one shot, the blur's body lies this far inside the wheel's own skin and behind its end faces (two skins in one place let the light into neither: a black hole)
+
+
 def pinion_blur():
     """The little gear when it is too fast to count: solid to its roots, a haze where its teeth fly. Slot 1 the haze."""
     x0, x1 = FACE
-    core = whole([(x0, BORE), (x1, BORE), (x1, ROOT1 - 0.4), (x1 - 0.8, ROOT1 + 0.3), (x0, ROOT1 + 0.3)], 72)
-    neck = whole([(SHELL[0] + 2.4, BORE), (x0 - 0.01, BORE), (x0 - 0.01, 9.0), (x0 - 2.0, 9.2), (SHELL[1] - 2.4, 9.2), (SHELL[1] - 2.7, R_IN), (SHELL[0] + 2.4, R_IN)], 72)
-    haze = [slot(whole([(x0 + 0.02, ROOT1 + 0.32), (x1 - 0.9, ROOT1 + 0.32), (x1 - 0.9, r - 0.5), (x1 - 1.8, r), (x0 + 0.02, r)], 72), 1) for r in (11.2, HAZE1)]
+    e, b = INSIDE, BACK
+    core = whole([(x0 + b, BORE + e), (x1 - b, BORE + e), (x1 - b, ROOT1 - 0.4), (x1 - 0.8, ROOT1 + 0.3), (x0 + b, ROOT1 + 0.3)], 72)
+    neck = whole([(SHELL[0] + 2.4 + b, BORE + e), (x0 + b - 0.01, BORE + e), (x0 + b - 0.01, 9.0 - e), (x0 - 2.0, 9.2 - e), (SHELL[1] - 2.4, 9.2 - e), (SHELL[1] - 2.7 - b, R_IN - e), (SHELL[0] + 2.4 + b, R_IN - e)], 72)
+    haze = [slot(whole([(x0 + 0.04 + k, ROOT1 + 0.32 + k), (x1 - 0.9 - k, ROOT1 + 0.32 + k), (x1 - 0.9 - k, r - 0.5), (x1 - 1.8 - k, r), (x0 + 0.04 + k, r)], 72), 1) for r, k in ((11.2, 0.04), (HAZE1, 0.0))]
     return merge(plain(core), plain(neck), *haze)
 
 
 def ring_blur():
     """The big ring's teeth in flight."""
     x0, x1 = RING_X
-    base = whole([(x0, FLYWHEEL_R + LIFT), (x1, FLYWHEEL_R + LIFT), (x1, ROOT2 + 0.1), (x0, ROOT2 + 0.1)], 260)
-    haze = [slot(whole([(x0 + 0.02, ROOT2 + 0.12), (x1 - 0.02, ROOT2 + 0.12), (x1 - 0.02, r), (x0 + 0.02, r)], 260), 1) for r in (140.4, CENTRE - HAZE1 - 0.1)]
+    e, b = INSIDE, BACK
+    base = whole([(x0 + b, FLYWHEEL_R + LIFT + e), (x1 - b, FLYWHEEL_R + LIFT + e), (x1 - b, ROOT2 + 0.1), (x0 + b, ROOT2 + 0.1)], 260)
+    haze = [slot(whole([(x0 + 0.04 + k, ROOT2 + 0.12 + k), (x1 - 0.04 - k, ROOT2 + 0.12 + k), (x1 - 0.04 - k, r), (x0 + 0.04 + k, r)], 260), 1) for r, k in ((140.4, 0.04), (CENTRE - HAZE1 - 0.1, 0.0))]
     return merge(plain(base), *haze)
 
 
@@ -653,23 +680,48 @@ def brush_caps():
 # ---------------------------------------------------------------- the drive housing and the solenoid
 
 
+def web(x0, x1, y1, low, r0, r1, n=8):
+    """A wall under the nose from the saw's plane back to y1: its upper edge follows the nose's round side from within (radius r0 at x0, r1 at
+    x1), its lower one runs from low[0] to low[1]. Slot 1 its sawn face."""
+    P = np.array([[(x0, y, -math.sqrt(r0**2 - y * y)), (x1, y, -math.sqrt(r1**2 - y * y)), (x1, y, low[1]), (x0, y, low[0])] for y in np.linspace(0.0, y1, n)])
+    V, F = grid(P, close_v=True)
+    return sawn_at_y0(outward((V, F + [(0, 1, 2, 3)[::-1], tuple(4 * (n - 1) + k for k in range(4))])))
+
+
+def outward(mesh):
+    """The same closed mesh with every face turned out of it."""
+    V, F = np.asarray(mesh[0], float), [tuple(f) for f in mesh[1]]
+    c = V.mean(0)
+    v = sum(float(np.dot(V[f[0]] - c, np.cross(V[f[i]] - c, V[f[i + 1]] - c))) for f in F for i in range(1, len(f) - 1))
+    return (V, F, *mesh[2:]) if v > 0 else (V, [f[::-1] for f in F], *mesh[2:])
+
+
+NOSE = (27.6, 31.6)  # the drive housing's bore and skin (mm)
+
+
 def housing():
     """The cast nose: motor side, bearing web, the flange that bolts to the engine's bell housing, and the chamber the lever swings in. Sawn at
-    y = 0; under the shaft the wall is open where the lever comes through."""
-    out, w = 27.6, 31.6
+    y = 0; under the shaft the wall is open where the lever comes through. No two of its pieces have a face in one place (that draws as a black
+    patch): where one runs into another it ends BACK inside it."""
+    (out, w), e = NOSE, BACK
+    slope = lambda x: w + 4.8 * (-107.0 - x) / 13.0 - e  # noqa: E731  (just inside the skin that swells toward the motor)
     top = [(-143.4 + 0.4, 33.42), (-128.6, 33.42), (-128.6, 25.6), (-124.8, 25.6), (-124.8, 16.02), (-115.2, 16.02), (-115.2, 22.0), (-111.0, out), (-33.04, out), (-33.04, 52.0), (-39.0, 52.0), (-39.0, w + 3.0), (-43.0, w), (-106.0, w), (-120.0, 36.4), (-143.0, 37.2)]
     front = [(-58.0, out), (-33.04, out), (-33.04, 52.0), (-39.0, 52.0), (-39.0, w + 3.0), (-43.0, w), (-58.0, w)]
     rear = [(-143.0, 33.42), (-128.6, 33.42), (-128.6, 25.6), (-124.8, 25.6), (-124.8, 16.02), (-115.2, 16.02), (-115.2, 22.0), (-111.0, out), (-107.0, out), (-107.0, w), (-120.0, 36.4), (-143.0, 37.2)]
     parts = [sector(top, 0.0, 146.0, 40), sector(front, 146.0, 180.0, 10), sector(rear, 146.0, 180.0, 10)]
     # the lever's chamber: a back wall, its right wall, its floor, and the bracket the solenoid is screwed to
-    wall = [(-107.0, -24.0), (-58.0, -24.0), (-54.0, -30.0), (-54.0, -86.0), (-62.0, -94.0), (-107.0, -102.5), (-111.0, -102.5), (-111.0, -24.0)]
+    wall = [(-107.0, -24.0), (-58.0, -24.0), (-54.0, -30.0), (-54.0, -86.0), (-62.0, -94.0), (-107.0, -102.5), (-107.0 - e, -102.5 + e), (-111.0 + e, -102.5 + e), (-111.0 + e, -24.0)]
     parts.append(slot(xprism(wall, 14.0, 18.0), 0))
-    parts.append(sawn_at_y0(xprism([(-58.0, -27.7), (-54.0, -27.7), (-54.0, -86.0), (-58.0, -84.2)], 0.0, 14.0)))
+    parts.append(web(-58.0 + e, -54.0, 14.0, (-84.2, -86.0), w - e, w - e))
     parts.append(sawn_at_y0(xprism([(-54.0, -86.0), (-62.0, -94.0), (-107.0, -102.5), (-107.0, -98.3), (-63.6, -90.0), (-58.0, -84.2)], 0.0, 14.0)))
     # the bracket: a plate with the plunger's hole, sawn through the hole's middle
+    x0, x1 = -111.0, -107.02
     hole = [(9.4 * math.sin(t), SOL_Z + 9.4 * math.cos(t)) for t in np.linspace(0, math.pi, 17)]
-    plate = [(0.0, -27.7), *hole, (0.0, -102.5), (20.0, -102.5), (29.0, -88.0), (29.0, -40.0), (18.0, -27.7)]
-    parts.append(sawn_at_y0(extrude(plate, -111.0, -107.02)))
+    under = lambda r: [(y, -math.sqrt(r * r - y * y)) for y in np.linspace(18.0, 0.0, 9)]  # noqa: E731
+    plate = [np.array([(x, y, z) for y, z in (*under(slope(x)), *hole, (0.0, -102.5), (20.0, -102.5), (29.0, -88.0), (29.0, -40.0))]) for x in (x0, x1)]
+    V, F = grid(np.array(plate), close_v=True)
+    n = len(plate[0])
+    parts.append(sawn_at_y0(outward((V, F + [tuple(range(n))[::-1], tuple(n + k for k in range(n))]))))
     return merge(*parts)
 
 
@@ -758,7 +810,7 @@ def motor_strap():
     """The copper strap from the switch's upper bolt up into the motor, to its brush. It runs in front of the saw's plane."""
     z0 = SOL_Z + BOLT_Z
     lug = xprism([(-213.2, z0 - 7.0), (-211.2, z0 - 7.0), (-211.2, z0 + 7.0), (-213.2, z0 + 7.0)], -4.8, 4.8)
-    run = xprism([(-213.2, z0 + 4.0), (-211.2, z0 + 4.0), (-211.2, -43.0), (-227.0, -40.0), (-227.0, -33.42), (-229.0, -33.42), (-229.0, -41.7), (-213.2, -44.7)], -4.8, -0.4)
+    run = xprism([(-213.2 + BACK, z0 + 7.0 - BACK), (-211.2 - BACK, z0 + 7.0 - BACK), (-211.2 - BACK, -43.0), (-227.0, -40.0), (-227.0, -33.42), (-229.0, -33.42), (-229.0, -41.7), (-213.2 + BACK, -44.7)], -4.8, -0.4)
     return join(lug, run)
 
 
@@ -805,8 +857,8 @@ def bell_plate():
     top = [(74.0 * math.sin(t), CENTRE + 74.0 * math.cos(t)) for t in np.linspace(0, math.radians(100), 14)]
     out = [(0.0, CENTRE + 74.0), *top[1:], (92.0, 60.0), (92.0, -AXIS + 0.02), (0.0, -AXIS + 0.02), *hole(0.0, 28.4)[::-1], *hole(CENTRE, 20.1)[::-1]]
     plate = sawn_at_y0(extrude(out, *PLATE_X))
-    ribs = [slot(box((-21.0, y - 2.2, -AXIS + 0.02), (-13.0, y + 2.2, 24.0)), 0) for y in (60.0, 84.0)]
-    foot = slot(box((-62.0, 34.0, -AXIS + 0.02), (34.0, 104.0, -AXIS + 7.0)), 0)
+    ribs = [slot(box((-21.0, y - 2.2, -AXIS + 1.0), (-13.0, y + 2.2, 24.0)), 0) for y in (60.0, 84.0)]
+    foot = slot(box((-62.0, 34.0, -AXIS + 0.04), (34.0, 104.0, -AXIS + 7.0)), 0)
     return merge(plate, *ribs, foot)
 
 
@@ -1049,6 +1101,19 @@ def arrow(long, wide, head=1.6, thick=2.0):
     return flat([(-wide / 2, 0.0), (wide / 2, 0.0), (wide / 2, long - h), (0.5 * head * wide, long - h), (0.0, long), (-0.5 * head * wide, long - h), (-wide / 2, long - h)], thick)
 
 
+def block_arrow(long, wide, head=1.6, thick=26.0, edge=5.0, corner=7.0):
+    """The same arrow as a solid thing: as thick as a casting, its corners rounded and its edges turned over, so that the light finds its sides."""
+    h = min(0.55 * long, head * wide * 0.8)
+    w, k = wide / 2, 0.5 * head * wide
+    line = cut.rounded([(-w, 0.0), (w, 0.0), (w, long - h), (k, long - h), (0.0, long), (-k, long - h), (-w, long - h)], corner)
+    turn = np.radians([0.0, 22.5, 45.0, 67.5, 90.0])
+    rows = [(edge * (1 - math.sin(q)), -thick / 2 + edge * (1 - math.cos(q))) for q in turn] + [(edge * (1 - math.cos(q)), thick / 2 - edge * (1 - math.sin(q))) for q in turn]
+    P = np.array([[(u, y, v) for u, v in (cut.shifted(line, d) if d > 1e-9 else line)] for d, y in rows])
+    V, F = grid(P, close_v=True)
+    n = len(line)
+    return outward((V, F + [tuple(range(n)), tuple((len(rows) - 1) * n + i for i in range(n))[::-1]]))
+
+
 def arc_arrow(r, a0, a1, wide, x, thick=0.8, n=28):
     """A bent arrow round the x axis in the plane x, from a0 to a1 degrees (0 up, toward the back); its head at a1. The same points always."""
     span = a1 - a0
@@ -1160,6 +1225,19 @@ def dial_face(steps, long_every, red=None):
     return merge(*out)
 
 
+TOP_RPM, TOP_AT, IDLE_RPM = 30000.0, 0.95, 1000.0  # the rev counters' scale: thirty thousand stands at this share of the sweep; the engine's idle on it
+
+
+def rev_face():
+    """A rev counter's face, the same for the starter and for the idling engine: a tick to about a thousand, red from 27,000."""
+    return dial_face(30, 5, 0.86)
+
+
+def rev_share(rpm):
+    """Where so many turns a minute stand on the rev counters, 0..1 of the sweep."""
+    return TOP_AT * rpm / TOP_RPM
+
+
 def dial_angle(share):
     return math.radians(SWEEP[0] + (SWEEP[1] - SWEEP[0]) * share)
 
@@ -1231,7 +1309,7 @@ def ratio_marks(n):
 
 def clutch_stand():
     """What the sawn clutch stands on: its shaft goes on behind it into a plate on a foot."""
-    return join(bar([(-92.0, 0.0), (-92.0, NOSE_R), (SLICE[0] - LIFT, NOSE_R), (SLICE[0] - LIFT, 0.0)], 32), DG_box((-92.0, -13.0, -AXIS + 0.02), (-84.0, 13.0, 9.0), 1.0), DG_box((-108.0, -34.0, -AXIS + 0.02), (-66.0, 34.0, -AXIS + 6.0), 1.0))
+    return join(bar([(-92.0, 0.0), (-92.0, NOSE_R), (SLICE[0] - LIFT, NOSE_R), (SLICE[0] - LIFT, 0.0)], 32), DG_box((-92.0, -13.0, -AXIS + 1.2), (-84.0, 13.0, 9.0), 1.0), DG_box((-108.0, -34.0, -AXIS + 0.02), (-66.0, 34.0, -AXIS + 6.0), 1.0))
 
 
 def floor_slab():
@@ -1269,7 +1347,7 @@ def parts() -> dict:
         "Sun shaft": (sun_shaft(), "armature", ("shaft steel", "sawn steel")), **{f"Planet {k + 1}": (planets(), "planets", ("planet steel",)) for k in range(3)}, **{f"Planet blur {k + 1}": (planets(True), "planets", ("planet steel", HAZE)) for k in range(3)},
         # the clutch sawn across
         "Shell slice": (shell_slice(), "clutch", ("clutch steel", "sawn steel", "pocket steel")), "Race slice": (race_slice(), "pinion", (TEETH_STEEL, "sawn race", "mark")), "Shaft slice": (shaft_slice(), "shaft", ("sawn steel",)), "Clutch stand": (clutch_stand(), "stand", ("cast plate",)),
-        "Slice springs": (roller_springs(0.0), "roller_springs", ("spring steel",)), **{f"Slice roller {k + 1}": (roller(SLICE[0] + LIFT, SLICE[1] - 0.06), "rollers", ("roller steel",)) for k in range(N_ROLL)},
+        "Slice springs": (slice_springs(0.0), "roller_springs", ("spring steel",)), **{f"Slice roller {k + 1}": (roller(SLICE[0] + LIFT, SLICE[1] - 0.06), "rollers", ("roller steel",)) for k in range(N_ROLL)},
         # the switch
         "Switch case": (switch_case(), "switch", ("plastic",)), "Switch rotor": (switch_rotor(), "rotor", ("rotor plastic", "copper")), "Switch contacts": (switch_contacts(), "contacts", ("brass", "zinc")), "Switch wires": (switch_wires(), "wires", ("wire red",)),
         # the engine
@@ -1278,13 +1356,13 @@ def parts() -> dict:
         # instruments (they stand on their posts) and marks
         "Dial case": (dial_case(), "dials", ("dial case",)), "Dial post": (dial_post(), "dials", ("dial case",)), "Dial arm": (dial_post(), "dials", ("dial case",)), "Dial foot": (dial_foot(), "dials", ("dial case",)),
         "Gauge case": (dial_case(), "gauge", ("dial case",)), "Gauge post": (dial_post(), "gauge", ("dial case",)), "Gauge arm": (dial_post(), "gauge", ("dial case",)), "Gauge foot": (dial_foot(), "gauge", ("dial case",)), "Board post": (dial_post(), "board", ("dial case",)), "Board arm": (dial_post(), "board", ("dial case",)), "Board foot": (dial_foot(), "board", ("dial case",)),
-        "RPM face": (dial_face(30, 5, 0.86), "dials", ("dial black", "dial white", "dial red")), "Idle face": (dial_face(12, 2), "gauge", ("dial black", "dial white", "dial red")), "Ratio face": (dial_face(5, 1), "gauge", ("dial black", "dial white", "dial red")),
+        "RPM face": (rev_face(), "dials", ("dial black", "dial white", "dial red")), "Idle face": (rev_face(), "gauge", ("dial black", "dial white", "dial red")), "Ratio face": (dial_face(5, 1), "gauge", ("dial black", "dial white", "dial red")),
         "Teeth face": (tick_ring(Z2, Z1), "gauge", ("dial black", "dial grey")), "Turns face": (tick_ring(100), "gauge", ("dial black", "dial grey")), "Trial board": (trial_board(), "board", ("dial black", "dial grey")),
         "RPM needle": (needle(), "graphic", ("glow needle",)), "Gauge needle": (needle(), "graphic", ("glow needle",)), "Teeth count": (tick_marks(Z2, 0.0, Z1, 0.0), "graphic", ("paint amber",)), "Turns count": (tick_marks(100, 0.0), "graphic", ("paint amber",)),
         "Trial marks": (trial_marks(0.0), "graphic", ("paint red", "paint amber")), "Tooth marks": (tooth_marks(0.0), "graphic", ("paint amber",)), "Ratio ring": (ratio_ring(), "graphic", ("dial grey",)), "Ratio marks": (ratio_marks(0.0), "graphic", ("paint amber",)),
         "Dimension": (dimension(0.0), "graphic", ("glow dimension",)), "Drive arrows": (chevrons(DRIVE_WAY, 15.0, 7.5, 0.0), "graphic", ("glow torque",)), "Back arrows": (chevrons(BACK_WAY, 15.0, 8.0, 0.0), "graphic", ("glow back",)),
         "Current in": (chevrons(CURRENT_IN, 11.0, 5.4, 0.0), "graphic", ("glow current",)), "Current over": (chevrons(CURRENT_OVER, 9.0, 4.8, 0.0), "graphic", ("glow current",)), "Current up": (chevrons(CURRENT_UP, 11.0, 5.4, 0.0), "graphic", ("glow current",)),
-        "Small torque": (arrow(52.0, 13.0), "graphic", ("glow torque",)), "Big load": (arrow(250.0, 104.0, 1.5, 6.0), "graphic", ("paint grey",)), "Turn arc": (arc_arrow(18.6, -60.0, -61.0, 3.0, 0.0), "graphic", ("glow torque",)), "Ring arc": (arc_arrow(128.0, 180.0, 181.0, 5.0, 0.0), "graphic", ("glow torque",)),
+        "Small torque": (arrow(52.0, 13.0), "graphic", ("glow torque",)), "Big load": (block_arrow(236.0, 62.0, 1.6), "graphic", ("paint grey",)), "Turn arc": (arc_arrow(18.6, -60.0, -61.0, 3.0, 0.0), "graphic", ("glow torque",)), "Ring arc": (arc_arrow(128.0, 180.0, 181.0, 5.0, 0.0), "graphic", ("glow torque",)),
         "Slice torque": (arc_arrow(29.5, 0.0, 1.0, 3.2, 0.0), "graphic", ("glow torque",)), "Slice back": (arc_arrow(8.9, 0.0, 1.0, 1.9, 0.0), "graphic", ("glow back",)), "Wire current": (chevrons(WIRE_WAY, 9.0, 4.6, 0.0), "graphic", ("glow current",)),
     }
     return {k: ((m if len(m) == 3 else plain(m)), part, mats) for k, (m, part, mats) in P.items()}

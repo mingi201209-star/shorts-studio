@@ -29,9 +29,9 @@ CLAIMS = [
     claim(2, "thirty", "event", ("tooth counter",), key="counted_all", to=True),
     # 3: 13 : 1, then up to 6 : 1
     claim(3, "one", "spin", ("pinion",), card="13 : 1"),
-    claim(3, "inside", "visible", ("planetary",), card="13 : 1"),
-    claim(3, "planetary", "visible", ("planetary",), card="13 : 1"),
-    claim(3, "cuts", "spin", ("sun",), card="13 : 1"),
+    claim(3, "inside", "visible", ("planetary",)),
+    claim(3, "planetary", "visible", ("planetary",)),
+    claim(3, "cuts", "spin", ("sun",)),
     claim(3, "six", "event", ("ratio dial",), key="six", to=True, card="3.3–6 : 1"),
     # 4: the teeth have to meet
     claim(4, "meet", "event", ("pinion",), key="met", to=True),
@@ -56,6 +56,7 @@ CLAIMS = [
     # 7: five hundred a second; switching off does not take it out
     claim(7, "turns", "event", ("turns counter",), key="second", to=True, card="500 TURNS / SECOND"),
     claim(7, "second", "visible", ("armature",), card="500 TURNS / SECOND"),
+    claim(7, "thirty", "event", ("idle gauge", "rpm dial"), key="thirtyfold", to=True, card="≈ 30× IDLE"),  # (two needles on one scale)
     claim(7, "idle", "visible", ("idle gauge", "rpm dial"), card="≈ 30× IDLE"),
     claim(7, "off", "event", ("solenoid",), key="contact", to=False),
     claim(7, "steel", "visible", ("starter", "back arrows")),
@@ -74,7 +75,7 @@ CLAIMS = [
     claim(10, "pinion", "visible", ("pinion",), card="PINION"),
     claim(10, "ring", "visible", ("ring gear",), card="RING GEAR"),
     claim(10, "clutch", "visible", ("clutch",), card="OVERRUNNING CLUTCH"),
-    claim(10, "tiny", "visible", ("car",), card="OVERRUNNING CLUTCH"),
+    claim(10, "tiny", "visible", ("car",)),
     claim(10, "spin", "event", ("car",), key="running", to=True),
     claim(10, "gears", "visible", ("starter",)),
     claim(10, "win", "visible", ("rollers",)),
