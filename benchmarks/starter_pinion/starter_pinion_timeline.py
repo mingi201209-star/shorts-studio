@@ -338,11 +338,11 @@ SQUEEZE = 6.5  # mm the lever goes on after a tooth has met a tooth: the meshing
 CUT_BACK = 12.4  # mm: where the drive stands with the contact open and the teeth still in mesh
 TWIST_OF = G.twist_deg
 
-REST = dict(tp=G.FULL, tc=G.FULL, pin=0.0, ring=0.0, shell=0.0, shaft=0.0, arm=0.0, free=0.0, key_deg=0.0, push={}, flow=0.0, drive=(0.0, 1.0), back=(0.0, 1.0), amps_in=1.0, amps=1.0, arc=1.0, dim=1.0, n_pin=0.0, n_ring=0.0, n_ratio=0.0,
+REST = dict(tp=G.FULL, tc=G.FULL, pin=0.0, ring=0.0, shell=0.0, shaft=0.0, arm=0.0, free=0.0, key_deg=0.0, push={}, flow=0.0, drive=(0.0, 1.0), back=(0.0, 1.0), amps_in=1.0, amps=1.0, over=0, arc=1.0, dim=1.0, n_pin=0.0, n_ring=0.0, n_ratio=0.0,
             turns=0.0, trial=0.0, rpm=0.0, idle=0.0, ratio=0.0, haze=1.0, glow=0.0, bob=0.0, sway=0.0, nod=0.0, lamp=1.0, xray=0.0, sweep=1.0, shake=0.0)
 ACTS = tuple(k for k in REST if k not in ("push", "drive", "back"))
 # (numbers in every frame's record, checked against the timeline by the assembly.) tp, tc: mm the little gear and the lever's collar have slid; pin, ring, shell, shaft, arm: degrees each has turned; free: how far
-# the rollers have left their jam, 0..1; key_deg: the switch's rotor; amps_in, amps: how far the current's arrows run; dim: the dimension line's; n_*: ticks painted; haze: teeth drawn out into a blur, 0..1;
+# the rollers have left their jam, 0..1; key_deg: the switch's rotor; amps_in, amps: how far the current's arrows run (none without a current); over: they cross the contact on the face its bolts touch (1) or before its rim; dim: the dimension line's; n_*: ticks painted; haze: teeth drawn out into a blur, 0..1;
 # glow: the engine's side warm; bob, sway, nod: the car's body; lamp: its headlamps; xray: how far its skin has cleared; sweep: how far the housings' near half has gone; shake: how hard the car is cranked
 
 
@@ -395,13 +395,25 @@ def released(t, tp) -> dict:
 OUT, CLEAR = (0.60, 0.80), 0.78  # shares of a try: it is drawn back in this time, and is out of the ring's teeth from here on
 
 
+SLOW, SLOW_LONG = 3, 6.9  # the first tries (a tooth, a tooth, a gap) are given this many frames each to be seen; the others share what is left
+BEAT = 2.5  # times a second the turned-about arrows swell: under three
+
+
+def which_try(n) -> tuple:
+    """(the try, the share of it that is over) n frames in. The movements last as long in every try: what a slow one has more of is the stand
+    against the tooth, or the slide into the gap."""
+    every = ((at((5,)) - at((4, "seven"))) * FPS - SLOW * SLOW_LONG) / (TRIES - SLOW)
+    n = max(0.0, n)
+    k = min(TRIES - 1, int(n / SLOW_LONG) if n < SLOW * SLOW_LONG else SLOW + int((n - SLOW * SLOW_LONG) / every))
+    into, long = n - (k * SLOW_LONG if k < SLOW else SLOW * SLOW_LONG + (k - SLOW) * every), SLOW_LONG if k < SLOW else every
+    a, b = 0.34 * every, long - (1.0 - OUT[0]) * every
+    return k, 0.34 * into / a if into < a else 0.34 + (OUT[0] - 0.34) * (into - a) / (b - a) if into < b else OUT[0] + (into - b) / every
+
+
 def attempt(n) -> dict:
-    """Ten quick tries, n frames into them: up to the ring's face; a tooth stops it and the lever goes on into the spring, or a gap lets it in.
+    """Ten tries, n frames into them: up to the ring's face; a tooth stops it and the lever goes on into the spring, or a gap lets it in.
     It is turned to the next try's angle only while it is out of the ring."""
-    every = (at((5,)) - at((4, "seven"))) * FPS / TRIES
-    x = max(0.0, n / every)
-    k = min(TRIES - 1, int(x))
-    u = x - k
+    k, u = which_try(n)
     low, hit = 2.4, G.TRIALS[k] == 1
     there = lambda a, b: ease((u - a) / (b - a))  # noqa: E731
     out = 1.0 - max(0.0, min(1.0, (u - OUT[0]) / (OUT[1] - OUT[0])))
@@ -472,7 +484,7 @@ def _set_state(label, t, t0, t1) -> dict:
         on = t0 + 0.26
         run = max(0.0, t - on) * FPS
         arm = MOTOR_STEP * (run - 3.0 * (1 - math.exp(-run / 3.0)))
-        s.update(turned(arm / G.RATIO - MEET, G.TOUCH, ring=0.0), tc=E1_END + (G.FULL - E1_END) * shut, amps_in=1.0, amps=ease((t - t0 - 0.20) / 0.24))
+        s.update(turned(arm / G.RATIO - MEET, G.TOUCH, ring=0.0), tc=E1_END + (G.FULL - E1_END) * shut, over=1, amps_in=ease((t - t0 - 0.19) / 0.10), amps=ease((t - t0 - 0.20) / 0.24))
     elif label == "E3-drop":  # turned on until a tooth stands before a gap: the spring throws it in
         a = word_at(5, "drops") + 0.06
         q = MOTOR_STEP / G.RATIO * (t - a) * FPS
@@ -484,7 +496,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "F1-fire":  # the ring runs away: its teeth blur, and now it is the one that drives
         a = word_at(6, "fires")
         flip = ease((t - a) / 0.40)
-        s.update(turned(STEP * n, G.FULL, flank=1.0 - 2.0 * ease((t - a - 0.36) / 0.5)), haze=ease((t - a + 0.02) / 0.34), glow=flip * (0.82 + 0.18 * math.sin(2 * math.pi * 4.0 * (t - a))), drive=(ease((t - a + 0.10) / 0.30), 1.0), back=(0.0, 0.62 * ease((t - a - 0.18) / 0.90)), flow=0.22 * n)
+        s.update(turned(STEP * n, G.FULL, flank=1.0 - 2.0 * ease((t - a - 0.36) / 0.5)), haze=ease((t - a + 0.02) / 0.34), glow=flip * (0.82 + 0.18 * math.sin(2 * math.pi * BEAT * (t - a))), drive=(ease((t - a + 0.10) / 0.30), 1.0), back=(0.0, 0.62 * ease((t - a - 0.18) / 0.90)), flow=0.22 * n)
     elif label == "F2-drag":
         s.update(turned(STEP * n, G.FULL, flank=-1.0), glow=1.0, back=(0.0, 0.40 + 0.60 * go(6, "drag", 1, -0.22, 0.34)))
     elif label == "F3-30k":
@@ -496,7 +508,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "G3-switchoff":  # the contact opens and the current dies; the ring still drives the teeth it is in
         cut = go(7, "off", 1, -0.02, 0.16)
         x = G.FULL + (CUT_BACK - G.FULL) * cut
-        s.update(turned(STEP * n, x, flank=-1.0), tc=x, amps=1.0 - cut, amps_in=1.0 - 0.45 * cut, glow=0.6)
+        s.update(turned(STEP * n, x, flank=-1.0), tc=x, amps=1.0 - cut, amps_in=1.0 - cut, glow=0.6)
     elif label == "H1-clutch":
         s.update(turned(LOCKED_STEP * n, 0.0, ring=0.0))
     elif label == "H2-lock":  # the shell turns: each roller is rolled into the narrow end of its pocket, jams, and the race goes with it
@@ -517,7 +529,7 @@ def _set_state(label, t, t0, t1) -> dict:
         k = ease((t - word_at(9, "cuts") + 0.06) / 0.42)
         x = G.FULL + (I2_END - G.FULL) * k
         s.update(released(t, x), tc=x, amps=1.0 - ease((t - word_at(9, "cuts") + 0.02) / 0.12))
-        s["amps_in"] = 1.0 - 0.45 * (1.0 - s["amps"])
+        s["amps_in"] = s["amps"]
     elif label == "I3-spring":
         s.update(released(t, sprung(t)), tc=sprung(t))
     elif label in ("J1-pinion", "J2-ring", "J5-gears"):  # (what is named turns slower still: it is looked at)

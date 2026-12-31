@@ -5,6 +5,7 @@ import ast
 import base64
 import functools
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -864,6 +865,102 @@ def test_the_big_push_is_a_thing_and_leaves_the_engine_to_be_seen():
     assert hidden("Ring gear") < 0.10 and hidden("Engine") < 0.10, "beside what it pushes against, not over it"
 
 
+ARCS = [("Turn arc", "B2-gears", 3.0), ("Ring arc", "B2-gears", 5.4), ("Slice torque", "H2-lock", 2.8), ("Slice back", "H3-free", 1.8)]
+
+
+def test_every_mark_keeps_its_points():
+    """A mark that changes its shape has the same points in every frame: the renderer moves them, it cannot add one."""
+    for f in range(0, tl.frame_count(), 7):
+        st = tl.frame_state(f)
+        assert all(len(sim.points_of(st, n)) == len(G.verts(n)) for n in sim.shown(st) if n in sim.SHAPES), f
+
+
+@pytest.mark.parametrize("name, label, wide", ARCS)
+def test_a_bent_arrow_grows_out_of_a_point(name, label, wide):
+    """No scrap of an arrow head at the start of its shot: at nothing it has no size, and a short one is a small one."""
+    first = next(s for s in tl.segments() if s["label"] == label)
+    st = dict(tl.frame_state(int(math.ceil(first["t0"] * tl.FPS))))
+    size = lambda v: float(np.ptp(sim._shape(name, sim.SHAPES[name][0](dict(st, arc=v)))[:, 1:], axis=0).max()) * 1000 / (sim.K * 1000)  # noqa: E731
+    assert st["arc"] < 0.05 and size(0.0) < 0.01 and size(0.03) < 0.35 * size(0.3) < size(1.0) and size(1.0) > 4 * wide
+
+
+def test_no_arrow_of_current_without_a_current():
+    """The blue arrows are gone within four frames of the contact's opening, all along the cable, and none runs before it shuts."""
+    for label in ("E2-turns", "G3-switchoff", "I2-cutout"):
+        rows = [tl.frame_state(f) for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == label]
+        shut = [sim.contact(r["tc"]) for r in rows]
+        for i, r in enumerate(rows):
+            if not any(shut[max(0, i - 4):i + 1]):
+                assert max(r["amps"], r["amps_in"]) < 0.02, (label, r["frame"])
+        assert any(r["amps"] > 0.9 and r["amps_in"] > 0.9 for r in rows), label
+
+
+def test_the_current_crosses_the_disc_where_the_lens_sees_it():
+    """Where the motor starts, the arrows between the two bolts are drawn over the contact's disc, not beside it."""
+    for f in (570, 575, 582):
+        st = tl.frame_state(f)
+        M = sim.pose(st)
+        at = lambda name, V: say.project(st["cam"], np.asarray(V) @ M[name][:3, :3].T + M[name][:3, 3])[0]  # noqa: E731,B023
+        V = sim.points_of(st, "Contact rod")
+        disc = at("Contact rod", V[np.hypot(V[:, 1], V[:, 2]) > 8.0 * sim.K])
+        way = at("Current over", np.array(G.CURRENT_FACE) * sim.K)
+        lo, hi = disc.min(0), disc.max(0)
+        assert (way[:, 0] > lo[0] + 0.2 * (hi - lo)[0]).all() and (way[:, 0] < hi[0]).all(), (f, way.tolist(), lo.tolist(), hi.tolist())
+
+
+def test_the_play_is_measured_on_the_teeth_themselves():
+    """Each of the dimension's two lines lies on a tooth's own edge as the lens sees it (it stood 24 px of 1080 beside it), and the gap
+    between them is the play: what more there is of it is the depth between the two edges."""
+    st = tl.frame_state(next(f for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "D2-play" and tl.frame_state(f)["dim"] > 0.999))
+    M = sim.pose(st)
+    to = lambda name, V: say.project(st["cam"], np.asarray(V) @ M[name][:3, :3].T + M[name][:3, 3])[0]  # noqa: E731
+
+    def edge(name, x, foot, heights):
+        """Where on the picture the outline of a wheel's teeth at x crosses these heights, nearest the middle of the mesh."""
+        W = sim.points_of(st, name) / sim.K
+        W = W[(np.abs(W[:, 0] - x) < 0.02) & (np.hypot(W[:, 1], W[:, 2]) > foot - 0.05)]
+        W = W[np.argsort(np.arctan2(W[:, 1], W[:, 2]))]
+        P = to(name, W * sim.K)
+        out = []
+        for y in heights:
+            a, b = P[:-1], P[1:]
+            hit = (a[:, 1] - y) * (b[:, 1] - y) < 0
+            out.append(a[hit, 0] + (y - a[hit, 1]) / (b[hit, 1] - a[hit, 1]) * (b[hit, 0] - a[hit, 0]))
+        return out
+
+    V, n = sim.points_of(st, "Dimension") / sim.K, 9
+    mine, other = to("Dimension", V[:n] * sim.K)[1:-1], to("Dimension", V[len(V) // 2:len(V) // 2 + n] * sim.K)[1:-1]
+    front, full = (edge("Pinion", x, G.ROOT1, mine[:, 1]) for x in (G.FACE[1], G.FACE[1] - G.TAPER))
+    for p, a, b in zip(mine, front, full):
+        seen = max(a[np.argmin(abs(a - p[0]))], b[np.argmin(abs(b - p[0]))])
+        assert abs(p[0] - seen) < 3.0, (p.tolist(), a.tolist(), b.tolist())
+    for p, a in zip(other, edge("Ring gear", G.RING_X[1], G.ROOT2, other[:, 1])):
+        assert np.abs(a - p[0]).min() < 3.0, (p.tolist(), a.tolist())
+    y = to("Dimension", [(0.0, 0.0, G.R1 * sim.K)])[0, 1]
+    across = lambda line: float(np.interp(y, *line[np.argsort(line[:, 1])].T[::-1]))  # noqa: E731
+    mm = np.linalg.norm(np.diff(to("Dimension", np.array([(12.0, 1.0, G.R1), (12.0, 2.0, G.R1)]) * sim.K), axis=0))
+    assert 1.0 <= (across(other) - across(mine)) / (0.4 * mm) <= 1.5
+
+
+def test_the_first_tries_can_be_seen():
+    """Three tries that take their time (a tooth, a tooth, a gap), then seven quick ones: ten in all, seven of them stopped."""
+    rows = [tl.frame_state(f) for f in range(tl.frame_count()) if tl.frame_state(f)["segment"] == "D3-headon"]
+    met = [r["events"]["met"] for r in rows]
+    runs = [len(list(g)) for k, g in itertools.groupby(met) if k]
+    assert len(runs) == 10 and min(runs[:3]) >= 3 and min(runs) >= 1 and sum(runs[:3]) > sum(runs[3:6]), runs
+
+
+def test_nothing_swells_faster_than_three_times_a_second():
+    t0, t1 = next((s["t0"], s["t1"]) for s in tl.segments() if s["label"] == "F1-fire")
+    glow = np.array([tl.frame_state(f)["glow"] for f in range(int(t0 * tl.FPS) + 1, int(t1 * tl.FPS))])
+    tops = np.sum((glow[1:-1] > glow[:-2]) & (glow[1:-1] >= glow[2:]))
+    assert tl.BEAT < 3.0 and tops <= 3.0 * (t1 - t0) + 1
+
+
+def test_the_words_the_review_missed_have_their_picture():
+    assert {(1, "heavy"), (2, "muscle"), (10, "live")} <= {(c["line"], c["word"]) for c in say.CLAIMS}
+
+
 # ---------------------------------------------------------------- captions, the recording, the sound
 
 
@@ -1202,6 +1299,20 @@ def test_the_still_check_asks_for_this_cut():
         assert {label for _, label in tl.still_frames()} == {s["label"] for s in tl.SHOTS}, "one look at every shot"
         assert request["prepare"] == ["benchmarks.starter_pinion.starter_pinion_assets"] and request["fx"] is True and request["trees"] is False and not request.get("stills_only", False)
         assert (request["samples"], request["board_shards"]) == (8, 4) and request["clip_every"] <= 24 and request["scan_shards"] >= 3 and request["scan_budget"] >= 360
+
+
+def test_the_review_stills_are_this_cuts():
+    """Frames of this cut, in order, under the run's ceiling, the first and the last among them; a shot that is looked at for more than its
+    border frames is looked at at its own moment too (still_frames)."""
+    from benchmarks.starter_pinion import review_request as rr
+
+    path = ROOT / rr.STILLS_PATH
+    if path.exists():
+        request = json.loads(path.read_text())
+        asked = request["stills"]
+        assert set(request) == {"stills", "res_scale", "samples"} and asked == sorted(set(asked)) and len(asked) <= 480 and {0, tl.frame_count() - 1} <= set(asked) <= set(range(tl.frame_count()))
+        seen = Counter(tl.frame_state(f)["segment"] for f in asked)
+        assert {f for f, label in tl.still_frames() if seen[label] > 2} <= set(asked)
 
 
 def test_review_request_plans_whole_shots():

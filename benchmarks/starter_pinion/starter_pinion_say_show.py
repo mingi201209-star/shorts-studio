@@ -19,9 +19,11 @@ CLAIMS = [
     claim(1, "turn", "event", ("car",), key="cranked", to=True, card="30,000+ RPM"),
     claim(1, "key", "visible", ("car",), card="30,000+ RPM"),
     claim(1, "spins", "event", ("car",), key="xrayed", to=True, card="30,000+ RPM"),  # (its skin clears; the engine behind it is the next claim's)
+    claim(1, "heavy", "visible", ("engine block",)),  # (what is heavy: the skin has gone from before it)
     claim(1, "engine", "visible", ("engine block",)),
     claim(1, "how", "visible", ("starter",), card="30,000+ RPM"),
     # 2: ten teeth, a hundred and thirty
+    claim(2, "muscle", "visible", ("load arrow",)),  # (what the engine asks for, beside the little motor's own arrow)
     claim(2, "engine", "visible", ("engine block",)),
     claim(2, "gears", "spin", ("pinion",)),
     claim(2, "ten", "visible", ("pinion",)),
@@ -77,6 +79,7 @@ CLAIMS = [
     claim(10, "clutch", "visible", ("clutch",), card="OVERRUNNING CLUTCH"),
     claim(10, "tiny", "visible", ("car",)),
     claim(10, "spin", "event", ("car",), key="running", to=True),
+    claim(10, "live", "visible", ("car",)),  # (its engine idles on)
     claim(10, "gears", "visible", ("starter",)),
     claim(10, "win", "visible", ("rollers",)),
 ]

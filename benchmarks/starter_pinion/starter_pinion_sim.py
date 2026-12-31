@@ -118,13 +118,13 @@ SHAPES = {
     "Drive arrows": (lambda s: (round(s["flow"] % 1.0, 4), *(round(v, 4) for v in s["drive"])), lambda p, a, b: G.chevrons(G.DRIVE_WAY, 15.0, 7.5, p, a, b)),
     "Back arrows": (lambda s: (round(s["flow"] % 1.0, 4), *(round(v, 4) for v in s["back"])), lambda p, a, b: G.chevrons(G.BACK_WAY, 15.0, 8.0, p, a, b)),
     "Current in": (lambda s: (round(s["flow"] % 1.0, 4), round(s["amps_in"], 4)), lambda p, b: G.chevrons(G.CURRENT_IN, 11.0, 5.4, p, 0.0, b)),
-    "Current over": (lambda s: (round(s["flow"] % 1.0, 4), round(s["amps"], 4)), lambda p, b: G.chevrons(G.CURRENT_OVER, 9.0, 4.8, p, 0.0, b)),
+    "Current over": (lambda s: (round(s["flow"] % 1.0, 4), round(s["amps"], 4), s["over"]), lambda p, b, near: G.chevrons(G.CURRENT_FACE, 9.0, 4.8, p, 0.0, b, face=(-0.707, -0.707, 0.0)) if near else G.chevrons(G.CURRENT_OVER, 9.0, 4.8, p, 0.0, b)),
     "Current up": (lambda s: (round(s["flow"] % 1.0, 4), round(s["amps"], 4)), lambda p, b: G.chevrons(G.CURRENT_UP, 11.0, 5.4, p, 0.0, b)),
     "Wire current": (lambda s: (round(s["flow"] % 1.0, 4), round(s["amps"], 4)), lambda p, b: G.chevrons(G.WIRE_WAY, 9.0, 4.6, p, 0.0, b)),
-    "Turn arc": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(18.6, 62.0, 62.0 - 124.0 * max(v, 0.02), 3.0, 0.0)),
-    "Ring arc": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(126.0, 180.0 - 21.0, 180.0 - 21.0 + 42.0 * max(v, 0.02), 5.4, 0.0)),
-    "Slice torque": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(22.4, 40.0, 40.0 - 96.0 * max(v, 0.02), 2.8, 0.0)),
-    "Slice back": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(8.6, 150.0, 150.0 - 250.0 * max(v, 0.02), 1.8, 0.0)),
+    "Turn arc": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(18.6, 62.0, 62.0 - 124.0 * v, 3.0, 0.0)),
+    "Ring arc": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(126.0, 180.0 - 21.0, 180.0 - 21.0 + 42.0 * v, 5.4, 0.0)),
+    "Slice torque": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(22.4, 40.0, 40.0 - 96.0 * v, 2.8, 0.0)),
+    "Slice back": (lambda s: (round(s["arc"], 4),), lambda v: G.arc_arrow(8.6, 150.0, 150.0 - 250.0 * v, 1.8, 0.0)),
 }
 
 
@@ -265,6 +265,7 @@ GROUPS = {
     "rpm dial": [("Dial case", ALL)], "idle gauge": [("Gauge case", ALL)], "ratio dial": [("Gauge case", ALL)], "tooth counter": [("Gauge case", ALL)], "turns counter": [("Gauge case", ALL)], "trial counter": [("Trial board", ALL)],
     "engine block": [("Engine", ALL)], "dimension line": [("Dimension", ALL)], "ignition switch": [("Switch case", lambda V: V[:, 2] > -31.0), ("Switch contacts", ALL)], "switch bridge": [("Switch rotor", ALL)],
     "back arrows": [("Back arrows", ALL)], "drive arrows": [("Drive arrows", ALL)], "headlamp": [("Car lamps", ALL)],
+    "load arrow": [("Big load", ALL)],
 }
 # a subject's own other parts, which cannot stand in its way (they add no points)
 _CLUTCHED = ("Clutch open", "Clutch shell", "Shell slice", "Race slice", "Pinion", "Roller springs", "Slice springs", *(f"{w} {k}" for w in ("Roller", "Slice roller") for k in range(1, G.N_ROLL + 1)))

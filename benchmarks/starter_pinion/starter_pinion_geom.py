@@ -190,12 +190,13 @@ def pinion_loop():
 
 
 BORE = 6.35  # the drive's own bushing on the shaft
+TAPER = 2.0  # mm of the teeth's front ends that taper: their way in
 NOSE_R = 6.3
 
 
 def pinion():
     """The ten teeth, their long neck, and at its other end the clutch's inner race: one piece of hardened steel, bored for the shaft."""
-    teeth = gear_wheel(pinion_loop(), BORE + 0.6, *FACE, chamfer=2.0)
+    teeth = gear_wheel(pinion_loop(), BORE + 0.6, *FACE, chamfer=TAPER)
     neck = whole([(SHELL[0] + 2.4, BORE), (FACE[1] - 1.0, BORE), (FACE[1] - 1.0, BORE + 0.6), (FACE[0] - 0.01, BORE + 0.62), (FACE[0] - 0.01, 9.0), (FACE[0] - 2.0, 9.2), (SHELL[1] - 2.4, 9.2), (SHELL[1] - 2.7, R_IN), (SHELL[0] + 2.4, R_IN)], 72)
     return join(teeth, neck)
 
@@ -1115,9 +1116,11 @@ def block_arrow(long, wide, head=1.6, thick=26.0, edge=5.0, corner=7.0):
 
 
 def arc_arrow(r, a0, a1, wide, x, thick=0.8, n=28):
-    """A bent arrow round the x axis in the plane x, from a0 to a1 degrees (0 up, toward the back); its head at a1. The same points always."""
+    """A bent arrow round the x axis in the plane x, from a0 to a1 degrees (0 up, toward the back); its head at a1. The same points always.
+    While its arc is short all of it is small: it grows out of a point, and is never the scrap of a head."""
     span = a1 - a0
     s = 1.0 if span >= 0 else -1.0
+    wide = wide * max(1e-4, min(1.0, abs(span) / (2.6 * math.degrees(1.5 * wide / r))))
     head = math.degrees(1.5 * wide / r)
     body = np.linspace(a0, a1 - s * min(head, abs(span) * 0.9), n)
     tip, back = math.radians(a1), math.radians(body[-1])
@@ -1154,24 +1157,37 @@ def chevrons(path, spacing, size, phase, s0=0.0, s1=1.0, thick=0.8, face=(0.0, -
 
 # the ways things go through the machine, in the unit's frame, in front of the parts (x, y, z)
 CURRENT_IN = [(-300.0, -9.0, SOL_Z - BOLT_Z - 10.0), (-262.0, -9.0, SOL_Z - BOLT_Z - 4.0), (-228.0, -10.0, SOL_Z - BOLT_Z), (-196.0, -10.0, SOL_Z - BOLT_Z), (-181.0, -12.0, SOL_Z - BOLT_Z)]
-CURRENT_OVER = [(-180.0, -20.0, SOL_Z - BOLT_Z - 2.0), (-180.0, -20.0, SOL_Z + BOLT_Z + 2.0)]
+CURRENT_OVER = [(-180.0, -20.0, SOL_Z - BOLT_Z - 2.0), (-180.0, -20.0, SOL_Z + BOLT_Z + 2.0)]  # (before the disc's rim: seen from the side)
+CURRENT_FACE = [(-187.6, -12.4, SOL_Z - BOLT_Z - 2.0), (-187.6, -12.4, SOL_Z + BOLT_Z + 2.0)]  # (before the face its bolts touch: seen from their end)
 CURRENT_UP = [(-186.0, -12.0, SOL_Z + BOLT_Z), (-206.0, -10.0, SOL_Z + BOLT_Z), (-212.0, -10.0, SOL_Z + BOLT_Z + 4.0), (-212.0, -10.0, -48.0), (-218.0, -11.0, -42.6), (-227.0, -12.0, -40.0), (-229.0, -14.0, -30.0), (-231.0, -17.0, -15.0)]
 DRIVE_WAY = [(-206.0, -33.0, 0.0), (-160.0, -33.0, 0.0), (-136.0, -31.0, 0.0), (-104.0, -30.0, 0.0), (-60.0, -31.0, 0.0), (-20.0, -24.0, 0.0), (2.0, -20.0, 3.0), (6.0, -18.0, 18.0), (6.0, -16.0, 52.0), (6.0, -16.0, 96.0)]
 BACK_WAY = DRIVE_WAY[::-1]
 
 
+def front_flank(r):
+    """(angle from the tooth's middle, radius) on the little gear's front face of the flank that is at radius r behind the taper (gear_wheel)."""
+    return (1 - 0.30 * TAPER * 0.20) * half_width(Z1, M2, SHIFT, r, PLAY), r - 0.55 * TAPER * (r - ROOT1) / (TIP1 - ROOT1)
+
+
+LOOK = 0.154  # mm aside for a millimetre of depth: how the lens of that shot looks past an edge (the taper of the little gear's teeth lies behind their front face)
+
+
 def dimension(long=1.0):
-    """The play between two flanks at the pitch circle, 0.4 mm: two witness lines and a pair of arrows that close on them, drawn on the
-    teeth's own end faces (the little gear home, against the flank on its other side)."""
-    y0 = R1 * math.sin(half_width(Z1, M2, SHIFT, R1, PLAY)) - (PLAY / 2 - LIFT)
-    y1 = R2 * (TAU / Z2 / 2 - half_width(Z2, M2, -SHIFT, R2, PLAY))
-    z0, z1, w = R1 - 2.7, R1 + 1.0, 0.045
-    out = [extrude([(y - w, z0), (y + w, z0), (y + w, z1), (y - w, z1)], 13.60, 13.68) for y in (y0, y1)]
-    for y, way in ((y0, -1.0), (y1, 1.0)):
-        z, L, h = R1 - 1.9, 0.2 + 3.2 * long, 0.62
+    """The play between two flanks at the pitch circle, 0.4 mm: a line on the edge of each of the two teeth, as it is seen, and a pair of
+    arrows that close on them (the little gear home, against the flank on its other side). The gap between the lines is the gap between the teeth."""
+    turn, w = math.radians(FLANK), 0.09
+    near = np.array([(q * math.cos(a - turn), q * math.sin(a - turn)) for a, q in map(front_flank, np.linspace(R1 - 1.5, TIP1 - 0.1, 24))])  # (z, y): the front face's own edge
+    full = np.array([(r * math.cos(a - turn), r * math.sin(a - turn)) for r, a in ((r, half_width(Z1, M2, SHIFT, float(r), PLAY)) for r in np.linspace(R1 - 1.5, TIP1 - 0.1, 24))])  # where the taper begins
+    ys = [(max(float(np.interp(z, *near.T)), float(np.interp(z, *full.T)) - TAPER * LOOK), float(z)) for z in np.linspace(R1 - 1.2, R1 + 1.2, 9)]
+    other = [(r * math.sin(a), CENTRE - r * math.cos(a)) for r, a in ((float(r), TAU / Z2 / 2 - half_width(Z2, M2, -SHIFT, float(r), PLAY)) for r in np.linspace(TIP2 - 0.04, R2 - 1.3, 9))]
+    out = []
+    for line, way, x in ((ys, -1.0, FACE[1] + FULL + 0.03), (other, 1.0, RING_X[1] + 0.03)):
+        out.append(extrude([*line, *[(y + way * w, z) for y, z in line[::-1]]], x, x + 0.06))
+        z, L, h = R1, 0.2 + 1.55 * long, 0.62
+        y = float(np.interp(z, [p[1] for p in line], [p[0] for p in line])) + way * w
         tail = [(y + way * h, z - 0.075), (y + way * (h + L), z - 0.075), (y + way * (h + L), z + 0.075), (y + way * h, z + 0.075)]
         head = [(y + way * 0.02, z), (y + way * h, z - 0.27), (y + way * h, z + 0.27)]
-        out += [extrude(tail, 13.62, 13.72), extrude(head, 13.62, 13.72)]
+        out += [extrude(tail, x + 0.01, x + 0.11), extrude(head, x + 0.01, x + 0.11)]
     return join(*out)
 
 
