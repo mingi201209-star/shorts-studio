@@ -1,0 +1,59 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "You turn the key, and a tiny electric motor spins a heavy engine to life. How?",
+     "start": 0.0,
+     "end": 4.56
+    },
+    {
+     "narration_en": "It doesn't out-muscle the engine. It out-gears it: ten teeth driving a hundred and thirty.",
+     "start": 4.95,
+     "end": 10.15
+    },
+    {
+     "narration_en": "Thirteen to one. Inside, a tiny planetary gear cuts it again \u2014 up to six to one.",
+     "start": 10.54,
+     "end": 15.16
+    },
+    {
+     "narration_en": "Before that, the teeth have to meet: with 0.4 millimeters of play, seven times in ten they hit head-on.",
+     "start": 15.55,
+     "end": 21.51
+    },
+    {
+     "narration_en": "So the solenoid keeps pushing, the motor turns, a tooth drops in \u2014 and the helix screws it home.",
+     "start": 21.9,
+     "end": 27.42
+    },
+    {
+     "narration_en": "Then the engine fires \u2014 a much faster motor \u2014 and would drag it past thirty thousand rpm.",
+     "start": 27.81,
+     "end": 32.8
+    },
+    {
+     "narration_en": "That's five hundred turns a second \u2014 thirty times idle. Switch it off? Power doesn't unbolt the steel.",
+     "start": 33.19,
+     "end": 39.04
+    },
+    {
+     "narration_en": "So stop fighting it: rollers lock one way, and roll free the other.",
+     "start": 39.43,
+     "end": 43.34
+    },
+    {
+     "narration_en": "When you let go, the solenoid cuts out, and a spring pulls it back.",
+     "start": 43.73,
+     "end": 47.68
+    },
+    {
+     "narration_en": "That's the pinion. That's the ring gear. That's the overrunning clutch. So how does a tiny motor spin a whole engine and live? It out-gears it \u2014 then lets it win\u2026",
+     "start": 48.07,
+     "end": 57.36
+    }
+   ]
+  }
+ ]
+}
