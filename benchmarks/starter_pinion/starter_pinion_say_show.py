@@ -19,7 +19,7 @@ CLAIMS = [
     # 1: the real car, then its starter
     claim(1, "turn", "event", ("car",), key="cranked", to=True, card="30,000+ RPM"),
     claim(1, "key", "visible", ("car",), card="30,000+ RPM"),
-    claim(1, "spins", "event", ("engine block",), key="xrayed", to=True, card="30,000+ RPM"),
+    claim(1, "spins", "event", ("car",), key="xrayed", to=True, card="30,000+ RPM"),  # (its skin clears; the engine behind it is the next claim's)
     claim(1, "engine", "visible", ("engine block",)),
     claim(1, "how", "visible", ("starter",), card="30,000+ RPM"),
     # 2: ten teeth, a hundred and thirty

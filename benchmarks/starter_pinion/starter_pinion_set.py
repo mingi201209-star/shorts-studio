@@ -21,6 +21,7 @@ import bpy
 import numpy as np
 
 from benchmarks.detail import look as DL
+from benchmarks.detail import params as DP
 from benchmarks.detail import props as DD
 from benchmarks.doorhandle import door_real as R
 from benchmarks.turbocharger import turbo_set as TS
@@ -30,7 +31,9 @@ from . import starter_pinion_car as C
 from . import starter_pinion_geom as G
 from . import starter_pinion_sim as sim
 
-K = G.K  # metres a part's millimetre takes on the bench
+K = DP.UNIT  # metres a part's millimetre takes on the bench (the detail package's own scale, and starter_pinion_geom's)
+if abs(K - G.K) > 1e-12:
+    raise ValueError("the bench and the detail materials are not built to one scale")
 sky = TS.sky
 TORQUE, CURRENT, BACK, LINE, NEEDLE = (1.0, 0.36, 0.030), (0.045, 0.30, 1.0), (1.0, 0.045, 0.022), (1.0, 0.60, 0.16), (1.0, 0.30, 0.035)  # what an arrow's colour means, and the needle's
 GLOWS = ("glow torque", "glow current", "glow back", "glow dimension", "glow needle")
@@ -137,7 +140,7 @@ def bench_materials() -> dict:
     lathe = lambda name, tone, rough=0.30, **kw: DL.turned_steel(name, axis="x", unit=K, tone=tone, rough=rough, **kw)  # noqa: E731
     sheet = lambda name, tone, **kw: DL.plated_steel(name, unit=K, tone=tone, **kw)  # noqa: E731
     cast = lambda name, tone, rust=0.0, **kw: DL.cast_iron(name, unit=K, tone=tone, rust=rust, **kw)  # noqa: E731
-    copper = lambda name, tone, film: DL.aged_brass(name, axis="x", unit=K, tone=tone, film_tone=film, green=0.0)  # noqa: E731
+    copper = lambda name, tone, film, metal=DL.aged_bronze: metal(name, axis="x", unit=K, tone=tone, film_tone=film, green=0.0)  # noqa: E731
     dark_film = dict(film_tone=(0.022, 0.021, 0.020))
     m = {
         "cast": cast("Housing aluminium", (0.40, 0.40, 0.405)), "sawn cast": saw("Sawn aluminium", SAWN["cast"]), "case steel": sheet("Case steel, black", (0.060, 0.062, 0.068), **dark_film), "sawn steel": saw("Sawn steel", SAWN["steel"]),
@@ -145,11 +148,11 @@ def bench_materials() -> dict:
         "plastic": _matte("Moulded plastic", (0.026, 0.026, 0.028), 0.46, bump=0.12), "sawn plastic": _matte("Sawn plastic", (0.088, 0.088, 0.094), 0.70, 0.0, 0.05), "carbon": _matte("Brush carbon", (0.042, 0.040, 0.041), 0.44, 0.25, 0.10, 60.0),
         "spring steel": sheet("Spring steel", (0.43, 0.43, 0.435)), "brass": DL.aged_brass("Brass", axis="x", unit=K), "sawn brass": saw("Sawn brass", SAWN["brass"]),
         "polyamide": _matte("Ivory polyamide", (0.56, 0.515, 0.42), 0.48, 0.0, 0.06, subsurface_weight=0.0), "sawn polyamide": _matte("Sawn polyamide", (0.64, 0.60, 0.505), 0.68, 0.0, 0.04),
-        "copper wire": copper("Enamelled copper", (0.66, 0.27, 0.13), (0.24, 0.085, 0.045)), "copper wire dark": copper("Enamelled copper, dark", (0.44, 0.165, 0.085), (0.15, 0.055, 0.032)), "sawn copper": saw("Sawn copper", SAWN["copper"]), "copper": copper("Bare copper", (0.80, 0.39, 0.24), (0.36, 0.15, 0.085)),
+        "copper wire": copper("Enamelled copper", (0.66, 0.27, 0.13), (0.24, 0.085, 0.045)), "copper wire dark": copper("Enamelled copper, dark", (0.44, 0.165, 0.085), (0.15, 0.055, 0.032)), "sawn copper": saw("Sawn copper", SAWN["copper"]), "copper": copper("Bare copper", (0.80, 0.39, 0.24), (0.36, 0.15, 0.085), DL.aged_brass),
         "rubber": DL.old_rubber("Boot rubber", unit=K), "braid": DL.braided_hose_material("Cable braid", "nylon", unit=K), "cast plate": cast("Bell housing aluminium", (0.265, 0.265, 0.27), 0.0), "zinc": sheet("Zinc", (0.52, 0.525, 0.53)),
         "tooth steel": _toothed(DL.tempered_steel("Tooth steel", axis="x", field="radial", span=(5.5, 14.5), peak=0.30, unit=K), G.ROOT1 + 0.12), "tooth haze": _haze("Teeth in a blur", (0.50, 0.485, 0.45)),
         "ring steel": _toothed(DL.tempered_steel("Ring steel", axis="x", field="radial", span=(G.ROOT2 - 5.0, G.ROOT2 + 3.0), peak=0.34, unit=K), G.ROOT2 + 0.12), "flywheel iron": lathe("Flywheel iron", (0.225, 0.225, 0.228), 0.38), "shaft steel": lathe("Shaft steel", (0.55, 0.55, 0.55), 0.26),
-        "clutch steel": lathe("Clutch steel", (0.30, 0.30, 0.315), 0.32), "pocket steel": lathe("Pocket steel", (0.60, 0.60, 0.60), 0.24), "roller steel": lathe("Roller steel", (0.70, 0.70, 0.705), 0.17), "collar steel": lathe("Collar steel", (0.40, 0.40, 0.405), 0.34), "lever steel": sheet("Lever steel", (0.36, 0.345, 0.30)),
+        "clutch steel": lathe("Clutch steel", (0.30, 0.30, 0.315), 0.32), "pocket steel": lathe("Pocket steel", (0.60, 0.60, 0.60), 0.24), "roller steel": DL.tempered_steel("Roller steel", axis="x", field="radial", span=(0.5, 3.0), peak=0.10, unit=K, tone=(0.70, 0.70, 0.705), rough=0.17), "collar steel": lathe("Collar steel", (0.40, 0.40, 0.405), 0.34), "lever steel": sheet("Lever steel", (0.36, 0.345, 0.30)),
         "plunger iron": lathe("Plunger iron", (0.50, 0.505, 0.515), 0.30), "lamination": lathe("Laminations", (0.255, 0.25, 0.245), 0.42), "lamination blur": lathe("Laminations in a blur", (0.33, 0.255, 0.215), 0.40), "planet steel": lathe("Planet steel", (0.47, 0.47, 0.475), 0.28),
         "sawn race": saw("Sawn race", (0.66, 0.61, 0.50)), "mark": _matte("Paint mark", (0.86, 0.35, 0.030), 0.52, 0.0, 0.04), "rotor plastic": _matte("Rotor plastic", (0.47, 0.44, 0.38), 0.50, 0.0, 0.06), "wire red": _matte("Red wire", (0.40, 0.024, 0.018), 0.42, 0.0, 0.08),
         "cast sweep": _swept(cast("Housing aluminium, near half", (0.40, 0.40, 0.405))), "case sweep": _swept(sheet("Case steel, near half", (0.060, 0.062, 0.068), **dark_film)), "plastic sweep": _swept(_matte("Moulded plastic, near half", (0.026, 0.026, 0.028), 0.46)),
@@ -221,7 +224,7 @@ def car_materials() -> dict:
         "car paint": _paint(), "car glass": _skin(R.pbr("Car glass", (0.010, 0.012, 0.014), 0.05, 0.0, coat_weight=0.6, coat_roughness=0.02)), "car black": _skin(_matte("Car trim", (0.013, 0.013, 0.014), 0.52, 0.0, 0.10, 30.0)), "car slat": _skin(_matte("Grille slats", (0.030, 0.030, 0.032), 0.34)),
         "car panel": _skin(_matte("Car lower trim", (0.045, 0.045, 0.047), 0.56)), "car seam": _skin(R.pbr("Panel gap", (0.003, 0.003, 0.003), 0.85)), "car lamp house": _skin(R.pbr("Lamp house", (0.045, 0.046, 0.050), 0.16, 0.8)),
         "car lens": _lamp("Car headlamp", (0.55, 0.58, 0.62), 0.10, (1.0, 0.95, 0.86), 9.0), "car strip": _lamp("Car light strip", (0.70, 0.71, 0.72), 0.25, (1.0, 0.98, 0.94), 5.0), "car well": _skin(R.pbr("Wheel well", (0.010, 0.010, 0.010), 0.92)),
-        "tyre": _skin(DL.old_rubber("Car tyre", unit=0.001)), "alloy": _skin(_matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0)),
+        "tyre": _skin(DL.old_rubber("Car tyre", unit=DP.MM)), "alloy": _skin(_matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0)),
         "asphalt": _ground("Driveway asphalt", "asphalt_02", 2.4, 0.85, 1.00, cloud=0.35), "grass": _ground("Lawn", "withered_grass", 1.7, 1.45, 0.60, 0.585, 0.30, 0.9, 0.94), "kerb": _matte("Kerb stone", (0.34, 0.33, 0.31), 0.90, 0.0, 0.16, 14.0, 0.5),
         "render": _render(), "door paint": _matte("Garage door paint", (0.47, 0.485, 0.49), 0.46, 0.0, 0.05, 3.0), "frame white": _matte("White frames", (0.72, 0.715, 0.69), 0.42, 0.0, 0.05, 6.0), "window": R.pbr("House window", (0.020, 0.025, 0.030), 0.04), "roof": _roof(), "door dark": _matte("House door", (0.024, 0.062, 0.045), 0.38, 0.0, 0.08, 5.0), "hedge": _hedge(),
     }

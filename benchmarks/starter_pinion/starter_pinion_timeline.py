@@ -696,7 +696,7 @@ def _tries(a):
 
 
 _shows("E1-solenoid", "the plunger drawn in while the teeth hold the gear: the spring takes it up")(_both(_flips("pushed"), lambda a: all(r["tp"] == G.TOUCH for r in a) and a[-1]["tc"] == E1_END, _holds(contact=False)))
-_shows("E2-turns", "the contact closing, the current running, the motor starting")(_both(_flips("contact", "current"), lambda a: a[0]["arm"] == 0 and _step(a, "arm")[-1] > 0.9 * MOTOR_STEP))
+_shows("E2-turns", "the contact closing, the current running, the motor starting")(_both(_flips("contact", "current"), lambda a: abs(_step(a, "arm")[0]) < 1e-9 and _step(a, "arm").min() >= 0 and _step(a, "arm")[-1] > 0.9 * MOTOR_STEP))
 _shows("E3-drop", "a tooth coming before a gap and the spring throwing it in")(_both(_flips("dropped"), lambda a: a[0]["pin"] < -4.0 and all(r["tp"] == G.TOUCH for r in a if r["pin"] < -G.FLANK)))
 _shows("E4-helix", "the shaft turning inside the held gear, and the helix driving it home")(_both(_flips("home"), _in_mesh, lambda a: (a[-1]["shaft"] - a[0]["shaft"]) - (a[-1]["pin"] - a[0]["pin"]) > 0.9 * G.twist_deg(G.FULL - E3_IN)))
 _shows("F1-fire", "the ring running away, its teeth a blur, and the arrows turning round")(_both(_flips("fired"), lambda a: a[0]["drive"][0] < 0.05 and a[-1]["drive"][0] > 0.99 and a[0]["back"][1] == 0 and a[-1]["back"][1] > 0.5 and a[-1]["glow"] > 0.6))

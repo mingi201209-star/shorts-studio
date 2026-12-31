@@ -120,7 +120,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, garage=garage, light=light, glow=glow, fx=fx, shown=[], clear=set(), groups={}, points={}, pairs={}, arrays={}, local={})
     ctx["realism"] = RL.upgrade(sc, cam, parts=[objs[n] for n in BEVEL], R=DAYLIGHT, world="keep")
-    ctx["steadied"] = sum(DL.steady(mt) for mt in bpy.data.materials)  # (every metal's roughness kept on the side it was made with, whatever the wear layer did to it)
+    ctx["steadied"] = [mt.name for mt in bpy.data.materials if DL.steady(mt)]  # (every metal's roughness kept on the side it was made with, whatever the wear layer did to it)
     ctx["emitters"] = TS.emitters()
     ctx["cards"] = GG.guard_after_reset(sc)
     return ctx
