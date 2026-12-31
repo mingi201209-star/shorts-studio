@@ -20,7 +20,7 @@ CLAIMS = [
     claim(1, "wheel", "visible", ("wheel",), card=tl.CAPACITY),
     claim(1, "hanging", "visible", ("wheel",), card=tl.CAPACITY),
     claim(1, "air", "visible", ("wheel",), card=tl.CAPACITY),
-    claim(1, "haul", "visible", ("wheel",), card=tl.CAPACITY),
+    claim(1, "haul", "visible", ("wheel",)),
     claim(2, "hauled", "visible", ("wheel",)),
     claim(2, "loaded", "event", ("wheel",), key="loaded", to=True),
     claim(2, "drops", "event", ("wheel",), key="drop", to=True),

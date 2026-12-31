@@ -57,7 +57,7 @@ ANCHORS = sim.ANCHORS
 JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 FILL = {}  # W at a metre, over the key's own (by shot)
-RIM = {"A2-dive": 0.35, "E2-spread": 0.3, "G2-notire": 0.2, "H2-vent": 0.3, "H3-ridestamp": 0.3}
+RIM = {"A2-dive": 0.35, "B1-drop": 0.3, "E2-spread": 0.3, "G2-notire": 0.2, "H2-vent": 0.3, "H3-ridestamp": 0.3}
 # (share of the lamp behind the hero, by shot: in full it glares on the garage's floor and far tyre, makes G2's tyre chalk and burns the frame white behind H3's card)
 FOCUS = 0.30  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the garage behind it goes soft
 EXPOSE = {"C2-rav4": 0.35}  # stops over the place's own exposure (by shot): the yard lies in the garage's own shadow

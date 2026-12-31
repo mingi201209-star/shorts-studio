@@ -252,7 +252,7 @@ def opening(tau, before, after):
 CAPACITY, FOUR, LIMIT, FORMULA, DRAG, RIDE, LIFT, HEIGHT, NAME_CARD = ("13,500 LB CAPACITY", "≈ 4 RAV4s", "20,000 LB PER AXLE", "BRIDGE FORMULA", "DRAG + WEAR", "RIDE SPRING", "LIFT SPRING", "8.5 IN LIFT", "LIFT AXLE")
 SUBLINES = {CAPACITY: "HENDRICKSON EXS13", FOUR: "3,370 LB EACH", FORMULA: "W = 500 [LN/(N−1) + 12N + 36]", HEIGHT: "HENDRICKSON EXS13 · ±1 IN"}
 SHOTS = [
-    shot(HOOK, 0.0, open_cam(), CAPACITY, push=0.0, subject="truck", close=False, card_to=(2,)),
+    shot(HOOK, 0.0, open_cam(), CAPACITY, push=0.0, subject="truck", close=False, card_to=(1, "why")),
     shot("A2-dive", (1, "in"), look("cut", (0.0, -0.94, 0.62), 24, 6, 1.95, 0.08), subject="wheel", push=0.0, to=dict(aim=(-0.08, -0.80, 0.66), az=-50, el=6, width=1.32, lift=0.09)),
     shot("B1-drop", (2,), look("cut", (-0.23, -0.62, 0.60), -16, 4, 1.96, 0.095), part="beam", push=0.04),
     shot("B2-loaded", (2, "loaded", 1, -0.06), look("cut", (-0.105, -0.80, 0.56), -46, 7, 1.50, 0.10), subject="wheel", push=0.05),
