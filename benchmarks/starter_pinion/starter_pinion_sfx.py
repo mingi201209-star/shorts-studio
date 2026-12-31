@@ -152,6 +152,13 @@ def _counts(rows, key: str, segment: str) -> list[float]:
     return [b["t"] for a, b in zip(rows, rows[1:]) if a["segment"] == b["segment"] == segment and math.floor(b[key] + 1e-6) > math.floor(a[key] + 1e-6)]
 
 
+def _moves(rows, key: str, segment: str) -> tuple[float, float]:
+    """(from, to) in film seconds: a number of the pose is changing inside a shot. What moves is heard for as long as it is seen to move."""
+    mine = [r for r in rows if r["segment"] == segment]
+    steps = [(a["t"], b["t"]) for a, b in zip(mine, mine[1:]) if abs(b[key] - a[key]) > 1e-3]
+    return steps[0][0], steps[-1][1]
+
+
 CUES = {  # shot: what is heard in it (docs/episodes/ep83-plan.md prints this table)
     "A1-hook": "the starter's cranking whine climbing, the engine turning over, morning air", "A2-dive": "a whoosh into the cutaway, the crank running on underneath", "B1-muscle": "a low engine hum, the gears' whirr", "B2-gears": "the gears' whirr",
     "B3-teeth": "ten ticks, then the counter's climb and a click as it fills", "C1-ratio": "thirteen quick ticks and one low one", "C2-planetary": "a finer gear whine", "C3-six": "the ratio needle's tick, a low tone",
@@ -159,7 +166,7 @@ CUES = {  # shot: what is heard in it (docs/episodes/ep83-plan.md prints this ta
     "E2-turns": "the contact's clack, the motor spinning up", "E3-drop": "a click and a spring's snap", "E4-helix": "a screw's slide, a clunk as the teeth are home", "F1-fire": "the engine catches: the cranking whine is cut and the revs rise",
     "F2-drag": "the motor's whine climbing", "F3-30k": "the whine at its peak, a hard tick as the needle stops", "G1-500": "a blur of ticks", "G2-idle": "two tones, a low one and a high one", "G3-switchoff": "a switch's click, the current's hum gone, the whine still climbing",
     "H1-clutch": "a small spring's ring", "H2-lock": "the rollers' zip into their jam, a clack", "H3-free": "the rollers' zip out, a light free whirr", "I1-letgo": "the switch springing back", "I2-cutout": "the contact letting go, the plunger's clack",
-    "I3-spring": "a spring's twang, the drive's slide home, the motor running down", "J1-pinion": "a small ping with the name", "J2-ring": "a small ping with the name", "J3-clutch": "the reveal's sting on the last name", "J4-how": "the crank, then the engine idling, morning air",
+    "I3-spring": "a spring's twang, the drive's slide home, the gear running down", "J1-pinion": "a small ping with the name", "J2-ring": "a small ping with the name", "J3-clutch": "the reveal's sting on the last name", "J4-how": "the crank, then the engine idling, morning air",
     "J5-gears": "the gears' whirr", "J6-win": "the rollers' zip out, a free whirr", "J7-loop": "the crank's whine starting again, into frame 0's own",
 }
 
@@ -244,14 +251,23 @@ def render(n_samples: int) -> tuple[dict, list]:
     for k, t in enumerate(_counts(rows, "trial", "D3-headon")):
         one_shot(t - 0.03, hit if G.TRIALS[k] else soft, -15.5 if G.TRIALS[k] else -20.0, "tooth on tooth" if G.TRIALS[k] else "a gap: it slides in", by["D3-headon"])
     for label, after, sig, gain, what in [
-        ("A2-dive", 0.0, _whoosh(0.5, rng, 300, 6000), -19.0, "a whoosh into the cutaway"), ("C1-ratio", None, _ring(330.0, 0.6), -19.0, "one turn of the big ring"), ("C3-six", 0.06, _ring(262.0, 0.8), -21.0, "a low tone"), ("D1-meet", 0.08, _slide(rng, 0.8, 400, 2600), -21.0, "the drive slides along its shaft"),
-        ("E1-solenoid", 0.45, _slide(rng, 0.5, 900, 3600), -22.0, "the spring is pressed together"), ("E2-turns", 0.28, _whine_up(1.1, 180.0, 620.0), -22.0, "the motor spins up"), ("E4-helix", 0.15, _slide(rng, 0.7, 700, 3800), -21.0, "the drive screws home along the helix"),
-        ("F1-fire", 0.30, _whine_up(0.9, 420.0, 900.0), -21.0, "the revs rise"), ("G2-idle", 0.05, _ring(131.0, 0.8), -19.0, "a low tone: idle"), ("G2-idle", 0.62, _ring(1976.0, 0.6), -22.0, "a high one: the motor"), ("H1-clutch", 0.06, _ring(1245.0, 0.5), -22.0, "a small spring rings"),
-        ("I2-cutout", 0.55, _clack(rng), -17.0, "the plunger comes back"), ("I3-spring", 0.10, _twang(rng), -17.0, "the return spring"), ("I3-spring", 0.18, _slide(rng, 0.45, 600, 3600), -20.0, "the drive slides back"), ("I3-spring", 0.35, _whine_up(0.9, 700.0, 170.0), -24.0, "the motor runs down"),
+        ("A2-dive", 0.0, _whoosh(0.5, rng, 300, 6000), -19.0, "a whoosh into the cutaway"), ("C1-ratio", None, _ring(330.0, 0.6), -19.0, "one turn of the big ring"), ("C3-six", 0.06, _ring(262.0, 0.8), -21.0, "a low tone"),
+        ("E2-turns", 0.28, _whine_up(1.1, 180.0, 620.0), -22.0, "the motor spins up"),
+        ("G2-idle", 0.05, _ring(131.0, 0.8), -19.0, "a low tone: idle"), ("G2-idle", 0.62, _ring(1976.0, 0.6), -22.0, "a high one: the motor"), ("H1-clutch", 0.06, _ring(1245.0, 0.5), -22.0, "a small spring rings"),
         ("J1-pinion", None, _ring(880.0, 0.6), -20.0, "a small ping with the name"), ("J2-ring", None, _ring(988.0, 0.6), -20.0, "a small ping with the name"),
     ]:
         at = by[label]["t1"] - 0.16 if label == "C1-ratio" else by[label]["t0"] + (0.04 if after is None else after)
         one_shot(at, sig, gain, what, by[label])
+    for label, key, sound in [  # a movement's own sound: as long as the movement
+        ("D1-meet", "tp", lambda a, b: [(a, _slide(rng, b - a, 400, 2600), -21.0, "the drive slides along its shaft")]),
+        ("E1-solenoid", "tc", lambda a, b: [(a, _slide(rng, b - a, 900, 3600), -20.0, "the spring is pressed together")]),
+        ("E4-helix", "tp", lambda a, b: [(a, _slide(rng, b - a, 700, 3800), -21.0, "the drive screws home along the helix")]),
+        ("F1-fire", "haze", lambda a, b: [(a, _whine_up(0.62, 420.0, 900.0), -23.0, "the revs rise")]),
+        ("I2-cutout", "tc", lambda a, b: [(b - 0.02, _clack(rng), -17.0, "the plunger comes back")]),
+        ("I3-spring", "tc", lambda a, b: [(a, _twang(rng), -17.0, "the return spring"), (a, _slide(rng, b - a, 600, 3600), -20.0, "the drive slides back"), (a + 0.05, _whine_up(0.8, 700.0, 170.0), -24.0, "the little gear runs down")]),
+    ]:
+        for at, sig, gain, what in sound(*_moves(rows, key, label)):
+            one_shot(at, sig, gain, what, by[label])
     for t, label in _onsets(rows, "dropped"):
         if label == "E3-drop":
             one_shot(t + 0.01, _twang(rng, 0.28), -18.0, "the meshing spring snaps it in", by[label])

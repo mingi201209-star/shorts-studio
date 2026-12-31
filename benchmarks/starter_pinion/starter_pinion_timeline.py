@@ -358,6 +358,34 @@ def rock(f, hard) -> dict:
     return dict(shake=hard, bob=hard * (0.0040 * math.sin(a) + 0.0035 * math.sin(b)), nod=hard * 0.42 * math.sin(b + 0.6), sway=hard * (0.20 * math.sin(a + 1.0) + 0.34 * math.sin(b + 2.2)))
 
 
+def sprung(t) -> float:
+    """mm: where the drive stands as the return spring pulls it back, film second t."""
+    return I2_END * (1.0 - ease((t - word_at(9, "pulls") + 0.02) / (word_at(9, "back") + 0.10 - word_at(9, "pulls"))))
+
+
+@functools.lru_cache(maxsize=None)
+def parted() -> float:
+    """The film second at which the spring has the little gear's teeth out of the ring's."""
+    a, b = word_at(9, "pulls"), word_at(9, "back") + 0.10
+    for _ in range(50):
+        a, b = ((a + b) / 2, b) if sprung((a + b) / 2) > G.TOUCH else (a, (a + b) / 2)
+    return b
+
+
+def released(t, tp) -> dict:
+    """Line 9, the drive let go of. The engine runs since line 6: its ring turns on and drives the teeth it is in. The clutch lets them run
+    ahead of the shaft, which coasts once its current is off; out of the ring the little gear runs down with it."""
+    n, off, out = ((x - at((9, "the"))) * FPS for x in (t, word_at(9, "cuts"), parted()))
+    coast = lambda k, tau: tau * (1.0 - math.exp(-max(0.0, k) / tau))  # noqa: E731
+    shaft = lambda k: MOTOR_STEP / G.RATIO * (min(k, off) + coast(k - off, 9.0))  # noqa: E731
+    shell = lambda k, x: shaft(k) + TWIST_OF(G.FULL) - TWIST_OF(x)  # noqa: E731
+    pin = STEP * n
+    if n > out:
+        rate = STEP - (shell(out, G.TOUCH) - shell(out - 0.01, sprung(parted() - 0.01 / FPS))) / 0.01
+        pin = STEP * out + shell(n, tp) - shell(out, G.TOUCH) + rate * coast(n - out, 4.0)
+    return dict(pin=pin, ring=-(STEP * n + G.FLANK) / 13.0, shell=shell(n, tp), shaft=shaft(n) + TWIST_OF(G.FULL), arm=G.RATIO * shaft(n), free=1.0, tp=tp)
+
+
 OUT, CLEAR = (0.60, 0.80), 0.78  # shares of a try: it is drawn back in this time, and is out of the ring's teeth from here on
 
 
@@ -482,11 +510,10 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label == "I2-cutout":  # the plunger lets go: the contact opens, the current stops, the lever starts back
         k = ease((t - word_at(9, "cuts") + 0.06) / 0.42)
         x = G.FULL + (I2_END - G.FULL) * k
-        s.update(turned(0.0, x, ring=G.FLANK / 13.0), tc=x, amps=1.0 - ease((t - word_at(9, "cuts") + 0.02) / 0.12))
+        s.update(released(t, x), tc=x, amps=1.0 - ease((t - word_at(9, "cuts") + 0.02) / 0.12))
         s["amps_in"] = 1.0 - 0.45 * (1.0 - s["amps"])
     elif label == "I3-spring":
-        x = I2_END * (1.0 - ease((t - word_at(9, "pulls") + 0.02) / (word_at(9, "back") + 0.10 - word_at(9, "pulls"))))
-        s.update(turned(0.0 if x > G.TOUCH else TWIST_OF(G.TOUCH) - TWIST_OF(x), x, ring=G.FLANK / 13.0), tc=x)
+        s.update(released(t, sprung(t)), tc=sprung(t))
     elif label in ("J1-pinion", "J2-ring", "J5-gears"):
         s.update(turned(STEP * n, G.FULL), drive=(0.0, ease((t - t0) / 0.45)))
     elif label == "J3-clutch":
@@ -678,6 +705,13 @@ def _geared(a):
     return _in_mesh(a) and np.abs(_step(a, "pin") + 13 * _step(a, "ring")).max() < 1e-6 and _step(a, "pin").min() > 0 and np.abs(_step(a, "arm") - G.RATIO * _step(a, "shaft")).max() < 1e-6
 
 
+def _overrun(a):
+    """The running engine's ring turns on; the little gear is driven by it while they mesh, and is never behind its own shell: the clutch is free."""
+    inside = [r for r in a if r["tp"] > G.TOUCH]
+    return (np.abs(_step(a, "ring") + STEP / 13).max() < 1e-6 and all(abs(r["pin"] + 13 * r["ring"] + G.FLANK) < 1e-6 for r in inside)
+            and (_step(a, "pin") >= _step(a, "shell") - 1e-9).all() and all(r["events"]["rolling"] for r in a))
+
+
 def _rocks(a):
     return np.ptp([r["bob"] for r in a]) > 0.004 and np.ptp([r["nod"] for r in a]) > 0.4
 
@@ -717,8 +751,8 @@ _shows("H1-clutch", "the clutch sawn across, turning as one")(lambda a: a[0]["se
 _shows("H2-lock", "a roller rolling into the narrow end and jamming, and the race going with the shell")(_both(_flips("jammed"), lambda a: abs(_step(a, "pin")[-1] - _step(a, "shell")[-1]) < 1e-6 and _step(a, "free").max() <= 1e-9))
 _shows("H3-free", "the rollers leaving the narrow end, the race running ahead of the shell")(_both(_flips("rolling"), lambda a: _step(a, "pin")[-1] > 2 * _step(a, "shell")[-1] > 0))
 _shows("I1-letgo", "the switch turning back and its current ending")(_both(_flips("let_go"), lambda a: a[0]["amps"] == 1 and a[-1]["amps"] == 0))
-_shows("I2-cutout", "the plunger letting go, the contact opening")(lambda a: a[0]["events"]["contact"] and not a[-1]["events"]["contact"] and a[-1]["amps"] == 0 and a[0]["tc"] == G.FULL and abs(a[-1]["tc"] - I2_END) < 0.05)
-_shows("I3-spring", "the spring drawing the gear out of the ring and home")(_both(_flips("returned"), lambda a: _step(a, "tp").max() <= 1e-9))
+_shows("I2-cutout", "the plunger letting go, the contact opening, the running engine's ring driving the teeth ahead of the shaft")(_both(_overrun, lambda a: a[0]["events"]["contact"] and not a[-1]["events"]["contact"] and a[-1]["amps"] == 0 and a[0]["tc"] == G.FULL and abs(a[-1]["tc"] - I2_END) < 0.05))
+_shows("I3-spring", "the spring drawing the gear out of the ring and home, the engine's ring turning on and the gear running down")(_both(_flips("returned"), _overrun, lambda a: _step(a, "tp").max() <= 1e-9, lambda a: _step(a, "pin")[-1] < 0.1 * STEP))
 _shows("J1-pinion", "the little gear by itself, at work")(_geared)
 _shows("J2-ring", "the big ring, at work")(_geared)
 _shows("J3-clutch", "the open clutch, whole")(lambda a: all({"Clutch open", "Pinion", *ROLLERS} <= r["parts"] for r in a))

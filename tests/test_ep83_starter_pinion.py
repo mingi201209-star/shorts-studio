@@ -219,6 +219,10 @@ FAKES = {
     "a key that is not let go": ("I1-letgo", lambda r, u: dict(key_deg=0.0)),
     "a current that stays": ("I2-cutout", lambda r, u: dict(amps=1.0)),
     "a spring that does not pull": ("I3-spring", lambda r, u: dict(tp=G.FULL)),
+    "a ring that stands still under a running engine": ("I2-cutout", lambda r, u: dict(pin=0.0, ring=G.FLANK / 13.0)),
+    "a motor that is dragged as it is let go": ("I2-cutout", lambda r, u: dict(free=0.0)),
+    "a ring that stops as the gear leaves it": ("I3-spring", lambda r, u: dict(ring=G.FLANK / 13.0)),
+    "a little gear that spins on for good": ("I3-spring", lambda r, u: dict(pin=-13 * r["ring"] - G.FLANK)),
     "a car that is cranked to the end": (tl.WIDE, lambda r, u: dict(shake=1.0)),
     "a last picture that is not the first": (tl.LOOP, lambda r, u: dict(shake=0.0)),
     "a card at the loop's seam": (tl.LOOP, lambda r, u: dict(card="PINION")),
@@ -524,6 +528,21 @@ def test_sound_cues_sit_on_the_picture():
         assert Counter(label for _, label in sfx._onsets(rows, name)) == where, name
     assert [label for _, label in sfx._onsets(rows, "contact", to=False)] == ["G3-switchoff", "I2-cutout"]
     assert sfx.REVEAL_WORD == (10, "overrunning") and sfx.SCENE_DUCK_DB <= -8 and sfx.HIT_DUCK_DB <= -16
+
+
+MOVED = {"the drive slides along its shaft": ("D1-meet", "tp", 0), "the spring is pressed together": ("E1-solenoid", "tc", 0), "the motor spins up": ("E2-turns", "arm", 0), "the drive screws home along the helix": ("E4-helix", "tp", 0),
+         "the revs rise": ("F1-fire", "haze", 0), "the plunger comes back": ("I2-cutout", "tc", 1), "the return spring": ("I3-spring", "tc", 0), "the drive slides back": ("I3-spring", "tc", 0), "the little gear runs down": ("I3-spring", "tc", 0)}
+
+
+def test_a_movement_is_heard_when_it_is_seen():
+    """A slide, a spring or a run-up starts with the movement it belongs to (the plunger's clack: with its end), within two frames.
+    (The return spring had been heard half a second before it pulled.)"""
+    from benchmarks.starter_pinion import starter_pinion_sfx as sfx
+
+    events = sfx.render(int(tl.film_seconds() * sfx.SR))[1]
+    for what, (label, key, end) in MOVED.items():
+        heard = [e["film_s"] for e in events if e["sound"].startswith(what) and e["segment"] == label]
+        assert len(heard) == 1 and abs(heard[0] - sfx._moves(every_frame(), key, label)[end]) <= 2.0 / tl.FPS + 1e-3, (what, heard, sfx._moves(every_frame(), key, label))
 
 
 def test_every_word_stands_over_the_sound(tmp_path, monkeypatch):
