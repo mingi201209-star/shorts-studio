@@ -1,0 +1,119 @@
+# EP.83 · Why the Engine Doesn't Tear Its Starter Apart (Starter Motor Pinion)
+
+한국어 가제: 「손바닥만 한 모터가 엔진을 돌리고도 안 부서지는 이유 — 스타터 피니언」
+
+Branch `ep83-starter-pinion` from `rnd-detail-assets` at `b3800b4`. Stage 1: script, cut, set, sound, gates, stills. No film render, no silent review, no verdict, no upload.
+Look: the shared detail package (`benchmarks/detail`) from the first mesh on, EP.74's real sky and asphalt, EP.79's package and gates.
+
+**First frame:** a real small car on its driveway in the morning, three quarters from the front, 86 % of the picture's width, being cranked: its body rocks on its springs, and its headlamps dip once as the starter bites. No cutaway, no bench. Card `30,000+ RPM`.
+"You turn the key, and a tiny electric motor spins a heavy engine to life. How?" The last shot is the same picture, one frame before frame 0: "it out-gears it, then lets it win" runs into "You turn the key".
+
+[Script](../../examples/episodes/ep83-audio/plan.json) · [Sources](../../examples/episodes/ep83-facts/README.md)
+
+| Cut | Problem and response | Visible evidence |
+|---|---|---|
+| A1–A2 | The hook: a palm-sized motor turns a whole engine. How? | The car rocking on its driveway from frame 0; then its skin clears, the engine stands on the car's own frame, and the near half of the starter's housings goes from its far end to its nose. |
+| B1–B3 | **The first turn (4.92 s):** it does not out-muscle the engine, it out-gears it. | A small amber arrow at the starter against a grey one over the whole engine; the little gear in the big ring; ten of its teeth painted one by one, then the ring's hundred and thirty on a counter. |
+| C1–C3 | Thirteen to one, and once more inside. | Thirteen marks round the little gear for one turn of the ring; three planets round a sun, seen along the shaft; a needle that climbs to the sixth mark. |
+| D1–D3 | **Problem 1:** first the teeth have to meet, and they mostly meet head-on. | The gear sliding up to the ring and stopping on its face; the 0.4 mm between two flanks as a dimension line; ten tries, seven of them stopped by a tooth, three let in. |
+| E1–E4 | **Fix 1:** keep pushing, turn, drop in, screw home. | The plunger drawn in and the lever pressing the spring behind a gear that cannot move; the contact shut and the current's arrows running, the armature starting; the gear dropping into a gap; the shaft's helix driving it to its stop. |
+| F1–F3 | **Problem 2:** the engine fires and drives the starter. | The ring's teeth going into a blur, the amber arrows giving way to red ones the other way round; the red ones reaching the motor; the rpm needle past its red mark. |
+| G1–G3 | What that means, and why switching off is no help. | A hundred ticks a turn, five turns a second of film; a small needle at idle beside the big one; the contact opening and the current gone, the teeth still in mesh and the red arrows still there. |
+| H1–H3 | **Fix 2:** stop fighting: a clutch that locks one way. | The clutch sliced across: six rollers in six ramps; they run into the narrow ends and the inner ring is taken along; they roll out, and the inner ring runs free. |
+| I1–I3 | Letting go. | The switch's bridge springing off its contacts by itself; the solenoid's contact opening; the return spring pulling the gear out of the ring. |
+| J1–J4 | The names, and the question again. | The little gear, the ring, the open clutch, each with its card; the car from the first frame, idling. |
+| J5–J7 | It out-gears it, then lets it win. | The whole train with its amber arrows; the rollers rolling free; the first frame's car, cranked again. |
+
+## Decisions
+
+- **Script.** Ten lines, 174 words, as the source package gives them; no word changed. The captions carry a comma where the package has a dash (`build_audio.spoken_text`).
+- **Voice.** Andrew (edge-tts) at −8 %, take 1 (run 52893077082): 56.59 s, 184.5 words a minute, 1,358 frames, no trim. Later the voice is to be swapped for ElevenLabs' Christopher; that account is blocked on a payment now. If his words fall where these do, only the sound is changed (`-c:v copy`); if they do not, the cut is timed again.
+- **The clock, on the recording's own words.** The second line starts at 4.915 s (asked: 4.0 to 6.0), "out-gears" at 6.617 s. Of seconds 4 to 10, 76.7 % bring something new (asked: 60 %). "Pinion" falls at 83.1 % of the film, "ring gear" at 84.8 %, "overrunning" at 86.8 %.
+- **34 shots, 36.1 cuts a minute**, 87.7 % of the film in close-ups (the first and the two last looks at the car are the wide ones).
+- **Names.** Pinion, ring gear and overrunning clutch are not said, written or carded before the tenth line. Until then the lines say teeth, steel and rollers. The files of this package use the names; the picture does not.
+- **The car is this film's own.** The brief allowed the pinned CC0 sedan; it is a box with flat doors, and as the first frame of a film about a real car it read as a toy. `starter_pinion_car.py` draws a small five-door hatchback of no make: a skin of 15,700 faces with glass, lamps, seams, wheels and arches, no badge, no plate text. The renderer still takes `--source` (the workflows pass it) and does not open it.
+- **What a shot shows is one list.** `starter_pinion_timeline.MANIFEST` names every object of every shot. `starter_pinion_sim.pose` places exactly those, the renderer switches every other object off by it, every frame's record carries what was really on (`shows`), and the assembly compares the two (`parts_list`). A part of another shot cannot stick into a picture (EP.81's third review found one).
+- **The cutaway is cut in the mesh.** The near half of every housing is gone (`starter_pinion_geom.sector`), its cut faces are faces, bright and matt with one way of saw marks. Turning parts stay whole. The clutch has a window that stands still while its pockets turn past it.
+- **Numbers drawn.** 10 and 130 teeth, 0.4 mm between their flanks at the part's own size; sun 12, planets 24, ring 60 teeth: 1 + 60 ÷ 12 = 6, the top of Bosch's range. The bench is built 2.5 times life size; in the car the same meshes stand at life size.
+- **Slow motion.** An engine cranked at 150 rpm, drawn 55 times slower: 0.246 of a tooth a frame for both gears, never over a quarter, or they would seem to stand or run backward (`no_strobe`). What is faster is not drawn tooth by tooth: the armature and the planets become smooth bodies, and from "fires" on both gears' teeth dissolve into a haze.
+- **What hangs together is worked out from the parts** (`starter_pinion_sim`): the lever's angle and the plunger from the collar, the contact bridge from the plunger, the drive's turn on the shaft from the helix, the planets from the sun, the rollers from their ramps. Nothing is simulated and nothing is random.
+- **D3's ten tries** are a fixed row: hit, hit, gap, hit, hit, hit, gap, hit, hit, gap. Seven and three, a diagram of Bosch's figure. A red tick for a hit, an amber one for a gap, no figures.
+- **F: the engine fires.** No flame, no smoke, no spark. The ring runs away into its blur, the arrows change colour and way, and the side of the starter that faces the engine is lit warm by a lamp the camera does not see: a diagram's glow.
+- **G3: switched off.** The contact opens and the blue arrows go, because the drive has let the lever come back by 4.6 mm; 8.4 mm of the teeth are still in mesh, and the red arrows run on.
+- **I1: nobody turns the key.** The switch is seen cut open from its back. Its bridge springs off the two contacts by itself; there is no key, no hand, no person anywhere in the film.
+- **Counters and dials carry ticks and needles only.** All figures are on the cards: `30,000+ RPM`, `13 : 1`, `3.3–6 : 1`, `0.4 MM PLAY`, `70% HEAD-ON`, `HELICAL SPLINE`, `30,000+ RPM` again, `500 TURNS / SECOND`, `≈ 30× IDLE`, `PINION`, `RING GEAR`, `OVERRUNNING CLUTCH`; seven of them with the brief's second line (`starter_pinion_timeline.SUBLINES`), which names whose figure it is.
+- **What shines.** The torque arrows (amber), the current's (blue), the back-drive's (red), the dimension line and the needles; and, declared, the car's own headlamps. Tooth, ratio and try marks are paint.
+- **Light.** One real sky and its sun for the driveway and for the workshop (its door is open behind the lens), a broad fill on the lens's side, a lamp behind the subject for an edge. The driveway's shots hide the workshop, the bench's shots hide the driveway.
+- **The detail package.** From `DG`: ball and roller bearings, coil springs, hex bolts, a nut and washer, socket screws, snap rings, the braided cable and its clamp. From `DL`: cast iron (housings, bell housing, engine), turned steel (shafts, clutch, flywheel, laminations), tempered steel (both gears' teeth, rollers), plated steel (case, bolts, springs, lever), aged brass and bronze (commutator, windings, terminals), sawn steel (every cut face), old rubber (boot, tyres), braided hose (cable). From `DD`: the garage. `DL.obj` keeps the cable's weave on it. The package itself is not changed.
+- **`look.steady()`** runs over every material of the scene after the realism layer (`build()`): each metal's roughness stays on its own side of 0.274, where Cycles changes how it hands on colour. Plastics, paint, glass and ground have no metal in them and need nothing; the detail materials bring it along. Of the rest it takes hold of two, the alloy wheels and the dials' cases.
+- **The graphics card.** `gpu_guard.guard_after_reset` is the last step of `build()`, `gpu_guard.force_gpu` runs again in `main()`, and with `--require-gpu` a machine without a card stops with exit code 1 before the first frame. Every record carries `gpu_guard.device_record`. No card was rented in this round.
+- **The full render cannot start by itself.** Three locks in the workflow: no push reaches the film (its request and the verdict are not among the push paths, and `plan` stops a push that asks for it); `EP83_CI_CPU_FILM` is `deny`; and the first step of each film job is a gate that fails closed on the event, the tick, that setting, the request alone in HEAD and the verdict alone before it. GitHub gives a job's `if:` no `env`, so `plan` hands the setting on as an output and the gate reads it itself. The half-size silent review still starts from its own request file, later.
+- **The loop.** The last frame is one frame before frame 0: the same lens, light and lamps, the body one step back on its own swing. It rocks in 24 slow and 288 quick cycles over the film, whole numbers both. From the last frame to the first the car moves 2.71 px, its neighbours 1.67.
+- **Captions.** One to four words, a number kept with its unit, the parts' names never parted, at most two rows, low in the picture. `starter_pinion_overlay.caption_check` fails a dash, a row over 900 px as drawn, a missing word, or a hidden name before the last line. Widest row: 865 px.
+- **Not claimed.** That every starter has 10 and 130 teeth, or planets; that a start spins the motor at 30,000 rpm (the engine *would* drive it there); that seven in ten holds for every car; that switching off keeps a starter turning; that every starter has two springs, or this clutch; any current, force or torque; that this car or this starter is any maker's.
+
+## Assets
+
+All from [Poly Haven](https://polyhaven.com/license), CC0. Fetched and checked by `starter_pinion_assets.fetch()`, never committed. URLs: `starter_pinion_assets.url(name)`. Earlier films pinned the same files (`tanker_assets`, `sync_assets`).
+
+| File | Used for | SHA-256 |
+|---|---|---|
+| `kloofendal_48d_partly_cloudy_puresky_4k.exr` | the sky: light, reflections and what the lens sees | `c63773fc7392f0fcac48edc48e1fd72afd79b1e1033c9618c7b0dc3f19313a16` |
+| `asphalt_02_diff_2k.jpg` | the driveway | `28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c` |
+| `asphalt_02_nor_gl_2k.jpg` | the driveway | `ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21` |
+| `asphalt_02_rough_2k.jpg` | the driveway | `b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c` |
+| `concrete_floor_worn_001_diff_2k.jpg` | the workshop's floor | `e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4` |
+| `concrete_floor_worn_001_nor_gl_2k.jpg` | the workshop's floor | `3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef` |
+| `concrete_floor_worn_001_rough_2k.jpg` | the workshop's floor | `b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e` |
+| `withered_grass_diff_2k.jpg` | the lawn (its hue turned to a morning green) | `0cf0fca68cbf4277199a2b9b7b3a8013357e4087247b1367f86d4a53b4fafa7e` |
+| `withered_grass_nor_gl_2k.jpg` | the lawn (its hue turned to a morning green) | `5fd42baf06224086cb9afcb2f7a3b9f26feddd719bf1f9aed65ec49c586e7ff9` |
+| `painted_plaster_wall_diff_2k.jpg` | the house's render | `6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be` |
+
+## Sound
+
+Made in `starter_pinion_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops 8 dB and a hit 16 dB, and a hit in the middle of a word 5 dB more. 72 sounds; the mix stands at −15.1 LUFS with a true peak of −2.2 dBTP, the voice alone at −16.3 and −1.4; no word of the recording is less than 6 dB over what lies under it.
+
+| Shot | Heard |
+|---|---|
+| A1-hook | the starter's cranking whine climbing, the engine turning over, morning air |
+| A2-dive | a whoosh into the cutaway, the crank running on underneath |
+| B1-muscle | a low engine hum, the gears' whirr |
+| B2-gears | the gears' whirr |
+| B3-teeth | ten ticks, then the counter's climb and a click as it fills |
+| C1-ratio | thirteen quick ticks and one low one |
+| C2-planetary | a finer gear whine |
+| C3-six | the ratio needle's tick, a low tone |
+| D1-meet | a slow slide, a clack as the teeth meet |
+| D2-play | a clear ping as the dimension line closes |
+| D3-headon | seven hard clacks and three soft slides |
+| E1-solenoid | the solenoid's thunk, a spring pressed together |
+| E2-turns | the contact's clack, the motor spinning up |
+| E3-drop | a click and a spring's snap |
+| E4-helix | a screw's slide, a clunk as the teeth are home |
+| F1-fire | the engine catches: the cranking whine is cut and the revs rise |
+| F2-drag | the motor's whine climbing |
+| F3-30k | the whine at its peak, a hard tick as the needle stops |
+| G1-500 | a blur of ticks |
+| G2-idle | two tones, a low one and a high one |
+| G3-switchoff | a switch's click, the current's hum gone, the whine still climbing |
+| H1-clutch | a small spring's ring |
+| H2-lock | the rollers' zip into their jam, a clack |
+| H3-free | the rollers' zip out, a light free whirr |
+| I1-letgo | the switch springing back |
+| I2-cutout | the contact letting go, the plunger's clack |
+| I3-spring | a spring's twang, the drive's slide home, the motor running down |
+| J1-pinion | a small ping with the name |
+| J2-ring | a small ping with the name |
+| J3-clutch | the reveal's sting on the last name |
+| J4-how | the crank, then the engine idling, morning air |
+| J5-gears | the gears' whirr |
+| J6-win | the rollers' zip out, a free whirr |
+| J7-loop | the crank's whine starting again, into frame 0's own |
+
+Nobody has listened to it yet.
+
+## Review log
+
+- **Local probes, 2026-12-31** (a quarter of full size, 6 samples; opened one by one: 0, 80, 112, 139, 212, 345, 360, 520, 725, 1006). Seen and put right: the ring's temper colour was violet (its peak is lower now), the bell housing looked like rusty sheet (aluminium now), the lawn was yellow (greener), the dials stood on posts that ran through the gears (they hang on side arms where they have to). The sky side of the workshop is out of focus behind the clutch's shots; it stays.
+- **Clipping and contact, measured here** on all 35 stills before the first request: eleven pairs of parts crossed and several seats stood open in the first build (the front half's brushes, the roller springs, the bearings' bores, the engine's stand). Put right in the dimensions, measured again: no clip, no gap.
+- **Still check, take 1** (run 52922071684, `bd3da3e`): five of six passed. say_show: on "spins" the engine was asked to be seen half and more while the car's skin still stood before it. What happens on that word is the skin clearing, so the claim is the car's now; the engine is asked for on its own word, 0.8 s later. The motor's start in E2 was put in phase with its planets in the same round, and its gate reads the first step instead of the angle.

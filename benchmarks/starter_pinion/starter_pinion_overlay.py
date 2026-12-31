@@ -104,6 +104,7 @@ def caption_check(audio: dict, ass_text: str) -> dict:
     if said != shown:
         problems.append("the captions do not carry the narration word for word")
     last = audio["beats"][-1]["start"]
-    early = " ".join(c["text"].replace(r"\N", " ") for c in audio["cues"] if c["start"] < last - 1e-6).lower()
+    begins = [sum(60**k * float(v) for k, v in enumerate(reversed(ln.split(",", 3)[1].split(":")))) for ln in ass_text.splitlines() if ln.startswith("Dialogue:")]
+    early = " ".join([c["text"].replace(r"\N", " ") for c in audio["cues"] if c["start"] < last - 1e-6] + [" ".join(c) for c, t in zip(rows, begins) if t < last - 0.02]).lower()
     problems += [f"a caption says {w!r} before the last line" for w in (*tl.HIDDEN, *tl.NEVER) if re.search(rf"\b{w}\b", early)]
     return dict(status="FAIL" if problems else "PASS", problems=problems, widest_px=round(widest), captions=len(rows))
