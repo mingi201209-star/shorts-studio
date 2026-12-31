@@ -417,9 +417,27 @@ def ground():
     return box((-26.0, -16.0, -0.10), (26.0, WALL_Y, 0.0))
 
 
+TURF, BLADES = (-4.3, -3.085, -6.0, -2.3), 26000  # the corner of the lawn that the opening's lens stands over (x, x, y, y in metres), and its blades of grass
+
+
+def turf():
+    """That corner blade by blade: bent, pointed strips rooted in the ground, longer and shorter in patches."""
+    rng = np.random.default_rng(83)
+    x0, x1, y0, y1 = TURF
+    x, y = rng.uniform(x0, x1, BLADES), rng.uniform(y0, y1, BLADES)
+    high = (0.046 + 0.010 * np.sin(7.1 * x + 3.0 * y) * np.sin(5.3 * y - 2.0 * x)) * rng.uniform(0.62, 1.25, BLADES)
+    face, lean, half = rng.uniform(0, 2 * np.pi, BLADES), high * np.abs(rng.normal(0.35, 0.25, BLADES)), rng.uniform(0.0013, 0.0023, BLADES)
+    side, over = np.column_stack([np.cos(face), np.sin(face), 0 * face]), np.column_stack([-np.sin(face), np.cos(face), 0 * face])
+    foot = np.column_stack([x, y, np.full(BLADES, 0.073)])
+    mid, tip = (foot + over * (lean * k)[:, None] + np.column_stack([0 * x, 0 * x, high * u]) for k, u in ((0.32, 0.58), (1.0, 1.0)))
+    wide = side * half[:, None]
+    V = np.stack([foot - wide, foot + wide, mid + 0.8 * wide, mid - 0.8 * wide, tip], axis=1).reshape(-1, 3)
+    return V, [f for k in range(0, 5 * BLADES, 5) for f in ((k, k + 1, k + 2, k + 3), (k + 3, k + 2, k + 4))]
+
+
 def lawn():
-    """Grass to both sides of the drive, a little higher, with a kerb. Slot 0 grass, 1 kerb."""
-    out = []
+    """Grass to both sides of the drive, a little higher, with a kerb. Slot 0 grass, 1 kerb, 2 the near corner's blades."""
+    out = [(*turf(), [2] * (2 * BLADES))]
     for s in (1, -1):
         a, b = sorted((s * 3.05, s * 24.0))
         out.append(plain(box((a, -14.0, 0.0), (b, WALL_Y - 0.4, 0.075))))
@@ -513,7 +531,7 @@ def parts() -> dict:
         "Car body": (skin(), "car_body", ("car paint", "car glass", "car black", "car black")), "Car trim": (_trim(), "car_body", ("car black", "car slat", "car panel", "car seam")),
         "Car lamps": (lamps(), "car_body", ("car lamp house", "car lens", "car strip", "car slat")), "Car mirrors": (merge(mirrors(), (*handles(), [0] * len(handles()[1]))), "car_body", ("car paint", "car black")),
         "Car arches": (arch_lips(), "car_body", ("car black", "car well")), "Car wheels": (wheels(), "car_wheels", ("tyre", "alloy", "car well")), "Car frame": (frame(), "car_frame", ("car well",)),
-        "Drive": (ground(), "ground", ("asphalt",)), "Lawn": (lawn(), "scenery", ("grass", "kerb")), "House": (house(), "scenery", ("render", "door paint", "frame white", "window", "roof", "door dark")), "Hedge": (hedge(), "scenery", ("hedge",)),
+        "Drive": (ground(), "ground", ("asphalt",)), "Lawn": (lawn(), "scenery", ("grass", "kerb", "blades")), "House": (house(), "scenery", ("render", "door paint", "frame white", "window", "roof", "door dark")), "Hedge": (hedge(), "scenery", ("hedge",)),
     }
     out = {k: ((m if len(m) == 3 else plain(m)), part, mats) for k, (m, part, mats) in P.items()}
     for name, low in (("Car body", 0.10), ("Car wheels", 0.0002)):  # (nothing under the sills, and a tyre stands on the ground, not in it)

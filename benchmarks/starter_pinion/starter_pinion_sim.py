@@ -48,7 +48,7 @@ def _scaled(at, s):
 
 
 ENGINE_FRAME = {"engine": mat((0.0, -G.starter_at()[0] * K, G.ENGINE_Z * K)), "car": _scaled(CAR_AT + C.ENGINE_AT, REAL)}
-UNIT_FRAME = {"unit": mat((0, 0, G.AXIS * K)), "clutch": mat((0, 0, G.AXIS * K)), "switch": mat((0, 0, 68.0 * K)), **{k: E @ _tilt for k, E in ENGINE_FRAME.items()}}
+UNIT_FRAME = {"unit": mat((0, 0, G.AXIS * K)), "clutch": mat((0, 0, G.AXIS * K), G.rot("z", -math.pi / 2)), "switch": mat((0, 0, 68.0 * K)), **{k: E @ _tilt for k, E in ENGINE_FRAME.items()}}
 
 
 def world(set_, p=(0, 0, 0)):

@@ -168,7 +168,8 @@ def gear_wheel(outline, bore, x0, x1, chamfer=0.0, back=0.0):
         mid = np.round(a / pitch) * pitch
         aa = mid + (a - mid) * (1 - thin * 0.20) if thin else a
         P.append(np.column_stack([np.full(n, x), rr * np.sin(aa), rr * np.cos(aa)]))
-    q = a
+    one = n // _count(outline)  # (round the bore the points of a tooth stand evenly: under one another a radial flank would fold its strip of the face to nothing, which shows as a crack)
+    q = a[0] + np.concatenate([i * pitch + np.linspace(0.0, a[one - 1] - a[0], one) for i in range(_count(outline))])
     P.append(np.column_stack([np.full(n, x1), bore * np.sin(q), bore * np.cos(q)]))
     P.append(np.column_stack([np.full(n, x0), bore * np.sin(q), bore * np.cos(q)]))
     return grid(np.array(P), close_u=True, close_v=True)
@@ -962,7 +963,8 @@ def switch_rotor():
     """What the key's shaft turns: a hub with a copper bridge across it. Slot 0 plastic, 1 copper."""
     hub = lathe([(0.0, -7.0), (4.1, -7.0), (4.1, 11.4), (0.0, 11.4)], 64, "y")
     disc = ring([(4.12, 1.0), (13.0, 1.0), (13.0, 6.0), (4.12, 6.0)], 64, "y")
-    arm = xprism([(-20.6, -3.4), (20.6, -3.4), (20.6, 3.4), (-20.6, 3.4)], -2.4, 0.98)
+    end = [(20.6 * math.cos(q), 20.6 * math.sin(q)) for q in np.linspace(-1.0, 1.0, 9) * math.asin(3.4 / 20.6)]  # (round about the shaft: square corners would turn into the contacts)
+    arm = xprism(end + [(-x, -z) for x, z in end], -2.4, 0.98)
     return merge(plain(hub), plain(disc), slot(arm, 1))
 
 
@@ -976,15 +978,24 @@ def switch_contacts():
     return merge(*out)
 
 
+def smooth(knots, n=9):
+    """A soft curve through every knot (Catmull-Rom), n points to a stretch."""
+    P = np.asarray(knots, float)
+    P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
+    out = [P[1:2]]
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
+        u = (np.arange(1, n + 1) / n)[:, None]
+        out.append(0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u ** 2 + (3 * b - a - 3 * c + d) * u ** 3))
+    return np.vstack(out)
+
+
+# the wire on one side of the switch: from its lug out, down in a bend and away along the floor
+WIRE = np.maximum(smooth([(37.0, 0.0, 0.0), (45.0, 0.8, -0.6), (53.5, 3.0, -6.5), (58.8, 5.5, -20.0), (60.6, 7.0, -38.0), (65.0, 9.0, -54.0), (76.0, 12.0, -63.6), (92.0, 14.0, -65.6), (112.0, 15.0, -65.6)]), (-1e9, -1e9, -65.6))
+
+
 def switch_wires():
     """The control wire: from one side to the battery, from the other to the solenoid's small terminal."""
-    out = []
-    for s in (1, -1):
-        p = np.array([(s * 37.0, 0.0, 0.0), (s * 46.0, 1.0, -1.0), (s * 56.0, 4.0, -10.0), (s * 60.0, 6.0, -30.0), (s * 60.0, 6.0, -60.0), (s * 60.0, 6.0, -68.0)])
-        t = np.linspace(0, 1, len(p))
-        u = np.linspace(0, 1, 26)
-        out.append(sweep(np.column_stack([np.interp(u, t, p[:, i]) for i in range(3)]), 2.3, 12))
-    return join(*out)
+    return join(*(sweep(WIRE * (s, 1.0, 1.0), 2.3, 12) for s in (1, -1)))
 
 
 def sun_shaft():
@@ -1279,7 +1290,8 @@ def parts() -> dict:
     return {k: ((m if len(m) == 3 else plain(m)), part, mats) for k, (m, part, mats) in P.items()}
 
 
-WIRE_WAY = [(60.0, -6.0, -66.0), (60.0, -6.0, -30.0), (56.0, -7.0, -12.0), (46.0, -8.0, 0.0), (0.0, -11.0, 0.0), (-46.0, -8.0, 0.0), (-56.0, -7.0, -12.0), (-60.0, -6.0, -30.0), (-60.0, -6.0, -66.0)]
+_WIRE_FRONT = [(x, y - 8.0, z) for x, y, z in WIRE.tolist() if x > 44.0 and z > -61.0]  # (in front of the wire, as far as it hangs)
+WIRE_WAY = [*_WIRE_FRONT[::-1], (0.0, -11.0, 0.0), *((-x, y, z) for x, y, z in _WIRE_FRONT)]
 
 
 @functools.lru_cache(maxsize=None)

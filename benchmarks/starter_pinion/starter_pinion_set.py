@@ -196,6 +196,22 @@ def _render():
     return TS.finish(mt, col, None, None, WW._bump(mt, WW._noise(mt, co, 95.0, 5.0, 0.66), 0.32, 0.004))
 
 
+def _lawn():
+    """Short grass from a little way off: the scan's own light and dark, in two greens."""
+    mt = R.pbr("Lawn", (0.07, 0.12, 0.03), 0.94)
+    co = WW._co(mt)
+    light = WW._ramp(mt, WW._bw(mt, TS.tex(mt, "withered_grass", "diff", co, 1.7)), 0.04, 0.34)
+    col = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 1.3, 5.0, 0.6), 0.36, 0.66, 0.0, 0.45), WW._mix(mt, light, (0.020, 0.044, 0.008), (0.095, 0.150, 0.034)), WW._mix(mt, light, (0.034, 0.048, 0.012), (0.150, 0.165, 0.052)))
+    return TS.finish(mt, col, None, None, WW._normal_map(mt, TS.tex(mt, "withered_grass", "nor_gl", co, 1.7), 0.9))
+
+
+def _blades():
+    mt = R.pbr("Grass blades", (0.07, 0.13, 0.025), 0.55)
+    co = WW._co(mt)
+    green = WW._mix(mt, WW._noise(mt, co, 210.0, 2.0, 0.5), (0.034, 0.082, 0.012), (0.125, 0.190, 0.040))
+    return TS.finish(mt, WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 330.0, 1.0, 0.5), 0.66, 0.74), green, (0.260, 0.225, 0.095)), None, None)
+
+
 def _hedge():
     mt = R.pbr("Hedge", (0.030, 0.075, 0.016), 0.72)
     co = WW._co(mt)
@@ -224,7 +240,7 @@ def car_materials() -> dict:
         "car panel": _skin(_matte("Car lower trim", (0.045, 0.045, 0.047), 0.56)), "car seam": _skin(R.pbr("Panel gap", (0.003, 0.003, 0.003), 0.85)), "car lamp house": _skin(R.pbr("Lamp house", (0.045, 0.046, 0.050), 0.16, 0.8)),
         "car lens": _lamp("Car headlamp", (0.55, 0.58, 0.62), 0.10, (1.0, 0.95, 0.86), 9.0), "car strip": _lamp("Car light strip", (0.70, 0.71, 0.72), 0.25, (1.0, 0.98, 0.94), 5.0), "car well": _skin(R.pbr("Wheel well", (0.010, 0.010, 0.010), 0.92)),
         "tyre": _skin(DL.old_rubber("Car tyre", unit=DP.MM)), "alloy": _skin(_matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0)),
-        "asphalt": _ground("Driveway asphalt", "asphalt_02", 2.4, 0.85, 1.00, cloud=0.35), "grass": _ground("Lawn", "withered_grass", 1.7, 1.45, 0.60, 0.585, 0.30, 0.9, 0.94), "kerb": _matte("Kerb stone", (0.34, 0.33, 0.31), 0.90, 0.0, 0.16, 14.0, 0.5),
+        "asphalt": _ground("Driveway asphalt", "asphalt_02", 2.4, 0.85, 1.00, cloud=0.35), "grass": _lawn(), "blades": _blades(), "kerb": _matte("Kerb stone", (0.34, 0.33, 0.31), 0.90, 0.0, 0.16, 14.0, 0.5),
         "render": _render(), "door paint": _matte("Garage door paint", (0.47, 0.485, 0.49), 0.46, 0.0, 0.05, 3.0), "frame white": _matte("White frames", (0.72, 0.715, 0.69), 0.42, 0.0, 0.05, 6.0), "window": R.pbr("House window", (0.020, 0.025, 0.030), 0.04), "roof": _roof(), "door dark": _matte("House door", (0.024, 0.062, 0.045), 0.38, 0.0, 0.08, 5.0), "hedge": _hedge(),
     }
 
@@ -244,8 +260,13 @@ def build_parts(Mt) -> dict:
 
 
 def build_garage() -> list:
-    """The workshop round the bench, the detail package's own: scenery, out of focus, never measured."""
-    return DD.build()
+    """The workshop round the bench, the detail package's own: scenery, out of focus, never measured. (Without its trolley jack: the bright
+    handle leaned across the second line of G1's card.)"""
+    kit = DD.Kit()
+    for name, prop in DD.garage_props():
+        if name != "jack":
+            kit.put(prop)
+    return DD.build(kit=kit)
 
 
 def warm_lamp(sc):

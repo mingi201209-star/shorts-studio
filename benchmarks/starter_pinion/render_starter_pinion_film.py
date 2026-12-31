@@ -64,6 +64,7 @@ FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp
 # What gets a rounded edge from the realism layer: thick cast, pressed and turned bodies. Teeth, springs, windings, thin and stretched things
 # keep the edges of their meshes, and the detail package's parts bring their own.
 BEVEL = ("Housing", "End cap", "Yoke", "Solenoid case", "Switch cap", "Lever", "Collar", "Plunger", "Plate", "Clutch stand", "Switch case", "Switch rotor", "Engine", "Engine plate", "Engine stand", "Gearbox", "Battery post", "Dial case", "Gauge case", "Trial board")
+SLOW_SHUTTER = 0.2  # of a frame, beside the cutaway: slow motion is filmed with a short shutter, so that a turning tooth keeps its edges (the car: the realism layer's own)
 STILL_HANDS = ("RPM needle", "Gauge needle", "Teeth count", "Turns count", "Tooth marks", "Ratio marks", "Dimension")  # they are read: no motion blur
 
 
@@ -241,6 +242,7 @@ def pose_only(ctx, st):
             o.matrix_world = Matrix(P[name].tolist())
             shown.append(o)
     away = st["set"] == "car"
+    ctx["sc"].render.motion_blur_shutter = DAYLIGHT.shutter if away else SLOW_SHUTTER
     for o in ctx["garage"]:
         if o.hide_render != away:
             o.hide_render = away

@@ -211,9 +211,9 @@ SHOTS = [
     shot("G1-500", (7,), look("unit", (-192, 0, 12), -18, 9, 140, 0.05), "500 TURNS / SECOND", part="armature", push=0.05, card_to=(7, "thirty")),
     shot("G2-idle", (7, "thirty"), look("unit", (-190, 0, 44), -4, 7, 190, 0.05), "≈ 30× IDLE", part="idle gauge", push=0.04, card_to=(7, "switch")),
     shot("G3-switchoff", (7, "switch"), look("unit", (-100, 0, -14), 10, 9, 300, 0.05), subject="starter", push=0.06, close=True),
-    shot("H1-clutch", (8,), look("clutch", (-52, 0, 0), 74, 8, 82, 0.05), part="clutch", push=0.05),
-    shot("H2-lock", (8, "rollers"), look("clutch", (-52, 0, 12), 78, 7, 34, 0.05), subject="one roller", close=True, push=0.05),
-    shot("H3-free", (8, "and"), look("clutch", (-52, 0, 12), 78, 7, 36, 0.05), subject="one roller", close=True, push=0.05),
+    shot("H1-clutch", (8,), look("clutch", (0, 52, 0), -16, 8, 82, 0.05), part="clutch", push=0.05),
+    shot("H2-lock", (8, "rollers"), look("clutch", (0, 52, 12), -12, 7, 34, 0.05), subject="one roller", close=True, push=0.05),
+    shot("H3-free", (8, "and"), look("clutch", (0, 52, 12), -12, 7, 36, 0.05), subject="one roller", close=True, push=0.05),
     shot("I1-letgo", (9,), look("switch", (0, 0, 0), 12, 9, 128, 0.05), part="ignition switch", push=0.05),
     shot("I2-cutout", (9, "the"), look("unit", (-140, 0, -52), 6, 9, 160, 0.06), part="solenoid", push=0.05),
     shot("I3-spring", (9, "and"), look("unit", (-72, 0, -26), 18, 9, 158, 0.05), part="spring", push=0.05),
@@ -222,7 +222,7 @@ SHOTS = [
     shot("J3-clutch", (10, "that's", 3), look("unit", (-50, 0, 0), 34, 10, 78, 0.05), "OVERRUNNING CLUTCH", part="clutch", push=0.06, card_to=(10, "it")),
     shot(WIDE, (10, "so"), OPEN, push=0.0, subject="car", roll=CAR_ROLL, close=False),
     shot("J5-gears", (10, "it"), look("unit", (-90, 0, 10), 14, 9, 290, 0.05), subject="starter", push=0.05, close=True),
-    shot("J6-win", (10, "then"), look("clutch", (-52, 0, 6), 78, 7, 56, 0.05), part="rollers", push=0.05),
+    shot("J6-win", (10, "then"), look("clutch", (0, 52, 6), -12, 7, 56, 0.05), part="rollers", push=0.05),
     shot(LOOP, (10, "win", 1, 0.36), OPEN, push=0.0, subject="car", roll=CAR_ROLL, close=False),
 ]
 CARDS = [(s["card"], s["card_at"], s["card_to"]) for s in SHOTS if s["card"]]
@@ -514,8 +514,8 @@ def _set_state(label, t, t0, t1) -> dict:
         s["amps_in"] = 1.0 - 0.45 * (1.0 - s["amps"])
     elif label == "I3-spring":
         s.update(released(t, sprung(t)), tc=sprung(t))
-    elif label in ("J1-pinion", "J2-ring", "J5-gears"):
-        s.update(turned(STEP * n, G.FULL), drive=(0.0, ease((t - t0) / 0.45)))
+    elif label in ("J1-pinion", "J2-ring", "J5-gears"):  # (what is named turns slower still: it is looked at)
+        s.update(turned((1.0 if label == "J5-gears" else 0.4) * STEP * n, G.FULL), drive=(0.0, ease((t - t0) / 0.45)))
     elif label == "J3-clutch":
         s.update(turned(MOTOR_STEP / G.RATIO * n, G.FULL))
     return s

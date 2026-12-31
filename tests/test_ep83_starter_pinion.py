@@ -362,13 +362,14 @@ def test_the_renderer_switches_by_the_same_list(monkeypatch):
     monkeypatch.setattr(R, "c", NS(apply_cam=lambda *a, **k: None), raising=False)
     monkeypatch.setattr(R, "_aim", lambda cam: None)
     monkeypatch.setattr(R, "TS", NS(reshape=lambda objs, st: (), say=lambda objs, st: None, aim_warm_lamp=lambda o, st: None, seen_through=lambda st: set()), raising=False)
-    ctx = dict(objs={n: Thing(n) for n in names}, garage=[Thing("wall")], glow=None, arrays={}, local={}, cam=NS(rotation_quaternion=None), sc=NS(view_settings=NS(exposure=0.0)), realism=NS(key=NS(R=R.DAYLIGHT)))
+    ctx = dict(objs={n: Thing(n) for n in names}, garage=[Thing("wall")], glow=None, arrays={}, local={}, cam=NS(rotation_quaternion=None), sc=NS(view_settings=NS(exposure=0.0), render=NS(motion_blur_shutter=None)), realism=NS(key=NS(R=R.DAYLIGHT)))
     for s in (*tl.SHOTS, *tl.SHOTS[::-1]):
         st = shot(s["label"])[3]
         R.pose_only(ctx, st)
         on = {n for n, o in ctx["objs"].items() if not o.hide_render}
         assert on == tl.MANIFEST[s["label"]] == {o.name for o in ctx["shown"]}
         assert ctx["garage"][0].hide_render == (st["set"] == "car"), "the workshop is not in the car's drive"
+        assert ctx["sc"].render.motion_blur_shutter == (R.DAYLIGHT.shutter if st["set"] == "car" else R.SLOW_SHUTTER) and 0 < R.SLOW_SHUTTER < R.DAYLIGHT.shutter
     src = source("render_starter_pinion_film")
     assert src.count("hide_render = ") == 2, "no other line switches an object"
     assert 'info["shows"] = sorted(o.name for o in ctx["shown"])' in src, "and every record says what was on"
@@ -385,6 +386,31 @@ def test_meshes_are_usable(name):
     assert np.isfinite(V).all() and 0 <= min(map(min, F)) and max(map(max, F)) < len(V) and len(fm) == len(F)
     assert max(fm) < len(mats) and isinstance(part, str)
     assert not re.search(r"\b(hand|glove|person|people|driver|key|spark|smoke|flame|fire|liquid|oil|fluid)\b", name, re.I)
+
+
+def test_no_face_of_a_gear_is_folded_to_nothing():
+    """(Under a radial flank a strip of the little gear's face had no width: it was drawn as a crack in the steel, two to a tooth.)"""
+    for name in ("Pinion", "Ring gear", "Sun shaft", "Planet 1", "Race slice"):
+        (V, F, _), _, _ = G.parts()[name]
+        V = np.asarray(V, float)
+        toothed = [f for f in F if len(f) == 4 and np.hypot(*(V[list(f)][:, 1:].T)).min() > 1.0]
+        area = [np.linalg.norm(np.cross(P[2] - P[0], P[3] - P[1])) / 2 for P in (V[list(f)] for f in toothed)]
+        assert len(area) > 40 and min(area) > 1e-3, (name, min(area))
+
+
+def test_the_switchs_bridge_turns_clear_of_its_contacts():
+    """At every angle of its turn (its corners had gone a quarter of a millimetre into them), and it touches them where it stands at the start."""
+    (V, F, fm), _, _ = G.parts()["Switch rotor"]
+    copper = np.asarray(V, float)[sorted({v for f, m in zip(F, fm) if m == 1 for v in f})]
+    face = min(abs(v[0]) for v in np.asarray(G.parts()["Switch contacts"][0][0], float))
+    assert np.hypot(copper[:, 0], copper[:, 2]).max() < face < copper[:, 0].max() + 0.05
+
+
+def test_the_near_grass_is_rooted_in_the_lawn():
+    V, F = C.turf()
+    x0, x1, y0, y1 = C.TURF
+    foot = V.reshape(-1, 5, 3)[:, :2]
+    assert foot[..., 2].max() < 0.075 and V[:, 2].max() < 0.16 and x0 - 0.01 < foot[..., 0].min() and foot[..., 0].max() < -3.05 and len(F) == 2 * C.BLADES
 
 
 def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
