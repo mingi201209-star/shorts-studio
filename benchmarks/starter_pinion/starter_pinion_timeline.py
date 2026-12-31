@@ -200,7 +200,7 @@ SHOTS = [
     shot("C3-six", (3, "up"), look("unit", (-130, -4, -8), -62, 9, 116, 0.08), "3.3–6 : 1", part="planetary", push=0.05, card_to=(4,)),
     shot("D1-meet", (4,), look("unit", (-3, 0, 9), -38, 9, 57, 0.05), part="pinion", push=0.06),
     shot("D2-play", (4, "with"), look("unit", (13, 0.6, 9.6), 82, 5, 15, 0.05), "0.4 MM PLAY", subject="dimension line", push=0.05, close=True, card_to=(4, "seven")),
-    shot("D3-headon", (4, "seven"), look("unit", (-32, 0, 0), 20, 8, 104, 0.03), "70% HEAD-ON", subject="pinion", close=True, push=0.04, card_to=(5,)),
+    shot("D3-headon", (4, "seven"), look("unit", (-9, 0, 6), -36, 9, 76, 0.03), "70% HEAD-ON", subject="pinion", close=True, push=0.04, card_to=(5,)),
     shot("E1-solenoid", (5,), look("unit", (-114, 0, -62), 8, 9, 170, 0.10), part="solenoid", push=0.06),
     shot("E2-turns", (5, "the", 2), look("unit", (-200, 0, -40), -26, 9, 138, 0.06), part="armature", push=0.05),
     shot("E3-drop", (5, "a"), look("unit", (-2, 0, 9), -38, 10, 60, 0.06), part="pinion", push=0.05),
@@ -315,7 +315,7 @@ def corner(cam, station, px, py, radius, near=0.80, side=0):
 
 
 DIALS = {  # shot: ((which, px, py, radius px, how near, the side its arm goes to),)
-    "B3-teeth": (("teeth", 250, 330, 165, 0.80, -1),), "C3-six": (("ratio", 885, 985, 165, 0.80, 1),), "D3-headon": (("trials", 330, 560, 245, 0.80, -1),), "F3-30k": (("rpm", 690, 690, 235, 0.80, 1),),
+    "B3-teeth": (("teeth", 250, 330, 165, 0.80, -1),), "C3-six": (("ratio", 885, 985, 165, 0.80, 1),), "D3-headon": (("trials", 700, 1330, 245, 0.80, 1),), "F3-30k": (("rpm", 690, 690, 235, 0.80, 1),),
     "G1-500": (("turns", 815, 620, 195, 0.80, 1),), "G2-idle": (("idle", 270, 700, 185, 0.80, -1), ("rpm", 780, 660, 225, 0.80, 1)),
 }
 

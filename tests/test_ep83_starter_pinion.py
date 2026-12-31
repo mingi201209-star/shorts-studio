@@ -966,8 +966,8 @@ def shot_states(label):
 
 
 def test_the_meeting_is_seen_from_the_side_the_gear_goes_in():
-    """The ring's face with its teeth and gaps is turned to the lens where the little gear meets it and where it drops in: from the other side the rim hid both."""
-    for label in ("D1-meet", "E3-drop"):
+    """The ring's face with its teeth and gaps is turned to the lens where the little gear meets it, tries ten times and drops in: from the other side the rim hid all three."""
+    for label in ("D1-meet", "D3-headon", "E3-drop"):
         st = shot_states(label)[-3]
         M = sim.pose(st)["Ring gear"]
         near = np.array([0.0, 0.0, -G.R2]) * sim.K + M[:3, 3]
