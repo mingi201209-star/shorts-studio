@@ -34,7 +34,7 @@ FACTS = ROOT / "examples/episodes/ep82-facts/README.md"
 PLAN = ROOT / "docs/episodes/ep82-plan.md"
 WORKFLOW = ROOT / ".github/workflows/ep82-lift-axle-film.yml"
 EXPERIMENTS = "examples/experiments/"
-NOT_YET = ("lift-axle-silent-review", "lift-axle-film-request", "lift-axle-review-reel")  # requests that are for a later stage, and the owner's
+NOT_YET = ("lift-axle-film-request", "lift-axle-review-reel")  # requests that are for a later stage, and the owner's
 LABELS = [s["label"] for s in tl.SHOTS]
 BRIDGE = ("D3-bridge", "D4-spacing", "E3-span")  # the film's own truck, small, on a bridge
 ROAD, STAGE = {k for k, v in tl.SET_OF.items() if v == "road"}, {k for k, v in tl.SET_OF.items() if v == "stage"}
@@ -239,7 +239,7 @@ def test_the_review_stills_are_this_cuts():
 
 
 def test_what_later_stages_ask_for_is_not_here():
-    """No full silent review, no film request, no reel and no verdict: those are not this stage's to make."""
+    """No film request, no reel and no verdict yet: those are not this stage's to make (the silent review was asked for on take 12)."""
     assert not [n for n in NOT_YET if (ROOT / EXPERIMENTS / f"{n}.json").exists()]
     assert not (ROOT / "docs/episodes/ep82-level-c.json").exists()
 
