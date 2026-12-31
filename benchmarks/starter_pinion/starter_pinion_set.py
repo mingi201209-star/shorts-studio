@@ -16,6 +16,7 @@ own headlamps. The warm side of the running engine (6th line) is a lamp the came
 from __future__ import annotations
 
 
+import bmesh
 import bpy
 import numpy as np
 
@@ -158,7 +159,7 @@ def bench_materials() -> dict:
         "block iron": cast("Block iron", (0.150, 0.152, 0.156), 0.22), "head alloy": cast("Head alloy", (0.42, 0.42, 0.425)), "cover black": _matte("Cover plastic", (0.020, 0.020, 0.022), 0.50, 0.0, 0.10, 9.0, 0.2), "pan steel": sheet("Pan steel", (0.062, 0.063, 0.066), **dark_film), "belt": _matte("Belt rubber", (0.022, 0.022, 0.022), 0.72),
         "stand paint": _matte("Stand paint", (0.030, 0.062, 0.088), 0.44, 0.0, 0.16, 7.0), "floor": floor(),
         "dial case": _matte("Dial case", (0.045, 0.047, 0.050), 0.36, 0.55), "dial black": _matte("Dial black", (0.0075, 0.0075, 0.0085), 0.72, 0.0, 0.04), "dial white": _matte("Dial white", (0.80, 0.79, 0.75), 0.62, 0.0, 0.02), "dial red": _matte("Dial red", (0.62, 0.030, 0.018), 0.60, 0.0, 0.02), "dial grey": _matte("Dial grey", (0.115, 0.117, 0.122), 0.66, 0.0, 0.03),
-        "paint amber": _matte("Amber paint", (0.95, 0.38, 0.030), 0.56, 0.0, 0.02), "paint red": _matte("Red paint", (0.78, 0.045, 0.022), 0.56, 0.0, 0.02), "paint grey": _matte("Load grey", (0.235, 0.238, 0.250), 0.60, 0.0, 0.03),
+        "paint amber": _matte("Amber paint", (0.95, 0.38, 0.030), 0.56, 0.0, 0.02), "paint red": _matte("Red paint", (0.78, 0.045, 0.022), 0.56, 0.0, 0.02), "paint grey": cast("Load iron", (0.33, 0.335, 0.345)),
         "glow torque": _glow("Mark: torque", TORQUE, 2.1), "glow current": _glow("Mark: current", CURRENT, 2.6), "glow back": _glow("Mark: back-drive", BACK, 2.2), "glow dimension": _glow("Mark: dimension", LINE, 2.4), "glow needle": _glow("Mark: needle", NEEDLE, 2.3),
     }
     return m
@@ -166,17 +167,69 @@ def bench_materials() -> dict:
 
 # ---------------------------------------------------------------- the car, its driveway and its house
 
+PEEL = dict(scale=400.0, height=0.000024, strength=0.09)  # the lacquer's fine skin: waves a metre, metres high, how strongly it bends a reflection
+SWELL = dict(scale=26.0, height=0.000075, strength=0.40)  # and the longer waves under it (4 cm), what a lens sees of an orange peel from across a yard
+COAT_ROUGH, DUST = 0.05, 0.55
+
+
+def _coat_normal(mt, normal):
+    """The lacquer's own surface: it bends what is mirrored in it, not the colour under it."""
+    TS._l(mt, normal, _steel_light(mt).inputs["Coat Normal"])
+    return mt
+
 
 def _paint():
-    """Clear coat over a blue base with fine flakes, a little dust low down."""
-    mt = R.pbr("Car paint", (0.014, 0.085, 0.185), 0.36, 0.35, coat_weight=1.0, coat_roughness=0.035)
+    """Clear lacquer over a metallic blue. The lacquer has the skin of a sprayed one (orange peel), so what is mirrored in it swims a little; dried
+    drops, fine specks and road dust lie on it, more of it low down and behind the wheels."""
+    mt = R.pbr("Car paint", (0.017, 0.105, 0.235), 0.34, 0.35, coat_weight=1.0, coat_roughness=COAT_ROUGH)
     co = WW._co(mt)
-    flake = WW._noise(mt, co, 1400.0, 1.0)
-    col = WW._mix(mt, WW._ramp(mt, flake, 0.45, 0.70), (0.010, 0.066, 0.150), (0.022, 0.115, 0.235))
     z = WW._sep(mt, co)[2]
-    dust = TS.mul(mt, WW._ramp(mt, z, 0.50, 0.16, 0.0, 0.42), WW._ramp(mt, WW._noise(mt, co, 6.0, 5.0, 0.65), 0.35, 0.75, 0.35, 1.0))
-    col = WW._mix(mt, dust, col, (0.155, 0.135, 0.110))
-    return _skin(TS.finish(mt, col, WW._mixf(mt, dust, 0.36, 0.72)))
+    flake = WW._noise(mt, co, 1400.0, 1.0)
+    col = WW._mix(mt, WW._ramp(mt, flake, 0.45, 0.70), (0.012, 0.084, 0.196), (0.027, 0.146, 0.305))
+    grime = WW._noise(mt, co, 6.0, 5.0, 0.65)
+    low = TS.mul(mt, WW._ramp(mt, z, 0.52, 0.17, 0.0, DUST), WW._ramp(mt, grime, 0.35, 0.75, 0.35, 1.0))
+    # a veil on whatever looks up, and drops that dried where they stood: pale rings of a few millimetres
+    up = TS.mul(mt, WW._ramp(mt, WW._sep(mt, TS._n(mt, "ShaderNodeNewGeometry").outputs["Normal"])[2], 0.55, 0.97), WW._ramp(mt, grime, 0.40, 0.72, 0.02, 0.08))
+    cells = TS._n(mt, "ShaderNodeTexVoronoi", Scale=74.0)
+    TS._l(mt, co, cells.inputs["Vector"])
+    ring = TS.mul(mt, WW._ramp(mt, cells.outputs["Distance"], 0.16, 0.24), WW._ramp(mt, cells.outputs["Distance"], 0.34, 0.26), TS.M(mt, "GREATER_THAN", WW._sep(mt, cells.outputs["Color"])[0], 0.74))
+    specks = WW._ramp(mt, WW._noise(mt, co, 150.0, 3.0, 0.75), 0.62, 0.80, 0.0, 0.22)
+    dust = TS.M(mt, "MINIMUM", TS.M(mt, "ADD", TS.M(mt, "ADD", low, up), TS.M(mt, "ADD", TS.mul(mt, ring, 0.14), specks)), 0.86)
+    col = WW._mix(mt, dust, col, (0.170, 0.152, 0.128))
+    line = TS.mul(mt, TS._n(mt, "ShaderNodeAttribute", attribute_name="grime").outputs["Fac"], WW._ramp(mt, WW._noise(mt, co, 11.0, 5.0, 0.6), 0.25, 0.60, 0.62, 0.92))  # what rain has washed out of the shut lines
+    col, dust = WW._mix(mt, line, col, (0.012, 0.0115, 0.0105)), TS.M(mt, "MAXIMUM", dust, line)
+    peel = WW._bump(mt, WW._noise(mt, co, SWELL["scale"], 2.0, 0.5), SWELL["strength"], SWELL["height"])
+    peel = WW._bump(mt, WW._noise(mt, co, PEEL["scale"], 2.0, 0.5), PEEL["strength"], PEEL["height"], peel)
+    TS._l(mt, WW._mixf(mt, dust, COAT_ROUGH, 0.36), _steel_light(mt).inputs["Coat Roughness"])
+    TS._l(mt, WW._mixf(mt, dust, 1.0, 0.45), _steel_light(mt).inputs["Coat Weight"])
+    return _skin(_coat_normal(TS.finish(mt, col, WW._mixf(mt, dust, 0.34, 0.70)), peel))
+
+
+GLASS = dict(transmission_weight=1.0, ior=1.5)  # every pane is a slab of its own, 4.5 mm thick
+
+
+def _glass(name, tint=(0.88, 0.91, 0.90), dust=0.035, film=(0.30, 0.29, 0.27)):
+    """Clear safety glass: what stands behind it shows through, the sky and the yard lie on it, a film of dust hangs on it. A shadow ray goes straight on,
+    a little dimmed: the sun reaches the seats."""
+    mt = R.pbr(name, tint, 0.0, 0.0, **GLASS)
+    nt = mt.node_tree
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output)
+    co = WW._co(mt)
+    skin, straight = _steel_light(mt).outputs[0], nt.nodes.new("ShaderNodeBsdfTransparent")
+    straight.inputs[0].default_value = (*(v * v * 0.92 for v in tint), 1)
+    if dust:
+        cloth, over = TS._n(mt, "ShaderNodeBsdfDiffuse"), nt.nodes.new("ShaderNodeMixShader")
+        cloth.inputs[0].default_value = (*film, 1)
+        TS._l(mt, TS.mul(mt, WW._ramp(mt, WW._noise(mt, co, 7.0, 6.0, 0.66), 0.30, 0.78, 0.35, 1.6), dust), over.inputs[0])
+        nt.links.new(skin, over.inputs[1])
+        nt.links.new(cloth.outputs[0], over.inputs[2])
+        skin = over.outputs[0]
+    pick, ray = nt.nodes.new("ShaderNodeMixShader"), TS._n(mt, "ShaderNodeLightPath")
+    nt.links.new(ray.outputs["Is Shadow Ray"], pick.inputs[0])
+    nt.links.new(skin, pick.inputs[1])
+    nt.links.new(straight.outputs[0], pick.inputs[2])
+    nt.links.new(pick.outputs[0], out.inputs["Surface"])
+    return mt
 
 
 def _ground(name, scan, size, sat=1.0, val=1.0, hue=0.5, cloud=0.30, relief=0.7, rough=None):
@@ -185,15 +238,83 @@ def _ground(name, scan, size, sat=1.0, val=1.0, hue=0.5, cloud=0.30, relief=0.7,
     pic = WW._hsv(mt, TS.tex(mt, scan, "diff", co, size), hue, sat, val)
     col = WW._mix(mt, TS.mul(mt, WW._ramp(mt, WW._noise(mt, co, 0.9, 6.0, 0.62), 0.35, 0.70), cloud), pic, WW._hsv(mt, pic, 0.5, 0.9, 0.45))
     rgh = WW._ramp(mt, WW._bw(mt, TS.tex(mt, scan, "rough", co, size)), 0.1, 0.9, 0.62, 0.95) if rough is None else rough
-    return TS.finish(mt, col, rgh, None, WW._normal_map(mt, TS.tex(mt, scan, "nor_gl", co, size), relief))
+    return mt, co, col, rgh, WW._normal_map(mt, TS.tex(mt, scan, "nor_gl", co, size), relief)
+
+
+def _line(mt, v, at, half, soft):
+    """1 on a stripe round `at`, 0 outside it."""
+    return WW._ramp(mt, TS.M(mt, "ABSOLUTE", TS.M(mt, "SUBTRACT", v, at)), half + soft, half)
+
+
+RUTS = (-1.44, 0.04)  # where the wheels of every car that went into the garage have run
+OIL = (-0.98, -2.98)  # where one of them stood and dripped
+
+
+def _drive():
+    """The drive: a worn scan in big clouds; two polished tracks where tyres have always run, one old oil stain, the joints between its bays run full
+    of tar, earth and moss along the kerbs, a damp patch."""
+    mt, co, col, rgh, relief = _ground("Driveway asphalt", "asphalt_02", 2.4, 0.85, 1.24, cloud=0.55)
+    x, y = WW._sep(mt, co)[:2]
+    ax, wide = TS.M(mt, "ABSOLUTE", x), (RUTS[1] - RUTS[0]) / 2
+    rut = TS.M(mt, "ABSOLUTE", TS.M(mt, "SUBTRACT", x, sum(RUTS) / 2))
+    worn = WW._noise(mt, co, 3.1, 6.0, 0.64)
+    along = TS.stretched(mt, co, (26.0, 0.9, 1.0), 4.0)
+    track = TS.mul(mt, _line(mt, rut, wide, 0.070, 0.085), WW._ramp(mt, along, 0.28, 0.66, 0.30, 1.0), WW._ramp(mt, worn, 0.25, 0.60, 0.45, 1.0))
+    col = WW._mix(mt, TS.mul(mt, track, 0.52), col, (0.040, 0.040, 0.041))
+    stain = TS.M(mt, "SQRT", TS.M(mt, "ADD", *(TS.mul(mt, d, d) for d in (TS.M(mt, "SUBTRACT", x, OIL[0]), TS.mul(mt, TS.M(mt, "SUBTRACT", y, OIL[1]), 0.72)))))
+    stain = TS.M(mt, "ADD", stain, TS.mul(mt, TS.M(mt, "SUBTRACT", WW._noise(mt, co, 5.5, 5.0, 0.62), 0.5), 0.30))
+    old = TS.mul(mt, WW._ramp(mt, stain, 0.30, 0.10), WW._ramp(mt, WW._noise(mt, co, 24.0, 4.0, 0.6), 0.22, 0.60, 0.55, 1.0))
+    col = WW._mix(mt, TS.mul(mt, old, 0.86), col, (0.014, 0.0125, 0.0115))
+    bay = TS.M(mt, "ABSOLUTE", TS.M(mt, "SUBTRACT", TS.M(mt, "FRACT", TS.M(mt, "ADD", TS.mul(mt, TS.M(mt, "ADD", y, TS.mul(mt, worn, 0.020)), 1 / 3.0), 0.42)), 0.5))
+    joint = TS.M(mt, "MAXIMUM", WW._ramp(mt, bay, 0.0042, 0.0022), _line(mt, TS.M(mt, "ADD", x, TS.mul(mt, worn, 0.024)), 1.95, 0.007, 0.006))
+    col = WW._mix(mt, TS.mul(mt, joint, 0.92), col, (0.012, 0.012, 0.013))
+    side = TS.mul(mt, WW._ramp(mt, ax, 2.52, 2.95), WW._ramp(mt, WW._noise(mt, co, 9.0, 6.0, 0.7), 0.30, 0.66, 0.15, 1.0))
+    col = WW._mix(mt, TS.mul(mt, side, 0.70), col, WW._mix(mt, WW._noise(mt, co, 21.0, 3.0), (0.085, 0.070, 0.048), (0.050, 0.066, 0.026)))
+    damp = TS.mul(mt, WW._ramp(mt, WW._noise(mt, co, 0.62, 5.0, 0.60, 0.4), 0.56, 0.68), WW._ramp(mt, y, -1.0, -3.0))
+    col = WW._mix(mt, TS.mul(mt, damp, 0.42), col, WW._hsv(mt, col, 0.5, 1.10, 0.40))
+    for v, r in ((track, 0.52), (damp, 0.44), (old, 0.30), (joint, 0.40)):
+        rgh = WW._mixf(mt, v, rgh, r)
+    return TS.finish(mt, col, rgh, None, WW._bump(mt, joint, -0.45, 0.005, relief))
+
+
+def _drips():
+    """Where water has run down the wall: (from x, to x, from z down, how far, how strong), under the ends of every sill and under the gutter's joints."""
+    out = [(-7.2, 6.6, 5.35, 0.95, 0.34), (1.60, 1.90, 2.6, 2.5, 0.55), (4.95, 5.25, 5.35, 3.1, 0.60), (-0.75, -0.55, 5.35, 2.2, 0.50)]
+    for a, b, c, _ in C.Y.WINDOWS:
+        z = c - 0.055
+        out += [(a - 0.09, a + 0.10, z, 1.15, 0.78), (b - 0.10, b + 0.09, z, 1.05, 0.72), (a, b, z, 0.55, 0.36)]
+    return out
 
 
 def _render():
+    """A house front's render, twenty winters old: the scan under a thin wash of its own colour, water marks under sills and gutter, hairline cracks
+    from its openings, earth splashed up from the ground, one mended patch."""
     mt = R.pbr("House render", (0.62, 0.58, 0.50), 0.90)
     co = WW._co(mt)
-    pic = WW._hsv(mt, TS.tex(mt, "painted_plaster_wall", "diff", co, 2.2), 0.5, 0.55, 1.10)
-    col = WW._mix(mt, 0.55, pic, (0.60, 0.555, 0.47))
-    return TS.finish(mt, col, None, None, WW._bump(mt, WW._noise(mt, co, 95.0, 5.0, 0.66), 0.32, 0.004))
+    x, _, z = WW._sep(mt, co)[:3]
+    pic = WW._hsv(mt, TS.tex(mt, "painted_plaster_wall", "diff", co, 2.2), 0.5, 0.62, 1.06)
+    col = WW._mix(mt, 0.30, pic, (0.60, 0.555, 0.47))
+    big = WW._noise(mt, co, 0.85, 6.0, 0.62)
+    col = WW._mix(mt, WW._ramp(mt, big, 0.32, 0.70, 0.0, 0.30), col, (0.395, 0.360, 0.300))
+    col = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 7.5, 6.0, 0.70), 0.46, 0.80, 0.0, 0.34), col, (0.70, 0.665, 0.585))
+    patch = TS.mul(mt, _line(mt, TS.M(mt, "ADD", x, TS.mul(mt, big, 0.10)), 5.32, 0.34, 0.012), _line(mt, TS.M(mt, "ADD", z, TS.mul(mt, big, 0.08)), 2.86, 0.21, 0.012))
+    col = WW._mix(mt, TS.mul(mt, patch, 0.42), col, (0.640, 0.605, 0.535))
+    # streaks: thin across, long down
+    fine, wide = TS.stretched(mt, co, (31.0, 1.0, 0.55), 5.0), TS.stretched(mt, co, (8.0, 1.0, 0.35), 4.0)
+    streak = TS.mul(mt, WW._ramp(mt, fine, 0.34, 0.66, 0.15, 1.0), WW._ramp(mt, wide, 0.32, 0.64, 0.25, 1.0))
+    wet = None
+    for a, b, top, reach, strong in _drips():
+        m = TS.mul(mt, WW._ramp(mt, TS.M(mt, "ABSOLUTE", TS.M(mt, "SUBTRACT", x, (a + b) / 2)), (b - a) / 2 + 0.05, max(0.0, (b - a) / 2 - 0.06)), WW._ramp(mt, z, top - reach, top - 0.02), TS.M(mt, "LESS_THAN", z, top + 0.01), strong)
+        wet = m if wet is None else TS.M(mt, "MAXIMUM", wet, m)
+    wet = TS.mul(mt, wet, streak)
+    col = WW._mix(mt, wet, col, (0.150, 0.138, 0.108))
+    line = lambda scale, half, dist: WW._ramp(mt, TS.M(mt, "ABSOLUTE", TS.M(mt, "SUBTRACT", WW._noise(mt, co, scale, 4.0, 0.52, dist), 0.5)), half, 0.35 * half)  # noqa: E731
+    crack = TS.mul(mt, TS.M(mt, "MAXIMUM", line(0.62, 0.0022, 0.5), TS.mul(mt, line(1.7, 0.0040, 0.3), 0.6)), WW._ramp(mt, WW._noise(mt, co, 0.52, 2.0), 0.50, 0.60))
+    col = WW._mix(mt, TS.mul(mt, crack, 0.66), col, (0.135, 0.118, 0.095))
+    splash = TS.mul(mt, WW._ramp(mt, TS.M(mt, "ADD", z, TS.mul(mt, TS.M(mt, "SUBTRACT", WW._noise(mt, co, 5.0, 6.0, 0.68), 0.5), 0.55)), 0.74, 0.18), WW._ramp(mt, WW._noise(mt, co, 46.0, 3.0, 0.7), 0.30, 0.62, 0.45, 1.0))
+    col = WW._mix(mt, TS.mul(mt, splash, 0.72), col, (0.190, 0.150, 0.105))
+    grain = WW._bump(mt, WW._noise(mt, co, 95.0, 5.0, 0.66), 0.42, 0.005)
+    return TS.finish(mt, col, WW._mixf(mt, wet, 0.92, 0.70), None, WW._bump(mt, crack, -0.7, 0.003, WW._bump(mt, WW._noise(mt, co, 6.0, 3.0), 0.25, 0.012, grain)))
 
 
 def _lawn():
@@ -212,37 +333,128 @@ def _blades():
     return TS.finish(mt, WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 330.0, 1.0, 0.5), 0.66, 0.74), green, (0.260, 0.225, 0.095)), None, None)
 
 
-def _hedge():
-    mt = R.pbr("Hedge", (0.030, 0.075, 0.016), 0.72)
+def _leaf():
+    """The hedge's leaves: waxy, each its own green, new pale ones among them, a few gone brown."""
+    mt = R.pbr("Hedge leaves", (0.040, 0.090, 0.020), 0.38)
     co = WW._co(mt)
-    leaf = WW._noise(mt, co, 42.0, 3.0, 0.70)
-    col = WW._mix(mt, WW._ramp(mt, leaf, 0.40, 0.62), (0.008, 0.020, 0.006), WW._mix(mt, WW._noise(mt, co, 7.0, 3.0), (0.030, 0.085, 0.014), (0.075, 0.130, 0.026)))
-    return TS.finish(mt, col, None, None, WW._bump(mt, leaf, 1.0, 0.030))
+    each = WW._noise(mt, co, 27.0, 1.0)
+    green = WW._mix(mt, WW._ramp(mt, each, 0.28, 0.72), (0.012, 0.036, 0.007), (0.070, 0.140, 0.026))
+    green = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 3.0, 4.0), 0.44, 0.74, 0.0, 0.55), green, (0.090, 0.140, 0.030))
+    green = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 41.0, 1.0), 0.72, 0.78, 0.0, 0.8), green, (0.150, 0.105, 0.035))
+    return TS.finish(mt, green, WW._ramp(mt, each, 0.3, 0.7, 0.34, 0.60), None)
 
 
 def _roof():
+    """Clay tiles, each fired its own colour, grey lichen on them, streaks down the slope."""
     mt = R.pbr("Roof tiles", (0.115, 0.056, 0.040), 0.82)
     co = WW._co(mt)
-    row = TS.M(mt, "FRACT", TS.mul(mt, WW._sep(mt, co)[2], 1 / 0.17))
-    col = WW._mix(mt, WW._noise(mt, co, 9.0, 5.0, 0.7), (0.080, 0.040, 0.031), (0.165, 0.080, 0.052))
-    return TS.finish(mt, WW._mix(mt, WW._ramp(mt, row, 0.10, 0.0), col, (0.020, 0.012, 0.010)), None, None, WW._bump(mt, row, 0.6, 0.012))
+    each = TS.stretched(mt, co, (3.4, 1.7, 1.7), 1.0)
+    col = WW._mix(mt, WW._ramp(mt, each, 0.28, 0.72), (0.074, 0.036, 0.028), (0.200, 0.098, 0.062))
+    col = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 9.0, 5.0, 0.7), 0.44, 0.72, 0.0, 0.62), col, (0.055, 0.036, 0.030))
+    lichen = TS.mul(mt, WW._ramp(mt, WW._noise(mt, co, 13.0, 6.0, 0.72), 0.55, 0.66), WW._ramp(mt, WW._noise(mt, co, 1.1, 3.0), 0.42, 0.62))
+    col = WW._mix(mt, TS.mul(mt, lichen, 0.75), col, (0.260, 0.255, 0.205))
+    return TS.finish(mt, col, None, None, WW._bump(mt, WW._noise(mt, co, 60.0, 4.0, 0.6), 0.4, 0.004))
 
 
-def _lamp(name, tone, rough, colour, strength):
-    """A headlamp's glass or its daylight strip: as bright as the object's green says."""
+def _weathered(name, tone, rough, low=0.0, dirt=(0.150, 0.125, 0.095), cloud=0.05, size=3.0, streaks=0.18, bump=0.0, **kw):
+    """Something painted or cast that stands outside: runs of dirt down it, more of it near the ground (up to `low` metres)."""
+    mt = _matte(name, tone, rough, 0.0, cloud, size, bump, **kw)
+    b = _steel_light(mt)
+    co = WW._co(mt)
+    was = b.inputs["Base Color"].links[0].from_socket
+    run = TS.mul(mt, WW._ramp(mt, TS.stretched(mt, co, (17.0, 17.0, 0.8), 4.0), 0.46, 0.78), streaks)
+    if low:
+        run = TS.M(mt, "MAXIMUM", run, TS.mul(mt, WW._ramp(mt, TS.M(mt, "ADD", WW._sep(mt, co)[2], TS.mul(mt, WW._noise(mt, co, 6.0, 5.0, 0.66), 0.35)), low + 0.17, 0.12), 0.68))
+    TS._l(mt, WW._mix(mt, run, was, dirt), b.inputs["Base Color"])
+    return mt
+
+
+def _lamp(name, tone, rough, colour, strength, rim=1.0):
+    """A headlamp's lens or its daylight strip: as bright as the object's green says. A lens is brightest where it looks at you and falls to `rim` at its edge."""
     mt = R.pbr(name, tone, rough)
-    return _skin(TS.shine(mt, colour, TS.mul(mt, _said(mt)[1], strength)))
+    v = TS.mul(mt, _said(mt)[1], strength)
+    if rim < 1.0:
+        v = TS.mul(mt, v, WW._ramp(mt, TS._n(mt, "ShaderNodeLayerWeight", Blend=0.5).outputs["Facing"], 0.05, 0.55, 1.0, rim))
+    return _skin(TS.shine(mt, colour, v))
+
+
+LAMP_LIGHT, STRIP_LIGHT = 2.5, 1.5  # how strongly the headlamps' lenses and their strips shine (the bowl, the glass and the cover round them have to be seen)
+
+
+def _cloth(name, tone, size, rough=0.95):
+    """Woven cloth: a fine weave, a little pile."""
+    mt = _matte(name, tone, rough, 0.0, 0.14, size, 0.35)
+    _steel_light(mt).inputs["Sheen Weight"].default_value = 0.35
+    return mt
 
 
 def car_materials() -> dict:
-    return {
-        "car paint": _paint(), "car glass": _skin(R.pbr("Car glass", (0.010, 0.012, 0.014), 0.05, 0.0, coat_weight=0.6, coat_roughness=0.02)), "car black": _skin(_matte("Car trim", (0.013, 0.013, 0.014), 0.52, 0.0, 0.10, 30.0)), "car slat": _skin(_matte("Grille slats", (0.030, 0.030, 0.032), 0.34)),
-        "car panel": _skin(_matte("Car lower trim", (0.045, 0.045, 0.047), 0.56)), "car seam": _skin(R.pbr("Panel gap", (0.003, 0.003, 0.003), 0.85)), "car lamp house": _skin(R.pbr("Lamp house", (0.045, 0.046, 0.050), 0.16, 0.8)),
-        "car lens": _lamp("Car headlamp", (0.55, 0.58, 0.62), 0.10, (1.0, 0.95, 0.86), 9.0), "car strip": _lamp("Car light strip", (0.70, 0.71, 0.72), 0.25, (1.0, 0.98, 0.94), 5.0), "car well": _skin(R.pbr("Wheel well", (0.010, 0.010, 0.010), 0.92)),
-        "tyre": _skin(DL.old_rubber("Car tyre", unit=DP.MM)), "alloy": _skin(_matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0)),
-        "asphalt": _ground("Driveway asphalt", "asphalt_02", 2.4, 0.85, 1.00, cloud=0.35), "grass": _lawn(), "blades": _blades(), "kerb": _matte("Kerb stone", (0.34, 0.33, 0.31), 0.90, 0.0, 0.16, 14.0, 0.5),
-        "render": _render(), "door paint": _matte("Garage door paint", (0.47, 0.485, 0.49), 0.46, 0.0, 0.05, 3.0), "frame white": _matte("White frames", (0.72, 0.715, 0.69), 0.42, 0.0, 0.05, 6.0), "window": R.pbr("House window", (0.020, 0.025, 0.030), 0.04), "roof": _roof(), "door dark": _matte("House door", (0.024, 0.062, 0.045), 0.38, 0.0, 0.08, 5.0), "hedge": _hedge(),
+    clears = {  # what clears away for the look inside
+        "car paint": _paint(), "car glass": _skin(_glass("Car glass")), "car cover": _skin(_glass("Lamp cover", (0.95, 0.955, 0.955), 0.020)),
+        "car black": _skin(_matte("Car trim", (0.017, 0.017, 0.018), 0.54, 0.0, 0.12, 30.0, 0.10)), "car gloss": _skin(R.pbr("Window pillars", (0.008, 0.008, 0.009), 0.14, 0.0, coat_weight=0.5, coat_roughness=0.05)),
+        "car panel": _skin(_weathered("Car lower trim", (0.030, 0.030, 0.032), 0.60, 0.22, (0.110, 0.096, 0.076), 0.12, 9.0, 0.10, 0.25)), "car seam": _skin(R.pbr("Panel gap", (0.0025, 0.0025, 0.0028), 0.90)), "car well": _skin(R.pbr("Wheel well", (0.010, 0.010, 0.010), 0.92)),
+        "car mesh": _skin(_matte("Grille mesh", (0.014, 0.014, 0.015), 0.32, 0.0, 0.10, 20.0)), "car chrome": _skin(_matte("Car chrome", (0.66, 0.67, 0.68), 0.09, 1.0, 0.05, 30.0)), "car plate": _skin(_weathered("Blank plate", (0.60, 0.60, 0.575), 0.34, 0.0, (0.30, 0.27, 0.22), 0.05, 12.0, 0.22)),
+        "car radiator": _skin(_matte("Radiator", (0.045, 0.046, 0.048), 0.52, 0.6, 0.10, 40.0)), "car reflector": _skin(_matte("Lamp reflector", (0.80, 0.81, 0.82), 0.07, 1.0, 0.02, 60.0)), "car zinc": _skin(_matte("Plated steel, car", (0.46, 0.465, 0.47), 0.36, 1.0, 0.10, 40.0)),
+        "car rubber": _skin(_matte("Window rubber", (0.0105, 0.0105, 0.0110), 0.62, 0.0, 0.16, 18.0, 0.12)), "car tail": _skin(R.pbr("Tail lamp glass", (0.20, 0.006, 0.007), 0.10, 0.0, coat_weight=1.0, coat_roughness=0.03)),
+        "car lamp house": _skin(_matte("Lamp house", (0.020, 0.020, 0.022), 0.30, 0.2, 0.08, 40.0)), "car satin": _skin(_matte("Lamp shroud", (0.115, 0.118, 0.125), 0.28, 0.9, 0.06, 40.0)), "car amber": _skin(R.pbr("Turn signal", (0.62, 0.185, 0.012), 0.12, 0.0, coat_weight=1.0, coat_roughness=0.03)),
+        "car lens": _lamp("Car headlamp", (0.050, 0.055, 0.064), 0.06, (1.0, 0.95, 0.86), LAMP_LIGHT, 0.18), "car strip": _lamp("Car light strip", (0.12, 0.12, 0.125), 0.30, (1.0, 0.98, 0.94), STRIP_LIGHT), "car mirror": _skin(R.pbr("Mirror glass", (0.80, 0.81, 0.82), 0.015, 1.0)),
+        "cabin dark": _skin(_matte("Cabin plastic", (0.032, 0.032, 0.034), 0.62, 0.0, 0.10, 26.0, 0.25)), "cabin cloth": _skin(_cloth("Headlining", (0.36, 0.35, 0.33), 40.0)), "seat cloth": _skin(_cloth("Seat cloth", (0.062, 0.064, 0.070), 34.0)),
+        "tyre": _skin(DL.old_rubber("Car tyre", unit=DP.MM)), "alloy": _skin(_matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0)), "disc steel": _skin(_matte("Brake disc", (0.36, 0.35, 0.34), 0.34, 1.0, 0.16, 50.0)), "caliper": _skin(_matte("Brake caliper", (0.165, 0.160, 0.155), 0.55, 0.5, 0.20, 40.0, 0.4)),
     }
+    return {
+        **clears,
+        "frame steel": _matte("Frame steel, primed", (0.122, 0.125, 0.129), 0.42, 0.30, 0.10, 9.0, 0.12), "frame black": _matte("Frame parts, black", (0.026, 0.026, 0.028), 0.38, 0.2, 0.12, 14.0), "boot rubber": _matte("Shaft boot rubber", (0.018, 0.018, 0.018), 0.60, 0.0, 0.12, 22.0),
+        "asphalt": _drive(), "grass": _lawn(), "blades": _blades(), "kerb": _weathered("Kerb stone", (0.34, 0.33, 0.31), 0.90, 0.05, (0.110, 0.105, 0.070), 0.20, 14.0, 0.30, 0.5),
+        "render": _render(), "plinth": _weathered("House plinth", (0.170, 0.165, 0.155), 0.88, 0.16, (0.105, 0.085, 0.060), 0.18, 6.0, 0.35, 0.5), "door paint": _weathered("Garage door paint", (0.47, 0.485, 0.49), 0.42, 0.30, (0.200, 0.175, 0.140), 0.05, 3.0, 0.20),
+        "frame white": _weathered("White frames", (0.70, 0.695, 0.67), 0.36, 0.0, (0.260, 0.235, 0.190), 0.05, 6.0, 0.26), "gutter": _weathered("Gutter and pipe", (0.56, 0.555, 0.535), 0.40, 0.35, (0.180, 0.160, 0.125), 0.08, 5.0, 0.38), "stone": _weathered("Sills and step", (0.40, 0.385, 0.355), 0.84, 0.10, (0.125, 0.110, 0.085), 0.18, 8.0, 0.42, 0.4),
+        "house glass": _glass("House window", (0.90, 0.925, 0.92), 0.05), "curtain": _cloth("Curtain linen", (0.62, 0.595, 0.54), 30.0), "room": R.pbr("Dark room", (0.040, 0.036, 0.031), 0.95), "rubber black": _matte("Door and pane rubber", (0.014, 0.014, 0.014), 0.72), "roof": _roof(),
+        "door dark": _weathered("House door", (0.022, 0.066, 0.048), 0.30, 0.22, (0.105, 0.090, 0.066), 0.10, 5.0, 0.12, coat_weight=0.4, coat_roughness=0.12), "ironware": _matte("Wrought iron", (0.022, 0.022, 0.024), 0.46, 0.4, 0.14, 30.0, 0.3), "bright metal": _matte("Door furniture", (0.62, 0.60, 0.55), 0.26, 1.0, 0.12, 40.0),
+        "lamp glass": _glass("Wall lamp glass", (0.93, 0.93, 0.90), 0.10), "hedge": _leaf(), "hedge heart": R.pbr("Hedge heart", (0.012, 0.018, 0.007), 0.95), "far wall": _matte("Houses opposite", (0.46, 0.41, 0.34), 0.90, 0.0, 0.20, 0.8), "far roof": _matte("Roofs opposite", (0.10, 0.060, 0.046), 0.85, 0.0, 0.20, 2.0),
+    }
+
+
+def _own_normals(o, N):
+    """Gives a mesh that was cut out of a smooth skin the skin's normals at its points (zero: the mesh's own), its faces turned the way they look.
+    What a normal is longer than 1 becomes the point's dirt."""
+    long = np.linalg.norm(N, axis=1)
+    N = np.asarray(N, float) / np.maximum(long, 1.0)[:, None]
+    if long.max() > 1.001:
+        o.data.attributes.new("grime", "FLOAT", "POINT").data.foreach_set("value", np.clip(long - 1.0, 0.0, 1.0).astype(np.float32))
+    me = o.data
+    n, m = len(me.vertices), len(me.polygons)
+    look, ends = np.zeros(3 * m, np.float32), np.zeros(len(me.loops), np.int32)
+    me.polygons.foreach_get("normal", look)
+    me.loops.foreach_get("vertex_index", ends)
+    size = np.zeros(m, np.int32)
+    me.polygons.foreach_get("loop_total", size)
+    want = np.add.reduceat(np.asarray(N, float)[ends], np.concatenate([[0], np.cumsum(size)[:-1]]))
+    wrong = set(np.where((want * look.reshape(-1, 3)).sum(1) < 0)[0].tolist())
+    if wrong:
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.reverse_faces(bm, faces=[bm.faces[i] for i in wrong])
+        bm.to_mesh(me)
+        bm.free()
+    if n != len(N):
+        raise ValueError(f"{o.name}: {len(N)} normals for {n} points")
+    me.normals_split_custom_set_from_vertices(np.asarray(N, float).tolist())
+
+
+LOOSE = ("Lawn", "Hedge")  # thousands of separate blades and leaves: their faces stay as they were made (turning them outward one island at a time took minutes)
+
+
+def _loose(name, V, F, mats, part, slots):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.asarray(V, float).tolist(), [], [tuple(int(i) for i in f) for f in F])
+    for m in mats:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", np.asarray(slots, np.int32))
+    o = bpy.data.objects.new(name, me)
+    o.rotation_mode = "QUATERNION"
+    o["part"] = part
+    bpy.context.scene.collection.objects.link(o)
+    return o
 
 
 def build_parts(Mt) -> dict:
@@ -255,7 +467,10 @@ def build_parts(Mt) -> dict:
         else:
             out[name] = TS.obj(name, np.asarray(V, float) * K, F, ms, part, slots)
     for name, ((V, F, slots), part, mats) in C.parts().items():
-        out[name] = TS.obj(name, V, F, [Mt[m] for m in mats], part, slots, sharp=26.0)
+        ms = [Mt[m] for m in mats]
+        out[name] = _loose(name, V, F, ms, part, slots) if name in LOOSE else TS.obj(name, V, F, ms, part, slots, sharp=26.0)
+        if (N := C.normals(name)) is not None:
+            _own_normals(out[name], N)
     return out
 
 

@@ -88,7 +88,7 @@ def arguments():
 
 def sources_sha():
     """The hash of everything that draws a frame (the edit's own layers are not in it)."""
-    files = [*(f"starter_pinion_{n}" for n in ("set", "geom", "car", "sim", "timeline", "say_show", "assets")), "render_starter_pinion_film", *(f"../detail/{n}" for n in ("params", "geom", "look", "props", "gpu_guard")),
+    files = [*(f"starter_pinion_{n}" for n in ("set", "geom", "cut", "car", "body", "cabin", "yard", "sim", "timeline", "say_show", "assets")), "render_starter_pinion_film", *(f"../detail/{n}" for n in ("params", "geom", "look", "props", "gpu_guard")),
              "../turbocharger/turbo_set", "../turbocharger/turbo_geom", "../part_contact", "../muffler_drain/muffler_geom", "../realism/look", "../realism/params", "../doorhandle/door_real", "../wheel_off/wheel_world", "../wheel_off/wheel_set", "../lf02_moon/common"]
     return hashlib.sha256(b"".join((HERE / (f + ".py")).read_bytes() for f in files)).hexdigest()
 
@@ -104,10 +104,10 @@ def build(source=None, samples=16, fx=True, trees=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     WS.render_setup(sc, samples)
-    sc.cycles.max_bounces, sc.cycles.transmission_bounces, sc.cycles.glossy_bounces, sc.cycles.diffuse_bounces = 7, 2, 4, 3
+    sc.cycles.max_bounces, sc.cycles.transmission_bounces, sc.cycles.glossy_bounces, sc.cycles.diffuse_bounces = 9, 6, 4, 3  # (six through glass: in at a pane, out at its back, and the same again on the car's far side)
     sc.cycles.caustics_refractive = sc.cycles.caustics_reflective = False
     sc.cycles.sample_clamp_indirect = 5.0
-    sc.cycles.transparent_max_bounces = 32  # (the car's cleared skin and the blurred wheels, several deep)
+    sc.cycles.transparent_max_bounces = 48  # (the car's cleared skin with its lining, panes and fittings, and the blurred wheels, many deep)
     sc.render.fps = tl.FPS
     cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Lens"))
     cam.rotation_mode = "QUATERNION"
