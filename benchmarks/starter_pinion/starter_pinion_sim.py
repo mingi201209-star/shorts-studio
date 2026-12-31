@@ -184,6 +184,9 @@ def pose(st) -> dict:
     """{object: 4 x 4 world matrix} of what is shown (metres): the shot's list and nothing else."""
     set_, out = st["set"], {}
     U, E = UNIT_FRAME[set_], ENGINE_FRAME.get(set_)
+    if set_ == "car":  # (the engine hangs in the car's frame, and rocks with it)
+        body = C.body_matrix(st) @ mat(-CAR_AT)
+        U, E = body @ U, body @ E
     moves = unit_moves(st)
     props = {k: m for prop in st["props"] for k, m in _instrument(set_, prop, st).items()}
     for name in shown(st):

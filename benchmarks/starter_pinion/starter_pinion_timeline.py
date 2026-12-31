@@ -401,7 +401,7 @@ def _set_state(label, t, t0, t1) -> dict:
         dip = 0.5 - 0.5 * math.cos(2 * math.pi * (f - DIP[0]) / (DIP[1] - DIP[0])) if DIP[0] <= f <= DIP[1] else 0.0
         s.update(lamp=1.0 - 0.75 * dip if label == HOOK else 1.0, sweep=0.0, **turned(STEP * n, G.FULL))
     elif label == "A2-dive":
-        s.update(turned(STEP * n, G.FULL), xray=ease((t - t0 - 0.02) / 0.30), sweep=ease((t - word_at(1, "engine")) / 0.75), **rock(t * FPS, 0.35))
+        s.update(turned(STEP * n, G.FULL), xray=ease((t - t0 - 0.02) / 0.30), sweep=ease((t - word_at(1, "engine")) / 0.75), **rock(t * FPS, 0.35 - 0.30 * ease((t - t0) / 1.6)))  # (the engine shudders with its car, less as the lens comes near)
     elif label == "B1-muscle":
         grow = ease((t - t0 - 0.05) / 0.45)
         s.update(turned(STEP * n, G.FULL), push={"Small torque": (B1_SMALL, grow), "Big load": (B1_BIG, grow)})

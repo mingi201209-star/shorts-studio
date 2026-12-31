@@ -254,7 +254,7 @@ def pose_only(ctx, st):
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 400.0))
     ctx["cam"].rotation_quaternion = _aim(st["cam"])
-    ctx["shown"], ctx["clear"] = shown, TS.seen_through(st)
+    ctx["shown"], ctx["clear"], ctx["at"] = shown, TS.seen_through(st), P
     bpy.context.view_layer.update()
 
 
@@ -380,8 +380,8 @@ def gaps(ctx) -> tuple[list, dict]:
     for a, b in combinations(sorted(by), 2):
         if not any(np.all(la <= hb) and np.all(lb <= ha) for la, ha in box[a] for lb, hb in box[b]):
             continue
-        first = by[a][0].matrix_world.inverted()
-        key = (a, b, tuple((o.name, o.get("shape", ""), tuple(round(v, 6) for row in first @ o.matrix_world for v in row)) for o in by[a] + by[b]))
+        first = np.linalg.inv(ctx["at"][by[a][0].name])  # (off the pose's own numbers: Blender's are only good to some micrometres out in the yard)
+        key = (a, b, tuple((o.name, o.get("shape", ""), ((first @ ctx["at"][o.name]).round(6) + 0.0).tobytes()) for o in by[a] + by[b]))
         if key not in ctx["pairs"]:
             ctx["pairs"][key] = least(ctx, by[a], by[b])
         if ctx["pairs"][key] is not None:
