@@ -266,7 +266,7 @@ GROUPS = {
 # a subject's own other parts, which cannot stand in its way (they add no points)
 _CLUTCHED = ("Clutch open", "Clutch shell", "Shell slice", "Race slice", "Pinion", "Roller springs", "Slice springs", *(f"{w} {k}" for w in ("Roller", "Slice roller") for k in range(1, G.N_ROLL + 1)))
 OWN = {
-    "car": ("Car glass", "Car trim", "Car lamps", "Car mirrors"), "headlamp": ("Car body", "Car trim"),
+    "car": ("Car trim", "Car lamps", "Car mirrors", "Car arches", "Car frame"), "headlamp": ("Car body", "Car trim"),
     "starter": ("Magnets", "Armature copper", "Commutator", "Annulus", "Planet 1", "Planet 2", "Planet 3", "Planet blur 1", "Planet blur 2", "Planet blur 3", "Output shaft", "Collar", "Meshing spring", "Lever", "Return spring", "Pull-in winding", "Hold-in winding", "Bobbin", "Bore tube", "Contact rod", "Contact bolts", "Motor strap", "Brushes", "Brush caps",
                 "Brush plate", "Brush springs", "Front bearing", "Rear bearing", "Drive arrows", "Current in", "Current over", "Current up", "Front half", "Cable boot", "Back arrows", "Small torque", "Bridge spring", "Stop ring", "Sleeve clip", "Lever pin", *_CLUTCHED),
     "armature": ("Magnets", "Brushes", "Brush caps", "Brush springs", "Back arrows", "Drive arrows", "Current up"), "commutator": ("Brushes", "Current up", "Brush caps", "Brush springs"),
