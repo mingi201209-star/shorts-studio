@@ -961,6 +961,42 @@ def test_the_words_the_review_missed_have_their_picture():
     assert {(1, "heavy"), (2, "muscle"), (10, "live")} <= {(c["line"], c["word"]) for c in say.CLAIMS}
 
 
+def shot_states(label):
+    return [st for f in range(tl.frame_count()) if (st := tl.frame_state(f))["segment"] == label]
+
+
+def test_the_meeting_is_seen_from_the_side_the_gear_goes_in():
+    """The ring's face with its teeth and gaps is turned to the lens where the little gear meets it and where it drops in: from the other side the rim hid both."""
+    for label in ("D1-meet", "E3-drop"):
+        st = shot_states(label)[-3]
+        M = sim.pose(st)["Ring gear"]
+        near = np.array([0.0, 0.0, -G.R2]) * sim.K + M[:3, 3]
+        view = np.subtract(st["cam"]["loc"], near)
+        assert (M[:3, :3] @ np.array([-1.0, 0.0, 0.0])) @ view / np.linalg.norm(view) > 0.4, label
+
+
+def test_the_ring_stays_in_the_picture_while_the_gear_goes_back():
+    rows = shot_states("I3-spring")
+    for st in (rows[0], rows[-1]):
+        M = sim.pose(st)["Ring gear"]
+        V = sim.points_of(st, "Ring gear")
+        V = V[(np.abs(V[:, 1]) < 30.0 * sim.K) & (V[:, 2] < 0)]
+        px = say.project(st["cam"], V @ M[:3, :3].T + M[:3, 3])[0]
+        px = px[px[:, 1] > 0]
+        assert len(px) > 200 and px[:, 0].max() < 1080 and px[:, 0].min() > 540, (px[:, 0].min(), px[:, 0].max())
+
+
+def test_the_lamps_go_with_the_skin():
+    """No light hangs in the air where the car has cleared."""
+    for st in shot_states("A2-dive"):
+        assert st["lamp"] <= 1.0 - 0.95 * st["xray"] + 1e-6, st["frame"]
+
+
+def test_the_sky_is_filtered_for_the_lens_alone():
+    """What lights the film is the pinned sky as it is; the clear blue is only what the lens sees of it."""
+    assert "Is Camera Ray" in body("sky") and "Strength" not in body("sky") and constant("SEEN")["saturation"] < 1.3
+
+
 # ---------------------------------------------------------------- captions, the recording, the sound
 
 

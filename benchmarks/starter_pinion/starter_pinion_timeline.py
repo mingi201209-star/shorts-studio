@@ -198,12 +198,12 @@ SHOTS = [
     shot("C1-ratio", (3,), look("unit", (12, 2, 4), 68, 8, 84, 0.05), "13 : 1", part="pinion", push=0.05, card_to=(3, "inside")),
     shot("C2-planetary", (3, "inside"), look("unit", (-130, 0, 0), -66, 10, 98, 0.05), part="planetary", push=0.06),
     shot("C3-six", (3, "up"), look("unit", (-130, -4, -8), -62, 9, 116, 0.08), "3.3–6 : 1", part="planetary", push=0.05, card_to=(4,)),
-    shot("D1-meet", (4,), look("unit", (-6, 0, 8), 13, 5, 56, 0.05), part="pinion", push=0.06),
+    shot("D1-meet", (4,), look("unit", (-3, 0, 9), -38, 9, 57, 0.05), part="pinion", push=0.06),
     shot("D2-play", (4, "with"), look("unit", (13, 0.6, 9.6), 82, 5, 15, 0.05), "0.4 MM PLAY", subject="dimension line", push=0.05, close=True, card_to=(4, "seven")),
     shot("D3-headon", (4, "seven"), look("unit", (-32, 0, 0), 20, 8, 104, 0.03), "70% HEAD-ON", subject="pinion", close=True, push=0.04, card_to=(5,)),
     shot("E1-solenoid", (5,), look("unit", (-114, 0, -62), 8, 9, 170, 0.10), part="solenoid", push=0.06),
     shot("E2-turns", (5, "the", 2), look("unit", (-200, 0, -40), -26, 9, 138, 0.06), part="armature", push=0.05),
-    shot("E3-drop", (5, "a"), look("unit", (-5, 0, 7), 24, 7, 62, 0.06), part="pinion", push=0.05),
+    shot("E3-drop", (5, "a"), look("unit", (-2, 0, 9), -38, 10, 60, 0.06), part="pinion", push=0.05),
     shot("E4-helix", (5, "and"), look("unit", (-84, 0, -2), 14, 9, 78, 0.05), "HELICAL SPLINE", part="helical spline", push=0.05, card_to=(6,)),
     shot("F1-fire", (6,), look("unit", (-22, 0, 34), 30, 8, 236, 0.04), part="ring gear", push=0.05),
     shot("F2-drag", (6, "and"), look("unit", (-108, 0, -4), 14, 9, 278, 0.05), subject="starter", push=0.05, close=True),
@@ -216,7 +216,7 @@ SHOTS = [
     shot("H3-free", (8, "and"), look("clutch", (0, 52, 12), -12, 7, 36, 0.05), subject="one roller", close=True, push=0.05),
     shot("I1-letgo", (9,), look("switch", (0, 0, 0), 12, 9, 128, 0.05), part="ignition switch", push=0.05),
     shot("I2-cutout", (9, "the"), look("unit", (-140, 0, -52), 6, 9, 160, 0.06), part="solenoid", push=0.05),
-    shot("I3-spring", (9, "and"), look("unit", (-72, 0, -26), 18, 9, 158, 0.05), part="spring", push=0.05),
+    shot("I3-spring", (9, "and"), look("unit", (-59, 0, -22), 10, 9, 162, 0.05), part="spring", push=0.05),
     shot("J1-pinion", (9, "end", "back"), look("unit", (0, 0, 6), 44, 9, 62, 0.05), "PINION", part="pinion", push=0.06, card_to=(10, "that's", 2), lines=[10]),
     shot("J2-ring", (10, "that's", 2), look("unit", (8, 0, 60), 50, 8, 200, 0.05), "RING GEAR", part="ring gear", push=0.05, card_to=(10, "that's", 3)),
     shot("J3-clutch", (10, "that's", 3), look("unit", (-50, 0, 0), 34, 10, 78, 0.05), "OVERRUNNING CLUTCH", part="clutch", push=0.06, card_to=(10, "so")),
@@ -455,7 +455,7 @@ def _set_state(label, t, t0, t1) -> dict:
         dip = 0.5 - 0.5 * math.cos(2 * math.pi * (f - DIP[0]) / (DIP[1] - DIP[0])) if DIP[0] <= f <= DIP[1] else 0.0
         s.update(lamp=1.0 - DIMMED * dip if label == HOOK else 1.0, sweep=0.0, **turned(STEP * n, G.FULL))
     elif label == "A2-dive":
-        s.update(turned(STEP * n, G.FULL), xray=ease((t - t0 - 0.02) / 0.30), sweep=ease((t - word_at(1, "engine")) / 0.75), **rock(t * FPS, 0.35 - 0.30 * ease((t - t0) / 1.6)))  # (the engine shudders with its car, less as the lens comes near)
+        s.update(turned(STEP * n, G.FULL), xray=ease((t - t0 - 0.02) / 0.30), lamp=1.0 - ease((t - t0 - 0.02) / 0.24), sweep=ease((t - word_at(1, "engine")) / 0.75), **rock(t * FPS, 0.35 - 0.30 * ease((t - t0) / 1.6)))  # (the engine shudders with its car, less as the lens comes near)
     elif label == "B1-muscle":
         grow = ease((t - t0 - 0.05) / 0.45)
         s.update(turned(STEP * n, G.FULL), push={"Small torque": (B1_SMALL, grow), "Big load": (B1_BIG, grow)})
@@ -743,7 +743,7 @@ _shows("A2-dive", "the car's skin clearing and the starter's near half going, th
 _shows("B1-muscle", "a small push against a big one, on an engine that is only just turned")(_both(_geared, lambda a: a[-1]["push"]["Small torque"][1] > 0.99 and a[-1]["push"]["Big load"][1] > 0.99))
 _shows("B2-gears", "the little gear turning the big one")(_geared)
 _shows("B3-teeth", "ten teeth painted, then a hundred and thirty")(_both(_geared, _flips("counted_ten", "counted_all"), lambda a: all(r["n_ring"] == 0 for r in a if r["n_pin"] < 9.9)))
-_shows("C1-ratio", "thirteen marks for the little gear's thirteen turns")(_both(_geared, lambda a: a[0]["n_ratio"] == 0 or a[0]["n_ratio"] < 1, lambda a: a[-1]["n_ratio"] == 13))
+_shows("C1-ratio", "the big ring's teeth in thirteen tens, one for each turn of the little gear")(_both(_geared, lambda a: a[0]["n_ratio"] == 0 or a[0]["n_ratio"] < 1, lambda a: a[-1]["n_ratio"] == 13))
 _shows("C2-planetary", "the sun six times as fast as the carrier")(lambda a: _step(a, "arm").min() > 0 and np.abs(_step(a, "arm") - 6 * _step(a, "shaft")).max() < 1e-6)
 _shows("C3-six", "the ratio's needle going up to six")(_both(_flips("six"), lambda a: _step(a, "ratio").min() >= -1e-9))
 _shows("D1-meet", "the little gear sliding up to the ring and stopping tooth on tooth")(_both(_flips("met"), lambda a: a[-1]["tp"] == G.TOUCH and 9.0 < (a[-1]["pin"] % G.PITCH1) < 27.0 and _step(a, "tp").min() >= 0))

@@ -36,7 +36,7 @@ The source package's own table (its section C), as it stands. The spoken words a
 | 2 | L1 **"How?"** | rhetorical hook (owner 2026-12-30 16:56 "왜 굳이?" contradiction hook). | No factual claim; sets up the bookend (row 21). |
 | 3 | L2 **"It doesn't out-muscle the engine."** | [A] p.54: torque to turn the engine is produced by "the transmission ratio between the pinion and the ring gear"; [A] p.68: reduction-gear starters use "a smaller and faster-running electric motor". | Reversal, no number. |
 | 4 | L2 **"It out-gears it: ten teeth driving a hundred and thirty."** | [A] p.54: ring gear "typically has about 130 teeth (on cars)", pinion "typically has 10 teeth". | **First twist 4.95 s** (4.0–6.0 s rule). "typically" scoped; other sources give 7–11 teeth / 15:1 ([C]) — §E #1. |
-| 5 | L3 **"Thirteen to one."** | Arithmetic 130 ÷ 10 = 13 ([A] p.54) — §D. | Card `13 : 1` sub `130 : 10 TEETH`. Not "15:1" ([C]). |
+| 5 | L3 **"Thirteen to one."** | Arithmetic 130 ÷ 10 = 13 ([A] p.54) — §D. | Card `13 : 1` sub `ABOUT 130 : 10 · BOSCH`. Not "15:1" ([C]). |
 | 6 | L3 **"Inside, a tiny planetary gear cuts it again — up to six to one."** | [A] p.68: "The transmission ratio between the armature and the pinion is variable across a broad range from roughly 3.3 : 1 to 6 : 1 depending on the design of the planetary gear" (ratio `i = 1 + N_internal/N_sun`, p.70); [A] p.67: "if planetary gearing is used … a smaller and faster-running electric motor". | Card `3.3–6 : 1` sub `PLANETARY REDUCTION · BOSCH`. Not claimed: every starter has a planetary set (direct-drive < 1 kW exists, [A] p.67); Remy 3.6–5:1, DENSO 1/3–1/4 — §E #2. |
 | 7 | L4 **"Before that, the teeth have to meet:"** | [A] p.54 (pinion moves outwards into contact with the ring gear); [G] working phases. | Rewind to the engagement moment (the film explains the mesh before the ratio could work). |
 | 8 | L4 **"with 0.4 millimeters of play,"** | [A] p.54: "the 0.4 mm of play between the teeth of the two gears leaves very leeway for smooth meshing." | Card `0.4 MM PLAY` sub `BOSCH YELLOW JACKETS`. |
@@ -58,7 +58,7 @@ The source package's own table (its section C), as it stands. The spoken words a
 | 24 | L10 **"So how does a tiny motor spin a whole engine and live?"** | Bookend callback to the 0 s hook (owner 2026-12-30 16:56). | No new claim. |
 | 25 | L10 **"It out-gears it — then lets it win…"** | Recap of rows 4–5 (gear ratio) and 19 ([A] p.71 one-way clutch "disengage the pinion … as soon as the ring gear is moving faster than the pinion"). | Loop bridge → frame 0 (real car, mid-crank). |
 
-**Cards (sourced):** `30,000+ RPM` / `HIGH-SPEED STARTER · US9188097B2` [B] (re-flash at 31.62 s) · `13 : 1` / `130 : 10 TEETH` [A] · `3.3–6 : 1` / `PLANETARY REDUCTION · BOSCH` [A] · `0.4 MM PLAY` / `BOSCH YELLOW JACKETS` [A] · `70% HEAD-ON` / `TOOTH-ON-TOOTH · BOSCH` [A] · `HELICAL SPLINE` [A] · `500 TURNS / SECOND` / `30,000 ÷ 60` (§D) · `≈ 30× IDLE` / `IDLE 700–1,200 RPM · MAHLE` [E] · `PINION` [A][B][D] · `RING GEAR` [A][B][D] · `OVERRUNNING CLUTCH` [A][B][D].
+**Cards (sourced):** `30,000+ RPM` / `HIGH-SPEED STARTER · US9188097B2` [B] (re-flash at 31.62 s) · `13 : 1` / `ABOUT 130 : 10 · BOSCH` [A] · `3.3–6 : 1` / `PLANETARY REDUCTION · BOSCH` [A] · `0.4 MM PLAY` / `BOSCH YELLOW JACKETS` [A] · `70% HEAD-ON` / `TOOTH-ON-TOOTH · BOSCH` [A] · `HELICAL SPLINE` [A] · `500 TURNS / SECOND` / `30,000 ÷ 60` (§D) · `≈ 30× IDLE` / `IDLE 700–1,200 RPM · MAHLE` [E] · `PINION` [A][B][D] · `RING GEAR` [A][B][D] · `OVERRUNNING CLUTCH` [A][B][D].
 
 ## Arithmetic nobody prints
 

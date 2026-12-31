@@ -1308,9 +1308,28 @@ def trial_marks(n):
     return merge(*out)
 
 
+TENS, IN_TEN = 13, 2.36  # the big ring's 130 teeth in tens: one ten for each turn of the little gear; degrees from tooth to tooth in a ten
+
+
+def _tens(share, r0, r1, w, x, thick):
+    """Thirteen combs round the little gear, each a piece of rim with ten teeth: as much of comb i as share(i), 0..1. The same points at any share."""
+    out = []
+    for i in range(TENS):
+        s = max(0.0, min(1.0, share(i)))
+        first = -360.0 * i / TENS - 4.5 * IN_TEN  # (in the order they come round)
+        long = max(1e-3, s) * 9.0 * IN_TEN
+        a = np.radians(np.linspace(first, first + long, 12))
+        rim = [((r0 + 0.9) * math.sin(q), (r0 + 0.9) * math.cos(q)) for q in a] + [(r0 * math.sin(q), r0 * math.cos(q)) for q in a[::-1]]
+        out.append(extrude(rim, x, x + thick * max(1e-3, min(1.0, 20 * s))))
+        for k in range(10):
+            q = max(1e-3, min(1.0, 10.0 * s - k))
+            out.append(_radial(first + IN_TEN * k, r0 + 0.5, r0 + 0.5 + (r1 - r0 - 0.5) * q, w, x, thick * q))
+    return join(*out)
+
+
 def ratio_ring():
-    """Thirteen sockets round the little gear, one for each of its turns: painted ticks in the plane of its face."""
-    return join(*[_radial(360.0 * i / 13, 18.4, 21.6, 1.5) for i in range(13)])
+    """The big ring's teeth told off in tens round the little gear, not lit yet: painted in the plane of its face."""
+    return _tens(lambda i: 1.0, 18.2, 21.8, 0.46, 0.0, 0.5)
 
 
 def _radial(deg, r0, r1, w, x=0.0, t=0.5):
@@ -1320,7 +1339,8 @@ def _radial(deg, r0, r1, w, x=0.0, t=0.5):
 
 
 def ratio_marks(n):
-    return join(*[_radial(-360.0 * i / 13, 18.0, 18.0 + 4.2 * max(1e-3, min(1.0, n - i)), 2.3, 0.1, 0.7) for i in range(13)])
+    """The tens that have gone by, lit: n of them (a share of one: so many of its teeth)."""
+    return _tens(lambda i: n - i, 18.0, 22.2, 0.62, 0.1, 0.7)
 
 
 def clutch_stand():

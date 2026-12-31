@@ -34,7 +34,23 @@ from . import starter_pinion_sim as sim
 K = DP.UNIT  # metres a part's millimetre takes on the bench (the detail package's own scale, and starter_pinion_geom's)
 if abs(K - G.K) > 1e-12:
     raise ValueError("the bench and the detail materials are not built to one scale")
-sky = TS.sky
+SEEN = dict(tint=(0.80, 0.95, 1.02), saturation=1.12, value=0.92)  # the sky as the lens looks at it
+
+
+def sky(sc):
+    """EP.76's real sky with its one sun, which lights everything as it is. Only what the lens itself sees of it goes through a filter, as a
+    photographer would have it: a clear blue, without the violet haze over the hedge."""
+    light = TS.sky(sc)
+    nt, bg = sc.world.node_tree, light["bg"]
+    seen, deep, lens, pick = (nt.nodes.new(k) for k in ("ShaderNodeMix", "ShaderNodeHueSaturation", "ShaderNodeLightPath", "ShaderNodeMix"))
+    seen.data_type = pick.data_type = "RGBA"
+    seen.blend_type = "MULTIPLY"
+    real = bg.inputs["Color"].links[0].from_socket
+    seen.inputs["Factor"].default_value, seen.inputs[7].default_value = 1.0, (*SEEN["tint"], 1.0)
+    deep.inputs["Saturation"].default_value, deep.inputs["Value"].default_value = SEEN["saturation"], SEEN["value"]
+    for a, b in ((real, seen.inputs[6]), (seen.outputs[2], deep.inputs["Color"]), (lens.outputs["Is Camera Ray"], pick.inputs["Factor"]), (real, pick.inputs[6]), (deep.outputs["Color"], pick.inputs[7]), (pick.outputs[2], bg.inputs["Color"])):
+        nt.links.new(a, b)
+    return light
 TORQUE, CURRENT, BACK, LINE, NEEDLE = (1.0, 0.36, 0.030), (0.045, 0.30, 1.0), (1.0, 0.045, 0.022), (1.0, 0.60, 0.16), (1.0, 0.30, 0.035)  # what an arrow's colour means, and the needle's
 GLOWS = ("glow torque", "glow current", "glow back", "glow dimension", "glow needle")
 CLEARS = tuple(n for n in C.BODY if n != "Car frame")  # what of the car clears away for the look inside; its frame stays, for the engine stands on it
@@ -134,6 +150,10 @@ def floor():
     return TS.finish(mt, col, rgh, None, WW._bump(mt, joint, -0.5, 0.004, relief))
 
 
+# the plates behind the gears fill a third of their pictures: poured in a steel die, not in sand (as sand they read as concrete)
+DIE_CAST = dict(rough=0.40, metallic=0.62, wave_mm=26.0, wave_deep_mm=0.10, grain_mm=0.8, grain_deep_mm=0.022, pit_share=0.03, pit_deep_mm=0.06, dirt=0.55, edge=0.85, edge_tone=(0.62, 0.62, 0.63), edge_rough=0.28, scuff=0.42)
+
+
 def bench_materials() -> dict:
     """What starter_pinion_geom's parts are made of. A named detail material keeps its own wear; the rest get the realism layer's."""
     saw = lambda name, tone: DL.sawn_steel(name, across="z", unit=K, tone=tone)  # noqa: E731
@@ -149,7 +169,7 @@ def bench_materials() -> dict:
         "spring steel": sheet("Spring steel", (0.43, 0.43, 0.435)), "brass": DL.aged_brass("Brass", axis="x", unit=K), "sawn brass": saw("Sawn brass", SAWN["brass"]),
         "polyamide": _matte("Ivory polyamide", (0.56, 0.515, 0.42), 0.48, 0.0, 0.06, subsurface_weight=0.0), "sawn polyamide": _matte("Sawn polyamide", (0.64, 0.60, 0.505), 0.68, 0.0, 0.04),
         "copper wire": copper("Enamelled copper", (0.66, 0.27, 0.13), (0.24, 0.085, 0.045)), "copper wire dark": copper("Enamelled copper, dark", (0.44, 0.165, 0.085), (0.15, 0.055, 0.032)), "sawn copper": saw("Sawn copper", SAWN["copper"]), "copper": copper("Bare copper", (0.80, 0.39, 0.24), (0.36, 0.15, 0.085), DL.aged_brass),
-        "rubber": DL.old_rubber("Boot rubber", unit=K), "braid": DL.braided_hose_material("Cable braid", "nylon", unit=K), "cast plate": cast("Bell housing aluminium", (0.265, 0.265, 0.27), 0.0), "zinc": sheet("Zinc", (0.52, 0.525, 0.53)),
+        "rubber": DL.old_rubber("Boot rubber", unit=K), "braid": DL.braided_hose_material("Cable braid", "nylon", unit=K), "cast plate": cast("Bell housing aluminium", (0.42, 0.422, 0.43), 0.0, **DIE_CAST), "zinc": sheet("Zinc", (0.52, 0.525, 0.53)),
         "tooth steel": _toothed(DL.tempered_steel("Tooth steel", axis="x", field="radial", span=(5.5, 14.5), peak=0.13, unit=K), G.ROOT1 + 0.12), "tooth haze": _haze("Teeth in a blur", (0.50, 0.485, 0.45)),
         "ring steel": _toothed(DL.tempered_steel("Ring steel", axis="x", field="radial", span=(G.ROOT2 - 5.0, G.ROOT2 + 3.0), peak=0.15, unit=K), G.ROOT2 + 0.12), "flywheel iron": lathe("Flywheel iron", (0.225, 0.225, 0.228), 0.38), "shaft steel": lathe("Shaft steel", (0.55, 0.55, 0.55), 0.26),
         "clutch steel": lathe("Clutch steel", (0.30, 0.30, 0.315), 0.32), "pocket steel": lathe("Pocket steel", (0.60, 0.60, 0.60), 0.24), "roller steel": DL.tempered_steel("Roller steel", axis="x", field="radial", span=(0.5, 3.0), peak=0.10, unit=K, tone=(0.70, 0.70, 0.705), rough=0.17), "collar steel": lathe("Collar steel", (0.40, 0.40, 0.405), 0.34), "lever steel": sheet("Lever steel", (0.36, 0.345, 0.30)),
