@@ -1,0 +1,988 @@
+{
+  "variant": "a",
+  "beats": [
+    {
+      "text": "You turn the key, and a tiny electric motor spins a heavy engine to life. How?",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "You",
+          "start": 0.1,
+          "end": 0.303791
+        },
+        {
+          "text": "turn",
+          "start": 0.317375,
+          "end": 0.616291
+        },
+        {
+          "text": "the",
+          "start": 0.629875,
+          "end": 0.711416
+        },
+        {
+          "text": "key",
+          "start": 0.725,
+          "end": 1.119041
+        },
+        {
+          "text": "and",
+          "start": 1.30925,
+          "end": 1.458708
+        },
+        {
+          "text": "a",
+          "start": 1.472291,
+          "end": 1.540207
+        },
+        {
+          "text": "tiny",
+          "start": 1.553791,
+          "end": 1.947832
+        },
+        {
+          "text": "electric",
+          "start": 1.961416,
+          "end": 2.423374
+        },
+        {
+          "text": "motor",
+          "start": 2.436958,
+          "end": 2.763041
+        },
+        {
+          "text": "spins",
+          "start": 2.776625,
+          "end": 3.116291
+        },
+        {
+          "text": "a",
+          "start": 3.129875,
+          "end": 3.170625
+        },
+        {
+          "text": "heavy",
+          "start": 3.18425,
+          "end": 3.591875
+        },
+        {
+          "text": "engine",
+          "start": 3.605416,
+          "end": 3.863582
+        },
+        {
+          "text": "to",
+          "start": 3.877166,
+          "end": 3.945082
+        },
+        {
+          "text": "life",
+          "start": 3.958708,
+          "end": 4.420666
+        },
+        {
+          "text": "How",
+          "start": 4.819041,
+          "end": 5.158707
+        }
+      ],
+      "duration": 5.568,
+      "audio_sha256": "2cb2a7b60d81beab9cc11e13e5fcd484b549cffbff411759379b1305b81c6e7d",
+      "available_seconds": 4.56,
+      "fits": false
+    },
+    {
+      "text": "It doesn't out-muscle the engine. It out-gears it: ten teeth driving a hundred and thirty.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "It",
+          "start": 0.1,
+          "end": 0.303791
+        },
+        {
+          "text": "doesn't",
+          "start": 0.317375,
+          "end": 0.616291
+        },
+        {
+          "text": "out-muscle",
+          "start": 0.629875,
+          "end": 1.064666
+        },
+        {
+          "text": "the",
+          "start": 1.07825,
+          "end": 1.159791
+        },
+        {
+          "text": "engine",
+          "start": 1.173375,
+          "end": 1.608166
+        },
+        {
+          "text": "It",
+          "start": 2.006541,
+          "end": 2.196749
+        },
+        {
+          "text": "out-gears",
+          "start": 2.210333,
+          "end": 2.740208
+        },
+        {
+          "text": "it",
+          "start": 2.753791,
+          "end": 2.889666
+        },
+        {
+          "text": "ten",
+          "start": 3.310875,
+          "end": 3.623375
+        },
+        {
+          "text": "teeth",
+          "start": 3.636958,
+          "end": 3.908708
+        },
+        {
+          "text": "driving",
+          "start": 3.922291,
+          "end": 4.343499
+        },
+        {
+          "text": "a",
+          "start": 4.357083,
+          "end": 4.397833
+        },
+        {
+          "text": "hundred",
+          "start": 4.411416,
+          "end": 4.846207
+        },
+        {
+          "text": "and",
+          "start": 4.859791,
+          "end": 4.982082
+        },
+        {
+          "text": "thirty",
+          "start": 4.995666,
+          "end": 5.430457
+        }
+      ],
+      "duration": 5.832,
+      "audio_sha256": "e78249872ca8cc0b10cc68391df917c78532fd89376d0632369e08433f56140c",
+      "available_seconds": 5.2,
+      "fits": false
+    },
+    {
+      "text": "Thirteen to one. Inside, a tiny planetary gear cuts it again \u2014 up to six to one.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Thirteen",
+          "start": 0.1,
+          "end": 0.68425
+        },
+        {
+          "text": "to",
+          "start": 0.697833,
+          "end": 0.806541
+        },
+        {
+          "text": "one",
+          "start": 0.820125,
+          "end": 1.132625
+        },
+        {
+          "text": "Inside",
+          "start": 1.530958,
+          "end": 2.223874
+        },
+        {
+          "text": "a",
+          "start": 2.658708,
+          "end": 2.699458
+        },
+        {
+          "text": "tiny",
+          "start": 2.713041,
+          "end": 3.066291
+        },
+        {
+          "text": "planetary",
+          "start": 3.079875,
+          "end": 3.772791
+        },
+        {
+          "text": "gear",
+          "start": 3.786416,
+          "end": 4.085332
+        },
+        {
+          "text": "cuts",
+          "start": 4.098916,
+          "end": 4.329874
+        },
+        {
+          "text": "it",
+          "start": 4.343458,
+          "end": 4.411374
+        },
+        {
+          "text": "again",
+          "start": 4.425,
+          "end": 4.846208
+        },
+        {
+          "text": "up",
+          "start": 5.253791,
+          "end": 5.335332
+        },
+        {
+          "text": "to",
+          "start": 5.348916,
+          "end": 5.416832
+        },
+        {
+          "text": "six",
+          "start": 5.430416,
+          "end": 5.742916
+        },
+        {
+          "text": "to",
+          "start": 5.756541,
+          "end": 5.851666
+        },
+        {
+          "text": "one",
+          "start": 5.865208,
+          "end": 6.150541
+        }
+      ],
+      "duration": 6.552,
+      "audio_sha256": "e9f4b269941155314e037531be09c4597ec4cff2985c048c08b8b492abaeaa39",
+      "available_seconds": 4.620000000000001,
+      "fits": false
+    },
+    {
+      "text": "Before that, the teeth have to meet: with 0.4 millimeters of play, seven times in ten they hit head-on.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Before",
+          "start": 0.1,
+          "end": 0.548375
+        },
+        {
+          "text": "that",
+          "start": 0.561958,
+          "end": 0.847291
+        },
+        {
+          "text": "the",
+          "start": 1.064666,
+          "end": 1.159791
+        },
+        {
+          "text": "teeth",
+          "start": 1.173375,
+          "end": 1.445125
+        },
+        {
+          "text": "have",
+          "start": 1.458708,
+          "end": 1.676083
+        },
+        {
+          "text": "to",
+          "start": 1.689666,
+          "end": 1.784791
+        },
+        {
+          "text": "meet",
+          "start": 1.798375,
+          "end": 2.138041
+        },
+        {
+          "text": "with",
+          "start": 2.545666,
+          "end": 2.681541
+        },
+        {
+          "text": "0.4",
+          "start": 2.695125,
+          "end": 3.632624
+        },
+        {
+          "text": "millimeters",
+          "start": 3.646208,
+          "end": 4.216874
+        },
+        {
+          "text": "of",
+          "start": 4.230416,
+          "end": 4.339124
+        },
+        {
+          "text": "play",
+          "start": 4.352708,
+          "end": 4.828249
+        },
+        {
+          "text": "seven",
+          "start": 5.167916,
+          "end": 5.453249
+        },
+        {
+          "text": "times",
+          "start": 5.466833,
+          "end": 5.820083
+        },
+        {
+          "text": "in",
+          "start": 5.833708,
+          "end": 5.928833
+        },
+        {
+          "text": "ten",
+          "start": 5.942375,
+          "end": 6.186958
+        },
+        {
+          "text": "they",
+          "start": 6.200541,
+          "end": 6.282082
+        },
+        {
+          "text": "hit",
+          "start": 6.295666,
+          "end": 6.445124
+        },
+        {
+          "text": "head-on",
+          "start": 6.458708,
+          "end": 6.934249
+        }
+      ],
+      "duration": 7.344,
+      "audio_sha256": "06caab7878dbe420f189c127074bd2a3de753eca8b56bab252733d489871d915",
+      "available_seconds": 5.960000000000001,
+      "fits": false
+    },
+    {
+      "text": "So the solenoid keeps pushing, the motor turns, a tooth drops in \u2014 and the helix screws it home.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.330958
+        },
+        {
+          "text": "the",
+          "start": 0.344583,
+          "end": 0.426124
+        },
+        {
+          "text": "solenoid",
+          "start": 0.439666,
+          "end": 1.091832
+        },
+        {
+          "text": "keeps",
+          "start": 1.105416,
+          "end": 1.336374
+        },
+        {
+          "text": "pushing",
+          "start": 1.35,
+          "end": 1.811958
+        },
+        {
+          "text": "the",
+          "start": 2.083708,
+          "end": 2.165249
+        },
+        {
+          "text": "motor",
+          "start": 2.178791,
+          "end": 2.532041
+        },
+        {
+          "text": "turns",
+          "start": 2.545666,
+          "end": 3.021207
+        },
+        {
+          "text": "a",
+          "start": 3.279333,
+          "end": 3.320083
+        },
+        {
+          "text": "tooth",
+          "start": 3.333708,
+          "end": 3.578291
+        },
+        {
+          "text": "drops",
+          "start": 3.591833,
+          "end": 3.958666
+        },
+        {
+          "text": "in",
+          "start": 3.972291,
+          "end": 4.216874
+        },
+        {
+          "text": "and",
+          "start": 4.542916,
+          "end": 4.624457
+        },
+        {
+          "text": "the",
+          "start": 4.638041,
+          "end": 4.705957
+        },
+        {
+          "text": "helix",
+          "start": 4.719583,
+          "end": 5.167958
+        },
+        {
+          "text": "screws",
+          "start": 5.181541,
+          "end": 5.480457
+        },
+        {
+          "text": "it",
+          "start": 5.494041,
+          "end": 5.575582
+        },
+        {
+          "text": "home",
+          "start": 5.589125,
+          "end": 5.928791
+        }
+      ],
+      "duration": 6.336,
+      "audio_sha256": "9acfc03efc9d942596b0204dbab8e5ebdc1f5994343579b8e78dd7f715c77ec1",
+      "available_seconds": 5.520000000000003,
+      "fits": false
+    },
+    {
+      "text": "Then the engine fires \u2014 a much faster motor \u2014 and would drag it past thirty thousand rpm.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "Then",
+          "start": 0.1,
+          "end": 0.344583
+        },
+        {
+          "text": "the",
+          "start": 0.358166,
+          "end": 0.439707
+        },
+        {
+          "text": "engine",
+          "start": 0.45325,
+          "end": 0.8065
+        },
+        {
+          "text": "fires",
+          "start": 0.820125,
+          "end": 1.35
+        },
+        {
+          "text": "a",
+          "start": 1.553791,
+          "end": 1.580957
+        },
+        {
+          "text": "much",
+          "start": 1.594583,
+          "end": 1.920666
+        },
+        {
+          "text": "faster",
+          "start": 1.93425,
+          "end": 2.423375
+        },
+        {
+          "text": "motor",
+          "start": 2.436958,
+          "end": 2.790208
+        },
+        {
+          "text": "and",
+          "start": 3.089125,
+          "end": 3.157041
+        },
+        {
+          "text": "would",
+          "start": 3.170666,
+          "end": 3.292957
+        },
+        {
+          "text": "drag",
+          "start": 3.306541,
+          "end": 3.700582
+        },
+        {
+          "text": "it",
+          "start": 3.714125,
+          "end": 3.795666
+        },
+        {
+          "text": "past",
+          "start": 3.80925,
+          "end": 4.176083
+        },
+        {
+          "text": "thirty",
+          "start": 4.189666,
+          "end": 4.529332
+        },
+        {
+          "text": "thousand",
+          "start": 4.542916,
+          "end": 5.004874
+        },
+        {
+          "text": "rpm",
+          "start": 5.018458,
+          "end": 5.684208
+        }
+      ],
+      "duration": 6.096,
+      "audio_sha256": "b2ff84415b20fdcb174e1906e45e593634ad93a23f23d376e75306abd7619ddd",
+      "available_seconds": 4.989999999999998,
+      "fits": false
+    },
+    {
+      "text": "That's five hundred turns a second \u2014 thirty times idle. Switch it off? Power doesn't unbolt the steel.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.37175
+        },
+        {
+          "text": "five",
+          "start": 0.385333,
+          "end": 0.697833
+        },
+        {
+          "text": "hundred",
+          "start": 0.711416,
+          "end": 0.996749
+        },
+        {
+          "text": "turns",
+          "start": 1.010333,
+          "end": 1.336416
+        },
+        {
+          "text": "a",
+          "start": 1.35,
+          "end": 1.404333
+        },
+        {
+          "text": "second",
+          "start": 1.417916,
+          "end": 1.947791
+        },
+        {
+          "text": "thirty",
+          "start": 2.301083,
+          "end": 2.599999
+        },
+        {
+          "text": "times",
+          "start": 2.613583,
+          "end": 3.007624
+        },
+        {
+          "text": "idle",
+          "start": 3.021208,
+          "end": 3.415249
+        },
+        {
+          "text": "Switch",
+          "start": 3.813583,
+          "end": 4.180416
+        },
+        {
+          "text": "it",
+          "start": 4.194041,
+          "end": 4.275582
+        },
+        {
+          "text": "off",
+          "start": 4.289125,
+          "end": 4.669541
+        },
+        {
+          "text": "Power",
+          "start": 5.063583,
+          "end": 5.498374
+        },
+        {
+          "text": "doesn't",
+          "start": 5.511958,
+          "end": 5.810874
+        },
+        {
+          "text": "unbolt",
+          "start": 5.824458,
+          "end": 6.204874
+        },
+        {
+          "text": "the",
+          "start": 6.218458,
+          "end": 6.286374
+        },
+        {
+          "text": "steel",
+          "start": 6.3,
+          "end": 6.775541
+        }
+      ],
+      "duration": 7.176,
+      "audio_sha256": "72b40ad3faa2f96ba0d80b740cd05441bf319f3ad8126dd4a21307aa0b6642c4",
+      "available_seconds": 5.850000000000001,
+      "fits": false
+    },
+    {
+      "text": "So stop fighting it: rollers lock one way, and roll free the other.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "So",
+          "start": 0.1,
+          "end": 0.37175
+        },
+        {
+          "text": "stop",
+          "start": 0.385333,
+          "end": 0.684249
+        },
+        {
+          "text": "fighting",
+          "start": 0.697833,
+          "end": 1.091874
+        },
+        {
+          "text": "it",
+          "start": 1.105416,
+          "end": 1.214124
+        },
+        {
+          "text": "rollers",
+          "start": 1.6625,
+          "end": 2.01575
+        },
+        {
+          "text": "lock",
+          "start": 2.029333,
+          "end": 2.273916
+        },
+        {
+          "text": "one",
+          "start": 2.2875,
+          "end": 2.504875
+        },
+        {
+          "text": "way",
+          "start": 2.518458,
+          "end": 2.763041
+        },
+        {
+          "text": "and",
+          "start": 3.007625,
+          "end": 3.18425
+        },
+        {
+          "text": "roll",
+          "start": 3.197833,
+          "end": 3.455999
+        },
+        {
+          "text": "free",
+          "start": 3.469583,
+          "end": 3.700541
+        },
+        {
+          "text": "the",
+          "start": 3.714125,
+          "end": 3.836416
+        },
+        {
+          "text": "other",
+          "start": 3.85,
+          "end": 4.271208
+        }
+      ],
+      "duration": 4.68,
+      "audio_sha256": "bcbe0deb1e6f2f7788f12dca3100dcb02a35de7ed569d175e98f78d6d1bbae42",
+      "available_seconds": 3.9100000000000037,
+      "fits": false
+    },
+    {
+      "text": "When you let go, the solenoid cuts out, and a spring pulls it back.",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "When",
+          "start": 0.1,
+          "end": 0.303791
+        },
+        {
+          "text": "you",
+          "start": 0.317375,
+          "end": 0.398916
+        },
+        {
+          "text": "let",
+          "start": 0.4125,
+          "end": 0.616291
+        },
+        {
+          "text": "go",
+          "start": 0.629875,
+          "end": 1.010291
+        },
+        {
+          "text": "the",
+          "start": 1.254875,
+          "end": 1.363583
+        },
+        {
+          "text": "solenoid",
+          "start": 1.377166,
+          "end": 2.015749
+        },
+        {
+          "text": "cuts",
+          "start": 2.029333,
+          "end": 2.328249
+        },
+        {
+          "text": "out",
+          "start": 2.341833,
+          "end": 2.613583
+        },
+        {
+          "text": "and",
+          "start": 2.939666,
+          "end": 3.021207
+        },
+        {
+          "text": "a",
+          "start": 3.034791,
+          "end": 3.075541
+        },
+        {
+          "text": "spring",
+          "start": 3.089125,
+          "end": 3.510333
+        },
+        {
+          "text": "pulls",
+          "start": 3.523916,
+          "end": 3.768499
+        },
+        {
+          "text": "it",
+          "start": 3.782083,
+          "end": 3.877208
+        },
+        {
+          "text": "back",
+          "start": 3.89075,
+          "end": 4.284791
+        }
+      ],
+      "duration": 4.704,
+      "audio_sha256": "fddd65ba6b839f3699922b134fa2dab1c57ff67197f81ac2fa79c2b7f7f24c21",
+      "available_seconds": 3.950000000000003,
+      "fits": false
+    },
+    {
+      "text": "That's the pinion. That's the ring gear. That's the overrunning clutch. So how does a tiny motor spin a whole engine and live? It out-gears it \u2014 then lets it win\u2026",
+      "voice": "en-US-AndrewNeural",
+      "rate": "-8%",
+      "words": [
+        {
+          "text": "That's",
+          "start": 0.1,
+          "end": 0.358166
+        },
+        {
+          "text": "the",
+          "start": 0.37175,
+          "end": 0.466875
+        },
+        {
+          "text": "pinion",
+          "start": 0.480416,
+          "end": 0.915207
+        },
+        {
+          "text": "That's",
+          "start": 1.313583,
+          "end": 1.612499
+        },
+        {
+          "text": "the",
+          "start": 1.626083,
+          "end": 1.734791
+        },
+        {
+          "text": "ring",
+          "start": 1.748375,
+          "end": 1.925
+        },
+        {
+          "text": "gear",
+          "start": 1.938583,
+          "end": 2.332624
+        },
+        {
+          "text": "That's",
+          "start": 2.726625,
+          "end": 3.011958
+        },
+        {
+          "text": "the",
+          "start": 3.025541,
+          "end": 3.161416
+        },
+        {
+          "text": "overrunning",
+          "start": 3.175,
+          "end": 3.664125
+        },
+        {
+          "text": "clutch",
+          "start": 3.677708,
+          "end": 4.153249
+        },
+        {
+          "text": "So",
+          "start": 4.547291,
+          "end": 4.805457
+        },
+        {
+          "text": "how",
+          "start": 4.819041,
+          "end": 4.954916
+        },
+        {
+          "text": "does",
+          "start": 4.968458,
+          "end": 5.117916
+        },
+        {
+          "text": "a",
+          "start": 5.131541,
+          "end": 5.199457
+        },
+        {
+          "text": "tiny",
+          "start": 5.213041,
+          "end": 5.566291
+        },
+        {
+          "text": "motor",
+          "start": 5.579875,
+          "end": 5.933125
+        },
+        {
+          "text": "spin",
+          "start": 5.94675,
+          "end": 6.204916
+        },
+        {
+          "text": "a",
+          "start": 6.218458,
+          "end": 6.245624
+        },
+        {
+          "text": "whole",
+          "start": 6.25925,
+          "end": 6.598916
+        },
+        {
+          "text": "engine",
+          "start": 6.6125,
+          "end": 6.925
+        },
+        {
+          "text": "and",
+          "start": 6.938583,
+          "end": 7.088041
+        },
+        {
+          "text": "live",
+          "start": 7.101625,
+          "end": 7.468458
+        },
+        {
+          "text": "It",
+          "start": 7.8625,
+          "end": 8.052708
+        },
+        {
+          "text": "out-gears",
+          "start": 8.066291,
+          "end": 8.623374
+        },
+        {
+          "text": "it",
+          "start": 8.636958,
+          "end": 8.759249
+        },
+        {
+          "text": "then",
+          "start": 9.15325,
+          "end": 9.302708
+        },
+        {
+          "text": "lets",
+          "start": 9.316291,
+          "end": 9.520082
+        },
+        {
+          "text": "it",
+          "start": 9.533708,
+          "end": 9.655999
+        },
+        {
+          "text": "win",
+          "start": 9.669583,
+          "end": 9.968499
+        }
+      ],
+      "duration": 10.8,
+      "audio_sha256": "aea054193c1f0eb75f886ae79ce491edba51331cd412a5e4841e1e53441fe9d9",
+      "available_seconds": 9.29,
+      "fits": false
+    }
+  ],
+  "total_speech_seconds": 65.088,
+  "target_seconds": 30,
+  "production_approved": false
+}

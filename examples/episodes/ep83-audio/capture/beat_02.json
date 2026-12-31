@@ -1,0 +1,86 @@
+{
+  "text": "It doesn't out-muscle the engine. It out-gears it: ten teeth driving a hundred and thirty.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "It",
+      "start": 0.1,
+      "end": 0.303791
+    },
+    {
+      "text": "doesn't",
+      "start": 0.317375,
+      "end": 0.616291
+    },
+    {
+      "text": "out-muscle",
+      "start": 0.629875,
+      "end": 1.064666
+    },
+    {
+      "text": "the",
+      "start": 1.07825,
+      "end": 1.159791
+    },
+    {
+      "text": "engine",
+      "start": 1.173375,
+      "end": 1.608166
+    },
+    {
+      "text": "It",
+      "start": 2.006541,
+      "end": 2.196749
+    },
+    {
+      "text": "out-gears",
+      "start": 2.210333,
+      "end": 2.740208
+    },
+    {
+      "text": "it",
+      "start": 2.753791,
+      "end": 2.889666
+    },
+    {
+      "text": "ten",
+      "start": 3.310875,
+      "end": 3.623375
+    },
+    {
+      "text": "teeth",
+      "start": 3.636958,
+      "end": 3.908708
+    },
+    {
+      "text": "driving",
+      "start": 3.922291,
+      "end": 4.343499
+    },
+    {
+      "text": "a",
+      "start": 4.357083,
+      "end": 4.397833
+    },
+    {
+      "text": "hundred",
+      "start": 4.411416,
+      "end": 4.846207
+    },
+    {
+      "text": "and",
+      "start": 4.859791,
+      "end": 4.982082
+    },
+    {
+      "text": "thirty",
+      "start": 4.995666,
+      "end": 5.430457
+    }
+  ],
+  "duration": 5.832,
+  "audio_sha256": "e78249872ca8cc0b10cc68391df917c78532fd89376d0632369e08433f56140c",
+  "available_seconds": 5.2,
+  "fits": false
+}

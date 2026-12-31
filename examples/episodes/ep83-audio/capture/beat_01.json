@@ -1,0 +1,91 @@
+{
+  "text": "You turn the key, and a tiny electric motor spins a heavy engine to life. How?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "You",
+      "start": 0.1,
+      "end": 0.303791
+    },
+    {
+      "text": "turn",
+      "start": 0.317375,
+      "end": 0.616291
+    },
+    {
+      "text": "the",
+      "start": 0.629875,
+      "end": 0.711416
+    },
+    {
+      "text": "key",
+      "start": 0.725,
+      "end": 1.119041
+    },
+    {
+      "text": "and",
+      "start": 1.30925,
+      "end": 1.458708
+    },
+    {
+      "text": "a",
+      "start": 1.472291,
+      "end": 1.540207
+    },
+    {
+      "text": "tiny",
+      "start": 1.553791,
+      "end": 1.947832
+    },
+    {
+      "text": "electric",
+      "start": 1.961416,
+      "end": 2.423374
+    },
+    {
+      "text": "motor",
+      "start": 2.436958,
+      "end": 2.763041
+    },
+    {
+      "text": "spins",
+      "start": 2.776625,
+      "end": 3.116291
+    },
+    {
+      "text": "a",
+      "start": 3.129875,
+      "end": 3.170625
+    },
+    {
+      "text": "heavy",
+      "start": 3.18425,
+      "end": 3.591875
+    },
+    {
+      "text": "engine",
+      "start": 3.605416,
+      "end": 3.863582
+    },
+    {
+      "text": "to",
+      "start": 3.877166,
+      "end": 3.945082
+    },
+    {
+      "text": "life",
+      "start": 3.958708,
+      "end": 4.420666
+    },
+    {
+      "text": "How",
+      "start": 4.819041,
+      "end": 5.158707
+    }
+  ],
+  "duration": 5.568,
+  "audio_sha256": "2cb2a7b60d81beab9cc11e13e5fcd484b549cffbff411759379b1305b81c6e7d",
+  "available_seconds": 4.56,
+  "fits": false
+}

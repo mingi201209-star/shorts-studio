@@ -1,0 +1,410 @@
+{
+ "status": "PASS",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "seconds": 56.586,
+ "cues": [
+  {
+   "start": 0.06,
+   "end": 0.9040409999999999,
+   "text": "You turn the key,"
+  },
+  {
+   "start": 1.004041,
+   "end": 1.642623,
+   "text": "and a tiny"
+  },
+  {
+   "start": 1.656207,
+   "end": 2.4578320000000002,
+   "text": "electric motor"
+  },
+  {
+   "start": 2.471416,
+   "end": 3.2866660000000003,
+   "text": "spins a heavy"
+  },
+  {
+   "start": 3.3002070000000003,
+   "end": 4.115457,
+   "text": "engine to life."
+  },
+  {
+   "start": 4.215457,
+   "end": 4.555123,
+   "text": "How?"
+  },
+  {
+   "start": 4.975120600000001,
+   "end": 5.769786600000001,
+   "text": "It doesn't out-muscle"
+  },
+  {
+   "start": 5.7833706000000005,
+   "end": 6.3132866000000005,
+   "text": "the engine."
+  },
+  {
+   "start": 6.413286600000001,
+   "end": 7.296411600000001,
+   "text": "It out-gears it:"
+  },
+  {
+   "start": 7.396411600000001,
+   "end": 8.429035599999999,
+   "text": "ten teeth driving"
+  },
+  {
+   "start": 8.4426196,
+   "end": 9.5159936,
+   "text": "a hundred and thirty."
+  },
+  {
+   "start": 9.9359912,
+   "end": 10.753616200000002,
+   "text": "Thirteen to one."
+  },
+  {
+   "start": 10.853616200000001,
+   "end": 12.0541152,
+   "text": "Inside, a tiny"
+  },
+  {
+   "start": 12.067699200000002,
+   "end": 13.073156200000001,
+   "text": "planetary gear"
+  },
+  {
+   "start": 13.086740200000001,
+   "end": 13.834032200000001,
+   "text": "cuts it again,"
+  },
+  {
+   "start": 13.9340322,
+   "end": 14.4231572,
+   "text": "up to six"
+  },
+  {
+   "start": 14.436782200000001,
+   "end": 14.8307822,
+   "text": "to one."
+  },
+  {
+   "start": 15.2507798,
+   "end": 15.828070799999999,
+   "text": "Before that,"
+  },
+  {
+   "start": 15.9280708,
+   "end": 16.308529800000002,
+   "text": "the teeth"
+  },
+  {
+   "start": 16.3221128,
+   "end": 17.0014458,
+   "text": "have to meet:"
+  },
+  {
+   "start": 17.1014458,
+   "end": 18.7726538,
+   "text": "with 0.4 millimeters"
+  },
+  {
+   "start": 18.7861958,
+   "end": 19.3840288,
+   "text": "of play,"
+  },
+  {
+   "start": 19.4840288,
+   "end": 20.5030708,
+   "text": "seven times in ten"
+  },
+  {
+   "start": 20.5166538,
+   "end": 21.2503618,
+   "text": "they hit head-on."
+  },
+  {
+   "start": 21.6703594,
+   "end": 22.4921914,
+   "text": "So the solenoid"
+  },
+  {
+   "start": 22.505775399999997,
+   "end": 23.2123174,
+   "text": "keeps pushing,"
+  },
+  {
+   "start": 23.312317399999998,
+   "end": 24.2498164,
+   "text": "the motor turns,"
+  },
+  {
+   "start": 24.349816399999998,
+   "end": 25.287357399999998,
+   "text": "a tooth drops in,"
+  },
+  {
+   "start": 25.3873574,
+   "end": 26.0123994,
+   "text": "and the helix"
+  },
+  {
+   "start": 26.0259824,
+   "end": 26.773232399999998,
+   "text": "screws it home."
+  },
+  {
+   "start": 27.19323,
+   "end": 28.27323,
+   "text": "Then the engine fires,"
+  },
+  {
+   "start": 28.37323,
+   "end": 29.609647,
+   "text": "a much faster motor,"
+  },
+  {
+   "start": 29.709647,
+   "end": 29.913479,
+   "text": "and would"
+  },
+  {
+   "start": 29.927063,
+   "end": 31.149854,
+   "text": "drag it past thirty"
+  },
+  {
+   "start": 31.163438,
+   "end": 32.30473,
+   "text": "thousand rpm."
+  },
+  {
+   "start": 32.7247276,
+   "end": 33.4514766,
+   "text": "That's five hundred"
+  },
+  {
+   "start": 33.4650606,
+   "end": 34.4025186,
+   "text": "turns a second,"
+  },
+  {
+   "start": 34.502518599999995,
+   "end": 35.6166846,
+   "text": "thirty times idle."
+  },
+  {
+   "start": 35.7166846,
+   "end": 36.5726426,
+   "text": "Switch it off?"
+  },
+  {
+   "start": 36.672642599999996,
+   "end": 37.4199336,
+   "text": "Power doesn't"
+  },
+  {
+   "start": 37.433517599999995,
+   "end": 38.3846006,
+   "text": "unbolt the steel."
+  },
+  {
+   "start": 38.8045982,
+   "end": 39.748722199999996,
+   "text": "So stop fighting it:"
+  },
+  {
+   "start": 39.8487222,
+   "end": 40.9492632,
+   "text": "rollers lock one way,"
+  },
+  {
+   "start": 41.0492632,
+   "end": 41.742179199999995,
+   "text": "and roll free"
+  },
+  {
+   "start": 41.7557632,
+   "end": 42.312846199999996,
+   "text": "the other."
+  },
+  {
+   "start": 42.7328438,
+   "end": 43.4831348,
+   "text": "When you let go,"
+  },
+  {
+   "start": 43.583134799999996,
+   "end": 44.9418428,
+   "text": "the solenoid cuts out,"
+  },
+  {
+   "start": 45.0418428,
+   "end": 45.6125098,
+   "text": "and a spring"
+  },
+  {
+   "start": 45.6260928,
+   "end": 46.3869678,
+   "text": "pulls it back."
+  },
+  {
+   "start": 46.806965399999996,
+   "end": 47.4471724,
+   "text": "That's the pinion."
+  },
+  {
+   "start": 47.547172399999994,
+   "end": 48.566213399999995,
+   "text": "That's the ring gear."
+  },
+  {
+   "start": 48.6662134,
+   "end": 49.101004399999994,
+   "text": "That's the"
+  },
+  {
+   "start": 49.114588399999995,
+   "end": 50.09283739999999,
+   "text": "overrunning clutch."
+  },
+  {
+   "start": 50.192837399999995,
+   "end": 50.763462399999995,
+   "text": "So how does"
+  },
+  {
+   "start": 50.7770874,
+   "end": 51.8504624,
+   "text": "a tiny motor spin"
+  },
+  {
+   "start": 51.8640044,
+   "end": 52.5705464,
+   "text": "a whole engine"
+  },
+  {
+   "start": 52.584129399999995,
+   "end": 53.1140044,
+   "text": "and live?"
+  },
+  {
+   "start": 53.21400439999999,
+   "end": 54.1107534,
+   "text": "It out-gears it,"
+  },
+  {
+   "start": 54.210753399999994,
+   "end": 55.026002399999996,
+   "text": "then lets it win\u2026"
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.915120600000001,
+   "narration_en": "You turn the key, and a tiny electric motor spins a heavy engine to life. How?",
+   "source_audio_sha256": "612a4ac972e6a2a3f1051aea1e19b3a82d92905c706e3cafd309bc77fa27e5c1"
+  },
+  {
+   "start": 4.915120600000001,
+   "end": 9.875991200000001,
+   "narration_en": "It doesn't out-muscle the engine. It out-gears it: ten teeth driving a hundred and thirty.",
+   "source_audio_sha256": "46f3ec0df58fbd8d3eefd474eea2d23614f89eac774a28ec3282b2df7cc72b7a"
+  },
+  {
+   "start": 9.875991200000001,
+   "end": 15.190779800000001,
+   "narration_en": "Thirteen to one. Inside, a tiny planetary gear cuts it again, up to six to one.",
+   "source_audio_sha256": "bd45442b4c64d350f1266e4fb1647d4a0c5b24710c17204e2fa576f9805feaa1"
+  },
+  {
+   "start": 15.190779800000001,
+   "end": 21.6103594,
+   "narration_en": "Before that, the teeth have to meet: with 0.4 millimeters of play, seven times in ten they hit head-on.",
+   "source_audio_sha256": "0ece33a076de6cef3f483faf28d7a46635c3f8b20ac69a134efd30ddba3994be"
+  },
+  {
+   "start": 21.6103594,
+   "end": 27.13323,
+   "narration_en": "So the solenoid keeps pushing, the motor turns, a tooth drops in, and the helix screws it home.",
+   "source_audio_sha256": "012c2eddb44a125a3a08ce67477ce920bd1c1883bbd2666f748193ee2fcc9d3c"
+  },
+  {
+   "start": 27.13323,
+   "end": 32.6647276,
+   "narration_en": "Then the engine fires, a much faster motor, and would drag it past thirty thousand rpm.",
+   "source_audio_sha256": "1296d3dcae78373d90f607fcf9f93076bd83a6d31347ca30ca3785d0514d5856"
+  },
+  {
+   "start": 32.6647276,
+   "end": 38.7445982,
+   "narration_en": "That's five hundred turns a second, thirty times idle. Switch it off? Power doesn't unbolt the steel.",
+   "source_audio_sha256": "5cf506b615e1627ea0827f909cd66d9c91790d7599f4d7acee437c6fda87a7b5"
+  },
+  {
+   "start": 38.7445982,
+   "end": 42.6728438,
+   "narration_en": "So stop fighting it: rollers lock one way, and roll free the other.",
+   "source_audio_sha256": "1899c0d2363bbdfea90990ff2903e6b62ae330b92ec9e5fd9645d570a1cf04a2"
+  },
+  {
+   "start": 42.6728438,
+   "end": 46.7469654,
+   "narration_en": "When you let go, the solenoid cuts out, and a spring pulls it back.",
+   "source_audio_sha256": "008a4edba684278ef4a3d1f1964d5b8763ae6d0560996a291e4089a15c562f2e"
+  },
+  {
+   "start": 46.7469654,
+   "end": 55.386,
+   "narration_en": "That's the pinion. That's the ring gear. That's the overrunning clutch. So how does a tiny motor spin a whole engine and live? It out-gears it, then lets it win\u2026",
+   "source_audio_sha256": "b7e30d234da616949cd0d55ba0a71a03b7d5b96ea5203508b3e12d0f00ad964c"
+  }
+ ],
+ "silence_gaps": [
+  0.352083,
+  0.356437,
+  0.312479,
+  0.344292,
+  0.376937,
+  0.332313,
+  0.347438,
+  0.397021,
+  0.393521
+ ],
+ "loudness": {
+  "integrated_lufs": -16.3,
+  "loudness_range_lu": 2.1,
+  "true_peak_dbfs": -1.4,
+  "shot_integrated_lufs": [
+   -16.6,
+   -16.6,
+   -16.8,
+   -16.4,
+   -16.0,
+   -16.1,
+   -16.7,
+   -16.1,
+   -15.4,
+   -16.8,
+   -16.4
+  ]
+ },
+ "production_approved": false,
+ "narration_sha256": "576610c255a0369eafd2483fe787cb71fbc9300bb758b0d8d99d342dfe79ef9a",
+ "first_word_onsets": [
+  0.275,
+  0.27,
+  0.315,
+  0.27,
+  0.27,
+  0.27,
+  0.27,
+  0.27,
+  0.26,
+  0.275
+ ],
+ "voice_onset_s": 0.06,
+ "tail_hold_s": 1.2
+}

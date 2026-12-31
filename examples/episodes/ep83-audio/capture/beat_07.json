@@ -1,0 +1,96 @@
+{
+  "text": "That's five hundred turns a second \u2014 thirty times idle. Switch it off? Power doesn't unbolt the steel.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.37175
+    },
+    {
+      "text": "five",
+      "start": 0.385333,
+      "end": 0.697833
+    },
+    {
+      "text": "hundred",
+      "start": 0.711416,
+      "end": 0.996749
+    },
+    {
+      "text": "turns",
+      "start": 1.010333,
+      "end": 1.336416
+    },
+    {
+      "text": "a",
+      "start": 1.35,
+      "end": 1.404333
+    },
+    {
+      "text": "second",
+      "start": 1.417916,
+      "end": 1.947791
+    },
+    {
+      "text": "thirty",
+      "start": 2.301083,
+      "end": 2.599999
+    },
+    {
+      "text": "times",
+      "start": 2.613583,
+      "end": 3.007624
+    },
+    {
+      "text": "idle",
+      "start": 3.021208,
+      "end": 3.415249
+    },
+    {
+      "text": "Switch",
+      "start": 3.813583,
+      "end": 4.180416
+    },
+    {
+      "text": "it",
+      "start": 4.194041,
+      "end": 4.275582
+    },
+    {
+      "text": "off",
+      "start": 4.289125,
+      "end": 4.669541
+    },
+    {
+      "text": "Power",
+      "start": 5.063583,
+      "end": 5.498374
+    },
+    {
+      "text": "doesn't",
+      "start": 5.511958,
+      "end": 5.810874
+    },
+    {
+      "text": "unbolt",
+      "start": 5.824458,
+      "end": 6.204874
+    },
+    {
+      "text": "the",
+      "start": 6.218458,
+      "end": 6.286374
+    },
+    {
+      "text": "steel",
+      "start": 6.3,
+      "end": 6.775541
+    }
+  ],
+  "duration": 7.176,
+  "audio_sha256": "72b40ad3faa2f96ba0d80b740cd05441bf319f3ad8126dd4a21307aa0b6642c4",
+  "available_seconds": 5.850000000000001,
+  "fits": false
+}

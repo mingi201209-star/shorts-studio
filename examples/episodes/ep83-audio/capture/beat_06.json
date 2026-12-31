@@ -1,0 +1,91 @@
+{
+  "text": "Then the engine fires \u2014 a much faster motor \u2014 and would drag it past thirty thousand rpm.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Then",
+      "start": 0.1,
+      "end": 0.344583
+    },
+    {
+      "text": "the",
+      "start": 0.358166,
+      "end": 0.439707
+    },
+    {
+      "text": "engine",
+      "start": 0.45325,
+      "end": 0.8065
+    },
+    {
+      "text": "fires",
+      "start": 0.820125,
+      "end": 1.35
+    },
+    {
+      "text": "a",
+      "start": 1.553791,
+      "end": 1.580957
+    },
+    {
+      "text": "much",
+      "start": 1.594583,
+      "end": 1.920666
+    },
+    {
+      "text": "faster",
+      "start": 1.93425,
+      "end": 2.423375
+    },
+    {
+      "text": "motor",
+      "start": 2.436958,
+      "end": 2.790208
+    },
+    {
+      "text": "and",
+      "start": 3.089125,
+      "end": 3.157041
+    },
+    {
+      "text": "would",
+      "start": 3.170666,
+      "end": 3.292957
+    },
+    {
+      "text": "drag",
+      "start": 3.306541,
+      "end": 3.700582
+    },
+    {
+      "text": "it",
+      "start": 3.714125,
+      "end": 3.795666
+    },
+    {
+      "text": "past",
+      "start": 3.80925,
+      "end": 4.176083
+    },
+    {
+      "text": "thirty",
+      "start": 4.189666,
+      "end": 4.529332
+    },
+    {
+      "text": "thousand",
+      "start": 4.542916,
+      "end": 5.004874
+    },
+    {
+      "text": "rpm",
+      "start": 5.018458,
+      "end": 5.684208
+    }
+  ],
+  "duration": 6.096,
+  "audio_sha256": "b2ff84415b20fdcb174e1906e45e593634ad93a23f23d376e75306abd7619ddd",
+  "available_seconds": 4.989999999999998,
+  "fits": false
+}

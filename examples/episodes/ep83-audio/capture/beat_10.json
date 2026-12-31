@@ -1,0 +1,161 @@
+{
+  "text": "That's the pinion. That's the ring gear. That's the overrunning clutch. So how does a tiny motor spin a whole engine and live? It out-gears it \u2014 then lets it win\u2026",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.358166
+    },
+    {
+      "text": "the",
+      "start": 0.37175,
+      "end": 0.466875
+    },
+    {
+      "text": "pinion",
+      "start": 0.480416,
+      "end": 0.915207
+    },
+    {
+      "text": "That's",
+      "start": 1.313583,
+      "end": 1.612499
+    },
+    {
+      "text": "the",
+      "start": 1.626083,
+      "end": 1.734791
+    },
+    {
+      "text": "ring",
+      "start": 1.748375,
+      "end": 1.925
+    },
+    {
+      "text": "gear",
+      "start": 1.938583,
+      "end": 2.332624
+    },
+    {
+      "text": "That's",
+      "start": 2.726625,
+      "end": 3.011958
+    },
+    {
+      "text": "the",
+      "start": 3.025541,
+      "end": 3.161416
+    },
+    {
+      "text": "overrunning",
+      "start": 3.175,
+      "end": 3.664125
+    },
+    {
+      "text": "clutch",
+      "start": 3.677708,
+      "end": 4.153249
+    },
+    {
+      "text": "So",
+      "start": 4.547291,
+      "end": 4.805457
+    },
+    {
+      "text": "how",
+      "start": 4.819041,
+      "end": 4.954916
+    },
+    {
+      "text": "does",
+      "start": 4.968458,
+      "end": 5.117916
+    },
+    {
+      "text": "a",
+      "start": 5.131541,
+      "end": 5.199457
+    },
+    {
+      "text": "tiny",
+      "start": 5.213041,
+      "end": 5.566291
+    },
+    {
+      "text": "motor",
+      "start": 5.579875,
+      "end": 5.933125
+    },
+    {
+      "text": "spin",
+      "start": 5.94675,
+      "end": 6.204916
+    },
+    {
+      "text": "a",
+      "start": 6.218458,
+      "end": 6.245624
+    },
+    {
+      "text": "whole",
+      "start": 6.25925,
+      "end": 6.598916
+    },
+    {
+      "text": "engine",
+      "start": 6.6125,
+      "end": 6.925
+    },
+    {
+      "text": "and",
+      "start": 6.938583,
+      "end": 7.088041
+    },
+    {
+      "text": "live",
+      "start": 7.101625,
+      "end": 7.468458
+    },
+    {
+      "text": "It",
+      "start": 7.8625,
+      "end": 8.052708
+    },
+    {
+      "text": "out-gears",
+      "start": 8.066291,
+      "end": 8.623374
+    },
+    {
+      "text": "it",
+      "start": 8.636958,
+      "end": 8.759249
+    },
+    {
+      "text": "then",
+      "start": 9.15325,
+      "end": 9.302708
+    },
+    {
+      "text": "lets",
+      "start": 9.316291,
+      "end": 9.520082
+    },
+    {
+      "text": "it",
+      "start": 9.533708,
+      "end": 9.655999
+    },
+    {
+      "text": "win",
+      "start": 9.669583,
+      "end": 9.968499
+    }
+  ],
+  "duration": 10.8,
+  "audio_sha256": "aea054193c1f0eb75f886ae79ce491edba51331cd412a5e4841e1e53441fe9d9",
+  "available_seconds": 9.29,
+  "fits": false
+}

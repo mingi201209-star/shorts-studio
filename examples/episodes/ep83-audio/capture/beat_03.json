@@ -1,0 +1,91 @@
+{
+  "text": "Thirteen to one. Inside, a tiny planetary gear cuts it again \u2014 up to six to one.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Thirteen",
+      "start": 0.1,
+      "end": 0.68425
+    },
+    {
+      "text": "to",
+      "start": 0.697833,
+      "end": 0.806541
+    },
+    {
+      "text": "one",
+      "start": 0.820125,
+      "end": 1.132625
+    },
+    {
+      "text": "Inside",
+      "start": 1.530958,
+      "end": 2.223874
+    },
+    {
+      "text": "a",
+      "start": 2.658708,
+      "end": 2.699458
+    },
+    {
+      "text": "tiny",
+      "start": 2.713041,
+      "end": 3.066291
+    },
+    {
+      "text": "planetary",
+      "start": 3.079875,
+      "end": 3.772791
+    },
+    {
+      "text": "gear",
+      "start": 3.786416,
+      "end": 4.085332
+    },
+    {
+      "text": "cuts",
+      "start": 4.098916,
+      "end": 4.329874
+    },
+    {
+      "text": "it",
+      "start": 4.343458,
+      "end": 4.411374
+    },
+    {
+      "text": "again",
+      "start": 4.425,
+      "end": 4.846208
+    },
+    {
+      "text": "up",
+      "start": 5.253791,
+      "end": 5.335332
+    },
+    {
+      "text": "to",
+      "start": 5.348916,
+      "end": 5.416832
+    },
+    {
+      "text": "six",
+      "start": 5.430416,
+      "end": 5.742916
+    },
+    {
+      "text": "to",
+      "start": 5.756541,
+      "end": 5.851666
+    },
+    {
+      "text": "one",
+      "start": 5.865208,
+      "end": 6.150541
+    }
+  ],
+  "duration": 6.552,
+  "audio_sha256": "e9f4b269941155314e037531be09c4597ec4cff2985c048c08b8b492abaeaa39",
+  "available_seconds": 4.620000000000001,
+  "fits": false
+}

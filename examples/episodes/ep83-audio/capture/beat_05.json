@@ -1,0 +1,101 @@
+{
+  "text": "So the solenoid keeps pushing, the motor turns, a tooth drops in \u2014 and the helix screws it home.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.330958
+    },
+    {
+      "text": "the",
+      "start": 0.344583,
+      "end": 0.426124
+    },
+    {
+      "text": "solenoid",
+      "start": 0.439666,
+      "end": 1.091832
+    },
+    {
+      "text": "keeps",
+      "start": 1.105416,
+      "end": 1.336374
+    },
+    {
+      "text": "pushing",
+      "start": 1.35,
+      "end": 1.811958
+    },
+    {
+      "text": "the",
+      "start": 2.083708,
+      "end": 2.165249
+    },
+    {
+      "text": "motor",
+      "start": 2.178791,
+      "end": 2.532041
+    },
+    {
+      "text": "turns",
+      "start": 2.545666,
+      "end": 3.021207
+    },
+    {
+      "text": "a",
+      "start": 3.279333,
+      "end": 3.320083
+    },
+    {
+      "text": "tooth",
+      "start": 3.333708,
+      "end": 3.578291
+    },
+    {
+      "text": "drops",
+      "start": 3.591833,
+      "end": 3.958666
+    },
+    {
+      "text": "in",
+      "start": 3.972291,
+      "end": 4.216874
+    },
+    {
+      "text": "and",
+      "start": 4.542916,
+      "end": 4.624457
+    },
+    {
+      "text": "the",
+      "start": 4.638041,
+      "end": 4.705957
+    },
+    {
+      "text": "helix",
+      "start": 4.719583,
+      "end": 5.167958
+    },
+    {
+      "text": "screws",
+      "start": 5.181541,
+      "end": 5.480457
+    },
+    {
+      "text": "it",
+      "start": 5.494041,
+      "end": 5.575582
+    },
+    {
+      "text": "home",
+      "start": 5.589125,
+      "end": 5.928791
+    }
+  ],
+  "duration": 6.336,
+  "audio_sha256": "9acfc03efc9d942596b0204dbab8e5ebdc1f5994343579b8e78dd7f715c77ec1",
+  "available_seconds": 5.520000000000003,
+  "fits": false
+}

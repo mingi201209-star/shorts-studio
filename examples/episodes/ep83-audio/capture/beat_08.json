@@ -1,0 +1,76 @@
+{
+  "text": "So stop fighting it: rollers lock one way, and roll free the other.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "So",
+      "start": 0.1,
+      "end": 0.37175
+    },
+    {
+      "text": "stop",
+      "start": 0.385333,
+      "end": 0.684249
+    },
+    {
+      "text": "fighting",
+      "start": 0.697833,
+      "end": 1.091874
+    },
+    {
+      "text": "it",
+      "start": 1.105416,
+      "end": 1.214124
+    },
+    {
+      "text": "rollers",
+      "start": 1.6625,
+      "end": 2.01575
+    },
+    {
+      "text": "lock",
+      "start": 2.029333,
+      "end": 2.273916
+    },
+    {
+      "text": "one",
+      "start": 2.2875,
+      "end": 2.504875
+    },
+    {
+      "text": "way",
+      "start": 2.518458,
+      "end": 2.763041
+    },
+    {
+      "text": "and",
+      "start": 3.007625,
+      "end": 3.18425
+    },
+    {
+      "text": "roll",
+      "start": 3.197833,
+      "end": 3.455999
+    },
+    {
+      "text": "free",
+      "start": 3.469583,
+      "end": 3.700541
+    },
+    {
+      "text": "the",
+      "start": 3.714125,
+      "end": 3.836416
+    },
+    {
+      "text": "other",
+      "start": 3.85,
+      "end": 4.271208
+    }
+  ],
+  "duration": 4.68,
+  "audio_sha256": "bcbe0deb1e6f2f7788f12dca3100dcb02a35de7ed569d175e98f78d6d1bbae42",
+  "available_seconds": 3.9100000000000037,
+  "fits": false
+}

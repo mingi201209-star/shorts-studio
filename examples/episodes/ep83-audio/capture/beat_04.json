@@ -1,0 +1,106 @@
+{
+  "text": "Before that, the teeth have to meet: with 0.4 millimeters of play, seven times in ten they hit head-on.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Before",
+      "start": 0.1,
+      "end": 0.548375
+    },
+    {
+      "text": "that",
+      "start": 0.561958,
+      "end": 0.847291
+    },
+    {
+      "text": "the",
+      "start": 1.064666,
+      "end": 1.159791
+    },
+    {
+      "text": "teeth",
+      "start": 1.173375,
+      "end": 1.445125
+    },
+    {
+      "text": "have",
+      "start": 1.458708,
+      "end": 1.676083
+    },
+    {
+      "text": "to",
+      "start": 1.689666,
+      "end": 1.784791
+    },
+    {
+      "text": "meet",
+      "start": 1.798375,
+      "end": 2.138041
+    },
+    {
+      "text": "with",
+      "start": 2.545666,
+      "end": 2.681541
+    },
+    {
+      "text": "0.4",
+      "start": 2.695125,
+      "end": 3.632624
+    },
+    {
+      "text": "millimeters",
+      "start": 3.646208,
+      "end": 4.216874
+    },
+    {
+      "text": "of",
+      "start": 4.230416,
+      "end": 4.339124
+    },
+    {
+      "text": "play",
+      "start": 4.352708,
+      "end": 4.828249
+    },
+    {
+      "text": "seven",
+      "start": 5.167916,
+      "end": 5.453249
+    },
+    {
+      "text": "times",
+      "start": 5.466833,
+      "end": 5.820083
+    },
+    {
+      "text": "in",
+      "start": 5.833708,
+      "end": 5.928833
+    },
+    {
+      "text": "ten",
+      "start": 5.942375,
+      "end": 6.186958
+    },
+    {
+      "text": "they",
+      "start": 6.200541,
+      "end": 6.282082
+    },
+    {
+      "text": "hit",
+      "start": 6.295666,
+      "end": 6.445124
+    },
+    {
+      "text": "head-on",
+      "start": 6.458708,
+      "end": 6.934249
+    }
+  ],
+  "duration": 7.344,
+  "audio_sha256": "06caab7878dbe420f189c127074bd2a3de753eca8b56bab252733d489871d915",
+  "available_seconds": 5.960000000000001,
+  "fits": false
+}

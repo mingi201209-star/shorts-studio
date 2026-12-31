@@ -1,0 +1,81 @@
+{
+  "text": "When you let go, the solenoid cuts out, and a spring pulls it back.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "When",
+      "start": 0.1,
+      "end": 0.303791
+    },
+    {
+      "text": "you",
+      "start": 0.317375,
+      "end": 0.398916
+    },
+    {
+      "text": "let",
+      "start": 0.4125,
+      "end": 0.616291
+    },
+    {
+      "text": "go",
+      "start": 0.629875,
+      "end": 1.010291
+    },
+    {
+      "text": "the",
+      "start": 1.254875,
+      "end": 1.363583
+    },
+    {
+      "text": "solenoid",
+      "start": 1.377166,
+      "end": 2.015749
+    },
+    {
+      "text": "cuts",
+      "start": 2.029333,
+      "end": 2.328249
+    },
+    {
+      "text": "out",
+      "start": 2.341833,
+      "end": 2.613583
+    },
+    {
+      "text": "and",
+      "start": 2.939666,
+      "end": 3.021207
+    },
+    {
+      "text": "a",
+      "start": 3.034791,
+      "end": 3.075541
+    },
+    {
+      "text": "spring",
+      "start": 3.089125,
+      "end": 3.510333
+    },
+    {
+      "text": "pulls",
+      "start": 3.523916,
+      "end": 3.768499
+    },
+    {
+      "text": "it",
+      "start": 3.782083,
+      "end": 3.877208
+    },
+    {
+      "text": "back",
+      "start": 3.89075,
+      "end": 4.284791
+    }
+  ],
+  "duration": 4.704,
+  "audio_sha256": "fddd65ba6b839f3699922b134fa2dab1c57ff67197f81ac2fa79c2b7f7f24c21",
+  "available_seconds": 3.950000000000003,
+  "fits": false
+}
