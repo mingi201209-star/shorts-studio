@@ -1080,6 +1080,17 @@ def test_the_silent_review_writes_no_words(monkeypatch):
     review.picture(Image.new("RGB", review.SIZE, (80, 80, 80)), tl.frame_state(0), {})
 
 
+def test_the_silent_review_reads_the_rendered_records():
+    """The assembled frames carry the renderer's record (the shot's own numbers and a say-show row under "show"), not a timeline state:
+    visible_action has to read those too (the first silent review's assembly stopped there on the pose keys it does not carry)."""
+    from benchmarks.lift_axle import assemble_lift_axle_film as film
+
+    keys = ("t", "cam", "set", "segment", "u", "card", "events", "measure", "flow", *tl.ACTS)
+    frames = [dict(frame=f, segment=st["segment"], parts=[dict({k: st[k] for k in keys}, show={"said": []}, shown=(), points={})])
+              for f, st in enumerate(every_frame())]
+    assert film.visible_action(frames, tl.segments())["status"] == "PASS"
+
+
 def test_review_request_plans_whole_shots():
     from benchmarks.lift_axle import review_request as rr
 
