@@ -13,12 +13,15 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from benchmarks import appearance_guard, hook_gate, part_contact
 from benchmarks import review_ranges as RR
 from . import assemble_starter_pinion_film as film
+from . import starter_pinion_car as car
 from . import starter_pinion_overlay as overlay
+from . import starter_pinion_say_show as say
 from . import starter_pinion_timeline as tl
 from . import render_starter_pinion_film as renderer
 from . import review_request
@@ -140,6 +143,43 @@ def preflight(frames: list[dict]) -> dict:
     return {"opening_hook": opening, "loop": loop}
 
 
+LAMP_DROP = 0.30  # what the starter's draw takes off the near headlamp's light, at least, as the picture shows it
+
+
+def lens_px(f: int, size=SIZE) -> np.ndarray:
+    """Where the near headlamp's lens stands in frame f's picture: its points, in pixels."""
+    st = tl.frame_state(f)
+    (V, F, slots), _, mats = car.parts()["Car lamps"]
+    lens = sorted({i for face, k in zip(F, slots) if mats[k] == "car lens" for i in face if V[i][0] < 0})
+    m = car.body_matrix(st)
+    return say.project(st["cam"], np.asarray(V, float)[lens] @ m[:3, :3].T + m[:3, 3])[0] * size[0] / 1080
+
+
+def lamp_dip(frames: list[dict]) -> dict:
+    """The headlamp's dip read off the pictures themselves: the light on the near lens at frame 0 and at the dip's bottom. (The numbers had said
+    three quarters and the picture showed a twentieth: a lamp that burns out stays white.) Frames carry their picture as `_path`."""
+    have = {fr["frame"]: fr["_path"] for fr in frames}
+    low = sum(tl.DIP) // 2
+    if not {0, low} <= set(have):
+        return RR.not_evaluated(f"frames 0 and {low} are not both here")
+    light = []
+    for f in (0, low):
+        with Image.open(have[f]) as raw:
+            L = np.asarray(raw.convert("RGB"), float) @ (0.2126, 0.7152, 0.0722)
+        x, y = lens_px(f, raw.size).T
+        a, b, cx, cy = (np.ptp(x) / 2, np.ptp(y) / 2, (x.min() + x.max()) / 2, (y.min() + y.max()) / 2)
+        v, u = np.mgrid[:L.shape[0], :L.shape[1]] + 0.5
+        light.append(float(L[((u - cx) / a) ** 2 + ((v - cy) / b) ** 2 < 0.55].mean()))
+    drop = 1.0 - light[1] / light[0]
+    bad = [] if drop >= LAMP_DROP else [f"the lens goes from {light[0]:.0f} to {light[1]:.0f} of 255: {drop:.0%}, less than {LAMP_DROP:.0%}"]
+    return {"status": "FAIL" if bad else "PASS", "problems": bad, "light": [round(v, 1) for v in light], "drop": round(drop, 3)}
+
+
+def stills_checks(frames: list[dict]) -> dict:
+    """What a list of stills can already say: the opening, the loop, the lamp's dip, and on these frames alone clipping, contact and each shot's list."""
+    return {**preflight(frames), "lamp_dip": lamp_dip(frames), "no_clipping": film.no_clipping(frames), "no_floating": part_contact.no_floating(frames), "parts_list": film.parts_list(frames)}
+
+
 def reel_checks(frames: list[dict]) -> dict:
     """The full review's gates on some of its frames. A gate that reads one frame at a time holds for the frames shown; a gate on
     shots is asked only about the shots shown whole; one that needs the film is not evaluated."""
@@ -230,7 +270,7 @@ def build_stills(panels: Path, out: Path, request: dict):
         draw.text((x + 6, y + 5), f"{fr['frame']}  {fr['segment']}", fill=(240, 240, 240))
         shutil.copyfile(fr["_path"], out / Path(fr["_path"]).name)
     sheet.save(out / "ep83-review-stills-sheet.jpg", quality=88)
-    checks = preflight(frames)
+    checks = stills_checks(frames)
     report = dict(level_c="partial", approval_eligible=False, stills=wanted, renderer_source_sha256=sha, preflight=checks)
     (out / "ep83-review-stills-report.json").write_text(json.dumps(report, indent=2))
     appearance_guard.write(map(_looks, frames), out)

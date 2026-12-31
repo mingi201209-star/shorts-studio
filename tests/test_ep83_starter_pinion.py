@@ -26,11 +26,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from benchmarks import part_contact  # noqa: E402
 from benchmarks.detail import gpu_guard as GG  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_assets as assets  # noqa: E402
+from benchmarks.starter_pinion import starter_pinion_body as B  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_car as C  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_geom as G  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_say_show as say  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_sim as sim  # noqa: E402
 from benchmarks.starter_pinion import starter_pinion_timeline as tl  # noqa: E402
+from benchmarks.starter_pinion import starter_pinion_yard as Y  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "benchmarks/starter_pinion"
@@ -41,6 +43,7 @@ EXPERIMENTS = ROOT / "examples/experiments"
 FILM, VERDICT = "examples/experiments/starter-pinion-film-request.json", "docs/episodes/ep83-level-c.json"
 GATES = [fn.__name__ for fn in tl.GATES]
 source = functools.lru_cache(maxsize=None)(lambda name: (PACKAGE / f"{name}.py").read_text())
+CAR_MODULES = ("cut", "car", "body", "cabin", "yard")  # what the opening's car and its yard are made in
 
 
 @functools.lru_cache(maxsize=None)
@@ -72,7 +75,7 @@ SCRIPT = [
     "That's the pinion. That's the ring gear. That's the overrunning clutch. So how does a tiny motor spin a whole engine and live? It out-gears it \u2014 then lets it win\u2026",
 ]
 CARDS = {
-    "30,000+ RPM": "HIGH-SPEED STARTER · US9188097B2", "13 : 1": "130 : 10 TEETH", "3.3\u20136 : 1": "PLANETARY REDUCTION · BOSCH", "0.4 MM PLAY": "BOSCH YELLOW JACKETS", "70% HEAD-ON": "TOOTH-ON-TOOTH · BOSCH", "HELICAL SPLINE": "",
+    "30,000+ RPM": "HIGH-SPEED STARTER · US9188097B2", "13 : 1": "ABOUT 130 : 10 · BOSCH", "3.3\u20136 : 1": "PLANETARY REDUCTION · BOSCH", "0.4 MM PLAY": "BOSCH YELLOW JACKETS", "70% HEAD-ON": "TOOTH-ON-TOOTH · BOSCH", "HELICAL SPLINE": "",
     "500 TURNS / SECOND": "30,000 ÷ 60", "\u2248 30\u00d7 IDLE": "IDLE 700\u20131,200 RPM · MAHLE", "PINION": "", "RING GEAR": "", "OVERRUNNING CLUTCH": "",
 }
 
@@ -130,7 +133,8 @@ def test_the_numbers_said_are_the_numbers_drawn():
     assert G.PLAY == 0.4
     s = shot("G1-500")
     assert abs((s[-1]["counted"] - s[0]["counted"]) / (s[-1]["t"] - s[0]["t"]) - 500) < 1
-    assert abs(shot("G2-idle")[-1]["idle"] * 1200 - 1000) < 1, "the idle needle stands at a thousand"
+    end = shot("G2-idle")[-1]
+    assert abs(end["idle"] / G.rev_share(1000.0) - 1) < 1e-6 and abs(end["rpm"] / G.rev_share(30000.0) - 1) < 0.10, "the idle needle stands at a thousand, the other at thirty thousand"
 
 
 def test_every_sentence_has_a_source():
@@ -495,6 +499,371 @@ def test_no_tooth_is_in_a_tooth_on_any_frame():
     assert len(seen) > 100 and not bad, bad[:8]
 
 
+# ---------------------------------------------------------------- the first review of the stills (2026-12-31): seventeen things, each held by a test
+
+
+def within(R, P):
+    """Which of the places R (..., n, 2) lie inside the closed outlines P (..., m, 2)."""
+    x, y, odd = R[..., 0], R[..., 1], np.zeros(R.shape[:-1], bool)
+    for k in range(P.shape[-2]):
+        a, b = P[..., k - 1, :][..., None, :], P[..., k, :][..., None, :]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            odd ^= ((a[..., 1] > y) != (b[..., 1] > y)) & (x < a[..., 0] + (y - a[..., 1]) * (b[..., 0] - a[..., 0]) / (b[..., 1] - a[..., 1]))
+    return odd
+
+
+def twice(V, F, off, least):
+    """[(area, where)]: faces of one mesh that lie in one plane, look the same way and cover each other, in the mesh's own unit: two skins in
+    one place, drawn as a black patch, which no gate sees because both belong to one part. off: how near counts as one plane."""
+    V, size = np.asarray(V, float), np.fromiter(map(len, F), int, len(F))
+    at, first = np.fromiter((i for f in F for i in f), int, int(size.sum())), np.concatenate([[0], np.cumsum(size)[:-1]])
+    nxt = np.arange(1, len(at) + 1)
+    nxt[first + size - 1] = first
+    mid = np.add.reduceat(V[at], first) / size[:, None]
+    arm = V[at] - np.repeat(mid, size, 0)
+    n = np.add.reduceat(np.cross(arm, arm[nxt]), first) / 2
+    area = np.linalg.norm(n, axis=1)
+    n = n / np.maximum(area, 1e-30)[:, None]
+    lo, hi, d = np.minimum.reduceat(V[at], first), np.maximum.reduceat(V[at], first), (n * mid).sum(1)
+    s = np.where(area > least)[0]
+    s = s[np.argsort(d[s])]
+    plane, i, k, pairs = d[s], np.arange(len(s)), 0, [np.empty((0, 2), int)]
+    while len(i):
+        k += 1
+        i = i[i + k < len(s)]
+        i = i[plane[i + k] - plane[i] < off]  # (sorted: whoever is too far from his k-th neighbour is too far from the next one)
+        a, b = s[i], s[i + k]
+        ok = (np.minimum(hi[a], hi[b]) - np.maximum(lo[a], lo[b]) > -off).all(1) & ((n[a] * n[b]).sum(1) > 0.99995)
+        pairs.append(np.stack([a[ok], b[ok]], 1))
+    pairs, out, rng = np.concatenate(pairs), [], np.random.default_rng(3)
+    wide = int(size.max())
+    for m in sorted({max(3, min(wide, x)) for x in (4, 12, wide)}):  # (small faces together, big ones after them)
+        most = size[pairs].max(1) if len(pairs) else np.empty(0, int)
+        now, pairs = pairs[most <= m], pairs[most > m]
+        step = max(1, 1200000 // (m * 64))
+        for c in range(0, len(now), step):
+            a, b = now[c:c + step].T
+            P, Q = (V[at[first[f][:, None] + np.minimum(np.arange(m), size[f][:, None] - 1)]] for f in (a, b))
+            u = P[:, 1] - P[:, 0]
+            u = u / np.linalg.norm(u, axis=1)[:, None]
+            w = np.cross(n[a], u)
+            flat = np.abs(np.einsum("ijk,ik->ij", Q - P[:, :1], n[a])).max(1) <= off
+            p, q = (np.stack([np.einsum("ijk,ik->ij", X, u), np.einsum("ijk,ik->ij", X, w)], -1) for X in (P, Q))
+            l, h = np.maximum(p.min(1), q.min(1)), np.minimum(p.max(1), q.max(1))
+            box = np.prod(np.maximum(h - l, 0.0), axis=1)
+            ok, both = np.where(flat & (box > least))[0], np.empty(0)
+            for tries, floor in ((64, 0.0), (1024, least)):  # (a quick look, and a good one at what it found)
+                if len(ok):
+                    R = l[ok, None] + (h - l)[ok, None] * rng.random((len(ok), tries, 2))
+                    both = (within(R, p[ok]) & within(R, q[ok])).mean(1) * box[ok]
+                    ok, both = ok[both > floor], both[both > floor]
+            out += [(float(v), tuple(np.round(mid[a[o]], 4).tolist())) for v, o in zip(both, ok)]
+    return sorted(out, reverse=True)
+
+
+def segments_through(A, B, V, T):
+    """For every line from A[i] to B[i]: the shares of the way at which it goes through the triangles T of V (inf: past it)."""
+    p, u, v = V[T[:, 0]], V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]
+    out = np.full(len(A), np.inf)
+    for i, (o, d) in enumerate(zip(A, B - A)):
+        h = np.cross(d, v)
+        det = (u * h).sum(1)
+        det = np.where(np.abs(det) < 1e-15, 1e-15, det)
+        s = o - p
+        x, q = (s * h).sum(1) / det, np.cross(s, u)
+        y, z = (q @ d) / det, (v * q).sum(1) / det
+        hit = (x >= 0) & (y >= 0) & (x + y <= 1) & (z > 1e-6)
+        out[i] = z[hit].min() if hit.any() else np.inf
+    return out
+
+
+def triangles(F, slots=None, want=None):
+    return np.array([(f[0], f[i], f[i + 1]) for f, k in zip(F, slots if slots is not None else [0] * len(F)) if want is None or k in want for i in range(1, len(f) - 1)])
+
+
+def beside(P, V, T):
+    """The least distance from the points P to the triangles T of V."""
+    a, b, c = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+    least = np.inf
+    for p in P:
+        for q0, q1 in ((a, b), (b, c), (c, a)):
+            d = q1 - q0
+            t = np.clip(((p - q0) * d).sum(1) / np.maximum((d * d).sum(1), 1e-18), 0, 1)
+            least = min(least, np.linalg.norm(q0 + t[:, None] * d - p, axis=1).min())
+        n = np.cross(b - a, c - a)
+        n = n / np.maximum(np.linalg.norm(n, axis=1), 1e-18)[:, None]
+        h = ((p - a) * n).sum(1)
+        q = p - h[:, None] * n
+        side = [(np.cross(q1 - q0, q - q0) * n).sum(1) >= 0 for q0, q1 in ((a, b), (b, c), (c, a))]
+        over = side[0] & side[1] & side[2]
+        if over.any():
+            least = min(least, np.abs(h[over]).min())
+    return least
+
+
+def in_car(name, *slots):
+    """(V, triangles) of a car part in the car's frame, of some of its materials."""
+    (V, F, k), _, mats = C.parts()[name]
+    return np.asarray(V, float), triangles(F, k, {mats.index(m) for m in slots} if slots else None)
+
+
+def constant(name, module="starter_pinion_set"):
+    """A constant of a module that only Blender can read."""
+    return eval(re.search(rf"^{name} = (.+?)(?:  #.*)?$", source(module), re.M)[1], {"dict": dict})
+
+
+def body(name, module="starter_pinion_set"):
+    """A function's text."""
+    return re.search(rf"^def {name}\(.*?(?=^(?:def|class|[A-Z_]+ =|# -----)|\Z)", source(module), re.M | re.S)[0]
+
+
+def test_the_paint_has_an_orange_peel():
+    peel, paint = constant("PEEL"), body("_paint")
+    assert 350 <= peel["scale"] <= 450 and 0.000015 <= peel["height"] <= 0.00003 and 0.05 <= peel["strength"] <= 0.10
+    assert '"Coat Normal"' in body("_coat_normal") and "_coat_normal(" in paint and "_skin(" in paint
+    assert re.search(r"^COAT_ROUGH, DUST = 0\.05, 0\.55$", source("starter_pinion_set"), re.M) and "COAT_ROUGH" in paint and "DUST" in paint
+
+
+def test_a_shut_line_is_a_groove():
+    """3.5-4 mm wide, 6 mm deep, dark in it, and the bonnet's a curve. (They had been black tape 0.6 mm over the paint.)"""
+    wide, deep, _ = B.SHUT
+    assert 0.0035 <= wide <= 0.004 and deep == 0.006
+    V, T = in_car("Car body", "car seam")
+    P = V[np.unique(T)]
+    P = P[(P[:, 0] > 0.70) & (np.abs(P[:, 1]) < 0.60) & (P[:, 2] > 0.33) & (P[:, 2] < 0.70)]  # (the doors' upright lines on one side)
+    skin, _ = B.caster("side").at(P[:, 1:])
+    under = skin[:, 0] - P[:, 0]
+    assert len(P) > 40 and 0.0050 < under.max() < 0.0075 and under.min() > 0.0003, "all of the dark lies under the skin, its floor 6 mm"
+    line = np.asarray(B._bonnet(), float)
+    d = np.diff(line, axis=0)
+    turn = np.degrees(np.abs((np.diff(np.unwrap(np.arctan2(d[:, 1], d[:, 0]))))))
+    assert turn.max() < 8 and turn.sum() > 70, "no corner in it"
+
+
+def test_the_lamps_are_lamps():
+    """A lens and a strip that do not burn out, a bowl that mirrors, a clear cover in front."""
+    assert constant("LAMP_LIGHT, STRIP_LIGHT") == (2.5, 1.5)
+    V, lens = in_car("Car lamps", "car lens")
+    _, bowl = in_car("Car lamps", "car reflector")
+    W, cover = in_car("Car glass", "car cover")
+    assert len(lens) > 100 and len(bowl) > 100 and {"car lamp house", "car satin", "car amber", "car chrome"} <= set(C.parts()["Car lamps"][2])
+    for T in (lens, bowl):
+        P = V[T].mean(1)
+        P = P[P[:, 0] > 0][::7]
+        assert (segments_through(P, P + np.array([0.35, -1.0, 0.0]) * 0.3, W, cover) < np.inf).mean() > 0.95, "the cover stands before all of it"
+
+
+def test_the_nose_has_depth():
+    """Mesh cells 30 mm deep and more behind both openings, a chrome strip, a fog lamp on each side, a plate in a frame with two bolts and no letter."""
+    V, T = in_car("Car trim", "car mesh")
+    deep = V[T][:, :, 1].max(1) - V[T][:, :, 1].min(1)
+    assert np.median(deep[deep > 0.01]) >= 0.030
+    for lo, hi in ((0.29, 0.45), (0.58, 0.70)):
+        P = V[T].mean(1)
+        assert ((P[:, 2] > lo) & (P[:, 2] < hi)).sum() > 400, "one net in the lower opening, one in the upper"
+    V, T = in_car("Car trim", "car chrome")
+    assert np.ptp(V[T][:, :, 0]) > 0.6
+    V, T = in_car("Car trim", "car reflector")
+    x = V[T].mean(1)[:, 0]
+    assert (x > 0.4).sum() > 50 and (x < -0.4).sum() > 50, "a fog lamp on both sides"
+    V, T = in_car("Car trim", "car plate")
+    P = V[np.unique(T)]
+    assert np.ptp(P[:, 0]) > 0.45 and np.ptp(P[:, 2]) > 0.09 and len(P) < 200, "an empty plate"
+    V, T = in_car("Car trim", "car zinc")
+    P = V[T].mean(1)
+    P = P[(P[:, 1] < -1.94) & (np.abs(P[:, 2] - B.PLATE[2]) < 0.02)]
+    assert (P[:, 0] > 0.15).any() and (P[:, 0] < -0.15).any(), "its two bolts"
+
+
+def test_the_glass_is_glass():
+    """Clear, 4.5 mm thick, sunk 3.5 mm into 11 mm of rubber, on every side; and light may go through all the panes in its way."""
+    assert constant("GLASS") == dict(transmission_weight=1.0, ior=1.5) and "**GLASS" in body("_glass")
+    assert 0.003 <= B.SUNK <= 0.004 and 0.004 <= B.PANE <= 0.005 and 0.010 <= np.ptp([p[0] for p in B.RUBBER]) <= 0.012
+    assert re.search(r"transmission_bounces.*= 9, 6, 4, 3\b", source("render_starter_pinion_film"))
+    assert set(B.PANES) == {"front door", "rear door", "quarter"} and '"car glass": _skin(_glass(' in source("starter_pinion_set")
+    V, T = in_car("Car glass", "car glass")
+    P = V[T].mean(1)
+    assert all(on.sum() > 200 for on in ((P[:, 1] < -0.09) & (np.abs(P[:, 0]) < 0.6), P[:, 1] > 1.46, P[:, 0] > 0.60, P[:, 0] < -0.60)), "windscreen, rear window, both sides"
+
+
+def test_the_cabin_is_seen_through_the_windscreen():
+    """From the opening's lens through the glass: seats, dashboard, wheel and mirror stand where the black sheet was. They are on every list that has the car."""
+    for label, want in tl.MANIFEST.items():
+        assert not "Car body" in want or {"Car glass", "Car cabin", "Car frame"} <= want, label
+    assert {"Car glass", "Car cabin"} <= set(C.BODY) and re.search(r"^CLEARS = .*C\.BODY.*Car frame", source("starter_pinion_set"), re.M), "they clear away with the skin"
+    eye = np.asarray(every_frame()[0]["cam"]["loc"]) - C.AT
+    V, T = in_car("Car glass", "car glass")
+    P = V[T].mean(1)
+    P = P[(P[:, 1] < -0.09) & (np.abs(P[:, 0]) < 0.55)]
+    P = P[::len(P) // 40]
+    E, far = np.tile(eye, (len(P), 1)), eye + 1.55 * (P - eye)
+    solid = {n: segments_through(E, far, *in_car(n)) for n in ("Car cabin", "Car body")}
+    through = solid["Car cabin"] < np.minimum(solid["Car body"], np.inf)
+    assert len(P) > 30 and through.mean() > 0.6, f"{through.mean():.0%} of the windscreen shows the cabin"
+    (V, F, k), _, mats = C.parts()["Car cabin"]
+    assert {mats[i] for i in set(k)} == {"cabin dark", "cabin cloth", "car black", "seat cloth", "car zinc"}
+
+
+def test_the_wall_has_seen_weather():
+    text = body("_render")
+    assert "WW._mix(mt, 0.30, pic," in text and all(w in text for w in ("_drips()", "crack", "splash"))
+    assert "C.Y.WINDOWS" in body("_drips"), "water runs from the sills that are there"
+    y = Y.WALL_Y
+    V, glass = in_car("House", "house glass")
+    _, cloth = in_car("House", "curtain")
+    for a, b, c, d in Y.WINDOWS:
+        here = lambda T: V[T].mean(1)[((V[T].mean(1) - (a, 0, c) > 0) & (V[T].mean(1) - (b, 99, d) < 0)).all(1)]  # noqa: E731
+        assert len(here(glass)) and here(glass)[:, 1].min() > y + 0.06, "the pane stands in the wall's depth"
+        assert len(here(cloth)) > 200 and here(cloth)[:, 1].min() > here(glass)[:, 1].max(), "a curtain behind it"
+
+
+@pytest.mark.parametrize("name", [*G.parts(), *C.parts()])
+def test_nothing_stands_twice_in_one_place(name):
+    """(A garage frame 5 mm over its opening, posts through their rails, a housing's two skins: black bars and squares on the picture.)"""
+    lib = G if name in G.parts() else C
+    V, F, _ = lib.parts()[name][0]
+    found = twice(V, F, *((0.004, 0.05) if lib is G else (2e-5, 4e-6)))
+    assert not found, f"{len(found)} patches, the largest {found[0][0]:.3g} at {found[0][1]}"
+
+
+def test_two_skins_in_one_place_are_found():
+    from benchmarks.muffler_drain.muffler_geom import box, join
+
+    post, rail = box((0.0, 0.0, 0.0), (0.10, 0.03, 2.0)), box((0.0, 0.0, 1.9), (1.0, 0.03, 2.0))
+    assert len(twice(*join(post, rail), 2e-5, 4e-6)) >= 2, "a post that runs through its rail"
+    assert not twice(*join(post, box((0.101, 0.0, 1.9), (1.0, 0.03, 2.0))), 2e-5, 4e-6), "one that stops beside it"
+
+
+def test_what_the_lens_sees_close_is_finished():
+    trim, mirrors, wheels, house = (C.parts()[n] for n in ("Car trim", "Car mirrors", "Car wheels", "House"))
+    has = lambda part, *names: all(m in {part[2][k] for k in part[0][2]} for m in names)  # noqa: E731
+    assert has(mirrors, "car mirror", "car amber") and has(wheels, "car zinc", "caliper", "disc steel") and has(trim, "car rubber")
+    assert has(house, "door dark", "bright metal", "lamp glass", "ironware")
+    V, T = in_car("Car body", "car paint")
+    for y, z in B.HANDLES:  # the hollow behind each handle
+        skin = B.caster("side").at([(y, z)])[0][0]
+        near = V[np.unique(T)]
+        near = near[(near[:, 0] > 0) & (np.abs(near[:, 1] - y) < 0.045) & (np.abs(near[:, 2] - z) < 0.016)]
+        assert len(near) and (skin[0] - near[:, 0]).max() > 0.010, "a hand's hollow behind the bar"
+    V, T = in_car("Hedge", "hedge")
+    leaf = V[T].reshape(-1, 3, 3)
+    P = V[np.unique(T)]
+    P = P[P[:, 1] > -8.0]
+    long = np.linalg.norm(leaf - np.roll(leaf, 1, 1), axis=2).max(1)[(leaf[:, :, 1] > -8.0).all(1)]
+    assert 0.025 < np.median(long) < 0.055, "leaves of 3 to 5 cm"
+    tops = [P[(np.abs(P[:, 1] - y) < 0.15)][:, 2].max() for y in np.arange(P[:, 1].min() + 0.3, P[:, 1].max() - 0.3, 0.4)]
+    assert np.ptp(tops) > 0.05, "and no ruled top"
+    V, T = in_car("House", "roof")
+    assert "0.5 * (r % 2)" in source("starter_pinion_yard") and len(T) > 5000, "tile by tile, every other row half a tile over"
+    drive = body("_drive")
+    assert "cloud=0.55" in drive and all(w in drive for w in ("RUTS", "OIL", "joint"))
+
+
+def test_the_cranked_car_shakes_and_its_lamps_go_down_on_the_picture(tmp_path):
+    """The body's swing in pixels with the lens held still, 2-3 times the first cut's; the lamp's dip read off a picture, not off the number."""
+    from PIL import Image
+
+    from benchmarks.starter_pinion import silent_review as review
+
+    P = np.array([(-0.60, -1.93, 0.66, 1.0), (0.60, -1.93, 0.66, 1.0)])
+    y = np.array([say.project(every_frame()[0]["cam"], (C.body_matrix(r) @ P.T).T[:, :3])[0][:, 1] / 2 for r in shot(tl.HOOK)])
+    assert 5.0 <= np.ptp(y, axis=0).min() / 2 and np.ptp(y, axis=0).max() / 2 <= 9.0, "half its swing, pixels of the 540 px wide picture"
+    still = np.array([say.project(every_frame()[0]["cam"], (C.body_matrix(tl.rock(f, 1.0)) @ P.T).T[:, :3])[0][0] / 2 for f in (-0.25, 0.25)])
+    assert np.linalg.norm(still[1] - still[0]) < 0.3, "and at rest at frame 0: the first picture is sharp"
+    assert min(r["lamp"] for r in shot(tl.HOOK)) < 0.10
+
+    def frames(first, low):
+        out = []
+        for f, v in ((0, first), (9, low)):
+            im = Image.new("RGB", review.SIZE, (30, 30, 34))
+            x0, y0 = review.lens_px(f).min(0)
+            x1, y1 = review.lens_px(f).max(0)
+            im.paste((v, v, v), (int(x0) - 1, int(y0) - 1, int(x1) + 2, int(y1) + 2))
+            im.save(tmp_path / f"{f}_{low}.png")
+            out.append(dict(frame=f, _path=str(tmp_path / f"{f}_{low}.png")))
+        return out
+
+    assert review.lamp_dip(frames(220, 110))["status"] == "PASS" and review.lamp_dip(frames(255, 242))["status"] == "FAIL", "the first cut's own 5 percent"
+    assert review.lamp_dip(frames(220, 110)[:1])["status"] == "NOT_EVALUATED"
+    x, y = review.lens_px(0).T
+    assert 355 < x.min() < x.max() < 380 and 515 < y.min() < y.max() < 540, "where the rendered lamp stands"
+    assert '"lamp_dip": lamp_dip(frames)' in source("silent_review")
+
+
+def test_a_blur_lies_inside_its_wheel():
+    """(Where the haze met the turning steel in one plane, the end of the little gear was a black hole.)"""
+    assert G.INSIDE == 0.05 and G.BACK == 0.02
+    for blur, real in (("Pinion blur", "Pinion"), ("Ring blur", "Ring gear")):
+        (V, F, k), _, mats = G.parts()[blur]
+        W = np.asarray(G.parts()[real][0][0], float)
+        V = np.asarray(V, float)
+        assert V[:, 0].min() >= W[:, 0].min() - 1e-6 and V[:, 0].max() <= W[:, 0].max() + 1e-6, blur
+        assert not twice(np.concatenate([V, W]), [*map(tuple, F), *(tuple(i + len(V) for i in f) for f in G.parts()[real][0][1])], 0.004, 0.05), f"{blur} in the skin of its wheel"
+
+
+@pytest.mark.parametrize("label,springs,shell,roller", [("H2-lock", "Slice springs", "Shell slice", "Slice roller"), ("H3-free", "Slice springs", "Shell slice", "Slice roller"), ("J6-win", "Slice springs", "Shell slice", "Slice roller"), ("J3-clutch", "Roller springs", "Clutch open", "Roller")])
+def test_every_small_spring_touches_its_pocket_and_its_roller(label, springs, shell, roller):
+    """Spring by spring. (The gate asks one part for one touch, and eleven of twelve could hang in the air.)"""
+    for st in (shot(label)[0], shot(label)[-1]):
+        M = sim.pose(st)
+        there = lambda n: (sim.points_of(st, n) @ M[n][:3, :3].T + M[n][:3, 3]) / sim.K  # noqa: E731, B023
+        solids = [[(there(n), triangles(G.parts()[n][0][1])) for n in names] for names in ([shell], [f"{roller} {k + 1}" for k in range(G.N_ROLL)])]
+        for k, P in enumerate(np.split(there(springs), 2 * G.N_ROLL)):
+            lo, hi = P.min(0) - 0.6, P.max(0) + 0.6
+            for what in solids:
+                gap = min((beside(P[::2], X, near) for X, T in what for near in [T[((X[T].max(1) > lo) & (X[T].min(1) < hi)).all(1)]] if len(near)), default=9.0)
+                assert gap < 0.2, f"{label}, frame {st['frame']}: spring {k} hangs {gap:.2f} mm off"
+
+
+def test_both_rev_counters_have_one_scale():
+    """30,000 beside 1,000 on the same face: the needles stand thirty times apart. (Each had its own scale, and they pointed the same way.)"""
+    assert np.array_equal(G.parts()["RPM face"][0][0], G.parts()["Idle face"][0][0])
+    s = shot("G2-idle")[-1]
+    assert 25 <= s["rpm"] / s["idle"] <= 43 and abs(s["idle"] - 0.0317) < 0.001 and s["rpm"] >= 0.93 and s["events"]["thirtyfold"]
+    fake = dict(s, idle=0.8)
+    assert not tl.events(fake)["thirtyfold"], "a needle at two o'clock is no idle"
+
+
+def test_a_card_leaves_with_its_subject():
+    """13 : 1 goes before the small planetary gear comes, OVERRUNNING CLUTCH before the car does."""
+    at = {c["text"]: c for c in tl.cards()}
+    assert abs(at["13 : 1"]["t1"] - tl.word_at(3, "inside")) < 0.06 and abs(at["OVERRUNNING CLUTCH"]["t1"] - tl.word_at(10, "so")) < 0.06
+    seen = {text: {r["segment"] for r in every_frame() if r["card"] == text} for text in ("13 : 1", "OVERRUNNING CLUTCH")}
+    assert seen == {"13 : 1": {"C1-ratio"}, "OVERRUNNING CLUTCH": {"J3-clutch"}}
+    for line, word in ((3, "inside"), (3, "planetary"), (3, "cuts"), (10, "tiny"), (10, "spin")):
+        assert all("card" not in c or not c["card"] for c in say.CLAIMS if (c["line"], c["word"]) == (line, word)), "and no claim leans on it"
+
+
+def test_the_car_that_is_looked_into_keeps_its_bones():
+    """Under the skin: a cradle, an arm to each front wheel, a carrier for the radiator, a bumper beam; and none of it between the lens and the starter."""
+    V, T = in_car("Car frame")
+    P = V[T].mean(1)
+    there = lambda x, y, z: ((P > np.array([x[0], y[0], z[0]])) & (P < np.array([x[1], y[1], z[1]]))).all(1).sum() > 6  # noqa: E731
+    assert there((-0.45, 0.45), (-1.42, -1.33), (0.15, 0.21)) and there((-0.45, 0.45), (-1.02, -0.90), (0.15, 0.22)), "the cradle, front and back"
+    assert all(there(sorted((s * 0.50, s * 0.69)), (-1.32, -1.08), (0.17, 0.23)) for s in (1, -1)), "the lower arms"
+    assert there((-0.48, 0.48), (-1.79, -1.72), (0.70, 0.77)) and there((-0.45, 0.45), (-1.79, -1.72), (0.19, 0.26)), "the radiator's carrier"
+    assert there((-0.30, 0.30), (-1.92, -1.84), (0.33, 0.44)), "the bumper's beam"
+    for f in (81, 87, 93, 104, 116):
+        st = every_frame()[f]
+        M = np.linalg.inv(C.body_matrix(st))
+        eye = (M @ np.append(st["cam"]["loc"], 1.0))[:3]
+        Q = sim.group_points(st, "starter")
+        Q = (M @ np.column_stack([Q, np.ones(len(Q))]).T).T[::max(1, len(Q) // 70), :3]
+        hid = segments_through(np.tile(eye, (len(Q), 1)), Q, V, T) < 0.999
+        assert st["segment"] == "A2-dive" and hid.mean() < 0.12, f"frame {f}: {hid.mean():.0%} of the starter behind the car's bones"
+
+
+def test_the_big_push_is_a_thing_and_leaves_the_engine_to_be_seen():
+    (V, F, _), _, mats = G.parts()["Big load"]
+    V = np.asarray(V, float)
+    assert np.ptp(V, axis=0).min() >= 20 and mats == ("paint grey",), "a solid, not a sheet"
+    r = shot("B1-muscle")[-1]
+    M = sim.pose(r)
+    P = {n: say.project(r["cam"], sim.points_of(r, n) @ M[n][:3, :3].T + M[n][:3, 3])[0] for n in ("Big load", "Ring gear", "Engine")}
+    hidden = lambda n: np.any([within(P[n], P["Big load"][list(f)]) for f in F], axis=0).mean()  # noqa: E731
+    assert hidden("Ring gear") < 0.10 and hidden("Engine") < 0.10, "beside what it pushes against, not over it"
+
+
 # ---------------------------------------------------------------- captions, the recording, the sound
 
 
@@ -595,11 +964,11 @@ def test_renderer_reads_without_blender():
     assert len(R.sources_sha()) == 64 and len(R.JOINTS) == len(sim.JOINTS) and R.tl is tl
     src = source("render_starter_pinion_film")
     hashed = src[src.index("files = ["):src.index("return hashlib")]
-    for name in ("set", "geom", "car", "sim", "timeline", "say_show", "assets"):
+    for name in ("set", "geom", *CAR_MODULES, "sim", "timeline", "say_show", "assets"):
         assert f'"{name}"' in hashed, name
     for name in ("params", "geom", "look", "props", "gpu_guard"):
         assert f'"{name}"' in hashed[hashed.index("../detail"):], f"detail/{name}"
-    drawn = "".join(source(n) for n in ("render_starter_pinion_film", "starter_pinion_set", "starter_pinion_geom", "starter_pinion_car", "starter_pinion_sim"))
+    drawn = "".join(source(n) for n in ("render_starter_pinion_film", "starter_pinion_set", "starter_pinion_geom", *(f"starter_pinion_{n}" for n in CAR_MODULES), "starter_pinion_sim"))
     used = set(re.findall(r"^\s*from benchmarks(?:\.\w+)? import (\w+)", drawn, re.M)) | set(re.findall(r"^\s*from benchmarks\.\w+\.(\w+) import", drawn, re.M))
     assert not [n for n in used if not re.search(rf"\b{n.removeprefix('starter_pinion_')}\b", hashed)], used
     assert not re.search(r"overlay|sfx|assemble", hashed), "what is laid over a frame later is not in it"
@@ -626,7 +995,7 @@ def test_look_is_the_quality_tier():
 def test_no_liquid_no_hands_no_letters_and_only_the_signs_shine():
     everything = "".join(p.read_text() for p in PACKAGE.glob("*.py"))
     assert not re.search(r"mantaflow|fluid_type|FLUID|bpy\.ops\.fluid|particle_system", everything), "no simulation of a liquid, no sparks"
-    drawn = "".join(source(n) for n in ("render_starter_pinion_film", "starter_pinion_set", "starter_pinion_geom", "starter_pinion_car", "starter_pinion_sim"))
+    drawn = "".join(source(n) for n in ("render_starter_pinion_film", "starter_pinion_set", "starter_pinion_geom", *(f"starter_pinion_{n}" for n in CAR_MODULES), "starter_pinion_sim"))
     assert not re.search(r"""text_add|["']FONT["']|TextCurve|ImageDraw|ImageFont""", drawn), "nothing in the scene is written"
     assert not re.search(r"glove|finger|person\b", "".join([*G.parts(), *C.parts()]), re.I)
     set_ = source("starter_pinion_set")
@@ -792,7 +1161,7 @@ def test_every_record_names_its_device():
 
 
 def test_assets_are_pinned_listed_and_used():
-    plan, used = PLAN.read_text(), "".join(source(n) for n in ("starter_pinion_set", "starter_pinion_car")) + (ROOT / "benchmarks/turbocharger/turbo_set.py").read_text()
+    plan, used = PLAN.read_text(), "".join(source(n) for n in ("starter_pinion_set", *(f"starter_pinion_{n}" for n in CAR_MODULES))) + (ROOT / "benchmarks/turbocharger/turbo_set.py").read_text()
     assert "CC0" in assets.LICENSE and "CC0" in plan and assets.AGENT == "asset-fetch/1.0", "a request says nothing about whose it is"
     for name, sha in assets.PINS.items():
         assert re.fullmatch(r"[0-9a-f]{64}", sha) and assets.url(name).startswith("https://dl.polyhaven.org/")
