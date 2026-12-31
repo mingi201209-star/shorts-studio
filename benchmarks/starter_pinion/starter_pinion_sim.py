@@ -77,7 +77,7 @@ def spool_x(tc):
 
 def bridge_x(tc):
     """The contact bridge's right face: at rest until the plunger meets the rod on its way in."""
-    return min(G.BRIDGE_X, spool_x(tc) - 64.6 - (G.ROD_X - G.BRIDGE_X))
+    return min(G.BRIDGE_X, spool_x(tc) - 64.6 - G.LIFT - (G.ROD_X - G.BRIDGE_X))
 
 
 CLOSED = bridge_x(G.FULL)
@@ -343,13 +343,17 @@ JOINTS = [dict(a=a, b=b) for a, b in [
 # pairs whose surfaces may cross: screwed in, pressed in, cast round, potted
 SEATS = {frozenset(p) for p in [
     ("fasteners", "stand"), ("fasteners", "solenoid"), ("fasteners", "housing"), ("lever", "housing"), ("terminals", "switch_cap"), ("cable", "terminals"), ("cable", "cable_post"), ("flywheel", "engine"), ("stand", "engine"), ("engine", "engine_stand"), ("wires", "contacts"), ("wires", "bench"), ("contacts", "switch"),
-    ("engine", "car_frame"), ("gearbox", "car_frame"), ("gearbox", "stand"), ("wires", "switch"), *C.SEATS]}
+    ("engine", "car_frame"), ("gearbox", "car_frame"), ("gearbox", "stand"), ("wires", "switch"), ("front_half", "terminals"), *C.SEATS]}
+
+
+# seats that a set does not have: on an engine the starter's flange is not on the bench's stand; the clutch's slice is held by its own
+ELSEWHERE = {"engine": {("stand", "bench")}, "car": {("stand", "bench")}, "clutch": {("clutch", "shaft")}}
 
 
 def joints(st) -> list:
     """The seats asked for in this picture: those of JOINTS whose two parts it shows."""
-    here = {part_of(n) for n in st["parts"]}
-    return [j for j in (*JOINTS, *C.JOINTS) if j["a"] in here and j["b"] in here]
+    here, not_here = {part_of(n) for n in st["parts"]}, ELSEWHERE.get(st["set"], ())
+    return [j for j in (*JOINTS, *C.JOINTS) if j["a"] in here and j["b"] in here and (j["a"], j["b"]) not in not_here]
 
 
 def part_of(name) -> str:

@@ -44,7 +44,7 @@ ZS, ZP, ZA = 12, 24, 60  # sun, planet, internal ring (module 1)
 R_PLANET = (ZS + ZP) / 2
 RATIO = 1 + ZA / ZS  # 6
 
-TOUCH, FULL = 4.0, 17.0  # mm the drive slides: until its teeth meet the ring's face, and home
+TOUCH, FULL = 4.0 - LIFT, 17.0  # mm the drive slides: until its teeth meet the ring's face, and home
 LEAD = 122.0  # mm along the shaft for one turn of the helical spline
 FACE = (-19.0, -4.0)  # the little gear's teeth at rest
 RING_X = (0.0, 12.0)
@@ -193,7 +193,7 @@ NOSE_R = 6.3
 def pinion():
     """The ten teeth, their long neck, and at its other end the clutch's inner race: one piece of hardened steel, bored for the shaft."""
     teeth = gear_wheel(pinion_loop(), BORE + 0.6, *FACE, chamfer=2.0)
-    neck = whole([(SHELL[0] + 2.4, BORE), (FACE[1] - 1.0, BORE), (FACE[1] - 1.0, BORE + 0.6), (FACE[0] - 0.01, BORE + 0.62), (FACE[0] - 0.01, 9.0), (FACE[0] - 2.0, 9.2), (SHELL[1] + 0.6, 9.2), (SHELL[1] - 2.0, R_IN), (SHELL[0] + 2.4, R_IN)], 72)
+    neck = whole([(SHELL[0] + 2.4, BORE), (FACE[1] - 1.0, BORE), (FACE[1] - 1.0, BORE + 0.6), (FACE[0] - 0.01, BORE + 0.62), (FACE[0] - 0.01, 9.0), (FACE[0] - 2.0, 9.2), (SHELL[1] - 2.4, 9.2), (SHELL[1] - 2.7, R_IN), (SHELL[0] + 2.4, R_IN)], 72)
     return join(teeth, neck)
 
 
@@ -268,7 +268,7 @@ def twist_deg(travel):
 def ramp_r(deg):
     """The ramp's radius over a pocket, by degrees from where the roller jams (0) to where it is free (FREE_DEG) and past both."""
     d = np.asarray(deg, float)
-    return R_LOCK + R_ROLL + LIFT + 0.075 * d + 0.0006 * np.maximum(d, 0.0) ** 2
+    return R_LOCK + R_ROLL + 0.08 + 0.075 * d + 0.0006 * np.maximum(d, 0.0) ** 2
 
 
 POCKET = (-13.0, 33.0)  # degrees of a pocket round its jam point, from the narrow end to the spring's seat
@@ -385,7 +385,7 @@ def shaft_slice():
 
 def roller(x0=SHELL[0] + 2.4, x1=SHELL[1] - 2.6):
     """One bearing-steel roller, its corners rounded, its middle on the x axis."""
-    r, c = R_ROLL, 0.35
+    r, c = R_ROLL - 0.04, 0.35  # (a roller has its running clearance)
     return bar([(x0, 0.0), (x0, r - c), (x0 + 0.1, r - 0.6 * c), (x0 + c, r), (x1 - c, r), (x1 - 0.1, r - 0.6 * c), (x1, r - c), (x1, 0.0)], 32)
 
 
@@ -395,7 +395,7 @@ def roller_at(k, free, phase=0.0):
     return float(R_LOCK * math.sin(a)), float(R_LOCK * math.cos(a))
 
 
-SPRING_SEAT = POCKET[1] - 0.4  # degrees
+SPRING_SEAT = POCKET[1] - 2.0  # degrees: the spring stands a little askew to its seat
 R_SPRING = 15.9
 
 
@@ -411,7 +411,7 @@ def roller_spring_len(free):
 def _roller_springs(free):
     """The six small springs that nudge the rollers into the narrow end; x middle of the rollers, pockets at phase 0."""
     long = roller_spring_len(free)
-    one = DG.coil_spring(0.38, 3.1, 3.6, long, ends="closed", detail=0.5, axis="z")
+    one = DG.coil_spring(0.32, 2.9, 3.0, long, ends="closed", detail=0.5, axis="z")
     out = []
     for k in range(N_ROLL):
         a, b = (math.radians(-(d + k * 360.0 / N_ROLL)) for d in (SPRING_SEAT, FREE_DEG * free))
@@ -546,12 +546,15 @@ def armature_blur():
     return merge(plain(core), *[slot(h, 1) for h in heads], slot(comm, 1), slot(shaft, 2))
 
 
+HAZE1 = 12.6  # mm: two blurs in mesh are drawn up to where they meet, not through each other
+
+
 def pinion_blur():
     """The little gear when it is too fast to count: solid to its roots, a haze where its teeth fly. Slot 1 the haze."""
     x0, x1 = FACE
     core = whole([(x0, BORE), (x1, BORE), (x1, ROOT1 - 0.4), (x1 - 0.8, ROOT1 + 0.3), (x0, ROOT1 + 0.3)], 72)
-    neck = whole([(SHELL[0] + 2.4, BORE), (x0 - 0.01, BORE), (x0 - 0.01, 9.0), (x0 - 2.0, 9.2), (SHELL[1] + 0.6, 9.2), (SHELL[1] - 2.0, R_IN), (SHELL[0] + 2.4, R_IN)], 72)
-    haze = [slot(whole([(x0 + 0.02, ROOT1 + 0.32), (x1 - 0.9, ROOT1 + 0.32), (x1 - 0.9, r - 0.5), (x1 - 1.8, r), (x0 + 0.02, r)], 72), 1) for r in (11.6, TIP1)]
+    neck = whole([(SHELL[0] + 2.4, BORE), (x0 - 0.01, BORE), (x0 - 0.01, 9.0), (x0 - 2.0, 9.2), (SHELL[1] - 2.4, 9.2), (SHELL[1] - 2.7, R_IN), (SHELL[0] + 2.4, R_IN)], 72)
+    haze = [slot(whole([(x0 + 0.02, ROOT1 + 0.32), (x1 - 0.9, ROOT1 + 0.32), (x1 - 0.9, r - 0.5), (x1 - 1.8, r), (x0 + 0.02, r)], 72), 1) for r in (11.2, HAZE1)]
     return merge(plain(core), plain(neck), *haze)
 
 
@@ -559,14 +562,14 @@ def ring_blur():
     """The big ring's teeth in flight."""
     x0, x1 = RING_X
     base = whole([(x0, FLYWHEEL_R + LIFT), (x1, FLYWHEEL_R + LIFT), (x1, ROOT2 + 0.1), (x0, ROOT2 + 0.1)], 260)
-    haze = [slot(whole([(x0 + 0.02, ROOT2 + 0.12), (x1 - 0.02, ROOT2 + 0.12), (x1 - 0.02, r), (x0 + 0.02, r)], 260), 1) for r in (141.9, TIP2 - 0.05)]
+    haze = [slot(whole([(x0 + 0.02, ROOT2 + 0.12), (x1 - 0.02, ROOT2 + 0.12), (x1 - 0.02, r), (x0 + 0.02, r)], 260), 1) for r in (140.4, CENTRE - HAZE1 - 0.1)]
     return merge(plain(base), *haze)
 
 
 def planets(blur=False):
     """Three planets on the carrier's pins (their frame: the carrier's), each a separate mesh would be; here one planet, its middle on x."""
     if blur:
-        return merge(plain(whole([(-141.6, 3.24), (-130.4, 3.24), (-130.4, 11.0), (-141.6, 11.0)], 60)), slot(whole([(-141.6, 11.02), (-130.4, 11.02), (-130.4, 12.7), (-141.6, 12.7)], 60), 1))
+        return merge(plain(whole([(-141.6, 3.24), (-130.4, 3.24), (-130.4, 10.2), (-141.6, 10.2)], 60)), slot(whole([(-141.6, 10.22), (-130.4, 10.22), (-130.4, 10.98), (-141.6, 10.98)], 60), 1))
     return gear_wheel(gear_loop(ZP, 1.0, 0.0, 12.95, 10.78, 0.1, 4), 3.24, -141.6, -130.4)
 
 
@@ -593,7 +596,7 @@ def annulus(half=True):
 
 def yoke():
     """The motor's steel tube, sawn open: slot 1 its sawn edge."""
-    return sector(rect(-222.0, -143.4, 33.5, 37.0, 0.6))
+    return sector(rect(-222.0, -143.0 - LIFT, 33.5, 37.0, 0.6))
 
 
 def magnets():
@@ -610,11 +613,11 @@ def end_cap():
 
 
 def rear_bearing():
-    return moved(DG.ball_bearing(10.0, 22.0, 6.4, 8, axis="x", detail=0.5), (-249.6, 0, 0))
+    return moved(DG.ball_bearing(10.12, 22.0, 6.4, 8, axis="x", detail=0.5), (-249.6, 0, 0))
 
 
 def front_bearing():
-    return moved(DG.roller_bearing(16.0, 32.0, 9.0, 10, axis="x", detail=0.5), (-120.0, 0, 0))
+    return moved(DG.roller_bearing(16.16, 32.0, 9.0, 10, axis="x", detail=0.5), (-120.0, 0, 0))
 
 
 def brush_plate():
@@ -622,7 +625,7 @@ def brush_plate():
     plate = sector([(-243.6, 16.2), (-241.6, 16.2), (-241.6, 29.96), (-243.6, 29.96)])
     guides = []
     for s in (1, -1):
-        lo, hi = sorted((s * 19.0, s * 29.8))
+        lo, hi = sorted((s * 19.0, s * 29.2))
         guides += [slot(box((-241.6, y0, lo), (-222.6, y1, hi)), 0) for y0, y1 in ((-6.0, -4.55), (4.55, 6.0))]
     return merge(plate, *guides)
 
@@ -631,19 +634,19 @@ def brushes():
     """Two carbon blocks in the picture's plane, riding on the copper."""
     out = []
     for s in (1, -1):
-        lo, hi = sorted((s * 14.02, s * 25.0))
+        lo, hi = sorted((s * 14.02, s * 22.4))
         out.append(box((-239.0, -4.5, lo), (-225.0, 4.5, hi)))
     return join(*out)
 
 
 def brush_springs():
-    one = DG.coil_spring(0.9, 7.0, 3.6, 6.9, axis="z", detail=0.5)
-    return join(shift(one, (-232.0, 0, 25.0 + LIFT)), moved(one, (-232.0, 0, -25.0 - LIFT), rot("x", math.pi)))
+    one = DG.coil_spring(0.9, 7.0, 3.6, 5.54, axis="z", detail=0.5)
+    return join(shift(one, (-232.0, 0, 22.4 + LIFT)), moved(one, (-232.0, 0, -22.4 - LIFT), rot("x", math.pi)))
 
 
 def brush_caps():
     """What the springs lean on: two straps across the guides."""
-    return join(*[box((-241.0, -6.0, min(z0, z1)), (-223.0, 6.0, max(z0, z1))) for z0, z1 in ((31.94, 33.4), (-31.94, -33.4))])
+    return join(*[box((-241.0, -6.0, min(z0, z1)), (-223.0, 6.0, max(z0, z1))) for z0, z1 in ((27.98, 29.2), (-27.98, -29.2))])
 
 
 # ---------------------------------------------------------------- the drive housing and the solenoid
@@ -696,12 +699,12 @@ def _coil(r0, r1, d, x0, x1):
 
 def pull_in():
     """The inner, thick winding."""
-    return shift(_coil(10.25, 16.9, 2.9, -164.6, -113.0), (0, 0, SOL_Z))
+    return shift(_coil(10.31, 16.9, 2.9, -164.6, -113.0), (0, 0, SOL_Z))
 
 
 def hold_in():
     """The outer, thin winding, over a sleeve of paper."""
-    return shift(_coil(17.5, 23.4, 1.9, -164.6, -113.0), (0, 0, SOL_Z))
+    return shift(_coil(17.57, 23.4, 1.9, -164.6, -113.0), (0, 0, SOL_Z))
 
 
 def bobbin():
@@ -786,7 +789,7 @@ def cable_clamp():
 def battery_post():
     """What the battery cable ends at on the bench: a plain insulator block on a stalk."""
     x, y, z = CABLE[-1]
-    return join(box((x - 9, y - 9, z - 0.0), (x + 9, y + 9, z + 16.0), 2.0), box((x - 4, y + 9.02, -AXIS), (x + 4, y + 17.0, z + 16.0)), box((x - 16, y - 2.0, -AXIS), (x + 16, y + 34.0, -AXIS + 5.0)))
+    return join(box((x - 9, y - 9, z - 0.0), (x + 9, y + 9, z + 16.0), 2.0), box((x - 4, y + 9.02, -AXIS + 1.0), (x + 4, y + 17.0, z + 16.0)), box((x - 16, y - 2.0, -AXIS + LIFT), (x + 16, y + 34.0, -AXIS + 5.0)))
 
 
 # ---------------------------------------------------------------- the plate, the engine
@@ -799,7 +802,7 @@ def bell_plate():
     """The bell housing's wall, sawn on the same plane: what the starter is bolted to and what the crankshaft turns in. It stands on a foot."""
     hole = lambda z, r: [(r * math.sin(t), z + r * math.cos(t)) for t in np.linspace(0, math.pi, 25)]  # noqa: E731
     top = [(74.0 * math.sin(t), CENTRE + 74.0 * math.cos(t)) for t in np.linspace(0, math.radians(100), 14)]
-    out = [(0.0, CENTRE + 74.0), *top[1:], (92.0, 60.0), (92.0, -AXIS + 0.02), (0.0, -AXIS + 0.02), *hole(0.0, 28.4)[::-1], *hole(CENTRE, 20.0 + LIFT)[::-1]]
+    out = [(0.0, CENTRE + 74.0), *top[1:], (92.0, 60.0), (92.0, -AXIS + 0.02), (0.0, -AXIS + 0.02), *hole(0.0, 28.4)[::-1], *hole(CENTRE, 20.1)[::-1]]
     plate = sawn_at_y0(extrude(out, *PLATE_X))
     ribs = [slot(box((-21.0, y - 2.2, -AXIS + 0.02), (-13.0, y + 2.2, 24.0)), 0) for y in (60.0, 84.0)]
     foot = slot(box((-62.0, 34.0, -AXIS + 0.02), (34.0, 104.0, -AXIS + 7.0)), 0)
@@ -919,13 +922,13 @@ def _belt(x0, x1, r1, c1, r2, c2, t=4.0):
 
 
 def engine_stand():
-    """What the engine stands on in the workshop: two feet under the pan's rails."""
+    """What the engine stands on in the workshop: a frame under its far end, one leg more in front and one behind, where the starter leaves
+    room for them. Each has a foot on the floor and a bracket to the pan."""
     out = []
-    for x in (-392.0, -96.0):
-        out.append(DG_box((x - 14, -92, -96), (x + 14, 92, -84.06), 2.0))
-        for y in (-84.0, 84.0):
-            out.append(DG_box((x - 12, y - 8, -ENGINE_Z + 6.0), (x + 12, y + 8, -95.9), 1.5))
-        out.append(DG_box((x - 16, -130, -ENGINE_Z), (x + 16, 130, -ENGINE_Z + 8.0), 2.0))
+    for x, legs, bracket, foot in ((-392.0, (-84.0, 84.0), (-92.0, 92.0), (-130.0, 130.0)), (-292.0, (-84.0,), (-92.0, -36.0), (-130.0, -40.0)), (-96.0, (84.0,), (58.0, 92.0), (40.0, 130.0))):
+        out.append(DG_box((x - 14, bracket[0], -96), (x + 14, bracket[1], -84.06), 2.0))
+        out += [DG_box((x - 12, y - 8, -ENGINE_Z + 6.0), (x + 12, y + 8, -95.9), 1.5) for y in legs]
+        out.append(DG_box((x - 16, foot[0], -ENGINE_Z + LIFT), (x + 16, foot[1], -ENGINE_Z + 8.0), 2.0))
     return join(*out)
 
 
@@ -934,7 +937,7 @@ ENGINE_Z = 262.0  # the crankshaft's height over the floor where the engine stan
 
 def gearbox():
     """The bell housing and the gearbox behind the flywheel, sawn away in front so that the flywheel is seen."""
-    shell = sector([(-21.0 + LIFT, 150.0), (44.0, 150.0), (70.0, 104.0), (70.0, 96.0), (46.0, 142.0), (-21.0 + LIFT, 142.0)], 10.0, 172.0, 44)
+    shell = sector([(-21.0 + LIFT, 155.0), (44.0, 155.0), (70.0, 108.0), (70.0, 100.0), (46.0, 147.0), (-21.0 + LIFT, 147.0)], 10.0, 172.0, 44)
     box_ = slot(DG_box((70.02, -30.0, -104.0), (236.0, 104.0, 96.0), 14.0), 0)
     ribs = [slot(DG_box((84.0 + 34 * i, -36.0, -88.0), (91.0 + 34 * i, -29.9, 84.0), 2.0), 0) for i in range(5)]
     end = slot(moved(bar([(236.02, 0.0), (236.02, 62.0), (252.0, 58.0), (262.0, 40.0), (262.0, 0.0)], 48), (0, 34.0, -4.0)), 0)
@@ -951,14 +954,14 @@ SWITCH_START, SWITCH_ON = 0.0, 38.0  # degrees the rotor stands at while crankin
 def switch_case():
     """The switch behind the lock, sawn open: a dark plastic cup seen into along its shaft (which points at the lens, -y)."""
     cup = ring([(SWITCH_R, -6.0), (SWITCH_R + 4.0, -6.0), (SWITCH_R + 4.0, 12.0), (0.0 + 4.2, 12.0), (4.2, 9.0), (SWITCH_R, 9.0)], 72, "y")
-    foot = join(box((-7.0, 9.0, -64.0), (7.0, 15.0, -29.0)), box((-24.0, -6.0, -68.0), (24.0, 22.0, -64.0)))
+    foot = join(box((-7.0, 9.0, -64.0), (7.0, 15.0, -29.0)), box((-24.0, -6.0, -68.0 + LIFT), (24.0, 22.0, -64.0)))
     return join(cup, foot)
 
 
 def switch_rotor():
     """What the key's shaft turns: a hub with a copper bridge across it. Slot 0 plastic, 1 copper."""
-    hub = lathe([(0.0, -7.0), (4.0, -7.0), (4.0, 8.98), (0.0, 8.98)], 32, "y")
-    disc = ring([(4.02, 1.0), (13.0, 1.0), (13.0, 6.0), (4.02, 6.0)], 48, "y")
+    hub = lathe([(0.0, -7.0), (4.1, -7.0), (4.1, 11.4), (0.0, 11.4)], 64, "y")
+    disc = ring([(4.12, 1.0), (13.0, 1.0), (13.0, 6.0), (4.12, 6.0)], 64, "y")
     arm = xprism([(-20.6, -3.4), (20.6, -3.4), (20.6, 3.4), (-20.6, 3.4)], -2.4, 0.98)
     return merge(plain(hub), plain(disc), slot(arm, 1))
 
@@ -1011,7 +1014,8 @@ def engine_plate():
     P = [np.column_stack([np.full(n, x), rr * np.sin(q), rr * np.cos(q)]) for x, rr in ((x0, np.full(n, 20.0 + LIFT)), (x1, np.full(n, 20.0 + LIFT)), (x1, r), (x0, r))]
     disc = grid(np.array(P), close_u=True, close_v=True)
     ear = moved(whole([(x0 + 0.01, 28.4), (x1 - 0.01, 28.4), (x1 - 0.01, 54.0), (x0 + 0.01, 54.0)], 72), (0, *starter_at()))
-    return join(disc, ear)
+    shim = whole([(-36.0 + LIFT, 20.0 + LIFT), (x0 + 0.01, 20.0 + LIFT), (x0 + 0.01, 90.0), (-36.0 + LIFT, 90.0)], 96)  # (its boss lies on the engine's end; the starter's flange has room beside it)
+    return join(disc, ear, shim)
 
 
 def starter_at():

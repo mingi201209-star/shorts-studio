@@ -515,7 +515,13 @@ def parts() -> dict:
         "Car arches": (arch_lips(), "car_body", ("car black", "car well")), "Car wheels": (wheels(), "car_wheels", ("tyre", "alloy", "car well")), "Car frame": (frame(), "car_frame", ("car well",)),
         "Drive": (ground(), "ground", ("asphalt",)), "Lawn": (lawn(), "scenery", ("grass", "kerb")), "House": (house(), "scenery", ("render", "door paint", "frame white", "window", "roof", "door dark")), "Hedge": (hedge(), "scenery", ("hedge",)),
     }
-    return {k: ((m if len(m) == 3 else plain(m)), part, mats) for k, (m, part, mats) in P.items()}
+    out = {k: ((m if len(m) == 3 else plain(m)), part, mats) for k, (m, part, mats) in P.items()}
+    for name, low in (("Car body", 0.10), ("Car wheels", 0.0002)):  # (nothing under the sills, and a tyre stands on the ground, not in it)
+        (V, F, slots), part, mats = out[name]
+        V = np.array(V, float)
+        V[:, 2] = np.maximum(V[:, 2], low)
+        out[name] = ((V, F, slots), part, mats)
+    return out
 
 
 def _trim():
@@ -551,4 +557,4 @@ def pose(name, st) -> np.ndarray:
 
 
 JOINTS = [dict(a="car_wheels", b="ground"), dict(a="car_frame", b="car_wheels", clearance=0.030, why="the suspension's travel: the body rocks on its springs"), dict(a="car_body", b="car_frame"), dict(a="engine", b="car_frame"), dict(a="gearbox", b="stand")]
-SEATS = [("car_frame", "car_wheels"), ("car_body", "car_wheels")]
+SEATS = [("car_frame", "car_wheels"), ("car_body", "car_wheels"), ("car_body", "car_frame")]  # bolted, welded, inside the arch

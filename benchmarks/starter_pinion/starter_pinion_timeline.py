@@ -150,7 +150,7 @@ def cards() -> list[dict]:
 @functools.lru_cache(maxsize=None)
 def segments() -> tuple:
     tt = [at(s["cue"]) for s in SHOTS] + [total_seconds()]
-    return tuple({"label": s["label"], "t0": tt[i], "t1": tt[i + 1], "lines": s["lines"], "part": s.get("part"), "shot": s, "index": i, "reveal": s["label"] == "J3-clutch"} for i, s in enumerate(SHOTS))
+    return tuple({"label": s["label"], "t0": tt[i], "t1": tt[i + 1], "lines": s["lines"], "part": s.get("part"), "shot": s, "index": i, "reveal": s["label"] == REVEAL} for i, s in enumerate(SHOTS))
 
 
 ease = _ease = sim.ease
@@ -430,7 +430,7 @@ def _set_state(label, t, t0, t1) -> dict:
         on = t0 + 0.26
         run = max(0.0, t - on) * FPS
         arm = MOTOR_STEP * (run - 3.0 * (1 - math.exp(-run / 3.0)))
-        s.update(turned(arm / G.RATIO - MEET, G.TOUCH, ring=0.0), tc=E1_END + (G.FULL - E1_END) * shut, amps_in=1.0, amps=ease((t - t0 - 0.20) / 0.24), arm=arm)
+        s.update(turned(arm / G.RATIO - MEET, G.TOUCH, ring=0.0), tc=E1_END + (G.FULL - E1_END) * shut, amps_in=1.0, amps=ease((t - t0 - 0.20) / 0.24))
     elif label == "E3-drop":  # turned on until a tooth stands before a gap: the spring throws it in
         a = word_at(5, "drops") + 0.06
         q = MOTOR_STEP / G.RATIO * (t - a) * FPS
@@ -568,6 +568,7 @@ HIDDEN = ("pinion", "ring gear", "overrunning", "clutch")  # said, written and s
 NEVER = ("bendix",)
 SPOILERS = ("pinion", "ring gear", "overrunning", "clutch", "bendix", "gear", "teeth", "solenoid", "helix", "roller")  # none of them in the first line
 SECONDS = (55.0, 60.0)
+REVEAL = "J3-clutch"  # the shot in which the payoff's name is said
 REVEALED = (0.80, 0.95)  # where the names may be said: the last line's own stretch; the payoff's word itself 85-95 %
 NEW_INFO = (4.0, 10.0, 0.60)  # seconds; the least share of them that has to bring something new
 
