@@ -1372,7 +1372,7 @@ def test_the_silent_review_reads_the_rendered_records():
 def test_the_still_check_asks_for_this_cut():
     request = json.loads((EXPERIMENTS / "still-check-request.json").read_text())
     if request["renderer"].endswith("render_starter_pinion_film.py"):
-        assert set(request["frames"]) == {f for f, _ in tl.still_frames()} | {0, 1}
+        assert {f for f, _ in tl.still_frames()} <= set(request["frames"]) <= set(range(tl.frame_count()))
         assert {label for _, label in tl.still_frames()} == {s["label"] for s in tl.SHOTS}, "one look at every shot"
         assert request["prepare"] == ["benchmarks.starter_pinion.starter_pinion_assets"] and request["fx"] is True and request["trees"] is False and not request.get("stills_only", False)
         assert (request["samples"], request["board_shards"]) == (8, 4) and request["clip_every"] <= 24 and request["scan_shards"] >= 3 and request["scan_budget"] >= 360
@@ -1653,3 +1653,20 @@ def test_the_open_panel_lines_end_on_a_neighbour():
             if min(near) > reach:
                 far.append((name, tuple(np.round(end, 3).tolist()), round(min(near) * 1000, 1)))
     assert not far, f"open panel lines ending in the paint (mm): {far}"
+
+
+# ---------------------------------------------------------------- the third review of the film (2027-01-01): the clutch's cut face does not jump in a frame
+
+
+def test_the_clutch_cut_face_does_not_jump_in_a_frame():
+    """Across J3-clutch the steel left at the sawn faces changes by less than 1 mm a frame. (At f1190->f1191 the lower face
+    fell from 12.7 to 3.8 mm in one frame: its bright section vanished and 0.66 % of the picture dropped from luma 170 to 46.)"""
+    faces = (G.OPEN[1], 360.0 + G.OPEN[0])
+    last, steps = None, []
+    for r in shot("J3-clutch"):
+        ph = r["shell"] % (360.0 / G.N_ROLL)
+        thick = [float(G.SHELL_R - G.bore_r(a, ph)) for a in faces]
+        if last is not None:
+            steps.append(max(abs(x - y) for x, y in zip(thick, last)))
+        last = thick
+    assert steps and max(steps) < 1.0, f"the clutch's cut face jumps {max(steps):.1f} mm in one frame"

@@ -535,7 +535,7 @@ def _set_state(label, t, t0, t1) -> dict:
     elif label in ("J1-pinion", "J2-ring", "J5-gears"):  # (what is named turns slower still: it is looked at)
         s.update(turned((1.0 if label == "J5-gears" else 0.4) * STEP * n, G.FULL), drive=(0.0, ease((t - t0) / 0.45)))
     elif label == "J3-clutch":
-        s.update(turned(MOTOR_STEP / G.RATIO * n, G.FULL))
+        s.update(turned(25.5 + 0.36 * n, G.FULL))
     return s
 
 
