@@ -469,7 +469,7 @@ def _glass(name, tint=(0.88, 0.91, 0.90), dust=0.035, film=(0.30, 0.29, 0.27), r
 
 
 def _rain():
-    """Falling drops drawn out by the shutter: thin, soft at both ends and at both sides, as light as the sky they are lit by."""
+    """Falling drops drawn out by the shutter: thin, soft at both ends and at both sides, as light as the sky they are lit by; none right before the lens."""
     mt = bpy.data.materials.new("Falling rain")
     mt.use_nodes = True
     nt = mt.node_tree
@@ -478,7 +478,8 @@ def _rain():
     across, along, own = (TS.attribute(mt, k) for k in ("across", "along", "own"))
     soft = M(mt, "MAXIMUM", M(mt, "SUBTRACT", 1.0, mul(mt, across, across)), 0.0)
     ends = mul(mt, WW._ramp(mt, along, 0.0, 0.30), WW._ramp(mt, along, 1.0, 0.45))
-    share = mul(mt, own, soft, ends, _w(mt, "Wet"))
+    clear_of_lens = WW._ramp(mt, TS._n(mt, "ShaderNodeCameraData").outputs["View Distance"], *C.LENS_CLEAR)
+    share = mul(mt, own, soft, ends, clear_of_lens, _w(mt, "Wet"))
     a, b, both, mix, clear = (nt.nodes.new(k) for k in ("ShaderNodeBsdfDiffuse", "ShaderNodeBsdfTranslucent", "ShaderNodeMixShader", "ShaderNodeMixShader", "ShaderNodeBsdfTransparent"))
     for n in (a, b):
         n.inputs[0].default_value = (0.93, 0.96, 1.0, 1)

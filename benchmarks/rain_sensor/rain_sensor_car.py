@@ -171,6 +171,7 @@ LAYERS = {  # depth before the lens (from, to), cards, their length and width in
     "Rain near": ((2.3, 4.6), 260, (0.15, 0.25), (0.0020, 0.0034), 1, 0.33), "Rain mid": ((4.6, 10.0), 1500, (0.20, 0.38), (0.0032, 0.0052), 1, 0.35), "Rain far": ((10.0, 26.0), 2200, (0.34, 0.64), (0.0070, 0.0120), 2, 0.28),
 }
 WIND = np.array([0.050, 0.020, -1.0])
+LENS_CLEAR = (1.4, 2.2)  # metres before the lens over which a falling drop fades out: a nearer one would draw a line down the whole picture (the opening's own nearest is 2.24 m off)
 
 
 OPENING = dict(aim=(0.0, -0.10, 0.70), az=-33.0, el=5.0, width=3.70, away=2.3, lift=-0.01)  # the opening's camera in the car's frame (rain_sensor_timeline draws with it)

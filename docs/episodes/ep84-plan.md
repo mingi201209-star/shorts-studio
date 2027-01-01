@@ -63,7 +63,7 @@ Look: EP.83's blue hatchback and its street, now in the rain and on a dry day; a
 | P0-3 | The windscreen is glass | a slab with its own thickness and index, seats and wheel seen through it, the sky mirrored in it as glass does it; in the dive a flag takes the sky off it | `test_p0_03_the_windscreen_is_glass` |
 | P0-4 | Mirror, dash, sensor | the cabin with a tenth of the light outside; the mirror on its foot; the sensor's black pad high up in the middle of the glass, a third of the picture wide and black in the dive | `test_p0_04_the_cabin_and_the_sensor_behind_the_mirror` |
 | P0-5 | Wipers on wet glass | rubber blades on the glass, their lip dragging and turning over; drops held off where a blade has just been | `test_p0_05_the_blades_lie_on_the_glass_and_leave_it_clear` |
-| P0-6 | Rain | three depths of thin soft cards, 86 beats over the film, nothing simulated | `test_p0_06_rain_falls_in_three_depths` |
+| P0-6 | Rain | three depths of thin soft cards, 86 beats over the film, nothing simulated; none within 1.4 m of the lens, where a drop would draw a line down the whole picture (`test_no_falling_drop_draws_a_line_down_the_picture`) | `test_p0_06_rain_falls_in_three_depths` |
 | P0-7 | Street and ground | pools with rings in the road, haze between the houses; the same street dry, with the sun's shadow | `test_p0_07_the_road_has_pools_when_it_rains` |
 | P0-8 | Light and ground contact | tyres end at the road, a shadow or a reflection under them; the car's lamps off | `test_p0_08_the_car_stands_on_the_road` |
 | P0-9 | The first frame | the whole car, its blades under way, the card over it and not on it | `test_p0_09_frame_0_is_the_hook` |

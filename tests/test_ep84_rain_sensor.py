@@ -565,6 +565,28 @@ def test_p0_06_rain_falls_in_three_depths():
     assert not set(C.RAIN) & tl.MANIFEST["H3-drywipers"], "none on the dry day"
 
 
+def test_no_falling_drop_draws_a_line_down_the_picture():
+    """The rain is spread before the opening's lens, and the dive and the bonnet shot go in among it. (Review stills, take 2: on frame 69 a drop right before
+    the lens stood as a bright line from the sensor down to the picture's foot, like a pointer.) Near the lens it fades out; the opening stays as it was."""
+    lo, hi = C.LENS_CLEAR
+    assert 'outputs["View Distance"], *C.LENS_CLEAR)' in SET and "ends, clear_of_lens, _w(" in SET
+    wet, before, after = [r for r in every_frame() if set(C.RAIN) <= r["parts"]], 0.0, 0.0
+    assert {r["segment"] for r in wet} == {"A1-hook", "A2-dive", "D2-faster", "H4-loop"}
+    for r in wet:
+        for layer in C.RAIN:
+            V = C.rain(layer, r["rain"])[0].reshape(-1, 4, 3) + np.array(C.AT)
+            foot, top = V[:, :2].mean(1), V[:, 2:].mean(1)
+            (a, za), (b, zb) = say.project(r["cam"], foot), say.project(r["cam"], top)
+            ends = np.clip(np.stack([a[:, 1], b[:, 1]]), 0, 1920)
+            on = (za > 0.05) & (zb > 0.05) & (np.minimum(abs(a[:, 0] - 540), abs(b[:, 0] - 540)) < 540) & (np.ptp(ends, axis=0) > 1)
+            off, long = np.linalg.norm((foot + top) / 2 - r["cam"]["loc"], axis=1)[on], np.ptp(ends, axis=0)[on] / 1920
+            if r["segment"] in ("A1-hook", "H4-loop"):
+                assert off.min(initial=99.0) > hi and long.max(initial=0.0) < 0.16, "the first and the last picture do not change"
+            x = np.clip((off - lo) / (hi - lo), 0, 1)
+            before, after = max(before, long.max(initial=0.0)), max(after, long[x * x * (3 - 2 * x) > 0.25].max(initial=0.0))
+    assert before > 0.9 and after < 0.34, f"the longest streak {before:.2f} of the picture's height without the fade, {after:.2f} with it"
+
+
 def test_p0_07_the_road_has_pools_when_it_rains():
     assert SET.count("POOLS") >= 2 and "def _road(" in SET and "def _hazed(" in SET, "pools, and haze between the houses"
     assert {"Road", "Pavement", "House near", "House far", "Trees", "Hedge", "Beyond"} <= tl.MANIFEST["A1-hook"]
