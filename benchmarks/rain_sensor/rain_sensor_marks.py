@@ -506,7 +506,8 @@ BUBBLES = ((-13.2, -5.95, 0.62), (-9.3, -6.45, 0.95), (-5.4, -6.05, 0.74), (-1.3
 
 
 def bubbles(out=0.0):
-    """The air in the gel: with `out` 0..1 every bubble is flattened and driven to the nearer side, and out past the pad's end."""
+    """The air in the gel: with `out` 0..1 every bubble is flattened and driven to the nearer side, and is gone at the pad's end (never beyond it: there
+    is no gel there for it to be a bubble in)."""
     V, F = [], []
     for k, (x, z, r) in enumerate(BUBBLES):
         s = 1 if x > 0 else -1
@@ -515,7 +516,7 @@ def bubbles(out=0.0):
         gone = max(0.0, min(1.0, (u - 0.86) / 0.14))
         v, f = G.blister(max(r * (1 - gone), 1e-3), 0.62 - 0.20 * u)
         F += [tuple(i + len(V) * len(v) for i in q) for q in f]
-        V.append(v * (1 + 0.5 * u, 1, 1) + (x + (s * (G.PAD_X + 0.9) - x) * u, 0.0, z))
+        V.append(v * (1 + 0.5 * u, 1, 1) + (x + (s * (G.PAD_X - 0.3 - 1.5 * r * (1 - gone)) - x) * u, 0.0, z))  # (0.3: inside its rounded edge)
     return np.concatenate(V), F
 
 

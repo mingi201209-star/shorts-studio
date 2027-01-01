@@ -648,6 +648,14 @@ def test_joints_name_real_parts_and_the_gate_rejects_a_gap():
     assert part_contact.judge(parts, {**near, ("glass", "stand"): 0.0011}, only, sim.ANCHORS), "a millimetre off its jaws"
 
 
+def test_bubbles_end_with_the_gel():
+    """Pressed out, a bubble is gone at the pad's end: for ten frames it hung in the air beside it (the still check's first take)."""
+    for out in np.linspace(0.0, 1.0, 101):
+        V = MK.bubbles(out)[0]
+        assert np.abs(V[:, 0]).max() <= G.PAD_X - 0.29 and -G.PAD_T - 7.5 < V[:, 2].min() and V[:, 2].max() < -G.GLASS_T, out
+    assert np.ptp(MK.bubbles(1.0)[0].reshape(len(MK.BUBBLES), -1, 3)[:, :, 0], axis=1).max() < 0.01, "and nothing is left of it"
+
+
 def test_seated_faces_stand_a_hair_apart():
     """Close enough to touch (half a millimetre of the set), never through each other."""
     assert 0 < G.LIFT * G.K <= part_contact.CONTACT_TOL
