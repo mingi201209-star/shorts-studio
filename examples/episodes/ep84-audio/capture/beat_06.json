@@ -1,5 +1,5 @@
 {
-  "text": "Sunlight? Nine in ten photons hitting the detector are sunlight. So the LED pulses, and the chip listens only for its own pulse.",
+  "text": "Sunlight? Nine in ten photons hitting the detector can be sunlight. So the LED pulses, and the chip listens only for its own pulse.",
   "voice": "en-US-AndrewNeural",
   "rate": "-8%",
   "words": [
@@ -11,22 +11,22 @@
     {
       "text": "Nine",
       "start": 1.150541,
-      "end": 1.585332
+      "end": 1.571749
     },
     {
       "text": "in",
-      "start": 1.598916,
-      "end": 1.707624
+      "start": 1.585333,
+      "end": 1.694041
     },
     {
       "text": "ten",
-      "start": 1.721208,
-      "end": 1.952166
+      "start": 1.707625,
+      "end": 1.938583
     },
     {
       "text": "photons",
-      "start": 1.96575,
-      "end": 2.604333
+      "start": 1.952166,
+      "end": 2.604332
     },
     {
       "text": "hitting",
@@ -36,91 +36,96 @@
     {
       "text": "the",
       "start": 2.876083,
-      "end": 2.943999
+      "end": 2.957624
     },
     {
       "text": "detector",
-      "start": 2.957625,
-      "end": 3.419583
+      "start": 2.971208,
+      "end": 3.473916
     },
     {
-      "text": "are",
-      "start": 3.433166,
-      "end": 3.541874
+      "text": "can",
+      "start": 3.4875,
+      "end": 3.636958
+    },
+    {
+      "text": "be",
+      "start": 3.650541,
+      "end": 3.759249
     },
     {
       "text": "sunlight",
-      "start": 3.555416,
-      "end": 4.126082
+      "start": 3.772833,
+      "end": 4.384249
     },
     {
       "text": "So",
-      "start": 4.520125,
-      "end": 4.764708
+      "start": 4.77825,
+      "end": 5.022833
     },
     {
       "text": "the",
-      "start": 4.77825,
-      "end": 4.900541
+      "start": 5.036416,
+      "end": 5.158707
     },
     {
       "text": "LED",
-      "start": 4.914125,
-      "end": 5.430416
+      "start": 5.172291,
+      "end": 5.688582
     },
     {
       "text": "pulses",
-      "start": 5.444041,
-      "end": 6.082624
+      "start": 5.702166,
+      "end": 6.340749
     },
     {
       "text": "and",
-      "start": 6.286416,
-      "end": 6.395124
+      "start": 6.544583,
+      "end": 6.653291
     },
     {
       "text": "the",
-      "start": 6.408708,
-      "end": 6.476624
+      "start": 6.666833,
+      "end": 6.734749
     },
     {
       "text": "chip",
-      "start": 6.490208,
-      "end": 6.789124
+      "start": 6.748375,
+      "end": 7.047291
     },
     {
       "text": "listens",
-      "start": 6.802708,
-      "end": 7.223916
+      "start": 7.060875,
+      "end": 7.482083
     },
     {
       "text": "only",
-      "start": 7.2375,
-      "end": 7.536416
+      "start": 7.495666,
+      "end": 7.794582
     },
     {
       "text": "for",
-      "start": 7.55,
-      "end": 7.713041
+      "start": 7.808166,
+      "end": 7.971207
     },
     {
       "text": "its",
-      "start": 7.726625,
-      "end": 7.889666
+      "start": 7.984791,
+      "end": 8.147832
     },
     {
       "text": "own",
-      "start": 7.90325,
-      "end": 8.052708
+      "start": 8.161416,
+      "end": 8.310874
     },
     {
       "text": "pulse",
-      "start": 8.066291,
-      "end": 8.501082
+      "start": 8.324458,
+      "end": 8.759249
     }
   ],
-  "duration": 8.904,
-  "audio_sha256": "691e75b600f1cbfad2c207536945b04877cde0d1b5a820a5087cc5dd9211af49",
+  "duration": 9.168,
+  "audio_sha256": "cf9e218e71b838670557391cb05552a47831b58c2699517c053b9ffaacfd8022",
   "available_seconds": 7.3210000000000015,
   "fits": false
 }
