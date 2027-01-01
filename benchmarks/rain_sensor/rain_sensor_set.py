@@ -1008,9 +1008,10 @@ LAMPS = {
 }
 
 
-def bench_lamps(sc) -> dict:
+def bench_lamps(sc, objs=None) -> dict:
     """The dark studio's lamps, none of them seen by the lens: a softbox over its left shoulder, a strip behind that draws the glass's and the drops'
-    edges, a low fill for what stands in the housing, a wash on the backdrop; and the strip that runs across in the names' shots."""
+    edges, a low fill for what stands in the housing, a wash on the backdrop; and the strip that runs across in the names' shots. That one is for the
+    housing, the pins and the stand: in the slab's flat top it would be a white box, so the clear parts do not take its light."""
     from mathutils import Vector
 
     out = {}
@@ -1025,6 +1026,12 @@ def bench_lamps(sc) -> dict:
         o.visible_transmission = name in ("Strip", "Runner")  # (the softbox lights the clear parts and lies on their faces; its picture turned over inside the slab is only a white patch)
         sc.collection.objects.link(o)
         out[name] = o
+    spared = bpy.data.collections.new("Clear parts")
+    for n in CLEARS if objs else ():
+        spared.objects.link(objs[n])
+    for member in spared.collection_objects:
+        member.light_linking.link_state = "EXCLUDE"
+    out["Runner"].light_linking.receiver_collection = spared
     return out
 
 
@@ -1052,7 +1059,7 @@ def reshape(objs, st, sim) -> tuple:
     """The meshes whose shape follows the state (rain_sensor_sim.SHAPES). Each is made again only when its own numbers have changed; returns those."""
     out = []
     for name in st["parts"]:
-        if name not in sim.SHAPES:
+        if name not in sim.SHAPES and name not in C.SHAPES:  # (the bench's, and the street's: the rain and the blades)
             continue
         o = objs[name]
         said = sim.shape_key(st, name)

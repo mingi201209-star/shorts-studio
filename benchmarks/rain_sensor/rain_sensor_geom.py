@@ -130,10 +130,12 @@ def turned_at(mesh, at, axis, y=0.0):
 GLASS_X, GLASS_Y = 60.0, 64.0
 PAD_X, PAD_Y = 17.0, 26.0
 CASE_X, CASE_Z0, CASE_Z1, WALL, DEEP = 22.3, -26.6, -7.9, 1.7, 28.0
+MOUTH = 19.9  # half the housing's opening: the lens block is pressed in between its lips
 LEDGE = (23.9, -13.0, -14.6)  # the case's shoulder that the springs pull on
 BOARD = (-23.1, -21.5)
 BLOCK_X, BLOCK_Z = (23.95, 28.5), (-11.5, INNER - 0.12)  # the two feet that are glued to the glass
 FLOOR = -110.0
+STANDS = FLOOR + LIFT  # the underside of whatever stands on it
 
 
 def glass(y0=0.0):
@@ -150,7 +152,7 @@ def lens_block(y0=0.0):
     """The clear block that carries both lenses: a plate under the pad, two wedges whose lens faces look along the light. Slots: 0 clear, 1 its cut."""
     t = np.linspace(-1, 1, 15)
     arc = np.array([LENS_AT + 2.6 * k * SIDE - 0.70 * (1 - k * k) * AXIS for k in t])  # (from its upper left to its lower right)
-    left = np.concatenate([[(-19.6, WINDOW), (-19.6, WINDOW - 1.6), (-16.4, WINDOW - 1.6)], arc, [(-6.9, WINDOW - 1.6)]])
+    left = np.concatenate([[(-MOUTH + LIFT, WINDOW), (-MOUTH + LIFT, WINDOW - 1.6), (-16.4, WINDOW - 1.6)], arc, [(-6.9, WINDOW - 1.6)]])
     line = np.concatenate([left, (left * (-1, 1))[::-1]])
     return slab(line, y0 + 0.02, 27.0, 0.08)
 
@@ -250,7 +252,7 @@ def _bevelled(x0, x1, y0, y1, z0, z1, c):
 def _case_line():
     a, (o, z1, z0) = CASE_X, LEDGE
     left = [(-a, CASE_Z1), (-a, z1), (-o, z1), (-o, z0), (-a, z0), (-a, CASE_Z0)]
-    inner = [(-a + WALL, CASE_Z0 + WALL), (-a + WALL, WINDOW - 1.6 - LIFT), (-19.9, WINDOW - 1.6 - LIFT), (-19.9, CASE_Z1)]
+    inner = [(-a + WALL, CASE_Z0 + WALL), (-a + WALL, WINDOW - 1.6 - LIFT), (-MOUTH, WINDOW - 1.6 - LIFT), (-MOUTH, CASE_Z1)]
     R = lambda pts: [(-x, z) for x, z in pts[::-1]]  # noqa: E731
     return np.array(left + R(left) + R(inner) + inner)
 
@@ -298,7 +300,7 @@ HINGE = np.array([-28.78, -12.4])  # where a spring bends
 def spring_line(open_deg):
     """The left spring's middle line (x, z): down the foot's outer side, round its bend, in under the shoulder; opened it swings down and out."""
     still = np.array([(-28.78, -6.4), (-28.78, -9.0), (-28.78, -11.4)])
-    arm = np.array([(-28.78, -12.4), (-28.62, -14.0), (-27.75, -15.55), (-26.3, -16.00), (-24.9, -15.55), (-23.9, -14.95), (-22.95, -14.60 - 0.25 - LIFT), (-22.35, -15.35)])
+    arm = np.array([(-28.78, -12.4), (-28.62, -14.0), (-27.75, -15.55), (-26.3, -16.00), (-24.9, -15.55), (-23.9, -14.99), (-23.05, -14.90), (-22.56, -15.34)])
     a = -math.radians(open_deg)
     R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
     arm = HINGE + (arm - HINGE) @ R.T
@@ -335,7 +337,7 @@ def glass_stand():
     """Two steel posts whose lined jaws hold the slice by its ends. Slots: 0 steel, 1 rubber."""
     out = []
     for s in (1, -1):
-        line = np.array([(57.2, 2.6), (57.2, 1.02), (60.9, 1.02), (60.9, -6.02), (57.2, -6.02), (57.2, -7.8), (59.0, -9.5), (59.0, FLOOR + 3.0), (54.0, FLOOR + 3.0), (54.0, FLOOR), (72.0, FLOOR), (72.0, FLOOR + 3.0), (66.0, FLOOR + 3.0), (66.0, 2.6)]) * (s, 1)
+        line = np.array([(57.2, 2.6), (57.2, 1.02), (60.9, 1.02), (60.9, -6.02), (57.2, -6.02), (57.2, -7.8), (59.0, -9.5), (59.0, FLOOR + 3.0), (54.0, FLOOR + 3.0), (54.0, STANDS), (72.0, STANDS), (72.0, FLOOR + 3.0), (66.0, FLOOR + 3.0), (66.0, 2.6)]) * (s, 1)
         out.append(slab(line, 12.0, 34.0, 0.5, 0, 0))
         out.append(slab(np.array([(57.4, 1.0), (57.4, LIFT), (60.0 + LIFT, LIFT), (60.0 + LIFT, -5.0 - LIFT), (57.4, -5.0 - LIFT), (57.4, -6.0), (60.88, -6.0), (60.88, 1.0)]) * (s, 1), 12.4, 33.6, 0.12, 1, 1))
     return with_slots(out)
@@ -349,7 +351,7 @@ def sensor_post():
 
 def sleeve():
     """The post's sleeve on its foot. Slot 0."""
-    loop = [(4.03, FLOOR + 40.0), (6.4, FLOOR + 40.0), (6.8, FLOOR + 39.6), (6.8, FLOOR + 5.0), (16.0, FLOOR + 4.0), (17.0, FLOOR + 3.0), (17.0, FLOOR), (4.03, FLOOR)]
+    loop = [(4.03, FLOOR + 40.0), (6.4, FLOOR + 40.0), (6.8, FLOOR + 39.6), (6.8, FLOOR + 5.0), (16.0, FLOOR + 4.0), (17.0, FLOOR + 3.0), (17.0, STANDS), (4.03, STANDS)]
     return moved(ring(loop, 48), (0, 14.0, 0))
 
 
@@ -387,7 +389,7 @@ def drop(x, a, h, y=0.0, n=44, whole=False):
 
 
 def blister(r, flat=0.62, n=26):
-    """An air bubble held in the cut face of the gel: a shallow dome that looks at the lens (-y), at the origin."""
-    rows = [[(r * s * math.cos(q), -0.03 - 0.42 * r * math.sqrt(max(0.0, 1 - s * s)), r * flat * s * math.sin(q)) for q in np.linspace(0, 2 * math.pi, n, endpoint=False)] for s in (1.0, 0.97, 0.90, 0.78, 0.60, 0.38, 0.16)]
+    """An air bubble held in the cut face of the gel: a shallow dome that looks at the lens (-y), its rim on the cut (y = 0)."""
+    rows = [[(r * s * math.cos(q), -0.42 * r * math.sqrt(max(0.0, 1 - s * s)), r * flat * s * math.sin(q)) for q in np.linspace(0, 2 * math.pi, n, endpoint=False)] for s in (1.0, 0.97, 0.90, 0.78, 0.60, 0.38, 0.16)]
     V, F = grid(np.array(rows), close_v=True)
     return V, F + [tuple(6 * n + i for i in range(n))]

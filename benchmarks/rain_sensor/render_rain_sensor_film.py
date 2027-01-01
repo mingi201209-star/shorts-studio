@@ -117,7 +117,7 @@ def build(source=None, samples=16, fx=True, trees=False):
     sc.camera = cam
     light = TS.skies(sc)
     objs = {**TS.build_street(TS.street_materials()), **TS.build_bench(TS.bench_materials())}
-    lamps, cabin = TS.bench_lamps(sc), TS.cabin_light(sc)
+    lamps, cabin = TS.bench_lamps(sc, objs), TS.cabin_light(sc)
     bpy.context.view_layer.update()
     ctx = dict(sc=sc, cam=cam, objs=objs, lamps=lamps, cabin=cabin, light=light, fx=fx, shown=[], clear=set(), groups={}, points={}, pairs={}, arrays={}, local={})
     ctx["realism"] = RL.upgrade(sc, cam, parts=[objs[n] for n in BEVEL], R=DAYLIGHT, world="keep")

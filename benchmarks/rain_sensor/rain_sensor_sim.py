@@ -128,7 +128,7 @@ def _instrument(prop) -> dict:
     at = c + Z @ np.array([side * (wide * size - 0.02), DEEP[kind] * size, 0.0]) * K
     out[f"{who} arm"] = mat(at, Z @ np.diag([side * reach, size * side, size]))
     end = at + Z @ np.array([side * (reach - 0.9 * size), 0.0, 0.9 * size]) * K
-    low = G.FLOOR * K
+    low = G.STANDS * K
     out[f"{who} post"] = mat((end[0], end[1], low + 0.02 * K), np.diag([size, size, (end[2] - low) / K - 0.02]))
     out[f"{who} foot"] = mat((end[0], end[1], low), np.diag([size, size, size]))
     return out
@@ -256,7 +256,7 @@ def group_points(st, name, P=None) -> np.ndarray:
 ANCHORS = ("bench", "ground")
 JOINTS = [dict(a=a, b=b) for a, b in [
     ("stand", "bench"), ("glass", "stand"), ("sleeve", "bench"), ("post", "sleeve"), ("case", "post"), ("case", "screws"), ("board", "screws"), ("cradles", "board"), ("lamp", "board"), ("detector", "board"), ("chip", "board"), ("lenses", "case"), ("pad", "lenses"),
-    ("feet", "glass"), ("spring_screws", "feet"), ("springs", "feet"), ("near_case", "case"), ("drops", "glass"), ("bubble", "pad"), ("chart_hold", "bench"), ("chart", "chart_hold"), ("counter_hold", "bench"), ("counter", "counter_hold"), ("sign_hold", "bench"), ("sign", "sign_hold")]]
+    ("feet", "glass"), ("spring_screws", "feet"), ("springs", "feet"), ("springs", "case"), ("near_case", "case"), ("drops", "glass"), ("bubble", "pad"), ("chart_hold", "bench"), ("chart", "chart_hold"), ("counter_hold", "bench"), ("counter", "counter_hold"), ("sign_hold", "bench"), ("sign", "sign_hold")]]
 # pairs whose surfaces may cross: screwed in, soldered, pressed in, glued
 SEATS = {frozenset(p) for p in [("case", "screws"), ("board", "screws"), ("lamp", "board"), ("detector", "board"), ("chip", "board"), ("spring_screws", "feet"), ("spring_screws", "springs"), ("chart", "chart_hold"), ("counter", "counter_hold"), ("sign", "sign_hold"), ("bubble", "pad"), *C.SEATS]}
 
@@ -267,7 +267,9 @@ def joints(st) -> list:
     off = set()
     if st["set"] == "bench" and max(st["drop1"], st["drop2"], st["drop3"]) < 0.02 and "Shown drop" not in st["parts"]:
         off.add("drops")
-    return [j for j in (*JOINTS, *C.JOINTS) if j["a"] in here and j["b"] in here and not off & {j["a"], j["b"]}]
+    if st["spring"] > 0.01:  # (swung open: they have let go of the housing's shoulders)
+        off.add(("springs", "case"))
+    return [j for j in (*JOINTS, *C.JOINTS) if j["a"] in here and j["b"] in here and not off & {j["a"], j["b"], (j["a"], j["b"])}]
 
 
 def part_of(name) -> str:
