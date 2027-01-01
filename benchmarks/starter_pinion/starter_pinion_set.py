@@ -151,7 +151,7 @@ def floor():
 
 
 # the plates behind the gears fill a third of their pictures: poured in a steel die, not in sand (as sand they read as concrete)
-DIE_CAST = dict(rough=0.40, metallic=0.62, wave_mm=26.0, wave_deep_mm=0.10, grain_mm=0.8, grain_deep_mm=0.022, pit_share=0.03, pit_deep_mm=0.06, dirt=0.55, edge=0.85, edge_tone=(0.62, 0.62, 0.63), edge_rough=0.28, scuff=0.42)
+DIE_CAST = dict(rough=0.56, metallic=0.62, wave_mm=26.0, wave_deep_mm=0.10, grain_mm=0.8, grain_deep_mm=0.022, pit_share=0.03, pit_deep_mm=0.06, dirt=0.55, edge=0.85, edge_tone=(0.62, 0.62, 0.63), edge_rough=0.28, scuff=0.42)
 
 
 def bench_materials() -> dict:
@@ -169,7 +169,7 @@ def bench_materials() -> dict:
         "spring steel": sheet("Spring steel", (0.43, 0.43, 0.435)), "brass": DL.aged_brass("Brass", axis="x", unit=K), "sawn brass": saw("Sawn brass", SAWN["brass"]),
         "polyamide": _matte("Ivory polyamide", (0.56, 0.515, 0.42), 0.48, 0.0, 0.06, subsurface_weight=0.0), "sawn polyamide": _matte("Sawn polyamide", (0.64, 0.60, 0.505), 0.68, 0.0, 0.04),
         "copper wire": copper("Enamelled copper", (0.66, 0.27, 0.13), (0.24, 0.085, 0.045)), "copper wire dark": copper("Enamelled copper, dark", (0.44, 0.165, 0.085), (0.15, 0.055, 0.032)), "sawn copper": saw("Sawn copper", SAWN["copper"]), "copper": copper("Bare copper", (0.80, 0.39, 0.24), (0.36, 0.15, 0.085), DL.aged_brass),
-        "rubber": DL.old_rubber("Boot rubber", unit=K), "braid": DL.braided_hose_material("Cable braid", "nylon", unit=K), "cast plate": cast("Bell housing aluminium", (0.42, 0.422, 0.43), 0.0, **DIE_CAST), "zinc": sheet("Zinc", (0.52, 0.525, 0.53)),
+        "rubber": DL.old_rubber("Boot rubber", unit=K), "braid": DL.braided_hose_material("Cable braid", "nylon", unit=K), "cast plate": cast("Bell housing aluminium", (0.335, 0.337, 0.345), 0.0, **DIE_CAST), "zinc": sheet("Zinc", (0.52, 0.525, 0.53)),
         "tooth steel": _toothed(DL.tempered_steel("Tooth steel", axis="x", field="radial", span=(5.5, 14.5), peak=0.13, unit=K), G.ROOT1 + 0.12), "tooth haze": _haze("Teeth in a blur", (0.50, 0.485, 0.45)),
         "ring steel": _toothed(DL.tempered_steel("Ring steel", axis="x", field="radial", span=(G.ROOT2 - 5.0, G.ROOT2 + 3.0), peak=0.15, unit=K), G.ROOT2 + 0.12), "flywheel iron": lathe("Flywheel iron", (0.225, 0.225, 0.228), 0.38), "shaft steel": lathe("Shaft steel", (0.55, 0.55, 0.55), 0.26),
         "clutch steel": lathe("Clutch steel", (0.30, 0.30, 0.315), 0.32), "pocket steel": lathe("Pocket steel", (0.60, 0.60, 0.60), 0.24), "roller steel": DL.tempered_steel("Roller steel", axis="x", field="radial", span=(0.5, 3.0), peak=0.10, unit=K, tone=(0.70, 0.70, 0.705), rough=0.17), "collar steel": lathe("Collar steel", (0.40, 0.40, 0.405), 0.34), "lever steel": sheet("Lever steel", (0.36, 0.345, 0.30)),
@@ -272,7 +272,7 @@ OIL = (-0.98, -2.98)  # where one of them stood and dripped
 
 def _drive():
     """The drive: a worn scan in big clouds; two polished tracks where tyres have always run, one old oil stain, the joints between its bays run full
-    of tar, earth and moss along the kerbs, a damp patch."""
+    of tar, earth and moss along the kerbs, a damp patch. All of it has soaked in or dried up: nothing here mirrors the sky at a lens that comes in low."""
     mt, co, col, rgh, relief = _ground("Driveway asphalt", "asphalt_02", 2.4, 0.85, 1.24, cloud=0.55)
     x, y = WW._sep(mt, co)[:2]
     ax, wide = TS.M(mt, "ABSOLUTE", x), (RUTS[1] - RUTS[0]) / 2
@@ -292,7 +292,7 @@ def _drive():
     col = WW._mix(mt, TS.mul(mt, side, 0.70), col, WW._mix(mt, WW._noise(mt, co, 21.0, 3.0), (0.085, 0.070, 0.048), (0.050, 0.066, 0.026)))
     damp = TS.mul(mt, WW._ramp(mt, WW._noise(mt, co, 0.62, 5.0, 0.60, 0.4), 0.56, 0.68), WW._ramp(mt, y, -1.0, -3.0))
     col = WW._mix(mt, TS.mul(mt, damp, 0.42), col, WW._hsv(mt, col, 0.5, 1.10, 0.40))
-    for v, r in ((track, 0.52), (damp, 0.44), (old, 0.30), (joint, 0.40)):
+    for v, r in ((track, 0.66), (damp, 0.68), (old, 0.74), (joint, 0.60)):
         rgh = WW._mixf(mt, v, rgh, r)
     return TS.finish(mt, col, rgh, None, WW._bump(mt, joint, -0.45, 0.005, relief))
 
@@ -317,8 +317,10 @@ def _render():
     big = WW._noise(mt, co, 0.85, 6.0, 0.62)
     col = WW._mix(mt, WW._ramp(mt, big, 0.32, 0.70, 0.0, 0.30), col, (0.395, 0.360, 0.300))
     col = WW._mix(mt, WW._ramp(mt, WW._noise(mt, co, 7.5, 6.0, 0.70), 0.46, 0.80, 0.0, 0.34), col, (0.70, 0.665, 0.585))
-    patch = TS.mul(mt, _line(mt, TS.M(mt, "ADD", x, TS.mul(mt, big, 0.10)), 5.32, 0.34, 0.012), _line(mt, TS.M(mt, "ADD", z, TS.mul(mt, big, 0.08)), 2.86, 0.21, 0.012))
-    col = WW._mix(mt, TS.mul(mt, patch, 0.42), col, (0.640, 0.605, 0.535))
+    jag = TS.mul(mt, TS.M(mt, "SUBTRACT", WW._noise(mt, co, 4.6, 6.0, 0.66), 0.5), 0.62)
+    mended = TS.M(mt, "SQRT", TS.M(mt, "ADD", *(TS.mul(mt, d, d) for d in (TS.mul(mt, TS.M(mt, "SUBTRACT", x, 5.27), 0.62), TS.M(mt, "SUBTRACT", z, 2.82)))))
+    patch = WW._ramp(mt, TS.M(mt, "ADD", mended, jag), 0.25, 0.15)
+    col = WW._mix(mt, TS.mul(mt, patch, 0.26), col, (0.640, 0.605, 0.535))
     # streaks: thin across, long down
     fine, wide = TS.stretched(mt, co, (31.0, 1.0, 0.55), 5.0), TS.stretched(mt, co, (8.0, 1.0, 0.35), 4.0)
     streak = TS.mul(mt, WW._ramp(mt, fine, 0.34, 0.66, 0.15, 1.0), WW._ramp(mt, wide, 0.32, 0.64, 0.25, 1.0))
@@ -423,7 +425,7 @@ def car_materials() -> dict:
     }
     return {
         **clears,
-        "frame steel": _matte("Frame steel, primed", (0.122, 0.125, 0.129), 0.42, 0.30, 0.10, 9.0, 0.12), "frame black": _matte("Frame parts, black", (0.026, 0.026, 0.028), 0.38, 0.2, 0.12, 14.0), "boot rubber": _matte("Shaft boot rubber", (0.018, 0.018, 0.018), 0.60, 0.0, 0.12, 22.0),
+        "frame steel": _weathered("Frame steel, primed", (0.104, 0.107, 0.111), 0.52, 0.62, (0.150, 0.126, 0.095), 0.34, 15.0, 0.46, 0.30), "frame black": _matte("Frame parts, black", (0.026, 0.026, 0.028), 0.38, 0.2, 0.12, 14.0), "boot rubber": _matte("Shaft boot rubber", (0.018, 0.018, 0.018), 0.60, 0.0, 0.12, 22.0),
         "asphalt": _drive(), "grass": _lawn(), "blades": _blades(), "kerb": _weathered("Kerb stone", (0.34, 0.33, 0.31), 0.90, 0.05, (0.110, 0.105, 0.070), 0.20, 14.0, 0.30, 0.5),
         "render": _render(), "plinth": _weathered("House plinth", (0.170, 0.165, 0.155), 0.88, 0.16, (0.105, 0.085, 0.060), 0.18, 6.0, 0.35, 0.5), "door paint": _weathered("Garage door paint", (0.47, 0.485, 0.49), 0.42, 0.30, (0.200, 0.175, 0.140), 0.05, 3.0, 0.20),
         "frame white": _weathered("White frames", (0.70, 0.695, 0.67), 0.36, 0.0, (0.260, 0.235, 0.190), 0.05, 6.0, 0.26), "gutter": _weathered("Gutter and pipe", (0.56, 0.555, 0.535), 0.40, 0.35, (0.180, 0.160, 0.125), 0.08, 5.0, 0.38), "stone": _weathered("Sills and step", (0.40, 0.385, 0.355), 0.84, 0.10, (0.125, 0.110, 0.085), 0.18, 8.0, 0.42, 0.4),

@@ -367,13 +367,14 @@ def test_the_renderer_switches_by_the_same_list(monkeypatch):
     monkeypatch.setattr(R, "c", NS(apply_cam=lambda *a, **k: None), raising=False)
     monkeypatch.setattr(R, "_aim", lambda cam: None)
     monkeypatch.setattr(R, "TS", NS(reshape=lambda objs, st: (), say=lambda objs, st: None, aim_warm_lamp=lambda o, st: None, seen_through=lambda st: set()), raising=False)
-    ctx = dict(objs={n: Thing(n) for n in names}, garage=[Thing("wall")], glow=None, arrays={}, local={}, cam=NS(rotation_quaternion=None), sc=NS(view_settings=NS(exposure=0.0), render=NS(motion_blur_shutter=None)), realism=NS(key=NS(R=R.DAYLIGHT)))
+    ctx = dict(objs={n: Thing(n) for n in names}, garage=[Thing("wall")], glow=None, arrays={}, local={}, cam=NS(rotation_quaternion=None), sc=NS(view_settings=NS(exposure=0.0), render=NS(motion_blur_shutter=None)), realism=NS(key=NS(R=R.DAYLIGHT), rim=NS(R=R.DAYLIGHT)))
     for s in (*tl.SHOTS, *tl.SHOTS[::-1]):
         st = shot(s["label"])[3]
         R.pose_only(ctx, st)
         on = {n for n, o in ctx["objs"].items() if not o.hide_render}
         assert on == tl.MANIFEST[s["label"]] == {o.name for o in ctx["shown"]}
         assert ctx["garage"][0].hide_render == (st["set"] == "car"), "the workshop is not in the car's drive"
+        assert ctx["realism"].rim.R.rim_w == R.EDGE.get(s["label"], R.EDGE["car"] if st["set"] == "car" else R.DAYLIGHT.rim_w), "the lamp behind the subject is this shot's, whatever it was before"
         assert ctx["sc"].render.motion_blur_shutter == (R.DAYLIGHT.shutter if st["set"] == "car" else R.SLOW_SHUTTER) and 0 < R.SLOW_SHUTTER < R.DAYLIGHT.shutter
     src = source("render_starter_pinion_film")
     assert src.count("hide_render = ") == 2, "no other line switches an object"
@@ -716,6 +717,18 @@ def test_the_wall_has_seen_weather():
         here = lambda T: V[T].mean(1)[((V[T].mean(1) - (a, 0, c) > 0) & (V[T].mean(1) - (b, 99, d) < 0)).all(1)]  # noqa: E731
         assert len(here(glass)) and here(glass)[:, 1].min() > y + 0.06, "the pane stands in the wall's depth"
         assert len(here(cloth)) > 200 and here(cloth)[:, 1].min() > here(glass)[:, 1].max(), "a curtain behind it"
+
+
+def test_nothing_is_burnt_out_or_mirrors_the_sky():
+    """(The review stills, take 4: the lamp behind the subject left the car's roof and the plate behind the planets white, an old oil stain mirrored
+    the sky at the lens as it came in low, and the wall's mended patch had been drawn with a ruler.)"""
+    from benchmarks.starter_pinion import render_starter_pinion_film as R
+
+    assert set(R.EDGE) <= {s["label"] for s in tl.SHOTS} | {tl.frame_state(f)["set"] for f in (0, 139)}
+    assert R.EDGE["car"] <= 0.2 * R.DAYLIGHT.rim_w and R.EDGE["C2-planetary"] == R.EDGE["C3-six"] <= 0.6 * R.DAYLIGHT.rim_w
+    dull = dict(re.findall(r"\((track|damp|old|joint), (0\.\d+)\)", body("_drive")))
+    assert len(dull) == 4 and min(map(float, dull.values())) >= 0.6, dull
+    assert "_line(" not in body("_render"), "no straight edge on the render"
 
 
 @pytest.mark.parametrize("name", [*G.parts(), *C.parts()])

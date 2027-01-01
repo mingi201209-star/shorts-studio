@@ -60,6 +60,9 @@ JOINTS = [part_contact.joint(**j) for j in sim.JOINTS]
 SEATS = sim.SEATS
 FILL = {}  # W at a metre, over the key's own (by shot)
 EXPOSE = {}  # stops over the film's own exposure (by shot)
+# W at a metre of the lamp behind the subject, by shot or set, where DAYLIGHT's would burn something out: in the open the sun draws the edge (the
+# lamp left the car's roof white), and in the planets' shots it looks straight at the plate behind them.
+EDGE = {"car": 9.0, "C2-planetary": 32.0, "C3-six": 32.0}
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the workshop behind it goes soft
 # What gets a rounded edge from the realism layer: thick cast, pressed and turned bodies. Teeth, springs, windings, thin and stretched things
 # keep the edges of their meshes, and the detail package's parts bring their own.
@@ -253,6 +256,7 @@ def pose_only(ctx, st):
     TS.aim_warm_lamp(ctx["glow"], st)
     ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE.get(st["segment"], 0.0)
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=DAYLIGHT.key_w + FILL.get(st["segment"], 0.0))
+    ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=EDGE.get(st["segment"], EDGE.get(st["set"], DAYLIGHT.rim_w)))
     c.apply_cam(ctx["cam"], st["cam"], clip=(0.02, 400.0))
     ctx["cam"].rotation_quaternion = _aim(st["cam"])
     ctx["shown"], ctx["clear"], ctx["at"] = shown, TS.seen_through(st), P
