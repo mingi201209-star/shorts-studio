@@ -31,7 +31,10 @@
   1109,
   1134,
   1159,
+  1168,
+  1185,
   1196,
+  1203,
   1249,
   1291,
   1317,
@@ -47,5 +50,5 @@
  "trees": false,
  "fx": true,
  "board_shards": 4,
- "note": "EP.83 starter pinion, stage 1, take 9: take 8's set after the silent-review assembly fix (visible_action reads the rendered record)"
+ "note": "EP.83 starter pinion, stage 1, take 10: take 9's set with J3's first, middle and last frames (1168, 1185, 1203) after the clutch turns on from 25.5 degrees"
 }
