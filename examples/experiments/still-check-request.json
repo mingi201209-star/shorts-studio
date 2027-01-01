@@ -47,5 +47,5 @@
  "trees": false,
  "fx": true,
  "board_shards": 4,
- "note": "EP.83 starter pinion, stage 1, take 8: take 7's set with the open panel lines joined to the lamp and the window frame"
+ "note": "EP.83 starter pinion, stage 1, take 9: take 8's set after the silent-review assembly fix (visible_action reads the rendered record)"
 }
