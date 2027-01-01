@@ -177,6 +177,17 @@ def both(m):
     return join(m[:2], mirrored(m[:2]))
 
 
+def across(V, F, N):
+    """A half of the skin and its mirror picture as one sheet: the points of the middle line belong to both. A pane that is made thick from it has no wall
+    down its middle (two halves, each closed on its own, show one as a thin dark line through the windscreen)."""
+    V, N = np.array(V, float), np.array(N, float)
+    mid = np.abs(V[:, 0]) < 1e-6
+    V[mid, 0] = N[mid, 0] = 0.0
+    N[mid] /= np.linalg.norm(N[mid], axis=1)[:, None]
+    other = np.where(mid, np.arange(len(V)), len(V) + np.cumsum(~mid) - 1)
+    return np.concatenate([V, V[~mid] * (-1, 1, 1)]), [tuple(f) for f in F] + [tuple(int(other[i]) for i in f)[::-1] for f in F], np.concatenate([N, N[~mid] * (-1, 1, 1)])
+
+
 def with_slots(meshes, normals=False):
     """Meshes put into one: (V, F, slots) from [(V, F, slot or slots, N or None)], and all points' normals (0: left to the mesh)."""
     V, F, S, N, k = [], [], [], [], 0
@@ -375,13 +386,17 @@ SUNK, PANE = 0.0035, 0.0045  # metres: how far a pane lies under the skin, and h
 def _glass():
     """Every pane, as a slab of its own that follows the body: (V, F, slots, N). Slot 0 clear, 1 the lamps' and fog lamps' covers."""
     out = []
-    for view, name in ((cut.TOP, "screen"), (cut.TOP, "rear"), *((cut.SIDE, n) for n in PANES)):
-        V, F, _, N = piece(view, [cut.shifted(outline(name), 0.0008)])
+    for name in PANES:
+        V, F, _, N = piece(cut.SIDE, [cut.shifted(outline(name), 0.0008)])
         out.append((*cut.slab(V, F, N, -SUNK, -SUNK - PANE), 0))
     V, F, _, N = piece(LAMP, [cut.shifted(outline("lamp"), 0.0022)])
     out.append((*cut.slab(V, F, N, -0.0004, -0.0030), 1))
     meshes = [(v, f, k, n) for v, f, n, k in out]
     meshes += [(*mirrored((v, f))[:2], k, n * (-1, 1, 1)) for v, f, k, n in meshes]
+    for name in ("screen", "rear"):
+        V, F, _, N = piece(cut.TOP, [cut.shifted(outline(name), 0.0008)])
+        V, F, N = cut.slab(*across(V, F, N), -SUNK, -SUNK - PANE)
+        meshes.append((V, F, 0, N))
     return with_slots(meshes, True)
 
 

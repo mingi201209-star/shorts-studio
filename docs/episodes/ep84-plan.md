@@ -1,0 +1,131 @@
+# EP.84 · Why Your Windshield Knows When It's Raining (Optical rain sensor)
+
+한국어 가제: 「비가 오면 와이퍼가 혼자 움직이는 이유 — 룸미러 뒤의 광학식 레인 센서」
+
+Branch `ep84-rain-sensor` from `rnd-detail-assets` at `b3800b4`. Stage 1: script, cut, set, sound, gates, stills. No film render, no silent review, no verdict, no upload.
+Look: EP.83's blue hatchback and its street, now in the rain and on a dry day; a sensor sawn through in a dark studio, its metal, rubber and screws from `benchmarks/detail`.
+
+**First frame:** a small blue hatchback without a badge stands on a wet street in the rain, its two wipers half way up the glass and moving, nobody in it. Card `45°` with `BOSCH · US6810729B2` in the card band at the top. No cutaway, no pointer and no box over the car.
+"On a rainy day, these wipers sweep by themselves. What's behind the mirror?" On "themselves" the lens goes into the wet windscreen, behind the mirror, into the black sensor, and its cut opens. The last shot is the first picture again: the same place, the wipers and the rain one step before frame 0, no card; "just like on a rainy day…" runs into "On a rainy day".
+
+[Script](../../examples/episodes/ep84-audio/plan.json) · [Sources](../../examples/episodes/ep84-facts/README.md)
+
+| Cut | Problem and response | Visible evidence |
+|---|---|---|
+| A1–A2 | The hook: wipers that move by themselves. | The real car in the rain, its wipers sweeping from frame 0 (1); the dive into the windscreen, behind the mirror, and the sensor's housing sawn open (2). |
+| B1–B2 | **Turn 1 (4.56 s):** not a camera: it fires light into the glass at 45 degrees. | A sign with a camera on it, struck out on "not", and the lamp coming on (on "fires"); the amber light going up through lens, gel and glass and landing on the outer face on "into". |
+| B3–B5 | Dry, the glass is a mirror. | The 45 degrees drawn at the face; the light turned back on "mirrors"; it lands on the detector on "photodiode", and a line on a strip chart goes up. |
+| C1–C2 | **Fails:** rain. | A drop settles where the light lands (on "breaks"); the light bends out through it on "bends". |
+| C3–C5 | The limit moves. | The critical angle swings open past the ray, on to 61.6 degrees, and stays there on "62"; the way back goes dim on "no longer". |
+| D1–D2 | So less light means more rain. | The line falls a step for each drop; the real wipers go over to twice their speed on "faster". |
+| E1–E2 | **New problem:** sunlight. | The sun's light pours in, ten beads on a counter: nine orange, one amber; over the detector the lamp's own light is hardly to be seen. |
+| E3–E4 | **Fix:** pulses. | The lamp goes over to short pulses, small peaks on the sun's level; on "own" the chip's windows light up and the sun's level is gone from the line. |
+| F1–F2 | **Last trap:** air. **Fix:** a gel pad. | The sensor comes off the glass by a hair and the light is lost in the gap, a red glow there; the gel goes in, two springs press, the bubbles are driven out and the light is back. |
+| G1–G2 | The names. | The light's whole way in the dry glass; the whole sensor. |
+| H1–H2 | **Side effect:** new glass, and a bubble left in the gel. | One bubble stays; the light is scattered at it and the line falls as under a drop. |
+| H3–H4 | Wipers on a dry day, and back to the first picture. | The first picture on a dry day with its wipers sweeping; the first picture again. |
+
+## Decisions
+
+- **Script.** 9 lines, 130 words, the package's. Two of its own trims were needed: take 1 ran to 48.53 s, over the 48 s of this format. Trim 1 ("After a new windshield,") alone gave 48.15 s. Trim 2 would have said that nine in ten photons *are* sunlight; one patent's design says so, and the brief asks for the hedge to stay, so trim 3 ("a gel pad", without "clear") was taken instead: 47.91 s. One breath in line 9 is cut to 0.06 s, so that the side effect is told within 3.6 s: **47.87 s, 1,149 frames**, 163 words a minute.
+- **Voice.** Andrew (edge-tts) at −8 %, take 2 (run 53107731861). −16.3 LUFS, true peak −1.4 dB, longest silence 0.38 s. Later the voice is to be swapped for ElevenLabs' Christopher; that account was blocked on a payment when this was written. If his words fall where these do, only the sound is changed (`-c:v copy`); if they do not, the cut is timed again.
+- **Pace (the dense template of 2027-01-01).** 26 shots, 32.6 cuts a minute, the longest 2.84 s. The first turn is heard at 4.62 s (line 2 starts at 4.56 s). Of seconds 4 to 10, 82.6 % is something new. 86 % of the film is close to its subject. There is no frame that repeats the one before it (`no_still_second`).
+- **The names come last.** "Total internal reflection" and "optical rain sensor" are said, captioned and shown on a card for the first time in line 8 (77 % and 81 % of the film). Before that they are the trapping angle and "it". `test_neither_name_is_heard_or_read_before_the_eighth_line` holds the narration, the captions, the cards and their second lines.
+- **The opening is a real car.** The owner's rule of 2027-01-01 after EP.81's first cut: no box, collage, pointer or part in the air over the real car, at 0 s, in the dry shot and at the end. So nothing of the cutaway is on any street list, and no overlay draws a line to anything; the card is a plate in its own band. In the package A2 cut on the line's second sentence; here it cuts on "themselves", so that the hidden cut from the real sensor to the sawn one falls on "mirror".
+- **Every shot has its own list of parts** (`rain_sensor_timeline.MANIFEST`). `frame_state` hands it on, `sim.pose` places exactly those names, `pose_only` in the renderer switches on what is placed and everything else off. The tests hold the 27 lists (A2 has two) against a digest of the agreed ones, run the renderer's own function over both sides of every cut, and the assembly holds every rendered frame's record against the list, so that a part of another shot cannot stick out of a picture (EP.81's third review).
+- **The cutaway.** The near half is taken away and its faces closed (`rain_sensor_geom`): every cut part is a solid with a cut face of its own, no boolean in Blender. Only what is explained is there: a strip of glass in a stand, the gel, a block with two lenses, the lamp, the detector, the board with its chip, the housing, two springs.
+- **The light's way is worked out, not drawn by eye** (`rain_sensor_geom.way`): n sin(angle) is the same in the lens block (1.53), the gel (1.41) and the glass (1.515), and it stands at 45 degrees on the outer face. In the drop it goes on at 53.5 degrees. At an air gap it cannot even leave the block, so F1 draws it lost there.
+- **The critical angle's swing** runs over C3 and C4, 0.38 degrees a frame, and passes the 45-degree ray in C3; from there on the ray gets out.
+- **The strip chart** has strokes and no numbers. Its line is the light that comes back: it rises in B5, falls a step for each drop in D1, lies on the sun's level in E3, is flat again in E4, and falls in H2. It starts to show single pulses only when the narration says that the lamp pulses.
+- **Pulses.** One every eight frames, three a second, nine frames on their way: a sign, some four hundred times slower than the patent's 1,200 a second (the card has the real numbers). Nothing flashes faster than three times a second.
+- **D2 is the real car,** not a wiper beside the cutaway: the bench's own blade looked like a toy. Its blades go over to twice the speed on "faster", and back again behind the cut. The falling line is D1's.
+- **Light.** The street has one weather, a node group that every outdoor material reads: how wet it is, where the wipers are, where the rain is. Wet: a grey sky made in code, brightest over the lens's left shoulder. Dry: the scanned sky with its one sun. The cutaway stands in a dark studio under a softbox, a strip that draws the glass's edges, and a low fill. AgX, bloom and a slight vignette.
+- **Only signs shine:** the lamp's amber light, its angles and the chart's line; the sun's orange dots; the red of a fault; the cool panes of the chip's windows (`rain_sensor_set.ALLOWED_LIGHT`, and a test). No strip, no panel. The car's lamps are off.
+- **The detail package.** `benchmarks/detail` as it is, nothing changed in it. Materials: `turned_steel` (the can, the post), `plated_steel` (the lead frame, screws, the car's zinc), `sawn_steel` (the can's cut), `aged_brass` (the gold contacts), `tempered_steel` (the springs), `old_rubber` (tyres, wiper blades, the stand's jaws). Parts: `socket_cap_screw`, `washer`, `coil_spring`. Its `LIFT` and its unit are the cutaway's.
+- **`look.steady()`** is asked of every material after the realism layer (`render_rain_sensor_film.build`); the record says which ones it changed: the alloy wheel, brake disc and caliper, the car's chrome, the door furniture, the lamps' reflector and shroud, the radiator, the chip's die paste. The package's own metals are already made that way, and glass, rubber and paint have no second side to fall to.
+- **The graphics card.** `gpu_guard.guard_after_reset` is the last step of `build()` and `force_gpu` runs again in `main()`; `--require-gpu` ends the run with exit code 1 when there is no card, before the first frame (tested, and tried with Blender on a machine without one: see the log). Every record has `device` and `cards`.
+- **No full-size film on GitHub's processors.** Three locks (`.github/workflows/ep84-rain-sensor-film.yml`, `delivery.py`): (1) the film's request and the verdict start nothing when they are pushed; only a hand can ask for the film (`workflow_dispatch`, `film_request`, false by default). (2) `EP84_CI_CPU_FILM` stands at `deny`. A job's `if` cannot read `env` on GitHub, so the plan job hands the switch on as an output and the two full-size jobs compare that. (3) The first steps of those jobs stop unless it was asked for by hand, the switch says `allow`, HEAD is the request and nothing else, and the commit before it the approval and nothing else. Half-size reviews (0.5) go through a job of their own, which cannot draw at any other size.
+- **Loop.** Same camera, same car; 43 whole cycles of the wipers and 86 beats of the rain over 1,149 frames, so the last frame is the step before frame 0. A slow push of the lens in H3 and H4 is undone by the last frame.
+- **The music and the sting.** The sting sits on "optical", the second name, in G2; G1 shows the first name over a plain ping.
+- **Captions.** The shared low layout (60 to 76 % of the height), not the package's 76 to 92 %: the cards' band and the players' own controls leave that one free. One to four words, at most two rows, 900 px. A dash is a comma. Line 3 starts a caption with "Dry, the glass": the one place where a comma follows a first word.
+- **The thumbnail** is frame 0 with two words, "NOBODY TOUCHED IT": mine, the package has none.
+- **Camera.** No roll (the package suggests 3 degrees for two shots): the sawn faces read better level.
+- **The windscreen** is one pane in the cut, 5 mm thick; a real one is two panes with a film between.
+- **Not claimed.** That every car has this sensor, or that it is behind every mirror; 45, 41.3 or 61.6 degrees for every glass; 100 percent; a wavelength; that water absorbs the light or the sensor sees a drop; that nine in ten is every car's share; 1,200 pulses a second in every sensor; a law between light and wiper speed; that every new windscreen leaves a bubble, or every bubble starts the wipers; how much light a drop takes (the chart's steps are signs).
+
+## The twelve points of the real car (P0)
+
+| No. | Point | How it is built | Held by |
+|---|---|---|---|
+| P0-1 | The paint | metal flakes under a clear coat of its own, with a sprayed coat's fine skin and swell; dark shut lines; a skin of over 20,000 points, so that the front has no wave | `test_p0_01_the_paint_is_a_lacquer_over_metal` |
+| P0-2 | Wet and dry | beads on the lacquer, a film on tyres, road and rims when it rains; dust when it does not: one number, `wet` | `test_p0_02_wet_and_dry_are_one_cars_two_states` |
+| P0-3 | The windscreen is glass | a slab with its own thickness and index, seats and wheel seen through it, the sky on it through a polarising filter (0.26 of its share) | `test_p0_03_the_windscreen_is_glass` |
+| P0-4 | Mirror, dash, sensor | the cabin with a tenth of the light outside; the mirror on its foot; the sensor's black pad high up in the middle of the glass | `test_p0_04_the_cabin_and_the_sensor_behind_the_mirror` |
+| P0-5 | Wipers on wet glass | rubber blades on the glass, their lip dragging and turning over; drops held off where a blade has just been | `test_p0_05_the_blades_lie_on_the_glass_and_leave_it_clear` |
+| P0-6 | Rain | three depths of thin soft cards, 86 beats over the film, nothing simulated | `test_p0_06_rain_falls_in_three_depths` |
+| P0-7 | Street and ground | pools with rings in the road, haze between the houses; the same street dry, with the sun's shadow | `test_p0_07_the_road_has_pools_when_it_rains` |
+| P0-8 | Light and ground contact | tyres end at the road, a shadow or a reflection under them; the car's lamps off | `test_p0_08_the_car_stands_on_the_road` |
+| P0-9 | The first frame | the whole car, its blades under way, the card over it and not on it | `test_p0_09_frame_0_is_the_hook` |
+| P0-10 | The loop | the last frame is the step before frame 0 | `test_p0_10_the_last_frame_runs_into_the_first` |
+| P0-11 | The dry day | the first picture's own camera, no rain, a dry windscreen | `test_p0_11_the_dry_day_is_the_same_picture` |
+| P0-12 | Nothing forbidden | no person, no hand, no badge, no liquid simulation, no splash, no spark | `test_p0_12_no_hand_no_liquid_no_spark` |
+
+## Assets
+
+All from [Poly Haven](https://polyhaven.com/license), CC0. Fetched and checked by `rain_sensor_assets.fetch()`, never committed. URLs: `rain_sensor_assets.url(name)`. The same files as EP.74's and EP.76's. The grey sky, the rain and the whole cutaway are made in code.
+
+| File | Used for | SHA-256 |
+|---|---|---|
+| `kloofendal_48d_partly_cloudy_puresky_4k.exr` | the dry day's sky and sun | `c63773fc7392f0fcac48edc48e1fd72afd79b1e1033c9618c7b0dc3f19313a16` |
+| `asphalt_02_diff_2k.jpg` | the road | `28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c` |
+| `asphalt_02_nor_gl_2k.jpg` | the road | `ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21` |
+| `asphalt_02_rough_2k.jpg` | the road | `b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c` |
+| `withered_grass_diff_2k.jpg` | the lawn | `0cf0fca68cbf4277199a2b9b7b3a8013357e4087247b1367f86d4a53b4fafa7e` |
+| `withered_grass_nor_gl_2k.jpg` | the lawn | `5fd42baf06224086cb9afcb2f7a3b9f26feddd719bf1f9aed65ec49c586e7ff9` |
+| `painted_plaster_wall_diff_2k.jpg` | the houses' plaster | `6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be` |
+
+## Sound
+
+Made in `rain_sensor_sfx.py`, nothing downloaded. A hit sits on the frame its event flips. Under speech the scene drops and a hit drops more. Measured on the whole mix (2027-01-01): −15.1 LUFS, true peak −2.1 dB; no word is under 6 dB over the effects (the least is "and", 11.2 dB).
+
+| Shot | Heard |
+|---|---|
+| A1-hook | rain on the roof and the glass, the wipers' wet rubber sweep and their motor, already up on frame 0 |
+| A2-dive | a whoosh into the glass, the rain going dull behind it, a slide as the cut opens |
+| B1-notcamera | a hard click as the camera is struck out, the lamp's tick |
+| B2-beam45 | a soft whoosh of light, a ping where it lands |
+| B3-at45 | a thin glass ping as the angle closes |
+| B4-mirror | the bright ping of the light turned back |
+| B5-photodiode | a tick at the detector and a clean tone that rises with the line |
+| C1-drop | one drop's plop |
+| C2-bends | a water chime as the light bends out |
+| C3-angle | a tone that climbs with the angle, a tick as it passes the ray |
+| C4-41to62 | the tone climbing on, a click where it stays |
+| C5-45fail | the light's ping, muffled, on its way out |
+| D1-less | a drop's plop for each step down, the tone falling with the line |
+| D2-faster | a relay's tick, the same wipers sweeping twice as fast in the rain |
+| E1-sunlight | a warm wash coming up, ten ticks for ten beads |
+| E2-photons | the wash, close |
+| E3-pulse | the wash and the lamp's ticks, one for every pulse |
+| E4-cancel | the wash filtered away, a click as the windows catch the pulses |
+| F1-air | air hissing in, a sour low note |
+| F2-pad | the gel's soft slide, the springs' click, a small ping as the light is back |
+| G1-tir | the ping with the name |
+| G2-sensor | the reveal's sting on the name |
+| H1-swap | the sensor's click on new glass, a tiny tick for the bubble |
+| H2-bubble | a pop and the sour note, the tone falling with the line |
+| H3-drywipers | the same sweep as a dry scrape, sunny air |
+| H4-loop | the rain back, the wet sweep running on into frame 0's own |
+
+Nobody has listened to it yet.
+
+## Review log
+
+- **Local probes, 2027-01-01** (0.15 to 0.4 of full size, 8 to 10 samples; opened one by one). Seen and put right:
+  1. The bench's own wiper in D2 looked like a toy: the shot is now the real car, seen over its bonnet.
+  2. E2: white patches of the softbox lay in the slab over the detector; the bubbles in the gel could not be seen. The softbox no longer shows inside the clear parts, and the bubbles have a rim.
+  3. G2: a white box lay in the slab's top, the running lamp's own picture. That lamp no longer lights the clear parts.
+  4. The rain and the blades stood still while the film's clock ran on: only the cutaway's shapes were made anew for a frame. Found by the clip check (`car_glass x wipers` on every street frame but frame 0), and seen moving now.
+  5. A2: a thin dark line ran down the windscreen from the sensor, like a pointer. The pane was two halves, each closed on its own, with a wall down the middle. It is one sheet now, the rear window too; seen clean at 0.4 of full size (frame 68).
+  6. F1, F2, the stand's feet, the springs and the lens block stood a hair in or off their neighbours: seated anew (`G.STANDS`, `G.MOUTH`, the spring's line).
+- **Seen clean on those probes:** frame 0 (the car in the rain, blades under way, its reflection in the pool, tyres on the road), 1067 (the dry day: the same street in the sun, the car's shadow under it), 1148 (the last frame, as frame 0 without a card): nothing in the air, no line, no box.

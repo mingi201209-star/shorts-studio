@@ -91,7 +91,7 @@ def arguments():
 def sources_sha():
     """The hash of everything that draws a frame (the edit's own layers are not in it)."""
     files = [*(f"rain_sensor_{n}" for n in ("set", "geom", "marks", "cut", "car", "body", "cabin", "yard", "sim", "timeline", "say_show", "assets")), "render_rain_sensor_film", *(f"../detail/{n}" for n in ("params", "geom", "look", "props", "gpu_guard")),
-             "../turbocharger/turbo_set", "../turbocharger/turbo_geom", "../part_contact", "../muffler_drain/muffler_geom", "../realism/look", "../realism/params", "../doorhandle/door_real", "../wheel_off/wheel_world", "../wheel_off/wheel_set", "../lf02_moon/common"]
+             "../turbocharger/turbo_set", "../turbocharger/turbo_geom", "../turbocharger/turbo_assets", "../part_contact", "../muffler_drain/muffler_geom", "../realism/look", "../realism/params", "../doorhandle/door_real", "../wheel_off/wheel_world", "../wheel_off/wheel_set", "../lf02_moon/common"]
     return hashlib.sha256(b"".join((HERE / (f + ".py")).read_bytes() for f in files)).hexdigest()
 
 
