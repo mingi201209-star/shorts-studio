@@ -79,8 +79,8 @@ CLAIMS = [
     claim(9, "compression", "visible", ("cylinder",), card=NAME),
     claim(9, "brake", "visible", ("cylinder", "brake rocker"), card=NAME),
     claim(9, "jake", "visible", ("engine",), card="JAKE BRAKE"),
-    claim(9, "piston", "visible", ("piston",)),
-    claim(9, "reaches", "event", ("piston",), key="loop_reset", to=True),
+    claim(9, "piston", "exempt", (), why="the loop returns to the hook's own picture, the truck on the grade, and draws no piston there (owner's fix, 2027-01-01): the piston showed through the six shots before it"),
+    claim(9, "reaches", "event", ("truck",), key="loop_reset", to=True),
 ]
 
 # the subjects measured in each shot: its own, and those its sentence's claims name

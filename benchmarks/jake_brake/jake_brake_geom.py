@@ -458,20 +458,17 @@ E_HALF = 2.5 * PITCH + 104.0
 E_TURN = M.rot("z", math.pi / 2)
 FIRE = (0.0, 480.0, 240.0, 600.0, 120.0, 360.0)  # how far behind cylinder 1 each comes to its top (order 1-5-3-6-2-4)
 E_DEPTH = 118.0  # how far the block goes back behind the saw's plane
-E_LOW = -300.0  # where the x-ray panel over the truck ends: under the pistons
+E_LOW = -300.0  # where the sawn block ends: under the pistons
 E_FLOOR = -560.0
 
 
-def _engine_pillars(low):
-    """Outlines (x, z) of what the saw leaves of the block between and beside the bores, from the deck down to `low` (or to the main bearings)."""
+def _engine_pillars():
+    """Outlines (x, z) of what the saw leaves of the block between and beside the bores, from the deck down to the main bearings."""
     r, w = LINER_R + FIT, 21.0
     end = W.CRANK_Z + MAIN_R + FIT  # (the bearings' upper edge)
     out = []
     edges = [-E_HALF, *(x for c in E_X for x in (c - r, c + r)), E_HALF]
     for a, b in zip(edges[::2], edges[1::2]):
-        if low is not None:
-            out.append([(a, low), (b, low), (b, 0.0), (a, 0.0)])
-            continue
         mid = min(_mains(), key=lambda m: abs(m - (a + b) / 2))
         lo_a, lo_b = max(-E_HALF, min(a, mid - w)), min(E_HALF, max(b, mid + w))  # (it widens to its bearing under the pistons' lowest place, -299)
         out.append([(lo_a, end), (lo_b, end), (lo_b, -334.0), (b, -302.0), (b, 0.0), (a, 0.0), (a, -302.0), (lo_a, -334.0)])
@@ -491,18 +488,15 @@ def _dedupe(P):
 CASE_Y = 156.0  # the crank room's back wall in the six: the throws and the rods' feet reach 152 behind the saw's plane
 
 
-def engine_block(low=None):
-    """The block's sawn pillars (each a solid), the wall behind them, the bearing caps, the crank room's wall stepped back. low: cut off level
-    there (the panel's)."""
-    pillars = M.merge(*(M.prism(_dedupe(p), 0.0, E_DEPTH - 8, c=0.0) for p in _engine_pillars(low)))
-    z0 = low if low is not None else E_LOW
+def engine_block():
+    """The block's sawn pillars (each a solid), the wall behind them, the bearing caps, the crank room's wall stepped back."""
+    pillars = M.merge(*(M.prism(_dedupe(p), 0.0, E_DEPTH - 8, c=0.0) for p in _engine_pillars()))
+    z0 = E_LOW
     back = M.box((-E_HALF, E_DEPTH - 8 + LIFT, z0), (E_HALF, E_DEPTH + 10, 0.0), c=1.0)
-    out = {"sawn": pillars, "inner": back}
-    if low is None:
-        out["sawn"] = M.merge(pillars, *(M.prism(M.rounded([(c - 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - MAIN_R - FIT), (c - 21, W.CRANK_Z - MAIN_R - FIT)], 3), 0.0, 60.0, c=0.0) for c in _mains()))
-        step = M.box((-E_HALF, E_DEPTH - 8 + LIFT, z0 - 14.0), (E_HALF, CASE_Y + 18, z0 - LIFT), c=1.0)
-        out["inner"] = M.merge(back, step, M.box((-E_HALF, CASE_Y, -540.0), (E_HALF, CASE_Y + 18, z0 - 14.0 - LIFT), c=2.0))
-    return out
+    sawn = M.merge(pillars, *(M.prism(M.rounded([(c - 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - 88), (c + 21, W.CRANK_Z - MAIN_R - FIT), (c - 21, W.CRANK_Z - MAIN_R - FIT)], 3), 0.0, 60.0, c=0.0) for c in _mains()))
+    step = M.box((-E_HALF, E_DEPTH - 8 + LIFT, z0 - 14.0), (E_HALF, CASE_Y + 18, z0 - LIFT), c=1.0)
+    inner = M.merge(back, step, M.box((-E_HALF, CASE_Y, -540.0), (E_HALF, CASE_Y + 18, z0 - 14.0 - LIFT), c=2.0))
+    return {"sawn": sawn, "inner": inner}
 
 
 def _mains():
@@ -643,20 +637,6 @@ def engine_stand():
 
 
 E_STAND = -900.0  # the floor under the engine's own origin (its crank stands at a man's waist)
-
-
-# ---------------------------------------------------------------- the x-ray panel that carries the engine over the truck
-
-PANEL = (E_HALF + 26.0, -330.0, 236.0)  # half its width, its lower and upper edge
-
-
-def panel_board():
-    w, z0, z1 = PANEL
-    y = E_DEPTH + 84.0
-    board = M.box((-w, y, z0), (w, y + 10, z1), c=2.0)
-    rim = [M.box((-w, -66, z0 - 16), (w, y + 14, z0), c=3.0), M.box((-w - 12, -10, z0 - 16), (-w, y + 14, z1 + 12), c=3.0), M.box((w, -10, z0 - 16), (w + 12, y + 14, z1 + 12), c=3.0), M.box((-w, y - 20, z1), (w, y + 14, z1 + 12), c=3.0)]
-    ties = [M.box((x - 10, E_DEPTH + 10 - LIFT, -200.0), (x + 10, y + LIFT, -160.0)) for x in (-300.0, 300.0)]
-    return {"board": board, "frame": M.merge(*rim, *ties)}
 
 
 # ---------------------------------------------------------------- a dial

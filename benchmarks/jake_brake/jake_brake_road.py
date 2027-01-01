@@ -1,5 +1,4 @@
-"""EP.81. The mountain grade: a 40-ton tractor with a box trailer rolling down it, the lens of the first and the last shot, and where the
-x-ray panel with the engine stands over the hood.
+"""EP.81. The mountain grade: a 40-ton tractor with a box trailer rolling down it, and the lens of the first and the last shot.
 
 The tractor and the wheels are EP.74's (benchmarks/tanker_baffles/tanker_geom), its highway's materials too; the trailer, the slope, the firs
 and the ridges are this film's. Everything here is in metres: x to the truck's right, y forward, z up from the road. The upper half needs no
@@ -14,7 +13,6 @@ import numpy as np
 
 from benchmarks.tanker_baffles import tanker_geom as T
 
-from . import jake_brake_geom as G
 from . import jake_brake_mesh as M
 
 GRADE = math.radians(3.6)  # the slope drawn: about 6 in 100 (a drawn slope, no measured road's)
@@ -164,7 +162,7 @@ def outline() -> np.ndarray:
 
 AZ, EL, LENS = 47.0, 5.0, 62.0  # the opening's lens: degrees round from straight ahead of the truck toward its left side, degrees up from the road, its focal length
 ROLL = 4.0
-TRUCK_W, TRUCK_AT = 0.86, (0.505, 1010.0)  # the truck's width as a share of the picture's; the middle of its box (share of the width, pixel row)
+TRUCK_W, TRUCK_AT = 0.88, (0.5, 800.0)  # the truck's width as a share of the picture's; the middle of its box (share of the width, pixel row)
 
 
 def _view(loc, target, lens, roll):
@@ -208,40 +206,6 @@ def camera() -> dict:
 def follow(clock) -> np.ndarray:
     """How far the lens has gone along the road."""
     return TILT @ np.array([0.0, FOLLOW * ROAD_STEP * clock, 0.0])
-
-
-PANEL_W, PANEL_AT = 0.86, (540.0, 622.0)  # the x-ray panel's width as a share of the picture's, the pixel its middle is seen at
-HOOD = ((-0.42, 3.72), (0.42, 3.72))  # where its two struts stand on the hood (x, y)
-
-
-@functools.lru_cache(maxsize=None)
-def panel() -> np.ndarray:
-    """The panel's frame in the truck's own (its millimetres to the truck's metres): square to the lens, over the hood, as deep in the picture as the hood is."""
-    cam = camera()
-    R, k = _view(cam["loc"], cam["target"], cam["lens"], cam["roll"])
-    loc = np.asarray(cam["loc"])
-    hood = TILT @ np.array([0.0, HOOD[0][1], 2.0])
-    deep = float(-(R @ (hood - loc))[2]) - 0.6
-    w, z0, z1 = G.PANEL
-    s = 1080 * PANEL_W * deep / k / (2 * (w + 12.0))
-    x, y = (PANEL_AT[0] - 540) / k * deep, (960 - PANEL_AT[1]) / k * deep
-    m = np.eye(4)
-    m[:3, :3] = np.stack([R[0], -R[2], R[1]], 1) * s  # (its x is the picture's right, its y away from the lens, its z the picture's up)
-    m[:3, 3] = loc + x * R[0] + y * R[1] - deep * R[2] - m[:3, :3] @ np.array([0.0, 0.0, (z0 + z1) / 2])
-    return np.linalg.inv(base(0)) @ m
-
-
-def struts():
-    """Two rods from the panel's lower frame down onto the hood (the truck's own metres)."""
-    B = panel()
-    out = []
-    for (x, y), px in zip(HOOD, (-470.0, -330.0)):
-        top = (B @ np.array([px, 30.0, G.PANEL[1] - 8.0, 1.0]))[:3]
-        foot = np.array([x, y, float(T.top_skin(abs(x), y)) - 0.002])
-        out.append(M.tube([foot, top], 0.022, 12))
-        n = (top - foot) / np.linalg.norm(top - foot)
-        out.append(M.moved(M.turned([(0, 0.0), (0.075, 0.0), (0.075, 0.014), (0.03, 0.03), (0, 0.03)], 24), foot))
-    return M.merge(*out)
 
 
 # ---------------------------------------------------------------- the scenery (Blender)

@@ -160,7 +160,7 @@ def _group_verts(ctx, st, name) -> tuple[np.ndarray, list]:
         o = ctx["objs"].get(mesh)
         if o is None or o.hide_render:
             continue
-        V = sim.cut_away(st, mesh, sim.inside(_local(ctx, mesh), limits))
+        V = sim.inside(_local(ctx, mesh), limits)
         if len(V):
             m = np.array(o.matrix_world)
             out.append(V @ m[:3, :3].T + m[:3, 3])
@@ -193,20 +193,9 @@ def visibility_points(points):
 
 
 def _blocks(ctx, o, e, d, dg) -> bool:
-    """Whether an object stands in a ray's way (its own frame: from e along d). What the panel's lower edge leaves out of a rod lets it through."""
-    clipped = o.name in sim.CLIPPED and ctx["st"]["set"] == "road"
-    way, left, start = d.normalized(), d.length, e.copy()
-    for _ in range(12):
-        hit, at, _, _ = o.ray_cast(start, way, distance=left, depsgraph=dg)
-        if not hit:
-            return False
-        if not clipped or not sim.left_out(ctx["st"], o.name, np.array([tuple(at)]), ctx["pose"])[0]:
-            return True
-        step = (at - start).length + 1e-5
-        start, left = start + way * step, left - step
-        if left <= 0:
-            return False
-    return True
+    """Whether an object stands in a ray's way (its own frame: from e along d)."""
+    hit, _, _, _ = o.ray_cast(e, d.normalized(), distance=d.length, depsgraph=dg)
+    return hit
 
 
 def _bounds(o) -> tuple:
@@ -265,7 +254,7 @@ def pose_only(ctx, st):
         _show(o, on)
         if on:
             o.matrix_world = Matrix(P[name].tolist())
-            r, g, b, a = colour.get(name, sim.WHITE if name not in sim.CLIPPED else (1.0, 1.0, 1.0, 0.0 if road else 1.0))
+            r, g, b, a = colour.get(name, sim.WHITE)
             o.color = (r, g, b, a)
             shown.append(o)
     scene = "road" if road else "garage"
@@ -344,7 +333,7 @@ def _solid(ctx):
 
 
 def _triangles(ctx, objs):
-    """(vertices in the world, triangles) of a part's objects, without what the panel's edge leaves out; the meshes themselves are read once."""
+    """(vertices in the world, triangles) of a part's objects; the meshes themselves are read once."""
     dg, V, T, n = bpy.context.evaluated_depsgraph_get(), [], [], 0
     for o in objs:
         at = o.data.name if not o.modifiers or o.get("detail") else o.name
@@ -354,8 +343,6 @@ def _triangles(ctx, objs):
             ctx["arrays"][at] = v @ inv[:3, :3].T + inv[:3, 3], np.asarray(t)
         v, t = ctx["arrays"][at]
         m = np.array(o.matrix_world)
-        if ctx["st"]["set"] == "road" and o.name in sim.CLIPPED:
-            t = t[~sim.left_out(ctx["st"], o.name, v, ctx["pose"])[t].any(1)]
         V.append(v @ m[:3, :3].T + m[:3, 3])
         T.append(t + n)
         n += len(v)

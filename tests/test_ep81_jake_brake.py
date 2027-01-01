@@ -381,7 +381,7 @@ def test_the_valves_stand_clear_in_the_sawn_head(monkeypatch, lift):
 def test_every_part_is_placed_named_and_seated():
     named = {part for _, part in sim.OBJECTS.values()}
     for pair in sim.SEATS:
-        assert pair <= named | {"wheels", "truck", "dash cable", "x-ray panel"}, pair
+        assert pair <= named | {"wheels", "truck", "dash cable"}, pair
     for label in ("A1-hook", "A2-brake", "C1-eng", "D1-drive", "D2-piston", "G1-timing", "G2-cam", "H4-switch"):
         st = state(label)
         assert set(sim.pose(st)) <= set(sim.NAMES[st["set"]]), label
@@ -447,13 +447,13 @@ def test_a_shot_shows_the_same_parts_from_its_first_frame_to_its_last():
 
 def test_every_air_arrow_keeps_to_its_own_cylinder():
     """In the six each cylinder's six arrows keep their own names from one frame to the next. A running count moved them on when a
-    neighbour's arrows went, and the blur drew a bar across to another cylinder (34 frames, the hook's f12 among them)."""
+    neighbour's arrows went, and the blur drew a bar across to another cylinder."""
     seen, frames = 0, 0
     for f in range(tl.frame_count()):
         st = tl.frame_state(f)
-        if st["set"] not in ("engine", "line", "road"):
+        if st["set"] not in ("engine", "line"):
             continue
-        P = sim.engine_pose(st, panel=st["set"] == "road")
+        P = sim.engine_pose(st)
         used = [k for k in range(sim.ARROWS) if sim.AIR[k] in P]
         if not used:
             continue
@@ -483,14 +483,17 @@ def test_the_air_is_a_spring_before_the_word():
     assert abs(a["theta"] - b["theta"]) < 1.0 and abs(a["coil"] - b["coil"]) < 0.01 and a["up"] == b["up"], "E3 picks up where E2 left"
 
 
-def test_only_the_panels_running_fits_are_declared():
-    """On the bench nothing needs a gap declared. The panel over the truck shows the six about nine times as large, and its play with it."""
-    assert sim.joints(state("C1-eng")) == ()
-    size = float(np.linalg.norm(sim.RD.panel()[:3, 0]))
-    found = {(j["a"], j["b"]): j for j in sim.joints(state("A1-hook"))}
-    assert found and all(j["why"] and j["clearance"] <= 0.46 * size + 1e-9 for j in found.values())
-    parts, near = ["x-ray panel", "engine liners", "engine piston"], {("engine liners", "x-ray panel"): 0.0, ("engine liners", "engine piston"): 0.003}
-    assert part_contact.judge(parts, near, [part_contact.joint(**j) for j in found.values()], ["x-ray panel"]), "and a wider one still fails"
+def test_no_running_fit_is_declared_at_the_bench():
+    """On the bench nothing needs a gap declared: the play drawn between the piston and its bore is inside what the check takes for touching
+    (0.5 mm of the scene), and a wider one still fails it. The road shows the truck alone since the hook's fix: no engine stands over its hood."""
+    assert sim.JOINTS == () and all(sim.joints(state(label)) == () for label in ("A1-hook", "C1-eng", "D1-drive", "I4-loop"))
+    parts, near = ["engine liners", "engine piston"], {("engine liners", "engine piston"): 0.16 * sim.K}
+    assert part_contact.judge(parts, near, (), ["engine liners"]) == []
+    assert part_contact.judge(parts, {("engine liners", "engine piston"): 0.003}, (), ["engine liners"]), "and a wider one still fails"
+    for label in ("A1-hook", "I4-loop"):
+        P = sim.pose(state(label))
+        assert P and set(P) <= set(sim.TRUCK) and not any(n in sim.OBJECTS or n == "Panel" for n in P), label  # (the truck alone on the road)
+        assert 0 < sum(n.startswith("Truck wheel ") for n in P) < len(P)
 
 
 # ---------------------------------------------------------------- the shared detail package

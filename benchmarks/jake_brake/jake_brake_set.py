@@ -160,22 +160,6 @@ def exhaust_valve_steel():
     return mt
 
 
-def windowed(mt):
-    """For the rods in the x-ray panel: whatever hangs below the panel's window is left out of the picture (their colour's alpha is 0 there)."""
-    nt = mt.node_tree
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    tc.name = "Panel's own place"
-    low = M_(mt, "LESS_THAN", WW._sep(mt, tc.outputs["Object"])[2], G.E_LOW * K)
-    here = mul(mt, low, M_(mt, "LESS_THAN", _n(mt, "ShaderNodeObjectInfo").outputs["Alpha"], 0.5))
-    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
-    skin = out.inputs["Surface"].links[0].from_socket
-    clear, mix = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
-    for a, b in ((here, mix.inputs[0]), (skin, mix.inputs[1]), (clear.outputs[0], mix.inputs[2]), (mix.outputs[0], out.inputs["Surface"])):
-        nt.links.new(a, b)
-    mt["panel window"] = True
-    return mt
-
-
 # ---------------------------------------------------------------- the metals
 
 
@@ -202,8 +186,7 @@ def metals() -> dict:
         "journal x": turned("Ground journal of the six", "x", (0.60, 0.60, 0.595), rough=0.30), "lobe x": turned("Cam lobe steel of the six", "x", (0.50, 0.50, 0.50), rough=0.31), "brake lobe x": lobe_steel("x"), "machined x": turned("Flywheel face", "x", (0.42, 0.42, 0.415)),
         "bore six": plated("Honed bores of the six", (0.48, 0.48, 0.475)), "bronze six": plated("Bushes of the six", (0.36, 0.20, 0.095), film_tone=(0.10, 0.060, 0.035)),
     }
-    for key in ("forged", "bronze", "plated"):  # (the six rods: the panel's lower edge cuts them)
-        out[f"{key} rod"] = windowed({"forged": lambda: cast("Forged rods of the six", (0.115, 0.114, 0.116), 0.03), "bronze": lambda: DL.aged_bronze("Rod bushes", axis="y", unit=K), "plated": lambda: plated("Rod bolts")}[key]())
+    out.update({"forged rod": cast("Forged rods of the six", (0.115, 0.114, 0.116), 0.03), "bronze rod": DL.aged_bronze("Rod bushes", axis="y", unit=K), "plated rod": plated("Rod bolts")})  # (the six's own rods, a little finer than the single cylinder's)
     return out
 
 
@@ -320,8 +303,6 @@ def build_truck(Mt) -> dict:
     for piece, key in RD.CAB:
         V, F, N = TG.cab()[piece]
         out[f"Truck cab {piece}"] = TT.obj(f"Truck cab {piece}", V, F, [Mt[key]], "truck", normals=N)
-    V, F = RD.struts()
-    out["Truck struts"] = TT.obj("Truck struts", V, F, [Mt["chrome"]], "truck", sharp=30)
     out.update(build_wheels(Mt))
     for o in out.values():
         o.rotation_mode = "QUATERNION"
@@ -352,10 +333,6 @@ def build(sets) -> dict:
             yard["road"] = RD.build_scenery(Tm)
     if any(s != "road" for s in sets):
         yard["garage"] = build_garage()
-    panel = objs.get("Panel")
-    for mt in bpy.data.materials:  # (the rods ask where they are in the panel's own frame)
-        if mt.get("panel window"):
-            mt.node_tree.nodes["Panel's own place"].object = panel
     return {"objs": objs, "yard": yard}
 
 

@@ -434,7 +434,7 @@ def main():
         narration_sha256=narration_sha,
         sound=levels,
         loop_mode="the last frame runs into the first",
-        format="A loaded truck on a grade with its engine in an x-ray panel, a brake drum, a sawn cylinder with its valves and cams, a valve-lift chart, a loop into the first frame",
+        format="A loaded truck on a grade, a brake drum, a sawn cylinder with its valves and cams, a valve-lift chart, a loop into the first frame",
         segments=[{k: s[k] for k in ("label", "t0", "t1")} for s in segs],
         note="nothing uploaded; the sound mix and voice are not human-checked; a human first view UNVERIFIED",
     )

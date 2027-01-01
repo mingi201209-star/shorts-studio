@@ -58,7 +58,7 @@ def unit(set_) -> float:
 
 @functools.lru_cache(maxsize=None)
 def base(set_) -> np.ndarray:
-    """A set's own millimetres to the scene's metres (the road's panel moves with the truck: panel_base)."""
+    """A set's own millimetres to the scene's metres."""
     k, at = BENCH[set_]
     return mat(at, None, k)
 
@@ -68,10 +68,6 @@ def world(set_, p) -> np.ndarray:
     if set_ == "road":
         return np.asarray(p, float)
     return (base(set_) @ np.append(np.asarray(p, float), 1.0))[:3]
-
-
-def panel_base(clock) -> np.ndarray:
-    return RD.base(clock) @ RD.panel()
 
 
 # ---------------------------------------------------------------- the air's arrows
@@ -244,8 +240,8 @@ SHAPES = {  # shape: its maker, a dict {material: mesh} in part millimetres
     "Exhaust valve": lambda: {**G.valve(G.TIP - LIFT), **G.retainer()}, "Brake's exhaust valve": lambda: {**G.valve(G.TIP - G.PIN_FOOT), **G.retainer()}, "Valve spring": lambda: {"spring": G.spring()}, "Exhaust bridge": lambda: G.bridge("exhaust"), "Intake bridge": lambda: G.bridge("intake"),
     "Brake pin": G.pin, "Brake piston": G.actuator, "Camshaft": G.camshaft, "Brake lobe": G.brake_lobe, **{f"{w.capitalize()} rocker": (lambda w=w: G.rocker(w)) for w in G.LANE}, **{f"{w.capitalize()} roller": (lambda w=w: G.roller(w)) for w in G.LANE},
     "Work bar": lambda: {k: M.merge(G.work_bar()[k], *([M.moved(G.post(-6.0 - LIFT + WORK_AT[2] - G.FLOOR)["frame"], (0, 8.0, -6.0 + LIFT))] if k == "frame" else [])) for k in ("frame", "tick")}, "Work fill": G.work_fill, "Air": lambda: {"air": G.marker()},
-    "E block": G.engine_block, "E block low": lambda: G.engine_block(G.E_LOW), "E liners": G.engine_liners, "E head": G.engine_head, "E camshaft": G.engine_camshaft, "E rails": G.engine_rails, "E crank": G.engine_crank, "E flywheel": G.flywheel, "E damper": G.damper, "E manifold": G.engine_manifold, "E stand": G.engine_stand,
-    "Burst": lambda: {"air": G.burst()}, "Puff": lambda: {"air": G.puff()}, "Panel": G.panel_board, "Dial": lambda: G.dial(10), "Dial 600": lambda: G.dial(12, 1.0), "Dial band": G.dial_band, "Dial needle": G.needle, "Dial post": lambda: G.post(100.0, 7.0),
+    "E block": G.engine_block, "E liners": G.engine_liners, "E head": G.engine_head, "E camshaft": G.engine_camshaft, "E rails": G.engine_rails, "E crank": G.engine_crank, "E flywheel": G.flywheel, "E damper": G.damper, "E manifold": G.engine_manifold, "E stand": G.engine_stand,
+    "Burst": lambda: {"air": G.burst()}, "Puff": lambda: {"air": G.puff()}, "Dial": lambda: G.dial(10), "Dial 600": lambda: G.dial(12, 1.0), "Dial band": G.dial_band, "Dial needle": G.needle, "Dial post": lambda: G.post(100.0, 7.0),
     "Drum": G.drum, "Shoe": G.shoe, "S-cam": G.s_cam, "Spider": G.spider, "Shoe spring": lambda: {"spring": G.shoe_spring()}, "Drum stand": G.drum_stand,
     "Chart board": G.chart_board, "Chart stand": G.chart_stand, "Mini cylinder": G.mini_cylinder, "Mini piston": G.mini_piston, "Chart bead": G.chart_cursor, **{f"Trace {t}": (lambda t=t: G.chart_trace(t)) for t in G.TRACES},
     "Gearbox": G.gearbox, "Propshaft": G.propshaft, "Drive axle": G.drive_axle, "Line stands": G.line_stands, "Chevron": G.chevron, "Dash": G.dash_panel, "Dash post": lambda: G.post(300.0, 9.0), "Switch lever": G.lever, "Solenoid": G.solenoid, "Oil block": G.oil_block, "Oil feed": G.oil_feed, "Oil way": G.oil_way,
@@ -259,7 +255,7 @@ def shape(name) -> dict:
 
 def _engine_objects() -> dict:
     """The six cylinders' own parts: (shape, part). The valve that the brake opens is the pair's near one in the firing plane."""
-    out = {"E block": ("E block", "engine block"), "E panel block": ("E block low", "engine block"), "E liners": ("E liners", "engine liners"), "E head": ("E head", "engine head"), "E camshaft": ("E camshaft", "engine camshaft"), "E rails": ("E rails", "engine rocker shaft"),
+    out = {"E block": ("E block", "engine block"), "E liners": ("E liners", "engine liners"), "E head": ("E head", "engine head"), "E camshaft": ("E camshaft", "engine camshaft"), "E rails": ("E rails", "engine rocker shaft"),
            "E crank": ("E crank", "engine crank"), "E flywheel": ("E flywheel", "engine flywheel"), "E damper": ("E damper", "engine damper"), "E manifold": ("E manifold", "engine manifold"), "E stand": ("E stand", "engine stand")}
     for i in range(1, G.SIX + 1):
         out.update({f"E piston {i}": ("Piston", "engine piston"), f"E rod {i}": ("Rod", "engine rod"), f"E valve {i}": ("Brake's exhaust valve", "engine valve"), f"E far valve {i}": ("Exhaust valve", "engine valve"), f"E spring {i}": ("Valve spring", "engine spring"), f"E far spring {i}": ("Valve spring", "engine spring"),
@@ -274,7 +270,7 @@ OBJECTS = {  # object: (shape, the part it belongs to). Air, bursts, puffs, driv
     "Exhaust spring": ("Valve spring", "exhaust spring"), "Far exhaust spring": ("Valve spring", "far exhaust spring"), "Intake spring": ("Valve spring", "intake spring"), "Far intake spring": ("Valve spring", "far intake spring"), "Exhaust bridge": ("Exhaust bridge", "exhaust bridge"), "Intake bridge": ("Intake bridge", "intake bridge"),
     "Brake pin": ("Brake pin", "brake pin"), "Brake piston": ("Brake piston", "brake piston"), "Camshaft": ("Camshaft", "camshaft"), "Brake lobe": ("Brake lobe", "brake lobe"),
     **{f"{w.capitalize()} rocker": (f"{w.capitalize()} rocker", f"{w} rocker") for w in G.LANE}, **{f"{w.capitalize()} roller": (f"{w.capitalize()} roller", f"{w} roller") for w in G.LANE}, "Work bar": ("Work bar", "work bar"), "Work fill": ("Work fill", "work fill"),
-    **{n: ("Air", "graphic") for n in AIR}, **{n: ("Burst", "graphic") for n in BURSTS}, **{n: ("Puff", "graphic") for n in PUFFS}, **{n: ("Chevron", "graphic") for n in CHEVRONS}, **_engine_objects(), "Panel": ("Panel", "x-ray panel"),
+    **{n: ("Air", "graphic") for n in AIR}, **{n: ("Burst", "graphic") for n in BURSTS}, **{n: ("Puff", "graphic") for n in PUFFS}, **{n: ("Chevron", "graphic") for n in CHEVRONS}, **_engine_objects(),
     "Drum": ("Drum", "brake drum"), "Right shoe": ("Shoe", "right shoe"), "Left shoe": ("Shoe", "left shoe"), "S-cam": ("S-cam", "s-cam"), "Spider": ("Spider", "spider"), "Shoe spring": ("Shoe spring", "shoe spring"), "Drum stand": ("Drum stand", "drum stand"),
     **{f"{k} {p}": (s, f"{k.lower()}") for k, d in (("Heat dial", "Dial"), ("Force dial", "Dial"), ("Power dial", "Dial 600")) for p, s in (("face", d), ("band", "Dial band"), ("needle", "Dial needle"), ("post", "Dial post"))},
     "Chart board": ("Chart board", "chart board"), "Chart stand": ("Chart stand", "chart stand"), "Chart bead": ("Chart bead", "graphic"), **{f"Trace {t}": (f"Trace {t}", "chart traces") for t in G.TRACES}, **{f"Mini cylinder {i}": ("Mini cylinder", "chart figures") for i in range(1, 5)}, **{f"Mini piston {i}": ("Mini piston", "chart figures") for i in range(1, 5)},
@@ -282,7 +278,7 @@ OBJECTS = {  # object: (shape, the part it belongs to). Air, bursts, puffs, driv
     "Dash": ("Dash", "dash panel"), "Dash post": ("Dash post", "dash panel"), "Switch lever": ("Switch lever", "dash switch"), "Solenoid": ("Solenoid", "solenoid"), "Oil block": ("Oil block", "oil block"), "Oil feed": ("Oil feed", "oil feed"), "Oil way": ("Oil way", "oil way"),
 }
 LINE_WHEELS = tuple(f"Line wheel {p}" for p, _ in RD.PIECES)
-TRUCK = (*RD.TRUCK, "Truck struts")
+TRUCK = tuple(RD.TRUCK)
 NAMES = {  # set: every object it can show (what a quick look builds)
     "cyl": ("Block", "Liner", "Head", "Head fittings", "Bracket", "Rocker shaft", "Exhaust pipe", "Stand", "Piston", "Rod", "Crank", "Exhaust valve", "Far exhaust valve", "Intake valve", "Far intake valve", "Exhaust spring", "Far exhaust spring", "Intake spring", "Far intake spring", "Exhaust bridge", "Intake bridge", "Brake pin", "Brake piston", "Camshaft",
             "Brake lobe", "Brake rocker", "Exhaust rocker", "Intake rocker", "Brake roller", "Exhaust roller", "Intake roller", "Work bar", "Work fill", *AIR),
@@ -293,7 +289,7 @@ _six = tuple(n for n in _engine_objects() if n[-1].isdigit())
 NAMES["dash"] = (*(n for n in NAMES["cyl"] if n not in ("Work bar", "Work fill")), "Dash", "Dash post", "Switch lever", "Solenoid", "Oil block", "Oil feed", "Oil way", "Dash cable")
 NAMES["engine"] = ("E block", "E liners", "E head", "E camshaft", "E rails", "E crank", "E flywheel", "E damper", "E manifold", "E stand", *_six, *BURSTS, *PUFFS, *AIR, *(f"Power dial {p}" for p in ("face", "band", "needle", "post")))
 NAMES["line"] = ("E block", "E liners", "E head", "E camshaft", "E rails", "E crank", "E flywheel", "E damper", "E manifold", *_six, *AIR, "Gearbox", "Propshaft", "Drive axle", "Line stands", *LINE_WHEELS, *CHEVRONS)
-NAMES["road"] = ("E panel block", "E liners", "E head", "E camshaft", "E rails", *_six, *BURSTS, *AIR, "Panel", *TRUCK)  # (no gust over the truck's own pipes: the panel stands right over their mouths)
+NAMES["road"] = tuple(TRUCK)  # (the road is the truck alone: no panel over its hood, nothing that shines)
 
 
 # ---------------------------------------------------------------- one cylinder
@@ -375,16 +371,15 @@ def burst_at(theta, i) -> tuple:
     return 0.62 + 0.62 * ease(2.2 * x), 1.0 - ease((x - 0.42) / 0.58)
 
 
-def engine_pose(st, panel=False) -> dict:
-    """{object: its matrix in the engine's own millimetres}. panel: the piece that the x-ray panel over the truck shows."""
+def engine_pose(st) -> dict:
+    """{object: its matrix in the engine's own millimetres}."""
     th0 = float(st["theta"])
     out = {n: mat() for n in ("E head",)}
-    out["E panel block" if panel else "E block"] = out["E liners"] = mat((0, 0, LINERS_LOW))
+    out["E block"] = out["E liners"] = mat((0, 0, LINERS_LOW))
     out["E rails"] = mat()
     out["E camshaft"] = mat((0, W.CAM[0], W.CAM[1]), M.rot("x", -float(W.cam_turn(th0))))  # (the single cylinder's turn about +y is one about -x here)
-    if not panel:
-        crank_turn = M.rot("x", -math.radians(th0))
-        out.update({"E crank": mat((0, 0, W.CRANK_Z), crank_turn), "E flywheel": mat((0, 0, W.CRANK_Z), crank_turn), "E damper": mat((0, 0, W.CRANK_Z), crank_turn), "E manifold": mat()})
+    crank_turn = M.rot("x", -math.radians(th0))
+    out.update({"E crank": mat((0, 0, W.CRANK_Z), crank_turn), "E flywheel": mat((0, 0, W.CRANK_Z), crank_turn), "E damper": mat((0, 0, W.CRANK_Z), crank_turn), "E manifold": mat()})
     T = np.eye(4)
     T[:3, :3] = G.E_TURN
     for i, x in enumerate(G.E_X):
@@ -605,11 +600,6 @@ def road_pose(st) -> dict:
         m = B @ mat((x, y, RD.T.AXLE_Z), turn)
         for p, _ in RD.PIECES:
             out[f"Truck wheel {key} {p}"] = m
-    back = np.diag([1 / K] * 3 + [1.0])
-    X = B @ RD.panel()
-    for n, m in engine_pose(st, panel=True).items():
-        out[n] = X @ m @ back
-    out["Panel"] = X @ back
     return out
 
 
@@ -638,7 +628,7 @@ def tints(st) -> dict:
         cur = st["cursor"] or 0.0
         for t in G.TRACES:
             out[f"Trace {t}"] = (lit.get(t, 0.0), ((G.chart_x(cur) + 300.0) / 600.0) if t in ("exhaust", "intake") and not any(st["bumps"]) and st.get("segment") != "H1-twice" else 1.0, 0.0 if t in ("exhaust", "intake") else 1.0, 1.0)
-    if set_ in ("engine", "road", "line"):
+    if set_ in ("engine", "line"):
         th = float(st["theta"])
         for i, n in enumerate(BURSTS):
             out[n] = (burst_at(th, i)[1] * 0.8, 0.0, 0.0, 1.0)
@@ -658,10 +648,10 @@ GROUPS = {  # name: ((object, (axis, lowest, highest) in its own millimetres or 
     "piston": (("Piston", None),), "air": tuple((n, None) for n in AIR), "work bar": (("Work bar", ("z", -8.0, 400.0)), ("Work fill", None)), "exhaust valve": (("Exhaust valve", None), ("Exhaust spring", None)), "exhaust port": (("Exhaust pipe", None), ("Head", ("x", 40.0, 106.0), ("z", 40.0, 80.0))),
     "camshaft": (("Camshaft", None), ("Brake lobe", None)), "dedicated cam lobe": (("Brake lobe", None),), "brake rocker": (("Brake rocker", None), ("Brake roller", None), ("Brake piston", None)), "liner": (("Liner", None),), "cylinder": (("Head", None), ("Bracket", None), ("Liner", ("z", -120.0, 0.0))),
     "brake drum": (("Drum", None),), "brake shoes": (("Right shoe", None), ("Left shoe", None)), "gauges": tuple((f"{k} {p}", None) for k in ("Heat dial", "Force dial", "Power dial") for p in ("face", "band")),
-    "engine": (("E head", None), ("E block", None), ("E panel block", None), ("E rails", None)), "wheels": tuple((n, None) for n in LINE_WHEELS), "driveline": (("Propshaft", None), ("Gearbox", None)), "valve-lift chart": (("Chart board", None),), "brake traces": (("Trace pre-charge", None), ("Trace release", None)),
-    "dash switch": (("Dash", None), ("Switch lever", None)), "solenoid": (("Solenoid", None), ("Oil block", None)), "truck": tuple((n, None) for n in TRUCK if n != "Truck struts") + (("Panel", None),), "chevrons": tuple((n, None) for n in CHEVRONS),
+    "engine": (("E head", None), ("E block", None), ("E rails", None)), "wheels": tuple((n, None) for n in LINE_WHEELS), "driveline": (("Propshaft", None), ("Gearbox", None)), "valve-lift chart": (("Chart board", None),), "brake traces": (("Trace pre-charge", None), ("Trace release", None)),
+    "dash switch": (("Dash", None), ("Switch lever", None)), "solenoid": (("Solenoid", None), ("Oil block", None)), "truck": tuple((n, None) for n in TRUCK), "chevrons": tuple((n, None) for n in CHEVRONS),
 }
-IN_SET = {"road": {"piston": tuple((f"E piston {i}", None) for i in range(1, 7))}, "engine": {"piston": tuple((f"E piston {i}", None) for i in range(1, 7))}, "line": {"piston": tuple((f"E piston {i}", None) for i in range(1, 7))}}
+IN_SET = {"engine": {"piston": tuple((f"E piston {i}", None) for i in range(1, 7))}, "line": {"piston": tuple((f"E piston {i}", None) for i in range(1, 7))}}
 
 
 def group(st, name) -> tuple:
@@ -687,8 +677,6 @@ def points(name) -> np.ndarray:
         piece = name.rsplit(" ", 1)[1]
         dual, side = (True, 1) if name in LINE_WHEELS else (RD.WHEELS[name[12:].rsplit(" ", 1)[0]][3], RD.WHEELS[name[12:].rsplit(" ", 1)[0]][2])
         V = np.asarray(RD.T.wheel_pieces(dual)[piece][0], float) * (side, 1, 1)
-    elif name == "Truck struts":
-        V = RD.struts()[0]
     elif name.startswith("Truck cab ") and name[10:] in dict(RD.CAB):
         V = RD.outline()[8:-8] if name.endswith("paint") else np.zeros((0, 3))  # (the cab's mesh takes 20 s to build: its outline stands in for it here)
     elif name in RD.BODY:
@@ -709,7 +697,7 @@ def group_points(st, name, P=None) -> np.ndarray:
     out = []
     for obj, *limits in group(st, name):
         if obj in P:
-            V = cut_away(st, obj, inside(points(obj), limits))
+            V = inside(points(obj), limits)
             if len(V):
                 out.append(V @ P[obj][:3, :3].T + P[obj][:3, 3])
     return np.concatenate(out) if out else np.zeros((0, 3))
@@ -731,48 +719,18 @@ def true_rate(a, b, name, fps) -> float:
     return TURNS[(a["set"], name)][4] * (b["wheel"] - a["wheel"]) * fps
 
 
-# ---------------------------------------------------------------- what the panel's lower edge cuts off
-
-CLIPPED = tuple(f"E rod {i}" for i in range(1, 7))  # their material leaves out of the picture what hangs below the panel
-
-
-def panel_level(st, name, V, P=None) -> np.ndarray:
-    """Heights (the engine's own millimetres) of points of an object in the panel."""
-    m = np.linalg.inv(panel_base(st["road"] / ROAD_STEP)) @ (P[name] if P is not None else pose(st)[name])
-    return V @ m[2, :3] + m[2, 3]
-
-
-def left_out(st, name, V, P=None) -> np.ndarray:
-    """Which of an object's points the picture leaves out: a rod's, under the panel's window."""
-    if st["set"] != "road" or name not in CLIPPED:
-        return np.zeros(len(V), bool)
-    return panel_level(st, name, V, P) < G.E_LOW
-
-
-def cut_away(st, name, V) -> np.ndarray:
-    return V[~left_out(st, name, V)] if st["set"] == "road" and name in CLIPPED else V
-
-
 # ---------------------------------------------------------------- seats (benchmarks/part_contact.py)
 
 ANCHORS = ("stand", "work bar", "drum stand", "heat dial", "force dial", "power dial", "chart stand", "engine stand", "line stands", "dash panel", "truck")  # each stands on the floor (the truck: on the road)
 JOINTS = ()  # nothing needs a declared gap: whatever moves keeps touching what guides it
 _pairs = [
-    ("brake rocker", "brake piston"), ("engine brake rocker", "engine brake piston"), ("brake rocker", "oil way"), ("oil block", "oil feed"), ("shoe spring", "right shoe"), ("shoe spring", "left shoe"), ("x-ray panel", "engine block"), ("x-ray panel", "truck"), ("dash panel", "dash cable"), ("solenoid", "dash cable"), ("dash panel", "dash switch"),
+    ("brake rocker", "brake piston"), ("engine brake rocker", "engine brake piston"), ("brake rocker", "oil way"), ("oil block", "oil feed"), ("shoe spring", "right shoe"), ("shoe spring", "left shoe"), ("dash panel", "dash cable"), ("solenoid", "dash cable"), ("dash panel", "dash switch"),
     ("rocker shaft", "oil block"), ("drive axle", "wheels"), ("chart board", "chart traces"), ("head", "valve seats"),
 ]
 SEATS = {frozenset(p) for p in _pairs}  # pressed, bolted, hooked or painted on: these may share a face
 
 
-# the running fits of the six, in its own millimetres: part, what carries it, the play drawn between them (corners of many-sided bodies included), why
-RUNNING = (("engine camshaft", "engine rocker shaft", 0.46, "the camshaft turns in its brackets"), ("engine piston", "engine liners", 0.16, "the rings slide in the bore"), ("engine rod", "engine piston", 0.18, "the rod swings on the piston's pin"),
-           ("engine roller", "engine rocker", 0.12, "the roller turns on its pin"), ("engine roller", "engine brake rocker", 0.12, "the roller turns on its pin"))
-
-
 def joints(st) -> tuple:
-    """The seats with a clearance of their own. The bench's running fits lie inside what the check takes for touching; the x-ray panel over the truck shows
-    the same six about nine times larger, and their play with it: there each is declared, at the panel's size."""
-    if st["set"] != "road":
-        return JOINTS
-    size = float(np.linalg.norm(RD.panel()[:3, 0]))
-    return (*JOINTS, *(dict(a=a, b=b, clearance=round(play * size, 6), why=why) for a, b, play, why in RUNNING))
+    """The seats with a clearance of their own: none. The play drawn between a shaft and its bearing is inside what the check takes for
+    touching (0.5 mm of the scene), so no gap is declared (tests/test_ep81_jake_brake.py)."""
+    return JOINTS
