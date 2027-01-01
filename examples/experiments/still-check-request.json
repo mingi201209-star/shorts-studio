@@ -4,6 +4,10 @@
     0,
     1,
     12,
+    23,
+    30,
+    50,
+    58,
     82,
     132,
     159,
@@ -49,7 +53,10 @@
     1174,
     1216,
     1246,
+    1257,
+    1283,
     1309,
+    1320,
     1341
   ],
   "prepare": [
@@ -62,5 +69,5 @@
   "trees": false,
   "fx": true,
   "board_shards": 4,
-  "note": "take 8 \u2014 R3 G2 fix: the brake lobe, rocker, roller and small piston rest at the shaft's end from G2's first frame (f858) and slide home at f915; no part appears mid-shot"
+  "note": "take 9 — R4 hook fix: A1-hook and I4-loop show the truck alone (no x-ray panel, no struts); +23, 30, 50, 58, 1257, 1283, 1320"
 }
