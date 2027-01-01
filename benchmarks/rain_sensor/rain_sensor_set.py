@@ -40,7 +40,7 @@ def weather():
     if g is None:
         g = bpy.data.node_groups.new("Weather", "ShaderNodeTree")
         out = g.nodes.new("NodeGroupOutput")
-        for k in ("Wet", "Wipe", "Beat"):
+        for k in ("Wet", "Wipe", "Beat", "Flag"):
             g.interface.new_socket(k, in_out="OUTPUT", socket_type="NodeSocketFloat")
             v = g.nodes.new("ShaderNodeValue")
             v.name = k
@@ -48,9 +48,10 @@ def weather():
     return g
 
 
-def set_weather(wet, wipe, beat):
+def set_weather(wet, wipe, beat, flag=0.0):
+    """flag: how far a black flag has been swung over the windscreen (the dive alone: see _glass)."""
     g = weather()
-    for k, v in (("Wet", wet), ("Wipe", wipe), ("Beat", beat)):
+    for k, v in (("Wet", wet), ("Wipe", wipe), ("Beat", beat), ("Flag", flag)):
         if g.nodes[k].outputs[0].default_value != v:
             g.nodes[k].outputs[0].default_value = v
 
@@ -348,13 +349,73 @@ def _since(mt, x, y, phase, name):
     return M(mt, "MINIMUM", a, b), inside
 
 
-POLARISED = 0.26  # the sky's share on the car's panes: shot through a polarising filter at nearly Brewster's angle (59 degrees), which leaves about half of it
+FLAGGED = 0.96  # how much of the sky a flag takes off the flat of the pane
+
+
+def _lies_flat(mt, normal, lo, hi):
+    """1 where a normal looks the way its mesh does, 0 where it leans off as far as the cosine lo; soft between."""
+    dot = TS._n(mt, "ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    TS._l(mt, normal, dot.inputs[0])
+    TS._l(mt, TS._n(mt, "ShaderNodeNewGeometry").outputs["Normal"], dot.inputs[1])
+    return WW._ramp(mt, dot.outputs["Value"], lo, hi)
+
+
+def _flag_over(mt, skin, normal, tint):
+    """The pane under a black flag (weather), as a film crew holds one over a windscreen to see in: where it lies flat it mirrors black cloth, so only what
+    comes through it is left; where a drop's slope leans away by a dozen degrees it looks past the cloth, and glints as before. With no flag: `skin` itself.
+    (A shader of its own: the Principled one gives its clear part the whole mirror, whatever its specular level says.)"""
+    nt = mt.node_tree
+    bare, over = TS._n(mt, "ShaderNodeBsdfRefraction"), nt.nodes.new("ShaderNodeMixShader")
+    bare.inputs["Color"].default_value = (*(math.sqrt(v) for v in tint), 1)
+    bare.inputs["Roughness"].default_value, bare.inputs["IOR"].default_value = 0.0, GLASS["ior"]
+    TS._l(mt, normal, bare.inputs["Normal"])
+    TS._l(mt, mul(mt, _w(mt, "Flag"), FLAGGED, _lies_flat(mt, normal, 0.970, 0.998)), over.inputs[0])
+    nt.links.new(skin, over.inputs[1])
+    nt.links.new(bare.outputs[0], over.inputs[2])
+    return over.outputs[0]
+
+
+def _behind_glass(mt, share, normal=None):
+    """What lies flat behind the windscreen has the same flag before it: `share` of its own mirror goes dark with the pane's, where its normal looks that way."""
+    b = _steel_light(mt)
+    k = mul(mt, _w(mt, "Flag"), share)
+    if normal is not None:
+        k = mul(mt, k, _lies_flat(mt, normal, 0.960, 0.996))
+        for key in ("Normal", "Coat Normal"):
+            TS._l(mt, normal, b.inputs[key])
+    for key in ("Specular IOR Level", "Coat Weight"):
+        was = b.inputs[key].default_value
+        if was:
+            TS._l(mt, mul(mt, M(mt, "SUBTRACT", 1.0, k), was), b.inputs[key])
+    return mt
+
+
+def _pad_window():
+    """The sensor's two windows as the street sees them: dark, polished, each the face of a lens, nearly flat in the middle and falling away at the rim, so that
+    under the flag the middle is black and the rim still has the sky's light in it. (The bulge is the shader's: the mesh lies flat against the glass.)"""
+    mt = R.pbr("Sensor windows", (0.0045, 0.0020, 0.0030), 0.05, 0.0, coat_weight=1.0, coat_roughness=0.02)
+    at, axes, _ = C.pad_frame()
+    off = TS._n(mt, "ShaderNodeVectorMath", operation="SUBTRACT")
+    TS._l(mt, WW._co(mt), off.inputs[0])
+    off.inputs[1].default_value = tuple(at)
+    along = []
+    for k in (0, 1):
+        dot = TS._n(mt, "ShaderNodeVectorMath", operation="DOT_PRODUCT")
+        TS._l(mt, off.outputs[0], dot.inputs[0])
+        dot.inputs[1].default_value = tuple(axes[:, k])
+        along.append(dot.outputs["Value"])
+    (x, y), (ox, a, b) = along, C.WINDOWS
+    u = M(mt, "DIVIDE", M(mt, "SUBTRACT", M(mt, "ABSOLUTE", x), ox), a)
+    v = M(mt, "DIVIDE", y, b)
+    r2 = M(mt, "MINIMUM", M(mt, "ADD", mul(mt, u, u), mul(mt, v, v)), 1.0)
+    return _behind_glass(mt, 0.97, WW._bump(mt, M(mt, "SUBTRACT", 1.0, mul(mt, r2, r2)), 1.0, 0.0007))
 
 
 def _glass(name, tint=(0.88, 0.91, 0.90), dust=0.035, film=(0.30, 0.29, 0.27), rained=False):
     """Clear safety glass: what stands behind it shows through, the sky and the street lie on it, a film of dust hangs on it, more of it along the bottom.
     A shadow ray goes straight on, a little dimmed: the light reaches the seats. rained: on a wet day drops stand on its outer face, fewer where a blade has
-    just been, and a thin smear runs behind the rubber."""
+    just been, and a thin smear runs behind the rubber. Under a flag (weather) the flat of the pane mirrors black cloth and not the sky, and what stands behind
+    it comes clear; the drops' own slopes look past the cloth and go on glinting."""
     mt = R.pbr(name, tint, 0.0, 0.0, **GLASS)
     nt = mt.node_tree
     out, _ = _ends_in(mt)
@@ -363,7 +424,6 @@ def _glass(name, tint=(0.88, 0.91, 0.90), dust=0.035, film=(0.30, 0.29, 0.27), r
     wet = _w(mt, "Wet") if rained else None
     cloth_share = None
     if rained:
-        b.inputs["Specular IOR Level"].default_value = POLARISED
         x, y, z = WW._sep(mt, co)[:3]
         tc = TS._n(mt, "ShaderNodeTexCoord").outputs["Normal"]
         nx, ny, nz = WW._sep(mt, tc)[:3]
@@ -384,12 +444,13 @@ def _glass(name, tint=(0.88, 0.91, 0.90), dust=0.035, film=(0.30, 0.29, 0.27), r
         arcs = WW._noise(mt, co, 210.0, 2.0, 0.6)
         smear = mul(mt, arcs, WW._ramp(mt, t, 0.10, 0.0), swept, 0.10)
         stood = mul(mt, M(mt, "ADD", drops, smear), wet, outer)
-        TS._l(mt, WW._bump(mt, stood, 1.0, 0.0017), b.inputs["Normal"])
+        skin_of = WW._bump(mt, stood, 1.0, 0.0017)
+        TS._l(mt, skin_of, b.inputs["Normal"])
         # the dry day: dust all over but where the blades have been, and an edge of it pushed up at the end of their way
         low = WW._ramp(mt, y, -0.52, -0.74, 0.0, 1.0)
         veil = WW._mixf(mt, swept, M(mt, "ADD", 1.9, mul(mt, low, 2.2)), 0.55)
         cloth_share = WW._mixf(mt, wet, veil, 0.35)
-    skin, straight = b.outputs[0], nt.nodes.new("ShaderNodeBsdfTransparent")
+    skin, straight = _flag_over(mt, b.outputs[0], skin_of, tint) if rained else b.outputs[0], nt.nodes.new("ShaderNodeBsdfTransparent")
     straight.inputs[0].default_value = (*(v * v * 0.92 for v in tint), 1)
     if dust:
         cloth, over = TS._n(mt, "ShaderNodeBsdfDiffuse"), nt.nodes.new("ShaderNodeMixShader")
@@ -656,7 +717,7 @@ def street_materials() -> dict:
         "cabin dark": _matte("Cabin plastic", (0.032, 0.032, 0.034), 0.62, 0.0, 0.10, 26.0, 0.25), "cabin cloth": _cloth("Headlining", (0.36, 0.35, 0.33), 40.0), "seat cloth": _cloth("Seat cloth", (0.215, 0.218, 0.225), 34.0),
         "tyre": DL.old_rubber("Car tyre", unit=DP.MM), "alloy": _matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0), "disc steel": _matte("Brake disc", (0.36, 0.35, 0.34), 0.34, 1.0, 0.16, 50.0), "caliper": _matte("Brake caliper", (0.165, 0.160, 0.155), 0.55, 0.5, 0.20, 40.0, 0.4),
         "frame steel": _weathered("Frame steel, primed", (0.104, 0.107, 0.111), 0.52, 0.62, (0.150, 0.126, 0.095), 0.34, 15.0, 0.46, 0.30), "frame black": _matte("Frame parts, black", (0.026, 0.026, 0.028), 0.38, 0.2, 0.12, 14.0), "boot rubber": _matte("Shaft boot rubber", (0.018, 0.018, 0.018), 0.60, 0.0, 0.12, 22.0),
-        "blade rubber": DL.old_rubber("Wiper blade rubber", unit=DP.MM), "wiper black": _matte("Wiper arm", (0.062, 0.061, 0.058), 0.46, 0.0, 0.16, 30.0, 0.10), "pad black": _matte("Sensor housing, on the glass", (0.0115, 0.0115, 0.0125), 0.46, 0.0, 0.10, 90.0), "pad window": R.pbr("Sensor windows", (0.0045, 0.0020, 0.0030), 0.05, 0.0, coat_weight=1.0, coat_roughness=0.02),
+        "blade rubber": DL.old_rubber("Wiper blade rubber", unit=DP.MM), "wiper black": _matte("Wiper arm", (0.062, 0.061, 0.058), 0.46, 0.0, 0.16, 30.0, 0.10), "pad black": _behind_glass(_matte("Sensor housing, on the glass", (0.0115, 0.0115, 0.0125), 0.46, 0.0, 0.10, 90.0), 0.60), "pad window": _pad_window(),
         "rain": _rain(), "asphalt": _road(),
     }
     yard = {

@@ -249,9 +249,9 @@ def pose_only(ctx, st):
         ctx["local"].pop(name, None)
     TS.say(ctx["objs"], st, sim)
     TS.set_sky(ctx["light"], st)
-    TS.set_weather(1.0 if st["wet_day"] else 0.0, st["wipe"], st["rain"] % 1.0)
+    TS.set_weather(1.0 if st["wet_day"] else 0.0, st["wipe"], st["rain"] % 1.0, st["flag"])
     TS.set_lamps(ctx["lamps"], ctx["cabin"], st)
-    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE["bench" if bench else "street/wet" if st["wet_day"] else "street/dry"]
+    ctx["sc"].view_settings.exposure = DAYLIGHT.exposure + EXPOSE["bench" if bench else "street/wet" if st["wet_day"] else "street/dry"] + st["stops"]
     ctx["realism"].key.R = replace(ctx["realism"].key.R, rim_w=KEY[st["set"]])
     ctx["realism"].rim.R = replace(ctx["realism"].rim.R, rim_w=EDGE[st["set"]])
     for lamp in (ctx["realism"].key.obj, ctx["realism"].rim.obj):

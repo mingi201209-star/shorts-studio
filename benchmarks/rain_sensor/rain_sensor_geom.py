@@ -271,9 +271,9 @@ def case():
 def near_case():
     """The housing's near half, which stands before the cut until it slides away: the same walls and a closed front. Slots: 0 black, 1 its cut."""
     V, F, S = slab(_case_line(), 0.0, DEEP, 0.16)
-    out = [(V * (1, -1, 1) - (0, 0.05, 0), [q[::-1] for q in F], S)]
+    out = [(V * (1, -1, 1) - (0, LIFT, 0), [q[::-1] for q in F], S)]
     V, F, S = slab(rect(-CASE_X, CASE_X, CASE_Z0, CASE_Z1, 0.5), DEEP - 0.01, DEEP + WALL, 0.30, 0, 0)
-    out.append((V * (1, -1, 1) - (0, 0.05, 0), [q[::-1] for q in F], S))
+    out.append((V * (1, -1, 1) - (0, LIFT, 0), [q[::-1] for q in F], S))
     return with_slots(out)
 
 

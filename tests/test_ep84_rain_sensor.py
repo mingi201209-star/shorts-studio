@@ -182,6 +182,41 @@ def test_the_film_opens_on_the_real_car_and_then_goes_into_the_sensor():
     assert all(r["set"] == "street" for r in every_frame() if r["t"] < tl.segments()[1]["t0"]), "no bench at 0 seconds"
 
 
+def test_the_dive_shows_the_black_sensor_and_ends_in_its_window():
+    """From the cut into the second shot to the hidden one inside it: no other gate looks at a picture there. (2027-01-01: the grey sky lay on the windscreen
+    like fog, and the pad behind the mirror could not be told from the seats.)"""
+    rows = shot_rows("A2-dive")
+    way_in, inside = [r for r in rows if r["set"] == "street"], [r for r in rows if r["set"] == "bench"]
+    assert {(r["flag"], r["stops"]) for r in every_frame() if r["segment"] != "A2-dive"} == {(0.0, 0.0)}, "every other picture is as it was"
+    flags = [r["flag"] for r in way_in]
+    assert flags == sorted(flags) and flags[0] == 0.0 and flags[-1] == 1.0 and {r["flag"] for r in inside} == {0.0}
+    boxes = {r["frame"]: say.box01(r, "sensor pad") for r in way_in}
+    seen = [f for f, (x0, x1, y0, y1) in boxes.items() if x1 - x0 >= 0.25 and x0 >= 0.0 and x1 <= 1.02 and 0.24 < y0 < y1 < 0.78]
+    assert len(seen) >= 10 and all(r["flag"] > 0.99 for r in way_in if r["frame"] in seen), "the whole pad, a quarter of the picture wide or more, for 0.4 seconds, and clear of the sky"
+    assert min(1 - y1 for _, _, _, y1 in (boxes[f] for f in seen)) > 0.22, "under the card"
+    across = [np.linalg.norm(np.subtract(r["cam"]["target"], r["cam"]["loc"])) for r in way_in]
+    assert all(1.0 < a / b < 1.42 for a, b in zip(across, across[1:])), "always nearer, and never by leaps"
+    # the last picture of the street lies in one of the two windows, the first ones of the bench on the housing's face: dark meets dark
+    at, axes, _ = C.pad_frame()
+    ox, wa, wb = C.WINDOWS
+    assert np.allclose(tl.WINDOW, at - ox * axes[:, 0], atol=2e-4)
+    rim = np.array([at + axes @ np.array([-ox + wa * math.cos(q), wb * math.sin(q), 0.0]) for q in np.linspace(0, 2 * math.pi, 24, endpoint=False)]) + np.array(C.AT)
+    px, _ = say.project(way_in[-1]["cam"], rim)
+    assert np.ptp(px[:, 0]) >= 1080 and np.ptp(px[:, 1]) >= 0.7 * 1920 and abs(px.mean(0) - (540, 960)).max() < 100
+    for r in inside[:3]:
+        k, loc = sim.unit_of("bench"), np.array(r["cam"]["loc"])
+        d = np.array(r["cam"]["target"]) - loc
+        d /= np.linalg.norm(d)
+        right = np.cross(d, (0, 0, 1.0))
+        right /= np.linalg.norm(right)
+        up, half = np.cross(right, d), 18.0 / r["cam"]["lens"]
+        for sx, sy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+            ray = d + sx * half * right + sy * half * 16 / 9 * up
+            x, _, z = (loc + ray * (-(G.DEEP + G.WALL) * k - loc[1]) / ray[1]) / k
+            assert abs(x) < G.CASE_X and G.CASE_Z0 < z < G.CASE_Z1, (r["frame"], "nothing but the black housing")
+    assert way_in[-1]["stops"] > 0.5 and inside[0]["stops"] < -1.0 and inside[-1]["stops"] == 0.0 and [r["stops"] for r in inside] == sorted(r["stops"] for r in inside)
+
+
 def test_cards():
     cards = tl.cards()
     assert [c["text"] for c in cards] == ["45\u00b0", "DRY GLASS = MIRROR", "41.3\u00b0 \u2192 61.6\u00b0", "45\u00b0", "\u224890% SUNLIGHT", "PULSED IR", "GEL PAD", "TOTAL INTERNAL REFLECTION", "OPTICAL RAIN SENSOR", "1 BUBBLE \u2248 1 RAINDROP", "DRY-DAY WIPERS"]
@@ -446,6 +481,9 @@ def test_the_review_stills_are_this_cuts():
     from benchmarks.rain_sensor import review_request as rr
 
     assert set(range(24)) <= set(rr.boundary()) and set(range(tl.frame_count() - 9, tl.frame_count())) <= set(rr.boundary())
+    rows = every_frame()
+    hidden = next(b["frame"] for a, b in zip(rows, rows[1:]) if a["segment"] == b["segment"] and a["set"] != b["set"])
+    assert {hidden - 2, hidden - 1, hidden, hidden + 1} <= set(rr.dive()) <= set(rr.boundary()) and len(rr.dive()) >= 15, "the dive's own hidden cut too, and the way there"
     path = ROOT / rr.STILLS_PATH
     if path.exists():
         request = json.loads(path.read_text())
@@ -482,7 +520,9 @@ def test_p0_02_wet_and_dry_are_one_cars_two_states():
 
 def test_p0_03_the_windscreen_is_glass():
     assert re.search(r"GLASS = dict\(transmission_weight=1\.0, ior=1\.5\)", SET) and "def _glass(" in SET and "rained=True" in outdoors("car glass")
-    assert 0.1 <= float(re.search(r"^POLARISED = ([\d.]+)", SET, re.M)[1]) <= 0.5
+    assert "ShaderNodeBsdfRefraction" in SET.split("def _flag_over(")[1].split("\ndef ")[0] and 0.9 <= float(re.search(r"^FLAGGED = ([\d.]+)", SET, re.M)[1]) < 1.0, "the flag takes the mirror off the pane itself"
+    pane = SET.split("def _glass(")[1].split("\ndef ")[0]
+    assert "Specular IOR Level" not in pane and "_flag_over(mt, b.outputs[0], skin_of, tint) if rained" in pane, "the Principled shader's clear part does not listen to its specular level"
     from benchmarks.rain_sensor import rain_sensor_body as B
 
     assert B.PANE == 0.0045, "a pane is a slab of its own"
@@ -654,6 +694,12 @@ def test_bubbles_end_with_the_gel():
         V = MK.bubbles(out)[0]
         assert np.abs(V[:, 0]).max() <= G.PAD_X - 0.29 and -G.PAD_T - 7.5 < V[:, 2].min() and V[:, 2].max() < -G.GLASS_T, out
     assert np.ptp(MK.bubbles(1.0)[0].reshape(len(MK.BUBBLES), -1, 3)[:, :, 0], axis=1).max() < 0.01, "and nothing is left of it"
+
+
+def test_the_housings_two_halves_meet():
+    """While its near half still stands before the cut it touches the far one: 0.05 mm of air is a gap to part_contact (frames 88 to 92, which no check had seen)."""
+    near, far = (MK.verts(n)[:, 1] for n in ("Near case", "Case"))
+    assert near.max() == pytest.approx(-G.LIFT, abs=1e-9) and far.min() == pytest.approx(0.0, abs=1e-9)
 
 
 def test_seated_faces_stand_a_hair_apart():

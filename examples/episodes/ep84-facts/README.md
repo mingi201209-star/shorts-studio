@@ -113,7 +113,7 @@ No source prints these; anybody can check them.
 ## What the picture adds
 
 The film's own choices, not anybody's figures: how much light is left after one, two and three drops and with a bubble under the pad (the sources say "a part"); the size, number and place of the drops and bubbles; the strip chart, which has strokes and no numbers; the counter with ten beads, nine orange and one amber, for "nine in ten"; the
-orange dots for the sun's light; the windows in which the chip listens; the cut's stand and its two jaws; the two springs that press the sensor on; 43 wiper cycles in the film, 1.11 s each, and in D2 twice that speed.
+orange dots for the sun's light; the windows in which the chip listens; the cut's stand and its two jaws; the two springs that press the sensor on; the black box under the mirror with two round lenses side by side, as the street sees it; 43 wiper cycles in the film, 1.11 s each, and in D2 twice that speed.
 
 The red glow marks a fault (the air gap, the bubble). Nothing in a real sensor glows.
 

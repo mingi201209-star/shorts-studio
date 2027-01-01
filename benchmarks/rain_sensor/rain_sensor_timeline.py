@@ -330,12 +330,12 @@ PULSE_FRAMES, FLIGHT = 8, 9  # frames between two of the lamp's pulses as they a
 NOW = 1.0 / FPS
 
 REST = dict(shift=0.0, pad=True, pad_y=0.0, spring=0.0, sweep=1.0, rise=0.0, inside=0.0, back=0.0, home=0.0, reach=1.0, leak=0.0, leak_reach=0.0, spot=0.0, far=0.0, angle=0.0, turn=0.0, drop1=0.0, drop2=0.0, drop3=0.0, arc=G.DRY, ray45=1.0, slash=0.0,
-            sun=0.0, sun_reach=0.0, sun_phase=0.0, dot=0.42, dots=MK.PHOTONS, beads=0.0, level=0.0, wash_lit=0.0, window=0.0, fault=0.0, stray=0.0, bubble=0.0, pressed=0.0, rate=0.0, glint=0.0, flow=0.0)
+            sun=0.0, sun_reach=0.0, sun_phase=0.0, dot=0.42, dots=MK.PHOTONS, beads=0.0, level=0.0, wash_lit=0.0, window=0.0, fault=0.0, stray=0.0, bubble=0.0, pressed=0.0, rate=0.0, glint=0.0, flow=0.0, flag=0.0, stops=0.0)
 ACTS = tuple(k for k in REST if k != "pad")
 # (numbers in every frame's record, checked against the timeline by the assembly.) shift: mm the sensor stands above (+) or below (-) its seat; pad_y: mm the gel still has to go in; spring: degrees the two springs stand open; sweep: how far the housing's near half has gone;
 # rise, inside, back, home: how bright the light is from the lamp to the block's top, in the glass, on its way back, on to the detector; reach: how far its head has come (0 the lamp, 0.5 the glass's outer face, 1 the detector); leak, leak_reach: what goes out through the drop;
 # spot, far: where it lands; angle, turn: how much of an angle's arc is drawn; drop1-3: each drop's height; arc: the critical angle drawn, degrees; ray45: 1 the 45 degree ray is held in, 0 it gets out; slash: the sign's bar; sun...: the sun's light; dot, dots: its photons' size (mm) and number; beads: how many of the ten are lit;
-# level: the light that the detector gets; wash_lit, window: the sun's sheet and the chip's windows on the chart; fault, stray: red light at a fault, light thrown about; bubble, pressed: the trapped bubble's size, how far the others have been driven out; rate: the wipers' cycles a second
+# level: the light that the detector gets; wash_lit, window: the sun's sheet and the chip's windows on the chart; fault, stray: red light at a fault, light thrown about; bubble, pressed: the trapped bubble's size, how far the others have been driven out; rate: the wipers' cycles a second; flag: how far a black flag has been swung over the windscreen, so that it mirrors cloth and not the sky; stops: how far the lens opens or closes for the dark it goes into and the lamps it finds there
 
 TO_FACE = 0.5  # the share of its way at which the light meets the glass's outer face: half way, the way back is the way in turned round
 TO_GLASS = (MK.lengths()["Beam rise"] + float(np.linalg.norm(G.UNDER - G.ENTRY))) / sum(MK.lengths().values())  # and at which it comes into the glass
@@ -418,8 +418,11 @@ def _set_state(label, stage, t, t0, t1, f) -> dict:
               rate=WIPES / film_seconds(), flow=(FLOW * f) % 1.0)
     on = lambda v=1.0: st.update(rise=v, inside=v, back=v, home=v)  # noqa: E731
     w = word_at
-    if stage == "open":
-        st.update(sweep=ramp(t, opens() + 0.06, opens() + 0.46))
+    if label == DIVE_SHOT and not stage:
+        flag = ramp(t, *(t0 + k * (opens() - t0) for k in FLAG_IN))
+        st.update(flag=flag, stops=IRIS[0] * flag)
+    elif stage == "open":
+        st.update(stops=IRIS[1] * (1 - ramp(t, opens(), opens() + 0.34)) + 0.0, sweep=ramp(t, opens() + 0.02, opens() + 0.38))
     elif label == "B1-notcamera":
         st.update(slash=ramp(t, w(2, "not") - 0.02, w(2, "not") + 0.20), rise=1.0, reach=0.20 * ramp(t, w(2, "fires"), t1))
     elif label == "B2-beam45":
@@ -535,9 +538,12 @@ def stage_of(label, t) -> str:
     return "open" if label == DIVE_SHOT and t >= opens() - 1e-9 else ""
 
 
-# the dive: (share of its time, aim in the car's metres, az, el, width in metres): from the wet windscreen to the black pad that sits on it, high up in the middle
-_P = (0.0, -0.3100, 1.2490)
-DIVE = ((0.0, (0.0, -0.42, 1.10), -31.0, 9.0, 1.95), (0.34, (0.0, -0.36, 1.19), -24.0, 15.0, 0.98), (0.72, (0.0, -0.318, 1.245), -13.0, 28.0, 0.165), (1.0, _P, -8.0, 38.0, 0.0230))
+# the dive: (share of its time, aim in the car's metres, az, el, width in metres): from the wet windscreen to the black pad that sits on it, high up in the
+# middle, and into the nearer of the pad's two dark windows, which fills the picture when the cut comes
+WINDOW = (-0.0098, -0.3077, 1.2533)  # its middle (rain_sensor_car.sensor_pad)
+DIVE = ((0.0, (0.0, -0.42, 1.10), -31.0, 9.0, 1.85), (0.35, (0.0, -0.36, 1.19), -24.0, 15.0, 0.74), (0.60, (0.0, -0.313, 1.2485), -16.0, 25.0, 0.160), (0.86, (-0.0050, -0.3080, 1.2528), -10.0, 33.0, 0.048), (1.0, WINDOW, -7.0, 38.0, 0.0125))
+FLAG_IN = (0.10, 0.50)  # the shares of the dive in which the flag comes over the glass
+IRIS = (0.85, -1.5)  # stops: open for the dark behind the glass, and nearly shut where the cut lands among the bench's lamps (black meets black), open again as the housing slides away
 
 
 def _along(keys, x):
@@ -558,7 +564,7 @@ def dive(tau, long) -> dict:
     return look("street", tuple(v[:3]), v[3], v[4], math.exp(v[5]), 0.03, 0.0, 2.5)
 
 
-OPENING_OUT = ((0.0, ((0.0, -29.0, -17.4), -8.0, 9.0, 10.5)), (0.55, ((0.0, -6.0, -15.0), -12.0, 11.0, 44.0)), (1.0, ((0.0, 0.0, -14.5), -15.0, 12.5, 62.0)))
+OPENING_OUT = ((0.0, ((0.0, -29.7, -16.9), -7.0, 7.0, 8.0)), (0.42, ((0.0, -6.0, -17.0), -12.0, 11.0, 40.0)), (1.0, ((0.0, 0.0, -14.5), -15.0, 12.5, 62.0)))
 
 
 def out_again(tau, long) -> dict:

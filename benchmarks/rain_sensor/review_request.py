@@ -32,8 +32,15 @@ def stills(request: dict) -> list[int]:
     return RR.stills(request, tl.frame_count())
 
 
+def dive() -> list[int]:
+    """The second shot's way into the sensor and the hidden cut inside it, which the list of shots does not know: every fourth frame, and two either side."""
+    first, last = shots()[tl.DIVE_SHOT]
+    cut = math.ceil(tl.opens() * tl.FPS - 1e-9)
+    return sorted(set(range(first, last, 4)) | set(range(cut - 2, cut + 2)))
+
+
 def boundary() -> list[int]:
-    return RR.boundary_frames(shots(), tl.frame_count())
+    return sorted(set(RR.boundary_frames(shots(), tl.frame_count())) | set(dive()))
 
 
 def plan(path: str, request: dict) -> dict:

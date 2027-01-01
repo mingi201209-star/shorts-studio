@@ -137,6 +137,7 @@ def wiper_matrix(name, phase):
 
 PAD_Y = -0.312  # the middle of the black pad on the windscreen, seen from above
 PAD = (0.0225, 0.0185)  # half its width, half its height (metres)
+WINDOWS = (0.0098, 0.0078, 0.0104)  # its two windows: how far either stands from the middle, half a window's width, half its height
 
 
 @functools.lru_cache(maxsize=None)
@@ -154,9 +155,10 @@ def sensor_pad():
     ring_ = lambda k, r: cut.rounded([(-a + k, -b + k), (a - k, -b + k), (a - k, b - k), (-a + k, b - k)], r, n=6)  # noqa: E731
     rows = [(0.0035, -0.0150, 0.0050), (0.0008, -0.0130, 0.0066), (0.0, -0.0100, 0.0070), (0.0, -0.0009, 0.0070), (0.0008, 0.0, 0.0064)]
     out = [(*moved(B._layers([[(u, v, z) for u, v in ring_(k, r)] for k, z, r in rows], True), at, R), 0)]
+    ox, wa, wb = WINDOWS
     for s in (1, -1):
         q = np.linspace(0, 2 * math.pi, 40, endpoint=False)
-        oval = [[(s * 0.0098 + k * 0.0078 * math.cos(w), k * 0.0104 * math.sin(w), z) for w in q] for k, z in ((1.0, 0.00002), (0.985, 0.00012))]
+        oval = [[(s * ox + k * wa * math.cos(w), k * wb * math.sin(w), z) for w in q] for k, z in ((1.0, 0.00002), (0.985, 0.00012))]
         V, F = grid(np.array(oval), close_v=True)
         out.append((*moved((V, F + [tuple(40 + i for i in range(40))]), at, R), 1))
     return B.with_slots(out)
