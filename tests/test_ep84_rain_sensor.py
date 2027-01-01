@@ -456,6 +456,20 @@ def test_the_drawn_angle_is_the_numbers():
     assert after and max(after) < 0.05, "once the angle is past 45 degrees the ray gets out"
 
 
+def test_where_the_angle_was_stays_marked():
+    """On "41 to 62" both can be seen: the old limit stays as a thin broken line in the same mark (no part more), and the edge goes on from it."""
+    plain, marked = MK.fan(0.0, 4.35, 60.0), MK.fan(0.0, 4.35, 60.0, was=G.DRY)
+    extra = np.asarray(marked[0])[len(plain[0]):]
+    at = np.degrees(np.arctan2(-extra[:, 0], -extra[:, 2]))
+    mid = extra.reshape(-1, 4, 3).mean(1)
+    assert len(mid) == 7 and np.degrees(np.arctan2(-mid[:, 0], -mid[:, 2])) == pytest.approx([G.DRY] * 7, abs=0.05) and np.hypot(extra[:, 0], extra[:, 2]).max() < 4.36 and np.abs(at - G.DRY).max() < 9
+    assert marked[2][len(plain[1]):] == [1] * 7, "drawn as its edge is"
+    assert len({len(MK.fan(0.0, 4.35, q, was=G.DRY)[0]) for q in (G.DRY, 45.0, 54.6, G.WET)}) == 1, "one net for every angle"
+    for f in (383, 400, 420, 458):
+        st = tl.frame_state(f)
+        assert len(sim.points_of(st, "Sector wet")) == len(plain[0]) + 28 and len(sim.points_of(st, "Sector dry" if f < 415 else "Sector wet")) >= len(plain[0]), f
+
+
 def test_air_lets_nothing_out_of_the_block():
     """At a gap the 45 degree light turns back inside the lens block: 44.4 degrees there, and its clear plastic (1.53) against air holds from 40.8 on."""
     held = math.degrees(math.asin(1 / G.N_LENS))
@@ -666,7 +680,7 @@ def test_the_lens_does_not_jump(monkeypatch):
     stops = [R.aperture(st)["fstop"] for st in rows]
     steps = {b["frame"]: max(p, q) / min(p, q) for a, b, p, q in zip(rows, rows[1:], stops, stops[1:]) if a["list"] == b["list"] and a["segment"] == b["segment"]}
     assert max(steps.values()) <= film.LENS_STEP == 1.5 and max(steps, key=steps.get) in range(62, 73), "the greatest is the dive's"
-    assert max(v for f, v in steps.items() if rows[f]["segment"] != "A2-dive") < 1.25
+    assert max(v for f, v in steps.items() if rows[f]["segment"] != "A2-dive") < 1.06, "and nowhere else does the picture behind the subject breathe"
     assert stops[321:349] == [22.0] * 28, "C1, from its first frame"
     assert [stops[f] for f in (0, 69, 1067, 1148)] == pytest.approx([3.56, 15.01, 3.73, 3.56], abs=0.01), "the accepted pictures' own"
     assert all(R.aperture(st)["focus_m"] > 0.1 for st in rows[::40]) and "focus_box(ctx[\"points\"][st[\"subject\"][0]], st[\"cam\"][\"loc\"])" in RENDERER, "and the renderer's lens reads the same box"

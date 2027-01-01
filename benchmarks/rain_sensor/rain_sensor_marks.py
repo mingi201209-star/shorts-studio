@@ -213,9 +213,9 @@ def arc_said(n=40):
     return dict(share=np.repeat(np.linspace(0, 1, n), 4), across=np.tile((-1, -0.4, 0.4, 1), n), mm=np.repeat(np.linspace(0, 1, n), 4))
 
 
-def fan(x=0.0, r=4.4, deg=41.3, w=0.07, n=49):
+def fan(x=0.0, r=4.4, deg=41.3, w=0.07, n=49, was=None):
     """Every direction that gets out through the face, seen from where the light lands: a sector from the normal to the critical angle, its edge and its
-    arc drawn out. Slots: 0 the sector, 1 its lines."""
+    arc drawn out; `was`: an angle that stays marked by a thin broken line when the edge has gone on. Slots: 0 the sector, 1 its lines."""
     c = (x, 0.0)
     A = np.linspace(0.0, max(deg, 0.5), n)
     V = [(c[0], Y + 0.01, 0.0)] + [(p[0], Y + 0.01, p[1]) for p in (_polar(c, r, a) for a in A)]
@@ -230,6 +230,12 @@ def fan(x=0.0, r=4.4, deg=41.3, w=0.07, n=49):
     F.append(tuple(len(V) + i for i in range(4)))
     S.append(1)
     V += [(p[0], Y - 0.023, p[1]) for p in (o - side, o + side, e + side, e - side)]
+    if was is not None:
+        side = np.array([math.cos(math.radians(was)), -math.sin(math.radians(was))]) * 0.55 * w
+        for a, b in ((u, u + 0.085) for u in np.linspace(0.06, 0.915, 7)):
+            F.append(tuple(len(V) + i for i in range(4)))
+            S.append(1)
+            V += [(q[0], Y - 0.016, q[1]) for q in (_polar(c, r * a, was) - side, _polar(c, r * a, was) + side, _polar(c, r * b, was) + side, _polar(c, r * b, was) - side)]
     return np.array(V, float), F, S
 
 
@@ -619,7 +625,7 @@ def parts() -> dict:
         "Normal": (_dashed_normal(0.0), "graphic", ("mark pale",)), "Angle": (arc(), "graphic", ("glow arc",)), "Normal near": (_dashed_normal(0.0, -4.95, -0.05, w=0.028, dash=0.36, gap=0.24), "graphic", ("mark pale",)), "Angle near": (fan(0.0, NEAR_ARC, G.AT_45), "graphic", ("glow slice", "glow edge")),
         "Straight on": (dashes((0.0, 0.0), (6.0, 6.0), w=0.035, dash=0.42, gap=0.30), "graphic", ("mark pale",)), "Turn": (arc(r=3.3, a0=-180.0 + G.AT_45, a1=-180.0 + G.IN_WATER, w=0.07), "graphic", ("glow arc",)),
         "Normal dry": (_dashed_normal(DIAGRAM[0], -4.95, -0.05, w=0.028, dash=0.36, gap=0.24), "graphic", ("mark pale",)), "Normal wet": (_dashed_normal(DIAGRAM[1], -4.95, -0.05, w=0.028, dash=0.36, gap=0.24), "graphic", ("mark pale",)),
-        "Sector dry": (fan(DIAGRAM[0], DIAGRAM[2], G.DRY), "graphic", ("glow sector", "glow edge")), "Sector wet": (fan(DIAGRAM[1], DIAGRAM[2], G.DRY), "graphic", ("glow sector", "glow edge")),
+        "Sector dry": (fan(DIAGRAM[0], DIAGRAM[2], G.DRY), "graphic", ("glow sector", "glow edge")), "Sector wet": (fan(DIAGRAM[1], DIAGRAM[2], G.DRY, was=G.DRY), "graphic", ("glow sector", "glow edge")),
         **{n: (m, "graphic", ("glow ray",)) for n, m in _rays().items()},
         "Gap light": (gap_light(), "graphic", ("glow gap",)), "Gap rays": (astray(tuple(G.UNDER), 0.3, 6.6, 182.0, 358.0, 15, 0.46, 0.21), "graphic", ("glow astray",)),
         "Bubble light": (spot(3.0, (0.0, 0.0), 0.62), "graphic", ("glow fault",)), "Bubble rays": (astray((0.0, 0.0), 1.6, 6.6, 0.0, 360.0, 21, 0.42, 0.37), "graphic", ("glow astray",)),

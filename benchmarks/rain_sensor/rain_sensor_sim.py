@@ -60,7 +60,7 @@ SHAPES = {
     "Leak": (lambda s: tuple(_r4(v) for v in leak_of(s)), lambda a, h: MK.leak(0.0, a, h)),
     "Packets": (lambda s: tuple(_r4(v) for v in s["packets"]), MK.packets),
     "Photons": (lambda s: (_r4(s["sun_phase"] % 1.0), _r4(s["dot"]), s["dots"]), lambda p, r, n: MK.photons(p, r, n)), "Angle near": (lambda s: (round(G.AT_45 * s["angle"], 2),), lambda q: MK.fan(0.0, MK.NEAR_ARC, q)),
-    "Sector dry": (lambda s: (G.DRY,), lambda q: MK.fan(MK.DIAGRAM[0], MK.DIAGRAM[2], q)), "Sector wet": (lambda s: (_r4(s["arc"]),), lambda q: MK.fan(MK.DIAGRAM[1], MK.DIAGRAM[2], q)),
+    "Sector dry": (lambda s: (G.DRY,), lambda q: MK.fan(MK.DIAGRAM[0], MK.DIAGRAM[2], q)), "Sector wet": (lambda s: (_r4(s["arc"]),), lambda q: MK.fan(MK.DIAGRAM[1], MK.DIAGRAM[2], q, was=G.DRY)),
     "Spring left": (lambda s: (round(s["spring"], 2),), lambda q: G.spring(-1, q)), "Spring right": (lambda s: (round(s["spring"], 2),), lambda q: G.spring(1, q)),
     "Chart line": (lambda s: tuple(_r4(v) for v in s["line"]), MK.trace), "Chart wash": (lambda s: tuple(_r4(v) for v in s["wash"]), MK.wash), "Chart windows": (lambda s: (1.0, *(_r4(v) for v in s["windows"])), MK.gates),
     "Sign slash": (lambda s: (_r4(s["slash"]),), MK.sign_slash), "Gap light": (lambda s: (_r4(s["shift"]),), MK.gap_light), "Bubbles": (lambda s: (_r4(s["pressed"]),), MK.bubbles),

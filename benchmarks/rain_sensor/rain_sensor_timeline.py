@@ -209,7 +209,7 @@ SHOTS = [
     shot("C4-41to62", (4, "from"), b((3.2, 0, -1.0), -4, 5, 7.0), part="angles"),
     shot("C5-45fail", (4, "45"), b((0.9, 0, -0.9), -11, 8, 18), "45\u00b0", part="beam", card_to=(5,)),
     shot("D1-less", (5,), b((0.0, 0, -7.0), -8, 10, 24), part="chart"),
-    shot("D2-faster", (5, "drops"), look("street", (0.17, -0.47, 1.04), 22, 21, 1.20, 0.07, 0.0, 2.6), part="wipers", push=0.04),
+    shot("D2-faster", (5, "drops"), look("street", (0.17, -0.47, 1.04), 22, 21, 1.20, 0.07, 0.0, 2.6), part="wipers", subject="windscreen", push=0.04),  # (the lens stays on the glass: on the blades it would breathe with their sweep)
     shot("E1-sunlight", (6,), b((-1.0, 0, -6.0), -12, 9, 62), "\u224890% SUNLIGHT", part="module", card_to=(6, "so")),
     shot("E2-photons", (6, "detector"), b((13.6, 0, -13.0), -12, 9, 17), part="photodiode"),
     shot("E3-pulse", (6, "so"), b((-11.8, 0, -12.6), -14, 8, 17.4), "PULSED IR", part="lamp", card_at=(6, "led"), card_to=(7,)),
@@ -217,7 +217,7 @@ SHOTS = [
     shot("F1-air", (7,), b((-5.6, 0, -7.4), -12, 8, 24), part="windows"),
     shot("F2-pad", (7, "gel"), b((-7.5, 0, -8.0), -16, 14, 36), "GEL PAD", part="gel pad", card_to=(8,)),
     shot("G1-tir", (8,), b((0.0, 0, -3.0), -9, 8, 20), "TOTAL INTERNAL REFLECTION", part="glass", card_to=(8, "that's", 2)),
-    shot("G2-sensor", (8, "that's", 2), b((0.0, 0, -13.0), -25, 20, 78), "OPTICAL RAIN SENSOR", part="module", card_to=(9,)),
+    shot("G2-sensor", (8, "that's", 2), b((0.0, 0, -13.0), -25, 9, 78), "OPTICAL RAIN SENSOR", part="module", card_to=(9,)),
     shot("H1-swap", (9,), b((-1.5, 0, -8.0), 36, 22, 67), part="gel pad"),  # (from the other side and wide enough for the jaw that holds the new pane)
     shot("H2-bubble", (9, "trapped"), b((-4.4, 0, -5.4), -11, 8, 20), "BUBBLE = FAKE RAIN", subject="bubble", close=True, card_to=(9, "wipers")),
     shot(DRY, (9, "wipers"), OPEN, "DRY-DAY WIPERS", push=0.0, subject="car", card_to=(9, "just"), close=False),
