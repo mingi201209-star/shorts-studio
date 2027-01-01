@@ -1358,6 +1358,17 @@ def test_the_silent_review_writes_no_words(monkeypatch):
     review.picture(Image.new("RGB", review.SIZE, (80, 80, 80)), tl.frame_state(0), {})
 
 
+def test_the_silent_review_reads_the_rendered_records():
+    """The assembled frames carry the renderer's record (the shot's own numbers and a say-show row under "show"), not a timeline
+    state: visible_action has to read those too (the first silent review's assembly stopped there on the keys the record does not carry)."""
+    from benchmarks.starter_pinion import assemble_starter_pinion_film as film
+
+    keys = ("t", "cam", "set", "segment", "u", "card", "events", "props", *tl.ACTS)
+    frames = [dict(frame=f, segment=st["segment"], parts=[dict({k: st[k] for k in keys}, show={"said": []}, shows=(), points={})])
+              for f, st in enumerate(every_frame())]
+    assert film.visible_action(frames, tl.segments())["status"] == "PASS"
+
+
 def test_the_still_check_asks_for_this_cut():
     request = json.loads((EXPERIMENTS / "still-check-request.json").read_text())
     if request["renderer"].endswith("render_starter_pinion_film.py"):

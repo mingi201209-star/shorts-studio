@@ -205,7 +205,13 @@ def voice_onset(audio: dict) -> dict:
 
 
 def visible_action(frames: list[dict], segs) -> dict:
-    return tl.visible_action([dict(fr["parts"][0], frame=fr["frame"]) for fr in frames])
+    # (the rendered record holds the shot's own numbers and a say-show row under "show"; the keys it does not carry
+    # (the shown parts list, push, drive, back) come from the timeline state)
+    rows = []
+    for fr in frames:
+        st, p = tl.frame_state(fr["frame"], segs), fr["parts"][0]
+        rows.append(dict(st, **{k: v for k, v in p.items() if k in st and k != "show"}, frame=fr["frame"]))
+    return tl.visible_action(rows)
 
 
 def say_show(frames: list[dict]) -> dict:
