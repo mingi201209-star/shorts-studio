@@ -315,7 +315,7 @@ def corner(cam, station, px, py, radius, near=0.80, side=0):
 
 
 DIALS = {  # shot: ((which, px, py, radius px, how near, the side its arm goes to),)
-    "B3-teeth": (("teeth", 250, 330, 165, 0.80, -1),), "C3-six": (("ratio", 885, 985, 165, 0.80, 1),), "D3-headon": (("trials", 700, 1330, 245, 0.80, 1),), "F3-30k": (("rpm", 690, 690, 235, 0.80, 1),),
+    "B3-teeth": (("teeth", 250, 330, 165, 0.80, -1),), "C3-six": (("ratio", 885, 985, 165, 0.80, 1),), "D3-headon": (("trials", 700, 1281, 215, 0.80, 1),), "F3-30k": (("rpm", 690, 690, 235, 0.80, 1),),
     "G1-500": (("turns", 815, 620, 195, 0.80, 1),), "G2-idle": (("idle", 270, 700, 185, 0.80, -1), ("rpm", 780, 660, 225, 0.80, 1)),
 }
 

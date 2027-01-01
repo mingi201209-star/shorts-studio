@@ -1036,6 +1036,23 @@ def test_captions_fit_and_carry_no_dash():
     assert "back" in head.lower() and not re.search("clutch|ring gear|overrunning", head, re.I), "the names are written when they are said"
 
 
+def test_no_instrument_stands_in_the_captions():
+    """One row of captions takes the picture's rows 1368 to 1470 (read off the burnt-in words), a second one 95 more above it. (Take 4's stills with the
+    words laid on: D3's board of tries stood 25 px deep in them.)"""
+    assert all(py + 1.1 * r < 1270 for label, dials in tl.DIALS.items() if label != "D3-headon" for _, _, py, r, *_ in dials), "clear of two rows"
+
+    def rows(st, name, x0=-1e9, x1=1e9):
+        m = sim.pose(st)[name]
+        p = say.project(st["cam"], G.verts(name) @ m[:3, :3].T + m[:3, 3])[0]
+        p = p[(p[:, 0] > x0) & (p[:, 0] < x1)]
+        return p.min(0), p.max(0)
+
+    for st in shot("D3-headon")[::3]:
+        lo, hi = rows(st, "Trial board")
+        assert hi[1] < 1368 - 15, "over the words"
+        assert lo[1] > rows(st, "Pinion", lo[0] - 8, hi[0] + 8)[1][1] + 15, "and under the gear"
+
+
 @pytest.mark.parametrize("spoil,problem", [(lambda t, w: t.replace(w, w + "\u2014", 1), "dash"), (lambda t, w: t.replace(w, w + " and a great many more words than one row can hold", 1), "px wide"), (lambda t, w: t.replace(w, w + r"\N\N" + w, 1), "row"),
                                            (lambda t, w: t.replace(w, "Clutch", 1), "clutch")])
 def test_a_broken_caption_fails(spoil, problem):
