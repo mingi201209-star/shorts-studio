@@ -1607,3 +1607,38 @@ def test_the_thumbnail_says_its_two_words(tmp_path):
     assert photo.size == words.size == (1080, 1920)
     x0, y0, x1, y1 = ImageChops.difference(photo, words).getbbox()
     assert 40 <= x0 and x1 <= 1040 and 100 <= y0 and y1 < 560, "over the car, inside the picture"
+
+
+# ---------------------------------------------------------------- the second review of the stills (2027-01-01): the open panel lines end on a neighbour
+
+
+def test_the_open_panel_lines_end_on_a_neighbour():
+    """Every end of the doors', the wing's and the door gap's open shut lines stops within 12 mm of the lamp, a wheel arch, a window or
+    another line. (Three ends hung 30 mm out in the paint: 5.2, 4.6 and 2.5 px short at f0.)"""
+    lamp, _ = B.caster("lamp").at(B.outline("lamp"))
+    lamp = np.asarray(lamp, float)[:, 1:3]  # (the side's picture: y, z)
+    windows = [np.asarray(B.outline(n), float) for n in ("field", *B.PANES)]
+    lines = {"doors": np.asarray(B.DOORS, float), "wing": np.asarray(B.WING, float), "gap": np.asarray(B.BETWEEN, float)}
+    reach = 0.012
+
+    def to_loop(p, loop):
+        a, b = loop, np.roll(loop, -1, 0)
+        d = b - a
+        t = np.clip(((p - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-18), 0.0, 1.0)
+        return float(np.hypot(*(p - (a + t[:, None] * d)).T).min())
+
+    def to_line(p, path):
+        a, b = path[:-1], path[1:]
+        d = b - a
+        t = np.clip(((p - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-18), 0.0, 1.0)
+        return float(np.hypot(*(p - (a + t[:, None] * d)).T).min())
+
+    far = []
+    for name, path in lines.items():
+        for end in (path[0], path[-1]):
+            near = [to_loop(end, w) for w in windows] + [to_loop(end, lamp)]
+            near += [abs(float(np.hypot(end[0] - a, end[1] - B.WHEEL_R)) - B.ARCH) for a in B.AXLES]
+            near += [to_line(end, q) for other, q in lines.items() if other != name]
+            if min(near) > reach:
+                far.append((name, tuple(np.round(end, 3).tolist()), round(min(near) * 1000, 1)))
+    assert not far, f"open panel lines ending in the paint (mm): {far}"
