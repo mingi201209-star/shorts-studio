@@ -656,7 +656,7 @@ def street_materials() -> dict:
         "cabin dark": _matte("Cabin plastic", (0.032, 0.032, 0.034), 0.62, 0.0, 0.10, 26.0, 0.25), "cabin cloth": _cloth("Headlining", (0.36, 0.35, 0.33), 40.0), "seat cloth": _cloth("Seat cloth", (0.215, 0.218, 0.225), 34.0),
         "tyre": DL.old_rubber("Car tyre", unit=DP.MM), "alloy": _matte("Alloy wheel", (0.50, 0.51, 0.53), 0.27, 1.0, 0.05, 18.0), "disc steel": _matte("Brake disc", (0.36, 0.35, 0.34), 0.34, 1.0, 0.16, 50.0), "caliper": _matte("Brake caliper", (0.165, 0.160, 0.155), 0.55, 0.5, 0.20, 40.0, 0.4),
         "frame steel": _weathered("Frame steel, primed", (0.104, 0.107, 0.111), 0.52, 0.62, (0.150, 0.126, 0.095), 0.34, 15.0, 0.46, 0.30), "frame black": _matte("Frame parts, black", (0.026, 0.026, 0.028), 0.38, 0.2, 0.12, 14.0), "boot rubber": _matte("Shaft boot rubber", (0.018, 0.018, 0.018), 0.60, 0.0, 0.12, 22.0),
-        "blade rubber": DL.old_rubber("Wiper blade rubber", unit=DP.MM), "pad black": _matte("Sensor housing, on the glass", (0.0115, 0.0115, 0.0125), 0.46, 0.0, 0.10, 90.0), "pad window": R.pbr("Sensor windows", (0.0045, 0.0020, 0.0030), 0.05, 0.0, coat_weight=1.0, coat_roughness=0.02),
+        "blade rubber": DL.old_rubber("Wiper blade rubber", unit=DP.MM), "wiper black": _matte("Wiper arm", (0.062, 0.061, 0.058), 0.46, 0.0, 0.16, 30.0, 0.10), "pad black": _matte("Sensor housing, on the glass", (0.0115, 0.0115, 0.0125), 0.46, 0.0, 0.10, 90.0), "pad window": R.pbr("Sensor windows", (0.0045, 0.0020, 0.0030), 0.05, 0.0, coat_weight=1.0, coat_roughness=0.02),
         "rain": _rain(), "asphalt": _road(),
     }
     yard = {
@@ -674,7 +674,7 @@ def street_materials() -> dict:
         if k not in ("house glass", "lamp glass", "room", "curtain"):
             _soaked(mt, *dict(roof=(0.52, 0.75, 0.10), kerb=(0.55, 0.60, 0.14), slab=(0.50, 0.70, 0.10)).get(k, (0.66, 0.35, 0.22) if k in ("hedge", "tree leaves", "grass") else (0.72, 0.25, 0.25)))
         _hazed(mt)
-    for k, how in (("tyre", (0.55, 0.45, 0.20)), ("car panel", (0.70, 0.45, 0.16)), ("car black", (0.85, 0.35, 0.16)), ("alloy", (0.92, 0.45, 0.08)), ("car plate", (0.92, 0.50, 0.08)), ("car rubber", (0.85, 0.40, 0.16)), ("blade rubber", (0.80, 0.50, 0.12))):
+    for k, how in (("tyre", (0.55, 0.45, 0.20)), ("car panel", (0.70, 0.45, 0.16)), ("car black", (0.85, 0.35, 0.16)), ("alloy", (0.92, 0.45, 0.08)), ("car plate", (0.92, 0.50, 0.08)), ("car rubber", (0.85, 0.40, 0.16)), ("blade rubber", (0.80, 0.50, 0.12)), ("wiper black", (0.26, 0.35, 0.16))):  # (the wipers' black paint is grey with dust on the dry day, and reads against the dark cabin)
         _soaked(m[k], *how)
     return {**m, **yard}
 

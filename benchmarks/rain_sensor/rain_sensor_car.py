@@ -259,7 +259,7 @@ def parts() -> dict:
         "Car arches": (B.arch_lips(), "car_body", ("car panel", "car well")), "Car cabin": (I.cabin(), "car_cabin", ("cabin dark", "cabin cloth", "car black", "seat cloth", "car zinc", "car mirror")),
         "Car wheels": (I.wheels(), "car_wheels", ("tyre", "alloy", "car well", "car zinc", "disc steel", "caliper")), "Car frame": (I.frame(), "car_frame", ("frame steel", "frame black", "boot rubber", "car zinc")),
         "Sensor pad": (sensor_pad(), "sensor_pad", ("pad black", "pad window")),
-        **{n: (wiper(n, turn_of(n, 0.25), lean_of(0.25)), "wipers", ("car black", "blade rubber", "car zinc")) for n in WIPERS},
+        **{n: (wiper(n, turn_of(n, 0.25), lean_of(0.25)), "wipers", ("wiper black", "blade rubber", "car zinc")) for n in WIPERS},
         "Road": (Y.road(), "ground", ("asphalt",)), "Pavement": (Y.pavement(), "ground", ("kerb", "slab", "sand", "grass")), "Garden ways": (Y.drives(), "scenery", ("slab",)),
         "House near": (Y.house(0), "scenery", Y.HOUSE), "House far": (Y.house(1), "scenery", Y.HOUSE_B), "Hedge": (Y.hedge(), "scenery", ("hedge", "hedge heart")),
         "Trees": (Y.trees(), "scenery", ("tree leaves", "hedge heart", "bark")), "Beyond": (Y.beyond(), "scenery", ("far wall", "far roof", "tree leaves", "hedge heart")),

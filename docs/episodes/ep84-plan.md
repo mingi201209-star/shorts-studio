@@ -59,7 +59,7 @@ Look: EP.83's blue hatchback and its street, now in the rain and on a dry day; a
 |---|---|---|---|
 | P0-1 | The paint | metal flakes under a clear coat of its own, with a sprayed coat's fine skin and swell; dark shut lines; a skin of over 20,000 points, so that the front has no wave | `test_p0_01_the_paint_is_a_lacquer_over_metal` |
 | P0-2 | Wet and dry | beads on the lacquer, a film on tyres, road and rims when it rains; dust when it does not: one number, `wet` | `test_p0_02_wet_and_dry_are_one_cars_two_states` |
-| P0-3 | The windscreen is glass | a slab with its own thickness and index, seats and wheel seen through it, the sky on it through a polarising filter (0.26 of its share) | `test_p0_03_the_windscreen_is_glass` |
+| P0-3 | The windscreen is glass | a slab with its own thickness and index, seats and wheel seen through it, the sky on it through a polarising filter, which leaves about half of it | `test_p0_03_the_windscreen_is_glass` |
 | P0-4 | Mirror, dash, sensor | the cabin with a tenth of the light outside; the mirror on its foot; the sensor's black pad high up in the middle of the glass | `test_p0_04_the_cabin_and_the_sensor_behind_the_mirror` |
 | P0-5 | Wipers on wet glass | rubber blades on the glass, their lip dragging and turning over; drops held off where a blade has just been | `test_p0_05_the_blades_lie_on_the_glass_and_leave_it_clear` |
 | P0-6 | Rain | three depths of thin soft cards, 86 beats over the film, nothing simulated | `test_p0_06_rain_falls_in_three_depths` |
@@ -129,3 +129,6 @@ Nobody has listened to it yet.
   5. A2: a thin dark line ran down the windscreen from the sensor, like a pointer. The pane was two halves, each closed on its own, with a wall down the middle. It is one sheet now, the rear window too; seen clean at 0.4 of full size (frame 68).
   6. F1, F2, the stand's feet, the springs and the lens block stood a hair in or off their neighbours: seated anew (`G.STANDS`, `G.MOUTH`, the spring's line).
 - **Seen clean on those probes:** frame 0 (the car in the rain, blades under way, its reflection in the pool, tyres on the road), 1067 (the dry day: the same street in the sun, the car's shadow under it), 1148 (the last frame, as frame 0 without a card): nothing in the air, no line, no box.
+- **The renderer's own checks here** (`--telemetry-only --clip-check`, the 28 key frames): no clip, no gap, the least named part 98 % in view.
+- **`--require-gpu` on this machine, which has no card** (Blender 5.0.1, 2027-01-01): it ends with exit code 1 after the scene is built, with "--require-gpu: no graphics card found (would fall back to CPU)", and writes no frame.
+- **Still check, take 1** (run 53141207127, `d6f016e`): five of six passed. no_floating: at the end of F2 the bubbles had been pressed out past the gel's edge and hung in the air beside it, too small to see, for ten frames. They end inside the gel's edge now; the whole shot measured again, and the 94 frames the check scans: no gap, no clip.
