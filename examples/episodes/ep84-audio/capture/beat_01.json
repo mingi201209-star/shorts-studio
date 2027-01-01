@@ -1,0 +1,76 @@
+{
+  "text": "On a rainy day, these wipers sweep by themselves. What's behind the mirror?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "On",
+      "start": 0.1,
+      "end": 0.303791
+    },
+    {
+      "text": "a",
+      "start": 0.317375,
+      "end": 0.358125
+    },
+    {
+      "text": "rainy",
+      "start": 0.37175,
+      "end": 0.711416
+    },
+    {
+      "text": "day",
+      "start": 0.725,
+      "end": 1.105416
+    },
+    {
+      "text": "these",
+      "start": 1.241291,
+      "end": 1.431499
+    },
+    {
+      "text": "wipers",
+      "start": 1.445125,
+      "end": 1.920666
+    },
+    {
+      "text": "sweep",
+      "start": 1.93425,
+      "end": 2.2875
+    },
+    {
+      "text": "by",
+      "start": 2.301083,
+      "end": 2.477708
+    },
+    {
+      "text": "themselves",
+      "start": 2.491291,
+      "end": 3.211416
+    },
+    {
+      "text": "What's",
+      "start": 3.609791,
+      "end": 3.854374
+    },
+    {
+      "text": "behind",
+      "start": 3.867916,
+      "end": 4.248332
+    },
+    {
+      "text": "the",
+      "start": 4.261958,
+      "end": 4.316291
+    },
+    {
+      "text": "mirror",
+      "start": 4.329875,
+      "end": 4.751083
+    }
+  ],
+  "duration": 5.16,
+  "audio_sha256": "04228126282dc465e1c948e037e443cee2f300779377673d76d0cf26e06934c0",
+  "available_seconds": 4.154000000000001,
+  "fits": false
+}

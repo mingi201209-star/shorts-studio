@@ -1,0 +1,116 @@
+{
+  "text": "After a new windshield, a trapped bubble fakes rain \u2014 wipers sweep on a dry day, just like on a rainy day\u2026",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "After",
+      "start": 0.1,
+      "end": 0.494041
+    },
+    {
+      "text": "a",
+      "start": 0.507625,
+      "end": 0.548375
+    },
+    {
+      "text": "new",
+      "start": 0.561958,
+      "end": 0.833708
+    },
+    {
+      "text": "windshield",
+      "start": 0.847291,
+      "end": 1.431541
+    },
+    {
+      "text": "a",
+      "start": 1.744041,
+      "end": 1.771207
+    },
+    {
+      "text": "trapped",
+      "start": 1.784791,
+      "end": 2.178832
+    },
+    {
+      "text": "bubble",
+      "start": 2.192375,
+      "end": 2.477708
+    },
+    {
+      "text": "fakes",
+      "start": 2.491291,
+      "end": 2.844541
+    },
+    {
+      "text": "rain",
+      "start": 2.858166,
+      "end": 3.197832
+    },
+    {
+      "text": "wipers",
+      "start": 3.619041,
+      "end": 4.026666
+    },
+    {
+      "text": "sweep",
+      "start": 4.040208,
+      "end": 4.325541
+    },
+    {
+      "text": "on",
+      "start": 4.339125,
+      "end": 4.420666
+    },
+    {
+      "text": "a",
+      "start": 4.43425,
+      "end": 4.488583
+    },
+    {
+      "text": "dry",
+      "start": 4.502166,
+      "end": 4.760332
+    },
+    {
+      "text": "day",
+      "start": 4.773916,
+      "end": 5.099999
+    },
+    {
+      "text": "just",
+      "start": 5.426083,
+      "end": 5.657041
+    },
+    {
+      "text": "like",
+      "start": 5.670666,
+      "end": 5.833707
+    },
+    {
+      "text": "on",
+      "start": 5.847291,
+      "end": 5.928832
+    },
+    {
+      "text": "a",
+      "start": 5.942375,
+      "end": 5.996708
+    },
+    {
+      "text": "rainy",
+      "start": 6.010333,
+      "end": 6.349999
+    },
+    {
+      "text": "day",
+      "start": 6.363583,
+      "end": 6.662499
+    }
+  ],
+  "duration": 7.464,
+  "audio_sha256": "d4f3d12a6ec0b369b8ebbc266337d11d47b84f8b0e7da35495977ec3db48d5ea",
+  "available_seconds": 6.266000000000005,
+  "fits": false
+}

@@ -1,0 +1,126 @@
+{
+  "text": "Sunlight? Nine in ten photons hitting the detector are sunlight. So the LED pulses, and the chip listens only for its own pulse.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Sunlight",
+      "start": 0.1,
+      "end": 0.752166
+    },
+    {
+      "text": "Nine",
+      "start": 1.150541,
+      "end": 1.585332
+    },
+    {
+      "text": "in",
+      "start": 1.598916,
+      "end": 1.707624
+    },
+    {
+      "text": "ten",
+      "start": 1.721208,
+      "end": 1.952166
+    },
+    {
+      "text": "photons",
+      "start": 1.96575,
+      "end": 2.604333
+    },
+    {
+      "text": "hitting",
+      "start": 2.617916,
+      "end": 2.862499
+    },
+    {
+      "text": "the",
+      "start": 2.876083,
+      "end": 2.943999
+    },
+    {
+      "text": "detector",
+      "start": 2.957625,
+      "end": 3.419583
+    },
+    {
+      "text": "are",
+      "start": 3.433166,
+      "end": 3.541874
+    },
+    {
+      "text": "sunlight",
+      "start": 3.555416,
+      "end": 4.126082
+    },
+    {
+      "text": "So",
+      "start": 4.520125,
+      "end": 4.764708
+    },
+    {
+      "text": "the",
+      "start": 4.77825,
+      "end": 4.900541
+    },
+    {
+      "text": "LED",
+      "start": 4.914125,
+      "end": 5.430416
+    },
+    {
+      "text": "pulses",
+      "start": 5.444041,
+      "end": 6.082624
+    },
+    {
+      "text": "and",
+      "start": 6.286416,
+      "end": 6.395124
+    },
+    {
+      "text": "the",
+      "start": 6.408708,
+      "end": 6.476624
+    },
+    {
+      "text": "chip",
+      "start": 6.490208,
+      "end": 6.789124
+    },
+    {
+      "text": "listens",
+      "start": 6.802708,
+      "end": 7.223916
+    },
+    {
+      "text": "only",
+      "start": 7.2375,
+      "end": 7.536416
+    },
+    {
+      "text": "for",
+      "start": 7.55,
+      "end": 7.713041
+    },
+    {
+      "text": "its",
+      "start": 7.726625,
+      "end": 7.889666
+    },
+    {
+      "text": "own",
+      "start": 7.90325,
+      "end": 8.052708
+    },
+    {
+      "text": "pulse",
+      "start": 8.066291,
+      "end": 8.501082
+    }
+  ],
+  "duration": 8.904,
+  "audio_sha256": "691e75b600f1cbfad2c207536945b04877cde0d1b5a820a5087cc5dd9211af49",
+  "available_seconds": 7.3210000000000015,
+  "fits": false
+}

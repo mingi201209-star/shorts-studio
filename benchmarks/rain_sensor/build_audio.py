@@ -34,10 +34,10 @@ CHUNKS = (  # the script's own captions, line by line; a dash is a breath for th
     ("Dry, the glass", "mirrors it straight", "back to a photodiode."),
     ("Rain breaks it:", "water bends light", "like glass,", "pushing the", "trapping angle", "from 41 to 62,", "45 no longer works."),
     ("Less light returns:", "more drops,", "faster wipers."),
-    ("Sunlight?", "Nine in ten photons", "hitting the detector", "can be sunlight.", "So the LED pulses,", "and the chip listens", "only for its own pulse."),
+    ("Sunlight?", "Nine in ten photons", "hitting the detector", "are sunlight.", "So the LED pulses,", "and the chip listens", "only for its own pulse."),
     ("Air is the last trap:", "a clear gel pad", "presses every", "bubble out."),
     ("That's total internal", "reflection.", "That's the optical", "rain sensor."),
-    ("After a windshield", "replacement,", "a trapped bubble", "fakes rain,", "wipers sweep", "on a dry day,", "just like on", "a rainy day\u2026"),
+    ("After a new", "windshield,", "a trapped bubble", "fakes rain,", "wipers sweep", "on a dry day,", "just like on", "a rainy day\u2026"),
 )
 
 

@@ -1,0 +1,76 @@
+{
+  "text": "It's not a camera. It fires infrared light into the glass at 45 degrees.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "It's",
+      "start": 0.1,
+      "end": 0.358166
+    },
+    {
+      "text": "not",
+      "start": 0.37175,
+      "end": 0.575541
+    },
+    {
+      "text": "a",
+      "start": 0.589125,
+      "end": 0.629875
+    },
+    {
+      "text": "camera",
+      "start": 0.643458,
+      "end": 1.200541
+    },
+    {
+      "text": "It",
+      "start": 1.598916,
+      "end": 1.802707
+    },
+    {
+      "text": "fires",
+      "start": 1.816291,
+      "end": 2.251082
+    },
+    {
+      "text": "infrared",
+      "start": 2.305416,
+      "end": 2.889666
+    },
+    {
+      "text": "light",
+      "start": 2.90325,
+      "end": 3.188583
+    },
+    {
+      "text": "into",
+      "start": 3.202166,
+      "end": 3.392374
+    },
+    {
+      "text": "the",
+      "start": 3.405958,
+      "end": 3.501083
+    },
+    {
+      "text": "glass",
+      "start": 3.514666,
+      "end": 4.017374
+    },
+    {
+      "text": "at",
+      "start": 4.030958,
+      "end": 4.126083
+    },
+    {
+      "text": "45 degrees",
+      "start": 4.139666,
+      "end": 5.457624
+    }
+  ],
+  "duration": 5.856,
+  "audio_sha256": "b7f925f6c93ae926d4e061d479f4f1b0c6e8c1fcd0ad29744f23dabef6be0e95",
+  "available_seconds": 4.4350000000000005,
+  "fits": false
+}

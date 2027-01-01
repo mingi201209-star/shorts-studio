@@ -1,0 +1,56 @@
+{
+  "text": "That's total internal reflection. That's the optical rain sensor.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "That's",
+      "start": 0.1,
+      "end": 0.37175
+    },
+    {
+      "text": "total",
+      "start": 0.385333,
+      "end": 0.752166
+    },
+    {
+      "text": "internal",
+      "start": 0.76575,
+      "end": 1.254875
+    },
+    {
+      "text": "reflection",
+      "start": 1.268458,
+      "end": 1.907041
+    },
+    {
+      "text": "That's",
+      "start": 2.305416,
+      "end": 2.590749
+    },
+    {
+      "text": "the",
+      "start": 2.604333,
+      "end": 2.753791
+    },
+    {
+      "text": "optical",
+      "start": 2.780958,
+      "end": 3.310833
+    },
+    {
+      "text": "rain",
+      "start": 3.324458,
+      "end": 3.569041
+    },
+    {
+      "text": "sensor",
+      "start": 3.582625,
+      "end": 4.126083
+    }
+  ],
+  "duration": 4.536,
+  "audio_sha256": "84035038c426c3400ea358993dc97842c15ab94fc9f43a363acc0d9ddbdbf88f",
+  "available_seconds": 3.7310000000000016,
+  "fits": false
+}

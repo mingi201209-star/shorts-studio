@@ -1,0 +1,61 @@
+{
+  "text": "Dry, the glass mirrors it straight back to a photodiode.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Dry",
+      "start": 0.1,
+      "end": 0.589125
+    },
+    {
+      "text": "the",
+      "start": 0.697833,
+      "end": 0.792958
+    },
+    {
+      "text": "glass",
+      "start": 0.806541,
+      "end": 1.186957
+    },
+    {
+      "text": "mirrors",
+      "start": 1.200541,
+      "end": 1.594582
+    },
+    {
+      "text": "it",
+      "start": 1.608166,
+      "end": 1.703291
+    },
+    {
+      "text": "straight",
+      "start": 1.716833,
+      "end": 2.151624
+    },
+    {
+      "text": "back",
+      "start": 2.165208,
+      "end": 2.436958
+    },
+    {
+      "text": "to",
+      "start": 2.450541,
+      "end": 2.586416
+    },
+    {
+      "text": "a",
+      "start": 2.6,
+      "end": 2.667916
+    },
+    {
+      "text": "photodiode",
+      "start": 2.681541,
+      "end": 3.401666
+    }
+  ],
+  "duration": 3.816,
+  "audio_sha256": "994570d9cda314f07cf5cb73d835c5b3815ae7380065c6baf00b8f349adf94d7",
+  "available_seconds": 3.1679999999999993,
+  "fits": false
+}

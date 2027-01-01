@@ -1,0 +1,46 @@
+{
+  "text": "Less light returns: more drops, faster wipers.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Less",
+      "start": 0.1,
+      "end": 0.466833
+    },
+    {
+      "text": "light",
+      "start": 0.480416,
+      "end": 0.684207
+    },
+    {
+      "text": "returns",
+      "start": 0.697833,
+      "end": 1.295666
+    },
+    {
+      "text": "more",
+      "start": 1.445125,
+      "end": 1.635333
+    },
+    {
+      "text": "drops",
+      "start": 1.648916,
+      "end": 2.165207
+    },
+    {
+      "text": "faster",
+      "start": 2.205958,
+      "end": 2.640749
+    },
+    {
+      "text": "wipers",
+      "start": 2.654333,
+      "end": 3.238583
+    }
+  ],
+  "duration": 3.648,
+  "audio_sha256": "f483b331ddb85494361a04db05526a2a026aef13ba9a17206c64aa3b349b4b89",
+  "available_seconds": 2.6050000000000004,
+  "fits": false
+}

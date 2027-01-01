@@ -1,0 +1,111 @@
+{
+  "text": "Rain breaks it: water bends light like glass, pushing the trapping angle from 41 to 62 \u2014 45 no longer works.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Rain",
+      "start": 0.1,
+      "end": 0.439666
+    },
+    {
+      "text": "breaks",
+      "start": 0.45325,
+      "end": 0.792916
+    },
+    {
+      "text": "it",
+      "start": 0.806541,
+      "end": 0.942416
+    },
+    {
+      "text": "water",
+      "start": 1.336416,
+      "end": 1.648916
+    },
+    {
+      "text": "bends",
+      "start": 1.6625,
+      "end": 1.920666
+    },
+    {
+      "text": "light",
+      "start": 1.93425,
+      "end": 2.124458
+    },
+    {
+      "text": "like",
+      "start": 2.138041,
+      "end": 2.301082
+    },
+    {
+      "text": "glass",
+      "start": 2.314666,
+      "end": 2.966832
+    },
+    {
+      "text": "pushing",
+      "start": 3.225,
+      "end": 3.57825
+    },
+    {
+      "text": "the",
+      "start": 3.591833,
+      "end": 3.659749
+    },
+    {
+      "text": "trapping",
+      "start": 3.673375,
+      "end": 4.189666
+    },
+    {
+      "text": "angle",
+      "start": 4.20325,
+      "end": 4.542916
+    },
+    {
+      "text": "from",
+      "start": 4.556541,
+      "end": 4.733166
+    },
+    {
+      "text": "41",
+      "start": 4.74675,
+      "end": 5.358124
+    },
+    {
+      "text": "to",
+      "start": 5.37175,
+      "end": 5.439666
+    },
+    {
+      "text": "62",
+      "start": 5.45325,
+      "end": 6.3092079
+    },
+    {
+      "text": "45",
+      "start": 6.404333,
+      "end": 7.097249
+    },
+    {
+      "text": "no",
+      "start": 7.110875,
+      "end": 7.273916
+    },
+    {
+      "text": "longer",
+      "start": 7.2875,
+      "end": 7.681541
+    },
+    {
+      "text": "works",
+      "start": 7.695125,
+      "end": 8.225
+    }
+  ],
+  "duration": 8.64,
+  "audio_sha256": "0a70efde2b93f8fe608e78b5dec1e4fd3f739f2ed5ea06bcc82ae3025a955fc8",
+  "available_seconds": 7.2509999999999994,
+  "fits": false
+}

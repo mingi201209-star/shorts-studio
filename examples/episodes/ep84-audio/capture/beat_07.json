@@ -1,0 +1,76 @@
+{
+  "text": "Air is the last trap: a clear gel pad presses every bubble out.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "words": [
+    {
+      "text": "Air",
+      "start": 0.1,
+      "end": 0.426083
+    },
+    {
+      "text": "is",
+      "start": 0.439666,
+      "end": 0.521207
+    },
+    {
+      "text": "the",
+      "start": 0.534791,
+      "end": 0.629916
+    },
+    {
+      "text": "last",
+      "start": 0.643458,
+      "end": 0.983124
+    },
+    {
+      "text": "trap",
+      "start": 0.99675,
+      "end": 1.363583
+    },
+    {
+      "text": "a",
+      "start": 1.716833,
+      "end": 1.784749
+    },
+    {
+      "text": "clear",
+      "start": 1.798375,
+      "end": 2.110875
+    },
+    {
+      "text": "gel",
+      "start": 2.124458,
+      "end": 2.355416
+    },
+    {
+      "text": "pad",
+      "start": 2.369041,
+      "end": 2.695124
+    },
+    {
+      "text": "presses",
+      "start": 2.708708,
+      "end": 3.224999
+    },
+    {
+      "text": "every",
+      "start": 3.252166,
+      "end": 3.510332
+    },
+    {
+      "text": "bubble",
+      "start": 3.523916,
+      "end": 3.863582
+    },
+    {
+      "text": "out",
+      "start": 3.877166,
+      "end": 4.148916
+    }
+  ],
+  "duration": 4.56,
+  "audio_sha256": "18400b13c41b3e229fff4fb7ca528b620e20b5952e09d5202ee10c99a07ec506",
+  "available_seconds": 3.4499999999999993,
+  "fits": false
+}
