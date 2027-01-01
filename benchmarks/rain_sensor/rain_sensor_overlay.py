@@ -23,7 +23,7 @@ WIDE, PAD, CAP = 950, (34, 26), 86  # the plate's greatest width, the air round 
 SIZE, SUB_SIZE, SUB_LEAST = 168, 46, 32  # the words' size at most; the second line's, and its least
 ROWS = {  # where a long card breaks (the rest stand in one row)
     "DRY GLASS = MIRROR": ("DRY GLASS", "= MIRROR"), "\u224890% SUNLIGHT": ("\u224890%", "SUNLIGHT"), "TOTAL INTERNAL REFLECTION": ("TOTAL", "INTERNAL", "REFLECTION"), "OPTICAL RAIN SENSOR": ("OPTICAL", "RAIN SENSOR"),
-    "1 BUBBLE \u2248 1 RAINDROP": ("1 BUBBLE \u2248", "1 RAINDROP"), "DRY-DAY WIPERS": ("DRY-DAY", "WIPERS"),
+    "BUBBLE = FAKE RAIN": ("BUBBLE =", "FAKE RAIN"), "DRY-DAY WIPERS": ("DRY-DAY", "WIPERS"),
 }
 GAP, CLOSE = 0.34, {"TOTAL INTERNAL REFLECTION": (0.26, 20)}  # between rows, in capitals' heights; three rows stand closer, on a plate with less air above and below
 PLATE, KEYLINE, WORDS, AGAIN, SECOND = (9, 11, 15, round(0.78 * 255)), (214, 222, 232, 150), (255, 255, 255), (255, 186, 72), (255, 228, 190)  # (the flash of 45 degrees is in the light's own amber)

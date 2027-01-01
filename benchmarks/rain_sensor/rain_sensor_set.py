@@ -860,16 +860,20 @@ def _bell(mt, v, wide):
     return WW._ramp(mt, M(mt, "ABSOLUTE", v), wide, 0.0)
 
 
-def _beam(name, colour=AMBER, core=2.7, halo=0.62, thin=0.20, soft_end=0.0):
+def _beam(name, colour=AMBER, core=2.7, halo=0.62, thin=0.20, soft_end=0.0, lead=0.025, blunt=0.0):
     """A band of light: a bright thread in a soft body, small arrowheads of more light running along it. Object's red: how far it has come (share),
-    green: how bright, blue: where the arrowheads are (0..1 of their spacing)."""
+    green: how bright, blue: where the arrowheads are (0..1 of their spacing). lead: the share over which its head comes up to full light; soft_end:
+    from there on it fades out to its end (0: it runs on at full light); blunt: the share by which the thread ends before the body does (an end that is
+    round and soft, no needle)."""
     mt, (share, across, mm), (r, g, b, _) = _bare(name)
     far = M(mt, "ABSOLUTE", across)
     thread, body = _bell(mt, across, thin), M(mt, "SUBTRACT", 1.0, mul(mt, far, far))
     run = M(mt, "FRACT", M(mt, "SUBTRACT", mul(mt, M(mt, "ADD", mm, mul(mt, far, 0.85)), 1 / 2.6), b))
     head = WW._ramp(mt, M(mt, "ABSOLUTE", M(mt, "SUBTRACT", run, 0.5)), 0.24, 0.10)
+    if blunt:
+        thread = mul(mt, thread, WW._ramp(mt, M(mt, "SUBTRACT", share, r), -blunt, -blunt - lead), WW._ramp(mt, share, 1.0 - 2 * blunt, max(soft_end - 2 * blunt, 0.0)))
     lit = M(mt, "ADD", mul(mt, thread, core, M(mt, "ADD", 0.72, mul(mt, head, 0.55))), mul(mt, body, halo, M(mt, "ADD", 0.62, mul(mt, head, 0.95))))
-    there = WW._ramp(mt, M(mt, "SUBTRACT", share, r), 0.0, -0.025)
+    there = WW._ramp(mt, M(mt, "SUBTRACT", share, r), 0.0, -lead)
     if soft_end:
         there = mul(mt, there, WW._ramp(mt, share, 1.0, soft_end))
     light = mul(mt, lit, there, g)
@@ -1029,7 +1033,7 @@ def bench_materials() -> dict:
         "water": _clear_solid("Water", (0.93, 0.975, 0.995), MK.G.N_WATER), "water cut": _clear(R.pbr("Water, cut", (0.070, 0.205, 0.300), 0.05, 0.0, coat_weight=1.0, coat_roughness=0.02), 0.46), "air": _air(),
         "dial case": _matte("Chart case", (0.030, 0.032, 0.035), 0.38, 0.2, 0.10, 10.0), "dial rim": plated("Chart rim", (0.40, 0.405, 0.41)), "dial black": _matte("Chart black", (0.0055, 0.0055, 0.0065), 0.34, 0.0, 0.04), "dial rule": _matte("Chart rule", (0.070, 0.074, 0.080), 0.60, 0.0, 0.02),
         "enamel": _matte("White enamel", (0.74, 0.74, 0.71), 0.26, 0.0, 0.03, 10.0, coat_weight=0.6, coat_roughness=0.06), "sign black": _matte("Sign black", (0.012, 0.012, 0.013), 0.40, 0.0, 0.03), "sign red": _matte("Sign red", (0.60, 0.016, 0.012), 0.34, 0.0, 0.04), "mark pale": _matte("Drawn line", (0.80, 0.80, 0.77), 0.70, 0.0, 0.02),
-        "glow beam": _beam("Mark: lamp light"), "glow ray": _beam("Mark: one ray", core=2.3, halo=0.0, thin=1.0, soft_end=0.66), "glow pulse": _pulse(), "glow spot": _blob("Mark: where it lands", AMBER, 3.2, 0.45), "glow arc": _drawn("Mark: 45 degrees", EDGE, 2.2),
+        "glow beam": _beam("Mark: lamp light"), "glow leak": _beam("Mark: leaking light", halo=0.85, soft_end=0.55, lead=0.15, blunt=0.05), "glow ray": _beam("Mark: one ray", core=2.3, halo=0.0, thin=1.0, soft_end=0.66), "glow pulse": _pulse(), "glow spot": _blob("Mark: where it lands", AMBER, 3.2, 0.45), "glow arc": _drawn("Mark: 45 degrees", EDGE, 2.2),
         "glow sector": _plain_light("Mark: ways out", AMBER, 0.30, 0.55), "glow slice": _plain_light("Mark: 45 degrees, its slice", AMBER, 0.13, 0.30), "glow edge": _plain_light("Mark: ways out, edge", EDGE, 2.1), "glow astray": _astray(), "glow gap": _gap(), "glow fault": _blob("Mark: fault", RED, 1.9), "glow photon": _photon(), "glow shaft": _shaft(),
         "glow trace": _trace(), "glow wash": _sheet(), "glow window": _plain_light("Mark: listening window", PANE, 1.7), "glow window pane": _plain_light("Mark: listening window, pane", PANE, 0.13), "glow sun bead": _bead("Mark: sun bead", ORANGE, 1.5), "glow lamp bead": _bead("Mark: lamp bead", (1.0, 0.50, 0.03), 2.2),
     }
@@ -1168,5 +1172,5 @@ def emitters() -> list[str]:
     return sorted(set(out))
 
 
-ALLOWED_LIGHT = ("Mark: lamp light", "Mark: one ray", "Mark: lamp pulse", "Mark: where it lands", "Mark: 45 degrees", "Mark: 45 degrees, its slice", "Mark: ways out", "Mark: ways out, edge", "Mark: light astray", "Mark: fault, air gap", "Mark: fault", "Mark: sun photon", "Mark: sun shaft", "Mark: chart line", "Mark: chart wash",
+ALLOWED_LIGHT = ("Mark: lamp light", "Mark: leaking light", "Mark: one ray", "Mark: lamp pulse", "Mark: where it lands", "Mark: 45 degrees", "Mark: 45 degrees, its slice", "Mark: ways out", "Mark: ways out, edge", "Mark: light astray", "Mark: fault, air gap", "Mark: fault", "Mark: sun photon", "Mark: sun shaft", "Mark: chart line", "Mark: chart wash",
                  "Mark: listening window", "Mark: listening window, pane", "Mark: sun bead", "Mark: lamp bead")  # the lamp's amber light and its angles, the sun's orange photons, a fault's red, the chip's windows: nothing else shines

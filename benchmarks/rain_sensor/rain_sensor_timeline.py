@@ -218,15 +218,15 @@ SHOTS = [
     shot("F2-pad", (7, "gel"), b((-7.5, 0, -8.0), -16, 14, 36), "GEL PAD", part="gel pad", card_to=(8,)),
     shot("G1-tir", (8,), b((0.0, 0, -3.0), -9, 8, 20), "TOTAL INTERNAL REFLECTION", part="glass", card_to=(8, "that's", 2)),
     shot("G2-sensor", (8, "that's", 2), b((0.0, 0, -13.0), -25, 20, 78), "OPTICAL RAIN SENSOR", part="module", card_to=(9,)),
-    shot("H1-swap", (9,), b((-9.5, 0, -7.6), -16, 10, 31), part="gel pad"),
-    shot("H2-bubble", (9, "trapped"), b((-4.4, 0, -5.4), -11, 8, 20), "1 BUBBLE \u2248 1 RAINDROP", subject="bubble", close=True, card_to=(9, "wipers")),
+    shot("H1-swap", (9,), b((-1.5, 0, -8.0), 36, 22, 67), part="gel pad"),  # (from the other side and wide enough for the jaw that holds the new pane)
+    shot("H2-bubble", (9, "trapped"), b((-4.4, 0, -5.4), -11, 8, 20), "BUBBLE = FAKE RAIN", subject="bubble", close=True, card_to=(9, "wipers")),
     shot(DRY, (9, "wipers"), OPEN, "DRY-DAY WIPERS", push=0.0, subject="car", card_to=(9, "just"), close=False),
     shot(LOOP, (9, "just"), OPEN, push=0.0, subject="car", close=False),
 ]
 CARDS = [(s["card"], s["card_at"], s["card_to"], int(s["label"] == "C5-45fail")) for s in SHOTS if s["card"]]  # (the 45 degrees flash up once more without their second line)
 SUBLINES = {  # a card's second line, the plan's eight
-    "45\u00b0": "BOSCH \u00b7 US6810729B2", "DRY GLASS = MIRROR": "THE BEAM NEVER LEAVES", "41.3\u00b0 \u2192 61.6\u00b0": "CRITICAL ANGLE \u00b7 GLASS\u2013AIR \u2192 GLASS\u2013WATER", "\u224890% SUNLIGHT": "US7507982 \u00b7 ONE DESIGN", "PULSED IR": "50 \u00b5s @ 1,200 Hz \u00b7 US6124691",
-    "GEL PAD": "NO AIR GAP", "OPTICAL RAIN SENSOR": "HIDDEN BEHIND THE MIRROR", "1 BUBBLE \u2248 1 RAINDROP": "SAME SCATTERING AS A DROP",
+    "45\u00b0": "BOSCH \u00b7 US6810729B2", "DRY GLASS = MIRROR": "THE BEAM BOUNCES BACK", "41.3\u00b0 \u2192 61.6\u00b0": "CRITICAL ANGLE \u00b7 GLASS\u2013AIR \u2192 GLASS\u2013WATER", "\u224890% SUNLIGHT": "US7507982 \u00b7 ONE DESIGN", "PULSED IR": "50 \u00b5s @ 1,200 Hz \u00b7 US6124691",
+    "GEL PAD": "NO AIR GAP", "OPTICAL RAIN SENSOR": "HIDDEN BEHIND THE MIRROR", "BUBBLE = FAKE RAIN": "LESS LIGHT COMES BACK",
 }
 CAPTION_LOW = tuple(s["label"] for s in SHOTS)
 
@@ -329,10 +329,10 @@ SPAN = 1.2  # seconds the strip chart's picture holds
 PULSE_FRAMES, FLIGHT = 8, 9  # frames between two of the lamp's pulses as they are drawn, and how long one is on its way (a diagram: the real ones are 833 microseconds apart)
 NOW = 1.0 / FPS
 
-REST = dict(shift=0.0, pad=True, pad_y=0.0, spring=0.0, sweep=1.0, rise=0.0, inside=0.0, back=0.0, home=0.0, reach=1.0, leak=0.0, leak_reach=0.0, spot=0.0, far=0.0, angle=0.0, turn=0.0, drop1=0.0, drop2=0.0, drop3=0.0, arc=G.DRY, ray45=1.0, slash=0.0,
+REST = dict(shift=0.0, pad=True, pad_y=0.0, glass_y=0.0, spring=0.0, sweep=1.0, rise=0.0, inside=0.0, back=0.0, home=0.0, reach=1.0, leak=0.0, leak_reach=0.0, spot=0.0, far=0.0, angle=0.0, turn=0.0, drop1=0.0, drop2=0.0, drop3=0.0, arc=G.DRY, ray45=1.0, slash=0.0,
             sun=0.0, sun_reach=0.0, sun_phase=0.0, dot=0.42, dots=MK.PHOTONS, beads=0.0, level=0.0, wash_lit=0.0, window=0.0, fault=0.0, stray=0.0, bubble=0.0, pressed=0.0, rate=0.0, glint=0.0, flow=0.0, flag=0.0, stops=0.0)
 ACTS = tuple(k for k in REST if k != "pad")
-# (numbers in every frame's record, checked against the timeline by the assembly.) shift: mm the sensor stands above (+) or below (-) its seat; pad_y: mm the gel still has to go in; spring: degrees the two springs stand open; sweep: how far the housing's near half has gone;
+# (numbers in every frame's record, checked against the timeline by the assembly.) shift: mm the sensor stands above (+) or below (-) its seat; pad_y: mm the gel still has to go in; glass_y: mm the pane (its two feet on it) still stands behind its place in the jaws; spring: degrees the two springs stand open; sweep: how far the housing's near half has gone;
 # rise, inside, back, home: how bright the light is from the lamp to the block's top, in the glass, on its way back, on to the detector; reach: how far its head has come (0 the lamp, 0.5 the glass's outer face, 1 the detector); leak, leak_reach: what goes out through the drop;
 # spot, far: where it lands; angle, turn: how much of an angle's arc is drawn; drop1-3: each drop's height; arc: the critical angle drawn, degrees; ray45: 1 the 45 degree ray is held in, 0 it gets out; slash: the sign's bar; sun...: the sun's light; dot, dots: its photons' size (mm) and number; beads: how many of the ten are lit;
 # level: the light that the detector gets; wash_lit, window: the sun's sheet and the chip's windows on the chart; fault, stray: red light at a fault, light thrown about; bubble, pressed: the trapped bubble's size, how far the others have been driven out; rate: the wipers' cycles a second; flag: how far a black flag has been swung over the windscreen, so that it mirrors cloth and not the sky; stops: how far the lens opens or closes for the dark it goes into and the lamps it finds there
@@ -358,12 +358,15 @@ def hurried(t) -> tuple:
     return (AT_FAST + slow * (t - hurries()) + (FAST[0] - slow) * gone) % 1.0, slow + (FAST[0] - slow) * x * x * (3 - 2 * x)
 
 
+LEFT = (0.60, 0.40, 0.25, 0.10)  # of the lamp's light, what still comes back: with a drop where it lands, once its 45 degrees no longer hold, with a second drop, with a third. One falling row over three shots: none begins brighter than the last one ended
+
+
 def level_at(label, t) -> float:
     """How much of the lamp's light the detector gets (0..1) at second t of a shot, also a little before it (the chart remembers)."""
     if label == "B5-photodiode":
         return 0.92 * ramp(t, word_at(3, "photodiode") - 0.04, word_at(3, "photodiode") + 0.14)
     if label == "D1-less":
-        return 0.90 - 0.24 - 0.22 * ramp(t, second_drop(), second_drop() + 0.16) - 0.22 * ramp(t, third_drop(), third_drop() + 0.16)
+        return LEFT[1] - (LEFT[1] - LEFT[2]) * ramp(t, second_drop(), second_drop() + 0.16) - (LEFT[2] - LEFT[3]) * ramp(t, third_drop(), third_drop() + 0.16)
     if label == "H2-bubble":
         return 0.92 - 0.62 * ramp(t, word_at(9, "fakes") - 0.06, word_at(9, "fakes") + 0.18)
     return 0.92
@@ -411,6 +414,11 @@ def chart_line(label, t, sunlit=0.0, filtered=0.0) -> tuple:
     return tuple(out)
 
 
+STUB = 0.40  # how far the light is out of the drop before it is said to bend: a short round piece
+PANE_BACK, LOWERED = 26.0, 5.0  # mm: how far behind its place the new pane is when its shot begins (its front edge is in the jaws already: they hold it from y = 12.4 to 33.6), and how far below it the sensor waits
+SEATING = 0.41  # seconds from the pane's standstill to the sensor's seat
+
+
 def _set_state(label, stage, t, t0, t1, f) -> dict:
     """The shot's own numbers at second t (closed forms of it)."""
     u = (t - t0) / (t1 - t0)
@@ -443,22 +451,23 @@ def _set_state(label, stage, t, t0, t1, f) -> dict:
         sets = w(4, "rain") + 0.02
         wet = ramp(t, sets + 0.16, sets + 0.42)
         on()
-        st.update(drop1=ramp(t, sets, sets + 0.20), back=1 - 0.40 * wet, home=1 - 0.40 * wet, leak=0.55 * wet, leak_reach=0.22 * wet, spot=0.75)
+        st.update(drop1=ramp(t, sets, sets + 0.20), back=1 - (1 - LEFT[0]) * wet, home=1 - (1 - LEFT[0]) * wet, leak=0.55 * wet, leak_reach=STUB * wet, spot=0.75)
     elif label == "C2-bends":
         bends = w(4, "bends")
         go = ramp(t, bends + 0.02, bends + 0.42)
         on()
-        st.update(drop1=1.0, back=0.60, home=0.60, leak=0.55 + 0.45 * go, leak_reach=0.22 + 0.78 * go, spot=0.8, turn=ramp(t, bends + 0.36, bends + 0.72))
+        st.update(drop1=1.0, back=LEFT[0], home=LEFT[0], leak=0.55 + 0.45 * go, leak_reach=STUB + (1 - STUB) * go, spot=0.8, turn=ramp(t, bends + 0.36, bends + 0.72))
     elif label in ("C3-angle", "C4-41to62"):
         st.update(arc=arc_at(t), ray45=1.0 - ramp(t, past_45() - 0.02, past_45() + 0.33), drop1=0.0)
     elif label == "C5-45fail":
         lost = ramp(t, w(4, "no") - 0.06, w(4, "no") + 0.24)
         on()
-        st.update(drop1=1.0, back=0.60 - 0.42 * lost, home=0.60 - 0.42 * lost, leak=0.75 + 0.35 * lost, leak_reach=1.0, spot=0.8)
+        v = LEFT[0] - (LEFT[0] - LEFT[1]) * lost
+        st.update(drop1=1.0, back=v, home=v, leak=0.75 + 0.35 * lost, leak_reach=1.0, spot=0.8)
     elif label == "D1-less":
         v = level_at(label, t)
         on()
-        st.update(drop1=1.0, drop2=ramp(t, second_drop(), second_drop() + 0.16), drop3=ramp(t, third_drop(), third_drop() + 0.16), back=v, home=v, leak=1.0, leak_reach=1.0, spot=0.7, level=v, line=chart_line(label, t))
+        st.update(drop1=1.0, drop2=ramp(t, second_drop(), second_drop() + 0.16), drop3=ramp(t, third_drop(), third_drop() + 0.16), back=v, home=v, leak=1.10, leak_reach=1.0, spot=0.8, level=v, line=chart_line(label, t))
     elif label == QUICK:
         st.update(zip(("wipe", "rate"), hurried(t)))
     elif label in ("E1-sunlight", "E2-photons"):
@@ -473,18 +482,17 @@ def _set_state(label, stage, t, t0, t1, f) -> dict:
                   window=ramp(t, w(6, "only") + 0.06, w(6, "only") + 0.28) if label == "E4-cancel" else 0.0, windows=tuple(1.0 - (t - m) / SPAN for m in landings(t + 0.10)), level=0.13 + 0.71 * q)
     elif label == "F1-air":
         open_ = ramp(t, w(7, "air") - 0.04, w(7, "air") + 0.24)
-        on()
-        st.update(pad=False, shift=G.PAD_T - 0.03 - 1.45 * open_, inside=1 - 0.90 * open_, back=1 - 0.92 * open_, home=1 - 0.92 * open_, spot=0.75 * (1 - open_), fault=open_ * (0.90 + 0.10 * math.sin(5.2 * t)), stray=open_)
+        st.update(pad=False, shift=G.PAD_T - 0.03 - 1.45 * open_, rise=1.0, fault=0.90 + 0.10 * math.sin(5.2 * t), stray=1.25)  # (no gel: however thin the air is, the light turns back in the block's top face, so from the first frame on there is none in the glass)
     elif label == "F2-pad":
         goes, lifts = ramp(t, t0 + 0.04, w(7, "pad") - 0.02), ramp(t, w(7, "presses") - 0.14, w(7, "presses") + 0.22)
-        lit = ramp(t, w(7, "presses") + 0.26, w(7, "presses") + 0.60)
+        lit = ramp(t, w(7, "out") - 0.10, w(7, "out") + 0.16)  # (with the last bubbles, not before them)
         st.update(shift=-0.9 * (1 - lifts), pad_y=-9.5 * (1 - goes), spring=24.0 * (1 - ramp(t, w(7, "presses") + 0.10, w(7, "presses") + 0.46)), pressed=max(0.0, min(1.0, (t - w(7, "presses") - 0.08) / (w(7, "out") + 0.16 - w(7, "presses") - 0.08))), rise=0.25 + 0.75 * lit, inside=lit, back=lit, home=lit, spot=0.75 * lit)
     elif label in ("G1-tir", "G2-sensor"):
         on(1.0 if label == "G1-tir" else 0.85)
         st.update(spot=0.85, far=0.9, glint=max(0.0, min(1.0, (u - 0.06) / 0.88)))
     elif label == "H1-swap":
-        seats = w(9, "windshield")
-        st.update(shift=-3.2 * (1 - ramp(t, t0 + 0.12, seats + 0.10)), spring=24.0 * (1 - ramp(t, seats + 0.06, seats + 0.42)), bubble=0.55 * ramp(t, seats + 0.10, seats + 0.44))
+        stops, seated = w(9, "windshield"), w(9, "windshield") + SEATING  # (first the new pane, its feet and springs on it, comes forward in the jaws and stands still; then the sensor goes up to it; then the springs take hold of it)
+        st.update(glass_y=PANE_BACK * (1 - ramp(t, t0, stops)), shift=-LOWERED * (1 - ramp(t, stops, seated)), spring=24.0 * (1 - ramp(t, seated, seated + 0.19)), bubble=0.55 * ramp(t, seated + 0.02, seated + 0.24))
     elif label == "H2-bubble":
         grown = ramp(t, w(9, "bubble") - 0.10, w(9, "fakes") + 0.02)
         bad = ramp(t, w(9, "fakes") - 0.08, w(9, "fakes") + 0.14)
@@ -607,9 +615,9 @@ def frame_state(f, segs=None, shot_index=None, stage=None):
 def events(st) -> dict:
     """Plain facts that flip when the thing said happens, read off the pose's own numbers."""
     return dict(down=C.stroke(st["wipe"]) < 0.5 - 1e-9, opened=st["sweep"] > 0.9 and st["set"] == "bench", crossed=st["slash"] > 0.5, lit=st["rise"] > 0.5 and st["reach"] > 0.02, entered=st["inside"] > 0.5 and st["reach"] > TO_GLASS, landed=st["reach"] >= TO_FACE - 1e-6, measured=st["angle"] > 0.9,
-                mirrored=st["reach"] > TO_FACE + 0.02, received=st["level"] > 0.5, wet=st["drop1"] > 0.5, bent=st["leak_reach"] > 0.55, swinging=st["arc"] > G.DRY + 1.0, widened=st["arc"] > G.AT_45, freed=st["ray45"] < 0.5, locked=st["arc"] > G.WET - 0.02, lost=st["drop1"] > 0.5 and st["back"] < 0.30, less=0.0 < st["level"] < 0.56, least=0.0 < st["level"] < 0.30,
+                mirrored=st["reach"] > TO_FACE + 0.02, received=st["level"] > 0.5, wet=st["drop1"] > 0.5, bent=st["leak_reach"] > 0.55, swinging=st["arc"] > G.DRY + 1.0, widened=st["arc"] > G.AT_45, freed=st["ray45"] < 0.5, locked=st["arc"] > G.WET - 0.02, lost=st["drop1"] > 0.5 and st["back"] < 0.50, less=0.0 < st["level"] < 0.33, least=0.0 < st["level"] < 0.18,
                 fast=st["rate"] > 1.5, sunny=st["sun_reach"] > 0.5, nine=st["beads"] >= 9.0 - 1e-6, ten=st["beads"] > 9.5, pulsing=max(st["packets"]) > -0.5 or bool(st["windows"]), own=st["window"] > 0.5 and st["wash_lit"] < 0.3, gapped=not st["pad"] and st["shift"] < G.PAD_T - 0.7, padded=st["pad_y"] > -0.5, pressed_on=abs(st["shift"]) < 0.05, driven_out=st["pressed"] > 0.9,
-                seated=abs(st["shift"]) < 0.05 and st["pad"], trapped=st["bubble"] > 0.4, faked=st["bubble"] > 0.5 and st["back"] < 0.5)
+                glazed=abs(st["glass_y"]) < 0.05, seated=abs(st["shift"]) < 0.05 and st["pad"], trapped=st["bubble"] > 0.4, faked=st["bubble"] > 0.5 and st["back"] < 0.5)
 
 
 # ---------------------------------------------------------------- gates
@@ -628,7 +636,7 @@ REVEAL = "G1-tir"  # the shot in which the payoff's name is said
 REVEALED = (0.75, 0.95)
 LAST_BEAT_S, DRY_TO_END_S = 3.6, 4.0  # from "fakes" to the last word; from "dry" to the film's end
 LOOP_WORDS = "on a rainy day"
-TEN = ("45\u00b0", "DRY GLASS = MIRROR", "41.3\u00b0 \u2192 61.6\u00b0", "\u224890% SUNLIGHT", "PULSED IR", "GEL PAD", "TOTAL INTERNAL REFLECTION", "OPTICAL RAIN SENSOR", "1 BUBBLE \u2248 1 RAINDROP", "DRY-DAY WIPERS")
+TEN = ("45\u00b0", "DRY GLASS = MIRROR", "41.3\u00b0 \u2192 61.6\u00b0", "\u224890% SUNLIGHT", "PULSED IR", "GEL PAD", "TOTAL INTERNAL REFLECTION", "OPTICAL RAIN SENSOR", "BUBBLE = FAKE RAIN", "DRY-DAY WIPERS")
 
 
 def new_information() -> float:
@@ -761,18 +769,18 @@ _shows("C1-drop", "a drop settling where the light lands")(_both(_flips("wet"), 
 _shows("C2-bends", "the light bending out through the drop")(_both(_flips("bent"), lambda a: a[-1]["turn"] > 0.99))
 _shows("C3-angle", "the critical angle swinging open past the 45 degree ray")(_both(_flips("widened", "freed"), lambda a: _step(a, "arc").min() >= 0))
 _shows("C4-41to62", "the angle swinging on to 61.6 degrees and staying there")(_both(_flips("locked"), _holds(freed=True)))
-_shows("C5-45fail", "the light leaving through the drop, the way back going dim")(_both(_flips("lost"), lambda a: a[-1]["leak"] > a[0]["leak"]))
-_shows("D1-less", "the line falling step by step, a step for every drop")(_both(_flips("least"), lambda a: _step(a, "level").max() <= 1e-9 and a[-1]["drop2"] == a[-1]["drop3"] == 1.0))
+_shows("C5-45fail", "the light leaving through the drop, the way back going dim")(_both(_flips("lost"), lambda a: a[-1]["leak"] > a[0]["leak"] and _step(a, "back").max() <= 1e-9))
+_shows("D1-less", "the line falling step by step, a step for every drop")(_both(_flips("less", "least"), lambda a: max(_step(a, k).max() for k in ("level", "back", "home")) <= 1e-9 and a[-1]["drop2"] == a[-1]["drop3"] == 1.0))
 _shows(QUICK, "the real wipers going over to twice their speed")(_both(_flips("fast"), lambda a: a[0]["set"] == "street" and a[0]["wet_day"] and np.mod(np.diff([r["wipe"] for r in a]), 1.0).sum() > 2.2))
 _shows("E1-sunlight", "the sun's light pouring in and nine beads of ten lit")(_both(_flips("sunny", "nine", "ten")))
 _shows("E2-photons", "the sun's light over the detector, the lamp's hardly to be seen in it")(lambda a: all(r["sun"] > 2 * r["home"] for r in a) and _step(a, "sun_phase").min() > 0)
 _shows("E3-pulse", "the lamp going over to short pulses, each a small peak on the sun's level")(_both(_flips("pulsing"), lambda a: a[-1]["home"] < 0.2))
 _shows("E4-cancel", "the chip's windows lighting up and the sun's level gone from the line")(_both(_flips("own"), lambda a: a[-1]["wash_lit"] < 0.2))
-_shows("F1-air", "the sensor coming off the glass by a hair and the light lost in the gap")(_both(_flips("gapped"), lambda a: a[-1]["inside"] < 0.15 and a[-1]["fault"] > 0.7))
-_shows("F2-pad", "the gel going into the gap, pressed on by the springs, the bubbles driven out")(_both(_flips("padded", "pressed_on", "driven_out"), lambda a: a[-1]["spring"] == 0.0 and a[-1]["back"] > 0.99))
+_shows("F1-air", "the sensor coming off the glass by a hair and the light lost in the gap: none of it in the glass on any frame")(_both(_flips("gapped"), lambda a: all(r["rise"] == 1.0 and r["inside"] == r["back"] == r["home"] == r["spot"] == 0.0 and min(r["fault"], r["stray"]) > 0.7 for r in a)))
+_shows("F2-pad", "the gel going into the gap, pressed on by the springs, the bubbles driven out and the light back with the last of them")(_both(_flips("padded", "pressed_on", "driven_out"), lambda a: a[-1]["spring"] == 0.0 and a[-1]["back"] > 0.99 and all(max(r["inside"], r["back"], r["home"], r["spot"]) < 0.02 for r in a if r["pressed"] < 0.79)))
 _shows("G1-tir", "the whole way of the light in the dry glass")(lambda a: all(r["reach"] == 1.0 and r["back"] == 1.0 and r["drop1"] == 0.0 for r in a) and a[-1]["glint"] > a[0]["glint"])
 _shows("G2-sensor", "the whole sensor")(lambda a: all({"Case", "Pad", "Board", "Lamp", "Detector", "Spring left"} <= r["parts"] for r in a))
-_shows("H1-swap", "the sensor pressed on to new glass, and one bubble staying in the gel")(_both(_flips("seated", "trapped")))
+_shows("H1-swap", "a new pane coming forward in its jaws and standing still, then the sensor pressed on to it, and one bubble staying in the gel")(_both(_flips("glazed", "seated", "trapped"), lambda a: a[0]["glass_y"] > 10.0 and _step(a, "glass_y").max() <= 1e-9 and _step(a, "shift").min() >= -1e-9 and all(r["shift"] == a[0]["shift"] for r in a if r["glass_y"] > 0) and all(r["bubble"] == 0.0 for r in a if r["shift"] < -0.05)))
 _shows("H2-bubble", "the light scattered by the bubble and the line falling as under a drop")(_both(_flips("faked", "less")))
 _shows(DRY, "the same car in the sun, its wipers sweeping a dry windscreen")(lambda a: not a[0]["wet_day"] and not set(C.RAIN) & a[0]["parts"] and _wipes(a) and a[0]["card"] == TEN[-1])
 _shows(LOOP, "the first picture again: rain, wipers, no card")(lambda a: a[0]["wet_day"] and a[0]["parts"] == MANIFEST[HOOK] and _wipes(a) and not any(r["card"] for r in a))
@@ -784,14 +792,20 @@ def every_frame() -> tuple:
     return tuple(frame_state(f, segs) for f in range(frame_count()))
 
 
+RUNS_ON = {  # what one shot ends with is what the next begins with: the same light under the same drop, the same bubble
+    ("C1-drop", "C2-bends"): ("drop1", "back", "home", "leak", "leak_reach"), ("C5-45fail", "D1-less"): ("drop1", "back", "home", "leak", "leak_reach", "spot"), ("H1-swap", "H2-bubble"): ("glass_y", "shift", "spring", "bubble"),
+}
+
+
 def visible_action(rows=None):
-    """What is said is what happens in its shot, read from the frames' own numbers."""
+    """What is said is what happens in its shot, read from the frames' own numbers, and what goes on over a cut does not jump there."""
     rows = rows or every_frame()
     by = {}
     for r in rows:
         by.setdefault(r["segment"], []).append(r)
     problems = [f"{label} does not show {what}" for label, (what, ok) in ACTION.items() if not by.get(label) or not ok(by[label])]
     problems += [f"{s['label']} has no rule" for s in SHOTS if s["label"] not in ACTION]
+    problems += [f"{b} begins with {k} {by[b][0][k]:.3f}, {a} ends with {by[a][-1][k]:.3f}" for (a, b), keys in RUNS_ON.items() if by.get(a) and by.get(b) for k in keys if abs(by[a][-1][k] - by[b][0][k]) > 1e-6]
     return dict(status="FAIL" if problems else "PASS", problems=problems)
 
 

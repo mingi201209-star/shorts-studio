@@ -108,7 +108,7 @@ No source prints these; anybody can check them.
 | how a sensor is built | one reflection at the outer face [B] [C] [E]; many along the glass [G]; a camera [L] | the first kind |
 | where it sits | level with [P], just behind [R], near [C], in front of [V] the mirror | behind the mirror, seen from the seat |
 | what joins it to the glass | a coupling medium [B]; clear adhesive tape [D] [F]; a gel pad [S] [T] [U] | a gel pad |
-| how a bubble fakes rain | water condenses in it [U]; it scatters the light [X] | the light is lost at a bubble as at a drop; the card's "≈" and "SAME SCATTERING AS A DROP" are a likeness, not a measured equality, and rest on [X] and [U] |
+| how a bubble fakes rain | water condenses in it [U]; it scatters the light [X] | the light is lost at a bubble as at a drop; the card says only what the picture shows, "BUBBLE = FAKE RAIN", "LESS LIGHT COMES BACK": no measured equality with a drop, and it rests on [X] and [U] |
 
 ## What the picture adds
 

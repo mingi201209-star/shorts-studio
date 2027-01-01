@@ -34,9 +34,16 @@ def sections(shift=0.0, pad=True):
     return [(die - 0.14 * G.SIDE, die + 0.14 * G.SIDE), (P[0] - 0.95 * G.SIDE, P[0] + 0.95 * G.SIDE), (P[1] - 1.30 * G.SIDE, P[1] + 1.30 * G.SIDE), *((p - flat, p + flat) for p in P[2:])]
 
 
-def _mirrored(S):
-    """The way back: the same sections, the other way round."""
-    return [(b * (-1, 1), a * (-1, 1)) for a, b in S[::-1]]
+def lands(shift=0.0, pad=True) -> float:
+    """Where the light meets the glass's outer face (mm across): in the middle when the sensor is in its seat, beside it when it stands off."""
+    return float(G.way(shift, pad)[-1][0])
+
+
+def _mirrored(S, x=0.0):
+    """The way back: the same sections, the other way round, about the upright at x. That is where the light lands, so that the way in and the way back
+    meet in one point of the outer face wherever the sensor stands."""
+    turn = lambda p: np.array([2 * x - p[0], p[1]])  # noqa: E731
+    return [(turn(b), turn(a)) for a, b in S[::-1]]
 
 
 ROWS, COLS = 7, 9
@@ -68,7 +75,7 @@ PIECES = {"Beam rise": (0, 4, False), "Beam glass": (3, 6, False), "Beam back": 
 def _piece(name, shift, pad):
     a, b, back = PIECES[name]
     S = sections(shift, pad)[a:b]
-    return _mirrored(S) if back else S
+    return _mirrored(S, lands(shift, pad)) if back else S
 
 
 def beam(name, shift=0.0, pad=1.0):
@@ -112,7 +119,9 @@ def _bend(d, n, a, b):
     return (a / b) * d + (math.sqrt(1 - s2) - (a / b) * c) * n if s2 < 1 else (d - c * n) / np.linalg.norm(d - c * n)
 
 
-LEAK_AIR = 9.0
+LEAK_WATER, LEAK_AIR = 2.1, 5.5  # mm drawn of the light that gets out: about what it has to go in the water, and then in the air (where a drop, which is a lens, has run its rays together: further on they have crossed)
+LEAK_SPREAD = 5.0  # degrees to either side: the lamp is no point, each of its rays is a narrow cone (in the air it shows)
+WET_ROWS, AIR_ROWS = 7, 11
 
 
 @functools.lru_cache(maxsize=256)
@@ -130,20 +139,48 @@ def leak_rays(x, a, h):
         p = o + t * d
         n = (p - c) / R
         r = _bend(d, n, G.N_WATER, 1.0)
-        out.append([*(o + (p - o) * u for u in np.linspace(0, 1, 7)), *(p + r * LEAK_AIR * u for u in np.linspace(0, 1, 12)[1:])])
+        out.append([*(o + (p - o) * u for u in np.linspace(0, 1, WET_ROWS)), *(p + r * LEAK_AIR * u for u in np.linspace(0, 1, AIR_ROWS + 1)[1:])])
     return np.array(out)  # (ray, step, xz)
+
+
+@functools.lru_cache(maxsize=256)
+def leak_strip(x, a, h):
+    """What is drawn of those rays: (column, row, xz). In the water each column is a ray. In the air the strip's two edges are the envelope of the rays
+    and their spread, at every distance the outermost of them on either side, and the columns keep their places between the edges: a strip drawn from
+    ray to ray would turn over where they cross."""
+    P = leak_rays(x, a, h)
+    skin = WET_ROWS - 1  # (the row in the drop's surface)
+    o, d = P[COLS // 2, skin], P[COLS // 2, -1] - P[COLS // 2, skin]
+    d = d / np.linalg.norm(d)
+    n = np.array([d[1], -d[0]])  # to its lower right
+    go = P[:, -1] - P[:, skin]
+    s0, w0, lean = (P[:, skin] - o) @ d, (P[:, skin] - o) @ n, (go @ n) / np.maximum(go @ d, 1e-3)
+    out = P.copy()
+    for i in range(COLS):
+        k = None  # (its place between the edges, from where its ray leaves the water)
+        for j, u in enumerate(np.linspace(0, 1, AIR_ROWS + 1), skin):
+            s = s0[i] + (LEAK_AIR - s0[i]) * u  # mm out along the middle ray
+            across, wide = w0 + lean * (s - s0), math.tan(math.radians(LEAK_SPREAD)) * np.maximum(s - s0, 0.0)
+            lo, hi = (across - wide).min(), (across + wide).max()
+            k = np.clip((w0[i] - lo) / max(hi - lo, 1e-9), 0.0, 1.0) if k is None else k
+            if j > skin:
+                out[i, j] = o + s * d + (lo + (hi - lo) * k) * n
+    return out
 
 
 def leak(x=0.0, a=2.4, h=1.9):
     """The light that goes on through the drop instead of back."""
-    P = leak_rays(round(x, 4), round(max(a, 0.05), 4), round(max(h, 0.04), 4)).transpose(1, 0, 2)
+    P = leak_strip(round(x, 4), round(max(a, 0.05), 4), round(max(h, 0.04), 4)).transpose(1, 0, 2)
     return grid(np.stack([P[:, :, 0], np.full(P.shape[:2], Y + OVER["Leak"]), P[:, :, 1]], 2))
 
 
+ROUND = 0.08  # how much further the strip's edges are than its middle, as the material counts: what ends there ends round
+
+
 def leak_said():
-    n = 18
-    s = np.concatenate([np.linspace(0, 2.1, 7), 2.1 + LEAK_AIR * np.linspace(0, 1, 12)[1:]])
-    return dict(share=np.repeat(s / s[-1], COLS), across=np.tile(np.linspace(-1, 1, COLS), n), mm=np.repeat(s, COLS))
+    s = np.concatenate([np.linspace(0, LEAK_WATER, WET_ROWS), LEAK_WATER + LEAK_AIR * np.linspace(0, 1, AIR_ROWS + 1)[1:]])
+    far = np.tile(np.linspace(-1, 1, COLS), len(s))
+    return dict(share=np.repeat(s / s[-1], COLS) * (1 + ROUND * far**2), across=far, mm=np.repeat(s, COLS))
 
 
 def spot(r=1.0, at=(0.0, 0.0), flat=0.34, n=40):
@@ -577,14 +614,14 @@ def parts() -> dict:
         "Counter beads": (counter_beads(), "counter", ("glow sun bead", "glow lamp bead")), "Sign plate": (sign_plate(), "sign", ("enamel", "dial case", "sign black")), "Sign slash": (sign_slash(1.0), "sign", ("sign red",)),
         **{f"{n} {k}": (m, f"{n.lower()}_hold", ("post steel" if k != "foot" else "stand paint",)) for n in ("Chart", "Counter", "Sign") for k, m in (("arm", arm()), ("post", post()), ("foot", foot()))},
         # the marks: what the light does
-        **{n: (beam(n), "graphic", ("glow beam",)) for n in PIECES}, "Packets": (packets(-1.0, -1.0, -1.0, -1.0), "graphic", ("glow pulse",)), "Leak": (leak(0.0, *DROPS["Drop 1"][1:]), "graphic", ("glow beam",)),
+        **{n: (beam(n), "graphic", ("glow beam",)) for n in PIECES}, "Packets": (packets(-1.0, -1.0, -1.0, -1.0), "graphic", ("glow pulse",)), "Leak": (leak(0.0, *DROPS["Drop 1"][1:]), "graphic", ("glow leak",)),
         "Landing": (spot(1.55), "graphic", ("glow spot",)), "Landing far": (spot(1.5, tuple(G.flip(G.LANDS)), 1.0), "graphic", ("glow spot",)),
         "Normal": (_dashed_normal(0.0), "graphic", ("mark pale",)), "Angle": (arc(), "graphic", ("glow arc",)), "Normal near": (_dashed_normal(0.0, -4.95, -0.05, w=0.028, dash=0.36, gap=0.24), "graphic", ("mark pale",)), "Angle near": (fan(0.0, NEAR_ARC, G.AT_45), "graphic", ("glow slice", "glow edge")),
         "Straight on": (dashes((0.0, 0.0), (6.0, 6.0), w=0.035, dash=0.42, gap=0.30), "graphic", ("mark pale",)), "Turn": (arc(r=3.3, a0=-180.0 + G.AT_45, a1=-180.0 + G.IN_WATER, w=0.07), "graphic", ("glow arc",)),
         "Normal dry": (_dashed_normal(DIAGRAM[0], -4.95, -0.05, w=0.028, dash=0.36, gap=0.24), "graphic", ("mark pale",)), "Normal wet": (_dashed_normal(DIAGRAM[1], -4.95, -0.05, w=0.028, dash=0.36, gap=0.24), "graphic", ("mark pale",)),
         "Sector dry": (fan(DIAGRAM[0], DIAGRAM[2], G.DRY), "graphic", ("glow sector", "glow edge")), "Sector wet": (fan(DIAGRAM[1], DIAGRAM[2], G.DRY), "graphic", ("glow sector", "glow edge")),
         **{n: (m, "graphic", ("glow ray",)) for n, m in _rays().items()},
-        "Gap light": (gap_light(), "graphic", ("glow gap",)), "Gap rays": (astray(tuple(G.UNDER), 0.3, 5.2, 182.0, 358.0, 13, 0.42, 0.21), "graphic", ("glow astray",)),
+        "Gap light": (gap_light(), "graphic", ("glow gap",)), "Gap rays": (astray(tuple(G.UNDER), 0.3, 6.6, 182.0, 358.0, 15, 0.46, 0.21), "graphic", ("glow astray",)),
         "Bubble light": (spot(3.0, (0.0, 0.0), 0.62), "graphic", ("glow fault",)), "Bubble rays": (astray((0.0, 0.0), 1.6, 6.6, 0.0, 360.0, 21, 0.42, 0.37), "graphic", ("glow astray",)),
         "Photons": (photons(), "graphic", ("glow photon",)), "Sun shaft": (sun_shaft(), "graphic", ("glow shaft",)),
         "Chart line": (trace(*([0.0] * COLUMNS)), "graphic", ("glow trace",)), "Chart wash": (wash(0.0, 0.0), "graphic", ("glow wash",)), "Chart windows": (gates(1.0), "graphic", ("glow window", "glow window pane")),
@@ -598,7 +635,7 @@ def said(name):
         return _said(_piece(name, 0.0, True))
     n = len(parts()[name][0][0])
     flat = lambda v: np.full(n, float(v))  # noqa: E731
-    table = {"Leak": leak_said, "Landing": spot_said, "Landing far": spot_said, "Bubble light": spot_said, "Angle": arc_said, "Turn": arc_said, "Gap light": gap_said, "Gap rays": lambda: astray_said(13), "Bubble rays": lambda: astray_said(21),
+    table = {"Leak": leak_said, "Landing": spot_said, "Landing far": spot_said, "Bubble light": spot_said, "Angle": arc_said, "Turn": arc_said, "Gap light": gap_said, "Gap rays": lambda: astray_said(15), "Bubble rays": lambda: astray_said(21),
              "Photons": photons_said, "Sun shaft": shaft_said, "Chart line": trace_said, "Chart wash": wash_said, "Counter beads": beads_said, "Packets": lambda: dict(share=np.tile(np.repeat(np.linspace(-1, 1, 15), 7), PACKETS), across=np.tile(np.tile(np.linspace(-1, 1, 7), 15), PACKETS), mm=flat(0))}
     if name in table:
         return table[name]()

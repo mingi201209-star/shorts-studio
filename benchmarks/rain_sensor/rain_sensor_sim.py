@@ -91,12 +91,14 @@ def points_of(st, name) -> np.ndarray:
 
 SENSOR = ("Lenses", "Lamp", "Detector", "Cradles", "Board", "Chip", "Case", "Near case", "Board screws", "Sensor post")  # what goes up and down together
 WITH_IT = (*MK.PIECES, "Gap rays", "Landing far")  # (the marks that start in it: the band's own shape says where it goes on)
+PANE = ("Glass", "Feet", "Spring left", "Spring right", "Spring screws")  # a windscreen comes with its two feet glued on, and their springs: they slide in with it
 
 
 def bench_moves(st) -> dict:
     """{object: (place in mm, rotation or scale)} of everything that moves on the bench."""
     up = (0.0, 0.0, st["shift"])
-    out = {n: (up, None) for n in (*SENSOR, "Gap rays", "Landing far")}
+    out = {n: (up, None) for n in (*SENSOR, "Gap rays", "Landing far")} | {n: ((0.0, st["glass_y"], 0.0), None) for n in PANE}
+    out["Landing"] = ((MK.lands(st["shift"], st["pad"]), 0.0, 0.0), None)
     out["Pad"] = ((0.0, st["pad_y"], st["shift"]), None)
     for n, (x, _, _) in MK.DROPS.items():
         s = st[n.lower().replace(" ", "")]
@@ -211,7 +213,7 @@ OWN = {
 # how much of a subject is followed: (points in the bench's own frame, mm) -> which count. The slab is far wider than a close picture: followed where the light is
 _near = lambda half: lambda V: np.abs(V[:, 0]) < half  # noqa: E731
 WINDOW = {
-    "glass": {"B2-beam45": _near(10.0), "B3-at45": _near(6.2), "B4-mirror": _near(7.0), "C3-angle": _near(8.4), "C4-41to62": lambda V: np.abs(V[:, 0] - 3.0) < 3.6, "G1-tir": _near(9.0)},
+    "glass": {"B2-beam45": _near(10.0), "B3-at45": _near(6.2), "B4-mirror": _near(7.0), "C3-angle": _near(8.4), "C4-41to62": lambda V: np.abs(V[:, 0] - 3.0) < 3.6, "G1-tir": _near(9.0), "H1-swap": lambda V: np.abs(V[:, 0] + 18.0) < 32.0},
     "beam": {"C1-drop": _near(5.4)}, "sunlight": {"E1-sunlight": lambda V: V[:, 0] > -24.0, "E2-photons": lambda V: V[:, 0] > 7.0}, "windows": {"F1-air": lambda V: np.abs(V[:, 0] + 5.6) < 11.0},
 }
 

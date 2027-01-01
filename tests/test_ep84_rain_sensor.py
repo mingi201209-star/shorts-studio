@@ -219,10 +219,11 @@ def test_the_dive_shows_the_black_sensor_and_ends_in_its_window():
 
 def test_cards():
     cards = tl.cards()
-    assert [c["text"] for c in cards] == ["45\u00b0", "DRY GLASS = MIRROR", "41.3\u00b0 \u2192 61.6\u00b0", "45\u00b0", "\u224890% SUNLIGHT", "PULSED IR", "GEL PAD", "TOTAL INTERNAL REFLECTION", "OPTICAL RAIN SENSOR", "1 BUBBLE \u2248 1 RAINDROP", "DRY-DAY WIPERS"]
-    assert [c["sub"] for c in cards] == ["BOSCH \u00b7 US6810729B2", "THE BEAM NEVER LEAVES", "CRITICAL ANGLE \u00b7 GLASS\u2013AIR \u2192 GLASS\u2013WATER", "", "US7507982 \u00b7 ONE DESIGN", "50 \u00b5s @ 1,200 Hz \u00b7 US6124691", "NO AIR GAP", "", "HIDDEN BEHIND THE MIRROR", "SAME SCATTERING AS A DROP", ""]
+    assert [c["text"] for c in cards] == ["45\u00b0", "DRY GLASS = MIRROR", "41.3\u00b0 \u2192 61.6\u00b0", "45\u00b0", "\u224890% SUNLIGHT", "PULSED IR", "GEL PAD", "TOTAL INTERNAL REFLECTION", "OPTICAL RAIN SENSOR", "BUBBLE = FAKE RAIN", "DRY-DAY WIPERS"]
+    assert [c["sub"] for c in cards] == ["BOSCH \u00b7 US6810729B2", "THE BEAM BOUNCES BACK", "CRITICAL ANGLE \u00b7 GLASS\u2013AIR \u2192 GLASS\u2013WATER", "", "US7507982 \u00b7 ONE DESIGN", "50 \u00b5s @ 1,200 Hz \u00b7 US6124691", "NO AIR GAP", "", "HIDDEN BEHIND THE MIRROR", "LESS LIGHT COMES BACK", ""]
     assert cards[0]["t0"] == 0.0 and all(b["t0"] >= a["t1"] - 1e-9 for a, b in zip(cards, cards[1:])), "never two at once"
     assert min(c["t1"] - c["t0"] for c in cards) >= 1.1 and every_frame()[-1]["card"] is None
+    assert not re.search(r"\u2248 ?1|same|never|equal", " ".join(c["text"] + " " + c["sub"] for c in cards).lower()), "a likeness is not sold as a measured equality"
     from benchmarks.rain_sensor import rain_sensor_overlay as ov
 
     r = ov.card_check()
@@ -232,8 +233,8 @@ def test_cards():
 
 def test_events_happen_on_their_words():
     for line, word, label, name in ((1, "mirror", "A2-dive", "opened"), (2, "not", "B1-notcamera", "crossed"), (2, "fires", "B1-notcamera", "lit"), (2, "into", "B2-beam45", "landed"), (3, "mirrors", "B4-mirror", "mirrored"), (3, "photodiode", "B5-photodiode", "received"),
-                                    (4, "rain", "C1-drop", "wet"), (4, "bends", "C2-bends", "bent"), (4, "trapping", "C3-angle", "widened"), (4, "62", "C4-41to62", "locked"), (4, "no", "C5-45fail", "lost"), (5, "faster", "D2-faster", "fast"), (6, "pulses", "E3-pulse", "pulsing"),
-                                    (6, "own", "E4-cancel", "own"), (7, "air", "F1-air", "gapped"), (7, "presses", "F2-pad", "pressed_on"), (9, "fakes", "H2-bubble", "faked")):
+                                    (4, "rain", "C1-drop", "wet"), (4, "bends", "C2-bends", "bent"), (4, "trapping", "C3-angle", "widened"), (4, "62", "C4-41to62", "locked"), (4, "no", "C5-45fail", "lost"), (5, "less", "D1-less", "less"), (5, "returns", "D1-less", "least"), (5, "faster", "D2-faster", "fast"), (6, "pulses", "E3-pulse", "pulsing"),
+                                    (6, "own", "E4-cancel", "own"), (7, "air", "F1-air", "gapped"), (7, "presses", "F2-pad", "pressed_on"), (7, "out", "F2-pad", "driven_out"), (9, "windshield", "H1-swap", "glazed"), (9, "fakes", "H2-bubble", "faked")):
         flips = [b["t"] for a, b in zip(every_frame(), every_frame()[1:]) if a["segment"] == b["segment"] == label and a["stage"] == b["stage"] and b["events"][name] and not a["events"][name]]
         assert len(flips) == 1 and tl.word_at(line, word) - 0.10 <= flips[0] <= tl.word_end(line, word) + 0.25, (label, name, flips)
 
@@ -360,7 +361,9 @@ FAKES = {
     "a ray that is still held at 62": ("C4-41to62", lambda r, u: dict(ray45=1.0)),
     "an angle that stops at 50": ("C4-41to62", lambda r, u: dict(arc=50.0)),
     "a way back as bright as before": ("C5-45fail", lambda r, u: dict(back=0.92)),
+    "a way back that comes up again": ("C5-45fail", lambda r, u: dict(back=r["back"] + 0.1 * (u > 0.95))),
     "a line that does not fall": ("D1-less", lambda r, u: dict(level=0.92)),
+    "light that is brighter again after the cut": ("D1-less", lambda r, u: {k: 0.66 - 0.56 * u for k in ("back", "home", "level")}),
     "a line that rises again": ("D1-less", lambda r, u: dict(level=0.9 - 0.7 * u if u < 0.9 else 0.5)),
     "wipers that keep their speed": ("D2-faster", lambda r, u: dict(rate=tl.WIPES / tl.film_seconds())),
     "a night without sun": ("E1-sunlight", lambda r, u: dict(sun_reach=0.0)),
@@ -370,11 +373,20 @@ FAKES = {
     "a sun that stays on the chart": ("E4-cancel", lambda r, u: dict(wash_lit=1.0)),
     "a sensor that stays on the glass": ("F1-air", lambda r, u: dict(shift=G.PAD_T)),
     "a gap that lets the light through": ("F1-air", lambda r, u: dict(inside=1.0)),
+    "a last tenth of the light still in the glass": ("F1-air", lambda r, u: dict(inside=0.10, back=0.08, home=0.08)),
+    "light in the glass until the gap is open": ("F1-air", lambda r, u: dict(back=float(u < 0.1))),
+    "a spark on the glass where no light comes": ("F1-air", lambda r, u: dict(spot=0.4)),
+    "a gap in which nothing happens": ("F1-air", lambda r, u: dict(stray=0.0, fault=0.0)),
     "a pad that is left out": ("F2-pad", lambda r, u: dict(pad_y=-9.5)),
     "bubbles that stay": ("F2-pad", lambda r, u: dict(pressed=0.3)),
+    "light that is back before the air is out": ("F2-pad", lambda r, u: {k: tl.ramp(r["t"], tl.word_at(7, "presses") + 0.26, tl.word_at(7, "presses") + 0.60) for k in ("inside", "back", "home")}),
     "a name over a broken way": ("G1-tir", lambda r, u: dict(back=0.2)),
     "a name over an empty housing": ("G2-sensor", lambda r, u: dict(parts=frozenset(r["parts"]) - {"Board"})),
     "new glass without a bubble": ("H1-swap", lambda r, u: dict(bubble=0.0)),
+    "the old glass": ("H1-swap", lambda r, u: dict(glass_y=0.0)),
+    "a pane that runs past its place and comes back": ("H1-swap", lambda r, u: dict(glass_y=26.0 * (1 - u) * math.cos(9 * u))),
+    "a sensor that does not wait for the glass": ("H1-swap", lambda r, u: dict(shift=-5.0 * (1 - tl.ramp(u, 0.0, 0.7)))),
+    "a bubble before the gel is on the glass": ("H1-swap", lambda r, u: dict(bubble=0.55)),
     "a bubble that does no harm": ("H2-bubble", lambda r, u: dict(back=1.0)),
     "rain on the dry day": ("H3-drywipers", lambda r, u: dict(wet_day=True)),
     "a last picture with a card": ("H4-loop", lambda r, u: dict(card="45\u00b0")),
@@ -414,11 +426,25 @@ def test_light_is_shared_out_not_made():
     for label in ("C1-drop", "C2-bends", "C5-45fail", "D1-less"):
         rows = shot_rows(label)
         assert all(r["back"] <= 1.0 and r["home"] == r["back"] for r in rows), label
-        if label != "D1-less":
-            for a, b in zip(rows, rows[1:]):
-                assert b["back"] <= a["back"] + 1e-9 and (b["leak"] >= a["leak"] - 1e-9), (label, b["frame"])
-    steps = [r["level"] for r in shot_rows("D1-less")]
-    assert steps[0] > 0.6 and steps[-1] < 0.3, "a step down for every drop"
+        for a, b in zip(rows, rows[1:]):
+            assert b["back"] <= a["back"] + 1e-9 and (b["leak"] >= a["leak"] - 1e-9), (label, b["frame"])
+    rows = shot_rows("D1-less")
+    steps = [r["level"] for r in rows]
+    assert steps == [r["back"] for r in rows], "the chart shows the light that comes back"
+    between = [r["level"] for r in rows if tl.second_drop() + 0.16 <= r["t"] <= tl.third_drop()]
+    assert steps[0] == pytest.approx(0.40) and between and between == pytest.approx([0.25] * len(between)) and steps[-1] == pytest.approx(0.10), "a step down for every drop"
+
+
+def test_the_light_that_comes_back_runs_on_over_the_cut():
+    """C5 ends with two fifths of it and D1 begins with them (the first review: 0.18, then 0.66, 3.7 times as bright in one frame)."""
+    end, begin = shot_rows("C5-45fail")[-1], shot_rows("D1-less")[0]
+    assert (end["frame"], begin["frame"]) == (510, 511)
+    assert begin["level"] == pytest.approx(end["back"], abs=1e-6)
+    for k in ("back", "home", "leak", "leak_reach", "spot", "drop1"):
+        assert begin[k] == pytest.approx(end[k], abs=1e-6), k
+    fall = [r["back"] for label in ("C1-drop", "C2-bends", "C5-45fail", "D1-less") for r in shot_rows(label)]
+    assert fall[0] == 1.0 and fall[-1] == pytest.approx(0.10) and np.diff(fall).max() <= 1e-6, "from the first drop to the third it only falls, over every cut"
+    assert min(r["back"] for r in every_frame() if r["events"]["lost"]) < 0.5 and not any(r["events"]["lost"] for r in shot_rows("C2-bends"))
 
 
 def test_the_drawn_angle_is_the_numbers():
@@ -434,8 +460,231 @@ def test_air_lets_nothing_out_of_the_block():
     """At a gap the 45 degree light turns back inside the lens block: 44.4 degrees there, and its clear plastic (1.53) against air holds from 40.8 on."""
     held = math.degrees(math.asin(1 / G.N_LENS))
     assert held < G.IN_LENS and round(held, 1) == 40.8, "so F1's light is drawn lost at the gap"
-    last = shot_rows("F1-air")[-1]
-    assert last["inside"] <= 0.11 and last["back"] <= 0.09 and last["fault"] > 0.8 and "Gap light" in last["parts"]
+    rows = shot_rows("F1-air")
+    assert [r["frame"] for r in rows] == list(range(788, 821))
+    for r in rows:
+        assert (r["inside"], r["back"], r["home"], r["spot"]) == (0.0, 0.0, 0.0, 0.0), (r["frame"], "no light in the glass, none that comes back, none that lands: from the first frame on")
+        assert not r["pad"] and r["rise"] == 1.0 and r["stray"] > 0.8 and r["fault"] > 0.75 and {"Gap light", "Gap rays"} <= r["parts"], (r["frame"], "it strikes the block's top face and is thrown about there")
+        assert all(sim.colour(r, n)[1] == 0.0 for n in ("Beam glass", "Beam back", "Beam home", "Landing")), "and nothing else of it is drawn"
+
+
+@pytest.mark.parametrize("pad", [True, False])
+def test_the_way_in_and_the_way_back_meet_wherever_the_sensor_stands(pad):
+    """One point of the glass's outer face, for a sensor in its seat, below it or coming off it (the first review: 5.55 mm of nothing between the two arms, and a spark in it)."""
+    middle = lambda pair: (pair[0] + pair[1]) / 2  # noqa: E731
+    for shift in (-5.0, -3.2, -1.45, -0.9, -0.3, 0.0, 0.4, 0.92, 2.37):
+        inn, out, home = (MK._piece(n, shift, pad) for n in ("Beam glass", "Beam back", "Beam home"))
+        assert middle(inn[-1]) == pytest.approx(middle(out[0]), abs=1e-9) and middle(inn[-1])[1] == 0.0, (shift, "on the outer face")
+        assert middle(out[-1]) == pytest.approx(middle(home[0]), abs=1e-9), (shift, "and on at the block's top")
+        for a, b in zip(inn[-1], out[0]):
+            assert a == pytest.approx(b, abs=1e-9), (shift, "both of the band's edges")
+        down, up = np.diff([middle(q) for q in out], axis=0)[0], np.diff([middle(q) for q in inn], axis=0)[-1]
+        assert abs(down[0]) == pytest.approx(abs(up[0])) and down[1] < 0 < up[1] and down[0] > 0, (shift, "turned back as in a mirror")
+        st = {**tl.REST, "shift": shift, "pad": pad}
+        assert sim.bench_moves(st)["Landing"][0][0] == pytest.approx(middle(inn[-1])[0]), "where the light lands is where the glow is"
+    assert MK.lands() == 0.0 and MK._piece("Beam back", 0.0, True)[0][0].tolist() == [-MK.FOOT, 0.0], "in its seat nothing has moved"
+
+
+def test_the_light_is_back_when_the_last_bubble_is_gone():
+    """F2: none of it while there is air in the gel (f850, f859), all of it at the end (the first review: 97 percent at f850)."""
+    rows = shot_rows("F2-pad")
+    by = {r["frame"]: r for r in rows}
+    for r in rows:
+        assert r["inside"] == r["back"] == r["home"] and r["spot"] == pytest.approx(0.75 * r["back"])
+    assert all(by[f][k] == 0.0 for f in (850, 859) for k in ("inside", "back", "home", "spot")) and by[850]["pressed"] < 0.5
+    rises = [b["t"] for a, b in zip(rows, rows[1:]) if b["back"] > a["back"] + 1e-6]
+    assert tl.word_at(7, "out") - 0.10 <= rises[0] and rises[-1] <= tl.word_at(7, "out") + 0.16 + 1 / tl.FPS, "it comes up on the word 'out'"
+    assert by[862]["back"] == 0.0 and by[868]["back"] > 0.9 and np.diff([r["back"] for r in rows]).min() >= 0 and rows[-1]["back"] == 1.0
+    wide = lambda r: np.ptp(sim.points_of(r, "Bubbles").reshape(len(MK.BUBBLES), -1, 3)[:, :, 0], axis=1) / G.K  # (mm, each bubble)  # noqa: E731
+    assert wide(by[850]).min() > 1.0 and (wide(by[859]) > 1.0).sum() == 5 and wide(by[868]).max() < 0.1, "seven bubbles at f850, five at f859, none any more once the light is back"
+    assert all(r["back"] < 0.02 for r in rows if (wide(r) > 1.0).sum() > 1) and all(r["back"] < 0.5 for r in rows if wide(r).max() > 1.0), "it waits for all but the last, and is whole when that one has gone too"
+
+
+def test_the_leak_is_a_short_strip_without_a_fold():
+    """A drop is a lens: the rays it lets out run together and cross. The strip's edges are their envelope, each ray with its own small spread, and it ends where they have met."""
+    assert MK.LEAK_AIR == 5.5 and 0 < MK.LEAK_SPREAD < 8
+    skin, end = MK.WET_ROWS - 1, MK.WET_ROWS + MK.AIR_ROWS - 1
+    turn = lambda u, v: u[..., 0] * v[..., 1] - u[..., 1] * v[..., 0]  # noqa: E731
+
+    def cells(P):
+        a, b, c, d = P[:-1, :-1], P[1:, :-1], P[1:, 1:], P[:-1, 1:]
+        return np.concatenate([turn(b - a, c - a).ravel(), turn(c - a, d - a).ravel()])
+
+    shown = {tuple(round(v, 4) for v in sim.leak_of(st)) for st in every_frame() if st["leak_reach"] > 0}
+    assert (2.4, 1.9) in shown
+    for a, h in shown:
+        P, rays = MK.leak_strip(0.0, a, h), MK.leak_rays(0.0, a, h)
+        assert cells(P).min() > 0, (a, h, "no cell of the strip is turned over")
+        assert cells(rays).min() < 0, "(as they would be from ray to ray)"
+        assert np.array_equal(P[:, : skin + 1], rays[:, : skin + 1]), "in the water nothing is changed"
+        mid = P[MK.COLS // 2]
+        assert np.linalg.norm(mid[end] - mid[skin]) == pytest.approx(5.5, abs=0.05) and np.linalg.norm(rays[:, end] - rays[:, skin], axis=1) == pytest.approx([5.5] * MK.COLS)
+        o, d = rays[MK.COLS // 2, skin], (rays[MK.COLS // 2, end] - rays[MK.COLS // 2, skin]) / 5.5
+        n = np.array([d[1], -d[0]])
+        for j in (MK.WET_ROWS + 4, end):  # the edges: the outermost rays at that distance
+            for i, side in ((0, -1), (-1, 1)):
+                s = (P[i, j] - o) @ d
+                at = []
+                for r in rays:
+                    out, go = s - (r[skin] - o) @ d, r[end] - r[skin]
+                    at.append(side * ((r[skin] - o) @ n + (go @ n) / (go @ d) * out) + math.tan(math.radians(MK.LEAK_SPREAD)) * out)
+                assert side * ((P[i, j] - o) @ n) == pytest.approx(max(at), abs=1e-6), (a, h, i, j)
+        wide = np.linalg.norm(P[-1, skin:] - P[0, skin:], axis=1)
+        assert wide.min() > 0.55 * wide[0] and wide.max() < 1.02 * wide[0], "it narrows a little and comes to no point"
+    V = np.asarray(MK.verts("Leak"))
+    assert np.ptp(V[:, 0]) < 9.0 and V[:, 2].max() < 5.0, "shorter than it was (9 mm in the air)"
+
+
+def test_the_leak_has_a_light_of_its_own():
+    """Round and soft where it ends; the lamp's own band keeps its sharp head."""
+    made = lambda key: re.search(rf'"{key}": _beam\(([^)]*)\)', SET)[1]  # noqa: E731
+    own = made("glow leak")
+    assert own.startswith('"Mark: leaking light"') and "soft_end=0.55" in own and "lead=0.15" in own and 0 < float(re.search(r"blunt=([\d.]+)", own)[1]) <= 0.15 and made("glow beam") == '"Mark: lamp light"'
+    body = SET[SET.index("def _beam("):SET.index("def _blob(")]
+    assert "soft_end=0.0, lead=0.025, blunt=0.0):" in body and "0.0, -lead)" in body and body.count("0.025") == 1 and "if blunt:" in body, "nothing of this touches the lamp's band"
+    of = {n: row[2] for n, row in MK.parts().items()}
+    assert of["Leak"] == ("glow leak",) and [n for n, m in of.items() if "glow leak" in m] == ["Leak"] and all(of[n] == ("glow beam",) for n in MK.PIECES)
+    said = MK.leak_said()
+    share, across = said["share"].reshape(-1, MK.COLS), said["across"].reshape(-1, MK.COLS)
+    assert share[-1, MK.COLS // 2] == 1.0 and np.all(np.diff(share, axis=0) > 0) and np.all(share[-1] >= 1.0), "all of its end has faded out"
+    assert np.all(share[5:, 0] > share[5:, MK.COLS // 2] * 1.05) and across[0, 0] == -1.0, "its edges end before its middle: round"
+    assert tl.STUB == shot_rows("C1-drop")[-1]["leak_reach"] == shot_rows("C2-bends")[0]["leak_reach"] and shot_rows("C2-bends")[-1]["leak_reach"] == 1.0
+
+
+# ---------------------------------------------------------------- new glass: the pane comes in along its jaws and stands still, then the sensor goes up to it
+
+
+def placed(st, name):
+    """A part's points in the bench's own millimetres, as they stand in this frame."""
+    M = sim.pose(st)[name]
+    return (sim.points_of(st, name) @ M[:3, :3].T + M[:3, 3]) / G.K
+
+
+def lining():
+    """The rubber of the jaws: its points."""
+    V, F, S = G.glass_stand()
+    return np.asarray(V)[sorted({i for f, k in zip(F, S) if k == 1 for i in f})]
+
+
+def test_the_new_pane_is_held_by_the_jaws_on_every_frame():
+    """(a) No frame with a pane in the air: both its ends are in the grooves, a hair from the lips that carry and hold it."""
+    rubber = lining()
+    lo, hi = rubber[:, 1].min(), rubber[:, 1].max()
+    low, high = rubber[rubber[:, 2] < -2.5][:, 2].max(), rubber[rubber[:, 2] > -2.5][:, 2].min()
+    assert (lo, hi) == pytest.approx((12.4, 33.6)) and low == pytest.approx(-G.GLASS_T - G.LIFT) and high == pytest.approx(G.LIFT)
+    for st in shot_rows("H1-swap"):
+        V = placed(st, "Glass")
+        assert V[:, 2].min() == pytest.approx(-G.GLASS_T, abs=1e-6) and V[:, 2].max() == pytest.approx(0.0, abs=1e-6), (st["frame"], "it neither falls nor tips")
+        assert min(V[:, 1].max(), hi) - max(V[:, 1].min(), lo) >= 7.0, (st["frame"], "mm of both ends in the jaws")
+        assert np.abs(V[:, 0]).max() == pytest.approx(G.GLASS_X, abs=1e-6)
+        here = {(j["a"], j["b"]) for j in sim.joints(st)}
+        assert {("glass", "stand"), ("feet", "glass"), ("springs", "feet"), ("post", "sleeve"), ("case", "post"), ("pad", "lenses")} <= here and sim.free(st) == (), "and the contact gate asks for it"
+
+
+def test_the_new_pane_stands_still_on_its_word_and_the_sensor_goes_up_after_it():
+    """(b) The pane is in its place at 'windshield' and stays there; (c) only then the sensor moves, and it is seated 0.41 s later, inside the word; the springs and the bubble follow."""
+    rows, word = shot_rows("H1-swap"), tl.word_at(9, "windshield")
+    seated = word + tl.SEATING
+    assert [r["frame"] for r in rows] == list(range(975, 1008)) and word == pytest.approx(41.291, abs=1e-3) and seated == pytest.approx(41.70, abs=0.002) and seated < tl.word_end(9, "windshield")
+    y, up = np.array([r["glass_y"] for r in rows]), np.array([r["shift"] for r in rows])
+    came = [r for r in rows if r["t"] < word]
+    assert all(r["glass_y"] > 0.05 and r["shift"] == -tl.LOWERED for r in came) and len(came) == 16, "while the glass comes the sensor waits"
+    assert np.all(np.diff(y[:17]) < 0) and np.all(y[16:] == 0.0) and rows[16]["frame"] == 991, "one even way, and no step further"
+    assert np.all(np.diff(up) >= 0) and np.abs(np.diff(y)).max() < 2.5 and np.diff(up).max() < 1.0, "nothing jumps"
+    for r in rows:
+        done = r["t"] >= seated - 1e-9
+        assert (r["shift"] == 0.0) == done == r["events"]["seated"], r["frame"]
+        if not done:
+            assert r["spring"] == 24.0 and r["bubble"] == 0.0, (r["frame"], "first the seat, then the springs and the bubble")
+    assert next(r["frame"] for r in rows if r["events"]["seated"]) == 1001
+    assert rows[-1]["spring"] == 0.0 and rows[-1]["bubble"] == 0.55 == shot_rows("H2-bubble")[0]["bubble"]
+
+
+def test_nothing_crosses_while_the_glass_is_changed():
+    """(d) The pane and what is glued to it move along y only and the sensor along z only: as long as every pair of them keeps clear across (x) or in height (z), nothing can cross,
+    wherever the two are on their ways. (The renderer measures the same on the meshes, frame by frame.)"""
+    moving = ("Glass", "Feet", "Spring screws", "Spring left", "Spring right")
+    still = ("Case", "Lenses", "Pad", "Lamp", "Detector", "Cradles", "Board", "Chip", "Board screws", "Sensor post")
+    assert set(moving) == set(sim.PANE) and set(moving) | set(still) | {"Bench", "Backdrop", "Glass stand", "Post sleeve", "Bubble"} == tl.MANIFEST["H1-swap"], "every part of the shot is looked at"
+    jaws = [np.asarray(q, float) * (s, 1) for s in (1, -1) for q in ([(57.4, 1.0), (57.4, G.LIFT), (60.0 + G.LIFT, G.LIFT), (60.0 + G.LIFT, -5.0 - G.LIFT), (57.4, -5.0 - G.LIFT), (57.4, -6.0), (60.88, -6.0), (60.88, 1.0)],)]
+    assert {tuple(np.round(q, 6)) for q in np.abs(lining()[:, [0, 2]])} >= {tuple(np.round(np.abs(q), 6)) for q in jaws[0]}, "(the jaws' own section)"
+    for st in shot_rows("H1-swap"):
+        fixed = {n: placed(st, n) for n in still}
+        for n in moving:
+            V = placed(st, n)
+            for half in ([V[V[:, 0] < 0], V[V[:, 0] > 0]] if n != "Glass" else [V]):
+                if not len(half):
+                    continue
+                for m, W in fixed.items():
+                    across = max(half[:, 0].min() - W[:, 0].max(), W[:, 0].min() - half[:, 0].max())
+                    over = max(half[:, 2].min() - W[:, 2].max(), W[:, 2].min() - half[:, 2].max())
+                    if n.startswith("Spring ") and n != "Spring screws" and m == "Case" and st["spring"] < 24.0:  # (the springs swing in under the housing's shoulders: F2's own movement)
+                        line = G._case_line() + (0, st["shift"])
+                        from benchmarks.rain_sensor import rain_sensor_cut as cut
+                        assert not cut.inside(half[:, [0, 2]], cut.shifted(line if cut.area(line) > 0 else line[::-1], 0.02)).any(), (st["frame"], n, m)
+                        continue
+                    assert max(across, over) > 0, (st["frame"], n, m, across, over)
+            if n == "Glass":
+                edge = np.array([(x, z) for x in np.linspace(-G.GLASS_X, G.GLASS_X, 601) for z in (0.0, -G.GLASS_T)] + [(s * G.GLASS_X, z) for s in (1, -1) for z in np.linspace(-G.GLASS_T, 0.0, 41)])
+                from benchmarks.rain_sensor import rain_sensor_cut as cut
+                assert not any(cut.inside(edge, q if cut.area(q) > 0 else q[::-1]).any() for q in jaws), "the pane's section stands in the groove, not in the rubber"
+            else:
+                assert np.abs(V[:, 0]).max() < 54.0, (n, "clear of the stand")
+
+
+def test_the_pane_really_moves_and_ends_where_it_is_in_every_other_shot():
+    """(e) And the camera shows it: the way it comes, the jaw it comes in, and a sensor that is all in the picture."""
+    rows = shot_rows("H1-swap")
+    first, rest, last = rows[0], rows[16], rows[-1]
+    at = lambda st, n: sim.pose(st)[n]  # noqa: E731
+    assert at(first, "Glass")[1, 3] / G.K > 20.0 and not np.allclose(at(first, "Glass"), at(last, "Glass"))
+    seat = tl.frame_state(950)
+    assert seat["segment"] == "G2-sensor"
+    for n in sim.PANE:
+        assert np.array_equal(at(last, n), at(seat, n)) and np.array_equal(at(rest, n), at(last, n)), (n, "where it always is")
+    assert all(r["glass_y"] == 0.0 for r in every_frame() if r["segment"] != "H1-swap"), "no other shot moves it"
+    px = lambda st, V: say.project(st["cam"], V * G.K)[0]  # noqa: E731
+    foot = [px(st, placed(st, "Feet")[placed(st, "Feet")[:, 0] < 0]).mean(0) for st in (first, rest)]
+    assert np.linalg.norm(foot[1] - foot[0]) > 200, "the left foot goes more than a sixth of the picture's width"
+    for st in rows:
+        jaw = px(st, lining()[lining()[:, 0] < 0])
+        assert ((jaw > 0) & (jaw < (1080, 1920))).all(1).mean() > 0.5, (st["frame"], "the jaw that holds the pane is in the picture")
+        for n, V in (("Pad", placed(st, "Pad")), ("the housing's sawn front", placed(st, "Case")[placed(st, "Case")[:, 1] < 0.5])):
+            q = px(st, V)
+            assert q.min() > 0 and q[:, 0].max() < 1080, (st["frame"], n)
+
+
+# ---------------------------------------------------------------- the lens
+
+
+def test_the_lens_does_not_jump(monkeypatch):
+    """From one frame of a shot to the next the lens opens or closes by no more than the dive needs (the first review: f/2.25, f/9.6, f/22 in C1's first five frames, on a drop that had only begun to be there)."""
+    from benchmarks.rain_sensor import assemble_rain_sensor_film as film
+    from benchmarks.rain_sensor import render_rain_sensor_film as R
+
+    rows = every_frame()
+    stops = [R.aperture(st)["fstop"] for st in rows]
+    steps = {b["frame"]: max(p, q) / min(p, q) for a, b, p, q in zip(rows, rows[1:], stops, stops[1:]) if a["list"] == b["list"] and a["segment"] == b["segment"]}
+    assert max(steps.values()) <= film.LENS_STEP == 1.5 and max(steps, key=steps.get) in range(62, 73), "the greatest is the dive's"
+    assert max(v for f, v in steps.items() if rows[f]["segment"] != "A2-dive") < 1.25
+    assert stops[321:349] == [22.0] * 28, "C1, from its first frame"
+    assert [stops[f] for f in (0, 69, 1067, 1148)] == pytest.approx([3.56, 15.01, 3.73, 3.56], abs=0.01), "the accepted pictures' own"
+    assert all(R.aperture(st)["focus_m"] > 0.1 for st in rows[::40]) and "focus_box(ctx[\"points\"][st[\"subject\"][0]], st[\"cam\"][\"loc\"])" in RENDERER, "and the renderer's lens reads the same box"
+    monkeypatch.setattr(R, "LEAST", 0.0)
+    bare = [R.aperture(rows[f])["fstop"] for f in range(321, 327)]
+    assert bare[0] < 3 and max(b / a for a, b in zip(bare, bare[1:])) > 2, "without a least size the jump is back, and is seen"
+
+
+def test_the_assembly_finds_a_lens_that_jumps():
+    from benchmarks.rain_sensor import assemble_rain_sensor_film as film
+
+    record = lambda f, n, seg="C1-drop": dict(frame=f, segment=seg, parts=[dict(list=seg, realism=dict(dof=dict(fstop=n)))])  # noqa: E731
+    assert film.quality([record(f, 22.0) for f in range(321, 330)])["status"] == "PASS"
+    jump = film.quality([record(321, 2.25), record(322, 2.25), record(323, 2.25), record(324, 9.6), record(325, 22.0)])
+    assert jump["status"] == "FAIL" and len(jump["problems"]) == 2 and "f/2.25 to f/9.6" in jump["problems"][0]
+    assert film.quality([record(320, 7.0, "B5-photodiode"), record(321, 22.0)])["status"] == "PASS", "a cut may change it"
+    assert film.quality([record(321, 2.25), record(325, 22.0)])["status"] == "PASS", "stills that are not neighbours say nothing"
+    assert film.quality([dict(record(321, 22.0), parts=[dict(list="C1-drop")])])["status"] == "FAIL", "and every frame still has to have gone through the pass"
 
 
 # ---------------------------------------------------------------- loop and strobe

@@ -59,9 +59,9 @@ CLAIMS = [
     claim(8, "reflection", "visible", ("glass", "beam"), card="TOTAL INTERNAL REFLECTION"),
     claim(8, "sensor", "visible", ("module",), card="OPTICAL RAIN SENSOR"),
     # 9: new glass, one bubble, a dry day
-    claim(9, "windshield", "event", ("gel pad",), key="seated", to=True),
-    claim(9, "bubble", "visible", ("bubble",), card="1 BUBBLE \u2248 1 RAINDROP"),
-    claim(9, "fakes", "event", ("bubble", "chart"), key="faked", to=True, card="1 BUBBLE \u2248 1 RAINDROP"),
+    claim(9, "windshield", "event", ("glass",), key="glazed", to=True),  # (the new pane comes to its place; the sensor goes up to it after that)
+    claim(9, "bubble", "visible", ("bubble",), card="BUBBLE = FAKE RAIN"),
+    claim(9, "fakes", "event", ("bubble", "chart"), key="faked", to=True, card="BUBBLE = FAKE RAIN"),
     claim(9, "sweep", "event", ("windscreen",), key="down", to=True, card="DRY-DAY WIPERS"),
     claim(9, "dry", "visible", ("car",), card="DRY-DAY WIPERS"),
     claim(9, "rainy", "visible", ("car",)),

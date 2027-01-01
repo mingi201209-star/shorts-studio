@@ -210,10 +210,18 @@ def say_show(frames: list[dict]) -> dict:
     return judge_show(rain_sensor_say_show.CLAIMS, rows, tl, rain_sensor_say_show.LINES, tl.cards(), tl.FPS, level="B")
 
 
+LENS_STEP = 1.5  # the most by which the lens opens or closes from one frame to the next within a shot (the dive's own greatest step is 1.46: it falls from 4.7 m to 0.8 m from the glass)
+
+
 def quality(frames: list[dict]) -> dict:
-    """Every frame went through the realism pass (benchmarks/realism, QUALITY): its record carries what the pass did."""
+    """Every frame went through the realism pass (benchmarks/realism, QUALITY): its record carries what the pass did. And the lens does not jump: what
+    is soft behind a subject stays as soft from one frame to the next."""
     bad = [fr["frame"] for fr in frames if not fr["parts"][0].get("realism")]
     problems = [f"{len(bad)} frames without the realism pass, from {bad[0]}"] if bad else []
+    shot = {fr["frame"]: (fr["segment"], fr["parts"][0].get("list")) for fr in frames}
+    stop = {fr["frame"]: ((fr["parts"][0].get("realism") or {}).get("dof") or {}).get("fstop") for fr in frames}
+    jumps = [(f, stop[f], stop[f + 1]) for f in sorted(stop) if stop[f] and stop.get(f + 1) and shot[f] == shot[f + 1] and max(stop[f], stop[f + 1]) > LENS_STEP * min(stop[f], stop[f + 1])]
+    problems += [f"the lens jumps from f/{a:g} to f/{b:g} after frame {f}" for f, a, b in jumps[:5]]
     return {"status": "FAIL" if problems else "PASS", "problems": problems, "tier": "QUALITY"}
 
 

@@ -63,6 +63,7 @@ KEY = {"street": 0.01, "bench": 5.0}  # W at a metre of the lamp beside the lens
 EDGE = {"street": 0.01, "bench": 24.0}  # and of the one behind the subject
 EXPOSE = {"street/wet": 0.36, "street/dry": 0.0, "bench": 0.10}  # stops over the film's own exposure, by light
 FOCUS = 0.28  # the share of a subject's box the lens is asked to hold pin-sharp: a wide lens opening, so that the workshop behind it goes soft
+LEAST = 0.02  # m: no box counts as less than this from its middle to its farthest side (the drop, grown): a lens opens wide on a thing that has only begun to be there, and shuts again as it grows
 # What gets a rounded edge from the realism layer: thick moulded and painted bodies. What is clear, sawn, sprung or stretched keeps the edges of its mesh,
 # and the detail package's parts bring their own.
 BEVEL = ("Chart case", "Counter bar", "Glass stand")
@@ -288,12 +289,27 @@ def place(ctx, st):
     return info
 
 
-def hero(ctx, st):
-    """What the lens focuses on: the box of the shot's own subject (not of the whole object it is a part of)."""
-    V = ctx["points"][st["subject"][0]]
+def focus_box(V, eye) -> tuple:
+    """(middle, half its size on each axis) of the box the lens focuses on, from a subject's own points (metres)."""
     lo, hi = V.min(0), V.max(0)
     mid, half = (lo + hi) / 2, (hi - lo) / 2
-    half = half * min(1.0, max(FOCUS, 0.032 * float(np.linalg.norm(mid - np.asarray(st["cam"]["loc"]))) / half.max()))  # (a flat chart keeps its depth)
+    half = half * max(1.0, LEAST / max(float(half.max()), 1e-9))  # (its proportions kept)
+    return mid, half * min(1.0, max(FOCUS, 0.032 * float(np.linalg.norm(mid - np.asarray(eye))) / half.max()))  # (a flat chart keeps its depth)
+
+
+def aperture(st, V=None) -> dict:
+    """What benchmarks/realism/look.focus makes of that box, worked out without Blender (the drift, a few hundredths of a degree, left out)."""
+    eye, at = (np.asarray(st["cam"][k], float) for k in ("loc", "target"))
+    mid, half = focus_box(sim.group_points(st, st["subject"][0]) if V is None else V, eye)
+    ahead = (at - eye) / np.linalg.norm(at - eye)
+    dist = max(0.01, float((mid - eye) @ ahead))
+    depth = RP.focus_depth(2 * float(half @ np.abs(ahead)), 2 * float(half.max()))
+    return {"focus_m": round(dist, 4), "depth_m": round(depth, 4), "fstop": RP.auto_fstop(st["cam"]["lens"], dist, depth, k=DAYLIGHT.dof_depth_k)}
+
+
+def hero(ctx, st):
+    """What the lens focuses on: the box of the shot's own subject (not of the whole object it is a part of)."""
+    mid, half = focus_box(ctx["points"][st["subject"][0]], st["cam"]["loc"])
     lo, hi = mid - half, mid + half
     bounds = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
     return [SimpleNamespace(type="MESH", name="focus box", matrix_world=Matrix.Identity(4), bound_box=bounds, hide_render=False)]
