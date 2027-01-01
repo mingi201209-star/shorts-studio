@@ -43,7 +43,7 @@ CHUNKS = (  # the script's own captions, line by line; a dash is a breath for th
 
 JOIN = "~"
 MAX_PAUSE = 0.10  # a pause inside a line longer than this is cut down to it
-KEEP = {}  # (line, word): a longer breath after this word
+KEEP = {(9, "rain"): 0.06}  # (line, word): this word's own breath: a little shorter here, so that the side effect is told within the plan's 3.6 s
 
 
 WEAK = {"a", "an", "the", "to", "of", "at", "by", "in", "on", "and", "its", "it's", "that's", "than", "like", "so", "but", "up", "this", "these", "one", "each", "no", "as", "it", "through", "more", "can", "and", "from", "about", "around", "with", "into", "a", "had", "got", "two"}

@@ -2,7 +2,7 @@
  "status": "PASS",
  "voice": "en-US-AndrewNeural",
  "rate": "-8%",
- "seconds": 47.906,
+ "seconds": 47.866,
  "cues": [
   {
    "start": 0.06,
@@ -30,265 +30,265 @@
    "text": "the mirror?"
   },
   {
-   "start": 4.621880444444445,
-   "end": 5.547421444444445,
+   "start": 4.621880444444444,
+   "end": 5.547421444444444,
    "text": "It's not a camera."
   },
   {
-   "start": 5.647421444444444,
-   "end": 6.299587444444445,
+   "start": 5.6474214444444435,
+   "end": 6.299587444444444,
    "text": "It fires"
   },
   {
-   "start": 6.3539214444444445,
+   "start": 6.353921444444444,
    "end": 7.237088444444444,
    "text": "infrared light"
   },
   {
-   "start": 7.2506714444444444,
+   "start": 7.250671444444444,
    "end": 8.065879444444445,
    "text": "into the glass"
   },
   {
-   "start": 8.079463444444444,
+   "start": 8.079463444444443,
    "end": 9.506129444444444,
    "text": "at 45 degrees."
   },
   {
-   "start": 9.92617688888889,
+   "start": 9.926176888888888,
    "end": 10.829425888888888,
    "text": "Dry, the glass"
   },
   {
-   "start": 10.84300988888889,
-   "end": 11.794092888888889,
+   "start": 10.843009888888886,
+   "end": 11.794092888888887,
    "text": "mirrors it straight"
   },
   {
-   "start": 11.807676888888889,
-   "end": 13.04413488888889,
+   "start": 11.807676888888887,
+   "end": 13.044134888888888,
    "text": "back to a photodiode."
   },
   {
-   "start": 13.464182333333335,
-   "end": 14.141598333333334,
+   "start": 13.464182333333332,
+   "end": 14.14159833333333,
    "text": "Rain breaks it:"
   },
   {
-   "start": 14.241598333333334,
-   "end": 15.029640333333335,
+   "start": 14.24159833333333,
+   "end": 15.029640333333331,
    "text": "water bends light"
   },
   {
-   "start": 15.043223333333335,
-   "end": 15.872014333333334,
+   "start": 15.043223333333332,
+   "end": 15.87201433333333,
    "text": "like glass,"
   },
   {
-   "start": 15.972014333333336,
-   "end": 16.406763333333338,
+   "start": 15.972014333333332,
+   "end": 16.406763333333334,
    "text": "pushing the"
   },
   {
-   "start": 16.420389333333336,
-   "end": 17.289930333333338,
+   "start": 16.420389333333333,
+   "end": 17.28993033333333,
    "text": "trapping angle"
   },
   {
-   "start": 17.303555333333335,
-   "end": 19.056222333333338,
+   "start": 17.303555333333332,
+   "end": 19.05622233333333,
    "text": "from 41 to 62,"
   },
   {
-   "start": 19.151347333333337,
-   "end": 20.972014333333338,
+   "start": 19.151347333333334,
+   "end": 20.972014333333334,
    "text": "45 no longer works."
   },
   {
-   "start": 21.39206177777778,
-   "end": 22.41772777777778,
+   "start": 21.392061777777773,
+   "end": 22.417727777777774,
    "text": "Less light returns:"
   },
   {
-   "start": 22.51772777777778,
-   "end": 23.23780977777778,
+   "start": 22.517727777777772,
+   "end": 23.237809777777773,
    "text": "more drops,"
   },
   {
-   "start": 23.27856077777778,
-   "end": 24.31118577777778,
+   "start": 23.278560777777773,
+   "end": 24.311185777777773,
    "text": "faster wipers."
   },
   {
-   "start": 24.731233222222226,
-   "end": 25.208399222222226,
+   "start": 24.73123322222222,
+   "end": 25.20839922222222,
    "text": "Sunlight?"
   },
   {
-   "start": 25.308399222222228,
-   "end": 26.762190222222227,
+   "start": 25.30839922222222,
+   "end": 26.76219022222222,
    "text": "Nine in ten photons"
   },
   {
-   "start": 26.77577422222223,
-   "end": 27.631774222222226,
+   "start": 26.77577422222222,
+   "end": 27.63177422222222,
    "text": "hitting the detector"
   },
   {
-   "start": 27.645358222222228,
-   "end": 28.542107222222228,
+   "start": 27.64535822222222,
+   "end": 28.54210722222222,
    "text": "can be sunlight."
   },
   {
-   "start": 28.642107222222226,
-   "end": 30.20460622222223,
+   "start": 28.64210722222222,
+   "end": 30.20460622222222,
    "text": "So the LED pulses,"
   },
   {
-   "start": 30.304606222222226,
-   "end": 31.242106222222226,
+   "start": 30.30460622222222,
+   "end": 31.24210622222222,
    "text": "and the chip listens"
   },
   {
-   "start": 31.255689222222227,
-   "end": 32.51927222222223,
+   "start": 31.25568922222222,
+   "end": 32.51927222222221,
    "text": "only for its own pulse."
   },
   {
-   "start": 32.93931966666668,
-   "end": 34.060110666666674,
+   "start": 32.93931966666667,
+   "end": 34.06011066666667,
    "text": "Air is the last trap:"
   },
   {
-   "start": 34.160110666666675,
-   "end": 34.839443666666675,
+   "start": 34.16011066666667,
+   "end": 34.83944366666667,
    "text": "a gel pad"
   },
   {
-   "start": 34.85302766666668,
-   "end": 35.68186066666667,
+   "start": 34.85302766666667,
+   "end": 35.681860666666665,
    "text": "presses every"
   },
   {
-   "start": 35.69544366666668,
-   "end": 36.32044366666668,
+   "start": 35.69544366666667,
+   "end": 36.32044366666667,
    "text": "bubble out."
   },
   {
-   "start": 36.74049111111111,
-   "end": 37.72036611111111,
+   "start": 36.740491111111105,
+   "end": 37.720366111111105,
    "text": "That's total internal"
   },
   {
-   "start": 37.733949111111116,
-   "end": 38.37253211111111,
+   "start": 37.73394911111111,
+   "end": 38.372532111111106,
    "text": "reflection."
   },
   {
-   "start": 38.472532111111114,
-   "end": 39.477949111111116,
+   "start": 38.47253211111111,
+   "end": 39.47794911111111,
    "text": "That's the optical"
   },
   {
-   "start": 39.49157411111111,
-   "end": 40.293199111111115,
+   "start": 39.491574111111106,
+   "end": 40.29319911111111,
    "text": "rain sensor."
   },
   {
-   "start": 40.713246555555564,
-   "end": 41.27695455555556,
+   "start": 40.71324655555556,
+   "end": 41.276954555555555,
    "text": "After a new"
   },
   {
-   "start": 41.29053755555556,
-   "end": 41.874787555555564,
+   "start": 41.29053755555555,
+   "end": 41.87478755555556,
    "text": "windshield,"
   },
   {
-   "start": 41.97478755555556,
-   "end": 42.70845455555556,
+   "start": 41.97478755555555,
+   "end": 42.708454555555555,
    "text": "a trapped bubble"
   },
   {
-   "start": 42.72203755555556,
-   "end": 43.42857855555556,
+   "start": 42.72203755555555,
+   "end": 43.42857855555555,
    "text": "fakes rain,"
   },
   {
-   "start": 43.52857855555556,
-   "end": 44.23507855555556,
+   "start": 43.488578555555556,
+   "end": 44.195078555555554,
    "text": "wipers sweep"
   },
   {
-   "start": 44.24866255555556,
-   "end": 45.00953655555556,
+   "start": 44.208662555555556,
+   "end": 44.96953655555556,
    "text": "on a dry day,"
   },
   {
-   "start": 45.10953655555556,
-   "end": 45.61228555555556,
+   "start": 45.06953655555555,
+   "end": 45.57228555555555,
    "text": "just like on"
   },
   {
-   "start": 45.625828555555564,
-   "end": 46.34595255555556,
+   "start": 45.58582855555555,
+   "end": 46.30595255555556,
    "text": "a rainy day\u2026"
   }
  ],
  "beats": [
   {
    "start": 0,
-   "end": 4.561880444444444,
+   "end": 4.561880444444443,
    "narration_en": "On a rainy day, these wipers sweep by themselves. What's behind the mirror?",
    "source_audio_sha256": "1696a62a399443f1ffbf041c3a6aca1d1cd10f16f3b2082d7cc3a9c9e9cc6532"
   },
   {
-   "start": 4.561880444444444,
-   "end": 9.866176888888889,
+   "start": 4.561880444444443,
+   "end": 9.866176888888887,
    "narration_en": "It's not a camera. It fires infrared light into the glass at 45 degrees.",
    "source_audio_sha256": "96622afeeb8a49c624580e3f3d201febd1227c090ceb06938d6a66b4b6090960"
   },
   {
-   "start": 9.866176888888889,
-   "end": 13.404182333333335,
+   "start": 9.866176888888887,
+   "end": 13.404182333333331,
    "narration_en": "Dry, the glass mirrors it straight back to a photodiode.",
    "source_audio_sha256": "2c17f86ab93a8abb880af9c183510de7a62352d467f0245fff50579f24e6d2db"
   },
   {
-   "start": 13.404182333333335,
-   "end": 21.33206177777778,
+   "start": 13.404182333333331,
+   "end": 21.332061777777774,
    "narration_en": "Rain breaks it: water bends light like glass, pushing the trapping angle from 41 to 62, 45 no longer works.",
    "source_audio_sha256": "08d985126663333819fbcf74cee93cebfb15b26df004764477c079f1e3994742"
   },
   {
-   "start": 21.33206177777778,
-   "end": 24.671233222222227,
+   "start": 21.332061777777774,
+   "end": 24.67123322222222,
    "narration_en": "Less light returns: more drops, faster wipers.",
    "source_audio_sha256": "7ceb1c18ace659aa20c5357824111ae60d3c442f5d3b7eda50ae47b12a09ddd3"
   },
   {
-   "start": 24.671233222222227,
-   "end": 32.879319666666674,
+   "start": 24.67123322222222,
+   "end": 32.87931966666667,
    "narration_en": "Sunlight? Nine in ten photons hitting the detector can be sunlight. So the LED pulses, and the chip listens only for its own pulse.",
    "source_audio_sha256": "4ef58722aa7a8f516ee46dd0a0f9d92fff79c236ae01134dcd39159028ee2bc0"
   },
   {
-   "start": 32.879319666666674,
-   "end": 36.68049111111112,
+   "start": 32.87931966666667,
+   "end": 36.68049111111111,
    "narration_en": "Air is the last trap: a gel pad presses every bubble out.",
    "source_audio_sha256": "dfc00f51779e9c8d71ccb90d7c4c56b25095cf12345cd56290851ff1b7f63907"
   },
   {
-   "start": 36.68049111111112,
-   "end": 40.65324655555556,
+   "start": 36.68049111111111,
+   "end": 40.653246555555555,
    "narration_en": "That's total internal reflection. That's the optical rain sensor.",
    "source_audio_sha256": "9157806da1749747f1c65b00cc2ded0287cdc3fb3132ae260a4a1c5d628f412a"
   },
   {
-   "start": 40.65324655555556,
-   "end": 46.706,
+   "start": 40.653246555555555,
+   "end": 46.666,
    "narration_en": "After a new windshield, a trapped bubble fakes rain, wipers sweep on a dry day, just like on a rainy day\u2026",
-   "source_audio_sha256": "01d3665a8d00bbb468f30243d72822434b2edb3a425302dde4f59a2e3dbaf46d"
+   "source_audio_sha256": "2570ce4429af065e2739b1fe0bcce2180a6d51fd30ab5eb07868bff2cc243de9"
   }
  ],
  "silence_gaps": [
@@ -300,7 +300,7 @@
   0.376792,
   0.368896,
   0.377437,
-  0.316792
+  0.322125
  ],
  "loudness": {
   "integrated_lufs": -16.3,
@@ -319,7 +319,7 @@
   ]
  },
  "production_approved": false,
- "narration_sha256": "d156e6599a1f4241fe3bb6840db37cf458b02e0d4b0c444efcf8f0e65f7c6908",
+ "narration_sha256": "c84475e830fd03a3a62ee435d8f090f1cf2902892299ea17dcd791f7c4580eca",
  "first_word_onsets": [
   0.275,
   0.275,
