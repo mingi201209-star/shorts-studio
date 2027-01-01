@@ -1,0 +1,54 @@
+{
+ "variants": [
+  {
+   "id": "a",
+   "beats": [
+    {
+     "narration_en": "On a rainy day, these wipers sweep by themselves. What's behind the mirror?",
+     "start": 0.06,
+     "end": 4.214
+    },
+    {
+     "narration_en": "It's not a camera. It fires infrared light into the glass at 45 degrees.",
+     "start": 4.634,
+     "end": 9.069
+    },
+    {
+     "narration_en": "Dry, the glass mirrors it straight back to a photodiode.",
+     "start": 9.489,
+     "end": 12.657
+    },
+    {
+     "narration_en": "Rain breaks it: water bends light like glass, pushing the trapping angle from 41 to 62 — 45 no longer works.",
+     "start": 13.077,
+     "end": 20.328
+    },
+    {
+     "narration_en": "Less light returns: more drops, faster wipers.",
+     "start": 20.748,
+     "end": 23.353
+    },
+    {
+     "narration_en": "Sunlight? Nine in ten photons hitting the detector can be sunlight. So the LED pulses, and the chip listens only for its own pulse.",
+     "start": 23.773,
+     "end": 31.094
+    },
+    {
+     "narration_en": "Air is the last trap: a clear gel pad presses every bubble out.",
+     "start": 31.514,
+     "end": 34.964
+    },
+    {
+     "narration_en": "That's total internal reflection. That's the optical rain sensor.",
+     "start": 35.384,
+     "end": 39.115
+    },
+    {
+     "narration_en": "After a windshield replacement, a trapped bubble fakes rain — wipers sweep on a dry day, just like on a rainy day…",
+     "start": 39.535,
+     "end": 45.801
+    }
+   ]
+  }
+ ]
+}
