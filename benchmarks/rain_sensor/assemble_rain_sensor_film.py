@@ -199,7 +199,12 @@ def voice_onset(audio: dict) -> dict:
 
 
 def visible_action(frames: list[dict], segs) -> dict:
-    return tl.visible_action([dict(fr["parts"][0], frame=fr["frame"]) for fr in frames])
+    """The render's own record carries each part's telemetry, not the timeline's state: lay it over the state the timeline gives that frame."""
+    rows = []
+    for fr in frames:
+        st = tl.frame_state(fr["frame"], segs); st.update(fr["parts"][0]); st["frame"] = fr["frame"]
+        rows.append(st)
+    return tl.visible_action(rows)
 
 
 def say_show(frames: list[dict]) -> dict:

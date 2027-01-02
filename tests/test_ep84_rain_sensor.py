@@ -701,6 +701,19 @@ def test_the_assembly_finds_a_lens_that_jumps():
     assert film.quality([dict(record(321, 22.0), parts=[dict(list="C1-drop")])])["status"] == "FAIL", "and every frame still has to have gone through the pass"
 
 
+def test_the_assembly_reads_visible_action_from_the_renders_own_records():
+    """The half-size review hands film.visible_action the renderer's frame records: each part's telemetry, with no list of parts (the timeline's state is
+    not in them). The gate lays the record over the state the timeline gives that frame, so the cut's own gates read it (EP.82, EP.83 and the first review: KeyError 'parts')."""
+    from benchmarks.rain_sensor import assemble_rain_sensor_film as film
+
+    written = ("t", "cam", "set", "segment", "list", "u", "card", "events", "props", "wipe", "rain", "wet_day", *tl.ACTS)
+    measured = dict(shows=sorted(tl.MANIFEST), points={}, subject_box=[0.0, 0.0, 1.0, 1.0], show=None, part=None, part_box=[0.0, 0.0, 1.0, 1.0],
+                    part_visible=1.0, clips=[], gaps=[], realism={}, sha256="0" * 64)
+    frames = [dict(frame=r["frame"], segment=r["segment"], parts=[dict({k: r[k] for k in written}, **measured)]) for r in every_frame()]
+    assert "parts" not in frames[0]["parts"][0] and "events" in frames[0]["parts"][0]
+    assert film.visible_action(frames, tl.segments()) == {"status": "PASS", "problems": []}
+
+
 # ---------------------------------------------------------------- loop and strobe
 
 
